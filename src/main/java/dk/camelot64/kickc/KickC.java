@@ -1,7 +1,6 @@
 package dk.camelot64.kickc;
 
 import dk.camelot64.kickc.asm.AsmExportLibrary;
-import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateCache;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateUsages;
@@ -20,7 +19,6 @@ import picocli.CommandLine;
 import java.io.*;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
@@ -246,28 +244,20 @@ public class KickC implements Callable<Integer> {
          }
       }
 
+      Map<String, String> effectiveDefines = new LinkedHashMap<>();
+
       if(makefile != null) {
          program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
-         try (BufferedReader reader = new BufferedReader(new FileReader(makefile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-               // TODO: Some rudimentary makefile parsing. Can be improved later.
-               if(!line.isEmpty() && !line.isBlank() && !line.startsWith("#")) {
-                  if(line.toLowerCase().endsWith(".c") || line.toLowerCase().endsWith(".o")) {
-                     Path path = Paths.get(line);
-                     if (processFiles == null)
-                        processFiles = new ArrayList<>();
-                     processFiles.add(path);
-                  } else {
-                     System.err.println("Unsupported make file " + makefile);
-                     return 1;
-                  }
-               }
-            }
-         } catch (IOException e) {
-            System.err.println("Error reading make file " + makefile + ", " + e.getMessage());
-            return 1;
+         Make make = new Make(makefile);
+         List<Path> makeFiles = make.Parse();
+         if(makeFiles != null) {
+            if (processFiles == null)
+               processFiles = new ArrayList<>();
+            processFiles.addAll(makeFiles);
+            effectiveDefines.putAll(make.getDefines());
          }
+         else
+            return 1;
       }
 
 
@@ -437,7 +427,6 @@ public class KickC implements Callable<Integer> {
                   StringBuilder CFileNames = new StringBuilder();
                   compileFile.forEach(path -> CFileNames.append(path.toAbsolutePath().toString()).append(" "));
 
-                  Map<String, String> effectiveDefines = new LinkedHashMap<>();
                   effectiveDefines.put("__KICKC__", "1");
                   if (defines != null)
                      effectiveDefines.putAll(defines);
@@ -492,15 +481,9 @@ public class KickC implements Callable<Integer> {
                      // to be imported into the C program. These prototypes set the register and zeropage usages.
                      // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
                      AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
+                     Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
                      if(asmExportLibrary != null) {
-                        String headers = program.getAsmExportLibrary().generateHeaders(program);
-                        Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
-                        System.out.println("Writing object library header file " + asmExportHeaderPath);
-                        FileOutputStream asmExportOutputStream = new FileOutputStream(asmExportHeaderPath.toFile());
-                        OutputStreamWriter asmExportWriter = new OutputStreamWriter(asmExportOutputStream);
-                        asmExportWriter.write(headers);
-                        asmExportWriter.close();
-                        asmExportOutputStream.close();
+                        asmExportLibrary.writePrototypes(program, asmExportHeaderPath);
                      }
 
                      // Save the fragment synthesizer cache files

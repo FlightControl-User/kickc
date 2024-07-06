@@ -1,0 +1,2498 @@
+Procedure plus exported to library calc-lib
+Procedure min exported to library calc-lib
+Procedure __calc_lib_start exported to library calc-lib
+Adding parameter assignment in __stackcall procedure plus::b = param(plus::b)
+Adding parameter assignment in __stackcall procedure plus::a = param(plus::a)
+Adding parameter assignment in __stackcall procedure min::b = param(min::b)
+Adding parameter assignment in __stackcall procedure min::a = param(min::a)
+Eliminating unused variable with no statement plus::$0
+Calling convention STACK_CALL replacing param(plus::a) with stackidx(unsigned int,plus::OFFSET_STACK_A)
+Calling convention STACK_CALL replacing param(plus::b) with stackidx(unsigned int,plus::OFFSET_STACK_B)
+Calling convention STACK_CALL replacing param(min::a) with stackidx(unsigned long,min::OFFSET_STACK_A)
+Calling convention STACK_CALL replacing param(min::b) with stackidx(unsigned long,min::OFFSET_STACK_B)
+Calling convention STACK_CALL adding stack return stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return
+Calling convention STACK_CALL adding stack return stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return
+
+CONTROL FLOW GRAPH SSA
+
+__stackcall unsigned int plus(unsigned int a , unsigned int b)
+plus: scope:[plus]  from
+  plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A)
+  plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B)
+  plus::r#0 = plus::a#0 + plus::b#0
+  multiply::m#0 = plus::r#0
+  call multiply
+  multiply::return#0 = multiply::return#2
+  to:plus::@1
+plus::@1: scope:[plus]  from plus
+  multiply::return#3 = phi( plus/multiply::return#0 )
+  plus::$1 = multiply::return#3
+  plus::return#0 = (unsigned int)plus::$1
+  to:plus::@return
+plus::@return: scope:[plus]  from plus::@1
+  plus::return#1 = phi( plus::@1/plus::return#0 )
+  stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#1
+  return 
+  to:@return
+
+__stackcall unsigned long min(unsigned long a , unsigned long b)
+min: scope:[min]  from
+  min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A)
+  min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B)
+  min::$0 = min::a#0 - min::b#0
+  divide::d#0 = min::$0
+  call divide
+  divide::return#0 = divide::return#2
+  to:min::@1
+min::@1: scope:[min]  from min
+  divide::return#3 = phi( min/divide::return#0 )
+  min::$1 = divide::return#3
+  min::return#0 = min::$1
+  to:min::@return
+min::@return: scope:[min]  from min::@1
+  min::return#1 = phi( min::@1/min::return#0 )
+  stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#1
+  return 
+  to:@return
+
+unsigned long multiply(unsigned long m)
+multiply: scope:[multiply]  from plus
+  multiply::m#1 = phi( plus/multiply::m#0 )
+  multiply::$0 = multiply::m#1 * 2
+  multiply::return#1 = multiply::$0
+  to:multiply::@return
+multiply::@return: scope:[multiply]  from multiply
+  multiply::return#4 = phi( multiply/multiply::return#1 )
+  multiply::return#2 = multiply::return#4
+  return 
+  to:@return
+
+unsigned long divide(unsigned long d)
+divide: scope:[divide]  from min
+  divide::d#1 = phi( min/divide::d#0 )
+  divide::$0 = divide::d#1 / 2
+  divide::return#1 = divide::$0
+  to:divide::@return
+divide::@return: scope:[divide]  from divide
+  divide::return#4 = phi( divide/divide::return#1 )
+  divide::return#2 = divide::return#4
+  return 
+  to:@return
+
+void __calc_lib_start()
+__calc_lib_start: scope:[__calc_lib_start]  from
+  to:__calc_lib_start::@return
+__calc_lib_start::@return: scope:[__calc_lib_start]  from __calc_lib_start
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__constant unsigned int STACK_BASE = $103
+number divide::$0
+unsigned long divide::d
+unsigned long divide::d#0
+unsigned long divide::d#1
+unsigned long divide::return
+unsigned long divide::return#0
+unsigned long divide::return#1
+unsigned long divide::return#2
+unsigned long divide::return#3
+unsigned long divide::return#4
+unsigned long min::$0
+unsigned long min::$1
+__constant char min::OFFSET_STACK_A = 4
+__constant char min::OFFSET_STACK_B = 0
+__constant char min::OFFSET_STACK_RETURN_4 = 4
+unsigned long min::a
+unsigned long min::a#0
+unsigned long min::b
+unsigned long min::b#0
+unsigned long min::return
+unsigned long min::return#0
+unsigned long min::return#1
+number multiply::$0
+unsigned long multiply::m
+unsigned long multiply::m#0
+unsigned long multiply::m#1
+unsigned long multiply::return
+unsigned long multiply::return#0
+unsigned long multiply::return#1
+unsigned long multiply::return#2
+unsigned long multiply::return#3
+unsigned long multiply::return#4
+unsigned long plus::$1
+__constant char plus::OFFSET_STACK_A = 2
+__constant char plus::OFFSET_STACK_B = 0
+__constant char plus::OFFSET_STACK_RETURN_2 = 2
+unsigned int plus::a
+unsigned int plus::a#0
+unsigned int plus::b
+unsigned int plus::b#0
+unsigned int plus::r
+unsigned int plus::r#0
+unsigned int plus::return
+unsigned int plus::return#0
+unsigned int plus::return#1
+
+Adding number conversion cast (unumber) 2 in multiply::$0 = multiply::m#1 * 2
+Adding number conversion cast (unumber) multiply::$0 in multiply::$0 = multiply::m#1 * (unumber)2
+Adding number conversion cast (unumber) 2 in divide::$0 = divide::d#1 / 2
+Adding number conversion cast (unumber) divide::$0 in divide::$0 = divide::d#1 / (unumber)2
+Successful SSA optimization PassNAddNumberTypeConversions
+Simplifying constant integer cast 2
+Simplifying constant integer cast 2
+Successful SSA optimization PassNCastSimplification
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 2
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Inferred type updated to unsigned long in multiply::$0 = multiply::m#1 * 2
+Inferred type updated to unsigned long in divide::$0 = divide::d#1 / 2
+Alias multiply::return#0 = multiply::return#3 
+Alias plus::return#0 = plus::return#1 
+Alias divide::d#0 = min::$0 
+Alias divide::return#0 = divide::return#3 
+Alias min::return#0 = min::$1 min::return#1 
+Alias multiply::return#1 = multiply::$0 multiply::return#4 multiply::return#2 
+Alias divide::return#1 = divide::$0 divide::return#4 divide::return#2 
+Successful SSA optimization Pass2AliasElimination
+Identical Phi Values multiply::m#1 multiply::m#0
+Identical Phi Values divide::d#1 divide::d#0
+Successful SSA optimization Pass2IdenticalPhiElimination
+Removing unused procedure __calc_lib_start
+Removing unused procedure block __calc_lib_start
+Removing unused procedure block __calc_lib_start::@return
+Successful SSA optimization PassNEliminateEmptyProcedure
+Rewriting multiplication to use shift [18] multiply::return#1 = multiply::m#0 * 2
+Rewriting division to use shift [20] divide::return#1 = divide::d#0 / 2
+Successful SSA optimization Pass2MultiplyToShiftRewriting
+CALL GRAPH
+Calls in [min] to divide:3 
+Calls in [plus] to multiply:12 
+Calls in [divide] to 
+Calls in [multiply] to 
+
+Created 0 initial phi equivalence classes
+Coalesced down to 0 phi equivalence classes
+
+FINAL CONTROL FLOW GRAPH
+
+__stackcall unsigned long min(unsigned long a , unsigned long b)
+min: scope:[min]  from
+  [0] min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A)
+  [1] min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B)
+  [2] divide::d#0 = min::a#0 - min::b#0
+  [3] call divide
+  [4] divide::return#0 = divide::return#1
+  to:min::@1
+min::@1: scope:[min]  from min
+  [5] min::return#0 = divide::return#0
+  to:min::@return
+min::@return: scope:[min]  from min::@1
+  [6] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0
+  [7] return 
+  to:@return
+
+__stackcall unsigned int plus(unsigned int a , unsigned int b)
+plus: scope:[plus]  from
+  [8] plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A)
+  [9] plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B)
+  [10] plus::r#0 = plus::a#0 + plus::b#0
+  [11] multiply::m#0 = plus::r#0
+  [12] call multiply
+  [13] multiply::return#0 = multiply::return#1
+  to:plus::@1
+plus::@1: scope:[plus]  from plus
+  [14] plus::$1 = multiply::return#0
+  [15] plus::return#0 = (unsigned int)plus::$1
+  to:plus::@return
+plus::@return: scope:[plus]  from plus::@1
+  [16] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0
+  [17] return 
+  to:@return
+
+unsigned long divide(unsigned long d)
+divide: scope:[divide]  from min
+  [18] divide::return#1 = divide::d#0 >> 1
+  to:divide::@return
+divide::@return: scope:[divide]  from divide
+  [19] return 
+  to:@return
+
+unsigned long multiply(unsigned long m)
+multiply: scope:[multiply]  from plus
+  [20] multiply::return#1 = multiply::m#0 << 1
+  to:multiply::@return
+multiply::@return: scope:[multiply]  from multiply
+  [21] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+unsigned long divide::d
+unsigned long divide::d#0 // 13.0
+unsigned long divide::return
+unsigned long divide::return#0 // 4.0
+unsigned long divide::return#1 // 4.333333333333333
+unsigned long min::a
+unsigned long min::a#0 // 2.0
+unsigned long min::b
+unsigned long min::b#0 // 4.0
+unsigned long min::return
+unsigned long min::return#0 // 4.0
+unsigned long multiply::m
+unsigned long multiply::m#0 // 13.0
+unsigned long multiply::return
+unsigned long multiply::return#0 // 4.0
+unsigned long multiply::return#1 // 4.333333333333333
+unsigned long plus::$1 // 2.0
+unsigned int plus::a
+unsigned int plus::a#0 // 2.0
+unsigned int plus::b
+unsigned int plus::b#0 // 4.0
+unsigned int plus::r
+unsigned int plus::r#0 // 4.0
+unsigned int plus::return
+unsigned int plus::return#0 // 4.0
+
+Initial phi equivalence classes
+Added variable min::a#0 to live range equivalence class [ min::a#0 ]
+Added variable min::b#0 to live range equivalence class [ min::b#0 ]
+Added variable divide::d#0 to live range equivalence class [ divide::d#0 ]
+Added variable divide::return#0 to live range equivalence class [ divide::return#0 ]
+Added variable min::return#0 to live range equivalence class [ min::return#0 ]
+Added variable plus::a#0 to live range equivalence class [ plus::a#0 ]
+Added variable plus::b#0 to live range equivalence class [ plus::b#0 ]
+Added variable plus::r#0 to live range equivalence class [ plus::r#0 ]
+Added variable multiply::m#0 to live range equivalence class [ multiply::m#0 ]
+Added variable multiply::return#0 to live range equivalence class [ multiply::return#0 ]
+Added variable plus::$1 to live range equivalence class [ plus::$1 ]
+Added variable plus::return#0 to live range equivalence class [ plus::return#0 ]
+Added variable divide::return#1 to live range equivalence class [ divide::return#1 ]
+Added variable multiply::return#1 to live range equivalence class [ multiply::return#1 ]
+Added variable plus::a to live range equivalence class [ plus::a ]
+Added variable plus::b to live range equivalence class [ plus::b ]
+Added variable min::a to live range equivalence class [ min::a ]
+Added variable min::b to live range equivalence class [ min::b ]
+Complete equivalence classes
+[ min::a#0 ]
+[ min::b#0 ]
+[ divide::d#0 ]
+[ divide::return#0 ]
+[ min::return#0 ]
+[ plus::a#0 ]
+[ plus::b#0 ]
+[ plus::r#0 ]
+[ multiply::m#0 ]
+[ multiply::return#0 ]
+[ plus::$1 ]
+[ plus::return#0 ]
+[ divide::return#1 ]
+[ multiply::return#1 ]
+[ plus::a ]
+[ plus::b ]
+[ min::a ]
+[ min::b ]
+Allocated to zp[4]:023 (0x17) [ divide::d#0 ] // 13.0
+Allocated to zp[4]:027 (0x1b) [ multiply::m#0 ] // 13.0
+Allocated to zp[4]:031 (0x1f) [ divide::return#1 ] // 4.333333333333333
+Allocated to zp[4]:035 (0x23) [ multiply::return#1 ] // 4.333333333333333
+Allocated to zp[4]:039 (0x27) [ min::b#0 ] // 4.0
+Allocated to zp[4]:043 (0x2b) [ divide::return#0 ] // 4.0
+Allocated to zp[4]:047 (0x2f) [ min::return#0 ] // 4.0
+Allocated to zp[2]:051 (0x33) [ plus::b#0 ] // 4.0
+Allocated to zp[2]:053 (0x35) [ plus::r#0 ] // 4.0
+Allocated to zp[4]:055 (0x37) [ multiply::return#0 ] // 4.0
+Allocated to zp[2]:059 (0x3b) [ plus::return#0 ] // 4.0
+Allocated to zp[4]:061 (0x3d) [ min::a#0 ] // 2.0
+Allocated to zp[2]:065 (0x41) [ plus::a#0 ] // 2.0
+Allocated to zp[4]:067 (0x43) [ plus::$1 ] // 2.0
+Allocated to zp[2]:071 (0x47) [ plus::a ] // 0.0
+Allocated to zp[2]:073 (0x49) [ plus::b ] // 0.0
+Allocated to zp[4]:075 (0x4b) [ min::a ] // 0.0
+Allocated to zp[4]:079 (0x4f) [ min::b ] // 0.0
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [0] min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A) [ min::a#0 min::a min::b ] (  [ min::a#0 min::a min::b ] { { divide::return#0 = divide::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [1] min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] (  [ min::a#0 min::b#0 ] { { divide::return#0 = divide::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [2] divide::d#0 = min::a#0 - min::b#0 [ divide::d#0 ] (  [ divide::d#0 ] { { divide::return#0 = divide::return#1 } }  ) always clobbers reg byte a 
+Statement [4] divide::return#0 = divide::return#1 [ divide::return#0 ] (  [ divide::return#0 ] { { divide::return#0 = divide::return#1 } }  ) always clobbers reg byte a 
+Statement [5] min::return#0 = divide::return#0 [ min::return#0 ] (  [ min::return#0 ] { }  ) always clobbers reg byte a 
+Statement [6] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x 
+Statement [8] plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A) [ plus::a#0 plus::a plus::b ] (  [ plus::a#0 plus::a plus::b ] { { multiply::m#0 = plus::r#0 } { multiply::return#0 = multiply::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [9] plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B) [ plus::a#0 plus::b#0 ] (  [ plus::a#0 plus::b#0 ] { { multiply::m#0 = plus::r#0 } { multiply::return#0 = multiply::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [10] plus::r#0 = plus::a#0 + plus::b#0 [ plus::r#0 ] (  [ plus::r#0 ] { { multiply::m#0 = plus::r#0 } { multiply::return#0 = multiply::return#1 } }  ) always clobbers reg byte a 
+Statement [11] multiply::m#0 = plus::r#0 [ multiply::m#0 ] (  [ multiply::m#0 ] { { multiply::m#0 = plus::r#0 } { multiply::return#0 = multiply::return#1 } }  ) always clobbers reg byte a 
+Statement [13] multiply::return#0 = multiply::return#1 [ multiply::return#0 ] (  [ multiply::return#0 ] { { multiply::m#0 = plus::r#0 } { multiply::return#0 = multiply::return#1 } }  ) always clobbers reg byte a 
+Statement [14] plus::$1 = multiply::return#0 [ plus::$1 ] (  [ plus::$1 ] { }  ) always clobbers reg byte a 
+Statement [15] plus::return#0 = (unsigned int)plus::$1 [ plus::return#0 ] (  [ plus::return#0 ] { }  ) always clobbers reg byte a 
+Statement [16] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x 
+Statement [18] divide::return#1 = divide::d#0 >> 1 [ divide::return#1 ] ( divide:3 [ divide::return#1 ] { { divide::return#0 = divide::return#1 } }  ) always clobbers reg byte a 
+Statement [20] multiply::return#1 = multiply::m#0 << 1 [ multiply::return#1 ] ( multiply:12 [ multiply::return#1 ] { { multiply::m#0 = plus::r#0 } { multiply::return#0 = multiply::return#1 } }  ) always clobbers reg byte a 
+Potential registers zp[4]:061 (0x3d) [ min::a#0 ] : zp[4]:061 (0x3d) , 
+Potential registers zp[4]:039 (0x27) [ min::b#0 ] : zp[4]:039 (0x27) , 
+Potential registers zp[4]:023 (0x17) [ divide::d#0 ] : zp[4]:023 (0x17) , 
+Potential registers zp[4]:043 (0x2b) [ divide::return#0 ] : zp[4]:043 (0x2b) , 
+Potential registers zp[4]:047 (0x2f) [ min::return#0 ] : zp[4]:047 (0x2f) , 
+Potential registers zp[2]:065 (0x41) [ plus::a#0 ] : zp[2]:065 (0x41) , 
+Potential registers zp[2]:051 (0x33) [ plus::b#0 ] : zp[2]:051 (0x33) , 
+Potential registers zp[2]:053 (0x35) [ plus::r#0 ] : zp[2]:053 (0x35) , 
+Potential registers zp[4]:027 (0x1b) [ multiply::m#0 ] : zp[4]:027 (0x1b) , 
+Potential registers zp[4]:055 (0x37) [ multiply::return#0 ] : zp[4]:055 (0x37) , 
+Potential registers zp[4]:067 (0x43) [ plus::$1 ] : zp[4]:067 (0x43) , 
+Potential registers zp[2]:059 (0x3b) [ plus::return#0 ] : zp[2]:059 (0x3b) , 
+Potential registers zp[4]:031 (0x1f) [ divide::return#1 ] : zp[4]:031 (0x1f) , 
+Potential registers zp[4]:035 (0x23) [ multiply::return#1 ] : zp[4]:035 (0x23) , 
+Potential registers zp[2]:071 (0x47) [ plus::a ] : zp[2]:071 (0x47) , 
+Potential registers zp[2]:073 (0x49) [ plus::b ] : zp[2]:073 (0x49) , 
+Potential registers zp[4]:075 (0x4b) [ min::a ] : zp[4]:075 (0x4b) , 
+Potential registers zp[4]:079 (0x4f) [ min::b ] : zp[4]:079 (0x4f) , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [multiply] 13: zp[4]:027 (0x1b) [ multiply::m#0 ] 4.33: zp[4]:035 (0x23) [ multiply::return#1 ] 4: zp[4]:055 (0x37) [ multiply::return#0 ] 
+Uplift Scope [divide] 13: zp[4]:023 (0x17) [ divide::d#0 ] 4.33: zp[4]:031 (0x1f) [ divide::return#1 ] 4: zp[4]:043 (0x2b) [ divide::return#0 ] 
+Uplift Scope [plus] 4: zp[2]:051 (0x33) [ plus::b#0 ] 4: zp[2]:053 (0x35) [ plus::r#0 ] 4: zp[2]:059 (0x3b) [ plus::return#0 ] 2: zp[2]:065 (0x41) [ plus::a#0 ] 2: zp[4]:067 (0x43) [ plus::$1 ] 0: zp[2]:071 (0x47) [ plus::a ] 0: zp[2]:073 (0x49) [ plus::b ] 
+Uplift Scope [min] 4: zp[4]:039 (0x27) [ min::b#0 ] 4: zp[4]:047 (0x2f) [ min::return#0 ] 2: zp[4]:061 (0x3d) [ min::a#0 ] 0: zp[4]:075 (0x4b) [ min::a ] 0: zp[4]:079 (0x4f) [ min::b ] 
+Uplift Scope [] 
+
+Uplifting [multiply] best 454 combination zp[4]:027 (0x1b) [ multiply::m#0 ] zp[4]:035 (0x23) [ multiply::return#1 ] zp[4]:055 (0x37) [ multiply::return#0 ] 
+Uplifting [divide] best 454 combination zp[4]:023 (0x17) [ divide::d#0 ] zp[4]:031 (0x1f) [ divide::return#1 ] zp[4]:043 (0x2b) [ divide::return#0 ] 
+Uplifting [plus] best 454 combination zp[2]:051 (0x33) [ plus::b#0 ] zp[2]:053 (0x35) [ plus::r#0 ] zp[2]:059 (0x3b) [ plus::return#0 ] zp[2]:065 (0x41) [ plus::a#0 ] zp[4]:067 (0x43) [ plus::$1 ] zp[2]:071 (0x47) [ plus::a ] zp[2]:073 (0x49) [ plus::b ] 
+Uplifting [min] best 454 combination zp[4]:039 (0x27) [ min::b#0 ] zp[4]:047 (0x2f) [ min::return#0 ] zp[4]:061 (0x3d) [ min::a#0 ] zp[4]:075 (0x4b) [ min::a ] zp[4]:079 (0x4f) [ min::b ] 
+Uplifting [] best 454 combination 
+Coalescing zero page register [ zp[4]:061 (0x3d) [ min::a#0 ] ] with [ zp[4]:023 (0x17) [ divide::d#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:043 (0x2b) [ divide::return#0 ] ] with [ zp[4]:047 (0x2f) [ min::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:043 (0x2b) [ divide::return#0 min::return#0 ] ] with [ zp[4]:031 (0x1f) [ divide::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:065 (0x41) [ plus::a#0 ] ] with [ zp[2]:053 (0x35) [ plus::r#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:027 (0x1b) [ multiply::m#0 ] ] with [ zp[4]:035 (0x23) [ multiply::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[4]:055 (0x37) [ multiply::return#0 ] ] with [ zp[4]:067 (0x43) [ plus::$1 ] ] - score: 1
+Coalescing zero page register [ zp[4]:061 (0x3d) [ min::a#0 divide::d#0 ] ] with [ zp[4]:043 (0x2b) [ divide::return#0 min::return#0 divide::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[4]:027 (0x1b) [ multiply::m#0 multiply::return#1 ] ] with [ zp[4]:055 (0x37) [ multiply::return#0 plus::$1 ] ] - score: 1
+Coalescing zero page register [ zp[4]:027 (0x1b) [ multiply::m#0 multiply::return#1 multiply::return#0 plus::$1 ] ] with [ zp[4]:061 (0x3d) [ min::a#0 divide::d#0 divide::return#0 min::return#0 divide::return#1 ] ]
+Re-allocated zp[4]:027 (0x1b) to zp[4]:023 (0x17) [ multiply::m#0 multiply::return#1 multiply::return#0 plus::$1 min::a#0 divide::d#0 divide::return#0 min::return#0 divide::return#1 ] // 50.666666666666664
+Re-allocated zp[2]:065 (0x41) to zp[2]:027 (0x1b) [ plus::a#0 plus::r#0 ] // 6.0
+Re-allocated zp[4]:039 (0x27) to zp[4]:029 (0x1d) [ min::b#0 ] // 4.0
+Re-allocated zp[2]:051 (0x33) to zp[2]:033 (0x21) [ plus::b#0 ] // 4.0
+Re-allocated zp[2]:059 (0x3b) to zp[2]:035 (0x23) [ plus::return#0 ] // 4.0
+Re-allocated zp[2]:071 (0x47) to zp[2]:037 (0x25) [ plus::a ] // 0.0
+Re-allocated zp[2]:073 (0x49) to zp[2]:039 (0x27) [ plus::b ] // 0.0
+Re-allocated zp[4]:075 (0x4b) to zp[4]:041 (0x29) [ min::a ] // 0.0
+Re-allocated zp[4]:079 (0x4f) to zp[4]:045 (0x2d) [ min::b ] // 0.0
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Library
+.namespace calc_lib {
+  // Upstart
+  
+   .segmentdef Code
+   .segmentdef Data
+
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // min
+// __zp($17) unsigned long calc_lib.min(__zp($17) unsigned long a, __zp($1d) unsigned long b)
+min: {
+    // constants
+    .const OFFSET_STACK_A = 4
+    .const OFFSET_STACK_B = 0
+    .const OFFSET_STACK_RETURN_4 = 4
+    // variables
+    // variables-zero-page
+    .label a = $29
+    .label b = $2d
+    .label a_1 = $17
+    .label b_1 = $1d
+    .label return = $17
+    // [0] min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A) -- vduz1=_stackidxdword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_A,x
+    sta.z a_1
+    lda STACK_BASE+OFFSET_STACK_A+1,x
+    sta.z a_1+1
+    lda STACK_BASE+OFFSET_STACK_A+2,x
+    sta.z a_1+2
+    lda STACK_BASE+OFFSET_STACK_A+3,x
+    sta.z a_1+3
+    // [1] min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B) -- vduz1=_stackidxdword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_B,x
+    sta.z b_1
+    lda STACK_BASE+OFFSET_STACK_B+1,x
+    sta.z b_1+1
+    lda STACK_BASE+OFFSET_STACK_B+2,x
+    sta.z b_1+2
+    lda STACK_BASE+OFFSET_STACK_B+3,x
+    sta.z b_1+3
+    // [2] divide::d#0 = min::a#0 - min::b#0 -- vduz1=vduz1_minus_vduz2 
+    lda.z divide.d
+    sec
+    sbc.z b_1
+    sta.z divide.d
+    lda.z divide.d+1
+    sbc.z b_1+1
+    sta.z divide.d+1
+    lda.z divide.d+2
+    sbc.z b_1+2
+    sta.z divide.d+2
+    lda.z divide.d+3
+    sbc.z b_1+3
+    sta.z divide.d+3
+    // [3] call divide
+    jsr divide
+    // [4] divide::return#0 = divide::return#1
+    jmp __b1
+    // min::@1
+  __b1:
+    // [5] min::return#0 = divide::return#0
+    jmp __breturn
+    // min::@return
+  __breturn:
+    // [6] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0 -- _stackidxdword_vbuc1=vduz1 
+    tsx
+    lda.z return
+    sta STACK_BASE+OFFSET_STACK_RETURN_4,x
+    lda.z return+1
+    sta STACK_BASE+OFFSET_STACK_RETURN_4+1,x
+    lda.z return+2
+    sta STACK_BASE+OFFSET_STACK_RETURN_4+2,x
+    lda.z return+3
+    sta STACK_BASE+OFFSET_STACK_RETURN_4+3,x
+    // [7] return 
+    rts
+}
+  // code segment
+.segment Code
+  // plus
+// __zp($23) unsigned int calc_lib.plus(__zp($1b) unsigned int a, __zp($21) unsigned int b)
+plus: {
+    // constants
+    .const OFFSET_STACK_A = 2
+    .const OFFSET_STACK_B = 0
+    .const OFFSET_STACK_RETURN_2 = 2
+    // variables
+    // variables-zero-page
+    .label a = $25
+    .label b = $27
+    .label plus__1 = $17
+    .label a_1 = $1b
+    .label b_1 = $21
+    .label r = $1b
+    .label return = $23
+    // [8] plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A) -- vwuz1=_stackidxword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_A,x
+    sta.z a_1
+    lda STACK_BASE+OFFSET_STACK_A+1,x
+    sta.z a_1+1
+    // [9] plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B) -- vwuz1=_stackidxword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_B,x
+    sta.z b_1
+    lda STACK_BASE+OFFSET_STACK_B+1,x
+    sta.z b_1+1
+    // [10] plus::r#0 = plus::a#0 + plus::b#0 -- vwuz1=vwuz1_plus_vwuz2 
+    clc
+    lda.z r
+    adc.z b_1
+    sta.z r
+    lda.z r+1
+    adc.z b_1+1
+    sta.z r+1
+    // [11] multiply::m#0 = plus::r#0 -- vduz1=vwuz2 
+    lda.z r
+    sta.z multiply.m
+    lda.z r+1
+    sta.z multiply.m+1
+    lda #0
+    sta.z multiply.m+2
+    sta.z multiply.m+3
+    // [12] call multiply
+    jsr multiply
+    // [13] multiply::return#0 = multiply::return#1
+    jmp __b1
+    // plus::@1
+  __b1:
+    // [14] plus::$1 = multiply::return#0
+    // [15] plus::return#0 = (unsigned int)plus::$1 -- vwuz1=_word_vduz2 
+    lda.z plus__1
+    sta.z return
+    lda.z plus__1+1
+    sta.z return+1
+    jmp __breturn
+    // plus::@return
+  __breturn:
+    // [16] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0 -- _stackidxword_vbuc1=vwuz1 
+    tsx
+    lda.z return
+    sta STACK_BASE+OFFSET_STACK_RETURN_2,x
+    lda.z return+1
+    sta STACK_BASE+OFFSET_STACK_RETURN_2+1,x
+    // [17] return 
+    rts
+}
+  // code segment
+.segment Code
+  // divide
+// __zp($17) unsigned long divide(__zp($17) unsigned long d)
+divide: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label d = $17
+    .label return = $17
+    // [18] divide::return#1 = divide::d#0 >> 1 -- vduz1=vduz1_ror_1 
+    lsr.z return+3
+    ror.z return+2
+    ror.z return+1
+    ror.z return
+    jmp __breturn
+    // divide::@return
+  __breturn:
+    // [19] return 
+    rts
+}
+  // code segment
+.segment Code
+  // multiply
+// __zp($17) unsigned long multiply(__zp($17) unsigned long m)
+multiply: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label m = $17
+    .label return = $17
+    // [20] multiply::return#1 = multiply::m#0 << 1 -- vduz1=vduz1_rol_1 
+    asl.z return
+    rol.z return+1
+    rol.z return+2
+    rol.z return+3
+    jmp __breturn
+    // multiply::@return
+  __breturn:
+    // [21] return 
+    rts
+}
+  // Exported Global Data
+  // end-assembler
+  // End Namespace
+} // namespace
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
+Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __b1:
+Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction __breturn:
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+
+FINAL SYMBOL TABLE
+__constant unsigned int STACK_BASE = $103
+unsigned long divide::d
+unsigned long divide::d#0 // d zp[4]:023 (0x17) 13.0
+unsigned long divide::return
+unsigned long divide::return#0 // return zp[4]:023 (0x17) 4.0
+unsigned long divide::return#1 // return zp[4]:023 (0x17) 4.333333333333333
+__constant char min::OFFSET_STACK_A = 4
+__constant char min::OFFSET_STACK_B = 0
+__constant char min::OFFSET_STACK_RETURN_4 = 4
+unsigned long min::a // zp[4]:041 (0x29)
+unsigned long min::a#0 // a_1 zp[4]:023 (0x17) 2.0
+unsigned long min::b // zp[4]:045 (0x2d)
+unsigned long min::b#0 // b_1 zp[4]:029 (0x1d) 4.0
+unsigned long min::return
+unsigned long min::return#0 // return zp[4]:023 (0x17) 4.0
+unsigned long multiply::m
+unsigned long multiply::m#0 // m zp[4]:023 (0x17) 13.0
+unsigned long multiply::return
+unsigned long multiply::return#0 // return zp[4]:023 (0x17) 4.0
+unsigned long multiply::return#1 // return zp[4]:023 (0x17) 4.333333333333333
+unsigned long plus::$1 // zp[4]:023 (0x17) 2.0
+__constant char plus::OFFSET_STACK_A = 2
+__constant char plus::OFFSET_STACK_B = 0
+__constant char plus::OFFSET_STACK_RETURN_2 = 2
+unsigned int plus::a // zp[2]:037 (0x25)
+unsigned int plus::a#0 // a_1 zp[2]:027 (0x1b) 2.0
+unsigned int plus::b // zp[2]:039 (0x27)
+unsigned int plus::b#0 // b_1 zp[2]:033 (0x21) 4.0
+unsigned int plus::r
+unsigned int plus::r#0 // r zp[2]:027 (0x1b) 4.0
+unsigned int plus::return
+unsigned int plus::return#0 // return zp[2]:035 (0x23) 4.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 316
+
+  // Library
+.namespace calc_lib {
+  // Upstart
+  
+   .segmentdef Code
+   .segmentdef Data
+
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // min
+// __zp($17) unsigned long calc_lib.min(__zp($17) unsigned long a, __zp($1d) unsigned long b)
+min: {
+    // constants
+    .const OFFSET_STACK_A = 4
+    .const OFFSET_STACK_B = 0
+    .const OFFSET_STACK_RETURN_4 = 4
+    // variables
+    // variables-zero-page
+    .label a = $29
+    .label b = $2d
+    .label a_1 = $17
+    .label b_1 = $1d
+    .label return = $17
+    // [0] min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A) -- vduz1=_stackidxdword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_A,x
+    sta.z a_1
+    lda STACK_BASE+OFFSET_STACK_A+1,x
+    sta.z a_1+1
+    lda STACK_BASE+OFFSET_STACK_A+2,x
+    sta.z a_1+2
+    lda STACK_BASE+OFFSET_STACK_A+3,x
+    sta.z a_1+3
+    // [1] min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B) -- vduz1=_stackidxdword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_B,x
+    sta.z b_1
+    lda STACK_BASE+OFFSET_STACK_B+1,x
+    sta.z b_1+1
+    lda STACK_BASE+OFFSET_STACK_B+2,x
+    sta.z b_1+2
+    lda STACK_BASE+OFFSET_STACK_B+3,x
+    sta.z b_1+3
+    // divide(a - b)
+    // [2] divide::d#0 = min::a#0 - min::b#0 -- vduz1=vduz1_minus_vduz2 
+    lda.z divide.d
+    sec
+    sbc.z b_1
+    sta.z divide.d
+    lda.z divide.d+1
+    sbc.z b_1+1
+    sta.z divide.d+1
+    lda.z divide.d+2
+    sbc.z b_1+2
+    sta.z divide.d+2
+    lda.z divide.d+3
+    sbc.z b_1+3
+    sta.z divide.d+3
+    // [3] call divide
+    jsr divide
+    // [4] divide::return#0 = divide::return#1
+    // min::@1
+    // return divide(a - b);
+    // [5] min::return#0 = divide::return#0
+    // min::@return
+    // }
+    // [6] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0 -- _stackidxdword_vbuc1=vduz1 
+    tsx
+    lda.z return
+    sta STACK_BASE+OFFSET_STACK_RETURN_4,x
+    lda.z return+1
+    sta STACK_BASE+OFFSET_STACK_RETURN_4+1,x
+    lda.z return+2
+    sta STACK_BASE+OFFSET_STACK_RETURN_4+2,x
+    lda.z return+3
+    sta STACK_BASE+OFFSET_STACK_RETURN_4+3,x
+    // [7] return 
+    rts
+}
+  // code segment
+.segment Code
+  // plus
+// __zp($23) unsigned int calc_lib.plus(__zp($1b) unsigned int a, __zp($21) unsigned int b)
+plus: {
+    // constants
+    .const OFFSET_STACK_A = 2
+    .const OFFSET_STACK_B = 0
+    .const OFFSET_STACK_RETURN_2 = 2
+    // variables
+    // variables-zero-page
+    .label a = $25
+    .label b = $27
+    .label plus__1 = $17
+    .label a_1 = $1b
+    .label b_1 = $21
+    .label r = $1b
+    .label return = $23
+    // [8] plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A) -- vwuz1=_stackidxword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_A,x
+    sta.z a_1
+    lda STACK_BASE+OFFSET_STACK_A+1,x
+    sta.z a_1+1
+    // [9] plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B) -- vwuz1=_stackidxword_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_B,x
+    sta.z b_1
+    lda STACK_BASE+OFFSET_STACK_B+1,x
+    sta.z b_1+1
+    // unsigned int r = a + b
+    // [10] plus::r#0 = plus::a#0 + plus::b#0 -- vwuz1=vwuz1_plus_vwuz2 
+    clc
+    lda.z r
+    adc.z b_1
+    sta.z r
+    lda.z r+1
+    adc.z b_1+1
+    sta.z r+1
+    // multiply(r)
+    // [11] multiply::m#0 = plus::r#0 -- vduz1=vwuz2 
+    lda.z r
+    sta.z multiply.m
+    lda.z r+1
+    sta.z multiply.m+1
+    lda #0
+    sta.z multiply.m+2
+    sta.z multiply.m+3
+    // [12] call multiply
+    jsr multiply
+    // [13] multiply::return#0 = multiply::return#1
+    // plus::@1
+    // [14] plus::$1 = multiply::return#0
+    // return (unsigned int)multiply(r);
+    // [15] plus::return#0 = (unsigned int)plus::$1 -- vwuz1=_word_vduz2 
+    lda.z plus__1
+    sta.z return
+    lda.z plus__1+1
+    sta.z return+1
+    // plus::@return
+    // }
+    // [16] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0 -- _stackidxword_vbuc1=vwuz1 
+    tsx
+    lda.z return
+    sta STACK_BASE+OFFSET_STACK_RETURN_2,x
+    lda.z return+1
+    sta STACK_BASE+OFFSET_STACK_RETURN_2+1,x
+    // [17] return 
+    rts
+}
+  // code segment
+.segment Code
+  // divide
+// __zp($17) unsigned long divide(__zp($17) unsigned long d)
+divide: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label d = $17
+    .label return = $17
+    // d / 2
+    // [18] divide::return#1 = divide::d#0 >> 1 -- vduz1=vduz1_ror_1 
+    lsr.z return+3
+    ror.z return+2
+    ror.z return+1
+    ror.z return
+    // divide::@return
+    // }
+    // [19] return 
+    rts
+}
+  // code segment
+.segment Code
+  // multiply
+// __zp($17) unsigned long multiply(__zp($17) unsigned long m)
+multiply: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label m = $17
+    .label return = $17
+    // m * 2
+    // [20] multiply::return#1 = multiply::m#0 << 1 -- vduz1=vduz1_rol_1 
+    asl.z return
+    rol.z return+1
+    rol.z return+2
+    rol.z return+3
+    // multiply::@return
+    // }
+    // [21] return 
+    rts
+}
+  // Exported Global Data
+  // end-assembler
+  // End Namespace
+} // namespace
+
+
+ZERO PAGE TABLE
+unsigned long divide::d#0 // d zp[4]:023 (0x17) 13.0
+unsigned long divide::return#0 // return zp[4]:023 (0x17) 4.0
+unsigned long divide::return#1 // return zp[4]:023 (0x17) 4.333333333333333
+unsigned long min::a // zp[4]:041 (0x29)
+unsigned long min::a#0 // a_1 zp[4]:023 (0x17) 2.0
+unsigned long min::b // zp[4]:045 (0x2d)
+unsigned long min::b#0 // b_1 zp[4]:029 (0x1d) 4.0
+unsigned long min::return#0 // return zp[4]:023 (0x17) 4.0
+unsigned long multiply::m#0 // m zp[4]:023 (0x17) 13.0
+unsigned long multiply::return#0 // return zp[4]:023 (0x17) 4.0
+unsigned long multiply::return#1 // return zp[4]:023 (0x17) 4.333333333333333
+unsigned long plus::$1 // zp[4]:023 (0x17) 2.0
+unsigned int plus::a // zp[2]:037 (0x25)
+unsigned int plus::a#0 // a_1 zp[2]:027 (0x1b) 2.0
+unsigned int plus::b // zp[2]:039 (0x27)
+unsigned int plus::b#0 // b_1 zp[2]:033 (0x21) 4.0
+unsigned int plus::r#0 // r zp[2]:027 (0x1b) 4.0
+unsigned int plus::return#0 // return zp[2]:035 (0x23) 4.0
+
+zp[4]:029 (0x1d) [ min::b#0 ]
+zp[2]:027 (0x1b) [ plus::a#0 plus::r#0 ]
+zp[2]:033 (0x21) [ plus::b#0 ]
+zp[4]:023 (0x17) [ multiply::m#0 multiply::return#1 multiply::return#0 plus::$1 min::a#0 divide::d#0 divide::return#0 min::return#0 divide::return#1 ]
+zp[2]:035 (0x23) [ plus::return#0 ]
+zp[2]:037 (0x25) [ plus::a ]
+zp[2]:039 (0x27) [ plus::b ]
+zp[4]:041 (0x29) [ min::a ]
+zp[4]:045 (0x2d) [ min::b ]
+
+Maximum zeropage register consumed: 45 (0x2d)
+Procedure plus imported from library calc-lib
+Procedure plus imported from library calc-lib
+Procedure min imported from library calc-lib
+Procedure min imported from library calc-lib
+Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type SIZE_OF struct printf_buffer_number to 12
+Fixing struct type SIZE_OF struct printf_buffer_number to 12
+Adding parameter assignment in __stackcall procedure plus::b = param(plus::b)
+Adding parameter assignment in __stackcall procedure plus::a = param(plus::a)
+Adding parameter assignment in __stackcall procedure min::b = param(min::b)
+Adding parameter assignment in __stackcall procedure min::a = param(min::a)
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
+Inlined call call __init
+Eliminating unused variable with no statement gotoxy::$4
+Eliminating unused variable with no statement printf_buffer
+Eliminating unused variable with no statement __snprintf_capacity
+Eliminating unused variable with no statement __snprintf_size
+Calling convention __stackcall adding prepare/execute/finalize for main::$0 = call min($10116, $10100)
+Calling convention __stackcall adding prepare/execute/finalize for main::$1 = call plus((unsigned int)$205, (unsigned int)$20b)
+Calling convention __stackcall adding prepare/execute/finalize for main::$2 = call min($a0, $44)
+Calling convention __stackcall adding prepare/execute/finalize for main::$3 = call min($34716c, $347110)
+Calling convention __stackcall adding prepare/execute/finalize for main::$4 = call plus($b, $c)
+Calling convention STACK_CALL replacing param(plus::a) with stackidx(unsigned int,plus::OFFSET_STACK_A)
+Calling convention STACK_CALL replacing param(plus::b) with stackidx(unsigned int,plus::OFFSET_STACK_B)
+Calling convention STACK_CALL replacing param(min::a) with stackidx(unsigned long,min::OFFSET_STACK_A)
+Calling convention STACK_CALL replacing param(min::b) with stackidx(unsigned long,min::OFFSET_STACK_B)
+Calling convention STACK_CALL adding stack return stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return
+Calling convention STACK_CALL adding stack return stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return
+Calling convention STACK_CALL adding stack pull main::$0 = stackpull(unsigned long)
+Calling convention STACK_CALL adding stack pull main::$1 = stackpull(unsigned int)
+Calling convention STACK_CALL adding stack pull main::$2 = stackpull(unsigned long)
+Calling convention STACK_CALL adding stack pull main::$3 = stackpull(unsigned long)
+Calling convention STACK_CALL adding stack pull main::$4 = stackpull(unsigned int)
+Calling convention STACK_CALL adding stack push stackpush(unsigned long) = $10116
+Calling convention STACK_CALL adding stack push stackpush(unsigned long) = $10100
+Calling convention STACK_CALL adding stack push stackpush(unsigned int) = (unsigned int)$205
+Calling convention STACK_CALL adding stack push stackpush(unsigned int) = (unsigned int)$20b
+Calling convention STACK_CALL adding stack push stackpush(unsigned long) = $a0
+Calling convention STACK_CALL adding stack push stackpush(unsigned long) = $44
+Calling convention STACK_CALL adding stack push stackpush(unsigned long) = $34716c
+Calling convention STACK_CALL adding stack push stackpush(unsigned long) = $347110
+Calling convention STACK_CALL adding stack push stackpush(unsigned int) = $b
+Calling convention STACK_CALL adding stack push stackpush(unsigned int) = $c
+
+CONTROL FLOW GRAPH SSA
+
+__stackcall unsigned int plus(unsigned int a , unsigned int b)
+plus: scope:[plus]  from
+  plus::return#1 = phi( )
+  plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A)
+  plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B)
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  plus::return#0 = phi( plus/plus::return#1 )
+  stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0
+  return 
+  to:@return
+
+__stackcall unsigned long min(unsigned long a , unsigned long b)
+min: scope:[min]  from
+  min::return#1 = phi( )
+  min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A)
+  min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B)
+  to:min::@return
+min::@return: scope:[min]  from min
+  min::return#0 = phi( min/min::return#1 )
+  stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0
+  return 
+  to:@return
+
+void gotoxy(char x , char y)
+gotoxy: scope:[gotoxy]  from conio_c64_init::@1
+  gotoxy::x#3 = phi( conio_c64_init::@1/gotoxy::x#1 )
+  gotoxy::y#2 = phi( conio_c64_init::@1/gotoxy::y#1 )
+  gotoxy::$0 = gotoxy::y#2 > $19
+  gotoxy::$1 = ! gotoxy::$0
+  if(gotoxy::$1) goto gotoxy::@1
+  to:gotoxy::@2
+gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
+  gotoxy::x#2 = phi( gotoxy/gotoxy::x#3, gotoxy::@2/gotoxy::x#4 )
+  gotoxy::$2 = gotoxy::x#2 >= $28
+  gotoxy::$3 = ! gotoxy::$2
+  if(gotoxy::$3) goto gotoxy::@return
+  to:gotoxy::@3
+gotoxy::@2: scope:[gotoxy]  from gotoxy
+  gotoxy::x#4 = phi( gotoxy/gotoxy::x#3 )
+  gotoxy::y#0 = 0
+  to:gotoxy::@1
+gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
+  gotoxy::x#0 = 0
+  to:gotoxy::@return
+gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
+  return 
+  to:@return
+
+void conio_c64_init()
+conio_c64_init: scope:[conio_c64_init]  from __start::__init1
+  conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
+  conio_c64_init::$0 = conio_c64_init::line#0 >= $19
+  conio_c64_init::$1 = ! conio_c64_init::$0
+  if(conio_c64_init::$1) goto conio_c64_init::@1
+  to:conio_c64_init::@2
+conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
+  conio_c64_init::line#2 = phi( conio_c64_init/conio_c64_init::line#0, conio_c64_init::@2/conio_c64_init::line#1 )
+  gotoxy::x#1 = 0
+  gotoxy::y#1 = conio_c64_init::line#2
+  call gotoxy
+  to:conio_c64_init::@3
+conio_c64_init::@3: scope:[conio_c64_init]  from conio_c64_init::@1
+  to:conio_c64_init::@return
+conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
+  conio_c64_init::line#1 = $19-1
+  to:conio_c64_init::@1
+conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@3
+  return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  screen#21 = phi( __start::@1/screen#17 )
+  main::r#0 = 0
+  main::x#0 = 0
+  to:main::@1
+main::@1: scope:[main]  from main main::@6
+  screen#20 = phi( main/screen#21, main::@6/screen#22 )
+  main::x#2 = phi( main/main::x#0, main::@6/main::x#1 )
+  main::$5 = main::x#2 < $28
+  if(main::$5) goto main::@2
+  to:main::@3
+main::@2: scope:[main]  from main::@1
+  main::x#5 = phi( main::@1/main::x#2 )
+  screen#18 = phi( main::@1/screen#20 )
+  main::y#0 = 0
+  to:main::@4
+main::@3: scope:[main]  from main::@1
+  screen#0 = (char *)$400
+  main::r#1 = $f
+  *screen#0 = main::r#1
+  screen#1 = ++ screen#0
+  stackpush(unsigned long) = $10116
+  stackpush(unsigned long) = $10100
+  callexecute min 
+  sideeffect stackpullpadding(4)
+  main::$0 = stackpull(unsigned long)
+  main::r#2 = main::$0
+  *screen#1 = main::r#2
+  screen#2 = ++ screen#1
+  stackpush(unsigned int) = (unsigned int)$205
+  stackpush(unsigned int) = (unsigned int)$20b
+  callexecute plus 
+  sideeffect stackpullpadding(2)
+  main::$1 = stackpull(unsigned int)
+  main::r#3 = main::$1
+  *screen#2 = main::r#3
+  screen#3 = ++ screen#2
+  stackpush(unsigned long) = $a0
+  stackpush(unsigned long) = $44
+  callexecute min 
+  sideeffect stackpullpadding(4)
+  main::$2 = stackpull(unsigned long)
+  main::r#4 = main::$2
+  *screen#3 = main::r#4
+  screen#4 = ++ screen#3
+  stackpush(unsigned long) = $34716c
+  stackpush(unsigned long) = $347110
+  callexecute min 
+  sideeffect stackpullpadding(4)
+  main::$3 = stackpull(unsigned long)
+  main::r#5 = main::$3
+  *screen#4 = main::r#5
+  screen#5 = ++ screen#4
+  stackpush(unsigned int) = $b
+  stackpush(unsigned int) = $c
+  callexecute plus 
+  sideeffect stackpullpadding(2)
+  main::$4 = stackpull(unsigned int)
+  main::r#6 = main::$4
+  *screen#5 = main::r#6
+  screen#6 = ++ screen#5
+  to:main::@return
+main::@4: scope:[main]  from main::@2 main::@5
+  main::x#4 = phi( main::@2/main::x#5, main::@5/main::x#6 )
+  screen#16 = phi( main::@2/screen#18, main::@5/screen#7 )
+  main::y#2 = phi( main::@2/main::y#0, main::@5/main::y#1 )
+  main::$6 = main::y#2 < $19
+  if(main::$6) goto main::@5
+  to:main::@6
+main::@5: scope:[main]  from main::@4
+  main::x#6 = phi( main::@4/main::x#4 )
+  main::y#3 = phi( main::@4/main::y#2 )
+  screen#12 = phi( main::@4/screen#16 )
+  *screen#12 = $20
+  screen#7 = ++ screen#12
+  main::y#1 = ++ main::y#3
+  to:main::@4
+main::@6: scope:[main]  from main::@4
+  screen#22 = phi( main::@4/screen#16 )
+  main::x#3 = phi( main::@4/main::x#4 )
+  main::x#1 = ++ main::x#3
+  to:main::@1
+main::@return: scope:[main]  from main::@3
+  screen#13 = phi( main::@3/screen#6 )
+  screen#8 = screen#13
+  return 
+  to:@return
+
+void __start()
+__start: scope:[__start]  from
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  screen#9 = (char *)$400
+  call conio_c64_init
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::__init1
+  screen#19 = phi( __start::__init1/screen#9 )
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::@2
+  screen#17 = phi( __start::@2/screen#19 )
+  call main
+  to:__start::@3
+__start::@3: scope:[__start]  from __start::@1
+  screen#14 = phi( __start::@1/screen#8 )
+  screen#10 = screen#14
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@3
+  screen#15 = phi( __start::@3/screen#10 )
+  screen#11 = screen#15
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant unsigned int STACK_BASE = $103
+bool conio_c64_init::$0
+bool conio_c64_init::$1
+__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
+char conio_c64_init::line
+char conio_c64_init::line#0
+char conio_c64_init::line#1
+char conio_c64_init::line#2
+bool gotoxy::$0
+bool gotoxy::$1
+bool gotoxy::$2
+bool gotoxy::$3
+char gotoxy::x
+char gotoxy::x#0
+char gotoxy::x#1
+char gotoxy::x#2
+char gotoxy::x#3
+char gotoxy::x#4
+char gotoxy::y
+char gotoxy::y#0
+char gotoxy::y#1
+char gotoxy::y#2
+unsigned long main::$0
+unsigned int main::$1
+unsigned long main::$2
+unsigned long main::$3
+unsigned int main::$4
+bool main::$5
+bool main::$6
+unsigned long main::r
+unsigned long main::r#0
+unsigned long main::r#1
+unsigned long main::r#2
+unsigned long main::r#3
+unsigned long main::r#4
+unsigned long main::r#5
+unsigned long main::r#6
+char main::x
+char main::x#0
+char main::x#1
+char main::x#2
+char main::x#3
+char main::x#4
+char main::x#5
+char main::x#6
+char main::y
+char main::y#0
+char main::y#1
+char main::y#2
+char main::y#3
+__constant char min::OFFSET_STACK_A = 4
+__constant char min::OFFSET_STACK_B = 0
+__constant char min::OFFSET_STACK_RETURN_4 = 4
+unsigned long min::a
+unsigned long min::a#0 // 2.0
+unsigned long min::b
+unsigned long min::b#0 // 4.0
+unsigned long min::return
+unsigned long min::return#0 // 4.0
+unsigned long min::return#1
+__constant char plus::OFFSET_STACK_A = 2
+__constant char plus::OFFSET_STACK_B = 0
+__constant char plus::OFFSET_STACK_RETURN_2 = 2
+unsigned int plus::a
+unsigned int plus::a#0 // 2.0
+unsigned int plus::b
+unsigned int plus::b#0 // 4.0
+unsigned int plus::return
+unsigned int plus::return#0 // 4.0
+unsigned int plus::return#1
+char *screen
+char *screen#0
+char *screen#1
+char *screen#10
+char *screen#11
+char *screen#12
+char *screen#13
+char *screen#14
+char *screen#15
+char *screen#16
+char *screen#17
+char *screen#18
+char *screen#19
+char *screen#2
+char *screen#20
+char *screen#21
+char *screen#22
+char *screen#3
+char *screen#4
+char *screen#5
+char *screen#6
+char *screen#7
+char *screen#8
+char *screen#9
+
+
+Maximum zeropage register consumed: 0 (0x0)
+Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#2 > $19
+Adding number conversion cast (unumber) $28 in gotoxy::$2 = gotoxy::x#2 >= $28
+Adding number conversion cast (unumber) 0 in gotoxy::y#0 = 0
+Adding number conversion cast (unumber) 0 in gotoxy::x#0 = 0
+Adding number conversion cast (unumber) $19 in conio_c64_init::$0 = conio_c64_init::line#0 >= $19
+Adding number conversion cast (unumber) 0 in gotoxy::x#1 = 0
+Adding number conversion cast (unumber) $19-1 in conio_c64_init::line#1 = $19-1
+Adding number conversion cast (unumber) $28 in main::$5 = main::x#2 < $28
+Adding number conversion cast (unumber) $f in main::r#1 = $f
+Adding number conversion cast (unumber) $10116 in stackpush(unsigned long) = $10116
+Adding number conversion cast (unumber) $10100 in stackpush(unsigned long) = $10100
+Adding number conversion cast (unumber) $a0 in stackpush(unsigned long) = $a0
+Adding number conversion cast (unumber) $44 in stackpush(unsigned long) = $44
+Adding number conversion cast (unumber) $34716c in stackpush(unsigned long) = $34716c
+Adding number conversion cast (unumber) $347110 in stackpush(unsigned long) = $347110
+Adding number conversion cast (unumber) $b in stackpush(unsigned int) = $b
+Adding number conversion cast (unumber) $c in stackpush(unsigned int) = $c
+Adding number conversion cast (unumber) $19 in main::$6 = main::y#2 < $19
+Adding number conversion cast (unumber) $20 in *screen#12 = $20
+Successful SSA optimization PassNAddNumberTypeConversions
+Inlining cast gotoxy::y#0 = (unumber)0
+Inlining cast gotoxy::x#0 = (unumber)0
+Inlining cast gotoxy::x#1 = (unumber)0
+Inlining cast conio_c64_init::line#1 = (unumber)$19-1
+Inlining cast main::r#1 = (unumber)$f
+Inlining cast stackpush(unsigned long) = (unumber)$10116
+Inlining cast stackpush(unsigned long) = (unumber)$10100
+Inlining cast stackpush(unsigned long) = (unumber)$a0
+Inlining cast stackpush(unsigned long) = (unumber)$44
+Inlining cast stackpush(unsigned long) = (unumber)$34716c
+Inlining cast stackpush(unsigned long) = (unumber)$347110
+Inlining cast stackpush(unsigned int) = (unumber)$b
+Inlining cast stackpush(unsigned int) = (unumber)$c
+Inlining cast *screen#12 = (unumber)$20
+Successful SSA optimization Pass2InlineCast
+Simplifying constant pointer cast (char *) 214
+Simplifying constant integer cast $19
+Simplifying constant integer cast $28
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast $19
+Simplifying constant integer cast 0
+Simplifying constant integer cast $28
+Simplifying constant pointer cast (char *) 1024
+Simplifying constant integer cast $f
+Simplifying constant integer cast $10116
+Simplifying constant integer cast $10100
+Simplifying constant integer cast $205
+Simplifying constant integer cast $20b
+Simplifying constant integer cast $a0
+Simplifying constant integer cast $44
+Simplifying constant integer cast $34716c
+Simplifying constant integer cast $347110
+Simplifying constant integer cast $b
+Simplifying constant integer cast $c
+Simplifying constant integer cast $19
+Simplifying constant integer cast $20
+Simplifying constant pointer cast (char *) 1024
+Successful SSA optimization PassNCastSimplification
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) $28
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $28
+Finalized unsigned number type (char) $f
+Finalized unsigned number type (unsigned long) $10116
+Finalized unsigned number type (unsigned long) $10100
+Finalized unsigned number type (char) $a0
+Finalized unsigned number type (char) $44
+Finalized unsigned number type (unsigned long) $34716c
+Finalized unsigned number type (unsigned long) $347110
+Finalized unsigned number type (char) $b
+Finalized unsigned number type (char) $c
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) $20
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Inversing boolean not [14] gotoxy::$1 = gotoxy::y#2 <= $19 from [13] gotoxy::$0 = gotoxy::y#2 > $19
+Inversing boolean not [18] gotoxy::$3 = gotoxy::x#2 < $28 from [17] gotoxy::$2 = gotoxy::x#2 >= $28
+Inversing boolean not [26] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [25] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
+Successful SSA optimization Pass2UnaryNotSimplification
+Alias plus::return#0 = plus::return#1 
+Alias min::return#0 = min::return#1 
+Alias gotoxy::x#3 = gotoxy::x#4 
+Alias screen#18 = screen#20 
+Alias main::x#2 = main::x#5 
+Alias main::r#2 = main::$0 
+Alias main::r#3 = main::$1 
+Alias main::r#4 = main::$2 
+Alias main::r#5 = main::$3 
+Alias main::r#6 = main::$4 
+Alias screen#12 = screen#16 screen#22 
+Alias main::y#2 = main::y#3 
+Alias main::x#3 = main::x#6 main::x#4 
+Alias screen#13 = screen#6 screen#8 
+Alias screen#17 = screen#19 screen#9 
+Alias screen#10 = screen#14 screen#15 screen#11 
+Successful SSA optimization Pass2AliasElimination
+Alias gotoxy::x#2 = gotoxy::x#3 
+Successful SSA optimization Pass2AliasElimination
+Identical Phi Values gotoxy::y#2 gotoxy::y#1
+Identical Phi Values gotoxy::x#2 gotoxy::x#1
+Identical Phi Values screen#21 screen#17
+Identical Phi Values main::x#3 main::x#2
+Identical Phi Values screen#10 screen#13
+Successful SSA optimization Pass2IdenticalPhiElimination
+Simple Condition gotoxy::$1 [12] if(gotoxy::y#1<=$19) goto gotoxy::@1
+Simple Condition gotoxy::$3 [14] if(gotoxy::x#1<$28) goto gotoxy::@return
+Simple Condition conio_c64_init::$1 [20] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
+Simple Condition main::$5 [32] if(main::x#2<$28) goto main::@2
+Simple Condition main::$6 [75] if(main::y#2<$19) goto main::@5
+Successful SSA optimization Pass2ConditionalJumpSimplification
+Constant right-side identified [25] conio_c64_init::line#1 = (unumber)$19-1
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant gotoxy::y#0 = 0
+Constant gotoxy::x#0 = 0
+Constant gotoxy::x#1 = 0
+Constant conio_c64_init::line#1 = (unumber)$19-1
+Constant main::r#0 = 0
+Constant main::x#0 = 0
+Constant main::y#0 = 0
+Constant screen#0 = (char *) 1024
+Constant main::r#1 = $f
+Constant screen#17 = (char *) 1024
+Successful SSA optimization Pass2ConstantIdentification
+if() condition always true - replacing block destination [14] if(gotoxy::x#1<$28) goto gotoxy::@return
+Successful SSA optimization Pass2ConstantIfs
+Rewriting conditional comparison [12] if(gotoxy::y#1<=$19) goto gotoxy::@1
+Removing call to empty/unused procedure [82] call conio_c64_init
+Successful SSA optimization PassNEliminateUnusedConstructors
+Eliminating variable conio_c64_init::line#0 from unused block conio_c64_init
+Eliminating variable conio_c64_init::line#2 from unused block conio_c64_init::@1
+Eliminating variable gotoxy::y#1 from unused block conio_c64_init::@1
+Removing unused procedure gotoxy
+Removing unused procedure block gotoxy
+Removing unused procedure block gotoxy::@1
+Removing unused procedure block gotoxy::@2
+Removing unused procedure block gotoxy::@3
+Removing unused procedure block gotoxy::@return
+Removing unused procedure conio_c64_init
+Removing unused procedure block conio_c64_init
+Removing PHI-reference to removed block (conio_c64_init) in block conio_c64_init::@1
+Removing unused procedure block conio_c64_init::@1
+Removing unused procedure block conio_c64_init::@3
+Removing unused procedure block conio_c64_init::@2
+Removing unused procedure block conio_c64_init::@return
+Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable plus::a#0 and assignment [1] plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A)
+Eliminating unused variable plus::b#0 and assignment [2] plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B)
+Eliminating unused variable min::a#0 and assignment [6] min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A)
+Eliminating unused variable min::b#0 and assignment [7] min::b#0 = stackidx(unsigned long,min::OFFSET_STACK_B)
+Eliminating unused constant main::r#0
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant plus::OFFSET_STACK_A
+Eliminating unused constant plus::OFFSET_STACK_B
+Eliminating unused constant min::OFFSET_STACK_A
+Eliminating unused constant min::OFFSET_STACK_B
+Successful SSA optimization PassNEliminateUnusedVars
+Removing unused procedure __start
+Removing unused procedure block __start
+Removing unused procedure block __start::__init1
+Removing unused procedure block __start::@2
+Removing unused procedure block __start::@1
+Removing unused procedure block __start::@3
+Removing unused procedure block __start::@return
+Successful SSA optimization PassNEliminateEmptyStart
+Constant right-side identified [9] screen#1 = ++ screen#0
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant screen#1 = ++screen#0
+Successful SSA optimization Pass2ConstantIdentification
+Constant right-side identified [15] screen#2 = ++ screen#1
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant screen#2 = ++screen#1
+Successful SSA optimization Pass2ConstantIdentification
+Constant right-side identified [21] screen#3 = ++ screen#2
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant screen#3 = ++screen#2
+Successful SSA optimization Pass2ConstantIdentification
+Constant right-side identified [27] screen#4 = ++ screen#3
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant screen#4 = ++screen#3
+Successful SSA optimization Pass2ConstantIdentification
+Constant right-side identified [33] screen#5 = ++ screen#4
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant screen#5 = ++screen#4
+Successful SSA optimization Pass2ConstantIdentification
+Constant right-side identified [39] screen#13 = ++ screen#5
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant screen#13 = ++screen#5
+Successful SSA optimization Pass2ConstantIdentification
+Inlining constant with var siblings main::x#0
+Inlining constant with var siblings main::y#0
+Inlining constant with var siblings main::r#1
+Inlining constant with var siblings screen#0
+Inlining constant with var siblings screen#17
+Inlining constant with var siblings screen#1
+Inlining constant with var siblings screen#2
+Inlining constant with var siblings screen#3
+Inlining constant with var siblings screen#4
+Inlining constant with var siblings screen#5
+Inlining constant with var siblings screen#13
+Constant inlined main::r#1 = $f
+Constant inlined screen#5 = ++++++++++(char *) 1024
+Constant inlined main::x#0 = 0
+Constant inlined screen#4 = ++++++++(char *) 1024
+Constant inlined screen#13 = ++++++++++++(char *) 1024
+Constant inlined main::y#0 = 0
+Constant inlined screen#3 = ++++++(char *) 1024
+Constant inlined screen#2 = ++++(char *) 1024
+Constant inlined screen#1 = ++(char *) 1024
+Constant inlined screen#0 = (char *) 1024
+Constant inlined screen#17 = (char *) 1024
+Successful SSA optimization Pass2ConstantInlining
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (char) $a
+Finalized unsigned number type (char) $10
+Finalized unsigned number type (char) $b
+Finalized unsigned number type (char) $b
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) 2
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Adding NOP phi() at start of main
+CALL GRAPH
+Calls in [main] to min:6 plus:12 min:18 min:24 plus:30 
+Calls in [min] to 
+Calls in [plus] to 
+
+Created 6 initial phi equivalence classes
+Coalesced [35] screen#24 = screen#18
+Coalesced [39] main::x#7 = main::x#1
+Coalesced (already) [40] screen#23 = screen#12
+Coalesced [44] main::y#4 = main::y#1
+Coalesced [45] screen#25 = screen#7
+Coalesced down to 5 phi equivalence classes
+Culled Empty Block label main::@2
+Renumbering block main::@3 to main::@2
+Renumbering block main::@4 to main::@3
+Renumbering block main::@5 to main::@4
+Renumbering block main::@6 to main::@5
+Adding NOP phi() at start of main
+
+FINAL CONTROL FLOW GRAPH
+
+void main()
+main: scope:[main]  from
+  [0] phi()
+  to:main::@1
+main::@1: scope:[main]  from main main::@5
+  [1] screen#18 = phi( main/(char *) 1024, main::@5/screen#12 )
+  [1] main::x#2 = phi( main/0, main::@5/main::x#1 )
+  [2] if(main::x#2<$28) goto main::@3
+  to:main::@2
+main::@2: scope:[main]  from main::@1
+  [3] *((char *) 1024) = $f
+  [4] stackpush(unsigned long) = $10116
+  [5] stackpush(unsigned long) = $10100
+  [6] callexecute min 
+  sideeffect stackpullpadding(4)
+  [8] main::r#2 = stackpull(unsigned long)
+  [9] *(++(char *) 1024) = main::r#2
+  [10] stackpush(unsigned int) = $205
+  [11] stackpush(unsigned int) = $20b
+  [12] callexecute plus 
+  sideeffect stackpullpadding(2)
+  [14] main::r#3 = stackpull(unsigned int)
+  [15] *(++++(char *) 1024) = main::r#3
+  [16] stackpush(unsigned long) = $a0
+  [17] stackpush(unsigned long) = $44
+  [18] callexecute min 
+  sideeffect stackpullpadding(4)
+  [20] main::r#4 = stackpull(unsigned long)
+  [21] *(++++++(char *) 1024) = main::r#4
+  [22] stackpush(unsigned long) = $34716c
+  [23] stackpush(unsigned long) = $347110
+  [24] callexecute min 
+  sideeffect stackpullpadding(4)
+  [26] main::r#5 = stackpull(unsigned long)
+  [27] *(++++++++(char *) 1024) = main::r#5
+  [28] stackpush(unsigned int) = $b
+  [29] stackpush(unsigned int) = $c
+  [30] callexecute plus 
+  sideeffect stackpullpadding(2)
+  [32] main::r#6 = stackpull(unsigned int)
+  [33] *(++++++++++(char *) 1024) = main::r#6
+  to:main::@return
+main::@return: scope:[main]  from main::@2
+  [34] return 
+  to:@return
+main::@3: scope:[main]  from main::@1 main::@4
+  [35] screen#12 = phi( main::@1/screen#18, main::@4/screen#7 )
+  [35] main::y#2 = phi( main::@1/0, main::@4/main::y#1 )
+  [36] if(main::y#2<$19) goto main::@4
+  to:main::@5
+main::@5: scope:[main]  from main::@3
+  [37] main::x#1 = ++ main::x#2
+  to:main::@1
+main::@4: scope:[main]  from main::@3
+  [38] *screen#12 = $20
+  [39] screen#7 = ++ screen#12
+  [40] main::y#1 = ++ main::y#2
+  to:main::@3
+
+__stackcall unsigned long min(unsigned long a , unsigned long b)
+min: scope:[min]  from
+  [41] min::return#0 = phi( )
+  to:min::@return
+min::@return: scope:[min]  from min
+  [42] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0
+  [43] return 
+  to:@return
+
+__stackcall unsigned int plus(unsigned int a , unsigned int b)
+plus: scope:[plus]  from
+  [44] plus::return#0 = phi( )
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  [45] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0
+  [46] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+unsigned long main::r
+unsigned long main::r#2
+unsigned long main::r#3
+unsigned long main::r#4
+unsigned long main::r#5
+unsigned long main::r#6
+char main::x
+char main::x#1
+char main::x#2
+char main::y
+char main::y#1
+char main::y#2
+unsigned long min::a
+unsigned long min::b
+unsigned long min::return
+unsigned long min::return#0 // 4.0
+unsigned int plus::a
+unsigned int plus::b
+unsigned int plus::return
+unsigned int plus::return#0 // 4.0
+char *screen
+char *screen#12
+char *screen#18
+char *screen#7
+
+
+Maximum zeropage register consumed: 0 (0x0)
+Initial phi equivalence classes
+[ main::x#2 main::x#1 ]
+[ screen#18 screen#12 screen#7 ]
+[ main::y#2 main::y#1 ]
+[ min::return#0 ]
+[ plus::return#0 ]
+Added variable main::r#2 to live range equivalence class [ main::r#2 ]
+Added variable main::r#3 to live range equivalence class [ main::r#3 ]
+Added variable main::r#4 to live range equivalence class [ main::r#4 ]
+Added variable main::r#5 to live range equivalence class [ main::r#5 ]
+Added variable main::r#6 to live range equivalence class [ main::r#6 ]
+Added variable plus::a to live range equivalence class [ plus::a ]
+Added variable plus::b to live range equivalence class [ plus::b ]
+Added variable plus::return to live range equivalence class [ plus::return ]
+Added variable min::a to live range equivalence class [ min::a ]
+Added variable min::b to live range equivalence class [ min::b ]
+Added variable min::return to live range equivalence class [ min::return ]
+Complete equivalence classes
+[ main::x#2 main::x#1 ]
+[ screen#18 screen#12 screen#7 ]
+[ main::y#2 main::y#1 ]
+[ min::return#0 ]
+[ plus::return#0 ]
+[ main::r#2 ]
+[ main::r#3 ]
+[ main::r#4 ]
+[ main::r#5 ]
+[ main::r#6 ]
+[ plus::a ]
+[ plus::b ]
+[ plus::return ]
+[ min::a ]
+[ min::b ]
+[ min::return ]
+Allocated to zp[4]:023 (0x17) [ min::return#0 ] // 4.0
+Allocated to zp[2]:027 (0x1b) [ plus::return#0 ] // 4.0
+Allocated to zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] // 0.0
+Allocated to zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] // 0.0
+Allocated to zp[1]:032 (0x20) [ main::y#2 main::y#1 ] // 0.0
+Allocated to zp[4]:033 (0x21) [ main::r#2 ] // 0.0
+Allocated to zp[4]:037 (0x25) [ main::r#3 ] // 0.0
+Allocated to zp[4]:041 (0x29) [ main::r#4 ] // 0.0
+Allocated to zp[4]:045 (0x2d) [ main::r#5 ] // 0.0
+Allocated to zp[4]:049 (0x31) [ main::r#6 ] // 0.0
+Allocated to zp[2]:053 (0x35) [ plus::a ] // 0.0
+Allocated to zp[2]:055 (0x37) [ plus::b ] // 0.0
+Allocated to zp[2]:057 (0x39) [ plus::return ] // 0.0
+Allocated to zp[4]:059 (0x3b) [ min::a ] // 0.0
+Allocated to zp[4]:063 (0x3f) [ min::b ] // 0.0
+Allocated to zp[4]:067 (0x43) [ min::return ] // 0.0
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [3] *((char *) 1024) = $f [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [4] stackpush(unsigned long) = $10116 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [5] stackpush(unsigned long) = $10100 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [6] callexecute min  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(4) always clobbers reg byte a reg byte x 
+Statement [8] main::r#2 = stackpull(unsigned long) [ main::r#2 min::a min::b plus::a plus::b ] (  [ main::r#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [9] *(++(char *) 1024) = main::r#2 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [10] stackpush(unsigned int) = $205 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [11] stackpush(unsigned int) = $20b [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [12] callexecute plus  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
+Potential register analysis [14] main::r#3 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:037 (0x25) [ main::r#3 ] 
+MISSING FRAGMENTS
+  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+Statement [14] main::r#3 = stackpull(unsigned int) [ main::r#3 min::a min::b plus::a plus::b ] (  [ main::r#3 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [15] *(++++(char *) 1024) = main::r#3 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [16] stackpush(unsigned long) = $a0 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [17] stackpush(unsigned long) = $44 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [18] callexecute min  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(4) always clobbers reg byte a reg byte x 
+Statement [20] main::r#4 = stackpull(unsigned long) [ main::r#4 min::a min::b plus::a plus::b ] (  [ main::r#4 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [21] *(++++++(char *) 1024) = main::r#4 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [22] stackpush(unsigned long) = $34716c [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [23] stackpush(unsigned long) = $347110 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [24] callexecute min  [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(4) always clobbers reg byte a reg byte x 
+Statement [26] main::r#5 = stackpull(unsigned long) [ main::r#5 plus::a plus::b ] (  [ main::r#5 plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [27] *(++++++++(char *) 1024) = main::r#5 [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [28] stackpush(unsigned int) = $b [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [29] stackpush(unsigned int) = $c [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [30] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
+Potential register analysis [32] main::r#6 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:049 (0x31) [ main::r#6 ] 
+MISSING FRAGMENTS
+  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+Statement [32] main::r#6 = stackpull(unsigned int) [ main::r#6 ] (  [ main::r#6 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [33] *(++++++++++(char *) 1024) = main::r#6 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [38] *screen#12 = $20 [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] (  [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
+Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:032 (0x20) [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:032 (0x20) [ main::y#2 main::y#1 ]
+Statement [42] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0 [ ] ( min:6 [ min::a min::b plus::a plus::b ] { }  min:18 [ min::a min::b plus::a plus::b ] { }  min:24 [ plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
+Statement [45] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0 [ ] ( plus:12 [ min::a min::b plus::a plus::b ] { }  plus:30 [ ] { }  ) always clobbers reg byte a reg byte x 
+Statement [3] *((char *) 1024) = $f [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [4] stackpush(unsigned long) = $10116 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [5] stackpush(unsigned long) = $10100 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [6] callexecute min  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(4) always clobbers reg byte a reg byte x 
+Statement [8] main::r#2 = stackpull(unsigned long) [ main::r#2 min::a min::b plus::a plus::b ] (  [ main::r#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [9] *(++(char *) 1024) = main::r#2 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [10] stackpush(unsigned int) = $205 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [11] stackpush(unsigned int) = $20b [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [12] callexecute plus  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
+Potential register analysis [14] main::r#3 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:037 (0x25) [ main::r#3 ] 
+MISSING FRAGMENTS
+  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+Statement [14] main::r#3 = stackpull(unsigned int) [ main::r#3 min::a min::b plus::a plus::b ] (  [ main::r#3 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [15] *(++++(char *) 1024) = main::r#3 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [16] stackpush(unsigned long) = $a0 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [17] stackpush(unsigned long) = $44 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [18] callexecute min  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(4) always clobbers reg byte a reg byte x 
+Statement [20] main::r#4 = stackpull(unsigned long) [ main::r#4 min::a min::b plus::a plus::b ] (  [ main::r#4 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [21] *(++++++(char *) 1024) = main::r#4 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [22] stackpush(unsigned long) = $34716c [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [23] stackpush(unsigned long) = $347110 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [24] callexecute min  [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(4) always clobbers reg byte a reg byte x 
+Statement [26] main::r#5 = stackpull(unsigned long) [ main::r#5 plus::a plus::b ] (  [ main::r#5 plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [27] *(++++++++(char *) 1024) = main::r#5 [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [28] stackpush(unsigned int) = $b [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [29] stackpush(unsigned int) = $c [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [30] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
+Potential register analysis [32] main::r#6 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:049 (0x31) [ main::r#6 ] 
+MISSING FRAGMENTS
+  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+Statement [32] main::r#6 = stackpull(unsigned int) [ main::r#6 ] (  [ main::r#6 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [33] *(++++++++++(char *) 1024) = main::r#6 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [38] *screen#12 = $20 [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] (  [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [42] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0 [ ] ( min:6 [ min::a min::b plus::a plus::b ] { }  min:18 [ min::a min::b plus::a plus::b ] { }  min:24 [ plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
+Statement [45] stackidx(unsigned int,plus::OFFSET_STACK_RETURN_2) = plus::return#0 [ ] ( plus:12 [ min::a min::b plus::a plus::b ] { }  plus:30 [ ] { }  ) always clobbers reg byte a reg byte x 
+Potential registers zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] : zp[1]:029 (0x1d) , reg byte x , 
+Potential registers zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] : zp[2]:030 (0x1e) , 
+Potential registers zp[1]:032 (0x20) [ main::y#2 main::y#1 ] : zp[1]:032 (0x20) , reg byte x , 
+Potential registers zp[4]:023 (0x17) [ min::return#0 ] : zp[4]:023 (0x17) , 
+Potential registers zp[2]:027 (0x1b) [ plus::return#0 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[4]:033 (0x21) [ main::r#2 ] : zp[4]:033 (0x21) , 
+Potential registers zp[4]:037 (0x25) [ main::r#3 ] : zp[4]:037 (0x25) , 
+Potential registers zp[4]:041 (0x29) [ main::r#4 ] : zp[4]:041 (0x29) , 
+Potential registers zp[4]:045 (0x2d) [ main::r#5 ] : zp[4]:045 (0x2d) , 
+Potential registers zp[4]:049 (0x31) [ main::r#6 ] : zp[4]:049 (0x31) , 
+Potential registers zp[2]:053 (0x35) [ plus::a ] : zp[2]:053 (0x35) , 
+Potential registers zp[2]:055 (0x37) [ plus::b ] : zp[2]:055 (0x37) , 
+Potential registers zp[2]:057 (0x39) [ plus::return ] : zp[2]:057 (0x39) , 
+Potential registers zp[4]:059 (0x3b) [ min::a ] : zp[4]:059 (0x3b) , 
+Potential registers zp[4]:063 (0x3f) [ min::b ] : zp[4]:063 (0x3f) , 
+Potential registers zp[4]:067 (0x43) [ min::return ] : zp[4]:067 (0x43) , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [plus] 4: zp[2]:027 (0x1b) [ plus::return#0 ] 0: zp[2]:053 (0x35) [ plus::a ] 0: zp[2]:055 (0x37) [ plus::b ] 0: zp[2]:057 (0x39) [ plus::return ] 
+Uplift Scope [min] 4: zp[4]:023 (0x17) [ min::return#0 ] 0: zp[4]:059 (0x3b) [ min::a ] 0: zp[4]:063 (0x3f) [ min::b ] 0: zp[4]:067 (0x43) [ min::return ] 
+Uplift Scope [RADIX] 
+Uplift Scope [MOS6526_CIA] 
+Uplift Scope [MOS6569_VICII] 
+Uplift Scope [MOS6581_SID] 
+Uplift Scope [printf_format_number] 
+Uplift Scope [printf_buffer_number] 
+Uplift Scope [printf_format_string] 
+Uplift Scope [main] 0: zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 0: zp[1]:032 (0x20) [ main::y#2 main::y#1 ] 0: zp[4]:033 (0x21) [ main::r#2 ] 0: zp[4]:037 (0x25) [ main::r#3 ] 0: zp[4]:041 (0x29) [ main::r#4 ] 0: zp[4]:045 (0x2d) [ main::r#5 ] 0: zp[4]:049 (0x31) [ main::r#6 ] 
+Uplift Scope [] 0: zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
+
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [plus] best 5629 combination zp[2]:027 (0x1b) [ plus::return#0 ] zp[2]:053 (0x35) [ plus::a ] zp[2]:055 (0x37) [ plus::b ] zp[2]:057 (0x39) [ plus::return ] 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [min] best 5629 combination zp[4]:023 (0x17) [ min::return#0 ] zp[4]:059 (0x3b) [ min::a ] zp[4]:063 (0x3f) [ min::b ] zp[4]:067 (0x43) [ min::return ] 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [RADIX] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [MOS6526_CIA] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [MOS6569_VICII] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [MOS6581_SID] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [printf_format_number] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [printf_buffer_number] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [printf_format_string] best 5629 combination 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [main] best 4729 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] zp[4]:033 (0x21) [ main::r#2 ] zp[4]:037 (0x25) [ main::r#3 ] zp[4]:041 (0x29) [ main::r#4 ] zp[4]:045 (0x2d) [ main::r#5 ] zp[4]:049 (0x31) [ main::r#6 ] 
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [] best 4729 combination zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+Uplifting [main] best 4729 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 
+Re-allocated zp[4]:033 (0x21) to zp[4]:032 (0x20) [ main::r#2 ] // 0.0
+Re-allocated zp[4]:037 (0x25) to zp[4]:036 (0x24) [ main::r#3 ] // 0.0
+Re-allocated zp[4]:041 (0x29) to zp[4]:040 (0x28) [ main::r#4 ] // 0.0
+Re-allocated zp[4]:045 (0x2d) to zp[4]:044 (0x2c) [ main::r#5 ] // 0.0
+Re-allocated zp[4]:049 (0x31) to zp[4]:048 (0x30) [ main::r#6 ] // 0.0
+Re-allocated zp[2]:053 (0x35) to zp[2]:052 (0x34) [ plus::a ] // 0.0
+Re-allocated zp[2]:055 (0x37) to zp[2]:054 (0x36) [ plus::b ] // 0.0
+Re-allocated zp[2]:057 (0x39) to zp[2]:056 (0x38) [ plus::return ] // 0.0
+Re-allocated zp[4]:059 (0x3b) to zp[4]:058 (0x3a) [ min::a ] // 0.0
+Re-allocated zp[4]:063 (0x3f) to zp[4]:062 (0x3e) [ min::b ] // 0.0
+Re-allocated zp[4]:067 (0x43) to zp[4]:066 (0x42) [ min::return ] // 0.0
+Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
+Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
+Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="calc-lib.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
+  .label screen = $1e
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label r = $20
+    .label r_1 = $24
+    .label r_2 = $28
+    .label r_3 = $2c
+    .label r_4 = $30
+    .label x = $1d
+    // [1] phi from main to main::@1 [phi:main->main::@1]
+  __b1_from_main:
+    // [1] phi screen#18 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
+    lda #<$400
+    sta.z screen
+    lda #>$400
+    sta.z screen+1
+    // [1] phi main::x#2 = 0 [phi:main->main::@1#1] -- vbuz1=vbuc1 
+    lda #0
+    sta.z x
+    jmp __b1
+    // main::@1
+  __b1:
+    // [2] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
+    lda.z x
+    cmp #$28
+    bcc __b3_from___b1
+    jmp __b2
+    // main::@2
+  __b2:
+    // [3] *((char *) 1024) = $f -- _deref_pbuc1=vbuc2 
+    lda #$f
+    sta $400
+    // [4] stackpush(unsigned long) = $10116 -- _stackpushdword_=vduc1 
+    lda #>$10116>>$10
+    pha
+    lda #<$10116>>$10
+    pha
+    lda #>$10116
+    pha
+    lda #<$10116
+    pha
+    // [5] stackpush(unsigned long) = $10100 -- _stackpushdword_=vduc1 
+    lda #>$10100>>$10
+    pha
+    lda #<$10100>>$10
+    pha
+    lda #>$10100
+    pha
+    lda #<$10100
+    pha
+    // [6] callexecute min  -- call_stack_near 
+    jsr calc_lib.min
+    // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+    tsx
+    txa
+    axs #-4
+    txs
+    // [8] main::r#2 = stackpull(unsigned long) -- vduz1=_stackpulldword_ 
+    pla
+    sta.z r
+    pla
+    sta.z r+1
+    pla
+    sta.z r+2
+    pla
+    sta.z r+3
+    // [9] *(++(char *) 1024) = main::r#2 -- _deref_pbuc1=vduz1 
+    lda.z r
+    sta $400+1
+    // [10] stackpush(unsigned int) = $205 -- _stackpushword_=vwuc1 
+    lda #>$205
+    pha
+    lda #<$205
+    pha
+    // [11] stackpush(unsigned int) = $20b -- _stackpushword_=vwuc1 
+    lda #>$20b
+    pha
+    lda #<$20b
+    pha
+    // [12] callexecute plus  -- call_stack_near 
+    jsr calc_lib.plus
+    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
+    pla
+    pla
+    // [14] main::r#3 = stackpull(unsigned int)
+    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // [15] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vduz1 
+    lda.z r_1
+    sta $400+1+1
+    // [16] stackpush(unsigned long) = $a0 -- _stackpushdword_=vduc1 
+    lda #>$a0>>$10
+    pha
+    lda #<$a0>>$10
+    pha
+    lda #>$a0
+    pha
+    lda #<$a0
+    pha
+    // [17] stackpush(unsigned long) = $44 -- _stackpushdword_=vduc1 
+    lda #>$44>>$10
+    pha
+    lda #<$44>>$10
+    pha
+    lda #>$44
+    pha
+    lda #<$44
+    pha
+    // [18] callexecute min  -- call_stack_near 
+    jsr calc_lib.min
+    // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+    tsx
+    txa
+    axs #-4
+    txs
+    // [20] main::r#4 = stackpull(unsigned long) -- vduz1=_stackpulldword_ 
+    pla
+    sta.z r_2
+    pla
+    sta.z r_2+1
+    pla
+    sta.z r_2+2
+    pla
+    sta.z r_2+3
+    // [21] *(++++++(char *) 1024) = main::r#4 -- _deref_pbuc1=vduz1 
+    lda.z r_2
+    sta $400+1+1+1
+    // [22] stackpush(unsigned long) = $34716c -- _stackpushdword_=vduc1 
+    lda #>$34716c>>$10
+    pha
+    lda #<$34716c>>$10
+    pha
+    lda #>$34716c
+    pha
+    lda #<$34716c
+    pha
+    // [23] stackpush(unsigned long) = $347110 -- _stackpushdword_=vduc1 
+    lda #>$347110>>$10
+    pha
+    lda #<$347110>>$10
+    pha
+    lda #>$347110
+    pha
+    lda #<$347110
+    pha
+    // [24] callexecute min  -- call_stack_near 
+    jsr calc_lib.min
+    // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+    tsx
+    txa
+    axs #-4
+    txs
+    // [26] main::r#5 = stackpull(unsigned long) -- vduz1=_stackpulldword_ 
+    pla
+    sta.z r_3
+    pla
+    sta.z r_3+1
+    pla
+    sta.z r_3+2
+    pla
+    sta.z r_3+3
+    // [27] *(++++++++(char *) 1024) = main::r#5 -- _deref_pbuc1=vduz1 
+    lda.z r_3
+    sta $400+1+1+1+1
+    // [28] stackpush(unsigned int) = $b -- _stackpushword_=vbuc1 
+    lda #0
+    pha
+    lda #<$b
+    pha
+    // [29] stackpush(unsigned int) = $c -- _stackpushword_=vbuc1 
+    lda #0
+    pha
+    lda #<$c
+    pha
+    // [30] callexecute plus  -- call_stack_near 
+    jsr calc_lib.plus
+    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
+    pla
+    pla
+    // [32] main::r#6 = stackpull(unsigned int)
+    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // [33] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vduz1 
+    lda.z r_4
+    sta $400+1+1+1+1+1
+    jmp __breturn
+    // main::@return
+  __breturn:
+    // [34] return 
+    rts
+    // [35] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  __b3_from___b1:
+    // [35] phi screen#12 = screen#18 [phi:main::@1->main::@3#0] -- register_copy 
+    // [35] phi main::y#2 = 0 [phi:main::@1->main::@3#1] -- vbuxx=vbuc1 
+    ldx #0
+    jmp __b3
+    // main::@3
+  __b3:
+    // [36] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
+    cpx #$19
+    bcc __b4
+    jmp __b5
+    // main::@5
+  __b5:
+    // [37] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
+    inc.z x
+    // [1] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+  __b1_from___b5:
+    // [1] phi screen#18 = screen#12 [phi:main::@5->main::@1#0] -- register_copy 
+    // [1] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#1] -- register_copy 
+    jmp __b1
+    // main::@4
+  __b4:
+    // [38] *screen#12 = $20 -- _deref_pbuz1=vbuc1 
+    lda #$20
+    ldy #0
+    sta (screen),y
+    // [39] screen#7 = ++ screen#12 -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // [40] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
+    inx
+    // [35] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+  __b3_from___b4:
+    // [35] phi screen#12 = screen#7 [phi:main::@4->main::@3#0] -- register_copy 
+    // [35] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#1] -- register_copy 
+    jmp __b3
+}
+  // File Data Internal or Ignore
+  // end-assembler
+ // Asm import library calc-lib:
+.namespace calc_lib {
+plus: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+min: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+} // namespacecalc_lib
+
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __b1
+Removing instruction jmp __b2
+Removing instruction jmp __breturn
+Removing instruction jmp __b3
+Removing instruction jmp __b5
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __b1_from_main:
+Removing instruction __b2:
+Removing instruction __breturn:
+Removing instruction __b5:
+Removing instruction __b1_from___b5:
+Removing instruction __b3_from___b4:
+Succesful ASM optimization Pass5UnusedLabelElimination
+Relabelling long label __b3_from___b1 to __b2
+Succesful ASM optimization Pass5RelabelLongLabels
+Fixing long branch [28] bcc __b2 to bcs
+
+FINAL SYMBOL TABLE
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant unsigned int STACK_BASE = $103
+unsigned long main::r
+unsigned long main::r#2 // r zp[4]:032 (0x20)
+unsigned long main::r#3 // r_1 zp[4]:036 (0x24)
+unsigned long main::r#4 // r_2 zp[4]:040 (0x28)
+unsigned long main::r#5 // r_3 zp[4]:044 (0x2c)
+unsigned long main::r#6 // r_4 zp[4]:048 (0x30)
+char main::x
+char main::x#1 // x zp[1]:029 (0x1d)
+char main::x#2 // x zp[1]:029 (0x1d)
+char main::y
+char main::y#1 // reg byte x
+char main::y#2 // reg byte x
+__constant char min::OFFSET_STACK_RETURN_4 = 4
+unsigned long min::a // zp[4]:058 (0x3a)
+unsigned long min::b // zp[4]:062 (0x3e)
+unsigned long min::return // zp[4]:066 (0x42)
+unsigned long min::return#0 // return_1 zp[4]:023 (0x17) 4.0
+__constant char plus::OFFSET_STACK_RETURN_2 = 2
+unsigned int plus::a // zp[2]:052 (0x34)
+unsigned int plus::b // zp[2]:054 (0x36)
+unsigned int plus::return // zp[2]:056 (0x38)
+unsigned int plus::return#0 // return_1 zp[2]:027 (0x1b) 4.0
+char *screen
+char *screen#12 // screen zp[2]:030 (0x1e)
+char *screen#18 // screen zp[2]:030 (0x1e)
+char *screen#7 // screen zp[2]:030 (0x1e)
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 4096
+
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="calc-lib.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
+  .label screen = $1e
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label r = $20
+    .label r_1 = $24
+    .label r_2 = $28
+    .label r_3 = $2c
+    .label r_4 = $30
+    .label x = $1d
+    // [1] phi from main to main::@1 [phi:main->main::@1]
+    // [1] phi screen#18 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
+    lda #<$400
+    sta.z screen
+    lda #>$400
+    sta.z screen+1
+    // [1] phi main::x#2 = 0 [phi:main->main::@1#1] -- vbuz1=vbuc1 
+    lda #0
+    sta.z x
+    // main::@1
+  __b1:
+    // for(char x = 0; x < 40; x++)
+    // [2] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
+    lda.z x
+    cmp #$28
+    bcs !__b2+
+    jmp __b2
+  !__b2:
+    // main::@2
+    // *screen++ = r
+    // [3] *((char *) 1024) = $f -- _deref_pbuc1=vbuc2 
+    lda #$f
+    sta $400
+    // min(65814, 65792)
+    // [4] stackpush(unsigned long) = $10116 -- _stackpushdword_=vduc1 
+    lda #>$10116>>$10
+    pha
+    lda #<$10116>>$10
+    pha
+    lda #>$10116
+    pha
+    lda #<$10116
+    pha
+    // [5] stackpush(unsigned long) = $10100 -- _stackpushdword_=vduc1 
+    lda #>$10100>>$10
+    pha
+    lda #<$10100>>$10
+    pha
+    lda #>$10100
+    pha
+    lda #<$10100
+    pha
+    // [6] callexecute min  -- call_stack_near 
+    jsr calc_lib.min
+    // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+    tsx
+    txa
+    axs #-4
+    txs
+    // r = min(65814, 65792)
+    // [8] main::r#2 = stackpull(unsigned long) -- vduz1=_stackpulldword_ 
+    pla
+    sta.z r
+    pla
+    sta.z r+1
+    pla
+    sta.z r+2
+    pla
+    sta.z r+3
+    // *screen++ = r
+    // [9] *(++(char *) 1024) = main::r#2 -- _deref_pbuc1=vduz1 
+    lda.z r
+    sta $400+1
+    // plus((unsigned int)517, (unsigned int)523)
+    // [10] stackpush(unsigned int) = $205 -- _stackpushword_=vwuc1 
+    lda #>$205
+    pha
+    lda #<$205
+    pha
+    // [11] stackpush(unsigned int) = $20b -- _stackpushword_=vwuc1 
+    lda #>$20b
+    pha
+    lda #<$20b
+    pha
+    // [12] callexecute plus  -- call_stack_near 
+    jsr calc_lib.plus
+    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
+    pla
+    pla
+    // r = plus((unsigned int)517, (unsigned int)523)
+    // [14] main::r#3 = stackpull(unsigned int)
+    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // *screen++ = r
+    // [15] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vduz1 
+    lda.z r_1
+    sta $400+1+1
+    // min(160, 68)
+    // [16] stackpush(unsigned long) = $a0 -- _stackpushdword_=vduc1 
+    lda #>$a0>>$10
+    pha
+    lda #<$a0>>$10
+    pha
+    lda #>$a0
+    pha
+    lda #<$a0
+    pha
+    // [17] stackpush(unsigned long) = $44 -- _stackpushdword_=vduc1 
+    lda #>$44>>$10
+    pha
+    lda #<$44>>$10
+    pha
+    lda #>$44
+    pha
+    lda #<$44
+    pha
+    // [18] callexecute min  -- call_stack_near 
+    jsr calc_lib.min
+    // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+    tsx
+    txa
+    axs #-4
+    txs
+    // r = min(160, 68)
+    // [20] main::r#4 = stackpull(unsigned long) -- vduz1=_stackpulldword_ 
+    pla
+    sta.z r_2
+    pla
+    sta.z r_2+1
+    pla
+    sta.z r_2+2
+    pla
+    sta.z r_2+3
+    // *screen++ = r
+    // [21] *(++++++(char *) 1024) = main::r#4 -- _deref_pbuc1=vduz1 
+    lda.z r_2
+    sta $400+1+1+1
+    // min(3436908, 3436816)
+    // [22] stackpush(unsigned long) = $34716c -- _stackpushdword_=vduc1 
+    lda #>$34716c>>$10
+    pha
+    lda #<$34716c>>$10
+    pha
+    lda #>$34716c
+    pha
+    lda #<$34716c
+    pha
+    // [23] stackpush(unsigned long) = $347110 -- _stackpushdword_=vduc1 
+    lda #>$347110>>$10
+    pha
+    lda #<$347110>>$10
+    pha
+    lda #>$347110
+    pha
+    lda #<$347110
+    pha
+    // [24] callexecute min  -- call_stack_near 
+    jsr calc_lib.min
+    // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+    tsx
+    txa
+    axs #-4
+    txs
+    // r = min(3436908, 3436816)
+    // [26] main::r#5 = stackpull(unsigned long) -- vduz1=_stackpulldword_ 
+    pla
+    sta.z r_3
+    pla
+    sta.z r_3+1
+    pla
+    sta.z r_3+2
+    pla
+    sta.z r_3+3
+    // *screen++ = r
+    // [27] *(++++++++(char *) 1024) = main::r#5 -- _deref_pbuc1=vduz1 
+    lda.z r_3
+    sta $400+1+1+1+1
+    // plus(11, 12)
+    // [28] stackpush(unsigned int) = $b -- _stackpushword_=vbuc1 
+    lda #0
+    pha
+    lda #<$b
+    pha
+    // [29] stackpush(unsigned int) = $c -- _stackpushword_=vbuc1 
+    lda #0
+    pha
+    lda #<$c
+    pha
+    // [30] callexecute plus  -- call_stack_near 
+    jsr calc_lib.plus
+    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
+    pla
+    pla
+    // r = plus(11, 12)
+    // [32] main::r#6 = stackpull(unsigned int)
+    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // *screen++ = r
+    // [33] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vduz1 
+    lda.z r_4
+    sta $400+1+1+1+1+1
+    // main::@return
+    // }
+    // [34] return 
+    rts
+    // [35] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  __b2:
+    // [35] phi screen#12 = screen#18 [phi:main::@1->main::@3#0] -- register_copy 
+    // [35] phi main::y#2 = 0 [phi:main::@1->main::@3#1] -- vbuxx=vbuc1 
+    ldx #0
+    // main::@3
+  __b3:
+    // for(char y = 0; y < 25; y++)
+    // [36] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
+    cpx #$19
+    bcc __b4
+    // main::@5
+    // for(char x = 0; x < 40; x++)
+    // [37] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
+    inc.z x
+    // [1] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [1] phi screen#18 = screen#12 [phi:main::@5->main::@1#0] -- register_copy 
+    // [1] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#1] -- register_copy 
+    jmp __b1
+    // main::@4
+  __b4:
+    // *screen++ = 32
+    // [38] *screen#12 = $20 -- _deref_pbuz1=vbuc1 
+    lda #$20
+    ldy #0
+    sta (screen),y
+    // *screen++ = 32;
+    // [39] screen#7 = ++ screen#12 -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // for(char y = 0; y < 25; y++)
+    // [40] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
+    inx
+    // [35] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+    // [35] phi screen#12 = screen#7 [phi:main::@4->main::@3#0] -- register_copy 
+    // [35] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#1] -- register_copy 
+    jmp __b3
+}
+  // File Data Internal or Ignore
+  // end-assembler
+ // Asm import library calc-lib:
+.namespace calc_lib {
+plus: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+min: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+} // namespacecalc_lib
+
+
+
+ZERO PAGE TABLE
+unsigned long main::r#2 // r zp[4]:032 (0x20)
+unsigned long main::r#3 // r_1 zp[4]:036 (0x24)
+unsigned long main::r#4 // r_2 zp[4]:040 (0x28)
+unsigned long main::r#5 // r_3 zp[4]:044 (0x2c)
+unsigned long main::r#6 // r_4 zp[4]:048 (0x30)
+char main::x#1 // x zp[1]:029 (0x1d)
+char main::x#2 // x zp[1]:029 (0x1d)
+char main::y#1 // reg byte x
+char main::y#2 // reg byte x
+unsigned long min::a // zp[4]:058 (0x3a)
+unsigned long min::b // zp[4]:062 (0x3e)
+unsigned long min::return // zp[4]:066 (0x42)
+unsigned long min::return#0 // return_1 zp[4]:023 (0x17) 4.0
+unsigned int plus::a // zp[2]:052 (0x34)
+unsigned int plus::b // zp[2]:054 (0x36)
+unsigned int plus::return // zp[2]:056 (0x38)
+unsigned int plus::return#0 // return_1 zp[2]:027 (0x1b) 4.0
+char *screen#12 // screen zp[2]:030 (0x1e)
+char *screen#18 // screen zp[2]:030 (0x1e)
+char *screen#7 // screen zp[2]:030 (0x1e)
+
+zp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
+zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ]
+zp[4]:023 (0x17) [ min::return#0 ]
+zp[2]:027 (0x1b) [ plus::return#0 ]
+zp[4]:032 (0x20) [ main::r#2 ]
+zp[4]:036 (0x24) [ main::r#3 ]
+zp[4]:040 (0x28) [ main::r#4 ]
+zp[4]:044 (0x2c) [ main::r#5 ]
+zp[4]:048 (0x30) [ main::r#6 ]
+zp[2]:052 (0x34) [ plus::a ]
+zp[2]:054 (0x36) [ plus::b ]
+zp[2]:056 (0x38) [ plus::return ]
+zp[4]:058 (0x3a) [ min::a ]
+zp[4]:062 (0x3e) [ min::b ]
+zp[4]:066 (0x42) [ min::return ]
+
+Maximum zeropage register consumed: 66 (0x42)
+
+
