@@ -98,8 +98,14 @@ __b1:
   // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
   pla
   pla
-  // [14] main::r#3 = stackpull(unsigned int)
-  .assert "Missing ASM fragment Fragment not found Fragment not found vdum1=_stackpullword_. Attempted variations vdum1=_stackpullword_ ", 0, 1
+  // [14] main::r#3 = stackpull(unsigned int) -- vdum1=_stackpullword_ 
+  pla
+  sta r_1
+  pla
+  sta r_1+1
+  lda #0
+  sta r_1+2
+  sta r_1+3
   // [15] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vdum1 
   lda r_1
   sta $400+1+1
@@ -192,8 +198,14 @@ __b1:
   // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
   pla
   pla
-  // [32] main::r#6 = stackpull(unsigned int)
-  .assert "Missing ASM fragment Fragment not found Fragment not found vdum1=_stackpullword_. Attempted variations vdum1=_stackpullword_ ", 0, 1
+  // [32] main::r#6 = stackpull(unsigned int) -- vdum1=_stackpullword_ 
+  pla
+  sta r_4
+  pla
+  sta r_4+1
+  lda #0
+  sta r_4+2
+  sta r_4+3
   // [33] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vdum1 
   lda r_4
   sta $400+1+1+1+1+1

@@ -1612,12 +1612,6 @@ Allocated to zp[2]:057 (0x39) [ plus::return ] // 0.0
 Allocated to zp[4]:059 (0x3b) [ min::a ] // 0.0
 Allocated to zp[4]:063 (0x3f) [ min::b ] // 0.0
 Allocated to zp[4]:067 (0x43) [ min::return ] // 0.0
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] *((char *) 1024) = $f [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [4] stackpush(unsigned long) = $10116 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
@@ -1630,10 +1624,7 @@ Statement [10] stackpush(unsigned int) = $205 [ min::a min::b plus::a plus::b ] 
 Statement [11] stackpush(unsigned int) = $20b [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [12] callexecute plus  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
-Potential register analysis [14] main::r#3 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:037 (0x25) [ main::r#3 ] 
-MISSING FRAGMENTS
-  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-Statement [14] main::r#3 = stackpull(unsigned int) [ main::r#3 min::a min::b plus::a plus::b ] (  [ main::r#3 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [14] main::r#3 = stackpull(unsigned int) [ main::r#3 min::a min::b plus::a plus::b ] (  [ main::r#3 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [15] *(++++(char *) 1024) = main::r#3 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [16] stackpush(unsigned long) = $a0 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [17] stackpush(unsigned long) = $44 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
@@ -1651,10 +1642,7 @@ Statement [28] stackpush(unsigned int) = $b [ plus::a plus::b ] (  [ plus::a plu
 Statement [29] stackpush(unsigned int) = $c [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [30] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
-Potential register analysis [32] main::r#6 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:049 (0x31) [ main::r#6 ] 
-MISSING FRAGMENTS
-  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-Statement [32] main::r#6 = stackpull(unsigned int) [ main::r#6 ] (  [ main::r#6 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [32] main::r#6 = stackpull(unsigned int) [ main::r#6 ] (  [ main::r#6 ] { }  ) always clobbers reg byte a 
 Statement [33] *(++++++++++(char *) 1024) = main::r#6 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [38] *screen#12 = $20 [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] (  [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
@@ -1674,10 +1662,7 @@ Statement [10] stackpush(unsigned int) = $205 [ min::a min::b plus::a plus::b ] 
 Statement [11] stackpush(unsigned int) = $20b [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [12] callexecute plus  [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
-Potential register analysis [14] main::r#3 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:037 (0x25) [ main::r#3 ] 
-MISSING FRAGMENTS
-  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-Statement [14] main::r#3 = stackpull(unsigned int) [ main::r#3 min::a min::b plus::a plus::b ] (  [ main::r#3 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [14] main::r#3 = stackpull(unsigned int) [ main::r#3 min::a min::b plus::a plus::b ] (  [ main::r#3 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [15] *(++++(char *) 1024) = main::r#3 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [16] stackpush(unsigned long) = $a0 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [17] stackpush(unsigned long) = $44 [ min::a min::b plus::a plus::b ] (  [ min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
@@ -1695,10 +1680,7 @@ Statement [28] stackpush(unsigned int) = $b [ plus::a plus::b ] (  [ plus::a plu
 Statement [29] stackpush(unsigned int) = $c [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [30] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
-Potential register analysis [32] main::r#6 = stackpull(unsigned int) missing fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_  allocation: zp[4]:049 (0x31) [ main::r#6 ] 
-MISSING FRAGMENTS
-  Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-Statement [32] main::r#6 = stackpull(unsigned int) [ main::r#6 ] (  [ main::r#6 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [32] main::r#6 = stackpull(unsigned int) [ main::r#6 ] (  [ main::r#6 ] { }  ) always clobbers reg byte a 
 Statement [33] *(++++++++++(char *) 1024) = main::r#6 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [38] *screen#12 = $20 [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] (  [ main::x#2 screen#12 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
 Statement [42] stackidx(unsigned long,min::OFFSET_STACK_RETURN_4) = min::return#0 [ ] ( min:6 [ min::a min::b plus::a plus::b ] { }  min:18 [ min::a min::b plus::a plus::b ] { }  min:24 [ plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
@@ -1733,103 +1715,19 @@ Uplift Scope [printf_format_string]
 Uplift Scope [main] 0: zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 0: zp[1]:032 (0x20) [ main::y#2 main::y#1 ] 0: zp[4]:033 (0x21) [ main::r#2 ] 0: zp[4]:037 (0x25) [ main::r#3 ] 0: zp[4]:041 (0x29) [ main::r#4 ] 0: zp[4]:045 (0x2d) [ main::r#5 ] 0: zp[4]:049 (0x31) [ main::r#6 ] 
 Uplift Scope [] 0: zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [plus] best 5629 combination zp[2]:027 (0x1b) [ plus::return#0 ] zp[2]:053 (0x35) [ plus::a ] zp[2]:055 (0x37) [ plus::b ] zp[2]:057 (0x39) [ plus::return ] 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [min] best 5629 combination zp[4]:023 (0x17) [ min::return#0 ] zp[4]:059 (0x3b) [ min::a ] zp[4]:063 (0x3f) [ min::b ] zp[4]:067 (0x43) [ min::return ] 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [RADIX] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [MOS6526_CIA] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [MOS6569_VICII] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [MOS6581_SID] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [printf_format_number] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [printf_buffer_number] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [printf_format_string] best 5629 combination 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [main] best 4729 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] zp[4]:033 (0x21) [ main::r#2 ] zp[4]:037 (0x25) [ main::r#3 ] zp[4]:041 (0x29) [ main::r#4 ] zp[4]:045 (0x2d) [ main::r#5 ] zp[4]:049 (0x31) [ main::r#6 ] 
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [] best 4729 combination zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
+Uplifting [plus] best 5673 combination zp[2]:027 (0x1b) [ plus::return#0 ] zp[2]:053 (0x35) [ plus::a ] zp[2]:055 (0x37) [ plus::b ] zp[2]:057 (0x39) [ plus::return ] 
+Uplifting [min] best 5673 combination zp[4]:023 (0x17) [ min::return#0 ] zp[4]:059 (0x3b) [ min::a ] zp[4]:063 (0x3f) [ min::b ] zp[4]:067 (0x43) [ min::return ] 
+Uplifting [RADIX] best 5673 combination 
+Uplifting [MOS6526_CIA] best 5673 combination 
+Uplifting [MOS6569_VICII] best 5673 combination 
+Uplifting [MOS6581_SID] best 5673 combination 
+Uplifting [printf_format_number] best 5673 combination 
+Uplifting [printf_buffer_number] best 5673 combination 
+Uplifting [printf_format_string] best 5673 combination 
+Uplifting [main] best 4773 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] zp[4]:033 (0x21) [ main::r#2 ] zp[4]:037 (0x25) [ main::r#3 ] zp[4]:041 (0x29) [ main::r#4 ] zp[4]:045 (0x2d) [ main::r#5 ] zp[4]:049 (0x31) [ main::r#6 ] 
+Uplifting [] best 4773 combination zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
 Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
-Uplifting [main] best 4729 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 
+Uplifting [main] best 4773 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 
 Re-allocated zp[4]:033 (0x21) to zp[4]:032 (0x20) [ main::r#2 ] // 0.0
 Re-allocated zp[4]:037 (0x25) to zp[4]:036 (0x24) [ main::r#3 ] // 0.0
 Re-allocated zp[4]:041 (0x29) to zp[4]:040 (0x28) [ main::r#4 ] // 0.0
@@ -1841,12 +1739,6 @@ Re-allocated zp[2]:057 (0x39) to zp[2]:056 (0x38) [ plus::return ] // 0.0
 Re-allocated zp[4]:059 (0x3b) to zp[4]:058 (0x3a) [ min::a ] // 0.0
 Re-allocated zp[4]:063 (0x3f) to zp[4]:062 (0x3e) [ min::b ] // 0.0
 Re-allocated zp[4]:067 (0x43) to zp[4]:066 (0x42) [ min::return ] // 0.0
-Warning! Unknown fragment for statement [14] main::r#3 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:29:5:
-Warning! Unknown fragment for statement [32] main::r#6 = stackpull(unsigned int)
-Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ 
-C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\library\test3-different-types\test3-different-types.c:38:5:
 
 ASSEMBLER BEFORE OPTIMIZATION
   // Upstart
@@ -1955,8 +1847,14 @@ main: {
     // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
     pla
     pla
-    // [14] main::r#3 = stackpull(unsigned int)
-    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // [14] main::r#3 = stackpull(unsigned int) -- vduz1=_stackpullword_ 
+    pla
+    sta.z r_1
+    pla
+    sta.z r_1+1
+    lda #0
+    sta.z r_1+2
+    sta.z r_1+3
     // [15] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vduz1 
     lda.z r_1
     sta $400+1+1
@@ -2049,8 +1947,14 @@ main: {
     // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
     pla
     pla
-    // [32] main::r#6 = stackpull(unsigned int)
-    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // [32] main::r#6 = stackpull(unsigned int) -- vduz1=_stackpullword_ 
+    pla
+    sta.z r_4
+    pla
+    sta.z r_4+1
+    lda #0
+    sta.z r_4+2
+    sta.z r_4+3
     // [33] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vduz1 
     lda.z r_4
     sta $400+1+1+1+1+1
@@ -2171,7 +2075,7 @@ char *screen#7 // screen zp[2]:030 (0x1e)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 4096
+Score: 4140
 
   // Upstart
   // Commodore 64 PRG executable file
@@ -2284,8 +2188,14 @@ main: {
     pla
     pla
     // r = plus((unsigned int)517, (unsigned int)523)
-    // [14] main::r#3 = stackpull(unsigned int)
-    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // [14] main::r#3 = stackpull(unsigned int) -- vduz1=_stackpullword_ 
+    pla
+    sta.z r_1
+    pla
+    sta.z r_1+1
+    lda #0
+    sta.z r_1+2
+    sta.z r_1+3
     // *screen++ = r
     // [15] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vduz1 
     lda.z r_1
@@ -2387,8 +2297,14 @@ main: {
     pla
     pla
     // r = plus(11, 12)
-    // [32] main::r#6 = stackpull(unsigned int)
-    .assert "Missing ASM fragment Fragment not found Fragment not found vduz1=_stackpullword_. Attempted variations vduz1=_stackpullword_ ", 0, 1
+    // [32] main::r#6 = stackpull(unsigned int) -- vduz1=_stackpullword_ 
+    pla
+    sta.z r_4
+    pla
+    sta.z r_4+1
+    lda #0
+    sta.z r_4+2
+    sta.z r_4+3
     // *screen++ = r
     // [33] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vduz1 
     lda.z r_4
