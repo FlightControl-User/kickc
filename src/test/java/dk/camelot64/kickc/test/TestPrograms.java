@@ -124,11 +124,12 @@ public class TestPrograms {
                 TestPrograms tester = new TestPrograms();
                 ArrayList<Path> compileFiles = new ArrayList<Path>();
                 Map<String, String> defines = new HashMap<>();
+                String sourceDir = makeFile.substring(0, makeFile.lastIndexOf("/"));
                 makeFile = "src/test/kc/" + makeFile;
                 if (makeFile != null) {
                     Make make = new Make(makeFile);
                     String rootDir = makeFile.substring(0, makeFile.lastIndexOf("/"));
-                    List<Path> parseFiles = make.Parse(rootDir);
+                    List<Path> parseFiles = make.Parse(sourceDir);
                     if (parseFiles != null) {
                         compileFiles.addAll(parseFiles);
                         defines.putAll(make.getDefines());
@@ -140,12 +141,12 @@ public class TestPrograms {
                 }
             } catch(AssertionFailedError afe) {
                 testResult = false;
+                System.err.println(afe.getMessage());
             }
         }
         if(!testResult)
             fail("Test failed for : " + makeFiles);
     }
-
 
     protected void compileAndCompare(String filename) {
         TestPrograms tester = new TestPrograms();
@@ -222,9 +223,15 @@ public class TestPrograms {
         defines.putAll(program.getTargetPlatform().getDefines());
         for (Path file : files) {
             try {
-                compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
                 String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
+                if(objectFilePath.toFile().exists()) {
+                    System.out.println("Removing previous object file " + objectFilePath);
+                    objectFilePath.toFile().delete();
+                }
+
+                compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
+
                 System.out.println("Writing object file " + objectFilePath);
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());

@@ -38,7 +38,7 @@ abstract class ReferenceHelper {
          refLines = loadReferenceLines(fileName, extension);
       } catch (Exception e) {
          writeOutputFile(fileName, extension, outputString);
-         System.out.println("Reference file not found "+fileName+extension);
+         System.err.println("Reference file not found "+fileName+extension);
          return false;
       }
       // Split output into outLines
@@ -49,7 +49,7 @@ abstract class ReferenceHelper {
             String refLine = refLines.get(i);
             if(!trimTrailing(outLine).equals(trimTrailing(refLine))) {
                writeOutputFile(fileName, extension, outputString);
-               System.out.println(
+               System.err.println(
                      "Output does not match reference on line "+i+"\n"+
                            "Reference: "+refLine+"\n"+
                            "Output:    "+outLine
@@ -58,7 +58,7 @@ abstract class ReferenceHelper {
             }
          } else {
             writeOutputFile(fileName, extension, outputString);
-            System.out.println(
+            System.err.println(
                   "Output does not match reference on line "+i+"\n"+
                         "Reference: <EOF>\n"+
                         "Output:    "+outLine

@@ -463,12 +463,12 @@ public class KickC implements Callable<Integer> {
                      program.getOutputFileManager().setPrimaryCFile(compileFile.get(0));
 
                      Path objectFilePath = program.getOutputFileManager().getObjectFile("");
-                     System.out.println("Writing object library file " + objectFilePath);
+                     System.out.println("Writing object library file " + objectFilePath.toString().replace("\\", "/"));
                      LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                      objectFile.generateObjectFile(program.getAsm());
 
                      asmPath = program.getOutputFileManager().getAsmObjectFile();
-                     System.out.println("Writing object library assembler file " + asmPath);
+                     System.out.println("Writing object library assembler file " + asmPath.toString().replace("\\", "/"));
                      FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
                      OutputStreamWriter asmWriter = new OutputStreamWriter(asmOutputStream);
                      String asmCodeString = program.getAsm().toString(new AsmProgram.AsmPrintState(interleaveSourceFile, interleaveSourceCode, interleaveIclFile, false), program);

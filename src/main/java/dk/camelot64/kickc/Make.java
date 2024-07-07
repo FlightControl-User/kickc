@@ -24,7 +24,7 @@ public class Make {
         return Parse("");
     }
 
-    public List<Path> Parse(String rootpath) {
+    public List<Path> Parse(String sourceDir) {
         List<Path> processFiles = new ArrayList<Path>();
         try (BufferedReader reader = new BufferedReader(new FileReader(makefile))) {
             String line;
@@ -35,7 +35,7 @@ public class Make {
                         String defineSymbol = line.substring(2); // Extract the define symbol after -D
                         defines.put(defineSymbol, "");
                     } else if (line.toLowerCase().endsWith(".c") || line.toLowerCase().endsWith(".o")) {
-                        Path path = Paths.get((rootpath + "/" + line).replace("\\", "/"));
+                        Path path = Paths.get((sourceDir + "/" + line).replace("\\", "/"));
                         processFiles.add(path);
                     } else {
                         System.err.println("Unsupported make file " + makefile);
