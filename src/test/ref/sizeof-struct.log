@@ -63,8 +63,6 @@ SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_STRUCT_CIRCLE = 3
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 unsigned int main::$0
 char main::$1
 char main::$10
@@ -279,6 +277,7 @@ Simplifying constant integer cast main::NUM_CIRCLES*SIZEOF_STRUCT_CIRCLE
 Simplifying constant integer cast main::NUM_CIRCLES*SIZEOF_STRUCT_CIRCLE/SIZEOF_STRUCT_CIRCLE
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -302,7 +301,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 struct Point main::c_center
 char main::idx
 
@@ -330,8 +328,6 @@ Uplifting [main] best 57 combination
 Uplifting [] best 57 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the sizeof() operator on structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-struct.prg", type="prg", segments="Program"]
@@ -341,16 +337,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const SIZEOF_STRUCT_CIRCLE = 3
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label SIZEOF_STRUCT_CIRCLE = 3
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // Struct Arrays
     .const NUM_POINTS = 4
     .const NUM_CIRCLES = NUM_POINTS-1
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0'+SIZEOF_STRUCT_POINT -- _deref_pbuc1=vbuc2 
     // Struct Types
     lda #'0'+SIZEOF_STRUCT_POINT
@@ -382,7 +389,8 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -394,19 +402,17 @@ FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_STRUCT_CIRCLE = 3
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
 __constant const char main::NUM_CIRCLES = main::NUM_POINTS-1
 __constant const char main::NUM_POINTS = 4
 struct Point main::c_center
 char main::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
 
-  // File Comments
-// Tests the sizeof() operator on structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-struct.prg", type="prg", segments="Program"]
@@ -416,16 +422,27 @@ Score: 54
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const SIZEOF_STRUCT_CIRCLE = 3
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label SIZEOF_STRUCT_CIRCLE = 3
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // Struct Arrays
     .const NUM_POINTS = 4
     .const NUM_CIRCLES = NUM_POINTS-1
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = '0'+(char)sizeof(struct Point)
     // [0] *SCREEN = '0'+SIZEOF_STRUCT_POINT -- _deref_pbuc1=vbuc2 
     // Struct Types
@@ -464,5 +481,13 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

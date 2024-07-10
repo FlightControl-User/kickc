@@ -60,10 +60,7 @@ char *PLEX_SCREEN_PTR1#7
 char *PLEX_SCREEN_PTR1#8
 char *PLEX_SCREEN_PTR1#9
 __constant char *PLEX_SCREEN_PTR2 = (char *)$500
-void __start()
 __loadstore volatile char idx
-__interrupt(rom_sys_c64) void irq()
-void main()
 
 Simplifying constant pointer cast (void (**)()) 788
 Simplifying constant pointer cast (char *) 1280
@@ -87,6 +84,8 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -134,10 +133,7 @@ main::@return: scope:[main]  from main
 VARIABLE REGISTER WEIGHTS
 char *PLEX_SCREEN_PTR1
 char *PLEX_SCREEN_PTR1#6 // 4.0
-void __start()
 __loadstore volatile char idx // 4.666666666666666
-__interrupt(rom_sys_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 [ PLEX_SCREEN_PTR1#6 ]
@@ -145,36 +141,30 @@ Added variable idx to live range equivalence class [ idx ]
 Complete equivalence classes
 [ PLEX_SCREEN_PTR1#6 ]
 [ idx ]
-Allocated zp[1]:2 [ idx ]
-Allocated zp[2]:3 [ PLEX_SCREEN_PTR1#6 ]
+Allocated to zp[1]:002 (0x02) [ idx ] // 4.666666666666666
+Allocated to zp[2]:003 (0x03) [ PLEX_SCREEN_PTR1#6 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] PLEX_SCREEN_PTR1#6[idx] = ++ PLEX_SCREEN_PTR1#6[idx] [ idx ] (  [ idx ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] PLEX_SCREEN_PTR2[idx] = ++ PLEX_SCREEN_PTR2[idx] [ idx ] (  [ idx ] { }  ) always clobbers reg byte x 
 Statement [10] *IRQ = &irq [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:3 [ PLEX_SCREEN_PTR1#6 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ idx ] : zp[1]:2 , 
+Potential registers zp[2]:003 (0x03) [ PLEX_SCREEN_PTR1#6 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ idx ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 4.67: zp[1]:2 [ idx ] 4: zp[2]:3 [ PLEX_SCREEN_PTR1#6 ] 
+Uplift Scope [] 4.67: zp[1]:002 (0x02) [ idx ] 4: zp[2]:003 (0x03) [ PLEX_SCREEN_PTR1#6 ] 
 Uplift Scope [main] 
 Uplift Scope [irq] 
 Uplift Scope [__start] 
 
-Uplifting [] best 140 combination zp[1]:2 [ idx ] zp[2]:3 [ PLEX_SCREEN_PTR1#6 ] 
+Uplifting [] best 140 combination zp[1]:002 (0x02) [ idx ] zp[2]:003 (0x03) [ PLEX_SCREEN_PTR1#6 ] 
 Uplifting [main] best 140 combination 
 Uplifting [irq] best 140 combination 
 Uplifting [__start] best 140 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ idx ]
-Uplifting [] best 140 combination zp[1]:2 [ idx ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ idx ]
+Uplifting [] best 140 combination zp[1]:002 (0x02) [ idx ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem where a pointer with constant value is never assigned - because it is only used in an IRQ
-// PLEX_SCREEN_PTR1 is never assigned - while PLEX_SCREEN_PTR2 receives it's value.
-// PLEX_SCREEN_PTR2 is saved by only being assigned once - thus is is identified as a constant.
-// All assignments for PLEX_SCREEN_PTR1 are optimized away because it is only used in the IRQ.
-// A potential fix is https://gitlab.com/camelot/kickc/-/issues/430
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-volatile-problem.prg", type="prg", segments="Program"]
@@ -184,15 +174,30 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problem where a pointer with constant value is never assigned - because it is only used in an IRQ
+// PLEX_SCREEN_PTR1 is never assigned - while PLEX_SCREEN_PTR2 receives it's value.
+// PLEX_SCREEN_PTR2 is saved by only being assigned once - thus is is identified as a constant.
+// All assignments for PLEX_SCREEN_PTR1 are optimized away because it is only used in the IRQ.
+// A potential fix is https://gitlab.com/camelot/kickc/-/issues/430
+  // Global constants and variables
+  // constants
   .label IRQ = $314
   .label PLEX_SCREEN_PTR2 = $500
+  // variables
+  // variables-zero-page
   .label idx = 2
   // The address of the sprite pointers on the current screen (screen+0x3f8).
   .label PLEX_SCREEN_PTR1 = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -212,9 +217,15 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_sys_c64_entry) -- isr_rom_sys_c64_entry 
     // [6] PLEX_SCREEN_PTR1#6[idx] = ++ PLEX_SCREEN_PTR1#6[idx] -- pbuz1_derefidx_vbuz2=_inc_pbuz1_derefidx_vbuz2 
     ldy.z idx
@@ -234,8 +245,14 @@ irq: {
     // interrupt(isr_rom_sys_c64_exit) -- isr_rom_sys_c64_exit 
     jmp $ea31
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [10] *IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
     sta IRQ
@@ -247,7 +264,8 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -268,26 +286,16 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant void (** const IRQ)() = (void (**)()) 788
 char *PLEX_SCREEN_PTR1
-char *PLEX_SCREEN_PTR1#6 // PLEX_SCREEN_PTR1 zp[2]:3 4.0
+char *PLEX_SCREEN_PTR1#6 // PLEX_SCREEN_PTR1 zp[2]:003 (0x03) 4.0
 __constant char *PLEX_SCREEN_PTR2 = (char *) 1280
-void __start()
-__loadstore volatile char idx // zp[1]:2 4.666666666666666
-__interrupt(rom_sys_c64) void irq()
-void main()
+__loadstore volatile char idx // zp[1]:002 (0x02) 4.666666666666666
 
-zp[2]:3 [ PLEX_SCREEN_PTR1#6 ]
-zp[1]:2 [ idx ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 98
 
-  // File Comments
-// Demonstrates problem where a pointer with constant value is never assigned - because it is only used in an IRQ
-// PLEX_SCREEN_PTR1 is never assigned - while PLEX_SCREEN_PTR2 receives it's value.
-// PLEX_SCREEN_PTR2 is saved by only being assigned once - thus is is identified as a constant.
-// All assignments for PLEX_SCREEN_PTR1 are optimized away because it is only used in the IRQ.
-// A potential fix is https://gitlab.com/camelot/kickc/-/issues/430
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-volatile-problem.prg", type="prg", segments="Program"]
@@ -297,15 +305,30 @@ Score: 98
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problem where a pointer with constant value is never assigned - because it is only used in an IRQ
+// PLEX_SCREEN_PTR1 is never assigned - while PLEX_SCREEN_PTR2 receives it's value.
+// PLEX_SCREEN_PTR2 is saved by only being assigned once - thus is is identified as a constant.
+// All assignments for PLEX_SCREEN_PTR1 are optimized away because it is only used in the IRQ.
+// A potential fix is https://gitlab.com/camelot/kickc/-/issues/430
+  // Global constants and variables
+  // constants
   .label IRQ = $314
   .label PLEX_SCREEN_PTR2 = $500
+  // variables
+  // variables-zero-page
   .label idx = 2
   // The address of the sprite pointers on the current screen (screen+0x3f8).
   .label PLEX_SCREEN_PTR1 = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile char idx = 0
     // [1] idx = 0 -- vbuz1=vbuc1 
@@ -319,9 +342,15 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_sys_c64_entry) -- isr_rom_sys_c64_entry 
     // PLEX_SCREEN_PTR1[idx]++;
     // [6] PLEX_SCREEN_PTR1#6[idx] = ++ PLEX_SCREEN_PTR1#6[idx] -- pbuz1_derefidx_vbuz2=_inc_pbuz1_derefidx_vbuz2 
@@ -343,8 +372,14 @@ irq: {
     // interrupt(isr_rom_sys_c64_exit) -- isr_rom_sys_c64_exit 
     jmp $ea31
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *IRQ = &irq
     // [10] *IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
@@ -356,5 +391,17 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *PLEX_SCREEN_PTR1#6 // PLEX_SCREEN_PTR1 zp[2]:003 (0x03) 4.0
+__loadstore volatile char idx // zp[1]:002 (0x02) 4.666666666666666
+
+zp[2]:003 (0x03) [ PLEX_SCREEN_PTR1#6 ]
+zp[1]:002 (0x02) [ idx ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

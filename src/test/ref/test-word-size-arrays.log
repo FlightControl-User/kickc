@@ -66,8 +66,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 bool main::$1
 unsigned int main::$2
@@ -174,6 +172,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@2
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [11] main::c1#4 = main::c1#1
@@ -229,7 +228,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned int main::$4 // 151.5
 unsigned int main::$6 // 22.0
 char *main::$7 // 101.0
@@ -263,28 +261,28 @@ Complete equivalence classes
 [ main::$4 ]
 [ main::$7 ]
 [ main::$8 ]
-Allocated zp[1]:2 [ main::c#2 main::c#1 ]
-Allocated zp[2]:3 [ main::$8 ]
-Allocated zp[2]:5 [ main::$4 ]
-Allocated zp[2]:7 [ main::$7 ]
-Allocated zp[2]:9 [ main::line#10 main::line#2 ]
-Allocated zp[1]:11 [ main::c1#2 main::c1#1 ]
-Allocated zp[2]:12 [ main::$6 ]
-Allocated zp[2]:14 [ main::$9 ]
+Allocated to zp[1]:002 (0x02) [ main::c#2 main::c#1 ] // 269.3333333333333
+Allocated to zp[2]:003 (0x03) [ main::$8 ] // 202.0
+Allocated to zp[2]:005 (0x05) [ main::$4 ] // 151.5
+Allocated to zp[2]:007 (0x07) [ main::$7 ] // 101.0
+Allocated to zp[2]:009 (0x09) [ main::line#10 main::line#2 ] // 31.666666666666664
+Allocated to zp[1]:011 (0x0b) [ main::c1#2 main::c1#1 ] // 30.8
+Allocated to zp[2]:012 (0x0c) [ main::$6 ] // 22.0
+Allocated to zp[2]:014 (0x0e) [ main::$9 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::line#10<(unsigned int)$28*$18) goto main::@2 [ main::line#10 ] (  [ main::line#10 ] { }  ) always clobbers reg byte a 
 Statement [6] main::$6 = main::line#10 + main::c1#2 [ main::line#10 main::c1#2 main::$6 ] (  [ main::line#10 main::c1#2 main::$6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ main::c1#2 main::c1#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ main::c1#2 main::c1#1 ]
 Statement [7] main::$9 = main::screen + main::$6 [ main::line#10 main::c1#2 main::$9 ] (  [ main::line#10 main::c1#2 main::$9 ] { }  ) always clobbers reg byte a 
 Statement [8] *main::$9 = ' ' [ main::line#10 main::c1#2 ] (  [ main::line#10 main::c1#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:11 [ main::c1#2 main::c1#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:011 (0x0b) [ main::c1#2 main::c1#1 ]
 Statement [12] main::line#2 = main::line#10 + $28 [ main::line#2 ] (  [ main::line#2 ] { }  ) always clobbers reg byte a 
 Statement [13] main::$4 = main::line#10 + main::c#2 [ main::line#10 main::c#2 main::$4 ] (  [ main::line#10 main::c#2 main::$4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::c#2 main::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::c#2 main::c#1 ]
 Statement [14] main::$7 = main::screen+$28 + main::$4 [ main::line#10 main::c#2 main::$4 main::$7 ] (  [ main::line#10 main::c#2 main::$4 main::$7 ] { }  ) always clobbers reg byte a 
 Statement [15] main::$8 = main::screen + main::$4 [ main::line#10 main::c#2 main::$7 main::$8 ] (  [ main::line#10 main::c#2 main::$7 main::$8 ] { }  ) always clobbers reg byte a 
 Statement [16] *main::$8 = *main::$7 [ main::line#10 main::c#2 ] (  [ main::line#10 main::c#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::c#2 main::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::c#2 main::c#1 ]
 Statement [2] if(main::line#10<(unsigned int)$28*$18) goto main::@2 [ main::line#10 ] (  [ main::line#10 ] { }  ) always clobbers reg byte a 
 Statement [6] main::$6 = main::line#10 + main::c1#2 [ main::line#10 main::c1#2 main::$6 ] (  [ main::line#10 main::c1#2 main::$6 ] { }  ) always clobbers reg byte a 
 Statement [7] main::$9 = main::screen + main::$6 [ main::line#10 main::c1#2 main::$9 ] (  [ main::line#10 main::c1#2 main::$9 ] { }  ) always clobbers reg byte a 
@@ -294,30 +292,29 @@ Statement [13] main::$4 = main::line#10 + main::c#2 [ main::line#10 main::c#2 ma
 Statement [14] main::$7 = main::screen+$28 + main::$4 [ main::line#10 main::c#2 main::$4 main::$7 ] (  [ main::line#10 main::c#2 main::$4 main::$7 ] { }  ) always clobbers reg byte a 
 Statement [15] main::$8 = main::screen + main::$4 [ main::line#10 main::c#2 main::$7 main::$8 ] (  [ main::line#10 main::c#2 main::$7 main::$8 ] { }  ) always clobbers reg byte a 
 Statement [16] *main::$8 = *main::$7 [ main::line#10 main::c#2 ] (  [ main::line#10 main::c#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:9 [ main::line#10 main::line#2 ] : zp[2]:9 , 
-Potential registers zp[1]:11 [ main::c1#2 main::c1#1 ] : zp[1]:11 , reg byte x , 
-Potential registers zp[1]:2 [ main::c#2 main::c#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[2]:12 [ main::$6 ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ main::$9 ] : zp[2]:14 , 
-Potential registers zp[2]:5 [ main::$4 ] : zp[2]:5 , 
-Potential registers zp[2]:7 [ main::$7 ] : zp[2]:7 , 
-Potential registers zp[2]:3 [ main::$8 ] : zp[2]:3 , 
+Potential registers zp[2]:009 (0x09) [ main::line#10 main::line#2 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:011 (0x0b) [ main::c1#2 main::c1#1 ] : zp[1]:011 (0x0b) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ main::c#2 main::c#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[2]:012 (0x0c) [ main::$6 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ main::$9 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:005 (0x05) [ main::$4 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:007 (0x07) [ main::$7 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:003 (0x03) [ main::$8 ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 269.33: zp[1]:2 [ main::c#2 main::c#1 ] 202: zp[2]:3 [ main::$8 ] 151.5: zp[2]:5 [ main::$4 ] 101: zp[2]:7 [ main::$7 ] 31.67: zp[2]:9 [ main::line#10 main::line#2 ] 30.8: zp[1]:11 [ main::c1#2 main::c1#1 ] 22: zp[2]:12 [ main::$6 ] 22: zp[2]:14 [ main::$9 ] 
+Uplift Scope [main] 269.33: zp[1]:002 (0x02) [ main::c#2 main::c#1 ] 202: zp[2]:003 (0x03) [ main::$8 ] 151.5: zp[2]:005 (0x05) [ main::$4 ] 101: zp[2]:007 (0x07) [ main::$7 ] 31.67: zp[2]:009 (0x09) [ main::line#10 main::line#2 ] 30.8: zp[1]:011 (0x0b) [ main::c1#2 main::c1#1 ] 22: zp[2]:012 (0x0c) [ main::$6 ] 22: zp[2]:014 (0x0e) [ main::$9 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 9851 combination reg byte x [ main::c#2 main::c#1 ] zp[2]:3 [ main::$8 ] zp[2]:5 [ main::$4 ] zp[2]:7 [ main::$7 ] zp[2]:9 [ main::line#10 main::line#2 ] reg byte x [ main::c1#2 main::c1#1 ] zp[2]:12 [ main::$6 ] zp[2]:14 [ main::$9 ] 
+Uplifting [main] best 9851 combination reg byte x [ main::c#2 main::c#1 ] zp[2]:003 (0x03) [ main::$8 ] zp[2]:005 (0x05) [ main::$4 ] zp[2]:007 (0x07) [ main::$7 ] zp[2]:009 (0x09) [ main::line#10 main::line#2 ] reg byte x [ main::c1#2 main::c1#1 ] zp[2]:012 (0x0c) [ main::$6 ] zp[2]:014 (0x0e) [ main::$9 ] 
 Uplifting [] best 9851 combination 
-Coalescing zero page register [ zp[2]:12 [ main::$6 ] ] with [ zp[2]:14 [ main::$9 ] ] - score: 1
-Coalescing zero page register [ zp[2]:5 [ main::$4 ] ] with [ zp[2]:3 [ main::$8 ] ] - score: 1
-Allocated (was zp[2]:5) zp[2]:2 [ main::$4 main::$8 ]
-Allocated (was zp[2]:7) zp[2]:4 [ main::$7 ]
-Allocated (was zp[2]:12) zp[2]:6 [ main::$6 main::$9 ]
-Allocated (was zp[2]:9) zp[2]:8 [ main::line#10 main::line#2 ]
+Coalescing zero page register [ zp[2]:012 (0x0c) [ main::$6 ] ] with [ zp[2]:014 (0x0e) [ main::$9 ] ] - score: 1
+Coalescing zero page register [ zp[2]:005 (0x05) [ main::$4 ] ] with [ zp[2]:003 (0x03) [ main::$8 ] ] - score: 1
+Re-allocated zp[2]:005 (0x05) to zp[2]:002 (0x02) [ main::$4 main::$8 ] // 353.5
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ main::$7 ] // 101.0
+Re-allocated zp[2]:012 (0x0c) to zp[2]:006 (0x06) [ main::$6 main::$9 ] // 44.0
+Re-allocated zp[2]:009 (0x09) to zp[2]:008 (0x08) [ main::line#10 main::line#2 ] // 31.666666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-word-size-arrays.prg", type="prg", segments="Program"]
@@ -327,17 +324,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
-    .label __4 = 2
-    .label __6 = 6
+    // variables
+    // variables-zero-page
+    .label main__4 = 2
+    .label main__6 = 6
     .label line = 8
-    .label __7 = 4
-    .label __8 = 2
-    .label __9 = 6
+    .label main__7 = 4
+    .label main__8 = 2
+    .label main__9 = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::line#10 = 0 [phi:main->main::@1#0] -- vwuz1=vbuc1 
@@ -379,22 +386,22 @@ main: {
     txa
     clc
     adc.z line
-    sta.z __6
+    sta.z main__6
     lda #0
     adc.z line+1
-    sta.z __6+1
+    sta.z main__6+1
     // [7] main::$9 = main::screen + main::$6 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __9
+    lda.z main__9
     clc
     adc #<screen
-    sta.z __9
-    lda.z __9+1
+    sta.z main__9
+    lda.z main__9+1
     adc #>screen
-    sta.z __9+1
+    sta.z main__9+1
     // [8] *main::$9 = ' ' -- _deref_pbuz1=vbuc1 
     lda #' '
     ldy #0
-    sta (__9),y
+    sta (main__9),y
     // [9] main::c1#1 = ++ main::c1#2 -- vbuxx=_inc_vbuxx 
     inx
     // [3] phi from main::@6 to main::@5 [phi:main::@6->main::@5]
@@ -432,31 +439,31 @@ main: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z main__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z main__4+1
     // [14] main::$7 = main::screen+$28 + main::$4 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __4
+    lda.z main__4
     clc
     adc #<screen+$28
-    sta.z __7
-    lda.z __4+1
+    sta.z main__7
+    lda.z main__4+1
     adc #>screen+$28
-    sta.z __7+1
+    sta.z main__7+1
     // [15] main::$8 = main::screen + main::$4 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<screen
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>screen
-    sta.z __8+1
+    sta.z main__8+1
     // [16] *main::$8 = *main::$7 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__7),y
+    lda (main__7),y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // [17] main::c#1 = ++ main::c#2 -- vbuxx=_inc_vbuxx 
     inx
     // [10] phi from main::@3 to main::@2 [phi:main::@3->main::@2]
@@ -464,7 +471,8 @@ main: {
     // [10] phi main::c#2 = main::c#1 [phi:main::@3->main::@2#0] -- register_copy 
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -488,12 +496,11 @@ Relabelling long label __b2_from___b1 to __b4
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-void main()
-unsigned int main::$4 // zp[2]:2 151.5
-unsigned int main::$6 // zp[2]:6 22.0
-char *main::$7 // zp[2]:4 101.0
-char *main::$8 // zp[2]:2 202.0
-char *main::$9 // zp[2]:6 22.0
+unsigned int main::$4 // zp[2]:002 (0x02) 151.5
+unsigned int main::$6 // zp[2]:006 (0x06) 22.0
+char *main::$7 // zp[2]:004 (0x04) 101.0
+char *main::$8 // zp[2]:002 (0x02) 202.0
+char *main::$9 // zp[2]:006 (0x06) 22.0
 char main::c
 char main::c#1 // reg byte x 202.0
 char main::c#2 // reg byte x 67.33333333333333
@@ -501,22 +508,16 @@ char main::c1
 char main::c1#1 // reg byte x 22.0
 char main::c1#2 // reg byte x 8.8
 unsigned int main::line
-unsigned int main::line#10 // line zp[2]:8 9.666666666666666
-unsigned int main::line#2 // line zp[2]:8 22.0
+unsigned int main::line#10 // line zp[2]:008 (0x08) 9.666666666666666
+unsigned int main::line#2 // line zp[2]:008 (0x08) 22.0
 __constant char *main::screen = (char *) 1024
 
-zp[2]:8 [ main::line#10 main::line#2 ]
-reg byte x [ main::c1#2 main::c1#1 ]
-reg byte x [ main::c#2 main::c#1 ]
-zp[2]:6 [ main::$6 main::$9 ]
-zp[2]:2 [ main::$4 main::$8 ]
-zp[2]:4 [ main::$7 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 8941
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-word-size-arrays.prg", type="prg", segments="Program"]
@@ -526,17 +527,27 @@ Score: 8941
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
-    .label __4 = 2
-    .label __6 = 6
+    // variables
+    // variables-zero-page
+    .label main__4 = 2
+    .label main__6 = 6
     .label line = 8
-    .label __7 = 4
-    .label __8 = 2
-    .label __9 = 6
+    .label main__7 = 4
+    .label main__8 = 2
+    .label main__9 = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::line#10 = 0 [phi:main->main::@1#0] -- vwuz1=vbuc1 
     lda #<0
@@ -575,23 +586,23 @@ main: {
     txa
     clc
     adc.z line
-    sta.z __6
+    sta.z main__6
     lda #0
     adc.z line+1
-    sta.z __6+1
+    sta.z main__6+1
     // screen[line+c] = ' '
     // [7] main::$9 = main::screen + main::$6 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __9
+    lda.z main__9
     clc
     adc #<screen
-    sta.z __9
-    lda.z __9+1
+    sta.z main__9
+    lda.z main__9+1
     adc #>screen
-    sta.z __9+1
+    sta.z main__9+1
     // [8] *main::$9 = ' ' -- _deref_pbuz1=vbuc1 
     lda #' '
     ldy #0
-    sta (__9),y
+    sta (main__9),y
     // for (byte c=0; c<40; ++c)
     // [9] main::c1#1 = ++ main::c1#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -628,31 +639,31 @@ main: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z main__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z main__4+1
     // screen[line+c] = screen[line+c+40]
     // [14] main::$7 = main::screen+$28 + main::$4 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __4
+    lda.z main__4
     clc
     adc #<screen+$28
-    sta.z __7
-    lda.z __4+1
+    sta.z main__7
+    lda.z main__4+1
     adc #>screen+$28
-    sta.z __7+1
+    sta.z main__7+1
     // [15] main::$8 = main::screen + main::$4 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<screen
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>screen
-    sta.z __8+1
+    sta.z main__8+1
     // [16] *main::$8 = *main::$7 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__7),y
-    sta (__8),y
+    lda (main__7),y
+    sta (main__8),y
     // for (byte c=0; c<40; ++c)
     // [17] main::c#1 = ++ main::c#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -660,5 +671,28 @@ main: {
     // [10] phi main::c#2 = main::c#1 [phi:main::@3->main::@2#0] -- register_copy 
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::$4 // zp[2]:002 (0x02) 151.5
+unsigned int main::$6 // zp[2]:006 (0x06) 22.0
+char *main::$7 // zp[2]:004 (0x04) 101.0
+char *main::$8 // zp[2]:002 (0x02) 202.0
+char *main::$9 // zp[2]:006 (0x06) 22.0
+char main::c#1 // reg byte x 202.0
+char main::c#2 // reg byte x 67.33333333333333
+char main::c1#1 // reg byte x 22.0
+char main::c1#2 // reg byte x 8.8
+unsigned int main::line#10 // line zp[2]:008 (0x08) 9.666666666666666
+unsigned int main::line#2 // line zp[2]:008 (0x08) 22.0
+
+zp[2]:008 (0x08) [ main::line#10 main::line#2 ]
+zp[2]:006 (0x06) [ main::$6 main::$9 ]
+zp[2]:002 (0x02) [ main::$4 main::$8 ]
+zp[2]:004 (0x04) [ main::$7 ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

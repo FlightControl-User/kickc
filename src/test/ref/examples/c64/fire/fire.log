@@ -379,8 +379,6 @@ __constant struct MOS6581_SID * const SID = (struct MOS6581_SID *)$d400
 __constant const char SID_CONTROL_NOISE = $80
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
 __constant const char YELLOW = 7
-void __start()
-void fillscreen(char *screen , char fill)
 bool fillscreen::$0
 char fillscreen::fill
 char fillscreen::fill#0
@@ -401,7 +399,6 @@ char *fillscreen::screen#3
 char *fillscreen::screen#4
 char *fillscreen::screen#5
 char *fillscreen::screen#6
-void fire(char *screenbase)
 char *fire::$0
 char *fire::$1
 char *fire::$10
@@ -461,7 +458,6 @@ char fire::sid_rnd1_return#0
 char fire::sid_rnd1_return#1
 char fire::sid_rnd1_return#2
 char fire::sid_rnd1_return#3
-void main()
 char main::$7
 char main::$9
 number main::toD0181_$0
@@ -502,7 +498,6 @@ char main::toD0182_return#3
 char *main::toD0182_screen
 char *main::toD0182_screen#0
 char *main::toD0182_screen#1
-void makecharset(char *charset)
 char *makecharset::$0
 bool makecharset::$1
 number makecharset::$10
@@ -1046,6 +1041,9 @@ Adding NOP phi() at start of makecharset::@8
 Adding NOP phi() at start of fire::sid_rnd1_@return
 CALL GRAPH
 Calls in [main] to fillscreen:3 fillscreen:5 fillscreen:7 fillscreen:9 makecharset:14 fire:18 fire:23 
+Calls in [fillscreen] to 
+Calls in [makecharset] to 
+Calls in [fire] to 
 
 Created 20 initial phi equivalence classes
 Coalesced [29] fillscreen::screen#7 = fillscreen::screen#6
@@ -1296,7 +1294,6 @@ fire::@4: scope:[fire]  from fire::@2 fire::@5
 
 
 VARIABLE REGISTER WEIGHTS
-void fillscreen(char *screen , char fill)
 char fillscreen::fill
 char fillscreen::fill#5 // 16.833333333333332
 unsigned int fillscreen::i
@@ -1306,7 +1303,6 @@ char *fillscreen::screen
 char *fillscreen::screen#4 // 67.33333333333333
 char *fillscreen::screen#5 // 157.0
 char *fillscreen::screen#6 // 11.0
-void fire(char *screenbase)
 char fire::$13 // 20002.0
 char fire::$14 // 20002.0
 char fire::$4 // 20002.0
@@ -1332,14 +1328,12 @@ char *fire::screen#4 // 2736.7272727272725
 char *fire::screenbase
 char fire::sid_rnd1_return
 char fire::sid_rnd1_return#0 // 20002.0
-void main()
 char *main::toD0181_gfx
 char main::toD0181_return
 char *main::toD0181_screen
 char *main::toD0182_gfx
 char main::toD0182_return
 char *main::toD0182_screen
-void makecharset(char *charset)
 char makecharset::$11 // 20002.0
 char makecharset::$12 // 20002.0
 char makecharset::$13 // 20002.0
@@ -1434,35 +1428,35 @@ Complete equivalence classes
 [ fire::$4 ]
 [ fire::$5 ]
 [ fire::$6 ]
-Allocated zp[1]:2 [ fire::c#2 fire::c#0 fire::c#1 ]
-Allocated zp[1]:3 [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
-Allocated zp[1]:4 [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
-Allocated zp[2]:5 [ fire::buffer#4 fire::buffer#2 ]
-Allocated zp[2]:7 [ fire::buffer#10 fire::buffer#3 ]
-Allocated zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ]
-Allocated zp[1]:10 [ makecharset::$11 ]
-Allocated zp[1]:11 [ makecharset::$12 ]
-Allocated zp[1]:12 [ makecharset::$13 ]
-Allocated zp[1]:13 [ fire::sid_rnd1_return#0 ]
-Allocated zp[1]:14 [ fire::$13 ]
-Allocated zp[1]:15 [ fire::$14 ]
-Allocated zp[1]:16 [ fire::$4 ]
-Allocated zp[1]:17 [ fire::$5 ]
-Allocated zp[1]:18 [ fire::$6 ]
-Allocated zp[2]:19 [ fire::screen#10 fire::screen#1 fire::screen#3 ]
-Allocated zp[2]:21 [ fire::screen#4 fire::screen#12 fire::screen#2 ]
-Allocated zp[1]:23 [ makecharset::i#2 makecharset::i#1 ]
-Allocated zp[2]:24 [ makecharset::$17 ]
-Allocated zp[2]:26 [ makecharset::$15 ]
-Allocated zp[2]:28 [ makecharset::$16 ]
-Allocated zp[2]:30 [ makecharset::$18 ]
-Allocated zp[1]:32 [ makecharset::c#2 makecharset::c#1 ]
-Allocated zp[2]:33 [ makecharset::font#2 makecharset::font#1 ]
-Allocated zp[2]:35 [ makecharset::font1#2 makecharset::font1#1 ]
-Allocated zp[2]:37 [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ]
-Allocated zp[2]:39 [ fillscreen::i#2 fillscreen::i#1 ]
-Allocated zp[1]:41 [ fillscreen::fill#5 ]
-Allocated zp[2]:42 [ fire::screen#0 ]
+Allocated to zp[1]:002 (0x02) [ fire::c#2 fire::c#0 fire::c#1 ] // 70007.0
+Allocated to zp[1]:003 (0x03) [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] // 42755.4
+Allocated to zp[1]:004 (0x04) [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] // 37587.16666666667
+Allocated to zp[2]:005 (0x05) [ fire::buffer#4 fire::buffer#2 ] // 27502.75
+Allocated to zp[2]:007 (0x07) [ fire::buffer#10 fire::buffer#3 ] // 26252.625
+Allocated to zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ] // 24002.4
+Allocated to zp[1]:010 (0x0a) [ makecharset::$11 ] // 20002.0
+Allocated to zp[1]:011 (0x0b) [ makecharset::$12 ] // 20002.0
+Allocated to zp[1]:012 (0x0c) [ makecharset::$13 ] // 20002.0
+Allocated to zp[1]:013 (0x0d) [ fire::sid_rnd1_return#0 ] // 20002.0
+Allocated to zp[1]:014 (0x0e) [ fire::$13 ] // 20002.0
+Allocated to zp[1]:015 (0x0f) [ fire::$14 ] // 20002.0
+Allocated to zp[1]:016 (0x10) [ fire::$4 ] // 20002.0
+Allocated to zp[1]:017 (0x11) [ fire::$5 ] // 20002.0
+Allocated to zp[1]:018 (0x12) [ fire::$6 ] // 20002.0
+Allocated to zp[2]:019 (0x13) [ fire::screen#10 fire::screen#1 fire::screen#3 ] // 14503.57142857143
+Allocated to zp[2]:021 (0x15) [ fire::screen#4 fire::screen#12 fire::screen#2 ] // 12939.727272727272
+Allocated to zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ] // 2780.0555555555557
+Allocated to zp[2]:024 (0x18) [ makecharset::$17 ] // 2002.0
+Allocated to zp[2]:026 (0x1a) [ makecharset::$15 ] // 2002.0
+Allocated to zp[2]:028 (0x1c) [ makecharset::$16 ] // 2002.0
+Allocated to zp[2]:030 (0x1e) [ makecharset::$18 ] // 2002.0
+Allocated to zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ] // 692.6666666666667
+Allocated to zp[2]:033 (0x21) [ makecharset::font#2 makecharset::font#1 ] // 336.66666666666663
+Allocated to zp[2]:035 (0x23) [ makecharset::font1#2 makecharset::font1#1 ] // 336.66666666666663
+Allocated to zp[2]:037 (0x25) [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] // 235.33333333333331
+Allocated to zp[2]:039 (0x27) [ fillscreen::i#2 fillscreen::i#1 ] // 218.83333333333331
+Allocated to zp[1]:041 (0x29) [ fillscreen::fill#5 ] // 16.833333333333332
+Allocated to zp[2]:042 (0x2a) [ fire::screen#0 ] // 13.466666666666667
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = BLACK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BG_COLOR) = BLACK [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -1471,30 +1465,30 @@ Statement [11] *((char *)SID+OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL) = SID_CONTRO
 Statement [17] *D018 = main::toD0181_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [20] *D018 = main::toD0182_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [23] *fillscreen::screen#5 = fillscreen::fill#5 [ fillscreen::fill#5 fillscreen::screen#5 fillscreen::i#2 ] ( fillscreen:3 [ fillscreen::fill#5 fillscreen::screen#5 fillscreen::i#2 ] { }  fillscreen:5 [ fillscreen::fill#5 fillscreen::screen#5 fillscreen::i#2 ] { }  fillscreen:7 [ fillscreen::fill#5 fillscreen::screen#5 fillscreen::i#2 ] { }  fillscreen:9 [ fillscreen::fill#5 fillscreen::screen#5 fillscreen::i#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:41 [ fillscreen::fill#5 ]
+Removing always clobbered register reg byte y as potential for zp[1]:041 (0x29) [ fillscreen::fill#5 ]
 Statement [26] if(fillscreen::i#1!=$3e8) goto fillscreen::@1 [ fillscreen::fill#5 fillscreen::screen#4 fillscreen::i#1 ] ( fillscreen:3 [ fillscreen::fill#5 fillscreen::screen#4 fillscreen::i#1 ] { }  fillscreen:5 [ fillscreen::fill#5 fillscreen::screen#4 fillscreen::i#1 ] { }  fillscreen:7 [ fillscreen::fill#5 fillscreen::screen#4 fillscreen::i#1 ] { }  fillscreen:9 [ fillscreen::fill#5 fillscreen::screen#4 fillscreen::i#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:41 [ fillscreen::fill#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:041 (0x29) [ fillscreen::fill#5 ]
 Statement [30] if(makecharset::font#2!=CHARSET+1*8) goto makecharset::@2 [ makecharset::font#2 ] ( makecharset:13 [ makecharset::font#2 ] { }  ) always clobbers reg byte a 
 Statement [32] if(makecharset::font1#2!=CHARSET+$100*8) goto makecharset::@4 [ makecharset::font1#2 ] ( makecharset:13 [ makecharset::font1#2 ] { }  ) always clobbers reg byte a 
 Statement [41] makecharset::$17 = (unsigned int)makecharset::c#2 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$17 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$17 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:32 [ makecharset::c#2 makecharset::c#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:23 [ makecharset::i#2 makecharset::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
 Statement [42] makecharset::$15 = makecharset::$17 << 3 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$15 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$15 ] { }  ) always clobbers reg byte a 
 Statement [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$16 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$16 ] { }  ) always clobbers reg byte a 
 Statement [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$18 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 makecharset::b#2 makecharset::$18 ] { }  ) always clobbers reg byte a 
 Statement [45] *makecharset::$18 = makecharset::b#2 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::bc#3 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:32 [ makecharset::c#2 makecharset::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:23 [ makecharset::i#2 makecharset::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
 Statement [47] makecharset::bc#1 = makecharset::bc#3 + makecharset::c#2 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#1 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ]
 Statement [49] makecharset::bc#2 = makecharset::bc#1 - $40 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#2 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#2 ] { }  ) always clobbers reg byte a reg byte x 
-Removing always clobbered register reg byte x as potential for zp[1]:32 [ makecharset::c#2 makecharset::c#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:23 [ makecharset::i#2 makecharset::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:4 [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:004 (0x04) [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
 Statement [50] makecharset::$11 = makecharset::i#2 & 1 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#2 makecharset::$11 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#2 makecharset::$11 ] { }  ) always clobbers reg byte a 
 Statement [51] makecharset::$12 = makecharset::ii#2 + makecharset::$11 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#2 makecharset::$12 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::b#2 makecharset::bc#2 makecharset::$12 ] { }  ) always clobbers reg byte a 
 Statement [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::bc#2 makecharset::b#1 ] ( makecharset:13 [ makecharset::c#2 makecharset::i#2 makecharset::ii#2 makecharset::bc#2 makecharset::b#1 ] { }  ) always clobbers reg byte a 
@@ -1552,95 +1546,89 @@ Statement [78] fire::c#0 = fire::$6 >> 2 [ fire::screen#0 fire::buffer#4 fire::s
 Statement [80] fire::c#1 = fire::c#0 - 3 [ fire::screen#0 fire::buffer#4 fire::screen#4 fire::c#1 ] ( fire:15 [ fire::screen#0 fire::buffer#4 fire::screen#4 fire::c#1 ] { }  fire:18 [ fire::screen#0 fire::buffer#4 fire::screen#4 fire::c#1 ] { }  ) always clobbers reg byte a 
 Statement [82] *fire::buffer#4 = fire::c#2 [ fire::screen#0 fire::buffer#4 fire::screen#4 ] ( fire:15 [ fire::screen#0 fire::buffer#4 fire::screen#4 ] { }  fire:18 [ fire::screen#0 fire::buffer#4 fire::screen#4 ] { }  ) always clobbers reg byte y 
 Statement [83] *fire::screen#4 = *fire::buffer#4 [ fire::screen#0 fire::buffer#4 fire::screen#4 ] ( fire:15 [ fire::screen#0 fire::buffer#4 fire::screen#4 ] { }  fire:18 [ fire::screen#0 fire::buffer#4 fire::screen#4 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:41 [ fillscreen::fill#5 ] : zp[1]:41 , reg byte x , 
-Potential registers zp[2]:37 [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] : zp[2]:37 , 
-Potential registers zp[2]:39 [ fillscreen::i#2 fillscreen::i#1 ] : zp[2]:39 , 
-Potential registers zp[2]:33 [ makecharset::font#2 makecharset::font#1 ] : zp[2]:33 , 
-Potential registers zp[2]:35 [ makecharset::font1#2 makecharset::font1#1 ] : zp[2]:35 , 
-Potential registers zp[1]:32 [ makecharset::c#2 makecharset::c#1 ] : zp[1]:32 , 
-Potential registers zp[1]:23 [ makecharset::i#2 makecharset::i#1 ] : zp[1]:23 , 
-Potential registers zp[1]:3 [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] : zp[1]:3 , reg byte x , 
-Potential registers zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ] : zp[1]:9 , reg byte y , 
-Potential registers zp[1]:4 [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] : zp[1]:4 , reg byte y , 
-Potential registers zp[2]:42 [ fire::screen#0 ] : zp[2]:42 , 
-Potential registers zp[2]:5 [ fire::buffer#4 fire::buffer#2 ] : zp[2]:5 , 
-Potential registers zp[2]:21 [ fire::screen#4 fire::screen#12 fire::screen#2 ] : zp[2]:21 , 
-Potential registers zp[2]:7 [ fire::buffer#10 fire::buffer#3 ] : zp[2]:7 , 
-Potential registers zp[2]:19 [ fire::screen#10 fire::screen#1 fire::screen#3 ] : zp[2]:19 , 
-Potential registers zp[1]:2 [ fire::c#2 fire::c#0 fire::c#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:24 [ makecharset::$17 ] : zp[2]:24 , 
-Potential registers zp[2]:26 [ makecharset::$15 ] : zp[2]:26 , 
-Potential registers zp[2]:28 [ makecharset::$16 ] : zp[2]:28 , 
-Potential registers zp[2]:30 [ makecharset::$18 ] : zp[2]:30 , 
-Potential registers zp[1]:10 [ makecharset::$11 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ makecharset::$12 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ makecharset::$13 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ fire::sid_rnd1_return#0 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ fire::$13 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ fire::$14 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ fire::$4 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ fire::$5 ] : zp[1]:17 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ fire::$6 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:041 (0x29) [ fillscreen::fill#5 ] : zp[1]:041 (0x29) , reg byte x , 
+Potential registers zp[2]:037 (0x25) [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] : zp[2]:037 (0x25) , 
+Potential registers zp[2]:039 (0x27) [ fillscreen::i#2 fillscreen::i#1 ] : zp[2]:039 (0x27) , 
+Potential registers zp[2]:033 (0x21) [ makecharset::font#2 makecharset::font#1 ] : zp[2]:033 (0x21) , 
+Potential registers zp[2]:035 (0x23) [ makecharset::font1#2 makecharset::font1#1 ] : zp[2]:035 (0x23) , 
+Potential registers zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ] : zp[1]:032 (0x20) , 
+Potential registers zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ] : zp[1]:023 (0x17) , 
+Potential registers zp[1]:003 (0x03) [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] : zp[1]:003 (0x03) , reg byte x , 
+Potential registers zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ] : zp[1]:009 (0x09) , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] : zp[1]:004 (0x04) , reg byte y , 
+Potential registers zp[2]:042 (0x2a) [ fire::screen#0 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[2]:005 (0x05) [ fire::buffer#4 fire::buffer#2 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:021 (0x15) [ fire::screen#4 fire::screen#12 fire::screen#2 ] : zp[2]:021 (0x15) , 
+Potential registers zp[2]:007 (0x07) [ fire::buffer#10 fire::buffer#3 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:019 (0x13) [ fire::screen#10 fire::screen#1 fire::screen#3 ] : zp[2]:019 (0x13) , 
+Potential registers zp[1]:002 (0x02) [ fire::c#2 fire::c#0 fire::c#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:024 (0x18) [ makecharset::$17 ] : zp[2]:024 (0x18) , 
+Potential registers zp[2]:026 (0x1a) [ makecharset::$15 ] : zp[2]:026 (0x1a) , 
+Potential registers zp[2]:028 (0x1c) [ makecharset::$16 ] : zp[2]:028 (0x1c) , 
+Potential registers zp[2]:030 (0x1e) [ makecharset::$18 ] : zp[2]:030 (0x1e) , 
+Potential registers zp[1]:010 (0x0a) [ makecharset::$11 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ makecharset::$12 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ makecharset::$13 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ fire::sid_rnd1_return#0 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ fire::$13 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ fire::$14 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ fire::$4 ] : zp[1]:016 (0x10) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:017 (0x11) [ fire::$5 ] : zp[1]:017 (0x11) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ fire::$6 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fire] 70,007: zp[1]:2 [ fire::c#2 fire::c#0 fire::c#1 ] 27,502.75: zp[2]:5 [ fire::buffer#4 fire::buffer#2 ] 26,252.62: zp[2]:7 [ fire::buffer#10 fire::buffer#3 ] 20,002: zp[1]:13 [ fire::sid_rnd1_return#0 ] 20,002: zp[1]:14 [ fire::$13 ] 20,002: zp[1]:15 [ fire::$14 ] 20,002: zp[1]:16 [ fire::$4 ] 20,002: zp[1]:17 [ fire::$5 ] 20,002: zp[1]:18 [ fire::$6 ] 14,503.57: zp[2]:19 [ fire::screen#10 fire::screen#1 fire::screen#3 ] 12,939.73: zp[2]:21 [ fire::screen#4 fire::screen#12 fire::screen#2 ] 13.47: zp[2]:42 [ fire::screen#0 ] 
-Uplift Scope [makecharset] 42,755.4: zp[1]:3 [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] 37,587.17: zp[1]:4 [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] 24,002.4: zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ] 20,002: zp[1]:10 [ makecharset::$11 ] 20,002: zp[1]:11 [ makecharset::$12 ] 20,002: zp[1]:12 [ makecharset::$13 ] 2,780.06: zp[1]:23 [ makecharset::i#2 makecharset::i#1 ] 2,002: zp[2]:24 [ makecharset::$17 ] 2,002: zp[2]:26 [ makecharset::$15 ] 2,002: zp[2]:28 [ makecharset::$16 ] 2,002: zp[2]:30 [ makecharset::$18 ] 692.67: zp[1]:32 [ makecharset::c#2 makecharset::c#1 ] 336.67: zp[2]:33 [ makecharset::font#2 makecharset::font#1 ] 336.67: zp[2]:35 [ makecharset::font1#2 makecharset::font1#1 ] 
-Uplift Scope [fillscreen] 235.33: zp[2]:37 [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] 218.83: zp[2]:39 [ fillscreen::i#2 fillscreen::i#1 ] 16.83: zp[1]:41 [ fillscreen::fill#5 ] 
+Uplift Scope [fire] 70,007: zp[1]:002 (0x02) [ fire::c#2 fire::c#0 fire::c#1 ] 27,502.75: zp[2]:005 (0x05) [ fire::buffer#4 fire::buffer#2 ] 26,252.62: zp[2]:007 (0x07) [ fire::buffer#10 fire::buffer#3 ] 20,002: zp[1]:013 (0x0d) [ fire::sid_rnd1_return#0 ] 20,002: zp[1]:014 (0x0e) [ fire::$13 ] 20,002: zp[1]:015 (0x0f) [ fire::$14 ] 20,002: zp[1]:016 (0x10) [ fire::$4 ] 20,002: zp[1]:017 (0x11) [ fire::$5 ] 20,002: zp[1]:018 (0x12) [ fire::$6 ] 14,503.57: zp[2]:019 (0x13) [ fire::screen#10 fire::screen#1 fire::screen#3 ] 12,939.73: zp[2]:021 (0x15) [ fire::screen#4 fire::screen#12 fire::screen#2 ] 13.47: zp[2]:042 (0x2a) [ fire::screen#0 ] 
+Uplift Scope [makecharset] 42,755.4: zp[1]:003 (0x03) [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] 37,587.17: zp[1]:004 (0x04) [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] 24,002.4: zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ] 20,002: zp[1]:010 (0x0a) [ makecharset::$11 ] 20,002: zp[1]:011 (0x0b) [ makecharset::$12 ] 20,002: zp[1]:012 (0x0c) [ makecharset::$13 ] 2,780.06: zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ] 2,002: zp[2]:024 (0x18) [ makecharset::$17 ] 2,002: zp[2]:026 (0x1a) [ makecharset::$15 ] 2,002: zp[2]:028 (0x1c) [ makecharset::$16 ] 2,002: zp[2]:030 (0x1e) [ makecharset::$18 ] 692.67: zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ] 336.67: zp[2]:033 (0x21) [ makecharset::font#2 makecharset::font#1 ] 336.67: zp[2]:035 (0x23) [ makecharset::font1#2 makecharset::font1#1 ] 
+Uplift Scope [fillscreen] 235.33: zp[2]:037 (0x25) [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] 218.83: zp[2]:039 (0x27) [ fillscreen::i#2 fillscreen::i#1 ] 16.83: zp[1]:041 (0x29) [ fillscreen::fill#5 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [fire] best 147152 combination reg byte a [ fire::c#2 fire::c#0 fire::c#1 ] zp[2]:5 [ fire::buffer#4 fire::buffer#2 ] zp[2]:7 [ fire::buffer#10 fire::buffer#3 ] reg byte a [ fire::sid_rnd1_return#0 ] reg byte a [ fire::$13 ] reg byte a [ fire::$14 ] zp[1]:16 [ fire::$4 ] zp[1]:17 [ fire::$5 ] zp[1]:18 [ fire::$6 ] zp[2]:19 [ fire::screen#10 fire::screen#1 fire::screen#3 ] zp[2]:21 [ fire::screen#4 fire::screen#12 fire::screen#2 ] zp[2]:42 [ fire::screen#0 ] 
+Uplifting [fire] best 147152 combination reg byte a [ fire::c#2 fire::c#0 fire::c#1 ] zp[2]:005 (0x05) [ fire::buffer#4 fire::buffer#2 ] zp[2]:007 (0x07) [ fire::buffer#10 fire::buffer#3 ] reg byte a [ fire::sid_rnd1_return#0 ] reg byte a [ fire::$13 ] reg byte a [ fire::$14 ] zp[1]:016 (0x10) [ fire::$4 ] zp[1]:017 (0x11) [ fire::$5 ] zp[1]:018 (0x12) [ fire::$6 ] zp[2]:019 (0x13) [ fire::screen#10 fire::screen#1 fire::screen#3 ] zp[2]:021 (0x15) [ fire::screen#4 fire::screen#12 fire::screen#2 ] zp[2]:042 (0x2a) [ fire::screen#0 ] 
 Limited combination testing to 100 combinations of 16384 possible.
-Uplifting [makecharset] best 120752 combination reg byte x [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] reg byte y [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ] reg byte a [ makecharset::$11 ] reg byte a [ makecharset::$12 ] zp[1]:12 [ makecharset::$13 ] zp[1]:23 [ makecharset::i#2 makecharset::i#1 ] zp[2]:24 [ makecharset::$17 ] zp[2]:26 [ makecharset::$15 ] zp[2]:28 [ makecharset::$16 ] zp[2]:30 [ makecharset::$18 ] zp[1]:32 [ makecharset::c#2 makecharset::c#1 ] zp[2]:33 [ makecharset::font#2 makecharset::font#1 ] zp[2]:35 [ makecharset::font1#2 makecharset::font1#1 ] 
+Uplifting [makecharset] best 120752 combination reg byte x [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ] reg byte y [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ] zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ] reg byte a [ makecharset::$11 ] reg byte a [ makecharset::$12 ] zp[1]:012 (0x0c) [ makecharset::$13 ] zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ] zp[2]:024 (0x18) [ makecharset::$17 ] zp[2]:026 (0x1a) [ makecharset::$15 ] zp[2]:028 (0x1c) [ makecharset::$16 ] zp[2]:030 (0x1e) [ makecharset::$18 ] zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ] zp[2]:033 (0x21) [ makecharset::font#2 makecharset::font#1 ] zp[2]:035 (0x23) [ makecharset::font1#2 makecharset::font1#1 ] 
 Limited combination testing to 100 combinations of 512 possible.
-Uplifting [fillscreen] best 120730 combination zp[2]:37 [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] zp[2]:39 [ fillscreen::i#2 fillscreen::i#1 ] reg byte x [ fillscreen::fill#5 ] 
+Uplifting [fillscreen] best 120730 combination zp[2]:037 (0x25) [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] zp[2]:039 (0x27) [ fillscreen::i#2 fillscreen::i#1 ] reg byte x [ fillscreen::fill#5 ] 
 Uplifting [MOS6526_CIA] best 120730 combination 
 Uplifting [MOS6569_VICII] best 120730 combination 
 Uplifting [MOS6581_SID] best 120730 combination 
 Uplifting [main] best 120730 combination 
 Uplifting [] best 120730 combination 
-Attempting to uplift remaining variables inzp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ]
-Uplifting [makecharset] best 120730 combination zp[1]:9 [ makecharset::ii#2 makecharset::ii#1 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ makecharset::$13 ]
-Uplifting [makecharset] best 120730 combination zp[1]:12 [ makecharset::$13 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ fire::$4 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ]
+Uplifting [makecharset] best 120730 combination zp[1]:009 (0x09) [ makecharset::ii#2 makecharset::ii#1 ] 
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ makecharset::$13 ]
+Uplifting [makecharset] best 120730 combination zp[1]:012 (0x0c) [ makecharset::$13 ] 
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ fire::$4 ]
 Uplifting [fire] best 120130 combination reg byte a [ fire::$4 ] 
-Attempting to uplift remaining variables inzp[1]:17 [ fire::$5 ]
+Attempting to uplift remaining variables inzp[1]:017 (0x11) [ fire::$5 ]
 Uplifting [fire] best 119530 combination reg byte a [ fire::$5 ] 
-Attempting to uplift remaining variables inzp[1]:18 [ fire::$6 ]
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ fire::$6 ]
 Uplifting [fire] best 118930 combination reg byte a [ fire::$6 ] 
-Attempting to uplift remaining variables inzp[1]:23 [ makecharset::i#2 makecharset::i#1 ]
-Uplifting [makecharset] best 118930 combination zp[1]:23 [ makecharset::i#2 makecharset::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:32 [ makecharset::c#2 makecharset::c#1 ]
-Uplifting [makecharset] best 118930 combination zp[1]:32 [ makecharset::c#2 makecharset::c#1 ] 
-Coalescing zero page register [ zp[2]:42 [ fire::screen#0 ] ] with [ zp[2]:19 [ fire::screen#10 fire::screen#1 fire::screen#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:24 [ makecharset::$17 ] ] with [ zp[2]:26 [ makecharset::$15 ] ] - score: 1
-Coalescing zero page register [ zp[2]:28 [ makecharset::$16 ] ] with [ zp[2]:30 [ makecharset::$18 ] ] - score: 1
-Coalescing zero page register [ zp[2]:24 [ makecharset::$17 makecharset::$15 ] ] with [ zp[2]:28 [ makecharset::$16 makecharset::$18 ] ] - score: 1
-Coalescing zero page register [ zp[2]:33 [ makecharset::font#2 makecharset::font#1 ] ] with [ zp[2]:37 [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] ]
-Coalescing zero page register [ zp[2]:35 [ makecharset::font1#2 makecharset::font1#1 ] ] with [ zp[2]:39 [ fillscreen::i#2 fillscreen::i#1 ] ]
-Coalescing zero page register [ zp[2]:24 [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 ] ] with [ zp[2]:42 [ fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ] ]
-Coalescing zero page register [ zp[2]:5 [ fire::buffer#4 fire::buffer#2 ] ] with [ zp[2]:33 [ makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] ]
-Coalescing zero page register [ zp[2]:21 [ fire::screen#4 fire::screen#12 fire::screen#2 ] ] with [ zp[2]:35 [ makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ] ]
-Allocated (was zp[2]:5) zp[2]:2 [ fire::buffer#4 fire::buffer#2 makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ]
-Allocated (was zp[2]:7) zp[2]:4 [ fire::buffer#10 fire::buffer#3 ]
-Allocated (was zp[1]:9) zp[1]:6 [ makecharset::ii#2 makecharset::ii#1 ]
-Allocated (was zp[2]:24) zp[2]:7 [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ]
-Allocated (was zp[1]:12) zp[1]:9 [ makecharset::$13 ]
-Allocated (was zp[2]:21) zp[2]:10 [ fire::screen#4 fire::screen#12 fire::screen#2 makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ]
-Allocated (was zp[1]:23) zp[1]:12 [ makecharset::i#2 makecharset::i#1 ]
-Allocated (was zp[1]:32) zp[1]:13 [ makecharset::c#2 makecharset::c#1 ]
+Attempting to uplift remaining variables inzp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ]
+Uplifting [makecharset] best 118930 combination zp[1]:023 (0x17) [ makecharset::i#2 makecharset::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ]
+Uplifting [makecharset] best 118930 combination zp[1]:032 (0x20) [ makecharset::c#2 makecharset::c#1 ] 
+Coalescing zero page register [ zp[2]:042 (0x2a) [ fire::screen#0 ] ] with [ zp[2]:019 (0x13) [ fire::screen#10 fire::screen#1 fire::screen#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:024 (0x18) [ makecharset::$17 ] ] with [ zp[2]:026 (0x1a) [ makecharset::$15 ] ] - score: 1
+Coalescing zero page register [ zp[2]:028 (0x1c) [ makecharset::$16 ] ] with [ zp[2]:030 (0x1e) [ makecharset::$18 ] ] - score: 1
+Coalescing zero page register [ zp[2]:024 (0x18) [ makecharset::$17 makecharset::$15 ] ] with [ zp[2]:028 (0x1c) [ makecharset::$16 makecharset::$18 ] ] - score: 1
+Coalescing zero page register [ zp[2]:033 (0x21) [ makecharset::font#2 makecharset::font#1 ] ] with [ zp[2]:037 (0x25) [ fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] ]
+Coalescing zero page register [ zp[2]:035 (0x23) [ makecharset::font1#2 makecharset::font1#1 ] ] with [ zp[2]:039 (0x27) [ fillscreen::i#2 fillscreen::i#1 ] ]
+Coalescing zero page register [ zp[2]:024 (0x18) [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 ] ] with [ zp[2]:042 (0x2a) [ fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ] ]
+Coalescing zero page register [ zp[2]:005 (0x05) [ fire::buffer#4 fire::buffer#2 ] ] with [ zp[2]:033 (0x21) [ makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] ]
+Coalescing zero page register [ zp[2]:021 (0x15) [ fire::screen#4 fire::screen#12 fire::screen#2 ] ] with [ zp[2]:035 (0x23) [ makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ] ]
+Re-allocated zp[2]:005 (0x05) to zp[2]:002 (0x02) [ fire::buffer#4 fire::buffer#2 makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ] // 28074.75
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ fire::buffer#10 fire::buffer#3 ] // 26252.625
+Re-allocated zp[1]:009 (0x09) to zp[1]:006 (0x06) [ makecharset::ii#2 makecharset::ii#1 ] // 24002.4
+Re-allocated zp[2]:024 (0x18) to zp[2]:007 (0x07) [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ] // 22525.038095238095
+Re-allocated zp[1]:012 (0x0c) to zp[1]:009 (0x09) [ makecharset::$13 ] // 20002.0
+Re-allocated zp[2]:021 (0x15) to zp[2]:010 (0x0a) [ fire::screen#4 fire::screen#12 fire::screen#2 makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ] // 13495.227272727272
+Re-allocated zp[1]:023 (0x17) to zp[1]:012 (0x0c) [ makecharset::i#2 makecharset::i#1 ] // 2780.0555555555557
+Re-allocated zp[1]:032 (0x20) to zp[1]:013 (0x0d) [ makecharset::c#2 makecharset::c#1 ] // 692.6666666666667
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A KickC version of the fire routine from the CC65 samples
-// (w)2002 by groepaz/hitmen
-// Cleanup and porting to CC65 by Ullrich von Bassewitz and Greg King .
-// Ported to KickC by Jesper Gravgaard.
-// Original source https://github.com/cc65/cc65/blob/master/samples/fire.c
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fire.prg", type="prg", segments="Program"]
@@ -1650,17 +1638,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A KickC version of the fire routine from the CC65 samples
+// (w)2002 by groepaz/hitmen
+// Cleanup and porting to CC65 by Ullrich von Bassewitz and Greg King .
+// Ported to KickC by Jesper Gravgaard.
+// Original source https://github.com/cc65/cc65/blob/master/samples/fire.c
+  // Global constants and variables
+  // constants
   /// SID Channel Control Register Noise Waveform
-  .const SID_CONTROL_NOISE = $80
+  .label SID_CONTROL_NOISE = $80
   /// The colors of the C64
-  .const BLACK = 0
-  .const YELLOW = 7
-  .const OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
-  .const OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL = $12
-  .const OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label BLACK = 0
+  .label YELLOW = 7
+  .label OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
+  .label OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL = $12
+  .label OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -1674,11 +1670,18 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label SCREEN2 = $3c00
   .label BUFFER = $4000
   .label CHARSET = $3000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN1&$3fff)*4)|(>CHARSET)/4&$f
     .const toD0182_return = (>(SCREEN2&$3fff)*4)|(>CHARSET)/4&$f
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [1] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = BLACK -- _deref_pbuc1=vbuc2 
@@ -1814,10 +1817,15 @@ main: {
     sta D018
     jmp __b1_from___b4
 }
+  // code segment
+.segment Code
   // fillscreen
 // Fill a screen (1000 chars) with a specific char
 // void fillscreen(__zp(2) char *screen, __register(X) char fill)
 fillscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     .label i = $a
     // [22] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
@@ -1863,20 +1871,25 @@ fillscreen: {
     // [27] return 
     rts
 }
+  // code segment
+.segment Code
   // makecharset
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    // constants
+    // variables
+    // variables-zero-page
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
   __b1_from_makecharset:
     // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
@@ -1971,36 +1984,36 @@ makecharset: {
   __b10:
     // [41] makecharset::$17 = (unsigned int)makecharset::c#2 -- vwuz1=_word_vbuz2 
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
+    sta.z makecharset__17+1
     // [42] makecharset::$15 = makecharset::$17 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     // [45] *makecharset::$18 = makecharset::b#2 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // [46] makecharset::i#1 = ++ makecharset::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
     // [36] phi from makecharset::@10 to makecharset::@6 [phi:makecharset::@10->makecharset::@6]
@@ -2032,10 +2045,10 @@ makecharset: {
     adc.z ii
     // [52] makecharset::$13 = makecharset::$12 & 7 -- vbuz1=vbuaa_band_vbuc1 
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] -- vbuyy=vbuyy_plus_pbuc1_derefidx_vbuz1 
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay
@@ -2088,11 +2101,15 @@ makecharset: {
   .segment Data
     bittab: .byte 1, 2, 4, 8, $10, $20, $40, $80
 }
+  // code segment
 .segment Code
   // fire
 // Animate the fire on the passed screen. Uses BUFFER to store the current values.
 // void fire(char *screenbase)
 fire: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 7
     .label screen_1 = $a
     .label buffer = 2
@@ -2250,7 +2267,8 @@ fire: {
     // [62] phi fire::buffer#4 = fire::buffer#2 [phi:fire::@4->fire::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b5
@@ -2356,10 +2374,10 @@ Relabelling long label __b8_from___b6 to __b10
 Succesful ASM optimization Pass5RelabelLongLabels
 Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
-Fixing long branch [140] bne __b2 to beq
-Fixing long branch [145] bne __b2 to beq
-Fixing long branch [155] bne __b4 to beq
-Fixing long branch [160] bne __b4 to beq
+Fixing long branch [143] bne __b2 to beq
+Fixing long branch [148] bne __b2 to beq
+Fixing long branch [158] bne __b4 to beq
+Fixing long branch [163] bne __b4 to beq
 
 FINAL SYMBOL TABLE
 __constant const char BLACK = 0
@@ -2378,43 +2396,40 @@ __constant struct MOS6581_SID * const SID = (struct MOS6581_SID *) 54272
 __constant const char SID_CONTROL_NOISE = $80
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
 __constant const char YELLOW = 7
-void fillscreen(char *screen , char fill)
 char fillscreen::fill
 char fillscreen::fill#5 // reg byte x 16.833333333333332
 unsigned int fillscreen::i
-unsigned int fillscreen::i#1 // i zp[2]:10 151.5
-unsigned int fillscreen::i#2 // i zp[2]:10 67.33333333333333
+unsigned int fillscreen::i#1 // i zp[2]:010 (0x0a) 151.5
+unsigned int fillscreen::i#2 // i zp[2]:010 (0x0a) 67.33333333333333
 char *fillscreen::screen
-char *fillscreen::screen#4 // screen zp[2]:2 67.33333333333333
-char *fillscreen::screen#5 // screen zp[2]:2 157.0
-char *fillscreen::screen#6 // screen zp[2]:2 11.0
-void fire(char *screenbase)
+char *fillscreen::screen#4 // screen zp[2]:002 (0x02) 67.33333333333333
+char *fillscreen::screen#5 // screen zp[2]:002 (0x02) 157.0
+char *fillscreen::screen#6 // screen zp[2]:002 (0x02) 11.0
 char fire::$13 // reg byte a 20002.0
 char fire::$14 // reg byte a 20002.0
 char fire::$4 // reg byte a 20002.0
 char fire::$5 // reg byte a 20002.0
 char fire::$6 // reg byte a 20002.0
 char *fire::buffer
-char *fire::buffer#10 // buffer_1 zp[2]:4 6250.625
-char *fire::buffer#2 // buffer zp[2]:2 20002.0
-char *fire::buffer#3 // buffer_1 zp[2]:4 20002.0
-char *fire::buffer#4 // buffer zp[2]:2 7500.750000000001
+char *fire::buffer#10 // buffer_1 zp[2]:004 (0x04) 6250.625
+char *fire::buffer#2 // buffer zp[2]:002 (0x02) 20002.0
+char *fire::buffer#3 // buffer_1 zp[2]:004 (0x04) 20002.0
+char *fire::buffer#4 // buffer zp[2]:002 (0x02) 7500.750000000001
 char fire::c
 char fire::c#0 // reg byte a 20002.0
 char fire::c#1 // reg byte a 20002.0
 char fire::c#2 // reg byte a 30003.0
 char *fire::screen
-char *fire::screen#0 // screen zp[2]:7 13.466666666666667
-char *fire::screen#1 // screen zp[2]:7 202.0
-char *fire::screen#10 // screen zp[2]:7 4300.571428571429
-char *fire::screen#12 // screen_1 zp[2]:10 202.0
-char *fire::screen#2 // screen_1 zp[2]:10 10001.0
-char *fire::screen#3 // screen zp[2]:7 10001.0
-char *fire::screen#4 // screen_1 zp[2]:10 2736.7272727272725
+char *fire::screen#0 // screen zp[2]:007 (0x07) 13.466666666666667
+char *fire::screen#1 // screen zp[2]:007 (0x07) 202.0
+char *fire::screen#10 // screen zp[2]:007 (0x07) 4300.571428571429
+char *fire::screen#12 // screen_1 zp[2]:010 (0x0a) 202.0
+char *fire::screen#2 // screen_1 zp[2]:010 (0x0a) 10001.0
+char *fire::screen#3 // screen zp[2]:007 (0x07) 10001.0
+char *fire::screen#4 // screen_1 zp[2]:010 (0x0a) 2736.7272727272725
 char *fire::screenbase
 char fire::sid_rnd1_return
 char fire::sid_rnd1_return#0 // reg byte a 20002.0
-void main()
 char *main::toD0181_gfx
 char main::toD0181_return
 __constant char main::toD0181_return#0 = byte1 (unsigned int)SCREEN1&$3fff*4|byte1 (unsigned int)CHARSET/4&$f // toD0181_return
@@ -2423,14 +2438,13 @@ char *main::toD0182_gfx
 char main::toD0182_return
 __constant char main::toD0182_return#0 = byte1 (unsigned int)SCREEN2&$3fff*4|byte1 (unsigned int)CHARSET/4&$f // toD0182_return
 char *main::toD0182_screen
-void makecharset(char *charset)
 char makecharset::$11 // reg byte a 20002.0
 char makecharset::$12 // reg byte a 20002.0
-char makecharset::$13 // zp[1]:9 20002.0
-unsigned int makecharset::$15 // zp[2]:7 2002.0
-unsigned int makecharset::$16 // zp[2]:7 2002.0
-unsigned int makecharset::$17 // zp[2]:7 2002.0
-char *makecharset::$18 // zp[2]:7 2002.0
+char makecharset::$13 // zp[1]:009 (0x09) 20002.0
+unsigned int makecharset::$15 // zp[2]:007 (0x07) 2002.0
+unsigned int makecharset::$16 // zp[2]:007 (0x07) 2002.0
+unsigned int makecharset::$17 // zp[2]:007 (0x07) 2002.0
+char *makecharset::$18 // zp[2]:007 (0x07) 2002.0
 char makecharset::b
 char makecharset::b#1 // reg byte y 20002.0
 char makecharset::b#2 // reg byte y 2583.6666666666665
@@ -2443,53 +2457,28 @@ char makecharset::bc#6 // reg byte x 1001.0
 char makecharset::bc#7 // reg byte x 15001.5
 __constant const char makecharset::bittab[8] = { 1, 2, 4, 8, $10, $20, $40, $80 }
 char makecharset::c
-char makecharset::c#1 // c zp[1]:13 202.0
-char makecharset::c#2 // c zp[1]:13 490.6666666666667
+char makecharset::c#1 // c zp[1]:013 (0x0d) 202.0
+char makecharset::c#2 // c zp[1]:013 (0x0d) 490.6666666666667
 char *makecharset::charset
 char *makecharset::font
-char *makecharset::font#1 // font zp[2]:2 202.0
-char *makecharset::font#2 // font zp[2]:2 134.66666666666666
+char *makecharset::font#1 // font zp[2]:002 (0x02) 202.0
+char *makecharset::font#2 // font zp[2]:002 (0x02) 134.66666666666666
 char *makecharset::font1
-char *makecharset::font1#1 // font1 zp[2]:10 202.0
-char *makecharset::font1#2 // font1 zp[2]:10 134.66666666666666
+char *makecharset::font1#1 // font1 zp[2]:010 (0x0a) 202.0
+char *makecharset::font1#2 // font1 zp[2]:010 (0x0a) 134.66666666666666
 char makecharset::i
-char makecharset::i#1 // i zp[1]:12 2002.0
-char makecharset::i#2 // i zp[1]:12 778.0555555555555
+char makecharset::i#1 // i zp[1]:012 (0x0c) 2002.0
+char makecharset::i#2 // i zp[1]:012 (0x0c) 778.0555555555555
 char makecharset::ii
-char makecharset::ii#1 // ii zp[1]:6 20002.0
-char makecharset::ii#2 // ii zp[1]:6 4000.4
+char makecharset::ii#1 // ii zp[1]:006 (0x06) 20002.0
+char makecharset::ii#2 // ii zp[1]:006 (0x06) 4000.4
 
-reg byte x [ fillscreen::fill#5 ]
-zp[1]:13 [ makecharset::c#2 makecharset::c#1 ]
-zp[1]:12 [ makecharset::i#2 makecharset::i#1 ]
-reg byte x [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
-zp[1]:6 [ makecharset::ii#2 makecharset::ii#1 ]
-reg byte y [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
-zp[2]:2 [ fire::buffer#4 fire::buffer#2 makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ]
-zp[2]:10 [ fire::screen#4 fire::screen#12 fire::screen#2 makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ]
-zp[2]:4 [ fire::buffer#10 fire::buffer#3 ]
-reg byte a [ fire::c#2 fire::c#0 fire::c#1 ]
-zp[2]:7 [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ]
-reg byte a [ makecharset::$11 ]
-reg byte a [ makecharset::$12 ]
-zp[1]:9 [ makecharset::$13 ]
-reg byte a [ fire::sid_rnd1_return#0 ]
-reg byte a [ fire::$13 ]
-reg byte a [ fire::$14 ]
-reg byte a [ fire::$4 ]
-reg byte a [ fire::$5 ]
-reg byte a [ fire::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 102503
 
-  // File Comments
-// A KickC version of the fire routine from the CC65 samples
-// (w)2002 by groepaz/hitmen
-// Cleanup and porting to CC65 by Ullrich von Bassewitz and Greg King .
-// Ported to KickC by Jesper Gravgaard.
-// Original source https://github.com/cc65/cc65/blob/master/samples/fire.c
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fire.prg", type="prg", segments="Program"]
@@ -2499,17 +2488,25 @@ Score: 102503
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A KickC version of the fire routine from the CC65 samples
+// (w)2002 by groepaz/hitmen
+// Cleanup and porting to CC65 by Ullrich von Bassewitz and Greg King .
+// Ported to KickC by Jesper Gravgaard.
+// Original source https://github.com/cc65/cc65/blob/master/samples/fire.c
+  // Global constants and variables
+  // constants
   /// SID Channel Control Register Noise Waveform
-  .const SID_CONTROL_NOISE = $80
+  .label SID_CONTROL_NOISE = $80
   /// The colors of the C64
-  .const BLACK = 0
-  .const YELLOW = 7
-  .const OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
-  .const OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL = $12
-  .const OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label BLACK = 0
+  .label YELLOW = 7
+  .label OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
+  .label OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL = $12
+  .label OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -2523,11 +2520,18 @@ Score: 102503
   .label SCREEN2 = $3c00
   .label BUFFER = $4000
   .label CHARSET = $3000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN1&$3fff)*4)|(>CHARSET)/4&$f
     .const toD0182_return = (>(SCREEN2&$3fff)*4)|(>CHARSET)/4&$f
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -2642,10 +2646,15 @@ main: {
     sta D018
     jmp __b1
 }
+  // code segment
+.segment Code
   // fillscreen
 // Fill a screen (1000 chars) with a specific char
 // void fillscreen(__zp(2) char *screen, __register(X) char fill)
 fillscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     .label i = $a
     // [22] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
@@ -2688,20 +2697,25 @@ fillscreen: {
     // [27] return 
     rts
 }
+  // code segment
+.segment Code
   // makecharset
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    // constants
+    // variables
+    // variables-zero-page
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
     // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
     lda #<CHARSET
@@ -2797,38 +2811,38 @@ makecharset: {
     // ((unsigned short)c) << 3
     // [41] makecharset::$17 = (unsigned int)makecharset::c#2 -- vwuz1=_word_vbuz2 
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
+    sta.z makecharset__17+1
     // [42] makecharset::$15 = makecharset::$17 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // (((unsigned short)c) << 3) + i
     // [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // (charset + (1 * 8)) [(((unsigned short)c) << 3) + i] = b
     // [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     // [45] *makecharset::$18 = makecharset::b#2 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // for (unsigned char bc = 0, i = 0; i < 8; i++)
     // [46] makecharset::i#1 = ++ makecharset::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -2864,11 +2878,11 @@ makecharset: {
     // (ii + (i & 1)) & 0x7
     // [52] makecharset::$13 = makecharset::$12 & 7 -- vbuz1=vbuaa_band_vbuc1 
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // b += bittab[(ii + (i & 1)) & 0x7]
     // [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] -- vbuyy=vbuyy_plus_pbuc1_derefidx_vbuz1 
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay
@@ -2920,11 +2934,15 @@ makecharset: {
   .segment Data
     bittab: .byte 1, 2, 4, 8, $10, $20, $40, $80
 }
+  // code segment
 .segment Code
   // fire
 // Animate the fire on the passed screen. Uses BUFFER to store the current values.
 // void fire(char *screenbase)
 fire: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 7
     .label screen_1 = $a
     .label buffer = 2
@@ -3081,5 +3099,72 @@ fire: {
     // [62] phi fire::buffer#4 = fire::buffer#2 [phi:fire::@4->fire::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char fillscreen::fill#5 // reg byte x 16.833333333333332
+unsigned int fillscreen::i#1 // i zp[2]:010 (0x0a) 151.5
+unsigned int fillscreen::i#2 // i zp[2]:010 (0x0a) 67.33333333333333
+char *fillscreen::screen#4 // screen zp[2]:002 (0x02) 67.33333333333333
+char *fillscreen::screen#5 // screen zp[2]:002 (0x02) 157.0
+char *fillscreen::screen#6 // screen zp[2]:002 (0x02) 11.0
+char fire::$13 // reg byte a 20002.0
+char fire::$14 // reg byte a 20002.0
+char fire::$4 // reg byte a 20002.0
+char fire::$5 // reg byte a 20002.0
+char fire::$6 // reg byte a 20002.0
+char *fire::buffer#10 // buffer_1 zp[2]:004 (0x04) 6250.625
+char *fire::buffer#2 // buffer zp[2]:002 (0x02) 20002.0
+char *fire::buffer#3 // buffer_1 zp[2]:004 (0x04) 20002.0
+char *fire::buffer#4 // buffer zp[2]:002 (0x02) 7500.750000000001
+char fire::c#0 // reg byte a 20002.0
+char fire::c#1 // reg byte a 20002.0
+char fire::c#2 // reg byte a 30003.0
+char *fire::screen#0 // screen zp[2]:007 (0x07) 13.466666666666667
+char *fire::screen#1 // screen zp[2]:007 (0x07) 202.0
+char *fire::screen#10 // screen zp[2]:007 (0x07) 4300.571428571429
+char *fire::screen#12 // screen_1 zp[2]:010 (0x0a) 202.0
+char *fire::screen#2 // screen_1 zp[2]:010 (0x0a) 10001.0
+char *fire::screen#3 // screen zp[2]:007 (0x07) 10001.0
+char *fire::screen#4 // screen_1 zp[2]:010 (0x0a) 2736.7272727272725
+char fire::sid_rnd1_return#0 // reg byte a 20002.0
+char makecharset::$11 // reg byte a 20002.0
+char makecharset::$12 // reg byte a 20002.0
+char makecharset::$13 // zp[1]:009 (0x09) 20002.0
+unsigned int makecharset::$15 // zp[2]:007 (0x07) 2002.0
+unsigned int makecharset::$16 // zp[2]:007 (0x07) 2002.0
+unsigned int makecharset::$17 // zp[2]:007 (0x07) 2002.0
+char *makecharset::$18 // zp[2]:007 (0x07) 2002.0
+char makecharset::b#1 // reg byte y 20002.0
+char makecharset::b#2 // reg byte y 2583.6666666666665
+char makecharset::b#6 // reg byte y 15001.5
+char makecharset::bc#1 // reg byte x 20002.0
+char makecharset::bc#2 // reg byte x 4000.4
+char makecharset::bc#3 // reg byte x 2750.5
+char makecharset::bc#6 // reg byte x 1001.0
+char makecharset::bc#7 // reg byte x 15001.5
+char makecharset::c#1 // c zp[1]:013 (0x0d) 202.0
+char makecharset::c#2 // c zp[1]:013 (0x0d) 490.6666666666667
+char *makecharset::font#1 // font zp[2]:002 (0x02) 202.0
+char *makecharset::font#2 // font zp[2]:002 (0x02) 134.66666666666666
+char *makecharset::font1#1 // font1 zp[2]:010 (0x0a) 202.0
+char *makecharset::font1#2 // font1 zp[2]:010 (0x0a) 134.66666666666666
+char makecharset::i#1 // i zp[1]:012 (0x0c) 2002.0
+char makecharset::i#2 // i zp[1]:012 (0x0c) 778.0555555555555
+char makecharset::ii#1 // ii zp[1]:006 (0x06) 20002.0
+char makecharset::ii#2 // ii zp[1]:006 (0x06) 4000.4
+
+zp[1]:013 (0x0d) [ makecharset::c#2 makecharset::c#1 ]
+zp[1]:012 (0x0c) [ makecharset::i#2 makecharset::i#1 ]
+zp[1]:006 (0x06) [ makecharset::ii#2 makecharset::ii#1 ]
+zp[2]:002 (0x02) [ fire::buffer#4 fire::buffer#2 makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ]
+zp[2]:010 (0x0a) [ fire::screen#4 fire::screen#12 fire::screen#2 makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ]
+zp[2]:004 (0x04) [ fire::buffer#10 fire::buffer#3 ]
+zp[2]:007 (0x07) [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ]
+zp[1]:009 (0x09) [ makecharset::$13 ]
+
+Maximum zeropage register consumed: 13 (0xd)
+
 

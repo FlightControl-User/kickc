@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model.symbols;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -17,7 +18,8 @@ public abstract class Scope implements Symbol {
    /** The default data segment. */
    public static final String SEGMENT_DATA_DEFAULT = "Data";
 
-   private String name;
+   protected String name;
+
    private HashMap<String, Symbol> symbols;
    private int intermediateVarCount = 0;
    private int intermediateLabelCount = 1;
@@ -47,7 +49,7 @@ public abstract class Scope implements Symbol {
          return this.getScope().getContainingProcedure();
    }
 
-   private void setFullName() {
+   protected void setFullName() {
       String scopeName = (parentScope == null) ? "" : parentScope.getFullName();
       fullName = (scopeName.length() > 0) ? scopeName + "::" + name : name;
    }
@@ -120,8 +122,18 @@ public abstract class Scope implements Symbol {
 
 
    public <T extends Symbol> T add(T symbol) {
-      if(symbols.get(symbol.getLocalName()) != null) {
-         throw new CompileError("Symbol already declared " + symbol.getLocalName());
+      String symbolName = symbol.getLocalName();
+      if(symbols.get(symbolName) != null) {
+         // Structure definition forwards, which have been defined earlier, have no elements and can be overwritten.
+         if(symbol instanceof StructDefinition symbolStructDef) {
+            if(symbolStructDef.getAllSymbols().isEmpty()) {
+               symbols.remove(symbol.getLocalName());
+            } else {
+               throw new CompileError("Symbol already declared " + symbolName);
+            }
+         } else {
+            throw new CompileError("Symbol already declared " + symbolName);
+         }
       }
       symbols.put(symbol.getLocalName(), symbol);
       return symbol;
@@ -182,6 +194,13 @@ public abstract class Scope implements Symbol {
     */
    public Symbol getLocalSymbol(String name) {
       return symbols.get(name);
+   }
+
+   public Symbol replaceLocalSymbol(String oldName, String newName) {
+      Symbol symbolValue = symbols.get(oldName);
+      symbols.put(newName, symbolValue);
+      symbols.remove(oldName);
+      return symbolValue;
    }
 
    /**
@@ -342,6 +361,15 @@ public abstract class Scope implements Symbol {
       return (StructDefinition) symbol;
    }
 
+   public StructDefinition replaceLocalStructDefinition(String oldName, String newName) {
+      final Symbol oldSymbol = getLocalSymbol(oldName);
+      if(oldSymbol != null && !(oldSymbol instanceof StructDefinition))
+         throw new InternalError("Symbol is not a struct definition! " + oldSymbol.toString());
+      return (StructDefinition) replaceLocalSymbol(oldName, newName);
+
+   }
+
+
    public EnumDefinition getLocalEnumDefinition(String name) {
       final Symbol symbol = getLocalSymbol(name);
       if(symbol != null && !(symbol instanceof EnumDefinition))
@@ -356,7 +384,7 @@ public abstract class Scope implements Symbol {
       return (Scope) symbol;
    }
 
-   public String toStringVars(Program program, boolean onlyVars) {
+   public String toStringVars(Program program, boolean onlyVars, boolean onlyZP) {
       VariableRegisterWeights registerWeights = program.getOrNullVariableRegisterWeights();
       StringBuilder res = new StringBuilder();
       Set<String> names = symbols.keySet();
@@ -369,10 +397,11 @@ public abstract class Scope implements Symbol {
             if(symbol instanceof StructDefinition)
                continue;
             if(!onlyVars || symbol instanceof Procedure || symbol instanceof BlockScope || symbol instanceof ProgramScope)
-               res.append(((Scope) symbol).toStringVars(program, onlyVars));
+               res.append(((Scope) symbol).toStringVars(program, onlyVars, onlyZP));
          } else if(symbol instanceof Variable) {
             Variable symVar = (Variable) symbol;
             if(!onlyVars || symVar.isVariable()) {
+               if(onlyZP && !(symVar.getMemoryArea() != null && symVar.getMemoryArea().equals(Variable.MemoryArea.ZEROPAGE_MEMORY) && symVar.getAllocation() != null)) continue; // Show only ZP vars
                // Output if not instructed to only output variables - or if it is a variable
                if(symVar.isKindLoadStore()) res.append("__loadstore ");
                if(symVar.isKindConstant()) res.append("__constant ");

@@ -1,4 +1,0 @@
-__constant char * const SCREEN = (char *) 1024+SIZEOF_CHAR*$64
-__constant char SIZEOF_CHAR = 1
-void main()
-

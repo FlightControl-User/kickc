@@ -9,6 +9,7 @@ import dk.camelot64.kickc.model.operators.Operators;
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementAssignment;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.ProgramScope;
 import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Variable;
@@ -48,6 +49,13 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
          ConstantValue constVal = constVarVal.getConstantValue();
          SymbolType valueType = SymbolTypeInference.inferType(getProgramScope(), constVal);
          SymbolType variableType = variable.getType();
+
+         if(scope instanceof Procedure procedure) {
+            if (getProgram().isProcedureAsmExport(procedure.getFullName()))
+               if (procedure.getParameters().contains(variable))
+                  continue;
+         }
+
 
          if(!SymbolType.NUMBER.equals(variableType) && SymbolType.NUMBER.equals(valueType)) {
             // Value is number - wait til it is cast to a proper type
@@ -136,7 +144,7 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
             LValue lValue = assignment.getlValue();
             if(lValue instanceof VariableRef varRef) {
                Variable var = getProgramScope().getVariable(varRef);
-               if(var.isVolatile() || var.isKindLoadStore())
+               if(var.isVolatile() || var.isKindLoadStore() || var.isAsmLibraryProcedureParameter())
                   // Do not examine volatiles and non-versioned variables
                   continue;
                if(var.getRegister() != null && var.getRegister().isMem())
@@ -167,7 +175,7 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
 
       // Look for constants among non-versioned variables
       for(Variable variable : getProgramScope().getAllVariables(true)) {
-         if(variable.isVolatile() || !variable.isKindLoadStore())
+         if(variable.isVolatile() || !variable.isKindLoadStore() || variable.isAsmLibraryProcedureParameter()) // #828 - Added
             // Do not examine volatiles, non-constants or versioned variables
             continue;
          if(variable.getRegister() != null && variable.getRegister().isMem())

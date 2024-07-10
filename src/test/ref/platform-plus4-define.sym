@@ -1,3 +1,0 @@
-__constant char * const SCREEN = (char *) 3072
-void main()
-

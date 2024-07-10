@@ -49,8 +49,6 @@ __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant struct Point * const SCREEN = (struct Point *)$400
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 number main::$0
 number main::$1
 number main::$2
@@ -162,6 +160,7 @@ Consolidated array index constant in *((char *)SCREEN+6*SIZEOF_STRUCT_POINT+OFFS
 Consolidated array index constant in *(SCREEN+8*SIZEOF_STRUCT_POINT)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -190,7 +189,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore struct Point main::p1
 char main::p2_x
 char main::p2_x#0 // 2.0
@@ -205,16 +203,16 @@ Complete equivalence classes
 [ main::p2_x#0 ]
 [ main::p2_y#0 ]
 [ main::p1 ]
-Allocated zp[1]:2 [ main::p2_x#0 ]
-Allocated zp[1]:3 [ main::p2_y#0 ]
-Allocated zp[2]:4 [ main::p1 ]
+Allocated to zp[1]:002 (0x02) [ main::p2_x#0 ] // 2.0
+Allocated to zp[1]:003 (0x03) [ main::p2_y#0 ] // 1.0
+Allocated to zp[2]:004 (0x04) [ main::p1 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ main::p1 ] (  [ main::p1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *SCREEN = memcpy(*(&main::p1), struct Point, SIZEOF_STRUCT_POINT) [ main::p1 ] (  [ main::p1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] *((char *)&main::p1) = 3 [ main::p1 main::p2_y#0 ] (  [ main::p1 main::p2_y#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::p2_y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::p2_y#0 ]
 Statement [7] *(SCREEN+4*SIZEOF_STRUCT_POINT) = memcpy(*(&main::p1), struct Point, SIZEOF_STRUCT_POINT) [ main::p1 main::p2_y#0 ] (  [ main::p1 main::p2_y#0 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::p2_y#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::p2_y#0 ]
 Statement [8] *((char *)SCREEN+6*SIZEOF_STRUCT_POINT) = 4 [ main::p1 main::p2_y#0 ] (  [ main::p1 main::p2_y#0 ] { }  ) always clobbers reg byte a 
 Statement [10] *((char *)&main::p1) = 4 [ main::p1 main::p2_y#0 ] (  [ main::p1 main::p2_y#0 ] { }  ) always clobbers reg byte a 
 Statement [12] *(SCREEN+8*SIZEOF_STRUCT_POINT) = memcpy(*(&main::p1), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
@@ -225,23 +223,21 @@ Statement [7] *(SCREEN+4*SIZEOF_STRUCT_POINT) = memcpy(*(&main::p1), struct Poin
 Statement [8] *((char *)SCREEN+6*SIZEOF_STRUCT_POINT) = 4 [ main::p1 main::p2_y#0 ] (  [ main::p1 main::p2_y#0 ] { }  ) always clobbers reg byte a 
 Statement [10] *((char *)&main::p1) = 4 [ main::p1 main::p2_y#0 ] (  [ main::p1 main::p2_y#0 ] { }  ) always clobbers reg byte a 
 Statement [12] *(SCREEN+8*SIZEOF_STRUCT_POINT) = memcpy(*(&main::p1), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:2 [ main::p2_x#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::p2_y#0 ] : zp[1]:3 , reg byte x , 
-Potential registers zp[2]:4 [ main::p1 ] : zp[2]:4 , 
+Potential registers zp[1]:002 (0x02) [ main::p2_x#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::p2_y#0 ] : zp[1]:003 (0x03) , reg byte x , 
+Potential registers zp[2]:004 (0x04) [ main::p1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 2: zp[1]:2 [ main::p2_x#0 ] 1: zp[1]:3 [ main::p2_y#0 ] 0: zp[2]:4 [ main::p1 ] 
+Uplift Scope [main] 2: zp[1]:002 (0x02) [ main::p2_x#0 ] 1: zp[1]:003 (0x03) [ main::p2_y#0 ] 0: zp[2]:004 (0x04) [ main::p1 ] 
 Uplift Scope [Point] 
 Uplift Scope [] 
 
-Uplifting [main] best 110 combination reg byte a [ main::p2_x#0 ] reg byte x [ main::p2_y#0 ] zp[2]:4 [ main::p1 ] 
+Uplifting [main] best 110 combination reg byte a [ main::p2_x#0 ] reg byte x [ main::p2_y#0 ] zp[2]:004 (0x04) [ main::p1 ] 
 Uplifting [Point] best 110 combination 
 Uplifting [] best 110 combination 
-Allocated (was zp[2]:4) zp[2]:2 [ main::p1 ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::p1 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test combining unwind structs with classic structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-unwinding-1.prg", type="prg", segments="Program"]
@@ -251,13 +247,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Test combining unwind structs with classic structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p1 = 2
     // [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_POINT
@@ -315,9 +322,10 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 1, 2
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -332,23 +340,18 @@ __constant struct Point $0 = { x: 1, y: 2 }
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant struct Point * const SCREEN = (struct Point *) 1024
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__loadstore struct Point main::p1 // zp[2]:2
+__loadstore struct Point main::p1 // zp[2]:002 (0x02)
 char main::p2_x
 char main::p2_x#0 // reg byte a 2.0
 char main::p2_y
 char main::p2_y#0 // reg byte x 1.0
 
-reg byte a [ main::p2_x#0 ]
-reg byte x [ main::p2_y#0 ]
-zp[2]:2 [ main::p1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 105
 
-  // File Comments
-// Test combining unwind structs with classic structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-unwinding-1.prg", type="prg", segments="Program"]
@@ -358,13 +361,24 @@ Score: 105
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Test combining unwind structs with classic structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p1 = 2
     // __ma struct Point p1 = { 1, 2 }
     // [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
@@ -429,7 +443,19 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 1, 2
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore struct Point main::p1 // zp[2]:002 (0x02)
+char main::p2_x#0 // reg byte a 2.0
+char main::p2_y#0 // reg byte x 1.0
+
+zp[2]:002 (0x02) [ main::p1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

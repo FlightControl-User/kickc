@@ -22,8 +22,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_LONG = 4
-void __start()
-void main()
 number main::$0
 __constant unsigned long *main::screen = (char *)$400
 __constant unsigned long main::w = $1234dw=$5678
@@ -57,6 +55,7 @@ Finalized unsigned number type (unsigned int) $1234
 Finalized unsigned number type (unsigned int) $5678
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -73,7 +72,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -88,8 +86,6 @@ Uplifting [main] best 33 combination
 Uplifting [] best 33 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests minimal inline dword
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-dword-0.prg", type="prg", segments="Program"]
@@ -99,12 +95,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests minimal inline dword
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const w = $1234*$10000+$5678
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::screen = main::w -- _deref_pduc1=vduc2 
     lda #<w
     sta screen
@@ -120,7 +127,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -129,17 +137,15 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant unsigned long *main::screen = (char *) 1024
 __constant unsigned long main::w = $1234dw=$5678
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Tests minimal inline dword
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-dword-0.prg", type="prg", segments="Program"]
@@ -149,12 +155,23 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests minimal inline dword
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const w = $1234*$10000+$5678
     .label screen = $400
+    // variables
+    // variables-zero-page
     // screen[0] = w
     // [0] *main::screen = main::w -- _deref_pduc1=vduc2 
     lda #<w
@@ -170,5 +187,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

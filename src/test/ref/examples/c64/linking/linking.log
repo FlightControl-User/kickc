@@ -74,9 +74,7 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant char *BG_COLOR = (char *)$d021
 __constant char *SCREEN = (char *)$400
-void __start()
 __constant char base[$100] = { fill( $100, 0) }
-void fillscreen(char c)
 char *fillscreen::$0
 bool fillscreen::$1
 char fillscreen::$2
@@ -95,7 +93,6 @@ char *fillscreen::screen#0
 char *fillscreen::screen#1
 char *fillscreen::screen#2
 char *fillscreen::screen#3
-void main()
 bool main::$0
 char main::i
 char main::i#0
@@ -163,6 +160,7 @@ Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of fillscreen
 CALL GRAPH
 Calls in [main] to fillscreen:7 
+Calls in [fillscreen] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [9] main::i#3 = main::i#1
@@ -217,7 +215,6 @@ fillscreen::@2: scope:[fillscreen]  from fillscreen::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void fillscreen(char c)
 char fillscreen::$2 // 20002.0
 char fillscreen::c
 char fillscreen::c#0 // 1251.5
@@ -227,7 +224,6 @@ char fillscreen::i#2 // 7500.75
 char *fillscreen::screen
 char *fillscreen::screen#1 // 20002.0
 char *fillscreen::screen#2 // 8000.8
-void main()
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 22.0
@@ -244,47 +240,41 @@ Complete equivalence classes
 [ fillscreen::i#2 fillscreen::i#1 ]
 [ fillscreen::c#0 ]
 [ fillscreen::$2 ]
-Allocated zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ]
-Allocated zp[1]:4 [ fillscreen::$2 ]
-Allocated zp[1]:5 [ fillscreen::i#2 fillscreen::i#1 ]
-Allocated zp[1]:6 [ fillscreen::c#0 ]
-Allocated zp[1]:7 [ main::i#2 main::i#1 ]
+Allocated to zp[2]:002 (0x02) [ fillscreen::screen#2 fillscreen::screen#1 ] // 28002.8
+Allocated to zp[1]:004 (0x04) [ fillscreen::$2 ] // 20002.0
+Allocated to zp[1]:005 (0x05) [ fillscreen::i#2 fillscreen::i#1 ] // 17501.75
+Allocated to zp[1]:006 (0x06) [ fillscreen::c#0 ] // 1251.5
+Allocated to zp[1]:007 (0x07) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [10] if(fillscreen::screen#2<SCREEN+$3e8) goto fillscreen::@2 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] ( fillscreen:6 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ fillscreen::c#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ fillscreen::i#2 fillscreen::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ fillscreen::c#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ fillscreen::i#2 fillscreen::i#1 ]
 Statement [12] fillscreen::$2 = fillscreen::c#0 + base[fillscreen::i#2] [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 fillscreen::$2 ] ( fillscreen:6 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 fillscreen::$2 ] { }  ) always clobbers reg byte a 
 Statement [13] *fillscreen::screen#2 = fillscreen::$2 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] ( fillscreen:6 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:6 [ fillscreen::c#0 ]
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ fillscreen::i#2 fillscreen::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:006 (0x06) [ fillscreen::c#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ fillscreen::i#2 fillscreen::i#1 ]
 Statement [10] if(fillscreen::screen#2<SCREEN+$3e8) goto fillscreen::@2 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] ( fillscreen:6 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] { }  ) always clobbers reg byte a 
 Statement [12] fillscreen::$2 = fillscreen::c#0 + base[fillscreen::i#2] [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 fillscreen::$2 ] ( fillscreen:6 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 fillscreen::$2 ] { }  ) always clobbers reg byte a 
 Statement [13] *fillscreen::screen#2 = fillscreen::$2 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] ( fillscreen:6 [ fillscreen::c#0 fillscreen::screen#2 fillscreen::i#2 ] { }  ) always clobbers reg byte y 
-Potential registers zp[1]:7 [ main::i#2 main::i#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ] : zp[2]:2 , 
-Potential registers zp[1]:5 [ fillscreen::i#2 fillscreen::i#1 ] : zp[1]:5 , reg byte x , 
-Potential registers zp[1]:6 [ fillscreen::c#0 ] : zp[1]:6 , reg byte x , 
-Potential registers zp[1]:4 [ fillscreen::$2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::i#2 main::i#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ fillscreen::screen#2 fillscreen::screen#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:005 (0x05) [ fillscreen::i#2 fillscreen::i#1 ] : zp[1]:005 (0x05) , reg byte x , 
+Potential registers zp[1]:006 (0x06) [ fillscreen::c#0 ] : zp[1]:006 (0x06) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ fillscreen::$2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fillscreen] 28,002.8: zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ] 20,002: zp[1]:4 [ fillscreen::$2 ] 17,501.75: zp[1]:5 [ fillscreen::i#2 fillscreen::i#1 ] 1,251.5: zp[1]:6 [ fillscreen::c#0 ] 
-Uplift Scope [main] 38.5: zp[1]:7 [ main::i#2 main::i#1 ] 
+Uplift Scope [fillscreen] 28,002.8: zp[2]:002 (0x02) [ fillscreen::screen#2 fillscreen::screen#1 ] 20,002: zp[1]:004 (0x04) [ fillscreen::$2 ] 17,501.75: zp[1]:005 (0x05) [ fillscreen::i#2 fillscreen::i#1 ] 1,251.5: zp[1]:006 (0x06) [ fillscreen::c#0 ] 
+Uplift Scope [main] 38.5: zp[1]:007 (0x07) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [fillscreen] best 7570 combination zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ] reg byte a [ fillscreen::$2 ] reg byte x [ fillscreen::i#2 fillscreen::i#1 ] zp[1]:6 [ fillscreen::c#0 ] 
+Uplifting [fillscreen] best 7570 combination zp[2]:002 (0x02) [ fillscreen::screen#2 fillscreen::screen#1 ] reg byte a [ fillscreen::$2 ] reg byte x [ fillscreen::i#2 fillscreen::i#1 ] zp[1]:006 (0x06) [ fillscreen::c#0 ] 
 Uplifting [main] best 7470 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 7470 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ fillscreen::c#0 ]
-Uplifting [fillscreen] best 7470 combination zp[1]:6 [ fillscreen::c#0 ] 
-Allocated (was zp[1]:6) zp[1]:4 [ fillscreen::c#0 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ fillscreen::c#0 ]
+Uplifting [fillscreen] best 7470 combination zp[1]:006 (0x06) [ fillscreen::c#0 ] 
+Re-allocated zp[1]:006 (0x06) to zp[1]:004 (0x04) [ fillscreen::c#0 ] // 1251.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example showing how to perform linking using a linker-file
-// The linker file is created using KickAssembler segments.
-// See the KickAssembler manual for description of the format http://theweb.dk/KickAssembler/
-// Specifying the linker script file is done using the #pragma link(<file>)
-// It can also be specified using kickc command line option -T <file>
   // Upstart
   .file [name="linking.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data, CodeHigh, DataHigh"]
@@ -298,12 +288,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
 
 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to perform linking using a linker-file
+// The linker file is created using KickAssembler segments.
+// See the KickAssembler manual for description of the format http://theweb.dk/KickAssembler/
+// Specifying the linker script file is done using the #pragma link(<file>)
+// It can also be specified using kickc command line option -T <file>
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d021
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -340,10 +345,14 @@ main: {
     inc BG_COLOR
     jmp __b2
 }
+  // code segment
 .segment CodeHigh
   // fillscreen
 // void fillscreen(__zp(4) char c)
 fillscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label c = 4
     .label screen = 2
     // [9] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
@@ -394,9 +403,10 @@ fillscreen: {
     // [9] phi fillscreen::screen#2 = fillscreen::screen#1 [phi:fillscreen::@2->fillscreen::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment DataHigh
   base: .fill $100, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -422,37 +432,25 @@ FINAL SYMBOL TABLE
 __constant char *BG_COLOR = (char *) 53281
 __constant char *SCREEN = (char *) 1024
 __constant char base[$100] = { fill( $100, 0) }
-void fillscreen(char c)
 char fillscreen::$2 // reg byte a 20002.0
 char fillscreen::c
-char fillscreen::c#0 // c zp[1]:4 1251.5
+char fillscreen::c#0 // c zp[1]:004 (0x04) 1251.5
 char fillscreen::i
 char fillscreen::i#1 // reg byte x 10001.0
 char fillscreen::i#2 // reg byte x 7500.75
 char *fillscreen::screen
-char *fillscreen::screen#1 // screen zp[2]:2 20002.0
-char *fillscreen::screen#2 // screen zp[2]:2 8000.8
-void main()
+char *fillscreen::screen#1 // screen zp[2]:002 (0x02) 20002.0
+char *fillscreen::screen#2 // screen zp[2]:002 (0x02) 8000.8
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#2 // reg byte x 22.0
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ]
-reg byte x [ fillscreen::i#2 fillscreen::i#1 ]
-zp[1]:4 [ fillscreen::c#0 ]
-reg byte a [ fillscreen::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6777
 
-  // File Comments
-// Example showing how to perform linking using a linker-file
-// The linker file is created using KickAssembler segments.
-// See the KickAssembler manual for description of the format http://theweb.dk/KickAssembler/
-// Specifying the linker script file is done using the #pragma link(<file>)
-// It can also be specified using kickc command line option -T <file>
   // Upstart
   .file [name="linking.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data, CodeHigh, DataHigh"]
@@ -466,12 +464,27 @@ Score: 6777
 .segment Code
 
 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to perform linking using a linker-file
+// The linker file is created using KickAssembler segments.
+// See the KickAssembler manual for description of the format http://theweb.dk/KickAssembler/
+// Specifying the linker script file is done using the #pragma link(<file>)
+// It can also be specified using kickc command line option -T <file>
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d021
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -504,10 +517,14 @@ main: {
     inc BG_COLOR
     jmp __b2
 }
+  // code segment
 .segment CodeHigh
   // fillscreen
 // void fillscreen(__zp(4) char c)
 fillscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label c = 4
     .label screen = 2
     // [9] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
@@ -559,7 +576,25 @@ fillscreen: {
     // [9] phi fillscreen::screen#2 = fillscreen::screen#1 [phi:fillscreen::@2->fillscreen::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment DataHigh
   base: .fill $100, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char fillscreen::$2 // reg byte a 20002.0
+char fillscreen::c#0 // c zp[1]:004 (0x04) 1251.5
+char fillscreen::i#1 // reg byte x 10001.0
+char fillscreen::i#2 // reg byte x 7500.75
+char *fillscreen::screen#1 // screen zp[2]:002 (0x02) 20002.0
+char *fillscreen::screen#2 // screen zp[2]:002 (0x02) 8000.8
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.0
+
+zp[2]:002 (0x02) [ fillscreen::screen#2 fillscreen::screen#1 ]
+zp[1]:004 (0x04) [ fillscreen::c#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

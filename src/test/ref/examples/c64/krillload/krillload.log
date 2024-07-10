@@ -123,8 +123,6 @@ __constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
 __constant char * const SPRITES_XPOS = (char *)$d000
 __constant char * const SPRITES_YPOS = (char *)$d001
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-char krill_install()
 char krill_install::return
 char krill_install::return#0
 char krill_install::return#1
@@ -132,7 +130,6 @@ char krill_install::return#2
 char krill_install::return#3
 char krill_install::return#4
 __constant char * const krill_install::status = (char *)$ff
-char krill_loadraw(char *filename)
 char *krill_loadraw::filename
 char *krill_loadraw::filename#0
 char *krill_loadraw::filename#1
@@ -144,7 +141,6 @@ char krill_loadraw::return#2
 char krill_loadraw::return#3
 char krill_loadraw::return#4
 __constant char * const krill_loadraw::status = (char *)$ff
-void main()
 bool main::$1
 bool main::$2
 char main::$3
@@ -275,6 +271,8 @@ Adding NOP phi() at start of main::toSpritePtr1
 Adding NOP phi() at start of main::toSpritePtr1_@return
 CALL GRAPH
 Calls in [main] to krill_install:1 krill_loadraw:8 
+Calls in [krill_install] to 
+Calls in [krill_loadraw] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -347,16 +345,13 @@ krill_loadraw::@return: scope:[krill_loadraw]  from krill_loadraw
 
 
 VARIABLE REGISTER WEIGHTS
-char krill_install()
 char krill_install::return
 char krill_install::return#0 // 4.333333333333333
 char krill_install::return#2 // 4.0
-char krill_loadraw(char *filename)
 char *krill_loadraw::filename
 char krill_loadraw::return
 char krill_loadraw::return#0 // 4.333333333333333
 char krill_loadraw::return#2 // 4.0
-void main()
 char main::status
 char main::status#0 // 4.0
 char main::status#1 // 4.0
@@ -377,12 +372,12 @@ Complete equivalence classes
 [ main::status#1 ]
 [ krill_install::return#0 ]
 [ krill_loadraw::return#0 ]
-Allocated zp[1]:2 [ krill_install::return#0 ]
-Allocated zp[1]:3 [ krill_loadraw::return#0 ]
-Allocated zp[1]:4 [ krill_install::return#2 ]
-Allocated zp[1]:5 [ main::status#0 ]
-Allocated zp[1]:6 [ krill_loadraw::return#2 ]
-Allocated zp[1]:7 [ main::status#1 ]
+Allocated to zp[1]:002 (0x02) [ krill_install::return#0 ] // 4.333333333333333
+Allocated to zp[1]:003 (0x03) [ krill_loadraw::return#0 ] // 4.333333333333333
+Allocated to zp[1]:004 (0x04) [ krill_install::return#2 ] // 4.0
+Allocated to zp[1]:005 (0x05) [ main::status#0 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ krill_loadraw::return#2 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ main::status#1 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [12] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -394,17 +389,17 @@ Statement [18] *SPRITES_YPOS = $33 [ ] (  [ ] { }  ) always clobbers reg byte a
 Statement asm { jsrKRILL_INSTALL stastatus  } always clobbers reg byte a reg byte x reg byte y 
 Statement [22] *krill_loadraw::fname = main::filename [ ] ( krill_loadraw:8 [ ] { { krill_loadraw::return#0 = krill_loadraw::return#2 } }  ) always clobbers reg byte a 
 Statement asm { ldxfname ldyfname+1 jsrKRILL_LOADER stastatus  } always clobbers reg byte a reg byte x reg byte y 
-Potential registers zp[1]:4 [ krill_install::return#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::status#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ krill_loadraw::return#2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::status#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ krill_install::return#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ krill_loadraw::return#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ krill_install::return#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::status#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ krill_loadraw::return#2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::status#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ krill_install::return#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ krill_loadraw::return#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [krill_install] 4.33: zp[1]:2 [ krill_install::return#0 ] 4: zp[1]:4 [ krill_install::return#2 ] 
-Uplift Scope [krill_loadraw] 4.33: zp[1]:3 [ krill_loadraw::return#0 ] 4: zp[1]:6 [ krill_loadraw::return#2 ] 
-Uplift Scope [main] 4: zp[1]:5 [ main::status#0 ] 4: zp[1]:7 [ main::status#1 ] 
+Uplift Scope [krill_install] 4.33: zp[1]:002 (0x02) [ krill_install::return#0 ] 4: zp[1]:004 (0x04) [ krill_install::return#2 ] 
+Uplift Scope [krill_loadraw] 4.33: zp[1]:003 (0x03) [ krill_loadraw::return#0 ] 4: zp[1]:006 (0x06) [ krill_loadraw::return#2 ] 
+Uplift Scope [main] 4: zp[1]:005 (0x05) [ main::status#0 ] 4: zp[1]:007 (0x07) [ main::status#1 ] 
 Uplift Scope [KrillStatus] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
@@ -421,11 +416,6 @@ Uplifting [MOS6581_SID] best 187 combination
 Uplifting [] best 187 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests Krill Loader
-// Load a file to memory using the Krill loader
-// The krillload.ld link file creates a D64 disk image containing the executable and the sprite.
-// To execute the program succesfully you must mount the D64 disk image and execute the krillload.PRG program
   // Upstart
   // Create a D64 disk containing the program and a sprite file
 .disk [filename="krillload.d64", name="DISK", id=1] {
@@ -440,13 +430,20 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Basic
 :BasicUpstart(main)
 .segment Code
-  // Global Constants & labels
-  .const KRILL_OK = 0
+  // start-assembler
+  // File Comments
+// Tests Krill Loader
+// Load a file to memory using the Krill loader
+// The krillload.ld link file creates a D64 disk image containing the executable and the sprite.
+// To execute the program succesfully you must mount the D64 disk image and execute the krillload.PRG program
+  // Global constants and variables
+  // constants
+  .label KRILL_OK = 0
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -457,10 +454,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label VICII = $d000
   .label SCREEN = $400
   .label SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = $ff&SPRITE/$40
+    // variables
+    // variables-zero-page
     // [1] call krill_install
     // Install the Krill drive code
     jsr krill_install
@@ -537,6 +541,7 @@ main: {
     filename: .text "sprite"
     .byte 0
 }
+  // code segment
 .segment Code
   // krill_install
 // Install drive-side code portion(s) must be installed in the active drive.
@@ -545,8 +550,12 @@ main: {
 // installation, the install routine is not needed any more and may be overwritten.
 // The KERNAL ROM may be disabled and zeropage variables clobbered.
 // Returns the status of the installation
+// __register(A) char krill_install()
 krill_install: {
+    // constants
     .label status = $ff
+    // variables
+    // variables-zero-page
     // asm { jsrKRILL_INSTALL stastatus  }
     jsr KRILL_INSTALL
     sta status
@@ -558,6 +567,8 @@ krill_install: {
     // [21] return 
     rts
 }
+  // code segment
+.segment Code
   // krill_loadraw
 // Load a file from the active drive without decompression.
 // While loading using filenames with wildcards ("?" and "*") is not possible,
@@ -567,8 +578,11 @@ krill_install: {
 // Returns the status of the load
 // __register(A) char krill_loadraw(char *filename)
 krill_loadraw: {
+    // constants
     .label status = $ff
     .label fname = $fe
+    // variables
+    // variables-zero-page
     // [22] *krill_loadraw::fname = main::filename -- _deref_qbuc1=pbuc2 
     lda #<main.filename
     sta.z fname
@@ -587,13 +601,14 @@ krill_loadraw: {
     // [25] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $3000 "KRILL_LOADER"
 // The Krill loader routine that can load files.
 KRILL_LOADER:
 .import c64 "loader-c64.prg"
 
+.segment Data
 .pc = $3400 "KRILL_INSTALL"
 // The Krill Install routine that can install the drive-side code
 KRILL_INSTALL:
@@ -608,6 +623,7 @@ SPRITE:
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b6
@@ -671,19 +687,16 @@ __constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
 __constant char * const SPRITES_XPOS = (char *) 53248
 __constant char * const SPRITES_YPOS = (char *) 53249
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-char krill_install()
 char krill_install::return
 char krill_install::return#0 // reg byte a 4.333333333333333
 char krill_install::return#2 // reg byte a 4.0
 __constant char * const krill_install::status = (char *) 255
-char krill_loadraw(char *filename)
 char *krill_loadraw::filename
 __constant char ** const krill_loadraw::fname = (char **) 254
 char krill_loadraw::return
 char krill_loadraw::return#0 // reg byte a 4.333333333333333
 char krill_loadraw::return#2 // reg byte a 4.0
 __constant char * const krill_loadraw::status = (char *) 255
-void main()
 __constant char main::filename[7] = "sprite"pm
 char main::status
 char main::status#0 // reg byte a 4.0
@@ -692,22 +705,12 @@ char main::toSpritePtr1_return
 __constant char main::toSpritePtr1_return#0 = (char)(unsigned int)SPRITE/$40 // toSpritePtr1_return
 char *main::toSpritePtr1_sprite
 
-reg byte a [ krill_install::return#2 ]
-reg byte a [ main::status#0 ]
-reg byte a [ krill_loadraw::return#2 ]
-reg byte a [ main::status#1 ]
-reg byte a [ krill_install::return#0 ]
-reg byte a [ krill_loadraw::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 128
 
-  // File Comments
-// Tests Krill Loader
-// Load a file to memory using the Krill loader
-// The krillload.ld link file creates a D64 disk image containing the executable and the sprite.
-// To execute the program succesfully you must mount the D64 disk image and execute the krillload.PRG program
   // Upstart
   // Create a D64 disk containing the program and a sprite file
 .disk [filename="krillload.d64", name="DISK", id=1] {
@@ -722,13 +725,20 @@ Score: 128
 .segment Basic
 :BasicUpstart(main)
 .segment Code
-  // Global Constants & labels
-  .const KRILL_OK = 0
+  // start-assembler
+  // File Comments
+// Tests Krill Loader
+// Load a file to memory using the Krill loader
+// The krillload.ld link file creates a D64 disk image containing the executable and the sprite.
+// To execute the program succesfully you must mount the D64 disk image and execute the krillload.PRG program
+  // Global constants and variables
+  // constants
+  .label KRILL_OK = 0
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -739,10 +749,17 @@ Score: 128
   .label VICII = $d000
   .label SCREEN = $400
   .label SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = $ff&SPRITE/$40
+    // variables
+    // variables-zero-page
     // char status = krill_install()
     // [1] call krill_install
     // Install the Krill drive code
@@ -815,6 +832,7 @@ main: {
     filename: .text "sprite"
     .byte 0
 }
+  // code segment
 .segment Code
   // krill_install
 // Install drive-side code portion(s) must be installed in the active drive.
@@ -823,8 +841,12 @@ main: {
 // installation, the install routine is not needed any more and may be overwritten.
 // The KERNAL ROM may be disabled and zeropage variables clobbered.
 // Returns the status of the installation
+// __register(A) char krill_install()
 krill_install: {
+    // constants
     .label status = $ff
+    // variables
+    // variables-zero-page
     // asm
     // asm { jsrKRILL_INSTALL stastatus  }
     jsr KRILL_INSTALL
@@ -836,6 +858,8 @@ krill_install: {
     // [21] return 
     rts
 }
+  // code segment
+.segment Code
   // krill_loadraw
 // Load a file from the active drive without decompression.
 // While loading using filenames with wildcards ("?" and "*") is not possible,
@@ -845,8 +869,11 @@ krill_install: {
 // Returns the status of the load
 // __register(A) char krill_loadraw(char *filename)
 krill_loadraw: {
+    // constants
     .label status = $ff
     .label fname = $fe
+    // variables
+    // variables-zero-page
     // *fname = filename
     // [22] *krill_loadraw::fname = main::filename -- _deref_qbuc1=pbuc2 
     lda #<main.filename
@@ -866,13 +893,14 @@ krill_loadraw: {
     // [25] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $3000 "KRILL_LOADER"
 // The Krill loader routine that can load files.
 KRILL_LOADER:
 .import c64 "loader-c64.prg"
 
+.segment Data
 .pc = $3400 "KRILL_INSTALL"
 // The Krill Install routine that can install the drive-side code
 KRILL_INSTALL:
@@ -886,5 +914,19 @@ SPRITE:
     .for (var y=0; y<21; y++)
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
+
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char krill_install::return#0 // reg byte a 4.333333333333333
+char krill_install::return#2 // reg byte a 4.0
+char krill_loadraw::return#0 // reg byte a 4.333333333333333
+char krill_loadraw::return#2 // reg byte a 4.0
+char main::status#0 // reg byte a 4.0
+char main::status#1 // reg byte a 4.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
 
 

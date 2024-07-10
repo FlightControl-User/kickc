@@ -1,0 +1,2 @@
+#define SCREEN_START 0x0400
+

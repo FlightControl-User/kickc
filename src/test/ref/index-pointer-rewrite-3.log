@@ -32,9 +32,7 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
 __constant unsigned int entities[$19] = { fill( $19, 0) }
-void main()
 bool main::$0
 unsigned int main::$1
 unsigned int main::i
@@ -79,6 +77,7 @@ Finalized unsigned number type (char) $19
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -107,7 +106,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned int main::$1 // 22.0
 unsigned int *main::$2 // 22.0
 unsigned int main::i
@@ -122,32 +120,29 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$1 ]
 [ main::$2 ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::$1 ]
-Allocated zp[2]:6 [ main::$2 ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 30.8
+Allocated to zp[2]:004 (0x04) [ main::$1 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$2 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::i#2<$19) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [4] main::$1 = main::i#2 << 1 [ main::i#2 main::$1 ] (  [ main::i#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [5] main::$2 = entities + main::$1 [ main::i#2 main::$2 ] (  [ main::i#2 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [6] *main::$2 = 7 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ main::$2 ] : zp[2]:6 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ main::$2 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 30.8: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::$1 ] 22: zp[2]:6 [ main::$2 ] 
+Uplift Scope [main] 30.8: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::$1 ] 22: zp[2]:006 (0x06) [ main::$2 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 991 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$1 ] zp[2]:6 [ main::$2 ] 
+Uplifting [main] best 991 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::$1 ] zp[2]:006 (0x06) [ main::$2 ] 
 Uplifting [] best 991 combination 
-Coalescing zero page register [ zp[2]:4 [ main::$1 ] ] with [ zp[2]:6 [ main::$2 ] ] - score: 1
-Allocated (was zp[2]:4) zp[2]:2 [ main::$1 main::$2 ]
-Allocated (was zp[2]:2) zp[2]:4 [ main::i#2 main::i#1 ]
+Coalescing zero page register [ zp[2]:004 (0x04) [ main::$1 ] ] with [ zp[2]:006 (0x06) [ main::$2 ] ] - score: 1
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::$1 main::$2 ] // 44.0
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ main::i#2 main::i#1 ] // 30.8
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test array index pointer rewriting
-// 16bit array with 16bit index
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="index-pointer-rewrite-3.prg", type="prg", segments="Program"]
@@ -157,13 +152,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test array index pointer rewriting
+// 16bit array with 16bit index
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __1 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__1 = 2
     .label i = 4
-    .label __2 = 2
+    .label main__2 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -191,25 +198,25 @@ main: {
     // [4] main::$1 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     // [5] main::$2 = entities + main::$1 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __2
+    lda.z main__2
     clc
     adc #<entities
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc #>entities
-    sta.z __2+1
+    sta.z main__2+1
     // [6] *main::$2 = 7 -- _deref_pwuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__2),y
+    sta (main__2),y
     tya
     iny
-    sta (__2),y
+    sta (main__2),y
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -220,9 +227,10 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   entities: .fill 2*$19, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -237,23 +245,18 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant unsigned int entities[$19] = { fill( $19, 0) }
-void main()
-unsigned int main::$1 // zp[2]:2 22.0
-unsigned int *main::$2 // zp[2]:2 22.0
+unsigned int main::$1 // zp[2]:002 (0x02) 22.0
+unsigned int *main::$2 // zp[2]:002 (0x02) 22.0
 unsigned int main::i
-unsigned int main::i#1 // i zp[2]:4 22.0
-unsigned int main::i#2 // i zp[2]:4 8.8
+unsigned int main::i#1 // i zp[2]:004 (0x04) 22.0
+unsigned int main::i#2 // i zp[2]:004 (0x04) 8.8
 
-zp[2]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::$1 main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 911
 
-  // File Comments
-// Test array index pointer rewriting
-// 16bit array with 16bit index
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="index-pointer-rewrite-3.prg", type="prg", segments="Program"]
@@ -263,13 +266,25 @@ Score: 911
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test array index pointer rewriting
+// 16bit array with 16bit index
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __1 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__1 = 2
     .label i = 4
-    .label __2 = 2
+    .label main__2 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -295,25 +310,25 @@ main: {
     // [4] main::$1 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     // [5] main::$2 = entities + main::$1 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __2
+    lda.z main__2
     clc
     adc #<entities
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc #>entities
-    sta.z __2+1
+    sta.z main__2+1
     // [6] *main::$2 = 7 -- _deref_pwuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__2),y
+    sta (main__2),y
     tya
     iny
-    sta (__2),y
+    sta (main__2),y
     // for(unsigned short i=0;i<NUM_ENTITIES;i++)
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -324,7 +339,21 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   entities: .fill 2*$19, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::$1 // zp[2]:002 (0x02) 22.0
+unsigned int *main::$2 // zp[2]:002 (0x02) 22.0
+unsigned int main::i#1 // i zp[2]:004 (0x04) 22.0
+unsigned int main::i#2 // i zp[2]:004 (0x04) 8.8
+
+zp[2]:004 (0x04) [ main::i#2 main::i#1 ]
+zp[2]:002 (0x02) [ main::$1 main::$2 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

@@ -1,7 +1,0 @@
-__constant char SIZEOF_INT = 2
-void main()
-__constant char *main::SCREEN = (char *) 1024
-__constant int *main::SCREEN2 = (int *) 1064
-__constant char main::i = +3
-__constant int main::j = (int)+3
-

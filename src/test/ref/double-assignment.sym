@@ -1,6 +1,0 @@
-void main()
-char main::a
-__constant char main::a#1 = $c // a
-char main::b
-__constant char *main::screen = (char *) 1024
-

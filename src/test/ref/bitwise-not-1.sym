@@ -1,4 +1,0 @@
-void main()
-__constant char main::b = ~$10
-__constant char * const main::screen = (char *) 1024
-

@@ -1,0 +1,11 @@
+#define GRID_WIDTH 32
+#define GRID_HEIGHT 24
+#define SCREEN_WIDTH 40
+#define SCREEN_HEIGHT 24
+#define SCREEN_SIZE (SCREEN_WIDTH * SCREEN_HEIGHT)
+#define SCREEN_START 0x0400
+
+#define ALIVE 1
+#define DEAD 0
+#define MUTATED 2
+

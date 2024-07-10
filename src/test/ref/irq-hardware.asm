@@ -1,4 +1,3 @@
-// A minimal working raster IRQ
   // Commodore 64 PRG executable file
 .file [name="irq-hardware.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,14 +6,19 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+    // File Comments
+// A minimal working raster IRQ
+  // Global constants and variables
+
+    // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   // RAM in $A000, $E000 I/O in $D000
-  .const PROCPORT_RAM_IO = $35
+  .label PROCPORT_RAM_IO = $35
   .label HARDWARE_IRQ = $fffe
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -27,68 +31,96 @@
   .label PROCPORT_DDR = 0
   // Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
+
+    // variables
+
+    // code segment
 .segment Code
-// Interrupt Routine
-irq: {
-    sta rega+1
-    stx regx+1
-    sty regy+1
-    // *BG_COLOR = WHITE
-    lda #WHITE
-    sta BG_COLOR
-    // *BG_COLOR = BLACK
-    lda #BLACK
-    sta BG_COLOR
-    // *IRQ_STATUS = IRQ_RASTER
-    // Acknowledge the IRQ
-    lda #IRQ_RASTER
-    sta IRQ_STATUS
-    // }
-  rega:
-    lda #0
-  regx:
-    ldx #0
-  regy:
-    ldy #0
-    rti
-}
+  // main
 // RAM in $A000, $E000 CHAR ROM in $D000
+// void main()
 main: {
-    // asm
-    sei
-    // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
-    // Disable kernal & basic
-    lda #PROCPORT_DDR_MEMORY_MASK
-    sta.z PROCPORT_DDR
-    // *PROCPORT = PROCPORT_RAM_IO
-    lda #PROCPORT_RAM_IO
-    sta.z PROCPORT
-    // *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
-    // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
-    sta CIA1_INTERRUPT
-    // *VICII_CONTROL1 |=$80
-    // Set raster line to $100
-    lda #$80
-    ora VICII_CONTROL1
-    sta VICII_CONTROL1
-    // *RASTER = $00
-    lda #0
-    sta RASTER
-    // *IRQ_ENABLE = IRQ_RASTER
-    // Enable Raster Interrupt
-    lda #IRQ_RASTER
-    sta IRQ_ENABLE
-    // *HARDWARE_IRQ = &irq
-    // Set the IRQ routine
-    lda #<irq
-    sta HARDWARE_IRQ
-    lda #>irq
-    sta HARDWARE_IRQ+1
-    // asm
-    cli
-  __b1:
-    // (*FGCOL)++;
-    inc FGCOL
-    jmp __b1
+
+    // constants
+
+    // variables
+
+    // asm { sei  }
+  sei
+  // [5] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
+  // Disable kernal & basic
+  lda #PROCPORT_DDR_MEMORY_MASK
+  sta.z PROCPORT_DDR
+  // [6] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
+  lda #PROCPORT_RAM_IO
+  sta.z PROCPORT
+  // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
+  // Disable CIA 1 Timer IRQ
+  lda #CIA_INTERRUPT_CLEAR_ALL
+  sta CIA1_INTERRUPT
+  // [8] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
+  // Set raster line to $100
+  lda #$80
+  ora VICII_CONTROL1
+  sta VICII_CONTROL1
+  // [9] *RASTER = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta RASTER
+  // [10] *IRQ_ENABLE = IRQ_RASTER -- _deref_pbuc1=vbuc2 
+  // Enable Raster Interrupt
+  lda #IRQ_RASTER
+  sta IRQ_ENABLE
+  // [11] *HARDWARE_IRQ = &irq -- _deref_qprc1=pprc2 
+  // Set the IRQ routine
+  lda #<irq
+  sta HARDWARE_IRQ
+  lda #>irq
+  sta HARDWARE_IRQ+1
+  // asm { cli  }
+  cli
+  // main::@1
+__b1:
+  // [13] *FGCOL = ++ *FGCOL -- _deref_pbuc1=_inc__deref_pbuc1 
+  inc FGCOL
+  jmp __b1
 }
+
+    // code segment
+.segment Code
+  // irq
+// Interrupt Routine
+// void irq()
+irq: {
+
+    // constants
+
+    // variables
+
+    // interrupt(isr_hardware_all_entry) -- isr_hardware_all_entry 
+  sta rega+1
+  stx regx+1
+  sty regy+1
+  // [0] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
+  lda #WHITE
+  sta BG_COLOR
+  // [1] *BG_COLOR = BLACK -- _deref_pbuc1=vbuc2 
+  lda #BLACK
+  sta BG_COLOR
+  // [2] *IRQ_STATUS = IRQ_RASTER -- _deref_pbuc1=vbuc2 
+  // Acknowledge the IRQ
+  lda #IRQ_RASTER
+  sta IRQ_STATUS
+  // irq::@return
+  // [3] return 
+  // interrupt(isr_hardware_all_exit) -- isr_hardware_all_exit 
+rega:
+  lda #0
+regx:
+  ldx #0
+regy:
+  ldy #0
+  rti
+}
+
+    // File Data Internal or Ignore
+

@@ -69,8 +69,6 @@ SYMBOL TABLE SSA
 __constant char * const SPRITES_XMSB = (char *)$d010
 __constant char * const SPRITES_XPOS = (char *)$d000
 __constant char * const SPRITES_YPOS = (char *)$d001
-void __start()
-void main()
 bool main::$1
 char main::s
 char main::s#0
@@ -82,7 +80,6 @@ unsigned int main::xpos#0
 unsigned int main::xpos#1
 unsigned int main::xpos#2
 unsigned int main::xpos#3
-void position_sprite(char spriteno , unsigned int x , char y)
 number position_sprite::$0
 number position_sprite::$1
 char position_sprite::$2
@@ -187,6 +184,7 @@ Added new block during phi lifting main::@3(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to position_sprite:4 
+Calls in [position_sprite] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [9] main::s#4 = main::s#1
@@ -240,14 +238,12 @@ position_sprite::@1: scope:[position_sprite]  from position_sprite
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::s
 char main::s#1 // 16.5
 char main::s#2 // 6.6000000000000005
 unsigned int main::xpos
 unsigned int main::xpos#1 // 7.333333333333333
 unsigned int main::xpos#2 // 8.25
-void position_sprite(char spriteno , unsigned int x , char y)
 char position_sprite::$1 // 101.0
 char position_sprite::$2 // 202.0
 char position_sprite::$4 // 202.0
@@ -279,23 +275,23 @@ Complete equivalence classes
 [ position_sprite::$4 ]
 [ position_sprite::$5 ]
 [ position_sprite::$6 ]
-Allocated zp[1]:2 [ position_sprite::$2 ]
-Allocated zp[1]:3 [ position_sprite::$4 ]
-Allocated zp[1]:4 [ position_sprite::$5 ]
-Allocated zp[1]:5 [ position_sprite::$6 ]
-Allocated zp[1]:6 [ position_sprite::$1 ]
-Allocated zp[1]:7 [ position_sprite::spriteno#0 ]
-Allocated zp[2]:8 [ position_sprite::x#0 ]
-Allocated zp[1]:10 [ main::s#2 main::s#1 ]
-Allocated zp[2]:11 [ main::xpos#2 main::xpos#1 ]
+Allocated to zp[1]:002 (0x02) [ position_sprite::$2 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ position_sprite::$4 ] // 202.0
+Allocated to zp[1]:004 (0x04) [ position_sprite::$5 ] // 202.0
+Allocated to zp[1]:005 (0x05) [ position_sprite::$6 ] // 202.0
+Allocated to zp[1]:006 (0x06) [ position_sprite::$1 ] // 101.0
+Allocated to zp[1]:007 (0x07) [ position_sprite::spriteno#0 ] // 44.85714285714286
+Allocated to zp[2]:008 (0x08) [ position_sprite::x#0 ] // 42.599999999999994
+Allocated to zp[1]:010 (0x0a) [ main::s#2 main::s#1 ] // 23.1
+Allocated to zp[2]:011 (0x0b) [ main::xpos#2 main::xpos#1 ] // 15.583333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] position_sprite::x#0 = main::xpos#2 [ main::s#2 main::xpos#2 position_sprite::spriteno#0 position_sprite::x#0 ] (  [ main::s#2 main::xpos#2 position_sprite::spriteno#0 position_sprite::x#0 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ main::s#2 main::s#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ position_sprite::spriteno#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ main::s#2 main::s#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ position_sprite::spriteno#0 ]
 Statement [5] main::xpos#1 = main::xpos#2 + $a [ main::s#2 main::xpos#1 ] (  [ main::s#2 main::xpos#1 ] { }  ) always clobbers reg byte a 
 Statement [9] position_sprite::$1 = position_sprite::spriteno#0 << 1 [ position_sprite::spriteno#0 position_sprite::x#0 position_sprite::$1 ] ( position_sprite:4 [ main::s#2 main::xpos#2 position_sprite::spriteno#0 position_sprite::x#0 position_sprite::$1 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
 Statement [10] SPRITES_YPOS[position_sprite::$1] = position_sprite::y#0 [ position_sprite::spriteno#0 position_sprite::x#0 position_sprite::$1 ] ( position_sprite:4 [ main::s#2 main::xpos#2 position_sprite::spriteno#0 position_sprite::x#0 position_sprite::$1 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ position_sprite::$1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ position_sprite::$1 ]
 Statement [13] if(position_sprite::x#0>$ff) goto position_sprite::@1 [ position_sprite::spriteno#0 ] ( position_sprite:4 [ main::s#2 main::xpos#2 position_sprite::spriteno#0 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
 Statement [14] position_sprite::$4 = 1 << position_sprite::spriteno#0 [ position_sprite::$4 ] ( position_sprite:4 [ main::s#2 main::xpos#2 position_sprite::$4 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
 Statement [15] position_sprite::$5 = position_sprite::$4 ^ $ff [ position_sprite::$5 ] ( position_sprite:4 [ main::s#2 main::xpos#2 position_sprite::$5 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
@@ -312,42 +308,40 @@ Statement [15] position_sprite::$5 = position_sprite::$4 ^ $ff [ position_sprite
 Statement [16] *SPRITES_XMSB = *SPRITES_XMSB & position_sprite::$5 [ ] ( position_sprite:4 [ main::s#2 main::xpos#2 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
 Statement [18] position_sprite::$6 = 1 << position_sprite::spriteno#0 [ position_sprite::$6 ] ( position_sprite:4 [ main::s#2 main::xpos#2 position_sprite::$6 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
 Statement [19] *SPRITES_XMSB = *SPRITES_XMSB | position_sprite::$6 [ ] ( position_sprite:4 [ main::s#2 main::xpos#2 ] { { position_sprite::spriteno#0 = main::s#2 } { position_sprite::x#0 = main::xpos#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:10 [ main::s#2 main::s#1 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[2]:11 [ main::xpos#2 main::xpos#1 ] : zp[2]:11 , 
-Potential registers zp[1]:7 [ position_sprite::spriteno#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[2]:8 [ position_sprite::x#0 ] : zp[2]:8 , 
-Potential registers zp[1]:6 [ position_sprite::$1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ position_sprite::$2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ position_sprite::$4 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ position_sprite::$5 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ position_sprite::$6 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::s#2 main::s#1 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[2]:011 (0x0b) [ main::xpos#2 main::xpos#1 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:007 (0x07) [ position_sprite::spriteno#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[2]:008 (0x08) [ position_sprite::x#0 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:006 (0x06) [ position_sprite::$1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ position_sprite::$2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ position_sprite::$4 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ position_sprite::$5 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ position_sprite::$6 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [position_sprite] 202: zp[1]:2 [ position_sprite::$2 ] 202: zp[1]:3 [ position_sprite::$4 ] 202: zp[1]:4 [ position_sprite::$5 ] 202: zp[1]:5 [ position_sprite::$6 ] 101: zp[1]:6 [ position_sprite::$1 ] 44.86: zp[1]:7 [ position_sprite::spriteno#0 ] 42.6: zp[2]:8 [ position_sprite::x#0 ] 
-Uplift Scope [main] 23.1: zp[1]:10 [ main::s#2 main::s#1 ] 15.58: zp[2]:11 [ main::xpos#2 main::xpos#1 ] 
+Uplift Scope [position_sprite] 202: zp[1]:002 (0x02) [ position_sprite::$2 ] 202: zp[1]:003 (0x03) [ position_sprite::$4 ] 202: zp[1]:004 (0x04) [ position_sprite::$5 ] 202: zp[1]:005 (0x05) [ position_sprite::$6 ] 101: zp[1]:006 (0x06) [ position_sprite::$1 ] 44.86: zp[1]:007 (0x07) [ position_sprite::spriteno#0 ] 42.6: zp[2]:008 (0x08) [ position_sprite::x#0 ] 
+Uplift Scope [main] 23.1: zp[1]:010 (0x0a) [ main::s#2 main::s#1 ] 15.58: zp[2]:011 (0x0b) [ main::xpos#2 main::xpos#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
-Uplifting [position_sprite] best 923 combination reg byte a [ position_sprite::$2 ] reg byte a [ position_sprite::$4 ] reg byte a [ position_sprite::$5 ] reg byte a [ position_sprite::$6 ] zp[1]:6 [ position_sprite::$1 ] zp[1]:7 [ position_sprite::spriteno#0 ] zp[2]:8 [ position_sprite::x#0 ] 
+Uplifting [position_sprite] best 923 combination reg byte a [ position_sprite::$2 ] reg byte a [ position_sprite::$4 ] reg byte a [ position_sprite::$5 ] reg byte a [ position_sprite::$6 ] zp[1]:006 (0x06) [ position_sprite::$1 ] zp[1]:007 (0x07) [ position_sprite::spriteno#0 ] zp[2]:008 (0x08) [ position_sprite::x#0 ] 
 Limited combination testing to 100 combinations of 2304 possible.
-Uplifting [main] best 803 combination reg byte x [ main::s#2 main::s#1 ] zp[2]:11 [ main::xpos#2 main::xpos#1 ] 
+Uplifting [main] best 803 combination reg byte x [ main::s#2 main::s#1 ] zp[2]:011 (0x0b) [ main::xpos#2 main::xpos#1 ] 
 Uplifting [MOS6526_CIA] best 803 combination 
 Uplifting [MOS6569_VICII] best 803 combination 
 Uplifting [MOS6581_SID] best 803 combination 
 Uplifting [] best 803 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ position_sprite::$1 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ position_sprite::$1 ]
 Uplifting [position_sprite] best 796 combination reg byte y [ position_sprite::$1 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ position_sprite::spriteno#0 ]
-Uplifting [position_sprite] best 796 combination zp[1]:7 [ position_sprite::spriteno#0 ] 
-Coalescing zero page register [ zp[2]:11 [ main::xpos#2 main::xpos#1 ] ] with [ zp[2]:8 [ position_sprite::x#0 ] ] - score: 1
-Allocated (was zp[2]:11) zp[2]:2 [ main::xpos#2 main::xpos#1 position_sprite::x#0 ]
-Allocated (was zp[1]:7) zp[1]:4 [ position_sprite::spriteno#0 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ position_sprite::spriteno#0 ]
+Uplifting [position_sprite] best 796 combination zp[1]:007 (0x07) [ position_sprite::spriteno#0 ] 
+Coalescing zero page register [ zp[2]:011 (0x0b) [ main::xpos#2 main::xpos#1 ] ] with [ zp[2]:008 (0x08) [ position_sprite::x#0 ] ] - score: 1
+Re-allocated zp[2]:011 (0x0b) to zp[2]:002 (0x02) [ main::xpos#2 main::xpos#1 position_sprite::x#0 ] // 58.18333333333332
+Re-allocated zp[1]:007 (0x07) to zp[1]:004 (0x04) [ position_sprite::spriteno#0 ] // 44.85714285714286
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests rolling sprite MSB by variable amount
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="roll-sprite-msb.prg", type="prg", segments="Program"]
@@ -357,16 +351,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests rolling sprite MSB by variable amount
+  // Global constants and variables
+  // constants
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
   /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label xpos = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -412,10 +417,15 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // position_sprite
 // void position_sprite(__zp(4) char spriteno, __zp(2) unsigned int x, char y)
 position_sprite: {
+    // constants
     .const y = $32
+    // variables
+    // variables-zero-page
     .label spriteno = 4
     .label x = 2
     // [9] position_sprite::$1 = position_sprite::spriteno#0 << 1 -- vbuyy=vbuz1_rol_1 
@@ -475,7 +485,8 @@ position_sprite: {
     sta SPRITES_XMSB
     jmp __breturn
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -503,41 +514,30 @@ FINAL SYMBOL TABLE
 __constant char * const SPRITES_XMSB = (char *) 53264
 __constant char * const SPRITES_XPOS = (char *) 53248
 __constant char * const SPRITES_YPOS = (char *) 53249
-void main()
 char main::s
 char main::s#1 // reg byte x 16.5
 char main::s#2 // reg byte x 6.6000000000000005
 unsigned int main::xpos
-unsigned int main::xpos#1 // xpos zp[2]:2 7.333333333333333
-unsigned int main::xpos#2 // xpos zp[2]:2 8.25
-void position_sprite(char spriteno , unsigned int x , char y)
+unsigned int main::xpos#1 // xpos zp[2]:002 (0x02) 7.333333333333333
+unsigned int main::xpos#2 // xpos zp[2]:002 (0x02) 8.25
 char position_sprite::$1 // reg byte y 101.0
 char position_sprite::$2 // reg byte a 202.0
 char position_sprite::$4 // reg byte a 202.0
 char position_sprite::$5 // reg byte a 202.0
 char position_sprite::$6 // reg byte a 202.0
 char position_sprite::spriteno
-char position_sprite::spriteno#0 // spriteno zp[1]:4 44.85714285714286
+char position_sprite::spriteno#0 // spriteno zp[1]:004 (0x04) 44.85714285714286
 unsigned int position_sprite::x
-unsigned int position_sprite::x#0 // x zp[2]:2 42.599999999999994
+unsigned int position_sprite::x#0 // x zp[2]:002 (0x02) 42.599999999999994
 char position_sprite::y
 __constant char position_sprite::y#0 = $32 // y
 
-reg byte x [ main::s#2 main::s#1 ]
-zp[2]:2 [ main::xpos#2 main::xpos#1 position_sprite::x#0 ]
-zp[1]:4 [ position_sprite::spriteno#0 ]
-reg byte y [ position_sprite::$1 ]
-reg byte a [ position_sprite::$2 ]
-reg byte a [ position_sprite::$4 ]
-reg byte a [ position_sprite::$5 ]
-reg byte a [ position_sprite::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 553
 
-  // File Comments
-// Tests rolling sprite MSB by variable amount
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="roll-sprite-msb.prg", type="prg", segments="Program"]
@@ -547,16 +547,27 @@ Score: 553
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests rolling sprite MSB by variable amount
+  // Global constants and variables
+  // constants
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
   /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label xpos = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::xpos#2 = $c8 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -598,10 +609,15 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // position_sprite
 // void position_sprite(__zp(4) char spriteno, __zp(2) unsigned int x, char y)
 position_sprite: {
+    // constants
     .const y = $32
+    // variables
+    // variables-zero-page
     .label spriteno = 4
     .label x = 2
     // spriteno * 2
@@ -668,5 +684,26 @@ position_sprite: {
     sta SPRITES_XMSB
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::s#1 // reg byte x 16.5
+char main::s#2 // reg byte x 6.6000000000000005
+unsigned int main::xpos#1 // xpos zp[2]:002 (0x02) 7.333333333333333
+unsigned int main::xpos#2 // xpos zp[2]:002 (0x02) 8.25
+char position_sprite::$1 // reg byte y 101.0
+char position_sprite::$2 // reg byte a 202.0
+char position_sprite::$4 // reg byte a 202.0
+char position_sprite::$5 // reg byte a 202.0
+char position_sprite::$6 // reg byte a 202.0
+char position_sprite::spriteno#0 // spriteno zp[1]:004 (0x04) 44.85714285714286
+unsigned int position_sprite::x#0 // x zp[2]:002 (0x02) 42.599999999999994
+
+zp[2]:002 (0x02) [ main::xpos#2 main::xpos#1 position_sprite::x#0 ]
+zp[1]:004 (0x04) [ position_sprite::spriteno#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

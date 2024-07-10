@@ -356,7 +356,6 @@ __constant char * const PROCPORT = (char *)1
 __constant char *SCREEN = (char *)$400
 __constant char *TEXT = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
 char current_bit
 char current_bit#0
 char current_bit#1
@@ -424,7 +423,6 @@ char *current_chargen#6
 char *current_chargen#7
 char *current_chargen#8
 char *current_chargen#9
-void fillscreen(char *screen , char fill)
 char *fillscreen::$0
 bool fillscreen::$1
 char *fillscreen::cursor
@@ -442,10 +440,8 @@ char *fillscreen::screen#0
 char *fillscreen::screen#1
 char *fillscreen::screen#2
 char *fillscreen::screen#3
-void main()
 bool main::$1
 bool main::$2
-char next_char()
 bool next_char::$0
 bool next_char::$1
 char next_char::c
@@ -522,7 +518,6 @@ char scroll#6
 char scroll#7
 char scroll#8
 char scroll#9
-void scroll_bit()
 number scroll_bit::$0
 bool scroll_bit::$1
 bool scroll_bit::$10
@@ -554,7 +549,6 @@ char *scroll_bit::sc#1
 char *scroll_bit::sc#2
 char *scroll_bit::sc#3
 char *scroll_bit::sc#4
-void scroll_hard()
 bool scroll_hard::$0
 char *scroll_hard::$1
 char *scroll_hard::$10
@@ -585,7 +579,6 @@ char scroll_hard::i#0
 char scroll_hard::i#1
 char scroll_hard::i#2
 char scroll_hard::i#3
-void scroll_soft()
 bool scroll_soft::$0
 bool scroll_soft::$1
 
@@ -1029,8 +1022,11 @@ Adding NOP phi() at start of scroll_bit::@5
 Adding NOP phi() at start of scroll_hard
 CALL GRAPH
 Calls in [main] to fillscreen:1 scroll_soft:7 
+Calls in [fillscreen] to 
 Calls in [scroll_soft] to scroll_bit:27 
 Calls in [scroll_bit] to next_char:41 scroll_hard:49 
+Calls in [next_char] to 
+Calls in [scroll_hard] to 
 
 Created 18 initial phi equivalence classes
 Coalesced [9] scroll#23 = scroll#11
@@ -1239,14 +1235,11 @@ char *current_chargen#12 // 42.599999999999994
 char *current_chargen#21 // 5672.444444444444
 char *current_chargen#28 // 146.11111111111111
 char *current_chargen#4 // 2002.0
-void fillscreen(char *screen , char fill)
 char *fillscreen::cursor
 char *fillscreen::cursor#1 // 202.0
 char *fillscreen::cursor#2 // 134.66666666666666
 char fillscreen::fill
 char *fillscreen::screen
-void main()
-char next_char()
 char next_char::c
 char next_char::c#0 // 15001.5
 char next_char::c#1 // 20002.0
@@ -1263,7 +1256,6 @@ char scroll
 char scroll#11 // 42.599999999999994
 char scroll#19 // 78.5
 char scroll#2 // 151.5
-void scroll_bit()
 unsigned int scroll_bit::$7 // 2002.0
 char scroll_bit::$9 // 200002.0
 char scroll_bit::b
@@ -1278,11 +1270,9 @@ char scroll_bit::r#2 // 37500.375
 char *scroll_bit::sc
 char *scroll_bit::sc#1 // 66667.33333333333
 char *scroll_bit::sc#2 // 42857.57142857143
-void scroll_hard()
 char scroll_hard::i
 char scroll_hard::i#1 // 2000002.0
 char scroll_hard::i#2 // 1900001.9000000006
-void scroll_soft()
 
 Initial phi equivalence classes
 [ scroll#19 scroll#11 scroll#2 ]
@@ -1316,25 +1306,25 @@ Complete equivalence classes
 [ scroll_bit::$7 ]
 [ scroll_bit::bits#0 ]
 [ scroll_bit::$9 ]
-Allocated zp[1]:2 [ scroll_hard::i#2 scroll_hard::i#1 ]
-Allocated zp[1]:3 [ scroll_bit::bits#0 ]
-Allocated zp[1]:4 [ scroll_bit::$9 ]
-Allocated zp[1]:5 [ scroll_bit::r#2 scroll_bit::r#1 ]
-Allocated zp[2]:6 [ scroll_bit::sc#2 scroll_bit::sc#1 ]
-Allocated zp[1]:8 [ scroll_bit::b#2 ]
-Allocated zp[1]:9 [ next_char::return#1 next_char::c#0 next_char::c#1 ]
-Allocated zp[2]:10 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
-Allocated zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ]
-Allocated zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
-Allocated zp[1]:15 [ next_char::return#0 ]
-Allocated zp[2]:16 [ scroll_bit::c#0 ]
-Allocated zp[2]:18 [ scroll_bit::$7 ]
-Allocated zp[2]:20 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
-Allocated zp[1]:22 [ scroll#19 scroll#11 scroll#2 ]
+Allocated to zp[1]:002 (0x02) [ scroll_hard::i#2 scroll_hard::i#1 ] // 3900003.9000000004
+Allocated to zp[1]:003 (0x03) [ scroll_bit::bits#0 ] // 200002.0
+Allocated to zp[1]:004 (0x04) [ scroll_bit::$9 ] // 200002.0
+Allocated to zp[1]:005 (0x05) [ scroll_bit::r#2 scroll_bit::r#1 ] // 187501.875
+Allocated to zp[2]:006 (0x06) [ scroll_bit::sc#2 scroll_bit::sc#1 ] // 109524.90476190476
+Allocated to zp[1]:008 (0x08) [ scroll_bit::b#2 ] // 100001.0
+Allocated to zp[1]:009 (0x09) [ next_char::return#1 next_char::c#0 next_char::c#1 ] // 40254.25
+Allocated to zp[2]:010 (0x0a) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] // 23509.564285714285
+Allocated to zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] // 7863.155555555555
+Allocated to zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] // 7348.7904761904765
+Allocated to zp[1]:015 (0x0f) [ next_char::return#0 ] // 2002.0
+Allocated to zp[2]:016 (0x10) [ scroll_bit::c#0 ] // 2002.0
+Allocated to zp[2]:018 (0x12) [ scroll_bit::$7 ] // 2002.0
+Allocated to zp[2]:020 (0x14) [ fillscreen::cursor#2 fillscreen::cursor#1 ] // 336.66666666666663
+Allocated to zp[1]:022 (0x16) [ scroll#19 scroll#11 scroll#2 ] // 272.6
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fe) goto main::@1 [ scroll#19 current_bit#30 nxt#33 current_chargen#28 ] (  [ scroll#19 current_bit#30 nxt#33 current_chargen#28 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ scroll#19 scroll#11 scroll#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ scroll#19 scroll#11 scroll#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
 Statement [4] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$ff) goto main::@2 [ scroll#19 current_bit#30 nxt#33 current_chargen#28 ] (  [ scroll#19 current_bit#30 nxt#33 current_chargen#28 ] { }  ) always clobbers reg byte a 
 Statement [10] if(fillscreen::cursor#2<SCREEN+$3e8) goto fillscreen::@2 [ fillscreen::cursor#2 ] ( fillscreen:1 [ fillscreen::cursor#2 ] { }  ) always clobbers reg byte a 
 Statement [12] *fillscreen::cursor#2 = fillscreen::fill#0 [ fillscreen::cursor#2 ] ( fillscreen:1 [ fillscreen::cursor#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -1343,15 +1333,15 @@ Statement [27] scroll_bit::$7 = scroll_bit::c#0 << 3 [ scroll_bit::$7 nxt#20 ] (
 Statement [28] current_chargen#4 = CHARGEN + scroll_bit::$7 [ current_chargen#4 nxt#20 ] ( scroll_soft:6::scroll_bit:17 [ current_chargen#4 nxt#20 ] { }  ) always clobbers reg byte a 
 Statement [32] *PROCPORT = $32 [ current_bit#23 nxt#37 current_chargen#21 ] ( scroll_soft:6::scroll_bit:17 [ current_bit#23 nxt#37 current_chargen#21 ] { }  ) always clobbers reg byte a 
 Statement [34] scroll_bit::bits#0 = current_chargen#21[scroll_bit::r#2] [ current_bit#23 nxt#37 current_chargen#21 scroll_bit::r#2 scroll_bit::sc#2 scroll_bit::bits#0 ] ( scroll_soft:6::scroll_bit:17 [ current_bit#23 nxt#37 current_chargen#21 scroll_bit::r#2 scroll_bit::sc#2 scroll_bit::bits#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ scroll_bit::r#2 scroll_bit::r#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ scroll_bit::r#2 scroll_bit::r#1 ]
 Statement [39] *scroll_bit::sc#2 = scroll_bit::b#2 [ current_bit#23 nxt#37 current_chargen#21 scroll_bit::r#2 scroll_bit::sc#2 ] ( scroll_soft:6::scroll_bit:17 [ current_bit#23 nxt#37 current_chargen#21 scroll_bit::r#2 scroll_bit::sc#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ scroll_bit::r#2 scroll_bit::r#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ scroll_bit::r#2 scroll_bit::r#1 ]
 Statement [40] scroll_bit::sc#1 = scroll_bit::sc#2 + $28 [ current_bit#23 nxt#37 current_chargen#21 scroll_bit::r#2 scroll_bit::sc#1 ] ( scroll_soft:6::scroll_bit:17 [ current_bit#23 nxt#37 current_chargen#21 scroll_bit::r#2 scroll_bit::sc#1 ] { }  ) always clobbers reg byte a 
 Statement [43] *PROCPORT = $37 [ current_bit#23 nxt#37 current_chargen#21 ] ( scroll_soft:6::scroll_bit:17 [ current_bit#23 nxt#37 current_chargen#21 ] { }  ) always clobbers reg byte a 
 Statement [46] next_char::c#0 = *nxt#33 [ nxt#33 next_char::c#0 ] ( scroll_soft:6::scroll_bit:17::next_char:24 [ nxt#33 next_char::c#0 ] { { next_char::return#0 = next_char::return#1 } }  ) always clobbers reg byte a reg byte y 
 Statement [56] SCREEN[scroll_hard::i#2] = (SCREEN+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ scroll_hard::i#2 scroll_hard::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ scroll_hard::i#2 scroll_hard::i#1 ]
 Statement [57] (SCREEN+$28*1)[scroll_hard::i#2] = (SCREEN+$28*1+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
 Statement [58] (SCREEN+$28*2)[scroll_hard::i#2] = (SCREEN+$28*2+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
 Statement [59] (SCREEN+$28*3)[scroll_hard::i#2] = (SCREEN+$28*3+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
@@ -1380,28 +1370,28 @@ Statement [60] (SCREEN+$28*4)[scroll_hard::i#2] = (SCREEN+$28*4+1)[scroll_hard::
 Statement [61] (SCREEN+$28*5)[scroll_hard::i#2] = (SCREEN+$28*5+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
 Statement [62] (SCREEN+$28*6)[scroll_hard::i#2] = (SCREEN+$28*6+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
 Statement [63] (SCREEN+(unsigned int)$28*7)[scroll_hard::i#2] = (SCREEN+(unsigned int)$28*7+1)[scroll_hard::i#2] [ scroll_hard::i#2 ] ( scroll_soft:6::scroll_bit:17::scroll_hard:30 [ current_bit#23 nxt#37 current_chargen#21 scroll_hard::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:22 [ scroll#19 scroll#11 scroll#2 ] : zp[1]:22 , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] : zp[1]:14 , reg byte x , 
-Potential registers zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] : zp[2]:12 , 
-Potential registers zp[2]:20 [ fillscreen::cursor#2 fillscreen::cursor#1 ] : zp[2]:20 , 
-Potential registers zp[1]:5 [ scroll_bit::r#2 scroll_bit::r#1 ] : zp[1]:5 , reg byte x , 
-Potential registers zp[2]:6 [ scroll_bit::sc#2 scroll_bit::sc#1 ] : zp[2]:6 , 
-Potential registers zp[1]:8 [ scroll_bit::b#2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:10 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] : zp[2]:10 , 
-Potential registers zp[1]:9 [ next_char::return#1 next_char::c#0 next_char::c#1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ scroll_hard::i#2 scroll_hard::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ next_char::return#0 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:16 [ scroll_bit::c#0 ] : zp[2]:16 , 
-Potential registers zp[2]:18 [ scroll_bit::$7 ] : zp[2]:18 , 
-Potential registers zp[1]:3 [ scroll_bit::bits#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ scroll_bit::$9 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ scroll#19 scroll#11 scroll#2 ] : zp[1]:022 (0x16) , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] : zp[1]:014 (0x0e) , reg byte x , 
+Potential registers zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:020 (0x14) [ fillscreen::cursor#2 fillscreen::cursor#1 ] : zp[2]:020 (0x14) , 
+Potential registers zp[1]:005 (0x05) [ scroll_bit::r#2 scroll_bit::r#1 ] : zp[1]:005 (0x05) , reg byte x , 
+Potential registers zp[2]:006 (0x06) [ scroll_bit::sc#2 scroll_bit::sc#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[1]:008 (0x08) [ scroll_bit::b#2 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:010 (0x0a) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:009 (0x09) [ next_char::return#1 next_char::c#0 next_char::c#1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ scroll_hard::i#2 scroll_hard::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ next_char::return#0 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:016 (0x10) [ scroll_bit::c#0 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:018 (0x12) [ scroll_bit::$7 ] : zp[2]:018 (0x12) , 
+Potential registers zp[1]:003 (0x03) [ scroll_bit::bits#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ scroll_bit::$9 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [scroll_hard] 3,900,003.9: zp[1]:2 [ scroll_hard::i#2 scroll_hard::i#1 ] 
-Uplift Scope [scroll_bit] 200,002: zp[1]:3 [ scroll_bit::bits#0 ] 200,002: zp[1]:4 [ scroll_bit::$9 ] 187,501.88: zp[1]:5 [ scroll_bit::r#2 scroll_bit::r#1 ] 109,524.9: zp[2]:6 [ scroll_bit::sc#2 scroll_bit::sc#1 ] 100,001: zp[1]:8 [ scroll_bit::b#2 ] 2,002: zp[2]:16 [ scroll_bit::c#0 ] 2,002: zp[2]:18 [ scroll_bit::$7 ] 
-Uplift Scope [next_char] 40,254.25: zp[1]:9 [ next_char::return#1 next_char::c#0 next_char::c#1 ] 2,002: zp[1]:15 [ next_char::return#0 ] 
-Uplift Scope [] 23,509.56: zp[2]:10 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] 7,863.16: zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] 7,348.79: zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] 272.6: zp[1]:22 [ scroll#19 scroll#11 scroll#2 ] 
-Uplift Scope [fillscreen] 336.67: zp[2]:20 [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
+Uplift Scope [scroll_hard] 3,900,003.9: zp[1]:002 (0x02) [ scroll_hard::i#2 scroll_hard::i#1 ] 
+Uplift Scope [scroll_bit] 200,002: zp[1]:003 (0x03) [ scroll_bit::bits#0 ] 200,002: zp[1]:004 (0x04) [ scroll_bit::$9 ] 187,501.88: zp[1]:005 (0x05) [ scroll_bit::r#2 scroll_bit::r#1 ] 109,524.9: zp[2]:006 (0x06) [ scroll_bit::sc#2 scroll_bit::sc#1 ] 100,001: zp[1]:008 (0x08) [ scroll_bit::b#2 ] 2,002: zp[2]:016 (0x10) [ scroll_bit::c#0 ] 2,002: zp[2]:018 (0x12) [ scroll_bit::$7 ] 
+Uplift Scope [next_char] 40,254.25: zp[1]:009 (0x09) [ next_char::return#1 next_char::c#0 next_char::c#1 ] 2,002: zp[1]:015 (0x0f) [ next_char::return#0 ] 
+Uplift Scope [] 23,509.56: zp[2]:010 (0x0a) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] 7,863.16: zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] 7,348.79: zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] 272.6: zp[1]:022 (0x16) [ scroll#19 scroll#11 scroll#2 ] 
+Uplift Scope [fillscreen] 336.67: zp[2]:020 (0x14) [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -1409,35 +1399,27 @@ Uplift Scope [main]
 Uplift Scope [scroll_soft] 
 
 Uplifting [scroll_hard] best 27344 combination reg byte x [ scroll_hard::i#2 scroll_hard::i#1 ] 
-Uplifting [scroll_bit] best 24644 combination reg byte a [ scroll_bit::bits#0 ] reg byte a [ scroll_bit::$9 ] reg byte x [ scroll_bit::r#2 scroll_bit::r#1 ] zp[2]:6 [ scroll_bit::sc#2 scroll_bit::sc#1 ] reg byte a [ scroll_bit::b#2 ] zp[2]:16 [ scroll_bit::c#0 ] zp[2]:18 [ scroll_bit::$7 ] 
+Uplifting [scroll_bit] best 24644 combination reg byte a [ scroll_bit::bits#0 ] reg byte a [ scroll_bit::$9 ] reg byte x [ scroll_bit::r#2 scroll_bit::r#1 ] zp[2]:006 (0x06) [ scroll_bit::sc#2 scroll_bit::sc#1 ] reg byte a [ scroll_bit::b#2 ] zp[2]:016 (0x10) [ scroll_bit::c#0 ] zp[2]:018 (0x12) [ scroll_bit::$7 ] 
 Limited combination testing to 100 combinations of 128 possible.
 Uplifting [next_char] best 24632 combination reg byte x [ next_char::return#1 next_char::c#0 next_char::c#1 ] reg byte a [ next_char::return#0 ] 
-Uplifting [] best 24320 combination zp[2]:10 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] reg byte x [ scroll#19 scroll#11 scroll#2 ] 
-Uplifting [fillscreen] best 24320 combination zp[2]:20 [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
+Uplifting [] best 24320 combination zp[2]:010 (0x0a) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] reg byte x [ scroll#19 scroll#11 scroll#2 ] 
+Uplifting [fillscreen] best 24320 combination zp[2]:020 (0x14) [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
 Uplifting [MOS6526_CIA] best 24320 combination 
 Uplifting [MOS6569_VICII] best 24320 combination 
 Uplifting [MOS6581_SID] best 24320 combination 
 Uplifting [main] best 24320 combination 
 Uplifting [scroll_soft] best 24320 combination 
-Attempting to uplift remaining variables inzp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
-Uplifting [] best 24320 combination zp[1]:14 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] 
-Coalescing zero page register [ zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] ] with [ zp[2]:18 [ scroll_bit::$7 ] ] - score: 1
-Coalescing zero page register [ zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 ] ] with [ zp[2]:16 [ scroll_bit::c#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:20 [ fillscreen::cursor#2 fillscreen::cursor#1 ] ] with [ zp[2]:12 [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ] ]
-Allocated (was zp[2]:6) zp[2]:2 [ scroll_bit::sc#2 scroll_bit::sc#1 ]
-Allocated (was zp[2]:10) zp[2]:4 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
-Allocated (was zp[2]:20) zp[2]:6 [ fillscreen::cursor#2 fillscreen::cursor#1 current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ]
-Allocated (was zp[1]:14) zp[1]:8 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
+Uplifting [] best 24320 combination zp[1]:014 (0x0e) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] 
+Coalescing zero page register [ zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 ] ] with [ zp[2]:018 (0x12) [ scroll_bit::$7 ] ] - score: 1
+Coalescing zero page register [ zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 ] ] with [ zp[2]:016 (0x10) [ scroll_bit::c#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:020 (0x14) [ fillscreen::cursor#2 fillscreen::cursor#1 ] ] with [ zp[2]:012 (0x0c) [ current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ] ]
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ scroll_bit::sc#2 scroll_bit::sc#1 ] // 109524.90476190476
+Re-allocated zp[2]:010 (0x0a) to zp[2]:004 (0x04) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ] // 23509.564285714285
+Re-allocated zp[2]:020 (0x14) to zp[2]:006 (0x06) [ fillscreen::cursor#2 fillscreen::cursor#1 current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ] // 12203.822222222221
+Re-allocated zp[1]:014 (0x0e) to zp[1]:008 (0x08) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ] // 7348.7904761904765
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// An 8x8 char letter scroller
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scrollbig.prg", type="prg", segments="Program"]
@@ -1447,10 +1429,20 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
+  // start-assembler
+  // File Comments
+// An 8x8 char letter scroller
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
   /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
   /// The address of the CHARGEN character set
@@ -1458,13 +1450,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label current_bit = 8
   // Scroll the next bit from the current char onto the screen - trigger next char if needed
   .label current_chargen = 6
   .label nxt = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call fillscreen
     // [8] phi from main to fillscreen [phi:main->fillscreen]
   fillscreen_from_main:
@@ -1523,11 +1522,16 @@ main: {
     dec VICII+OFFSET_STRUCT_MOS6569_VICII_BG_COLOR
     jmp __b1_from___b4
 }
+  // code segment
+.segment Code
   // fillscreen
 // Fill the screen with one char
 // void fillscreen(char *screen, char fill)
 fillscreen: {
+    // constants
     .const fill = $20
+    // variables
+    // variables-zero-page
     .label cursor = 6
     // [9] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
   __b1_from_fillscreen:
@@ -1569,8 +1573,14 @@ fillscreen: {
     // [9] phi fillscreen::cursor#2 = fillscreen::cursor#1 [phi:fillscreen::@2->fillscreen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // scroll_soft
+// void scroll_soft()
 scroll_soft: {
+    // constants
+    // variables
+    // variables-zero-page
     // [14] scroll#2 = -- scroll#19 -- vbuxx=_dec_vbuxx 
     dex
     // [15] if(scroll#2!=$ff) goto scroll_soft::@1 -- vbuxx_neq_vbuc1_then_la1 
@@ -1608,9 +1618,15 @@ scroll_soft: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // scroll_bit
+// void scroll_bit()
 scroll_bit: {
-    .label __7 = 6
+    // constants
+    // variables
+    // variables-zero-page
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // [21] current_bit#4 = current_bit#30 >> 1 -- vbuz1=vbuz1_ror_1 
@@ -1635,12 +1651,12 @@ scroll_bit: {
     lda #0
     sta.z c+1
     // [27] scroll_bit::$7 = scroll_bit::c#0 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // [28] current_chargen#4 = CHARGEN + scroll_bit::$7 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z current_chargen
     clc
@@ -1750,9 +1766,15 @@ scroll_bit: {
     // [45] return 
     rts
 }
+  // code segment
+.segment Code
   // next_char
 // Find the next char of the scroll text
+// __register(X) char next_char()
 next_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [46] next_char::c#0 = *nxt#33 -- vbuxx=_deref_pbuz1 
     ldy #0
     lda (nxt),y
@@ -1792,8 +1814,14 @@ next_char: {
     // [51] return 
     rts
 }
+  // code segment
+.segment Code
   // scroll_hard
+// void scroll_hard()
 scroll_hard: {
+    // constants
+    // variables
+    // variables-zero-page
     // [53] phi from scroll_hard to scroll_hard::@1 [phi:scroll_hard->scroll_hard::@1]
   __b1_from_scroll_hard:
     // [53] phi scroll_hard::i#2 = 0 [phi:scroll_hard->scroll_hard::@1#0] -- vbuxx=vbuc1 
@@ -1843,10 +1871,11 @@ scroll_hard: {
     // [53] phi scroll_hard::i#2 = scroll_hard::i#1 [phi:scroll_hard::@2->scroll_hard::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1935,24 +1964,21 @@ __constant char *SCREEN = (char *) 1024
 __constant char *TEXT = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
 char current_bit
-char current_bit#13 // current_bit zp[1]:8 42.599999999999994
-char current_bit#23 // current_bit zp[1]:8 5616.833333333334
-char current_bit#30 // current_bit zp[1]:8 187.85714285714286
-char current_bit#4 // current_bit zp[1]:8 1501.5
+char current_bit#13 // current_bit zp[1]:008 (0x08) 42.599999999999994
+char current_bit#23 // current_bit zp[1]:008 (0x08) 5616.833333333334
+char current_bit#30 // current_bit zp[1]:008 (0x08) 187.85714285714286
+char current_bit#4 // current_bit zp[1]:008 (0x08) 1501.5
 char *current_chargen
-char *current_chargen#12 // current_chargen zp[2]:6 42.599999999999994
-char *current_chargen#21 // current_chargen zp[2]:6 5672.444444444444
-char *current_chargen#28 // current_chargen zp[2]:6 146.11111111111111
-char *current_chargen#4 // current_chargen zp[2]:6 2002.0
-void fillscreen(char *screen , char fill)
+char *current_chargen#12 // current_chargen zp[2]:006 (0x06) 42.599999999999994
+char *current_chargen#21 // current_chargen zp[2]:006 (0x06) 5672.444444444444
+char *current_chargen#28 // current_chargen zp[2]:006 (0x06) 146.11111111111111
+char *current_chargen#4 // current_chargen zp[2]:006 (0x06) 2002.0
 char *fillscreen::cursor
-char *fillscreen::cursor#1 // cursor zp[2]:6 202.0
-char *fillscreen::cursor#2 // cursor zp[2]:6 134.66666666666666
+char *fillscreen::cursor#1 // cursor zp[2]:006 (0x06) 202.0
+char *fillscreen::cursor#2 // cursor zp[2]:006 (0x06) 134.66666666666666
 char fillscreen::fill
 __constant char fillscreen::fill#0 = $20 // fill
 char *fillscreen::screen
-void main()
-char next_char()
 char next_char::c
 char next_char::c#0 // reg byte x 15001.5
 char next_char::c#1 // reg byte x 20002.0
@@ -1960,61 +1986,39 @@ char next_char::return
 char next_char::return#0 // reg byte a 2002.0
 char next_char::return#1 // reg byte x 5250.75
 char *nxt
-char *nxt#15 // nxt zp[2]:4 42.599999999999994
-char *nxt#19 // nxt zp[2]:4 20002.0
-char *nxt#20 // nxt zp[2]:4 1571.7142857142858
-char *nxt#33 // nxt zp[2]:4 1776.4166666666665
-char *nxt#37 // nxt zp[2]:4 116.83333333333334
+char *nxt#15 // nxt zp[2]:004 (0x04) 42.599999999999994
+char *nxt#19 // nxt zp[2]:004 (0x04) 20002.0
+char *nxt#20 // nxt zp[2]:004 (0x04) 1571.7142857142858
+char *nxt#33 // nxt zp[2]:004 (0x04) 1776.4166666666665
+char *nxt#37 // nxt zp[2]:004 (0x04) 116.83333333333334
 char scroll
 char scroll#11 // reg byte x 42.599999999999994
 char scroll#19 // reg byte x 78.5
 char scroll#2 // reg byte x 151.5
-void scroll_bit()
-unsigned int scroll_bit::$7 // zp[2]:6 2002.0
+unsigned int scroll_bit::$7 // zp[2]:006 (0x06) 2002.0
 char scroll_bit::$9 // reg byte a 200002.0
 char scroll_bit::b
 char scroll_bit::b#2 // reg byte a 100001.0
 char scroll_bit::bits
 char scroll_bit::bits#0 // reg byte a 200002.0
 unsigned int scroll_bit::c
-unsigned int scroll_bit::c#0 // c zp[2]:6 2002.0
+unsigned int scroll_bit::c#0 // c zp[2]:006 (0x06) 2002.0
 char scroll_bit::r
 char scroll_bit::r#1 // reg byte x 150001.5
 char scroll_bit::r#2 // reg byte x 37500.375
 char *scroll_bit::sc
-char *scroll_bit::sc#1 // sc zp[2]:2 66667.33333333333
-char *scroll_bit::sc#2 // sc zp[2]:2 42857.57142857143
-void scroll_hard()
+char *scroll_bit::sc#1 // sc zp[2]:002 (0x02) 66667.33333333333
+char *scroll_bit::sc#2 // sc zp[2]:002 (0x02) 42857.57142857143
 char scroll_hard::i
 char scroll_hard::i#1 // reg byte x 2000002.0
 char scroll_hard::i#2 // reg byte x 1900001.9000000006
-void scroll_soft()
 
-reg byte x [ scroll#19 scroll#11 scroll#2 ]
-zp[1]:8 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
-zp[2]:6 [ fillscreen::cursor#2 fillscreen::cursor#1 current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ]
-reg byte x [ scroll_bit::r#2 scroll_bit::r#1 ]
-zp[2]:2 [ scroll_bit::sc#2 scroll_bit::sc#1 ]
-reg byte a [ scroll_bit::b#2 ]
-zp[2]:4 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
-reg byte x [ next_char::return#1 next_char::c#0 next_char::c#1 ]
-reg byte x [ scroll_hard::i#2 scroll_hard::i#1 ]
-reg byte a [ next_char::return#0 ]
-reg byte a [ scroll_bit::bits#0 ]
-reg byte a [ scroll_bit::$9 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 20882
 
-  // File Comments
-// An 8x8 char letter scroller
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scrollbig.prg", type="prg", segments="Program"]
@@ -2024,10 +2028,20 @@ Score: 20882
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
+  // start-assembler
+  // File Comments
+// An 8x8 char letter scroller
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
   /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
   /// The address of the CHARGEN character set
@@ -2035,13 +2049,20 @@ Score: 20882
   /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label current_bit = 8
   // Scroll the next bit from the current char onto the screen - trigger next char if needed
   .label current_chargen = 6
   .label nxt = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // fillscreen(SCREEN, $20)
     // [1] call fillscreen
     // [8] phi from main to fillscreen [phi:main->fillscreen]
@@ -2095,11 +2116,16 @@ main: {
     dec VICII+OFFSET_STRUCT_MOS6569_VICII_BG_COLOR
     jmp __b1
 }
+  // code segment
+.segment Code
   // fillscreen
 // Fill the screen with one char
 // void fillscreen(char *screen, char fill)
 fillscreen: {
+    // constants
     .const fill = $20
+    // variables
+    // variables-zero-page
     .label cursor = 6
     // [9] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
     // [9] phi fillscreen::cursor#2 = SCREEN [phi:fillscreen->fillscreen::@1#0] -- pbuz1=pbuc1 
@@ -2140,8 +2166,14 @@ fillscreen: {
     // [9] phi fillscreen::cursor#2 = fillscreen::cursor#1 [phi:fillscreen::@2->fillscreen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // scroll_soft
+// void scroll_soft()
 scroll_soft: {
+    // constants
+    // variables
+    // variables-zero-page
     // if(--scroll==$ff)
     // [14] scroll#2 = -- scroll#19 -- vbuxx=_dec_vbuxx 
     dex
@@ -2174,9 +2206,15 @@ scroll_soft: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // scroll_bit
+// void scroll_bit()
 scroll_bit: {
-    .label __7 = 6
+    // constants
+    // variables
+    // variables-zero-page
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // current_bit = current_bit/2
@@ -2200,12 +2238,12 @@ scroll_bit: {
     sta.z c+1
     // c*8
     // [27] scroll_bit::$7 = scroll_bit::c#0 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // current_chargen = CHARGEN+c*8
     // [28] current_chargen#4 = CHARGEN + scroll_bit::$7 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z current_chargen
@@ -2308,9 +2346,15 @@ scroll_bit: {
     // [45] return 
     rts
 }
+  // code segment
+.segment Code
   // next_char
 // Find the next char of the scroll text
+// __register(X) char next_char()
 next_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // char c = *nxt
     // [46] next_char::c#0 = *nxt#33 -- vbuxx=_deref_pbuz1 
     ldy #0
@@ -2347,8 +2391,14 @@ next_char: {
     // [51] return 
     rts
 }
+  // code segment
+.segment Code
   // scroll_hard
+// void scroll_hard()
 scroll_hard: {
+    // constants
+    // variables
+    // variables-zero-page
     // [53] phi from scroll_hard to scroll_hard::@1 [phi:scroll_hard->scroll_hard::@1]
     // [53] phi scroll_hard::i#2 = 0 [phi:scroll_hard->scroll_hard::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -2404,8 +2454,53 @@ scroll_hard: {
     // [53] phi scroll_hard::i#2 = scroll_hard::i#1 [phi:scroll_hard::@2->scroll_hard::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char current_bit#13 // current_bit zp[1]:008 (0x08) 42.599999999999994
+char current_bit#23 // current_bit zp[1]:008 (0x08) 5616.833333333334
+char current_bit#30 // current_bit zp[1]:008 (0x08) 187.85714285714286
+char current_bit#4 // current_bit zp[1]:008 (0x08) 1501.5
+char *current_chargen#12 // current_chargen zp[2]:006 (0x06) 42.599999999999994
+char *current_chargen#21 // current_chargen zp[2]:006 (0x06) 5672.444444444444
+char *current_chargen#28 // current_chargen zp[2]:006 (0x06) 146.11111111111111
+char *current_chargen#4 // current_chargen zp[2]:006 (0x06) 2002.0
+char *fillscreen::cursor#1 // cursor zp[2]:006 (0x06) 202.0
+char *fillscreen::cursor#2 // cursor zp[2]:006 (0x06) 134.66666666666666
+char next_char::c#0 // reg byte x 15001.5
+char next_char::c#1 // reg byte x 20002.0
+char next_char::return#0 // reg byte a 2002.0
+char next_char::return#1 // reg byte x 5250.75
+char *nxt#15 // nxt zp[2]:004 (0x04) 42.599999999999994
+char *nxt#19 // nxt zp[2]:004 (0x04) 20002.0
+char *nxt#20 // nxt zp[2]:004 (0x04) 1571.7142857142858
+char *nxt#33 // nxt zp[2]:004 (0x04) 1776.4166666666665
+char *nxt#37 // nxt zp[2]:004 (0x04) 116.83333333333334
+char scroll#11 // reg byte x 42.599999999999994
+char scroll#19 // reg byte x 78.5
+char scroll#2 // reg byte x 151.5
+unsigned int scroll_bit::$7 // zp[2]:006 (0x06) 2002.0
+char scroll_bit::$9 // reg byte a 200002.0
+char scroll_bit::b#2 // reg byte a 100001.0
+char scroll_bit::bits#0 // reg byte a 200002.0
+unsigned int scroll_bit::c#0 // c zp[2]:006 (0x06) 2002.0
+char scroll_bit::r#1 // reg byte x 150001.5
+char scroll_bit::r#2 // reg byte x 37500.375
+char *scroll_bit::sc#1 // sc zp[2]:002 (0x02) 66667.33333333333
+char *scroll_bit::sc#2 // sc zp[2]:002 (0x02) 42857.57142857143
+char scroll_hard::i#1 // reg byte x 2000002.0
+char scroll_hard::i#2 // reg byte x 1900001.9000000006
+
+zp[1]:008 (0x08) [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
+zp[2]:006 (0x06) [ fillscreen::cursor#2 fillscreen::cursor#1 current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ]
+zp[2]:002 (0x02) [ scroll_bit::sc#2 scroll_bit::sc#1 ]
+zp[2]:004 (0x04) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

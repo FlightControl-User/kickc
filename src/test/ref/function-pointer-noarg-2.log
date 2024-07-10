@@ -53,12 +53,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
 __constant char * const fn1::BORDER_COLOR = (char *)$d020
-void fn2()
 __constant char * const fn2::BG_COLOR = (char *)$d021
-void main()
 number main::$0
 bool main::$1
 bool main::$2
@@ -118,6 +114,7 @@ Added new block during phi lifting main::@4(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#5 = main::i#1
@@ -150,7 +147,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$0 // 22.0
 char main::i
 char main::i#1 // 16.5
@@ -162,22 +158,20 @@ Added variable main::$0 to live range equivalence class [ main::$0 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$0 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 24.75
+Allocated to zp[1]:003 (0x03) [ main::$0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 24.75: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$0 ] 
+Uplift Scope [main] 24.75: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$0 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 326 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] 
 Uplifting [] best 326 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating and assigning pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-2.prg", type="prg", segments="Program"]
@@ -187,10 +181,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating and assigning pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -227,7 +232,8 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -250,21 +256,17 @@ Removing instruction __b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 char main::$0 // reg byte a 22.0
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#2 // reg byte x 8.25
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 151
 
-  // File Comments
-// Tests creating and assigning pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-2.prg", type="prg", segments="Program"]
@@ -274,10 +276,21 @@ Score: 151
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating and assigning pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -306,5 +319,16 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 8.25
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

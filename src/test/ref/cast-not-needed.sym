@@ -1,6 +1,0 @@
-__constant char *SCREEN = (char *) 17408
-void main()
-char *main::sprite_ptr
-__constant char *main::sprite_ptr#0 = SCREEN+$378 // sprite_ptr
-__constant char *sprite = (char *) 20480
-

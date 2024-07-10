@@ -83,12 +83,9 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
 __constant unsigned int STACK_BASE = $103
-void __start()
 __loadstore char idx
-__stackcall void main()
 __constant char main::str[6] = "hello"
 __constant char main::str1[6] = "world"
-__stackcall void print(char *str , char spacing)
 bool print::$0
 bool print::$1
 __constant char print::OFFSET_STACK_SPACING = 0
@@ -155,6 +152,7 @@ Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [print] to 
 Calls in [main] to print:23 print:27 
 
 Created 2 initial phi equivalence classes
@@ -227,10 +225,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore char idx // 1571.8095238095236
-__stackcall void main()
-__stackcall void print(char *str , char spacing)
 char print::c
 char print::c#1 // 20002.0
 char print::c#2 // 7500.75
@@ -251,28 +246,32 @@ Complete equivalence classes
 [ print::c#2 print::c#1 ]
 [ idx ]
 [ print::spacing#0 ]
-Allocated zp[1]:2 [ print::c#2 print::c#1 ]
-Allocated zp[2]:3 [ print::str#2 print::str#0 print::str#1 ]
-Allocated zp[1]:5 [ idx ]
-Allocated zp[1]:6 [ print::spacing#0 ]
+Allocated to zp[1]:002 (0x02) [ print::c#2 print::c#1 ] // 27502.75
+Allocated to zp[2]:003 (0x03) [ print::str#2 print::str#0 print::str#1 ] // 5210.916666666666
+Allocated to zp[1]:005 (0x05) [ idx ] // 1571.8095238095236
+Allocated to zp[1]:006 (0x06) [ print::spacing#0 ] // 918.3636363636363
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [5] print::str#0 = stackidx(char *,print::OFFSET_STACK_STR) [ idx print::str#0 ] ( main:3::print:20 [ idx print::str#0 ] { }  main:3::print:24 [ idx print::str#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [6] print::spacing#0 = stackidx(char,print::OFFSET_STACK_SPACING) [ idx print::str#0 print::spacing#0 ] ( main:3::print:20 [ idx print::str#0 print::spacing#0 ] { }  main:3::print:24 [ idx print::str#0 print::spacing#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [8] if(0!=*print::str#2) goto print::@2 [ idx print::spacing#0 print::str#2 ] ( main:3::print:20 [ idx print::spacing#0 print::str#2 ] { }  main:3::print:24 [ idx print::spacing#0 print::str#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ print::spacing#0 ]
-Removing always clobbered register reg byte y as potential for zp[1]:6 [ print::spacing#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ print::spacing#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:006 (0x06) [ print::spacing#0 ]
 Statement [10] SCREEN[idx] = *print::str#2 [ idx print::spacing#0 print::str#2 ] ( main:3::print:20 [ idx print::spacing#0 print::str#2 ] { }  main:3::print:24 [ idx print::spacing#0 print::str#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [15] SCREEN[idx] = ' ' [ idx print::spacing#0 print::str#1 print::c#2 ] ( main:3::print:20 [ idx print::spacing#0 print::str#1 print::c#2 ] { }  main:3::print:24 [ idx print::spacing#0 print::str#1 print::c#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ print::c#2 print::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ print::c#2 print::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ print::c#2 print::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ print::c#2 print::c#1 ]
 Statement [18] stackpush(char *) = main::str [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
 Statement [19] stackpush(char) = 1 [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
+Statement [20] callexecute print  [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(3) always clobbers reg byte a reg byte x 
 Statement [22] stackpush(char *) = main::str1 [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
 Statement [23] stackpush(char) = 2 [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
+Statement [24] callexecute print  [ ] ( main:3 [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(3) always clobbers reg byte a reg byte x 
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [5] print::str#0 = stackidx(char *,print::OFFSET_STACK_STR) [ idx print::str#0 ] ( main:3::print:20 [ idx print::str#0 ] { }  main:3::print:24 [ idx print::str#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [6] print::spacing#0 = stackidx(char,print::OFFSET_STACK_SPACING) [ idx print::str#0 print::spacing#0 ] ( main:3::print:20 [ idx print::str#0 print::spacing#0 ] { }  main:3::print:24 [ idx print::str#0 print::spacing#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [8] if(0!=*print::str#2) goto print::@2 [ idx print::spacing#0 print::str#2 ] ( main:3::print:20 [ idx print::spacing#0 print::str#2 ] { }  main:3::print:24 [ idx print::spacing#0 print::str#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -280,37 +279,36 @@ Statement [10] SCREEN[idx] = *print::str#2 [ idx print::spacing#0 print::str#2 ]
 Statement [15] SCREEN[idx] = ' ' [ idx print::spacing#0 print::str#1 print::c#2 ] ( main:3::print:20 [ idx print::spacing#0 print::str#1 print::c#2 ] { }  main:3::print:24 [ idx print::spacing#0 print::str#1 print::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [18] stackpush(char *) = main::str [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
 Statement [19] stackpush(char) = 1 [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
+Statement [20] callexecute print  [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(3) always clobbers reg byte a reg byte x 
 Statement [22] stackpush(char *) = main::str1 [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
 Statement [23] stackpush(char) = 2 [ idx ] ( main:3 [ idx ] { }  ) always clobbers reg byte a 
+Statement [24] callexecute print  [ ] ( main:3 [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(3) always clobbers reg byte a reg byte x 
-Potential registers zp[2]:3 [ print::str#2 print::str#0 print::str#1 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ print::c#2 print::c#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[1]:5 [ idx ] : zp[1]:5 , 
-Potential registers zp[1]:6 [ print::spacing#0 ] : zp[1]:6 , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ print::str#2 print::str#0 print::str#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ print::c#2 print::c#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[1]:005 (0x05) [ idx ] : zp[1]:005 (0x05) , 
+Potential registers zp[1]:006 (0x06) [ print::spacing#0 ] : zp[1]:006 (0x06) , reg byte x , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 27,502.75: zp[1]:2 [ print::c#2 print::c#1 ] 5,210.92: zp[2]:3 [ print::str#2 print::str#0 print::str#1 ] 918.36: zp[1]:6 [ print::spacing#0 ] 
-Uplift Scope [] 1,571.81: zp[1]:5 [ idx ] 
+Uplift Scope [print] 27,502.75: zp[1]:002 (0x02) [ print::c#2 print::c#1 ] 5,210.92: zp[2]:003 (0x03) [ print::str#2 print::str#0 print::str#1 ] 918.36: zp[1]:006 (0x06) [ print::spacing#0 ] 
+Uplift Scope [] 1,571.81: zp[1]:005 (0x05) [ idx ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [print] best 4012 combination reg byte x [ print::c#2 print::c#1 ] zp[2]:3 [ print::str#2 print::str#0 print::str#1 ] zp[1]:6 [ print::spacing#0 ] 
-Uplifting [] best 4012 combination zp[1]:5 [ idx ] 
+Uplifting [print] best 4012 combination reg byte x [ print::c#2 print::c#1 ] zp[2]:003 (0x03) [ print::str#2 print::str#0 print::str#1 ] zp[1]:006 (0x06) [ print::spacing#0 ] 
+Uplifting [] best 4012 combination zp[1]:005 (0x05) [ idx ] 
 Uplifting [main] best 4012 combination 
 Uplifting [__start] best 4012 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ idx ]
-Uplifting [] best 4012 combination zp[1]:5 [ idx ] 
-Attempting to uplift remaining variables inzp[1]:6 [ print::spacing#0 ]
-Uplifting [print] best 4012 combination zp[1]:6 [ print::spacing#0 ] 
-Allocated (was zp[2]:3) zp[2]:2 [ print::str#2 print::str#0 print::str#1 ]
-Allocated (was zp[1]:5) zp[1]:4 [ idx ]
-Allocated (was zp[1]:6) zp[1]:5 [ print::spacing#0 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ idx ]
+Uplifting [] best 4012 combination zp[1]:005 (0x05) [ idx ] 
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ print::spacing#0 ]
+Uplifting [print] best 4012 combination zp[1]:006 (0x06) [ print::spacing#0 ] 
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print::str#2 print::str#0 print::str#1 ] // 5210.916666666666
+Re-allocated zp[1]:005 (0x05) to zp[1]:004 (0x04) [ idx ] // 1571.8095238095236
+Re-allocated zp[1]:006 (0x06) to zp[1]:005 (0x05) [ print::spacing#0 ] // 918.3636363636363
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a procedure with calling convention stack
-// Test that comments are handled correctly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-callingconvention-stack-12.prg", type="prg", segments="Program"]
@@ -320,13 +318,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Test a procedure with calling convention stack
+// Test that comments are handled correctly
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -346,11 +356,16 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char *str, __zp(5) char spacing)
 print: {
+    // constants
     .const OFFSET_STACK_STR = 1
     .const OFFSET_STACK_SPACING = 0
+    // variables
+    // variables-zero-page
     .label str = 2
     .label spacing = 5
     // [5] print::str#0 = stackidx(char *,print::OFFSET_STACK_STR) -- pbuz1=_stackidxptr_vbuc1 
@@ -420,8 +435,14 @@ print: {
     // [13] phi print::c#2 = print::c#1 [phi:print::@4->print::@3#0] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [18] stackpush(char *) = main::str -- _stackpushptr_=pbuc1 
     // Print "hello"
     lda #>str
@@ -462,10 +483,12 @@ main: {
   .segment Data
     str: .text "hello"
     .byte 0
+  .segment Data
     str1: .text "world"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -493,36 +516,27 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 __constant unsigned int STACK_BASE = $103
-void __start()
-__loadstore char idx // zp[1]:4 1571.8095238095236
-__stackcall void main()
+__loadstore char idx // zp[1]:004 (0x04) 1571.8095238095236
 __constant char main::str[6] = "hello"
 __constant char main::str1[6] = "world"
-__stackcall void print(char *str , char spacing)
 __constant char print::OFFSET_STACK_SPACING = 0
 __constant char print::OFFSET_STACK_STR = 1
 char print::c
 char print::c#1 // reg byte x 20002.0
 char print::c#2 // reg byte x 7500.75
 char print::spacing
-char print::spacing#0 // spacing zp[1]:5 918.3636363636363
+char print::spacing#0 // spacing zp[1]:005 (0x05) 918.3636363636363
 char *print::str
-char *print::str#0 // str zp[2]:2 101.0
-char *print::str#1 // str zp[2]:2 1833.6666666666665
-char *print::str#2 // str zp[2]:2 3276.25
+char *print::str#0 // str zp[2]:002 (0x02) 101.0
+char *print::str#1 // str zp[2]:002 (0x02) 1833.6666666666665
+char *print::str#2 // str zp[2]:002 (0x02) 3276.25
 
-zp[2]:2 [ print::str#2 print::str#0 print::str#1 ]
-reg byte x [ print::c#2 print::c#1 ]
-zp[1]:4 [ idx ]
-zp[1]:5 [ print::spacing#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3613
 
-  // File Comments
-// Test a procedure with calling convention stack
-// Test that comments are handled correctly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-callingconvention-stack-12.prg", type="prg", segments="Program"]
@@ -532,13 +546,25 @@ Score: 3613
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Test a procedure with calling convention stack
+// Test that comments are handled correctly
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // char idx = 0
     // [1] idx = 0 -- vbuz1=vbuc1 
@@ -552,11 +578,16 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char *str, __zp(5) char spacing)
 print: {
+    // constants
     .const OFFSET_STACK_STR = 1
     .const OFFSET_STACK_SPACING = 0
+    // variables
+    // variables-zero-page
     .label str = 2
     .label spacing = 5
     // [5] print::str#0 = stackidx(char *,print::OFFSET_STACK_STR) -- pbuz1=_stackidxptr_vbuc1 
@@ -626,8 +657,14 @@ print: {
     // [13] phi print::c#2 = print::c#1 [phi:print::@4->print::@3#0] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print("hello", 1)
     // [18] stackpush(char *) = main::str -- _stackpushptr_=pbuc1 
     // Print "hello"
@@ -669,8 +706,27 @@ main: {
   .segment Data
     str: .text "hello"
     .byte 0
+  .segment Data
     str1: .text "world"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore char idx // zp[1]:004 (0x04) 1571.8095238095236
+char print::c#1 // reg byte x 20002.0
+char print::c#2 // reg byte x 7500.75
+char print::spacing#0 // spacing zp[1]:005 (0x05) 918.3636363636363
+char *print::str#0 // str zp[2]:002 (0x02) 101.0
+char *print::str#1 // str zp[2]:002 (0x02) 1833.6666666666665
+char *print::str#2 // str zp[2]:002 (0x02) 3276.25
+
+zp[2]:002 (0x02) [ print::str#2 print::str#0 print::str#1 ]
+zp[1]:004 (0x04) [ idx ]
+zp[1]:005 (0x05) [ print::spacing#0 ]
+
+Maximum zeropage register consumed: 5 (0x5)
+
 

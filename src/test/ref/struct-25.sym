@@ -1,4 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_POINT = 4
-void main()
-

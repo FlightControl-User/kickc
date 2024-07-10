@@ -58,8 +58,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 __constant char * const main::SCREEN = (char *)$400
 char main::i
@@ -122,6 +120,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@10(between main::@6 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [10] main::i#11 = main::i#1
@@ -170,7 +169,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 16.5
 char main::i#10 // 12.222222222222221
@@ -179,10 +177,10 @@ Initial phi equivalence classes
 [ main::i#10 main::i#1 ]
 Complete equivalence classes
 [ main::i#10 main::i#1 ]
-Allocated zp[1]:2 [ main::i#10 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#10 main::i#1 ] // 28.72222222222222
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [6] main::SCREEN[main::i#10] = 'd' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#10 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#10 main::i#1 ]
 Statement [10] main::SCREEN[main::i#10] = '4' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
 Statement [11] main::SCREEN[main::i#10] = '3' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
 Statement [12] main::SCREEN[main::i#10] = '1' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
@@ -190,19 +188,16 @@ Statement [6] main::SCREEN[main::i#10] = 'd' [ main::i#10 ] (  [ main::i#10 ] { 
 Statement [10] main::SCREEN[main::i#10] = '4' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
 Statement [11] main::SCREEN[main::i#10] = '3' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
 Statement [12] main::SCREEN[main::i#10] = '1' [ main::i#10 ] (  [ main::i#10 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#10 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#10 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 28.72: zp[1]:2 [ main::i#10 main::i#1 ] 
+Uplift Scope [main] 28.72: zp[1]:002 (0x02) [ main::i#10 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 881 combination reg byte x [ main::i#10 main::i#1 ] 
 Uplifting [] best 881 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests simple switch()-statement
-// Expected output 'd1444d'
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="switch-0.prg", type="prg", segments="Program"]
@@ -212,11 +207,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests simple switch()-statement
+// Expected output 'd1444d'
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#10 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -291,7 +298,8 @@ main: {
     sta SCREEN,x
     jmp __b6
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -316,21 +324,17 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#10 // reg byte x 12.222222222222221
 
-reg byte x [ main::i#10 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 641
 
-  // File Comments
-// Tests simple switch()-statement
-// Expected output 'd1444d'
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="switch-0.prg", type="prg", segments="Program"]
@@ -340,11 +344,23 @@ Score: 641
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests simple switch()-statement
+// Expected output 'd1444d'
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#10 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -421,5 +437,15 @@ main: {
     sta SCREEN,x
     jmp __b6
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#10 // reg byte x 12.222222222222221
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

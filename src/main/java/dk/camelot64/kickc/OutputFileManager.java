@@ -82,8 +82,16 @@ public class OutputFileManager {
       this.currentDir = currentDir;
    }
 
+   public Path getCurrentDir() {
+      return this.currentDir;
+   }
+
    public void setPrimaryCFile(Path primaryCFile) {
       this.primaryCFile = primaryCFile;
+   }
+
+   public Path getPrimaryCFile() {
+      return this.primaryCFile;
    }
 
    public void setBinaryExtension(String binaryExtension) {
@@ -109,6 +117,38 @@ public class OutputFileManager {
    }
 
    /**
+    * Get the object file name with a specific extension
+    *
+    * @return The output file with the specified extension
+    */
+   public Path getAsmObjectFile() {
+      return getOutputFile(getOutputDirectory(), "a");
+   }
+
+
+   /**
+    * #820/8 - When creating an object library, an object library header file is created with the
+    * C function parameter and return {@code prototypes} with appropriate object library import directives!
+    *
+    * The name of the object library prototype file is the base name of the object library file + `.p`.
+    * The header file is written in the output directory, specified by the KickC
+    * compiler setting {@code -odir}, to ensure that as a result of compilation,
+    * the {@code .o} and the {@code .p} files can be included from the same location.
+    * @return The path to the library prototype file {@code .p} that is generated.
+    */
+   public Path getAsmExportHeaderFile() {
+      return getOutputFile(getOutputDirectory(), "", "p");
+   }
+
+   /**
+    * #834/x
+    * @return The path to the object (.o) file that is generated when creating an export library.
+    */
+   public Path getObjectFile(String suffix) {
+      return getOutputFile(getOutputDirectory(), suffix, "o");
+   }
+
+   /**
     * Get the output file name with a specific extension
     *
     * @return The output file with the specified extension
@@ -118,14 +158,36 @@ public class OutputFileManager {
    }
 
    /**
+    * Get the output file name in a specific directory with a suffix added and a specific extension
+    *
+    * @return The output file with the specified directory, suffix added and extension
+    */
+   public Path getOutputFile(Path outputDir, String suffix, String extension) {
+      String fileName = getOutputBaseName() + suffix;
+      if(extension.length() > 0) fileName += "." + extension;
+      final Path outputFile = outputDir.resolve(fileName);
+      return outputFile.normalize();
+   }
+
+   /**
     * Get the output file name in a specific directory with a specific extension
     *
     * @return The output file with the specified directory and extension
     */
    public Path getOutputFile(Path outputDir, String extension) {
-      String fileName = getOutputBaseName();
+      return getOutputFile(outputDir, "", extension);
+   }
+
+   /**
+    * Get a file name in a specific directory with a specific extension.
+    * This has been added to facilitate the creation of files other than the base file name
+    * of the compilation result. Mainly used for export libraries for the moment.
+    *
+    * @return The file with the specified directory and extension
+    */
+   public Path getFile(Path dir, String fileName, String extension) {
       if(extension.length() > 0) fileName += "." + extension;
-      final Path outputFile = outputDir.resolve(fileName);
+      final Path outputFile = dir.resolve(fileName);
       return outputFile.normalize();
    }
 

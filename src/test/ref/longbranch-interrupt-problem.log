@@ -55,12 +55,9 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant char * const BG_COLOR = (char *)$d020
 __constant void (**KERNEL_IRQ)() = (void (**)())$314
-void __start()
 __loadstore volatile char col
-__interrupt(rom_min_c64) void irq()
 bool irq::$0
 bool irq::$1
-void main()
 bool main::$0
 bool main::$1
 
@@ -105,6 +102,8 @@ Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -158,16 +157,13 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore volatile char col // 139.0
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 Added variable col to live range equivalence class [ col ]
 Complete equivalence classes
 [ col ]
-Allocated zp[1]:2 [ col ]
+Allocated to zp[1]:002 (0x02) [ col ] // 139.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] col = 0 [ col ] (  [ col ] { }  ) always clobbers reg byte a 
 Statement asm { lda$dc0d  } always clobbers reg byte a 
@@ -176,24 +172,22 @@ Statement [7] if(col==0) goto irq::@return [ col ] (  [ col ] { }  ) always clob
 Statement [10] *KERNEL_IRQ = &irq [ col ] ( main:3 [ col ] { }  ) always clobbers reg byte a 
 Statement [11] if(col<$a+1) goto main::@1 [ col ] ( main:3 [ col ] { }  ) always clobbers reg byte a 
 Statement [12] col = 0 [ col ] ( main:3 [ col ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ col ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ col ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 139: zp[1]:2 [ col ] 
+Uplift Scope [] 139: zp[1]:002 (0x02) [ col ] 
 Uplift Scope [main] 
 Uplift Scope [irq] 
 Uplift Scope [__start] 
 
-Uplifting [] best 1255 combination zp[1]:2 [ col ] 
+Uplifting [] best 1255 combination zp[1]:002 (0x02) [ col ] 
 Uplifting [main] best 1255 combination 
 Uplifting [irq] best 1255 combination 
 Uplifting [__start] best 1255 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ col ]
-Uplifting [] best 1255 combination zp[1]:2 [ col ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ col ]
+Uplifting [] best 1255 combination zp[1]:002 (0x02) [ col ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that long branch fixing works with interrupt exits (to $ea81)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="longbranch-interrupt-problem.prg", type="prg", segments="Program"]
@@ -203,13 +197,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that long branch fixing works with interrupt exits (to $ea81)
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d020
   .label KERNEL_IRQ = $314
+  // variables
+  // variables-zero-page
   .label col = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -229,8 +234,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // asm { lda$dc0d  }
     lda $dc0d
@@ -252,8 +263,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [10] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
     sta KERNEL_IRQ
@@ -274,7 +291,8 @@ main: {
     sta.z col
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -297,24 +315,19 @@ Skipping double jump to $ea81 in beq __breturn
 Succesful ASM optimization Pass5DoubleJumpElimination
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
-Fixing long branch [24] beq $ea81 to bne
+Fixing long branch [27] beq $ea81 to bne
 
 FINAL SYMBOL TABLE
 __constant char * const BG_COLOR = (char *) 53280
 __constant void (**KERNEL_IRQ)() = (void (**)()) 788
-void __start()
-__loadstore volatile char col // zp[1]:2 139.0
-__interrupt(rom_min_c64) void irq()
-void main()
+__loadstore volatile char col // zp[1]:002 (0x02) 139.0
 
-zp[1]:2 [ col ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 913
 
-  // File Comments
-// Tests that long branch fixing works with interrupt exits (to $ea81)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="longbranch-interrupt-problem.prg", type="prg", segments="Program"]
@@ -324,13 +337,24 @@ Score: 913
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that long branch fixing works with interrupt exits (to $ea81)
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d020
   .label KERNEL_IRQ = $314
+  // variables
+  // variables-zero-page
   .label col = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile byte col = 0
     // [1] col = 0 -- vbuz1=vbuc1 
@@ -344,8 +368,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // asm
     // asm { lda$dc0d  }
@@ -370,8 +400,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *KERNEL_IRQ = &irq
     // [10] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
@@ -392,5 +428,15 @@ main: {
     sta.z col
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char col // zp[1]:002 (0x02) 139.0
+
+zp[1]:002 (0x02) [ col ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

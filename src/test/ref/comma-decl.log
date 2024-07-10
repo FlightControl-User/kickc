@@ -26,8 +26,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char * const main::SCREEN = (char *)$400
 __constant char main::b = 'c'
 char main::c
@@ -73,6 +71,7 @@ Consolidated array index constant in *(main::SCREEN+1)
 Consolidated array index constant in *(main::SCREEN+2)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -91,7 +90,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::c
 char main::d
 
@@ -110,8 +108,6 @@ Uplifting [main] best 27 combination
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests comma-separated declarations
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="comma-decl.prg", type="prg", segments="Program"]
@@ -121,14 +117,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests comma-separated declarations
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const b = 'c'
     .const c = b+1
     .const d = c+1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::b -- _deref_pbuc1=vbuc2 
     lda #b
     sta SCREEN
@@ -144,7 +151,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -153,7 +161,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 __constant char main::b = 'c'
 char main::c
@@ -162,12 +169,11 @@ char main::d
 __constant char main::d#0 = main::c#0+1 // d
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Tests comma-separated declarations
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="comma-decl.prg", type="prg", segments="Program"]
@@ -177,14 +183,25 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests comma-separated declarations
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const b = 'c'
     .const c = b+1
     .const d = c+1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = b
     // [0] *main::SCREEN = main::b -- _deref_pbuc1=vbuc2 
     lda #b
@@ -202,5 +219,13 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

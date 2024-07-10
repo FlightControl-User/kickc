@@ -28,8 +28,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 bool main::$0
 __loadstore char main::i
 
@@ -50,6 +48,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -72,7 +71,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$1 // 11.0
 __loadstore char main::i // 9.200000000000001
 
@@ -82,8 +80,8 @@ Added variable main::$1 to live range equivalence class [ main::$1 ]
 Complete equivalence classes
 [ main::i ]
 [ main::$1 ]
-Allocated mem[1] [ main::$1 ]
-Allocated mem[1] [ main::i ]
+Allocated to mem[1] [ main::$1 ] // 11.0
+Allocated to mem[1] [ main::i ] // 9.200000000000001
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 0 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [1] SCREEN[main::i] = '*' [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a reg byte y 
@@ -100,9 +98,6 @@ Attempting to uplift remaining variables inmem[1] [ main::i ]
 Uplifting [main] best 300 combination mem[1] [ main::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test memory model
-// Demonstrates problem where post-increase on __ma memory variables is performed to early
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem-5.prg", type="prg", segments="Program"]
@@ -112,11 +107,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test memory model
+// Demonstrates problem where post-increase on __ma memory variables is performed to early
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] main::i = 0 -- vbum1=vbuc1 
     lda #0
     sta i
@@ -142,7 +149,8 @@ main: {
   .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -154,20 +162,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void main()
 char main::$1 // reg byte a 11.0
 __loadstore char main::i // mem[1] 9.200000000000001
 
-mem[1] [ main::i ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 247
 
-  // File Comments
-// Test memory model
-// Demonstrates problem where post-increase on __ma memory variables is performed to early
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem-5.prg", type="prg", segments="Program"]
@@ -177,11 +180,23 @@ Score: 247
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test memory model
+// Demonstrates problem where post-increase on __ma memory variables is performed to early
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // char i=0
     // [0] main::i = 0 -- vbum1=vbuc1 
     lda #0
@@ -209,5 +224,13 @@ main: {
   .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -1,8 +1,0 @@
-void main()
-void testBytes()
-__constant char * const testBytes::SCREEN = (char *) 1024
-char testBytes::idx
-void testSBytes()
-__constant signed char * const testSBytes::SCREEN = (signed char *) 1064
-char testSBytes::idx
-

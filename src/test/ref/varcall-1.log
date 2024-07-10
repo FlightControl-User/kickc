@@ -35,9 +35,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const BGCOL = (char *)$d021
-void __start()
-void main()
-__varcall void setbg(char col)
 __loadstore char setbg::col
 
 Adding number conversion cast (unumber) 0 in setbg::col = 0
@@ -59,6 +56,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [setbg] to 
 Calls in [main] to setbg:3 setbg:5 
 
 Created 0 initial phi equivalence classes
@@ -87,36 +85,33 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__varcall void setbg(char col)
 __loadstore char setbg::col // 7.5
 
 Initial phi equivalence classes
 Added variable setbg::col to live range equivalence class [ setbg::col ]
 Complete equivalence classes
 [ setbg::col ]
-Allocated zp[1]:2 [ setbg::col ]
+Allocated to zp[1]:002 (0x02) [ setbg::col ] // 7.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *BGCOL = setbg::col [ ] ( setbg:3 [ ] { }  setbg:5 [ ] { }  ) always clobbers reg byte a 
 Statement [2] setbg::col = 0 [ setbg::col ] (  [ setbg::col ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute setbg  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [4] setbg::col = $b [ setbg::col ] (  [ setbg::col ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ setbg::col ] : zp[1]:2 , 
+Statement [5] callexecute setbg  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Potential registers zp[1]:002 (0x02) [ setbg::col ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [setbg] 7.5: zp[1]:2 [ setbg::col ] 
+Uplift Scope [setbg] 7.5: zp[1]:002 (0x02) [ setbg::col ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [setbg] best 47 combination zp[1]:2 [ setbg::col ] 
+Uplifting [setbg] best 47 combination zp[1]:002 (0x02) [ setbg::col ] 
 Uplifting [main] best 47 combination 
 Uplifting [] best 47 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ setbg::col ]
-Uplifting [setbg] best 47 combination zp[1]:2 [ setbg::col ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ setbg::col ]
+Uplifting [setbg] best 47 combination zp[1]:002 (0x02) [ setbg::col ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Parameter passing
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-1.prg", type="prg", segments="Program"]
@@ -126,12 +121,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Parameter passing
+  // Global constants and variables
+  // constants
   .label BGCOL = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // setbg
 // void setbg(__zp(2) char col)
 setbg: {
+    // constants
+    // variables
+    // variables-zero-page
     .label col = 2
     // [0] *BGCOL = setbg::col -- _deref_pbuc1=vbuz1 
     lda.z col
@@ -142,8 +148,14 @@ setbg: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [2] setbg::col = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z setbg.col
@@ -160,7 +172,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -172,19 +185,14 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const BGCOL = (char *) 53281
-void main()
-__varcall void setbg(char col)
-__loadstore char setbg::col // zp[1]:2 7.5
+__loadstore char setbg::col // zp[1]:002 (0x02) 7.5
 
-zp[1]:2 [ setbg::col ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 41
 
-  // File Comments
-// Test __varcall calling convention
-// Parameter passing
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-1.prg", type="prg", segments="Program"]
@@ -194,12 +202,23 @@ Score: 41
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Parameter passing
+  // Global constants and variables
+  // constants
   .label BGCOL = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // setbg
 // void setbg(__zp(2) char col)
 setbg: {
+    // constants
+    // variables
+    // variables-zero-page
     .label col = 2
     // *BGCOL = col
     // [0] *BGCOL = setbg::col -- _deref_pbuc1=vbuz1 
@@ -210,8 +229,14 @@ setbg: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // setbg(0)
     // [2] setbg::col = 0 -- vbuz1=vbuc1 
     lda #0
@@ -229,5 +254,15 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore char setbg::col // zp[1]:002 (0x02) 7.5
+
+zp[1]:002 (0x02) [ setbg::col ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

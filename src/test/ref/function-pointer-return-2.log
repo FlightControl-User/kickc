@@ -74,21 +74,16 @@ SYMBOL TABLE SSA
 __constant char * const BORDER = (char *)$d020
 __constant char * const RASTER = (char *)$d012
 __constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall char fn1()
 __constant char fn1::OFFSET_STACK_RETURN_0 = 0
 char fn1::return
 char fn1::return#0
 char fn1::return#1
 char fn1::return#2
-__stackcall char fn2()
 __constant char fn2::OFFSET_STACK_RETURN_0 = 0
 char fn2::return
 char fn2::return#0
 char fn2::return#1
 char fn2::return#2
-void main()
-void set_border(char (*fn)())
 char set_border::$0
 char (*set_border::fn)()
 char (*set_border::fn#0)()
@@ -133,6 +128,8 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of fn2
 CALL GRAPH
 Calls in [main] to set_border:2 set_border:4 
+Calls in [fn2] to 
+Calls in [fn1] to 
 Calls in [set_border] to null:14 
 
 Created 1 initial phi equivalence classes
@@ -192,13 +189,9 @@ set_border::@return: scope:[set_border]  from set_border::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall char fn1()
 char fn1::return
 char fn1::return#0 // 4.0
-__stackcall char fn2()
 char fn2::return
-void main()
-void set_border(char (*fn)())
 char set_border::$0 // 202.0
 char (*set_border::fn)()
 char (*set_border::fn#2)()
@@ -211,36 +204,33 @@ Complete equivalence classes
 [ set_border::fn#2 ]
 [ fn1::return#0 ]
 [ set_border::$0 ]
-Allocated zp[1]:2 [ set_border::$0 ]
-Allocated zp[1]:3 [ fn1::return#0 ]
-Allocated zp[2]:4 [ set_border::fn#2 ]
+Allocated to zp[1]:002 (0x02) [ set_border::$0 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ fn1::return#0 ] // 4.0
+Allocated to zp[2]:004 (0x04) [ set_border::fn#2 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [6] stackidx(char,fn2::OFFSET_STACK_RETURN_0) = fn2::return#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x 
 Statement [9] stackidx(char,fn1::OFFSET_STACK_RETURN_0) = fn1::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
 Statement [13] callexecute *set_border::fn#2  [ ] ( set_border:2 [ ] { }  set_border:4 [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [14] set_border::$0 = stackpull(char) [ set_border::$0 ] ( set_border:2 [ set_border::$0 ] { }  set_border:4 [ set_border::$0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:4 [ set_border::fn#2 ] : zp[2]:4 , 
-Potential registers zp[1]:3 [ fn1::return#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ set_border::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ set_border::fn#2 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ fn1::return#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ set_border::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [set_border] 202: zp[1]:2 [ set_border::$0 ] 0: zp[2]:4 [ set_border::fn#2 ] 
-Uplift Scope [fn1] 4: zp[1]:3 [ fn1::return#0 ] 
+Uplift Scope [set_border] 202: zp[1]:002 (0x02) [ set_border::$0 ] 0: zp[2]:004 (0x04) [ set_border::fn#2 ] 
+Uplift Scope [fn1] 4: zp[1]:003 (0x03) [ fn1::return#0 ] 
 Uplift Scope [fn2] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [set_border] best 245 combination reg byte a [ set_border::$0 ] zp[2]:4 [ set_border::fn#2 ] 
-Uplifting [fn1] best 239 combination reg byte a [ fn1::return#0 ] 
-Uplifting [fn2] best 239 combination 
-Uplifting [main] best 239 combination 
-Uplifting [] best 239 combination 
-Allocated (was zp[2]:4) zp[2]:2 [ set_border::fn#2 ]
+Uplifting [set_border] best 200 combination reg byte a [ set_border::$0 ] zp[2]:004 (0x04) [ set_border::fn#2 ] 
+Uplifting [fn1] best 194 combination reg byte a [ fn1::return#0 ] 
+Uplifting [fn2] best 194 combination 
+Uplifting [main] best 194 combination 
+Uplifting [] best 194 combination 
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ set_border::fn#2 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Calling a function pointer with return value
-// Reference the function without &, Call it without *
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-return-2.prg", type="prg", segments="Program"]
@@ -250,13 +240,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Calling a function pointer with return value
+// Reference the function without &, Call it without *
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label RASTER = $d012
   .label BORDER = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main main::@2 to main::@1 [phi:main/main::@2->main::@1]
   __b1_from_main:
   __b1_from___b2:
@@ -289,10 +291,16 @@ main: {
     jsr set_border
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // fn2
+// char fn2()
 fn2: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
     .const return = 0
+    // variables
+    // variables-zero-page
     jmp __breturn
     // fn2::@return
   __breturn:
@@ -303,9 +311,15 @@ fn2: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// __register(A) char fn1()
 fn1: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
+    // variables
+    // variables-zero-page
     // [8] fn1::return#0 = *RASTER -- vbuaa=_deref_pbuc1 
     lda RASTER
     jmp __breturn
@@ -317,9 +331,14 @@ fn1: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // set_border
 // void set_border(__zp(2) char (*fn)())
 set_border: {
+    // constants
+    // variables
+    // variables-zero-page
     .label fn = 2
     // sideeffect stackpushpadding(1) -- _stackpushpadding_1 
     pha
@@ -338,11 +357,11 @@ set_border: {
   __breturn:
     // [16] return 
     rts
-    // Outside Flow
   icall1:
     jmp (fn)
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -370,31 +389,22 @@ FINAL SYMBOL TABLE
 __constant char * const BORDER = (char *) 53280
 __constant char * const RASTER = (char *) 53266
 __constant unsigned int STACK_BASE = $103
-__stackcall char fn1()
 __constant char fn1::OFFSET_STACK_RETURN_0 = 0
 char fn1::return
 char fn1::return#0 // reg byte a 4.0
-__stackcall char fn2()
 __constant char fn2::OFFSET_STACK_RETURN_0 = 0
 char fn2::return
 __constant char fn2::return#0 = 0 // return
-void main()
-void set_border(char (*fn)())
 char set_border::$0 // reg byte a 202.0
 char (*set_border::fn)()
-char (*set_border::fn#2)() // fn zp[2]:2
+char (*set_border::fn#2)() // fn zp[2]:002 (0x02)
 
-zp[2]:2 [ set_border::fn#2 ]
-reg byte a [ fn1::return#0 ]
-reg byte a [ set_border::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 140
+Score: 95
 
-  // File Comments
-// Calling a function pointer with return value
-// Reference the function without &, Call it without *
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-return-2.prg", type="prg", segments="Program"]
@@ -404,13 +414,25 @@ Score: 140
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Calling a function pointer with return value
+// Reference the function without &, Call it without *
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label RASTER = $d012
   .label BORDER = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main main::@2 to main::@1 [phi:main/main::@2->main::@1]
     // main::@1
   __b1:
@@ -437,10 +459,16 @@ main: {
     jsr set_border
     jmp __b1
 }
+  // code segment
+.segment Code
   // fn2
+// char fn2()
 fn2: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
     .const return = 0
+    // variables
+    // variables-zero-page
     // fn2::@return
     // }
     // [6] stackidx(char,fn2::OFFSET_STACK_RETURN_0) = fn2::return#0 -- _stackidxbyte_vbuc1=vbuc2 
@@ -450,9 +478,15 @@ fn2: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// __register(A) char fn1()
 fn1: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
+    // variables
+    // variables-zero-page
     // return *RASTER;
     // [8] fn1::return#0 = *RASTER -- vbuaa=_deref_pbuc1 
     lda RASTER
@@ -464,9 +498,14 @@ fn1: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // set_border
 // void set_border(__zp(2) char (*fn)())
 set_border: {
+    // constants
+    // variables
+    // variables-zero-page
     .label fn = 2
     // fn()
     // sideeffect stackpushpadding(1) -- _stackpushpadding_1 
@@ -484,9 +523,20 @@ set_border: {
     // }
     // [16] return 
     rts
-    // Outside Flow
   icall1:
     jmp (fn)
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char fn1::return#0 // reg byte a 4.0
+char set_border::$0 // reg byte a 202.0
+char (*set_border::fn#2)() // fn zp[2]:002 (0x02)
+
+zp[2]:002 (0x02) [ set_border::fn#2 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

@@ -1,5 +1,0 @@
-void main()
-__loadstore volatile unsigned long main::long_ptr // zp[4]:2 20.0
-__constant const char main::long_ptr_zp = (char)&main::long_ptr
-
-zp[4]:2 [ main::long_ptr ]

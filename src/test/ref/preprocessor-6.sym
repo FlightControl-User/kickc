@@ -1,5 +1,0 @@
-__constant char A = 'a'
-__constant char *SCREEN = (char *) 1024
-char idx
-void main()
-

@@ -37,9 +37,6 @@ __start::@return: scope:[__start]  from __start::@3
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void init()
-void main()
 
 Adding number conversion cast (unumber) 1 in SCREEN[1] = 'b'
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'a'
@@ -62,6 +59,8 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@3
 CALL GRAPH
 Calls in [__start] to init:2 main:5 
+Calls in [init] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -107,9 +106,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void init()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -129,8 +125,6 @@ Uplifting [__start] best 57 combination
 Uplifting [] best 57 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test #pragma without parenthesis
   // Upstart
   // Commodore VIC 20 unexpanded executable PRG file
 .file [name="pragma-noparenthesis.prg", type="prg", segments="Program"]
@@ -140,11 +134,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test #pragma without parenthesis
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
   __init1_from___start:
     jmp __init1
@@ -165,8 +170,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // init
+// void init()
 init: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
     sta SCREEN
@@ -176,8 +187,14 @@ init: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [8] *(SCREEN+1) = 'b' -- _deref_pbuc1=vbuc2 
     lda #'b'
     sta SCREEN+1
@@ -187,7 +204,8 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -208,17 +226,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void __start()
-void init()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Test #pragma without parenthesis
   // Upstart
   // Commodore VIC 20 unexpanded executable PRG file
 .file [name="pragma-noparenthesis.prg", type="prg", segments="Program"]
@@ -228,11 +242,22 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test #pragma without parenthesis
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
     // [2] call init
@@ -245,8 +270,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // init
+// void init()
 init: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = 'a'
     // [6] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
@@ -256,8 +287,14 @@ init: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[1] = 'b'
     // [8] *(SCREEN+1) = 'b' -- _deref_pbuc1=vbuc2 
     lda #'b'
@@ -267,5 +304,13 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

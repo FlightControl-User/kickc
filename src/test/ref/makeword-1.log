@@ -11,7 +11,7 @@ main::@return: scope:[main]  from main
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -20,8 +20,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -30,6 +28,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -47,7 +46,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -61,8 +59,6 @@ Uplifting [main] best 36 combination
 Uplifting [] best 36 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test MAKEWORD()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="makeword-1.prg", type="prg", segments="Program"]
@@ -72,17 +68,29 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test MAKEWORD()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __breturn
     // main::@return
   __breturn:
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -91,15 +99,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6
 
-  // File Comments
-// Test MAKEWORD()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="makeword-1.prg", type="prg", segments="Program"]
@@ -109,14 +115,33 @@ Score: 6
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test MAKEWORD()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@return
     // }
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

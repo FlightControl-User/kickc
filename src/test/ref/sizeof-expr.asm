@@ -1,4 +1,3 @@
-// Tests the sizeof() operator on values/expressions
   // Commodore 64 PRG executable file
 .file [name="sizeof-expr.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,34 +6,54 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_NUMBER = -1
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_POINTER = 2
+    // File Comments
+// Tests the sizeof() operator on values/expressions
+  // Global constants and variables
+
+    // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_NUMBER = -1
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_POINTER = 2
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[idx++] = '0'+(char)sizeof(0)
-    lda #'0'+SIZEOF_NUMBER
-    sta SCREEN
-    // SCREEN[idx++] = '0'+(char)sizeof(idx)
-    lda #'0'+SIZEOF_CHAR
-    sta SCREEN+1
-    // SCREEN[idx++] = '0'+(char)sizeof(b)
-    sta SCREEN+2
-    // SCREEN[idx++] = '0'+(char)sizeof(b*2)
-    lda #'0'+SIZEOF_NUMBER
-    sta SCREEN+3
-    // SCREEN[idx++] = '0'+(char)sizeof($43ff)
-    sta SCREEN+5
-    // SCREEN[idx++] = '0'+(char)sizeof(w)
-    lda #'0'+SIZEOF_UNSIGNED_INT
-    sta SCREEN+6
-    // SCREEN[idx++] = '0'+(char)sizeof(bp)
-    lda #'0'+SIZEOF_POINTER
-    sta SCREEN+8
-    // SCREEN[idx++] = '0'+(char)sizeof(wp)
-    sta SCREEN+9
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_NUMBER
+  sta SCREEN
+  // [1] *(SCREEN+1) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_CHAR
+  sta SCREEN+1
+  // [2] *(SCREEN+2) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+  sta SCREEN+2
+  // [3] *(SCREEN+3) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_NUMBER
+  sta SCREEN+3
+  // [4] *(SCREEN+5) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+  sta SCREEN+5
+  // [5] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_UNSIGNED_INT
+  sta SCREEN+6
+  // [6] *(SCREEN+8) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_POINTER
+  sta SCREEN+8
+  // [7] *(SCREEN+9) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+  sta SCREEN+9
+  // main::@return
+  // [8] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

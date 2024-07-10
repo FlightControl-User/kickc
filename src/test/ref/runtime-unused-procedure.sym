@@ -1,3 +1,0 @@
-void main()
-__constant char *screen = (char *) 1024
-

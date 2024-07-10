@@ -5,7 +5,7 @@
     "start_address": "0x040d",
     "cpu": "MOS6502X",
     "interrupt": "rom_min_pet_8032",
-    "zp_reserve": [ "0xfc..0xff" ],
+    "zp_reserve": [ "0x00..0x01", "0xfc..0xff" ],
     "emulator": "xpet",
     "defines": {
         "__PET8032__": 1

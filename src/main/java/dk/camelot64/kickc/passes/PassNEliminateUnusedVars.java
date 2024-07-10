@@ -1,7 +1,6 @@
 package dk.camelot64.kickc.passes;
 
-import dk.camelot64.kickc.model.ControlFlowBlock;
-import dk.camelot64.kickc.model.Graph;
+import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.VariableReferenceInfos;
 import dk.camelot64.kickc.model.statements.*;
@@ -36,6 +35,7 @@ public class PassNEliminateUnusedVars extends Pass2SsaOptimization {
       VariableReferenceInfos referenceInfos = getProgram().getVariableReferenceInfos();
       boolean modified = false;
       for(var block : getGraph().getAllBlocks()) {
+         Procedure procedure = getProgram().getProcedure(block);
          ListIterator<Statement> stmtIt = block.getStatements().listIterator();
          while(stmtIt.hasNext()) {
             Statement statement = stmtIt.next();
@@ -102,15 +102,15 @@ public class PassNEliminateUnusedVars extends Pass2SsaOptimization {
             } else if(statement instanceof StatementPhiBlock) {
                StatementPhiBlock statementPhi = (StatementPhiBlock) statement;
                ListIterator<StatementPhiBlock.PhiVariable> phiVarIt = statementPhi.getPhiVariables().listIterator();
-               while(phiVarIt.hasNext()) {
+               while (phiVarIt.hasNext()) {
                   StatementPhiBlock.PhiVariable phiVariable = phiVarIt.next();
                   VariableRef variableRef = phiVariable.getVariable();
                   Variable variable = getProgramScope().getVariable(variableRef);
-                  if(eliminate(variable, referenceInfos, statement)) {
-                     if(pass2 || getLog().isVerbosePass1CreateSsa()) {
+                  if (eliminate(variable, referenceInfos, statement)) {
+                     if (pass2 || getLog().isVerbosePass1CreateSsa()) {
                         getLog().append("Eliminating unused variable - keeping the phi block " + variableRef.toString(getProgram()));
                      }
-                     if(variable != null) {
+                     if (variable != null) {
                         variable.getScope().remove(variable);
                      }
                      phiVarIt.remove();
@@ -154,20 +154,25 @@ public class PassNEliminateUnusedVars extends Pass2SsaOptimization {
     * @return true if the variable & statement should be eliminated
     */
    private boolean eliminate(Variable variable, VariableReferenceInfos referenceInfos, Statement statement) {
-      if(variable == null)
+      if (variable == null)
          // Eliminate if already deleted
          return true;
-      if(variable.getScope() instanceof EnumDefinition || variable.getScope() instanceof StructDefinition)
+      if (variable.getScope() instanceof EnumDefinition || variable.getScope() instanceof StructDefinition)
          // Do not eliminate inside enums or structs
          return false;
-      if(!pass2 && isReturnValue(variable)) {
-         // Do not eliminate return variables in pass 1
+
+      if (!pass2 && isReturnValue(variable))
          return false;
+
+      if (variable.getScope() instanceof Procedure procedure) {
+         if (((Procedure) variable.getScope()).getParameters().contains(variable))
+            // Do not eliminate parameters
+            return false;
+         if (isReturnValue(variable) && getProgram().isProcedureAsmExport(procedure.getFullName()))
+            // Do not eliminate unused return value is the procedure is exported.
+            return false;
       }
-      if(variable.getScope() instanceof Procedure && ((Procedure) variable.getScope()).getParameters().contains(variable)) {
-         // Do not eliminate parameters
-         return false;
-      }
+
       final boolean unused = referenceInfos.isUnused(variable.getRef());
       if(!unused)
          // Do not eliminate is not unused

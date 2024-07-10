@@ -1,0 +1,1218 @@
+Procedure plus exported to library calc
+Procedure min exported to library calc
+Procedure __calc_start exported to library calc
+Updating intermediate variable memory area to MAIN_MEMORY plus::$0
+Converting parameter in __varcall procedure to load/store plus::a
+Converting parameter in __varcall procedure to load/store plus::b
+Converting return in __varcall procedure to load/store plus::return
+Converting parameter in __varcall procedure to load/store min::a
+Converting parameter in __varcall procedure to load/store min::b
+Converting return in __varcall procedure to load/store min::return
+Eliminating unused variable with no statement min::$0
+
+CONTROL FLOW GRAPH SSA
+
+__varcall char plus(char a , char b)
+plus: scope:[plus]  from
+  plus::$0 = plus::a + plus::b
+  plus::return = plus::$0
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  return 
+  to:@return
+
+__varcall char min(char a , char b)
+min: scope:[min]  from
+  min::r#0 = min::a - min::b
+  min::return = min::r#0
+  to:min::@return
+min::@return: scope:[min]  from min
+  return 
+  to:@return
+
+void __calc_start()
+__calc_start: scope:[__calc_start]  from
+  to:__calc_start::@return
+__calc_start::@return: scope:[__calc_start]  from __calc_start
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__loadstore char min::a
+__loadstore char min::b
+char min::r
+char min::r#0
+__loadstore char min::return
+char plus::$0
+__loadstore char plus::a
+__loadstore char plus::b
+__loadstore char plus::return
+
+Alias candidate removed (volatile)plus::return = plus::$0 
+Alias candidate removed (volatile)min::r#0 = min::return 
+Removing unused procedure __calc_start
+Removing unused procedure block __calc_start
+Removing unused procedure block __calc_start::@return
+Successful SSA optimization PassNEliminateEmptyProcedure
+Alias candidate removed (volatile)plus::return = plus::$0 
+Alias candidate removed (volatile)min::r#0 = min::return 
+Alias candidate removed (volatile)plus::return = plus::$0 
+Alias candidate removed (volatile)min::r#0 = min::return 
+Alias candidate removed (volatile)plus::return = plus::$0 
+Alias candidate removed (volatile)min::r#0 = min::return 
+CALL GRAPH
+Calls in [min] to 
+Calls in [plus] to 
+
+Created 0 initial phi equivalence classes
+Coalesced down to 0 phi equivalence classes
+
+FINAL CONTROL FLOW GRAPH
+
+__varcall char min(char a , char b)
+min: scope:[min]  from
+  [0] min::r#0 = min::a - min::b
+  [1] min::return = min::r#0
+  to:min::@return
+min::@return: scope:[min]  from min
+  [2] return 
+  to:@return
+
+__varcall char plus(char a , char b)
+plus: scope:[plus]  from
+  [3] plus::$0 = plus::a + plus::b
+  [4] plus::return = plus::$0
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  [5] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+__loadstore char min::a // 2.0
+__loadstore char min::b // 2.0
+char min::r
+char min::r#0 // 4.0
+__loadstore char min::return // 20.0
+char plus::$0 // 4.0
+__loadstore char plus::a // 2.0
+__loadstore char plus::b // 2.0
+__loadstore char plus::return // 20.0
+
+Initial phi equivalence classes
+Added variable min::r#0 to live range equivalence class [ min::r#0 ]
+Added variable min::return to live range equivalence class [ min::return ]
+Added variable plus::$0 to live range equivalence class [ plus::$0 ]
+Added variable plus::return to live range equivalence class [ plus::return ]
+Added variable plus::a to live range equivalence class [ plus::a ]
+Added variable plus::b to live range equivalence class [ plus::b ]
+Added variable min::a to live range equivalence class [ min::a ]
+Added variable min::b to live range equivalence class [ min::b ]
+Complete equivalence classes
+[ min::r#0 ]
+[ min::return ]
+[ plus::$0 ]
+[ plus::return ]
+[ plus::a ]
+[ plus::b ]
+[ min::a ]
+[ min::b ]
+Allocated to mem[1] [ min::return ] // 20.0
+Allocated to mem[1] [ plus::return ] // 20.0
+Allocated to mem[1] [ min::r#0 ] // 4.0
+Allocated to mem[1] [ plus::$0 ] // 4.0
+Allocated to mem[1] [ plus::a ] // 2.0
+Allocated to mem[1] [ plus::b ] // 2.0
+Allocated to mem[1] [ min::a ] // 2.0
+Allocated to mem[1] [ min::b ] // 2.0
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [0] min::r#0 = min::a - min::b [ min::r#0 min::a min::b ] (  [ min::r#0 min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [3] plus::$0 = plus::a + plus::b [ plus::$0 plus::a plus::b ] (  [ plus::$0 plus::a plus::b ] { }  ) always clobbers reg byte a 
+Potential registers mem[1] [ min::r#0 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ min::return ] : mem[1] , 
+Potential registers mem[1] [ plus::$0 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ plus::return ] : mem[1] , 
+Potential registers mem[1] [ plus::a ] : mem[1] , 
+Potential registers mem[1] [ plus::b ] : mem[1] , 
+Potential registers mem[1] [ min::a ] : mem[1] , 
+Potential registers mem[1] [ min::b ] : mem[1] , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [plus] 20: mem[1] [ plus::return ] 4: mem[1] [ plus::$0 ] 2: mem[1] [ plus::a ] 2: mem[1] [ plus::b ] 
+Uplift Scope [min] 20: mem[1] [ min::return ] 4: mem[1] [ min::r#0 ] 2: mem[1] [ min::a ] 2: mem[1] [ min::b ] 
+Uplift Scope [] 
+
+Uplifting [plus] best 54 combination mem[1] [ plus::return ] reg byte a [ plus::$0 ] mem[1] [ plus::a ] mem[1] [ plus::b ] 
+Uplifting [min] best 46 combination mem[1] [ min::return ] reg byte a [ min::r#0 ] mem[1] [ min::a ] mem[1] [ min::b ] 
+Uplifting [] best 46 combination 
+Attempting to uplift remaining variables inmem[1] [ min::return ]
+Uplifting [min] best 46 combination mem[1] [ min::return ] 
+Attempting to uplift remaining variables inmem[1] [ plus::return ]
+Uplifting [plus] best 46 combination mem[1] [ plus::return ] 
+Attempting to uplift remaining variables inmem[1] [ plus::a ]
+Uplifting [plus] best 46 combination mem[1] [ plus::a ] 
+Attempting to uplift remaining variables inmem[1] [ plus::b ]
+Uplifting [plus] best 46 combination mem[1] [ plus::b ] 
+Attempting to uplift remaining variables inmem[1] [ min::a ]
+Uplifting [min] best 46 combination mem[1] [ min::a ] 
+Attempting to uplift remaining variables inmem[1] [ min::b ]
+Uplifting [min] best 46 combination mem[1] [ min::b ] 
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Library
+.namespace calc {
+  // Upstart
+  
+   .segmentdef Code
+   .segmentdef Data
+
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // min
+// __mem() char calc.min(__mem() char a, __mem() char b)
+min: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [0] min::r#0 = min::a - min::b -- vbuaa=vbum1_minus_vbum2 
+    lda a
+    sec
+    sbc b
+    // [1] min::return = min::r#0 -- vbum1=vbuaa 
+    sta return
+    jmp __breturn
+    // min::@return
+  __breturn:
+    // [2] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // code segment
+.segment Code
+  // plus
+// __mem() char calc.plus(__mem() char a, __mem() char b)
+plus: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [3] plus::$0 = plus::a + plus::b -- vbuaa=vbum1_plus_vbum2 
+    lda a
+    clc
+    adc b
+    // [4] plus::return = plus::$0 -- vbum1=vbuaa 
+    sta return
+    jmp __breturn
+    // plus::@return
+  __breturn:
+    // [5] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // Exported Global Data
+  // end-assembler
+  // End Namespace
+} // namespace
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+
+FINAL SYMBOL TABLE
+__loadstore char min::a // mem[1] 2.0
+__loadstore char min::b // mem[1] 2.0
+char min::r
+char min::r#0 // reg byte a 4.0
+__loadstore char min::return // mem[1] 20.0
+char plus::$0 // reg byte a 4.0
+__loadstore char plus::a // mem[1] 2.0
+__loadstore char plus::b // mem[1] 2.0
+__loadstore char plus::return // mem[1] 20.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 40
+
+  // Library
+.namespace calc {
+  // Upstart
+  
+   .segmentdef Code
+   .segmentdef Data
+
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // min
+// __mem() char calc.min(__mem() char a, __mem() char b)
+min: {
+    // constants
+    // variables
+    // variables-zero-page
+    // unsigned char r = a-b
+    // [0] min::r#0 = min::a - min::b -- vbuaa=vbum1_minus_vbum2 
+    lda a
+    sec
+    sbc b
+    // return r;
+    // [1] min::return = min::r#0 -- vbum1=vbuaa 
+    sta return
+    // min::@return
+    // }
+    // [2] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // code segment
+.segment Code
+  // plus
+// __mem() char calc.plus(__mem() char a, __mem() char b)
+plus: {
+    // constants
+    // variables
+    // variables-zero-page
+    // a+b
+    // [3] plus::$0 = plus::a + plus::b -- vbuaa=vbum1_plus_vbum2 
+    lda a
+    clc
+    adc b
+    // return a+b;
+    // [4] plus::return = plus::$0 -- vbum1=vbuaa 
+    sta return
+    // plus::@return
+    // }
+    // [5] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // Exported Global Data
+  // end-assembler
+  // End Namespace
+} // namespace
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+Procedure plus imported from library calc
+Procedure plus imported from library calc
+Procedure min imported from library calc
+Procedure min imported from library calc
+Updating intermediate variable memory area to MAIN_MEMORY main::$0
+Updating intermediate variable memory area to MAIN_MEMORY main::$1
+Updating intermediate variable memory area to MAIN_MEMORY main::$2
+Updating intermediate variable memory area to MAIN_MEMORY main::$3
+Converting variable modified inside __varcall procedure main() to load/store screen
+Converting variable modified inside __varcall procedure main() to load/store r
+Converting parameter in __varcall procedure to load/store plus::a
+Converting parameter in __varcall procedure to load/store plus::b
+Converting return in __varcall procedure to load/store plus::return
+Converting parameter in __varcall procedure to load/store min::a
+Converting parameter in __varcall procedure to load/store min::b
+Converting return in __varcall procedure to load/store min::return
+Inlined call call __init
+Calling convention __varcall adding prepare/execute/finalize for main::$0 = call plus(5, 6)
+Calling convention __varcall adding prepare/execute/finalize for main::$1 = call min($35, $14)
+Calling convention __varcall adding prepare/execute/finalize for call main
+Calling convention VAR_CALL adding return value assignment main::$0 = plus::return
+Calling convention VAR_CALL adding return value assignment main::$1 = min::return
+
+CONTROL FLOW GRAPH SSA
+
+__varcall char plus(char a , char b)
+plus: scope:[plus]  from
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  return 
+  to:@return
+
+__varcall char min(char a , char b)
+min: scope:[min]  from
+  to:min::@return
+min::@return: scope:[min]  from min
+  return 
+  to:@return
+
+__varcall void main()
+main: scope:[main]  from
+  main::x#0 = 0
+  to:main::@1
+main::@1: scope:[main]  from main main::@6
+  main::x#2 = phi( main/main::x#0, main::@6/main::x#1 )
+  main::$2 = main::x#2 < $28
+  if(main::$2) goto main::@2
+  to:main::@3
+main::@2: scope:[main]  from main::@1
+  main::x#5 = phi( main::@1/main::x#2 )
+  main::y#0 = 0
+  to:main::@4
+main::@3: scope:[main]  from main::@1
+  screen = (char *)$400
+  r = $f
+  *screen = r
+  screen = ++ screen
+  plus::a = 5
+  plus::b = 6
+  callexecute plus 
+  main::$0 = plus::return
+  r = main::$0
+  *screen = r
+  screen = ++ screen
+  min::a = $35
+  min::b = $14
+  callexecute min 
+  main::$1 = min::return
+  r = main::$1
+  *screen = r
+  screen = ++ screen
+  to:main::@return
+main::@4: scope:[main]  from main::@2 main::@5
+  main::x#4 = phi( main::@2/main::x#5, main::@5/main::x#6 )
+  main::y#2 = phi( main::@2/main::y#0, main::@5/main::y#1 )
+  main::$3 = main::y#2 < $19
+  if(main::$3) goto main::@5
+  to:main::@6
+main::@5: scope:[main]  from main::@4
+  main::x#6 = phi( main::@4/main::x#4 )
+  main::y#3 = phi( main::@4/main::y#2 )
+  *screen = $20
+  screen = ++ screen
+  main::y#1 = ++ main::y#3
+  to:main::@4
+main::@6: scope:[main]  from main::@4
+  main::x#3 = phi( main::@4/main::x#4 )
+  main::x#1 = ++ main::x#3
+  to:main::@1
+main::@return: scope:[main]  from main::@3
+  return 
+  to:@return
+
+void __start()
+__start: scope:[__start]  from
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  r = 0
+  screen = (char *)$400
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  callexecute main 
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+char main::$0
+char main::$1
+bool main::$2
+bool main::$3
+char main::x
+char main::x#0
+char main::x#1
+char main::x#2
+char main::x#3
+char main::x#4
+char main::x#5
+char main::x#6
+char main::y
+char main::y#0
+char main::y#1
+char main::y#2
+char main::y#3
+__loadstore char min::a // 2.0
+__loadstore char min::b // 2.0
+__loadstore char min::return // 20.0
+__loadstore char plus::a // 2.0
+__loadstore char plus::b // 2.0
+__loadstore char plus::return // 20.0
+__loadstore char r
+__loadstore char *screen
+
+
+Maximum zeropage register consumed: 0 (0x0)
+Adding number conversion cast (unumber) $28 in main::$2 = main::x#2 < $28
+Adding number conversion cast (unumber) $f in r = $f
+Adding number conversion cast (unumber) 5 in plus::a = 5
+Adding number conversion cast (unumber) 6 in plus::b = 6
+Adding number conversion cast (unumber) $35 in min::a = $35
+Adding number conversion cast (unumber) $14 in min::b = $14
+Adding number conversion cast (unumber) $19 in main::$3 = main::y#2 < $19
+Adding number conversion cast (unumber) $20 in *screen = $20
+Successful SSA optimization PassNAddNumberTypeConversions
+Inlining cast r = (unumber)$f
+Inlining cast plus::a = (unumber)5
+Inlining cast plus::b = (unumber)6
+Inlining cast min::a = (unumber)$35
+Inlining cast min::b = (unumber)$14
+Inlining cast *screen = (unumber)$20
+Successful SSA optimization Pass2InlineCast
+Simplifying constant integer cast $28
+Simplifying constant pointer cast (char *) 1024
+Simplifying constant integer cast $f
+Simplifying constant integer cast 5
+Simplifying constant integer cast 6
+Simplifying constant integer cast $35
+Simplifying constant integer cast $14
+Simplifying constant integer cast $19
+Simplifying constant integer cast $20
+Simplifying constant pointer cast (char *) 1024
+Successful SSA optimization PassNCastSimplification
+Finalized unsigned number type (char) $28
+Finalized unsigned number type (char) $f
+Finalized unsigned number type (char) 5
+Finalized unsigned number type (char) 6
+Finalized unsigned number type (char) $35
+Finalized unsigned number type (char) $14
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) $20
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Alias candidate removed (volatile)r = main::$0 main::$1 
+Alias main::x#2 = main::x#5 
+Alias main::y#2 = main::y#3 
+Alias main::x#3 = main::x#6 main::x#4 
+Successful SSA optimization Pass2AliasElimination
+Alias candidate removed (volatile)r = main::$0 main::$1 
+Identical Phi Values main::x#3 main::x#2
+Successful SSA optimization Pass2IdenticalPhiElimination
+Simple Condition main::$2 [5] if(main::x#2<$28) goto main::@2
+Simple Condition main::$3 [27] if(main::y#2<$19) goto main::@5
+Successful SSA optimization Pass2ConditionalJumpSimplification
+Constant main::x#0 = 0
+Constant main::y#0 = 0
+Successful SSA optimization Pass2ConstantIdentification
+Alias candidate removed (volatile)r = main::$0 main::$1 
+Inlining constant with var siblings main::x#0
+Inlining constant with var siblings main::y#0
+Constant inlined main::x#0 = 0
+Constant inlined main::y#0 = 0
+Successful SSA optimization Pass2ConstantInlining
+Alias candidate removed (volatile)r = main::$0 main::$1 
+Alias candidate removed (volatile)r = main::$0 main::$1 
+Alias candidate removed (volatile)r = main::$0 main::$1 
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of main
+Adding NOP phi() at start of main::@2
+Adding NOP phi() at start of min
+Adding NOP phi() at start of plus
+CALL GRAPH
+Calls in [__start] to main:4 
+Calls in [main] to plus:15 min:22 
+Calls in [min] to 
+Calls in [plus] to 
+
+Created 2 initial phi equivalence classes
+Coalesced [32] main::x#7 = main::x#1
+Coalesced [36] main::y#4 = main::y#1
+Coalesced down to 2 phi equivalence classes
+Culled Empty Block label main::@2
+Renumbering block main::@3 to main::@2
+Renumbering block main::@4 to main::@3
+Renumbering block main::@5 to main::@4
+Renumbering block main::@6 to main::@5
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of main
+Adding NOP phi() at start of min
+Adding NOP phi() at start of plus
+
+FINAL CONTROL FLOW GRAPH
+
+void __start()
+__start: scope:[__start]  from
+  [0] phi()
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] r = 0
+  [2] screen = (char *) 1024
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [3] phi()
+  [4] callexecute main 
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [5] return 
+  to:@return
+
+__varcall void main()
+main: scope:[main]  from
+  [6] phi()
+  to:main::@1
+main::@1: scope:[main]  from main main::@5
+  [7] main::x#2 = phi( main/0, main::@5/main::x#1 )
+  [8] if(main::x#2<$28) goto main::@3
+  to:main::@2
+main::@2: scope:[main]  from main::@1
+  [9] screen = (char *) 1024
+  [10] r = $f
+  [11] *screen = r
+  [12] screen = ++ screen
+  [13] plus::a = 5
+  [14] plus::b = 6
+  [15] callexecute plus 
+  [16] main::$0 = plus::return
+  [17] r = main::$0
+  [18] *screen = r
+  [19] screen = ++ screen
+  [20] min::a = $35
+  [21] min::b = $14
+  [22] callexecute min 
+  [23] main::$1 = min::return
+  [24] r = main::$1
+  [25] *screen = r
+  [26] screen = ++ screen
+  to:main::@return
+main::@return: scope:[main]  from main::@2
+  [27] return 
+  to:@return
+main::@3: scope:[main]  from main::@1 main::@4
+  [28] main::y#2 = phi( main::@1/0, main::@4/main::y#1 )
+  [29] if(main::y#2<$19) goto main::@4
+  to:main::@5
+main::@5: scope:[main]  from main::@3
+  [30] main::x#1 = ++ main::x#2
+  to:main::@1
+main::@4: scope:[main]  from main::@3
+  [31] *screen = $20
+  [32] screen = ++ screen
+  [33] main::y#1 = ++ main::y#2
+  to:main::@3
+
+__varcall char min(char a , char b)
+min: scope:[min]  from
+  [34] phi()
+  to:min::@return
+min::@return: scope:[min]  from min
+  [35] return 
+  to:@return
+
+__varcall char plus(char a , char b)
+plus: scope:[plus]  from
+  [36] phi()
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  [37] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+char main::$0
+char main::$1
+char main::x
+char main::x#1
+char main::x#2
+char main::y
+char main::y#1
+char main::y#2
+__loadstore char min::a // 2.0
+__loadstore char min::b // 2.0
+__loadstore char min::return // 20.0
+__loadstore char plus::a // 2.0
+__loadstore char plus::b // 2.0
+__loadstore char plus::return // 20.0
+__loadstore char r
+__loadstore char *screen
+
+
+Maximum zeropage register consumed: 0 (0x0)
+Initial phi equivalence classes
+[ main::x#2 main::x#1 ]
+[ main::y#2 main::y#1 ]
+Added variable r to live range equivalence class [ r ]
+Added variable screen to live range equivalence class [ screen ]
+Added variable plus::a to live range equivalence class [ plus::a ]
+Added variable plus::b to live range equivalence class [ plus::b ]
+Added variable main::$0 to live range equivalence class [ main::$0 ]
+Added variable min::a to live range equivalence class [ min::a ]
+Added variable min::b to live range equivalence class [ min::b ]
+Added variable main::$1 to live range equivalence class [ main::$1 ]
+Added variable plus::return to live range equivalence class [ plus::return ]
+Added variable min::return to live range equivalence class [ min::return ]
+Complete equivalence classes
+[ main::x#2 main::x#1 ]
+[ main::y#2 main::y#1 ]
+[ r ]
+[ screen ]
+[ plus::a ]
+[ plus::b ]
+[ main::$0 ]
+[ min::a ]
+[ min::b ]
+[ main::$1 ]
+[ plus::return ]
+[ min::return ]
+Allocated to mem[1] [ plus::return ] // 20.0
+Allocated to mem[1] [ min::return ] // 20.0
+Allocated to mem[1] [ plus::a ] // 2.0
+Allocated to mem[1] [ plus::b ] // 2.0
+Allocated to mem[1] [ min::a ] // 2.0
+Allocated to mem[1] [ min::b ] // 2.0
+Allocated to mem[1] [ main::x#2 main::x#1 ] // 0.0
+Allocated to mem[1] [ main::y#2 main::y#1 ] // 0.0
+Allocated to mem[1] [ r ] // 0.0
+Allocated to zp[2]:023 (0x17) [ screen ] // 0.0
+Allocated to mem[1] [ main::$0 ] // 0.0
+Allocated to mem[1] [ main::$1 ] // 0.0
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] r = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
+Statement [4] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [9] screen = (char *) 1024 [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a 
+Statement [10] r = $f [ r screen ] ( main:4 [ r screen ] { }  ) always clobbers reg byte a 
+Statement [11] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [13] plus::a = 5 [ screen plus::a ] ( main:4 [ screen plus::a ] { }  ) always clobbers reg byte a 
+Statement [14] plus::b = 6 [ screen plus::a plus::b ] ( main:4 [ screen plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [15] callexecute plus  [ screen plus::return ] ( main:4 [ screen plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [18] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [20] min::a = $35 [ screen min::a ] ( main:4 [ screen min::a ] { }  ) always clobbers reg byte a 
+Statement [21] min::b = $14 [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [22] callexecute min  [ screen min::return ] ( main:4 [ screen min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [25] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [31] *screen = $20 [ screen main::x#2 main::y#2 ] ( main:4 [ screen main::x#2 main::y#2 ] { }  ) always clobbers reg byte a reg byte y 
+Removing always clobbered register reg byte a as potential for mem[1] [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte y as potential for mem[1] [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for mem[1] [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte y as potential for mem[1] [ main::y#2 main::y#1 ]
+Statement [1] r = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
+Statement [4] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [9] screen = (char *) 1024 [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a 
+Statement [10] r = $f [ r screen ] ( main:4 [ r screen ] { }  ) always clobbers reg byte a 
+Statement [11] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [13] plus::a = 5 [ screen plus::a ] ( main:4 [ screen plus::a ] { }  ) always clobbers reg byte a 
+Statement [14] plus::b = 6 [ screen plus::a plus::b ] ( main:4 [ screen plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [15] callexecute plus  [ screen plus::return ] ( main:4 [ screen plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [18] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [20] min::a = $35 [ screen min::a ] ( main:4 [ screen min::a ] { }  ) always clobbers reg byte a 
+Statement [21] min::b = $14 [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [22] callexecute min  [ screen min::return ] ( main:4 [ screen min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [25] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [31] *screen = $20 [ screen main::x#2 main::y#2 ] ( main:4 [ screen main::x#2 main::y#2 ] { }  ) always clobbers reg byte a reg byte y 
+Potential registers mem[1] [ main::x#2 main::x#1 ] : mem[1] , reg byte x , 
+Potential registers mem[1] [ main::y#2 main::y#1 ] : mem[1] , reg byte x , 
+Potential registers mem[1] [ r ] : mem[1] , 
+Potential registers zp[2]:023 (0x17) [ screen ] : zp[2]:023 (0x17) , 
+Potential registers mem[1] [ plus::a ] : mem[1] , 
+Potential registers mem[1] [ plus::b ] : mem[1] , 
+Potential registers mem[1] [ main::$0 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ min::a ] : mem[1] , 
+Potential registers mem[1] [ min::b ] : mem[1] , 
+Potential registers mem[1] [ main::$1 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ plus::return ] : mem[1] , 
+Potential registers mem[1] [ min::return ] : mem[1] , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [plus] 20: mem[1] [ plus::return ] 2: mem[1] [ plus::a ] 2: mem[1] [ plus::b ] 
+Uplift Scope [min] 20: mem[1] [ min::return ] 2: mem[1] [ min::a ] 2: mem[1] [ min::b ] 
+Uplift Scope [main] 0: mem[1] [ main::x#2 main::x#1 ] 0: mem[1] [ main::y#2 main::y#1 ] 0: mem[1] [ main::$0 ] 0: mem[1] [ main::$1 ] 
+Uplift Scope [__start] 
+Uplift Scope [] 0: mem[1] [ r ] 0: zp[2]:023 (0x17) [ screen ] 
+
+Uplifting [plus] best 5724 combination mem[1] [ plus::return ] mem[1] [ plus::a ] mem[1] [ plus::b ] 
+Uplifting [min] best 5724 combination mem[1] [ min::return ] mem[1] [ min::a ] mem[1] [ min::b ] 
+Uplifting [main] best 4508 combination mem[1] [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] reg byte a [ main::$0 ] reg byte a [ main::$1 ] 
+Uplifting [__start] best 4508 combination 
+Uplifting [] best 4508 combination mem[1] [ r ] zp[2]:023 (0x17) [ screen ] 
+Attempting to uplift remaining variables inmem[1] [ plus::return ]
+Uplifting [plus] best 4508 combination mem[1] [ plus::return ] 
+Attempting to uplift remaining variables inmem[1] [ min::return ]
+Uplifting [min] best 4508 combination mem[1] [ min::return ] 
+Attempting to uplift remaining variables inmem[1] [ plus::a ]
+Uplifting [plus] best 4508 combination mem[1] [ plus::a ] 
+Attempting to uplift remaining variables inmem[1] [ plus::b ]
+Uplifting [plus] best 4508 combination mem[1] [ plus::b ] 
+Attempting to uplift remaining variables inmem[1] [ min::a ]
+Uplifting [min] best 4508 combination mem[1] [ min::a ] 
+Attempting to uplift remaining variables inmem[1] [ min::b ]
+Uplifting [min] best 4508 combination mem[1] [ min::b ] 
+Attempting to uplift remaining variables inmem[1] [ main::x#2 main::x#1 ]
+Uplifting [main] best 4508 combination mem[1] [ main::x#2 main::x#1 ] 
+Attempting to uplift remaining variables inmem[1] [ r ]
+Uplifting [] best 4508 combination mem[1] [ r ] 
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="calc-lib.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  .label screen = $17
+  // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] r = 0 -- vbum1=vbuc1 
+    lda #0
+    sta r
+    // [2] screen = (char *) 1024 -- pbuz1=pbuc1 
+    lda #<$400
+    sta.z screen
+    lda #>$400
+    sta.z screen+1
+    // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [4] callexecute main  -- call_vprc1 
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [5] return 
+    rts
+}
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [7] phi from main to main::@1 [phi:main->main::@1]
+  __b1_from_main:
+    // [7] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbum1=vbuc1 
+    lda #0
+    sta x
+    jmp __b1
+    // main::@1
+  __b1:
+    // [8] if(main::x#2<$28) goto main::@3 -- vbum1_lt_vbuc1_then_la1 
+    lda x
+    cmp #$28
+    bcc __b3_from___b1
+    jmp __b2
+    // main::@2
+  __b2:
+    // [9] screen = (char *) 1024 -- pbuz1=pbuc1 
+    lda #<$400
+    sta.z screen
+    lda #>$400
+    sta.z screen+1
+    // [10] r = $f -- vbum1=vbuc1 
+    lda #$f
+    sta r
+    // [11] *screen = r -- _deref_pbuz1=vbum2 
+    lda r
+    ldy #0
+    sta (screen),y
+    // [12] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // [13] plus::a = 5 -- vbum1=vbuc1 
+    lda #5
+    sta calc.plus.a
+    // [14] plus::b = 6 -- vbum1=vbuc1 
+    lda #6
+    sta calc.plus.b
+    // [15] callexecute plus  -- call_var_near 
+    jsr calc.plus
+    // [16] main::$0 = plus::return -- vbuaa=vbum1 
+    lda calc.plus.return
+    // [17] r = main::$0 -- vbum1=vbuaa 
+    sta r
+    // [18] *screen = r -- _deref_pbuz1=vbum2 
+    lda r
+    ldy #0
+    sta (screen),y
+    // [19] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // [20] min::a = $35 -- vbum1=vbuc1 
+    lda #$35
+    sta calc.min.a
+    // [21] min::b = $14 -- vbum1=vbuc1 
+    lda #$14
+    sta calc.min.b
+    // [22] callexecute min  -- call_var_near 
+    jsr calc.min
+    // [23] main::$1 = min::return -- vbuaa=vbum1 
+    lda calc.min.return
+    // [24] r = main::$1 -- vbum1=vbuaa 
+    sta r
+    // [25] *screen = r -- _deref_pbuz1=vbum2 
+    lda r
+    ldy #0
+    sta (screen),y
+    // [26] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    jmp __breturn
+    // main::@return
+  __breturn:
+    // [27] return 
+    rts
+    // [28] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  __b3_from___b1:
+    // [28] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuxx=vbuc1 
+    ldx #0
+    jmp __b3
+    // main::@3
+  __b3:
+    // [29] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
+    cpx #$19
+    bcc __b4
+    jmp __b5
+    // main::@5
+  __b5:
+    // [30] main::x#1 = ++ main::x#2 -- vbum1=_inc_vbum1 
+    inc x
+    // [7] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+  __b1_from___b5:
+    // [7] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
+    jmp __b1
+    // main::@4
+  __b4:
+    // [31] *screen = $20 -- _deref_pbuz1=vbuc1 
+    lda #$20
+    ldy #0
+    sta (screen),y
+    // [32] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // [33] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
+    inx
+    // [28] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+  __b3_from___b4:
+    // [28] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
+    jmp __b3
+  .segment Data
+    x: .byte 0
+}
+  // File Data Internal or Ignore
+.segment Data
+  r: .byte 0
+  // end-assembler
+ // Asm import library calc:
+.namespace calc {
+plus: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+min: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+} // namespacecalc
+
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __b1
+Removing instruction jmp __b2
+Removing instruction jmp __breturn
+Removing instruction jmp __b3
+Removing instruction jmp __b5
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction lda r
+Removing instruction lda r
+Removing instruction lda r
+Succesful ASM optimization Pass5UnnecesaryLoadElimination
+Removing instruction __b1_from___init1:
+Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction __b1_from_main:
+Removing instruction __b2:
+Removing instruction __breturn:
+Removing instruction __b5:
+Removing instruction __b1_from___b5:
+Removing instruction __b3_from___b4:
+Succesful ASM optimization Pass5UnusedLabelElimination
+Relabelling long label __b3_from___b1 to __b2
+Succesful ASM optimization Pass5RelabelLongLabels
+
+FINAL SYMBOL TABLE
+char main::$0 // reg byte a
+char main::$1 // reg byte a
+char main::x
+char main::x#1 // x mem[1]
+char main::x#2 // x mem[1]
+char main::y
+char main::y#1 // reg byte x
+char main::y#2 // reg byte x
+__loadstore char min::a // mem[1] 2.0
+__loadstore char min::b // mem[1] 2.0
+__loadstore char min::return // mem[1] 20.0
+__loadstore char plus::a // mem[1] 2.0
+__loadstore char plus::b // mem[1] 2.0
+__loadstore char plus::return // mem[1] 20.0
+__loadstore char r // mem[1]
+__loadstore char *screen // zp[2]:023 (0x17)
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 3797
+
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="calc-lib.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  .label screen = $17
+  // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __start::__init1
+    // __export unsigned char r
+    // [1] r = 0 -- vbum1=vbuc1 
+    lda #0
+    sta r
+    // __export char* screen = (char*)0x0400
+    // [2] screen = (char *) 1024 -- pbuz1=pbuc1 
+    lda #<$400
+    sta.z screen
+    lda #>$400
+    sta.z screen+1
+    // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [4] callexecute main  -- call_vprc1 
+    jsr main
+    // __start::@return
+    // [5] return 
+    rts
+}
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [7] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbum1=vbuc1 
+    lda #0
+    sta x
+    // main::@1
+  __b1:
+    // for(char x = 0; x < 40; x++)
+    // [8] if(main::x#2<$28) goto main::@3 -- vbum1_lt_vbuc1_then_la1 
+    lda x
+    cmp #$28
+    bcc __b2
+    // main::@2
+    // screen = (char*)0x0400
+    // [9] screen = (char *) 1024 -- pbuz1=pbuc1 
+    lda #<$400
+    sta.z screen
+    lda #>$400
+    sta.z screen+1
+    // r = 15
+    // [10] r = $f -- vbum1=vbuc1 
+    lda #$f
+    sta r
+    // *screen++ = r
+    // [11] *screen = r -- _deref_pbuz1=vbum2 
+    ldy #0
+    sta (screen),y
+    // *screen++ = r;
+    // [12] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // plus(5, 6)
+    // [13] plus::a = 5 -- vbum1=vbuc1 
+    lda #5
+    sta calc.plus.a
+    // [14] plus::b = 6 -- vbum1=vbuc1 
+    lda #6
+    sta calc.plus.b
+    // [15] callexecute plus  -- call_var_near 
+    jsr calc.plus
+    // [16] main::$0 = plus::return -- vbuaa=vbum1 
+    lda calc.plus.return
+    // r = plus(5, 6)
+    // [17] r = main::$0 -- vbum1=vbuaa 
+    sta r
+    // *screen++ = r
+    // [18] *screen = r -- _deref_pbuz1=vbum2 
+    ldy #0
+    sta (screen),y
+    // *screen++ = r;
+    // [19] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // min(53, 20)
+    // [20] min::a = $35 -- vbum1=vbuc1 
+    lda #$35
+    sta calc.min.a
+    // [21] min::b = $14 -- vbum1=vbuc1 
+    lda #$14
+    sta calc.min.b
+    // [22] callexecute min  -- call_var_near 
+    jsr calc.min
+    // [23] main::$1 = min::return -- vbuaa=vbum1 
+    lda calc.min.return
+    // r = min(53, 20)
+    // [24] r = main::$1 -- vbum1=vbuaa 
+    sta r
+    // *screen++ = r
+    // [25] *screen = r -- _deref_pbuz1=vbum2 
+    ldy #0
+    sta (screen),y
+    // *screen++ = r;
+    // [26] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // main::@return
+    // }
+    // [27] return 
+    rts
+    // [28] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  __b2:
+    // [28] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuxx=vbuc1 
+    ldx #0
+    // main::@3
+  __b3:
+    // for(char y = 0; y < 25; y++)
+    // [29] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
+    cpx #$19
+    bcc __b4
+    // main::@5
+    // for(char x = 0; x < 40; x++)
+    // [30] main::x#1 = ++ main::x#2 -- vbum1=_inc_vbum1 
+    inc x
+    // [7] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [7] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
+    jmp __b1
+    // main::@4
+  __b4:
+    // *screen++ = 32
+    // [31] *screen = $20 -- _deref_pbuz1=vbuc1 
+    lda #$20
+    ldy #0
+    sta (screen),y
+    // *screen++ = 32;
+    // [32] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // for(char y = 0; y < 25; y++)
+    // [33] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
+    inx
+    // [28] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+    // [28] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
+    jmp __b3
+  .segment Data
+    x: .byte 0
+}
+  // File Data Internal or Ignore
+.segment Data
+  r: .byte 0
+  // end-assembler
+ // Asm import library calc:
+.namespace calc {
+plus: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+min: {
+  .label a = 0
+  .label b = 0
+  .label return = 0
+}
+} // namespacecalc
+
+
+
+ZERO PAGE TABLE
+__loadstore char *screen // zp[2]:023 (0x17)
+
+zp[2]:023 (0x17) [ screen ]
+
+Maximum zeropage register consumed: 23 (0x17)
+
+

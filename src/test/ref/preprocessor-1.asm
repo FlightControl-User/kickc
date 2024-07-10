@@ -6,12 +6,31 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+  // Global constants and variables
+
+    // constants
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // *SCREEN = 'a'
-    lda #'a'
-    sta SCREEN
-    // END_MAIN
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
+  lda #'a'
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

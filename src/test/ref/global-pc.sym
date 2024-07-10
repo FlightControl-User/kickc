@@ -1,7 +1,0 @@
-__constant char * const BG_COLOR = (char *) 53281
-__constant char * const RASTER = (char *) 53266
-void main()
-char main::col
-char main::col#0 // reg byte a 22.0
-
-reg byte a [ main::col#0 ]

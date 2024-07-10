@@ -25,8 +25,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 bool main::$1
 __constant char main::b = $c
@@ -54,6 +52,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -74,7 +73,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -89,8 +87,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a condition type mismatch (not boolean)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="condition-type-mismatch.prg", type="prg", segments="Program"]
@@ -100,11 +96,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a condition type mismatch (not boolean)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -117,7 +124,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -128,16 +136,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::screen = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Tests a condition type mismatch (not boolean)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="condition-type-mismatch.prg", type="prg", segments="Program"]
@@ -147,11 +153,22 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a condition type mismatch (not boolean)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // main::@1
     // *screen = 'a'
     // [1] *main::screen = 'a' -- _deref_pbuc1=vbuc2 
@@ -162,5 +179,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -12,7 +12,7 @@ main::@1: scope:[main]  from main main::@5
   main::txt#4 = phi( main/main::txt#0, main::@5/main::txt#1 )
   main::i#2 = phi( main/main::i#0, main::@5/main::i#1 )
   main::$0 = sizeof  Text
-  main::$1 = main::$0 / SIZEOF_STRUCT_$0
+  main::$1 = main::$0 / SIZEOF_STRUCT_TEXTDESC
   main::$2 = main::i#2 < main::$1
   if(main::$2) goto main::@2
   to:main::@return
@@ -21,7 +21,7 @@ main::@2: scope:[main]  from main::@1
   main::screen#6 = phi( main::@1/main::screen#7 )
   main::txt#2 = phi( main::@1/main::txt#4 )
   main::$4 = (char **)main::txt#2
-  main::$3 = main::$4 + OFFSET_STRUCT_$0_MSG
+  main::$3 = main::$4 + OFFSET_STRUCT_TEXTDESC_MSG
   main::msg#0 = *main::$3
   to:main::@3
 main::@3: scope:[main]  from main::@2 main::@4
@@ -48,7 +48,7 @@ main::@5: scope:[main]  from main::@3
   *main::screen#4 = ' '
   main::screen#2 = ++ main::screen#4
   main::i#1 = ++ main::i#3
-  main::txt#1 = main::txt#3 + SIZEOF_STRUCT_$0
+  main::txt#1 = main::txt#3 + SIZEOF_STRUCT_TEXTDESC
   to:main::@1
 main::@return: scope:[main]  from main::@1
   return 
@@ -77,11 +77,9 @@ __constant char $0_msg6[4] = "and"
 __constant char $0_msg7[$16] = "Ullrich von Bassewitz"
 __constant char $0_msg8[$1b] = "(ullrich@von-bassewitz.de)"
 __constant char $0_msg9[$14] = "C Implementation by"
-__constant char OFFSET_STRUCT_$0_MSG = 1
-__constant char SIZEOF_STRUCT_$0 = 3
-__constant struct $0 Text[] = { { Y: 2, Msg: $0_msg }, { Y: 4, Msg: $0_msg1 }, { Y: 5, Msg: $0_msg2 }, { Y: 9, Msg: $0_msg3 }, { Y: $b, Msg: $0_msg4 }, { Y: $c, Msg: $0_msg5 }, { Y: $d, Msg: $0_msg6 }, { Y: $e, Msg: $0_msg7 }, { Y: $f, Msg: $0_msg8 }, { Y: $12, Msg: $0_msg9 }, { Y: $13, Msg: $0_msg10 }, { Y: $17, Msg: $0_msg11 } }
-void __start()
-void main()
+__constant char OFFSET_STRUCT_TEXTDESC_MSG = 1
+__constant char SIZEOF_STRUCT_TEXTDESC = 3
+__constant TextDesc Text[] = { { Y: 2, Msg: $0_msg }, { Y: 4, Msg: $0_msg1 }, { Y: 5, Msg: $0_msg2 }, { Y: 9, Msg: $0_msg3 }, { Y: $b, Msg: $0_msg4 }, { Y: $c, Msg: $0_msg5 }, { Y: $d, Msg: $0_msg6 }, { Y: $e, Msg: $0_msg7 }, { Y: $f, Msg: $0_msg8 }, { Y: $12, Msg: $0_msg9 }, { Y: $13, Msg: $0_msg10 }, { Y: $17, Msg: $0_msg11 } }
 unsigned int main::$0
 unsigned int main::$1
 bool main::$2
@@ -110,14 +108,14 @@ char *main::screen#4
 char *main::screen#5
 char *main::screen#6
 char *main::screen#7
-struct $0 *main::txt
-struct $0 *main::txt#0
-struct $0 *main::txt#1
-struct $0 *main::txt#2
-struct $0 *main::txt#3
-struct $0 *main::txt#4
-struct $0 *main::txt#5
-struct $0 *main::txt#6
+TextDesc *main::txt
+TextDesc *main::txt#0
+TextDesc *main::txt#1
+TextDesc *main::txt#2
+TextDesc *main::txt#3
+TextDesc *main::txt#4
+TextDesc *main::txt#5
+TextDesc *main::txt#6
 
 Adding number conversion cast (unumber) 0 in main::$5 = 0 != *main::msg#2
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -149,9 +147,9 @@ Constant main::$0 = sizeof Text
 Successful SSA optimization Pass2ConstantIdentification
 Consolidated constant strings into $0_msg7
 Successful SSA optimization Pass2ConstantStringConsolidation
-Converting *(pointer+n) to pointer[n] [10] main::msg#0 = *main::$3  -- main::$4[OFFSET_STRUCT_$0_MSG]
+Converting *(pointer+n) to pointer[n] [10] main::msg#0 = *main::$3  -- main::$4[OFFSET_STRUCT_TEXTDESC_MSG]
 Successful SSA optimization Pass2InlineDerefIdx
-Eliminating unused variable main::$3 and assignment [4] main::$3 = main::$4 + OFFSET_STRUCT_$0_MSG
+Eliminating unused variable main::$3 and assignment [4] main::$3 = main::$4 + OFFSET_STRUCT_TEXTDESC_MSG
 Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -160,9 +158,9 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Resolving array sizeof() sizeof Text
 Successful SSA optimization PassNSizeOfSimplification
-Constant right-side identified [1] main::$1 = main::$0 / SIZEOF_STRUCT_$0
+Constant right-side identified [1] main::$1 = main::$0 / SIZEOF_STRUCT_TEXTDESC
 Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant main::$1 = main::$0/SIZEOF_STRUCT_$0
+Constant main::$1 = main::$0/SIZEOF_STRUCT_TEXTDESC
 Successful SSA optimization Pass2ConstantIdentification
 Adding number conversion cast (unumber) $c in 
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -177,14 +175,14 @@ Inlining constant with var siblings main::txt#0
 Inlining constant with var siblings main::i#0
 Constant inlined main::txt#0 = Text
 Constant inlined main::screen#0 = (char *) 1024
-Constant inlined main::$1 = $c*SIZEOF_STRUCT_$0/SIZEOF_STRUCT_$0
-Constant inlined main::$0 = $c*SIZEOF_STRUCT_$0
 Constant inlined main::i#0 = 0
-Constant inlined OFFSET_STRUCT_$0_MSG = 1
+Constant inlined main::$1 = $c*SIZEOF_STRUCT_TEXTDESC/SIZEOF_STRUCT_TEXTDESC
 Constant inlined $0_msg7 = $0_msg10
+Constant inlined main::$0 = $c*SIZEOF_STRUCT_TEXTDESC
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [5] main::msg#4 = main::msg#0
@@ -207,13 +205,13 @@ main::@1: scope:[main]  from main main::@5
   [1] main::screen#6 = phi( main/(char *) 1024, main::@5/main::screen#2 )
   [1] main::txt#2 = phi( main/Text, main::@5/main::txt#1 )
   [1] main::i#2 = phi( main/0, main::@5/main::i#1 )
-  [2] if(main::i#2<$c*SIZEOF_STRUCT_$0/SIZEOF_STRUCT_$0) goto main::@2
+  [2] if(main::i#2<$c*SIZEOF_STRUCT_TEXTDESC/SIZEOF_STRUCT_TEXTDESC) goto main::@2
   to:main::@return
 main::@return: scope:[main]  from main::@1
   [3] return 
   to:@return
 main::@2: scope:[main]  from main::@1
-  [4] main::msg#0 = ((char **)main::txt#2)[1]
+  [4] main::msg#0 = ((char **)main::txt#2)[OFFSET_STRUCT_TEXTDESC_MSG]
   to:main::@3
 main::@3: scope:[main]  from main::@2 main::@4
   [5] main::screen#3 = phi( main::@2/main::screen#6, main::@4/main::screen#1 )
@@ -224,7 +222,7 @@ main::@5: scope:[main]  from main::@3
   [7] *main::screen#3 = ' '
   [8] main::screen#2 = ++ main::screen#3
   [9] main::i#1 = ++ main::i#2
-  [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_$0
+  [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_TEXTDESC
   to:main::@1
 main::@4: scope:[main]  from main::@3
   [11] *main::screen#3 = *main::msg#2
@@ -234,7 +232,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 11.0
 char main::i#2 // 3.3000000000000003
@@ -247,9 +244,9 @@ char *main::screen#1 // 101.0
 char *main::screen#2 // 7.333333333333333
 char *main::screen#3 // 84.0
 char *main::screen#6 // 7.333333333333333
-struct $0 *main::txt
-struct $0 *main::txt#1 // 22.0
-struct $0 *main::txt#2 // 2.0
+TextDesc *main::txt
+TextDesc *main::txt#1 // 22.0
+TextDesc *main::txt#2 // 2.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -261,41 +258,38 @@ Complete equivalence classes
 [ main::txt#2 main::txt#1 ]
 [ main::msg#2 main::msg#0 main::msg#1 ]
 [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ]
-Allocated zp[2]:2 [ main::msg#2 main::msg#0 main::msg#1 ]
-Allocated zp[2]:4 [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ]
-Allocated zp[2]:6 [ main::txt#2 main::txt#1 ]
-Allocated zp[1]:8 [ main::i#2 main::i#1 ]
+Allocated to zp[2]:002 (0x02) [ main::msg#2 main::msg#0 main::msg#1 ] // 327.75
+Allocated to zp[2]:004 (0x04) [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] // 199.66666666666666
+Allocated to zp[2]:006 (0x06) [ main::txt#2 main::txt#1 ] // 24.0
+Allocated to zp[1]:008 (0x08) [ main::i#2 main::i#1 ] // 14.3
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [4] main::msg#0 = ((char **)main::txt#2)[1] [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] (  [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:8 [ main::i#2 main::i#1 ]
+Statement [4] main::msg#0 = ((char **)main::txt#2)[OFFSET_STRUCT_TEXTDESC_MSG] [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] (  [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] { }  ) always clobbers reg byte a reg byte y 
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:008 (0x08) [ main::i#2 main::i#1 ]
 Statement [6] if(0!=*main::msg#2) goto main::@4 [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] (  [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] *main::screen#3 = ' ' [ main::i#2 main::txt#2 main::screen#3 ] (  [ main::i#2 main::txt#2 main::screen#3 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_$0 [ main::i#1 main::txt#1 main::screen#2 ] (  [ main::i#1 main::txt#1 main::screen#2 ] { }  ) always clobbers reg byte a 
+Statement [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_TEXTDESC [ main::i#1 main::txt#1 main::screen#2 ] (  [ main::i#1 main::txt#1 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [11] *main::screen#3 = *main::msg#2 [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] (  [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [4] main::msg#0 = ((char **)main::txt#2)[1] [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] (  [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [4] main::msg#0 = ((char **)main::txt#2)[OFFSET_STRUCT_TEXTDESC_MSG] [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] (  [ main::i#2 main::txt#2 main::screen#6 main::msg#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] if(0!=*main::msg#2) goto main::@4 [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] (  [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] *main::screen#3 = ' ' [ main::i#2 main::txt#2 main::screen#3 ] (  [ main::i#2 main::txt#2 main::screen#3 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_$0 [ main::i#1 main::txt#1 main::screen#2 ] (  [ main::i#1 main::txt#1 main::screen#2 ] { }  ) always clobbers reg byte a 
+Statement [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_TEXTDESC [ main::i#1 main::txt#1 main::screen#2 ] (  [ main::i#1 main::txt#1 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [11] *main::screen#3 = *main::msg#2 [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] (  [ main::i#2 main::txt#2 main::msg#2 main::screen#3 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:8 [ main::i#2 main::i#1 ] : zp[1]:8 , reg byte x , 
-Potential registers zp[2]:6 [ main::txt#2 main::txt#1 ] : zp[2]:6 , 
-Potential registers zp[2]:2 [ main::msg#2 main::msg#0 main::msg#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] : zp[2]:4 , 
+Potential registers zp[1]:008 (0x08) [ main::i#2 main::i#1 ] : zp[1]:008 (0x08) , reg byte x , 
+Potential registers zp[2]:006 (0x06) [ main::txt#2 main::txt#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:002 (0x02) [ main::msg#2 main::msg#0 main::msg#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 327.75: zp[2]:2 [ main::msg#2 main::msg#0 main::msg#1 ] 199.67: zp[2]:4 [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] 24: zp[2]:6 [ main::txt#2 main::txt#1 ] 14.3: zp[1]:8 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 327.75: zp[2]:002 (0x02) [ main::msg#2 main::msg#0 main::msg#1 ] 199.67: zp[2]:004 (0x04) [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] 24: zp[2]:006 (0x06) [ main::txt#2 main::txt#1 ] 14.3: zp[1]:008 (0x08) [ main::i#2 main::i#1 ] 
 Uplift Scope [$0] 
 Uplift Scope [] 
 
-Uplifting [main] best 7141 combination zp[2]:2 [ main::msg#2 main::msg#0 main::msg#1 ] zp[2]:4 [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] zp[2]:6 [ main::txt#2 main::txt#1 ] reg byte x [ main::i#2 main::i#1 ] 
+Uplifting [main] best 7141 combination zp[2]:002 (0x02) [ main::msg#2 main::msg#0 main::msg#1 ] zp[2]:004 (0x04) [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ] zp[2]:006 (0x06) [ main::txt#2 main::txt#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [$0] best 7141 combination 
 Uplifting [] best 7141 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Structs with char* pointer members
-// https://gitlab.com/camelot/kickc/-/issues/397
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-49.prg", type="prg", segments="Program"]
@@ -305,11 +299,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT___0 = 3
+  // start-assembler
+  // File Comments
+// Structs with char* pointer members
+// https://gitlab.com/camelot/kickc/-/issues/397
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_TEXTDESC = 3
+  .label OFFSET_STRUCT_TEXTDESC_MSG = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     .label screen = 4
     .label txt = 6
@@ -330,8 +337,8 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [2] if(main::i#2<$c*SIZEOF_STRUCT_$0/SIZEOF_STRUCT_$0) goto main::@2 -- vbuxx_lt_vbuc1_then_la1 
-    cpx #$c*SIZEOF_STRUCT___0/SIZEOF_STRUCT___0
+    // [2] if(main::i#2<$c*SIZEOF_STRUCT_TEXTDESC/SIZEOF_STRUCT_TEXTDESC) goto main::@2 -- vbuxx_lt_vbuc1_then_la1 
+    cpx #$c*SIZEOF_STRUCT_TEXTDESC/SIZEOF_STRUCT_TEXTDESC
     bcc __b2
     jmp __breturn
     // main::@return
@@ -340,8 +347,8 @@ main: {
     rts
     // main::@2
   __b2:
-    // [4] main::msg#0 = ((char **)main::txt#2)[1] -- pbuz1=qbuz2_derefidx_vbuc1 
-    ldy #1
+    // [4] main::msg#0 = ((char **)main::txt#2)[OFFSET_STRUCT_TEXTDESC_MSG] -- pbuz1=qbuz2_derefidx_vbuc1 
+    ldy #OFFSET_STRUCT_TEXTDESC_MSG
     lda (txt),y
     sta.z msg
     iny
@@ -374,8 +381,8 @@ main: {
   !:
     // [9] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
     inx
-    // [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_$0 -- pssz1=pssz1_plus_vbuc1 
-    lda #SIZEOF_STRUCT___0
+    // [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_TEXTDESC -- pssz1=pssz1_plus_vbuc1 
+    lda #SIZEOF_STRUCT_TEXTDESC
     clc
     adc.z txt
     sta.z txt
@@ -407,7 +414,7 @@ main: {
   !:
     jmp __b3_from___b4
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   Text: .byte 2
   .word __0_msg
@@ -433,28 +440,40 @@ main: {
   .word __0_msg10
   .byte $17
   .word __0_msg11
+.segment Data
   __0_msg: .text "Wolfgang Amadeus Mozart"
   .byte 0
+.segment Data
   __0_msg1: .text @"\"Eine kleine Nachtmusik\""
   .byte 0
+.segment Data
   __0_msg2: .text "(KV 525)"
   .byte 0
+.segment Data
   __0_msg3: .text "Ported to the SID in 1987 by"
   .byte 0
+.segment Data
   __0_msg4: .text "Joachim von Bassewitz"
   .byte 0
+.segment Data
   __0_msg5: .text "(joachim@von-bassewitz.de)"
   .byte 0
+.segment Data
   __0_msg6: .text "and"
   .byte 0
+.segment Data
   __0_msg8: .text "(ullrich@von-bassewitz.de)"
   .byte 0
+.segment Data
   __0_msg9: .text "C Implementation by"
   .byte 0
+.segment Data
   __0_msg10: .text "Ullrich von Bassewitz"
   .byte 0
+.segment Data
   __0_msg11: .text "Press any key to quit..."
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -488,37 +507,31 @@ __constant char $0_msg5[$1b] = "(joachim@von-bassewitz.de)"
 __constant char $0_msg6[4] = "and"
 __constant char $0_msg8[$1b] = "(ullrich@von-bassewitz.de)"
 __constant char $0_msg9[$14] = "C Implementation by"
-__constant char SIZEOF_STRUCT_$0 = 3
-__constant struct $0 Text[] = { { Y: 2, Msg: $0_msg }, { Y: 4, Msg: $0_msg1 }, { Y: 5, Msg: $0_msg2 }, { Y: 9, Msg: $0_msg3 }, { Y: $b, Msg: $0_msg4 }, { Y: $c, Msg: $0_msg5 }, { Y: $d, Msg: $0_msg6 }, { Y: $e, Msg: $0_msg10 }, { Y: $f, Msg: $0_msg8 }, { Y: $12, Msg: $0_msg9 }, { Y: $13, Msg: $0_msg10 }, { Y: $17, Msg: $0_msg11 } }
-void main()
+__constant char OFFSET_STRUCT_TEXTDESC_MSG = 1
+__constant char SIZEOF_STRUCT_TEXTDESC = 3
+__constant TextDesc Text[] = { { Y: 2, Msg: $0_msg }, { Y: 4, Msg: $0_msg1 }, { Y: 5, Msg: $0_msg2 }, { Y: 9, Msg: $0_msg3 }, { Y: $b, Msg: $0_msg4 }, { Y: $c, Msg: $0_msg5 }, { Y: $d, Msg: $0_msg6 }, { Y: $e, Msg: $0_msg10 }, { Y: $f, Msg: $0_msg8 }, { Y: $12, Msg: $0_msg9 }, { Y: $13, Msg: $0_msg10 }, { Y: $17, Msg: $0_msg11 } }
 char main::i
 char main::i#1 // reg byte x 11.0
 char main::i#2 // reg byte x 3.3000000000000003
 char *main::msg
-char *main::msg#0 // msg zp[2]:2 22.0
-char *main::msg#1 // msg zp[2]:2 202.0
-char *main::msg#2 // msg zp[2]:2 103.75
+char *main::msg#0 // msg zp[2]:002 (0x02) 22.0
+char *main::msg#1 // msg zp[2]:002 (0x02) 202.0
+char *main::msg#2 // msg zp[2]:002 (0x02) 103.75
 char *main::screen
-char *main::screen#1 // screen zp[2]:4 101.0
-char *main::screen#2 // screen zp[2]:4 7.333333333333333
-char *main::screen#3 // screen zp[2]:4 84.0
-char *main::screen#6 // screen zp[2]:4 7.333333333333333
-struct $0 *main::txt
-struct $0 *main::txt#1 // txt zp[2]:6 22.0
-struct $0 *main::txt#2 // txt zp[2]:6 2.0
+char *main::screen#1 // screen zp[2]:004 (0x04) 101.0
+char *main::screen#2 // screen zp[2]:004 (0x04) 7.333333333333333
+char *main::screen#3 // screen zp[2]:004 (0x04) 84.0
+char *main::screen#6 // screen zp[2]:004 (0x04) 7.333333333333333
+TextDesc *main::txt
+TextDesc *main::txt#1 // txt zp[2]:006 (0x06) 22.0
+TextDesc *main::txt#2 // txt zp[2]:006 (0x06) 2.0
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:6 [ main::txt#2 main::txt#1 ]
-zp[2]:2 [ main::msg#2 main::msg#0 main::msg#1 ]
-zp[2]:4 [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6261
 
-  // File Comments
-// Structs with char* pointer members
-// https://gitlab.com/camelot/kickc/-/issues/397
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-49.prg", type="prg", segments="Program"]
@@ -528,11 +541,24 @@ Score: 6261
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT___0 = 3
+  // start-assembler
+  // File Comments
+// Structs with char* pointer members
+// https://gitlab.com/camelot/kickc/-/issues/397
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_TEXTDESC = 3
+  .label OFFSET_STRUCT_TEXTDESC_MSG = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     .label screen = 4
     .label txt = 6
@@ -552,8 +578,8 @@ main: {
     // main::@1
   __b1:
     // for(char i=0;i<sizeof(Text)/sizeof(TextDesc); i++, txt++)
-    // [2] if(main::i#2<$c*SIZEOF_STRUCT_$0/SIZEOF_STRUCT_$0) goto main::@2 -- vbuxx_lt_vbuc1_then_la1 
-    cpx #$c*SIZEOF_STRUCT___0/SIZEOF_STRUCT___0
+    // [2] if(main::i#2<$c*SIZEOF_STRUCT_TEXTDESC/SIZEOF_STRUCT_TEXTDESC) goto main::@2 -- vbuxx_lt_vbuc1_then_la1 
+    cpx #$c*SIZEOF_STRUCT_TEXTDESC/SIZEOF_STRUCT_TEXTDESC
     bcc __b2
     // main::@return
     // }
@@ -562,8 +588,8 @@ main: {
     // main::@2
   __b2:
     // char* msg = txt->Msg
-    // [4] main::msg#0 = ((char **)main::txt#2)[1] -- pbuz1=qbuz2_derefidx_vbuc1 
-    ldy #1
+    // [4] main::msg#0 = ((char **)main::txt#2)[OFFSET_STRUCT_TEXTDESC_MSG] -- pbuz1=qbuz2_derefidx_vbuc1 
+    ldy #OFFSET_STRUCT_TEXTDESC_MSG
     lda (txt),y
     sta.z msg
     iny
@@ -594,8 +620,8 @@ main: {
     // for(char i=0;i<sizeof(Text)/sizeof(TextDesc); i++, txt++)
     // [9] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
     inx
-    // [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_$0 -- pssz1=pssz1_plus_vbuc1 
-    lda #SIZEOF_STRUCT___0
+    // [10] main::txt#1 = main::txt#2 + SIZEOF_STRUCT_TEXTDESC -- pssz1=pssz1_plus_vbuc1 
+    lda #SIZEOF_STRUCT_TEXTDESC
     clc
     adc.z txt
     sta.z txt
@@ -628,7 +654,7 @@ main: {
   !:
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   Text: .byte 2
   .word __0_msg
@@ -654,26 +680,59 @@ main: {
   .word __0_msg10
   .byte $17
   .word __0_msg11
+.segment Data
   __0_msg: .text "Wolfgang Amadeus Mozart"
   .byte 0
+.segment Data
   __0_msg1: .text @"\"Eine kleine Nachtmusik\""
   .byte 0
+.segment Data
   __0_msg2: .text "(KV 525)"
   .byte 0
+.segment Data
   __0_msg3: .text "Ported to the SID in 1987 by"
   .byte 0
+.segment Data
   __0_msg4: .text "Joachim von Bassewitz"
   .byte 0
+.segment Data
   __0_msg5: .text "(joachim@von-bassewitz.de)"
   .byte 0
+.segment Data
   __0_msg6: .text "and"
   .byte 0
+.segment Data
   __0_msg8: .text "(ullrich@von-bassewitz.de)"
   .byte 0
+.segment Data
   __0_msg9: .text "C Implementation by"
   .byte 0
+.segment Data
   __0_msg10: .text "Ullrich von Bassewitz"
   .byte 0
+.segment Data
   __0_msg11: .text "Press any key to quit..."
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 11.0
+char main::i#2 // reg byte x 3.3000000000000003
+char *main::msg#0 // msg zp[2]:002 (0x02) 22.0
+char *main::msg#1 // msg zp[2]:002 (0x02) 202.0
+char *main::msg#2 // msg zp[2]:002 (0x02) 103.75
+char *main::screen#1 // screen zp[2]:004 (0x04) 101.0
+char *main::screen#2 // screen zp[2]:004 (0x04) 7.333333333333333
+char *main::screen#3 // screen zp[2]:004 (0x04) 84.0
+char *main::screen#6 // screen zp[2]:004 (0x04) 7.333333333333333
+TextDesc *main::txt#1 // txt zp[2]:006 (0x06) 22.0
+TextDesc *main::txt#2 // txt zp[2]:006 (0x06) 2.0
+
+zp[2]:006 (0x06) [ main::txt#2 main::txt#1 ]
+zp[2]:002 (0x02) [ main::msg#2 main::msg#0 main::msg#1 ]
+zp[2]:004 (0x04) [ main::screen#3 main::screen#6 main::screen#2 main::screen#1 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

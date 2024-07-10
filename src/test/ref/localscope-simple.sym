@@ -1,5 +1,0 @@
-__constant char * const BG_COLOR = (char *) 53281
-void main()
-__constant char main::i = 0
-__constant char main::i1 = 1
-

@@ -153,11 +153,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 __constant char buffer1[$a] = { fill( $a, 0) }
 __constant char buffer2[$a] = { fill( $a, 0) }
 __constant char hextab[] = "0123456789abcdef"z
-void main()
 char *newbuffer
 char *newbuffer#0
 char *newbuffer#1
@@ -204,7 +202,6 @@ char *oldbuffer#6
 char *oldbuffer#7
 char *oldbuffer#8
 char *oldbuffer#9
-void print()
 number print::$0
 number print::$1
 number print::$2
@@ -238,7 +235,6 @@ char *screen#6
 char *screen#7
 char *screen#8
 char *screen#9
-void swap()
 char *tempbuffer
 char *tempbuffer#0
 char *tempbuffer#1
@@ -381,6 +377,7 @@ Adding NOP phi() at start of main::@4
 Adding NOP phi() at start of swap::@1
 CALL GRAPH
 Calls in [main] to print:1 swap:3 swap:6 swap:9 
+Calls in [print] to 
 Calls in [swap] to print:29 
 
 Created 6 initial phi equivalence classes
@@ -459,7 +456,6 @@ swap::@return: scope:[swap]  from swap
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *newbuffer
 char *newbuffer#0 // 2.375
 char *newbuffer#22 // 11.0
@@ -469,7 +465,6 @@ char *newbuffer#9 // 2.75
 char *oldbuffer
 char *oldbuffer#22 // 22.0
 char *oldbuffer#9 // 1.5714285714285714
-void print()
 char print::$0 // 202.0
 char print::$1 // 202.0
 char print::$2 // 202.0
@@ -479,7 +474,6 @@ char print::$5 // 202.0
 char *screen
 char *screen#0 // 7.0
 char *screen#12 // 41.5
-void swap()
 char *tempbuffer
 char *tempbuffer#0 // 3.0
 char *tempbuffer#21 // 7.333333333333333
@@ -513,18 +507,18 @@ Complete equivalence classes
 [ print::$1 ]
 [ print::$5 ]
 [ print::$2 ]
-Allocated zp[1]:2 [ print::$3 ]
-Allocated zp[1]:3 [ print::$0 ]
-Allocated zp[1]:4 [ print::$4 ]
-Allocated zp[1]:5 [ print::$1 ]
-Allocated zp[1]:6 [ print::$5 ]
-Allocated zp[1]:7 [ print::$2 ]
-Allocated zp[2]:8 [ screen#12 screen#0 ]
-Allocated zp[2]:10 [ oldbuffer#9 oldbuffer#22 ]
-Allocated zp[2]:12 [ tempbuffer#9 tempbuffer#21 ]
-Allocated zp[2]:14 [ newbuffer#9 newbuffer#22 ]
-Allocated zp[2]:16 [ newbuffer#0 newbuffer#23 newbuffer#24 ]
-Allocated zp[2]:18 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
+Allocated to zp[1]:002 (0x02) [ print::$3 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ print::$0 ] // 202.0
+Allocated to zp[1]:004 (0x04) [ print::$4 ] // 202.0
+Allocated to zp[1]:005 (0x05) [ print::$1 ] // 202.0
+Allocated to zp[1]:006 (0x06) [ print::$5 ] // 202.0
+Allocated to zp[1]:007 (0x07) [ print::$2 ] // 202.0
+Allocated to zp[2]:008 (0x08) [ screen#12 screen#0 ] // 48.5
+Allocated to zp[2]:010 (0x0a) [ oldbuffer#9 oldbuffer#22 ] // 23.571428571428573
+Allocated to zp[2]:012 (0x0c) [ tempbuffer#9 tempbuffer#21 ] // 18.333333333333332
+Allocated to zp[2]:014 (0x0e) [ newbuffer#9 newbuffer#22 ] // 13.75
+Allocated to zp[2]:016 (0x10) [ newbuffer#0 newbuffer#23 newbuffer#24 ] // 10.375
+Allocated to zp[2]:018 (0x12) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] // 7.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] tempbuffer#22 = newbuffer#0 [ tempbuffer#22 tempbuffer#0 screen#0 ] (  [ tempbuffer#22 tempbuffer#0 screen#0 ] { { tempbuffer#0 = tempbuffer#22 } { newbuffer#0 = newbuffer#23 } }  ) always clobbers reg byte a 
 Statement [5] newbuffer#23 = tempbuffer#0 [ tempbuffer#22 newbuffer#23 screen#0 ] (  [ tempbuffer#22 newbuffer#23 screen#0 ] { { tempbuffer#0 = tempbuffer#22 } { newbuffer#0 = newbuffer#23 } }  ) always clobbers reg byte a 
@@ -537,43 +531,42 @@ Statement [21] screen#0 = screen#12 + $28 [ screen#0 ] ( print:1 [ screen#0 ] { 
 Statement [24] tempbuffer#21 = tempbuffer#0 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 ] ( swap:3 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 ] { { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  swap:6 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 ] { { tempbuffer#0 = tempbuffer#22 } { newbuffer#0 = newbuffer#23 } { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  swap:9 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 ] { { tempbuffer#0 = tempbuffer#23 } { newbuffer#0 = newbuffer#24 } { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  ) always clobbers reg byte a 
 Statement [25] newbuffer#22 = newbuffer#0 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 ] ( swap:3 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 ] { { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  swap:6 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 ] { { tempbuffer#0 = tempbuffer#22 } { newbuffer#0 = newbuffer#23 } { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  swap:9 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 ] { { tempbuffer#0 = tempbuffer#23 } { newbuffer#0 = newbuffer#24 } { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  ) always clobbers reg byte a 
 Statement [26] oldbuffer#22 = tempbuffer#0 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 oldbuffer#22 ] ( swap:3 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 oldbuffer#22 ] { { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  swap:6 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 oldbuffer#22 ] { { tempbuffer#0 = tempbuffer#22 } { newbuffer#0 = newbuffer#23 } { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  swap:9 [ newbuffer#0 tempbuffer#0 tempbuffer#21 screen#0 newbuffer#22 oldbuffer#22 ] { { tempbuffer#0 = tempbuffer#23 } { newbuffer#0 = newbuffer#24 } { tempbuffer#21 = tempbuffer#9 } { screen#0 = screen#12 } { newbuffer#22 = newbuffer#9 } { oldbuffer#22 = oldbuffer#9 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:12 [ tempbuffer#9 tempbuffer#21 ] : zp[2]:12 , 
-Potential registers zp[2]:8 [ screen#12 screen#0 ] : zp[2]:8 , 
-Potential registers zp[2]:14 [ newbuffer#9 newbuffer#22 ] : zp[2]:14 , 
-Potential registers zp[2]:10 [ oldbuffer#9 oldbuffer#22 ] : zp[2]:10 , 
-Potential registers zp[2]:18 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] : zp[2]:18 , 
-Potential registers zp[2]:16 [ newbuffer#0 newbuffer#23 newbuffer#24 ] : zp[2]:16 , 
-Potential registers zp[1]:2 [ print::$3 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ print::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ print::$4 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ print::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ print::$5 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ print::$2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:012 (0x0c) [ tempbuffer#9 tempbuffer#21 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:008 (0x08) [ screen#12 screen#0 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:014 (0x0e) [ newbuffer#9 newbuffer#22 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:010 (0x0a) [ oldbuffer#9 oldbuffer#22 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:018 (0x12) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:016 (0x10) [ newbuffer#0 newbuffer#23 newbuffer#24 ] : zp[2]:016 (0x10) , 
+Potential registers zp[1]:002 (0x02) [ print::$3 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ print::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ print::$4 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ print::$1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ print::$5 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ print::$2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 202: zp[1]:2 [ print::$3 ] 202: zp[1]:3 [ print::$0 ] 202: zp[1]:4 [ print::$4 ] 202: zp[1]:5 [ print::$1 ] 202: zp[1]:6 [ print::$5 ] 202: zp[1]:7 [ print::$2 ] 
-Uplift Scope [] 48.5: zp[2]:8 [ screen#12 screen#0 ] 23.57: zp[2]:10 [ oldbuffer#9 oldbuffer#22 ] 18.33: zp[2]:12 [ tempbuffer#9 tempbuffer#21 ] 13.75: zp[2]:14 [ newbuffer#9 newbuffer#22 ] 10.38: zp[2]:16 [ newbuffer#0 newbuffer#23 newbuffer#24 ] 7: zp[2]:18 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] 
+Uplift Scope [print] 202: zp[1]:002 (0x02) [ print::$3 ] 202: zp[1]:003 (0x03) [ print::$0 ] 202: zp[1]:004 (0x04) [ print::$4 ] 202: zp[1]:005 (0x05) [ print::$1 ] 202: zp[1]:006 (0x06) [ print::$5 ] 202: zp[1]:007 (0x07) [ print::$2 ] 
+Uplift Scope [] 48.5: zp[2]:008 (0x08) [ screen#12 screen#0 ] 23.57: zp[2]:010 (0x0a) [ oldbuffer#9 oldbuffer#22 ] 18.33: zp[2]:012 (0x0c) [ tempbuffer#9 tempbuffer#21 ] 13.75: zp[2]:014 (0x0e) [ newbuffer#9 newbuffer#22 ] 10.38: zp[2]:016 (0x10) [ newbuffer#0 newbuffer#23 newbuffer#24 ] 7: zp[2]:018 (0x12) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] 
 Uplift Scope [swap] 
 Uplift Scope [main] 
 
-Uplifting [print] best 294 combination reg byte a [ print::$3 ] reg byte a [ print::$0 ] reg byte a [ print::$4 ] reg byte a [ print::$1 ] zp[1]:6 [ print::$5 ] zp[1]:7 [ print::$2 ] 
+Uplifting [print] best 294 combination reg byte a [ print::$3 ] reg byte a [ print::$0 ] reg byte a [ print::$4 ] reg byte a [ print::$1 ] zp[1]:006 (0x06) [ print::$5 ] zp[1]:007 (0x07) [ print::$2 ] 
 Limited combination testing to 100 combinations of 4096 possible.
-Uplifting [] best 294 combination zp[2]:8 [ screen#12 screen#0 ] zp[2]:10 [ oldbuffer#9 oldbuffer#22 ] zp[2]:12 [ tempbuffer#9 tempbuffer#21 ] zp[2]:14 [ newbuffer#9 newbuffer#22 ] zp[2]:16 [ newbuffer#0 newbuffer#23 newbuffer#24 ] zp[2]:18 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] 
+Uplifting [] best 294 combination zp[2]:008 (0x08) [ screen#12 screen#0 ] zp[2]:010 (0x0a) [ oldbuffer#9 oldbuffer#22 ] zp[2]:012 (0x0c) [ tempbuffer#9 tempbuffer#21 ] zp[2]:014 (0x0e) [ newbuffer#9 newbuffer#22 ] zp[2]:016 (0x10) [ newbuffer#0 newbuffer#23 newbuffer#24 ] zp[2]:018 (0x12) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] 
 Uplifting [swap] best 294 combination 
 Uplifting [main] best 294 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ print::$5 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ print::$5 ]
 Uplifting [print] best 288 combination reg byte a [ print::$5 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ print::$2 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ print::$2 ]
 Uplifting [print] best 284 combination reg byte a [ print::$2 ] 
-Allocated (was zp[2]:8) zp[2]:2 [ screen#12 screen#0 ]
-Allocated (was zp[2]:10) zp[2]:4 [ oldbuffer#9 oldbuffer#22 ]
-Allocated (was zp[2]:12) zp[2]:6 [ tempbuffer#9 tempbuffer#21 ]
-Allocated (was zp[2]:14) zp[2]:8 [ newbuffer#9 newbuffer#22 ]
-Allocated (was zp[2]:16) zp[2]:10 [ newbuffer#0 newbuffer#23 newbuffer#24 ]
-Allocated (was zp[2]:18) zp[2]:12 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
+Re-allocated zp[2]:008 (0x08) to zp[2]:002 (0x02) [ screen#12 screen#0 ] // 48.5
+Re-allocated zp[2]:010 (0x0a) to zp[2]:004 (0x04) [ oldbuffer#9 oldbuffer#22 ] // 23.571428571428573
+Re-allocated zp[2]:012 (0x0c) to zp[2]:006 (0x06) [ tempbuffer#9 tempbuffer#21 ] // 18.333333333333332
+Re-allocated zp[2]:014 (0x0e) to zp[2]:008 (0x08) [ newbuffer#9 newbuffer#22 ] // 13.75
+Re-allocated zp[2]:016 (0x10) to zp[2]:010 (0x0a) [ newbuffer#0 newbuffer#23 newbuffer#24 ] // 10.375
+Re-allocated zp[2]:018 (0x12) to zp[2]:012 (0x0c) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ] // 7.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-swap.prg", type="prg", segments="Program"]
@@ -583,16 +576,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 2
   .label tempbuffer = $c
   .label newbuffer = $a
   .label tempbuffer_1 = 6
   .label newbuffer_1 = 8
   .label oldbuffer = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print
     // [11] phi from main to print [phi:main->print]
   print_from_main:
@@ -680,8 +683,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // print
+// void print()
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // [12] print::$3 = (char)tempbuffer#9 -- vbuaa=_byte_pbuz1 
     lda.z tempbuffer_1
     // [13] print::$0 = print::$3 & $f -- vbuaa=vbuaa_band_vbuc1 
@@ -723,8 +732,14 @@ print: {
     // [22] return 
     rts
 }
+  // code segment
+.segment Code
   // swap
+// void swap()
 swap: {
+    // constants
+    // variables
+    // variables-zero-page
     // [24] tempbuffer#21 = tempbuffer#0 -- pbuz1=pbuz2 
     lda.z tempbuffer
     sta.z tempbuffer_1
@@ -754,11 +769,14 @@ swap: {
     // [28] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   buffer1: .fill $a, 0
+.segment Data
   buffer2: .fill $a, 0
+.segment Data
   hextab: .text "0123456789abcdef"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -789,17 +807,15 @@ FINAL SYMBOL TABLE
 __constant char buffer1[$a] = { fill( $a, 0) }
 __constant char buffer2[$a] = { fill( $a, 0) }
 __constant char hextab[] = "0123456789abcdef"z
-void main()
 char *newbuffer
-char *newbuffer#0 // newbuffer zp[2]:10 2.375
-char *newbuffer#22 // newbuffer_1 zp[2]:8 11.0
-char *newbuffer#23 // newbuffer zp[2]:10 4.0
-char *newbuffer#24 // newbuffer zp[2]:10 4.0
-char *newbuffer#9 // newbuffer_1 zp[2]:8 2.75
+char *newbuffer#0 // newbuffer zp[2]:010 (0x0a) 2.375
+char *newbuffer#22 // newbuffer_1 zp[2]:008 (0x08) 11.0
+char *newbuffer#23 // newbuffer zp[2]:010 (0x0a) 4.0
+char *newbuffer#24 // newbuffer zp[2]:010 (0x0a) 4.0
+char *newbuffer#9 // newbuffer_1 zp[2]:008 (0x08) 2.75
 char *oldbuffer
-char *oldbuffer#22 // oldbuffer zp[2]:4 22.0
-char *oldbuffer#9 // oldbuffer zp[2]:4 1.5714285714285714
-void print()
+char *oldbuffer#22 // oldbuffer zp[2]:004 (0x04) 22.0
+char *oldbuffer#9 // oldbuffer zp[2]:004 (0x04) 1.5714285714285714
 char print::$0 // reg byte a 202.0
 char print::$1 // reg byte a 202.0
 char print::$2 // reg byte a 202.0
@@ -807,34 +823,21 @@ char print::$3 // reg byte a 202.0
 char print::$4 // reg byte a 202.0
 char print::$5 // reg byte a 202.0
 char *screen
-char *screen#0 // screen zp[2]:2 7.0
-char *screen#12 // screen zp[2]:2 41.5
-void swap()
+char *screen#0 // screen zp[2]:002 (0x02) 7.0
+char *screen#12 // screen zp[2]:002 (0x02) 41.5
 char *tempbuffer
-char *tempbuffer#0 // tempbuffer zp[2]:12 3.0
-char *tempbuffer#21 // tempbuffer_1 zp[2]:6 7.333333333333333
-char *tempbuffer#22 // tempbuffer zp[2]:12 2.0
-char *tempbuffer#23 // tempbuffer zp[2]:12 2.0
-char *tempbuffer#9 // tempbuffer_1 zp[2]:6 11.0
+char *tempbuffer#0 // tempbuffer zp[2]:012 (0x0c) 3.0
+char *tempbuffer#21 // tempbuffer_1 zp[2]:006 (0x06) 7.333333333333333
+char *tempbuffer#22 // tempbuffer zp[2]:012 (0x0c) 2.0
+char *tempbuffer#23 // tempbuffer zp[2]:012 (0x0c) 2.0
+char *tempbuffer#9 // tempbuffer_1 zp[2]:006 (0x06) 11.0
 
-zp[2]:6 [ tempbuffer#9 tempbuffer#21 ]
-zp[2]:2 [ screen#12 screen#0 ]
-zp[2]:8 [ newbuffer#9 newbuffer#22 ]
-zp[2]:4 [ oldbuffer#9 oldbuffer#22 ]
-zp[2]:12 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
-zp[2]:10 [ newbuffer#0 newbuffer#23 newbuffer#24 ]
-reg byte a [ print::$3 ]
-reg byte a [ print::$0 ]
-reg byte a [ print::$4 ]
-reg byte a [ print::$1 ]
-reg byte a [ print::$5 ]
-reg byte a [ print::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 264
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-swap.prg", type="prg", segments="Program"]
@@ -844,16 +847,26 @@ Score: 264
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 2
   .label tempbuffer = $c
   .label newbuffer = $a
   .label tempbuffer_1 = 6
   .label newbuffer_1 = 8
   .label oldbuffer = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print()
     // [1] call print
     // [11] phi from main to print [phi:main->print]
@@ -932,8 +945,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // print
+// void print()
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // (char)tempbuffer&0x0f
     // [12] print::$3 = (char)tempbuffer#9 -- vbuaa=_byte_pbuz1 
     lda.z tempbuffer_1
@@ -981,8 +1000,14 @@ print: {
     // [22] return 
     rts
 }
+  // code segment
+.segment Code
   // swap
+// void swap()
 swap: {
+    // constants
+    // variables
+    // variables-zero-page
     // [24] tempbuffer#21 = tempbuffer#0 -- pbuz1=pbuz2 
     lda.z tempbuffer
     sta.z tempbuffer_1
@@ -1011,9 +1036,45 @@ swap: {
     // [28] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   buffer1: .fill $a, 0
+.segment Data
   buffer2: .fill $a, 0
+.segment Data
   hextab: .text "0123456789abcdef"
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *newbuffer#0 // newbuffer zp[2]:010 (0x0a) 2.375
+char *newbuffer#22 // newbuffer_1 zp[2]:008 (0x08) 11.0
+char *newbuffer#23 // newbuffer zp[2]:010 (0x0a) 4.0
+char *newbuffer#24 // newbuffer zp[2]:010 (0x0a) 4.0
+char *newbuffer#9 // newbuffer_1 zp[2]:008 (0x08) 2.75
+char *oldbuffer#22 // oldbuffer zp[2]:004 (0x04) 22.0
+char *oldbuffer#9 // oldbuffer zp[2]:004 (0x04) 1.5714285714285714
+char print::$0 // reg byte a 202.0
+char print::$1 // reg byte a 202.0
+char print::$2 // reg byte a 202.0
+char print::$3 // reg byte a 202.0
+char print::$4 // reg byte a 202.0
+char print::$5 // reg byte a 202.0
+char *screen#0 // screen zp[2]:002 (0x02) 7.0
+char *screen#12 // screen zp[2]:002 (0x02) 41.5
+char *tempbuffer#0 // tempbuffer zp[2]:012 (0x0c) 3.0
+char *tempbuffer#21 // tempbuffer_1 zp[2]:006 (0x06) 7.333333333333333
+char *tempbuffer#22 // tempbuffer zp[2]:012 (0x0c) 2.0
+char *tempbuffer#23 // tempbuffer zp[2]:012 (0x0c) 2.0
+char *tempbuffer#9 // tempbuffer_1 zp[2]:006 (0x06) 11.0
+
+zp[2]:006 (0x06) [ tempbuffer#9 tempbuffer#21 ]
+zp[2]:002 (0x02) [ screen#12 screen#0 ]
+zp[2]:008 (0x08) [ newbuffer#9 newbuffer#22 ]
+zp[2]:004 (0x04) [ oldbuffer#9 oldbuffer#22 ]
+zp[2]:012 (0x0c) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
+zp[2]:010 (0x0a) [ newbuffer#0 newbuffer#23 newbuffer#24 ]
+
+Maximum zeropage register consumed: 12 (0xc)
+
 

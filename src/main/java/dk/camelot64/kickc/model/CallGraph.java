@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.model.statements.StatementCalling;
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.values.ProcedureRef;
 import dk.camelot64.kickc.model.values.ScopeRef;
 import dk.camelot64.kickc.passes.calcs.PassNCalcCallGraph;
@@ -13,10 +14,12 @@ import java.util.*;
  */
 public class CallGraph {
 
+   private List<String> procedures; // TODO: I need to revise this ...
    private List<CallBlock> callBlocks;
 
    public CallGraph() {
       this.callBlocks = new ArrayList<>();
+      this.procedures = new ArrayList<>();
    }
 
    /**
@@ -230,6 +233,15 @@ public class CallGraph {
    public boolean isRecursive(CallBlock.Call call) {
       final Collection<ScopeRef> recursiveCalls = getRecursiveCalls(call.callStatementScope);
       return recursiveCalls.contains(call.callStatementScope);
+   }
+
+   public void addProcedure(String procedure) {
+      if(!procedures.contains(procedure))
+         this.procedures.add(procedure);
+   }
+
+   public List<String> getProcedures() {
+      return this.procedures;
    }
 
    /**

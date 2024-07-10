@@ -1,4 +1,3 @@
-// Test of simple enum - struct with enum
   // Commodore 64 PRG executable file
 .file [name="enum-7.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,17 +6,37 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const RED = 0
+    // File Comments
+// Test of simple enum - struct with enum
+  // Global constants and variables
+
+    // constants
+  .label RED = 0
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .const button_size = $18
-    .label SCREEN = $400
-    // SCREEN[0] = button.color
-    lda #RED
-    sta SCREEN
-    // SCREEN[1] = button.size
-    lda #button_size
-    sta SCREEN+1
-    // }
-    rts
+
+    // constants
+  .const button_size = $18
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *main::SCREEN = RED -- _deref_pbuc1=vbuc2 
+  lda #RED
+  sta SCREEN
+  // [1] *(main::SCREEN+1) = main::button_size -- _deref_pbuc1=vbuc2 
+  lda #button_size
+  sta SCREEN+1
+  // main::@return
+  // [2] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

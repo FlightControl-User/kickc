@@ -49,8 +49,6 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant char *SCREEN = (char *)$400
 __constant char TEXT[] = "camelot "z
-void __start()
-void main()
 bool main::$0
 bool main::$1
 char *main::$2
@@ -119,6 +117,7 @@ Added new block during phi lifting main::@5(between main::@1 and main::@2)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [10] main::i#5 = main::i#4
@@ -158,7 +157,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::cursor
 char *main::cursor#1 // 16.5
 char *main::cursor#2 // 5.5
@@ -173,28 +171,27 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#3 main::i#4 main::i#1 ]
 [ main::cursor#2 main::cursor#1 ]
-Allocated zp[1]:2 [ main::i#3 main::i#4 main::i#1 ]
-Allocated zp[2]:3 [ main::cursor#2 main::cursor#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#3 main::i#4 main::i#1 ] // 34.83333333333333
+Allocated to zp[2]:003 (0x03) [ main::cursor#2 main::cursor#1 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *main::cursor#2 = TEXT[main::i#3] [ main::i#3 main::cursor#2 ] (  [ main::i#3 main::cursor#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#3 main::i#4 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#3 main::i#4 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#3 main::i#4 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#3 main::i#4 main::i#1 ]
 Statement [8] if(main::cursor#1<SCREEN+$3e8) goto main::@1 [ main::i#4 main::cursor#1 ] (  [ main::i#4 main::cursor#1 ] { }  ) always clobbers reg byte a 
 Statement [2] *main::cursor#2 = TEXT[main::i#3] [ main::i#3 main::cursor#2 ] (  [ main::i#3 main::cursor#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] if(main::cursor#1<SCREEN+$3e8) goto main::@1 [ main::i#4 main::cursor#1 ] (  [ main::i#4 main::cursor#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#3 main::i#4 main::i#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[2]:3 [ main::cursor#2 main::cursor#1 ] : zp[2]:3 , 
+Potential registers zp[1]:002 (0x02) [ main::i#3 main::i#4 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ main::cursor#2 main::cursor#1 ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 34.83: zp[1]:2 [ main::i#3 main::i#4 main::i#1 ] 22: zp[2]:3 [ main::cursor#2 main::cursor#1 ] 
+Uplift Scope [main] 34.83: zp[1]:002 (0x02) [ main::i#3 main::i#4 main::i#1 ] 22: zp[2]:003 (0x03) [ main::cursor#2 main::cursor#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 816 combination reg byte x [ main::i#3 main::i#4 main::i#1 ] zp[2]:3 [ main::cursor#2 main::cursor#1 ] 
+Uplifting [main] best 816 combination reg byte x [ main::i#3 main::i#4 main::i#1 ] zp[2]:003 (0x03) [ main::cursor#2 main::cursor#1 ] 
 Uplifting [] best 816 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::cursor#2 main::cursor#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::cursor#2 main::cursor#1 ] // 22.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inmemstring.prg", type="prg", segments="Program"]
@@ -204,11 +201,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cursor = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -272,9 +279,10 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "camelot "
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -301,23 +309,20 @@ Succesful ASM optimization Pass5NextJumpElimination
 FINAL SYMBOL TABLE
 __constant char *SCREEN = (char *) 1024
 __constant char TEXT[] = "camelot "z
-void main()
 char *main::cursor
-char *main::cursor#1 // cursor zp[2]:2 16.5
-char *main::cursor#2 // cursor zp[2]:2 5.5
+char *main::cursor#1 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#2 // cursor zp[2]:002 (0x02) 5.5
 char main::i
 char main::i#1 // reg byte x 11.0
 char main::i#3 // reg byte x 16.5
 char main::i#4 // reg byte x 7.333333333333333
 
-reg byte x [ main::i#3 main::i#4 main::i#1 ]
-zp[2]:2 [ main::cursor#2 main::cursor#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 636
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inmemstring.prg", type="prg", segments="Program"]
@@ -327,11 +332,21 @@ Score: 636
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cursor = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::cursor#2 = SCREEN [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -386,7 +401,21 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "camelot "
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *main::cursor#1 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#2 // cursor zp[2]:002 (0x02) 5.5
+char main::i#1 // reg byte x 11.0
+char main::i#3 // reg byte x 16.5
+char main::i#4 // reg byte x 7.333333333333333
+
+zp[2]:002 (0x02) [ main::cursor#2 main::cursor#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

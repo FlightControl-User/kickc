@@ -1,5 +1,0 @@
-__constant char *B = (char *) 4096
-void main()
-void menu()
-void mode()
-

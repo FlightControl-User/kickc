@@ -122,9 +122,7 @@ __constant char *CHARSET = (char *)$3000
 __constant char *SCREEN = (char *)$400
 __constant char SIZEOF_UNSIGNED_INT = 2
 __constant char *VICII_MEMORY = (char *)$d018
-void __start()
 __constant unsigned int charset_spec_row[] = { $f7da, $f7de, $f24e, $d6de }
-void gen_char3(char *dst , unsigned int spec)
 char gen_char3::$0
 number gen_char3::$1
 bool gen_char3::$2
@@ -173,7 +171,6 @@ unsigned int gen_char3::spec#4
 unsigned int gen_char3::spec#5
 unsigned int gen_char3::spec#6
 unsigned int gen_char3::spec#7
-void main()
 number main::$1
 number main::$2
 number main::$3
@@ -350,6 +347,7 @@ Added new block during phi lifting gen_char3::@8(between gen_char3::@2 and gen_c
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to gen_char3:8 
+Calls in [gen_char3] to 
 
 Created 8 initial phi equivalence classes
 Coalesced [11] main::c#5 = main::c#1
@@ -435,7 +433,6 @@ gen_char3::@return: scope:[gen_char3]  from gen_char3::@5
 
 
 VARIABLE REGISTER WEIGHTS
-void gen_char3(char *dst , unsigned int spec)
 char gen_char3::$0 // 200002.0
 char gen_char3::$1 // 200002.0
 char gen_char3::b
@@ -456,7 +453,6 @@ unsigned int gen_char3::spec#0 // 56.0
 unsigned int gen_char3::spec#1 // 35000.5
 unsigned int gen_char3::spec#2 // 44286.28571428572
 unsigned int gen_char3::spec#4 // 20103.0
-void main()
 char main::$7 // 11.0
 char main::c
 char main::c#1 // 22.0
@@ -487,66 +483,64 @@ Complete equivalence classes
 [ gen_char3::dst#0 ]
 [ gen_char3::$0 ]
 [ gen_char3::$1 ]
-Allocated zp[1]:2 [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ]
-Allocated zp[1]:3 [ gen_char3::$0 ]
-Allocated zp[1]:4 [ gen_char3::$1 ]
-Allocated zp[1]:5 [ gen_char3::c#2 gen_char3::c#1 ]
-Allocated zp[2]:6 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
-Allocated zp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ]
-Allocated zp[2]:9 [ gen_char3::dst#0 ]
-Allocated zp[1]:11 [ main::c#2 main::c#1 ]
-Allocated zp[2]:12 [ main::charset#2 main::charset#1 ]
-Allocated zp[1]:14 [ main::$7 ]
+Allocated to zp[1]:002 (0x02) [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] // 627506.5
+Allocated to zp[1]:003 (0x03) [ gen_char3::$0 ] // 200002.0
+Allocated to zp[1]:004 (0x04) [ gen_char3::$1 ] // 200002.0
+Allocated to zp[1]:005 (0x05) [ gen_char3::c#2 gen_char3::c#1 ] // 175001.75
+Allocated to zp[2]:006 (0x06) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] // 99445.78571428571
+Allocated to zp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ] // 17501.75
+Allocated to zp[2]:009 (0x09) [ gen_char3::dst#0 ] // 588.9411764705882
+Allocated to zp[1]:011 (0x0b) [ main::c#2 main::c#1 ] // 28.285714285714285
+Allocated to zp[2]:012 (0x0c) [ main::charset#2 main::charset#1 ] // 16.5
+Allocated to zp[1]:014 (0x0e) [ main::$7 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] *VICII_MEMORY = (char)(unsigned int)SCREEN/$40|(unsigned int)CHARSET/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] main::$7 = main::c#2 << 1 [ main::c#2 main::charset#2 main::$7 ] (  [ main::c#2 main::charset#2 main::$7 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ main::c#2 main::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ main::c#2 main::c#1 ]
 Statement [6] gen_char3::dst#0 = main::charset#2 [ main::c#2 main::charset#2 main::$7 gen_char3::dst#0 ] (  [ main::c#2 main::charset#2 main::$7 gen_char3::dst#0 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:14 [ main::$7 ]
+Removing always clobbered register reg byte a as potential for zp[1]:014 (0x0e) [ main::$7 ]
 Statement [7] gen_char3::spec#0 = charset_spec_row[main::$7] [ main::c#2 main::charset#2 gen_char3::dst#0 gen_char3::spec#0 ] (  [ main::c#2 main::charset#2 gen_char3::dst#0 gen_char3::spec#0 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
 Statement [9] main::charset#1 = main::charset#2 + 8 [ main::c#2 main::charset#1 ] (  [ main::c#2 main::charset#1 ] { }  ) always clobbers reg byte a 
 Statement [17] gen_char3::b#2 = gen_char3::b#4 | 1 [ gen_char3::dst#0 gen_char3::r#6 gen_char3::spec#2 gen_char3::c#2 gen_char3::b#2 ] ( gen_char3:8 [ main::c#2 main::charset#2 gen_char3::dst#0 gen_char3::r#6 gen_char3::spec#2 gen_char3::c#2 gen_char3::b#2 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ gen_char3::c#2 gen_char3::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ gen_char3::c#2 gen_char3::c#1 ]
 Statement [3] *VICII_MEMORY = (char)(unsigned int)SCREEN/$40|(unsigned int)CHARSET/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] main::$7 = main::c#2 << 1 [ main::c#2 main::charset#2 main::$7 ] (  [ main::c#2 main::charset#2 main::$7 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
 Statement [6] gen_char3::dst#0 = main::charset#2 [ main::c#2 main::charset#2 main::$7 gen_char3::dst#0 ] (  [ main::c#2 main::charset#2 main::$7 gen_char3::dst#0 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
 Statement [7] gen_char3::spec#0 = charset_spec_row[main::$7] [ main::c#2 main::charset#2 gen_char3::dst#0 gen_char3::spec#0 ] (  [ main::c#2 main::charset#2 gen_char3::dst#0 gen_char3::spec#0 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
 Statement [9] main::charset#1 = main::charset#2 + 8 [ main::c#2 main::charset#1 ] (  [ main::c#2 main::charset#1 ] { }  ) always clobbers reg byte a 
 Statement [17] gen_char3::b#2 = gen_char3::b#4 | 1 [ gen_char3::dst#0 gen_char3::r#6 gen_char3::spec#2 gen_char3::c#2 gen_char3::b#2 ] ( gen_char3:8 [ main::c#2 main::charset#2 gen_char3::dst#0 gen_char3::r#6 gen_char3::spec#2 gen_char3::c#2 gen_char3::b#2 ] { { gen_char3::dst#0 = main::charset#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:11 [ main::c#2 main::c#1 ] : zp[1]:11 , reg byte x , reg byte y , 
-Potential registers zp[2]:12 [ main::charset#2 main::charset#1 ] : zp[2]:12 , 
-Potential registers zp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[2]:6 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] : zp[2]:6 , 
-Potential registers zp[1]:5 [ gen_char3::c#2 gen_char3::c#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ main::$7 ] : zp[1]:14 , reg byte x , reg byte y , 
-Potential registers zp[2]:9 [ gen_char3::dst#0 ] : zp[2]:9 , 
-Potential registers zp[1]:3 [ gen_char3::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ gen_char3::$1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ main::c#2 main::c#1 ] : zp[1]:011 (0x0b) , reg byte x , reg byte y , 
+Potential registers zp[2]:012 (0x0c) [ main::charset#2 main::charset#1 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[1]:005 (0x05) [ gen_char3::c#2 gen_char3::c#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ main::$7 ] : zp[1]:014 (0x0e) , reg byte x , reg byte y , 
+Potential registers zp[2]:009 (0x09) [ gen_char3::dst#0 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:003 (0x03) [ gen_char3::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ gen_char3::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [gen_char3] 627,506.5: zp[1]:2 [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] 200,002: zp[1]:3 [ gen_char3::$0 ] 200,002: zp[1]:4 [ gen_char3::$1 ] 175,001.75: zp[1]:5 [ gen_char3::c#2 gen_char3::c#1 ] 99,445.79: zp[2]:6 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] 17,501.75: zp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ] 588.94: zp[2]:9 [ gen_char3::dst#0 ] 
-Uplift Scope [main] 28.29: zp[1]:11 [ main::c#2 main::c#1 ] 16.5: zp[2]:12 [ main::charset#2 main::charset#1 ] 11: zp[1]:14 [ main::$7 ] 
+Uplift Scope [gen_char3] 627,506.5: zp[1]:002 (0x02) [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] 200,002: zp[1]:003 (0x03) [ gen_char3::$0 ] 200,002: zp[1]:004 (0x04) [ gen_char3::$1 ] 175,001.75: zp[1]:005 (0x05) [ gen_char3::c#2 gen_char3::c#1 ] 99,445.79: zp[2]:006 (0x06) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] 17,501.75: zp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ] 588.94: zp[2]:009 (0x09) [ gen_char3::dst#0 ] 
+Uplift Scope [main] 28.29: zp[1]:011 (0x0b) [ main::c#2 main::c#1 ] 16.5: zp[2]:012 (0x0c) [ main::charset#2 main::charset#1 ] 11: zp[1]:014 (0x0e) [ main::$7 ] 
 Uplift Scope [] 
 
-Uplifting [gen_char3] best 61700 combination reg byte y [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] reg byte a [ gen_char3::$0 ] reg byte a [ gen_char3::$1 ] reg byte x [ gen_char3::c#2 gen_char3::c#1 ] zp[2]:6 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] zp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ] zp[2]:9 [ gen_char3::dst#0 ] 
+Uplifting [gen_char3] best 61700 combination reg byte y [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ] reg byte a [ gen_char3::$0 ] reg byte a [ gen_char3::$1 ] reg byte x [ gen_char3::c#2 gen_char3::c#1 ] zp[2]:006 (0x06) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] zp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ] zp[2]:009 (0x09) [ gen_char3::dst#0 ] 
 Limited combination testing to 100 combinations of 576 possible.
-Uplifting [main] best 61660 combination zp[1]:11 [ main::c#2 main::c#1 ] zp[2]:12 [ main::charset#2 main::charset#1 ] reg byte x [ main::$7 ] 
+Uplifting [main] best 61660 combination zp[1]:011 (0x0b) [ main::c#2 main::c#1 ] zp[2]:012 (0x0c) [ main::charset#2 main::charset#1 ] reg byte x [ main::$7 ] 
 Uplifting [] best 61660 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ]
-Uplifting [gen_char3] best 61660 combination zp[1]:8 [ gen_char3::r#6 gen_char3::r#1 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ main::c#2 main::c#1 ]
-Uplifting [main] best 61660 combination zp[1]:11 [ main::c#2 main::c#1 ] 
-Coalescing zero page register [ zp[2]:12 [ main::charset#2 main::charset#1 ] ] with [ zp[2]:9 [ gen_char3::dst#0 ] ] - score: 1
-Allocated (was zp[2]:6) zp[2]:2 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
-Allocated (was zp[1]:8) zp[1]:4 [ gen_char3::r#6 gen_char3::r#1 ]
-Allocated (was zp[2]:12) zp[2]:5 [ main::charset#2 main::charset#1 gen_char3::dst#0 ]
-Allocated (was zp[1]:11) zp[1]:7 [ main::c#2 main::c#1 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ]
+Uplifting [gen_char3] best 61660 combination zp[1]:008 (0x08) [ gen_char3::r#6 gen_char3::r#1 ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ main::c#2 main::c#1 ]
+Uplifting [main] best 61660 combination zp[1]:011 (0x0b) [ main::c#2 main::c#1 ] 
+Coalescing zero page register [ zp[2]:012 (0x0c) [ main::charset#2 main::charset#1 ] ] with [ zp[2]:009 (0x09) [ gen_char3::dst#0 ] ] - score: 1
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ] // 99445.78571428571
+Re-allocated zp[1]:008 (0x08) to zp[1]:004 (0x04) [ gen_char3::r#6 gen_char3::r#1 ] // 17501.75
+Re-allocated zp[2]:012 (0x0c) to zp[2]:005 (0x05) [ main::charset#2 main::charset#1 gen_char3::dst#0 ] // 605.4411764705882
+Re-allocated zp[1]:011 (0x0b) to zp[1]:007 (0x07) [ main::c#2 main::c#1 ] // 28.285714285714285
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Generate a charset based on a 5x3 pattern stored in 2 bytes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="norom-charset.prg", type="prg", segments="Program"]
@@ -556,13 +550,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Generate a charset based on a 5x3 pattern stored in 2 bytes
+  // Global constants and variables
+  // constants
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label CHARSET = $3000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label charset = 5
     .label c = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -628,11 +633,16 @@ main: {
     // [1] phi main::c#2 = main::c#1 [phi:main::@4->main::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // gen_char3
 // Generate one 5x3 character from a 16-bit char spec
 // The 5x3 char is stored as 5x 3-bit rows followed by a zero. %aaabbbcc cdddeee0
 // void gen_char3(__zp(5) char *dst, __zp(2) unsigned int spec)
 gen_char3: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 5
     .label spec = 2
     .label r = 4
@@ -718,11 +728,12 @@ gen_char3: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Stores chars as 15 bits (in 2 bytes) specifying the 3x5
   // The 5x3 char is stored as 5x 3-bit rows followed by a zero. %aaabbbcc cdddeee0
   charset_spec_row: .word $f7da, $f7de, $f24e, $d6de
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -765,7 +776,6 @@ __constant char *CHARSET = (char *) 12288
 __constant char *SCREEN = (char *) 1024
 __constant char *VICII_MEMORY = (char *) 53272
 __constant unsigned int charset_spec_row[] = { $f7da, $f7de, $f24e, $d6de }
-void gen_char3(char *dst , unsigned int spec)
 char gen_char3::$0 // reg byte a 200002.0
 char gen_char3::$1 // reg byte a 200002.0
 char gen_char3::b
@@ -777,40 +787,29 @@ char gen_char3::c
 char gen_char3::c#1 // reg byte x 150001.5
 char gen_char3::c#2 // reg byte x 25000.25
 char *gen_char3::dst
-char *gen_char3::dst#0 // dst zp[2]:5 588.9411764705882
+char *gen_char3::dst#0 // dst zp[2]:005 (0x05) 588.9411764705882
 char gen_char3::r
-char gen_char3::r#1 // r zp[1]:4 15001.5
-char gen_char3::r#6 // r zp[1]:4 2500.25
+char gen_char3::r#1 // r zp[1]:004 (0x04) 15001.5
+char gen_char3::r#6 // r zp[1]:004 (0x04) 2500.25
 unsigned int gen_char3::spec
-unsigned int gen_char3::spec#0 // spec zp[2]:2 56.0
-unsigned int gen_char3::spec#1 // spec zp[2]:2 35000.5
-unsigned int gen_char3::spec#2 // spec zp[2]:2 44286.28571428572
-unsigned int gen_char3::spec#4 // spec zp[2]:2 20103.0
-void main()
+unsigned int gen_char3::spec#0 // spec zp[2]:002 (0x02) 56.0
+unsigned int gen_char3::spec#1 // spec zp[2]:002 (0x02) 35000.5
+unsigned int gen_char3::spec#2 // spec zp[2]:002 (0x02) 44286.28571428572
+unsigned int gen_char3::spec#4 // spec zp[2]:002 (0x02) 20103.0
 char main::$7 // reg byte x 11.0
 char main::c
-char main::c#1 // c zp[1]:7 22.0
-char main::c#2 // c zp[1]:7 6.285714285714286
+char main::c#1 // c zp[1]:007 (0x07) 22.0
+char main::c#2 // c zp[1]:007 (0x07) 6.285714285714286
 char *main::charset
-char *main::charset#1 // charset zp[2]:5 11.0
-char *main::charset#2 // charset zp[2]:5 5.5
+char *main::charset#1 // charset zp[2]:005 (0x05) 11.0
+char *main::charset#2 // charset zp[2]:005 (0x05) 5.5
 
-zp[1]:7 [ main::c#2 main::c#1 ]
-zp[2]:5 [ main::charset#2 main::charset#1 gen_char3::dst#0 ]
-zp[1]:4 [ gen_char3::r#6 gen_char3::r#1 ]
-zp[2]:2 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
-reg byte x [ gen_char3::c#2 gen_char3::c#1 ]
-reg byte y [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ]
-reg byte x [ main::$7 ]
-reg byte a [ gen_char3::$0 ]
-reg byte a [ gen_char3::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 45574
 
-  // File Comments
-// Generate a charset based on a 5x3 pattern stored in 2 bytes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="norom-charset.prg", type="prg", segments="Program"]
@@ -820,13 +819,24 @@ Score: 45574
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Generate a charset based on a 5x3 pattern stored in 2 bytes
+  // Global constants and variables
+  // constants
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label CHARSET = $3000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label charset = 5
     .label c = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -888,11 +898,16 @@ main: {
     // [1] phi main::c#2 = main::c#1 [phi:main::@4->main::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // gen_char3
 // Generate one 5x3 character from a 16-bit char spec
 // The 5x3 char is stored as 5x 3-bit rows followed by a zero. %aaabbbcc cdddeee0
 // void gen_char3(__zp(5) char *dst, __zp(2) unsigned int spec)
 gen_char3: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 5
     .label spec = 2
     .label r = 4
@@ -971,9 +986,41 @@ gen_char3: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Stores chars as 15 bits (in 2 bytes) specifying the 3x5
   // The 5x3 char is stored as 5x 3-bit rows followed by a zero. %aaabbbcc cdddeee0
   charset_spec_row: .word $f7da, $f7de, $f24e, $d6de
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char gen_char3::$0 // reg byte a 200002.0
+char gen_char3::$1 // reg byte a 200002.0
+char gen_char3::b#1 // reg byte y 52500.75
+char gen_char3::b#2 // reg byte y 200002.0
+char gen_char3::b#3 // reg byte y 300003.0
+char gen_char3::b#4 // reg byte y 75000.75
+char gen_char3::c#1 // reg byte x 150001.5
+char gen_char3::c#2 // reg byte x 25000.25
+char *gen_char3::dst#0 // dst zp[2]:005 (0x05) 588.9411764705882
+char gen_char3::r#1 // r zp[1]:004 (0x04) 15001.5
+char gen_char3::r#6 // r zp[1]:004 (0x04) 2500.25
+unsigned int gen_char3::spec#0 // spec zp[2]:002 (0x02) 56.0
+unsigned int gen_char3::spec#1 // spec zp[2]:002 (0x02) 35000.5
+unsigned int gen_char3::spec#2 // spec zp[2]:002 (0x02) 44286.28571428572
+unsigned int gen_char3::spec#4 // spec zp[2]:002 (0x02) 20103.0
+char main::$7 // reg byte x 11.0
+char main::c#1 // c zp[1]:007 (0x07) 22.0
+char main::c#2 // c zp[1]:007 (0x07) 6.285714285714286
+char *main::charset#1 // charset zp[2]:005 (0x05) 11.0
+char *main::charset#2 // charset zp[2]:005 (0x05) 5.5
+
+zp[1]:007 (0x07) [ main::c#2 main::c#1 ]
+zp[2]:005 (0x05) [ main::charset#2 main::charset#1 gen_char3::dst#0 ]
+zp[1]:004 (0x04) [ gen_char3::r#6 gen_char3::r#1 ]
+zp[2]:002 (0x02) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
+
+Maximum zeropage register consumed: 7 (0x7)
+
 

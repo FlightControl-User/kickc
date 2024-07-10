@@ -1,4 +1,3 @@
-// Tests subtracting a number from a literal char
   // Commodore 64 PRG executable file
 .file [name="literal-char-minus-number.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,12 +6,32 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Tests subtracting a number from a literal char
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    // *SCREEN = 'a' - 1
-    lda #0
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *main::SCREEN = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

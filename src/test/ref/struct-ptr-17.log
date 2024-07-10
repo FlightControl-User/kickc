@@ -82,8 +82,6 @@ __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant struct Point * const SCREEN = (struct Point *)$400
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-struct Point get(char i)
 char get::i
 char get::i#0
 char get::i#1
@@ -108,7 +106,6 @@ char get::return_y#2
 char get::return_y#3
 char get::return_y#4
 char get::return_y#5
-void main()
 char main::$0_x
 char main::$0_y
 char main::$1_x
@@ -190,6 +187,7 @@ Added new block during phi lifting main::@4(between main::@3 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to get:1 get:9 
+Calls in [get] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] get::return_x#6 = get::i#1
@@ -239,7 +237,6 @@ get::@return: scope:[get]  from get
 
 
 VARIABLE REGISTER WEIGHTS
-struct Point get(char i)
 char get::i
 char get::i#1 // 22.0
 char get::p_x
@@ -249,7 +246,6 @@ char get::return_x#0 // 4.0
 char get::return_x#1 // 22.0
 char get::return_x#2 // 6.0
 char get::return_y
-void main()
 char main::$0_x // 4.0
 char main::$1_x // 11.0
 char main::$3 // 16.5
@@ -273,51 +269,49 @@ Complete equivalence classes
 [ get::return_x#1 ]
 [ main::$1_x ]
 [ main::$3 ]
-Allocated zp[1]:2 [ get::return_x#2 get::i#1 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
-Allocated zp[1]:4 [ get::return_x#1 ]
-Allocated zp[1]:5 [ main::$3 ]
-Allocated zp[1]:6 [ main::$1_x ]
-Allocated zp[1]:7 [ get::return_x#0 ]
-Allocated zp[1]:8 [ main::$0_x ]
+Allocated to zp[1]:002 (0x02) [ get::return_x#2 get::i#1 ] // 28.0
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ get::return_x#1 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$3 ] // 16.5
+Allocated to zp[1]:006 (0x06) [ main::$1_x ] // 11.0
+Allocated to zp[1]:007 (0x07) [ get::return_x#0 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ main::$0_x ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] *((char *)SCREEN+OFFSET_STRUCT_POINT_Y) = get::p_y [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [11] main::$3 = main::i#2 << 1 [ main::i#2 main::$1_x main::$3 ] (  [ main::i#2 main::$1_x main::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::$1_x ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::$1_x ]
 Statement [12] ((char *)SCREEN)[main::$3] = main::$1_x [ main::i#2 main::$3 ] (  [ main::i#2 main::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::$3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::$3 ]
 Statement [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] *((char *)SCREEN+OFFSET_STRUCT_POINT_Y) = get::p_y [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [11] main::$3 = main::i#2 << 1 [ main::i#2 main::$1_x main::$3 ] (  [ main::i#2 main::$1_x main::$3 ] { }  ) always clobbers reg byte a 
 Statement [12] ((char *)SCREEN)[main::$3] = main::$1_x [ main::i#2 main::$3 ] (  [ main::i#2 main::$3 ] { }  ) always clobbers reg byte a 
 Statement [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ get::return_x#2 get::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ get::return_x#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$0_x ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ get::return_x#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$1_x ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$3 ] : zp[1]:5 , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ get::return_x#2 get::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ get::return_x#0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::$0_x ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ get::return_x#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$1_x ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$3 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [get] 28: zp[1]:2 [ get::return_x#2 get::i#1 ] 22: zp[1]:4 [ get::return_x#1 ] 4: zp[1]:7 [ get::return_x#0 ] 
-Uplift Scope [main] 22: zp[1]:3 [ main::i#2 main::i#1 ] 16.5: zp[1]:5 [ main::$3 ] 11: zp[1]:6 [ main::$1_x ] 4: zp[1]:8 [ main::$0_x ] 
+Uplift Scope [get] 28: zp[1]:002 (0x02) [ get::return_x#2 get::i#1 ] 22: zp[1]:004 (0x04) [ get::return_x#1 ] 4: zp[1]:007 (0x07) [ get::return_x#0 ] 
+Uplift Scope [main] 22: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 16.5: zp[1]:005 (0x05) [ main::$3 ] 11: zp[1]:006 (0x06) [ main::$1_x ] 4: zp[1]:008 (0x08) [ main::$0_x ] 
 Uplift Scope [Point] 
 Uplift Scope [] 
 
 Uplifting [get] best 720 combination reg byte a [ get::return_x#2 get::i#1 ] reg byte a [ get::return_x#1 ] reg byte a [ get::return_x#0 ] 
-Uplifting [main] best 534 combination reg byte y [ main::i#2 main::i#1 ] reg byte x [ main::$3 ] zp[1]:6 [ main::$1_x ] reg byte a [ main::$0_x ] 
+Uplifting [main] best 534 combination reg byte y [ main::i#2 main::i#1 ] reg byte x [ main::$3 ] zp[1]:006 (0x06) [ main::$1_x ] reg byte a [ main::$0_x ] 
 Limited combination testing to 100 combinations of 108 possible.
 Uplifting [Point] best 534 combination 
 Uplifting [] best 534 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ main::$1_x ]
-Uplifting [main] best 534 combination zp[1]:6 [ main::$1_x ] 
-Allocated (was zp[1]:6) zp[1]:2 [ main::$1_x ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ main::$1_x ]
+Uplifting [main] best 534 combination zp[1]:006 (0x06) [ main::$1_x ] 
+Re-allocated zp[1]:006 (0x06) to zp[1]:002 (0x02) [ main::$1_x ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem with returning a struct into a dereferenced pointer to a struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-17.prg", type="prg", segments="Program"]
@@ -327,13 +321,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with returning a struct into a dereferenced pointer to a struct
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __1_x = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__1_x = 2
     // [1] call get
     // [17] phi from main to get [phi:main->get]
   get_from_main:
@@ -373,13 +378,13 @@ main: {
     // main::@3
   __b3:
     // [10] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // [11] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [12] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #get.p_y
@@ -395,17 +400,23 @@ main: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // get
 // struct Point get(__register(A) char i)
 get: {
+    // constants
     .label p_y = 7
+    // variables
+    // variables-zero-page
     jmp __breturn
     // get::@return
   __breturn:
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -431,7 +442,6 @@ Succesful ASM optimization Pass5NextJumpElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant struct Point * const SCREEN = (struct Point *) 1024
-struct Point get(char i)
 char get::i
 char get::i#1 // reg byte a 22.0
 char get::p_x
@@ -442,28 +452,19 @@ char get::return_x#0 // reg byte a 4.0
 char get::return_x#1 // reg byte a 22.0
 char get::return_x#2 // reg byte a 6.0
 char get::return_y
-void main()
 char main::$0_x // reg byte a 4.0
-char main::$1_x // zp[1]:2 11.0
+char main::$1_x // zp[1]:002 (0x02) 11.0
 char main::$3 // reg byte x 16.5
 char main::i
 char main::i#1 // reg byte y 16.5
 char main::i#2 // reg byte y 5.5
 
-reg byte y [ main::i#2 main::i#1 ]
-reg byte a [ get::return_x#2 get::i#1 ]
-reg byte a [ get::return_x#0 ]
-reg byte a [ main::$0_x ]
-reg byte a [ get::return_x#1 ]
-zp[1]:2 [ main::$1_x ]
-reg byte x [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 381
 
-  // File Comments
-// Demonstrates problem with returning a struct into a dereferenced pointer to a struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-17.prg", type="prg", segments="Program"]
@@ -473,13 +474,24 @@ Score: 381
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with returning a struct into a dereferenced pointer to a struct
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __1_x = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__1_x = 2
     // get(0)
     // [1] call get
     // [17] phi from main to get [phi:main->get]
@@ -514,14 +526,14 @@ main: {
     // [9] get::return_x#1 = get::return_x#2
     // main::@3
     // [10] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // SCREEN[i] = get(i)
     // [11] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [12] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #get.p_y
@@ -537,13 +549,36 @@ main: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // get
 // struct Point get(__register(A) char i)
 get: {
+    // constants
     .label p_y = 7
+    // variables
+    // variables-zero-page
     // get::@return
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char get::i#1 // reg byte a 22.0
+char get::return_x#0 // reg byte a 4.0
+char get::return_x#1 // reg byte a 22.0
+char get::return_x#2 // reg byte a 6.0
+char main::$0_x // reg byte a 4.0
+char main::$1_x // zp[1]:002 (0x02) 11.0
+char main::$3 // reg byte x 16.5
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 5.5
+
+zp[1]:002 (0x02) [ main::$1_x ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

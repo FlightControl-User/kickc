@@ -29,10 +29,8 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 bool main::$0
-__loadstore char main::i // !zp[-1]:2
+__loadstore char main::i // !zp[-1]:002 (0x02)
 
 Adding number conversion cast (unumber) 7 in main::$0 = main::i < 7
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -49,6 +47,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -72,8 +71,7 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore char main::i // !zp[-1]:2 14.25
+__loadstore char main::i // !zp[-1]:002 (0x02) 14.25
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -83,21 +81,18 @@ REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 3 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [1] if(main::i<7) goto main::@2 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [3] SCREEN[main::i] = main::i [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:2 [ main::i ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ main::i ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 14.25: zp[1]:2 [ main::i ] 
+Uplift Scope [main] 14.25: zp[1]:002 (0x02) [ main::i ] 
 Uplift Scope [] 
 
-Uplifting [main] best 299 combination zp[1]:2 [ main::i ] 
+Uplifting [main] best 299 combination zp[1]:002 (0x02) [ main::i ] 
 Uplifting [] best 299 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i ]
-Uplifting [main] best 299 combination zp[1]:2 [ main::i ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i ]
+Uplifting [main] best 299 combination zp[1]:002 (0x02) [ main::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that address vars are turned into load/store and located at hardcoded addresses
-// Hard-coded zero-page address - local variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-1.prg", type="prg", segments="Program"]
@@ -107,11 +102,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that address vars are turned into load/store and located at hardcoded addresses
+// Hard-coded zero-page address - local variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [0] main::i = 3 -- vbuz1=vbuc1 
     lda #3
@@ -138,7 +145,8 @@ main: {
     inc.z i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -149,18 +157,14 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void main()
-__loadstore char main::i // !zp[-1]:2 zp[1]:2 14.25
+__loadstore char main::i // !zp[-1]:002 (0x02) zp[1]:002 (0x02) 14.25
 
-zp[1]:2 [ main::i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 266
 
-  // File Comments
-// Test that address vars are turned into load/store and located at hardcoded addresses
-// Hard-coded zero-page address - local variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-1.prg", type="prg", segments="Program"]
@@ -170,11 +174,23 @@ Score: 266
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that address vars are turned into load/store and located at hardcoded addresses
+// Hard-coded zero-page address - local variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // char __address(0x02) i = 3
     // [0] main::i = 3 -- vbuz1=vbuc1 
@@ -203,5 +219,15 @@ main: {
     inc.z i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore char main::i // !zp[-1]:002 (0x02) zp[1]:002 (0x02) 14.25
+
+zp[1]:002 (0x02) [ main::i ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

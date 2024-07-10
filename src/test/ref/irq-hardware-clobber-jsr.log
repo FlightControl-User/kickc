@@ -8,7 +8,7 @@ main: scope:[main]  from __start
   asm { sei  }
   *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   *PROCPORT = PROCPORT_RAM_IO
-  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   *RASTER = 0
   *IRQ_ENABLE = IRQ_RASTER
@@ -60,7 +60,7 @@ __constant char * const BG_COLOR = (char *)$d021
 __constant const char BLACK = 0
 __constant char * const BORDER_COLOR = (char *)$d020
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
 __constant char * const IRQ_ENABLE = (char *)$d01a
 __constant const char IRQ_RASTER = 1
@@ -73,10 +73,6 @@ __constant const char PROCPORT_RAM_IO = 5
 __constant char * const RASTER = (char *)$d012
 __constant char * const VICII_CONTROL1 = (char *)$d011
 __constant const char WHITE = 1
-void __start()
-void do_irq()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
@@ -113,6 +109,8 @@ Adding NOP phi() at start of irq::@1
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [irq] to do_irq:1 
+Calls in [main] to 
+Calls in [do_irq] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -137,7 +135,7 @@ main: scope:[main]  from
   asm { sei  }
   [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   [5] *PROCPORT = PROCPORT_RAM_IO
-  [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   [8] *RASTER = 0
   [9] *IRQ_ENABLE = IRQ_RASTER
@@ -160,9 +158,6 @@ do_irq::@return: scope:[do_irq]  from do_irq
 
 
 VARIABLE REGISTER WEIGHTS
-void do_irq()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -170,7 +165,7 @@ REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] return  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *PROCPORT = PROCPORT_RAM_IO [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *RASTER = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *IRQ_ENABLE = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -198,14 +193,6 @@ Uplifting [] best 423 combination
 Interrupt procedure irq clobbers AnzPS
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A minimal working raster hardware IRQ with clobber-based register savings
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-hardware-clobber-jsr.prg", type="prg", segments="Program"]
@@ -215,9 +202,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A minimal working raster hardware IRQ with clobber-based register savings
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -225,15 +222,15 @@ ASSEMBLER BEFORE OPTIMIZATION
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
+  .label IRQ_RASTER = 1
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
+  .label PROCPORT_RAM_IO = 5
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label BLACK = 0
+  .label WHITE = 1
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D020 Border Color
@@ -265,10 +262,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label CIA1 = $dc00
   /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     sta rega+1
     // [1] call do_irq
@@ -282,8 +286,14 @@ irq: {
     lda #0
     rti
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
@@ -293,9 +303,9 @@ main: {
     // [5] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_IO
     sta.z PROCPORT
-    // [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
@@ -324,8 +334,14 @@ main: {
     inc BORDER_COLOR
     jmp __b1
 }
+  // code segment
+.segment Code
   // do_irq
+// void do_irq()
 do_irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // [13] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
     lda #WHITE
     sta BG_COLOR
@@ -342,7 +358,8 @@ do_irq: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -359,7 +376,7 @@ __constant char * const BG_COLOR = (char *) 53281
 __constant const char BLACK = 0
 __constant char * const BORDER_COLOR = (char *) 53280
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
 __constant char * const IRQ_ENABLE = (char *) 53274
 __constant const char IRQ_RASTER = 1
@@ -372,23 +389,13 @@ __constant const char PROCPORT_RAM_IO = 5
 __constant char * const RASTER = (char *) 53266
 __constant char * const VICII_CONTROL1 = (char *) 53265
 __constant const char WHITE = 1
-void do_irq()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 294
 
-  // File Comments
-// A minimal working raster hardware IRQ with clobber-based register savings
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-hardware-clobber-jsr.prg", type="prg", segments="Program"]
@@ -398,9 +405,19 @@ Score: 294
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A minimal working raster hardware IRQ with clobber-based register savings
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -408,15 +425,15 @@ Score: 294
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
+  .label IRQ_RASTER = 1
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
+  .label PROCPORT_RAM_IO = 5
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label BLACK = 0
+  .label WHITE = 1
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D020 Border Color
@@ -448,10 +465,17 @@ Score: 294
   .label CIA1 = $dc00
   /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     sta rega+1
     // do_irq()
@@ -465,8 +489,14 @@ irq: {
     lda #0
     rti
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -479,10 +509,10 @@ main: {
     // [5] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_IO
     sta.z PROCPORT
-    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+    // [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // *VICII_CONTROL1 |=$80
     // [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
@@ -516,8 +546,14 @@ main: {
     inc BORDER_COLOR
     jmp __b1
 }
+  // code segment
+.segment Code
   // do_irq
+// void do_irq()
 do_irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // *BG_COLOR = WHITE
     // [13] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
     lda #WHITE
@@ -536,5 +572,13 @@ do_irq: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -53,11 +53,12 @@ public class AsmProgram {
       this.stash = new ArrayList<>();
    }
 
+
    public TargetCpu getTargetCpu() {
       return targetCpu;
    }
 
-   public Collection<AsmChunk> getChunks() {
+   public List<AsmChunk> getChunks() {
       return chunks;
    }
 
@@ -66,6 +67,7 @@ public class AsmProgram {
       chunks.add(chunk);
       return chunk;
    }
+
 
    public AsmChunk getCurrentChunk() {
       return chunks.get(chunks.size() - 1);
@@ -138,6 +140,25 @@ public class AsmProgram {
       return asmLabel;
    }
 
+
+   /** #820/1 - Handle begin namespace for the library.
+    *
+    * @param program
+    */
+   public void addNamespaceBegin(Program program, String namespace) {
+      program.setAsmLibraryNamespace(true);
+      addLine(new AsmNamespaceBegin(namespace));
+   }
+
+   /** #820/1 - Handle end namespace for the library.
+    *
+    * @param program
+    */
+   public void addNamespaceEnd(Program program) {
+      program.setAsmLibraryNamespace(false);
+      addLine(new AsmNamespaceEnd());
+   }
+
    public void addScopeBegin(String label) {
       addLine(new AsmScopeBegin(label));
    }
@@ -145,6 +166,8 @@ public class AsmProgram {
    public void addScopeEnd() {
       addLine(new AsmScopeEnd());
    }
+
+   public void addAsmImportLibrary(AsmImportLibrary asmImportLibrary) { addLine(asmImportLibrary); }
 
    public AsmInstruction addInstruction(String mnemonic, CpuAddressingMode addressingMode, String operand1, boolean isOperandZp) {
       CpuOpcode cpuOpcode = targetCpu.getCpu65xx().getOpcode(mnemonic, addressingMode, isOperandZp);
@@ -308,6 +331,7 @@ public class AsmProgram {
       }
       return null;
    }
+
 
    /**
     * Get information about the size of the program

@@ -22,8 +22,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char * const main::SCREEN = (char *)$400
 char main::c
 char main::c#0
@@ -59,6 +57,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying constant integer cast 1+3
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -75,7 +74,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::c
 
 Initial phi equivalence classes
@@ -91,8 +89,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests simple comma-expressions (without parenthesis)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="comma-expr-2.prg", type="prg", segments="Program"]
@@ -102,12 +98,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests simple comma-expressions (without parenthesis)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const c = 1+3
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::c#1 -- _deref_pbuc1=vbuc2 
     lda #c
     sta SCREEN
@@ -117,7 +124,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -126,18 +134,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 char main::c
 __constant char main::c#1 = 1+3 // c
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Tests simple comma-expressions (without parenthesis)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="comma-expr-2.prg", type="prg", segments="Program"]
@@ -147,12 +153,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests simple comma-expressions (without parenthesis)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const c = 1+3
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[1,0] = c
     // [0] *main::SCREEN = main::c#1 -- _deref_pbuc1=vbuc2 
     lda #c
@@ -162,5 +179,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

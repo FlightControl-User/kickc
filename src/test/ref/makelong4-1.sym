@@ -1,8 +1,0 @@
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void main()
-__constant unsigned long * const main::SCREEN = (unsigned int *) 1024
-

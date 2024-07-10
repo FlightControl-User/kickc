@@ -1,6 +1,0 @@
-void main()
-char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 11.0
-
-zp[1]:2 [ main::i#2 main::i#1 ]

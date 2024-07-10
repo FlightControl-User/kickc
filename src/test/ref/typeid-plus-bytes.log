@@ -246,7 +246,6 @@ __constant char * const SCREEN = (char *)$400
 __constant signed char * const SSCREEN = (signed char *)$400
 __constant char TYPEID_CHAR = 1
 __constant char TYPEID_SIGNED_CHAR = 2
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -324,8 +323,6 @@ char idx#74
 char idx#75
 char idx#8
 char idx#9
-void main()
-void testSigned()
 char testSigned::$0
 char testSigned::$1
 number testSigned::$10
@@ -343,7 +340,6 @@ number testSigned::$8
 char testSigned::$9
 __constant signed char testSigned::sbc1 = -$78
 __loadstore volatile signed char testSigned::sbv1
-void testSignedVals()
 number testSignedVals::$0
 number testSignedVals::$1
 number testSignedVals::$2
@@ -353,7 +349,6 @@ signed char testSignedVals::$5
 signed char testSignedVals::$6
 __constant signed char testSignedVals::sbc1 = -$78
 __loadstore volatile signed char testSignedVals::sbv1
-void testUnsigned()
 char testUnsigned::$0
 char testUnsigned::$1
 number testUnsigned::$10
@@ -371,7 +366,6 @@ number testUnsigned::$8
 char testUnsigned::$9
 __constant char testUnsigned::ubc1 = $fa
 __loadstore volatile char testUnsigned::ubv1
-void testUnsignedVals()
 number testUnsignedVals::$0
 number testUnsignedVals::$1
 number testUnsignedVals::$2
@@ -932,6 +926,10 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@4
 CALL GRAPH
 Calls in [main] to testUnsigned:1 testUnsignedVals:3 testSigned:5 testSignedVals:7 
+Calls in [testUnsigned] to 
+Calls in [testUnsignedVals] to 
+Calls in [testSigned] to 
+Calls in [testSignedVals] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -1051,17 +1049,12 @@ testSignedVals::@return: scope:[testSignedVals]  from testSignedVals
 
 VARIABLE REGISTER WEIGHTS
 char idx
-void main()
-void testSigned()
-void testSignedVals()
 signed char testSignedVals::$2 // 22.0
 signed char testSignedVals::$3 // 22.0
 signed char testSignedVals::$4 // 22.0
 signed char testSignedVals::$5 // 22.0
 signed char testSignedVals::$6 // 22.0
 __loadstore volatile signed char testSignedVals::sbv1 // 5.866666666666666
-void testUnsigned()
-void testUnsignedVals()
 char testUnsignedVals::$2 // 22.0
 char testUnsignedVals::$3 // 22.0
 char testUnsignedVals::$4 // 22.0
@@ -1095,18 +1088,18 @@ Complete equivalence classes
 [ testSignedVals::$4 ]
 [ testSignedVals::$5 ]
 [ testSignedVals::$6 ]
-Allocated zp[1]:2 [ testUnsignedVals::$2 ]
-Allocated zp[1]:3 [ testUnsignedVals::$3 ]
-Allocated zp[1]:4 [ testUnsignedVals::$4 ]
-Allocated zp[1]:5 [ testUnsignedVals::$5 ]
-Allocated zp[1]:6 [ testUnsignedVals::$6 ]
-Allocated zp[1]:7 [ testSignedVals::$2 ]
-Allocated zp[1]:8 [ testSignedVals::$3 ]
-Allocated zp[1]:9 [ testSignedVals::$4 ]
-Allocated zp[1]:10 [ testSignedVals::$5 ]
-Allocated zp[1]:11 [ testSignedVals::$6 ]
-Allocated zp[1]:12 [ testUnsignedVals::ubv1 ]
-Allocated zp[1]:13 [ testSignedVals::sbv1 ]
+Allocated to zp[1]:002 (0x02) [ testUnsignedVals::$2 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ testUnsignedVals::$3 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ testUnsignedVals::$4 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ testUnsignedVals::$5 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ testUnsignedVals::$6 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ testSignedVals::$2 ] // 22.0
+Allocated to zp[1]:008 (0x08) [ testSignedVals::$3 ] // 22.0
+Allocated to zp[1]:009 (0x09) [ testSignedVals::$4 ] // 22.0
+Allocated to zp[1]:010 (0x0a) [ testSignedVals::$5 ] // 22.0
+Allocated to zp[1]:011 (0x0b) [ testSignedVals::$6 ] // 22.0
+Allocated to zp[1]:012 (0x0c) [ testUnsignedVals::ubv1 ] // 5.866666666666666
+Allocated to zp[1]:013 (0x0d) [ testSignedVals::sbv1 ] // 5.866666666666666
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] *SCREEN = 0 [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
 Statement [10] *(SCREEN+1) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
@@ -1154,49 +1147,47 @@ Statement [60] testSignedVals::$3 = -$78 + testSignedVals::sbv1 [ testSignedVals
 Statement [62] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 [ testSignedVals::sbv1 testSignedVals::$4 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$4 ] { }  ) always clobbers reg byte a 
 Statement [64] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 [ testSignedVals::sbv1 testSignedVals::$5 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$5 ] { }  ) always clobbers reg byte a 
 Statement [66] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 [ testSignedVals::$6 ] ( testSignedVals:7 [ testSignedVals::$6 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:12 [ testUnsignedVals::ubv1 ] : zp[1]:12 , 
-Potential registers zp[1]:2 [ testUnsignedVals::$2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ testUnsignedVals::$3 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ testUnsignedVals::$4 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ testUnsignedVals::$5 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ testUnsignedVals::$6 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ testSignedVals::sbv1 ] : zp[1]:13 , 
-Potential registers zp[1]:7 [ testSignedVals::$2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ testSignedVals::$3 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ testSignedVals::$4 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ testSignedVals::$5 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ testSignedVals::$6 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ testUnsignedVals::ubv1 ] : zp[1]:012 (0x0c) , 
+Potential registers zp[1]:002 (0x02) [ testUnsignedVals::$2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ testUnsignedVals::$3 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ testUnsignedVals::$4 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ testUnsignedVals::$5 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ testUnsignedVals::$6 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ testSignedVals::sbv1 ] : zp[1]:013 (0x0d) , 
+Potential registers zp[1]:007 (0x07) [ testSignedVals::$2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ testSignedVals::$3 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ testSignedVals::$4 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ testSignedVals::$5 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ testSignedVals::$6 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [testUnsignedVals] 22: zp[1]:2 [ testUnsignedVals::$2 ] 22: zp[1]:3 [ testUnsignedVals::$3 ] 22: zp[1]:4 [ testUnsignedVals::$4 ] 22: zp[1]:5 [ testUnsignedVals::$5 ] 22: zp[1]:6 [ testUnsignedVals::$6 ] 5.87: zp[1]:12 [ testUnsignedVals::ubv1 ] 
-Uplift Scope [testSignedVals] 22: zp[1]:7 [ testSignedVals::$2 ] 22: zp[1]:8 [ testSignedVals::$3 ] 22: zp[1]:9 [ testSignedVals::$4 ] 22: zp[1]:10 [ testSignedVals::$5 ] 22: zp[1]:11 [ testSignedVals::$6 ] 5.87: zp[1]:13 [ testSignedVals::sbv1 ] 
+Uplift Scope [testUnsignedVals] 22: zp[1]:002 (0x02) [ testUnsignedVals::$2 ] 22: zp[1]:003 (0x03) [ testUnsignedVals::$3 ] 22: zp[1]:004 (0x04) [ testUnsignedVals::$4 ] 22: zp[1]:005 (0x05) [ testUnsignedVals::$5 ] 22: zp[1]:006 (0x06) [ testUnsignedVals::$6 ] 5.87: zp[1]:012 (0x0c) [ testUnsignedVals::ubv1 ] 
+Uplift Scope [testSignedVals] 22: zp[1]:007 (0x07) [ testSignedVals::$2 ] 22: zp[1]:008 (0x08) [ testSignedVals::$3 ] 22: zp[1]:009 (0x09) [ testSignedVals::$4 ] 22: zp[1]:010 (0x0a) [ testSignedVals::$5 ] 22: zp[1]:011 (0x0b) [ testSignedVals::$6 ] 5.87: zp[1]:013 (0x0d) [ testSignedVals::sbv1 ] 
 Uplift Scope [main] 
 Uplift Scope [testUnsigned] 
 Uplift Scope [testSigned] 
 Uplift Scope [] 
 
-Uplifting [testUnsignedVals] best 424 combination reg byte x [ testUnsignedVals::$2 ] reg byte x [ testUnsignedVals::$3 ] reg byte a [ testUnsignedVals::$4 ] reg byte a [ testUnsignedVals::$5 ] zp[1]:6 [ testUnsignedVals::$6 ] zp[1]:12 [ testUnsignedVals::ubv1 ] 
+Uplifting [testUnsignedVals] best 424 combination reg byte x [ testUnsignedVals::$2 ] reg byte x [ testUnsignedVals::$3 ] reg byte a [ testUnsignedVals::$4 ] reg byte a [ testUnsignedVals::$5 ] zp[1]:006 (0x06) [ testUnsignedVals::$6 ] zp[1]:012 (0x0c) [ testUnsignedVals::ubv1 ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [testSignedVals] best 404 combination reg byte x [ testSignedVals::$2 ] reg byte x [ testSignedVals::$3 ] reg byte a [ testSignedVals::$4 ] reg byte a [ testSignedVals::$5 ] zp[1]:11 [ testSignedVals::$6 ] zp[1]:13 [ testSignedVals::sbv1 ] 
+Uplifting [testSignedVals] best 404 combination reg byte x [ testSignedVals::$2 ] reg byte x [ testSignedVals::$3 ] reg byte a [ testSignedVals::$4 ] reg byte a [ testSignedVals::$5 ] zp[1]:011 (0x0b) [ testSignedVals::$6 ] zp[1]:013 (0x0d) [ testSignedVals::sbv1 ] 
 Limited combination testing to 100 combinations of 1024 possible.
 Uplifting [main] best 404 combination 
 Uplifting [testUnsigned] best 404 combination 
 Uplifting [testSigned] best 404 combination 
 Uplifting [] best 404 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ testUnsignedVals::$6 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ testUnsignedVals::$6 ]
 Uplifting [testUnsignedVals] best 398 combination reg byte a [ testUnsignedVals::$6 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ testSignedVals::$6 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ testSignedVals::$6 ]
 Uplifting [testSignedVals] best 392 combination reg byte a [ testSignedVals::$6 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ testUnsignedVals::ubv1 ]
-Uplifting [testUnsignedVals] best 392 combination zp[1]:12 [ testUnsignedVals::ubv1 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ testSignedVals::sbv1 ]
-Uplifting [testSignedVals] best 392 combination zp[1]:13 [ testSignedVals::sbv1 ] 
-Allocated (was zp[1]:12) zp[1]:2 [ testUnsignedVals::ubv1 ]
-Allocated (was zp[1]:13) zp[1]:3 [ testSignedVals::sbv1 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ testUnsignedVals::ubv1 ]
+Uplifting [testUnsignedVals] best 392 combination zp[1]:012 (0x0c) [ testUnsignedVals::ubv1 ] 
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ testSignedVals::sbv1 ]
+Uplifting [testSignedVals] best 392 combination zp[1]:013 (0x0d) [ testSignedVals::sbv1 ] 
+Re-allocated zp[1]:012 (0x0c) to zp[1]:002 (0x02) [ testUnsignedVals::ubv1 ] // 5.866666666666666
+Re-allocated zp[1]:013 (0x0d) to zp[1]:003 (0x03) [ testSignedVals::sbv1 ] // 5.866666666666666
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that plus creates the expected type for all legal combinations of bytes (signed/unsigned - constant/variable)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="typeid-plus-bytes.prg", type="prg", segments="Program"]
@@ -1206,14 +1197,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const TYPEID_CHAR = 1
-  .const TYPEID_SIGNED_CHAR = 2
+  // start-assembler
+  // File Comments
+// Test that plus creates the expected type for all legal combinations of bytes (signed/unsigned - constant/variable)
+  // Global constants and variables
+  // constants
+  .label TYPEID_CHAR = 1
+  .label TYPEID_SIGNED_CHAR = 2
   .label SCREEN = $400
   .label SSCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call testUnsigned
     jsr testUnsigned
     // [2] phi from main to main::@1 [phi:main->main::@1]
@@ -1243,8 +1245,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // testUnsigned
+// void testUnsigned()
 testUnsigned: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN
@@ -1284,9 +1292,15 @@ testUnsigned: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // testUnsignedVals
+// void testUnsignedVals()
 testUnsignedVals: {
+    // constants
     .const ubc1 = $fa
+    // variables
+    // variables-zero-page
     .label ubv1 = 2
     // [21] testUnsignedVals::ubv1 = $fa -- vbuz1=vbuc1 
     lda #$fa
@@ -1342,8 +1356,14 @@ testUnsignedVals: {
     // [38] return 
     rts
 }
+  // code segment
+.segment Code
   // testSigned
+// void testSigned()
 testSigned: {
+    // constants
+    // variables
+    // variables-zero-page
     // [39] *(SCREEN+$28*2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+$28*2
@@ -1383,9 +1403,15 @@ testSigned: {
     // [50] return 
     rts
 }
+  // code segment
+.segment Code
   // testSignedVals
+// void testSignedVals()
 testSignedVals: {
+    // constants
     .const sbc1 = -$78
+    // variables
+    // variables-zero-page
     .label sbv1 = 3
     // [51] testSignedVals::sbv1 = -$78 -- vbsz1=vbsc1 
     lda #-$78
@@ -1441,7 +1467,8 @@ testSignedVals: {
     // [68] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1490,45 +1517,27 @@ __constant signed char * const SSCREEN = (signed char *) 1024
 __constant char TYPEID_CHAR = 1
 __constant char TYPEID_SIGNED_CHAR = 2
 char idx
-void main()
-void testSigned()
-void testSignedVals()
 signed char testSignedVals::$2 // reg byte x 22.0
 signed char testSignedVals::$3 // reg byte x 22.0
 signed char testSignedVals::$4 // reg byte a 22.0
 signed char testSignedVals::$5 // reg byte a 22.0
 signed char testSignedVals::$6 // reg byte a 22.0
 __constant signed char testSignedVals::sbc1 = -$78
-__loadstore volatile signed char testSignedVals::sbv1 // zp[1]:3 5.866666666666666
-void testUnsigned()
-void testUnsignedVals()
+__loadstore volatile signed char testSignedVals::sbv1 // zp[1]:003 (0x03) 5.866666666666666
 char testUnsignedVals::$2 // reg byte x 22.0
 char testUnsignedVals::$3 // reg byte x 22.0
 char testUnsignedVals::$4 // reg byte a 22.0
 char testUnsignedVals::$5 // reg byte a 22.0
 char testUnsignedVals::$6 // reg byte a 22.0
 __constant char testUnsignedVals::ubc1 = $fa
-__loadstore volatile char testUnsignedVals::ubv1 // zp[1]:2 5.866666666666666
+__loadstore volatile char testUnsignedVals::ubv1 // zp[1]:002 (0x02) 5.866666666666666
 
-zp[1]:2 [ testUnsignedVals::ubv1 ]
-reg byte x [ testUnsignedVals::$2 ]
-reg byte x [ testUnsignedVals::$3 ]
-reg byte a [ testUnsignedVals::$4 ]
-reg byte a [ testUnsignedVals::$5 ]
-reg byte a [ testUnsignedVals::$6 ]
-zp[1]:3 [ testSignedVals::sbv1 ]
-reg byte x [ testSignedVals::$2 ]
-reg byte x [ testSignedVals::$3 ]
-reg byte a [ testSignedVals::$4 ]
-reg byte a [ testSignedVals::$5 ]
-reg byte a [ testSignedVals::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 336
 
-  // File Comments
-// Test that plus creates the expected type for all legal combinations of bytes (signed/unsigned - constant/variable)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="typeid-plus-bytes.prg", type="prg", segments="Program"]
@@ -1538,14 +1547,25 @@ Score: 336
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const TYPEID_CHAR = 1
-  .const TYPEID_SIGNED_CHAR = 2
+  // start-assembler
+  // File Comments
+// Test that plus creates the expected type for all legal combinations of bytes (signed/unsigned - constant/variable)
+  // Global constants and variables
+  // constants
+  .label TYPEID_CHAR = 1
+  .label TYPEID_SIGNED_CHAR = 2
   .label SCREEN = $400
   .label SSCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // testUnsigned()
     // [1] call testUnsigned
     jsr testUnsigned
@@ -1569,8 +1589,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // testUnsigned
+// void testUnsigned()
 testUnsigned: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = typeid(250)
     // [9] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -1613,9 +1639,15 @@ testUnsigned: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // testUnsignedVals
+// void testUnsignedVals()
 testUnsignedVals: {
+    // constants
     .const ubc1 = $fa
+    // variables
+    // variables-zero-page
     .label ubv1 = 2
     // volatile unsigned byte ubv1 = 250
     // [21] testUnsignedVals::ubv1 = $fa -- vbuz1=vbuc1 
@@ -1686,8 +1718,14 @@ testUnsignedVals: {
     // [38] return 
     rts
 }
+  // code segment
+.segment Code
   // testSigned
+// void testSigned()
 testSigned: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = typeid(-120)
     // [39] *(SCREEN+$28*2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -1730,9 +1768,15 @@ testSigned: {
     // [50] return 
     rts
 }
+  // code segment
+.segment Code
   // testSignedVals
+// void testSignedVals()
 testSignedVals: {
+    // constants
     .const sbc1 = -$78
+    // variables
+    // variables-zero-page
     .label sbv1 = 3
     // volatile signed byte sbv1 = -120
     // [51] testSignedVals::sbv1 = -$78 -- vbsz1=vbsc1 
@@ -1803,5 +1847,27 @@ testSignedVals: {
     // [68] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+signed char testSignedVals::$2 // reg byte x 22.0
+signed char testSignedVals::$3 // reg byte x 22.0
+signed char testSignedVals::$4 // reg byte a 22.0
+signed char testSignedVals::$5 // reg byte a 22.0
+signed char testSignedVals::$6 // reg byte a 22.0
+__loadstore volatile signed char testSignedVals::sbv1 // zp[1]:003 (0x03) 5.866666666666666
+char testUnsignedVals::$2 // reg byte x 22.0
+char testUnsignedVals::$3 // reg byte x 22.0
+char testUnsignedVals::$4 // reg byte a 22.0
+char testUnsignedVals::$5 // reg byte a 22.0
+char testUnsignedVals::$6 // reg byte a 22.0
+__loadstore volatile char testUnsignedVals::ubv1 // zp[1]:002 (0x02) 5.866666666666666
+
+zp[1]:002 (0x02) [ testUnsignedVals::ubv1 ]
+zp[1]:003 (0x03) [ testSignedVals::sbv1 ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

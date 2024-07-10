@@ -48,8 +48,6 @@ __loadstore volatile struct Tile S1 = { Tiles: PlayerSprites, Offset: $14, Count
 __loadstore volatile struct Tile S2 = { Tiles: Enemy2Sprites, Offset: $32, Count: $80, Name: "Jesper" }
 __constant char SIZEOF_POINTER = 2
 __constant struct Tile *TileDB[2] = { &S1, &S2 }
-void __start()
-void main()
 bool main::$0
 int main::$1
 char *main::$2
@@ -108,6 +106,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [10] main::i#3 = main::i#1
@@ -139,7 +138,6 @@ main::@return: scope:[main]  from main::@1
 VARIABLE REGISTER WEIGHTS
 __loadstore volatile struct Tile S1 = { Tiles: PlayerSprites, Offset: $14, Count: $40, Name: "Sven" }
 __loadstore volatile struct Tile S2 = { Tiles: Enemy2Sprites, Offset: $32, Count: $80, Name: "Jesper" }
-void main()
 int main::$1 // 22.0
 struct Tile **main::$4 // 22.0
 char *main::$5 // 22.0
@@ -165,13 +163,13 @@ Complete equivalence classes
 [ main::$5 ]
 [ S1 ]
 [ S2 ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::$1 ]
-Allocated zp[2]:6 [ main::$4 ]
-Allocated zp[2]:8 [ main::$5 ]
-Allocated zp[2]:10 [ main::tile#0 ]
-Allocated mem[25] [ S1 ]
-Allocated mem[25] [ S2 ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 23.833333333333332
+Allocated to zp[2]:004 (0x04) [ main::$1 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$4 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ main::$5 ] // 22.0
+Allocated to zp[2]:010 (0x0a) [ main::tile#0 ] // 5.5
+Allocated to mem[25] [ S1 ] // 0.0
+Allocated to mem[25] [ S2 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$1 = main::i#2 << 1 [ main::i#2 main::$1 ] (  [ main::i#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$4 = TileDB + main::$1 [ main::i#2 main::$4 ] (  [ main::i#2 main::$4 ] { }  ) always clobbers reg byte a 
@@ -179,30 +177,29 @@ Statement [4] main::tile#0 = *main::$4 [ main::i#2 main::tile#0 ] (  [ main::i#2
 Statement [5] main::$5 = main::SCREEN + main::i#2 [ main::i#2 main::tile#0 main::$5 ] (  [ main::i#2 main::tile#0 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [6] *main::$5 = ((char *)main::tile#0)[OFFSET_STRUCT_TILE_COUNT] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] if(main::i#1!=2) goto main::@1 [ main::i#1 ] (  [ main::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ main::$4 ] : zp[2]:6 , 
-Potential registers zp[2]:10 [ main::tile#0 ] : zp[2]:10 , 
-Potential registers zp[2]:8 [ main::$5 ] : zp[2]:8 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ main::$4 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:010 (0x0a) [ main::tile#0 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:008 (0x08) [ main::$5 ] : zp[2]:008 (0x08) , 
 Potential registers mem[25] [ S1 ] : mem[25] , 
 Potential registers mem[25] [ S2 ] : mem[25] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 23.83: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::$1 ] 22: zp[2]:6 [ main::$4 ] 22: zp[2]:8 [ main::$5 ] 5.5: zp[2]:10 [ main::tile#0 ] 
+Uplift Scope [main] 23.83: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::$1 ] 22: zp[2]:006 (0x06) [ main::$4 ] 22: zp[2]:008 (0x08) [ main::$5 ] 5.5: zp[2]:010 (0x0a) [ main::tile#0 ] 
 Uplift Scope [Tile] 
 Uplift Scope [] 0: mem[25] [ S1 ] 0: mem[25] [ S2 ] 
 
-Uplifting [main] best 1356 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$1 ] zp[2]:6 [ main::$4 ] zp[2]:8 [ main::$5 ] zp[2]:10 [ main::tile#0 ] 
+Uplifting [main] best 1356 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::$1 ] zp[2]:006 (0x06) [ main::$4 ] zp[2]:008 (0x08) [ main::$5 ] zp[2]:010 (0x0a) [ main::tile#0 ] 
 Uplifting [Tile] best 1356 combination 
 Uplifting [] best 1356 combination mem[25] [ S1 ] mem[25] [ S2 ] 
-Coalescing zero page register [ zp[2]:4 [ main::$1 ] ] with [ zp[2]:6 [ main::$4 ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ main::$1 main::$4 ] ] with [ zp[2]:10 [ main::tile#0 ] ] - score: 1
-Allocated (was zp[2]:4) zp[2]:2 [ main::$1 main::$4 main::tile#0 ]
-Allocated (was zp[2]:2) zp[2]:4 [ main::i#2 main::i#1 ]
-Allocated (was zp[2]:8) zp[2]:6 [ main::$5 ]
+Coalescing zero page register [ zp[2]:004 (0x04) [ main::$1 ] ] with [ zp[2]:006 (0x06) [ main::$4 ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ main::$1 main::$4 ] ] with [ zp[2]:010 (0x0a) [ main::tile#0 ] ] - score: 1
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::$1 main::$4 main::tile#0 ] // 49.5
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ main::i#2 main::i#1 ] // 23.833333333333332
+Re-allocated zp[2]:008 (0x08) to zp[2]:006 (0x06) [ main::$5 ] // 22.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-35.prg", type="prg", segments="Program"]
@@ -212,17 +209,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_TILE_COUNT = 4
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_TILE_COUNT = 4
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
-    .label __1 = 2
+    // variables
+    // variables-zero-page
+    .label main__1 = 2
     .label tile = 2
     .label i = 4
-    .label __4 = 2
-    .label __5 = 6
+    .label main__4 = 2
+    .label main__5 = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwsz1=vwsc1 
@@ -240,18 +247,18 @@ main: {
     // [2] main::$1 = main::i#2 << 1 -- vwsz1=vwsz2_rol_1 
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     // [3] main::$4 = TileDB + main::$1 -- qssz1=qssc1_plus_vwsz1 
     clc
     lda #<TileDB
-    adc.z __4
-    sta.z __4
+    adc.z main__4
+    sta.z main__4
     lda #>TileDB
-    adc.z __4+1
-    sta.z __4+1
+    adc.z main__4+1
+    sta.z main__4+1
     // [4] main::tile#0 = *main::$4 -- pssz1=_deref_qssz1 
     ldy #0
     lda (tile),y
@@ -265,15 +272,15 @@ main: {
     lda #<SCREEN
     clc
     adc.z i
-    sta.z __5
+    sta.z main__5
     lda #>SCREEN
     adc.z i+1
-    sta.z __5+1
+    sta.z main__5+1
     // [6] *main::$5 = ((char *)main::tile#0)[OFFSET_STRUCT_TILE_COUNT] -- _deref_pbuz1=pbuz2_derefidx_vbuc1 
     ldy #OFFSET_STRUCT_TILE_COUNT
     lda (tile),y
     ldy #0
-    sta (__5),y
+    sta (main__5),y
     // [7] main::i#1 = ++ main::i#2 -- vwsz1=_inc_vwsz1 
     inc.z i
     bne !+
@@ -292,21 +299,26 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   PlayerSprites: .fill 4*$c, 0
+.segment Data
   Enemy2Sprites: .fill 4*$c, 0
+.segment Data
   TileDB: .word S1, S2
+.segment Data
   S1: .word PlayerSprites, $14
   .byte $40
   .text "Sven"
   .byte 0
   .fill $f, 0
+.segment Data
   S2: .word Enemy2Sprites, $32
   .byte $80
   .text "Jesper"
   .byte 0
   .fill $d, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -331,28 +343,22 @@ __constant unsigned long PlayerSprites[$c] = { fill( $c, 0) }
 __loadstore volatile struct Tile S1 = { Tiles: PlayerSprites, Offset: $14, Count: $40, Name: "Sven" } // mem[25]
 __loadstore volatile struct Tile S2 = { Tiles: Enemy2Sprites, Offset: $32, Count: $80, Name: "Jesper" } // mem[25]
 __constant struct Tile *TileDB[2] = { &S1, &S2 }
-void main()
-int main::$1 // zp[2]:2 22.0
-struct Tile **main::$4 // zp[2]:2 22.0
-char *main::$5 // zp[2]:6 22.0
+int main::$1 // zp[2]:002 (0x02) 22.0
+struct Tile **main::$4 // zp[2]:002 (0x02) 22.0
+char *main::$5 // zp[2]:006 (0x06) 22.0
 __constant char * const main::SCREEN = (char *) 1024
 int main::i
-int main::i#1 // i zp[2]:4 16.5
-int main::i#2 // i zp[2]:4 7.333333333333333
+int main::i#1 // i zp[2]:004 (0x04) 16.5
+int main::i#2 // i zp[2]:004 (0x04) 7.333333333333333
 struct Tile *main::tile
-struct Tile *main::tile#0 // tile zp[2]:2 5.5
+struct Tile *main::tile#0 // tile zp[2]:002 (0x02) 5.5
 
-zp[2]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::$1 main::$4 main::tile#0 ]
-zp[2]:6 [ main::$5 ]
-mem[25] [ S1 ]
-mem[25] [ S2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1316
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-35.prg", type="prg", segments="Program"]
@@ -362,17 +368,27 @@ Score: 1316
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_TILE_COUNT = 4
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_TILE_COUNT = 4
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
-    .label __1 = 2
+    // variables
+    // variables-zero-page
+    .label main__1 = 2
     .label tile = 2
     .label i = 4
-    .label __4 = 2
-    .label __5 = 6
+    .label main__4 = 2
+    .label main__5 = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwsz1=vwsc1 
     lda #<0
@@ -386,18 +402,18 @@ main: {
     // [2] main::$1 = main::i#2 << 1 -- vwsz1=vwsz2_rol_1 
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     // [3] main::$4 = TileDB + main::$1 -- qssz1=qssc1_plus_vwsz1 
     clc
     lda #<TileDB
-    adc.z __4
-    sta.z __4
+    adc.z main__4
+    sta.z main__4
     lda #>TileDB
-    adc.z __4+1
-    sta.z __4+1
+    adc.z main__4+1
+    sta.z main__4+1
     // [4] main::tile#0 = *main::$4 -- pssz1=_deref_qssz1 
     ldy #0
     lda (tile),y
@@ -412,15 +428,15 @@ main: {
     lda #<SCREEN
     clc
     adc.z i
-    sta.z __5
+    sta.z main__5
     lda #>SCREEN
     adc.z i+1
-    sta.z __5+1
+    sta.z main__5+1
     // [6] *main::$5 = ((char *)main::tile#0)[OFFSET_STRUCT_TILE_COUNT] -- _deref_pbuz1=pbuz2_derefidx_vbuc1 
     ldy #OFFSET_STRUCT_TILE_COUNT
     lda (tile),y
     ldy #0
-    sta (__5),y
+    sta (main__5),y
     // for(int i:0..1)
     // [7] main::i#1 = ++ main::i#2 -- vwsz1=_inc_vwsz1 
     inc.z i
@@ -439,19 +455,40 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   PlayerSprites: .fill 4*$c, 0
+.segment Data
   Enemy2Sprites: .fill 4*$c, 0
+.segment Data
   TileDB: .word S1, S2
+.segment Data
   S1: .word PlayerSprites, $14
   .byte $40
   .text "Sven"
   .byte 0
   .fill $f, 0
+.segment Data
   S2: .word Enemy2Sprites, $32
   .byte $80
   .text "Jesper"
   .byte 0
   .fill $d, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+int main::$1 // zp[2]:002 (0x02) 22.0
+struct Tile **main::$4 // zp[2]:002 (0x02) 22.0
+char *main::$5 // zp[2]:006 (0x06) 22.0
+int main::i#1 // i zp[2]:004 (0x04) 16.5
+int main::i#2 // i zp[2]:004 (0x04) 7.333333333333333
+struct Tile *main::tile#0 // tile zp[2]:002 (0x02) 5.5
+
+zp[2]:004 (0x04) [ main::i#2 main::i#1 ]
+zp[2]:002 (0x02) [ main::$1 main::$4 main::tile#0 ]
+zp[2]:006 (0x06) [ main::$5 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

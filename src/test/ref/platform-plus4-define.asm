@@ -1,4 +1,3 @@
-// Test the #define for the plus4 target platform
   // Commodore 16 / Plus/4 executable PRG file
 .file [name="platform-plus4-define.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,12 +6,32 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Test the #define for the plus4 target platform
+  // Global constants and variables
+
+    // constants
   .label SCREEN = $c00
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[0] = 'a'
-    lda #'a'
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
+  lda #'a'
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

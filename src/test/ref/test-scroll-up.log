@@ -138,10 +138,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char * const screen = (char *)$400
-void scrollup1()
 bool scrollup1::$0
 bool scrollup1::$1
 unsigned int scrollup1::$2
@@ -160,7 +157,6 @@ unsigned int scrollup1::line#3
 unsigned int scrollup1::line#4
 unsigned int scrollup1::line#5
 unsigned int scrollup1::line#6
-void scrollup2()
 bool scrollup2::$0
 bool scrollup2::$1
 char scrollup2::c
@@ -185,7 +181,6 @@ char *scrollup2::line2#1
 char *scrollup2::line2#2
 char *scrollup2::line2#3
 char *scrollup2::line2#4
-void scrollup3()
 bool scrollup3::$0
 bool scrollup3::$1
 number scrollup3::$2
@@ -337,6 +332,9 @@ Adding NOP phi() at start of scrollup2
 Adding NOP phi() at start of scrollup3
 CALL GRAPH
 Calls in [main] to scrollup1:1 scrollup2:3 scrollup3:5 
+Calls in [scrollup1] to 
+Calls in [scrollup2] to 
+Calls in [scrollup3] to 
 
 Created 11 initial phi equivalence classes
 Coalesced [16] scrollup1::line#7 = scrollup1::line#1
@@ -472,8 +470,6 @@ scrollup3::@4: scope:[scrollup3]  from scrollup3::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void scrollup1()
 unsigned int scrollup1::$4 // 1501.5
 char *scrollup1::$5 // 1001.0
 char *scrollup1::$6 // 2002.0
@@ -483,7 +479,6 @@ char scrollup1::c#2 // 667.3333333333334
 unsigned int scrollup1::line
 unsigned int scrollup1::line#1 // 202.0
 unsigned int scrollup1::line#2 // 144.88888888888889
-void scrollup2()
 char scrollup2::c
 char scrollup2::c#1 // 1501.5
 char scrollup2::c#2 // 500.5
@@ -498,7 +493,6 @@ char *scrollup2::line2
 char *scrollup2::line2#1 // 420.59999999999997
 char *scrollup2::line2#2 // 1034.6666666666667
 char *scrollup2::line2#3 // 202.0
-void scrollup3()
 char *scrollup3::$3 // 1001.0
 char *scrollup3::$4 // 2002.0
 char scrollup3::c
@@ -542,42 +536,42 @@ Complete equivalence classes
 [ scrollup1::$6 ]
 [ scrollup3::$3 ]
 [ scrollup3::$4 ]
-Allocated zp[1]:2 [ scrollup1::c#2 scrollup1::c#1 ]
-Allocated zp[1]:3 [ scrollup3::c#2 scrollup3::c#1 ]
-Allocated zp[2]:4 [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ]
-Allocated zp[2]:6 [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ]
-Allocated zp[1]:8 [ scrollup2::c#2 scrollup2::c#1 ]
-Allocated zp[2]:9 [ scrollup1::$6 ]
-Allocated zp[2]:11 [ scrollup3::$4 ]
-Allocated zp[2]:13 [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ]
-Allocated zp[2]:15 [ scrollup1::$4 ]
-Allocated zp[2]:17 [ scrollup1::$5 ]
-Allocated zp[2]:19 [ scrollup3::$3 ]
-Allocated zp[2]:21 [ scrollup1::line#2 scrollup1::line#1 ]
-Allocated zp[2]:23 [ scrollup3::line#2 scrollup3::line#1 ]
-Allocated zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ]
+Allocated to zp[1]:002 (0x02) [ scrollup1::c#2 scrollup1::c#1 ] // 2669.3333333333335
+Allocated to zp[1]:003 (0x03) [ scrollup3::c#2 scrollup3::c#1 ] // 2502.5
+Allocated to zp[2]:004 (0x04) [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] // 2104.5
+Allocated to zp[2]:006 (0x06) [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] // 2024.0
+Allocated to zp[1]:008 (0x08) [ scrollup2::c#2 scrollup2::c#1 ] // 2002.0
+Allocated to zp[2]:009 (0x09) [ scrollup1::$6 ] // 2002.0
+Allocated to zp[2]:011 (0x0b) [ scrollup3::$4 ] // 2002.0
+Allocated to zp[2]:013 (0x0d) [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] // 1657.2666666666667
+Allocated to zp[2]:015 (0x0f) [ scrollup1::$4 ] // 1501.5
+Allocated to zp[2]:017 (0x11) [ scrollup1::$5 ] // 1001.0
+Allocated to zp[2]:019 (0x13) [ scrollup3::$3 ] // 1001.0
+Allocated to zp[2]:021 (0x15) [ scrollup1::line#2 scrollup1::line#1 ] // 346.8888888888889
+Allocated to zp[2]:023 (0x17) [ scrollup3::line#2 scrollup3::line#1 ] // 242.4
+Allocated to zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ] // 180.35714285714286
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] if(scrollup1::line#2<(unsigned int)$28*$18) goto scrollup1::@2 [ scrollup1::line#2 ] ( scrollup1:1 [ scrollup1::line#2 ] { }  ) always clobbers reg byte a 
 Statement [13] scrollup1::line#1 = scrollup1::line#2 + $28 [ scrollup1::line#1 ] ( scrollup1:1 [ scrollup1::line#1 ] { }  ) always clobbers reg byte a 
 Statement [14] scrollup1::$4 = scrollup1::line#2 + scrollup1::c#2 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$4 ] ( scrollup1:1 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ scrollup1::c#2 scrollup1::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ scrollup1::c#2 scrollup1::c#1 ]
 Statement [15] scrollup1::$5 = screen+$28 + scrollup1::$4 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$4 scrollup1::$5 ] ( scrollup1:1 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$4 scrollup1::$5 ] { }  ) always clobbers reg byte a 
 Statement [16] scrollup1::$6 = screen + scrollup1::$4 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$5 scrollup1::$6 ] ( scrollup1:1 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$5 scrollup1::$6 ] { }  ) always clobbers reg byte a 
 Statement [17] *scrollup1::$6 = *scrollup1::$5 [ scrollup1::line#2 scrollup1::c#2 ] ( scrollup1:1 [ scrollup1::line#2 scrollup1::c#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ scrollup1::c#2 scrollup1::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ scrollup1::c#2 scrollup1::c#1 ]
 Statement [22] *scrollup2::line1#2 = *scrollup2::line2#2 [ scrollup2::l#4 scrollup2::line2#2 scrollup2::line1#2 scrollup2::c#2 ] ( scrollup2:3 [ scrollup2::l#4 scrollup2::line2#2 scrollup2::line1#2 scrollup2::c#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ scrollup2::c#2 scrollup2::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:8 [ scrollup2::c#2 scrollup2::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ scrollup2::c#2 scrollup2::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:008 (0x08) [ scrollup2::c#2 scrollup2::c#1 ]
 Statement [32] if(scrollup3::line#2<(unsigned int)$28*$18) goto scrollup3::@2 [ scrollup3::line#2 ] ( scrollup3:5 [ scrollup3::line#2 ] { }  ) always clobbers reg byte a 
 Statement [34] scrollup3::l2#4 = scrollup3::line#2 [ scrollup3::line#2 scrollup3::l2#4 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::l2#4 ] { }  ) always clobbers reg byte a 
 Statement [37] scrollup3::line#1 = scrollup3::line#2 + $28 [ scrollup3::line#1 ] ( scrollup3:5 [ scrollup3::line#1 ] { }  ) always clobbers reg byte a 
 Statement [38] scrollup3::$3 = screen+$28 + scrollup3::l2#2 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ scrollup3::c#2 scrollup3::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ scrollup3::c#2 scrollup3::c#1 ]
 Statement [39] scrollup3::$4 = screen + scrollup3::l2#2 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 scrollup3::$4 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 scrollup3::$4 ] { }  ) always clobbers reg byte a 
 Statement [40] *scrollup3::$4 = *scrollup3::$3 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ scrollup3::c#2 scrollup3::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ scrollup3::c#2 scrollup3::c#1 ]
 Statement [9] if(scrollup1::line#2<(unsigned int)$28*$18) goto scrollup1::@2 [ scrollup1::line#2 ] ( scrollup1:1 [ scrollup1::line#2 ] { }  ) always clobbers reg byte a 
 Statement [13] scrollup1::line#1 = scrollup1::line#2 + $28 [ scrollup1::line#1 ] ( scrollup1:1 [ scrollup1::line#1 ] { }  ) always clobbers reg byte a 
 Statement [14] scrollup1::$4 = scrollup1::line#2 + scrollup1::c#2 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$4 ] ( scrollup1:1 [ scrollup1::line#2 scrollup1::c#2 scrollup1::$4 ] { }  ) always clobbers reg byte a 
@@ -591,50 +585,48 @@ Statement [37] scrollup3::line#1 = scrollup3::line#2 + $28 [ scrollup3::line#1 ]
 Statement [38] scrollup3::$3 = screen+$28 + scrollup3::l2#2 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 ] { }  ) always clobbers reg byte a 
 Statement [39] scrollup3::$4 = screen + scrollup3::l2#2 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 scrollup3::$4 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 scrollup3::$3 scrollup3::$4 ] { }  ) always clobbers reg byte a 
 Statement [40] *scrollup3::$4 = *scrollup3::$3 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 ] ( scrollup3:5 [ scrollup3::line#2 scrollup3::c#2 scrollup3::l2#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:21 [ scrollup1::line#2 scrollup1::line#1 ] : zp[2]:21 , 
-Potential registers zp[1]:2 [ scrollup1::c#2 scrollup1::c#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ] : zp[1]:25 , reg byte x , 
-Potential registers zp[2]:13 [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] : zp[2]:13 , 
-Potential registers zp[2]:4 [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] : zp[2]:4 , 
-Potential registers zp[1]:8 [ scrollup2::c#2 scrollup2::c#1 ] : zp[1]:8 , reg byte x , 
-Potential registers zp[2]:23 [ scrollup3::line#2 scrollup3::line#1 ] : zp[2]:23 , 
-Potential registers zp[1]:3 [ scrollup3::c#2 scrollup3::c#1 ] : zp[1]:3 , reg byte x , 
-Potential registers zp[2]:6 [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] : zp[2]:6 , 
-Potential registers zp[2]:15 [ scrollup1::$4 ] : zp[2]:15 , 
-Potential registers zp[2]:17 [ scrollup1::$5 ] : zp[2]:17 , 
-Potential registers zp[2]:9 [ scrollup1::$6 ] : zp[2]:9 , 
-Potential registers zp[2]:19 [ scrollup3::$3 ] : zp[2]:19 , 
-Potential registers zp[2]:11 [ scrollup3::$4 ] : zp[2]:11 , 
+Potential registers zp[2]:021 (0x15) [ scrollup1::line#2 scrollup1::line#1 ] : zp[2]:021 (0x15) , 
+Potential registers zp[1]:002 (0x02) [ scrollup1::c#2 scrollup1::c#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ] : zp[1]:025 (0x19) , reg byte x , 
+Potential registers zp[2]:013 (0x0d) [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[2]:004 (0x04) [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:008 (0x08) [ scrollup2::c#2 scrollup2::c#1 ] : zp[1]:008 (0x08) , reg byte x , 
+Potential registers zp[2]:023 (0x17) [ scrollup3::line#2 scrollup3::line#1 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:003 (0x03) [ scrollup3::c#2 scrollup3::c#1 ] : zp[1]:003 (0x03) , reg byte x , 
+Potential registers zp[2]:006 (0x06) [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:015 (0x0f) [ scrollup1::$4 ] : zp[2]:015 (0x0f) , 
+Potential registers zp[2]:017 (0x11) [ scrollup1::$5 ] : zp[2]:017 (0x11) , 
+Potential registers zp[2]:009 (0x09) [ scrollup1::$6 ] : zp[2]:009 (0x09) , 
+Potential registers zp[2]:019 (0x13) [ scrollup3::$3 ] : zp[2]:019 (0x13) , 
+Potential registers zp[2]:011 (0x0b) [ scrollup3::$4 ] : zp[2]:011 (0x0b) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [scrollup3] 2,502.5: zp[1]:3 [ scrollup3::c#2 scrollup3::c#1 ] 2,024: zp[2]:6 [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] 2,002: zp[2]:11 [ scrollup3::$4 ] 1,001: zp[2]:19 [ scrollup3::$3 ] 242.4: zp[2]:23 [ scrollup3::line#2 scrollup3::line#1 ] 
-Uplift Scope [scrollup1] 2,669.33: zp[1]:2 [ scrollup1::c#2 scrollup1::c#1 ] 2,002: zp[2]:9 [ scrollup1::$6 ] 1,501.5: zp[2]:15 [ scrollup1::$4 ] 1,001: zp[2]:17 [ scrollup1::$5 ] 346.89: zp[2]:21 [ scrollup1::line#2 scrollup1::line#1 ] 
-Uplift Scope [scrollup2] 2,104.5: zp[2]:4 [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] 2,002: zp[1]:8 [ scrollup2::c#2 scrollup2::c#1 ] 1,657.27: zp[2]:13 [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] 180.36: zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ] 
+Uplift Scope [scrollup3] 2,502.5: zp[1]:003 (0x03) [ scrollup3::c#2 scrollup3::c#1 ] 2,024: zp[2]:006 (0x06) [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] 2,002: zp[2]:011 (0x0b) [ scrollup3::$4 ] 1,001: zp[2]:019 (0x13) [ scrollup3::$3 ] 242.4: zp[2]:023 (0x17) [ scrollup3::line#2 scrollup3::line#1 ] 
+Uplift Scope [scrollup1] 2,669.33: zp[1]:002 (0x02) [ scrollup1::c#2 scrollup1::c#1 ] 2,002: zp[2]:009 (0x09) [ scrollup1::$6 ] 1,501.5: zp[2]:015 (0x0f) [ scrollup1::$4 ] 1,001: zp[2]:017 (0x11) [ scrollup1::$5 ] 346.89: zp[2]:021 (0x15) [ scrollup1::line#2 scrollup1::line#1 ] 
+Uplift Scope [scrollup2] 2,104.5: zp[2]:004 (0x04) [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] 2,002: zp[1]:008 (0x08) [ scrollup2::c#2 scrollup2::c#1 ] 1,657.27: zp[2]:013 (0x0d) [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] 180.36: zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [scrollup3] best 26266 combination reg byte x [ scrollup3::c#2 scrollup3::c#1 ] zp[2]:6 [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] zp[2]:11 [ scrollup3::$4 ] zp[2]:19 [ scrollup3::$3 ] zp[2]:23 [ scrollup3::line#2 scrollup3::line#1 ] 
-Uplifting [scrollup1] best 25266 combination reg byte x [ scrollup1::c#2 scrollup1::c#1 ] zp[2]:9 [ scrollup1::$6 ] zp[2]:15 [ scrollup1::$4 ] zp[2]:17 [ scrollup1::$5 ] zp[2]:21 [ scrollup1::line#2 scrollup1::line#1 ] 
-Uplifting [scrollup2] best 24366 combination zp[2]:4 [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] reg byte x [ scrollup2::c#2 scrollup2::c#1 ] zp[2]:13 [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ] 
+Uplifting [scrollup3] best 26266 combination reg byte x [ scrollup3::c#2 scrollup3::c#1 ] zp[2]:006 (0x06) [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] zp[2]:011 (0x0b) [ scrollup3::$4 ] zp[2]:019 (0x13) [ scrollup3::$3 ] zp[2]:023 (0x17) [ scrollup3::line#2 scrollup3::line#1 ] 
+Uplifting [scrollup1] best 25266 combination reg byte x [ scrollup1::c#2 scrollup1::c#1 ] zp[2]:009 (0x09) [ scrollup1::$6 ] zp[2]:015 (0x0f) [ scrollup1::$4 ] zp[2]:017 (0x11) [ scrollup1::$5 ] zp[2]:021 (0x15) [ scrollup1::line#2 scrollup1::line#1 ] 
+Uplifting [scrollup2] best 24366 combination zp[2]:004 (0x04) [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] reg byte x [ scrollup2::c#2 scrollup2::c#1 ] zp[2]:013 (0x0d) [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ] 
 Uplifting [main] best 24366 combination 
 Uplifting [] best 24366 combination 
-Attempting to uplift remaining variables inzp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ]
-Uplifting [scrollup2] best 24366 combination zp[1]:25 [ scrollup2::l#4 scrollup2::l#1 ] 
-Coalescing zero page register [ zp[2]:15 [ scrollup1::$4 ] ] with [ zp[2]:9 [ scrollup1::$6 ] ] - score: 1
-Coalescing zero page register [ zp[2]:13 [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] ] with [ zp[2]:21 [ scrollup1::line#2 scrollup1::line#1 ] ]
-Coalescing zero page register [ zp[2]:23 [ scrollup3::line#2 scrollup3::line#1 ] ] with [ zp[2]:4 [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] ]
-Coalescing zero page register [ zp[2]:15 [ scrollup1::$4 scrollup1::$6 ] ] with [ zp[2]:6 [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] ]
-Coalescing zero page register [ zp[2]:19 [ scrollup3::$3 ] ] with [ zp[2]:17 [ scrollup1::$5 ] ]
-Coalescing zero page register [ zp[2]:11 [ scrollup3::$4 ] ] with [ zp[2]:13 [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ] ]
-Allocated (was zp[2]:15) zp[2]:2 [ scrollup1::$4 scrollup1::$6 scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ]
-Allocated (was zp[2]:11) zp[2]:4 [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ]
-Allocated (was zp[2]:23) zp[2]:6 [ scrollup3::line#2 scrollup3::line#1 scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ]
-Allocated (was zp[2]:19) zp[2]:8 [ scrollup3::$3 scrollup1::$5 ]
-Allocated (was zp[1]:25) zp[1]:10 [ scrollup2::l#4 scrollup2::l#1 ]
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ]
+Uplifting [scrollup2] best 24366 combination zp[1]:025 (0x19) [ scrollup2::l#4 scrollup2::l#1 ] 
+Coalescing zero page register [ zp[2]:015 (0x0f) [ scrollup1::$4 ] ] with [ zp[2]:009 (0x09) [ scrollup1::$6 ] ] - score: 1
+Coalescing zero page register [ zp[2]:013 (0x0d) [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 ] ] with [ zp[2]:021 (0x15) [ scrollup1::line#2 scrollup1::line#1 ] ]
+Coalescing zero page register [ zp[2]:023 (0x17) [ scrollup3::line#2 scrollup3::line#1 ] ] with [ zp[2]:004 (0x04) [ scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] ]
+Coalescing zero page register [ zp[2]:015 (0x0f) [ scrollup1::$4 scrollup1::$6 ] ] with [ zp[2]:006 (0x06) [ scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] ]
+Coalescing zero page register [ zp[2]:019 (0x13) [ scrollup3::$3 ] ] with [ zp[2]:017 (0x11) [ scrollup1::$5 ] ]
+Coalescing zero page register [ zp[2]:011 (0x0b) [ scrollup3::$4 ] ] with [ zp[2]:013 (0x0d) [ scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ] ]
+Re-allocated zp[2]:015 (0x0f) to zp[2]:002 (0x02) [ scrollup1::$4 scrollup1::$6 scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ] // 5527.5
+Re-allocated zp[2]:011 (0x0b) to zp[2]:004 (0x04) [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ] // 4006.1555555555556
+Re-allocated zp[2]:023 (0x17) to zp[2]:006 (0x06) [ scrollup3::line#2 scrollup3::line#1 scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ] // 2346.9
+Re-allocated zp[2]:019 (0x13) to zp[2]:008 (0x08) [ scrollup3::$3 scrollup1::$5 ] // 2002.0
+Re-allocated zp[1]:025 (0x19) to zp[1]:010 (0x0a) [ scrollup2::l#4 scrollup2::l#1 ] // 180.35714285714286
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests different ways of scrolling up the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-scroll-up.prg", type="prg", segments="Program"]
@@ -644,11 +636,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests different ways of scrolling up the screen
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call scrollup1
     // [7] phi from main to scrollup1 [phi:main->scrollup1]
   scrollup1_from_main:
@@ -677,12 +680,18 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // scrollup1
+// void scrollup1()
 scrollup1: {
-    .label __4 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label scrollup1__4 = 2
     .label line = 4
-    .label __5 = 8
-    .label __6 = 2
+    .label scrollup1__5 = 8
+    .label scrollup1__6 = 2
     // [8] phi from scrollup1 to scrollup1::@1 [phi:scrollup1->scrollup1::@1]
   __b1_from_scrollup1:
     // [8] phi scrollup1::line#2 = 0 [phi:scrollup1->scrollup1::@1#0] -- vwuz1=vwuc1 
@@ -738,31 +747,31 @@ scrollup1: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z scrollup1__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z scrollup1__4+1
     // [15] scrollup1::$5 = screen+$28 + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __4
+    lda.z scrollup1__4
     clc
     adc #<screen+$28
-    sta.z __5
-    lda.z __4+1
+    sta.z scrollup1__5
+    lda.z scrollup1__4+1
     adc #>screen+$28
-    sta.z __5+1
+    sta.z scrollup1__5+1
     // [16] scrollup1::$6 = screen + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z scrollup1__6
     clc
     adc #<screen
-    sta.z __6
-    lda.z __6+1
+    sta.z scrollup1__6
+    lda.z scrollup1__6+1
     adc #>screen
-    sta.z __6+1
+    sta.z scrollup1__6+1
     // [17] *scrollup1::$6 = *scrollup1::$5 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__5),y
+    lda (scrollup1__5),y
     ldy #0
-    sta (__6),y
+    sta (scrollup1__6),y
     // [18] scrollup1::c#1 = ++ scrollup1::c#2 -- vbuxx=_inc_vbuxx 
     inx
     // [11] phi from scrollup1::@3 to scrollup1::@2 [phi:scrollup1::@3->scrollup1::@2]
@@ -770,8 +779,14 @@ scrollup1: {
     // [11] phi scrollup1::c#2 = scrollup1::c#1 [phi:scrollup1::@3->scrollup1::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // scrollup2
+// void scrollup2()
 scrollup2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label line1 = 6
     .label line2 = 4
     .label l = $a
@@ -849,12 +864,18 @@ scrollup2: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // scrollup3
+// void scrollup3()
 scrollup3: {
+    // constants
+    // variables
+    // variables-zero-page
     .label l2 = 2
     .label line = 6
-    .label __3 = 8
-    .label __4 = 4
+    .label scrollup3__3 = 8
+    .label scrollup3__4 = 4
     // [31] phi from scrollup3 to scrollup3::@1 [phi:scrollup3->scrollup3::@1]
   __b1_from_scrollup3:
     // [31] phi scrollup3::line#2 = 0 [phi:scrollup3->scrollup3::@1#0] -- vwuz1=vwuc1 
@@ -918,23 +939,23 @@ scrollup3: {
     lda.z l2
     clc
     adc #<screen+$28
-    sta.z __3
+    sta.z scrollup3__3
     lda.z l2+1
     adc #>screen+$28
-    sta.z __3+1
+    sta.z scrollup3__3+1
     // [39] scrollup3::$4 = screen + scrollup3::l2#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z l2
     clc
     adc #<screen
-    sta.z __4
+    sta.z scrollup3__4
     lda.z l2+1
     adc #>screen
-    sta.z __4+1
+    sta.z scrollup3__4+1
     // [40] *scrollup3::$4 = *scrollup3::$3 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__3),y
+    lda (scrollup3__3),y
     ldy #0
-    sta (__4),y
+    sta (scrollup3__4),y
     // [41] scrollup3::l2#1 = ++ scrollup3::l2#2 -- vwuz1=_inc_vwuz1 
     inc.z l2
     bne !+
@@ -948,7 +969,8 @@ scrollup3: {
     // [35] phi scrollup3::c#2 = scrollup3::c#1 [phi:scrollup3::@4->scrollup3::@3#1] -- register_copy 
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1009,62 +1031,49 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const screen = (char *) 1024
-void scrollup1()
-unsigned int scrollup1::$4 // zp[2]:2 1501.5
-char *scrollup1::$5 // zp[2]:8 1001.0
-char *scrollup1::$6 // zp[2]:2 2002.0
+unsigned int scrollup1::$4 // zp[2]:002 (0x02) 1501.5
+char *scrollup1::$5 // zp[2]:008 (0x08) 1001.0
+char *scrollup1::$6 // zp[2]:002 (0x02) 2002.0
 char scrollup1::c
 char scrollup1::c#1 // reg byte x 2002.0
 char scrollup1::c#2 // reg byte x 667.3333333333334
 unsigned int scrollup1::line
-unsigned int scrollup1::line#1 // line zp[2]:4 202.0
-unsigned int scrollup1::line#2 // line zp[2]:4 144.88888888888889
-void scrollup2()
+unsigned int scrollup1::line#1 // line zp[2]:004 (0x04) 202.0
+unsigned int scrollup1::line#2 // line zp[2]:004 (0x04) 144.88888888888889
 char scrollup2::c
 char scrollup2::c#1 // reg byte x 1501.5
 char scrollup2::c#2 // reg byte x 500.5
 char scrollup2::l
-char scrollup2::l#1 // l zp[1]:10 151.5
-char scrollup2::l#4 // l zp[1]:10 28.857142857142858
+char scrollup2::l#1 // l zp[1]:010 (0x0a) 151.5
+char scrollup2::l#4 // l zp[1]:010 (0x0a) 28.857142857142858
 char *scrollup2::line1
-char *scrollup2::line1#1 // line1 zp[2]:6 350.5
-char *scrollup2::line1#2 // line1 zp[2]:6 1552.0
-char *scrollup2::line1#3 // line1 zp[2]:6 202.0
+char *scrollup2::line1#1 // line1 zp[2]:006 (0x06) 350.5
+char *scrollup2::line1#2 // line1 zp[2]:006 (0x06) 1552.0
+char *scrollup2::line1#3 // line1 zp[2]:006 (0x06) 202.0
 char *scrollup2::line2
-char *scrollup2::line2#1 // line2 zp[2]:4 420.59999999999997
-char *scrollup2::line2#2 // line2 zp[2]:4 1034.6666666666667
-char *scrollup2::line2#3 // line2 zp[2]:4 202.0
-void scrollup3()
-char *scrollup3::$3 // zp[2]:8 1001.0
-char *scrollup3::$4 // zp[2]:4 2002.0
+char *scrollup2::line2#1 // line2 zp[2]:004 (0x04) 420.59999999999997
+char *scrollup2::line2#2 // line2 zp[2]:004 (0x04) 1034.6666666666667
+char *scrollup2::line2#3 // line2 zp[2]:004 (0x04) 202.0
+char *scrollup3::$3 // zp[2]:008 (0x08) 1001.0
+char *scrollup3::$4 // zp[2]:004 (0x04) 2002.0
 char scrollup3::c
 char scrollup3::c#1 // reg byte x 2002.0
 char scrollup3::c#2 // reg byte x 500.5
 unsigned int scrollup3::l2
-unsigned int scrollup3::l2#1 // l2 zp[2]:2 1001.0
-unsigned int scrollup3::l2#2 // l2 zp[2]:2 821.0
-unsigned int scrollup3::l2#4 // l2 zp[2]:2 202.0
+unsigned int scrollup3::l2#1 // l2 zp[2]:002 (0x02) 1001.0
+unsigned int scrollup3::l2#2 // l2 zp[2]:002 (0x02) 821.0
+unsigned int scrollup3::l2#4 // l2 zp[2]:002 (0x02) 202.0
 unsigned int scrollup3::line
-unsigned int scrollup3::line#1 // line zp[2]:6 202.0
-unsigned int scrollup3::line#2 // line zp[2]:6 40.4
+unsigned int scrollup3::line#1 // line zp[2]:006 (0x06) 202.0
+unsigned int scrollup3::line#2 // line zp[2]:006 (0x06) 40.4
 
-reg byte x [ scrollup1::c#2 scrollup1::c#1 ]
-zp[1]:10 [ scrollup2::l#4 scrollup2::l#1 ]
-reg byte x [ scrollup2::c#2 scrollup2::c#1 ]
-zp[2]:6 [ scrollup3::line#2 scrollup3::line#1 scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ]
-reg byte x [ scrollup3::c#2 scrollup3::c#1 ]
-zp[2]:2 [ scrollup1::$4 scrollup1::$6 scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ]
-zp[2]:8 [ scrollup3::$3 scrollup1::$5 ]
-zp[2]:4 [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 21407
 
-  // File Comments
-// Tests different ways of scrolling up the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-scroll-up.prg", type="prg", segments="Program"]
@@ -1074,11 +1083,22 @@ Score: 21407
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests different ways of scrolling up the screen
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // scrollup1()
     // [1] call scrollup1
     // [7] phi from main to scrollup1 [phi:main->scrollup1]
@@ -1100,12 +1120,18 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // scrollup1
+// void scrollup1()
 scrollup1: {
-    .label __4 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label scrollup1__4 = 2
     .label line = 4
-    .label __5 = 8
-    .label __6 = 2
+    .label scrollup1__5 = 8
+    .label scrollup1__6 = 2
     // [8] phi from scrollup1 to scrollup1::@1 [phi:scrollup1->scrollup1::@1]
     // [8] phi scrollup1::line#2 = 0 [phi:scrollup1->scrollup1::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -1157,31 +1183,31 @@ scrollup1: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z scrollup1__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z scrollup1__4+1
     // screen[line+c] = screen[line+c+40]
     // [15] scrollup1::$5 = screen+$28 + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __4
+    lda.z scrollup1__4
     clc
     adc #<screen+$28
-    sta.z __5
-    lda.z __4+1
+    sta.z scrollup1__5
+    lda.z scrollup1__4+1
     adc #>screen+$28
-    sta.z __5+1
+    sta.z scrollup1__5+1
     // [16] scrollup1::$6 = screen + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z scrollup1__6
     clc
     adc #<screen
-    sta.z __6
-    lda.z __6+1
+    sta.z scrollup1__6
+    lda.z scrollup1__6+1
     adc #>screen
-    sta.z __6+1
+    sta.z scrollup1__6+1
     // [17] *scrollup1::$6 = *scrollup1::$5 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__5),y
-    sta (__6),y
+    lda (scrollup1__5),y
+    sta (scrollup1__6),y
     // for (byte c=0; c<40; ++c)
     // [18] scrollup1::c#1 = ++ scrollup1::c#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -1189,8 +1215,14 @@ scrollup1: {
     // [11] phi scrollup1::c#2 = scrollup1::c#1 [phi:scrollup1::@3->scrollup1::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // scrollup2
+// void scrollup2()
 scrollup2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label line1 = 6
     .label line2 = 4
     .label l = $a
@@ -1260,12 +1292,18 @@ scrollup2: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // scrollup3
+// void scrollup3()
 scrollup3: {
+    // constants
+    // variables
+    // variables-zero-page
     .label l2 = 2
     .label line = 6
-    .label __3 = 8
-    .label __4 = 4
+    .label scrollup3__3 = 8
+    .label scrollup3__4 = 4
     // [31] phi from scrollup3 to scrollup3::@1 [phi:scrollup3->scrollup3::@1]
     // [31] phi scrollup3::line#2 = 0 [phi:scrollup3->scrollup3::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -1324,22 +1362,22 @@ scrollup3: {
     lda.z l2
     clc
     adc #<screen+$28
-    sta.z __3
+    sta.z scrollup3__3
     lda.z l2+1
     adc #>screen+$28
-    sta.z __3+1
+    sta.z scrollup3__3+1
     // [39] scrollup3::$4 = screen + scrollup3::l2#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z l2
     clc
     adc #<screen
-    sta.z __4
+    sta.z scrollup3__4
     lda.z l2+1
     adc #>screen
-    sta.z __4+1
+    sta.z scrollup3__4+1
     // [40] *scrollup3::$4 = *scrollup3::$3 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__3),y
-    sta (__4),y
+    lda (scrollup3__3),y
+    sta (scrollup3__4),y
     // screen[l2++] = screen[l2+40];
     // [41] scrollup3::l2#1 = ++ scrollup3::l2#2 -- vwuz1=_inc_vwuz1 
     inc.z l2
@@ -1354,5 +1392,44 @@ scrollup3: {
     // [35] phi scrollup3::c#2 = scrollup3::c#1 [phi:scrollup3::@4->scrollup3::@3#1] -- register_copy 
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int scrollup1::$4 // zp[2]:002 (0x02) 1501.5
+char *scrollup1::$5 // zp[2]:008 (0x08) 1001.0
+char *scrollup1::$6 // zp[2]:002 (0x02) 2002.0
+char scrollup1::c#1 // reg byte x 2002.0
+char scrollup1::c#2 // reg byte x 667.3333333333334
+unsigned int scrollup1::line#1 // line zp[2]:004 (0x04) 202.0
+unsigned int scrollup1::line#2 // line zp[2]:004 (0x04) 144.88888888888889
+char scrollup2::c#1 // reg byte x 1501.5
+char scrollup2::c#2 // reg byte x 500.5
+char scrollup2::l#1 // l zp[1]:010 (0x0a) 151.5
+char scrollup2::l#4 // l zp[1]:010 (0x0a) 28.857142857142858
+char *scrollup2::line1#1 // line1 zp[2]:006 (0x06) 350.5
+char *scrollup2::line1#2 // line1 zp[2]:006 (0x06) 1552.0
+char *scrollup2::line1#3 // line1 zp[2]:006 (0x06) 202.0
+char *scrollup2::line2#1 // line2 zp[2]:004 (0x04) 420.59999999999997
+char *scrollup2::line2#2 // line2 zp[2]:004 (0x04) 1034.6666666666667
+char *scrollup2::line2#3 // line2 zp[2]:004 (0x04) 202.0
+char *scrollup3::$3 // zp[2]:008 (0x08) 1001.0
+char *scrollup3::$4 // zp[2]:004 (0x04) 2002.0
+char scrollup3::c#1 // reg byte x 2002.0
+char scrollup3::c#2 // reg byte x 500.5
+unsigned int scrollup3::l2#1 // l2 zp[2]:002 (0x02) 1001.0
+unsigned int scrollup3::l2#2 // l2 zp[2]:002 (0x02) 821.0
+unsigned int scrollup3::l2#4 // l2 zp[2]:002 (0x02) 202.0
+unsigned int scrollup3::line#1 // line zp[2]:006 (0x06) 202.0
+unsigned int scrollup3::line#2 // line zp[2]:006 (0x06) 40.4
+
+zp[1]:010 (0x0a) [ scrollup2::l#4 scrollup2::l#1 ]
+zp[2]:006 (0x06) [ scrollup3::line#2 scrollup3::line#1 scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ]
+zp[2]:002 (0x02) [ scrollup1::$4 scrollup1::$6 scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ]
+zp[2]:008 (0x08) [ scrollup3::$3 scrollup1::$5 ]
+zp[2]:004 (0x04) [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ]
+
+Maximum zeropage register consumed: 10 (0xa)
+
 

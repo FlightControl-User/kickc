@@ -590,8 +590,6 @@ __constant const char VICII_DEN = $10
 __constant char * const VICII_MEMORY = (char *)$d018
 __constant const char VICII_RSEL = 8
 __constant const char WHITE = 1
-void __start()
-unsigned int abs_u16(unsigned int w)
 char abs_u16::$0
 number abs_u16::$1
 unsigned int abs_u16::$2
@@ -611,7 +609,6 @@ unsigned int abs_u16::w#1
 unsigned int abs_u16::w#2
 unsigned int abs_u16::w#3
 unsigned int abs_u16::w#4
-void bitmap_clear(char bgcol , char fgcol)
 number bitmap_clear::$0
 char bitmap_clear::bgcol
 char bitmap_clear::bgcol#0
@@ -649,7 +646,6 @@ char *bitmap_gfx#6
 char *bitmap_gfx#7
 char *bitmap_gfx#8
 char *bitmap_gfx#9
-void bitmap_init(char *gfx , char *screen)
 bool bitmap_init::$0
 bool bitmap_init::$1
 char *bitmap_init::$10
@@ -696,7 +692,6 @@ char *bitmap_init::yoffs#1
 char *bitmap_init::yoffs#2
 char *bitmap_init::yoffs#3
 char *bitmap_init::yoffs#4
-void bitmap_line(unsigned int x1 , unsigned int y1 , unsigned int x2 , unsigned int y2)
 unsigned int bitmap_line::$0
 unsigned int bitmap_line::$10
 bool bitmap_line::$12
@@ -865,7 +860,6 @@ unsigned int bitmap_line::y2#6
 unsigned int bitmap_line::y2#7
 unsigned int bitmap_line::y2#8
 unsigned int bitmap_line::y2#9
-void bitmap_plot(unsigned int x , char y)
 unsigned int bitmap_plot::$0
 number bitmap_plot::$1
 char bitmap_plot::$2
@@ -914,14 +908,12 @@ char *bitmap_screen#6
 char *bitmap_screen#7
 char *bitmap_screen#8
 char *bitmap_screen#9
-void init_screen()
 bool init_screen::$0
 char *init_screen::c
 char *init_screen::c#0
 char *init_screen::c#1
 char *init_screen::c#2
 char *init_screen::c#3
-void lines()
 bool lines::$0
 number lines::$1
 number lines::$2
@@ -933,8 +925,6 @@ char lines::l#3
 char lines::l#4
 __constant char lines_x[LINES+1] = { $3c, $50, $6e, $50, $3c, $28, $a, $28, $3c }
 __constant char lines_y[LINES+1] = { $a, $28, $3c, $50, $6e, $50, $3c, $28, $a }
-void main()
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -974,7 +964,6 @@ void *memset::str#3
 void *memset::str#4
 void *memset::str#5
 void *memset::str#6
-unsigned int sgn_u16(unsigned int w)
 char sgn_u16::$0
 number sgn_u16::$1
 bool sgn_u16::$2
@@ -1449,9 +1438,15 @@ Adding NOP phi() at start of sgn_u16::@2
 Adding NOP phi() at start of sgn_u16::@1
 CALL GRAPH
 Calls in [main] to bitmap_init:4 bitmap_clear:6 init_screen:8 lines:11 
+Calls in [bitmap_init] to 
 Calls in [bitmap_clear] to memset:44 memset:46 
+Calls in [init_screen] to 
 Calls in [lines] to bitmap_line:64 
+Calls in [memset] to 
 Calls in [bitmap_line] to abs_u16:80 abs_u16:85 sgn_u16:92 sgn_u16:97 bitmap_plot:110 bitmap_plot:127 bitmap_plot:144 bitmap_plot:165 
+Calls in [abs_u16] to 
+Calls in [sgn_u16] to 
+Calls in [bitmap_plot] to 
 
 Created 30 initial phi equivalence classes
 Coalesced [32] bitmap_init::yoffs#7 = bitmap_init::yoffs#1
@@ -1828,7 +1823,6 @@ bitmap_plot::@return: scope:[bitmap_plot]  from bitmap_plot
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned int abs_u16(unsigned int w)
 char abs_u16::$0 // 2000002.0
 char abs_u16::$1 // 2000002.0
 unsigned int abs_u16::return
@@ -1840,12 +1834,10 @@ unsigned int abs_u16::w
 unsigned int abs_u16::w#0 // 200002.0
 unsigned int abs_u16::w#1 // 200002.0
 unsigned int abs_u16::w#2 // 800001.25
-void bitmap_clear(char bgcol , char fgcol)
 char bitmap_clear::bgcol
 char bitmap_clear::col
 char bitmap_clear::fgcol
 char *bitmap_gfx
-void bitmap_init(char *gfx , char *screen)
 char bitmap_init::$4 // 202.0
 char bitmap_init::$5 // 202.0
 char bitmap_init::$6 // 202.0
@@ -1866,7 +1858,6 @@ char *bitmap_init::yoffs
 char *bitmap_init::yoffs#1 // 202.0
 char *bitmap_init::yoffs#2 // 63.125
 char *bitmap_init::yoffs#4 // 101.0
-void bitmap_line(unsigned int x1 , unsigned int y1 , unsigned int x2 , unsigned int y2)
 unsigned int bitmap_line::dx
 unsigned int bitmap_line::dx#0 // 7510000.175000001
 unsigned int bitmap_line::dy
@@ -1909,7 +1900,6 @@ unsigned int bitmap_line::y1
 unsigned int bitmap_line::y1#0 // 16400.2
 unsigned int bitmap_line::y2
 unsigned int bitmap_line::y2#0 // 3131562.625
-void bitmap_plot(unsigned int x , char y)
 unsigned int bitmap_plot::$1 // 2.000000002E9
 char bitmap_plot::$2 // 2.000000002E9
 char *bitmap_plot::plotter
@@ -1928,16 +1918,12 @@ char bitmap_plot::y#2 // 200002.0
 char bitmap_plot::y#3 // 2.00000002E8
 char bitmap_plot::y#4 // 2.200200006E9
 char *bitmap_screen
-void init_screen()
 char *init_screen::c
 char *init_screen::c#1 // 202.0
 char *init_screen::c#2 // 134.66666666666666
-void lines()
 char lines::l
 char lines::l#1 // 20002.0
 char lines::l#2 // 10001.000000000002
-void main()
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char memset::c#4 // 125.125
 char *memset::dst
@@ -1951,7 +1937,6 @@ unsigned int memset::num#2 // 101.0
 void *memset::return
 void *memset::str
 void *memset::str#3
-unsigned int sgn_u16(unsigned int w)
 char sgn_u16::$0 // 2000002.0
 char sgn_u16::$1 // 2000002.0
 unsigned int sgn_u16::return
@@ -2049,69 +2034,69 @@ Complete equivalence classes
 [ bitmap_plot::$1 ]
 [ bitmap_plot::plotter#1 ]
 [ bitmap_plot::$2 ]
-Allocated zp[1]:2 [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ]
-Allocated zp[2]:3 [ bitmap_plot::$1 ]
-Allocated zp[1]:5 [ bitmap_plot::$2 ]
-Allocated zp[2]:6 [ bitmap_plot::plotter#1 ]
-Allocated zp[2]:8 [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ]
-Allocated zp[2]:10 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ]
-Allocated zp[2]:12 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ]
-Allocated zp[2]:14 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ]
-Allocated zp[2]:16 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ]
-Allocated zp[2]:18 [ bitmap_plot::plotter#0 ]
-Allocated zp[2]:20 [ bitmap_line::dy#0 ]
-Allocated zp[2]:22 [ bitmap_line::sy#0 ]
-Allocated zp[2]:24 [ bitmap_line::dx#0 ]
-Allocated zp[2]:26 [ bitmap_line::sx#0 ]
-Allocated zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ]
-Allocated zp[2]:30 [ bitmap_line::y2#0 ]
-Allocated zp[2]:32 [ bitmap_line::x2#0 ]
-Allocated zp[1]:34 [ abs_u16::$0 ]
-Allocated zp[1]:35 [ abs_u16::$1 ]
-Allocated zp[1]:36 [ sgn_u16::$0 ]
-Allocated zp[1]:37 [ sgn_u16::$1 ]
-Allocated zp[2]:38 [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ]
-Allocated zp[2]:40 [ abs_u16::return#0 ]
-Allocated zp[2]:42 [ abs_u16::return#1 ]
-Allocated zp[2]:44 [ sgn_u16::return#0 ]
-Allocated zp[2]:46 [ sgn_u16::return#1 ]
-Allocated zp[2]:48 [ sgn_u16::return#4 ]
-Allocated zp[1]:50 [ lines::l#2 lines::l#1 ]
-Allocated zp[2]:51 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
-Allocated zp[2]:53 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ]
-Allocated zp[2]:55 [ init_screen::c#2 init_screen::c#1 ]
-Allocated zp[1]:57 [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ]
-Allocated zp[1]:58 [ bitmap_init::x#2 bitmap_init::x#1 ]
-Allocated zp[1]:59 [ bitmap_init::y#2 bitmap_init::y#1 ]
-Allocated zp[1]:60 [ bitmap_init::$4 ]
-Allocated zp[1]:61 [ bitmap_init::$5 ]
-Allocated zp[1]:62 [ bitmap_init::$6 ]
-Allocated zp[2]:63 [ memset::end#0 ]
-Allocated zp[1]:65 [ memset::c#4 ]
-Allocated zp[2]:66 [ memset::num#2 ]
-Allocated zp[1]:68 [ bitmap_init::$7 ]
-Allocated zp[2]:69 [ memset::str#3 ]
+Allocated to zp[1]:002 (0x02) [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] // 2.600600014E9
+Allocated to zp[2]:003 (0x03) [ bitmap_plot::$1 ] // 2.000000002E9
+Allocated to zp[1]:005 (0x05) [ bitmap_plot::$2 ] // 2.000000002E9
+Allocated to zp[2]:006 (0x06) [ bitmap_plot::plotter#1 ] // 1.5000000015E9
+Allocated to zp[2]:008 (0x08) [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] // 7.502500055E8
+Allocated to zp[2]:010 (0x0a) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] // 6.894454085257144E8
+Allocated to zp[2]:012 (0x0c) [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] // 5.500556918071429E8
+Allocated to zp[2]:014 (0x0e) [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] // 5.235533407666667E8
+Allocated to zp[2]:016 (0x10) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] // 5.2355334076666665E8
+Allocated to zp[2]:018 (0x12) [ bitmap_plot::plotter#0 ] // 5.000000005E8
+Allocated to zp[2]:020 (0x14) [ bitmap_line::dy#0 ] // 8344444.63888889
+Allocated to zp[2]:022 (0x16) [ bitmap_line::sy#0 ] // 7696153.961538462
+Allocated to zp[2]:024 (0x18) [ bitmap_line::dx#0 ] // 7510000.175000001
+Allocated to zp[2]:026 (0x1a) [ bitmap_line::sx#0 ] // 6670000.1
+Allocated to zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] // 3750008.25
+Allocated to zp[2]:030 (0x1e) [ bitmap_line::y2#0 ] // 3131562.625
+Allocated to zp[2]:032 (0x20) [ bitmap_line::x2#0 ] // 3036666.7878787876
+Allocated to zp[1]:034 (0x22) [ abs_u16::$0 ] // 2000002.0
+Allocated to zp[1]:035 (0x23) [ abs_u16::$1 ] // 2000002.0
+Allocated to zp[1]:036 (0x24) [ sgn_u16::$0 ] // 2000002.0
+Allocated to zp[1]:037 (0x25) [ sgn_u16::$1 ] // 2000002.0
+Allocated to zp[2]:038 (0x26) [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] // 1600007.0
+Allocated to zp[2]:040 (0x28) [ abs_u16::return#0 ] // 200002.0
+Allocated to zp[2]:042 (0x2a) [ abs_u16::return#1 ] // 200002.0
+Allocated to zp[2]:044 (0x2c) [ sgn_u16::return#0 ] // 200002.0
+Allocated to zp[2]:046 (0x2e) [ sgn_u16::return#1 ] // 200002.0
+Allocated to zp[2]:048 (0x30) [ sgn_u16::return#4 ] // 50000.5
+Allocated to zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ] // 30003.0
+Allocated to zp[2]:051 (0x33) [ memset::dst#2 memset::dst#4 memset::dst#1 ] // 3572.3333333333335
+Allocated to zp[2]:053 (0x35) [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] // 366.125
+Allocated to zp[2]:055 (0x37) [ init_screen::c#2 init_screen::c#1 ] // 336.66666666666663
+Allocated to zp[1]:057 (0x39) [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] // 319.8333333333333
+Allocated to zp[1]:058 (0x3a) [ bitmap_init::x#2 bitmap_init::x#1 ] // 202.0
+Allocated to zp[1]:059 (0x3b) [ bitmap_init::y#2 bitmap_init::y#1 ] // 202.0
+Allocated to zp[1]:060 (0x3c) [ bitmap_init::$4 ] // 202.0
+Allocated to zp[1]:061 (0x3d) [ bitmap_init::$5 ] // 202.0
+Allocated to zp[1]:062 (0x3e) [ bitmap_init::$6 ] // 202.0
+Allocated to zp[2]:063 (0x3f) [ memset::end#0 ] // 183.66666666666669
+Allocated to zp[1]:065 (0x41) [ memset::c#4 ] // 125.125
+Allocated to zp[2]:066 (0x42) [ memset::num#2 ] // 101.0
+Allocated to zp[1]:068 (0x44) [ bitmap_init::$7 ] // 50.5
+Allocated to zp[2]:069 (0x45) [ memset::str#3 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BG_COLOR) = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [28] bitmap_init::yoffs#1 = bitmap_init::yoffs#2 + (unsigned int)$28*8 [ bitmap_init::y#2 bitmap_init::yoffs#1 ] ( bitmap_init:4 [ bitmap_init::y#2 bitmap_init::yoffs#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:59 [ bitmap_init::y#2 bitmap_init::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:059 (0x3b) [ bitmap_init::y#2 bitmap_init::y#1 ]
 Statement [40] if(init_screen::c#2!=SCREEN+$400) goto init_screen::@2 [ init_screen::c#2 ] ( init_screen:8 [ init_screen::c#2 ] { }  ) always clobbers reg byte a 
 Statement [42] *init_screen::c#2 = $14 [ init_screen::c#2 ] ( init_screen:8 [ init_screen::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [48] bitmap_line::x1#0 = lines_x[lines::l#2] [ lines::l#2 bitmap_line::x1#0 ] ( lines:10 [ lines::l#2 bitmap_line::x1#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:50 [ lines::l#2 lines::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ]
 Statement [49] bitmap_line::y1#0 = lines_y[lines::l#2] [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 ] ( lines:10 [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 ] { }  ) always clobbers reg byte a 
 Statement [50] bitmap_line::x2#0 = (lines_x+1)[lines::l#2] [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 ] ( lines:10 [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 ] { }  ) always clobbers reg byte a 
 Statement [51] bitmap_line::y2#0 = (lines_y+1)[lines::l#2] [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 ] ( lines:10 [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 ] { }  ) always clobbers reg byte a 
 Statement [55] if(memset::num#2<=0) goto memset::@return [ memset::num#2 memset::str#3 memset::c#4 ] ( bitmap_clear:6::memset:34 [ memset::num#2 memset::str#3 memset::c#4 ] { }  bitmap_clear:6::memset:36 [ memset::num#2 memset::str#3 memset::c#4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:65 [ memset::c#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:065 (0x41) [ memset::c#4 ]
 Statement [56] memset::end#0 = (char *)memset::str#3 + memset::num#2 [ memset::str#3 memset::c#4 memset::end#0 ] ( bitmap_clear:6::memset:34 [ memset::str#3 memset::c#4 memset::end#0 ] { }  bitmap_clear:6::memset:36 [ memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
 Statement [57] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( bitmap_clear:6::memset:34 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  bitmap_clear:6::memset:36 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
 Statement [59] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( bitmap_clear:6::memset:34 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  bitmap_clear:6::memset:36 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [61] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( bitmap_clear:6::memset:34 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  bitmap_clear:6::memset:36 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:65 [ memset::c#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:065 (0x41) [ memset::c#4 ]
 Statement [63] abs_u16::w#0 = bitmap_line::x2#0 - bitmap_line::x1#0 [ bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 abs_u16::w#0 ] ( lines:10::bitmap_line:52 [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 abs_u16::w#0 ] { { abs_u16::w#0 = abs_u16::w#2 } { abs_u16::return#0 = abs_u16::return#4 } }  ) always clobbers reg byte a 
 Statement [65] abs_u16::return#0 = abs_u16::return#4 [ bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 abs_u16::return#0 ] ( lines:10::bitmap_line:52 [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 abs_u16::return#0 ] { { abs_u16::w#0 = abs_u16::w#2 } { abs_u16::return#0 = abs_u16::return#4 } }  ) always clobbers reg byte a 
 Statement [66] bitmap_line::dx#0 = abs_u16::return#0 [ bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 bitmap_line::dx#0 ] ( lines:10::bitmap_line:52 [ lines::l#2 bitmap_line::x1#0 bitmap_line::y1#0 bitmap_line::x2#0 bitmap_line::y2#0 bitmap_line::dx#0 ] { { abs_u16::w#1 = abs_u16::w#2 } { abs_u16::return#1 = abs_u16::return#4 } }  ) always clobbers reg byte a 
@@ -2150,7 +2135,7 @@ Statement [129] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bi
 Statement [130] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 [ bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] ( lines:10::bitmap_line:52::bitmap_plot:86 [ lines::l#2 bitmap_line::y2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#13 bitmap_line::y#4 bitmap_line::e#3 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#1 = bitmap_plot::y#4 } { bitmap_plot::x#1 = bitmap_plot::x#4 bitmap_line::x#13 } }  lines:10::bitmap_line:52::bitmap_plot:97 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#2 = bitmap_plot::y#4 } { bitmap_plot::x#2 = bitmap_plot::x#4 bitmap_line::x#6 } }  lines:10::bitmap_line:52::bitmap_plot:103 [ lines::l#2 bitmap_line::x2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#7 bitmap_line::y#15 bitmap_line::e1#3 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#3 = bitmap_plot::y#4 } { bitmap_plot::x#3 = bitmap_plot::x#4 bitmap_line::x#7 } }  lines:10::bitmap_line:52::bitmap_plot:113 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#0 = bitmap_plot::y#4 } { bitmap_plot::x#0 = bitmap_plot::x#4 bitmap_line::x1#0 } }  ) always clobbers reg byte a 
 Statement [131] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 [ bitmap_plot::x#4 bitmap_plot::plotter#1 ] ( lines:10::bitmap_line:52::bitmap_plot:86 [ lines::l#2 bitmap_line::y2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#13 bitmap_line::y#4 bitmap_line::e#3 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#1 = bitmap_plot::y#4 } { bitmap_plot::x#1 = bitmap_plot::x#4 bitmap_line::x#13 } }  lines:10::bitmap_line:52::bitmap_plot:97 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#2 = bitmap_plot::y#4 } { bitmap_plot::x#2 = bitmap_plot::x#4 bitmap_line::x#6 } }  lines:10::bitmap_line:52::bitmap_plot:103 [ lines::l#2 bitmap_line::x2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#7 bitmap_line::y#15 bitmap_line::e1#3 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#3 = bitmap_plot::y#4 } { bitmap_plot::x#3 = bitmap_plot::x#4 bitmap_line::x#7 } }  lines:10::bitmap_line:52::bitmap_plot:113 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#0 = bitmap_plot::y#4 } { bitmap_plot::x#0 = bitmap_plot::x#4 bitmap_line::x1#0 } }  ) always clobbers reg byte a 
 Statement [133] *bitmap_plot::plotter#1 = *bitmap_plot::plotter#1 | bitmap_plot_bit[bitmap_plot::$2] [ ] ( lines:10::bitmap_line:52::bitmap_plot:86 [ lines::l#2 bitmap_line::y2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#13 bitmap_line::y#4 bitmap_line::e#3 ] { { bitmap_plot::y#1 = bitmap_plot::y#4 } { bitmap_plot::x#1 = bitmap_plot::x#4 bitmap_line::x#13 } }  lines:10::bitmap_line:52::bitmap_plot:97 [ lines::l#2 ] { { bitmap_plot::y#2 = bitmap_plot::y#4 } { bitmap_plot::x#2 = bitmap_plot::x#4 bitmap_line::x#6 } }  lines:10::bitmap_line:52::bitmap_plot:103 [ lines::l#2 bitmap_line::x2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#7 bitmap_line::y#15 bitmap_line::e1#3 ] { { bitmap_plot::y#3 = bitmap_plot::y#4 } { bitmap_plot::x#3 = bitmap_plot::x#4 bitmap_line::x#7 } }  lines:10::bitmap_line:52::bitmap_plot:113 [ lines::l#2 ] { { bitmap_plot::y#0 = bitmap_plot::y#4 } { bitmap_plot::x#0 = bitmap_plot::x#4 bitmap_line::x1#0 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:50 [ lines::l#2 lines::l#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ]
 Statement [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BG_COLOR) = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -2206,58 +2191,58 @@ Statement [129] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bi
 Statement [130] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 [ bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] ( lines:10::bitmap_line:52::bitmap_plot:86 [ lines::l#2 bitmap_line::y2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#13 bitmap_line::y#4 bitmap_line::e#3 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#1 = bitmap_plot::y#4 } { bitmap_plot::x#1 = bitmap_plot::x#4 bitmap_line::x#13 } }  lines:10::bitmap_line:52::bitmap_plot:97 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#2 = bitmap_plot::y#4 } { bitmap_plot::x#2 = bitmap_plot::x#4 bitmap_line::x#6 } }  lines:10::bitmap_line:52::bitmap_plot:103 [ lines::l#2 bitmap_line::x2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#7 bitmap_line::y#15 bitmap_line::e1#3 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#3 = bitmap_plot::y#4 } { bitmap_plot::x#3 = bitmap_plot::x#4 bitmap_line::x#7 } }  lines:10::bitmap_line:52::bitmap_plot:113 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#0 bitmap_plot::$1 ] { { bitmap_plot::y#0 = bitmap_plot::y#4 } { bitmap_plot::x#0 = bitmap_plot::x#4 bitmap_line::x1#0 } }  ) always clobbers reg byte a 
 Statement [131] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 [ bitmap_plot::x#4 bitmap_plot::plotter#1 ] ( lines:10::bitmap_line:52::bitmap_plot:86 [ lines::l#2 bitmap_line::y2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#13 bitmap_line::y#4 bitmap_line::e#3 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#1 = bitmap_plot::y#4 } { bitmap_plot::x#1 = bitmap_plot::x#4 bitmap_line::x#13 } }  lines:10::bitmap_line:52::bitmap_plot:97 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#2 = bitmap_plot::y#4 } { bitmap_plot::x#2 = bitmap_plot::x#4 bitmap_line::x#6 } }  lines:10::bitmap_line:52::bitmap_plot:103 [ lines::l#2 bitmap_line::x2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#7 bitmap_line::y#15 bitmap_line::e1#3 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#3 = bitmap_plot::y#4 } { bitmap_plot::x#3 = bitmap_plot::x#4 bitmap_line::x#7 } }  lines:10::bitmap_line:52::bitmap_plot:113 [ lines::l#2 bitmap_plot::x#4 bitmap_plot::plotter#1 ] { { bitmap_plot::y#0 = bitmap_plot::y#4 } { bitmap_plot::x#0 = bitmap_plot::x#4 bitmap_line::x1#0 } }  ) always clobbers reg byte a 
 Statement [133] *bitmap_plot::plotter#1 = *bitmap_plot::plotter#1 | bitmap_plot_bit[bitmap_plot::$2] [ ] ( lines:10::bitmap_line:52::bitmap_plot:86 [ lines::l#2 bitmap_line::y2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#13 bitmap_line::y#4 bitmap_line::e#3 ] { { bitmap_plot::y#1 = bitmap_plot::y#4 } { bitmap_plot::x#1 = bitmap_plot::x#4 bitmap_line::x#13 } }  lines:10::bitmap_line:52::bitmap_plot:97 [ lines::l#2 ] { { bitmap_plot::y#2 = bitmap_plot::y#4 } { bitmap_plot::x#2 = bitmap_plot::x#4 bitmap_line::x#6 } }  lines:10::bitmap_line:52::bitmap_plot:103 [ lines::l#2 bitmap_line::x2#0 bitmap_line::dx#0 bitmap_line::dy#0 bitmap_line::sx#0 bitmap_line::sy#0 bitmap_line::x#7 bitmap_line::y#15 bitmap_line::e1#3 ] { { bitmap_plot::y#3 = bitmap_plot::y#4 } { bitmap_plot::x#3 = bitmap_plot::x#4 bitmap_line::x#7 } }  lines:10::bitmap_line:52::bitmap_plot:113 [ lines::l#2 ] { { bitmap_plot::y#0 = bitmap_plot::y#4 } { bitmap_plot::x#0 = bitmap_plot::x#4 bitmap_line::x1#0 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:57 [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] : zp[1]:57 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:58 [ bitmap_init::x#2 bitmap_init::x#1 ] : zp[1]:58 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:59 [ bitmap_init::y#2 bitmap_init::y#1 ] : zp[1]:59 , reg byte x , reg byte y , 
-Potential registers zp[2]:53 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] : zp[2]:53 , 
-Potential registers zp[2]:55 [ init_screen::c#2 init_screen::c#1 ] : zp[2]:55 , 
-Potential registers zp[1]:50 [ lines::l#2 lines::l#1 ] : zp[1]:50 , reg byte x , 
-Potential registers zp[2]:66 [ memset::num#2 ] : zp[2]:66 , 
-Potential registers zp[2]:69 [ memset::str#3 ] : zp[2]:69 , 
-Potential registers zp[1]:65 [ memset::c#4 ] : zp[1]:65 , reg byte x , 
-Potential registers zp[2]:51 [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:51 , 
-Potential registers zp[2]:16 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] : zp[2]:16 , 
-Potential registers zp[2]:10 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] : zp[2]:14 , 
-Potential registers zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] : zp[2]:28 , 
-Potential registers zp[2]:38 [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] : zp[2]:38 , 
-Potential registers zp[2]:48 [ sgn_u16::return#4 ] : zp[2]:48 , 
-Potential registers zp[1]:2 [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:8 [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] : zp[2]:8 , 
-Potential registers zp[1]:68 [ bitmap_init::$7 ] : zp[1]:68 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:60 [ bitmap_init::$4 ] : zp[1]:60 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:61 [ bitmap_init::$5 ] : zp[1]:61 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:62 [ bitmap_init::$6 ] : zp[1]:62 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:32 [ bitmap_line::x2#0 ] : zp[2]:32 , 
-Potential registers zp[2]:30 [ bitmap_line::y2#0 ] : zp[2]:30 , 
-Potential registers zp[2]:63 [ memset::end#0 ] : zp[2]:63 , 
-Potential registers zp[2]:40 [ abs_u16::return#0 ] : zp[2]:40 , 
-Potential registers zp[2]:24 [ bitmap_line::dx#0 ] : zp[2]:24 , 
-Potential registers zp[2]:42 [ abs_u16::return#1 ] : zp[2]:42 , 
-Potential registers zp[2]:20 [ bitmap_line::dy#0 ] : zp[2]:20 , 
-Potential registers zp[2]:44 [ sgn_u16::return#0 ] : zp[2]:44 , 
-Potential registers zp[2]:26 [ bitmap_line::sx#0 ] : zp[2]:26 , 
-Potential registers zp[2]:46 [ sgn_u16::return#1 ] : zp[2]:46 , 
-Potential registers zp[2]:22 [ bitmap_line::sy#0 ] : zp[2]:22 , 
-Potential registers zp[1]:34 [ abs_u16::$0 ] : zp[1]:34 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:35 [ abs_u16::$1 ] : zp[1]:35 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:36 [ sgn_u16::$0 ] : zp[1]:36 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:37 [ sgn_u16::$1 ] : zp[1]:37 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:18 [ bitmap_plot::plotter#0 ] : zp[2]:18 , 
-Potential registers zp[2]:3 [ bitmap_plot::$1 ] : zp[2]:3 , 
-Potential registers zp[2]:6 [ bitmap_plot::plotter#1 ] : zp[2]:6 , 
-Potential registers zp[1]:5 [ bitmap_plot::$2 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:057 (0x39) [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] : zp[1]:057 (0x39) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:058 (0x3a) [ bitmap_init::x#2 bitmap_init::x#1 ] : zp[1]:058 (0x3a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:059 (0x3b) [ bitmap_init::y#2 bitmap_init::y#1 ] : zp[1]:059 (0x3b) , reg byte x , reg byte y , 
+Potential registers zp[2]:053 (0x35) [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] : zp[2]:053 (0x35) , 
+Potential registers zp[2]:055 (0x37) [ init_screen::c#2 init_screen::c#1 ] : zp[2]:055 (0x37) , 
+Potential registers zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ] : zp[1]:050 (0x32) , reg byte x , 
+Potential registers zp[2]:066 (0x42) [ memset::num#2 ] : zp[2]:066 (0x42) , 
+Potential registers zp[2]:069 (0x45) [ memset::str#3 ] : zp[2]:069 (0x45) , 
+Potential registers zp[1]:065 (0x41) [ memset::c#4 ] : zp[1]:065 (0x41) , reg byte x , 
+Potential registers zp[2]:051 (0x33) [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:051 (0x33) , 
+Potential registers zp[2]:016 (0x10) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:010 (0x0a) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] : zp[2]:028 (0x1c) , 
+Potential registers zp[2]:038 (0x26) [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] : zp[2]:038 (0x26) , 
+Potential registers zp[2]:048 (0x30) [ sgn_u16::return#4 ] : zp[2]:048 (0x30) , 
+Potential registers zp[1]:002 (0x02) [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:008 (0x08) [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:068 (0x44) [ bitmap_init::$7 ] : zp[1]:068 (0x44) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:060 (0x3c) [ bitmap_init::$4 ] : zp[1]:060 (0x3c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:061 (0x3d) [ bitmap_init::$5 ] : zp[1]:061 (0x3d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:062 (0x3e) [ bitmap_init::$6 ] : zp[1]:062 (0x3e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:032 (0x20) [ bitmap_line::x2#0 ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:030 (0x1e) [ bitmap_line::y2#0 ] : zp[2]:030 (0x1e) , 
+Potential registers zp[2]:063 (0x3f) [ memset::end#0 ] : zp[2]:063 (0x3f) , 
+Potential registers zp[2]:040 (0x28) [ abs_u16::return#0 ] : zp[2]:040 (0x28) , 
+Potential registers zp[2]:024 (0x18) [ bitmap_line::dx#0 ] : zp[2]:024 (0x18) , 
+Potential registers zp[2]:042 (0x2a) [ abs_u16::return#1 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[2]:020 (0x14) [ bitmap_line::dy#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:044 (0x2c) [ sgn_u16::return#0 ] : zp[2]:044 (0x2c) , 
+Potential registers zp[2]:026 (0x1a) [ bitmap_line::sx#0 ] : zp[2]:026 (0x1a) , 
+Potential registers zp[2]:046 (0x2e) [ sgn_u16::return#1 ] : zp[2]:046 (0x2e) , 
+Potential registers zp[2]:022 (0x16) [ bitmap_line::sy#0 ] : zp[2]:022 (0x16) , 
+Potential registers zp[1]:034 (0x22) [ abs_u16::$0 ] : zp[1]:034 (0x22) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:035 (0x23) [ abs_u16::$1 ] : zp[1]:035 (0x23) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:036 (0x24) [ sgn_u16::$0 ] : zp[1]:036 (0x24) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:037 (0x25) [ sgn_u16::$1 ] : zp[1]:037 (0x25) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:018 (0x12) [ bitmap_plot::plotter#0 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:003 (0x03) [ bitmap_plot::$1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:006 (0x06) [ bitmap_plot::plotter#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[1]:005 (0x05) [ bitmap_plot::$2 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [bitmap_plot] 2,600,600,014: zp[1]:2 [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] 2,000,000,002: zp[2]:3 [ bitmap_plot::$1 ] 2,000,000,002: zp[1]:5 [ bitmap_plot::$2 ] 1,500,000,001.5: zp[2]:6 [ bitmap_plot::plotter#1 ] 750,250,005.5: zp[2]:8 [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] 500,000,000.5: zp[2]:18 [ bitmap_plot::plotter#0 ] 
-Uplift Scope [bitmap_line] 689,445,408.53: zp[2]:10 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] 550,055,691.81: zp[2]:12 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] 523,553,340.77: zp[2]:14 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] 523,553,340.77: zp[2]:16 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] 8,344,444.64: zp[2]:20 [ bitmap_line::dy#0 ] 7,696,153.96: zp[2]:22 [ bitmap_line::sy#0 ] 7,510,000.18: zp[2]:24 [ bitmap_line::dx#0 ] 6,670,000.1: zp[2]:26 [ bitmap_line::sx#0 ] 3,131,562.62: zp[2]:30 [ bitmap_line::y2#0 ] 3,036,666.79: zp[2]:32 [ bitmap_line::x2#0 ] 
-Uplift Scope [abs_u16] 3,750,008.25: zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] 2,000,002: zp[1]:34 [ abs_u16::$0 ] 2,000,002: zp[1]:35 [ abs_u16::$1 ] 200,002: zp[2]:40 [ abs_u16::return#0 ] 200,002: zp[2]:42 [ abs_u16::return#1 ] 
-Uplift Scope [sgn_u16] 2,000,002: zp[1]:36 [ sgn_u16::$0 ] 2,000,002: zp[1]:37 [ sgn_u16::$1 ] 1,600,007: zp[2]:38 [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] 200,002: zp[2]:44 [ sgn_u16::return#0 ] 200,002: zp[2]:46 [ sgn_u16::return#1 ] 50,000.5: zp[2]:48 [ sgn_u16::return#4 ] 
-Uplift Scope [lines] 30,003: zp[1]:50 [ lines::l#2 lines::l#1 ] 
-Uplift Scope [memset] 3,572.33: zp[2]:51 [ memset::dst#2 memset::dst#4 memset::dst#1 ] 183.67: zp[2]:63 [ memset::end#0 ] 125.12: zp[1]:65 [ memset::c#4 ] 101: zp[2]:66 [ memset::num#2 ] 0: zp[2]:69 [ memset::str#3 ] 
-Uplift Scope [bitmap_init] 366.12: zp[2]:53 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] 319.83: zp[1]:57 [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] 202: zp[1]:58 [ bitmap_init::x#2 bitmap_init::x#1 ] 202: zp[1]:59 [ bitmap_init::y#2 bitmap_init::y#1 ] 202: zp[1]:60 [ bitmap_init::$4 ] 202: zp[1]:61 [ bitmap_init::$5 ] 202: zp[1]:62 [ bitmap_init::$6 ] 50.5: zp[1]:68 [ bitmap_init::$7 ] 
-Uplift Scope [init_screen] 336.67: zp[2]:55 [ init_screen::c#2 init_screen::c#1 ] 
+Uplift Scope [bitmap_plot] 2,600,600,014: zp[1]:002 (0x02) [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] 2,000,000,002: zp[2]:003 (0x03) [ bitmap_plot::$1 ] 2,000,000,002: zp[1]:005 (0x05) [ bitmap_plot::$2 ] 1,500,000,001.5: zp[2]:006 (0x06) [ bitmap_plot::plotter#1 ] 750,250,005.5: zp[2]:008 (0x08) [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] 500,000,000.5: zp[2]:018 (0x12) [ bitmap_plot::plotter#0 ] 
+Uplift Scope [bitmap_line] 689,445,408.53: zp[2]:010 (0x0a) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] 550,055,691.81: zp[2]:012 (0x0c) [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] 523,553,340.77: zp[2]:014 (0x0e) [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] 523,553,340.77: zp[2]:016 (0x10) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] 8,344,444.64: zp[2]:020 (0x14) [ bitmap_line::dy#0 ] 7,696,153.96: zp[2]:022 (0x16) [ bitmap_line::sy#0 ] 7,510,000.18: zp[2]:024 (0x18) [ bitmap_line::dx#0 ] 6,670,000.1: zp[2]:026 (0x1a) [ bitmap_line::sx#0 ] 3,131,562.62: zp[2]:030 (0x1e) [ bitmap_line::y2#0 ] 3,036,666.79: zp[2]:032 (0x20) [ bitmap_line::x2#0 ] 
+Uplift Scope [abs_u16] 3,750,008.25: zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] 2,000,002: zp[1]:034 (0x22) [ abs_u16::$0 ] 2,000,002: zp[1]:035 (0x23) [ abs_u16::$1 ] 200,002: zp[2]:040 (0x28) [ abs_u16::return#0 ] 200,002: zp[2]:042 (0x2a) [ abs_u16::return#1 ] 
+Uplift Scope [sgn_u16] 2,000,002: zp[1]:036 (0x24) [ sgn_u16::$0 ] 2,000,002: zp[1]:037 (0x25) [ sgn_u16::$1 ] 1,600,007: zp[2]:038 (0x26) [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] 200,002: zp[2]:044 (0x2c) [ sgn_u16::return#0 ] 200,002: zp[2]:046 (0x2e) [ sgn_u16::return#1 ] 50,000.5: zp[2]:048 (0x30) [ sgn_u16::return#4 ] 
+Uplift Scope [lines] 30,003: zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ] 
+Uplift Scope [memset] 3,572.33: zp[2]:051 (0x33) [ memset::dst#2 memset::dst#4 memset::dst#1 ] 183.67: zp[2]:063 (0x3f) [ memset::end#0 ] 125.12: zp[1]:065 (0x41) [ memset::c#4 ] 101: zp[2]:066 (0x42) [ memset::num#2 ] 0: zp[2]:069 (0x45) [ memset::str#3 ] 
+Uplift Scope [bitmap_init] 366.12: zp[2]:053 (0x35) [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] 319.83: zp[1]:057 (0x39) [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] 202: zp[1]:058 (0x3a) [ bitmap_init::x#2 bitmap_init::x#1 ] 202: zp[1]:059 (0x3b) [ bitmap_init::y#2 bitmap_init::y#1 ] 202: zp[1]:060 (0x3c) [ bitmap_init::$4 ] 202: zp[1]:061 (0x3d) [ bitmap_init::$5 ] 202: zp[1]:062 (0x3e) [ bitmap_init::$6 ] 50.5: zp[1]:068 (0x44) [ bitmap_init::$7 ] 
+Uplift Scope [init_screen] 336.67: zp[2]:055 (0x37) [ init_screen::c#2 init_screen::c#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -2265,67 +2250,60 @@ Uplift Scope [bitmap_clear]
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [bitmap_plot] best 297378 combination reg byte x [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] zp[2]:3 [ bitmap_plot::$1 ] reg byte x [ bitmap_plot::$2 ] zp[2]:6 [ bitmap_plot::plotter#1 ] zp[2]:8 [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] zp[2]:18 [ bitmap_plot::plotter#0 ] 
-Uplifting [bitmap_line] best 297378 combination zp[2]:10 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] zp[2]:12 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] zp[2]:14 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] zp[2]:16 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] zp[2]:20 [ bitmap_line::dy#0 ] zp[2]:22 [ bitmap_line::sy#0 ] zp[2]:24 [ bitmap_line::dx#0 ] zp[2]:26 [ bitmap_line::sx#0 ] zp[2]:30 [ bitmap_line::y2#0 ] zp[2]:32 [ bitmap_line::x2#0 ] 
-Uplifting [abs_u16] best 297368 combination zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] reg byte a [ abs_u16::$0 ] reg byte a [ abs_u16::$1 ] zp[2]:40 [ abs_u16::return#0 ] zp[2]:42 [ abs_u16::return#1 ] 
-Uplifting [sgn_u16] best 297358 combination reg byte a [ sgn_u16::$0 ] reg byte a [ sgn_u16::$1 ] zp[2]:38 [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] zp[2]:44 [ sgn_u16::return#0 ] zp[2]:46 [ sgn_u16::return#1 ] zp[2]:48 [ sgn_u16::return#4 ] 
-Uplifting [lines] best 297358 combination zp[1]:50 [ lines::l#2 lines::l#1 ] 
-Uplifting [memset] best 297342 combination zp[2]:51 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:63 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:66 [ memset::num#2 ] zp[2]:69 [ memset::str#3 ] 
-Uplifting [bitmap_init] best 296892 combination zp[2]:53 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] reg byte a [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] reg byte x [ bitmap_init::x#2 bitmap_init::x#1 ] reg byte x [ bitmap_init::y#2 bitmap_init::y#1 ] reg byte a [ bitmap_init::$4 ] zp[1]:61 [ bitmap_init::$5 ] zp[1]:62 [ bitmap_init::$6 ] zp[1]:68 [ bitmap_init::$7 ] 
+Uplifting [bitmap_plot] best 297378 combination reg byte x [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ] zp[2]:003 (0x03) [ bitmap_plot::$1 ] reg byte x [ bitmap_plot::$2 ] zp[2]:006 (0x06) [ bitmap_plot::plotter#1 ] zp[2]:008 (0x08) [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] zp[2]:018 (0x12) [ bitmap_plot::plotter#0 ] 
+Uplifting [bitmap_line] best 297378 combination zp[2]:010 (0x0a) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] zp[2]:012 (0x0c) [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] zp[2]:014 (0x0e) [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] zp[2]:016 (0x10) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] zp[2]:020 (0x14) [ bitmap_line::dy#0 ] zp[2]:022 (0x16) [ bitmap_line::sy#0 ] zp[2]:024 (0x18) [ bitmap_line::dx#0 ] zp[2]:026 (0x1a) [ bitmap_line::sx#0 ] zp[2]:030 (0x1e) [ bitmap_line::y2#0 ] zp[2]:032 (0x20) [ bitmap_line::x2#0 ] 
+Uplifting [abs_u16] best 297368 combination zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] reg byte a [ abs_u16::$0 ] reg byte a [ abs_u16::$1 ] zp[2]:040 (0x28) [ abs_u16::return#0 ] zp[2]:042 (0x2a) [ abs_u16::return#1 ] 
+Uplifting [sgn_u16] best 297358 combination reg byte a [ sgn_u16::$0 ] reg byte a [ sgn_u16::$1 ] zp[2]:038 (0x26) [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] zp[2]:044 (0x2c) [ sgn_u16::return#0 ] zp[2]:046 (0x2e) [ sgn_u16::return#1 ] zp[2]:048 (0x30) [ sgn_u16::return#4 ] 
+Uplifting [lines] best 297358 combination zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ] 
+Uplifting [memset] best 297342 combination zp[2]:051 (0x33) [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:063 (0x3f) [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:066 (0x42) [ memset::num#2 ] zp[2]:069 (0x45) [ memset::str#3 ] 
+Uplifting [bitmap_init] best 296892 combination zp[2]:053 (0x35) [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] reg byte a [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ] reg byte x [ bitmap_init::x#2 bitmap_init::x#1 ] reg byte x [ bitmap_init::y#2 bitmap_init::y#1 ] reg byte a [ bitmap_init::$4 ] zp[1]:061 (0x3d) [ bitmap_init::$5 ] zp[1]:062 (0x3e) [ bitmap_init::$6 ] zp[1]:068 (0x44) [ bitmap_init::$7 ] 
 Limited combination testing to 100 combinations of 12288 possible.
-Uplifting [init_screen] best 296892 combination zp[2]:55 [ init_screen::c#2 init_screen::c#1 ] 
+Uplifting [init_screen] best 296892 combination zp[2]:055 (0x37) [ init_screen::c#2 init_screen::c#1 ] 
 Uplifting [MOS6526_CIA] best 296892 combination 
 Uplifting [MOS6569_VICII] best 296892 combination 
 Uplifting [MOS6581_SID] best 296892 combination 
 Uplifting [bitmap_clear] best 296892 combination 
 Uplifting [main] best 296892 combination 
 Uplifting [] best 296892 combination 
-Attempting to uplift remaining variables inzp[1]:50 [ lines::l#2 lines::l#1 ]
-Uplifting [lines] best 296892 combination zp[1]:50 [ lines::l#2 lines::l#1 ] 
-Attempting to uplift remaining variables inzp[1]:61 [ bitmap_init::$5 ]
+Attempting to uplift remaining variables inzp[1]:050 (0x32) [ lines::l#2 lines::l#1 ]
+Uplifting [lines] best 296892 combination zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ] 
+Attempting to uplift remaining variables inzp[1]:061 (0x3d) [ bitmap_init::$5 ]
 Uplifting [bitmap_init] best 296832 combination reg byte a [ bitmap_init::$5 ] 
-Attempting to uplift remaining variables inzp[1]:62 [ bitmap_init::$6 ]
+Attempting to uplift remaining variables inzp[1]:062 (0x3e) [ bitmap_init::$6 ]
 Uplifting [bitmap_init] best 296772 combination reg byte a [ bitmap_init::$6 ] 
-Attempting to uplift remaining variables inzp[1]:68 [ bitmap_init::$7 ]
-Uplifting [bitmap_init] best 296772 combination zp[1]:68 [ bitmap_init::$7 ] 
-Coalescing zero page register [ zp[2]:10 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] ] with [ zp[2]:8 [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] ] - score: 4
-Coalescing zero page register [ zp[2]:66 [ memset::num#2 ] ] with [ zp[2]:63 [ memset::end#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:69 [ memset::str#3 ] ] with [ zp[2]:51 [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] ] with [ zp[2]:40 [ abs_u16::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 ] ] with [ zp[2]:42 [ abs_u16::return#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:48 [ sgn_u16::return#4 ] ] with [ zp[2]:44 [ sgn_u16::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:48 [ sgn_u16::return#4 sgn_u16::return#0 ] ] with [ zp[2]:46 [ sgn_u16::return#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ bitmap_plot::plotter#0 ] ] with [ zp[2]:6 [ bitmap_plot::plotter#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:28 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 abs_u16::return#1 ] ] with [ zp[2]:20 [ bitmap_line::dy#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:48 [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 ] ] with [ zp[2]:22 [ bitmap_line::sy#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:55 [ init_screen::c#2 init_screen::c#1 ] ] with [ zp[2]:53 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] ]
-Coalescing zero page register [ zp[2]:16 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] ] with [ zp[2]:66 [ memset::num#2 memset::end#0 ] ]
-Coalescing zero page register [ zp[2]:10 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] ] with [ zp[2]:69 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] ]
-Coalescing zero page register [ zp[1]:68 [ bitmap_init::$7 ] ] with [ zp[1]:50 [ lines::l#2 lines::l#1 ] ]
-Coalescing zero page register [ zp[2]:18 [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 ] ] with [ zp[2]:38 [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] ]
-Coalescing zero page register [ zp[2]:16 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 memset::num#2 memset::end#0 ] ] with [ zp[2]:55 [ init_screen::c#2 init_screen::c#1 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] ]
-Allocated (was zp[2]:18) zp[2]:2 [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ]
-Allocated (was zp[2]:3) zp[2]:4 [ bitmap_plot::$1 ]
-Allocated (was zp[2]:10) zp[2]:6 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
-Allocated (was zp[2]:12) zp[2]:8 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ]
-Allocated (was zp[2]:16) zp[2]:10 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 memset::num#2 memset::end#0 init_screen::c#2 init_screen::c#1 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ]
-Allocated (was zp[2]:14) zp[2]:12 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ]
-Allocated (was zp[2]:28) zp[2]:14 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 abs_u16::return#1 bitmap_line::dy#0 ]
-Allocated (was zp[2]:48) zp[2]:16 [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 bitmap_line::sy#0 ]
-Allocated (was zp[2]:24) zp[2]:18 [ bitmap_line::dx#0 ]
-Allocated (was zp[2]:26) zp[2]:20 [ bitmap_line::sx#0 ]
-Allocated (was zp[2]:30) zp[2]:22 [ bitmap_line::y2#0 ]
-Allocated (was zp[2]:32) zp[2]:24 [ bitmap_line::x2#0 ]
-Allocated (was zp[1]:68) zp[1]:26 [ bitmap_init::$7 lines::l#2 lines::l#1 ]
+Attempting to uplift remaining variables inzp[1]:068 (0x44) [ bitmap_init::$7 ]
+Uplifting [bitmap_init] best 296772 combination zp[1]:068 (0x44) [ bitmap_init::$7 ] 
+Coalescing zero page register [ zp[2]:010 (0x0a) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 ] ] with [ zp[2]:008 (0x08) [ bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] ] - score: 4
+Coalescing zero page register [ zp[2]:066 (0x42) [ memset::num#2 ] ] with [ zp[2]:063 (0x3f) [ memset::end#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:069 (0x45) [ memset::str#3 ] ] with [ zp[2]:051 (0x33) [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 ] ] with [ zp[2]:040 (0x28) [ abs_u16::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 ] ] with [ zp[2]:042 (0x2a) [ abs_u16::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:048 (0x30) [ sgn_u16::return#4 ] ] with [ zp[2]:044 (0x2c) [ sgn_u16::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:048 (0x30) [ sgn_u16::return#4 sgn_u16::return#0 ] ] with [ zp[2]:046 (0x2e) [ sgn_u16::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ bitmap_plot::plotter#0 ] ] with [ zp[2]:006 (0x06) [ bitmap_plot::plotter#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:028 (0x1c) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 abs_u16::return#1 ] ] with [ zp[2]:020 (0x14) [ bitmap_line::dy#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:048 (0x30) [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 ] ] with [ zp[2]:022 (0x16) [ bitmap_line::sy#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:055 (0x37) [ init_screen::c#2 init_screen::c#1 ] ] with [ zp[2]:053 (0x35) [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] ]
+Coalescing zero page register [ zp[2]:016 (0x10) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ] ] with [ zp[2]:066 (0x42) [ memset::num#2 memset::end#0 ] ]
+Coalescing zero page register [ zp[2]:010 (0x0a) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 ] ] with [ zp[2]:069 (0x45) [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] ]
+Coalescing zero page register [ zp[1]:068 (0x44) [ bitmap_init::$7 ] ] with [ zp[1]:050 (0x32) [ lines::l#2 lines::l#1 ] ]
+Coalescing zero page register [ zp[2]:018 (0x12) [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 ] ] with [ zp[2]:038 (0x26) [ sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] ]
+Coalescing zero page register [ zp[2]:016 (0x10) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 memset::num#2 memset::end#0 ] ] with [ zp[2]:055 (0x37) [ init_screen::c#2 init_screen::c#1 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] ]
+Re-allocated zp[2]:018 (0x12) to zp[2]:002 (0x02) [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ] // 2.001600009E9
+Re-allocated zp[2]:003 (0x03) to zp[2]:004 (0x04) [ bitmap_plot::$1 ] // 2.000000002E9
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] // 1.4396989863590477E9
+Re-allocated zp[2]:012 (0x0c) to zp[2]:008 (0x08) [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ] // 5.500556918071429E8
+Re-allocated zp[2]:016 (0x10) to zp[2]:010 (0x0a) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 memset::num#2 memset::end#0 init_screen::c#2 init_screen::c#1 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ] // 5.23554328225E8
+Re-allocated zp[2]:014 (0x0e) to zp[2]:012 (0x0c) [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ] // 5.235533407666667E8
+Re-allocated zp[2]:028 (0x1c) to zp[2]:014 (0x0e) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 abs_u16::return#1 bitmap_line::dy#0 ] // 1.249445688888889E7
+Re-allocated zp[2]:048 (0x30) to zp[2]:016 (0x10) [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 bitmap_line::sy#0 ] // 8146158.461538462
+Re-allocated zp[2]:024 (0x18) to zp[2]:018 (0x12) [ bitmap_line::dx#0 ] // 7510000.175000001
+Re-allocated zp[2]:026 (0x1a) to zp[2]:020 (0x14) [ bitmap_line::sx#0 ] // 6670000.1
+Re-allocated zp[2]:030 (0x1e) to zp[2]:022 (0x16) [ bitmap_line::y2#0 ] // 3131562.625
+Re-allocated zp[2]:032 (0x20) to zp[2]:024 (0x18) [ bitmap_line::x2#0 ] // 3036666.7878787876
+Re-allocated zp[1]:068 (0x44) to zp[1]:026 (0x1a) [ bitmap_init::$7 lines::l#2 lines::l#1 ] // 30053.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitmap-bresenham.prg", type="prg", segments="Program"]
@@ -2335,21 +2313,30 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
-  .const VICII_BMM = $20
+  .label VICII_BMM = $20
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
-  .const WHITE = 1
-  .const LINES = 8
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label VICII_RSEL = 8
+  .label WHITE = 1
+  .label LINES = 8
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
   /// $D011 Control Register #1
   /// @see #VICII_CONTROL1
   .label D011 = $d011
@@ -2363,9 +2350,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label VICII = $d000
   .label SCREEN = $400
   .label BITMAP = $2000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
@@ -2412,11 +2406,16 @@ main: {
     jsr lines
     jmp __b1_from___b1
 }
+  // code segment
+.segment Code
   // bitmap_init
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $1a
+    // constants
+    // variables
+    // variables-zero-page
+    .label bitmap_init__7 = $1a
     .label yoffs = $a
     // [12] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   __b1_from_bitmap_init:
@@ -2479,11 +2478,11 @@ bitmap_init: {
   __b3:
     // [21] bitmap_init::$7 = bitmap_init::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // [22] bitmap_init::$4 = byte0  bitmap_init::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // [23] bitmap_init::$5 = bitmap_init::$7 | bitmap_init::$4 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __7
+    ora.z bitmap_init__7
     // [24] bitmap_plot_ylo[bitmap_init::y#2] = bitmap_init::$5 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_ylo,x
     // [25] bitmap_init::$6 = byte1  bitmap_init::yoffs#2 -- vbuaa=_byte1_pbuz1 
@@ -2492,7 +2491,7 @@ bitmap_init: {
     sta bitmap_plot_yhi,x
     // [27] if(bitmap_init::$7!=7) goto bitmap_init::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4_from___b3
     jmp __b5
     // bitmap_init::@5
@@ -2523,13 +2522,18 @@ bitmap_init: {
     // [32] return 
     rts
 }
+  // code segment
+.segment Code
   // bitmap_clear
 // Clear all graphics on the bitmap
 // bgcol - the background color to fill the screen with
 // fgcol - the foreground color to fill the screen with
 // void bitmap_clear(char bgcol, char fgcol)
 bitmap_clear: {
+    // constants
     .const col = WHITE*$10
+    // variables
+    // variables-zero-page
     // [34] call memset
     // [54] phi from bitmap_clear to memset [phi:bitmap_clear->memset]
   memset_from_bitmap_clear:
@@ -2573,8 +2577,14 @@ bitmap_clear: {
     // [37] return 
     rts
 }
+  // code segment
+.segment Code
   // init_screen
+// void init_screen()
 init_screen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label c = $a
     // [39] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
   __b1_from_init_screen:
@@ -2614,8 +2624,14 @@ init_screen: {
     // [39] phi init_screen::c#2 = init_screen::c#1 [phi:init_screen::@2->init_screen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // lines
+// void lines()
 lines: {
+    // constants
+    // variables
+    // variables-zero-page
     .label l = $1a
     // [45] phi from lines to lines::@1 [phi:lines->lines::@1]
   __b1_from_lines:
@@ -2672,10 +2688,15 @@ lines: {
     // [45] phi lines::l#2 = lines::l#1 [phi:lines::@3->lines::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(6) void *str, __register(X) char c, __zp($a) unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = $a
     .label dst = 6
     .label num = $a
@@ -2730,10 +2751,15 @@ memset: {
   !:
     jmp __b2_from___b3
 }
+  // code segment
+.segment Code
   // bitmap_line
 // Draw a line on the bitmap using bresenhams algorithm
 // void bitmap_line(__zp(6) unsigned int x1, __zp(8) unsigned int y1, __zp($18) unsigned int x2, __zp($16) unsigned int y2)
 bitmap_line: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dx = $12
     .label dy = $e
     .label sx = $14
@@ -3066,10 +3092,15 @@ bitmap_line: {
     jsr bitmap_plot
     jmp __breturn
 }
+  // code segment
+.segment Code
   // abs_u16
 // Get the absolute value of a 16-bit unsigned number treated as a signed number.
 // __zp($e) unsigned int abs_u16(__zp($e) unsigned int w)
 abs_u16: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $e
     .label return = $e
     // [115] abs_u16::$0 = byte1  abs_u16::w#2 -- vbuaa=_byte1_vwuz1 
@@ -3100,11 +3131,16 @@ abs_u16: {
     // [120] return 
     rts
 }
+  // code segment
+.segment Code
   // sgn_u16
 // Get the sign of a 16-bit unsigned number treated as a signed number.
 // Returns unsigned -1 if the number is
 // __zp($10) unsigned int sgn_u16(__zp(2) unsigned int w)
 sgn_u16: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     .label return = $10
     // [122] sgn_u16::$0 = byte1  sgn_u16::w#2 -- vbuaa=_byte1_vwuz1 
@@ -3140,11 +3176,16 @@ sgn_u16: {
     // [127] return 
     rts
 }
+  // code segment
+.segment Code
   // bitmap_plot
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    // constants
+    // variables
+    // variables-zero-page
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // [129] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
@@ -3155,17 +3196,17 @@ bitmap_plot: {
     // [130] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 -- vwuz1=vwuz2_band_vwuc1 
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
+    sta.z bitmap_plot__1+1
     // [131] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 -- pbuz1=pbuz1_plus_vwuz2 
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // [132] bitmap_plot::$2 = byte0  bitmap_plot::x#4 -- vbuxx=_byte0_vwuz1 
     ldx.z x
@@ -3180,14 +3221,19 @@ bitmap_plot: {
     // [134] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Tables for the plotter - initialized by calling bitmap_init();
   bitmap_plot_ylo: .fill $100, 0
+.segment Data
   bitmap_plot_yhi: .fill $100, 0
+.segment Data
   bitmap_plot_bit: .fill $100, 0
+.segment Data
   lines_x: .byte $3c, $50, $6e, $50, $3c, $28, $a, $28, $3c
+.segment Data
   lines_y: .byte $a, $28, $3c, $50, $6e, $50, $3c, $28, $a
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -3344,7 +3390,7 @@ Removing instruction __b2:
 Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
-Fixing long branch [264] beq __b4 to bne
+Fixing long branch [273] beq __b4 to bne
 
 FINAL SYMBOL TABLE
 __constant char * const BITMAP = (char *) 8192
@@ -3359,29 +3405,26 @@ __constant const char VICII_DEN = $10
 __constant char * const VICII_MEMORY = (char *) 53272
 __constant const char VICII_RSEL = 8
 __constant const char WHITE = 1
-unsigned int abs_u16(unsigned int w)
 char abs_u16::$0 // reg byte a 2000002.0
 char abs_u16::$1 // reg byte a 2000002.0
 unsigned int abs_u16::return
-unsigned int abs_u16::return#0 // return zp[2]:14 200002.0
-unsigned int abs_u16::return#1 // return zp[2]:14 200002.0
-unsigned int abs_u16::return#2 // return zp[2]:14 2000002.0
-unsigned int abs_u16::return#4 // return zp[2]:14 550001.0
+unsigned int abs_u16::return#0 // return zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::return#1 // return zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::return#2 // return zp[2]:014 (0x0e) 2000002.0
+unsigned int abs_u16::return#4 // return zp[2]:014 (0x0e) 550001.0
 unsigned int abs_u16::w
-unsigned int abs_u16::w#0 // w zp[2]:14 200002.0
-unsigned int abs_u16::w#1 // w zp[2]:14 200002.0
-unsigned int abs_u16::w#2 // w zp[2]:14 800001.25
-void bitmap_clear(char bgcol , char fgcol)
+unsigned int abs_u16::w#0 // w zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::w#1 // w zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::w#2 // w zp[2]:014 (0x0e) 800001.25
 char bitmap_clear::bgcol
 char bitmap_clear::col
 __constant char bitmap_clear::col#0 = WHITE*$10 // col
 char bitmap_clear::fgcol
 char *bitmap_gfx
-void bitmap_init(char *gfx , char *screen)
 char bitmap_init::$4 // reg byte a 202.0
 char bitmap_init::$5 // reg byte a 202.0
 char bitmap_init::$6 // reg byte a 202.0
-char bitmap_init::$7 // zp[1]:26 50.5
+char bitmap_init::$7 // zp[1]:026 (0x1a) 50.5
 char bitmap_init::bits
 char bitmap_init::bits#1 // reg byte a 101.0
 char bitmap_init::bits#3 // reg byte a 151.5
@@ -3395,64 +3438,62 @@ char bitmap_init::y
 char bitmap_init::y#1 // reg byte x 151.5
 char bitmap_init::y#2 // reg byte x 50.5
 char *bitmap_init::yoffs
-char *bitmap_init::yoffs#1 // yoffs zp[2]:10 202.0
-char *bitmap_init::yoffs#2 // yoffs zp[2]:10 63.125
-char *bitmap_init::yoffs#4 // yoffs zp[2]:10 101.0
-void bitmap_line(unsigned int x1 , unsigned int y1 , unsigned int x2 , unsigned int y2)
+char *bitmap_init::yoffs#1 // yoffs zp[2]:010 (0x0a) 202.0
+char *bitmap_init::yoffs#2 // yoffs zp[2]:010 (0x0a) 63.125
+char *bitmap_init::yoffs#4 // yoffs zp[2]:010 (0x0a) 101.0
 unsigned int bitmap_line::dx
-unsigned int bitmap_line::dx#0 // dx zp[2]:18 7510000.175000001
+unsigned int bitmap_line::dx#0 // dx zp[2]:018 (0x12) 7510000.175000001
 unsigned int bitmap_line::dy
-unsigned int bitmap_line::dy#0 // dy zp[2]:14 8344444.63888889
+unsigned int bitmap_line::dy#0 // dy zp[2]:014 (0x0e) 8344444.63888889
 unsigned int bitmap_line::e
-unsigned int bitmap_line::e#0 // e zp[2]:10 200002.0
-unsigned int bitmap_line::e#1 // e zp[2]:10 1.3333333466666667E8
-unsigned int bitmap_line::e#2 // e zp[2]:10 2.00000002E8
-unsigned int bitmap_line::e#3 // e zp[2]:10 4.0020000599999994E7
-unsigned int bitmap_line::e#6 // e zp[2]:10 1.500000015E8
+unsigned int bitmap_line::e#0 // e zp[2]:010 (0x0a) 200002.0
+unsigned int bitmap_line::e#1 // e zp[2]:010 (0x0a) 1.3333333466666667E8
+unsigned int bitmap_line::e#2 // e zp[2]:010 (0x0a) 2.00000002E8
+unsigned int bitmap_line::e#3 // e zp[2]:010 (0x0a) 4.0020000599999994E7
+unsigned int bitmap_line::e#6 // e zp[2]:010 (0x0a) 1.500000015E8
 unsigned int bitmap_line::e1
-unsigned int bitmap_line::e1#0 // e1 zp[2]:12 200002.0
-unsigned int bitmap_line::e1#1 // e1 zp[2]:12 1.3333333466666667E8
-unsigned int bitmap_line::e1#2 // e1 zp[2]:12 2.00000002E8
-unsigned int bitmap_line::e1#3 // e1 zp[2]:12 4.0020000599999994E7
-unsigned int bitmap_line::e1#6 // e1 zp[2]:12 1.500000015E8
+unsigned int bitmap_line::e1#0 // e1 zp[2]:012 (0x0c) 200002.0
+unsigned int bitmap_line::e1#1 // e1 zp[2]:012 (0x0c) 1.3333333466666667E8
+unsigned int bitmap_line::e1#2 // e1 zp[2]:012 (0x0c) 2.00000002E8
+unsigned int bitmap_line::e1#3 // e1 zp[2]:012 (0x0c) 4.0020000599999994E7
+unsigned int bitmap_line::e1#6 // e1 zp[2]:012 (0x0c) 1.500000015E8
 unsigned int bitmap_line::sx
-unsigned int bitmap_line::sx#0 // sx zp[2]:20 6670000.1
+unsigned int bitmap_line::sx#0 // sx zp[2]:020 (0x14) 6670000.1
 unsigned int bitmap_line::sy
-unsigned int bitmap_line::sy#0 // sy zp[2]:16 7696153.961538462
+unsigned int bitmap_line::sy#0 // sy zp[2]:016 (0x10) 7696153.961538462
 unsigned int bitmap_line::x
-unsigned int bitmap_line::x#1 // x zp[2]:6 1.00000001E8
-unsigned int bitmap_line::x#12 // x zp[2]:6 2.00000002E8
-unsigned int bitmap_line::x#13 // x zp[2]:6 5.715714357142858E7
-unsigned int bitmap_line::x#15 // x zp[2]:6 5.714285771428572E7
-unsigned int bitmap_line::x#6 // x zp[2]:6 2.00100003E8
-unsigned int bitmap_line::x#7 // x zp[2]:6 7.5025001E7
+unsigned int bitmap_line::x#1 // x zp[2]:006 (0x06) 1.00000001E8
+unsigned int bitmap_line::x#12 // x zp[2]:006 (0x06) 2.00000002E8
+unsigned int bitmap_line::x#13 // x zp[2]:006 (0x06) 5.715714357142858E7
+unsigned int bitmap_line::x#15 // x zp[2]:006 (0x06) 5.714285771428572E7
+unsigned int bitmap_line::x#6 // x zp[2]:006 (0x06) 2.00100003E8
+unsigned int bitmap_line::x#7 // x zp[2]:006 (0x06) 7.5025001E7
 unsigned int bitmap_line::x1
-unsigned int bitmap_line::x1#0 // x1 zp[2]:6 20400.24
+unsigned int bitmap_line::x1#0 // x1 zp[2]:006 (0x06) 20400.24
 unsigned int bitmap_line::x2
-unsigned int bitmap_line::x2#0 // x2 zp[2]:24 3036666.7878787876
+unsigned int bitmap_line::x2#0 // x2 zp[2]:024 (0x18) 3036666.7878787876
 unsigned int bitmap_line::y
-unsigned int bitmap_line::y#1 // y zp[2]:8 5.714285771428572E7
-unsigned int bitmap_line::y#13 // y zp[2]:8 2.00000002E8
-unsigned int bitmap_line::y#15 // y zp[2]:8 4.287142914285715E7
-unsigned int bitmap_line::y#2 // y zp[2]:8 1.00000001E8
-unsigned int bitmap_line::y#4 // y zp[2]:8 5.002500075E7
-unsigned int bitmap_line::y#7 // y zp[2]:8 1.00000001E8
+unsigned int bitmap_line::y#1 // y zp[2]:008 (0x08) 5.714285771428572E7
+unsigned int bitmap_line::y#13 // y zp[2]:008 (0x08) 2.00000002E8
+unsigned int bitmap_line::y#15 // y zp[2]:008 (0x08) 4.287142914285715E7
+unsigned int bitmap_line::y#2 // y zp[2]:008 (0x08) 1.00000001E8
+unsigned int bitmap_line::y#4 // y zp[2]:008 (0x08) 5.002500075E7
+unsigned int bitmap_line::y#7 // y zp[2]:008 (0x08) 1.00000001E8
 unsigned int bitmap_line::y1
-unsigned int bitmap_line::y1#0 // y1 zp[2]:8 16400.2
+unsigned int bitmap_line::y1#0 // y1 zp[2]:008 (0x08) 16400.2
 unsigned int bitmap_line::y2
-unsigned int bitmap_line::y2#0 // y2 zp[2]:22 3131562.625
-void bitmap_plot(unsigned int x , char y)
-unsigned int bitmap_plot::$1 // zp[2]:4 2.000000002E9
+unsigned int bitmap_line::y2#0 // y2 zp[2]:022 (0x16) 3131562.625
+unsigned int bitmap_plot::$1 // zp[2]:004 (0x04) 2.000000002E9
 char bitmap_plot::$2 // reg byte x 2.000000002E9
 char *bitmap_plot::plotter
-unsigned int bitmap_plot::plotter#0 // plotter zp[2]:2 5.000000005E8
-char *bitmap_plot::plotter#1 // plotter zp[2]:2 1.5000000015E9
+unsigned int bitmap_plot::plotter#0 // plotter zp[2]:002 (0x02) 5.000000005E8
+char *bitmap_plot::plotter#1 // plotter zp[2]:002 (0x02) 1.5000000015E9
 unsigned int bitmap_plot::x
-unsigned int bitmap_plot::x#0 // x zp[2]:6 100001.0
-unsigned int bitmap_plot::x#1 // x zp[2]:6 1.00000001E8
-unsigned int bitmap_plot::x#2 // x zp[2]:6 100001.0
-unsigned int bitmap_plot::x#3 // x zp[2]:6 1.00000001E8
-unsigned int bitmap_plot::x#4 // x zp[2]:6 5.500500015E8
+unsigned int bitmap_plot::x#0 // x zp[2]:006 (0x06) 100001.0
+unsigned int bitmap_plot::x#1 // x zp[2]:006 (0x06) 1.00000001E8
+unsigned int bitmap_plot::x#2 // x zp[2]:006 (0x06) 100001.0
+unsigned int bitmap_plot::x#3 // x zp[2]:006 (0x06) 1.00000001E8
+unsigned int bitmap_plot::x#4 // x zp[2]:006 (0x06) 5.500500015E8
 char bitmap_plot::y
 char bitmap_plot::y#0 // reg byte x 200002.0
 char bitmap_plot::y#1 // reg byte x 2.00000002E8
@@ -3463,81 +3504,44 @@ __constant const char bitmap_plot_bit[$100] = { fill( $100, 0) }
 __constant const char bitmap_plot_yhi[$100] = { fill( $100, 0) }
 __constant const char bitmap_plot_ylo[$100] = { fill( $100, 0) }
 char *bitmap_screen
-void init_screen()
 char *init_screen::c
-char *init_screen::c#1 // c zp[2]:10 202.0
-char *init_screen::c#2 // c zp[2]:10 134.66666666666666
-void lines()
+char *init_screen::c#1 // c zp[2]:010 (0x0a) 202.0
+char *init_screen::c#2 // c zp[2]:010 (0x0a) 134.66666666666666
 char lines::l
-char lines::l#1 // l zp[1]:26 20002.0
-char lines::l#2 // l zp[1]:26 10001.000000000002
+char lines::l#1 // l zp[1]:026 (0x1a) 20002.0
+char lines::l#2 // l zp[1]:026 (0x1a) 10001.000000000002
 __constant char lines_x[LINES+1] = { $3c, $50, $6e, $50, $3c, $28, $a, $28, $3c }
 __constant char lines_y[LINES+1] = { $a, $28, $3c, $50, $6e, $50, $3c, $28, $a }
-void main()
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char memset::c#4 // reg byte x 125.125
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:6 2002.0
-char *memset::dst#2 // dst zp[2]:6 1368.3333333333335
-char *memset::dst#4 // dst zp[2]:6 202.0
+char *memset::dst#1 // dst zp[2]:006 (0x06) 2002.0
+char *memset::dst#2 // dst zp[2]:006 (0x06) 1368.3333333333335
+char *memset::dst#4 // dst zp[2]:006 (0x06) 202.0
 char *memset::end
-char *memset::end#0 // end zp[2]:10 183.66666666666669
+char *memset::end#0 // end zp[2]:010 (0x0a) 183.66666666666669
 unsigned int memset::num
-unsigned int memset::num#2 // num zp[2]:10 101.0
+unsigned int memset::num#2 // num zp[2]:010 (0x0a) 101.0
 void *memset::return
 void *memset::str
-void *memset::str#3 // str zp[2]:6
-unsigned int sgn_u16(unsigned int w)
+void *memset::str#3 // str zp[2]:006 (0x06)
 char sgn_u16::$0 // reg byte a 2000002.0
 char sgn_u16::$1 // reg byte a 2000002.0
 unsigned int sgn_u16::return
-unsigned int sgn_u16::return#0 // return zp[2]:16 200002.0
-unsigned int sgn_u16::return#1 // return zp[2]:16 200002.0
-unsigned int sgn_u16::return#4 // return zp[2]:16 50000.5
+unsigned int sgn_u16::return#0 // return zp[2]:016 (0x10) 200002.0
+unsigned int sgn_u16::return#1 // return zp[2]:016 (0x10) 200002.0
+unsigned int sgn_u16::return#4 // return zp[2]:016 (0x10) 50000.5
 unsigned int sgn_u16::w
-unsigned int sgn_u16::w#0 // w zp[2]:2 200002.0
-unsigned int sgn_u16::w#1 // w zp[2]:2 200002.0
-unsigned int sgn_u16::w#2 // w zp[2]:2 1200003.0
+unsigned int sgn_u16::w#0 // w zp[2]:002 (0x02) 200002.0
+unsigned int sgn_u16::w#1 // w zp[2]:002 (0x02) 200002.0
+unsigned int sgn_u16::w#2 // w zp[2]:002 (0x02) 1200003.0
 
-reg byte a [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ]
-reg byte x [ bitmap_init::x#2 bitmap_init::x#1 ]
-reg byte x [ bitmap_init::y#2 bitmap_init::y#1 ]
-reg byte x [ memset::c#4 ]
-zp[2]:10 [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 memset::num#2 memset::end#0 init_screen::c#2 init_screen::c#1 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ]
-zp[2]:6 [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
-zp[2]:8 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ]
-zp[2]:12 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ]
-zp[2]:14 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 abs_u16::return#1 bitmap_line::dy#0 ]
-zp[2]:16 [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 bitmap_line::sy#0 ]
-reg byte x [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#0 bitmap_plot::y#1 bitmap_plot::y#3 ]
-zp[1]:26 [ bitmap_init::$7 lines::l#2 lines::l#1 ]
-reg byte a [ bitmap_init::$4 ]
-reg byte a [ bitmap_init::$5 ]
-reg byte a [ bitmap_init::$6 ]
-zp[2]:24 [ bitmap_line::x2#0 ]
-zp[2]:22 [ bitmap_line::y2#0 ]
-zp[2]:18 [ bitmap_line::dx#0 ]
-zp[2]:20 [ bitmap_line::sx#0 ]
-reg byte a [ abs_u16::$0 ]
-reg byte a [ abs_u16::$1 ]
-reg byte a [ sgn_u16::$0 ]
-reg byte a [ sgn_u16::$1 ]
-zp[2]:2 [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ]
-zp[2]:4 [ bitmap_plot::$1 ]
-reg byte x [ bitmap_plot::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 246362
 
-  // File Comments
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitmap-bresenham.prg", type="prg", segments="Program"]
@@ -3547,21 +3551,30 @@ Score: 246362
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
-  .const VICII_BMM = $20
+  .label VICII_BMM = $20
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
-  .const WHITE = 1
-  .const LINES = 8
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label VICII_RSEL = 8
+  .label WHITE = 1
+  .label LINES = 8
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
   /// $D011 Control Register #1
   /// @see #VICII_CONTROL1
   .label D011 = $d011
@@ -3575,9 +3588,16 @@ Score: 246362
   .label VICII = $d000
   .label SCREEN = $400
   .label BITMAP = $2000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // VICII->BORDER_COLOR = 0
     // [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -3618,11 +3638,16 @@ main: {
     jsr lines
     jmp __b1
 }
+  // code segment
+.segment Code
   // bitmap_init
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $1a
+    // constants
+    // variables
+    // variables-zero-page
+    .label bitmap_init__7 = $1a
     .label yoffs = $a
     // [12] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
     // [12] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
@@ -3672,17 +3697,17 @@ bitmap_init: {
     // [20] phi bitmap_init::y#2 = bitmap_init::y#1 [phi:bitmap_init::@4->bitmap_init::@3#1] -- register_copy 
     // bitmap_init::@3
   __b3:
-    // y&$7
+    // y&0x7
     // [21] bitmap_init::$7 = bitmap_init::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // BYTE0(yoffs)
     // [22] bitmap_init::$4 = byte0  bitmap_init::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
-    // y&$7 | BYTE0(yoffs)
+    // y&0x7 | BYTE0(yoffs)
     // [23] bitmap_init::$5 = bitmap_init::$7 | bitmap_init::$4 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __7
-    // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
+    ora.z bitmap_init__7
+    // bitmap_plot_ylo[y] = y&0x7 | BYTE0(yoffs)
     // [24] bitmap_plot_ylo[bitmap_init::y#2] = bitmap_init::$5 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_ylo,x
     // BYTE1(yoffs)
@@ -3691,10 +3716,10 @@ bitmap_init: {
     // bitmap_plot_yhi[y] = BYTE1(yoffs)
     // [26] bitmap_plot_yhi[bitmap_init::y#2] = bitmap_init::$6 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_yhi,x
-    // if((y&$7)==7)
+    // if((y&0x7)==7)
     // [27] if(bitmap_init::$7!=7) goto bitmap_init::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4
     // bitmap_init::@5
     // yoffs = yoffs + 40*8
@@ -3721,13 +3746,18 @@ bitmap_init: {
     // [32] return 
     rts
 }
+  // code segment
+.segment Code
   // bitmap_clear
 // Clear all graphics on the bitmap
 // bgcol - the background color to fill the screen with
 // fgcol - the foreground color to fill the screen with
 // void bitmap_clear(char bgcol, char fgcol)
 bitmap_clear: {
+    // constants
     .const col = WHITE*$10
+    // variables
+    // variables-zero-page
     // memset(bitmap_screen, col, 1000uw)
     // [34] call memset
     // [54] phi from bitmap_clear to memset [phi:bitmap_clear->memset]
@@ -3767,8 +3797,14 @@ bitmap_clear: {
     // [37] return 
     rts
 }
+  // code segment
+.segment Code
   // init_screen
+// void init_screen()
 init_screen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label c = $a
     // [39] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
     // [39] phi init_screen::c#2 = SCREEN [phi:init_screen->init_screen::@1#0] -- pbuz1=pbuc1 
@@ -3807,8 +3843,14 @@ init_screen: {
     // [39] phi init_screen::c#2 = init_screen::c#1 [phi:init_screen::@2->init_screen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // lines
+// void lines()
 lines: {
+    // constants
+    // variables
+    // variables-zero-page
     .label l = $1a
     // [45] phi from lines to lines::@1 [phi:lines->lines::@1]
     // [45] phi lines::l#2 = 0 [phi:lines->lines::@1#0] -- vbuz1=vbuc1 
@@ -3859,10 +3901,15 @@ lines: {
     // [45] phi lines::l#2 = lines::l#1 [phi:lines::@3->lines::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(6) void *str, __register(X) char c, __zp($a) unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = $a
     .label dst = 6
     .label num = $a
@@ -3917,10 +3964,15 @@ memset: {
   !:
     jmp __b2
 }
+  // code segment
+.segment Code
   // bitmap_line
 // Draw a line on the bitmap using bresenhams algorithm
 // void bitmap_line(__zp(6) unsigned int x1, __zp(8) unsigned int y1, __zp($18) unsigned int x2, __zp($16) unsigned int y2)
 bitmap_line: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dx = $12
     .label dy = $e
     .label sx = $14
@@ -4236,10 +4288,15 @@ bitmap_line: {
     jsr bitmap_plot
     rts
 }
+  // code segment
+.segment Code
   // abs_u16
 // Get the absolute value of a 16-bit unsigned number treated as a signed number.
 // __zp($e) unsigned int abs_u16(__zp($e) unsigned int w)
 abs_u16: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $e
     .label return = $e
     // BYTE1(w)
@@ -4271,11 +4328,16 @@ abs_u16: {
     // [120] return 
     rts
 }
+  // code segment
+.segment Code
   // sgn_u16
 // Get the sign of a 16-bit unsigned number treated as a signed number.
 // Returns unsigned -1 if the number is
 // __zp($10) unsigned int sgn_u16(__zp(2) unsigned int w)
 sgn_u16: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     .label return = $10
     // BYTE1(w)
@@ -4308,11 +4370,16 @@ sgn_u16: {
     // [127] return 
     rts
 }
+  // code segment
+.segment Code
   // bitmap_plot
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    // constants
+    // variables
+    // variables-zero-page
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
@@ -4321,22 +4388,22 @@ bitmap_plot: {
     sta.z plotter+1
     lda bitmap_plot_ylo,x
     sta.z plotter
-    // x & $fff8
+    // x & 0xfff8
     // [130] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 -- vwuz1=vwuz2_band_vwuc1 
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
-    // plotter += ( x & $fff8 )
+    sta.z bitmap_plot__1+1
+    // plotter += ( x & 0xfff8 )
     // [131] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 -- pbuz1=pbuz1_plus_vwuz2 
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // BYTE0(x)
     // [132] bitmap_plot::$2 = byte0  bitmap_plot::x#4 -- vbuxx=_byte0_vwuz1 
@@ -4352,12 +4419,123 @@ bitmap_plot: {
     // [134] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Tables for the plotter - initialized by calling bitmap_init();
   bitmap_plot_ylo: .fill $100, 0
+.segment Data
   bitmap_plot_yhi: .fill $100, 0
+.segment Data
   bitmap_plot_bit: .fill $100, 0
+.segment Data
   lines_x: .byte $3c, $50, $6e, $50, $3c, $28, $a, $28, $3c
+.segment Data
   lines_y: .byte $a, $28, $3c, $50, $6e, $50, $3c, $28, $a
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char abs_u16::$0 // reg byte a 2000002.0
+char abs_u16::$1 // reg byte a 2000002.0
+unsigned int abs_u16::return#0 // return zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::return#1 // return zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::return#2 // return zp[2]:014 (0x0e) 2000002.0
+unsigned int abs_u16::return#4 // return zp[2]:014 (0x0e) 550001.0
+unsigned int abs_u16::w#0 // w zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::w#1 // w zp[2]:014 (0x0e) 200002.0
+unsigned int abs_u16::w#2 // w zp[2]:014 (0x0e) 800001.25
+char bitmap_init::$4 // reg byte a 202.0
+char bitmap_init::$5 // reg byte a 202.0
+char bitmap_init::$6 // reg byte a 202.0
+char bitmap_init::$7 // zp[1]:026 (0x1a) 50.5
+char bitmap_init::bits#1 // reg byte a 101.0
+char bitmap_init::bits#3 // reg byte a 151.5
+char bitmap_init::bits#4 // reg byte a 67.33333333333333
+char bitmap_init::x#1 // reg byte x 151.5
+char bitmap_init::x#2 // reg byte x 50.5
+char bitmap_init::y#1 // reg byte x 151.5
+char bitmap_init::y#2 // reg byte x 50.5
+char *bitmap_init::yoffs#1 // yoffs zp[2]:010 (0x0a) 202.0
+char *bitmap_init::yoffs#2 // yoffs zp[2]:010 (0x0a) 63.125
+char *bitmap_init::yoffs#4 // yoffs zp[2]:010 (0x0a) 101.0
+unsigned int bitmap_line::dx#0 // dx zp[2]:018 (0x12) 7510000.175000001
+unsigned int bitmap_line::dy#0 // dy zp[2]:014 (0x0e) 8344444.63888889
+unsigned int bitmap_line::e#0 // e zp[2]:010 (0x0a) 200002.0
+unsigned int bitmap_line::e#1 // e zp[2]:010 (0x0a) 1.3333333466666667E8
+unsigned int bitmap_line::e#2 // e zp[2]:010 (0x0a) 2.00000002E8
+unsigned int bitmap_line::e#3 // e zp[2]:010 (0x0a) 4.0020000599999994E7
+unsigned int bitmap_line::e#6 // e zp[2]:010 (0x0a) 1.500000015E8
+unsigned int bitmap_line::e1#0 // e1 zp[2]:012 (0x0c) 200002.0
+unsigned int bitmap_line::e1#1 // e1 zp[2]:012 (0x0c) 1.3333333466666667E8
+unsigned int bitmap_line::e1#2 // e1 zp[2]:012 (0x0c) 2.00000002E8
+unsigned int bitmap_line::e1#3 // e1 zp[2]:012 (0x0c) 4.0020000599999994E7
+unsigned int bitmap_line::e1#6 // e1 zp[2]:012 (0x0c) 1.500000015E8
+unsigned int bitmap_line::sx#0 // sx zp[2]:020 (0x14) 6670000.1
+unsigned int bitmap_line::sy#0 // sy zp[2]:016 (0x10) 7696153.961538462
+unsigned int bitmap_line::x#1 // x zp[2]:006 (0x06) 1.00000001E8
+unsigned int bitmap_line::x#12 // x zp[2]:006 (0x06) 2.00000002E8
+unsigned int bitmap_line::x#13 // x zp[2]:006 (0x06) 5.715714357142858E7
+unsigned int bitmap_line::x#15 // x zp[2]:006 (0x06) 5.714285771428572E7
+unsigned int bitmap_line::x#6 // x zp[2]:006 (0x06) 2.00100003E8
+unsigned int bitmap_line::x#7 // x zp[2]:006 (0x06) 7.5025001E7
+unsigned int bitmap_line::x1#0 // x1 zp[2]:006 (0x06) 20400.24
+unsigned int bitmap_line::x2#0 // x2 zp[2]:024 (0x18) 3036666.7878787876
+unsigned int bitmap_line::y#1 // y zp[2]:008 (0x08) 5.714285771428572E7
+unsigned int bitmap_line::y#13 // y zp[2]:008 (0x08) 2.00000002E8
+unsigned int bitmap_line::y#15 // y zp[2]:008 (0x08) 4.287142914285715E7
+unsigned int bitmap_line::y#2 // y zp[2]:008 (0x08) 1.00000001E8
+unsigned int bitmap_line::y#4 // y zp[2]:008 (0x08) 5.002500075E7
+unsigned int bitmap_line::y#7 // y zp[2]:008 (0x08) 1.00000001E8
+unsigned int bitmap_line::y1#0 // y1 zp[2]:008 (0x08) 16400.2
+unsigned int bitmap_line::y2#0 // y2 zp[2]:022 (0x16) 3131562.625
+unsigned int bitmap_plot::$1 // zp[2]:004 (0x04) 2.000000002E9
+char bitmap_plot::$2 // reg byte x 2.000000002E9
+unsigned int bitmap_plot::plotter#0 // plotter zp[2]:002 (0x02) 5.000000005E8
+char *bitmap_plot::plotter#1 // plotter zp[2]:002 (0x02) 1.5000000015E9
+unsigned int bitmap_plot::x#0 // x zp[2]:006 (0x06) 100001.0
+unsigned int bitmap_plot::x#1 // x zp[2]:006 (0x06) 1.00000001E8
+unsigned int bitmap_plot::x#2 // x zp[2]:006 (0x06) 100001.0
+unsigned int bitmap_plot::x#3 // x zp[2]:006 (0x06) 1.00000001E8
+unsigned int bitmap_plot::x#4 // x zp[2]:006 (0x06) 5.500500015E8
+char bitmap_plot::y#0 // reg byte x 200002.0
+char bitmap_plot::y#1 // reg byte x 2.00000002E8
+char bitmap_plot::y#2 // reg byte x 200002.0
+char bitmap_plot::y#3 // reg byte x 2.00000002E8
+char bitmap_plot::y#4 // reg byte x 2.200200006E9
+char *init_screen::c#1 // c zp[2]:010 (0x0a) 202.0
+char *init_screen::c#2 // c zp[2]:010 (0x0a) 134.66666666666666
+char lines::l#1 // l zp[1]:026 (0x1a) 20002.0
+char lines::l#2 // l zp[1]:026 (0x1a) 10001.000000000002
+char memset::c#4 // reg byte x 125.125
+char *memset::dst#1 // dst zp[2]:006 (0x06) 2002.0
+char *memset::dst#2 // dst zp[2]:006 (0x06) 1368.3333333333335
+char *memset::dst#4 // dst zp[2]:006 (0x06) 202.0
+char *memset::end#0 // end zp[2]:010 (0x0a) 183.66666666666669
+unsigned int memset::num#2 // num zp[2]:010 (0x0a) 101.0
+void *memset::str#3 // str zp[2]:006 (0x06)
+char sgn_u16::$0 // reg byte a 2000002.0
+char sgn_u16::$1 // reg byte a 2000002.0
+unsigned int sgn_u16::return#0 // return zp[2]:016 (0x10) 200002.0
+unsigned int sgn_u16::return#1 // return zp[2]:016 (0x10) 200002.0
+unsigned int sgn_u16::return#4 // return zp[2]:016 (0x10) 50000.5
+unsigned int sgn_u16::w#0 // w zp[2]:002 (0x02) 200002.0
+unsigned int sgn_u16::w#1 // w zp[2]:002 (0x02) 200002.0
+unsigned int sgn_u16::w#2 // w zp[2]:002 (0x02) 1200003.0
+
+zp[2]:010 (0x0a) [ bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 memset::num#2 memset::end#0 init_screen::c#2 init_screen::c#1 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ]
+zp[2]:006 (0x06) [ bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x1#0 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#0 bitmap_plot::x#1 bitmap_plot::x#3 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:008 (0x08) [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y1#0 bitmap_line::y#1 bitmap_line::y#2 ]
+zp[2]:012 (0x0c) [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ]
+zp[2]:014 (0x0e) [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::w#1 abs_u16::return#0 abs_u16::return#1 bitmap_line::dy#0 ]
+zp[2]:016 (0x10) [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 bitmap_line::sy#0 ]
+zp[1]:026 (0x1a) [ bitmap_init::$7 lines::l#2 lines::l#1 ]
+zp[2]:024 (0x18) [ bitmap_line::x2#0 ]
+zp[2]:022 (0x16) [ bitmap_line::y2#0 ]
+zp[2]:018 (0x12) [ bitmap_line::dx#0 ]
+zp[2]:020 (0x14) [ bitmap_line::sx#0 ]
+zp[2]:002 (0x02) [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sgn_u16::w#0 sgn_u16::w#1 ]
+zp[2]:004 (0x04) [ bitmap_plot::$1 ]
+
+Maximum zeropage register consumed: 26 (0x1a)
+
 

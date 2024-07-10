@@ -47,15 +47,12 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_MYSTRUCT_A = 0
 __constant char SIZEOF_STRUCT_MYSTRUCT = 4
-void __start()
-int main()
 int main::return
 int main::return#0
 int main::return#1
 int main::return#2
 int main::return#3
 __loadstore volatile struct myStruct main::s
-void update(struct myStruct *s , unsigned int size)
 unsigned int *update::$0
 unsigned int *update::$1
 unsigned int *update::$2
@@ -118,6 +115,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to update:1 
+Calls in [update] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -144,10 +142,8 @@ update::@return: scope:[update]  from update
 
 
 VARIABLE REGISTER WEIGHTS
-int main()
 int main::return
 __loadstore volatile struct myStruct main::s
-void update(struct myStruct *s , unsigned int size)
 struct myStruct *update::s
 unsigned int update::size
 
@@ -155,27 +151,24 @@ Initial phi equivalence classes
 Added variable main::s to live range equivalence class [ main::s ]
 Complete equivalence classes
 [ main::s ]
-Allocated zp[4]:2 [ main::s ]
+Allocated to zp[4]:002 (0x02) [ main::s ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::s) = memset(struct myStruct, SIZEOF_STRUCT_MYSTRUCT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] *((unsigned int *)update::s#0) = *((unsigned int *)update::s#0) + update::size#0 [ ] ( update:1 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[4]:2 [ main::s ] : zp[4]:2 , 
+Potential registers zp[4]:002 (0x02) [ main::s ] : zp[4]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [myStruct] 
 Uplift Scope [update] 
-Uplift Scope [main] 0: zp[4]:2 [ main::s ] 
+Uplift Scope [main] 0: zp[4]:002 (0x02) [ main::s ] 
 Uplift Scope [] 
 
 Uplifting [myStruct] best 55 combination 
 Uplifting [update] best 55 combination 
-Uplifting [main] best 55 combination zp[4]:2 [ main::s ] 
+Uplifting [main] best 55 combination zp[4]:002 (0x02) [ main::s ] 
 Uplifting [] best 55 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates missing fragment _deref_pwuc1=_deref_pwuc1_plus_vwuc2
-// https://gitlab.com/camelot/kickc/-/issues/435 reported by G.B.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-pointer-ints.prg", type="prg", segments="Program"]
@@ -185,11 +178,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_MYSTRUCT = 4
+  // start-assembler
+  // File Comments
+// Demonstrates missing fragment _deref_pwuc1=_deref_pwuc1_plus_vwuc2
+// https://gitlab.com/camelot/kickc/-/issues/435 reported by G.B.
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_MYSTRUCT = 4
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// int main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = 2
     // [0] *(&main::s) = memset(struct myStruct, SIZEOF_STRUCT_MYSTRUCT) -- _deref_pssc1=_memset_vbuc2 
     ldy #SIZEOF_STRUCT_MYSTRUCT
@@ -206,11 +211,16 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // update
 // void update(struct myStruct *s, unsigned int size)
 update: {
+    // constants
     .const size = $3e8
     .label s = main.s
+    // variables
+    // variables-zero-page
     // [3] *((unsigned int *)update::s#0) = *((unsigned int *)update::s#0) + update::size#0 -- _deref_pwuc1=_deref_pwuc1_plus_vwuc2 
     lda.z s
     clc
@@ -225,7 +235,8 @@ update: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -237,24 +248,19 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char SIZEOF_STRUCT_MYSTRUCT = 4
-int main()
 int main::return
-__loadstore volatile struct myStruct main::s // zp[4]:2
-void update(struct myStruct *s , unsigned int size)
+__loadstore volatile struct myStruct main::s // zp[4]:002 (0x02)
 struct myStruct *update::s
 __constant struct myStruct *update::s#0 = &main::s // s
 unsigned int update::size
 __constant unsigned int update::size#0 = $3e8 // size
 
-zp[4]:2 [ main::s ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 49
 
-  // File Comments
-// Demonstrates missing fragment _deref_pwuc1=_deref_pwuc1_plus_vwuc2
-// https://gitlab.com/camelot/kickc/-/issues/435 reported by G.B.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-pointer-ints.prg", type="prg", segments="Program"]
@@ -264,11 +270,23 @@ Score: 49
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_MYSTRUCT = 4
+  // start-assembler
+  // File Comments
+// Demonstrates missing fragment _deref_pwuc1=_deref_pwuc1_plus_vwuc2
+// https://gitlab.com/camelot/kickc/-/issues/435 reported by G.B.
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_MYSTRUCT = 4
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// int main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = 2
     // myStruct s
     // [0] *(&main::s) = memset(struct myStruct, SIZEOF_STRUCT_MYSTRUCT) -- _deref_pssc1=_memset_vbuc2 
@@ -286,11 +304,16 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // update
 // void update(struct myStruct *s, unsigned int size)
 update: {
+    // constants
     .const size = $3e8
     .label s = main.s
+    // variables
+    // variables-zero-page
     // s->a += size
     // [3] *((unsigned int *)update::s#0) = *((unsigned int *)update::s#0) + update::size#0 -- _deref_pwuc1=_deref_pwuc1_plus_vwuc2 
     lda.z s
@@ -305,5 +328,15 @@ update: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile struct myStruct main::s // zp[4]:002 (0x02)
+
+zp[4]:002 (0x02) [ main::s ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

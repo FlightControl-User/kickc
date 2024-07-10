@@ -78,7 +78,6 @@ __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -97,7 +96,6 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
 bool main::$1
 number main::$2
 number main::$3
@@ -108,7 +106,6 @@ char main::i#1
 char main::i#2
 char main::i#3
 __constant struct Point points[2] = { fill( 2, 0) }
-void print(char p_x , char p_y)
 struct Point print::p
 char print::p_x
 char print::p_x#0
@@ -193,6 +190,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@3(between main::@2 and main::@1)
 CALL GRAPH
 Calls in [main] to print:6 
+Calls in [print] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [10] main::i#4 = main::i#1
@@ -240,12 +238,10 @@ char idx
 char idx#11 // 22.4
 char idx#14 // 42.599999999999994
 char idx#2 // 151.5
-void main()
 char main::$4 // 16.5
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 6.6000000000000005
-void print(char p_x , char p_y)
 struct Point print::p
 char print::p_x
 char print::p_x#0 // 56.0
@@ -266,50 +262,48 @@ Complete equivalence classes
 [ print::p_x#0 ]
 [ print::p_y#0 ]
 [ idx#2 ]
-Allocated zp[1]:2 [ idx#2 ]
-Allocated zp[1]:3 [ idx#14 idx#11 ]
-Allocated zp[1]:4 [ print::p_x#0 ]
-Allocated zp[1]:5 [ print::p_y#0 ]
-Allocated zp[1]:6 [ main::i#2 main::i#1 ]
-Allocated zp[1]:7 [ main::$4 ]
+Allocated to zp[1]:002 (0x02) [ idx#2 ] // 151.5
+Allocated to zp[1]:003 (0x03) [ idx#14 idx#11 ] // 65.0
+Allocated to zp[1]:004 (0x04) [ print::p_x#0 ] // 56.0
+Allocated to zp[1]:005 (0x05) [ print::p_y#0 ] // 37.33333333333333
+Allocated to zp[1]:006 (0x06) [ main::i#2 main::i#1 ] // 23.1
+Allocated to zp[1]:007 (0x07) [ main::$4 ] // 16.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *points = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *(points+1*SIZEOF_STRUCT_POINT) = memcpy(*(&$1), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] main::$4 = main::i#2 << 1 [ main::i#2 idx#14 main::$4 ] (  [ main::i#2 idx#14 main::$4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ idx#14 idx#11 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ idx#14 idx#11 ]
 Statement [0] *points = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *(points+1*SIZEOF_STRUCT_POINT) = memcpy(*(&$1), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] main::$4 = main::i#2 << 1 [ main::i#2 idx#14 main::$4 ] (  [ main::i#2 idx#14 main::$4 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:6 [ main::i#2 main::i#1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ idx#14 idx#11 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::$4 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ print::p_x#0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ print::p_y#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ idx#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::i#2 main::i#1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ idx#14 idx#11 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::$4 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ print::p_x#0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ print::p_y#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ idx#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 151.5: zp[1]:2 [ idx#2 ] 65: zp[1]:3 [ idx#14 idx#11 ] 
-Uplift Scope [print] 56: zp[1]:4 [ print::p_x#0 ] 37.33: zp[1]:5 [ print::p_y#0 ] 
-Uplift Scope [main] 23.1: zp[1]:6 [ main::i#2 main::i#1 ] 16.5: zp[1]:7 [ main::$4 ] 
+Uplift Scope [] 151.5: zp[1]:002 (0x02) [ idx#2 ] 65: zp[1]:003 (0x03) [ idx#14 idx#11 ] 
+Uplift Scope [print] 56: zp[1]:004 (0x04) [ print::p_x#0 ] 37.33: zp[1]:005 (0x05) [ print::p_y#0 ] 
+Uplift Scope [main] 23.1: zp[1]:006 (0x06) [ main::i#2 main::i#1 ] 16.5: zp[1]:007 (0x07) [ main::$4 ] 
 Uplift Scope [Point] 
 
 Uplifting [] best 732 combination reg byte x [ idx#2 ] reg byte x [ idx#14 idx#11 ] 
-Uplifting [print] best 732 combination zp[1]:4 [ print::p_x#0 ] zp[1]:5 [ print::p_y#0 ] 
-Uplifting [main] best 662 combination zp[1]:6 [ main::i#2 main::i#1 ] reg byte y [ main::$4 ] 
+Uplifting [print] best 732 combination zp[1]:004 (0x04) [ print::p_x#0 ] zp[1]:005 (0x05) [ print::p_y#0 ] 
+Uplifting [main] best 662 combination zp[1]:006 (0x06) [ main::i#2 main::i#1 ] reg byte y [ main::$4 ] 
 Uplifting [Point] best 662 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ print::p_x#0 ]
-Uplifting [print] best 662 combination zp[1]:4 [ print::p_x#0 ] 
-Attempting to uplift remaining variables inzp[1]:5 [ print::p_y#0 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ print::p_x#0 ]
+Uplifting [print] best 662 combination zp[1]:004 (0x04) [ print::p_x#0 ] 
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ print::p_y#0 ]
 Uplifting [print] best 651 combination reg byte y [ print::p_y#0 ] 
-Attempting to uplift remaining variables inzp[1]:6 [ main::i#2 main::i#1 ]
-Uplifting [main] best 651 combination zp[1]:6 [ main::i#2 main::i#1 ] 
-Allocated (was zp[1]:4) zp[1]:2 [ print::p_x#0 ]
-Allocated (was zp[1]:6) zp[1]:3 [ main::i#2 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ main::i#2 main::i#1 ]
+Uplifting [main] best 651 combination zp[1]:006 (0x06) [ main::i#2 main::i#1 ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ print::p_x#0 ] // 56.0
+Re-allocated zp[1]:006 (0x06) to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 23.1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem with passing struct array element as parameter to call
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-18.prg", type="prg", segments="Program"]
@@ -319,13 +313,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with passing struct array element as parameter to call
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 3
     // [0] *points = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_POINT
@@ -383,9 +388,14 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char p_x, __register(Y) char p_y)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p_x = 2
     // [10] SCREEN[idx#14] = print::p_x#0 -- pbuc1_derefidx_vbuxx=vbuz1 
     lda.z p_x
@@ -403,11 +413,14 @@ print: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*2, 0
+.segment Data
   __0: .byte 1, 2
+.segment Data
   __1: .byte 3, 4
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -437,32 +450,23 @@ char idx
 char idx#11 // reg byte x 22.4
 char idx#14 // reg byte x 42.599999999999994
 char idx#2 // reg byte x 151.5
-void main()
 char main::$4 // reg byte y 16.5
 char main::i
-char main::i#1 // i zp[1]:3 16.5
-char main::i#2 // i zp[1]:3 6.6000000000000005
+char main::i#1 // i zp[1]:003 (0x03) 16.5
+char main::i#2 // i zp[1]:003 (0x03) 6.6000000000000005
 __constant struct Point points[2] = { fill( 2, 0) }
-void print(char p_x , char p_y)
 struct Point print::p
 char print::p_x
-char print::p_x#0 // p_x zp[1]:2 56.0
+char print::p_x#0 // p_x zp[1]:002 (0x02) 56.0
 char print::p_y
 char print::p_y#0 // reg byte y 37.33333333333333
 
-zp[1]:3 [ main::i#2 main::i#1 ]
-reg byte x [ idx#14 idx#11 ]
-reg byte y [ main::$4 ]
-zp[1]:2 [ print::p_x#0 ]
-reg byte y [ print::p_y#0 ]
-reg byte x [ idx#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 528
 
-  // File Comments
-// Demonstrates problem with passing struct array element as parameter to call
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-18.prg", type="prg", segments="Program"]
@@ -472,13 +476,24 @@ Score: 528
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with passing struct array element as parameter to call
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 3
     // points[0] = { 1, 2 }
     // [0] *points = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
@@ -533,9 +548,14 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char p_x, __register(Y) char p_y)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p_x = 2
     // SCREEN[idx++] = p.x
     // [10] SCREEN[idx#14] = print::p_x#0 -- pbuc1_derefidx_vbuxx=vbuz1 
@@ -556,9 +576,29 @@ print: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*2, 0
+.segment Data
   __0: .byte 1, 2
+.segment Data
   __1: .byte 3, 4
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char idx#11 // reg byte x 22.4
+char idx#14 // reg byte x 42.599999999999994
+char idx#2 // reg byte x 151.5
+char main::$4 // reg byte y 16.5
+char main::i#1 // i zp[1]:003 (0x03) 16.5
+char main::i#2 // i zp[1]:003 (0x03) 6.6000000000000005
+char print::p_x#0 // p_x zp[1]:002 (0x02) 56.0
+char print::p_y#0 // reg byte y 37.33333333333333
+
+zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+zp[1]:002 (0x02) [ print::p_x#0 ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

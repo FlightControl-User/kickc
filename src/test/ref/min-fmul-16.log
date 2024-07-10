@@ -340,14 +340,11 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char *RASTER = (char *)$d012
 __constant char *SCREEN = (char *)$400
-void __start()
-void main()
 bool main::$1
 __constant unsigned int main::a = $4d2
 __constant unsigned int main::b = $929
 unsigned long main::r
 unsigned long main::r#0
-unsigned long mulf16u(unsigned int a , unsigned int b)
 unsigned int mulf16u::a
 unsigned int mulf16u::a#0
 unsigned int mulf16u::a#1
@@ -363,7 +360,6 @@ unsigned long mulf16u::return#1
 unsigned long mulf16u::return#2
 unsigned long mulf16u::return#3
 unsigned long mulf16u::return#4
-void mulf_init()
 bool mulf_init::$0
 number mulf_init::$1
 bool mulf_init::$10
@@ -442,7 +438,6 @@ __constant char mulf_sqr1_hi[$200] = { fill( $200, 0) }
 __constant char mulf_sqr1_lo[$200] = { fill( $200, 0) }
 __constant char mulf_sqr2_hi[$200] = { fill( $200, 0) }
 __constant char mulf_sqr2_lo[$200] = { fill( $200, 0) }
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0
 char print_char::ch#1
@@ -537,11 +532,9 @@ char *print_screen#6
 char *print_screen#7
 char *print_screen#8
 char *print_screen#9
-void print_set_screen(char *screen)
 char *print_set_screen::screen
 char *print_set_screen::screen#0
 char *print_set_screen::screen#1
-void print_uchar(char b)
 char print_uchar::$0
 number print_uchar::$2
 char print_uchar::b
@@ -549,7 +542,6 @@ char print_uchar::b#0
 char print_uchar::b#1
 char print_uchar::b#2
 char print_uchar::b#3
-void print_uint(unsigned int w)
 char print_uint::$0
 char print_uint::$2
 unsigned int print_uint::w
@@ -557,7 +549,6 @@ unsigned int print_uint::w#0
 unsigned int print_uint::w#1
 unsigned int print_uint::w#2
 unsigned int print_uint::w#3
-void print_ulong(unsigned long dw)
 unsigned int print_ulong::$0
 unsigned int print_ulong::$2
 unsigned long print_ulong::dw
@@ -805,9 +796,12 @@ Adding NOP phi() at start of print_uint::@2
 Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
 Calls in [main] to mulf_init:1 mulf16u:6 print_ulong:11 
+Calls in [mulf_init] to 
+Calls in [mulf16u] to 
 Calls in [print_ulong] to print_uint:66 print_uint:70 
 Calls in [print_uint] to print_uchar:77 print_uchar:81 
 Calls in [print_uchar] to print_char:89 print_char:94 
+Calls in [print_char] to 
 
 Created 19 initial phi equivalence classes
 Coalesced [31] mulf_init::sqr2_lo#6 = mulf_init::sqr2_lo#1
@@ -1014,16 +1008,13 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned long main::r
 unsigned long main::r#0 // 11.0
-unsigned long mulf16u(unsigned int a , unsigned int b)
 unsigned int mulf16u::a
 unsigned int mulf16u::b
 unsigned long mulf16u::return
 unsigned long mulf16u::return#0 // 22.0
 unsigned long mulf16u::return#1 // 37.33333333333333
-void mulf_init()
 char mulf_init::$1 // 202.0
 char mulf_init::$4 // 202.0
 char mulf_init::$5 // 202.0
@@ -1057,7 +1048,6 @@ char mulf_init::x_2#3 // 60.599999999999994
 char mulf_init::x_255
 char mulf_init::x_255#1 // 60.599999999999994
 char mulf_init::x_255#2 // 80.8
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // 20002.0
 char print_char::ch#1 // 20002.0
@@ -1070,19 +1060,16 @@ char *print_char_cursor#36 // 601.5
 char *print_char_cursor#38 // 4001.0
 char *print_line_cursor
 char *print_screen
-void print_uchar(char b)
 char print_uchar::$0 // 20002.0
 char print_uchar::$2 // 20002.0
 char print_uchar::b
 char print_uchar::b#0 // 2002.0
 char print_uchar::b#1 // 2002.0
 char print_uchar::b#2 // 5501.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // 202.0
 unsigned int print_uint::w#1 // 202.0
 unsigned int print_uint::w#2 // 734.6666666666667
-void print_ulong(unsigned long dw)
 unsigned long print_ulong::dw
 unsigned long print_ulong::dw#0 // 71.0
 
@@ -1132,50 +1119,50 @@ Complete equivalence classes
 [ mulf16u::return#1 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-Allocated zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ]
-Allocated zp[1]:5 [ print_uchar::$0 ]
-Allocated zp[1]:6 [ print_uchar::$2 ]
-Allocated zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ]
-Allocated zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ]
-Allocated zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ]
-Allocated zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
-Allocated zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
-Allocated zp[1]:17 [ mulf_init::$1 ]
-Allocated zp[1]:18 [ mulf_init::$4 ]
-Allocated zp[1]:19 [ mulf_init::$5 ]
-Allocated zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
-Allocated zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
-Allocated zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
-Allocated zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ]
-Allocated zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ]
-Allocated zp[4]:27 [ print_ulong::dw#0 ]
-Allocated zp[4]:31 [ mulf16u::return#1 ]
-Allocated zp[4]:35 [ mulf16u::return#0 ]
-Allocated zp[4]:39 [ main::r#0 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] // 160007.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] // 123162.18376068375
+Allocated to zp[1]:005 (0x05) [ print_uchar::$0 ] // 20002.0
+Allocated to zp[1]:006 (0x06) [ print_uchar::$2 ] // 20002.0
+Allocated to zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 9505.0
+Allocated to zp[2]:008 (0x08) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] // 1138.6666666666667
+Allocated to zp[2]:010 (0x0a) [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] // 437.66666666666663
+Allocated to zp[2]:012 (0x0c) [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] // 246.88888888888889
+Allocated to zp[2]:014 (0x0e) [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] // 230.85714285714286
+Allocated to zp[1]:016 (0x10) [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] // 212.1
+Allocated to zp[1]:017 (0x11) [ mulf_init::$1 ] // 202.0
+Allocated to zp[1]:018 (0x12) [ mulf_init::$4 ] // 202.0
+Allocated to zp[1]:019 (0x13) [ mulf_init::$5 ] // 202.0
+Allocated to zp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ] // 141.39999999999998
+Allocated to zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ] // 138.875
+Allocated to zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ] // 124.3076923076923
+Allocated to zp[2]:023 (0x17) [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] // 109.41666666666666
+Allocated to zp[2]:025 (0x19) [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] // 92.58333333333333
+Allocated to zp[4]:027 (0x1b) [ print_ulong::dw#0 ] // 71.0
+Allocated to zp[4]:031 (0x1f) [ mulf16u::return#1 ] // 37.33333333333333
+Allocated to zp[4]:035 (0x23) [ mulf16u::return#0 ] // 22.0
+Allocated to zp[4]:039 (0x27) [ main::r#0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] if(*RASTER!=$ff) goto main::@2 [ print_char_cursor#15 ] (  [ print_char_cursor#15 ] { }  ) always clobbers reg byte a 
 Statement [7] mulf16u::return#0 = mulf16u::return#1 [ print_char_cursor#15 mulf16u::return#0 ] (  [ print_char_cursor#15 mulf16u::return#0 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
 Statement [8] main::r#0 = mulf16u::return#0 [ print_char_cursor#15 main::r#0 ] (  [ print_char_cursor#15 main::r#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
 Statement [10] print_ulong::dw#0 = main::r#0 [ print_char_cursor#15 print_ulong::dw#0 ] (  [ print_char_cursor#15 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
 Statement [14] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
 Statement [16] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ]
 Statement [17] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) [ ] ( mulf_init:1 [ ] { }  ) always clobbers reg byte a 
 Statement [18] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) [ ] ( mulf_init:1 [ ] { }  ) always clobbers reg byte a 
 Statement [20] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ]
 Statement [21] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [23] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] { }  ) always clobbers reg byte a 
 Statement [29] mulf_init::$1 = mulf_init::c#1 & 1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] { }  ) always clobbers reg byte a 
 Statement [35] *mulf_init::sqr1_lo#2 = mulf_init::$4 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:016 (0x10) [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
 Statement [37] *mulf_init::sqr1_hi#2 = mulf_init::$5 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
 Statement [39] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] { }  ) always clobbers reg byte a 
 Statement [41] *mulf16u::memA = main::a [ ] ( mulf16u:6 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
@@ -1185,10 +1172,10 @@ Statement [44] mulf16u::return#1 = *mulf16u::memR [ mulf16u::return#1 ] ( mulf16
 Statement [46] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] ( print_ulong:11 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } }  ) always clobbers reg byte a 
 Statement [48] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#10 ] ( print_ulong:11 [ print_uint::w#1 print_char_cursor#10 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 } }  ) always clobbers reg byte a 
 Statement [58] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [61] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#10 print_uchar::$2 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [66] *print_char_cursor#28 = print_char::ch#2 [ print_char_cursor#28 ] ( print_ulong:11::print_uint:47::print_uchar:53::print_char:60 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:60 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:60 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:60 [ print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:53::print_char:63 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:63 [ print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:63 [ print_ulong::dw#0 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:63 [ print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [4] if(*RASTER!=$ff) goto main::@2 [ print_char_cursor#15 ] (  [ print_char_cursor#15 ] { }  ) always clobbers reg byte a 
 Statement [7] mulf16u::return#0 = mulf16u::return#1 [ print_char_cursor#15 mulf16u::return#0 ] (  [ print_char_cursor#15 mulf16u::return#0 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
 Statement [8] main::r#0 = mulf16u::return#0 [ print_char_cursor#15 main::r#0 ] (  [ print_char_cursor#15 main::r#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
@@ -1213,76 +1200,71 @@ Statement [48] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 prin
 Statement [58] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [61] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#10 print_uchar::$2 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [66] *print_char_cursor#28 = print_char::ch#2 [ print_char_cursor#28 ] ( print_ulong:11::print_uint:47::print_uchar:53::print_char:60 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:60 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:60 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:60 [ print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:53::print_char:63 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:63 [ print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:63 [ print_ulong::dw#0 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:63 [ print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] : zp[2]:14 , 
-Potential registers zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] : zp[1]:22 , reg byte x , 
-Potential registers zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] : zp[2]:25 , 
-Potential registers zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] : zp[1]:16 , reg byte x , 
-Potential registers zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] : zp[2]:12 , 
-Potential registers zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] : zp[1]:20 , reg byte x , 
-Potential registers zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] : zp[2]:23 , 
-Potential registers zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] : zp[1]:21 , reg byte x , 
-Potential registers zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] : zp[2]:10 , 
-Potential registers zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] : zp[2]:8 , 
-Potential registers zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] : zp[2]:3 , 
-Potential registers zp[4]:35 [ mulf16u::return#0 ] : zp[4]:35 , 
-Potential registers zp[4]:39 [ main::r#0 ] : zp[4]:39 , 
-Potential registers zp[4]:27 [ print_ulong::dw#0 ] : zp[4]:27 , 
-Potential registers zp[1]:17 [ mulf_init::$1 ] : zp[1]:17 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ mulf_init::$4 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ mulf_init::$5 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[4]:31 [ mulf16u::return#1 ] : zp[4]:31 , 
-Potential registers zp[1]:5 [ print_uchar::$0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ print_uchar::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:014 (0x0e) [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ] : zp[1]:022 (0x16) , reg byte x , 
+Potential registers zp[2]:025 (0x19) [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] : zp[2]:025 (0x19) , 
+Potential registers zp[1]:016 (0x10) [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] : zp[1]:016 (0x10) , reg byte x , 
+Potential registers zp[2]:012 (0x0c) [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ] : zp[1]:020 (0x14) , reg byte x , 
+Potential registers zp[2]:023 (0x17) [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ] : zp[1]:021 (0x15) , reg byte x , 
+Potential registers zp[2]:010 (0x0a) [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:008 (0x08) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] : zp[2]:003 (0x03) , 
+Potential registers zp[4]:035 (0x23) [ mulf16u::return#0 ] : zp[4]:035 (0x23) , 
+Potential registers zp[4]:039 (0x27) [ main::r#0 ] : zp[4]:039 (0x27) , 
+Potential registers zp[4]:027 (0x1b) [ print_ulong::dw#0 ] : zp[4]:027 (0x1b) , 
+Potential registers zp[1]:017 (0x11) [ mulf_init::$1 ] : zp[1]:017 (0x11) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ mulf_init::$4 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:019 (0x13) [ mulf_init::$5 ] : zp[1]:019 (0x13) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[4]:031 (0x1f) [ mulf16u::return#1 ] : zp[4]:031 (0x1f) , 
+Potential registers zp[1]:005 (0x05) [ print_uchar::$0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ print_uchar::$2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 160,007: zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [] 123,162.18: zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:5 [ print_uchar::$0 ] 20,002: zp[1]:6 [ print_uchar::$2 ] 9,505: zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [mulf_init] 437.67: zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] 246.89: zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] 230.86: zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] 212.1: zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] 202: zp[1]:17 [ mulf_init::$1 ] 202: zp[1]:18 [ mulf_init::$4 ] 202: zp[1]:19 [ mulf_init::$5 ] 141.4: zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] 138.88: zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] 124.31: zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] 109.42: zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] 92.58: zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
-Uplift Scope [print_uint] 1,138.67: zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
-Uplift Scope [print_ulong] 71: zp[4]:27 [ print_ulong::dw#0 ] 
-Uplift Scope [mulf16u] 37.33: zp[4]:31 [ mulf16u::return#1 ] 22: zp[4]:35 [ mulf16u::return#0 ] 
-Uplift Scope [main] 11: zp[4]:39 [ main::r#0 ] 
+Uplift Scope [print_char] 160,007: zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [] 123,162.18: zp[2]:003 (0x03) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:005 (0x05) [ print_uchar::$0 ] 20,002: zp[1]:006 (0x06) [ print_uchar::$2 ] 9,505: zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [mulf_init] 437.67: zp[2]:010 (0x0a) [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] 246.89: zp[2]:012 (0x0c) [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] 230.86: zp[2]:014 (0x0e) [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] 212.1: zp[1]:016 (0x10) [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] 202: zp[1]:017 (0x11) [ mulf_init::$1 ] 202: zp[1]:018 (0x12) [ mulf_init::$4 ] 202: zp[1]:019 (0x13) [ mulf_init::$5 ] 141.4: zp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ] 138.88: zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ] 124.31: zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ] 109.42: zp[2]:023 (0x17) [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] 92.58: zp[2]:025 (0x19) [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
+Uplift Scope [print_uint] 1,138.67: zp[2]:008 (0x08) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
+Uplift Scope [print_ulong] 71: zp[4]:027 (0x1b) [ print_ulong::dw#0 ] 
+Uplift Scope [mulf16u] 37.33: zp[4]:031 (0x1f) [ mulf16u::return#1 ] 22: zp[4]:035 (0x23) [ mulf16u::return#0 ] 
+Uplift Scope [main] 11: zp[4]:039 (0x27) [ main::r#0 ] 
 Uplift Scope [RADIX] 
 
 Uplifting [print_char] best 6155 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [] best 6155 combination zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 
+Uplifting [] best 6155 combination zp[2]:003 (0x03) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 
 Uplifting [print_uchar] best 6137 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [mulf_init] best 5907 combination zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] reg byte x [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] reg byte a [ mulf_init::$1 ] reg byte a [ mulf_init::$4 ] reg byte a [ mulf_init::$5 ] zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
+Uplifting [mulf_init] best 5907 combination zp[2]:010 (0x0a) [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] zp[2]:012 (0x0c) [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] zp[2]:014 (0x0e) [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] reg byte x [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] reg byte a [ mulf_init::$1 ] reg byte a [ mulf_init::$4 ] reg byte a [ mulf_init::$5 ] zp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ] zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ] zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ] zp[2]:023 (0x17) [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] zp[2]:025 (0x19) [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [print_uint] best 5907 combination zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
-Uplifting [print_ulong] best 5907 combination zp[4]:27 [ print_ulong::dw#0 ] 
-Uplifting [mulf16u] best 5907 combination zp[4]:31 [ mulf16u::return#1 ] zp[4]:35 [ mulf16u::return#0 ] 
-Uplifting [main] best 5907 combination zp[4]:39 [ main::r#0 ] 
+Uplifting [print_uint] best 5907 combination zp[2]:008 (0x08) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
+Uplifting [print_ulong] best 5907 combination zp[4]:027 (0x1b) [ print_ulong::dw#0 ] 
+Uplifting [mulf16u] best 5907 combination zp[4]:031 (0x1f) [ mulf16u::return#1 ] zp[4]:035 (0x23) [ mulf16u::return#0 ] 
+Uplifting [main] best 5907 combination zp[4]:039 (0x27) [ main::r#0 ] 
 Uplifting [RADIX] best 5907 combination 
-Attempting to uplift remaining variables inzp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ mulf_init::x_255#2 mulf_init::x_255#1 ]
 Uplifting [mulf_init] best 5787 combination reg byte x [ mulf_init::x_255#2 mulf_init::x_255#1 ] 
-Attempting to uplift remaining variables inzp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
-Uplifting [mulf_init] best 5787 combination zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
-Uplifting [mulf_init] best 5787 combination zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] 
-Coalescing zero page register [ zp[4]:35 [ mulf16u::return#0 ] ] with [ zp[4]:39 [ main::r#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:35 [ mulf16u::return#0 main::r#0 ] ] with [ zp[4]:31 [ mulf16u::return#1 ] ] - score: 1
-Coalescing zero page register [ zp[4]:35 [ mulf16u::return#0 main::r#0 mulf16u::return#1 ] ] with [ zp[4]:27 [ print_ulong::dw#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] ] with [ zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] ]
-Coalescing zero page register [ zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] ] with [ zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] ]
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ]
-Allocated (was zp[2]:8) zp[2]:4 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
-Allocated (was zp[2]:10) zp[2]:6 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ]
-Allocated (was zp[2]:12) zp[2]:8 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ]
-Allocated (was zp[4]:35) zp[4]:10 [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
-Allocated (was zp[1]:21) zp[1]:14 [ mulf_init::dir#2 mulf_init::dir#4 ]
-Allocated (was zp[1]:22) zp[1]:15 [ mulf_init::c#2 mulf_init::c#1 ]
-Allocated (was zp[2]:23) zp[2]:16 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ]
+Attempting to uplift remaining variables inzp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ]
+Uplifting [mulf_init] best 5787 combination zp[1]:021 (0x15) [ mulf_init::dir#2 mulf_init::dir#4 ] 
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ]
+Uplifting [mulf_init] best 5787 combination zp[1]:022 (0x16) [ mulf_init::c#2 mulf_init::c#1 ] 
+Coalescing zero page register [ zp[4]:035 (0x23) [ mulf16u::return#0 ] ] with [ zp[4]:039 (0x27) [ main::r#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:035 (0x23) [ mulf16u::return#0 main::r#0 ] ] with [ zp[4]:031 (0x1f) [ mulf16u::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[4]:035 (0x23) [ mulf16u::return#0 main::r#0 mulf16u::return#1 ] ] with [ zp[4]:027 (0x1b) [ print_ulong::dw#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] ] with [ zp[2]:014 (0x0e) [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] ]
+Coalescing zero page register [ zp[2]:003 (0x03) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] ] with [ zp[2]:025 (0x19) [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] // 123254.76709401708
+Re-allocated zp[2]:008 (0x08) to zp[2]:004 (0x04) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] // 1369.5238095238096
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] // 437.66666666666663
+Re-allocated zp[2]:012 (0x0c) to zp[2]:008 (0x08) [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] // 246.88888888888889
+Re-allocated zp[4]:035 (0x23) to zp[4]:010 (0x0a) [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ] // 141.33333333333331
+Re-allocated zp[1]:021 (0x15) to zp[1]:014 (0x0e) [ mulf_init::dir#2 mulf_init::dir#4 ] // 138.875
+Re-allocated zp[1]:022 (0x16) to zp[1]:015 (0x0f) [ mulf_init::c#2 mulf_init::c#1 ] // 124.3076923076923
+Re-allocated zp[2]:023 (0x17) to zp[2]:016 (0x10) [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] // 109.41666666666666
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="min-fmul-16.prg", type="prg", segments="Program"]
@@ -1292,16 +1274,30 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label RASTER = $d012
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label a = $4d2
     .label b = $929
+    // variables
+    // variables-zero-page
     .label r = $a
     // [1] call mulf_init
     // [12] phi from main to mulf_init [phi:main->mulf_init]
@@ -1355,9 +1351,15 @@ main: {
     sta.z print_char_cursor+1
     jmp __b1
 }
+  // code segment
+.segment Code
   // mulf_init
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x/4)
+// void mulf_init()
 mulf_init: {
+    // constants
+    // variables
+    // variables-zero-page
     // x/2
     .label c = $f
     // Counter used for determining x%2==0
@@ -1561,14 +1563,19 @@ mulf_init: {
     // [13] phi mulf_init::sqr1_lo#2 = mulf_init::sqr1_lo#1 [phi:mulf_init::@3->mulf_init::@1#4] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // mulf16u
 // Fast multiply two unsigned words to a double word result
 // Done in assembler to utilize fast addition A+X
 // __zp($a) unsigned long mulf16u(unsigned int a, unsigned int b)
 mulf16u: {
+    // constants
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
+    // variables
+    // variables-zero-page
     .label return = $a
     // [41] *mulf16u::memA = main::a -- _deref_pwuc1=vwuc2 
     lda #<main.a
@@ -1688,10 +1695,15 @@ mulf16u: {
     // [45] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ulong
 // Print a unsigned long as HEX
 // void print_ulong(__zp($a) unsigned long dw)
 print_ulong: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dw = $a
     // [46] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
     lda.z dw+2
@@ -1724,10 +1736,15 @@ print_ulong: {
     // [50] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(4) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 4
     // [52] print_uchar::b#0 = byte1  print_uint::w#2 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -1754,10 +1771,15 @@ print_uint: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [58] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -1794,10 +1816,15 @@ print_uchar: {
     // [64] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [66] *print_char_cursor#28 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -1812,22 +1839,27 @@ print_char: {
     // [68] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   // mulf_sqr tables will contain f(x)=int(x*x/4) and g(x) = f(x-255).
   // <f(x) = <(( x * x )/4)
   .align $100
   mulf_sqr1_lo: .fill $200, 0
+.segment Data
   // >f(x) = >(( x * x )/4)
   .align $100
   mulf_sqr1_hi: .fill $200, 0
+.segment Data
   // <g(x) =  <((( x - 255) * ( x - 255 ))/4)
   .align $100
   mulf_sqr2_lo: .fill $200, 0
+.segment Data
   // >g(x) = >((( x - 255) * ( x - 255 ))/4)
   .align $100
   mulf_sqr2_hi: .fill $200, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b4
@@ -1908,47 +1940,44 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char *RASTER = (char *) 53266
 __constant char *SCREEN = (char *) 1024
-void main()
 __constant unsigned int main::a = $4d2
 __constant unsigned int main::b = $929
 unsigned long main::r
-unsigned long main::r#0 // r zp[4]:10 11.0
-unsigned long mulf16u(unsigned int a , unsigned int b)
+unsigned long main::r#0 // r zp[4]:010 (0x0a) 11.0
 unsigned int mulf16u::a
 unsigned int mulf16u::b
 __constant unsigned int * const mulf16u::memA = (unsigned int *) 248
 __constant unsigned int * const mulf16u::memB = (unsigned int *) 250
 __constant unsigned long * const mulf16u::memR = (unsigned long *) 252
 unsigned long mulf16u::return
-unsigned long mulf16u::return#0 // return zp[4]:10 22.0
-unsigned long mulf16u::return#1 // return zp[4]:10 37.33333333333333
-void mulf_init()
+unsigned long mulf16u::return#0 // return zp[4]:010 (0x0a) 22.0
+unsigned long mulf16u::return#1 // return zp[4]:010 (0x0a) 37.33333333333333
 char mulf_init::$1 // reg byte a 202.0
 char mulf_init::$4 // reg byte a 202.0
 char mulf_init::$5 // reg byte a 202.0
 char mulf_init::c
-char mulf_init::c#1 // c zp[1]:15 23.307692307692307
-char mulf_init::c#2 // c zp[1]:15 101.0
+char mulf_init::c#1 // c zp[1]:015 (0x0f) 23.307692307692307
+char mulf_init::c#2 // c zp[1]:015 (0x0f) 101.0
 char mulf_init::dir
-char mulf_init::dir#2 // dir zp[1]:14 37.875
-char mulf_init::dir#4 // dir zp[1]:14 101.0
+char mulf_init::dir#2 // dir zp[1]:014 (0x0e) 37.875
+char mulf_init::dir#4 // dir zp[1]:014 (0x0e) 101.0
 unsigned int mulf_init::sqr
-unsigned int mulf_init::sqr#1 // sqr zp[2]:6 101.0
-unsigned int mulf_init::sqr#2 // sqr zp[2]:6 202.0
-unsigned int mulf_init::sqr#3 // sqr zp[2]:6 84.16666666666666
-unsigned int mulf_init::sqr#4 // sqr zp[2]:6 50.5
+unsigned int mulf_init::sqr#1 // sqr zp[2]:006 (0x06) 101.0
+unsigned int mulf_init::sqr#2 // sqr zp[2]:006 (0x06) 202.0
+unsigned int mulf_init::sqr#3 // sqr zp[2]:006 (0x06) 84.16666666666666
+unsigned int mulf_init::sqr#4 // sqr zp[2]:006 (0x06) 50.5
 char *mulf_init::sqr1_hi
-char *mulf_init::sqr1_hi#1 // sqr1_hi zp[2]:2 67.33333333333333
-char *mulf_init::sqr1_hi#2 // sqr1_hi zp[2]:2 25.25
+char *mulf_init::sqr1_hi#1 // sqr1_hi zp[2]:002 (0x02) 67.33333333333333
+char *mulf_init::sqr1_hi#2 // sqr1_hi zp[2]:002 (0x02) 25.25
 char *mulf_init::sqr1_lo
-char *mulf_init::sqr1_lo#1 // sqr1_lo zp[2]:4 202.0
-char *mulf_init::sqr1_lo#2 // sqr1_lo zp[2]:4 28.857142857142858
+char *mulf_init::sqr1_lo#1 // sqr1_lo zp[2]:004 (0x04) 202.0
+char *mulf_init::sqr1_lo#2 // sqr1_lo zp[2]:004 (0x04) 28.857142857142858
 char *mulf_init::sqr2_hi
-char *mulf_init::sqr2_hi#1 // sqr2_hi zp[2]:16 33.666666666666664
-char *mulf_init::sqr2_hi#2 // sqr2_hi zp[2]:16 75.75
+char *mulf_init::sqr2_hi#1 // sqr2_hi zp[2]:016 (0x10) 33.666666666666664
+char *mulf_init::sqr2_hi#2 // sqr2_hi zp[2]:016 (0x10) 75.75
 char *mulf_init::sqr2_lo
-char *mulf_init::sqr2_lo#1 // sqr2_lo zp[2]:8 202.0
-char *mulf_init::sqr2_lo#2 // sqr2_lo zp[2]:8 44.888888888888886
+char *mulf_init::sqr2_lo#1 // sqr2_lo zp[2]:008 (0x08) 202.0
+char *mulf_init::sqr2_lo#2 // sqr2_lo zp[2]:008 (0x08) 44.888888888888886
 char mulf_init::x_2
 char mulf_init::x_2#1 // reg byte x 101.0
 char mulf_init::x_2#2 // reg byte x 50.5
@@ -1960,63 +1989,38 @@ __constant char mulf_sqr1_hi[$200] = { fill( $200, 0) }
 __constant char mulf_sqr1_lo[$200] = { fill( $200, 0) }
 __constant char mulf_sqr2_hi[$200] = { fill( $200, 0) }
 __constant char mulf_sqr2_lo[$200] = { fill( $200, 0) }
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // reg byte a 20002.0
 char print_char::ch#1 // reg byte a 20002.0
 char print_char::ch#2 // reg byte a 120003.0
 char *print_char_cursor
-char *print_char_cursor#10 // print_char_cursor zp[2]:2 8546.461538461539
-char *print_char_cursor#15 // print_char_cursor zp[2]:2 11.222222222222221
-char *print_char_cursor#28 // print_char_cursor zp[2]:2 110002.0
-char *print_char_cursor#36 // print_char_cursor zp[2]:2 601.5
-char *print_char_cursor#38 // print_char_cursor zp[2]:2 4001.0
+char *print_char_cursor#10 // print_char_cursor zp[2]:002 (0x02) 8546.461538461539
+char *print_char_cursor#15 // print_char_cursor zp[2]:002 (0x02) 11.222222222222221
+char *print_char_cursor#28 // print_char_cursor zp[2]:002 (0x02) 110002.0
+char *print_char_cursor#36 // print_char_cursor zp[2]:002 (0x02) 601.5
+char *print_char_cursor#38 // print_char_cursor zp[2]:002 (0x02) 4001.0
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
 char *print_screen
-void print_uchar(char b)
 char print_uchar::$0 // reg byte a 20002.0
 char print_uchar::$2 // reg byte x 20002.0
 char print_uchar::b
 char print_uchar::b#0 // reg byte x 2002.0
 char print_uchar::b#1 // reg byte x 2002.0
 char print_uchar::b#2 // reg byte x 5501.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:4 202.0
-unsigned int print_uint::w#1 // w zp[2]:4 202.0
-unsigned int print_uint::w#2 // w zp[2]:4 734.6666666666667
-void print_ulong(unsigned long dw)
+unsigned int print_uint::w#0 // w zp[2]:004 (0x04) 202.0
+unsigned int print_uint::w#1 // w zp[2]:004 (0x04) 202.0
+unsigned int print_uint::w#2 // w zp[2]:004 (0x04) 734.6666666666667
 unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // dw zp[4]:10 71.0
+unsigned long print_ulong::dw#0 // dw zp[4]:010 (0x0a) 71.0
 
-zp[1]:15 [ mulf_init::c#2 mulf_init::c#1 ]
-reg byte x [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
-zp[2]:8 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ]
-reg byte x [ mulf_init::x_255#2 mulf_init::x_255#1 ]
-zp[2]:16 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ]
-zp[1]:14 [ mulf_init::dir#2 mulf_init::dir#4 ]
-zp[2]:6 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ]
-zp[2]:4 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-zp[2]:2 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ]
-zp[4]:10 [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
-reg byte a [ mulf_init::$1 ]
-reg byte a [ mulf_init::$4 ]
-reg byte a [ mulf_init::$5 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 4327
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="min-fmul-16.prg", type="prg", segments="Program"]
@@ -2026,16 +2030,30 @@ Score: 4327
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label RASTER = $d012
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label a = $4d2
     .label b = $929
+    // variables
+    // variables-zero-page
     .label r = $a
     // mulf_init()
     // [1] call mulf_init
@@ -2084,9 +2102,15 @@ main: {
     sta.z print_char_cursor+1
     jmp __b2
 }
+  // code segment
+.segment Code
   // mulf_init
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x/4)
+// void mulf_init()
 mulf_init: {
+    // constants
+    // variables
+    // variables-zero-page
     // x/2
     .label c = $f
     // Counter used for determining x%2==0
@@ -2287,14 +2311,19 @@ mulf_init: {
     // [13] phi mulf_init::sqr1_lo#2 = mulf_init::sqr1_lo#1 [phi:mulf_init::@3->mulf_init::@1#4] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // mulf16u
 // Fast multiply two unsigned words to a double word result
 // Done in assembler to utilize fast addition A+X
 // __zp($a) unsigned long mulf16u(unsigned int a, unsigned int b)
 mulf16u: {
+    // constants
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
+    // variables
+    // variables-zero-page
     .label return = $a
     // *memA = a
     // [41] *mulf16u::memA = main::a -- _deref_pwuc1=vwuc2 
@@ -2417,10 +2446,15 @@ mulf16u: {
     // [45] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ulong
 // Print a unsigned long as HEX
 // void print_ulong(__zp($a) unsigned long dw)
 print_ulong: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dw = $a
     // print_uint(WORD1(dw))
     // [46] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
@@ -2450,10 +2484,15 @@ print_ulong: {
     // [50] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(4) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 4
     // print_uchar(BYTE1(w))
     // [52] print_uchar::b#0 = byte1  print_uint::w#2 -- vbuxx=_byte1_vwuz1 
@@ -2477,10 +2516,15 @@ print_uint: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [58] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -2499,11 +2543,11 @@ print_uchar: {
     // [65] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
-    // b&$f
+    // b&0xf
     // [61] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // print_char(print_hextab[b&$f])
+    // print_char(print_hextab[b&0xf])
     // [62] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
     // [63] call print_char
@@ -2516,10 +2560,15 @@ print_uchar: {
     // [64] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [66] *print_char_cursor#28 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2535,20 +2584,84 @@ print_char: {
     // [68] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   // mulf_sqr tables will contain f(x)=int(x*x/4) and g(x) = f(x-255).
   // <f(x) = <(( x * x )/4)
   .align $100
   mulf_sqr1_lo: .fill $200, 0
+.segment Data
   // >f(x) = >(( x * x )/4)
   .align $100
   mulf_sqr1_hi: .fill $200, 0
+.segment Data
   // <g(x) =  <((( x - 255) * ( x - 255 ))/4)
   .align $100
   mulf_sqr2_lo: .fill $200, 0
+.segment Data
   // >g(x) = >((( x - 255) * ( x - 255 ))/4)
   .align $100
   mulf_sqr2_hi: .fill $200, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned long main::r#0 // r zp[4]:010 (0x0a) 11.0
+unsigned long mulf16u::return#0 // return zp[4]:010 (0x0a) 22.0
+unsigned long mulf16u::return#1 // return zp[4]:010 (0x0a) 37.33333333333333
+char mulf_init::$1 // reg byte a 202.0
+char mulf_init::$4 // reg byte a 202.0
+char mulf_init::$5 // reg byte a 202.0
+char mulf_init::c#1 // c zp[1]:015 (0x0f) 23.307692307692307
+char mulf_init::c#2 // c zp[1]:015 (0x0f) 101.0
+char mulf_init::dir#2 // dir zp[1]:014 (0x0e) 37.875
+char mulf_init::dir#4 // dir zp[1]:014 (0x0e) 101.0
+unsigned int mulf_init::sqr#1 // sqr zp[2]:006 (0x06) 101.0
+unsigned int mulf_init::sqr#2 // sqr zp[2]:006 (0x06) 202.0
+unsigned int mulf_init::sqr#3 // sqr zp[2]:006 (0x06) 84.16666666666666
+unsigned int mulf_init::sqr#4 // sqr zp[2]:006 (0x06) 50.5
+char *mulf_init::sqr1_hi#1 // sqr1_hi zp[2]:002 (0x02) 67.33333333333333
+char *mulf_init::sqr1_hi#2 // sqr1_hi zp[2]:002 (0x02) 25.25
+char *mulf_init::sqr1_lo#1 // sqr1_lo zp[2]:004 (0x04) 202.0
+char *mulf_init::sqr1_lo#2 // sqr1_lo zp[2]:004 (0x04) 28.857142857142858
+char *mulf_init::sqr2_hi#1 // sqr2_hi zp[2]:016 (0x10) 33.666666666666664
+char *mulf_init::sqr2_hi#2 // sqr2_hi zp[2]:016 (0x10) 75.75
+char *mulf_init::sqr2_lo#1 // sqr2_lo zp[2]:008 (0x08) 202.0
+char *mulf_init::sqr2_lo#2 // sqr2_lo zp[2]:008 (0x08) 44.888888888888886
+char mulf_init::x_2#1 // reg byte x 101.0
+char mulf_init::x_2#2 // reg byte x 50.5
+char mulf_init::x_2#3 // reg byte x 60.599999999999994
+char mulf_init::x_255#1 // reg byte x 60.599999999999994
+char mulf_init::x_255#2 // reg byte x 80.8
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#1 // reg byte a 20002.0
+char print_char::ch#2 // reg byte a 120003.0
+char *print_char_cursor#10 // print_char_cursor zp[2]:002 (0x02) 8546.461538461539
+char *print_char_cursor#15 // print_char_cursor zp[2]:002 (0x02) 11.222222222222221
+char *print_char_cursor#28 // print_char_cursor zp[2]:002 (0x02) 110002.0
+char *print_char_cursor#36 // print_char_cursor zp[2]:002 (0x02) 601.5
+char *print_char_cursor#38 // print_char_cursor zp[2]:002 (0x02) 4001.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+unsigned int print_uint::w#0 // w zp[2]:004 (0x04) 202.0
+unsigned int print_uint::w#1 // w zp[2]:004 (0x04) 202.0
+unsigned int print_uint::w#2 // w zp[2]:004 (0x04) 734.6666666666667
+unsigned long print_ulong::dw#0 // dw zp[4]:010 (0x0a) 71.0
+
+zp[1]:015 (0x0f) [ mulf_init::c#2 mulf_init::c#1 ]
+zp[2]:008 (0x08) [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ]
+zp[2]:016 (0x10) [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ]
+zp[1]:014 (0x0e) [ mulf_init::dir#2 mulf_init::dir#4 ]
+zp[2]:006 (0x06) [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ]
+zp[2]:004 (0x04) [ print_uint::w#2 print_uint::w#0 print_uint::w#1 mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
+zp[2]:002 (0x02) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ]
+zp[4]:010 (0x0a) [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
+
+Maximum zeropage register consumed: 16 (0x10)
+
 

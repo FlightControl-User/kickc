@@ -31,11 +31,9 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char *SCREEN = (char *)$400
-void __start()
 __constant char b[3] = { fill( 3, 0) }
 __constant char c[] = { 'c', 'm', 'l' }
 __constant char d[] = "cml"z
-void main()
 char *main::$0
 char *main::$1
 
@@ -87,6 +85,7 @@ Finalized unsigned number type (char) 3
 Finalized unsigned number type (char) 3
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -106,7 +105,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -124,7 +122,6 @@ Uplifting [main] best 39 combination
 Uplifting [] best 39 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="arrays-init.prg", type="prg", segments="Program"]
@@ -134,11 +131,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *b = 'c' -- _deref_pbuc1=vbuc2 
     lda #'c'
     sta b
@@ -157,11 +164,14 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   b: .fill 3, 0
+.segment Data
   c: .byte 'c', 'm', 'l'
+.segment Data
   d: .text "cml"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -176,14 +186,13 @@ __constant char *SCREEN = (char *) 1024
 __constant char b[3] = { fill( 3, 0) }
 __constant char c[] = { 'c', 'm', 'l' }
 __constant char d[] = "cml"z
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 32
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="arrays-init.prg", type="prg", segments="Program"]
@@ -193,11 +202,21 @@ Score: 32
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // b[0] = 'c'
     // [0] *b = 'c' -- _deref_pbuc1=vbuc2 
     lda #'c'
@@ -218,9 +237,19 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   b: .fill 3, 0
+.segment Data
   c: .byte 'c', 'm', 'l'
+.segment Data
   d: .text "cml"
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

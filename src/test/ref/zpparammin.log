@@ -89,8 +89,6 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant char *SCREEN = (char *)$400
 __constant char *SCREEN2 = (char *)$400+$28
-void __start()
-void main()
 number main::$0
 number main::$1
 char main::$2
@@ -104,7 +102,6 @@ char main::i#1
 char main::i#2
 char main::i#3
 char main::i#4
-char sum(char a , char b , char c)
 char sum::$0
 char sum::$1
 char sum::a
@@ -122,7 +119,6 @@ char sum::return#1
 char sum::return#2
 char sum::return#3
 char sum::return#4
-char sum2(char a , char b , char c)
 char sum2::$0
 char sum2::$1
 char sum2::a
@@ -212,6 +208,8 @@ Added new block during phi lifting main::@4(between main::@3 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to sum:5 sum2:12 
+Calls in [sum] to 
+Calls in [sum2] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [19] main::i#5 = main::i#1
@@ -272,13 +270,11 @@ sum2::@return: scope:[sum2]  from sum2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$2 // 22.0
 char main::$5 // 22.0
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 7.333333333333333
-char sum(char a , char b , char c)
 char sum::$0 // 202.0
 char sum::a
 char sum::a#0 // 112.0
@@ -289,7 +285,6 @@ char sum::c#0 // 37.33333333333333
 char sum::return
 char sum::return#0 // 22.0
 char sum::return#1 // 37.33333333333333
-char sum2(char a , char b , char c)
 char sum2::$0 // 202.0
 char sum2::a
 char sum2::a#0 // 112.0
@@ -333,75 +328,74 @@ Complete equivalence classes
 [ sum::return#1 ]
 [ sum2::$0 ]
 [ sum2::return#1 ]
-Allocated zp[1]:2 [ sum::$0 ]
-Allocated zp[1]:3 [ sum2::$0 ]
-Allocated zp[1]:4 [ sum::a#0 ]
-Allocated zp[1]:5 [ sum2::a#0 ]
-Allocated zp[1]:6 [ sum::b#0 ]
-Allocated zp[1]:7 [ sum::c#0 ]
-Allocated zp[1]:8 [ sum2::b#0 ]
-Allocated zp[1]:9 [ sum2::c#0 ]
-Allocated zp[1]:10 [ sum::return#1 ]
-Allocated zp[1]:11 [ sum2::return#1 ]
-Allocated zp[1]:12 [ main::i#2 main::i#1 ]
-Allocated zp[1]:13 [ sum::return#0 ]
-Allocated zp[1]:14 [ main::$2 ]
-Allocated zp[1]:15 [ sum2::return#0 ]
-Allocated zp[1]:16 [ main::$5 ]
+Allocated to zp[1]:002 (0x02) [ sum::$0 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ sum2::$0 ] // 202.0
+Allocated to zp[1]:004 (0x04) [ sum::a#0 ] // 112.0
+Allocated to zp[1]:005 (0x05) [ sum2::a#0 ] // 112.0
+Allocated to zp[1]:006 (0x06) [ sum::b#0 ] // 37.33333333333333
+Allocated to zp[1]:007 (0x07) [ sum::c#0 ] // 37.33333333333333
+Allocated to zp[1]:008 (0x08) [ sum2::b#0 ] // 37.33333333333333
+Allocated to zp[1]:009 (0x09) [ sum2::c#0 ] // 37.33333333333333
+Allocated to zp[1]:010 (0x0a) [ sum::return#1 ] // 37.33333333333333
+Allocated to zp[1]:011 (0x0b) [ sum2::return#1 ] // 37.33333333333333
+Allocated to zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] // 23.833333333333332
+Allocated to zp[1]:013 (0x0d) [ sum::return#0 ] // 22.0
+Allocated to zp[1]:014 (0x0e) [ main::$2 ] // 22.0
+Allocated to zp[1]:015 (0x0f) [ sum2::return#0 ] // 22.0
+Allocated to zp[1]:016 (0x10) [ main::$5 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [19] sum::$0 = sum::a#0 + sum::b#0 [ sum::c#0 sum::$0 ] ( sum:5 [ main::i#2 sum::c#0 sum::$0 ] { { sum::a#0 = main::i#2 } { sum::return#0 = sum::return#1 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ sum::c#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ sum::c#0 ]
 Statement [20] sum::return#1 = sum::$0 + sum::c#0 [ sum::return#1 ] ( sum:5 [ main::i#2 sum::return#1 ] { { sum::a#0 = main::i#2 } { sum::return#0 = sum::return#1 } }  ) always clobbers reg byte a 
 Statement [22] sum2::$0 = sum2::a#0 + sum2::b#0 [ sum2::c#0 sum2::$0 ] ( sum2:12 [ main::i#2 sum2::c#0 sum2::$0 ] { { sum2::a#0 = main::i#2 } { sum2::return#0 = sum2::return#1 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ sum2::c#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ sum2::c#0 ]
 Statement [23] sum2::return#1 = sum2::$0 + sum2::c#0 [ sum2::return#1 ] ( sum2:12 [ main::i#2 sum2::return#1 ] { { sum2::a#0 = main::i#2 } { sum2::return#0 = sum2::return#1 } }  ) always clobbers reg byte a 
 Statement [19] sum::$0 = sum::a#0 + sum::b#0 [ sum::c#0 sum::$0 ] ( sum:5 [ main::i#2 sum::c#0 sum::$0 ] { { sum::a#0 = main::i#2 } { sum::return#0 = sum::return#1 } }  ) always clobbers reg byte a 
 Statement [20] sum::return#1 = sum::$0 + sum::c#0 [ sum::return#1 ] ( sum:5 [ main::i#2 sum::return#1 ] { { sum::a#0 = main::i#2 } { sum::return#0 = sum::return#1 } }  ) always clobbers reg byte a 
 Statement [22] sum2::$0 = sum2::a#0 + sum2::b#0 [ sum2::c#0 sum2::$0 ] ( sum2:12 [ main::i#2 sum2::c#0 sum2::$0 ] { { sum2::a#0 = main::i#2 } { sum2::return#0 = sum2::return#1 } }  ) always clobbers reg byte a 
 Statement [23] sum2::return#1 = sum2::$0 + sum2::c#0 [ sum2::return#1 ] ( sum2:12 [ main::i#2 sum2::return#1 ] { { sum2::a#0 = main::i#2 } { sum2::return#0 = sum2::return#1 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:12 [ main::i#2 main::i#1 ] : zp[1]:12 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ sum::b#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ sum::c#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ sum::a#0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ sum::return#0 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ main::$2 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ sum2::b#0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ sum2::c#0 ] : zp[1]:9 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ sum2::a#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ sum2::return#0 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ main::$5 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ sum::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ sum::return#1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ sum2::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ sum2::return#1 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ sum::b#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ sum::c#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ sum::a#0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ sum::return#0 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ main::$2 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ sum2::b#0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ sum2::c#0 ] : zp[1]:009 (0x09) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ sum2::a#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ sum2::return#0 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ main::$5 ] : zp[1]:016 (0x10) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ sum::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ sum::return#1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ sum2::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ sum2::return#1 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [sum] 202: zp[1]:2 [ sum::$0 ] 112: zp[1]:4 [ sum::a#0 ] 37.33: zp[1]:6 [ sum::b#0 ] 37.33: zp[1]:7 [ sum::c#0 ] 37.33: zp[1]:10 [ sum::return#1 ] 22: zp[1]:13 [ sum::return#0 ] 
-Uplift Scope [sum2] 202: zp[1]:3 [ sum2::$0 ] 112: zp[1]:5 [ sum2::a#0 ] 37.33: zp[1]:8 [ sum2::b#0 ] 37.33: zp[1]:9 [ sum2::c#0 ] 37.33: zp[1]:11 [ sum2::return#1 ] 22: zp[1]:15 [ sum2::return#0 ] 
-Uplift Scope [main] 23.83: zp[1]:12 [ main::i#2 main::i#1 ] 22: zp[1]:14 [ main::$2 ] 22: zp[1]:16 [ main::$5 ] 
+Uplift Scope [sum] 202: zp[1]:002 (0x02) [ sum::$0 ] 112: zp[1]:004 (0x04) [ sum::a#0 ] 37.33: zp[1]:006 (0x06) [ sum::b#0 ] 37.33: zp[1]:007 (0x07) [ sum::c#0 ] 37.33: zp[1]:010 (0x0a) [ sum::return#1 ] 22: zp[1]:013 (0x0d) [ sum::return#0 ] 
+Uplift Scope [sum2] 202: zp[1]:003 (0x03) [ sum2::$0 ] 112: zp[1]:005 (0x05) [ sum2::a#0 ] 37.33: zp[1]:008 (0x08) [ sum2::b#0 ] 37.33: zp[1]:009 (0x09) [ sum2::c#0 ] 37.33: zp[1]:011 (0x0b) [ sum2::return#1 ] 22: zp[1]:015 (0x0f) [ sum2::return#0 ] 
+Uplift Scope [main] 23.83: zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] 22: zp[1]:014 (0x0e) [ main::$2 ] 22: zp[1]:016 (0x10) [ main::$5 ] 
 Uplift Scope [] 
 
-Uplifting [sum] best 1380 combination reg byte a [ sum::$0 ] reg byte y [ sum::a#0 ] reg byte a [ sum::b#0 ] reg byte x [ sum::c#0 ] zp[1]:10 [ sum::return#1 ] zp[1]:13 [ sum::return#0 ] 
+Uplifting [sum] best 1380 combination reg byte a [ sum::$0 ] reg byte y [ sum::a#0 ] reg byte a [ sum::b#0 ] reg byte x [ sum::c#0 ] zp[1]:010 (0x0a) [ sum::return#1 ] zp[1]:013 (0x0d) [ sum::return#0 ] 
 Limited combination testing to 100 combinations of 3072 possible.
-Uplifting [sum2] best 1307 combination reg byte a [ sum2::$0 ] reg byte y [ sum2::a#0 ] reg byte a [ sum2::b#0 ] reg byte x [ sum2::c#0 ] zp[1]:11 [ sum2::return#1 ] zp[1]:15 [ sum2::return#0 ] 
+Uplifting [sum2] best 1307 combination reg byte a [ sum2::$0 ] reg byte y [ sum2::a#0 ] reg byte a [ sum2::b#0 ] reg byte x [ sum2::c#0 ] zp[1]:011 (0x0b) [ sum2::return#1 ] zp[1]:015 (0x0f) [ sum2::return#0 ] 
 Limited combination testing to 100 combinations of 3072 possible.
-Uplifting [main] best 1187 combination zp[1]:12 [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] reg byte a [ main::$5 ] 
+Uplifting [main] best 1187 combination zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] reg byte a [ main::$5 ] 
 Uplifting [] best 1187 combination 
-Attempting to uplift remaining variables inzp[1]:10 [ sum::return#1 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ sum::return#1 ]
 Uplifting [sum] best 1154 combination reg byte a [ sum::return#1 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ sum2::return#1 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ sum2::return#1 ]
 Uplifting [sum2] best 1121 combination reg byte a [ sum2::return#1 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ main::i#2 main::i#1 ]
-Uplifting [main] best 1121 combination zp[1]:12 [ main::i#2 main::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ sum::return#0 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ main::i#2 main::i#1 ]
+Uplifting [main] best 1121 combination zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ sum::return#0 ]
 Uplifting [sum] best 1061 combination reg byte a [ sum::return#0 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ sum2::return#0 ]
+Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ sum2::return#0 ]
 Uplifting [sum2] best 1001 combination reg byte a [ sum2::return#0 ] 
-Allocated (was zp[1]:12) zp[1]:2 [ main::i#2 main::i#1 ]
+Re-allocated zp[1]:012 (0x0c) to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 23.833333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="zpparammin.prg", type="prg", segments="Program"]
@@ -411,12 +405,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label SCREEN2 = $400+$28
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -482,9 +486,14 @@ main: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 // __register(A) char sum(__register(Y) char a, __register(A) char b, __register(X) char c)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     // [19] sum::$0 = sum::a#0 + sum::b#0 -- vbuaa=vbuyy_plus_vbuaa 
     sty.z $ff
     clc
@@ -499,9 +508,14 @@ sum: {
     // [21] return 
     rts
 }
+  // code segment
+.segment Code
   // sum2
 // __register(A) char sum2(__register(Y) char a, __register(A) char b, __register(X) char c)
 sum2: {
+    // constants
+    // variables
+    // variables-zero-page
     // [22] sum2::$0 = sum2::a#0 + sum2::b#0 -- vbuaa=vbuyy_plus_vbuaa 
     sty.z $ff
     clc
@@ -516,7 +530,8 @@ sum2: {
     // [24] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -545,13 +560,11 @@ Succesful ASM optimization Pass5NextJumpElimination
 FINAL SYMBOL TABLE
 __constant char *SCREEN = (char *) 1024
 __constant char *SCREEN2 = (char *) 1024+$28
-void main()
 char main::$2 // reg byte a 22.0
 char main::$5 // reg byte a 22.0
 char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 7.333333333333333
-char sum(char a , char b , char c)
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 7.333333333333333
 char sum::$0 // reg byte a 202.0
 char sum::a
 char sum::a#0 // reg byte y 112.0
@@ -562,7 +575,6 @@ char sum::c#0 // reg byte x 37.33333333333333
 char sum::return
 char sum::return#0 // reg byte a 22.0
 char sum::return#1 // reg byte a 37.33333333333333
-char sum2(char a , char b , char c)
 char sum2::$0 // reg byte a 202.0
 char sum2::a
 char sum2::a#0 // reg byte y 112.0
@@ -574,27 +586,12 @@ char sum2::return
 char sum2::return#0 // reg byte a 22.0
 char sum2::return#1 // reg byte a 37.33333333333333
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte a [ sum::b#0 ]
-reg byte x [ sum::c#0 ]
-reg byte y [ sum::a#0 ]
-reg byte a [ sum::return#0 ]
-reg byte a [ main::$2 ]
-reg byte a [ sum2::b#0 ]
-reg byte x [ sum2::c#0 ]
-reg byte y [ sum2::a#0 ]
-reg byte a [ sum2::return#0 ]
-reg byte a [ main::$5 ]
-reg byte a [ sum::$0 ]
-reg byte a [ sum::return#1 ]
-reg byte a [ sum2::$0 ]
-reg byte a [ sum2::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 805
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="zpparammin.prg", type="prg", segments="Program"]
@@ -604,12 +601,22 @@ Score: 805
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label SCREEN2 = $400+$28
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -670,9 +677,14 @@ main: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 // __register(A) char sum(__register(Y) char a, __register(A) char b, __register(X) char c)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     // a+b
     // [19] sum::$0 = sum::a#0 + sum::b#0 -- vbuaa=vbuyy_plus_vbuaa 
     sty.z $ff
@@ -688,9 +700,14 @@ sum: {
     // [21] return 
     rts
 }
+  // code segment
+.segment Code
   // sum2
 // __register(A) char sum2(__register(Y) char a, __register(A) char b, __register(X) char c)
 sum2: {
+    // constants
+    // variables
+    // variables-zero-page
     // a+b
     // [22] sum2::$0 = sum2::a#0 + sum2::b#0 -- vbuaa=vbuyy_plus_vbuaa 
     sty.z $ff
@@ -706,5 +723,30 @@ sum2: {
     // [24] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$2 // reg byte a 22.0
+char main::$5 // reg byte a 22.0
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 7.333333333333333
+char sum::$0 // reg byte a 202.0
+char sum::a#0 // reg byte y 112.0
+char sum::b#0 // reg byte a 37.33333333333333
+char sum::c#0 // reg byte x 37.33333333333333
+char sum::return#0 // reg byte a 22.0
+char sum::return#1 // reg byte a 37.33333333333333
+char sum2::$0 // reg byte a 202.0
+char sum2::a#0 // reg byte y 112.0
+char sum2::b#0 // reg byte a 37.33333333333333
+char sum2::c#0 // reg byte x 37.33333333333333
+char sum2::return#0 // reg byte a 22.0
+char sum2::return#1 // reg byte a 37.33333333333333
+
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

@@ -7,12 +7,14 @@ CONTROL FLOW GRAPH SSA
 
 void clrscr()
 clrscr: scope:[clrscr]  from main
+  conio_textcolor#10 = phi( main/conio_textcolor#12 )
   clrscr::line_text#0 = DEFAULT_SCREEN
   clrscr::line_cols#0 = COLORRAM
   clrscr::l#0 = 0
   to:clrscr::@1
 clrscr::@1: scope:[clrscr]  from clrscr clrscr::@5
   clrscr::line_cols#6 = phi( clrscr/clrscr::line_cols#0, clrscr::@5/clrscr::line_cols#1 )
+  conio_textcolor#8 = phi( clrscr/conio_textcolor#10, clrscr::@5/conio_textcolor#11 )
   clrscr::line_text#6 = phi( clrscr/clrscr::line_text#0, clrscr::@5/clrscr::line_text#1 )
   clrscr::l#2 = phi( clrscr/clrscr::l#0, clrscr::@5/clrscr::l#1 )
   clrscr::$0 = clrscr::l#2 < $19
@@ -21,12 +23,14 @@ clrscr::@1: scope:[clrscr]  from clrscr clrscr::@5
 clrscr::@2: scope:[clrscr]  from clrscr::@1
   clrscr::l#5 = phi( clrscr::@1/clrscr::l#2 )
   clrscr::line_cols#5 = phi( clrscr::@1/clrscr::line_cols#6 )
+  conio_textcolor#6 = phi( clrscr::@1/conio_textcolor#8 )
   clrscr::line_text#5 = phi( clrscr::@1/clrscr::line_text#6 )
   clrscr::c#0 = 0
   to:clrscr::@3
 clrscr::@3: scope:[clrscr]  from clrscr::@2 clrscr::@4
   clrscr::l#4 = phi( clrscr::@2/clrscr::l#5, clrscr::@4/clrscr::l#6 )
   clrscr::line_cols#4 = phi( clrscr::@2/clrscr::line_cols#5, clrscr::@4/clrscr::line_cols#2 )
+  conio_textcolor#4 = phi( clrscr::@2/conio_textcolor#6, clrscr::@4/conio_textcolor#2 )
   clrscr::line_text#4 = phi( clrscr::@2/clrscr::line_text#5, clrscr::@4/clrscr::line_text#2 )
   clrscr::c#2 = phi( clrscr::@2/clrscr::c#0, clrscr::@4/clrscr::c#1 )
   clrscr::$1 = clrscr::c#2 < $28
@@ -35,13 +39,15 @@ clrscr::@3: scope:[clrscr]  from clrscr::@2 clrscr::@4
 clrscr::@4: scope:[clrscr]  from clrscr::@3
   clrscr::l#6 = phi( clrscr::@3/clrscr::l#4 )
   clrscr::line_cols#2 = phi( clrscr::@3/clrscr::line_cols#4 )
+  conio_textcolor#2 = phi( clrscr::@3/conio_textcolor#4 )
   clrscr::c#3 = phi( clrscr::@3/clrscr::c#2 )
   clrscr::line_text#2 = phi( clrscr::@3/clrscr::line_text#4 )
   clrscr::line_text#2[clrscr::c#3] = ' '
-  clrscr::line_cols#2[clrscr::c#3] = conio_textcolor
+  clrscr::line_cols#2[clrscr::c#3] = conio_textcolor#2
   clrscr::c#1 = ++ clrscr::c#3
   to:clrscr::@3
 clrscr::@5: scope:[clrscr]  from clrscr::@3
+  conio_textcolor#11 = phi( clrscr::@3/conio_textcolor#4 )
   clrscr::l#3 = phi( clrscr::@3/clrscr::l#4 )
   clrscr::line_cols#3 = phi( clrscr::@3/clrscr::line_cols#4 )
   clrscr::line_text#3 = phi( clrscr::@3/clrscr::line_text#4 )
@@ -129,6 +135,7 @@ conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@3
 
 void main()
 main: scope:[main]  from __start::@1
+  conio_textcolor#12 = phi( __start::@1/conio_textcolor#7 )
   *((char *)$d018) = $17
   call clrscr
   to:main::@3
@@ -180,17 +187,22 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
-  conio_textcolor = LIGHT_BLUE
+  conio_textcolor#0 = LIGHT_BLUE
   call conio_c64_init
   to:__start::@2
 __start::@2: scope:[__start]  from __start::__init1
+  conio_textcolor#9 = phi( __start::__init1/conio_textcolor#0 )
   to:__start::@1
 __start::@1: scope:[__start]  from __start::@2
+  conio_textcolor#7 = phi( __start::@2/conio_textcolor#9 )
   call main
   to:__start::@3
 __start::@3: scope:[__start]  from __start::@1
+  conio_textcolor#5 = phi( __start::@1/conio_textcolor#7 )
   to:__start::@return
 __start::@return: scope:[__start]  from __start::@3
+  conio_textcolor#3 = phi( __start::@3/conio_textcolor#5 )
+  conio_textcolor#1 = conio_textcolor#3
   return 
   to:@return
 
@@ -198,8 +210,6 @@ SYMBOL TABLE SSA
 __constant char * const COLORRAM = (char *)$d800
 __constant char * const DEFAULT_SCREEN = (char *)$400
 __constant const char LIGHT_BLUE = $e
-void __start()
-void clrscr()
 bool clrscr::$0
 bool clrscr::$1
 char clrscr::c
@@ -231,7 +241,6 @@ char *clrscr::line_text#3
 char *clrscr::line_text#4
 char *clrscr::line_text#5
 char *clrscr::line_text#6
-void conio_c64_init()
 bool conio_c64_init::$0
 bool conio_c64_init::$1
 __constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
@@ -239,8 +248,20 @@ char conio_c64_init::line
 char conio_c64_init::line#0
 char conio_c64_init::line#1
 char conio_c64_init::line#2
-__loadstore char conio_textcolor
-void gotoxy(char x , char y)
+char conio_textcolor
+char conio_textcolor#0
+char conio_textcolor#1
+char conio_textcolor#10
+char conio_textcolor#11
+char conio_textcolor#12
+char conio_textcolor#2
+char conio_textcolor#3
+char conio_textcolor#4
+char conio_textcolor#5
+char conio_textcolor#6
+char conio_textcolor#7
+char conio_textcolor#8
+char conio_textcolor#9
 bool gotoxy::$0
 bool gotoxy::$1
 bool gotoxy::$2
@@ -255,7 +276,6 @@ char gotoxy::y
 char gotoxy::y#0
 char gotoxy::y#1
 char gotoxy::y#2
-void main()
 bool main::$3
 __constant const char *main::bottom = (char *)$400+$28*$c
 char main::i
@@ -282,7 +302,6 @@ char main::memset_fast1_num#1
 char main::memset_fast1_num#2
 char main::memset_fast1_num#3
 __constant const char *main::screen = (char *)$400
-char * memcpy_fast(char *destination , char *source , char num)
 char *memcpy_fast::$0
 char *memcpy_fast::$1
 bool memcpy_fast::$2
@@ -370,15 +389,17 @@ Finalized unsigned number type (unsigned int) $100
 Finalized unsigned number type (char) 0
 Finalized unsigned number type (unsigned int) $100
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inversing boolean not [22] gotoxy::$1 = gotoxy::y#2 <= $19 from [21] gotoxy::$0 = gotoxy::y#2 > $19
-Inversing boolean not [26] gotoxy::$3 = gotoxy::x#2 < $28 from [25] gotoxy::$2 = gotoxy::x#2 >= $28
-Inversing boolean not [47] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [46] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
+Inversing boolean not [23] gotoxy::$1 = gotoxy::y#2 <= $19 from [22] gotoxy::$0 = gotoxy::y#2 > $19
+Inversing boolean not [27] gotoxy::$3 = gotoxy::x#2 < $28 from [26] gotoxy::$2 = gotoxy::x#2 >= $28
+Inversing boolean not [48] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [47] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
 Successful SSA optimization Pass2UnaryNotSimplification
 Alias clrscr::line_text#5 = clrscr::line_text#6 
+Alias conio_textcolor#6 = conio_textcolor#8 
 Alias clrscr::line_cols#5 = clrscr::line_cols#6 
 Alias clrscr::l#2 = clrscr::l#5 
 Alias clrscr::line_text#2 = clrscr::line_text#4 clrscr::line_text#3 
 Alias clrscr::c#2 = clrscr::c#3 
+Alias conio_textcolor#11 = conio_textcolor#2 conio_textcolor#4 
 Alias clrscr::line_cols#2 = clrscr::line_cols#4 clrscr::line_cols#3 
 Alias clrscr::l#3 = clrscr::l#6 clrscr::l#4 
 Alias gotoxy::x#3 = gotoxy::x#4 
@@ -387,10 +408,13 @@ Alias main::memset_fast1_c#0 = main::i#2 main::memset_fast1_c#2 main::i#6
 Alias main::memset_fast1_destination#0 = main::memset_fast1_destination#2 
 Alias main::memset_fast1_num#0 = main::memset_fast1_num#3 
 Alias main::i#3 = main::i#4 main::i#5 
+Alias conio_textcolor#0 = conio_textcolor#9 conio_textcolor#7 conio_textcolor#5 conio_textcolor#3 conio_textcolor#1 
 Successful SSA optimization Pass2AliasElimination
 Alias gotoxy::x#2 = gotoxy::x#3 
 Successful SSA optimization Pass2AliasElimination
+Identical Phi Values conio_textcolor#10 conio_textcolor#12
 Identical Phi Values clrscr::line_text#2 clrscr::line_text#5
+Identical Phi Values conio_textcolor#11 conio_textcolor#6
 Identical Phi Values clrscr::line_cols#2 clrscr::line_cols#5
 Identical Phi Values clrscr::l#3 clrscr::l#2
 Identical Phi Values gotoxy::y#2 gotoxy::y#1
@@ -400,20 +424,23 @@ Identical Phi Values memcpy_fast::num#3 memcpy_fast::num#1
 Identical Phi Values memcpy_fast::source#2 memcpy_fast::source#0
 Identical Phi Values memcpy_fast::return#0 memcpy_fast::destination#3
 Identical Phi Values memcpy_fast::source#1 memcpy_fast::source#2
+Identical Phi Values conio_textcolor#12 conio_textcolor#0
 Identical Phi Values main::memset_fast1_destination#1 main::memset_fast1_destination#0
 Identical Phi Values main::memset_fast1_c#1 main::memset_fast1_c#0
 Identical Phi Values main::i#3 main::memset_fast1_c#0
 Successful SSA optimization Pass2IdenticalPhiElimination
-Simple Condition clrscr::$0 [5] if(clrscr::l#2<$19) goto clrscr::@2
-Simple Condition clrscr::$1 [9] if(clrscr::c#2<$28) goto clrscr::@4
-Simple Condition gotoxy::$1 [19] if(gotoxy::y#1<=$19) goto gotoxy::@1
-Simple Condition gotoxy::$3 [21] if(gotoxy::x#1<$28) goto gotoxy::@return
-Simple Condition memcpy_fast::$2 [32] if(0!=memcpy_fast::num#0) goto memcpy_fast::@1
-Simple Condition conio_c64_init::$1 [36] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
-Simple Condition main::memset_fast1_$1 [54] if(0!=main::memset_fast1_num#1) goto main::memset_fast1_@1
-Simple Condition main::$3 [62] if(main::i#1!=rangelast(0,$ff)) goto main::@1
+Identical Phi Values conio_textcolor#6 conio_textcolor#0
+Successful SSA optimization Pass2IdenticalPhiElimination
+Simple Condition clrscr::$0 [6] if(clrscr::l#2<$19) goto clrscr::@2
+Simple Condition clrscr::$1 [10] if(clrscr::c#2<$28) goto clrscr::@4
+Simple Condition gotoxy::$1 [20] if(gotoxy::y#1<=$19) goto gotoxy::@1
+Simple Condition gotoxy::$3 [22] if(gotoxy::x#1<$28) goto gotoxy::@return
+Simple Condition memcpy_fast::$2 [33] if(0!=memcpy_fast::num#0) goto memcpy_fast::@1
+Simple Condition conio_c64_init::$1 [37] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
+Simple Condition main::memset_fast1_$1 [56] if(0!=main::memset_fast1_num#1) goto main::memset_fast1_@1
+Simple Condition main::$3 [64] if(main::i#1!=rangelast(0,$ff)) goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [41] conio_c64_init::line#1 = (unumber)$19-1
+Constant right-side identified [42] conio_c64_init::line#1 = (unumber)$19-1
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant clrscr::line_text#0 = DEFAULT_SCREEN
 Constant clrscr::line_cols#0 = COLORRAM
@@ -429,18 +456,18 @@ Constant main::memset_fast1_num#0 = $100
 Constant memcpy_fast::destination#0 = main::bottom
 Constant memcpy_fast::source#0 = main::screen
 Constant memcpy_fast::num#1 = $100
-Constant conio_textcolor = LIGHT_BLUE
+Constant conio_textcolor#0 = LIGHT_BLUE
 Successful SSA optimization Pass2ConstantIdentification
 Constant memcpy_fast::return#2 = memcpy_fast::destination#0
 Successful SSA optimization Pass2ConstantIdentification
-if() condition always true - replacing block destination [21] if(gotoxy::x#1<$28) goto gotoxy::@return
+if() condition always true - replacing block destination [22] if(gotoxy::x#1<$28) goto gotoxy::@return
 Successful SSA optimization Pass2ConstantIfs
-Resolved ranged next value [60] main::i#1 = ++ main::memset_fast1_c#0 to ++
-Resolved ranged comparison value [62] if(main::i#1!=rangelast(0,$ff)) goto main::@1 to 0
-Rewriting conditional comparison [19] if(gotoxy::y#1<=$19) goto gotoxy::@1
-Converting *(pointer+n) to pointer[n] [29] *memcpy_fast::$0 = *memcpy_fast::$1  -- memcpy_fast::source#0[memcpy_fast::num#2]
-Converting *(pointer+n) to pointer[n] [29] *memcpy_fast::$0 = memcpy_fast::source#0[memcpy_fast::num#2]  -- memcpy_fast::destination#0[memcpy_fast::num#2]
-Converting *(pointer+n) to pointer[n] [51] *main::memset_fast1_$0 = main::memset_fast1_c#0  -- main::memset_fast1_destination#0[main::memset_fast1_num#2]
+Resolved ranged next value [62] main::i#1 = ++ main::memset_fast1_c#0 to ++
+Resolved ranged comparison value [64] if(main::i#1!=rangelast(0,$ff)) goto main::@1 to 0
+Rewriting conditional comparison [20] if(gotoxy::y#1<=$19) goto gotoxy::@1
+Converting *(pointer+n) to pointer[n] [30] *memcpy_fast::$0 = *memcpy_fast::$1  -- memcpy_fast::source#0[memcpy_fast::num#2]
+Converting *(pointer+n) to pointer[n] [30] *memcpy_fast::$0 = memcpy_fast::source#0[memcpy_fast::num#2]  -- memcpy_fast::destination#0[memcpy_fast::num#2]
+Converting *(pointer+n) to pointer[n] [53] *main::memset_fast1_$0 = main::memset_fast1_c#0  -- main::memset_fast1_destination#0[main::memset_fast1_num#2]
 Successful SSA optimization Pass2InlineDerefIdx
 Removing unused block gotoxy::@3
 Successful SSA optimization Pass2EliminateUnusedBlocks
@@ -477,8 +504,8 @@ Constant inlined conio_c64_init::line#1 = (char)$19-1
 Constant inlined main::memset_fast1_num#0 = $100
 Constant inlined main::memset_fast1_destination#0 = main::screen
 Constant inlined clrscr::line_text#0 = DEFAULT_SCREEN
+Constant inlined conio_textcolor#0 = LIGHT_BLUE
 Constant inlined main::i#0 = 0
-Constant inlined conio_textcolor = LIGHT_BLUE
 Constant inlined memcpy_fast::num#1 = $100
 Constant inlined clrscr::l#0 = 0
 Constant inlined clrscr::c#0 = 0
@@ -515,6 +542,9 @@ CALL GRAPH
 Calls in [__start] to conio_c64_init:2 main:5 
 Calls in [conio_c64_init] to gotoxy:13 
 Calls in [main] to clrscr:18 memcpy_fast:27 
+Calls in [gotoxy] to 
+Calls in [clrscr] to 
+Calls in [memcpy_fast] to 
 
 Created 8 initial phi equivalence classes
 Coalesced [16] conio_c64_init::line#3 = conio_c64_init::line#0
@@ -672,8 +702,6 @@ memcpy_fast::@return: scope:[memcpy_fast]  from memcpy_fast::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void clrscr()
 char clrscr::c
 char clrscr::c#1 // 20002.0
 char clrscr::c#2 // 12501.25
@@ -686,15 +714,13 @@ char *clrscr::line_cols#5 // 1500.375
 char *clrscr::line_text
 char *clrscr::line_text#1 // 667.3333333333334
 char *clrscr::line_text#5 // 1714.7142857142858
-void conio_c64_init()
 char conio_c64_init::line
 char conio_c64_init::line#0 // 11.0
 char conio_c64_init::line#2 // 22.0
-void gotoxy(char x , char y)
+char conio_textcolor
 char gotoxy::x
 char gotoxy::y
 char gotoxy::y#1 // 112.0
-void main()
 char main::i
 char main::i#1 // 151.5
 char main::memset_fast1_c
@@ -703,7 +729,6 @@ char *main::memset_fast1_destination
 char main::memset_fast1_num
 char main::memset_fast1_num#1 // 1501.5
 char main::memset_fast1_num#2 // 1501.5
-char * memcpy_fast(char *destination , char *source , char num)
 char *memcpy_fast::destination
 char memcpy_fast::num
 char memcpy_fast::num#0 // 150001.5
@@ -731,29 +756,29 @@ Complete equivalence classes
 [ clrscr::c#2 clrscr::c#1 ]
 [ memcpy_fast::num#2 memcpy_fast::num#0 ]
 [ gotoxy::y#1 ]
-Allocated zp[1]:2 [ memcpy_fast::num#2 memcpy_fast::num#0 ]
-Allocated zp[1]:3 [ clrscr::c#2 clrscr::c#1 ]
-Allocated zp[1]:4 [ main::memset_fast1_num#2 main::memset_fast1_num#1 ]
-Allocated zp[2]:5 [ clrscr::line_cols#5 clrscr::line_cols#1 ]
-Allocated zp[2]:7 [ clrscr::line_text#5 clrscr::line_text#1 ]
-Allocated zp[1]:9 [ clrscr::l#2 clrscr::l#1 ]
-Allocated zp[1]:10 [ main::memset_fast1_c#0 main::i#1 ]
-Allocated zp[1]:11 [ gotoxy::y#1 ]
-Allocated zp[1]:12 [ conio_c64_init::line#2 conio_c64_init::line#0 ]
+Allocated to zp[1]:002 (0x02) [ memcpy_fast::num#2 memcpy_fast::num#0 ] // 350003.5
+Allocated to zp[1]:003 (0x03) [ clrscr::c#2 clrscr::c#1 ] // 32503.25
+Allocated to zp[1]:004 (0x04) [ main::memset_fast1_num#2 main::memset_fast1_num#1 ] // 3003.0
+Allocated to zp[2]:005 (0x05) [ clrscr::line_cols#5 clrscr::line_cols#1 ] // 2501.375
+Allocated to zp[2]:007 (0x07) [ clrscr::line_text#5 clrscr::line_text#1 ] // 2382.0476190476193
+Allocated to zp[1]:009 (0x09) [ clrscr::l#2 clrscr::l#1 ] // 2335.6666666666665
+Allocated to zp[1]:010 (0x0a) [ main::memset_fast1_c#0 main::i#1 ] // 301.875
+Allocated to zp[1]:011 (0x0b) [ gotoxy::y#1 ] // 112.0
+Allocated to zp[1]:012 (0x0c) [ conio_c64_init::line#2 conio_c64_init::line#0 ] // 33.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [13] *((char *) 53272) = $17 [ ] ( main:4 [ ] { }  ) always clobbers reg byte a 
 Statement [35] clrscr::line_text#1 = clrscr::line_text#5 + $28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ clrscr::l#2 clrscr::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ clrscr::l#2 clrscr::l#1 ]
 Statement [36] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] { }  ) always clobbers reg byte a 
 Statement [38] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ clrscr::c#2 clrscr::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ clrscr::c#2 clrscr::c#1 ]
 Statement [39] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
 Statement [43] main::bottom[memcpy_fast::num#2] = main::screen[memcpy_fast::num#2] [ memcpy_fast::num#2 ] ( main:4::memcpy_fast:22 [ main::memset_fast1_c#0 memcpy_fast::num#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ main::memset_fast1_c#0 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ memcpy_fast::num#2 memcpy_fast::num#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ main::memset_fast1_c#0 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ memcpy_fast::num#2 memcpy_fast::num#0 ]
 Statement [13] *((char *) 53272) = $17 [ ] ( main:4 [ ] { }  ) always clobbers reg byte a 
 Statement [18] main::screen[main::memset_fast1_num#2] = main::memset_fast1_c#0 [ main::memset_fast1_c#0 main::memset_fast1_num#2 ] ( main:4 [ main::memset_fast1_c#0 main::memset_fast1_num#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::memset_fast1_num#2 main::memset_fast1_num#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::memset_fast1_num#2 main::memset_fast1_num#1 ]
 Statement [35] clrscr::line_text#1 = clrscr::line_text#5 + $28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] { }  ) always clobbers reg byte a 
 Statement [36] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] { }  ) always clobbers reg byte a 
 Statement [38] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
@@ -766,22 +791,22 @@ Statement [36] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clr
 Statement [38] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
 Statement [39] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:4::clrscr:14 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
 Statement [43] main::bottom[memcpy_fast::num#2] = main::screen[memcpy_fast::num#2] [ memcpy_fast::num#2 ] ( main:4::memcpy_fast:22 [ main::memset_fast1_c#0 memcpy_fast::num#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:12 [ conio_c64_init::line#2 conio_c64_init::line#0 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::memset_fast1_c#0 main::i#1 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::memset_fast1_num#2 main::memset_fast1_num#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ clrscr::l#2 clrscr::l#1 ] : zp[1]:9 , reg byte x , reg byte y , 
-Potential registers zp[2]:7 [ clrscr::line_text#5 clrscr::line_text#1 ] : zp[2]:7 , 
-Potential registers zp[2]:5 [ clrscr::line_cols#5 clrscr::line_cols#1 ] : zp[2]:5 , 
-Potential registers zp[1]:3 [ clrscr::c#2 clrscr::c#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ memcpy_fast::num#2 memcpy_fast::num#0 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ gotoxy::y#1 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ conio_c64_init::line#2 conio_c64_init::line#0 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::memset_fast1_c#0 main::i#1 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::memset_fast1_num#2 main::memset_fast1_num#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ clrscr::l#2 clrscr::l#1 ] : zp[1]:009 (0x09) , reg byte x , reg byte y , 
+Potential registers zp[2]:007 (0x07) [ clrscr::line_text#5 clrscr::line_text#1 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:005 (0x05) [ clrscr::line_cols#5 clrscr::line_cols#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:003 (0x03) [ clrscr::c#2 clrscr::c#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ memcpy_fast::num#2 memcpy_fast::num#0 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ gotoxy::y#1 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memcpy_fast] 350,003.5: zp[1]:2 [ memcpy_fast::num#2 memcpy_fast::num#0 ] 
-Uplift Scope [clrscr] 32,503.25: zp[1]:3 [ clrscr::c#2 clrscr::c#1 ] 2,501.38: zp[2]:5 [ clrscr::line_cols#5 clrscr::line_cols#1 ] 2,382.05: zp[2]:7 [ clrscr::line_text#5 clrscr::line_text#1 ] 2,335.67: zp[1]:9 [ clrscr::l#2 clrscr::l#1 ] 
-Uplift Scope [main] 3,003: zp[1]:4 [ main::memset_fast1_num#2 main::memset_fast1_num#1 ] 301.88: zp[1]:10 [ main::memset_fast1_c#0 main::i#1 ] 
-Uplift Scope [gotoxy] 112: zp[1]:11 [ gotoxy::y#1 ] 
-Uplift Scope [conio_c64_init] 33: zp[1]:12 [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
+Uplift Scope [memcpy_fast] 350,003.5: zp[1]:002 (0x02) [ memcpy_fast::num#2 memcpy_fast::num#0 ] 
+Uplift Scope [clrscr] 32,503.25: zp[1]:003 (0x03) [ clrscr::c#2 clrscr::c#1 ] 2,501.38: zp[2]:005 (0x05) [ clrscr::line_cols#5 clrscr::line_cols#1 ] 2,382.05: zp[2]:007 (0x07) [ clrscr::line_text#5 clrscr::line_text#1 ] 2,335.67: zp[1]:009 (0x09) [ clrscr::l#2 clrscr::l#1 ] 
+Uplift Scope [main] 3,003: zp[1]:004 (0x04) [ main::memset_fast1_num#2 main::memset_fast1_num#1 ] 301.88: zp[1]:010 (0x0a) [ main::memset_fast1_c#0 main::i#1 ] 
+Uplift Scope [gotoxy] 112: zp[1]:011 (0x0b) [ gotoxy::y#1 ] 
+Uplift Scope [conio_c64_init] 33: zp[1]:012 (0x0c) [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -789,7 +814,7 @@ Uplift Scope [__start]
 Uplift Scope [] 
 
 Uplifting [memcpy_fast] best 12080 combination reg byte x [ memcpy_fast::num#2 memcpy_fast::num#0 ] 
-Uplifting [clrscr] best 10490 combination reg byte y [ clrscr::c#2 clrscr::c#1 ] zp[2]:5 [ clrscr::line_cols#5 clrscr::line_cols#1 ] zp[2]:7 [ clrscr::line_text#5 clrscr::line_text#1 ] reg byte x [ clrscr::l#2 clrscr::l#1 ] 
+Uplifting [clrscr] best 10490 combination reg byte y [ clrscr::c#2 clrscr::c#1 ] zp[2]:005 (0x05) [ clrscr::line_cols#5 clrscr::line_cols#1 ] zp[2]:007 (0x07) [ clrscr::line_text#5 clrscr::line_text#1 ] reg byte x [ clrscr::l#2 clrscr::l#1 ] 
 Uplifting [main] best 9320 combination reg byte x [ main::memset_fast1_num#2 main::memset_fast1_num#1 ] reg byte y [ main::memset_fast1_c#0 main::i#1 ] 
 Uplifting [gotoxy] best 9314 combination reg byte a [ gotoxy::y#1 ] 
 Uplifting [conio_c64_init] best 9302 combination reg byte a [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
@@ -798,10 +823,20 @@ Uplifting [MOS6569_VICII] best 9302 combination
 Uplifting [MOS6581_SID] best 9302 combination 
 Uplifting [__start] best 9302 combination 
 Uplifting [] best 9302 combination 
-Allocated (was zp[2]:5) zp[2]:2 [ clrscr::line_cols#5 clrscr::line_cols#1 ]
-Allocated (was zp[2]:7) zp[2]:4 [ clrscr::line_text#5 clrscr::line_text#1 ]
+Re-allocated zp[2]:005 (0x05) to zp[2]:002 (0x02) [ clrscr::line_cols#5 clrscr::line_cols#1 ] // 2501.375
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ clrscr::line_text#5 clrscr::line_text#1 ] // 2382.0476190476193
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="memfast.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 /**
  * @file memfast.c
@@ -814,24 +849,23 @@ ASSEMBLER BEFORE OPTIMIZATION
  * @copyright Copyright (c) 2023
  * 
  */
-  // Upstart
-  // Commodore 64 PRG executable file
-.file [name="memfast.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
-  .const LIGHT_BLUE = $e
+  // Global constants and variables
+  // constants
+  .label LIGHT_BLUE = $e
   /// Color Ram
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
   __init1_from___start:
     jmp __init1
@@ -852,11 +886,17 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // conio_c64_init
 // Set initial cursor position
+// void conio_c64_init()
 conio_c64_init: {
+    // constants
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
+    // variables
+    // variables-zero-page
     // [6] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuaa=_deref_pbuc1 
     lda.z BASIC_CURSOR_LINE
     // [7] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuaa_lt_vbuc1_then_la1 
@@ -887,10 +927,16 @@ conio_c64_init: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
     .label bottom = $400+$28*$c
+    // variables
+    // variables-zero-page
     // [13] *((char *) 53272) = $17 -- _deref_pbuc1=vbuc2 
     // Show mixed chars on screen
     lda #$17
@@ -959,10 +1005,15 @@ main: {
     // [25] return 
     rts
 }
+  // code segment
+.segment Code
   // gotoxy
 // Set the cursor to the specified position
 // void gotoxy(char x, __register(A) char y)
 gotoxy: {
+    // constants
+    // variables
+    // variables-zero-page
     // [26] if(gotoxy::y#1<$19+1) goto gotoxy::@return -- vbuaa_lt_vbuc1_then_la1 
     cmp #$19+1
     bcc __breturn
@@ -977,9 +1028,15 @@ gotoxy: {
     // [28] return 
     rts
 }
+  // code segment
+.segment Code
   // clrscr
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
+// void clrscr()
 clrscr: {
+    // constants
+    // variables
+    // variables-zero-page
     .label line_text = 4
     .label line_cols = 2
     // [30] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
@@ -1059,6 +1116,8 @@ clrscr: {
     // [33] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@3->clrscr::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // memcpy_fast
 /**
  * @brief Fast copy of data from a source to a destination memory address.
@@ -1075,6 +1134,9 @@ clrscr: {
  */
 // char * memcpy_fast(char *destination, char *source, __register(X) char num)
 memcpy_fast: {
+    // constants
+    // variables
+    // variables-zero-page
     // [42] phi from memcpy_fast to memcpy_fast::@1 [phi:memcpy_fast->memcpy_fast::@1]
   __b1_from_memcpy_fast:
     // [42] phi memcpy_fast::num#2 = $100 [phi:memcpy_fast->memcpy_fast::@1#0] -- vbuxx=vwuc1 
@@ -1100,7 +1162,8 @@ memcpy_fast: {
     // [46] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -1178,8 +1241,6 @@ FINAL SYMBOL TABLE
 __constant char * const COLORRAM = (char *) 55296
 __constant char * const DEFAULT_SCREEN = (char *) 1024
 __constant const char LIGHT_BLUE = $e
-void __start()
-void clrscr()
 char clrscr::c
 char clrscr::c#1 // reg byte y 20002.0
 char clrscr::c#2 // reg byte y 12501.25
@@ -1187,21 +1248,19 @@ char clrscr::l
 char clrscr::l#1 // reg byte x 2002.0
 char clrscr::l#2 // reg byte x 333.6666666666667
 char *clrscr::line_cols
-char *clrscr::line_cols#1 // line_cols zp[2]:2 1001.0
-char *clrscr::line_cols#5 // line_cols zp[2]:2 1500.375
+char *clrscr::line_cols#1 // line_cols zp[2]:002 (0x02) 1001.0
+char *clrscr::line_cols#5 // line_cols zp[2]:002 (0x02) 1500.375
 char *clrscr::line_text
-char *clrscr::line_text#1 // line_text zp[2]:4 667.3333333333334
-char *clrscr::line_text#5 // line_text zp[2]:4 1714.7142857142858
-void conio_c64_init()
+char *clrscr::line_text#1 // line_text zp[2]:004 (0x04) 667.3333333333334
+char *clrscr::line_text#5 // line_text zp[2]:004 (0x04) 1714.7142857142858
 __constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
 char conio_c64_init::line
 char conio_c64_init::line#0 // reg byte a 11.0
 char conio_c64_init::line#2 // reg byte a 22.0
-void gotoxy(char x , char y)
+char conio_textcolor
 char gotoxy::x
 char gotoxy::y
 char gotoxy::y#1 // reg byte a 112.0
-void main()
 __constant const char *main::bottom = (char *) 1024+(unsigned int)$28*$c
 char main::i
 char main::i#1 // reg byte y 151.5
@@ -1212,7 +1271,6 @@ char main::memset_fast1_num
 char main::memset_fast1_num#1 // reg byte x 1501.5
 char main::memset_fast1_num#2 // reg byte x 1501.5
 __constant const char *main::screen = (char *) 1024
-char * memcpy_fast(char *destination , char *source , char num)
 char *memcpy_fast::destination
 char memcpy_fast::num
 char memcpy_fast::num#0 // reg byte x 150001.5
@@ -1220,20 +1278,22 @@ char memcpy_fast::num#2 // reg byte x 200002.0
 char *memcpy_fast::return
 char *memcpy_fast::source
 
-reg byte a [ conio_c64_init::line#2 conio_c64_init::line#0 ]
-reg byte y [ main::memset_fast1_c#0 main::i#1 ]
-reg byte x [ main::memset_fast1_num#2 main::memset_fast1_num#1 ]
-reg byte x [ clrscr::l#2 clrscr::l#1 ]
-zp[2]:4 [ clrscr::line_text#5 clrscr::line_text#1 ]
-zp[2]:2 [ clrscr::line_cols#5 clrscr::line_cols#1 ]
-reg byte y [ clrscr::c#2 clrscr::c#1 ]
-reg byte x [ memcpy_fast::num#2 memcpy_fast::num#0 ]
-reg byte a [ gotoxy::y#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6933
 
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="memfast.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 /**
  * @file memfast.c
@@ -1246,24 +1306,23 @@ Score: 6933
  * @copyright Copyright (c) 2023
  * 
  */
-  // Upstart
-  // Commodore 64 PRG executable file
-.file [name="memfast.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
-  .const LIGHT_BLUE = $e
+  // Global constants and variables
+  // constants
+  .label LIGHT_BLUE = $e
   /// Color Ram
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
     // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
@@ -1277,11 +1336,17 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // conio_c64_init
 // Set initial cursor position
+// void conio_c64_init()
 conio_c64_init: {
+    // constants
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
+    // variables
+    // variables-zero-page
     // char line = *BASIC_CURSOR_LINE
     // [6] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuaa=_deref_pbuc1 
     lda.z BASIC_CURSOR_LINE
@@ -1307,10 +1372,16 @@ conio_c64_init: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
     .label bottom = $400+$28*$c
+    // variables
+    // variables-zero-page
     // *((char*)0xd018) = 0x17
     // [13] *((char *) 53272) = $17 -- _deref_pbuc1=vbuc2 
     // Show mixed chars on screen
@@ -1367,10 +1438,15 @@ main: {
     // [25] return 
     rts
 }
+  // code segment
+.segment Code
   // gotoxy
 // Set the cursor to the specified position
 // void gotoxy(char x, __register(A) char y)
 gotoxy: {
+    // constants
+    // variables
+    // variables-zero-page
     // if(y>CONIO_HEIGHT)
     // [26] if(gotoxy::y#1<$19+1) goto gotoxy::@return -- vbuaa_lt_vbuc1_then_la1 
     cmp #$19+1
@@ -1381,9 +1457,15 @@ gotoxy: {
     // [28] return 
     rts
 }
+  // code segment
+.segment Code
   // clrscr
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
+// void clrscr()
 clrscr: {
+    // constants
+    // variables
+    // variables-zero-page
     .label line_text = 4
     .label line_cols = 2
     // [30] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
@@ -1463,6 +1545,8 @@ clrscr: {
     // [33] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@3->clrscr::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // memcpy_fast
 /**
  * @brief Fast copy of data from a source to a destination memory address.
@@ -1479,6 +1563,9 @@ clrscr: {
  */
 // char * memcpy_fast(char *destination, char *source, __register(X) char num)
 memcpy_fast: {
+    // constants
+    // variables
+    // variables-zero-page
     // [42] phi from memcpy_fast to memcpy_fast::@1 [phi:memcpy_fast->memcpy_fast::@1]
     // [42] phi memcpy_fast::num#2 = $100 [phi:memcpy_fast->memcpy_fast::@1#0] -- vbuxx=vwuc1 
     ldx #<$100
@@ -1502,5 +1589,32 @@ memcpy_fast: {
     // [46] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char clrscr::c#1 // reg byte y 20002.0
+char clrscr::c#2 // reg byte y 12501.25
+char clrscr::l#1 // reg byte x 2002.0
+char clrscr::l#2 // reg byte x 333.6666666666667
+char *clrscr::line_cols#1 // line_cols zp[2]:002 (0x02) 1001.0
+char *clrscr::line_cols#5 // line_cols zp[2]:002 (0x02) 1500.375
+char *clrscr::line_text#1 // line_text zp[2]:004 (0x04) 667.3333333333334
+char *clrscr::line_text#5 // line_text zp[2]:004 (0x04) 1714.7142857142858
+char conio_c64_init::line#0 // reg byte a 11.0
+char conio_c64_init::line#2 // reg byte a 22.0
+char gotoxy::y#1 // reg byte a 112.0
+char main::i#1 // reg byte y 151.5
+char main::memset_fast1_c#0 // reg byte y 150.375
+char main::memset_fast1_num#1 // reg byte x 1501.5
+char main::memset_fast1_num#2 // reg byte x 1501.5
+char memcpy_fast::num#0 // reg byte x 150001.5
+char memcpy_fast::num#2 // reg byte x 200002.0
+
+zp[2]:004 (0x04) [ clrscr::line_text#5 clrscr::line_text#1 ]
+zp[2]:002 (0x02) [ clrscr::line_cols#5 clrscr::line_cols#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

@@ -1,5 +1,15 @@
 package dk.camelot64.kickc;
 
+import dk.camelot64.kickc.model.CompileError;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Files;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.time.Instant;
+import java.util.List;
+
 /**
  * Utility functions for working with file names.
  *
@@ -33,5 +43,31 @@ public class FileNameUtils {
       }
       return fileName;
    }
-   
+
+   /**
+    * Replace the file extension of the given path.
+    * @param path the original file path
+    * @param newExtension the new extension (including the dot, e.g., ".o")
+    * @return the new file path with the updated extension
+    */
+   public static Path replaceExtension(Path path, String newExtension) {
+      String fileName = path.getFileName().toString();
+      String newFileName = fileName.replaceAll("\\.[^.]+$", "") + newExtension;
+      return path.resolveSibling(newFileName);
+   }
+
+   public static Instant getFileLastModifiedTime(Path filePath) {
+      try {
+         // Get file attributes
+         BasicFileAttributes attrs = Files.readAttributes(filePath, BasicFileAttributes.class);
+
+         // Extract timestamps
+         Instant creationTime = attrs.creationTime().toInstant();
+         Instant lastModifiedTime = attrs.lastModifiedTime().toInstant();
+
+         return lastModifiedTime;
+      } catch (IOException e) {
+         throw new CompileError("Error reading attributes of file " + filePath.toFile().getName() + " " + e.getMessage());
+      }
+   }
 }

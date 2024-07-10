@@ -73,8 +73,6 @@ __constant char SIZEOF_CHAR = 1
 __constant char SIZEOF_NUMBER = -1
 __constant char SIZEOF_POINTER = 2
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 unsigned int main::$0
 char main::$1
 char main::$10
@@ -281,6 +279,7 @@ Simplifying constant integer cast SIZEOF_POINTER
 Simplifying constant integer cast SIZEOF_POINTER
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -304,7 +303,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::idx
 
 Initial phi equivalence classes
@@ -327,8 +325,6 @@ Uplifting [main] best 57 combination
 Uplifting [] best 57 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the sizeof() operator on values/expressions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-expr.prg", type="prg", segments="Program"]
@@ -338,15 +334,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_NUMBER = -1
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_POINTER = 2
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on values/expressions
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_NUMBER = -1
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_POINTER = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN
@@ -377,7 +384,8 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -395,16 +403,14 @@ __constant char SIZEOF_CHAR = 1
 __constant char SIZEOF_NUMBER = -1
 __constant char SIZEOF_POINTER = 2
 __constant char SIZEOF_UNSIGNED_INT = 2
-void main()
 char main::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 48
 
-  // File Comments
-// Tests the sizeof() operator on values/expressions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-expr.prg", type="prg", segments="Program"]
@@ -414,15 +420,26 @@ Score: 48
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_NUMBER = -1
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_POINTER = 2
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on values/expressions
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_NUMBER = -1
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_POINTER = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = '0'+(char)sizeof(0)
     // [0] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
@@ -457,5 +474,13 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

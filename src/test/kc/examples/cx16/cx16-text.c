@@ -1,7 +1,7 @@
 // Example program for the Commander X16
 // Displays text on the screen by transfering data to VERA
 
-#pragma target(cx16) 
+#pragma target(cx16)
 #include <cx16.h>
 
 void main() {

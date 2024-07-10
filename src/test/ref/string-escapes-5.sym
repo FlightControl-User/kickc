@@ -1,9 +1,0 @@
-__constant char CH = '刺'
-__constant char MESSAGE[] = "q刺w er"
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 18.333333333333332
-
-reg byte x [ main::i#2 main::i#1 ]

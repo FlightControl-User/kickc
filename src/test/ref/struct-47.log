@@ -25,8 +25,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT___DCB_DDEVIC = 0
 __constant char OFFSET_STRUCT___DCB_DUNIT = 1
 __constant unsigned int OFFSET_STRUCT___OS_DCB = $100
-void __start()
-void main()
 
 Adding number conversion cast (unumber) 1 in *((char *)(struct __dcb *)(struct __os *)0+OFFSET_STRUCT___OS_DCB+OFFSET_STRUCT___DCB_DDEVIC) = 1
 Adding number conversion cast (unumber) 2 in *((char *)(struct __dcb *)(struct __os *)0+OFFSET_STRUCT___OS_DCB+OFFSET_STRUCT___DCB_DUNIT) = 2
@@ -55,6 +53,7 @@ Finalized unsigned number type (unsigned int) $100
 Finalized unsigned number type (unsigned int) $100
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -72,7 +71,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -92,9 +90,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/588
-// Struct offset calculation is ignoring the high byte
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-47.prg", type="prg", segments="Program"]
@@ -104,12 +99,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT___OS_DCB = $100
-  .const OFFSET_STRUCT___DCB_DUNIT = 1
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/588
+// Struct offset calculation is ignoring the high byte
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT___OS_DCB = $100
+  .label OFFSET_STRUCT___DCB_DUNIT = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *)(struct __dcb *)(struct __os *) 0+OFFSET_STRUCT___OS_DCB) = 1 -- _deref_pbuc1=vbuc2 
     lda #1
     sta 0+OFFSET_STRUCT___OS_DCB
@@ -122,7 +129,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -133,16 +141,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT___DCB_DUNIT = 1
 __constant unsigned int OFFSET_STRUCT___OS_DCB = $100
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/588
-// Struct offset calculation is ignoring the high byte
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-47.prg", type="prg", segments="Program"]
@@ -152,12 +157,24 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT___OS_DCB = $100
-  .const OFFSET_STRUCT___DCB_DUNIT = 1
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/588
+// Struct offset calculation is ignoring the high byte
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT___OS_DCB = $100
+  .label OFFSET_STRUCT___DCB_DUNIT = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // OS.dcb.ddevic = 1
     // [0] *((char *)(struct __dcb *)(struct __os *) 0+OFFSET_STRUCT___OS_DCB) = 1 -- _deref_pbuc1=vbuc2 
     lda #1
@@ -171,5 +188,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

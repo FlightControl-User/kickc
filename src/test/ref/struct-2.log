@@ -31,8 +31,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 __constant char * const main::SCREEN = (char *)$400
 __loadstore struct Point point1 = {}
 __loadstore struct Point point2 = {}
@@ -84,6 +82,7 @@ Consolidated array index constant in *(main::SCREEN+2)
 Consolidated array index constant in *(main::SCREEN+3)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -107,7 +106,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore struct Point point1 = {}
 __loadstore struct Point point2 = {}
 
@@ -117,8 +115,8 @@ Added variable point2 to live range equivalence class [ point2 ]
 Complete equivalence classes
 [ point1 ]
 [ point2 ]
-Allocated mem[2] [ point1 ]
-Allocated mem[2] [ point2 ]
+Allocated to mem[2] [ point1 ] // 0.0
+Allocated to mem[2] [ point2 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)&point1) = 2 [ point1 point2 ] (  [ point1 point2 ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)&point1+OFFSET_STRUCT_POINT_Y) = 3 [ point1 point2 ] (  [ point1 point2 ] { }  ) always clobbers reg byte a 
@@ -141,8 +139,6 @@ Uplifting [main] best 75 combination
 Uplifting [] best 75 combination mem[2] [ point1 ] mem[2] [ point2 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - two instances being copied (using assignment)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-2.prg", type="prg", segments="Program"]
@@ -152,13 +148,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - two instances being copied (using assignment)
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *((char *)&point1) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
     sta point1
@@ -193,10 +200,12 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point1: .fill SIZEOF_STRUCT_POINT, 0
+.segment Data
   point2: .fill SIZEOF_STRUCT_POINT, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -207,20 +216,16 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 __loadstore struct Point point1 = {} // mem[2]
 __loadstore struct Point point2 = {} // mem[2]
 
-mem[2] [ point1 ]
-mem[2] [ point2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 72
 
-  // File Comments
-// Minimal struct - two instances being copied (using assignment)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-2.prg", type="prg", segments="Program"]
@@ -230,13 +235,24 @@ Score: 72
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - two instances being copied (using assignment)
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // point1.x = 2
     // [0] *((char *)&point1) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
@@ -278,8 +294,17 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point1: .fill SIZEOF_STRUCT_POINT, 0
+.segment Data
   point2: .fill SIZEOF_STRUCT_POINT, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

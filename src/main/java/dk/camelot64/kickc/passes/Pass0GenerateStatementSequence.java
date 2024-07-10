@@ -1,8 +1,12 @@
 package dk.camelot64.kickc.passes;
 
 import dk.camelot64.cpufamily6502.CpuClobber;
+import dk.camelot64.kickc.FileNameUtils;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.SourceLoader;
+import dk.camelot64.kickc.asm.AsmExportLibrary;
+import dk.camelot64.kickc.asm.AsmImportLibrary;
+import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.operators.*;
@@ -22,6 +26,7 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -42,7 +47,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    private final Stack<Scope> scopeStack;
    /** All #pragma constructor_for() statements. Collected during parsing and handled by {@link #generate()} before returning. */
    private final List<KickCParser.PragmaContext> pragmaConstructorFors;
-
 
    public Pass0GenerateStatementSequence(CParser cParser, KickCParser.FileContext fileCtx, Program program, Procedure.CallingConvention initialCallingConvention, StringEncoding defaultEncoding, String defaultInterruptType) {
       this.cParser = cParser;
@@ -143,7 +147,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public void generate() {
       this.visit(fileCtx);
 
-      // TODO: Handle all forward references here?
+      boolean isAsmExportLibrary = program.isAsmExportLibrary();
 
       // Handle #pragma constructor_for()
       List<ProcedureRef> constructorProcs = new ArrayList<>();
@@ -155,21 +159,28 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          final Procedure constructorProc = program.getScope().getLocalProcedure(constructorProcName);
          if(constructorProc == null)
             throw new CompileError("Constructor procedure not found " + constructorProcName, new StatementSource(pragmaConstructorFor));
-         for(int i = 1; i < names.size(); i++) {
-            final String procName = pragmaParamName(names.get(i));
-            final Procedure proc = program.getScope().getLocalProcedure(procName);
-            if(proc == null)
-               throw new CompileError("Procedure not found " + procName, new StatementSource(pragmaConstructorFor));
-            if(program.getLog().isVerboseParse())
-               program.getLog().append("Added constructor procedure " + constructorProc.getRef().toString() + " to procedure " + proc.getRef().toString());
-            proc.getConstructorRefs().add(constructorProc.getRef());
-         }
-         if(!constructorProcs.contains(constructorProc.getRef())) {
-            constructorProcs.add(constructorProc.getRef());
-            // Add call to constructor procedure to the __init() procedure
-            addStatement(new StatementCall(null, constructorProc.getLocalName(), new ArrayList<>(), new StatementSource(pragmaConstructorFor), Comment.NO_COMMENTS));
-            // Mark the constructor procedure
-            constructorProc.setConstructor(true);
+         if(!constructorProc.isAsmImportLibraryProcedure()) { // #820/41 - Only generate constructor_for when there is no import.
+            for (int i = 1; i < names.size(); i++) {
+               final String procName = pragmaParamName(names.get(i));
+               final Procedure proc = program.getScope().getLocalProcedure(procName);
+               if (proc == null)
+                  throw new CompileError("Procedure not found " + procName, new StatementSource(pragmaConstructorFor));
+               if (program.getLog().isVerboseParse())
+                  program.getLog().append("Added constructor procedure " + constructorProc.getRef().toString() + " to procedure " + proc.getRef().toString());
+               proc.getConstructorRefs().add(constructorProc.getRef());
+            }
+            if (!constructorProcs.contains(constructorProc.getRef())) {
+               constructorProcs.add(constructorProc.getRef());
+               // Add call to constructor procedure to the __init() procedure
+               addStatement(new StatementCall(null, constructorProc.getLocalName(), new ArrayList<>(), new StatementSource(pragmaConstructorFor), Comment.NO_COMMENTS));
+               // Mark the constructor procedure
+               constructorProc.setConstructor(true);
+               // #820/41 - Export the constructor_for procedure(s) so that when imported, they are not generated.
+               if(isAsmExportLibrary) {
+                  program.addAsmExportProcedure(Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
+                  constructorProc.setAsmExportLibrary(program.getAsmExportLibraryName());
+               }
+            }
          }
       }
 
@@ -186,36 +197,58 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
       // Add the _start() procedure to the program
       {
-         program.setStartProcedure(new ProcedureRef(SymbolRef.START_PROC_NAME));
-         final Procedure startProcedure = new Procedure(SymbolRef.START_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
+         String startProcedureName = SymbolRef.START_PROC_NAME;
+         if (isAsmExportLibrary) {
+            startProcedureName = "__" + program.getAsmExportLibraryLabel() + "_start";
+         }
+         program.setStartProcedure(new ProcedureRef(startProcedureName));
+         final Procedure startProcedure = new Procedure(program.getStartProcedureName(), new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
+         if(isAsmExportLibrary) {
+            AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
+            program.addAsmExportProcedure(Procedure.CallingConvention.VAR_CALL, startProcedureName);
+            startProcedure.setAsmExportLibrary(program.getAsmExportLibraryName());
+         }
          final StatementSequence startSequence = startProcedureCompilation.getStatementSequence();
          startSequence.addStatement(new StatementProcedureBegin(startProcedure.getRef(), StatementSource.NONE, Comment.NO_COMMENTS));
          if(initCompilation != null)
             startSequence.addStatement(new StatementCall(null, SymbolRef.INIT_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
-         final Procedure mainProc = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
-         if(mainProc == null)
-            throw new CompileError("Required main() not defined in program.");
-         if(!SymbolType.VOID.equals(mainProc.getReturnType()) && !SymbolType.SWORD.equals(mainProc.getReturnType()))
-            throw new CompileError("return of main() must be 'void' or of type 'int'.", mainProc.getDefinitionSource());
-         if(mainProc.getParameterNames().size() == 0) {
-            startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
-         } else if(mainProc.getParameterNames().size() == 2) {
-            final List<Variable> parameters = mainProc.getParameters();
-            final Variable argc = parameters.get(0);
-            if(!SymbolType.SWORD.equals(argc.getType()))
-               throw new CompileError("first parameter of main() must be of type 'int'.", mainProc.getDefinitionSource());
-            final Variable argv = parameters.get(1);
-            if(!argv.getType().equals(new SymbolTypePointer(new SymbolTypePointer(SymbolType.BYTE))))
-               throw new CompileError("second parameter of main() must be of type 'char **'.", mainProc.getDefinitionSource());
-            final ArrayList<RValue> params = new ArrayList<>();
-            params.add(new ConstantInteger(0L, SymbolType.SWORD));
-            params.add(new ConstantPointer(0L, new SymbolTypePointer(SymbolType.BYTE)));
-            startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, params, StatementSource.NONE, Comment.NO_COMMENTS));
-         } else
-            throw new CompileError("main() has wrong number of parameters. It must have zero or 2 parameters.", mainProc.getDefinitionSource());
+
+         if (!isAsmExportLibrary) {
+            // 820/17 - For each imported library, call the start procedure of the library.
+            for(AsmLibrary importedLibrary: program.getAsmImportLibraries().values()) {
+               String procedureStartName = "__" + importedLibrary.getAsmLibraryIdentifier() + "_start";
+               Procedure procedureStart = this.program.getScope().getProcedure(new ProcedureRef(procedureStartName));
+               if(procedureStart != null) {
+                  startSequence.addStatement(new StatementCall(null, procedureStartName, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
+               }
+            }
+            // Only check for a main function if the compilation is not for a library.
+            // Libraries are activated using the #pragma lib_configure( library_name ) option.
+            final Procedure mainProc = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
+            if (mainProc == null)
+               throw new CompileError("Required main() not defined in program.");
+            if (!SymbolType.VOID.equals(mainProc.getReturnType()) && !SymbolType.SWORD.equals(mainProc.getReturnType()))
+               throw new CompileError("return of main() must be 'void' or of type 'int'.", mainProc.getDefinitionSource());
+            if (mainProc.getParameterNames().size() == 0) {
+               startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
+            } else if (mainProc.getParameterNames().size() == 2) {
+               final List<Variable> parameters = mainProc.getParameters();
+               final Variable argc = parameters.get(0);
+               if (!SymbolType.SWORD.equals(argc.getType()))
+                  throw new CompileError("first parameter of main() must be of type 'int'.", mainProc.getDefinitionSource());
+               final Variable argv = parameters.get(1);
+               if (!argv.getType().equals(new SymbolTypePointer(new SymbolTypePointer(SymbolType.BYTE))))
+                  throw new CompileError("second parameter of main() must be of type 'char **'.", mainProc.getDefinitionSource());
+               final ArrayList<RValue> params = new ArrayList<>();
+               params.add(new ConstantInteger(0L, SymbolType.SWORD));
+               params.add(new ConstantPointer(0L, new SymbolTypePointer(SymbolType.BYTE)));
+               startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, params, StatementSource.NONE, Comment.NO_COMMENTS));
+            } else
+               throw new CompileError("main() has wrong number of parameters. It must have zero or 2 parameters.", mainProc.getDefinitionSource());
+         }
 
 
          final Label startReturnLabel = startProcedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
@@ -268,7 +301,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             program.getLog().append("Loading link script \"" + linkScriptName + "\"");
             Path currentPath = cParser.getSourceFolderPath(ctx);
             final File linkScriptFile = SourceLoader.loadFile(linkScriptName, currentPath, program.getTargetPlatformPaths());
-            program.getTargetPlatform().setLinkScriptFile(linkScriptFile);
+            program.getTargetPlatform().setLinkScriptFile(linkScriptFile, false);
          }
          case CParser.PRAGMA_EXTENSION -> {
             String extension = pragmaParamString(pragmaParamSingle(ctx));
@@ -319,9 +352,83 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             this.pragmaConstructorFors.add(ctx);
             return null;
          }
+         case CParser.PRAGMA_ASM_LIBRARY -> { // Defines that the result is an asm routine or capability library instead of a program.
+            String asmLibraryName = null;
+            boolean exportAll = true;
+            if(ctx.pragmaParam().size() == 0) {
+               StatementSource stmtSource = new StatementSource(ctx);
+               Path filePath = Paths.get(stmtSource.getFileName());
+               String stmtBase = filePath.getFileName().toString();
+               stmtBase = FileNameUtils.removeExtension(stmtBase);
+               asmLibraryName = stmtBase;
+            } else if(ctx.pragmaParam().size() == 1) {
+               asmLibraryName = pragmaParamString(pragmaParamSingle(ctx));
+               exportAll = true;
+            } else {
+               throw new CompileError("#pragma lib_configure: too many parameters!", new StatementSource(ctx));
+            }
+            if(asmLibraryName != null) {
+               if(!program.hasAsmImportLibrary(asmLibraryName)) {
+                  program.setAsmExportLibraryName(asmLibraryName);
+                  program.setAsmExportLibrary(asmLibraryName, exportAll);
+               }
+            }
+         }
+         case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the lib_configure.
+            String asmExportLibraryName = program.getAsmExportLibraryName();
+
+            if(asmExportLibraryName != null) {
+
+               // Only export the procedures when there is a library declared in the main program!
+               // Otherwise ignore the lib_export #pragma.
+               program.setAsmExportLibrary(asmExportLibraryName, false);
+
+               // Use the current calling convention for the exported procedures, unless specfied within
+               // the #pragma lib_export using __stackcall or __varcall directives.
+               Procedure.CallingConvention callingConvention = currentCallingConvention;
+
+               List<KickCParser.PragmaParamContext> libraryParams = ctx.pragmaParam();
+               Procedure.CallingConvention exportCallingConvention = callingConvention;
+               for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(0, libraryParams.size())) {
+                  if(reserveCtx instanceof KickCParser.PragmaParamCallingConventionContext) {
+                     final String callingConventionName = ((KickCParser.PragmaParamCallingConventionContext) reserveCtx).CALLINGCONVENTION().getText();
+                     exportCallingConvention = Procedure.CallingConvention.getCallingConvention(callingConventionName);
+                  } else {
+                     if (reserveCtx instanceof KickCParser.PragmaParamNameContext) {
+                        final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
+                        // Only a single reserved address
+                        String procedureName = name.getText();
+                        program.addAsmExportProcedure(exportCallingConvention, procedureName);
+                     } else {
+                        throw new CompileError("Expected a function name or a calling convention parameter. Found '" + reserveCtx.getText() + "'.", new StatementSource(reserveCtx.getParent()));
+                     }
+                  }
+               }
+            }
+         }
+         case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
+            String libraryName = pragmaParamString(pragmaParamFirst(ctx));
+            Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
+            List<String> procedures = pragmaParamAsmImportProcedures(ctx.pragmaParam());
+
+            AsmImportLibrary asmImportLibrary = program.addAsmImportLibrary(libraryName);
+            program.addAsmImportProcedures(asmImportLibrary, callingConvention, procedures);
+         }
          default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
       return null;
+   }
+
+   /**
+    * Check that a #pragma has a parameter - and return that parameter
+    *
+    * @param ctx The #pragma
+    * @return The single parameter
+    */
+   private static KickCParser.PragmaParamContext pragmaParamFirst(KickCParser.PragmaContext ctx) {
+      if(ctx.pragmaParam().size() < 1)
+         throw new CompileError("#pragma expects minimum one parameter!", new StatementSource(ctx));
+      return ctx.pragmaParam().get(0);
    }
 
    /**
@@ -363,7 +470,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       if(!(paramCtx instanceof KickCParser.PragmaParamCallingConventionContext))
          throw new CompileError("Expected a CALLINGCONVENTION parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
       final String callingConventionName = ((KickCParser.PragmaParamCallingConventionContext) paramCtx).CALLINGCONVENTION().getText();
-      final Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvension(callingConventionName);
+      final Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(callingConventionName);
       if(callingConvention == null)
          throw new CompileError("Expected a CALLINGCONVENTION parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
       return callingConvention;
@@ -429,6 +536,28 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       return reservedZps;
    }
 
+   /**
+    * Parse all the function names from the library import function list, delimited by comma.
+    *
+    * @param libraryFunctionParams The library function params
+    * @return The list of parsed function parameters
+    */
+   private List<String> pragmaParamAsmImportProcedures(List<KickCParser.PragmaParamContext> libraryParams) {
+      List<String> procedures = new ArrayList<>();
+      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(2, libraryParams.size())) {
+         if(reserveCtx instanceof KickCParser.PragmaParamNameContext) {
+            final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
+            // Only a single reserved address
+            String procedureName = name.getText();
+            procedures.add(procedureName);
+         } else {
+            throw new CompileError("Expected a NAME parameter. Found '" + reserveCtx.getText() + "'.", new StatementSource(reserveCtx.getParent()));
+         }
+      }
+      return procedures;
+   }
+
+
    /** The current calling convention for procedures. */
    private Procedure.CallingConvention currentCallingConvention;
 
@@ -449,36 +578,47 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
 
-      // Declare & define the procedure
-      Procedure procedure = declareProcedure(true, ctx, StatementSource.procedureDecl(ctx));
+      String procedureName = varDecl.getVarName();
+      Procedure procDeclared = (Procedure)program.getScope().getSymbol(new SymbolRef(procedureName));
+      AsmImportLibrary asmImport = this.program.getProcedureAsmImportLibrary(procedureName);
 
-      varDecl.exitType();
+      // We skip the procedure definition if:
+      //  - it is already defined in an asm library.
+      //  - it is declared as extern.
+      if(asmImport == null && (procDeclared == null || !procDeclared.isDeclaredExtern())) {
 
-      // enter the procedure
-      scopeStack.push(procedure);
+         // Declare & define the procedure
+         Procedure procedure = declareProcedure(true, ctx, StatementSource.procedureDecl(ctx));
 
-      Variable returnVar = procedure.getLocalVar("return");
+         varDecl.exitType();
 
-      // Add the body
-      addStatement(new StatementProcedureBegin(procedure.getRef(), StatementSource.procedureBegin(ctx), Comment.NO_COMMENTS));
+         // enter the procedure
+         scopeStack.push(procedure);
 
-      Label procExit = procedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
-      if(ctx.stmtSeq() != null) {
-         this.visit(ctx.stmtSeq());
+         /** Copied to solve Issue #820 - the preparation of the return block */
+         Variable returnVar = procedure.getLocalVar("return");
+
+         // Add the body
+         addStatement(new StatementProcedureBegin(procedure.getRef(), StatementSource.procedureBegin(ctx), Comment.NO_COMMENTS));
+
+         Label procExit = procedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
+         if (ctx.stmtSeq() != null) {
+            this.visit(ctx.stmtSeq());
+         }
+         addStatement(new StatementLabel(procExit.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+         if (Procedure.CallingConvention.PHI_CALL.equals(procedure.getCallingConvention()) && returnVar != null && returnVar.isKindPhiMaster()) {
+            addStatement(new StatementAssignment(returnVar.getVariableRef(), returnVar.getRef(), false, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+         }
+         SymbolVariableRef returnVarRef = null;
+         if (returnVar != null) {
+            returnVarRef = returnVar.getRef();
+         }
+         addStatement(new StatementReturn(returnVarRef, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+         addStatement(new StatementProcedureEnd(procedure.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+
+         // exit the procedure
+         scopeStack.pop();
       }
-      addStatement(new StatementLabel(procExit.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-      if(Procedure.CallingConvention.PHI_CALL.equals(procedure.getCallingConvention()) && returnVar != null && returnVar.isKindPhiMaster()) {
-         addStatement(new StatementAssignment(returnVar.getVariableRef(), returnVar.getRef(), false, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-      }
-      SymbolVariableRef returnVarRef = null;
-      if(returnVar != null) {
-         returnVarRef = returnVar.getRef();
-      }
-      addStatement(new StatementReturn(returnVarRef, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-      addStatement(new StatementProcedureEnd(procedure.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-
-      // exit the procedure
-      scopeStack.pop();
 
       return null;
    }
@@ -517,15 +657,127 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
          procedure = (Procedure) existingSymbol;
       } else {
+         AsmImportLibrary asmImportLibrary = this.program.getProcedureAsmImportLibrary(procedure.getFullName());
+         if(asmImportLibrary != null)
+            this.program.setProcedureAsAsmImport(procedure, asmImportLibrary);
          program.getScope().add(procedure);
          program.createProcedureCompilation(procedure.getRef());
       }
 
-      if(defineProcedure) {
+      /**
+       * If the procedure was define before the actual Library Import was used,
+       * then the defined procedure must be removed, and only the declaration must be kept.
+       */
+
+
+//      if(procedure.isDeclaredExtern() && !defineProcedure) {
+      if(procedure.isDeclaredExtern() && !defineProcedure && existingSymbol == null) {
+
+         /** This is an almost exact copy of a procedure definition.
+          * When a procedure is defined external, the required control blocks are to be allocated
+          * for the procedure parameters and return value for the sequent steps in the compiler to work.
+          * However, during assembler generation, an externally defined procedure is completely ignored from being generated.
+          * In this way, without too much impact on the compiler design, external functions could be implemented.
+          *
+          * The code is copied and reworked from (Search for #820):
+          *   - Issue #820 TAG A - the preparation of the parameters and the entry block.
+          *   - Issue #820 TAG B - the preparation of the return block.
+          *
+          */
+
          // Make sure comments, directives and source are from the definition
          addDirectives(procedure, varDecl.getDeclDirectives());
          procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
          procedure.setDefinitionSource(statementSource);
+         // enter the procedure
+         scopeStack.push(procedure);
+         // Add parameter variables...
+         boolean variableLengthParameterList = false;
+         List<Variable> parameterList = new ArrayList<>();
+         for (ParameterDecl parameter : varDecl.parameters) {
+            // Handle variable length parameter lists
+            if (SymbolType.PARAM_LIST.equals(parameter.type)) {
+               procedure.setVariableLengthParameterList(true);
+               variableLengthParameterList = true;
+               continue;
+            } else if (variableLengthParameterList)
+               throw new CompileError("Variable length parameter list is only legal as the last parameter.", statementSource);
+
+            // Handle stray void parameters (Any single void parameter was removed by the type parser)
+            if (SymbolType.VOID.equals(parameter.type))
+               throw new CompileError("Illegal void parameter.", statementSource);
+
+            // Handle parameters without a name in the declaration
+            if (parameter.name == null)
+               throw new CompileError("Illegal unnamed parameter.", statementSource);
+
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, parameter.directives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+            final Variable paramVar = varBuilder.build(true);
+            parameterList.add(paramVar);
+         }
+         procedure.setParameters(parameterList);
+         procedure.setSegmentData(currentSegmentData); // When a procedure is defined, the currentDataSegment is to be set.
+         procedure.setSegmentCode(currentSegmentCode); // When a procedure is defined, the currentSegmentCode is to be set.
+         if(procedure.getBank() == null && currentBank != null) {
+            procedure.setBank(currentBank); // When a procedure is defined, the currentBank is to be set, or far calls won't work.
+         }
+         // Add return variable
+         if(!SymbolType.VOID.equals(procedure.getReturnType())) {
+            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+            builder.build(true);
+         }
+
+         Variable returnVar = procedure.getLocalVar("return");
+
+         // Add the body
+         addStatement(new StatementProcedureBegin(procedure.getRef(), statementSource, Comment.NO_COMMENTS));
+
+         Label procExit = procedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
+
+//         Variable tmpVar = addIntermediateVar();
+//         RValue rValue =  tmpVar.getRef();
+//         returnVar = procedure.getLocalVariable("return");
+//
+//         addStatement(new StatementAssignment((LValue) returnVar.getRef(), rValue, false, statementSource, null));
+//         Label returnLabel = procedure.getLocalLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
+//         addStatement(new StatementJump(returnLabel.getRef(), new StatementSource(ctx), ensureUnusedComments(getCommentsSymbol(ctx))));
+
+         addStatement(new StatementLabel(procExit.getRef(), statementSource, Comment.NO_COMMENTS));
+         if(Procedure.CallingConvention.PHI_CALL.equals(procedure.getCallingConvention()) && returnVar != null && returnVar.isKindPhiMaster()) {
+            addStatement(new StatementAssignment(returnVar.getVariableRef(), returnVar.getRef(), false, statementSource, Comment.NO_COMMENTS));
+         }
+         SymbolVariableRef returnVarRef = null;
+         if(returnVar != null) {
+            returnVarRef = returnVar.getRef();
+            returnVar.setDeclarationOnly(false); // The procedure is defined as extern and this property is interited by the variable.
+
+//            program.getScope().add(tmpVar);
+            //tmpVar.setDeclarationOnly(false); // Same for the temporary return value.
+         }
+         addStatement(new StatementReturn(returnVarRef, statementSource, Comment.NO_COMMENTS));
+         addStatement(new StatementProcedureEnd(procedure.getRef(), statementSource, Comment.NO_COMMENTS));
+
+         scopeStack.pop();
+      }
+
+      /** Copied to solve Issue #820 TAG A */
+      if(defineProcedure && !procedure.isDeclaredExtern()) {
+         // Make sure comments, directives and source are from the definition
+         addDirectives(procedure, varDecl.getDeclDirectives());
+         procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
+         procedure.setDefinitionSource(statementSource);
+
+         // Export the procedure to an export library when either the source is flagged as a library
+         // and/or specific procedures are flagged as a library.
+         // TODO: remove the library dependency and rework to one routine call.
+         AsmExportLibrary asmExport = this.program.getAsmExportLibraryFromSymbol(procedure);
+         if(asmExport != null) {
+            if(!program.isProcedureAsmExport(procedure.getFullName()) && asmExport.isExportAll()) {
+               program.addAsmExportProcedure(currentCallingConvention, procedure.getFullName());
+            }
+            this.program.setProcedureAsAsmExport(procedure, asmExport);
+         }
+
          // enter the procedure
          scopeStack.push(procedure);
          // Add parameter variables...
@@ -548,8 +800,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if(parameter.name == null)
                throw new CompileError("Illegal unnamed parameter.", statementSource);
 
-            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
-            final Variable paramVar = varBuilder.build();
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+            final Variable paramVar = varBuilder.build(true);
             parameterList.add(paramVar);
          }
          procedure.setParameters(parameterList);
@@ -560,8 +812,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          }
          // Add return variable
          if(!SymbolType.VOID.equals(procedure.getReturnType())) {
-            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
-            builder.build();
+            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+            builder.build(true);
          }
          // exit the procedure
          scopeStack.pop();
@@ -574,7 +826,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public Object visitParameterDeclTypeDeclarator(KickCParser.ParameterDeclTypeDeclaratorContext ctx) {
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
-      ParameterDecl paramDecl = new ParameterDecl(varDecl.getVarName(), varDecl.getEffectiveType());
+      ParameterDecl paramDecl = new ParameterDecl(varDecl.getVarName(), varDecl.getEffectiveType(), varDecl.getDeclDirectives());
       varDecl.exitType();
       return paramDecl;
    }
@@ -582,12 +834,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    @Override
    public Object visitParameterDeclTypeName(KickCParser.ParameterDeclTypeNameContext ctx) {
       SymbolType paramType = (SymbolType) this.visit(ctx.typeName());
-      return new ParameterDecl(null, paramType);
+      return new ParameterDecl(null, paramType, null);
    }
 
    @Override
    public Object visitParameterDeclList(KickCParser.ParameterDeclListContext ctx) {
-      return new ParameterDecl(null, SymbolType.PARAM_LIST);
+      return new ParameterDecl(null, SymbolType.PARAM_LIST, null);
    }
 
    @Override
@@ -806,13 +1058,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private void addResourceFile(ParserRuleContext ctx, String resourceFileName) {
       Path currentPath = cParser.getSourceFolderPath(ctx);
-      File resourceFile = SourceLoader.loadFile(resourceFileName, currentPath, new ArrayList<>());
+      Path resourceFile = SourceLoader.loadFile(resourceFileName, currentPath, new ArrayList<>()).toPath();
       if(resourceFile == null)
          throw new CompileError("File  not found " + resourceFileName);
-      if(!program.getAsmResourceFiles().contains(resourceFile.toPath()))
-         program.addAsmResourceFile(resourceFile.toPath());
+      if(!program.getAsmResourceFiles().contains(resourceFile))
+         program.addAsmResourceFile(resourceFile);
       if(program.getLog().isVerboseParse()) {
-         program.getLog().append("Added resource " + resourceFile.getPath().replace('\\', '/'));
+         program.getLog().append("Added resource " + resourceFile.toString().replace('\\', '/'));
       }
    }
 
@@ -820,10 +1072,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    static class ParameterDecl {
       final public String name;
       final public SymbolType type;
+      final public List<Directive> directives;
 
-      public ParameterDecl(String name, SymbolType type) {
+      public ParameterDecl(String name, SymbolType type, List<Directive> directives) {
          this.name = name;
          this.type = type;
+         this.directives = directives;
       }
    }
 
@@ -900,6 +1154,14 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             } else if(directive instanceof Directive.Const) {
                // Type-qualifier directive const
                this.declType = this.declType.getQualified(this.declType.isVolatile(), true);
+            } else if(directive instanceof Directive.AsmExportDirective) {
+               // Type-qualifier directive volatile
+               this.declDirectives.add(directive);
+               this.declType = this.declType.getQualified(false, this.declType.isNomodify());
+            } else if(directive instanceof Directive.AsmImportDirective) {
+               // Type-qualifier directive volatile
+               this.declDirectives.add(directive);
+               this.declType = this.declType.getQualified(false, this.declType.isNomodify());
             } else {
                // variable directive
                if(!this.declDirectives.contains(directive))
@@ -1035,8 +1297,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             final List<Directive> effectiveDirectives = varDecl.getDeclDirectives();
             final List<Comment> declComments = varDecl.getDeclComments();
             varDecl.exitVar();
-            VariableBuilder varBuilder = new VariableBuilder(varName, getCurrentScope(), false, false, effectiveType, effectiveDirectives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
-            Variable variable = varBuilder.build();
+            Scope currentScope = getCurrentScope();
+            VariableBuilder varBuilder = new VariableBuilder(varName, currentScope, false, false, effectiveType, effectiveDirectives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+            Variable variable = varBuilder.build(true);
             if(isStructMember && (initializer != null))
                throw new CompileError("Initializer not supported inside structs " + effectiveType.toCDecl(), declSource);
             if(variable.isDeclarationOnly()) {
@@ -1144,8 +1407,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       ConstantArrayKickAsm constantArrayKickAsm = new ConstantArrayKickAsm(((SymbolTypePointer) varDecl.getEffectiveType()).getElementType(), kasm.kickAsmCode, kasm.uses, ((SymbolTypePointer) effectiveType).getArraySpec().getArraySize());
       // Add a constant variable
       Scope scope = getCurrentScope();
-      VariableBuilder varBuilder = new VariableBuilder(varName, scope, false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
-      Variable variable = varBuilder.build();
+      VariableBuilder varBuilder = new VariableBuilder(varName, scope, false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+      Variable variable = varBuilder.build(false);
       // Set constant value
       variable.setInitValue(getConstInitValue(constantArrayKickAsm, null, statementSource));
       // Add comments to constant
@@ -1182,6 +1445,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          } else if(directive instanceof Directive.Bank directiveBank) {
             Bank bank = new Bank(directiveBank.getBankArea(), directiveBank.getBankNumber());
             procedure.setBank(bank);
+         } else if(directive instanceof Directive.AsmImportDirective) {
+            String asmImportLibraryString = ((Directive.AsmImportDirective) directive).getAsmLibraryName();
+            procedure.setAsmImportLibrary(asmImportLibraryString);
+            AsmImportLibrary asmImportLibrary = program.addAsmImportLibrary(asmImportLibraryString);
+            program.addAsmImportProcedure(asmImportLibrary, procedure.getCallingConvention(), procedure.getLocalName());
+         } else if(directive instanceof Directive.AsmExportDirective) {
+            procedure.setAsmExportLibrary(((Directive.AsmExportDirective) directive).getAsmLibraryName());
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1190,6 +1460,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             procedure.setReservedZps(((Directive.ReserveZp) directive).reservedZp);
          } else if(directive instanceof Directive.Intrinsic) {
             procedure.setDeclaredIntrinsic(true);
+         } else if(directive instanceof Directive.Extern) {
+            procedure.setDeclaredExtern(true);
+            // TODO: check this ...
             //} else {
             //   throw new CompileError("Unsupported function directive " + directive.getName(), source);
          }
@@ -1248,9 +1521,25 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       return new Directive.Interrupt(interruptType);
    }
 
+   public Object visitDirectiveAsmImport(KickCParser.DirectiveAsmImportContext ctx) {
+      String asmImport = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
+      asmImport = asmImport.substring(1, asmImport.length() - 1);
+      this.program.addAsmImportLibrary(asmImport);
+      return new Directive.AsmImportDirective(asmImport);
+   }
+
+   public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
+      String asmExport = program.getAsmExportLibraryName();
+//      if(asmExport == null) {
+//         throw new CompileError("__lib_export directive used before #pragma lib_configure declaration.", new StatementSource(ctx));
+//      }
+
+      return new Directive.AsmExportDirective(asmExport);
+   }
+
    @Override
    public Directive visitDirectiveCallingConvention(KickCParser.DirectiveCallingConventionContext ctx) {
-      Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvension(ctx.getText());
+      Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(ctx.getText());
       return new Directive.CallingConvention(callingConvention);
    }
 
@@ -1274,7 +1563,16 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    @Override
    public Directive visitDirectiveMemoryAreaZp(KickCParser.DirectiveMemoryAreaZpContext ctx) {
-      return new Directive.MemZp();
+      if(ctx.NUMBER() != null)
+         try {
+            String zpText = ctx.NUMBER().getText();
+            Number zpNumber = NumberParser.parseLiteral(zpText);
+            return new Directive.MemZp(zpNumber.intValue());
+         } catch(NumberFormatException e) {
+            throw  new CompileError(e.getMessage(), new StatementSource(ctx));
+         }
+      else
+         return new Directive.MemZp();
    }
 
    @Override
@@ -1693,8 +1991,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       String varName = varDecl.getVarName();
       Variable lValue;
       if(varType != null) {
-         VariableBuilder varBuilder = new VariableBuilder(varName, blockScope, false, false, varType, varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
-         lValue = varBuilder.build();
+         VariableBuilder varBuilder = new VariableBuilder(varName, blockScope, false, false, varType, varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+         lValue = varBuilder.build(false);
       } else {
          lValue = getCurrentScope().findVariable(varName);
          if(lValue == null) {
@@ -1963,10 +2261,24 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    @Override
-   public Object visitStructDef(KickCParser.StructDefContext ctx) {
+   public Object visitStructForwardDef(KickCParser.StructForwardDefContext ctx) {
 
       boolean isUnion = ctx.UNION() != null;
+      String structDefName;
+      if(ctx.NAME() != null) {
+         structDefName = ctx.NAME().getText();
+      } else {
+         structDefName = program.getScope().allocateIntermediateVariableName();
+      }
+      StructDefinition structDefinition = program.getScope().addStructDefinition(structDefName, isUnion);
+      varDecl.setDeclType(structDefinition.getType());
+      return null;
+   }
 
+   @Override
+   public Object visitStructDefinition(KickCParser.StructDefinitionContext ctx) {
+
+      boolean isUnion = ctx.UNION() != null;
       String structDefName;
       if(ctx.NAME() != null) {
          structDefName = ctx.NAME().getText();
@@ -2244,8 +2556,34 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
       String typedefName = varDecl.getVarName();
-      VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
-      varBuilder.build();
+      VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
+      varBuilder.build(false);
+      if(typedefName != null) {
+          // #820/50 - Define the name of structures, based on the typedef name, if any.
+          // For structures, the generation of CDecl has a hidden and conceptual problem ...
+          // Structures with an empty name get the structure name $n allocated by the compiler.
+          // And this name can vary depending on the structure declaration order etc.
+          // Also, the structure name struct $0 etc is not C syntax compatible.
+          // So, in order to avoid conflicts, we use the typedef name if given.
+          // We could also have given the struct name the typedef name appended with _s,
+          // but that idea seemed to be way too complicated to implement.
+          // Because the generated struct definition name $n gets assigned during parsing
+          // before the typedef name is parsed.
+          // It is complicated to replace the structure definition name once it is defined and allocated.
+          // So the idea is that the typedef name gets stored as part of the structure type definition,
+          // and used in CDecl when needed.
+          if(varDecl.declType instanceof SymbolTypeStruct) {
+             ProgramScope programScope = program.getScope();
+             StructDefinition structDef = ((SymbolTypeStruct) varDecl.declType).getStructDefinition(programScope);
+             if(structDef.getLocalName().startsWith("$")) {
+                varDecl.declType.setTypeDefName(typedefName);
+                //StructDefinition structDefinition = ((SymbolTypeStruct) varDecl.declType).replaceStructDefinition(programScope, typedefName);
+                StructDefinition structDefinition = ((SymbolTypeStruct) varDecl.declType).getStructDefinition(programScope);
+                structDefinition.setTypeDefStruct((SymbolTypeStruct) varDecl.declType);
+                //((SymbolTypeStruct) varDecl.declType).setStructName(typedefName);
+             }
+          }
+      }
       scopeStack.pop();
       varDecl.exitType();
       return null;

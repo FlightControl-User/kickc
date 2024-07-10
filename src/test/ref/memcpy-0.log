@@ -114,8 +114,6 @@ __constant const char PROCPORT_BASIC_KERNEL_IO = 7
 __constant const char PROCPORT_RAM_CHARROM = 1
 __constant char * const SCREEN = (char *)$400
 __constant char * const SCREEN_COPY = (char *)$2400
-void __start()
-void main()
 char main::$0
 number main::toD0181_$0
 number main::toD0181_$1
@@ -136,7 +134,6 @@ char main::toD0181_return#3
 char *main::toD0181_screen
 char *main::toD0181_screen#0
 char *main::toD0181_screen#1
-void * memcpy(void *destination , void *source , unsigned int num)
 bool memcpy::$1
 char *memcpy::$2
 void *memcpy::destination
@@ -307,6 +304,7 @@ Adding NOP phi() at start of main::toD0181_@return
 Adding NOP phi() at start of memcpy::@3
 CALL GRAPH
 Calls in [main] to memcpy:4 memcpy:7 
+Calls in [memcpy] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [22] memcpy::src#5 = memcpy::src#1
@@ -368,11 +366,9 @@ memcpy::@2: scope:[memcpy]  from memcpy::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::toD0181_gfx
 char main::toD0181_return
 char *main::toD0181_screen
-void * memcpy(void *destination , void *source , unsigned int num)
 void *memcpy::destination
 void *memcpy::destination#2
 char *memcpy::dst
@@ -405,12 +401,12 @@ Complete equivalence classes
 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
 [ memcpy::src_end#0 ]
-Allocated zp[2]:2 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
-Allocated zp[2]:4 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
-Allocated zp[2]:6 [ memcpy::src_end#0 ]
-Allocated zp[2]:8 [ memcpy::num#2 ]
-Allocated zp[2]:10 [ memcpy::source#2 ]
-Allocated zp[2]:12 [ memcpy::destination#2 ]
+Allocated to zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] // 316.75
+Allocated to zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] // 227.66666666666666
+Allocated to zp[2]:006 (0x06) [ memcpy::src_end#0 ] // 14.0
+Allocated to zp[2]:008 (0x08) [ memcpy::num#2 ] // 11.0
+Allocated to zp[2]:010 (0x0a) [ memcpy::source#2 ] // 0.0
+Allocated to zp[2]:012 (0x0c) [ memcpy::destination#2 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *D018 = main::toD0181_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *PROCPORT = PROCPORT_RAM_CHARROM [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -420,37 +416,35 @@ Statement [12] memcpy::src#4 = (char *)memcpy::source#2 [ memcpy::destination#2 
 Statement [13] memcpy::dst#4 = (char *)memcpy::destination#2 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] ( memcpy:3 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  memcpy:6 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  ) always clobbers reg byte a 
 Statement [15] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( memcpy:3 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  memcpy:6 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [17] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( memcpy:3 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  memcpy:6 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:10 [ memcpy::source#2 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ memcpy::destination#2 ] : zp[2]:12 , 
-Potential registers zp[2]:8 [ memcpy::num#2 ] : zp[2]:8 , 
-Potential registers zp[2]:2 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ memcpy::src_end#0 ] : zp[2]:6 , 
+Potential registers zp[2]:010 (0x0a) [ memcpy::source#2 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ memcpy::destination#2 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:008 (0x08) [ memcpy::num#2 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ memcpy::src_end#0 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memcpy] 316.75: zp[2]:2 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] 227.67: zp[2]:4 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] 14: zp[2]:6 [ memcpy::src_end#0 ] 11: zp[2]:8 [ memcpy::num#2 ] 0: zp[2]:10 [ memcpy::source#2 ] 0: zp[2]:12 [ memcpy::destination#2 ] 
+Uplift Scope [memcpy] 316.75: zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] 227.67: zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] 14: zp[2]:006 (0x06) [ memcpy::src_end#0 ] 11: zp[2]:008 (0x08) [ memcpy::num#2 ] 0: zp[2]:010 (0x0a) [ memcpy::source#2 ] 0: zp[2]:012 (0x0c) [ memcpy::destination#2 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [memcpy] best 855 combination zp[2]:2 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] zp[2]:4 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] zp[2]:6 [ memcpy::src_end#0 ] zp[2]:8 [ memcpy::num#2 ] zp[2]:10 [ memcpy::source#2 ] zp[2]:12 [ memcpy::destination#2 ] 
+Uplifting [memcpy] best 855 combination zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] zp[2]:006 (0x06) [ memcpy::src_end#0 ] zp[2]:008 (0x08) [ memcpy::num#2 ] zp[2]:010 (0x0a) [ memcpy::source#2 ] zp[2]:012 (0x0c) [ memcpy::destination#2 ] 
 Uplifting [MOS6526_CIA] best 855 combination 
 Uplifting [MOS6569_VICII] best 855 combination 
 Uplifting [MOS6581_SID] best 855 combination 
 Uplifting [main] best 855 combination 
 Uplifting [] best 855 combination 
-Coalescing zero page register [ zp[2]:10 [ memcpy::source#2 ] ] with [ zp[2]:2 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:12 [ memcpy::destination#2 ] ] with [ zp[2]:4 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ memcpy::num#2 ] ] with [ zp[2]:6 [ memcpy::src_end#0 ] ] - score: 1
-Allocated (was zp[2]:10) zp[2]:2 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
-Allocated (was zp[2]:12) zp[2]:4 [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
-Allocated (was zp[2]:8) zp[2]:6 [ memcpy::num#2 memcpy::src_end#0 ]
+Coalescing zero page register [ zp[2]:010 (0x0a) [ memcpy::source#2 ] ] with [ zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:012 (0x0c) [ memcpy::destination#2 ] ] with [ zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ memcpy::num#2 ] ] with [ zp[2]:006 (0x06) [ memcpy::src_end#0 ] ] - score: 1
+Re-allocated zp[2]:010 (0x0a) to zp[2]:002 (0x02) [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ] // 316.75
+Re-allocated zp[2]:012 (0x0c) to zp[2]:004 (0x04) [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] // 227.66666666666666
+Re-allocated zp[2]:008 (0x08) to zp[2]:006 (0x06) [ memcpy::num#2 memcpy::src_end#0 ] // 25.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test memcpy - copy charset and screen using memcpy() from stdlib string
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="memcpy-0.prg", type="prg", segments="Program"]
@@ -460,11 +454,15 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test memcpy - copy charset and screen using memcpy() from stdlib string
+  // Global constants and variables
+  // constants
   /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
-  .const PROCPORT_RAM_CHARROM = 1
+  .label PROCPORT_RAM_CHARROM = 1
   /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
-  .const PROCPORT_BASIC_KERNEL_IO = 7
+  .label PROCPORT_BASIC_KERNEL_IO = 7
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -475,10 +473,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label CHARSET = $2000
   .label SCREEN = $400
   .label SCREEN_COPY = $2400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN_COPY&$3fff)*4)|(>CHARSET)/4&$f
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::toD0181 [phi:main->main::toD0181]
   toD0181_from_main:
     jmp toD0181
@@ -550,11 +555,16 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // memcpy
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 // void * memcpy(__zp(4) void *destination, __zp(2) void *source, __zp(6) unsigned int num)
 memcpy: {
+    // constants
+    // variables
+    // variables-zero-page
     .label src_end = 6
     .label dst = 4
     .label src = 2
@@ -610,7 +620,8 @@ memcpy: {
   !:
     jmp __b1_from___b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp toD0181
@@ -647,40 +658,34 @@ __constant const char PROCPORT_BASIC_KERNEL_IO = 7
 __constant const char PROCPORT_RAM_CHARROM = 1
 __constant char * const SCREEN = (char *) 1024
 __constant char * const SCREEN_COPY = (char *) 9216
-void main()
 char *main::toD0181_gfx
 char main::toD0181_return
 __constant char main::toD0181_return#0 = byte1 (unsigned int)SCREEN_COPY&$3fff*4|byte1 (unsigned int)CHARSET/4&$f // toD0181_return
 char *main::toD0181_screen
-void * memcpy(void *destination , void *source , unsigned int num)
 void *memcpy::destination
-void *memcpy::destination#2 // destination zp[2]:4
+void *memcpy::destination#2 // destination zp[2]:004 (0x04)
 char *memcpy::dst
-char *memcpy::dst#1 // dst zp[2]:4 101.0
-char *memcpy::dst#2 // dst zp[2]:4 104.66666666666666
-char *memcpy::dst#4 // dst zp[2]:4 22.0
+char *memcpy::dst#1 // dst zp[2]:004 (0x04) 101.0
+char *memcpy::dst#2 // dst zp[2]:004 (0x04) 104.66666666666666
+char *memcpy::dst#4 // dst zp[2]:004 (0x04) 22.0
 unsigned int memcpy::num
-unsigned int memcpy::num#2 // num zp[2]:6 11.0
+unsigned int memcpy::num#2 // num zp[2]:006 (0x06) 11.0
 void *memcpy::return
 void *memcpy::source
-void *memcpy::source#2 // source zp[2]:2
+void *memcpy::source#2 // source zp[2]:002 (0x02)
 char *memcpy::src
-char *memcpy::src#1 // src zp[2]:2 202.0
-char *memcpy::src#2 // src zp[2]:2 103.75
-char *memcpy::src#4 // src zp[2]:2 11.0
+char *memcpy::src#1 // src zp[2]:002 (0x02) 202.0
+char *memcpy::src#2 // src zp[2]:002 (0x02) 103.75
+char *memcpy::src#4 // src zp[2]:002 (0x02) 11.0
 char *memcpy::src_end
-char *memcpy::src_end#0 // src_end zp[2]:6 14.0
+char *memcpy::src_end#0 // src_end zp[2]:006 (0x06) 14.0
 
-zp[2]:2 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
-zp[2]:4 [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
-zp[2]:6 [ memcpy::num#2 memcpy::src_end#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 709
 
-  // File Comments
-// Test memcpy - copy charset and screen using memcpy() from stdlib string
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="memcpy-0.prg", type="prg", segments="Program"]
@@ -690,11 +695,15 @@ Score: 709
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test memcpy - copy charset and screen using memcpy() from stdlib string
+  // Global constants and variables
+  // constants
   /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
-  .const PROCPORT_RAM_CHARROM = 1
+  .label PROCPORT_RAM_CHARROM = 1
   /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
-  .const PROCPORT_BASIC_KERNEL_IO = 7
+  .label PROCPORT_BASIC_KERNEL_IO = 7
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -705,10 +714,17 @@ Score: 709
   .label CHARSET = $2000
   .label SCREEN = $400
   .label SCREEN_COPY = $2400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN_COPY&$3fff)*4)|(>CHARSET)/4&$f
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::toD0181 [phi:main->main::toD0181]
     // main::toD0181
     // main::@1
@@ -775,11 +791,16 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // memcpy
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 // void * memcpy(__zp(4) void *destination, __zp(2) void *source, __zp(6) unsigned int num)
 memcpy: {
+    // constants
+    // variables
+    // variables-zero-page
     .label src_end = 6
     .label dst = 4
     .label src = 2
@@ -834,5 +855,26 @@ memcpy: {
   !:
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+void *memcpy::destination#2 // destination zp[2]:004 (0x04)
+char *memcpy::dst#1 // dst zp[2]:004 (0x04) 101.0
+char *memcpy::dst#2 // dst zp[2]:004 (0x04) 104.66666666666666
+char *memcpy::dst#4 // dst zp[2]:004 (0x04) 22.0
+unsigned int memcpy::num#2 // num zp[2]:006 (0x06) 11.0
+void *memcpy::source#2 // source zp[2]:002 (0x02)
+char *memcpy::src#1 // src zp[2]:002 (0x02) 202.0
+char *memcpy::src#2 // src zp[2]:002 (0x02) 103.75
+char *memcpy::src#4 // src zp[2]:002 (0x02) 11.0
+char *memcpy::src_end#0 // src_end zp[2]:006 (0x06) 14.0
+
+zp[2]:002 (0x02) [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
+zp[2]:004 (0x04) [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
+zp[2]:006 (0x06) [ memcpy::num#2 memcpy::src_end#0 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

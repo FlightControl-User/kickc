@@ -394,8 +394,6 @@ __constant char * const D018 = (char *)$d018
 __constant char FONT_HEX_PROTO[] = { 2, 5, 5, 5, 2, 6, 2, 2, 2, 7, 6, 1, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 1, 1, 1, 2, 5, 2, 5, 2, 2, 5, 3, 1, 1, 2, 5, 7, 5, 5, 6, 5, 6, 5, 6, 2, 5, 4, 5, 2, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4 }
 __constant char * const SCREEN = (char *)$2800
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-unsigned int atan2_16(int x , int y)
 bool atan2_16::$0
 int atan2_16::$1
 bool atan2_16::$10
@@ -563,7 +561,6 @@ int atan2_16::yi#6
 int atan2_16::yi#7
 int atan2_16::yi#8
 int atan2_16::yi#9
-void init_font_hex(char *charset)
 char init_font_hex::$0
 char init_font_hex::$1
 char init_font_hex::$2
@@ -619,7 +616,6 @@ char *init_font_hex::proto_lo#1
 char *init_font_hex::proto_lo#2
 char *init_font_hex::proto_lo#3
 char *init_font_hex::proto_lo#4
-void main()
 char main::$1
 char main::$10
 char main::$11
@@ -1070,6 +1066,8 @@ Adding NOP phi() at start of main::@4
 Adding NOP phi() at start of init_font_hex
 CALL GRAPH
 Calls in [main] to init_font_hex:1 atan2_16:13 
+Calls in [init_font_hex] to 
+Calls in [atan2_16] to 
 
 Created 29 initial phi equivalence classes
 Coalesced [7] main::screen#7 = main::screen#4
@@ -1329,7 +1327,6 @@ atan2_16::@1: scope:[atan2_16]  from atan2_16
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned int atan2_16(int x , int y)
 int atan2_16::$2 // 2002.0
 char atan2_16::$22 // 2000002.0
 char atan2_16::$23 // 2000002.0
@@ -1384,7 +1381,6 @@ int atan2_16::yi#16 // 2002.0
 int atan2_16::yi#2 // 666667.3333333334
 int atan2_16::yi#3 // 353000.41176470584
 int atan2_16::yi#8 // 1000001.0
-void init_font_hex(char *charset)
 char init_font_hex::$0 // 10001.0
 char init_font_hex::$1 // 20002.0
 char init_font_hex::$2 // 20002.0
@@ -1411,7 +1407,6 @@ char *init_font_hex::proto_hi#6 // 566.8333333333333
 char *init_font_hex::proto_lo
 char *init_font_hex::proto_lo#1 // 500.5
 char *init_font_hex::proto_lo#4 // 923.3076923076923
-void main()
 unsigned int main::$5 // 202.0
 char main::ang_w
 char main::ang_w#0 // 202.0
@@ -1501,60 +1496,60 @@ Complete equivalence classes
 [ init_font_hex::idx#3 ]
 [ atan2_16::$23 ]
 [ atan2_16::$22 ]
-Allocated zp[1]:2 [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ]
-Allocated zp[2]:3 [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ]
-Allocated zp[2]:5 [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ]
-Allocated zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ]
-Allocated zp[2]:9 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ]
-Allocated zp[2]:11 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ]
-Allocated zp[1]:13 [ atan2_16::$23 ]
-Allocated zp[1]:14 [ atan2_16::$22 ]
-Allocated zp[1]:15 [ atan2_16::i#2 atan2_16::i#1 ]
-Allocated zp[1]:16 [ init_font_hex::i#2 init_font_hex::i#1 ]
-Allocated zp[1]:17 [ init_font_hex::$1 ]
-Allocated zp[1]:18 [ init_font_hex::$2 ]
-Allocated zp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ]
-Allocated zp[1]:20 [ init_font_hex::$0 ]
-Allocated zp[2]:21 [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ]
-Allocated zp[1]:23 [ init_font_hex::idx#3 ]
-Allocated zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ]
-Allocated zp[2]:25 [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ]
-Allocated zp[2]:27 [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ]
-Allocated zp[2]:29 [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ]
-Allocated zp[2]:31 [ atan2_16::return#2 ]
-Allocated zp[2]:33 [ main::angle_w#0 ]
-Allocated zp[2]:35 [ main::$5 ]
-Allocated zp[1]:37 [ main::ang_w#0 ]
-Allocated zp[1]:38 [ main::x#2 main::x#1 ]
-Allocated zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ]
-Allocated zp[2]:40 [ atan2_16::x#0 ]
-Allocated zp[2]:42 [ atan2_16::y#0 ]
-Allocated zp[2]:44 [ main::screen#2 main::screen#4 main::screen#1 ]
-Allocated zp[2]:46 [ main::xw#0 ]
-Allocated zp[2]:48 [ main::yw#0 ]
-Allocated zp[1]:50 [ main::y#4 main::y#1 ]
+Allocated to zp[1]:002 (0x02) [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] // 2.8666670583333336E7
+Allocated to zp[2]:003 (0x03) [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] // 2.0600008E7
+Allocated to zp[2]:005 (0x05) [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] // 1.7333338666666664E7
+Allocated to zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] // 7524818.047619048
+Allocated to zp[2]:009 (0x09) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] // 2690940.6784313726
+Allocated to zp[2]:011 (0x0b) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] // 2273742.666666667
+Allocated to zp[1]:013 (0x0d) [ atan2_16::$23 ] // 2000002.0
+Allocated to zp[1]:014 (0x0e) [ atan2_16::$22 ] // 2000002.0
+Allocated to zp[1]:015 (0x0f) [ atan2_16::i#2 atan2_16::i#1 ] // 1708335.0416666667
+Allocated to zp[1]:016 (0x10) [ init_font_hex::i#2 init_font_hex::i#1 ] // 21668.833333333332
+Allocated to zp[1]:017 (0x11) [ init_font_hex::$1 ] // 20002.0
+Allocated to zp[1]:018 (0x12) [ init_font_hex::$2 ] // 20002.0
+Allocated to zp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ] // 11501.6
+Allocated to zp[1]:020 (0x14) [ init_font_hex::$0 ] // 10001.0
+Allocated to zp[2]:021 (0x15) [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] // 8208.5
+Allocated to zp[1]:023 (0x17) [ init_font_hex::idx#3 ] // 2002.0
+Allocated to zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ] // 1634.9666666666667
+Allocated to zp[2]:025 (0x19) [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] // 1631.5714285714287
+Allocated to zp[2]:027 (0x1b) [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] // 1423.8076923076924
+Allocated to zp[2]:029 (0x1d) [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] // 634.1666666666666
+Allocated to zp[2]:031 (0x1f) [ atan2_16::return#2 ] // 202.0
+Allocated to zp[2]:033 (0x21) [ main::angle_w#0 ] // 202.0
+Allocated to zp[2]:035 (0x23) [ main::$5 ] // 202.0
+Allocated to zp[1]:037 (0x25) [ main::ang_w#0 ] // 202.0
+Allocated to zp[1]:038 (0x26) [ main::x#2 main::x#1 ] // 168.33333333333334
+Allocated to zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ] // 162.1315789473684
+Allocated to zp[2]:040 (0x28) [ atan2_16::x#0 ] // 108.02631578947367
+Allocated to zp[2]:042 (0x2a) [ atan2_16::y#0 ] // 102.625
+Allocated to zp[2]:044 (0x2c) [ main::screen#2 main::screen#4 main::screen#1 ] // 93.14545454545454
+Allocated to zp[2]:046 (0x2e) [ main::xw#0 ] // 50.5
+Allocated to zp[2]:048 (0x30) [ main::yw#0 ] // 50.5
+Allocated to zp[1]:050 (0x32) [ main::y#4 main::y#1 ] // 17.966666666666665
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] *D018 = main::toD0181_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] atan2_16::x#0 = (int)main::xw#0 [ main::y#4 main::x#2 main::screen#2 main::yw#0 atan2_16::x#0 ] (  [ main::y#4 main::x#2 main::screen#2 main::yw#0 atan2_16::x#0 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:50 [ main::y#4 main::y#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:38 [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:050 (0x32) [ main::y#4 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:038 (0x26) [ main::x#2 main::x#1 ]
 Statement [9] atan2_16::y#0 = (int)main::yw#0 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 ] (  [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [11] atan2_16::return#2 = atan2_16::return#0 [ main::y#4 main::x#2 main::screen#2 atan2_16::return#2 ] (  [ main::y#4 main::x#2 main::screen#2 atan2_16::return#2 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [12] main::angle_w#0 = atan2_16::return#2 [ main::y#4 main::x#2 main::screen#2 main::angle_w#0 ] (  [ main::y#4 main::x#2 main::screen#2 main::angle_w#0 ] { }  ) always clobbers reg byte a 
 Statement [13] main::$5 = main::angle_w#0 + $80 [ main::y#4 main::x#2 main::screen#2 main::$5 ] (  [ main::y#4 main::x#2 main::screen#2 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [15] *main::screen#2 = main::ang_w#0 [ main::y#4 main::x#2 main::screen#2 ] (  [ main::y#4 main::x#2 main::screen#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:50 [ main::y#4 main::y#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:38 [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:050 (0x32) [ main::y#4 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:038 (0x26) [ main::x#2 main::x#1 ]
 Statement [25] *init_font_hex::charset#2 = 0 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 ] ( init_font_hex:1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ]
 Statement [27] init_font_hex::$0 = init_font_hex::proto_hi#6[init_font_hex::i#2] << 4 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 init_font_hex::i#2 init_font_hex::idx#5 init_font_hex::$0 ] ( init_font_hex:1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 init_font_hex::i#2 init_font_hex::idx#5 init_font_hex::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ init_font_hex::i#2 init_font_hex::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ init_font_hex::i#2 init_font_hex::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ]
 Statement [28] init_font_hex::$1 = init_font_hex::proto_lo#4[init_font_hex::i#2] << 1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 init_font_hex::i#2 init_font_hex::idx#5 init_font_hex::$0 init_font_hex::$1 ] ( init_font_hex:1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 init_font_hex::i#2 init_font_hex::idx#5 init_font_hex::$0 init_font_hex::$1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ init_font_hex::$0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ init_font_hex::$0 ]
 Statement [34] init_font_hex::charset#2[init_font_hex::idx#2] = 0 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 init_font_hex::idx#2 ] ( init_font_hex:1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 init_font_hex::idx#2 ] { }  ) always clobbers reg byte a 
 Statement [36] init_font_hex::charset#2[init_font_hex::idx#3] = 0 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 ] ( init_font_hex:1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::proto_lo#4 init_font_hex::c1#4 ] { }  ) always clobbers reg byte a 
 Statement [37] init_font_hex::proto_lo#1 = init_font_hex::proto_lo#4 + 5 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::c1#4 init_font_hex::proto_lo#1 ] ( init_font_hex:1 [ init_font_hex::proto_hi#6 init_font_hex::c#6 init_font_hex::charset#2 init_font_hex::c1#4 init_font_hex::proto_lo#1 ] { }  ) always clobbers reg byte a 
@@ -1565,14 +1560,14 @@ Statement [46] atan2_16::$2 = - atan2_16::y#0 [ atan2_16::x#0 atan2_16::y#0 atan
 Statement [48] if(atan2_16::x#0>=0) goto atan2_16::@4 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#0 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#0 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [49] atan2_16::$7 = - atan2_16::x#0 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#0 atan2_16::$7 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#0 atan2_16::$7 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [52] if(atan2_16::yi#3!=0) goto atan2_16::@11 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ atan2_16::i#2 atan2_16::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ atan2_16::i#2 atan2_16::i#1 ]
 Statement [54] atan2_16::angle#1 = atan2_16::angle#6 >> 1 [ atan2_16::x#0 atan2_16::y#0 atan2_16::angle#1 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::angle#1 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [55] if(atan2_16::x#0>=0) goto atan2_16::@7 [ atan2_16::y#0 atan2_16::angle#1 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::y#0 atan2_16::angle#1 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [56] atan2_16::angle#4 = $8000 - atan2_16::angle#1 [ atan2_16::y#0 atan2_16::angle#4 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::y#0 atan2_16::angle#4 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [58] if(atan2_16::y#0>=0) goto atan2_16::@8 [ atan2_16::angle#11 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::angle#11 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [59] atan2_16::angle#5 = - atan2_16::angle#11 [ atan2_16::angle#5 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::angle#5 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [63] atan2_16::xd#10 = atan2_16::xi#3 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::shift#5 atan2_16::xd#10 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::shift#5 atan2_16::xd#10 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ]
 Statement [64] atan2_16::yd#10 = atan2_16::yi#3 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::shift#5 atan2_16::xd#10 atan2_16::yd#10 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::shift#5 atan2_16::xd#10 atan2_16::yd#10 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [68] atan2_16::xd#2 = atan2_16::xd#3 >> 1 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::yd#3 atan2_16::xd#2 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::yd#3 atan2_16::xd#2 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [69] atan2_16::yd#2 = atan2_16::yd#3 >> 1 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::xd#2 atan2_16::yd#2 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::xd#2 atan2_16::yd#2 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
@@ -1633,99 +1628,96 @@ Statement [83] atan2_16::xd#1 = atan2_16::xd#3 >> 2 [ atan2_16::x#0 atan2_16::y#
 Statement [84] atan2_16::yd#1 = atan2_16::yd#3 >> 2 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::shift#2 atan2_16::xd#1 atan2_16::yd#1 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#3 atan2_16::xi#3 atan2_16::i#2 atan2_16::angle#12 atan2_16::shift#2 atan2_16::xd#1 atan2_16::yd#1 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [86] atan2_16::xi#13 = atan2_16::x#0 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#0 atan2_16::xi#13 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#0 atan2_16::xi#13 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
 Statement [87] atan2_16::yi#16 = atan2_16::y#0 [ atan2_16::x#0 atan2_16::y#0 atan2_16::yi#16 ] ( atan2_16:10 [ main::y#4 main::x#2 main::screen#2 atan2_16::x#0 atan2_16::y#0 atan2_16::yi#16 ] { { atan2_16::return#0 = atan2_16::return#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:50 [ main::y#4 main::y#1 ] : zp[1]:50 , reg byte x , 
-Potential registers zp[1]:38 [ main::x#2 main::x#1 ] : zp[1]:38 , reg byte x , 
-Potential registers zp[2]:44 [ main::screen#2 main::screen#4 main::screen#1 ] : zp[2]:44 , 
-Potential registers zp[2]:29 [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] : zp[2]:29 , 
-Potential registers zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ] : zp[1]:39 , reg byte x , 
-Potential registers zp[2]:25 [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] : zp[2]:25 , 
-Potential registers zp[2]:27 [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] : zp[2]:27 , 
-Potential registers zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ] : zp[1]:24 , reg byte x , 
-Potential registers zp[1]:16 [ init_font_hex::i#2 init_font_hex::i#1 ] : zp[1]:16 , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ] : zp[1]:19 , reg byte x , reg byte y , 
-Potential registers zp[2]:9 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] : zp[2]:9 , 
-Potential registers zp[2]:11 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] : zp[2]:11 , 
-Potential registers zp[1]:15 [ atan2_16::i#2 atan2_16::i#1 ] : zp[1]:15 , reg byte x , reg byte y , 
-Potential registers zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] : zp[2]:7 , 
-Potential registers zp[2]:21 [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] : zp[2]:21 , 
-Potential registers zp[1]:2 [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] : zp[2]:3 , 
-Potential registers zp[2]:5 [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] : zp[2]:5 , 
-Potential registers zp[2]:46 [ main::xw#0 ] : zp[2]:46 , 
-Potential registers zp[2]:48 [ main::yw#0 ] : zp[2]:48 , 
-Potential registers zp[2]:40 [ atan2_16::x#0 ] : zp[2]:40 , 
-Potential registers zp[2]:42 [ atan2_16::y#0 ] : zp[2]:42 , 
-Potential registers zp[2]:31 [ atan2_16::return#2 ] : zp[2]:31 , 
-Potential registers zp[2]:33 [ main::angle_w#0 ] : zp[2]:33 , 
-Potential registers zp[2]:35 [ main::$5 ] : zp[2]:35 , 
-Potential registers zp[1]:37 [ main::ang_w#0 ] : zp[1]:37 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:20 [ init_font_hex::$0 ] : zp[1]:20 , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ init_font_hex::$1 ] : zp[1]:17 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ init_font_hex::$2 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:23 [ init_font_hex::idx#3 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ atan2_16::$23 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ atan2_16::$22 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:050 (0x32) [ main::y#4 main::y#1 ] : zp[1]:050 (0x32) , reg byte x , 
+Potential registers zp[1]:038 (0x26) [ main::x#2 main::x#1 ] : zp[1]:038 (0x26) , reg byte x , 
+Potential registers zp[2]:044 (0x2c) [ main::screen#2 main::screen#4 main::screen#1 ] : zp[2]:044 (0x2c) , 
+Potential registers zp[2]:029 (0x1d) [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] : zp[2]:029 (0x1d) , 
+Potential registers zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ] : zp[1]:039 (0x27) , reg byte x , 
+Potential registers zp[2]:025 (0x19) [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] : zp[2]:025 (0x19) , 
+Potential registers zp[2]:027 (0x1b) [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ] : zp[1]:024 (0x18) , reg byte x , 
+Potential registers zp[1]:016 (0x10) [ init_font_hex::i#2 init_font_hex::i#1 ] : zp[1]:016 (0x10) , reg byte x , reg byte y , 
+Potential registers zp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ] : zp[1]:019 (0x13) , reg byte x , reg byte y , 
+Potential registers zp[2]:009 (0x09) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] : zp[2]:009 (0x09) , 
+Potential registers zp[2]:011 (0x0b) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:015 (0x0f) [ atan2_16::i#2 atan2_16::i#1 ] : zp[1]:015 (0x0f) , reg byte x , reg byte y , 
+Potential registers zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:021 (0x15) [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] : zp[2]:021 (0x15) , 
+Potential registers zp[1]:002 (0x02) [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:005 (0x05) [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:046 (0x2e) [ main::xw#0 ] : zp[2]:046 (0x2e) , 
+Potential registers zp[2]:048 (0x30) [ main::yw#0 ] : zp[2]:048 (0x30) , 
+Potential registers zp[2]:040 (0x28) [ atan2_16::x#0 ] : zp[2]:040 (0x28) , 
+Potential registers zp[2]:042 (0x2a) [ atan2_16::y#0 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[2]:031 (0x1f) [ atan2_16::return#2 ] : zp[2]:031 (0x1f) , 
+Potential registers zp[2]:033 (0x21) [ main::angle_w#0 ] : zp[2]:033 (0x21) , 
+Potential registers zp[2]:035 (0x23) [ main::$5 ] : zp[2]:035 (0x23) , 
+Potential registers zp[1]:037 (0x25) [ main::ang_w#0 ] : zp[1]:037 (0x25) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:020 (0x14) [ init_font_hex::$0 ] : zp[1]:020 (0x14) , reg byte x , reg byte y , 
+Potential registers zp[1]:017 (0x11) [ init_font_hex::$1 ] : zp[1]:017 (0x11) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ init_font_hex::$2 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:023 (0x17) [ init_font_hex::idx#3 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ atan2_16::$23 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ atan2_16::$22 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [atan2_16] 28,666,670.58: zp[1]:2 [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] 20,600,008: zp[2]:3 [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] 17,333,338.67: zp[2]:5 [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] 7,524,818.05: zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] 2,690,940.68: zp[2]:9 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] 2,273,742.67: zp[2]:11 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] 2,000,002: zp[1]:13 [ atan2_16::$23 ] 2,000,002: zp[1]:14 [ atan2_16::$22 ] 1,708,335.04: zp[1]:15 [ atan2_16::i#2 atan2_16::i#1 ] 8,208.5: zp[2]:21 [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] 202: zp[2]:31 [ atan2_16::return#2 ] 108.03: zp[2]:40 [ atan2_16::x#0 ] 102.62: zp[2]:42 [ atan2_16::y#0 ] 
-Uplift Scope [init_font_hex] 21,668.83: zp[1]:16 [ init_font_hex::i#2 init_font_hex::i#1 ] 20,002: zp[1]:17 [ init_font_hex::$1 ] 20,002: zp[1]:18 [ init_font_hex::$2 ] 11,501.6: zp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ] 10,001: zp[1]:20 [ init_font_hex::$0 ] 2,002: zp[1]:23 [ init_font_hex::idx#3 ] 1,634.97: zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ] 1,631.57: zp[2]:25 [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] 1,423.81: zp[2]:27 [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] 634.17: zp[2]:29 [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] 162.13: zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ] 
-Uplift Scope [main] 202: zp[2]:33 [ main::angle_w#0 ] 202: zp[2]:35 [ main::$5 ] 202: zp[1]:37 [ main::ang_w#0 ] 168.33: zp[1]:38 [ main::x#2 main::x#1 ] 93.15: zp[2]:44 [ main::screen#2 main::screen#4 main::screen#1 ] 50.5: zp[2]:46 [ main::xw#0 ] 50.5: zp[2]:48 [ main::yw#0 ] 17.97: zp[1]:50 [ main::y#4 main::y#1 ] 
+Uplift Scope [atan2_16] 28,666,670.58: zp[1]:002 (0x02) [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] 20,600,008: zp[2]:003 (0x03) [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] 17,333,338.67: zp[2]:005 (0x05) [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] 7,524,818.05: zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] 2,690,940.68: zp[2]:009 (0x09) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] 2,273,742.67: zp[2]:011 (0x0b) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] 2,000,002: zp[1]:013 (0x0d) [ atan2_16::$23 ] 2,000,002: zp[1]:014 (0x0e) [ atan2_16::$22 ] 1,708,335.04: zp[1]:015 (0x0f) [ atan2_16::i#2 atan2_16::i#1 ] 8,208.5: zp[2]:021 (0x15) [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] 202: zp[2]:031 (0x1f) [ atan2_16::return#2 ] 108.03: zp[2]:040 (0x28) [ atan2_16::x#0 ] 102.62: zp[2]:042 (0x2a) [ atan2_16::y#0 ] 
+Uplift Scope [init_font_hex] 21,668.83: zp[1]:016 (0x10) [ init_font_hex::i#2 init_font_hex::i#1 ] 20,002: zp[1]:017 (0x11) [ init_font_hex::$1 ] 20,002: zp[1]:018 (0x12) [ init_font_hex::$2 ] 11,501.6: zp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ] 10,001: zp[1]:020 (0x14) [ init_font_hex::$0 ] 2,002: zp[1]:023 (0x17) [ init_font_hex::idx#3 ] 1,634.97: zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ] 1,631.57: zp[2]:025 (0x19) [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] 1,423.81: zp[2]:027 (0x1b) [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] 634.17: zp[2]:029 (0x1d) [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] 162.13: zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ] 
+Uplift Scope [main] 202: zp[2]:033 (0x21) [ main::angle_w#0 ] 202: zp[2]:035 (0x23) [ main::$5 ] 202: zp[1]:037 (0x25) [ main::ang_w#0 ] 168.33: zp[1]:038 (0x26) [ main::x#2 main::x#1 ] 93.15: zp[2]:044 (0x2c) [ main::screen#2 main::screen#4 main::screen#1 ] 50.5: zp[2]:046 (0x2e) [ main::xw#0 ] 50.5: zp[2]:048 (0x30) [ main::yw#0 ] 17.97: zp[1]:050 (0x32) [ main::y#4 main::y#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
-Uplifting [atan2_16] best 1147297 combination reg byte y [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] zp[2]:3 [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] zp[2]:5 [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] zp[2]:9 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] zp[2]:11 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] reg byte a [ atan2_16::$23 ] reg byte a [ atan2_16::$22 ] reg byte x [ atan2_16::i#2 atan2_16::i#1 ] zp[2]:21 [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] zp[2]:31 [ atan2_16::return#2 ] zp[2]:40 [ atan2_16::x#0 ] zp[2]:42 [ atan2_16::y#0 ] 
+Uplifting [atan2_16] best 1147297 combination reg byte y [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ] zp[2]:003 (0x03) [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] zp[2]:005 (0x05) [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] zp[2]:009 (0x09) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] zp[2]:011 (0x0b) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] reg byte a [ atan2_16::$23 ] reg byte a [ atan2_16::$22 ] reg byte x [ atan2_16::i#2 atan2_16::i#1 ] zp[2]:021 (0x15) [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] zp[2]:031 (0x1f) [ atan2_16::return#2 ] zp[2]:040 (0x28) [ atan2_16::x#0 ] zp[2]:042 (0x2a) [ atan2_16::y#0 ] 
 Limited combination testing to 100 combinations of 144 possible.
-Uplifting [init_font_hex] best 1128297 combination reg byte x [ init_font_hex::i#2 init_font_hex::i#1 ] reg byte a [ init_font_hex::$1 ] reg byte a [ init_font_hex::$2 ] zp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ] zp[1]:20 [ init_font_hex::$0 ] zp[1]:23 [ init_font_hex::idx#3 ] zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ] zp[2]:25 [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] zp[2]:27 [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] zp[2]:29 [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ] 
+Uplifting [init_font_hex] best 1128297 combination reg byte x [ init_font_hex::i#2 init_font_hex::i#1 ] reg byte a [ init_font_hex::$1 ] reg byte a [ init_font_hex::$2 ] zp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ] zp[1]:020 (0x14) [ init_font_hex::$0 ] zp[1]:023 (0x17) [ init_font_hex::idx#3 ] zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ] zp[2]:025 (0x19) [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] zp[2]:027 (0x1b) [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] zp[2]:029 (0x1d) [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ] 
 Limited combination testing to 100 combinations of 6912 possible.
-Uplifting [main] best 1127697 combination zp[2]:33 [ main::angle_w#0 ] zp[2]:35 [ main::$5 ] reg byte a [ main::ang_w#0 ] zp[1]:38 [ main::x#2 main::x#1 ] zp[2]:44 [ main::screen#2 main::screen#4 main::screen#1 ] zp[2]:46 [ main::xw#0 ] zp[2]:48 [ main::yw#0 ] zp[1]:50 [ main::y#4 main::y#1 ] 
+Uplifting [main] best 1127697 combination zp[2]:033 (0x21) [ main::angle_w#0 ] zp[2]:035 (0x23) [ main::$5 ] reg byte a [ main::ang_w#0 ] zp[1]:038 (0x26) [ main::x#2 main::x#1 ] zp[2]:044 (0x2c) [ main::screen#2 main::screen#4 main::screen#1 ] zp[2]:046 (0x2e) [ main::xw#0 ] zp[2]:048 (0x30) [ main::yw#0 ] zp[1]:050 (0x32) [ main::y#4 main::y#1 ] 
 Uplifting [MOS6526_CIA] best 1127697 combination 
 Uplifting [MOS6569_VICII] best 1127697 combination 
 Uplifting [MOS6581_SID] best 1127697 combination 
 Uplifting [] best 1127697 combination 
-Attempting to uplift remaining variables inzp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ]
-Uplifting [init_font_hex] best 1127697 combination zp[1]:19 [ init_font_hex::idx#5 init_font_hex::idx#2 ] 
-Attempting to uplift remaining variables inzp[1]:20 [ init_font_hex::$0 ]
-Uplifting [init_font_hex] best 1127697 combination zp[1]:20 [ init_font_hex::$0 ] 
-Attempting to uplift remaining variables inzp[1]:23 [ init_font_hex::idx#3 ]
+Attempting to uplift remaining variables inzp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ]
+Uplifting [init_font_hex] best 1127697 combination zp[1]:019 (0x13) [ init_font_hex::idx#5 init_font_hex::idx#2 ] 
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ init_font_hex::$0 ]
+Uplifting [init_font_hex] best 1127697 combination zp[1]:020 (0x14) [ init_font_hex::$0 ] 
+Attempting to uplift remaining variables inzp[1]:023 (0x17) [ init_font_hex::idx#3 ]
 Uplifting [init_font_hex] best 1127097 combination reg byte y [ init_font_hex::idx#3 ] 
-Attempting to uplift remaining variables inzp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ]
-Uplifting [init_font_hex] best 1127097 combination zp[1]:24 [ init_font_hex::c1#4 init_font_hex::c1#1 ] 
-Attempting to uplift remaining variables inzp[1]:38 [ main::x#2 main::x#1 ]
-Uplifting [main] best 1127097 combination zp[1]:38 [ main::x#2 main::x#1 ] 
-Attempting to uplift remaining variables inzp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ]
-Uplifting [init_font_hex] best 1127097 combination zp[1]:39 [ init_font_hex::c#6 init_font_hex::c#1 ] 
-Attempting to uplift remaining variables inzp[1]:50 [ main::y#4 main::y#1 ]
-Uplifting [main] best 1127097 combination zp[1]:50 [ main::y#4 main::y#1 ] 
-Coalescing zero page register [ zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] ] with [ zp[2]:21 [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] ] - score: 1
-Coalescing zero page register [ zp[2]:46 [ main::xw#0 ] ] with [ zp[2]:40 [ atan2_16::x#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:48 [ main::yw#0 ] ] with [ zp[2]:42 [ atan2_16::y#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:31 [ atan2_16::return#2 ] ] with [ zp[2]:33 [ main::angle_w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] ] with [ zp[2]:31 [ atan2_16::return#2 main::angle_w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 ] ] with [ zp[2]:35 [ main::$5 ] ] - score: 1
-Coalescing zero page register [ zp[2]:9 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] ] with [ zp[2]:29 [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] ]
-Coalescing zero page register [ zp[2]:11 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] ] with [ zp[2]:25 [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] ]
-Coalescing zero page register [ zp[2]:7 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 main::$5 ] ] with [ zp[2]:27 [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] ]
-Allocated (was zp[2]:3) zp[2]:2 [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ]
-Allocated (was zp[2]:5) zp[2]:4 [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ]
-Allocated (was zp[2]:7) zp[2]:6 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 main::$5 init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ]
-Allocated (was zp[2]:9) zp[2]:8 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ]
-Allocated (was zp[2]:11) zp[2]:10 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ]
-Allocated (was zp[1]:19) zp[1]:12 [ init_font_hex::idx#5 init_font_hex::idx#2 ]
-Allocated (was zp[1]:20) zp[1]:13 [ init_font_hex::$0 ]
-Allocated (was zp[1]:24) zp[1]:14 [ init_font_hex::c1#4 init_font_hex::c1#1 ]
-Allocated (was zp[1]:38) zp[1]:15 [ main::x#2 main::x#1 ]
-Allocated (was zp[1]:39) zp[1]:16 [ init_font_hex::c#6 init_font_hex::c#1 ]
-Allocated (was zp[2]:46) zp[2]:17 [ main::xw#0 atan2_16::x#0 ]
-Allocated (was zp[2]:48) zp[2]:19 [ main::yw#0 atan2_16::y#0 ]
-Allocated (was zp[2]:44) zp[2]:21 [ main::screen#2 main::screen#4 main::screen#1 ]
-Allocated (was zp[1]:50) zp[1]:23 [ main::y#4 main::y#1 ]
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ]
+Uplifting [init_font_hex] best 1127097 combination zp[1]:024 (0x18) [ init_font_hex::c1#4 init_font_hex::c1#1 ] 
+Attempting to uplift remaining variables inzp[1]:038 (0x26) [ main::x#2 main::x#1 ]
+Uplifting [main] best 1127097 combination zp[1]:038 (0x26) [ main::x#2 main::x#1 ] 
+Attempting to uplift remaining variables inzp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ]
+Uplifting [init_font_hex] best 1127097 combination zp[1]:039 (0x27) [ init_font_hex::c#6 init_font_hex::c#1 ] 
+Attempting to uplift remaining variables inzp[1]:050 (0x32) [ main::y#4 main::y#1 ]
+Uplifting [main] best 1127097 combination zp[1]:050 (0x32) [ main::y#4 main::y#1 ] 
+Coalescing zero page register [ zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 ] ] with [ zp[2]:021 (0x15) [ atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] ] - score: 1
+Coalescing zero page register [ zp[2]:046 (0x2e) [ main::xw#0 ] ] with [ zp[2]:040 (0x28) [ atan2_16::x#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:048 (0x30) [ main::yw#0 ] ] with [ zp[2]:042 (0x2a) [ atan2_16::y#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:031 (0x1f) [ atan2_16::return#2 ] ] with [ zp[2]:033 (0x21) [ main::angle_w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 ] ] with [ zp[2]:031 (0x1f) [ atan2_16::return#2 main::angle_w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 ] ] with [ zp[2]:035 (0x23) [ main::$5 ] ] - score: 1
+Coalescing zero page register [ zp[2]:009 (0x09) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 ] ] with [ zp[2]:029 (0x1d) [ init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] ]
+Coalescing zero page register [ zp[2]:011 (0x0b) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 ] ] with [ zp[2]:025 (0x19) [ init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] ]
+Coalescing zero page register [ zp[2]:007 (0x07) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 main::$5 ] ] with [ zp[2]:027 (0x1b) [ init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ] // 2.0600008E7
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ] // 1.7333338666666664E7
+Re-allocated zp[2]:007 (0x07) to zp[2]:006 (0x06) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 main::$5 init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ] // 7535056.355311356
+Re-allocated zp[2]:009 (0x09) to zp[2]:008 (0x08) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ] // 2691574.8450980396
+Re-allocated zp[2]:011 (0x0b) to zp[2]:010 (0x0a) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ] // 2275374.2380952383
+Re-allocated zp[1]:019 (0x13) to zp[1]:012 (0x0c) [ init_font_hex::idx#5 init_font_hex::idx#2 ] // 11501.6
+Re-allocated zp[1]:020 (0x14) to zp[1]:013 (0x0d) [ init_font_hex::$0 ] // 10001.0
+Re-allocated zp[1]:024 (0x18) to zp[1]:014 (0x0e) [ init_font_hex::c1#4 init_font_hex::c1#1 ] // 1634.9666666666667
+Re-allocated zp[1]:038 (0x26) to zp[1]:015 (0x0f) [ main::x#2 main::x#1 ] // 168.33333333333334
+Re-allocated zp[1]:039 (0x27) to zp[1]:016 (0x10) [ init_font_hex::c#6 init_font_hex::c#1 ] // 162.1315789473684
+Re-allocated zp[2]:046 (0x2e) to zp[2]:017 (0x11) [ main::xw#0 atan2_16::x#0 ] // 158.52631578947367
+Re-allocated zp[2]:048 (0x30) to zp[2]:019 (0x13) [ main::yw#0 atan2_16::y#0 ] // 153.125
+Re-allocated zp[2]:044 (0x2c) to zp[2]:021 (0x15) [ main::screen#2 main::screen#4 main::screen#1 ] // 93.14545454545454
+Re-allocated zp[1]:050 (0x32) to zp[1]:023 (0x17) [ main::y#4 main::y#1 ] // 17.966666666666665
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Find atan2(x, y) using the CORDIC method
-// See http://bsvi.ru/uploads/CORDIC--_10EBA/cordic.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="cordic-atan2-16.prg", type="prg", segments="Program"]
@@ -1735,9 +1727,14 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Find atan2(x, y) using the CORDIC method
+// See http://bsvi.ru/uploads/CORDIC--_10EBA/cordic.pdf
+  // Global constants and variables
+  // constants
   // The number of iterations performed during 16-bit CORDIC atan2 calculation
-  .const CORDIC_ITERATIONS_16 = $f
+  .label CORDIC_ITERATIONS_16 = $f
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -1745,12 +1742,19 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label COLS = $d800
   .label CHARSET = $2000
   .label SCREEN = $2800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>CHARSET)/4&$f
     .label col00 = COLS+$c*$28+$13
-    .label __5 = 6
+    // variables
+    // variables-zero-page
+    .label main__5 = 6
     .label xw = $11
     .label yw = $13
     .label angle_w = 6
@@ -1826,13 +1830,13 @@ main: {
     // [13] main::$5 = main::angle_w#0 + $80 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$80
     clc
-    adc.z __5
-    sta.z __5
+    adc.z main__5
+    sta.z main__5
     bcc !+
-    inc.z __5+1
+    inc.z main__5+1
   !:
     // [14] main::ang_w#0 = byte1  main::$5 -- vbuaa=_byte1_vwuz1 
-    lda.z __5+1
+    lda.z main__5+1
     // [15] *main::screen#2 = main::ang_w#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
@@ -1863,11 +1867,16 @@ main: {
     inc col00
     jmp __b4
 }
+  // code segment
+.segment Code
   // init_font_hex
 // Make charset from proto chars
 // void init_font_hex(__zp($a) char *charset)
 init_font_hex: {
-    .label __0 = $d
+    // constants
+    // variables
+    // variables-zero-page
+    .label init_font_hex__0 = $d
     .label idx = $c
     .label proto_lo = 6
     .label charset = $a
@@ -1945,14 +1954,14 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // [28] init_font_hex::$1 = init_font_hex::proto_lo#4[init_font_hex::i#2] << 1 -- vbuaa=pbuz1_derefidx_vbuxx_rol_1 
     txa
     tay
     lda (proto_lo),y
     asl
     // [29] init_font_hex::$2 = init_font_hex::$0 | init_font_hex::$1 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __0
+    ora.z init_font_hex__0
     // [30] init_font_hex::charset#2[init_font_hex::idx#5] = init_font_hex::$2 -- pbuz1_derefidx_vbuz2=vbuaa 
     ldy.z idx
     sta (charset),y
@@ -2021,14 +2030,19 @@ init_font_hex: {
     // [44] return 
     rts
 }
+  // code segment
+.segment Code
   // atan2_16
 // Find the atan2(x, y) - which is the angle of the line from (0,0) to (x,y)
 // Finding the angle requires a binary search using CORDIC_ITERATIONS_16
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
 // __zp(6) unsigned int atan2_16(__zp($11) int x, __zp($13) int y)
 atan2_16: {
-    .label __2 = 8
-    .label __7 = $a
+    // constants
+    // variables
+    // variables-zero-page
+    .label atan2_16__2 = 8
+    .label atan2_16__7 = $a
     .label yi = 8
     .label xi = $a
     .label angle = 6
@@ -2047,10 +2061,10 @@ atan2_16: {
     sec
     lda #0
     sbc.z y
-    sta.z __2
+    sta.z atan2_16__2
     lda #0
     sbc.z y+1
-    sta.z __2+1
+    sta.z atan2_16__2+1
     // [47] phi from atan2_16::@1 atan2_16::@2 to atan2_16::@3 [phi:atan2_16::@1/atan2_16::@2->atan2_16::@3]
   __b3_from___b1:
   __b3_from___b2:
@@ -2068,10 +2082,10 @@ atan2_16: {
     sec
     lda #0
     sbc.z x
-    sta.z __7
+    sta.z atan2_16__7
     lda #0
     sbc.z x+1
-    sta.z __7+1
+    sta.z atan2_16__7+1
     // [50] phi from atan2_16::@4 atan2_16::@5 to atan2_16::@6 [phi:atan2_16::@4/atan2_16::@5->atan2_16::@6]
   __b6_from___b4:
   __b6_from___b5:
@@ -2335,15 +2349,17 @@ atan2_16: {
     sta.z yi+1
     jmp __b3_from___b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Bit patterns for symbols 0-f (3x5 pixels) used in font hex
   FONT_HEX_PROTO: .byte 2, 5, 5, 5, 2, 6, 2, 2, 2, 7, 6, 1, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 1, 1, 1, 2, 5, 2, 5, 2, 2, 5, 3, 1, 1, 2, 5, 7, 5, 5, 6, 5, 6, 5, 6, 2, 5, 4, 5, 2, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4
+.segment Data
 // Angles representing ATAN(0.5), ATAN(0.25), ATAN(0.125), ...
 CORDIC_ATAN2_ANGLES_16:
 .for (var i=0; i<CORDIC_ITERATIONS_16; i++)
         .word 256*2*256*atan(1/pow(2,i))/PI/2
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp toD0181
@@ -2450,9 +2466,9 @@ Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
-Fixing long branch [288] beq __b12 to bne
-Fixing long branch [183] bpl __b1 to bmi
-Fixing long branch [195] bpl __b4 to bmi
+Fixing long branch [291] beq __b12 to bne
+Fixing long branch [186] bpl __b1 to bmi
+Fixing long branch [198] bpl __b4 to bmi
 
 FINAL SYMBOL TABLE
 __constant char * const CHARSET = (char *) 8192
@@ -2464,145 +2480,117 @@ __constant const char CORDIC_ITERATIONS_16 = $f
 __constant char * const D018 = (char *) 53272
 __constant char FONT_HEX_PROTO[] = { 2, 5, 5, 5, 2, 6, 2, 2, 2, 7, 6, 1, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 1, 1, 1, 2, 5, 2, 5, 2, 2, 5, 3, 1, 1, 2, 5, 7, 5, 5, 6, 5, 6, 5, 6, 2, 5, 4, 5, 2, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4 }
 __constant char * const SCREEN = (char *) 10240
-unsigned int atan2_16(int x , int y)
-int atan2_16::$2 // zp[2]:8 2002.0
+int atan2_16::$2 // zp[2]:008 (0x08) 2002.0
 char atan2_16::$22 // reg byte a 2000002.0
 char atan2_16::$23 // reg byte a 2000002.0
-int atan2_16::$7 // zp[2]:10 2002.0
+int atan2_16::$7 // zp[2]:010 (0x0a) 2002.0
 unsigned int atan2_16::angle
-unsigned int atan2_16::angle#1 // angle zp[2]:6 1501.5
-unsigned int atan2_16::angle#11 // angle zp[2]:6 2002.0
-unsigned int atan2_16::angle#12 // angle zp[2]:6 190476.38095238095
-unsigned int atan2_16::angle#13 // angle zp[2]:6 1333334.6666666667
-unsigned int atan2_16::angle#2 // angle zp[2]:6 2000002.0
-unsigned int atan2_16::angle#3 // angle zp[2]:6 2000002.0
-unsigned int atan2_16::angle#4 // angle zp[2]:6 2002.0
-unsigned int atan2_16::angle#5 // angle zp[2]:6 2002.0
-unsigned int atan2_16::angle#6 // angle zp[2]:6 2001003.0
+unsigned int atan2_16::angle#1 // angle zp[2]:006 (0x06) 1501.5
+unsigned int atan2_16::angle#11 // angle zp[2]:006 (0x06) 2002.0
+unsigned int atan2_16::angle#12 // angle zp[2]:006 (0x06) 190476.38095238095
+unsigned int atan2_16::angle#13 // angle zp[2]:006 (0x06) 1333334.6666666667
+unsigned int atan2_16::angle#2 // angle zp[2]:006 (0x06) 2000002.0
+unsigned int atan2_16::angle#3 // angle zp[2]:006 (0x06) 2000002.0
+unsigned int atan2_16::angle#4 // angle zp[2]:006 (0x06) 2002.0
+unsigned int atan2_16::angle#5 // angle zp[2]:006 (0x06) 2002.0
+unsigned int atan2_16::angle#6 // angle zp[2]:006 (0x06) 2001003.0
 char atan2_16::i
 char atan2_16::i#1 // reg byte x 1500001.5
 char atan2_16::i#2 // reg byte x 208333.5416666667
 unsigned int atan2_16::return
-unsigned int atan2_16::return#0 // return zp[2]:6 701.0
-unsigned int atan2_16::return#2 // return zp[2]:6 202.0
+unsigned int atan2_16::return#0 // return zp[2]:006 (0x06) 701.0
+unsigned int atan2_16::return#2 // return zp[2]:006 (0x06) 202.0
 char atan2_16::shift
 char atan2_16::shift#1 // reg byte y 2.0000002E7
 char atan2_16::shift#2 // reg byte y 8000001.25
 char atan2_16::shift#5 // reg byte y 666667.3333333334
 int atan2_16::x
-int atan2_16::x#0 // x zp[2]:17 108.02631578947367
+int atan2_16::x#0 // x zp[2]:017 (0x11) 108.02631578947367
 int atan2_16::xd
-int atan2_16::xd#1 // xd zp[2]:4 6666667.333333333
-int atan2_16::xd#10 // xd zp[2]:4 1000001.0
-int atan2_16::xd#2 // xd zp[2]:4 1000001.0
-int atan2_16::xd#3 // xd zp[2]:4 7666668.333333332
-int atan2_16::xd#5 // xd zp[2]:4 1000001.0
+int atan2_16::xd#1 // xd zp[2]:004 (0x04) 6666667.333333333
+int atan2_16::xd#10 // xd zp[2]:004 (0x04) 1000001.0
+int atan2_16::xd#2 // xd zp[2]:004 (0x04) 1000001.0
+int atan2_16::xd#3 // xd zp[2]:004 (0x04) 7666668.333333332
+int atan2_16::xd#5 // xd zp[2]:004 (0x04) 1000001.0
 int atan2_16::xi
-int atan2_16::xi#0 // xi zp[2]:10 3003.0
-int atan2_16::xi#1 // xi zp[2]:10 500000.5
-int atan2_16::xi#13 // xi zp[2]:10 2002.0
-int atan2_16::xi#2 // xi zp[2]:10 500000.5
-int atan2_16::xi#3 // xi zp[2]:10 266733.6666666667
-int atan2_16::xi#8 // xi zp[2]:10 1000001.0
+int atan2_16::xi#0 // xi zp[2]:010 (0x0a) 3003.0
+int atan2_16::xi#1 // xi zp[2]:010 (0x0a) 500000.5
+int atan2_16::xi#13 // xi zp[2]:010 (0x0a) 2002.0
+int atan2_16::xi#2 // xi zp[2]:010 (0x0a) 500000.5
+int atan2_16::xi#3 // xi zp[2]:010 (0x0a) 266733.6666666667
+int atan2_16::xi#8 // xi zp[2]:010 (0x0a) 1000001.0
 int atan2_16::y
-int atan2_16::y#0 // y zp[2]:19 102.625
+int atan2_16::y#0 // y zp[2]:019 (0x13) 102.625
 int atan2_16::yd
-int atan2_16::yd#1 // yd zp[2]:2 1.0000001E7
-int atan2_16::yd#10 // yd zp[2]:2 2000002.0
-int atan2_16::yd#2 // yd zp[2]:2 2000002.0
-int atan2_16::yd#3 // yd zp[2]:2 4600001.0
-int atan2_16::yd#5 // yd zp[2]:2 2000002.0
+int atan2_16::yd#1 // yd zp[2]:002 (0x02) 1.0000001E7
+int atan2_16::yd#10 // yd zp[2]:002 (0x02) 2000002.0
+int atan2_16::yd#2 // yd zp[2]:002 (0x02) 2000002.0
+int atan2_16::yd#3 // yd zp[2]:002 (0x02) 4600001.0
+int atan2_16::yd#5 // yd zp[2]:002 (0x02) 2000002.0
 int atan2_16::yi
-int atan2_16::yi#0 // yi zp[2]:8 600.5999999999999
-int atan2_16::yi#1 // yi zp[2]:8 666667.3333333334
-int atan2_16::yi#16 // yi zp[2]:8 2002.0
-int atan2_16::yi#2 // yi zp[2]:8 666667.3333333334
-int atan2_16::yi#3 // yi zp[2]:8 353000.41176470584
-int atan2_16::yi#8 // yi zp[2]:8 1000001.0
-void init_font_hex(char *charset)
-char init_font_hex::$0 // zp[1]:13 10001.0
+int atan2_16::yi#0 // yi zp[2]:008 (0x08) 600.5999999999999
+int atan2_16::yi#1 // yi zp[2]:008 (0x08) 666667.3333333334
+int atan2_16::yi#16 // yi zp[2]:008 (0x08) 2002.0
+int atan2_16::yi#2 // yi zp[2]:008 (0x08) 666667.3333333334
+int atan2_16::yi#3 // yi zp[2]:008 (0x08) 353000.41176470584
+int atan2_16::yi#8 // yi zp[2]:008 (0x08) 1000001.0
+char init_font_hex::$0 // zp[1]:013 (0x0d) 10001.0
 char init_font_hex::$1 // reg byte a 20002.0
 char init_font_hex::$2 // reg byte a 20002.0
 char init_font_hex::c
-char init_font_hex::c#1 // c zp[1]:16 151.5
-char init_font_hex::c#6 // c zp[1]:16 10.631578947368421
+char init_font_hex::c#1 // c zp[1]:016 (0x10) 151.5
+char init_font_hex::c#6 // c zp[1]:016 (0x10) 10.631578947368421
 char init_font_hex::c1
-char init_font_hex::c1#1 // c1 zp[1]:14 1501.5
-char init_font_hex::c1#4 // c1 zp[1]:14 133.46666666666667
+char init_font_hex::c1#1 // c1 zp[1]:014 (0x0e) 1501.5
+char init_font_hex::c1#4 // c1 zp[1]:014 (0x0e) 133.46666666666667
 char *init_font_hex::charset
-char *init_font_hex::charset#0 // charset zp[2]:10 350.5
-char *init_font_hex::charset#2 // charset zp[2]:10 1079.0714285714287
-char *init_font_hex::charset#5 // charset zp[2]:10 202.0
+char *init_font_hex::charset#0 // charset zp[2]:010 (0x0a) 350.5
+char *init_font_hex::charset#2 // charset zp[2]:010 (0x0a) 1079.0714285714287
+char *init_font_hex::charset#5 // charset zp[2]:010 (0x0a) 202.0
 char init_font_hex::i
 char init_font_hex::i#1 // reg byte x 15001.5
 char init_font_hex::i#2 // reg byte x 6667.333333333333
 char init_font_hex::idx
-char init_font_hex::idx#2 // idx zp[1]:12 5501.0
+char init_font_hex::idx#2 // idx zp[1]:012 (0x0c) 5501.0
 char init_font_hex::idx#3 // reg byte y 2002.0
-char init_font_hex::idx#5 // idx zp[1]:12 6000.6
+char init_font_hex::idx#5 // idx zp[1]:012 (0x0c) 6000.6
 char *init_font_hex::proto_hi
-char *init_font_hex::proto_hi#1 // proto_hi zp[2]:8 67.33333333333333
-char *init_font_hex::proto_hi#6 // proto_hi zp[2]:8 566.8333333333333
+char *init_font_hex::proto_hi#1 // proto_hi zp[2]:008 (0x08) 67.33333333333333
+char *init_font_hex::proto_hi#6 // proto_hi zp[2]:008 (0x08) 566.8333333333333
 char *init_font_hex::proto_lo
-char *init_font_hex::proto_lo#1 // proto_lo zp[2]:6 500.5
-char *init_font_hex::proto_lo#4 // proto_lo zp[2]:6 923.3076923076923
-void main()
-unsigned int main::$5 // zp[2]:6 202.0
+char *init_font_hex::proto_lo#1 // proto_lo zp[2]:006 (0x06) 500.5
+char *init_font_hex::proto_lo#4 // proto_lo zp[2]:006 (0x06) 923.3076923076923
+unsigned int main::$5 // zp[2]:006 (0x06) 202.0
 char main::ang_w
 char main::ang_w#0 // reg byte a 202.0
 unsigned int main::angle_w
-unsigned int main::angle_w#0 // angle_w zp[2]:6 202.0
+unsigned int main::angle_w#0 // angle_w zp[2]:006 (0x06) 202.0
 __constant char *main::col00 = COLS+(unsigned int)$c*$28+$13
 char *main::screen
-char *main::screen#1 // screen zp[2]:21 42.599999999999994
-char *main::screen#2 // screen zp[2]:21 28.545454545454547
-char *main::screen#4 // screen zp[2]:21 22.0
+char *main::screen#1 // screen zp[2]:021 (0x15) 42.599999999999994
+char *main::screen#2 // screen zp[2]:021 (0x15) 28.545454545454547
+char *main::screen#4 // screen zp[2]:021 (0x15) 22.0
 char *main::toD0181_gfx
 char main::toD0181_return
 __constant char main::toD0181_return#0 = byte1 (unsigned int)SCREEN&$3fff*4|byte1 (unsigned int)CHARSET/4&$f // toD0181_return
 char *main::toD0181_screen
 signed char main::x
-signed char main::x#1 // x zp[1]:15 151.5
-signed char main::x#2 // x zp[1]:15 16.833333333333332
+signed char main::x#1 // x zp[1]:015 (0x0f) 151.5
+signed char main::x#2 // x zp[1]:015 (0x0f) 16.833333333333332
 int main::xw
-unsigned int main::xw#0 // xw zp[2]:17 50.5
+unsigned int main::xw#0 // xw zp[2]:017 (0x11) 50.5
 signed char main::y
-signed char main::y#1 // y zp[1]:23 16.5
-signed char main::y#4 // y zp[1]:23 1.4666666666666666
+signed char main::y#1 // y zp[1]:023 (0x17) 16.5
+signed char main::y#4 // y zp[1]:023 (0x17) 1.4666666666666666
 int main::yw
-unsigned int main::yw#0 // yw zp[2]:19 50.5
+unsigned int main::yw#0 // yw zp[2]:019 (0x13) 50.5
 
-zp[1]:23 [ main::y#4 main::y#1 ]
-zp[1]:15 [ main::x#2 main::x#1 ]
-zp[2]:21 [ main::screen#2 main::screen#4 main::screen#1 ]
-zp[1]:16 [ init_font_hex::c#6 init_font_hex::c#1 ]
-zp[1]:14 [ init_font_hex::c1#4 init_font_hex::c1#1 ]
-reg byte x [ init_font_hex::i#2 init_font_hex::i#1 ]
-zp[1]:12 [ init_font_hex::idx#5 init_font_hex::idx#2 ]
-zp[2]:8 [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ]
-zp[2]:10 [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ]
-reg byte x [ atan2_16::i#2 atan2_16::i#1 ]
-zp[2]:6 [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 main::$5 init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ]
-reg byte y [ atan2_16::shift#2 atan2_16::shift#5 atan2_16::shift#1 ]
-zp[2]:2 [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ]
-zp[2]:4 [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ]
-zp[2]:17 [ main::xw#0 atan2_16::x#0 ]
-zp[2]:19 [ main::yw#0 atan2_16::y#0 ]
-reg byte a [ main::ang_w#0 ]
-zp[1]:13 [ init_font_hex::$0 ]
-reg byte a [ init_font_hex::$1 ]
-reg byte a [ init_font_hex::$2 ]
-reg byte y [ init_font_hex::idx#3 ]
-reg byte a [ atan2_16::$23 ]
-reg byte a [ atan2_16::$22 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1036177
 
-  // File Comments
-// Find atan2(x, y) using the CORDIC method
-// See http://bsvi.ru/uploads/CORDIC--_10EBA/cordic.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="cordic-atan2-16.prg", type="prg", segments="Program"]
@@ -2612,9 +2600,14 @@ Score: 1036177
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Find atan2(x, y) using the CORDIC method
+// See http://bsvi.ru/uploads/CORDIC--_10EBA/cordic.pdf
+  // Global constants and variables
+  // constants
   // The number of iterations performed during 16-bit CORDIC atan2 calculation
-  .const CORDIC_ITERATIONS_16 = $f
+  .label CORDIC_ITERATIONS_16 = $f
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -2622,12 +2615,19 @@ Score: 1036177
   .label COLS = $d800
   .label CHARSET = $2000
   .label SCREEN = $2800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>CHARSET)/4&$f
     .label col00 = COLS+$c*$28+$13
-    .label __5 = 6
+    // variables
+    // variables-zero-page
+    .label main__5 = 6
     .label xw = $11
     .label yw = $13
     .label angle_w = 6
@@ -2692,14 +2692,14 @@ main: {
     // [13] main::$5 = main::angle_w#0 + $80 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$80
     clc
-    adc.z __5
-    sta.z __5
+    adc.z main__5
+    sta.z main__5
     bcc !+
-    inc.z __5+1
+    inc.z main__5+1
   !:
     // byte ang_w = BYTE1(angle_w+0x0080)
     // [14] main::ang_w#0 = byte1  main::$5 -- vbuaa=_byte1_vwuz1 
-    lda.z __5+1
+    lda.z main__5+1
     // *screen++ = ang_w
     // [15] *main::screen#2 = main::ang_w#0 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2732,11 +2732,16 @@ main: {
     inc col00
     jmp __b4
 }
+  // code segment
+.segment Code
   // init_font_hex
 // Make charset from proto chars
 // void init_font_hex(__zp($a) char *charset)
 init_font_hex: {
-    .label __0 = $d
+    // constants
+    // variables
+    // variables-zero-page
+    .label init_font_hex__0 = $d
     .label idx = $c
     .label proto_lo = 6
     .label charset = $a
@@ -2804,7 +2809,7 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // proto_lo[i]<<1
     // [28] init_font_hex::$1 = init_font_hex::proto_lo#4[init_font_hex::i#2] << 1 -- vbuaa=pbuz1_derefidx_vbuxx_rol_1 
     txa
@@ -2813,7 +2818,7 @@ init_font_hex: {
     asl
     // proto_hi[i]<<4 | proto_lo[i]<<1
     // [29] init_font_hex::$2 = init_font_hex::$0 | init_font_hex::$1 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __0
+    ora.z init_font_hex__0
     // charset[idx++] = proto_hi[i]<<4 | proto_lo[i]<<1
     // [30] init_font_hex::charset#2[init_font_hex::idx#5] = init_font_hex::$2 -- pbuz1_derefidx_vbuz2=vbuaa 
     ldy.z idx
@@ -2886,14 +2891,19 @@ init_font_hex: {
     // [44] return 
     rts
 }
+  // code segment
+.segment Code
   // atan2_16
 // Find the atan2(x, y) - which is the angle of the line from (0,0) to (x,y)
 // Finding the angle requires a binary search using CORDIC_ITERATIONS_16
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
 // __zp(6) unsigned int atan2_16(__zp($11) int x, __zp($13) int y)
 atan2_16: {
-    .label __2 = 8
-    .label __7 = $a
+    // constants
+    // variables
+    // variables-zero-page
+    .label atan2_16__2 = 8
+    .label atan2_16__7 = $a
     .label yi = 8
     .label xi = $a
     .label angle = 6
@@ -2913,10 +2923,10 @@ atan2_16: {
     sec
     lda #0
     sbc.z y
-    sta.z __2
+    sta.z atan2_16__2
     lda #0
     sbc.z y+1
-    sta.z __2+1
+    sta.z atan2_16__2+1
     // [47] phi from atan2_16::@1 atan2_16::@2 to atan2_16::@3 [phi:atan2_16::@1/atan2_16::@2->atan2_16::@3]
     // [47] phi atan2_16::yi#0 = atan2_16::yi#16 [phi:atan2_16::@1/atan2_16::@2->atan2_16::@3#0] -- register_copy 
     // atan2_16::@3
@@ -2932,10 +2942,10 @@ atan2_16: {
     sec
     lda #0
     sbc.z x
-    sta.z __7
+    sta.z atan2_16__7
     lda #0
     sbc.z x+1
-    sta.z __7+1
+    sta.z atan2_16__7+1
     // [50] phi from atan2_16::@4 atan2_16::@5 to atan2_16::@6 [phi:atan2_16::@4/atan2_16::@5->atan2_16::@6]
     // [50] phi atan2_16::xi#0 = atan2_16::xi#13 [phi:atan2_16::@4/atan2_16::@5->atan2_16::@6#0] -- register_copy 
     // atan2_16::@6
@@ -3188,13 +3198,111 @@ atan2_16: {
     sta.z yi+1
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Bit patterns for symbols 0-f (3x5 pixels) used in font hex
   FONT_HEX_PROTO: .byte 2, 5, 5, 5, 2, 6, 2, 2, 2, 7, 6, 1, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 1, 1, 1, 2, 5, 2, 5, 2, 2, 5, 3, 1, 1, 2, 5, 7, 5, 5, 6, 5, 6, 5, 6, 2, 5, 4, 5, 2, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4
+.segment Data
 // Angles representing ATAN(0.5), ATAN(0.25), ATAN(0.125), ...
 CORDIC_ATAN2_ANGLES_16:
 .for (var i=0; i<CORDIC_ITERATIONS_16; i++)
         .word 256*2*256*atan(1/pow(2,i))/PI/2
+
+  // end-assembler
+
+
+ZERO PAGE TABLE
+int atan2_16::$2 // zp[2]:008 (0x08) 2002.0
+char atan2_16::$22 // reg byte a 2000002.0
+char atan2_16::$23 // reg byte a 2000002.0
+int atan2_16::$7 // zp[2]:010 (0x0a) 2002.0
+unsigned int atan2_16::angle#1 // angle zp[2]:006 (0x06) 1501.5
+unsigned int atan2_16::angle#11 // angle zp[2]:006 (0x06) 2002.0
+unsigned int atan2_16::angle#12 // angle zp[2]:006 (0x06) 190476.38095238095
+unsigned int atan2_16::angle#13 // angle zp[2]:006 (0x06) 1333334.6666666667
+unsigned int atan2_16::angle#2 // angle zp[2]:006 (0x06) 2000002.0
+unsigned int atan2_16::angle#3 // angle zp[2]:006 (0x06) 2000002.0
+unsigned int atan2_16::angle#4 // angle zp[2]:006 (0x06) 2002.0
+unsigned int atan2_16::angle#5 // angle zp[2]:006 (0x06) 2002.0
+unsigned int atan2_16::angle#6 // angle zp[2]:006 (0x06) 2001003.0
+char atan2_16::i#1 // reg byte x 1500001.5
+char atan2_16::i#2 // reg byte x 208333.5416666667
+unsigned int atan2_16::return#0 // return zp[2]:006 (0x06) 701.0
+unsigned int atan2_16::return#2 // return zp[2]:006 (0x06) 202.0
+char atan2_16::shift#1 // reg byte y 2.0000002E7
+char atan2_16::shift#2 // reg byte y 8000001.25
+char atan2_16::shift#5 // reg byte y 666667.3333333334
+int atan2_16::x#0 // x zp[2]:017 (0x11) 108.02631578947367
+int atan2_16::xd#1 // xd zp[2]:004 (0x04) 6666667.333333333
+int atan2_16::xd#10 // xd zp[2]:004 (0x04) 1000001.0
+int atan2_16::xd#2 // xd zp[2]:004 (0x04) 1000001.0
+int atan2_16::xd#3 // xd zp[2]:004 (0x04) 7666668.333333332
+int atan2_16::xd#5 // xd zp[2]:004 (0x04) 1000001.0
+int atan2_16::xi#0 // xi zp[2]:010 (0x0a) 3003.0
+int atan2_16::xi#1 // xi zp[2]:010 (0x0a) 500000.5
+int atan2_16::xi#13 // xi zp[2]:010 (0x0a) 2002.0
+int atan2_16::xi#2 // xi zp[2]:010 (0x0a) 500000.5
+int atan2_16::xi#3 // xi zp[2]:010 (0x0a) 266733.6666666667
+int atan2_16::xi#8 // xi zp[2]:010 (0x0a) 1000001.0
+int atan2_16::y#0 // y zp[2]:019 (0x13) 102.625
+int atan2_16::yd#1 // yd zp[2]:002 (0x02) 1.0000001E7
+int atan2_16::yd#10 // yd zp[2]:002 (0x02) 2000002.0
+int atan2_16::yd#2 // yd zp[2]:002 (0x02) 2000002.0
+int atan2_16::yd#3 // yd zp[2]:002 (0x02) 4600001.0
+int atan2_16::yd#5 // yd zp[2]:002 (0x02) 2000002.0
+int atan2_16::yi#0 // yi zp[2]:008 (0x08) 600.5999999999999
+int atan2_16::yi#1 // yi zp[2]:008 (0x08) 666667.3333333334
+int atan2_16::yi#16 // yi zp[2]:008 (0x08) 2002.0
+int atan2_16::yi#2 // yi zp[2]:008 (0x08) 666667.3333333334
+int atan2_16::yi#3 // yi zp[2]:008 (0x08) 353000.41176470584
+int atan2_16::yi#8 // yi zp[2]:008 (0x08) 1000001.0
+char init_font_hex::$0 // zp[1]:013 (0x0d) 10001.0
+char init_font_hex::$1 // reg byte a 20002.0
+char init_font_hex::$2 // reg byte a 20002.0
+char init_font_hex::c#1 // c zp[1]:016 (0x10) 151.5
+char init_font_hex::c#6 // c zp[1]:016 (0x10) 10.631578947368421
+char init_font_hex::c1#1 // c1 zp[1]:014 (0x0e) 1501.5
+char init_font_hex::c1#4 // c1 zp[1]:014 (0x0e) 133.46666666666667
+char *init_font_hex::charset#0 // charset zp[2]:010 (0x0a) 350.5
+char *init_font_hex::charset#2 // charset zp[2]:010 (0x0a) 1079.0714285714287
+char *init_font_hex::charset#5 // charset zp[2]:010 (0x0a) 202.0
+char init_font_hex::i#1 // reg byte x 15001.5
+char init_font_hex::i#2 // reg byte x 6667.333333333333
+char init_font_hex::idx#2 // idx zp[1]:012 (0x0c) 5501.0
+char init_font_hex::idx#3 // reg byte y 2002.0
+char init_font_hex::idx#5 // idx zp[1]:012 (0x0c) 6000.6
+char *init_font_hex::proto_hi#1 // proto_hi zp[2]:008 (0x08) 67.33333333333333
+char *init_font_hex::proto_hi#6 // proto_hi zp[2]:008 (0x08) 566.8333333333333
+char *init_font_hex::proto_lo#1 // proto_lo zp[2]:006 (0x06) 500.5
+char *init_font_hex::proto_lo#4 // proto_lo zp[2]:006 (0x06) 923.3076923076923
+unsigned int main::$5 // zp[2]:006 (0x06) 202.0
+char main::ang_w#0 // reg byte a 202.0
+unsigned int main::angle_w#0 // angle_w zp[2]:006 (0x06) 202.0
+char *main::screen#1 // screen zp[2]:021 (0x15) 42.599999999999994
+char *main::screen#2 // screen zp[2]:021 (0x15) 28.545454545454547
+char *main::screen#4 // screen zp[2]:021 (0x15) 22.0
+signed char main::x#1 // x zp[1]:015 (0x0f) 151.5
+signed char main::x#2 // x zp[1]:015 (0x0f) 16.833333333333332
+unsigned int main::xw#0 // xw zp[2]:017 (0x11) 50.5
+signed char main::y#1 // y zp[1]:023 (0x17) 16.5
+signed char main::y#4 // y zp[1]:023 (0x17) 1.4666666666666666
+unsigned int main::yw#0 // yw zp[2]:019 (0x13) 50.5
+
+zp[1]:023 (0x17) [ main::y#4 main::y#1 ]
+zp[1]:015 (0x0f) [ main::x#2 main::x#1 ]
+zp[2]:021 (0x15) [ main::screen#2 main::screen#4 main::screen#1 ]
+zp[1]:016 (0x10) [ init_font_hex::c#6 init_font_hex::c#1 ]
+zp[1]:014 (0x0e) [ init_font_hex::c1#4 init_font_hex::c1#1 ]
+zp[1]:012 (0x0c) [ init_font_hex::idx#5 init_font_hex::idx#2 ]
+zp[2]:008 (0x08) [ atan2_16::yi#3 atan2_16::yi#8 atan2_16::yi#0 atan2_16::yi#16 atan2_16::$2 atan2_16::yi#1 atan2_16::yi#2 init_font_hex::proto_hi#6 init_font_hex::proto_hi#1 ]
+zp[2]:010 (0x0a) [ atan2_16::xi#3 atan2_16::xi#8 atan2_16::xi#0 atan2_16::xi#13 atan2_16::$7 atan2_16::xi#1 atan2_16::xi#2 init_font_hex::charset#2 init_font_hex::charset#5 init_font_hex::charset#0 ]
+zp[2]:006 (0x06) [ atan2_16::angle#6 atan2_16::angle#12 atan2_16::angle#13 atan2_16::angle#2 atan2_16::angle#3 atan2_16::return#0 atan2_16::angle#11 atan2_16::angle#1 atan2_16::angle#4 atan2_16::angle#5 atan2_16::return#2 main::angle_w#0 main::$5 init_font_hex::proto_lo#4 init_font_hex::proto_lo#1 ]
+zp[2]:002 (0x02) [ atan2_16::yd#5 atan2_16::yd#3 atan2_16::yd#10 atan2_16::yd#1 atan2_16::yd#2 ]
+zp[2]:004 (0x04) [ atan2_16::xd#5 atan2_16::xd#3 atan2_16::xd#10 atan2_16::xd#1 atan2_16::xd#2 ]
+zp[2]:017 (0x11) [ main::xw#0 atan2_16::x#0 ]
+zp[2]:019 (0x13) [ main::yw#0 atan2_16::y#0 ]
+zp[1]:013 (0x0d) [ init_font_hex::$0 ]
+
+Maximum zeropage register consumed: 23 (0x17)
 
 

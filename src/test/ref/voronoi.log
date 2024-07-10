@@ -319,8 +319,6 @@ __constant char FILL = $e6
 __constant char *SCREEN = (char *)$400
 __constant char XPOS[] = { 5, $f, 6, $22, $15, $1f }
 __constant char YPOS[] = { 5, 8, $e, 2, $11, $16 }
-void __start()
-void animate()
 number animate::$0
 bool animate::$1
 bool animate::$10
@@ -340,7 +338,6 @@ number animate::$6
 bool animate::$7
 bool animate::$8
 number animate::$9
-char findcol(char x , char y)
 bool findcol::$0
 bool findcol::$1
 char findcol::$10
@@ -463,7 +460,6 @@ char findcol::yp#4
 char findcol::yp#5
 char findcol::yp#6
 char findcol::yp#7
-void initscreen()
 char *initscreen::$0
 bool initscreen::$1
 char *initscreen::screen
@@ -471,9 +467,7 @@ char *initscreen::screen#0
 char *initscreen::screen#1
 char *initscreen::screen#2
 char *initscreen::screen#3
-void main()
 __constant char numpoints = 6
-void render()
 bool render::$1
 char *render::$2
 bool render::$3
@@ -839,7 +833,10 @@ Adding NOP phi() at start of findcol
 Adding NOP phi() at start of findcol::@11
 CALL GRAPH
 Calls in [main] to initscreen:1 render:4 animate:6 
+Calls in [initscreen] to 
 Calls in [render] to findcol:20 
+Calls in [animate] to 
+Calls in [findcol] to 
 
 Created 12 initial phi equivalence classes
 Coalesced [14] initscreen::screen#4 = initscreen::screen#1
@@ -1060,7 +1057,6 @@ findcol::@4: scope:[findcol]  from findcol::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void animate()
 char animate::$0 // 202.0
 char animate::$12 // 202.0
 char animate::$15 // 202.0
@@ -1068,7 +1064,6 @@ char animate::$18 // 202.0
 char animate::$3 // 202.0
 char animate::$6 // 202.0
 char animate::$9 // 202.0
-char findcol(char x , char y)
 char findcol::$11 // 2.0000000002E10
 char findcol::$9 // 2.0000000002E10
 char findcol::diff
@@ -1101,12 +1096,9 @@ char findcol::y
 char findcol::y#0 // 1.6666708335416665E9
 char findcol::yp
 char findcol::yp#0 // 6.250000000625E9
-void initscreen()
 char *initscreen::screen
 char *initscreen::screen#1 // 202.0
 char *initscreen::screen#2 // 134.66666666666666
-void main()
-void render()
 char render::col
 char render::col#0 // 200002.0
 char *render::colline
@@ -1169,35 +1161,35 @@ Complete equivalence classes
 [ findcol::yp#0 ]
 [ findcol::$9 ]
 [ findcol::$11 ]
-Allocated zp[1]:2 [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ]
-Allocated zp[1]:3 [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ]
-Allocated zp[1]:4 [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ]
-Allocated zp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ]
-Allocated zp[1]:6 [ findcol::$9 ]
-Allocated zp[1]:7 [ findcol::$11 ]
-Allocated zp[1]:8 [ findcol::i#10 findcol::i#1 ]
-Allocated zp[1]:9 [ findcol::xp#0 ]
-Allocated zp[1]:10 [ findcol::yp#0 ]
-Allocated zp[1]:11 [ findcol::y#0 ]
-Allocated zp[1]:12 [ findcol::x#0 ]
-Allocated zp[1]:13 [ render::x#2 render::x#1 ]
-Allocated zp[1]:14 [ findcol::return#0 ]
-Allocated zp[1]:15 [ render::col#0 ]
-Allocated zp[1]:16 [ render::y#4 render::y#1 ]
-Allocated zp[2]:17 [ render::colline#5 render::colline#1 ]
-Allocated zp[2]:19 [ initscreen::screen#2 initscreen::screen#1 ]
-Allocated zp[1]:21 [ animate::$0 ]
-Allocated zp[1]:22 [ animate::$3 ]
-Allocated zp[1]:23 [ animate::$6 ]
-Allocated zp[1]:24 [ animate::$9 ]
-Allocated zp[1]:25 [ animate::$12 ]
-Allocated zp[1]:26 [ animate::$15 ]
-Allocated zp[1]:27 [ animate::$18 ]
+Allocated to zp[1]:002 (0x02) [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] // 8.833333334216666E10
+Allocated to zp[1]:003 (0x03) [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] // 5.0000000005E10
+Allocated to zp[1]:004 (0x04) [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] // 3.5000033337166664E10
+Allocated to zp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ] // 2.176470588452941E10
+Allocated to zp[1]:006 (0x06) [ findcol::$9 ] // 2.0000000002E10
+Allocated to zp[1]:007 (0x07) [ findcol::$11 ] // 2.0000000002E10
+Allocated to zp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ] // 1.30000000013E10
+Allocated to zp[1]:009 (0x09) [ findcol::xp#0 ] // 1.0000000001E10
+Allocated to zp[1]:010 (0x0a) [ findcol::yp#0 ] // 6.250000000625E9
+Allocated to zp[1]:011 (0x0b) [ findcol::y#0 ] // 1.6666708335416665E9
+Allocated to zp[1]:012 (0x0c) [ findcol::x#0 ] // 1.6000040002E9
+Allocated to zp[1]:013 (0x0d) [ render::x#2 render::x#1 ] // 207144.92857142858
+Allocated to zp[1]:014 (0x0e) [ findcol::return#0 ] // 200002.0
+Allocated to zp[1]:015 (0x0f) [ render::col#0 ] // 200002.0
+Allocated to zp[1]:016 (0x10) [ render::y#4 render::y#1 ] // 25910.863636363636
+Allocated to zp[2]:017 (0x11) [ render::colline#5 render::colline#1 ] // 18667.633333333335
+Allocated to zp[2]:019 (0x13) [ initscreen::screen#2 initscreen::screen#1 ] // 336.66666666666663
+Allocated to zp[1]:021 (0x15) [ animate::$0 ] // 202.0
+Allocated to zp[1]:022 (0x16) [ animate::$3 ] // 202.0
+Allocated to zp[1]:023 (0x17) [ animate::$6 ] // 202.0
+Allocated to zp[1]:024 (0x18) [ animate::$9 ] // 202.0
+Allocated to zp[1]:025 (0x19) [ animate::$12 ] // 202.0
+Allocated to zp[1]:026 (0x1a) [ animate::$15 ] // 202.0
+Allocated to zp[1]:027 (0x1b) [ animate::$18 ] // 202.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [8] if(initscreen::screen#2<SCREEN+$3e8) goto initscreen::@2 [ initscreen::screen#2 ] ( initscreen:1 [ initscreen::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [10] *initscreen::screen#2 = FILL [ initscreen::screen#2 ] ( initscreen:1 [ initscreen::screen#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [23] render::colline#1 = render::colline#5 + $28 [ render::y#4 render::colline#1 ] ( render:3 [ render::y#4 render::colline#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ render::y#4 render::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ render::y#4 render::y#1 ]
 Statement [29] if(*XPOS!=$28) goto animate::@1 [ ] ( animate:5 [ ] { }  ) always clobbers reg byte a 
 Statement [30] *XPOS = 0 [ ] ( animate:5 [ ] { }  ) always clobbers reg byte a 
 Statement [33] if(*YPOS!=$19) goto animate::@2 [ ] ( animate:5 [ ] { }  ) always clobbers reg byte a 
@@ -1212,15 +1204,15 @@ Statement [47] animate::$15 = *(XPOS+3) + 7 [ animate::$15 ] ( animate:5 [ anima
 Statement [49] if(*(XPOS+3)<$28) goto animate::@return [ ] ( animate:5 [ ] { }  ) always clobbers reg byte a 
 Statement [50] animate::$18 = *(XPOS+3) - $28 [ animate::$18 ] ( animate:5 [ animate::$18 ] { }  ) always clobbers reg byte a 
 Statement [63] findcol::diff#2 = findcol::x#0 - findcol::xp#0 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::yp#0 findcol::diff#2 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::yp#0 findcol::diff#2 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ render::x#2 render::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ findcol::x#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ findcol::y#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ findcol::i#10 findcol::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ]
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ findcol::yp#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ render::x#2 render::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ findcol::x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ findcol::y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ findcol::yp#0 ]
 Statement [66] findcol::$9 = findcol::y#0 - findcol::yp#0 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#5 findcol::$9 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#5 findcol::$9 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ]
 Statement [67] findcol::diff#4 = findcol::diff#5 + findcol::$9 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#4 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#4 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
 Statement [75] findcol::$11 = findcol::yp#0 - findcol::y#0 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#5 findcol::$11 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#5 findcol::$11 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
 Statement [76] findcol::diff#3 = findcol::diff#5 + findcol::$11 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#3 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#3 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
@@ -1247,89 +1239,87 @@ Statement [67] findcol::diff#4 = findcol::diff#5 + findcol::$9 [ findcol::x#0 fi
 Statement [75] findcol::$11 = findcol::yp#0 - findcol::y#0 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#5 findcol::$11 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#5 findcol::$11 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
 Statement [76] findcol::diff#3 = findcol::diff#5 + findcol::$11 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#3 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::diff#3 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
 Statement [77] findcol::diff#1 = findcol::xp#0 - findcol::x#0 [ findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::yp#0 findcol::diff#1 ] ( render:3::findcol:17 [ render::y#4 render::colline#5 render::x#2 findcol::x#0 findcol::y#0 findcol::i#10 findcol::mincol#10 findcol::mindiff#10 findcol::yp#0 findcol::diff#1 ] { { findcol::x#0 = render::x#2 } { findcol::y#0 = render::y#4 } { findcol::return#0 = findcol::return#3 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:19 [ initscreen::screen#2 initscreen::screen#1 ] : zp[2]:19 , 
-Potential registers zp[1]:16 [ render::y#4 render::y#1 ] : zp[1]:16 , reg byte x , reg byte y , 
-Potential registers zp[2]:17 [ render::colline#5 render::colline#1 ] : zp[2]:17 , 
-Potential registers zp[1]:13 [ render::x#2 render::x#1 ] : zp[1]:13 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ findcol::i#10 findcol::i#1 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ findcol::x#0 ] : zp[1]:12 , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ findcol::y#0 ] : zp[1]:11 , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ findcol::return#0 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ render::col#0 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:21 [ animate::$0 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ animate::$3 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:23 [ animate::$6 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:24 [ animate::$9 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:25 [ animate::$12 ] : zp[1]:25 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:26 [ animate::$15 ] : zp[1]:26 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:27 [ animate::$18 ] : zp[1]:27 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ findcol::xp#0 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ findcol::yp#0 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ findcol::$9 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ findcol::$11 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:019 (0x13) [ initscreen::screen#2 initscreen::screen#1 ] : zp[2]:019 (0x13) , 
+Potential registers zp[1]:016 (0x10) [ render::y#4 render::y#1 ] : zp[1]:016 (0x10) , reg byte x , reg byte y , 
+Potential registers zp[2]:017 (0x11) [ render::colline#5 render::colline#1 ] : zp[2]:017 (0x11) , 
+Potential registers zp[1]:013 (0x0d) [ render::x#2 render::x#1 ] : zp[1]:013 (0x0d) , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ findcol::x#0 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ findcol::y#0 ] : zp[1]:011 (0x0b) , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ findcol::return#0 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ render::col#0 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:021 (0x15) [ animate::$0 ] : zp[1]:021 (0x15) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ animate::$3 ] : zp[1]:022 (0x16) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:023 (0x17) [ animate::$6 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:024 (0x18) [ animate::$9 ] : zp[1]:024 (0x18) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:025 (0x19) [ animate::$12 ] : zp[1]:025 (0x19) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:026 (0x1a) [ animate::$15 ] : zp[1]:026 (0x1a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:027 (0x1b) [ animate::$18 ] : zp[1]:027 (0x1b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ findcol::xp#0 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ findcol::yp#0 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ findcol::$9 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ findcol::$11 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [findcol] 88,333,333,342.17: zp[1]:2 [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] 50,000,000,005: zp[1]:3 [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] 35,000,033,337.17: zp[1]:4 [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] 21,764,705,884.53: zp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ] 20,000,000,002: zp[1]:6 [ findcol::$9 ] 20,000,000,002: zp[1]:7 [ findcol::$11 ] 13,000,000,001.3: zp[1]:8 [ findcol::i#10 findcol::i#1 ] 10,000,000,001: zp[1]:9 [ findcol::xp#0 ] 6,250,000,000.62: zp[1]:10 [ findcol::yp#0 ] 1,666,670,833.54: zp[1]:11 [ findcol::y#0 ] 1,600,004,000.2: zp[1]:12 [ findcol::x#0 ] 200,002: zp[1]:14 [ findcol::return#0 ] 
-Uplift Scope [render] 207,144.93: zp[1]:13 [ render::x#2 render::x#1 ] 200,002: zp[1]:15 [ render::col#0 ] 25,910.86: zp[1]:16 [ render::y#4 render::y#1 ] 18,667.63: zp[2]:17 [ render::colline#5 render::colline#1 ] 
-Uplift Scope [animate] 202: zp[1]:21 [ animate::$0 ] 202: zp[1]:22 [ animate::$3 ] 202: zp[1]:23 [ animate::$6 ] 202: zp[1]:24 [ animate::$9 ] 202: zp[1]:25 [ animate::$12 ] 202: zp[1]:26 [ animate::$15 ] 202: zp[1]:27 [ animate::$18 ] 
-Uplift Scope [initscreen] 336.67: zp[2]:19 [ initscreen::screen#2 initscreen::screen#1 ] 
+Uplift Scope [findcol] 88,333,333,342.17: zp[1]:002 (0x02) [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] 50,000,000,005: zp[1]:003 (0x03) [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] 35,000,033,337.17: zp[1]:004 (0x04) [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] 21,764,705,884.53: zp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ] 20,000,000,002: zp[1]:006 (0x06) [ findcol::$9 ] 20,000,000,002: zp[1]:007 (0x07) [ findcol::$11 ] 13,000,000,001.3: zp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ] 10,000,000,001: zp[1]:009 (0x09) [ findcol::xp#0 ] 6,250,000,000.62: zp[1]:010 (0x0a) [ findcol::yp#0 ] 1,666,670,833.54: zp[1]:011 (0x0b) [ findcol::y#0 ] 1,600,004,000.2: zp[1]:012 (0x0c) [ findcol::x#0 ] 200,002: zp[1]:014 (0x0e) [ findcol::return#0 ] 
+Uplift Scope [render] 207,144.93: zp[1]:013 (0x0d) [ render::x#2 render::x#1 ] 200,002: zp[1]:015 (0x0f) [ render::col#0 ] 25,910.86: zp[1]:016 (0x10) [ render::y#4 render::y#1 ] 18,667.63: zp[2]:017 (0x11) [ render::colline#5 render::colline#1 ] 
+Uplift Scope [animate] 202: zp[1]:021 (0x15) [ animate::$0 ] 202: zp[1]:022 (0x16) [ animate::$3 ] 202: zp[1]:023 (0x17) [ animate::$6 ] 202: zp[1]:024 (0x18) [ animate::$9 ] 202: zp[1]:025 (0x19) [ animate::$12 ] 202: zp[1]:026 (0x1a) [ animate::$15 ] 202: zp[1]:027 (0x1b) [ animate::$18 ] 
+Uplift Scope [initscreen] 336.67: zp[2]:019 (0x13) [ initscreen::screen#2 initscreen::screen#1 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [findcol] best 1973913 combination reg byte a [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] reg byte y [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] reg byte x [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] zp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ] zp[1]:6 [ findcol::$9 ] zp[1]:7 [ findcol::$11 ] zp[1]:8 [ findcol::i#10 findcol::i#1 ] zp[1]:9 [ findcol::xp#0 ] zp[1]:10 [ findcol::yp#0 ] zp[1]:11 [ findcol::y#0 ] zp[1]:12 [ findcol::x#0 ] zp[1]:14 [ findcol::return#0 ] 
+Uplifting [findcol] best 1973913 combination reg byte a [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ] reg byte y [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ] reg byte x [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ] zp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ] zp[1]:006 (0x06) [ findcol::$9 ] zp[1]:007 (0x07) [ findcol::$11 ] zp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ] zp[1]:009 (0x09) [ findcol::xp#0 ] zp[1]:010 (0x0a) [ findcol::yp#0 ] zp[1]:011 (0x0b) [ findcol::y#0 ] zp[1]:012 (0x0c) [ findcol::x#0 ] zp[1]:014 (0x0e) [ findcol::return#0 ] 
 Limited combination testing to 100 combinations of 2239488 possible.
-Uplifting [render] best 1967913 combination zp[1]:13 [ render::x#2 render::x#1 ] reg byte a [ render::col#0 ] zp[1]:16 [ render::y#4 render::y#1 ] zp[2]:17 [ render::colline#5 render::colline#1 ] 
-Uplifting [animate] best 1967893 combination reg byte x [ animate::$0 ] reg byte x [ animate::$3 ] reg byte a [ animate::$6 ] reg byte a [ animate::$9 ] zp[1]:25 [ animate::$12 ] zp[1]:26 [ animate::$15 ] zp[1]:27 [ animate::$18 ] 
+Uplifting [render] best 1967913 combination zp[1]:013 (0x0d) [ render::x#2 render::x#1 ] reg byte a [ render::col#0 ] zp[1]:016 (0x10) [ render::y#4 render::y#1 ] zp[2]:017 (0x11) [ render::colline#5 render::colline#1 ] 
+Uplifting [animate] best 1967893 combination reg byte x [ animate::$0 ] reg byte x [ animate::$3 ] reg byte a [ animate::$6 ] reg byte a [ animate::$9 ] zp[1]:025 (0x19) [ animate::$12 ] zp[1]:026 (0x1a) [ animate::$15 ] zp[1]:027 (0x1b) [ animate::$18 ] 
 Limited combination testing to 100 combinations of 16384 possible.
-Uplifting [initscreen] best 1967893 combination zp[2]:19 [ initscreen::screen#2 initscreen::screen#1 ] 
+Uplifting [initscreen] best 1967893 combination zp[2]:019 (0x13) [ initscreen::screen#2 initscreen::screen#1 ] 
 Uplifting [main] best 1967893 combination 
 Uplifting [] best 1967893 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ]
-Uplifting [findcol] best 1967893 combination zp[1]:5 [ findcol::mindiff#10 findcol::mindiff#13 ] 
-Attempting to uplift remaining variables inzp[1]:6 [ findcol::$9 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ]
+Uplifting [findcol] best 1967893 combination zp[1]:005 (0x05) [ findcol::mindiff#10 findcol::mindiff#13 ] 
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ findcol::$9 ]
 Uplifting [findcol] best 1947893 combination reg byte a [ findcol::$9 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ findcol::$11 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ findcol::$11 ]
 Uplifting [findcol] best 1927893 combination reg byte a [ findcol::$11 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ findcol::i#10 findcol::i#1 ]
-Uplifting [findcol] best 1927893 combination zp[1]:8 [ findcol::i#10 findcol::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ findcol::xp#0 ]
-Uplifting [findcol] best 1927893 combination zp[1]:9 [ findcol::xp#0 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ findcol::yp#0 ]
-Uplifting [findcol] best 1927893 combination zp[1]:10 [ findcol::yp#0 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ findcol::y#0 ]
-Uplifting [findcol] best 1927893 combination zp[1]:11 [ findcol::y#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ findcol::x#0 ]
-Uplifting [findcol] best 1927893 combination zp[1]:12 [ findcol::x#0 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ render::x#2 render::x#1 ]
-Uplifting [render] best 1927893 combination zp[1]:13 [ render::x#2 render::x#1 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ findcol::return#0 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ]
+Uplifting [findcol] best 1927893 combination zp[1]:008 (0x08) [ findcol::i#10 findcol::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ findcol::xp#0 ]
+Uplifting [findcol] best 1927893 combination zp[1]:009 (0x09) [ findcol::xp#0 ] 
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ findcol::yp#0 ]
+Uplifting [findcol] best 1927893 combination zp[1]:010 (0x0a) [ findcol::yp#0 ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ findcol::y#0 ]
+Uplifting [findcol] best 1927893 combination zp[1]:011 (0x0b) [ findcol::y#0 ] 
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ findcol::x#0 ]
+Uplifting [findcol] best 1927893 combination zp[1]:012 (0x0c) [ findcol::x#0 ] 
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ render::x#2 render::x#1 ]
+Uplifting [render] best 1927893 combination zp[1]:013 (0x0d) [ render::x#2 render::x#1 ] 
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ findcol::return#0 ]
 Uplifting [findcol] best 1923893 combination reg byte a [ findcol::return#0 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ render::y#4 render::y#1 ]
-Uplifting [render] best 1923893 combination zp[1]:16 [ render::y#4 render::y#1 ] 
-Attempting to uplift remaining variables inzp[1]:25 [ animate::$12 ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ render::y#4 render::y#1 ]
+Uplifting [render] best 1923893 combination zp[1]:016 (0x10) [ render::y#4 render::y#1 ] 
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ animate::$12 ]
 Uplifting [animate] best 1923887 combination reg byte x [ animate::$12 ] 
-Attempting to uplift remaining variables inzp[1]:26 [ animate::$15 ]
+Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ animate::$15 ]
 Uplifting [animate] best 1923881 combination reg byte x [ animate::$15 ] 
-Attempting to uplift remaining variables inzp[1]:27 [ animate::$18 ]
+Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ animate::$18 ]
 Uplifting [animate] best 1923875 combination reg byte x [ animate::$18 ] 
-Coalescing zero page register [ zp[1]:16 [ render::y#4 render::y#1 ] ] with [ zp[1]:11 [ findcol::y#0 ] ] - score: 1
-Coalescing zero page register [ zp[1]:13 [ render::x#2 render::x#1 ] ] with [ zp[1]:12 [ findcol::x#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:17 [ render::colline#5 render::colline#1 ] ] with [ zp[2]:19 [ initscreen::screen#2 initscreen::screen#1 ] ]
-Allocated (was zp[1]:5) zp[1]:2 [ findcol::mindiff#10 findcol::mindiff#13 ]
-Allocated (was zp[1]:8) zp[1]:3 [ findcol::i#10 findcol::i#1 ]
-Allocated (was zp[1]:9) zp[1]:4 [ findcol::xp#0 ]
-Allocated (was zp[1]:10) zp[1]:5 [ findcol::yp#0 ]
-Allocated (was zp[1]:16) zp[1]:6 [ render::y#4 render::y#1 findcol::y#0 ]
-Allocated (was zp[1]:13) zp[1]:7 [ render::x#2 render::x#1 findcol::x#0 ]
-Allocated (was zp[2]:17) zp[2]:8 [ render::colline#5 render::colline#1 initscreen::screen#2 initscreen::screen#1 ]
+Coalescing zero page register [ zp[1]:016 (0x10) [ render::y#4 render::y#1 ] ] with [ zp[1]:011 (0x0b) [ findcol::y#0 ] ] - score: 1
+Coalescing zero page register [ zp[1]:013 (0x0d) [ render::x#2 render::x#1 ] ] with [ zp[1]:012 (0x0c) [ findcol::x#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:017 (0x11) [ render::colline#5 render::colline#1 ] ] with [ zp[2]:019 (0x13) [ initscreen::screen#2 initscreen::screen#1 ] ]
+Re-allocated zp[1]:005 (0x05) to zp[1]:002 (0x02) [ findcol::mindiff#10 findcol::mindiff#13 ] // 2.176470588452941E10
+Re-allocated zp[1]:008 (0x08) to zp[1]:003 (0x03) [ findcol::i#10 findcol::i#1 ] // 1.30000000013E10
+Re-allocated zp[1]:009 (0x09) to zp[1]:004 (0x04) [ findcol::xp#0 ] // 1.0000000001E10
+Re-allocated zp[1]:010 (0x0a) to zp[1]:005 (0x05) [ findcol::yp#0 ] // 6.250000000625E9
+Re-allocated zp[1]:016 (0x10) to zp[1]:006 (0x06) [ render::y#4 render::y#1 findcol::y#0 ] // 1.6666967444053028E9
+Re-allocated zp[1]:013 (0x0d) to zp[1]:007 (0x07) [ render::x#2 render::x#1 findcol::x#0 ] // 1.6002111451285715E9
+Re-allocated zp[2]:017 (0x11) to zp[2]:008 (0x08) [ render::colline#5 render::colline#1 initscreen::screen#2 initscreen::screen#1 ] // 19004.300000000003
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// The screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="voronoi.prg", type="prg", segments="Program"]
@@ -1339,15 +1329,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const FILL = $e6
+  // start-assembler
+  // File Comments
+// The screen
+  // Global constants and variables
+  // constants
+  .label FILL = $e6
   // The total number of voronoi points
-  .const numpoints = 6
+  .label numpoints = 6
   .label SCREEN = $400
   .label COLORS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call initscreen
     // [6] phi from main to initscreen [phi:main->initscreen]
   initscreen_from_main:
@@ -1371,8 +1372,14 @@ main: {
     jsr animate
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // initscreen
+// void initscreen()
 initscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 8
     // [7] phi from initscreen to initscreen::@1 [phi:initscreen->initscreen::@1]
   __b1_from_initscreen:
@@ -1414,8 +1421,14 @@ initscreen: {
     // [7] phi initscreen::screen#2 = initscreen::screen#1 [phi:initscreen::@2->initscreen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // render
+// void render()
 render: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 7
     .label colline = 8
     .label y = 6
@@ -1493,8 +1506,14 @@ render: {
     // [26] return 
     rts
 }
+  // code segment
+.segment Code
   // animate
+// void animate()
 animate: {
+    // constants
+    // variables
+    // variables-zero-page
     // [27] animate::$0 = *XPOS + 1 -- vbuxx=_deref_pbuc1_plus_1 
     ldx XPOS
     inx
@@ -1607,9 +1626,14 @@ animate: {
     // [52] return 
     rts
 }
+  // code segment
+.segment Code
   // findcol
 // __register(X) char findcol(__zp(7) char x, __zp(6) char y)
 findcol: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 7
     .label y = 6
     .label xp = 4
@@ -1762,12 +1786,15 @@ findcol: {
     tay
     jmp __b5_from___b4
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Points to create the Voronoi from
   XPOS: .byte 5, $f, 6, $22, $15, $1f
+.segment Data
   YPOS: .byte 5, 8, $e, 2, $11, $16
+.segment Data
   COLS: .byte 1, 2, 3, 4, 5, 7
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1868,7 +1895,6 @@ __constant char FILL = $e6
 __constant char *SCREEN = (char *) 1024
 __constant char XPOS[] = { 5, $f, 6, $22, $15, $1f }
 __constant char YPOS[] = { 5, 8, $e, 2, $11, $16 }
-void animate()
 char animate::$0 // reg byte x 202.0
 char animate::$12 // reg byte x 202.0
 char animate::$15 // reg byte x 202.0
@@ -1876,7 +1902,6 @@ char animate::$18 // reg byte x 202.0
 char animate::$3 // reg byte x 202.0
 char animate::$6 // reg byte a 202.0
 char animate::$9 // reg byte a 202.0
-char findcol(char x , char y)
 char findcol::$11 // reg byte a 2.0000000002E10
 char findcol::$9 // reg byte a 2.0000000002E10
 char findcol::diff
@@ -1887,75 +1912,50 @@ char findcol::diff#4 // reg byte a 2.0000000002E10
 char findcol::diff#5 // reg byte y 1.0000000001E10
 char findcol::diff#7 // reg byte a 1.3333333334666666E10
 char findcol::i
-char findcol::i#1 // i zp[1]:3 1.0000000001E10
-char findcol::i#10 // i zp[1]:3 3.0000000003E9
+char findcol::i#1 // i zp[1]:003 (0x03) 1.0000000001E10
+char findcol::i#10 // i zp[1]:003 (0x03) 3.0000000003E9
 char findcol::mincol
 char findcol::mincol#1 // reg byte x 2.0000000002E10
 char findcol::mincol#10 // reg byte x 1.6666666668333335E9
 char findcol::mincol#4 // reg byte x 1.0000000001E10
 char findcol::mindiff
-char findcol::mindiff#10 // mindiff zp[1]:2 1.7647058825294118E9
+char findcol::mindiff#10 // mindiff zp[1]:002 (0x02) 1.7647058825294118E9
 char findcol::mindiff#12 // reg byte a 1.50000000015E10
-char findcol::mindiff#13 // mindiff zp[1]:2 2.0000000002E10
+char findcol::mindiff#13 // mindiff zp[1]:002 (0x02) 2.0000000002E10
 char findcol::mindiff#15 // reg byte a 2.0000000002E10
 char findcol::return
 char findcol::return#0 // reg byte a 200002.0
 char findcol::return#3 // reg byte x 3.333366667333333E9
 char findcol::x
-char findcol::x#0 // x zp[1]:7 1.6000040002E9
+char findcol::x#0 // x zp[1]:007 (0x07) 1.6000040002E9
 char findcol::xp
-char findcol::xp#0 // xp zp[1]:4 1.0000000001E10
+char findcol::xp#0 // xp zp[1]:004 (0x04) 1.0000000001E10
 char findcol::y
-char findcol::y#0 // y zp[1]:6 1.6666708335416665E9
+char findcol::y#0 // y zp[1]:006 (0x06) 1.6666708335416665E9
 char findcol::yp
-char findcol::yp#0 // yp zp[1]:5 6.250000000625E9
-void initscreen()
+char findcol::yp#0 // yp zp[1]:005 (0x05) 6.250000000625E9
 char *initscreen::screen
-char *initscreen::screen#1 // screen zp[2]:8 202.0
-char *initscreen::screen#2 // screen zp[2]:8 134.66666666666666
-void main()
+char *initscreen::screen#1 // screen zp[2]:008 (0x08) 202.0
+char *initscreen::screen#2 // screen zp[2]:008 (0x08) 134.66666666666666
 __constant char numpoints = 6
-void render()
 char render::col
 char render::col#0 // reg byte a 200002.0
 char *render::colline
-char *render::colline#1 // colline zp[2]:8 6667.333333333333
-char *render::colline#5 // colline zp[2]:8 12000.300000000001
+char *render::colline#1 // colline zp[2]:008 (0x08) 6667.333333333333
+char *render::colline#5 // colline zp[2]:008 (0x08) 12000.300000000001
 char render::x
-char render::x#1 // x zp[1]:7 150001.5
-char render::x#2 // x zp[1]:7 57143.42857142857
+char render::x#1 // x zp[1]:007 (0x07) 150001.5
+char render::x#2 // x zp[1]:007 (0x07) 57143.42857142857
 char render::y
-char render::y#1 // y zp[1]:6 15001.5
-char render::y#4 // y zp[1]:6 10909.363636363636
+char render::y#1 // y zp[1]:006 (0x06) 15001.5
+char render::y#4 // y zp[1]:006 (0x06) 10909.363636363636
 
-zp[1]:6 [ render::y#4 render::y#1 findcol::y#0 ]
-zp[2]:8 [ render::colline#5 render::colline#1 initscreen::screen#2 initscreen::screen#1 ]
-zp[1]:7 [ render::x#2 render::x#1 findcol::x#0 ]
-zp[1]:3 [ findcol::i#10 findcol::i#1 ]
-zp[1]:2 [ findcol::mindiff#10 findcol::mindiff#13 ]
-reg byte x [ findcol::return#3 findcol::mincol#10 findcol::mincol#4 findcol::mincol#1 ]
-reg byte y [ findcol::diff#5 findcol::diff#2 findcol::diff#1 ]
-reg byte a [ findcol::mindiff#12 findcol::diff#7 findcol::diff#4 findcol::diff#3 findcol::mindiff#15 ]
-reg byte a [ findcol::return#0 ]
-reg byte a [ render::col#0 ]
-reg byte x [ animate::$0 ]
-reg byte x [ animate::$3 ]
-reg byte a [ animate::$6 ]
-reg byte a [ animate::$9 ]
-reg byte x [ animate::$12 ]
-reg byte x [ animate::$15 ]
-reg byte x [ animate::$18 ]
-zp[1]:4 [ findcol::xp#0 ]
-zp[1]:5 [ findcol::yp#0 ]
-reg byte a [ findcol::$9 ]
-reg byte a [ findcol::$11 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1568620
 
-  // File Comments
-// The screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="voronoi.prg", type="prg", segments="Program"]
@@ -1965,15 +1965,26 @@ Score: 1568620
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const FILL = $e6
+  // start-assembler
+  // File Comments
+// The screen
+  // Global constants and variables
+  // constants
+  .label FILL = $e6
   // The total number of voronoi points
-  .const numpoints = 6
+  .label numpoints = 6
   .label SCREEN = $400
   .label COLORS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // initscreen()
     // [1] call initscreen
     // [6] phi from main to initscreen [phi:main->initscreen]
@@ -1992,8 +2003,14 @@ main: {
     jsr animate
     jmp __b1
 }
+  // code segment
+.segment Code
   // initscreen
+// void initscreen()
 initscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 8
     // [7] phi from initscreen to initscreen::@1 [phi:initscreen->initscreen::@1]
     // [7] phi initscreen::screen#2 = SCREEN [phi:initscreen->initscreen::@1#0] -- pbuz1=pbuc1 
@@ -2034,8 +2051,14 @@ initscreen: {
     // [7] phi initscreen::screen#2 = initscreen::screen#1 [phi:initscreen::@2->initscreen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // render
+// void render()
 render: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 7
     .label colline = 8
     .label y = 6
@@ -2104,8 +2127,14 @@ render: {
     // [26] return 
     rts
 }
+  // code segment
+.segment Code
   // animate
+// void animate()
 animate: {
+    // constants
+    // variables
+    // variables-zero-page
     // XPOS[0]+1
     // [27] animate::$0 = *XPOS + 1 -- vbuxx=_deref_pbuc1_plus_1 
     ldx XPOS
@@ -2227,9 +2256,14 @@ animate: {
     // [52] return 
     rts
 }
+  // code segment
+.segment Code
   // findcol
 // __register(X) char findcol(__zp(7) char x, __zp(6) char y)
 findcol: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 7
     .label y = 6
     .label xp = 4
@@ -2372,10 +2406,66 @@ findcol: {
     tay
     jmp __b5
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Points to create the Voronoi from
   XPOS: .byte 5, $f, 6, $22, $15, $1f
+.segment Data
   YPOS: .byte 5, 8, $e, 2, $11, $16
+.segment Data
   COLS: .byte 1, 2, 3, 4, 5, 7
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char animate::$0 // reg byte x 202.0
+char animate::$12 // reg byte x 202.0
+char animate::$15 // reg byte x 202.0
+char animate::$18 // reg byte x 202.0
+char animate::$3 // reg byte x 202.0
+char animate::$6 // reg byte a 202.0
+char animate::$9 // reg byte a 202.0
+char findcol::$11 // reg byte a 2.0000000002E10
+char findcol::$9 // reg byte a 2.0000000002E10
+char findcol::diff#1 // reg byte y 2.0000000002E10
+char findcol::diff#2 // reg byte y 2.0000000002E10
+char findcol::diff#3 // reg byte a 2.0000000002E10
+char findcol::diff#4 // reg byte a 2.0000000002E10
+char findcol::diff#5 // reg byte y 1.0000000001E10
+char findcol::diff#7 // reg byte a 1.3333333334666666E10
+char findcol::i#1 // i zp[1]:003 (0x03) 1.0000000001E10
+char findcol::i#10 // i zp[1]:003 (0x03) 3.0000000003E9
+char findcol::mincol#1 // reg byte x 2.0000000002E10
+char findcol::mincol#10 // reg byte x 1.6666666668333335E9
+char findcol::mincol#4 // reg byte x 1.0000000001E10
+char findcol::mindiff#10 // mindiff zp[1]:002 (0x02) 1.7647058825294118E9
+char findcol::mindiff#12 // reg byte a 1.50000000015E10
+char findcol::mindiff#13 // mindiff zp[1]:002 (0x02) 2.0000000002E10
+char findcol::mindiff#15 // reg byte a 2.0000000002E10
+char findcol::return#0 // reg byte a 200002.0
+char findcol::return#3 // reg byte x 3.333366667333333E9
+char findcol::x#0 // x zp[1]:007 (0x07) 1.6000040002E9
+char findcol::xp#0 // xp zp[1]:004 (0x04) 1.0000000001E10
+char findcol::y#0 // y zp[1]:006 (0x06) 1.6666708335416665E9
+char findcol::yp#0 // yp zp[1]:005 (0x05) 6.250000000625E9
+char *initscreen::screen#1 // screen zp[2]:008 (0x08) 202.0
+char *initscreen::screen#2 // screen zp[2]:008 (0x08) 134.66666666666666
+char render::col#0 // reg byte a 200002.0
+char *render::colline#1 // colline zp[2]:008 (0x08) 6667.333333333333
+char *render::colline#5 // colline zp[2]:008 (0x08) 12000.300000000001
+char render::x#1 // x zp[1]:007 (0x07) 150001.5
+char render::x#2 // x zp[1]:007 (0x07) 57143.42857142857
+char render::y#1 // y zp[1]:006 (0x06) 15001.5
+char render::y#4 // y zp[1]:006 (0x06) 10909.363636363636
+
+zp[1]:006 (0x06) [ render::y#4 render::y#1 findcol::y#0 ]
+zp[2]:008 (0x08) [ render::colline#5 render::colline#1 initscreen::screen#2 initscreen::screen#1 ]
+zp[1]:007 (0x07) [ render::x#2 render::x#1 findcol::x#0 ]
+zp[1]:003 (0x03) [ findcol::i#10 findcol::i#1 ]
+zp[1]:002 (0x02) [ findcol::mindiff#10 findcol::mindiff#13 ]
+zp[1]:004 (0x04) [ findcol::xp#0 ]
+zp[1]:005 (0x05) [ findcol::yp#0 ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

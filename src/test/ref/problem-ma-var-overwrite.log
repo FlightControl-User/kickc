@@ -51,10 +51,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 __loadstore char * volatile h1
-void main()
-void test(char *videoMem , char *colorMem , char *other)
 unsigned int test::$0
 char *test::$1
 unsigned int test::$2
@@ -112,6 +109,7 @@ Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to test:7 
+Calls in [test] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -161,10 +159,7 @@ test::@return: scope:[test]  from test
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore char * volatile h1 // 6.5
-void main()
-void test(char *videoMem , char *colorMem , char *other)
 char *test::$1 // 202.0
 char *test::colorMem
 unsigned int test::diff
@@ -186,11 +181,11 @@ Complete equivalence classes
 [ test::dst ]
 [ test::diff#1 ]
 [ test::$1 ]
-Allocated zp[2]:2 [ test::diff#1 ]
-Allocated zp[2]:4 [ test::$1 ]
-Allocated zp[2]:6 [ test::dst ]
-Allocated zp[2]:8 [ test::videoMem#0 ]
-Allocated zp[2]:10 [ h1 ]
+Allocated to zp[2]:002 (0x02) [ test::diff#1 ] // 202.0
+Allocated to zp[2]:004 (0x04) [ test::$1 ] // 202.0
+Allocated to zp[2]:006 (0x06) [ test::dst ] // 151.5
+Allocated to zp[2]:008 (0x08) [ test::videoMem#0 ] // 56.0
+Allocated to zp[2]:010 (0x0a) [ h1 ] // 6.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] h1 = (char *) 0 [ h1 ] (  [ h1 ] { }  ) always clobbers reg byte a 
 Statement [5] test::videoMem#0 = h1 [ test::videoMem#0 ] ( main:3 [ test::videoMem#0 ] { { test::videoMem#0 = h1 } }  ) always clobbers reg byte a 
@@ -200,31 +195,29 @@ Statement [10] test::$1 = test::other#0 + test::diff#1 [ test::$1 ] ( main:3::te
 Statement [11] test::dst = test::$1 [ test::dst ] ( main:3::test:6 [ test::dst ] { { test::videoMem#0 = h1 } }  ) always clobbers reg byte a 
 Statement [12] *test::dst = 1 [ test::dst ] ( main:3::test:6 [ test::dst ] { { test::videoMem#0 = h1 } }  ) always clobbers reg byte a reg byte y 
 Statement asm { ldy#0 lda#1 sta(dst),y  } always clobbers reg byte a reg byte y 
-Potential registers zp[2]:10 [ h1 ] : zp[2]:10 , 
-Potential registers zp[2]:8 [ test::videoMem#0 ] : zp[2]:8 , 
-Potential registers zp[2]:6 [ test::dst ] : zp[2]:6 , 
-Potential registers zp[2]:2 [ test::diff#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ test::$1 ] : zp[2]:4 , 
+Potential registers zp[2]:010 (0x0a) [ h1 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:008 (0x08) [ test::videoMem#0 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:006 (0x06) [ test::dst ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:002 (0x02) [ test::diff#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ test::$1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [test] 202: zp[2]:2 [ test::diff#1 ] 202: zp[2]:4 [ test::$1 ] 151.5: zp[2]:6 [ test::dst ] 56: zp[2]:8 [ test::videoMem#0 ] 
-Uplift Scope [] 6.5: zp[2]:10 [ h1 ] 
+Uplift Scope [test] 202: zp[2]:002 (0x02) [ test::diff#1 ] 202: zp[2]:004 (0x04) [ test::$1 ] 151.5: zp[2]:006 (0x06) [ test::dst ] 56: zp[2]:008 (0x08) [ test::videoMem#0 ] 
+Uplift Scope [] 6.5: zp[2]:010 (0x0a) [ h1 ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [test] best 172 combination zp[2]:2 [ test::diff#1 ] zp[2]:4 [ test::$1 ] zp[2]:6 [ test::dst ] zp[2]:8 [ test::videoMem#0 ] 
-Uplifting [] best 172 combination zp[2]:10 [ h1 ] 
+Uplifting [test] best 172 combination zp[2]:002 (0x02) [ test::diff#1 ] zp[2]:004 (0x04) [ test::$1 ] zp[2]:006 (0x06) [ test::dst ] zp[2]:008 (0x08) [ test::videoMem#0 ] 
+Uplifting [] best 172 combination zp[2]:010 (0x0a) [ h1 ] 
 Uplifting [main] best 172 combination 
 Uplifting [__start] best 172 combination 
-Coalescing zero page register [ zp[2]:8 [ test::videoMem#0 ] ] with [ zp[2]:2 [ test::diff#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ test::videoMem#0 test::diff#1 ] ] with [ zp[2]:4 [ test::$1 ] ] - score: 1
-Allocated (was zp[2]:8) zp[2]:2 [ test::videoMem#0 test::diff#1 test::$1 ]
-Allocated (was zp[2]:6) zp[2]:4 [ test::dst ]
-Allocated (was zp[2]:10) zp[2]:6 [ h1 ]
+Coalescing zero page register [ zp[2]:008 (0x08) [ test::videoMem#0 ] ] with [ zp[2]:002 (0x02) [ test::diff#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ test::videoMem#0 test::diff#1 ] ] with [ zp[2]:004 (0x04) [ test::$1 ] ] - score: 1
+Re-allocated zp[2]:008 (0x08) to zp[2]:002 (0x02) [ test::videoMem#0 test::diff#1 test::$1 ] // 460.0
+Re-allocated zp[2]:006 (0x06) to zp[2]:004 (0x04) [ test::dst ] // 151.5
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ h1 ] // 6.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates that a local __ma variable overwrites a parameter§
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="problem-ma-var-overwrite.prg", type="prg", segments="Program"]
@@ -234,11 +227,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates that a local __ma variable overwrites a parameter§
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label h1 = 6
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -260,8 +264,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] test::videoMem#0 = h1 -- pbuz1=pbuz2 
     lda.z h1
     sta.z test.videoMem
@@ -275,14 +285,19 @@ main: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // test
 // This must be volatile because is used in an interrupt routine...
 // void test(__zp(2) char *videoMem, char *colorMem, char *other)
 test: {
+    // constants
     .label colorMem = $d800
     .label other = $c000
+    // variables
+    // variables-zero-page
     .label dst = 4
-    .label __1 = 2
+    .label test__1 = 2
     .label diff = 2
     .label videoMem = 2
     // [8] test::dst = (char *) 0 -- pbuz1=pbuc1 
@@ -299,17 +314,17 @@ test: {
     sbc.z diff+1
     sta.z diff+1
     // [10] test::$1 = test::other#0 + test::diff#1 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __1
+    lda.z test__1
     clc
     adc #<other
-    sta.z __1
-    lda.z __1+1
+    sta.z test__1
+    lda.z test__1+1
     adc #>other
-    sta.z __1+1
+    sta.z test__1+1
     // [11] test::dst = test::$1 -- pbuz1=pbuz2 
-    lda.z __1
+    lda.z test__1
     sta.z dst
-    lda.z __1+1
+    lda.z test__1+1
     sta.z dst+1
     // [12] *test::dst = 1 -- _deref_pbuz1=vbuc1 
     lda #1
@@ -325,7 +340,8 @@ test: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -349,31 +365,24 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void __start()
-__loadstore char * volatile h1 // zp[2]:6 6.5
-void main()
-void test(char *videoMem , char *colorMem , char *other)
-char *test::$1 // zp[2]:2 202.0
+__loadstore char * volatile h1 // zp[2]:006 (0x06) 6.5
+char *test::$1 // zp[2]:002 (0x02) 202.0
 char *test::colorMem
 __constant char *test::colorMem#0 = (char *) 55296 // colorMem
 unsigned int test::diff
-unsigned int test::diff#1 // diff zp[2]:2 202.0
-__loadstore char * volatile test::dst // zp[2]:4 151.5
+unsigned int test::diff#1 // diff zp[2]:002 (0x02) 202.0
+__loadstore char * volatile test::dst // zp[2]:004 (0x04) 151.5
 char *test::other
 __constant char *test::other#0 = (char *) 49152 // other
 char *test::videoMem
-char *test::videoMem#0 // videoMem zp[2]:2 56.0
+char *test::videoMem#0 // videoMem zp[2]:002 (0x02) 56.0
 
-zp[2]:6 [ h1 ]
-zp[2]:2 [ test::videoMem#0 test::diff#1 test::$1 ]
-zp[2]:4 [ test::dst ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 122
 
-  // File Comments
-// Demonstrates that a local __ma variable overwrites a parameter§
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="problem-ma-var-overwrite.prg", type="prg", segments="Program"]
@@ -383,11 +392,22 @@ Score: 122
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates that a local __ma variable overwrites a parameter§
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label h1 = 6
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // unsigned char *volatile h1
     // [1] h1 = (char *) 0 -- pbuz1=pbuc1 
@@ -402,8 +422,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // test(h1, (char*)0xD800, (char*)0xC000)
     // [5] test::videoMem#0 = h1 -- pbuz1=pbuz2 
     lda.z h1
@@ -417,14 +443,19 @@ main: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // test
 // This must be volatile because is used in an interrupt routine...
 // void test(__zp(2) char *videoMem, char *colorMem, char *other)
 test: {
+    // constants
     .label colorMem = $d800
     .label other = $c000
+    // variables
+    // variables-zero-page
     .label dst = 4
-    .label __1 = 2
+    .label test__1 = 2
     .label diff = 2
     .label videoMem = 2
     // __ma unsigned char *dst
@@ -443,18 +474,18 @@ test: {
     sta.z diff+1
     // other + ((unsigned int)diff)
     // [10] test::$1 = test::other#0 + test::diff#1 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __1
+    lda.z test__1
     clc
     adc #<other
-    sta.z __1
-    lda.z __1+1
+    sta.z test__1
+    lda.z test__1+1
     adc #>other
-    sta.z __1+1
+    sta.z test__1+1
     // dst = other + ((unsigned int)diff)
     // [11] test::dst = test::$1 -- pbuz1=pbuz2 
-    lda.z __1
+    lda.z test__1
     sta.z dst
-    lda.z __1+1
+    lda.z test__1+1
     sta.z dst+1
     // dst[0] = 1
     // [12] *test::dst = 1 -- _deref_pbuz1=vbuc1 
@@ -469,5 +500,21 @@ test: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore char * volatile h1 // zp[2]:006 (0x06) 6.5
+char *test::$1 // zp[2]:002 (0x02) 202.0
+unsigned int test::diff#1 // diff zp[2]:002 (0x02) 202.0
+__loadstore char * volatile test::dst // zp[2]:004 (0x04) 151.5
+char *test::videoMem#0 // videoMem zp[2]:002 (0x02) 56.0
+
+zp[2]:006 (0x06) [ h1 ]
+zp[2]:002 (0x02) [ test::videoMem#0 test::diff#1 test::$1 ]
+zp[2]:004 (0x04) [ test::dst ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

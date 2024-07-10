@@ -1,4 +1,3 @@
-// Test declaring a variable as register on a specific ZP address
   // Commodore 64 PRG executable file
 .file [name="var-register-zp.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,57 +6,83 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Test declaring a variable as register on a specific ZP address
+  // Global constants and variables
+
+    // constants
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label i = 2
-    .label j = 4
-    .label __4 = 6
-    .label k = 6
-    // __address(0x2) char i=0
-    lda #0
-    sta.z i
-    // __address(0x4) int j=0
-    sta.z j
-    sta.z j+1
-  __b1:
-    // while(i<4)
-    lda.z i
-    cmp #4
-    bcc __b2
-    // }
-    rts
-  __b2:
-    // SCREEN[i++] = j++
-    lda.z i
-    asl
-    tay
-    lda.z j
-    sta SCREEN,y
-    lda.z j+1
-    sta SCREEN+1,y
-    // SCREEN[i++] = j++;
-    inc.z i
-    inc.z j
-    bne !+
-    inc.z j+1
-  !:
-    // int k = (int)i*2
-    lda.z i
-    sta.z __4
-    lda #0
-    sta.z __4+1
-    asl.z k
-    rol.z k+1
-    // SCREEN[i++] = k
-    lda.z i
-    asl
-    tay
-    lda.z k
-    sta SCREEN,y
-    lda.z k+1
-    sta SCREEN+1,y
-    // SCREEN[i++] = k;
-    inc.z i
-    jmp __b1
+
+    // constants
+
+    // variables
+
+  .label i = 3
+  .label j = 6
+  .label k = 8
+  .label main__4 = 8
+    // [0] main::i = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z i
+  // [1] main::j = 0 -- vwsz1=vwsc1 
+  sta.z j
+  sta.z j+1
+  // main::@1
+__b1:
+  // [2] if(main::i<4) goto main::@2 -- vbuz1_lt_vbuc1_then_la1 
+  lda.z i
+  cmp #4
+  bcc __b2
+  // main::@return
+  // [3] return 
+  rts
+  // main::@2
+__b2:
+  // [4] main::$2 = main::i << 1 -- vbuaa=vbuz1_rol_1 
+  lda.z i
+  asl
+  // [5] SCREEN[main::$2] = main::j -- pwsc1_derefidx_vbuaa=vwsz1 
+  tay
+  lda.z j
+  sta SCREEN,y
+  lda.z j+1
+  sta SCREEN+1,y
+  // [6] main::i = ++ main::i -- vbuz1=_inc_vbuz1 
+  inc.z i
+  // [7] main::j = ++ main::j -- vwsz1=_inc_vwsz1 
+  inc.z j
+  bne !+
+  inc.z j+1
+!:
+  // [8] main::$4 = (int)main::i -- vwsz1=_sword_vbuz2 
+  lda.z i
+  sta.z main__4
+  lda #0
+  sta.z main__4+1
+  // [9] main::k#0 = main::$4 << 1 -- vwsz1=vwsz1_rol_1 
+  asl.z k
+  rol.z k+1
+  // [10] main::$3 = main::i << 1 -- vbuaa=vbuz1_rol_1 
+  lda.z i
+  asl
+  // [11] SCREEN[main::$3] = main::k#0 -- pwsc1_derefidx_vbuaa=vwsz1 
+  tay
+  lda.z k
+  sta SCREEN,y
+  lda.z k+1
+  sta SCREEN+1,y
+  // [12] main::i = ++ main::i -- vbuz1=_inc_vbuz1 
+  inc.z i
+  jmp __b1
 }
+
+    // File Data Internal or Ignore
+

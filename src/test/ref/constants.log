@@ -470,8 +470,6 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant const char RED = 2
-void __start()
-void assert_byte(char *msg , char b , char c)
 bool assert_byte::$2
 char assert_byte::b
 char assert_byte::b#0
@@ -495,7 +493,6 @@ char *assert_byte::msg#3
 __constant char assert_byte::str[2] = " "
 __constant char assert_byte::str1[6] = "fail!"
 __constant char assert_byte::str2[3] = "ok"
-void assert_sbyte(char *msg , signed char b , signed char c)
 bool assert_sbyte::$2
 signed char assert_sbyte::b
 signed char assert_sbyte::b#0
@@ -525,8 +522,6 @@ char *assert_sbyte::msg#5
 __constant char assert_sbyte::str[2] = " "
 __constant char assert_sbyte::str1[6] = "fail!"
 __constant char assert_sbyte::str2[3] = "ok"
-void main()
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -562,7 +557,6 @@ void *memset::str#2
 void *memset::str#3
 void *memset::str#4
 void *memset::str#5
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0
 char print_char::ch#1
@@ -655,7 +649,6 @@ char *print_char_cursor#85
 char *print_char_cursor#86
 char *print_char_cursor#87
 char *print_char_cursor#9
-void print_cls()
 char *print_line_cursor
 char *print_line_cursor#0
 char *print_line_cursor#1
@@ -727,7 +720,6 @@ char *print_line_cursor#69
 char *print_line_cursor#7
 char *print_line_cursor#8
 char *print_line_cursor#9
-void print_ln()
 char *print_ln::$0
 bool print_ln::$1
 char *print_screen
@@ -739,7 +731,6 @@ char *print_screen#4
 char *print_screen#5
 char *print_screen#6
 char *print_screen#7
-void print_str(char *str)
 bool print_str::$1
 char *print_str::str
 char *print_str::str#0
@@ -755,7 +746,6 @@ char *print_str::str#6
 char *print_str::str#7
 char *print_str::str#8
 char *print_str::str#9
-void test_bytes()
 number test_bytes::$3
 signed char test_bytes::$5
 __constant char test_bytes::bb = 0
@@ -767,7 +757,6 @@ char test_bytes::bd#0
 __constant char test_bytes::msg[4] = "0=0"
 __constant char test_bytes::msg1[6] = "0+2=2"
 __constant char test_bytes::msg2[$a] = "0+2-4=254"
-void test_sbytes()
 __constant signed char test_sbytes::bb = 0
 signed char test_sbytes::bc
 signed char test_sbytes::bc#0
@@ -1180,9 +1169,12 @@ Calls in [main] to print_cls:1 test_bytes:3 test_sbytes:5
 Calls in [print_cls] to memset:9 
 Calls in [test_bytes] to assert_byte:13 assert_byte:16 assert_byte:19 
 Calls in [test_sbytes] to assert_sbyte:23 assert_sbyte:25 assert_sbyte:27 assert_sbyte:29 assert_sbyte:31 
+Calls in [memset] to 
 Calls in [assert_byte] to print_str:47 print_str:49 print_str:52 print_ln:55 print_str:60 
 Calls in [assert_sbyte] to print_str:66 print_str:68 print_str:71 print_ln:74 print_str:79 
 Calls in [print_str] to print_char:88 
+Calls in [print_ln] to 
+Calls in [print_char] to 
 
 Created 15 initial phi equivalence classes
 Not coalescing [14] print_char_cursor#98 = print_line_cursor#0
@@ -1438,22 +1430,18 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-void assert_byte(char *msg , char b , char c)
 char assert_byte::b
 char assert_byte::b#3 // 20.2
 char assert_byte::c
 char assert_byte::c#3 // 20.2
 char *assert_byte::msg
 char *assert_byte::msg#3 // 101.0
-void assert_sbyte(char *msg , signed char b , signed char c)
 signed char assert_sbyte::b
 signed char assert_sbyte::b#5 // 16.833333333333332
 signed char assert_sbyte::c
 signed char assert_sbyte::c#5 // 16.833333333333332
 char *assert_sbyte::msg
 char *assert_sbyte::msg#5 // 101.0
-void main()
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
 char *memset::dst#1 // 2002.0
@@ -1462,7 +1450,6 @@ char *memset::end
 unsigned int memset::num
 void *memset::return
 void *memset::str
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // 110002.0
 char *print_char_cursor
@@ -1473,25 +1460,20 @@ char *print_char_cursor#87 // 1809.0
 char *print_char_cursor#92 // 202.0
 char *print_char_cursor#98 // 22.0
 char *print_char_cursor#99 // 22.0
-void print_cls()
 char *print_line_cursor
 char *print_line_cursor#0 // 840.2499999999999
 char *print_line_cursor#25 // 21003.0
 char *print_line_cursor#49 // 1203.0
 char *print_line_cursor#52 // 11.181818181818182
-void print_ln()
 char *print_screen
-void print_str(char *str)
 char *print_str::str
 char *print_str::str#0 // 20002.0
 char *print_str::str#1 // 202.0
 char *print_str::str#10 // 10251.25
 char *print_str::str#12 // 1203.0
 char *print_str::str#5 // 101.0
-void test_bytes()
 char test_bytes::bc
 char test_bytes::bd
-void test_sbytes()
 signed char test_sbytes::bc
 signed char test_sbytes::bd
 signed char test_sbytes::be
@@ -1520,17 +1502,17 @@ Complete equivalence classes
 [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ]
 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ]
 [ print_char::ch#0 ]
-Allocated zp[1]:2 [ print_char::ch#0 ]
-Allocated zp[2]:3 [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ]
-Allocated zp[2]:5 [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ]
-Allocated zp[2]:7 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ]
-Allocated zp[2]:9 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[2]:11 [ assert_byte::msg#3 ]
-Allocated zp[2]:13 [ assert_sbyte::msg#5 ]
-Allocated zp[1]:15 [ assert_byte::b#3 ]
-Allocated zp[1]:16 [ assert_byte::c#3 ]
-Allocated zp[1]:17 [ assert_sbyte::b#5 ]
-Allocated zp[1]:18 [ assert_sbyte::c#5 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#0 ] // 110002.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] // 37824.81481481482
+Allocated to zp[2]:005 (0x05) [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] // 31759.25
+Allocated to zp[2]:007 (0x07) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] // 23057.43181818182
+Allocated to zp[2]:009 (0x09) [ memset::dst#2 memset::dst#1 ] // 3336.666666666667
+Allocated to zp[2]:011 (0x0b) [ assert_byte::msg#3 ] // 101.0
+Allocated to zp[2]:013 (0x0d) [ assert_sbyte::msg#5 ] // 101.0
+Allocated to zp[1]:015 (0x0f) [ assert_byte::b#3 ] // 20.2
+Allocated to zp[1]:016 (0x10) [ assert_byte::c#3 ] // 20.2
+Allocated to zp[1]:017 (0x11) [ assert_sbyte::b#5 ] // 16.833333333333332
+Allocated to zp[1]:018 (0x12) [ assert_sbyte::c#5 ] // 16.833333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *BG_COLOR = GREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [12] print_char_cursor#98 = print_line_cursor#0 [ print_char_cursor#98 print_line_cursor#0 ] ( test_bytes:3 [ print_char_cursor#98 print_line_cursor#0 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } }  ) always clobbers reg byte a 
@@ -1538,19 +1520,19 @@ Statement [14] print_char_cursor#99 = print_line_cursor#0 [ print_line_cursor#0 
 Statement [30] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( print_cls:1::memset:8 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [32] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( print_cls:1::memset:8 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [35] print_str::str#1 = assert_byte::msg#3 [ print_char_cursor#77 assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#1 ] ( test_bytes:3::assert_byte:11 [ print_char_cursor#77 assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#1 ] { { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } { print_char_cursor#77 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13 [ print_char_cursor#77 assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#1 ] { { print_char_cursor#77 = print_char_cursor#98 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:15 [ print_char_cursor#77 assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#1 ] { { print_char_cursor#77 = print_char_cursor#99 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ assert_byte::b#3 ]
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ assert_byte::c#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ assert_byte::b#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ assert_byte::c#3 ]
 Statement [45] *BG_COLOR = RED [ print_line_cursor#52 print_char_cursor#1 ] ( test_bytes:3::assert_byte:11 [ print_line_cursor#52 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13 [ print_line_cursor#52 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15 [ print_line_cursor#52 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  ) always clobbers reg byte a 
 Statement [48] print_str::str#5 = assert_sbyte::msg#5 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 ] ( test_sbytes:5::assert_sbyte:18 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:20 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:22 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:24 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:26 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ assert_sbyte::b#5 ]
-Removing always clobbered register reg byte a as potential for zp[1]:18 [ assert_sbyte::c#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ assert_sbyte::b#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:018 (0x12) [ assert_sbyte::c#5 ]
 Statement [49] print_char_cursor#92 = print_line_cursor#0 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 print_char_cursor#92 ] ( test_sbytes:5::assert_sbyte:18 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 print_char_cursor#92 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:20 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 print_char_cursor#92 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:22 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 print_char_cursor#92 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:24 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 print_char_cursor#92 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:26 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#5 print_char_cursor#92 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  ) always clobbers reg byte a 
 Statement [59] *BG_COLOR = RED [ print_line_cursor#0 print_char_cursor#1 ] ( test_sbytes:5::assert_sbyte:18 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  ) always clobbers reg byte a 
 Statement [63] if(0!=*print_str::str#10) goto print_str::@2 [ print_char_cursor#1 print_str::str#10 ] ( test_bytes:3::assert_byte:11::print_str:36 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } { print_char_cursor#77 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:36 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#98 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:15::print_str:36 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#99 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:11::print_str:38 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:38 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:38 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:11::print_str:41 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:41 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:41 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:11::print_str:46 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:46 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:46 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:20::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:22::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:24::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:26::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:18::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 ] { { print_char_cursor#1 = print_char_cursor#87 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:15 [ assert_byte::b#3 ]
-Removing always clobbered register reg byte y as potential for zp[1]:16 [ assert_byte::c#3 ]
-Removing always clobbered register reg byte y as potential for zp[1]:17 [ assert_sbyte::b#5 ]
-Removing always clobbered register reg byte y as potential for zp[1]:18 [ assert_sbyte::c#5 ]
+Removing always clobbered register reg byte y as potential for zp[1]:015 (0x0f) [ assert_byte::b#3 ]
+Removing always clobbered register reg byte y as potential for zp[1]:016 (0x10) [ assert_byte::c#3 ]
+Removing always clobbered register reg byte y as potential for zp[1]:017 (0x11) [ assert_sbyte::b#5 ]
+Removing always clobbered register reg byte y as potential for zp[1]:018 (0x12) [ assert_sbyte::c#5 ]
 Statement [65] print_char::ch#0 = *print_str::str#10 [ print_char_cursor#1 print_str::str#10 print_char::ch#0 ] ( test_bytes:3::assert_byte:11::print_str:36 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } { print_char_cursor#77 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:36 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#98 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:15::print_str:36 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#99 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:11::print_str:38 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:38 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:38 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:11::print_str:41 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:41 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:41 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:11::print_str:46 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:46 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:46 [ print_line_cursor#52 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:20::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:22::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:24::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:26::print_str:50 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:18::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:52 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:55 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:60 [ print_line_cursor#0 print_char_cursor#1 print_str::str#10 print_char::ch#0 ] { { print_char_cursor#1 = print_char_cursor#87 } }  ) always clobbers reg byte a reg byte y 
 Statement [70] print_line_cursor#0 = print_line_cursor#25 + $28 [ print_line_cursor#0 print_char_cursor#1 ] ( test_bytes:3::assert_byte:11::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#49 = print_line_cursor#52 } }  test_bytes:3::assert_byte:13::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_bytes:3::assert_byte:15::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:18::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:20::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:22::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:24::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:26::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  ) always clobbers reg byte a 
 Statement [71] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#1 ] ( test_bytes:3::assert_byte:11::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#49 = print_line_cursor#52 } }  test_bytes:3::assert_byte:13::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_bytes:3::assert_byte:15::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:18::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:20::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:22::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:24::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:26::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  ) always clobbers reg byte a 
@@ -1570,25 +1552,25 @@ Statement [65] print_char::ch#0 = *print_str::str#10 [ print_char_cursor#1 print
 Statement [70] print_line_cursor#0 = print_line_cursor#25 + $28 [ print_line_cursor#0 print_char_cursor#1 ] ( test_bytes:3::assert_byte:11::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#49 = print_line_cursor#52 } }  test_bytes:3::assert_byte:13::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_bytes:3::assert_byte:15::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:18::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:20::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:22::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:24::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:26::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  ) always clobbers reg byte a 
 Statement [71] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#1 ] ( test_bytes:3::assert_byte:11::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#49 = print_line_cursor#52 } }  test_bytes:3::assert_byte:13::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_bytes:3::assert_byte:15::print_ln:43 [ print_line_cursor#0 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:18::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:20::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:22::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:24::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  test_sbytes:5::assert_sbyte:26::print_ln:57 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#49 } }  ) always clobbers reg byte a 
 Statement [73] *print_char_cursor#1 = print_char::ch#0 [ print_char_cursor#1 ] ( test_bytes:3::assert_byte:11::print_str:36::print_char:66 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } { print_char_cursor#77 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:36::print_char:66 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:15::print_str:36::print_char:66 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 print_char_cursor#87 } { print_line_cursor#0 = print_line_cursor#52 } { print_str::str#1 = print_str::str#12 assert_byte::msg#3 } }  test_bytes:3::assert_byte:11::print_str:38::print_char:66 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:38::print_char:66 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:38::print_char:66 [ assert_byte::b#3 assert_byte::c#3 print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:11::print_str:41::print_char:66 [ print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:41::print_char:66 [ print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:41::print_char:66 [ print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:11::print_str:46::print_char:66 [ print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:13::print_str:46::print_char:66 [ print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#98 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_bytes:3::assert_byte:15::print_str:46::print_char:66 [ print_line_cursor#52 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#77 = print_char_cursor#99 } { print_line_cursor#0 = print_line_cursor#52 } { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:50::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:20::print_str:50::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:22::print_str:50::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:24::print_str:50::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:26::print_str:50::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_str::str#12 = print_str::str#5 assert_sbyte::msg#5 } { print_char_cursor#87 = print_char_cursor#92 } }  test_sbytes:5::assert_sbyte:18::print_str:52::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:52::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:52::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:52::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:52::print_char:66 [ print_line_cursor#0 assert_sbyte::b#5 assert_sbyte::c#5 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:55::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:55::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:55::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:55::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:55::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:18::print_str:60::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:20::print_str:60::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:22::print_str:60::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:24::print_str:60::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  test_sbytes:5::assert_sbyte:26::print_str:60::print_char:66 [ print_line_cursor#0 print_str::str#10 print_char_cursor#1 ] { { print_char_cursor#1 = print_char_cursor#87 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:9 [ memset::dst#2 memset::dst#1 ] : zp[2]:9 , 
-Potential registers zp[2]:11 [ assert_byte::msg#3 ] : zp[2]:11 , 
-Potential registers zp[1]:15 [ assert_byte::b#3 ] : zp[1]:15 , reg byte x , 
-Potential registers zp[1]:16 [ assert_byte::c#3 ] : zp[1]:16 , reg byte x , 
-Potential registers zp[2]:13 [ assert_sbyte::msg#5 ] : zp[2]:13 , 
-Potential registers zp[1]:17 [ assert_sbyte::b#5 ] : zp[1]:17 , reg byte x , 
-Potential registers zp[1]:18 [ assert_sbyte::c#5 ] : zp[1]:18 , reg byte x , 
-Potential registers zp[2]:3 [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] : zp[2]:3 , 
-Potential registers zp[2]:5 [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] : zp[2]:5 , 
-Potential registers zp[2]:7 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] : zp[2]:7 , 
-Potential registers zp[1]:2 [ print_char::ch#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:009 (0x09) [ memset::dst#2 memset::dst#1 ] : zp[2]:009 (0x09) , 
+Potential registers zp[2]:011 (0x0b) [ assert_byte::msg#3 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:015 (0x0f) [ assert_byte::b#3 ] : zp[1]:015 (0x0f) , reg byte x , 
+Potential registers zp[1]:016 (0x10) [ assert_byte::c#3 ] : zp[1]:016 (0x10) , reg byte x , 
+Potential registers zp[2]:013 (0x0d) [ assert_sbyte::msg#5 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[1]:017 (0x11) [ assert_sbyte::b#5 ] : zp[1]:017 (0x11) , reg byte x , 
+Potential registers zp[1]:018 (0x12) [ assert_sbyte::c#5 ] : zp[1]:018 (0x12) , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:005 (0x05) [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:007 (0x07) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 110,002: zp[1]:2 [ print_char::ch#0 ] 
-Uplift Scope [] 37,824.81: zp[2]:3 [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] 23,057.43: zp[2]:7 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] 
-Uplift Scope [print_str] 31,759.25: zp[2]:5 [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] 
-Uplift Scope [memset] 3,336.67: zp[2]:9 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [assert_byte] 101: zp[2]:11 [ assert_byte::msg#3 ] 20.2: zp[1]:15 [ assert_byte::b#3 ] 20.2: zp[1]:16 [ assert_byte::c#3 ] 
-Uplift Scope [assert_sbyte] 101: zp[2]:13 [ assert_sbyte::msg#5 ] 16.83: zp[1]:17 [ assert_sbyte::b#5 ] 16.83: zp[1]:18 [ assert_sbyte::c#5 ] 
+Uplift Scope [print_char] 110,002: zp[1]:002 (0x02) [ print_char::ch#0 ] 
+Uplift Scope [] 37,824.81: zp[2]:003 (0x03) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] 23,057.43: zp[2]:007 (0x07) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] 
+Uplift Scope [print_str] 31,759.25: zp[2]:005 (0x05) [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] 
+Uplift Scope [memset] 3,336.67: zp[2]:009 (0x09) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [assert_byte] 101: zp[2]:011 (0x0b) [ assert_byte::msg#3 ] 20.2: zp[1]:015 (0x0f) [ assert_byte::b#3 ] 20.2: zp[1]:016 (0x10) [ assert_byte::c#3 ] 
+Uplift Scope [assert_sbyte] 101: zp[2]:013 (0x0d) [ assert_sbyte::msg#5 ] 16.83: zp[1]:017 (0x11) [ assert_sbyte::b#5 ] 16.83: zp[1]:018 (0x12) [ assert_sbyte::c#5 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [print_cls] 
 Uplift Scope [RADIX] 
@@ -1597,36 +1579,31 @@ Uplift Scope [test_bytes]
 Uplift Scope [test_sbytes] 
 
 Uplifting [print_char] best 2116 combination reg byte a [ print_char::ch#0 ] 
-Uplifting [] best 2116 combination zp[2]:3 [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] zp[2]:7 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] 
-Uplifting [print_str] best 2116 combination zp[2]:5 [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] 
-Uplifting [memset] best 2116 combination zp[2]:9 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [assert_byte] best 2104 combination zp[2]:11 [ assert_byte::msg#3 ] reg byte x [ assert_byte::b#3 ] zp[1]:16 [ assert_byte::c#3 ] 
-Uplifting [assert_sbyte] best 2086 combination zp[2]:13 [ assert_sbyte::msg#5 ] reg byte x [ assert_sbyte::b#5 ] zp[1]:18 [ assert_sbyte::c#5 ] 
+Uplifting [] best 2116 combination zp[2]:003 (0x03) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] zp[2]:007 (0x07) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] 
+Uplifting [print_str] best 2116 combination zp[2]:005 (0x05) [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] 
+Uplifting [memset] best 2116 combination zp[2]:009 (0x09) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [assert_byte] best 2104 combination zp[2]:011 (0x0b) [ assert_byte::msg#3 ] reg byte x [ assert_byte::b#3 ] zp[1]:016 (0x10) [ assert_byte::c#3 ] 
+Uplifting [assert_sbyte] best 2086 combination zp[2]:013 (0x0d) [ assert_sbyte::msg#5 ] reg byte x [ assert_sbyte::b#5 ] zp[1]:018 (0x12) [ assert_sbyte::c#5 ] 
 Uplifting [print_ln] best 2086 combination 
 Uplifting [print_cls] best 2086 combination 
 Uplifting [RADIX] best 2086 combination 
 Uplifting [main] best 2086 combination 
 Uplifting [test_bytes] best 2086 combination 
 Uplifting [test_sbytes] best 2086 combination 
-Attempting to uplift remaining variables inzp[1]:16 [ assert_byte::c#3 ]
-Uplifting [assert_byte] best 2086 combination zp[1]:16 [ assert_byte::c#3 ] 
-Attempting to uplift remaining variables inzp[1]:18 [ assert_sbyte::c#5 ]
-Uplifting [assert_sbyte] best 2086 combination zp[1]:18 [ assert_sbyte::c#5 ] 
-Coalescing zero page register [ zp[2]:11 [ assert_byte::msg#3 ] ] with [ zp[2]:5 [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:11 [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] ] with [ zp[2]:13 [ assert_sbyte::msg#5 ] ] - score: 1
-Coalescing zero page register [ zp[2]:11 [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 assert_sbyte::msg#5 ] ] with [ zp[2]:9 [ memset::dst#2 memset::dst#1 ] ]
-Coalescing zero page register [ zp[1]:18 [ assert_sbyte::c#5 ] ] with [ zp[1]:16 [ assert_byte::c#3 ] ]
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ]
-Allocated (was zp[2]:11) zp[2]:4 [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 assert_sbyte::msg#5 memset::dst#2 memset::dst#1 ]
-Allocated (was zp[2]:7) zp[2]:6 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ]
-Allocated (was zp[1]:18) zp[1]:8 [ assert_sbyte::c#5 assert_byte::c#3 ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ assert_byte::c#3 ]
+Uplifting [assert_byte] best 2086 combination zp[1]:016 (0x10) [ assert_byte::c#3 ] 
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ assert_sbyte::c#5 ]
+Uplifting [assert_sbyte] best 2086 combination zp[1]:018 (0x12) [ assert_sbyte::c#5 ] 
+Coalescing zero page register [ zp[2]:011 (0x0b) [ assert_byte::msg#3 ] ] with [ zp[2]:005 (0x05) [ print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:011 (0x0b) [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 ] ] with [ zp[2]:013 (0x0d) [ assert_sbyte::msg#5 ] ] - score: 1
+Coalescing zero page register [ zp[2]:011 (0x0b) [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 assert_sbyte::msg#5 ] ] with [ zp[2]:009 (0x09) [ memset::dst#2 memset::dst#1 ] ]
+Coalescing zero page register [ zp[1]:018 (0x12) [ assert_sbyte::c#5 ] ] with [ zp[1]:016 (0x10) [ assert_byte::c#3 ] ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ] // 37824.81481481482
+Re-allocated zp[2]:011 (0x0b) to zp[2]:004 (0x04) [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 assert_sbyte::msg#5 memset::dst#2 memset::dst#1 ] // 35297.916666666664
+Re-allocated zp[2]:007 (0x07) to zp[2]:006 (0x06) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ] // 23057.43181818182
+Re-allocated zp[1]:018 (0x12) to zp[1]:008 (0x08) [ assert_sbyte::c#5 assert_byte::c#3 ] // 37.03333333333333
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="constants.prg", type="prg", segments="Program"]
@@ -1636,16 +1613,30 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const GREEN = 5
-  .const RED = 2
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
+  .label GREEN = 5
+  .label RED = 2
   .label BG_COLOR = $d021
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
   .label print_line_cursor = 6
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print_cls
     // [7] phi from main to print_cls [phi:main->print_cls]
   print_cls_from_main:
@@ -1675,9 +1666,15 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // [8] call memset
     // [28] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
@@ -1688,12 +1685,18 @@ print_cls: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // test_bytes
 // Test different byte constants
+// void test_bytes()
 test_bytes: {
+    // constants
     .const bb = 0
     .const bc = 2
     .const bd = bc-4
+    // variables
+    // variables-zero-page
     // [11] call assert_byte
     // [34] phi from test_bytes to assert_byte [phi:test_bytes->assert_byte]
   assert_byte_from_test_bytes:
@@ -1775,15 +1778,20 @@ test_bytes: {
     msg2: .text "0+2-4=254"
     .byte 0
 }
+  // code segment
 .segment Code
   // test_sbytes
 // Test different signed byte constants
+// void test_sbytes()
 test_sbytes: {
+    // constants
     .const bb = 0
     .const bf = -$7f-$7f
     .const bc = 2
     .const bd = bc-4
     .const be = -bd
+    // variables
+    // variables-zero-page
     // [18] call assert_sbyte
     // [47] phi from test_sbytes to assert_sbyte [phi:test_sbytes->assert_sbyte]
   assert_sbyte_from_test_sbytes:
@@ -1882,20 +1890,26 @@ test_sbytes: {
   .segment Data
     msg2: .text "0+2-4=-2"
     .byte 0
+  .segment Data
     msg3: .text "-(0+2-4)=2"
     .byte 0
+  .segment Data
     msg4: .text "-127-127=2"
     .byte 0
 }
+  // code segment
 .segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [29] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -1935,9 +1949,14 @@ memset: {
     // [29] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // assert_byte
 // void assert_byte(__zp(4) char *msg, __register(X) char b, __zp(8) char c)
 assert_byte: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 4
     .label c = 8
     // [35] print_str::str#1 = assert_byte::msg#3
@@ -2016,9 +2035,14 @@ assert_byte: {
     jsr print_str
     jmp __b2_from___b1
 }
+  // code segment
+.segment Code
   // assert_sbyte
 // void assert_sbyte(__zp(4) char *msg, __register(X) signed char b, __zp(8) signed char c)
 assert_sbyte: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 4
     .label c = 8
     // [48] print_str::str#5 = assert_sbyte::msg#5
@@ -2102,10 +2126,15 @@ assert_sbyte: {
     jsr print_str
     jmp __b2_from___b1
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(4) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 4
     // [62] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   __b1_from_print_str:
@@ -2142,9 +2171,15 @@ print_str: {
   !:
     jmp __b1_from___b3
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [69] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
@@ -2175,10 +2210,15 @@ print_ln: {
     // [72] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [73] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -2193,18 +2233,23 @@ print_char: {
     // [75] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg: .text "0=0"
   .byte 0
+.segment Data
   msg1: .text "0+2=2"
   .byte 0
+.segment Data
   str: .text " "
   .byte 0
+.segment Data
   str1: .text "fail!"
   .byte 0
+.segment Data
   str2: .text "ok"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -2320,27 +2365,23 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant const char RED = 2
-void assert_byte(char *msg , char b , char c)
 char assert_byte::b
 char assert_byte::b#3 // reg byte x 20.2
 char assert_byte::c
-char assert_byte::c#3 // c zp[1]:8 20.2
+char assert_byte::c#3 // c zp[1]:008 (0x08) 20.2
 char *assert_byte::msg
-char *assert_byte::msg#3 // msg zp[2]:4 101.0
-void assert_sbyte(char *msg , signed char b , signed char c)
+char *assert_byte::msg#3 // msg zp[2]:004 (0x04) 101.0
 signed char assert_sbyte::b
 signed char assert_sbyte::b#5 // reg byte x 16.833333333333332
 signed char assert_sbyte::c
-signed char assert_sbyte::c#5 // c zp[1]:8 16.833333333333332
+signed char assert_sbyte::c#5 // c zp[1]:008 (0x08) 16.833333333333332
 char *assert_sbyte::msg
-char *assert_sbyte::msg#5 // msg zp[2]:4 101.0
-void main()
-void * memset(void *str , char c , unsigned int num)
+char *assert_sbyte::msg#5 // msg zp[2]:004 (0x04) 101.0
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:4 2002.0
-char *memset::dst#2 // dst zp[2]:4 1334.6666666666667
+char *memset::dst#1 // dst zp[2]:004 (0x04) 2002.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 1334.6666666666667
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -2350,44 +2391,38 @@ void *memset::str
 __constant void *memset::str#0 = (void *)print_screen#0 // str
 __constant char msg[4] = "0=0"
 __constant char msg1[6] = "0+2=2"
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // reg byte a 110002.0
 char *print_char_cursor
-char *print_char_cursor#1 // print_char_cursor zp[2]:2 8207.814814814814
-char *print_char_cursor#4 // print_char_cursor zp[2]:2 27500.5
-char *print_char_cursor#77 // print_char_cursor zp[2]:2 61.5
-char *print_char_cursor#87 // print_char_cursor zp[2]:2 1809.0
-char *print_char_cursor#92 // print_char_cursor zp[2]:2 202.0
-char *print_char_cursor#98 // print_char_cursor zp[2]:2 22.0
-char *print_char_cursor#99 // print_char_cursor zp[2]:2 22.0
-void print_cls()
+char *print_char_cursor#1 // print_char_cursor zp[2]:002 (0x02) 8207.814814814814
+char *print_char_cursor#4 // print_char_cursor zp[2]:002 (0x02) 27500.5
+char *print_char_cursor#77 // print_char_cursor zp[2]:002 (0x02) 61.5
+char *print_char_cursor#87 // print_char_cursor zp[2]:002 (0x02) 1809.0
+char *print_char_cursor#92 // print_char_cursor zp[2]:002 (0x02) 202.0
+char *print_char_cursor#98 // print_char_cursor zp[2]:002 (0x02) 22.0
+char *print_char_cursor#99 // print_char_cursor zp[2]:002 (0x02) 22.0
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:6 840.2499999999999
-char *print_line_cursor#25 // print_line_cursor zp[2]:6 21003.0
-char *print_line_cursor#49 // print_line_cursor zp[2]:6 1203.0
-char *print_line_cursor#52 // print_line_cursor zp[2]:6 11.181818181818182
-void print_ln()
+char *print_line_cursor#0 // print_line_cursor zp[2]:006 (0x06) 840.2499999999999
+char *print_line_cursor#25 // print_line_cursor zp[2]:006 (0x06) 21003.0
+char *print_line_cursor#49 // print_line_cursor zp[2]:006 (0x06) 1203.0
+char *print_line_cursor#52 // print_line_cursor zp[2]:006 (0x06) 11.181818181818182
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // str zp[2]:4 20002.0
-char *print_str::str#1 // str zp[2]:4 202.0
-char *print_str::str#10 // str zp[2]:4 10251.25
-char *print_str::str#12 // str zp[2]:4 1203.0
-char *print_str::str#5 // str zp[2]:4 101.0
+char *print_str::str#0 // str zp[2]:004 (0x04) 20002.0
+char *print_str::str#1 // str zp[2]:004 (0x04) 202.0
+char *print_str::str#10 // str zp[2]:004 (0x04) 10251.25
+char *print_str::str#12 // str zp[2]:004 (0x04) 1203.0
+char *print_str::str#5 // str zp[2]:004 (0x04) 101.0
 __constant char str[2] = " "
 __constant char str1[6] = "fail!"
 __constant char str2[3] = "ok"
-void test_bytes()
 __constant char test_bytes::bb = 0
 char test_bytes::bc
 __constant char test_bytes::bc#0 = 2 // bc
 char test_bytes::bd
 __constant char test_bytes::bd#0 = (char)(signed char)test_bytes::bc#0-4 // bd
 __constant char test_bytes::msg2[$a] = "0+2-4=254"
-void test_sbytes()
 __constant signed char test_sbytes::bb = 0
 signed char test_sbytes::bc
 __constant signed char test_sbytes::bc#0 = 2 // bc
@@ -2400,23 +2435,12 @@ __constant char test_sbytes::msg2[9] = "0+2-4=-2"
 __constant char test_sbytes::msg3[$b] = "-(0+2-4)=2"
 __constant char test_sbytes::msg4[$b] = "-127-127=2"
 
-zp[2]:4 [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 assert_sbyte::msg#5 memset::dst#2 memset::dst#1 ]
-reg byte x [ assert_byte::b#3 ]
-reg byte x [ assert_sbyte::b#5 ]
-zp[1]:8 [ assert_sbyte::c#5 assert_byte::c#3 ]
-zp[2]:2 [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ]
-zp[2]:6 [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ]
-reg byte a [ print_char::ch#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1783
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="constants.prg", type="prg", segments="Program"]
@@ -2426,16 +2450,30 @@ Score: 1783
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const GREEN = 5
-  .const RED = 2
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
+  .label GREEN = 5
+  .label RED = 2
   .label BG_COLOR = $d021
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
   .label print_line_cursor = 6
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print_cls()
     // [1] call print_cls
     // [7] phi from main to print_cls [phi:main->print_cls]
@@ -2460,9 +2498,15 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // memset(print_screen, ' ', 1000)
     // [8] call memset
     // [28] phi from print_cls to memset [phi:print_cls->memset]
@@ -2472,12 +2516,18 @@ print_cls: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // test_bytes
 // Test different byte constants
+// void test_bytes()
 test_bytes: {
+    // constants
     .const bb = 0
     .const bc = 2
     .const bd = bc-4
+    // variables
+    // variables-zero-page
     // assert_byte("0=0", bb, 0)
     // [11] call assert_byte
     // [34] phi from test_bytes to assert_byte [phi:test_bytes->assert_byte]
@@ -2554,15 +2604,20 @@ test_bytes: {
     msg2: .text "0+2-4=254"
     .byte 0
 }
+  // code segment
 .segment Code
   // test_sbytes
 // Test different signed byte constants
+// void test_sbytes()
 test_sbytes: {
+    // constants
     .const bb = 0
     .const bf = -$7f-$7f
     .const bc = 2
     .const bd = bc-4
     .const be = -bd
+    // variables
+    // variables-zero-page
     // assert_sbyte("0=0", bb, 0)
     // [18] call assert_sbyte
     // [47] phi from test_sbytes to assert_sbyte [phi:test_sbytes->assert_sbyte]
@@ -2648,20 +2703,26 @@ test_sbytes: {
   .segment Data
     msg2: .text "0+2-4=-2"
     .byte 0
+  .segment Data
     msg3: .text "-(0+2-4)=2"
     .byte 0
+  .segment Data
     msg4: .text "-127-127=2"
     .byte 0
 }
+  // code segment
 .segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [29] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [29] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -2700,9 +2761,14 @@ memset: {
     // [29] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // assert_byte
 // void assert_byte(__zp(4) char *msg, __register(X) char b, __zp(8) char c)
 assert_byte: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 4
     .label c = 8
     // print_str(msg)
@@ -2771,9 +2837,14 @@ assert_byte: {
     jsr print_str
     jmp __b2
 }
+  // code segment
+.segment Code
   // assert_sbyte
 // void assert_sbyte(__zp(4) char *msg, __register(X) signed char b, __zp(8) signed char c)
 assert_sbyte: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 4
     .label c = 8
     // print_str(msg)
@@ -2848,10 +2919,15 @@ assert_sbyte: {
     jsr print_str
     jmp __b2
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(4) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 4
     // [62] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
     // [62] phi print_char_cursor#1 = print_char_cursor#87 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
@@ -2885,14 +2961,20 @@ print_str: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [69] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
     // [69] phi print_line_cursor#25 = print_line_cursor#49 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
-    // print_line_cursor + $28
+    // print_line_cursor + 0x28
     // [70] print_line_cursor#0 = print_line_cursor#25 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
@@ -2916,10 +2998,15 @@ print_ln: {
     // [72] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [73] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2935,16 +3022,57 @@ print_char: {
     // [75] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg: .text "0=0"
   .byte 0
+.segment Data
   msg1: .text "0+2=2"
   .byte 0
+.segment Data
   str: .text " "
   .byte 0
+.segment Data
   str1: .text "fail!"
   .byte 0
+.segment Data
   str2: .text "ok"
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char assert_byte::b#3 // reg byte x 20.2
+char assert_byte::c#3 // c zp[1]:008 (0x08) 20.2
+char *assert_byte::msg#3 // msg zp[2]:004 (0x04) 101.0
+signed char assert_sbyte::b#5 // reg byte x 16.833333333333332
+signed char assert_sbyte::c#5 // c zp[1]:008 (0x08) 16.833333333333332
+char *assert_sbyte::msg#5 // msg zp[2]:004 (0x04) 101.0
+char *memset::dst#1 // dst zp[2]:004 (0x04) 2002.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 1334.6666666666667
+char print_char::ch#0 // reg byte a 110002.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:002 (0x02) 8207.814814814814
+char *print_char_cursor#4 // print_char_cursor zp[2]:002 (0x02) 27500.5
+char *print_char_cursor#77 // print_char_cursor zp[2]:002 (0x02) 61.5
+char *print_char_cursor#87 // print_char_cursor zp[2]:002 (0x02) 1809.0
+char *print_char_cursor#92 // print_char_cursor zp[2]:002 (0x02) 202.0
+char *print_char_cursor#98 // print_char_cursor zp[2]:002 (0x02) 22.0
+char *print_char_cursor#99 // print_char_cursor zp[2]:002 (0x02) 22.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:006 (0x06) 840.2499999999999
+char *print_line_cursor#25 // print_line_cursor zp[2]:006 (0x06) 21003.0
+char *print_line_cursor#49 // print_line_cursor zp[2]:006 (0x06) 1203.0
+char *print_line_cursor#52 // print_line_cursor zp[2]:006 (0x06) 11.181818181818182
+char *print_str::str#0 // str zp[2]:004 (0x04) 20002.0
+char *print_str::str#1 // str zp[2]:004 (0x04) 202.0
+char *print_str::str#10 // str zp[2]:004 (0x04) 10251.25
+char *print_str::str#12 // str zp[2]:004 (0x04) 1203.0
+char *print_str::str#5 // str zp[2]:004 (0x04) 101.0
+
+zp[2]:004 (0x04) [ assert_byte::msg#3 print_str::str#10 print_str::str#12 print_str::str#1 print_str::str#5 print_str::str#0 assert_sbyte::msg#5 memset::dst#2 memset::dst#1 ]
+zp[1]:008 (0x08) [ assert_sbyte::c#5 assert_byte::c#3 ]
+zp[2]:002 (0x02) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#98 print_char_cursor#99 print_char_cursor#1 print_char_cursor#92 print_char_cursor#4 ]
+zp[2]:006 (0x06) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

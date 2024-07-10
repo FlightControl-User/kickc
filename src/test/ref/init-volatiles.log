@@ -33,8 +33,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 __loadstore volatile char x
 
@@ -57,6 +55,7 @@ Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -99,35 +98,31 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
 __loadstore volatile char x // 63.2
 
 Initial phi equivalence classes
 Added variable x to live range equivalence class [ x ]
 Complete equivalence classes
 [ x ]
-Allocated zp[1]:2 [ x ]
+Allocated to zp[1]:002 (0x02) [ x ] // 63.2
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] x = $c [ x ] (  [ x ] { }  ) always clobbers reg byte a 
 Statement [7] if(x<$32) goto main::@1 [ x ] ( main:3 [ x ] { }  ) always clobbers reg byte a 
 Statement [8] x = 0 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ x ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ x ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 63.2: zp[1]:2 [ x ] 
+Uplift Scope [] 63.2: zp[1]:002 (0x02) [ x ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [] best 252 combination zp[1]:2 [ x ] 
+Uplifting [] best 252 combination zp[1]:002 (0x02) [ x ] 
 Uplifting [main] best 252 combination 
 Uplifting [__start] best 252 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ x ]
-Uplifting [] best 252 combination zp[1]:2 [ x ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ x ]
+Uplifting [] best 252 combination zp[1]:002 (0x02) [ x ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates a problem where volatiles with initializers are initialized outside the main()-routine
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="init-volatiles.prg", type="prg", segments="Program"]
@@ -137,11 +132,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates a problem where volatiles with initializers are initialized outside the main()-routine
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label x = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -163,8 +169,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -186,7 +198,8 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -207,18 +220,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void __start()
-void main()
-__loadstore volatile char x // zp[1]:2 63.2
+__loadstore volatile char x // zp[1]:002 (0x02) 63.2
 
-zp[1]:2 [ x ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 153
 
-  // File Comments
-// Illustrates a problem where volatiles with initializers are initialized outside the main()-routine
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="init-volatiles.prg", type="prg", segments="Program"]
@@ -228,11 +237,22 @@ Score: 153
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates a problem where volatiles with initializers are initialized outside the main()-routine
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label x = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile byte x = 12
     // [1] x = $c -- vbuz1=vbuc1 
@@ -247,8 +267,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // while(++x<50)
@@ -268,5 +294,15 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char x // zp[1]:002 (0x02) 63.2
+
+zp[1]:002 (0x02) [ x ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

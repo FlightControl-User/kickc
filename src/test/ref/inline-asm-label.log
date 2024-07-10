@@ -21,8 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 __constant char table[] = "cml!"
 
 Simplifying constant pointer cast (char *) 1024
@@ -33,6 +31,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -49,7 +48,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -64,8 +62,6 @@ Uplifting [main] best 27 combination
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates how inline assembler use internal labels and external references
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-label.prg", type="prg", segments="Program"]
@@ -75,11 +71,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates how inline assembler use internal labels and external references
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { ldx#0 nxt: ldatable,x staSCREEN+1,x inx cpx#4 bnenxt  }
     ldx #0
   nxt:
@@ -94,10 +101,11 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   table: .text "cml!"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -107,16 +115,14 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void main()
 __constant char table[] = "cml!"
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Illustrates how inline assembler use internal labels and external references
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-label.prg", type="prg", segments="Program"]
@@ -126,11 +132,22 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates how inline assembler use internal labels and external references
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { ldx#0 nxt: ldatable,x staSCREEN+1,x inx cpx#4 bnenxt  }
     ldx #0
@@ -145,8 +162,16 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   table: .text "cml!"
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

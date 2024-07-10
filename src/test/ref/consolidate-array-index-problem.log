@@ -30,8 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$1
 __constant char main::BLACK = 0
 __constant char *main::cols = (char *)$d800
@@ -74,6 +72,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::x#3 = main::x#1
@@ -101,7 +100,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::x
 char main::x#1 // 16.5
 char main::x#2 // 8.25
@@ -114,28 +112,27 @@ Added variable main::y#0 to live range equivalence class [ main::y#0 ]
 Complete equivalence classes
 [ main::x#2 main::x#1 ]
 [ main::y#0 ]
-Allocated zp[1]:2 [ main::x#2 main::x#1 ]
-Allocated zp[1]:3 [ main::y#0 ]
+Allocated to zp[1]:002 (0x02) [ main::x#2 main::x#1 ] // 24.75
+Allocated to zp[1]:003 (0x03) [ main::y#0 ] // 16.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] main::screen[main::y#0] = 'a' [ main::x#2 main::y#0 ] (  [ main::x#2 main::y#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::x#2 main::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::y#0 ]
 Statement [4] main::cols[main::y#0] = main::BLACK [ main::x#2 ] (  [ main::x#2 ] { }  ) always clobbers reg byte a 
 Statement [2] main::y#0 = main::x#2 + $c [ main::x#2 main::y#0 ] (  [ main::x#2 main::y#0 ] { }  ) always clobbers reg byte a 
 Statement [3] main::screen[main::y#0] = 'a' [ main::x#2 main::y#0 ] (  [ main::x#2 main::y#0 ] { }  ) always clobbers reg byte a 
 Statement [4] main::cols[main::y#0] = main::BLACK [ main::x#2 ] (  [ main::x#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::x#2 main::x#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::y#0 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::x#2 main::x#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::y#0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 24.75: zp[1]:2 [ main::x#2 main::x#1 ] 16.5: zp[1]:3 [ main::y#0 ] 
+Uplift Scope [main] 24.75: zp[1]:002 (0x02) [ main::x#2 main::x#1 ] 16.5: zp[1]:003 (0x03) [ main::y#0 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 381 combination reg byte y [ main::x#2 main::x#1 ] reg byte x [ main::y#0 ] 
 Uplifting [] best 381 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="consolidate-array-index-problem.prg", type="prg", segments="Program"]
@@ -145,13 +142,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const BLACK = 0
     .label screen = $400
     .label cols = $d800
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -184,7 +191,8 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -200,7 +208,6 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char main::BLACK = 0
 __constant char *main::cols = (char *) 55296
 __constant char *main::screen = (char *) 1024
@@ -210,14 +217,12 @@ char main::x#2 // reg byte y 8.25
 char main::y
 char main::y#0 // reg byte x 16.5
 
-reg byte y [ main::x#2 main::x#1 ]
-reg byte x [ main::y#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 291
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="consolidate-array-index-problem.prg", type="prg", segments="Program"]
@@ -227,13 +232,23 @@ Score: 291
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const BLACK = 0
     .label screen = $400
     .label cols = $d800
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -265,5 +280,16 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::x#1 // reg byte y 16.5
+char main::x#2 // reg byte y 8.25
+char main::y#0 // reg byte x 16.5
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

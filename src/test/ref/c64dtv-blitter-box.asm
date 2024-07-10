@@ -1,4 +1,3 @@
-// Fill a box on the screen using the blitter
   // Commodore 64 PRG executable file
 .file [name="c64dtv-blitter-box.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,25 +6,30 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const DTV_FEATURE_ENABLE = 1
+    // File Comments
+// Fill a box on the screen using the blitter
+  // Global constants and variables
+
+    // constants
+  .label DTV_FEATURE_ENABLE = 1
   /// Bit[0] Force Start Strobe when set
-  .const DTV_BLIT_FORCE_START = 1
+  .label DTV_BLIT_FORCE_START = 1
   /// Bit[1] Source A Direction Positive when set
-  .const DTV_BLIT_SRCA_FWD = 2
+  .label DTV_BLIT_SRCA_FWD = 2
   /// Bit[2] Source B Direction Positive when set
-  .const DTV_BLIT_SRCB_FWD = 4
+  .label DTV_BLIT_SRCB_FWD = 4
   /// Bit[3] Destination Direction Positive when set
-  .const DTV_BLIT_DEST_FWD = 8
+  .label DTV_BLIT_DEST_FWD = 8
   /// No transparancy
   /// Bit[2]==Bit[1]==0: write in any case
-  .const DTV_BLIT_TRANSPARANCY_NONE = 0
-  .const DTV_BLIT_ADD = $30
+  .label DTV_BLIT_TRANSPARANCY_NONE = 0
+  .label DTV_BLIT_ADD = $30
   /// Bit[0] Clear Blitter IRQ
-  .const DTV_BLIT_CLEAR_IRQ = 1
+  .label DTV_BLIT_CLEAR_IRQ = 1
   /// Bit[3] Destination Continue
-  .const DTV_BLIT_DEST_CONT = 8
+  .label DTV_BLIT_DEST_CONT = 8
   /// Bit[0] Busy when set (When reading)
-  .const DTV_BLIT_STATUS_BUSY = 1
+  .label DTV_BLIT_STATUS_BUSY = 1
   /// Feature enables or disables the extra C64 DTV features
   .label DTV_FEATURE = $d03f
   /// Blitter Source A Start
@@ -76,116 +80,133 @@
   .label SCREEN = $400
   /// Controls the ALU operation
   .label DTV_BLITTER_ALU = $d33e
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // *DTV_FEATURE = DTV_FEATURE_ENABLE
-    lda #DTV_FEATURE_ENABLE
-    sta DTV_FEATURE
-    // *DTV_BLITTER_CONTROL2 = DTV_BLIT_CLEAR_IRQ
-    // Instruct blitter not to continue previous blit
-    lda #DTV_BLIT_CLEAR_IRQ
-    sta DTV_BLITTER_CONTROL2
-    // *DTV_BLITTER_SRCA_LO = BYTE0(SRCA)
-    lda #<SRCA
-    sta DTV_BLITTER_SRCA_LO
-    // *DTV_BLITTER_SRCA_MI = BYTE1(SRCA)
-    lda #>SRCA
-    sta DTV_BLITTER_SRCA_MI
-    // *DTV_BLITTER_SRCA_HI = 0
-    lda #0
-    sta DTV_BLITTER_SRCA_HI
-    // *DTV_BLITTER_SRCA_MOD_LO = 0
-    sta DTV_BLITTER_SRCA_MOD_LO
-    // *DTV_BLITTER_SRCA_MOD_HI = 0
-    sta DTV_BLITTER_SRCA_MOD_HI
-    // *DTV_BLITTER_SRCA_LIN_LO = BYTE0($100uw)
-    sta DTV_BLITTER_SRCA_LIN_LO
-    // *DTV_BLITTER_SRCA_LIN_HI = BYTE1($100uw)
-    lda #>$100
-    sta DTV_BLITTER_SRCA_LIN_HI
-    // *DTV_BLITTER_SRCA_STEP = 01
-    lda #1
-    sta DTV_BLITTER_SRCA_STEP
-    // *DTV_BLITTER_SRCB_LO = BYTE0(SRCB)
-    // Step 0.0
-    lda #<SRCB
-    sta DTV_BLITTER_SRCB_LO
-    // *DTV_BLITTER_SRCB_MI = BYTE1(SRCB)
-    lda #>SRCB
-    sta DTV_BLITTER_SRCB_MI
-    // *DTV_BLITTER_SRCB_HI = 0
-    lda #0
-    sta DTV_BLITTER_SRCB_HI
-    // *DTV_BLITTER_SRCB_MOD_LO = 0
-    sta DTV_BLITTER_SRCB_MOD_LO
-    // *DTV_BLITTER_SRCB_MOD_HI = 0
-    sta DTV_BLITTER_SRCB_MOD_HI
-    // *DTV_BLITTER_SRCB_LIN_LO = BYTE0($100uw)
-    sta DTV_BLITTER_SRCB_LIN_LO
-    // *DTV_BLITTER_SRCB_LIN_HI = BYTE1($100uw)
-    lda #>$100
-    sta DTV_BLITTER_SRCB_LIN_HI
-    // *DTV_BLITTER_SRCB_STEP = $00
-    lda #0
-    sta DTV_BLITTER_SRCB_STEP
-    // *DTV_BLITTER_DEST_LO = BYTE0(SCREEN+40+5)
-    // Step 0.0
-    lda #<SCREEN+$28+5
-    sta DTV_BLITTER_DEST_LO
-    // *DTV_BLITTER_DEST_MI = BYTE1(SCREEN+40+5)
-    lda #>SCREEN+$28+5
-    sta DTV_BLITTER_DEST_MI
-    // *DTV_BLITTER_DEST_HI = 0
-    lda #0
-    sta DTV_BLITTER_DEST_HI
-    // *DTV_BLITTER_DEST_MOD_LO = BYTE0(21uw)
-    lda #<$15
-    sta DTV_BLITTER_DEST_MOD_LO
-    // *DTV_BLITTER_DEST_MOD_HI = BYTE1(21uw)
-    lda #0
-    sta DTV_BLITTER_DEST_MOD_HI
-    // *DTV_BLITTER_DEST_LIN_LO = BYTE0(19uw)
-    lda #<$13
-    sta DTV_BLITTER_DEST_LIN_LO
-    // *DTV_BLITTER_DEST_LIN_HI = BYTE1(19uw)
-    lda #0
-    sta DTV_BLITTER_DEST_LIN_HI
-    // *DTV_BLITTER_DEST_STEP = $10
-    lda #$10
-    sta DTV_BLITTER_DEST_STEP
-    // *DTV_BLITTER_LEN_LO = BYTE0(20*10uw)
-    // Step 1.0
-    lda #<$14*$a
-    sta DTV_BLITTER_LEN_LO
-    // *DTV_BLITTER_LEN_HI = BYTE1(20*10uw)
-    lda #0
-    sta DTV_BLITTER_LEN_HI
-    // *DTV_BLITTER_ALU = DTV_BLIT_ADD
-    lda #DTV_BLIT_ADD
-    sta DTV_BLITTER_ALU
-    // *DTV_BLITTER_TRANSPARANCY = DTV_BLIT_TRANSPARANCY_NONE
-    lda #DTV_BLIT_TRANSPARANCY_NONE
-    sta DTV_BLITTER_TRANSPARANCY
-    // *DTV_BLITTER_CONTROL = DTV_BLIT_FORCE_START | DTV_BLIT_SRCA_FWD | DTV_BLIT_SRCB_FWD| DTV_BLIT_DEST_FWD
-    // Start blitter
-    lda #DTV_BLIT_FORCE_START|DTV_BLIT_SRCA_FWD|DTV_BLIT_SRCB_FWD|DTV_BLIT_DEST_FWD
-    sta DTV_BLITTER_CONTROL
-    // *DTV_BLITTER_CONTROL2 = DTV_BLIT_DEST_CONT
-    // Instruct blitter to continue at DEST and restart SRC A/B
-    lda #DTV_BLIT_DEST_CONT
-    sta DTV_BLITTER_CONTROL2
-  // wait til blitter is ready
-  __b1:
-    // *DTV_BLITTER_CONTROL2 & DTV_BLIT_STATUS_BUSY
-    lda #DTV_BLIT_STATUS_BUSY
-    and DTV_BLITTER_CONTROL2
-    // while((*DTV_BLITTER_CONTROL2 & DTV_BLIT_STATUS_BUSY)!=0)
-    cmp #0
-    bne __b1
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *DTV_FEATURE = DTV_FEATURE_ENABLE -- _deref_pbuc1=vbuc2 
+  lda #DTV_FEATURE_ENABLE
+  sta DTV_FEATURE
+  // [1] *DTV_BLITTER_CONTROL2 = DTV_BLIT_CLEAR_IRQ -- _deref_pbuc1=vbuc2 
+  // Instruct blitter not to continue previous blit
+  lda #DTV_BLIT_CLEAR_IRQ
+  sta DTV_BLITTER_CONTROL2
+  // [2] *DTV_BLITTER_SRCA_LO = byte0 SRCA -- _deref_pbuc1=vbuc2 
+  lda #<SRCA
+  sta DTV_BLITTER_SRCA_LO
+  // [3] *DTV_BLITTER_SRCA_MI = byte1 SRCA -- _deref_pbuc1=vbuc2 
+  lda #>SRCA
+  sta DTV_BLITTER_SRCA_MI
+  // [4] *DTV_BLITTER_SRCA_HI = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_SRCA_HI
+  // [5] *DTV_BLITTER_SRCA_MOD_LO = 0 -- _deref_pbuc1=vbuc2 
+  sta DTV_BLITTER_SRCA_MOD_LO
+  // [6] *DTV_BLITTER_SRCA_MOD_HI = 0 -- _deref_pbuc1=vbuc2 
+  sta DTV_BLITTER_SRCA_MOD_HI
+  // [7] *DTV_BLITTER_SRCA_LIN_LO = 0 -- _deref_pbuc1=vbuc2 
+  sta DTV_BLITTER_SRCA_LIN_LO
+  // [8] *DTV_BLITTER_SRCA_LIN_HI = byte1 $100 -- _deref_pbuc1=vbuc2 
+  lda #>$100
+  sta DTV_BLITTER_SRCA_LIN_HI
+  // [9] *DTV_BLITTER_SRCA_STEP = 1 -- _deref_pbuc1=vbuc2 
+  lda #1
+  sta DTV_BLITTER_SRCA_STEP
+  // [10] *DTV_BLITTER_SRCB_LO = byte0 SRCB -- _deref_pbuc1=vbuc2 
+  // Step 0.0
+  lda #<SRCB
+  sta DTV_BLITTER_SRCB_LO
+  // [11] *DTV_BLITTER_SRCB_MI = byte1 SRCB -- _deref_pbuc1=vbuc2 
+  lda #>SRCB
+  sta DTV_BLITTER_SRCB_MI
+  // [12] *DTV_BLITTER_SRCB_HI = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_SRCB_HI
+  // [13] *DTV_BLITTER_SRCB_MOD_LO = 0 -- _deref_pbuc1=vbuc2 
+  sta DTV_BLITTER_SRCB_MOD_LO
+  // [14] *DTV_BLITTER_SRCB_MOD_HI = 0 -- _deref_pbuc1=vbuc2 
+  sta DTV_BLITTER_SRCB_MOD_HI
+  // [15] *DTV_BLITTER_SRCB_LIN_LO = 0 -- _deref_pbuc1=vbuc2 
+  sta DTV_BLITTER_SRCB_LIN_LO
+  // [16] *DTV_BLITTER_SRCB_LIN_HI = byte1 $100 -- _deref_pbuc1=vbuc2 
+  lda #>$100
+  sta DTV_BLITTER_SRCB_LIN_HI
+  // [17] *DTV_BLITTER_SRCB_STEP = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_SRCB_STEP
+  // [18] *DTV_BLITTER_DEST_LO = byte0 SCREEN+$28+5 -- _deref_pbuc1=vbuc2 
+  // Step 0.0
+  lda #<SCREEN+$28+5
+  sta DTV_BLITTER_DEST_LO
+  // [19] *DTV_BLITTER_DEST_MI = byte1 SCREEN+$28+5 -- _deref_pbuc1=vbuc2 
+  lda #>SCREEN+$28+5
+  sta DTV_BLITTER_DEST_MI
+  // [20] *DTV_BLITTER_DEST_HI = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_DEST_HI
+  // [21] *DTV_BLITTER_DEST_MOD_LO = byte0 $15 -- _deref_pbuc1=vbuc2 
+  lda #<$15
+  sta DTV_BLITTER_DEST_MOD_LO
+  // [22] *DTV_BLITTER_DEST_MOD_HI = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_DEST_MOD_HI
+  // [23] *DTV_BLITTER_DEST_LIN_LO = byte0 $13 -- _deref_pbuc1=vbuc2 
+  lda #<$13
+  sta DTV_BLITTER_DEST_LIN_LO
+  // [24] *DTV_BLITTER_DEST_LIN_HI = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_DEST_LIN_HI
+  // [25] *DTV_BLITTER_DEST_STEP = $10 -- _deref_pbuc1=vbuc2 
+  lda #$10
+  sta DTV_BLITTER_DEST_STEP
+  // [26] *DTV_BLITTER_LEN_LO = byte0 $14*$a -- _deref_pbuc1=vbuc2 
+  // Step 1.0
+  lda #<$14*$a
+  sta DTV_BLITTER_LEN_LO
+  // [27] *DTV_BLITTER_LEN_HI = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta DTV_BLITTER_LEN_HI
+  // [28] *DTV_BLITTER_ALU = DTV_BLIT_ADD -- _deref_pbuc1=vbuc2 
+  lda #DTV_BLIT_ADD
+  sta DTV_BLITTER_ALU
+  // [29] *DTV_BLITTER_TRANSPARANCY = DTV_BLIT_TRANSPARANCY_NONE -- _deref_pbuc1=vbuc2 
+  lda #DTV_BLIT_TRANSPARANCY_NONE
+  sta DTV_BLITTER_TRANSPARANCY
+  // [30] *DTV_BLITTER_CONTROL = DTV_BLIT_FORCE_START|DTV_BLIT_SRCA_FWD|DTV_BLIT_SRCB_FWD|DTV_BLIT_DEST_FWD -- _deref_pbuc1=vbuc2 
+  // Start blitter
+  lda #DTV_BLIT_FORCE_START|DTV_BLIT_SRCA_FWD|DTV_BLIT_SRCB_FWD|DTV_BLIT_DEST_FWD
+  sta DTV_BLITTER_CONTROL
+  // [31] *DTV_BLITTER_CONTROL2 = DTV_BLIT_DEST_CONT -- _deref_pbuc1=vbuc2 
+  // Instruct blitter to continue at DEST and restart SRC A/B
+  lda #DTV_BLIT_DEST_CONT
+  sta DTV_BLITTER_CONTROL2
+// wait til blitter is ready
+  // main::@1
+__b1:
+  // [32] main::$0 = *DTV_BLITTER_CONTROL2 & DTV_BLIT_STATUS_BUSY -- vbuaa=_deref_pbuc1_band_vbuc2 
+  lda #DTV_BLIT_STATUS_BUSY
+  and DTV_BLITTER_CONTROL2
+  // [33] if(main::$0!=0) goto main::@1 -- vbuaa_neq_0_then_la1 
+  cmp #0
+  bne __b1
+  // main::@return
+  // [34] return 
+  rts
 }
+
+    // File Data Internal or Ignore
 .segment Data
   SRCA: .text "camelot rules!"
   .byte 0
+.segment Data
   SRCB: .byte $80
+

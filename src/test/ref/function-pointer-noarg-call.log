@@ -29,10 +29,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
 __constant char * const fn1::BORDER_COLOR = (char *)$d020
-void main()
 __constant void (*main::f)() = &fn1
 
 Simplifying constant pointer cast (char *) 53280
@@ -49,6 +46,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to fn1:1 
+Calls in [fn1] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -75,12 +73,11 @@ fn1::@return: scope:[fn1]  from fn1
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall void fn1()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] callexecute fn1  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [fn1] 
@@ -92,8 +89,6 @@ Uplifting [main] best 30 combination
 Uplifting [] best 30 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating, assigning and calling pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call.prg", type="prg", segments="Program"]
@@ -103,10 +98,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating, assigning and calling pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] callexecute fn1  -- call_vprc1 
     jsr fn1
     jmp __breturn
@@ -115,9 +121,15 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [3] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
     jmp __breturn
@@ -126,7 +138,8 @@ fn1: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -137,17 +150,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__stackcall void fn1()
 __constant char * const fn1::BORDER_COLOR = (char *) 53280
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Tests creating, assigning and calling pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call.prg", type="prg", segments="Program"]
@@ -157,10 +167,21 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating, assigning and calling pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // (*f)()
     // [1] callexecute fn1  -- call_vprc1 
     jsr fn1
@@ -169,9 +190,15 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // (*BORDER_COLOR)++;
     // [3] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
@@ -180,5 +207,13 @@ fn1: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

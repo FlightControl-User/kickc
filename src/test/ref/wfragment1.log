@@ -57,15 +57,12 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 bool main::$1
 char main::i
 char main::i#0
 char main::i#1
 char main::i#2
 char main::i#3
-bool move_enemy(char obj_slot)
 char move_enemy::$0
 char move_enemy::obj_slot
 char move_enemy::obj_slot#0
@@ -129,6 +126,7 @@ Added new block during phi lifting main::@3(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to move_enemy:3 
+Calls in [move_enemy] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -166,11 +164,9 @@ move_enemy::@return: scope:[move_enemy]  from move_enemy
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 11.0
-bool move_enemy(char obj_slot)
 char move_enemy::$0 // 303.0
 char move_enemy::obj_slot
 char move_enemy::obj_slot#0 // 112.0
@@ -184,22 +180,22 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ move_enemy::obj_slot#0 ]
 [ move_enemy::$0 ]
-Allocated zp[1]:2 [ move_enemy::$0 ]
-Allocated zp[1]:3 [ move_enemy::obj_slot#0 ]
-Allocated zp[1]:4 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ move_enemy::$0 ] // 303.0
+Allocated to zp[1]:003 (0x03) [ move_enemy::obj_slot#0 ] // 112.0
+Allocated to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] move_enemy::$0 = move_enemy::obj_slot#0 << 1 [ move_enemy::$0 ] ( move_enemy:3 [ main::i#2 move_enemy::$0 ] { { move_enemy::obj_slot#0 = main::i#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [8] OBJ_WORLD_X[move_enemy::$0] = OBJ_WORLD_X[move_enemy::$0] - 1 [ ] ( move_enemy:3 [ main::i#2 ] { { move_enemy::obj_slot#0 = main::i#2 } }  ) always clobbers reg byte a 
 Statement [7] move_enemy::$0 = move_enemy::obj_slot#0 << 1 [ move_enemy::$0 ] ( move_enemy:3 [ main::i#2 move_enemy::$0 ] { { move_enemy::obj_slot#0 = main::i#2 } }  ) always clobbers reg byte a 
 Statement [8] OBJ_WORLD_X[move_enemy::$0] = OBJ_WORLD_X[move_enemy::$0] - 1 [ ] ( move_enemy:3 [ main::i#2 ] { { move_enemy::obj_slot#0 = main::i#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ move_enemy::obj_slot#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ move_enemy::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ move_enemy::obj_slot#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ move_enemy::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [move_enemy] 303: zp[1]:2 [ move_enemy::$0 ] 112: zp[1]:3 [ move_enemy::obj_slot#0 ] 
-Uplift Scope [main] 27.5: zp[1]:4 [ main::i#2 main::i#1 ] 
+Uplift Scope [move_enemy] 303: zp[1]:002 (0x02) [ move_enemy::$0 ] 112: zp[1]:003 (0x03) [ move_enemy::obj_slot#0 ] 
+Uplift Scope [main] 27.5: zp[1]:004 (0x04) [ main::i#2 main::i#1 ] 
 Uplift Scope [RADIX] 
 Uplift Scope [] 
 
@@ -209,8 +205,6 @@ Uplifting [RADIX] best 325 combination
 Uplifting [] best 325 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Adding a missing word-fragment for Travis Fisher
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="wfragment1.prg", type="prg", segments="Program"]
@@ -220,11 +214,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const MAX_OBJECTS = $10
+  // start-assembler
+  // File Comments
+// Adding a missing word-fragment for Travis Fisher
+  // Global constants and variables
+  // constants
+  .label MAX_OBJECTS = $10
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -254,9 +259,14 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // move_enemy
 // bool move_enemy(__register(A) char obj_slot)
 move_enemy: {
+    // constants
+    // variables
+    // variables-zero-page
     // [7] move_enemy::$0 = move_enemy::obj_slot#0 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     // [8] OBJ_WORLD_X[move_enemy::$0] = OBJ_WORLD_X[move_enemy::$0] - 1 -- pwuc1_derefidx_vbuaa=pwuc1_derefidx_vbuaa_minus_1 
@@ -272,9 +282,10 @@ move_enemy: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   OBJ_WORLD_X: .fill 2*MAX_OBJECTS, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -300,26 +311,20 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
-void main()
 char main::i
 char main::i#1 // reg byte y 16.5
 char main::i#2 // reg byte y 11.0
-bool move_enemy(char obj_slot)
 char move_enemy::$0 // reg byte a 303.0
 char move_enemy::obj_slot
 char move_enemy::obj_slot#0 // reg byte a 112.0
 bool move_enemy::return
 
-reg byte y [ main::i#2 main::i#1 ]
-reg byte a [ move_enemy::obj_slot#0 ]
-reg byte a [ move_enemy::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 202
 
-  // File Comments
-// Adding a missing word-fragment for Travis Fisher
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="wfragment1.prg", type="prg", segments="Program"]
@@ -329,11 +334,22 @@ Score: 202
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const MAX_OBJECTS = $10
+  // start-assembler
+  // File Comments
+// Adding a missing word-fragment for Travis Fisher
+  // Global constants and variables
+  // constants
+  .label MAX_OBJECTS = $10
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -358,9 +374,14 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // move_enemy
 // bool move_enemy(__register(A) char obj_slot)
 move_enemy: {
+    // constants
+    // variables
+    // variables-zero-page
     // OBJ_WORLD_X[obj_slot] -= 1
     // [7] move_enemy::$0 = move_enemy::obj_slot#0 << 1 -- vbuaa=vbuaa_rol_1 
     asl
@@ -376,7 +397,19 @@ move_enemy: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   OBJ_WORLD_X: .fill 2*MAX_OBJECTS, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 11.0
+char move_enemy::$0 // reg byte a 303.0
+char move_enemy::obj_slot#0 // reg byte a 112.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

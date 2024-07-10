@@ -1,8 +1,0 @@
-void main()
-__constant char *main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 18.333333333333332
-__constant char main::msg[] = "camelot"
-
-reg byte x [ main::i#2 main::i#1 ]

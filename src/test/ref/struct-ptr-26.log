@@ -130,8 +130,6 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
-void __start()
-void main()
 char *main::$0
 char **main::$2
 char **main::$3
@@ -145,7 +143,6 @@ unsigned int *main::ptrw#0
 unsigned int main::uSize
 unsigned int main::uSize#0
 unsigned int main::uSize#1
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0
 char print_char::ch#1
@@ -193,7 +190,6 @@ char *print_screen#1
 char *print_screen#2
 char *print_screen#3
 char *print_screen#4
-void print_uchar(char b)
 char print_uchar::$0
 number print_uchar::$2
 char print_uchar::b
@@ -201,7 +197,6 @@ char print_uchar::b#0
 char print_uchar::b#1
 char print_uchar::b#2
 char print_uchar::b#3
-void print_uint(unsigned int w)
 char print_uint::$0
 char print_uint::$2
 unsigned int print_uint::w
@@ -298,6 +293,7 @@ CALL GRAPH
 Calls in [main] to print_uint:3 
 Calls in [print_uint] to print_uchar:8 print_uchar:12 
 Calls in [print_uchar] to print_char:20 print_char:25 
+Calls in [print_char] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [7] print_uchar::b#4 = print_uchar::b#0
@@ -368,12 +364,10 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 struct fileentry *main::file
 unsigned int *main::ptrw
 unsigned int main::uSize
 unsigned int main::uSize#1 // 4.0
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // 202.0
 char print_char::ch#1 // 202.0
@@ -384,14 +378,12 @@ char *print_char_cursor#20 // 123.66666666666667
 char *print_char_cursor#26 // 37.33333333333333
 char *print_line_cursor
 char *print_screen
-void print_uchar(char b)
 char print_uchar::$0 // 202.0
 char print_uchar::$2 // 202.0
 char print_uchar::b
 char print_uchar::b#0 // 22.0
 char print_uchar::b#1 // 22.0
 char print_uchar::b#2 // 56.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // 8.0
 
@@ -411,62 +403,57 @@ Complete equivalence classes
 [ print_uint::w#0 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-Allocated zp[2]:3 [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ]
-Allocated zp[1]:5 [ print_uchar::$0 ]
-Allocated zp[1]:6 [ print_uchar::$2 ]
-Allocated zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[2]:8 [ print_uint::w#0 ]
-Allocated zp[2]:10 [ main::uSize#1 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] // 1607.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] // 1263.0
+Allocated to zp[1]:005 (0x05) [ print_uchar::$0 ] // 202.0
+Allocated to zp[1]:006 (0x06) [ print_uchar::$2 ] // 202.0
+Allocated to zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 100.0
+Allocated to zp[2]:008 (0x08) [ print_uint::w#0 ] // 8.0
+Allocated to zp[2]:010 (0x0a) [ main::uSize#1 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char **)main::file#1) = (char *) 4 [ ] (  [ ] { { print_uint::w#0 = main::uSize#1 } }  ) always clobbers reg byte a 
 Statement [1] main::uSize#1 = ((unsigned int *)*((char **)main::file#1))[$1e] [ main::uSize#1 ] (  [ main::uSize#1 ] { { print_uint::w#0 = main::uSize#1 } }  ) always clobbers reg byte a reg byte y 
 Statement [2] print_uint::w#0 = main::uSize#1 [ print_uint::w#0 ] (  [ print_uint::w#0 ] { { print_uint::w#0 = main::uSize#1 } }  ) always clobbers reg byte a 
 Statement [11] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#26 print_uchar::$0 ] ( print_uint:3::print_uchar:6 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 print_uchar::$0 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#26 } }  print_uint:3::print_uchar:8 [ print_uchar::b#2 print_char_cursor#26 print_uchar::$0 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [14] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#20 print_uchar::$2 ] ( print_uint:3::print_uchar:6 [ print_uint::w#0 print_char_cursor#20 print_uchar::$2 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#20 } }  print_uint:3::print_uchar:8 [ print_char_cursor#20 print_uchar::$2 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [19] *print_char_cursor#19 = print_char::ch#2 [ print_char_cursor#19 ] ( print_uint:3::print_uchar:6::print_char:13 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#26 } }  print_uint:3::print_uchar:8::print_char:13 [ print_uchar::b#2 print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:3::print_uchar:6::print_char:16 [ print_uint::w#0 print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#20 } }  print_uint:3::print_uchar:8::print_char:16 [ print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [0] *((char **)main::file#1) = (char *) 4 [ ] (  [ ] { { print_uint::w#0 = main::uSize#1 } }  ) always clobbers reg byte a 
 Statement [1] main::uSize#1 = ((unsigned int *)*((char **)main::file#1))[$1e] [ main::uSize#1 ] (  [ main::uSize#1 ] { { print_uint::w#0 = main::uSize#1 } }  ) always clobbers reg byte a reg byte y 
 Statement [2] print_uint::w#0 = main::uSize#1 [ print_uint::w#0 ] (  [ print_uint::w#0 ] { { print_uint::w#0 = main::uSize#1 } }  ) always clobbers reg byte a 
 Statement [11] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#26 print_uchar::$0 ] ( print_uint:3::print_uchar:6 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 print_uchar::$0 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#26 } }  print_uint:3::print_uchar:8 [ print_uchar::b#2 print_char_cursor#26 print_uchar::$0 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [14] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#20 print_uchar::$2 ] ( print_uint:3::print_uchar:6 [ print_uint::w#0 print_char_cursor#20 print_uchar::$2 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#20 } }  print_uint:3::print_uchar:8 [ print_char_cursor#20 print_uchar::$2 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [19] *print_char_cursor#19 = print_char::ch#2 [ print_char_cursor#19 ] ( print_uint:3::print_uchar:6::print_char:13 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#26 } }  print_uint:3::print_uchar:8::print_char:13 [ print_uchar::b#2 print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:3::print_uchar:6::print_char:16 [ print_uint::w#0 print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#19 = print_char_cursor#20 } }  print_uint:3::print_uchar:8::print_char:16 [ print_char_cursor#19 ] { { print_uint::w#0 = main::uSize#1 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#19 = print_char_cursor#26 print_char_cursor#20 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Potential registers zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] : zp[2]:3 , 
-Potential registers zp[2]:10 [ main::uSize#1 ] : zp[2]:10 , 
-Potential registers zp[2]:8 [ print_uint::w#0 ] : zp[2]:8 , 
-Potential registers zp[1]:5 [ print_uchar::$0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ print_uchar::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:010 (0x0a) [ main::uSize#1 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:008 (0x08) [ print_uint::w#0 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:005 (0x05) [ print_uchar::$0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ print_uchar::$2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 1,607: zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [] 1,263: zp[2]:3 [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] 
-Uplift Scope [print_uchar] 202: zp[1]:5 [ print_uchar::$0 ] 202: zp[1]:6 [ print_uchar::$2 ] 100: zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [print_uint] 8: zp[2]:8 [ print_uint::w#0 ] 
-Uplift Scope [main] 4: zp[2]:10 [ main::uSize#1 ] 
+Uplift Scope [print_char] 1,607: zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [] 1,263: zp[2]:003 (0x03) [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] 
+Uplift Scope [print_uchar] 202: zp[1]:005 (0x05) [ print_uchar::$0 ] 202: zp[1]:006 (0x06) [ print_uchar::$2 ] 100: zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [print_uint] 8: zp[2]:008 (0x08) [ print_uint::w#0 ] 
+Uplift Scope [main] 4: zp[2]:010 (0x0a) [ main::uSize#1 ] 
 Uplift Scope [RADIX] 
 Uplift Scope [fileentry] 
 
 Uplifting [print_char] best 209 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [] best 209 combination zp[2]:3 [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] 
+Uplifting [] best 209 combination zp[2]:003 (0x03) [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] 
 Uplifting [print_uchar] best 191 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [print_uint] best 191 combination zp[2]:8 [ print_uint::w#0 ] 
-Uplifting [main] best 191 combination zp[2]:10 [ main::uSize#1 ] 
+Uplifting [print_uint] best 191 combination zp[2]:008 (0x08) [ print_uint::w#0 ] 
+Uplifting [main] best 191 combination zp[2]:010 (0x0a) [ main::uSize#1 ] 
 Uplifting [RADIX] best 191 combination 
 Uplifting [fileentry] best 191 combination 
-Coalescing zero page register [ zp[2]:10 [ main::uSize#1 ] ] with [ zp[2]:8 [ print_uint::w#0 ] ] - score: 1
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ]
-Allocated (was zp[2]:10) zp[2]:4 [ main::uSize#1 print_uint::w#0 ]
+Coalescing zero page register [ zp[2]:010 (0x0a) [ main::uSize#1 ] ] with [ zp[2]:008 (0x08) [ print_uint::w#0 ] ] - score: 1
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ] // 1263.0
+Re-allocated zp[2]:010 (0x0a) to zp[2]:004 (0x04) [ main::uSize#1 print_uint::w#0 ] // 12.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-26.prg", type="prg", segments="Program"]
@@ -476,13 +463,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label file = $4000
+    // variables
+    // variables-zero-page
     .label uSize = 4
     // [0] *((char **)main::file#1) = (char *) 4 -- _deref_qbuc1=pbuc2 
     lda #<4
@@ -509,10 +510,15 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(4) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 4
     // [5] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -543,10 +549,15 @@ print_uint: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [11] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -583,10 +594,15 @@ print_uchar: {
     // [17] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [19] *print_char_cursor#19 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -601,9 +617,10 @@ print_char: {
     // [21] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -630,52 +647,38 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
-void main()
 struct fileentry *main::file
 __constant struct fileentry *main::file#1 = (struct fileentry *) 16384 // file
 unsigned int *main::ptrw
 unsigned int main::uSize
-unsigned int main::uSize#1 // uSize zp[2]:4 4.0
-void print_char(char ch)
+unsigned int main::uSize#1 // uSize zp[2]:004 (0x04) 4.0
 char print_char::ch
 char print_char::ch#0 // reg byte a 202.0
 char print_char::ch#1 // reg byte a 202.0
 char print_char::ch#2 // reg byte a 1203.0
 char *print_char_cursor
-char *print_char_cursor#19 // print_char_cursor zp[2]:2 1102.0
-char *print_char_cursor#20 // print_char_cursor zp[2]:2 123.66666666666667
-char *print_char_cursor#26 // print_char_cursor zp[2]:2 37.33333333333333
+char *print_char_cursor#19 // print_char_cursor zp[2]:002 (0x02) 1102.0
+char *print_char_cursor#20 // print_char_cursor zp[2]:002 (0x02) 123.66666666666667
+char *print_char_cursor#26 // print_char_cursor zp[2]:002 (0x02) 37.33333333333333
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_uchar(char b)
 char print_uchar::$0 // reg byte a 202.0
 char print_uchar::$2 // reg byte x 202.0
 char print_uchar::b
 char print_uchar::b#0 // reg byte x 22.0
 char print_uchar::b#1 // reg byte x 22.0
 char print_uchar::b#2 // reg byte x 56.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:4 8.0
+unsigned int print_uint::w#0 // w zp[2]:004 (0x04) 8.0
 
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-zp[2]:2 [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ]
-zp[2]:4 [ main::uSize#1 print_uint::w#0 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 161
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-26.prg", type="prg", segments="Program"]
@@ -685,13 +688,27 @@ Score: 161
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label file = $4000
+    // variables
+    // variables-zero-page
     .label uSize = 4
     // file->bufEdit = (BYTE*)4
     // [0] *((char **)main::file#1) = (char *) 4 -- _deref_qbuc1=pbuc2 
@@ -720,10 +737,15 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(4) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 4
     // print_uchar(BYTE1(w))
     // [5] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
@@ -751,10 +773,15 @@ print_uint: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [11] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -773,11 +800,11 @@ print_uchar: {
     // [18] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
-    // b&$f
+    // b&0xf
     // [14] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // print_char(print_hextab[b&$f])
+    // print_char(print_hextab[b&0xf])
     // [15] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
     // [16] call print_char
@@ -790,10 +817,15 @@ print_uchar: {
     // [17] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [19] *print_char_cursor#19 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -809,7 +841,30 @@ print_char: {
     // [21] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::uSize#1 // uSize zp[2]:004 (0x04) 4.0
+char print_char::ch#0 // reg byte a 202.0
+char print_char::ch#1 // reg byte a 202.0
+char print_char::ch#2 // reg byte a 1203.0
+char *print_char_cursor#19 // print_char_cursor zp[2]:002 (0x02) 1102.0
+char *print_char_cursor#20 // print_char_cursor zp[2]:002 (0x02) 123.66666666666667
+char *print_char_cursor#26 // print_char_cursor zp[2]:002 (0x02) 37.33333333333333
+char print_uchar::$0 // reg byte a 202.0
+char print_uchar::$2 // reg byte x 202.0
+char print_uchar::b#0 // reg byte x 22.0
+char print_uchar::b#1 // reg byte x 22.0
+char print_uchar::b#2 // reg byte x 56.0
+unsigned int print_uint::w#0 // w zp[2]:004 (0x04) 8.0
+
+zp[2]:002 (0x02) [ print_char_cursor#19 print_char_cursor#26 print_char_cursor#20 ]
+zp[2]:004 (0x04) [ main::uSize#1 print_uint::w#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

@@ -27,8 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 __constant char * const main::BITMAP = (char *)$2000
 char *main::b
@@ -72,6 +70,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::b#3 = main::b#1
@@ -97,7 +96,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::b
 char *main::b#1 // 16.5
 char *main::b#2 // 16.5
@@ -106,24 +104,21 @@ Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
 Complete equivalence classes
 [ main::b#2 main::b#1 ]
-Allocated zp[2]:2 [ main::b#2 main::b#1 ]
+Allocated to zp[2]:002 (0x02) [ main::b#2 main::b#1 ] // 33.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *main::b#2 = $5a [ main::b#2 ] (  [ main::b#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] main::b#1 = -- main::b#2 [ main::b#1 ] (  [ main::b#1 ] { }  ) always clobbers reg byte a 
 Statement [4] if(main::b#1!=main::BITMAP-1) goto main::@1 [ main::b#1 ] (  [ main::b#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::b#2 main::b#1 ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ main::b#2 main::b#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[2]:2 [ main::b#2 main::b#1 ] 
+Uplift Scope [main] 33: zp[2]:002 (0x02) [ main::b#2 main::b#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 601 combination zp[2]:2 [ main::b#2 main::b#1 ] 
+Uplifting [main] best 601 combination zp[2]:002 (0x02) [ main::b#2 main::b#1 ] 
 Uplifting [] best 601 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Range-based for does not recognize symbolic constants.
-// The following should work but gives a not-constant exception
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="forrangesymbolic.prg", type="prg", segments="Program"]
@@ -133,11 +128,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Range-based for does not recognize symbolic constants.
+// The following should work but gives a not-constant exception
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label BITMAP = $2000
+    // variables
+    // variables-zero-page
     .label b = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -176,7 +183,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -193,21 +201,17 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::BITMAP = (char *) 8192
 char *main::b
-char *main::b#1 // b zp[2]:2 16.5
-char *main::b#2 // b zp[2]:2 16.5
+char *main::b#1 // b zp[2]:002 (0x02) 16.5
+char *main::b#2 // b zp[2]:002 (0x02) 16.5
 
-zp[2]:2 [ main::b#2 main::b#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 511
 
-  // File Comments
-// Range-based for does not recognize symbolic constants.
-// The following should work but gives a not-constant exception
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="forrangesymbolic.prg", type="prg", segments="Program"]
@@ -217,11 +221,23 @@ Score: 511
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Range-based for does not recognize symbolic constants.
+// The following should work but gives a not-constant exception
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label BITMAP = $2000
+    // variables
+    // variables-zero-page
     .label b = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = main::BITMAP+$1fff [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -257,5 +273,16 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *main::b#1 // b zp[2]:002 (0x02) 16.5
+char *main::b#2 // b zp[2]:002 (0x02) 16.5
+
+zp[2]:002 (0x02) [ main::b#2 main::b#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

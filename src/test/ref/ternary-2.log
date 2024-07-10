@@ -41,8 +41,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 char main::$0
 char main::$1
 char main::$2
@@ -96,6 +94,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@5
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -123,7 +122,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -139,8 +137,6 @@ Uplifting [main] best 54 combination
 Uplifting [] best 54 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the ternary operator - when the condition is constant
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ternary-2.prg", type="prg", segments="Program"]
@@ -150,11 +146,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests the ternary operator - when the condition is constant
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -173,7 +180,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -186,16 +194,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Tests the ternary operator - when the condition is constant
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ternary-2.prg", type="prg", segments="Program"]
@@ -205,11 +211,22 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests the ternary operator - when the condition is constant
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // main::@1
     // SCREEN[0] = true?'a':'b'
     // [1] *main::SCREEN = 'a' -- _deref_pbuc1=vbuc2 
@@ -225,5 +242,13 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

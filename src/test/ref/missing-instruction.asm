@@ -6,14 +6,33 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label test = 2
-    // volatile unsigned char test
-    lda #0
-    sta.z test
-    // asm
-    sty.z test,x
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+  .label test = 2
+    // [0] main::test = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z test
+  // asm { stytest,x  }
+  sty.z test,x
+  // main::@return
+  // [2] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

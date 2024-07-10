@@ -1,7 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-void main()
-__constant char main::c1 = 4
-char main::c2
-char main::c3
-__constant char main::c3#0 = main::c1*main::c1*2+1 // c3
-

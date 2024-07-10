@@ -12,7 +12,7 @@ main: scope:[main]  from __start::@1
   callexecute *musicInit 
   to:main::@1
 main::@1: scope:[main]  from main
-  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f
   *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = $fd
   *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER
@@ -52,7 +52,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant const char IRQ_RASTER = 1
 __constant void (** const KERNEL_IRQ)() = (void (**)())$314
 __constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
@@ -65,9 +65,6 @@ __constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
 __constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
 __constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-__interrupt(rom_sys_c64) void irq_play()
-void main()
 __constant void (*musicInit)() = (void (*)())MUSIC
 __constant void (*musicPlay)() = (void (*)())MUSIC+3
 
@@ -125,7 +122,7 @@ main: scope:[main]  from
   [6] callexecute *musicInit 
   to:main::@1
 main::@1: scope:[main]  from main
-  [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f
   [9] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = $fd
   [10] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER
@@ -138,8 +135,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__interrupt(rom_sys_c64) void irq_play()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -147,7 +142,7 @@ REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] callexecute *musicPlay  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [2] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS) = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] callexecute *musicInit  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = $fd [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -169,14 +164,6 @@ Uplifting [irq_play] best 122 combination
 Uplifting [] best 122 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A simple SID music player using RASTER IRQ
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="music_irq.prg", type="prg", segments="Program"]
@@ -186,9 +173,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A simple SID music player using RASTER IRQ
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -196,13 +193,13 @@ ASSEMBLER BEFORE OPTIMIZATION
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+  .label IRQ_RASTER = 1
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
   /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   /// The CIA#1: keyboard matrix, joystick #1/#2
@@ -213,10 +210,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label musicInit = MUSIC
   // Pointer to the music play routine
   .label musicPlay = MUSIC+3
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq_play
 // Raster IRQ Routine playing music
+// void irq_play()
 irq_play: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_sys_c64_entry) -- isr_rom_sys_c64_entry 
     // [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_inc__deref_pbuc1 
     inc VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
@@ -239,9 +243,15 @@ irq_play: {
     // interrupt(isr_rom_sys_c64_exit) -- isr_rom_sys_c64_exit 
     jmp $ea31
 }
+  // code segment
+.segment Code
   // main
 // Setup Raster IRQ and initialize SID player
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [6] callexecute *musicInit  -- call__deref_pprc1 
@@ -249,9 +259,9 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
     // Set raster line to $fd
@@ -279,7 +289,7 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $1000 "MUSIC"
 // SID tune at an absolute address
@@ -287,6 +297,7 @@ MUSIC:
 .const music = LoadSid("toiletrensdyr.sid")
     .fill music.size, music.getData(i)
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -302,7 +313,7 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant const char IRQ_RASTER = 1
 __constant void (** const KERNEL_IRQ)() = (void (**)()) 788
 __constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
@@ -315,24 +326,15 @@ __constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
 __constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
 __constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-__interrupt(rom_sys_c64) void irq_play()
-void main()
 __constant void (*musicInit)() = (void (*)())MUSIC
 __constant void (*musicPlay)() = (void (*)())MUSIC+3
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 110
 
-  // File Comments
-// A simple SID music player using RASTER IRQ
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="music_irq.prg", type="prg", segments="Program"]
@@ -342,9 +344,19 @@ Score: 110
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A simple SID music player using RASTER IRQ
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -352,13 +364,13 @@ Score: 110
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+  .label IRQ_RASTER = 1
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
   /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   /// The CIA#1: keyboard matrix, joystick #1/#2
@@ -369,10 +381,17 @@ Score: 110
   .label musicInit = MUSIC
   // Pointer to the music play routine
   .label musicPlay = MUSIC+3
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq_play
 // Raster IRQ Routine playing music
+// void irq_play()
 irq_play: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_sys_c64_entry) -- isr_rom_sys_c64_entry 
     // (VICII->BORDER_COLOR)++;
     // [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_inc__deref_pbuc1 
@@ -396,9 +415,15 @@ irq_play: {
     // interrupt(isr_rom_sys_c64_exit) -- isr_rom_sys_c64_exit 
     jmp $ea31
 }
+  // code segment
+.segment Code
   // main
 // Setup Raster IRQ and initialize SID player
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -406,10 +431,10 @@ main: {
     // [6] callexecute *musicInit  -- call__deref_pprc1 
     jsr musicInit
     // main::@1
-    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+    // [7] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // VICII->CONTROL1 &=$7f
     // [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
@@ -441,12 +466,20 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $1000 "MUSIC"
 // SID tune at an absolute address
 MUSIC:
 .const music = LoadSid("toiletrensdyr.sid")
     .fill music.size, music.getData(i)
+
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
 
 

@@ -1,4 +1,3 @@
-// Tests uninitialized values of variables.
   // Commodore 64 PRG executable file
 .file [name="uninitialized.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,22 +6,42 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const b = 0
+    // File Comments
+// Tests uninitialized values of variables.
+  // Global constants and variables
+
+    // constants
+  .label b = 0
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[0] = b
-    lda #b
-    sta SCREEN
-    // SCREEN[2] = BYTE0(w)
-    lda #0
-    sta SCREEN+2
-    // SCREEN[3] = BYTE1(w)
-    sta SCREEN+3
-    // SCREEN[5] = BYTE0(ptr)
-    sta SCREEN+5
-    // SCREEN[5] = BYTE1(ptr)
-    sta SCREEN+5
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = b -- _deref_pbuc1=vbuc2 
+  lda #b
+  sta SCREEN
+  // [1] *(SCREEN+2) = 0 -- _deref_pbuc1=vbuc2 
+  lda #0
+  sta SCREEN+2
+  // [2] *(SCREEN+3) = 0 -- _deref_pbuc1=vbuc2 
+  sta SCREEN+3
+  // [3] *(SCREEN+5) = 0 -- _deref_pbuc1=vbuc2 
+  sta SCREEN+5
+  // [4] *(SCREEN+5) = 0 -- _deref_pbuc1=vbuc2 
+  sta SCREEN+5
+  // main::@return
+  // [5] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

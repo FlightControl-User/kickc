@@ -1,4 +1,0 @@
-__constant char A[] = kickasm {{ .byte 1, 2, 3
- }}
-void main()
-

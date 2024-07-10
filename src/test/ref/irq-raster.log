@@ -5,7 +5,7 @@ CONTROL FLOW GRAPH SSA
 void main()
 main: scope:[main]  from __start
   asm { sei  }
-  *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
+  *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
   *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   *RASTER = 0
   *IRQ_ENABLE = IRQ_RASTER
@@ -40,7 +40,7 @@ SYMBOL TABLE SSA
 __constant char * const BG_COLOR = (char *)$d020
 __constant const char BLACK = 0
 __constant char * const CIA1_INTERRUPT = (char *)$dc0d
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const IRQ_ENABLE = (char *)$d01a
 __constant const char IRQ_RASTER = 1
 __constant char * const IRQ_STATUS = (char *)$d019
@@ -48,9 +48,6 @@ __constant void (** const KERNEL_IRQ)() = (void (**)())$314
 __constant char * const RASTER = (char *)$d012
 __constant char * const VICII_CONTROL1 = (char *)$d011
 __constant const char WHITE = 1
-void __start()
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
@@ -76,6 +73,8 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -95,7 +94,7 @@ irq::@return: scope:[irq]  from irq
 void main()
 main: scope:[main]  from
   asm { sei  }
-  [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
+  [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
   [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   [7] *RASTER = 0
   [8] *IRQ_ENABLE = IRQ_RASTER
@@ -108,8 +107,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -117,7 +114,7 @@ REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *BG_COLOR = WHITE [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *BG_COLOR = BLACK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *IRQ_STATUS = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] *RASTER = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *IRQ_ENABLE = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -133,8 +130,6 @@ Uplifting [irq] best 104 combination
 Uplifting [] best 104 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A minimal working raster IRQ
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-raster.prg", type="prg", segments="Program"]
@@ -144,11 +139,15 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+  // start-assembler
+  // File Comments
+// A minimal working raster IRQ
+  // Global constants and variables
+  // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   .label KERNEL_IRQ = $314
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -156,10 +155,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
   .label CIA1_INTERRUPT = $dc0d
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // [0] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
     lda #WHITE
@@ -178,13 +184,19 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
-    // [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1_INTERRUPT
     // [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
@@ -212,7 +224,8 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -226,7 +239,7 @@ FINAL SYMBOL TABLE
 __constant char * const BG_COLOR = (char *) 53280
 __constant const char BLACK = 0
 __constant char * const CIA1_INTERRUPT = (char *) 56333
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const IRQ_ENABLE = (char *) 53274
 __constant const char IRQ_RASTER = 1
 __constant char * const IRQ_STATUS = (char *) 53273
@@ -234,16 +247,13 @@ __constant void (** const KERNEL_IRQ)() = (void (**)()) 788
 __constant char * const RASTER = (char *) 53266
 __constant char * const VICII_CONTROL1 = (char *) 53265
 __constant const char WHITE = 1
-__interrupt(rom_min_c64) void irq()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 98
 
-  // File Comments
-// A minimal working raster IRQ
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-raster.prg", type="prg", segments="Program"]
@@ -253,11 +263,15 @@ Score: 98
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+  // start-assembler
+  // File Comments
+// A minimal working raster IRQ
+  // Global constants and variables
+  // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   .label KERNEL_IRQ = $314
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -265,10 +279,17 @@ Score: 98
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
   .label CIA1_INTERRUPT = $dc0d
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // *BG_COLOR = WHITE
     // [0] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
@@ -289,15 +310,21 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
-    // *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+    // [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1_INTERRUPT
     // *VICII_CONTROL1 |=$80
     // [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
@@ -329,5 +356,13 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

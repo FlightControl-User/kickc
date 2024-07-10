@@ -88,8 +88,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void line(char x0 , char x1)
 bool line::$0
 bool line::$2
 char line::x
@@ -110,13 +108,11 @@ char line::x1#2
 char line::x1#3
 char line::x1#4
 char line::x1#5
-void main()
 bool main::$0
 char main::i
 char main::i#0
 char main::i#1
 char main::i#2
-void plot(char x)
 number plot::$0
 char plot::idx
 char plot::idx#0
@@ -211,6 +207,7 @@ Adding NOP phi() at start of line::@1
 CALL GRAPH
 Calls in [main] to line:7 
 Calls in [line] to plot:16 
+Calls in [plot] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [9] main::i#3 = main::i#1
@@ -275,17 +272,14 @@ plot::@return: scope:[plot]  from plot
 
 
 VARIABLE REGISTER WEIGHTS
-void line(char x0 , char x1)
 char line::x
 char line::x#1 // 20002.0
 char line::x#2 // 10001.0
 char line::x0
 char line::x1
-void main()
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 18.333333333333332
-void plot(char x)
 char plot::$0 // 200002.0
 char plot::idx
 char plot::idx#0 // 150001.5
@@ -304,26 +298,26 @@ Complete equivalence classes
 [ plot::x#1 ]
 [ plot::idx#0 ]
 [ plot::$0 ]
-Allocated zp[1]:2 [ plot::$0 ]
-Allocated zp[1]:3 [ plot::idx#0 ]
-Allocated zp[1]:4 [ plot::x#1 ]
-Allocated zp[1]:5 [ line::x#2 line::x#1 ]
-Allocated zp[1]:6 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ plot::$0 ] // 200002.0
+Allocated to zp[1]:003 (0x03) [ plot::idx#0 ] // 150001.5
+Allocated to zp[1]:004 (0x04) [ plot::x#1 ] // 110002.0
+Allocated to zp[1]:005 (0x05) [ line::x#2 line::x#1 ] // 30003.0
+Allocated to zp[1]:006 (0x06) [ main::i#2 main::i#1 ] // 34.83333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] SCREEN[main::i#2] = 0 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::i#2 main::i#1 ]
 Statement [2] plots[main::i#2] = main::i#2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [3] SCREEN[main::i#2] = 0 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:6 [ main::i#2 main::i#1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ line::x#2 line::x#1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ plot::x#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ plot::idx#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ plot::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::i#2 main::i#1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ line::x#2 line::x#1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ plot::x#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ plot::idx#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ plot::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 200,002: zp[1]:2 [ plot::$0 ] 150,001.5: zp[1]:3 [ plot::idx#0 ] 110,002: zp[1]:4 [ plot::x#1 ] 
-Uplift Scope [line] 30,003: zp[1]:5 [ line::x#2 line::x#1 ] 
-Uplift Scope [main] 34.83: zp[1]:6 [ main::i#2 main::i#1 ] 
+Uplift Scope [plot] 200,002: zp[1]:002 (0x02) [ plot::$0 ] 150,001.5: zp[1]:003 (0x03) [ plot::idx#0 ] 110,002: zp[1]:004 (0x04) [ plot::x#1 ] 
+Uplift Scope [line] 30,003: zp[1]:005 (0x05) [ line::x#2 line::x#1 ] 
+Uplift Scope [main] 34.83: zp[1]:006 (0x06) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [plot] best 4356 combination reg byte a [ plot::$0 ] reg byte y [ plot::idx#0 ] reg byte x [ plot::x#1 ] 
@@ -332,7 +326,6 @@ Uplifting [main] best 3006 combination reg byte x [ main::i#2 main::i#1 ]
 Uplifting [] best 3006 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-identification.prg", type="prg", segments="Program"]
@@ -342,12 +335,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label plots = $1000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -382,11 +385,16 @@ main: {
     jsr line
     jmp __b2_from___b2
 }
+  // code segment
+.segment Code
   // line
 // void line(char x0, char x1)
 line: {
+    // constants
     .const x0 = 0
     .const x1 = $a
+    // variables
+    // variables-zero-page
     // [9] phi from line to line::@1 [phi:line->line::@1]
   __b1_from_line:
     // [9] phi line::x#2 = line::x0#0 [phi:line->line::@1#0] -- vbuxx=vbuc1 
@@ -417,9 +425,14 @@ line: {
     // [9] phi line::x#2 = line::x#1 [phi:line::@3->line::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__register(X) char x)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     // [15] plot::idx#0 = plots[plot::x#1] -- vbuyy=pbuc1_derefidx_vbuxx 
     ldy plots,x
     // [16] plot::$0 = SCREEN[plot::idx#0] + 1 -- vbuaa=pbuc1_derefidx_vbuyy_plus_1 
@@ -434,7 +447,8 @@ plot: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -463,7 +477,6 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void line(char x0 , char x1)
 char line::x
 char line::x#1 // reg byte x 20002.0
 char line::x#2 // reg byte x 10001.0
@@ -471,11 +484,9 @@ char line::x0
 __constant char line::x0#0 = 0 // x0
 char line::x1
 __constant char line::x1#0 = $a // x1
-void main()
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#2 // reg byte x 18.333333333333332
-void plot(char x)
 char plot::$0 // reg byte a 200002.0
 char plot::idx
 char plot::idx#0 // reg byte y 150001.5
@@ -483,17 +494,12 @@ char plot::x
 char plot::x#1 // reg byte x 110002.0
 __constant char * const plots = (char *) 4096
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ line::x#2 line::x#1 ]
-reg byte x [ plot::x#1 ]
-reg byte y [ plot::idx#0 ]
-reg byte a [ plot::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2013
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-identification.prg", type="prg", segments="Program"]
@@ -503,12 +509,22 @@ Score: 2013
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label plots = $1000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -539,11 +555,16 @@ main: {
     jsr line
     jmp __b2
 }
+  // code segment
+.segment Code
   // line
 // void line(char x0, char x1)
 line: {
+    // constants
     .const x0 = 0
     .const x1 = $a
+    // variables
+    // variables-zero-page
     // [9] phi from line to line::@1 [phi:line->line::@1]
     // [9] phi line::x#2 = line::x0#0 [phi:line->line::@1#0] -- vbuxx=vbuc1 
     ldx #x0
@@ -571,9 +592,14 @@ line: {
     // [9] phi line::x#2 = line::x#1 [phi:line::@3->line::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__register(X) char x)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     // byte idx = plots[x]
     // [15] plot::idx#0 = plots[plot::x#1] -- vbuyy=pbuc1_derefidx_vbuxx 
     ldy plots,x
@@ -590,5 +616,20 @@ plot: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char line::x#1 // reg byte x 20002.0
+char line::x#2 // reg byte x 10001.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 18.333333333333332
+char plot::$0 // reg byte a 200002.0
+char plot::idx#0 // reg byte y 150001.5
+char plot::x#1 // reg byte x 110002.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

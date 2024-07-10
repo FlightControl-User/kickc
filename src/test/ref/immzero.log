@@ -30,8 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 unsigned int main::$0
 bool main::$1
 char main::j
@@ -73,6 +71,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [6] main::w#3 = main::w#1
@@ -100,7 +99,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::j
 char main::j#1 // 16.5
 char main::j#2 // 16.5
@@ -114,26 +112,24 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::w#2 main::w#1 ]
 [ main::j#2 main::j#1 ]
-Allocated zp[1]:2 [ main::j#2 main::j#1 ]
-Allocated zp[2]:3 [ main::w#2 main::w#1 ]
+Allocated to zp[1]:002 (0x02) [ main::j#2 main::j#1 ] // 33.0
+Allocated to zp[2]:003 (0x03) [ main::w#2 main::w#1 ] // 29.333333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::w#1 = main::w#2 + main::j#2 [ main::j#2 main::w#1 ] (  [ main::j#2 main::w#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::j#2 main::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::j#2 main::j#1 ]
 Statement [2] main::w#1 = main::w#2 + main::j#2 [ main::j#2 main::w#1 ] (  [ main::j#2 main::w#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:3 [ main::w#2 main::w#1 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ main::j#2 main::j#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ main::w#2 main::w#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ main::j#2 main::j#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::j#2 main::j#1 ] 29.33: zp[2]:3 [ main::w#2 main::w#1 ] 
+Uplift Scope [main] 33: zp[1]:002 (0x02) [ main::j#2 main::j#1 ] 29.33: zp[2]:003 (0x03) [ main::w#2 main::w#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 456 combination reg byte x [ main::j#2 main::j#1 ] zp[2]:3 [ main::w#2 main::w#1 ] 
+Uplifting [main] best 456 combination reg byte x [ main::j#2 main::j#1 ] zp[2]:003 (0x03) [ main::w#2 main::w#1 ] 
 Uplifting [] best 456 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::w#2 main::w#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::w#2 main::w#1 ] // 29.333333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that immediate zero values are reused - even when assigning to words
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="immzero.prg", type="prg", segments="Program"]
@@ -143,10 +139,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that immediate zero values are reused - even when assigning to words
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -184,7 +191,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -203,23 +211,19 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
 char main::j
 char main::j#1 // reg byte x 16.5
 char main::j#2 // reg byte x 16.5
 unsigned int main::w
-unsigned int main::w#1 // w zp[2]:2 7.333333333333333
-unsigned int main::w#2 // w zp[2]:2 22.0
+unsigned int main::w#1 // w zp[2]:002 (0x02) 7.333333333333333
+unsigned int main::w#2 // w zp[2]:002 (0x02) 22.0
 
-zp[2]:2 [ main::w#2 main::w#1 ]
-reg byte x [ main::j#2 main::j#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 346
 
-  // File Comments
-// Tests that immediate zero values are reused - even when assigning to words
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="immzero.prg", type="prg", segments="Program"]
@@ -229,10 +233,21 @@ Score: 346
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that immediate zero values are reused - even when assigning to words
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::j#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -266,5 +281,18 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::j#1 // reg byte x 16.5
+char main::j#2 // reg byte x 16.5
+unsigned int main::w#1 // w zp[2]:002 (0x02) 7.333333333333333
+unsigned int main::w#2 // w zp[2]:002 (0x02) 22.0
+
+zp[2]:002 (0x02) [ main::w#2 main::w#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

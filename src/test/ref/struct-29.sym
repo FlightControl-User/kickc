@@ -1,6 +1,0 @@
-__constant char OFFSET_STRUCT_POINT_INITIALS = 1
-__constant char * const SCREEN = (char *) 1024
-void main()
-__loadstore struct Point point1 = { x: 2, initials: { 'j', 'g' } } // mem[3]
-
-mem[3] [ point1 ]

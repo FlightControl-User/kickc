@@ -433,7 +433,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testInlineAsmUsesProblem2() throws IOException {
-      compileAndCompare("inline-asm-uses-problem-2.c");
+      assertError("inline-asm-uses-problem-2.c", "This zero page variable is conflicting with an already allocated zero page address", false);
    }
 
    @Test
@@ -448,7 +448,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testZpReserveCoalesceProblem() throws IOException {
-      compileAndCompare("zp-reserve-coalesce-problem.c");
+      assertError("zp-reserve-coalesce-problem.c", "This zero page variable is conflicting", false);
    }
 
    @Test
@@ -1594,7 +1594,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testBankedStackCase2Close0() throws IOException {
-      assertError("call-banked-stack-case-2-close-0.c", "Stack Call procedure not supported in banked mode");
+      compileAndCompare("call-banked-stack-case-2-close-0.c");
    }
 
    @Test

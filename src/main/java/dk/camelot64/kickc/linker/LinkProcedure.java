@@ -1,0 +1,317 @@
+package dk.camelot64.kickc.linker;
+
+/**
+ * Represents a procedure in the linker.
+ * This class manages the attributes and zero-page information for a procedure.
+ */
+public class LinkProcedure {
+
+    /** The name of the procedure. */
+    private final String linkProcedureName;
+
+    /** The name of the library containing the procedure. */
+    private final String linkLibraryName;
+
+    /** Indicates whether the procedure is exported. */
+    private boolean exported;
+
+    /** Indicates whether the procedure hosts an interrupt routine */
+    private boolean interrupt;
+
+    /** The allocated level of the procedure. */
+    private int allocatedLevel;
+
+    /** The zero-page variables, which are parameters, local values, and return values for the procedure using zero-page. */
+    private LinkZpVariables zpVariables;
+
+    /** The assembly code to be executed at the beginning of the procedure. */
+    private String asmBegin;
+
+    /** The assembly constants used in the procedure. */
+    private String asmConstants;
+
+    /** The assembly variables used in the procedure. */
+    private String asmVariables;
+
+    /** The assembly code to be executed at the end of the procedure. */
+    private String asmEnd;
+
+    /** Indicates whether the procedure is called. */
+    private boolean called;
+
+    /**
+     * Constructs a new LinkProcedure instance with the specified name, library name, and export status.
+     *
+     * @param procedureName the name of the procedure
+     * @param libraryName the name of the library containing the procedure
+     */
+    public LinkProcedure(String procedureName, String libraryName) {
+        this.linkProcedureName = procedureName;
+        this.linkLibraryName = libraryName;
+        zpVariables = new LinkZpVariables();
+        this.exported = false;
+        this.interrupt = false;
+        allocatedLevel = -1;
+        called = false;
+    }
+
+    /**
+     * Checks if this procedure equals the specified procedure name and library name.
+     *
+     * @param linkProcedureName the name of the procedure to compare
+     * @param linkLibraryName the name of the library to compare
+     * @return true if the procedure name and library name match, false otherwise
+     */
+    public boolean equals(String linkProcedureName, String linkLibraryName) {
+        if (this.linkProcedureName.equals(linkProcedureName)) {
+            if (linkLibraryName == null) {
+                return this.linkLibraryName == null;
+            } else {
+                return linkLibraryName.equals(this.linkLibraryName);
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Adds a zero-page variable to this procedure.
+     *
+     * @param label the label of the zero-page variable
+     * @param zpVariable the zero-page variable to add
+     */
+    public void addZpVariable(String label, LinkZpVariable zpVariable) {
+        zpVariables.addLinkZpVariable(label, zpVariable);
+    }
+
+    /**
+     * Updates a zero-page variable for this procedure.
+     *
+     * @param oldZpVariable the old zero-page variable to be replaced.
+     * @param address the address of the zero-page variable
+     */
+    public void updateZpVariableAddress(LinkZpVariable oldZpVariable, int address) {
+        int size = oldZpVariable.getSize();
+        boolean hardcoded = oldZpVariable.isHardcoded();
+        LinkLibrary oldZpVariableLinkLibrary = oldZpVariable.getLinkLibrary();
+        String oldZpVariableLabel = oldZpVariable.getLabel();
+        LinkZpVariable newZpVariable = new LinkZpVariable(oldZpVariableLinkLibrary, oldZpVariableLabel, address, size, hardcoded);
+        addZpVariable(oldZpVariableLabel, newZpVariable);
+    }
+
+    /**
+     * Sets the zero-page variables for this procedure.
+     *
+     * @param linkZpVariables the zero-page variables to set
+     */
+    public void setZpVariables(LinkZpVariables linkZpVariables) {
+        this.zpVariables = linkZpVariables;
+    }
+
+    /**
+     * Gets a zero-page variable by its label.
+     *
+     * @param linkZpVariableLabel the label of the zero-page variable
+     * @return the zero-page variable with the specified label
+     */
+    public LinkZpVariable getZpVariable(String linkZpVariableLabel) {
+        return this.zpVariables.getLinkZpVariable(linkZpVariableLabel);
+    }
+
+    /**
+     * Gets the zero-page variables for this procedure.
+     *
+     * @return the zero-page variables
+     */
+    public LinkZpVariables getZpVariables() {
+        return zpVariables;
+    }
+
+    /**
+     * Sets the assembly code to be executed at the beginning of the procedure.
+     *
+     * @param asmBegin the assembly code to set
+     */
+    public void setAsmBegin(String asmBegin) {
+        this.asmBegin = asmBegin;
+    }
+
+    /**
+     * Sets the assembly constants used in the procedure.
+     *
+     * @param asmConstants the assembly constants to set
+     */
+    public void setAsmConstants(String asmConstants) {
+        this.asmConstants = asmConstants;
+    }
+
+    /**
+     * Sets the assembly variables used in the procedure.
+     *
+     * @param asmVariables the assembly variables to set
+     */
+    public void setAsmVariables(String asmVariables) {
+        this.asmVariables = asmVariables;
+    }
+
+    /**
+     * Sets the assembly code to be executed at the end of the procedure.
+     *
+     * @param asmEnd the assembly code to set
+     */
+    public void setAsmEnd(String asmEnd) {
+        this.asmEnd = asmEnd;
+    }
+
+    /**
+     * Gets the assembly code to be executed at the beginning of the procedure.
+     *
+     * @return the assembly code to be executed at the beginning
+     */
+    public String getAsmBegin() {
+        return asmBegin;
+    }
+
+    /**
+     * Gets the assembly constants used in the procedure.
+     *
+     * @return the assembly constants
+     */
+    public String getAsmConstants() {
+        return asmConstants;
+    }
+
+    /**
+     * Gets the assembly code to be executed at the end of the procedure.
+     *
+     * @return the assembly code to be executed at the end
+     */
+    public String getAsmEnd() {
+        return asmEnd;
+    }
+
+    /**
+     * Gets the assembly variables used in the procedure.
+     *
+     * @return the assembly variables
+     */
+    public String getAsmVariables() {
+        return asmVariables;
+    }
+
+    /**
+     * Gets the name of the procedure.
+     *
+     * @return the name of the procedure
+     */
+    public String getLinkProcedureName() {
+        return linkProcedureName;
+    }
+
+    /**
+     * Gets the name of the library containing the procedure.
+     *
+     * @return the name of the library containing the procedure
+     */
+    public String getLinkLibraryName() {
+        return linkLibraryName;
+    }
+
+    /**
+     * Gets the full name of the procedure including the library name.
+     *
+     * @return the full name of the procedure including the library name
+     */
+    public String getLinkProcedureLibraryName() {
+        return ((linkLibraryName == null) ? "" : linkLibraryName + ".") + linkProcedureName;
+    }
+
+    /**
+     * Sets whether the procedure is called.
+     *
+     * @param called true if the procedure is called, false otherwise
+     */
+    public void setCalled(boolean called) {
+        this.called = called;
+    }
+
+    /**
+     * Checks whether the procedure is called.
+     *
+     * @return true if the procedure is called, false otherwise
+     */
+    public boolean isCalled() {
+        return called;
+    }
+
+    /**
+     * Checks whether the procedure has an allocated level.
+     *
+     * @return true if the procedure has an allocated level, false otherwise
+     */
+    public boolean isAllocatedLevel() {
+        return allocatedLevel != -1;
+    }
+
+    /**
+     * Gets the allocated level of the procedure.
+     *
+     * @return the allocated level of the procedure
+     */
+    public int getAllocatedLevel() {
+        return allocatedLevel;
+    }
+
+    /**
+     * Sets the allocated level of the procedure.
+     *
+     * @param allocatedLevel the allocated level to set
+     */
+    public void setAllocatedLevel(int allocatedLevel) {
+        this.allocatedLevel = allocatedLevel;
+    }
+
+    /**
+     * Checks whether the procedure is exported.
+     *
+     * @return true if the procedure is exported, false otherwise
+     */
+    public boolean isExported() {
+        return exported;
+    }
+
+    /**
+     * Sets the procedure flagged as exported.
+     * @param exported true indicates the procedure is exported.
+     */
+    public void setExported(boolean exported) {
+        this.exported = exported;
+    }
+
+    /**
+     * Checks if the procedure is an interrupt service routine.
+     * @return true indicates the procedure is an interrupt service routine.
+     */
+    public boolean isInterrupt() {
+        return interrupt;
+    }
+
+    /**
+     * Sets the procedure as an interrupt service routine.
+     * @param interrupt true indicates the procedure is an interrupt service routine.
+     */
+    public void setInterrupt(boolean interrupt) {
+        this.interrupt = interrupt;
+    }
+
+    /**
+     * Returns a string representation of the link procedure.
+     *
+     * @return the full name of the procedure including the library name and zero-page information
+     */
+    @Override
+    public String toString() {
+        return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName +
+                " " +
+                getZpVariables().toString();
+    }
+}

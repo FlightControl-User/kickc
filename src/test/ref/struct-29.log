@@ -29,8 +29,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_INITIALS = 1
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 __loadstore struct Point point1 = { x: 2, initials: { 'j', 'g' } }
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *((char *)&point1+OFFSET_STRUCT_POINT_X)
@@ -71,6 +69,7 @@ Finalized unsigned number type (char) 2
 Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -89,14 +88,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore struct Point point1 = { x: 2, initials: { 'j', 'g' } }
 
 Initial phi equivalence classes
 Added variable point1 to live range equivalence class [ point1 ]
 Complete equivalence classes
 [ point1 ]
-Allocated mem[3] [ point1 ]
+Allocated to mem[3] [ point1 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *SCREEN = *((char *)&point1) [ point1 ] (  [ point1 ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+1) = *((char *)&point1+OFFSET_STRUCT_POINT_INITIALS) [ point1 ] (  [ point1 ] { }  ) always clobbers reg byte a 
@@ -113,8 +111,6 @@ Uplifting [main] best 33 combination
 Uplifting [] best 33 combination mem[3] [ point1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with C-Standard behavior - global main-mem struct should be initialized in data, not code
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-29.prg", type="prg", segments="Program"]
@@ -124,12 +120,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_INITIALS = 1
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - global main-mem struct should be initialized in data, not code
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_INITIALS = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *((char *)&point1) -- _deref_pbuc1=_deref_pbuc2 
     lda point1
     sta SCREEN
@@ -145,9 +152,10 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point1: .byte 2, 'j', 'g'
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -158,17 +166,14 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_INITIALS = 1
 __constant char * const SCREEN = (char *) 1024
-void main()
 __loadstore struct Point point1 = { x: 2, initials: { 'j', 'g' } } // mem[3]
 
-mem[3] [ point1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Minimal struct with C-Standard behavior - global main-mem struct should be initialized in data, not code
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-29.prg", type="prg", segments="Program"]
@@ -178,12 +183,23 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_INITIALS = 1
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - global main-mem struct should be initialized in data, not code
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_INITIALS = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = point1.x
     // [0] *SCREEN = *((char *)&point1) -- _deref_pbuc1=_deref_pbuc2 
     lda point1
@@ -201,7 +217,15 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point1: .byte 2, 'j', 'g'
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -76,12 +76,9 @@ __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant struct Point * const SCREEN = (struct Point *)$400
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 __loadstore struct Point main::p1
 __constant char main::p2_x = 3
 __constant char main::p2_y = 4
-void print1(char p_x , char p_y , char idx)
 char print1::$0
 char print1::idx
 char print1::idx#0
@@ -96,7 +93,6 @@ char print1::p_y
 char print1::p_y#0
 char print1::p_y#1
 char print1::p_y#2
-void print2(char p_x , char p_y , char idx)
 char print2::$0
 char print2::idx
 char print2::idx#0
@@ -179,6 +175,8 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@4
 CALL GRAPH
 Calls in [main] to print1:5 print2:10 print1:12 print2:14 
+Calls in [print1] to 
+Calls in [print2] to 
 
 Created 6 initial phi equivalence classes
 Coalesced [3] print1::p_x#3 = print1::p_x#0
@@ -244,9 +242,7 @@ print2::@return: scope:[print2]  from print2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore struct Point main::p1
-void print1(char p_x , char p_y , char idx)
 char print1::$0 // 16.5
 char print1::idx
 char print1::idx#2 // 11.0
@@ -257,7 +253,6 @@ char print1::p_x#2 // 6.5
 char print1::p_y
 char print1::p_y#0 // 4.0
 char print1::p_y#2 // 4.333333333333333
-void print2(char p_x , char p_y , char idx)
 char print2::$0 // 16.5
 char print2::idx
 char print2::idx#2 // 11.0
@@ -289,28 +284,28 @@ Complete equivalence classes
 [ print1::$0 ]
 [ print2::$0 ]
 [ main::p1 ]
-Allocated zp[1]:2 [ print1::$0 ]
-Allocated zp[1]:3 [ print2::$0 ]
-Allocated zp[1]:4 [ print1::idx#2 ]
-Allocated zp[1]:5 [ print2::idx#2 ]
-Allocated zp[1]:6 [ print1::p_x#2 print1::p_x#0 ]
-Allocated zp[1]:7 [ print2::p_x#2 print2::p_x#0 ]
-Allocated zp[1]:8 [ print1::p_y#2 print1::p_y#0 ]
-Allocated zp[1]:9 [ print2::p_y#2 print2::p_y#0 ]
-Allocated zp[2]:10 [ main::p1 ]
+Allocated to zp[1]:002 (0x02) [ print1::$0 ] // 16.5
+Allocated to zp[1]:003 (0x03) [ print2::$0 ] // 16.5
+Allocated to zp[1]:004 (0x04) [ print1::idx#2 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ print2::idx#2 ] // 11.0
+Allocated to zp[1]:006 (0x06) [ print1::p_x#2 print1::p_x#0 ] // 8.5
+Allocated to zp[1]:007 (0x07) [ print2::p_x#2 print2::p_x#0 ] // 8.5
+Allocated to zp[1]:008 (0x08) [ print1::p_y#2 print1::p_y#0 ] // 8.333333333333332
+Allocated to zp[1]:009 (0x09) [ print2::p_y#2 print2::p_y#0 ] // 8.333333333333332
+Allocated to zp[2]:010 (0x0a) [ main::p1 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ main::p1 ] (  [ main::p1 ] { { print1::p_x#0 = print1::p_x#2 } { print1::p_y#0 = print1::p_y#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [13] print1::$0 = print1::idx#2 << 1 [ print1::p_x#2 print1::p_y#2 print1::$0 ] ( print1:3 [ main::p1 print1::p_x#2 print1::p_y#2 print1::$0 ] { { print1::p_x#0 = print1::p_x#2 } { print1::p_y#0 = print1::p_y#2 } }  print1:8 [ print1::p_x#2 print1::p_y#2 print1::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ print1::p_x#2 print1::p_x#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ print1::p_y#2 print1::p_y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ print1::p_x#2 print1::p_x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ print1::p_y#2 print1::p_y#0 ]
 Statement [14] ((char *)SCREEN)[print1::$0] = print1::p_x#2 [ print1::p_y#2 print1::$0 ] ( print1:3 [ main::p1 print1::p_y#2 print1::$0 ] { { print1::p_x#0 = print1::p_x#2 } { print1::p_y#0 = print1::p_y#2 } }  print1:8 [ print1::p_y#2 print1::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ print1::$0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ print1::$0 ]
 Statement [15] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print1::$0] = print1::p_y#2 [ ] ( print1:3 [ main::p1 ] { { print1::p_x#0 = print1::p_x#2 } { print1::p_y#0 = print1::p_y#2 } }  print1:8 [ ] { }  ) always clobbers reg byte a 
 Statement [18] print2::$0 = print2::idx#2 << 1 [ print2::p_x#2 print2::p_y#2 print2::$0 ] ( print2:6 [ print2::p_x#2 print2::p_y#2 print2::$0 ] { { print2::p_x#0 = print2::p_x#2 } { print2::p_y#0 = print2::p_y#2 } }  print2:10 [ print2::p_x#2 print2::p_y#2 print2::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ print2::p_x#2 print2::p_x#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ print2::p_y#2 print2::p_y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ print2::p_x#2 print2::p_x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ print2::p_y#2 print2::p_y#0 ]
 Statement [19] ((char *)SCREEN)[print2::$0] = print2::p_x#2 [ print2::p_y#2 print2::$0 ] ( print2:6 [ print2::p_y#2 print2::$0 ] { { print2::p_x#0 = print2::p_x#2 } { print2::p_y#0 = print2::p_y#2 } }  print2:10 [ print2::p_y#2 print2::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ print2::$0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ print2::$0 ]
 Statement [20] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print2::$0] = print2::p_y#2 [ ] ( print2:6 [ ] { { print2::p_x#0 = print2::p_x#2 } { print2::p_y#0 = print2::p_y#2 } }  print2:10 [ ] { }  ) always clobbers reg byte a 
 Statement [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ main::p1 ] (  [ main::p1 ] { { print1::p_x#0 = print1::p_x#2 } { print1::p_y#0 = print1::p_y#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [13] print1::$0 = print1::idx#2 << 1 [ print1::p_x#2 print1::p_y#2 print1::$0 ] ( print1:3 [ main::p1 print1::p_x#2 print1::p_y#2 print1::$0 ] { { print1::p_x#0 = print1::p_x#2 } { print1::p_y#0 = print1::p_y#2 } }  print1:8 [ print1::p_x#2 print1::p_y#2 print1::$0 ] { }  ) always clobbers reg byte a 
@@ -319,42 +314,39 @@ Statement [15] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print1::$0] = print1::p_y#
 Statement [18] print2::$0 = print2::idx#2 << 1 [ print2::p_x#2 print2::p_y#2 print2::$0 ] ( print2:6 [ print2::p_x#2 print2::p_y#2 print2::$0 ] { { print2::p_x#0 = print2::p_x#2 } { print2::p_y#0 = print2::p_y#2 } }  print2:10 [ print2::p_x#2 print2::p_y#2 print2::$0 ] { }  ) always clobbers reg byte a 
 Statement [19] ((char *)SCREEN)[print2::$0] = print2::p_x#2 [ print2::p_y#2 print2::$0 ] ( print2:6 [ print2::p_y#2 print2::$0 ] { { print2::p_x#0 = print2::p_x#2 } { print2::p_y#0 = print2::p_y#2 } }  print2:10 [ print2::p_y#2 print2::$0 ] { }  ) always clobbers reg byte a 
 Statement [20] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print2::$0] = print2::p_y#2 [ ] ( print2:6 [ ] { { print2::p_x#0 = print2::p_x#2 } { print2::p_y#0 = print2::p_y#2 } }  print2:10 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ print1::idx#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ print1::p_x#2 print1::p_x#0 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ print1::p_y#2 print1::p_y#0 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ print2::idx#2 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ print2::p_x#2 print2::p_x#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ print2::p_y#2 print2::p_y#0 ] : zp[1]:9 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ print1::$0 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ print2::$0 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[2]:10 [ main::p1 ] : zp[2]:10 , 
+Potential registers zp[1]:004 (0x04) [ print1::idx#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ print1::p_x#2 print1::p_x#0 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ print1::p_y#2 print1::p_y#0 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ print2::idx#2 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ print2::p_x#2 print2::p_x#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ print2::p_y#2 print2::p_y#0 ] : zp[1]:009 (0x09) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ print1::$0 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ print2::$0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[2]:010 (0x0a) [ main::p1 ] : zp[2]:010 (0x0a) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print1] 16.5: zp[1]:2 [ print1::$0 ] 11: zp[1]:4 [ print1::idx#2 ] 8.5: zp[1]:6 [ print1::p_x#2 print1::p_x#0 ] 8.33: zp[1]:8 [ print1::p_y#2 print1::p_y#0 ] 
-Uplift Scope [print2] 16.5: zp[1]:3 [ print2::$0 ] 11: zp[1]:5 [ print2::idx#2 ] 8.5: zp[1]:7 [ print2::p_x#2 print2::p_x#0 ] 8.33: zp[1]:9 [ print2::p_y#2 print2::p_y#0 ] 
+Uplift Scope [print1] 16.5: zp[1]:002 (0x02) [ print1::$0 ] 11: zp[1]:004 (0x04) [ print1::idx#2 ] 8.5: zp[1]:006 (0x06) [ print1::p_x#2 print1::p_x#0 ] 8.33: zp[1]:008 (0x08) [ print1::p_y#2 print1::p_y#0 ] 
+Uplift Scope [print2] 16.5: zp[1]:003 (0x03) [ print2::$0 ] 11: zp[1]:005 (0x05) [ print2::idx#2 ] 8.5: zp[1]:007 (0x07) [ print2::p_x#2 print2::p_x#0 ] 8.33: zp[1]:009 (0x09) [ print2::p_y#2 print2::p_y#0 ] 
 Uplift Scope [Point] 
-Uplift Scope [main] 0: zp[2]:10 [ main::p1 ] 
+Uplift Scope [main] 0: zp[2]:010 (0x0a) [ main::p1 ] 
 Uplift Scope [] 
 
-Uplifting [print1] best 177 combination zp[1]:2 [ print1::$0 ] reg byte a [ print1::idx#2 ] reg byte y [ print1::p_x#2 print1::p_x#0 ] reg byte x [ print1::p_y#2 print1::p_y#0 ] 
+Uplifting [print1] best 177 combination zp[1]:002 (0x02) [ print1::$0 ] reg byte a [ print1::idx#2 ] reg byte y [ print1::p_x#2 print1::p_x#0 ] reg byte x [ print1::p_y#2 print1::p_y#0 ] 
 Limited combination testing to 100 combinations of 108 possible.
-Uplifting [print2] best 154 combination zp[1]:3 [ print2::$0 ] reg byte a [ print2::idx#2 ] reg byte y [ print2::p_x#2 print2::p_x#0 ] reg byte x [ print2::p_y#2 print2::p_y#0 ] 
+Uplifting [print2] best 154 combination zp[1]:003 (0x03) [ print2::$0 ] reg byte a [ print2::idx#2 ] reg byte y [ print2::p_x#2 print2::p_x#0 ] reg byte x [ print2::p_y#2 print2::p_y#0 ] 
 Limited combination testing to 100 combinations of 108 possible.
 Uplifting [Point] best 154 combination 
-Uplifting [main] best 154 combination zp[2]:10 [ main::p1 ] 
+Uplifting [main] best 154 combination zp[2]:010 (0x0a) [ main::p1 ] 
 Uplifting [] best 154 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ print1::$0 ]
-Uplifting [print1] best 154 combination zp[1]:2 [ print1::$0 ] 
-Attempting to uplift remaining variables inzp[1]:3 [ print2::$0 ]
-Uplifting [print2] best 154 combination zp[1]:3 [ print2::$0 ] 
-Coalescing zero page register [ zp[1]:3 [ print2::$0 ] ] with [ zp[1]:2 [ print1::$0 ] ]
-Allocated (was zp[1]:3) zp[1]:2 [ print2::$0 print1::$0 ]
-Allocated (was zp[2]:10) zp[2]:3 [ main::p1 ]
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ print1::$0 ]
+Uplifting [print1] best 154 combination zp[1]:002 (0x02) [ print1::$0 ] 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ print2::$0 ]
+Uplifting [print2] best 154 combination zp[1]:003 (0x03) [ print2::$0 ] 
+Coalescing zero page register [ zp[1]:003 (0x03) [ print2::$0 ] ] with [ zp[1]:002 (0x02) [ print1::$0 ] ]
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ print2::$0 print1::$0 ] // 33.0
+Re-allocated zp[2]:010 (0x0a) to zp[2]:003 (0x03) [ main::p1 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test combining unwind structs with classic structs
-// Function calls parameter passing
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-unwinding-2.prg", type="prg", segments="Program"]
@@ -364,15 +356,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Test combining unwind structs with classic structs
+// Function calls parameter passing
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const p2_x = 3
     .const p2_y = 4
+    // variables
+    // variables-zero-page
     .label p1 = 3
     // [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_POINT
@@ -448,20 +452,25 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // print1
 // Function taking unwound struct as parameter
 // void print1(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print1: {
-    .label __0 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label print1__0 = 2
     // [13] print1::$0 = print1::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print1__0
     // [14] ((char *)SCREEN)[print1::$0] = print1::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print1__0
     sta SCREEN,y
     // [15] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print1::$0] = print1::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
-    ldy.z __0
+    ldy.z print1__0
     txa
     sta SCREEN+OFFSET_STRUCT_POINT_Y,y
     jmp __breturn
@@ -470,20 +479,25 @@ print1: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // print2
 // Function taking classic struct as parameter
 // void print2(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print2: {
-    .label __0 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label print2__0 = 2
     // [18] print2::$0 = print2::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print2__0
     // [19] ((char *)SCREEN)[print2::$0] = print2::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print2__0
     sta SCREEN,y
     // [20] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print2::$0] = print2::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
-    ldy.z __0
+    ldy.z print2__0
     txa
     sta SCREEN+OFFSET_STRUCT_POINT_Y,y
     jmp __breturn
@@ -492,9 +506,10 @@ print2: {
     // [21] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 1, 2
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -504,8 +519,8 @@ Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction ldy.z __0
-Removing instruction ldy.z __0
+Removing instruction ldy.z print1__0
+Removing instruction ldy.z print2__0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Removing instruction __b2_from___b1:
 Removing instruction __b3_from___b2:
@@ -527,12 +542,10 @@ __constant struct Point $0 = { x: 1, y: 2 }
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant struct Point * const SCREEN = (struct Point *) 1024
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__loadstore struct Point main::p1 // zp[2]:3
+__loadstore struct Point main::p1 // zp[2]:003 (0x03)
 __constant char main::p2_x = 3
 __constant char main::p2_y = 4
-void print1(char p_x , char p_y , char idx)
-char print1::$0 // zp[1]:2 16.5
+char print1::$0 // zp[1]:002 (0x02) 16.5
 char print1::idx
 char print1::idx#2 // reg byte a 11.0
 struct Point print1::p
@@ -542,8 +555,7 @@ char print1::p_x#2 // reg byte y 6.5
 char print1::p_y
 char print1::p_y#0 // reg byte x 4.0
 char print1::p_y#2 // reg byte x 4.333333333333333
-void print2(char p_x , char p_y , char idx)
-char print2::$0 // zp[1]:2 16.5
+char print2::$0 // zp[1]:002 (0x02) 16.5
 char print2::idx
 char print2::idx#2 // reg byte a 11.0
 struct Point print2::p
@@ -554,22 +566,12 @@ char print2::p_y
 char print2::p_y#0 // reg byte x 4.0
 char print2::p_y#2 // reg byte x 4.333333333333333
 
-reg byte a [ print1::idx#2 ]
-reg byte y [ print1::p_x#2 print1::p_x#0 ]
-reg byte x [ print1::p_y#2 print1::p_y#0 ]
-reg byte a [ print2::idx#2 ]
-reg byte y [ print2::p_x#2 print2::p_x#0 ]
-reg byte x [ print2::p_y#2 print2::p_y#0 ]
-zp[1]:2 [ print2::$0 print1::$0 ]
-zp[2]:3 [ main::p1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 130
 
-  // File Comments
-// Test combining unwind structs with classic structs
-// Function calls parameter passing
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-unwinding-2.prg", type="prg", segments="Program"]
@@ -579,15 +581,27 @@ Score: 130
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Test combining unwind structs with classic structs
+// Function calls parameter passing
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const p2_x = 3
     .const p2_y = 4
+    // variables
+    // variables-zero-page
     .label p1 = 3
     // __ma struct Point p1 = { 1, 2 }
     // [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
@@ -655,18 +669,23 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // print1
 // Function taking unwound struct as parameter
 // void print1(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print1: {
-    .label __0 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label print1__0 = 2
     // SCREEN[idx] = p
     // [13] print1::$0 = print1::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print1__0
     // [14] ((char *)SCREEN)[print1::$0] = print1::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print1__0
     sta SCREEN,y
     // [15] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print1::$0] = print1::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
     txa
@@ -676,18 +695,23 @@ print1: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // print2
 // Function taking classic struct as parameter
 // void print2(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print2: {
-    .label __0 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label print2__0 = 2
     // SCREEN[idx] = p
     // [18] print2::$0 = print2::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print2__0
     // [19] ((char *)SCREEN)[print2::$0] = print2::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print2__0
     sta SCREEN,y
     // [20] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print2::$0] = print2::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
     txa
@@ -697,7 +721,30 @@ print2: {
     // [21] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 1, 2
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore struct Point main::p1 // zp[2]:003 (0x03)
+char print1::$0 // zp[1]:002 (0x02) 16.5
+char print1::idx#2 // reg byte a 11.0
+char print1::p_x#0 // reg byte y 2.0
+char print1::p_x#2 // reg byte y 6.5
+char print1::p_y#0 // reg byte x 4.0
+char print1::p_y#2 // reg byte x 4.333333333333333
+char print2::$0 // zp[1]:002 (0x02) 16.5
+char print2::idx#2 // reg byte a 11.0
+char print2::p_x#0 // reg byte y 2.0
+char print2::p_x#2 // reg byte y 6.5
+char print2::p_y#0 // reg byte x 4.0
+char print2::p_y#2 // reg byte x 4.333333333333333
+
+zp[1]:002 (0x02) [ print2::$0 print1::$0 ]
+zp[2]:003 (0x03) [ main::p1 ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

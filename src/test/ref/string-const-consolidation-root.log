@@ -123,9 +123,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void print(char *s)
 bool print::$0
 char *print::s
 char *print::s#0
@@ -138,10 +135,8 @@ char *print::s#6
 char *print::s#7
 char *print::s#8
 char *print::s#9
-void print1()
 __constant char print1::s[8] = "string1"
 __constant char print1::s1[8] = "string2"
-void print2()
 __constant char print2::s[8] = "string1"
 __constant char print2::s1[8] = "string2"
 __constant char *s = "string3"
@@ -267,6 +262,7 @@ CALL GRAPH
 Calls in [main] to print1:1 print2:3 
 Calls in [print1] to print:7 print:9 print:11 
 Calls in [print2] to print:15 print:17 print:19 
+Calls in [print] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [8] screen#37 = screen#12
@@ -361,14 +357,10 @@ print::@2: scope:[print]  from print::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *s)
 char *print::s
 char *print::s#6 // 2002.0
 char *print::s#7 // 1026.25
 char *print::s#9 // 101.0
-void print1()
-void print2()
 char *screen
 char *screen#11 // 1001.0
 char *screen#12 // 185.8235294117647
@@ -380,30 +372,28 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ screen#36 screen#12 screen#11 ]
 [ print::s#7 print::s#9 print::s#6 ]
-Allocated zp[2]:2 [ print::s#7 print::s#9 print::s#6 ]
-Allocated zp[2]:4 [ screen#36 screen#12 screen#11 ]
+Allocated to zp[2]:002 (0x02) [ print::s#7 print::s#9 print::s#6 ] // 3129.25
+Allocated to zp[2]:004 (0x04) [ screen#36 screen#12 screen#11 ] // 1342.8235294117646
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [21] if(0!=*print::s#7) goto print::@2 [ screen#12 print::s#7 ] ( print1:1::print:6 [ screen#12 print::s#7 ] { }  print1:1::print:8 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print1:1::print:10 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print2:3::print:13 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print2:3::print:15 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print2:3::print:17 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  ) always clobbers reg byte a reg byte y 
 Statement [23] *screen#12 = *print::s#7 [ screen#12 print::s#7 ] ( print1:1::print:6 [ screen#12 print::s#7 ] { }  print1:1::print:8 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print1:1::print:10 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print2:3::print:13 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print2:3::print:15 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  print2:3::print:17 [ screen#12 print::s#7 ] { { screen#12 = screen#36 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:4 [ screen#36 screen#12 screen#11 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ print::s#7 print::s#9 print::s#6 ] : zp[2]:2 , 
+Potential registers zp[2]:004 (0x04) [ screen#36 screen#12 screen#11 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ print::s#7 print::s#9 print::s#6 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 3,129.25: zp[2]:2 [ print::s#7 print::s#9 print::s#6 ] 
-Uplift Scope [] 1,342.82: zp[2]:4 [ screen#36 screen#12 screen#11 ] 
+Uplift Scope [print] 3,129.25: zp[2]:002 (0x02) [ print::s#7 print::s#9 print::s#6 ] 
+Uplift Scope [] 1,342.82: zp[2]:004 (0x04) [ screen#36 screen#12 screen#11 ] 
 Uplift Scope [main] 
 Uplift Scope [print1] 
 Uplift Scope [print2] 
 
-Uplifting [print] best 781 combination zp[2]:2 [ print::s#7 print::s#9 print::s#6 ] 
-Uplifting [] best 781 combination zp[2]:4 [ screen#36 screen#12 screen#11 ] 
+Uplifting [print] best 781 combination zp[2]:002 (0x02) [ print::s#7 print::s#9 print::s#6 ] 
+Uplifting [] best 781 combination zp[2]:004 (0x04) [ screen#36 screen#12 screen#11 ] 
 Uplifting [main] best 781 combination 
 Uplifting [print1] best 781 combination 
 Uplifting [print2] best 781 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that multiple different identical strings are consolidated to a root variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-const-consolidation-root.prg", type="prg", segments="Program"]
@@ -413,11 +403,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that multiple different identical strings are consolidated to a root variable
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print1
     // [5] phi from main to print1 [phi:main->print1]
   print1_from_main:
@@ -437,8 +438,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print1
+// void print1()
 print1: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] call print
     // [19] phi from print1 to print [phi:print1->print]
   print_from_print1:
@@ -489,8 +496,14 @@ print1: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // print2
+// void print2()
 print2: {
+    // constants
+    // variables
+    // variables-zero-page
     // [13] call print
     // [19] phi from print2 to print [phi:print2->print]
   print_from_print2:
@@ -537,9 +550,14 @@ print2: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char *s)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = 2
     // [20] phi from print print::@2 to print::@1 [phi:print/print::@2->print::@1]
   __b1_from_print:
@@ -578,16 +596,20 @@ print: {
   !:
     jmp __b1_from___b2
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   s: .text "string3"
   .byte 0
+.segment Data
   s1: .text "string4"
   .byte 0
+.segment Data
   string_0: .text "string1"
   .byte 0
+.segment Data
   string_1: .text "string2"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -632,32 +654,25 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void print(char *s)
 char *print::s
-char *print::s#6 // s zp[2]:2 2002.0
-char *print::s#7 // s zp[2]:2 1026.25
-char *print::s#9 // s zp[2]:2 101.0
-void print1()
-void print2()
+char *print::s#6 // s zp[2]:002 (0x02) 2002.0
+char *print::s#7 // s zp[2]:002 (0x02) 1026.25
+char *print::s#9 // s zp[2]:002 (0x02) 101.0
 __constant char *s = "string3"
 __constant char *s1 = "string4"
 char *screen
-char *screen#11 // screen zp[2]:4 1001.0
-char *screen#12 // screen zp[2]:4 185.8235294117647
-char *screen#36 // screen zp[2]:4 156.0
+char *screen#11 // screen zp[2]:004 (0x04) 1001.0
+char *screen#12 // screen zp[2]:004 (0x04) 185.8235294117647
+char *screen#36 // screen zp[2]:004 (0x04) 156.0
 __constant char string_0[8] = "string1"
 __constant char string_1[8] = "string2"
 
-zp[2]:4 [ screen#36 screen#12 screen#11 ]
-zp[2]:2 [ print::s#7 print::s#9 print::s#6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 677
 
-  // File Comments
-// Tests that multiple different identical strings are consolidated to a root variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-const-consolidation-root.prg", type="prg", segments="Program"]
@@ -667,11 +682,22 @@ Score: 677
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that multiple different identical strings are consolidated to a root variable
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print1()
     // [1] call print1
     // [5] phi from main to print1 [phi:main->print1]
@@ -687,8 +713,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print1
+// void print1()
 print1: {
+    // constants
+    // variables
+    // variables-zero-page
     // print("string1")
     // [6] call print
     // [19] phi from print1 to print [phi:print1->print]
@@ -732,8 +764,14 @@ print1: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // print2
+// void print2()
 print2: {
+    // constants
+    // variables
+    // variables-zero-page
     // print("string1")
     // [13] call print
     // [19] phi from print2 to print [phi:print2->print]
@@ -773,9 +811,14 @@ print2: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char *s)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = 2
     // [20] phi from print print::@2 to print::@1 [phi:print/print::@2->print::@1]
     // [20] phi screen#12 = screen#36 [phi:print/print::@2->print::@1#0] -- register_copy 
@@ -812,14 +855,33 @@ print: {
   !:
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   s: .text "string3"
   .byte 0
+.segment Data
   s1: .text "string4"
   .byte 0
+.segment Data
   string_0: .text "string1"
   .byte 0
+.segment Data
   string_1: .text "string2"
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *print::s#6 // s zp[2]:002 (0x02) 2002.0
+char *print::s#7 // s zp[2]:002 (0x02) 1026.25
+char *print::s#9 // s zp[2]:002 (0x02) 101.0
+char *screen#11 // screen zp[2]:004 (0x04) 1001.0
+char *screen#12 // screen zp[2]:004 (0x04) 185.8235294117647
+char *screen#36 // screen zp[2]:004 (0x04) 156.0
+
+zp[2]:004 (0x04) [ screen#36 screen#12 screen#11 ]
+zp[2]:002 (0x02) [ print::s#7 print::s#9 print::s#6 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

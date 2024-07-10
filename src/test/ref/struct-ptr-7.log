@@ -46,8 +46,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 number main::$0
 number main::$1
 char *main::$10
@@ -223,6 +221,7 @@ Finalized unsigned number type (char) 2
 Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -246,7 +245,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -270,8 +268,6 @@ Uplifting [main] best 65 combination
 Uplifting [] best 65 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - direct (constant) array access
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-7.prg", type="prg", segments="Program"]
@@ -281,13 +277,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - direct (constant) array access
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *((char *)points) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
     sta points
@@ -318,9 +325,10 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*2, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -331,17 +339,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 __constant struct Point points[2] = { fill( 2, 0) }
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 62
 
-  // File Comments
-// Minimal struct - direct (constant) array access
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-7.prg", type="prg", segments="Program"]
@@ -351,13 +357,24 @@ Score: 62
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - direct (constant) array access
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // points[0].x = 2
     // [0] *((char *)points) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
@@ -395,7 +412,15 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*2, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

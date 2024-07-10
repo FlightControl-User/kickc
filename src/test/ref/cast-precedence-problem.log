@@ -40,8 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 unsigned int main::$1
 char main::$4
 bool main::$6
@@ -135,6 +133,7 @@ Consolidated array index constant in *(main::SCREEN+1)
 Consolidated array index constant in *(main::SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -159,7 +158,6 @@ main::@1: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::midb
 char main::midw
 char main::sumb
@@ -182,8 +180,6 @@ Uplifting [main] best 49 combination
 Uplifting [] best 49 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that casting inside constants in the output handles precedence between cast and + correctly - should generate the following KA-expression ($ff & sumw>>1)+1
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="cast-precedence-problem.prg", type="prg", segments="Program"]
@@ -193,10 +189,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that casting inside constants in the output handles precedence between cast and + correctly - should generate the following KA-expression ($ff & sumw>>1)+1
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const min = $a
     .const max = $c8
     .const sumw = min+max
@@ -205,6 +210,8 @@ main: {
     .const midb = (sumb>>1)+1
     .label SCREEN = $400
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::midw#0 -- _deref_pbuc1=vbuc2 
     lda #midw
     sta SCREEN
@@ -233,7 +240,8 @@ main: {
     sta BG_COLOR
     jmp __breturn
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -247,7 +255,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::BG_COLOR = (char *) 53281
 __constant char *main::SCREEN = (char *) 1024
 __constant char main::max = $c8
@@ -262,12 +269,11 @@ unsigned int main::sumw
 __constant unsigned int main::sumw#0 = main::min+main::max // sumw
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 46
 
-  // File Comments
-// Tests that casting inside constants in the output handles precedence between cast and + correctly - should generate the following KA-expression ($ff & sumw>>1)+1
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="cast-precedence-problem.prg", type="prg", segments="Program"]
@@ -277,10 +283,19 @@ Score: 46
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that casting inside constants in the output handles precedence between cast and + correctly - should generate the following KA-expression ($ff & sumw>>1)+1
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const min = $a
     .const max = $c8
     .const sumw = min+max
@@ -289,6 +304,8 @@ main: {
     .const midb = (sumb>>1)+1
     .label SCREEN = $400
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // SCREEN[0] = midw
     // [0] *main::SCREEN = main::midw#0 -- _deref_pbuc1=vbuc2 
     lda #midw
@@ -319,5 +336,13 @@ main: {
     sta BG_COLOR
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

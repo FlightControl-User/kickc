@@ -1,8 +1,0 @@
-__constant char * const DC00 = (char *) 56320
-char key
-char key#0 // reg byte x 151.5
-void main()
-char main::$1 // reg byte a 101.0
-
-reg byte x [ key#0 ]
-reg byte a [ main::$1 ]

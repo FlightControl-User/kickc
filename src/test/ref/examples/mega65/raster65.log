@@ -133,7 +133,7 @@ main::@8: scope:[main]  from main::@7 main::@8
   to:main::@9
 main::@9: scope:[main]  from main::@8
   asm { sei  }
-  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = IRQ_Y
   *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f
   *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER
@@ -460,7 +460,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const COLORRAM = (char *)$d800
 __constant char * const DEFAULT_SCREEN = (char *)$400
 __constant char GREETING[] = "   DOUBLEFLASH        ADTBM          SY2002          TAYGER         SERIOUSLY   LIBI IN PARADIZE       LGB          BLUEWAYSW        SAUSAGE       BIT SHIFTER     INDIOCOLIFA     GRUMPYNINJA      0-LIMITS         CHEVERON     DR. COMMODORE "
@@ -509,10 +509,8 @@ __constant char SONG[] = kickasm {{ .import c64 "DiscoZak_2SID_patched.prg"
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
 __constant struct MOS4569_VICIII * const VICIII = (struct MOS4569_VICIII *)$d000
 __constant struct MEGA65_VICIV * const VICIV = (struct MEGA65_VICIV *)$d000
-void __start()
 __loadstore volatile char greet_idx
 __loadstore volatile char greet_zoomx
-__interrupt(hardware_clobber) void irq()
 number irq::$10
 bool irq::$11
 bool irq::$12
@@ -676,7 +674,6 @@ char irq::wobble_idx#8
 char irq::wobble_idx#9
 char irq::zoomval
 char irq::zoomval#0
-void main()
 unsigned int main::$2
 bool main::$3
 bool main::$4
@@ -695,7 +692,6 @@ char main::i2#0
 char main::i2#1
 char main::i2#2
 char main::i2#3
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -1220,6 +1216,7 @@ CALL GRAPH
 Calls in [__start] to main:7 
 Calls in [irq] to null:19 
 Calls in [main] to null:153 memset:155 
+Calls in [memset] to 
 
 Created 23 initial phi equivalence classes
 Coalesced [15] irq::wobble_idx#16 = irq::wobble_idx#0
@@ -1559,7 +1556,7 @@ main::@6: scope:[main]  from main::@4 main::@6
   to:main::@7
 main::@7: scope:[main]  from main::@6
   asm { sei  }
-  [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   [131] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = IRQ_Y
   [132] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f
   [133] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER
@@ -1599,10 +1596,8 @@ memset::@2: scope:[memset]  from memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore volatile char greet_idx // 0.6153846153846154
 __loadstore volatile char greet_zoomx // 1.3939393939393938
-__interrupt(hardware_clobber) void irq()
 char irq::$10 // 22.0
 char irq::$26 // 22.0
 char irq::$27 // 22.0
@@ -1677,7 +1672,6 @@ char irq::wobble_idx#10 // 4.590909090909091
 char irq::wobble_idx#7 // 22.0
 char irq::zoomval
 char irq::zoomval#0 // 11.0
-void main()
 char main::i
 char main::i#1 // 151.5
 char main::i#2 // 202.0
@@ -1687,7 +1681,6 @@ char main::i1#2 // 168.33333333333331
 char main::i2
 char main::i2#1 // 202.0
 char main::i2#2 // 134.66666666666666
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
 char *memset::dst#1 // 2002.0
@@ -1772,41 +1765,41 @@ Complete equivalence classes
 [ irq::zoomval#0 ]
 [ irq::$10 ]
 [ irq::raster#0 ]
-Allocated zp[2]:2 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[1]:4 [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ]
-Allocated zp[1]:5 [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ]
-Allocated zp[1]:6 [ main::i1#2 main::i1#1 ]
-Allocated zp[1]:7 [ main::i#2 main::i#1 ]
-Allocated zp[1]:8 [ main::i2#2 main::i2#1 ]
-Allocated zp[1]:9 [ irq::i1#2 irq::i1#1 ]
-Allocated zp[1]:10 [ irq::i2#2 irq::i2#1 ]
-Allocated zp[1]:11 [ irq::raster#0 ]
-Allocated zp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
-Allocated zp[1]:13 [ irq::i5#2 irq::i5#1 ]
-Allocated zp[1]:14 [ irq::l#2 irq::l#1 ]
-Allocated zp[1]:15 [ irq::i3#2 irq::i3#1 ]
-Allocated zp[1]:16 [ irq::i#2 irq::i#1 ]
-Allocated zp[1]:17 [ irq::i4#2 irq::i4#1 ]
-Allocated zp[1]:18 [ irq::line#10 irq::line#1 ]
-Allocated zp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ]
-Allocated zp[1]:20 [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ]
-Allocated zp[1]:21 [ irq::$29 ]
-Allocated zp[1]:22 [ irq::$26 ]
-Allocated zp[1]:23 [ irq::$27 ]
-Allocated zp[1]:24 [ irq::$10 ]
-Allocated zp[1]:25 [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ]
-Allocated zp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
-Allocated zp[1]:27 [ irq::col1#0 ]
-Allocated zp[1]:28 [ irq::col#0 ]
-Allocated zp[1]:29 [ irq::col1#1 ]
-Allocated zp[1]:30 [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ]
-Allocated zp[1]:31 [ irq::zoomval#0 ]
-Allocated zp[1]:32 [ irq::$33 ]
-Allocated zp[1]:33 [ greet_zoomx ]
-Allocated zp[1]:34 [ greet_idx ]
-Allocated zp[1]:35 [ sin_idx ]
-Allocated zp[1]:36 [ scroll_soft ]
-Allocated zp[2]:37 [ scroll_ptr ]
+Allocated to zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] // 3336.666666666667
+Allocated to zp[1]:004 (0x04) [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] // 454.0
+Allocated to zp[1]:005 (0x05) [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] // 418.66666666666663
+Allocated to zp[1]:006 (0x06) [ main::i1#2 main::i1#1 ] // 370.3333333333333
+Allocated to zp[1]:007 (0x07) [ main::i#2 main::i#1 ] // 353.5
+Allocated to zp[1]:008 (0x08) [ main::i2#2 main::i2#1 ] // 336.66666666666663
+Allocated to zp[1]:009 (0x09) [ irq::i1#2 irq::i1#1 ] // 262.6
+Allocated to zp[1]:010 (0x0a) [ irq::i2#2 irq::i2#1 ] // 262.6
+Allocated to zp[1]:011 (0x0b) [ irq::raster#0 ] // 56.0
+Allocated to zp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] // 41.59090909090909
+Allocated to zp[1]:013 (0x0d) [ irq::i5#2 irq::i5#1 ] // 40.33333333333333
+Allocated to zp[1]:014 (0x0e) [ irq::l#2 irq::l#1 ] // 36.666666666666664
+Allocated to zp[1]:015 (0x0f) [ irq::i3#2 irq::i3#1 ] // 33.0
+Allocated to zp[1]:016 (0x10) [ irq::i#2 irq::i#1 ] // 31.307692307692307
+Allocated to zp[1]:017 (0x11) [ irq::i4#2 irq::i4#1 ] // 30.8
+Allocated to zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ] // 25.25925925925926
+Allocated to zp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ] // 24.58823529411765
+Allocated to zp[1]:020 (0x14) [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] // 23.75
+Allocated to zp[1]:021 (0x15) [ irq::$29 ] // 22.0
+Allocated to zp[1]:022 (0x16) [ irq::$26 ] // 22.0
+Allocated to zp[1]:023 (0x17) [ irq::$27 ] // 22.0
+Allocated to zp[1]:024 (0x18) [ irq::$10 ] // 22.0
+Allocated to zp[1]:025 (0x19) [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] // 18.833333333333332
+Allocated to zp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] // 17.1875
+Allocated to zp[1]:027 (0x1b) [ irq::col1#0 ] // 16.5
+Allocated to zp[1]:028 (0x1c) [ irq::col#0 ] // 16.5
+Allocated to zp[1]:029 (0x1d) [ irq::col1#1 ] // 12.833333333333334
+Allocated to zp[1]:030 (0x1e) [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] // 12.0
+Allocated to zp[1]:031 (0x1f) [ irq::zoomval#0 ] // 11.0
+Allocated to zp[1]:032 (0x20) [ irq::$33 ] // 4.0
+Allocated to zp[1]:033 (0x21) [ greet_zoomx ] // 1.3939393939393938
+Allocated to zp[1]:034 (0x22) [ greet_idx ] // 0.6153846153846154
+Allocated to zp[1]:035 (0x23) [ sin_idx ] // 0.49999999999999994
+Allocated to zp[1]:036 (0x24) [ scroll_soft ] // 0.2441860465116279
+Allocated to zp[2]:037 (0x25) [ scroll_ptr ] // 0.19672131147540986
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] sin_idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [2] scroll_soft = 7 [ ] (  [ ] { }  ) always clobbers reg byte z 
@@ -1826,31 +1819,31 @@ Statement [40] irq::nxt#1 = *scroll_ptr [ irq::nxt#1 ] (  [ irq::nxt#1 ] { }  ) 
 Statement [42] irq::$33 = irq::nxt#2 & $bf [ irq::$33 ] (  [ irq::$33 ] { }  ) always clobbers reg byte a 
 Statement [44] return  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [45] (DEFAULT_SCREEN+SCROLL_ROW*$28)[irq::i5#2] = (DEFAULT_SCREEN+SCROLL_ROW*$28+1)[irq::i5#2] [ scroll_ptr irq::i5#2 ] (  [ scroll_ptr irq::i5#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ irq::i5#2 irq::i5#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ irq::i5#2 irq::i5#1 ]
 Statement [47] irq::$29 = GREETING[irq::greet_offset#2] & $bf [ scroll_soft scroll_ptr irq::i4#2 irq::greet_offset#2 irq::$29 ] (  [ scroll_soft scroll_ptr irq::i4#2 irq::greet_offset#2 irq::$29 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ irq::i4#2 irq::i4#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ irq::i4#2 irq::i4#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ]
 Statement [51] irq::$26 = (rasters+SCROLL_Y)[irq::i3#2] >> 1 [ scroll_soft scroll_ptr greet_idx irq::i3#2 irq::$26 ] (  [ scroll_soft scroll_ptr greet_idx irq::i3#2 irq::$26 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ irq::i3#2 irq::i3#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ irq::i3#2 irq::i3#1 ]
 Statement [52] irq::$27 = irq::$26 & 7 [ scroll_soft scroll_ptr greet_idx irq::i3#2 irq::$27 ] (  [ scroll_soft scroll_ptr greet_idx irq::i3#2 irq::$27 ] { }  ) always clobbers reg byte a 
 Statement [56] irq::barcol#0 = irq::barcnt#2 << 4 [ scroll_soft scroll_ptr greet_idx irq::barcnt#2 irq::sin_bar#2 irq::idx#0 irq::barcol#0 ] (  [ scroll_soft scroll_ptr greet_idx irq::barcnt#2 irq::sin_bar#2 irq::idx#0 irq::barcol#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ]
 Statement [61] irq::sin_bar#1 = irq::sin_bar#2 + $a [ scroll_soft scroll_ptr greet_idx irq::barcnt#2 irq::sin_bar#1 ] (  [ scroll_soft scroll_ptr greet_idx irq::barcnt#2 irq::sin_bar#1 ] { }  ) always clobbers reg byte a 
 Statement [71] rasters[irq::l#2] = 0 [ sin_idx scroll_soft scroll_ptr greet_idx irq::l#2 ] (  [ sin_idx scroll_soft scroll_ptr greet_idx irq::l#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:14 [ irq::l#2 irq::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:014 (0x0e) [ irq::l#2 irq::l#1 ]
 Statement [73] irq::col1#0 = SINE[irq::sin_col#2] >> 2 [ sin_idx scroll_soft scroll_ptr greet_idx irq::i#2 irq::sin_col#2 irq::col1#0 ] (  [ sin_idx scroll_soft scroll_ptr greet_idx irq::i#2 irq::sin_col#2 irq::col1#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ irq::i#2 irq::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:25 [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ irq::i#2 irq::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:025 (0x19) [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ]
 Statement [75] irq::col1#1 = irq::col1#0 >> 1 [ sin_idx scroll_soft scroll_ptr greet_idx irq::i#2 irq::sin_col#2 irq::col1#1 ] (  [ sin_idx scroll_soft scroll_ptr greet_idx irq::i#2 irq::sin_col#2 irq::col1#1 ] { }  ) always clobbers reg byte a 
 Statement [82] (COLORRAM+SCROLL_ROW*$28)[irq::i#2] = PAL_GREEN[irq::sin_col#2] [ sin_idx scroll_soft scroll_ptr greet_idx irq::i#2 irq::sin_col#2 ] (  [ sin_idx scroll_soft scroll_ptr greet_idx irq::i#2 irq::sin_col#2 ] { }  ) always clobbers reg byte a 
 Statement [97] if(greet_zoomx!=0) goto irq::@8 [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] (  [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:18 [ irq::line#10 irq::line#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
 Statement [99] if(greet_idx!=GREET_COUNT) goto irq::@8 [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] (  [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] { }  ) always clobbers reg byte z 
-Removing always clobbered register reg byte z as potential for zp[1]:18 [ irq::line#10 irq::line#1 ]
-Removing always clobbered register reg byte z as potential for zp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
+Removing always clobbered register reg byte z as potential for zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ]
+Removing always clobbered register reg byte z as potential for zp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
 Statement [100] greet_idx = 0 [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] (  [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] { }  ) always clobbers reg byte z 
 Statement [105] *((char *)VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO) = $50 [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] (  [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] { }  ) always clobbers reg byte z 
 Statement [106] *((char *)VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO) = $50 [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] (  [ scroll_soft greet_zoomx greet_idx irq::line#10 irq::wobble_idx#10 ] { }  ) always clobbers reg byte z 
@@ -1864,10 +1857,10 @@ Statement [114] *((char *)VICIV+OFFSET_STRUCT_MEGA65_VICIV_CONTROLC) = *((char *
 Statement asm { lda#0  } always clobbers reg byte a 
 Statement [116] callexecute *songInit  [ ] ( main:7 [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [124] PALETTE_RED[main::i#2] = PAL_RED[main::i#2] [ main::i#2 ] ( main:7 [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::i#2 main::i#1 ]
 Statement [125] PALETTE_GREEN[main::i#2] = PAL_GREEN[main::i#2] [ main::i#2 ] ( main:7 [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [126] PALETTE_BLUE[main::i#2] = PAL_BLUE[main::i#2] [ main::i#2 ] ( main:7 [ main::i#2 ] { }  ) always clobbers reg byte a 
-Statement [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
+Statement [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
 Statement [131] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = IRQ_Y [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
 Statement [132] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f [ ] ( main:7 [ ] { }  ) always clobbers reg byte a 
 Statement [133] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
@@ -1876,9 +1869,9 @@ Statement [135] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK [ ] ( main:7 [ ] { }  )
 Statement [136] *PROCPORT = PROCPORT_RAM_IO [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
 Statement [137] *((char *)VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO) = 1 [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
 Statement [140] (DEFAULT_SCREEN+GREET_ROW*$28)[main::i2#2] = '*' [ main::i2#2 ] ( main:7 [ main::i2#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::i2#2 main::i2#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::i2#2 main::i2#1 ]
 Statement [142] (DEFAULT_SCREEN+LOGO_ROW*$28)[main::i1#2] = MEGA_LOGO[main::i1#2] [ main::i1#2 ] ( main:7 [ main::i1#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::i1#2 main::i1#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::i1#2 main::i1#1 ]
 Statement [146] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( main:7::memset:118 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [148] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( main:7::memset:118 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] sin_idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte z 
@@ -1925,7 +1918,7 @@ Statement [116] callexecute *songInit  [ ] ( main:7 [ ] { }  ) always clobbers r
 Statement [124] PALETTE_RED[main::i#2] = PAL_RED[main::i#2] [ main::i#2 ] ( main:7 [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [125] PALETTE_GREEN[main::i#2] = PAL_GREEN[main::i#2] [ main::i#2 ] ( main:7 [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [126] PALETTE_BLUE[main::i#2] = PAL_BLUE[main::i#2] [ main::i#2 ] ( main:7 [ main::i#2 ] { }  ) always clobbers reg byte a 
-Statement [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
+Statement [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
 Statement [131] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = IRQ_Y [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
 Statement [132] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) & $7f [ ] ( main:7 [ ] { }  ) always clobbers reg byte a 
 Statement [133] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER [ ] ( main:7 [ ] { }  ) always clobbers reg byte z 
@@ -1937,47 +1930,47 @@ Statement [140] (DEFAULT_SCREEN+GREET_ROW*$28)[main::i2#2] = '*' [ main::i2#2 ] 
 Statement [142] (DEFAULT_SCREEN+LOGO_ROW*$28)[main::i1#2] = MEGA_LOGO[main::i1#2] [ main::i1#2 ] ( main:7 [ main::i1#2 ] { }  ) always clobbers reg byte a 
 Statement [146] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( main:7::memset:118 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [148] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( main:7::memset:118 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:18 [ irq::line#10 irq::line#1 ] : zp[1]:18 , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] : zp[1]:12 , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ irq::i#2 irq::i#1 ] : zp[1]:16 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:25 [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] : zp[1]:25 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:14 [ irq::l#2 irq::l#1 ] : zp[1]:14 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ] : zp[1]:19 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] : zp[1]:26 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:15 [ irq::i3#2 irq::i3#1 ] : zp[1]:15 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:17 [ irq::i4#2 irq::i4#1 ] : zp[1]:17 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:20 [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] : zp[1]:20 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:13 [ irq::i5#2 irq::i5#1 ] : zp[1]:13 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:30 [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] : zp[1]:30 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:9 [ irq::i1#2 irq::i1#1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:10 [ irq::i2#2 irq::i2#1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:4 [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:5 [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] : zp[1]:5 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:6 [ main::i1#2 main::i1#1 ] : zp[1]:6 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:8 [ main::i2#2 main::i2#1 ] : zp[1]:8 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:7 [ main::i#2 main::i#1 ] : zp[1]:7 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:2 [ memset::dst#2 memset::dst#1 ] : zp[2]:2 , 
-Potential registers zp[1]:35 [ sin_idx ] : zp[1]:35 , 
-Potential registers zp[1]:36 [ scroll_soft ] : zp[1]:36 , 
-Potential registers zp[2]:37 [ scroll_ptr ] : zp[2]:37 , 
-Potential registers zp[1]:33 [ greet_zoomx ] : zp[1]:33 , 
-Potential registers zp[1]:34 [ greet_idx ] : zp[1]:34 , 
-Potential registers zp[1]:32 [ irq::$33 ] : zp[1]:32 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:21 [ irq::$29 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:22 [ irq::$26 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:23 [ irq::$27 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:27 [ irq::col1#0 ] : zp[1]:27 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:29 [ irq::col1#1 ] : zp[1]:29 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:28 [ irq::col#0 ] : zp[1]:28 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:31 [ irq::zoomval#0 ] : zp[1]:31 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:24 [ irq::$10 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:11 [ irq::raster#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ] : zp[1]:018 (0x12) , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ irq::i#2 irq::i#1 ] : zp[1]:016 (0x10) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:025 (0x19) [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] : zp[1]:025 (0x19) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:014 (0x0e) [ irq::l#2 irq::l#1 ] : zp[1]:014 (0x0e) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ] : zp[1]:019 (0x13) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] : zp[1]:026 (0x1a) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:015 (0x0f) [ irq::i3#2 irq::i3#1 ] : zp[1]:015 (0x0f) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:017 (0x11) [ irq::i4#2 irq::i4#1 ] : zp[1]:017 (0x11) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:020 (0x14) [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] : zp[1]:020 (0x14) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:013 (0x0d) [ irq::i5#2 irq::i5#1 ] : zp[1]:013 (0x0d) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:030 (0x1e) [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] : zp[1]:030 (0x1e) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:009 (0x09) [ irq::i1#2 irq::i1#1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:010 (0x0a) [ irq::i2#2 irq::i2#1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:004 (0x04) [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:005 (0x05) [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:006 (0x06) [ main::i1#2 main::i1#1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:008 (0x08) [ main::i2#2 main::i2#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:007 (0x07) [ main::i#2 main::i#1 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:035 (0x23) [ sin_idx ] : zp[1]:035 (0x23) , 
+Potential registers zp[1]:036 (0x24) [ scroll_soft ] : zp[1]:036 (0x24) , 
+Potential registers zp[2]:037 (0x25) [ scroll_ptr ] : zp[2]:037 (0x25) , 
+Potential registers zp[1]:033 (0x21) [ greet_zoomx ] : zp[1]:033 (0x21) , 
+Potential registers zp[1]:034 (0x22) [ greet_idx ] : zp[1]:034 (0x22) , 
+Potential registers zp[1]:032 (0x20) [ irq::$33 ] : zp[1]:032 (0x20) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:021 (0x15) [ irq::$29 ] : zp[1]:021 (0x15) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:022 (0x16) [ irq::$26 ] : zp[1]:022 (0x16) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:023 (0x17) [ irq::$27 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:027 (0x1b) [ irq::col1#0 ] : zp[1]:027 (0x1b) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:029 (0x1d) [ irq::col1#1 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:028 (0x1c) [ irq::col#0 ] : zp[1]:028 (0x1c) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:031 (0x1f) [ irq::zoomval#0 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:024 (0x18) [ irq::$10 ] : zp[1]:024 (0x18) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:011 (0x0b) [ irq::raster#0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , reg byte z , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memset] 3,336.67: zp[2]:2 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [irq] 454: zp[1]:4 [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] 418.67: zp[1]:5 [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] 262.6: zp[1]:9 [ irq::i1#2 irq::i1#1 ] 262.6: zp[1]:10 [ irq::i2#2 irq::i2#1 ] 56: zp[1]:11 [ irq::raster#0 ] 41.59: zp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] 40.33: zp[1]:13 [ irq::i5#2 irq::i5#1 ] 36.67: zp[1]:14 [ irq::l#2 irq::l#1 ] 33: zp[1]:15 [ irq::i3#2 irq::i3#1 ] 31.31: zp[1]:16 [ irq::i#2 irq::i#1 ] 30.8: zp[1]:17 [ irq::i4#2 irq::i4#1 ] 25.26: zp[1]:18 [ irq::line#10 irq::line#1 ] 24.59: zp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ] 23.75: zp[1]:20 [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] 22: zp[1]:21 [ irq::$29 ] 22: zp[1]:22 [ irq::$26 ] 22: zp[1]:23 [ irq::$27 ] 22: zp[1]:24 [ irq::$10 ] 18.83: zp[1]:25 [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] 17.19: zp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] 16.5: zp[1]:27 [ irq::col1#0 ] 16.5: zp[1]:28 [ irq::col#0 ] 12.83: zp[1]:29 [ irq::col1#1 ] 12: zp[1]:30 [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] 11: zp[1]:31 [ irq::zoomval#0 ] 4: zp[1]:32 [ irq::$33 ] 
-Uplift Scope [main] 370.33: zp[1]:6 [ main::i1#2 main::i1#1 ] 353.5: zp[1]:7 [ main::i#2 main::i#1 ] 336.67: zp[1]:8 [ main::i2#2 main::i2#1 ] 
-Uplift Scope [] 1.39: zp[1]:33 [ greet_zoomx ] 0.62: zp[1]:34 [ greet_idx ] 0.5: zp[1]:35 [ sin_idx ] 0.24: zp[1]:36 [ scroll_soft ] 0.2: zp[2]:37 [ scroll_ptr ] 
+Uplift Scope [memset] 3,336.67: zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [irq] 454: zp[1]:004 (0x04) [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] 418.67: zp[1]:005 (0x05) [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] 262.6: zp[1]:009 (0x09) [ irq::i1#2 irq::i1#1 ] 262.6: zp[1]:010 (0x0a) [ irq::i2#2 irq::i2#1 ] 56: zp[1]:011 (0x0b) [ irq::raster#0 ] 41.59: zp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] 40.33: zp[1]:013 (0x0d) [ irq::i5#2 irq::i5#1 ] 36.67: zp[1]:014 (0x0e) [ irq::l#2 irq::l#1 ] 33: zp[1]:015 (0x0f) [ irq::i3#2 irq::i3#1 ] 31.31: zp[1]:016 (0x10) [ irq::i#2 irq::i#1 ] 30.8: zp[1]:017 (0x11) [ irq::i4#2 irq::i4#1 ] 25.26: zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ] 24.59: zp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ] 23.75: zp[1]:020 (0x14) [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] 22: zp[1]:021 (0x15) [ irq::$29 ] 22: zp[1]:022 (0x16) [ irq::$26 ] 22: zp[1]:023 (0x17) [ irq::$27 ] 22: zp[1]:024 (0x18) [ irq::$10 ] 18.83: zp[1]:025 (0x19) [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] 17.19: zp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] 16.5: zp[1]:027 (0x1b) [ irq::col1#0 ] 16.5: zp[1]:028 (0x1c) [ irq::col#0 ] 12.83: zp[1]:029 (0x1d) [ irq::col1#1 ] 12: zp[1]:030 (0x1e) [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] 11: zp[1]:031 (0x1f) [ irq::zoomval#0 ] 4: zp[1]:032 (0x20) [ irq::$33 ] 
+Uplift Scope [main] 370.33: zp[1]:006 (0x06) [ main::i1#2 main::i1#1 ] 353.5: zp[1]:007 (0x07) [ main::i#2 main::i#1 ] 336.67: zp[1]:008 (0x08) [ main::i2#2 main::i2#1 ] 
+Uplift Scope [] 1.39: zp[1]:033 (0x21) [ greet_zoomx ] 0.62: zp[1]:034 (0x22) [ greet_idx ] 0.5: zp[1]:035 (0x23) [ sin_idx ] 0.24: zp[1]:036 (0x24) [ scroll_soft ] 0.2: zp[2]:037 (0x25) [ scroll_ptr ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -1988,11 +1981,11 @@ Uplift Scope [DMA_LIST_F018A]
 Uplift Scope [DMA_LIST_F018B] 
 Uplift Scope [__start] 
 
-Uplifting [memset] best 19093 combination zp[2]:2 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [irq] best 16053 combination reg byte y [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] reg byte x [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] reg byte z [ irq::i1#2 irq::i1#1 ] zp[1]:10 [ irq::i2#2 irq::i2#1 ] zp[1]:11 [ irq::raster#0 ] zp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] zp[1]:13 [ irq::i5#2 irq::i5#1 ] zp[1]:14 [ irq::l#2 irq::l#1 ] zp[1]:15 [ irq::i3#2 irq::i3#1 ] zp[1]:16 [ irq::i#2 irq::i#1 ] zp[1]:17 [ irq::i4#2 irq::i4#1 ] zp[1]:18 [ irq::line#10 irq::line#1 ] zp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ] zp[1]:20 [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] zp[1]:21 [ irq::$29 ] zp[1]:22 [ irq::$26 ] zp[1]:23 [ irq::$27 ] zp[1]:24 [ irq::$10 ] zp[1]:25 [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] zp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] zp[1]:27 [ irq::col1#0 ] zp[1]:28 [ irq::col#0 ] zp[1]:29 [ irq::col1#1 ] zp[1]:30 [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] zp[1]:31 [ irq::zoomval#0 ] zp[1]:32 [ irq::$33 ] 
+Uplifting [memset] best 19093 combination zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [irq] best 16053 combination reg byte y [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ] reg byte x [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ] reg byte z [ irq::i1#2 irq::i1#1 ] zp[1]:010 (0x0a) [ irq::i2#2 irq::i2#1 ] zp[1]:011 (0x0b) [ irq::raster#0 ] zp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] zp[1]:013 (0x0d) [ irq::i5#2 irq::i5#1 ] zp[1]:014 (0x0e) [ irq::l#2 irq::l#1 ] zp[1]:015 (0x0f) [ irq::i3#2 irq::i3#1 ] zp[1]:016 (0x10) [ irq::i#2 irq::i#1 ] zp[1]:017 (0x11) [ irq::i4#2 irq::i4#1 ] zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ] zp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ] zp[1]:020 (0x14) [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] zp[1]:021 (0x15) [ irq::$29 ] zp[1]:022 (0x16) [ irq::$26 ] zp[1]:023 (0x17) [ irq::$27 ] zp[1]:024 (0x18) [ irq::$10 ] zp[1]:025 (0x19) [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] zp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] zp[1]:027 (0x1b) [ irq::col1#0 ] zp[1]:028 (0x1c) [ irq::col#0 ] zp[1]:029 (0x1d) [ irq::col1#1 ] zp[1]:030 (0x1e) [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] zp[1]:031 (0x1f) [ irq::zoomval#0 ] zp[1]:032 (0x20) [ irq::$33 ] 
 Limited combination testing to 100 combinations of 319815680 possible.
 Uplifting [main] best 15653 combination reg byte x [ main::i1#2 main::i1#1 ] reg byte x [ main::i#2 main::i#1 ] reg byte x [ main::i2#2 main::i2#1 ] 
-Uplifting [] best 15653 combination zp[1]:33 [ greet_zoomx ] zp[1]:34 [ greet_idx ] zp[1]:35 [ sin_idx ] zp[1]:36 [ scroll_soft ] zp[2]:37 [ scroll_ptr ] 
+Uplifting [] best 15653 combination zp[1]:033 (0x21) [ greet_zoomx ] zp[1]:034 (0x22) [ greet_idx ] zp[1]:035 (0x23) [ sin_idx ] zp[1]:036 (0x24) [ scroll_soft ] zp[2]:037 (0x25) [ scroll_ptr ] 
 Uplifting [MOS6526_CIA] best 15653 combination 
 Uplifting [MOS6569_VICII] best 15653 combination 
 Uplifting [MOS6581_SID] best 15653 combination 
@@ -2002,71 +1995,82 @@ Uplifting [F018_DMAGIC] best 15653 combination
 Uplifting [DMA_LIST_F018A] best 15653 combination 
 Uplifting [DMA_LIST_F018B] best 15653 combination 
 Uplifting [__start] best 15653 combination 
-Attempting to uplift remaining variables inzp[1]:10 [ irq::i2#2 irq::i2#1 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ irq::i2#2 irq::i2#1 ]
 Uplifting [irq] best 14653 combination reg byte z [ irq::i2#2 irq::i2#1 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ irq::raster#0 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ irq::raster#0 ]
 Uplifting [irq] best 14323 combination reg byte a [ irq::raster#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
 Uplifting [irq] best 14260 combination reg byte x [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ irq::i5#2 irq::i5#1 ]
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ irq::i5#2 irq::i5#1 ]
 Uplifting [irq] best 14140 combination reg byte x [ irq::i5#2 irq::i5#1 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ irq::l#2 irq::l#1 ]
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ irq::l#2 irq::l#1 ]
 Uplifting [irq] best 14020 combination reg byte x [ irq::l#2 irq::l#1 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ irq::i3#2 irq::i3#1 ]
+Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ irq::i3#2 irq::i3#1 ]
 Uplifting [irq] best 13870 combination reg byte x [ irq::i3#2 irq::i3#1 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ irq::i#2 irq::i#1 ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ irq::i#2 irq::i#1 ]
 Uplifting [irq] best 13540 combination reg byte x [ irq::i#2 irq::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:17 [ irq::i4#2 irq::i4#1 ]
+Attempting to uplift remaining variables inzp[1]:017 (0x11) [ irq::i4#2 irq::i4#1 ]
 Uplifting [irq] best 13420 combination reg byte x [ irq::i4#2 irq::i4#1 ] 
-Attempting to uplift remaining variables inzp[1]:18 [ irq::line#10 irq::line#1 ]
-Uplifting [irq] best 13420 combination zp[1]:18 [ irq::line#10 irq::line#1 ] 
-Attempting to uplift remaining variables inzp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ]
-Uplifting [irq] best 13420 combination zp[1]:19 [ irq::barcnt#2 irq::barcnt#1 ] 
-Attempting to uplift remaining variables inzp[1]:20 [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ]
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ irq::line#10 irq::line#1 ]
+Uplifting [irq] best 13420 combination zp[1]:018 (0x12) [ irq::line#10 irq::line#1 ] 
+Attempting to uplift remaining variables inzp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ]
+Uplifting [irq] best 13420 combination zp[1]:019 (0x13) [ irq::barcnt#2 irq::barcnt#1 ] 
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ]
 Uplifting [irq] best 13359 combination reg byte y [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ] 
-Attempting to uplift remaining variables inzp[1]:21 [ irq::$29 ]
+Attempting to uplift remaining variables inzp[1]:021 (0x15) [ irq::$29 ]
 Uplifting [irq] best 13299 combination reg byte a [ irq::$29 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ irq::$26 ]
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ irq::$26 ]
 Uplifting [irq] best 13239 combination reg byte a [ irq::$26 ] 
-Attempting to uplift remaining variables inzp[1]:23 [ irq::$27 ]
+Attempting to uplift remaining variables inzp[1]:023 (0x17) [ irq::$27 ]
 Uplifting [irq] best 13179 combination reg byte a [ irq::$27 ] 
-Attempting to uplift remaining variables inzp[1]:24 [ irq::$10 ]
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ irq::$10 ]
 Uplifting [irq] best 13119 combination reg byte a [ irq::$10 ] 
-Attempting to uplift remaining variables inzp[1]:25 [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ]
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ]
 Uplifting [irq] best 13026 combination reg byte y [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ] 
-Attempting to uplift remaining variables inzp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
-Uplifting [irq] best 13026 combination zp[1]:26 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] 
-Attempting to uplift remaining variables inzp[1]:27 [ irq::col1#0 ]
+Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
+Uplifting [irq] best 13026 combination zp[1]:026 (0x1a) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] 
+Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ irq::col1#0 ]
 Uplifting [irq] best 12936 combination reg byte a [ irq::col1#0 ] 
-Attempting to uplift remaining variables inzp[1]:28 [ irq::col#0 ]
+Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ irq::col#0 ]
 Uplifting [irq] best 12846 combination reg byte a [ irq::col#0 ] 
-Attempting to uplift remaining variables inzp[1]:29 [ irq::col1#1 ]
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ irq::col1#1 ]
 Uplifting [irq] best 12636 combination reg byte a [ irq::col1#1 ] 
-Attempting to uplift remaining variables inzp[1]:30 [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ]
+Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ]
 Uplifting [irq] best 12626 combination reg byte a [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ] 
-Attempting to uplift remaining variables inzp[1]:31 [ irq::zoomval#0 ]
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ irq::zoomval#0 ]
 Uplifting [irq] best 12536 combination reg byte a [ irq::zoomval#0 ] 
-Attempting to uplift remaining variables inzp[1]:32 [ irq::$33 ]
+Attempting to uplift remaining variables inzp[1]:032 (0x20) [ irq::$33 ]
 Uplifting [irq] best 12530 combination reg byte a [ irq::$33 ] 
-Attempting to uplift remaining variables inzp[1]:33 [ greet_zoomx ]
-Uplifting [] best 12530 combination zp[1]:33 [ greet_zoomx ] 
-Attempting to uplift remaining variables inzp[1]:34 [ greet_idx ]
-Uplifting [] best 12530 combination zp[1]:34 [ greet_idx ] 
-Attempting to uplift remaining variables inzp[1]:35 [ sin_idx ]
-Uplifting [] best 12530 combination zp[1]:35 [ sin_idx ] 
-Attempting to uplift remaining variables inzp[1]:36 [ scroll_soft ]
-Uplifting [] best 12530 combination zp[1]:36 [ scroll_soft ] 
-Allocated (was zp[1]:18) zp[1]:4 [ irq::line#10 irq::line#1 ]
-Allocated (was zp[1]:19) zp[1]:5 [ irq::barcnt#2 irq::barcnt#1 ]
-Allocated (was zp[1]:26) zp[1]:6 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
-Allocated (was zp[1]:33) zp[1]:7 [ greet_zoomx ]
-Allocated (was zp[1]:34) zp[1]:8 [ greet_idx ]
-Allocated (was zp[1]:35) zp[1]:9 [ sin_idx ]
-Allocated (was zp[1]:36) zp[1]:10 [ scroll_soft ]
-Allocated (was zp[2]:37) zp[2]:11 [ scroll_ptr ]
+Attempting to uplift remaining variables inzp[1]:033 (0x21) [ greet_zoomx ]
+Uplifting [] best 12530 combination zp[1]:033 (0x21) [ greet_zoomx ] 
+Attempting to uplift remaining variables inzp[1]:034 (0x22) [ greet_idx ]
+Uplifting [] best 12530 combination zp[1]:034 (0x22) [ greet_idx ] 
+Attempting to uplift remaining variables inzp[1]:035 (0x23) [ sin_idx ]
+Uplifting [] best 12530 combination zp[1]:035 (0x23) [ sin_idx ] 
+Attempting to uplift remaining variables inzp[1]:036 (0x24) [ scroll_soft ]
+Uplifting [] best 12530 combination zp[1]:036 (0x24) [ scroll_soft ] 
+Re-allocated zp[1]:018 (0x12) to zp[1]:004 (0x04) [ irq::line#10 irq::line#1 ] // 25.25925925925926
+Re-allocated zp[1]:019 (0x13) to zp[1]:005 (0x05) [ irq::barcnt#2 irq::barcnt#1 ] // 24.58823529411765
+Re-allocated zp[1]:026 (0x1a) to zp[1]:006 (0x06) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ] // 17.1875
+Re-allocated zp[1]:033 (0x21) to zp[1]:007 (0x07) [ greet_zoomx ] // 1.3939393939393938
+Re-allocated zp[1]:034 (0x22) to zp[1]:008 (0x08) [ greet_idx ] // 0.6153846153846154
+Re-allocated zp[1]:035 (0x23) to zp[1]:009 (0x09) [ sin_idx ] // 0.49999999999999994
+Re-allocated zp[1]:036 (0x24) to zp[1]:010 (0x0a) [ scroll_soft ] // 0.2441860465116279
+Re-allocated zp[2]:037 (0x25) to zp[2]:011 (0x0b) [ scroll_ptr ] // 0.19672131147540986
 Interrupt procedure irq clobbers AXYZcnzvidePSB
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+.cpu _45gs02
+  // MEGA65 platform executable starting in C64 mode.
+.file [name="raster65.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 // Raster65 Demo re-implementation in C by Jesper Gravgaard
 // Based on RASTER65 assembler demo made in 2015 and updated in 2020 by DEFT 
@@ -2078,19 +2082,10 @@ ASSEMBLER BEFORE OPTIMIZATION
 /// The MOS 6526 Complex Interface Adapter (CIA)
 ///
 /// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-  // Upstart
-.cpu _45gs02
-  // MEGA65 platform executable starting in C64 mode.
-.file [name="raster65.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -2098,43 +2093,43 @@ ASSEMBLER BEFORE OPTIMIZATION
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
+  .label IRQ_RASTER = 1
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
+  .label PROCPORT_RAM_IO = 5
   // Logo start screen row 
-  .const LOGO_ROW = 3
+  .label LOGO_ROW = 3
   // Scroll screen row
-  .const SCROLL_ROW = $d
+  .label SCROLL_ROW = $d
   // Greeting screen row
-  .const GREET_ROW = $14
+  .label GREET_ROW = $14
   // y rasterline where IRQ starts
-  .const IRQ_Y = $16
+  .label IRQ_Y = $16
   // y rasterline where scrolly starts
-  .const SCROLL_Y = $66
+  .label SCROLL_Y = $66
   // size of raster behind scrolly
-  .const SCROLL_BLACKBARS = $13
+  .label SCROLL_BLACKBARS = $13
   // The number of raster lines
-  .const RASTER_LINES = $d8
+  .label RASTER_LINES = $d8
   // The number of greetings
-  .const GREET_COUNT = $f
-  .const OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
-  .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
-  .const OFFSET_STRUCT_MEGA65_VICIV_RASLINE0 = $6f
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-  .const OFFSET_STRUCT_MOS4569_VICIII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS4569_VICIII_BG_COLOR = $21
-  .const OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL = $5a
-  .const SIZEOF_CHAR = 1
+  .label GREET_COUNT = $f
+  .label OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+  .label OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
+  .label OFFSET_STRUCT_MEGA65_VICIV_RASLINE0 = $6f
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
+  .label OFFSET_STRUCT_MOS4569_VICIII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS4569_VICIII_BG_COLOR = $21
+  .label OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL = $5a
+  .label SIZEOF_CHAR = 1
   /// Processor port data direction register
   .label PROCPORT_DDR = 0
   /// Processor Port Register controlling RAM/ROM configuration and the datasette
@@ -2163,6 +2158,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label songInit = SONG
   // Pointer to the song play routine
   .label songPlay = SONG+3
+  // variables
+  // variables-zero-page
   // Sine Position (used across effects)
   .label sin_idx = 9
   // scroll soft position of text scrolly (0-7)
@@ -2173,9 +2170,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label greet_zoomx = 7
   // The greeting currently being shown
   .label greet_idx = 8
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -2209,9 +2211,15 @@ __start: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
 // BIG INTERRUPT LOOP
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     .label line = 4
     .label sin_bar = 6
     .label barcnt = 5
@@ -2717,8 +2725,14 @@ irq: {
     stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL
     jmp __b8_from___b5
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [111] *((char *)VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY) = $47 -- _deref_pbuc1=vbuc2 
     // Enable MEGA65 features
     ldz #$47
@@ -2803,9 +2817,9 @@ main: {
     // asm { sei  }
     // Set up raster interrupts C64 style
     sei
-    // [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    ldz #CIA_INTERRUPT_CLEAR
+    ldz #CIA_INTERRUPT_CLEAR_ALL
     stz CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // [131] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = IRQ_Y -- _deref_pbuc1=vbuc2 
     // Set raster line to 0x16
@@ -2869,14 +2883,19 @@ main: {
     // [119] phi main::i1#2 = main::i1#1 [phi:main::@3->main::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $28*$19
     .label str = DEFAULT_SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 2
     // [145] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -2913,35 +2932,44 @@ memset: {
     // [145] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // A MEGA logo
   MEGA_LOGO: .byte $20, $20, $20, $20, $20, $cf, $cf, $cf, $20, $cf, $cf, $20, $20, $cf, $cf, $cf, $20, $20, $cf, $cf, $cf, $20, $20, $20, $cf, $cf, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $cf, $20, $cf, $cf, $20, $cf, $20, $cf, $20, $20, $20, $cf, $cf, $20, $20, $20, $20, $cf, $cf, $20, $20, $20, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $cf, $20, $20, $cf, $20, $cf, $cf, $cf, $cf, $cf, $20, $cf, $cf, $20, $cf, $cf, $cf, $cf, $cf, $20, $20, $20, $cf, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $cf, $cf, $20, $20, $20, $cf, $cf, $cf, $20, $20, $20, $20, $cf, $20, $20, $20, $cf, $cf, $cf, $20, $cf, $cf, $cf, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $20, $20, $20, $20, $cf, $cf, $20, $cf, $cf, $cf, $20, $20, $cf, $cf, $cf, $20, $20, $cf, $20, $20, $20, $cf
+.segment Data
   // Greetings
   GREETING: .text "   DOUBLEFLASH        ADTBM          SY2002          TAYGER         SERIOUSLY   LIBI IN PARADIZE       LGB          BLUEWAYSW        SAUSAGE       BIT SHIFTER     INDIOCOLIFA     GRUMPYNINJA      0-LIMITS         CHEVERON     DR. COMMODORE "
   .byte 0
+.segment Data
   // Scroll text
   SCROLL_TEXT: .text "    THIS SMALL MEGA65 RASTER INTRO ... WAS MADE BY DEFT IN 2015 ... AND BROUGHT BACK TO LIFE 5 YEARS LATER IN 2020 ... BECAUSE THE MEGA65 HARDWARE CHANGED SO MUCH IN THE PAST 5 YEARS ... UNFORTUNATELY MY ASSEMBLER SKILLS DID NOT SO THIS IS THE FIRST APPROACH TO GET BETTER ... HOPEFULLY DR.MUTTI WILL HAVE TO SCOLD ME LESS ... THE PAST 5 YEARS HAVE BEEN AN UNFORGETTABLE & UNIQUE RIDE ... IF YOU DO WATCH THIS DEMO ON YOUR VERY OWN MEGA65 THERE IS ENOUGH EVIDENCE OF WHAT WE ACTUALLY ACHIEVED ... BELOW ARE THE GREETINGS TO DEAR AND VERY SPECIAL PEOPLE WHO HELPED TO GET THERE ... THANK YOU SO MUCH FOR YOUR SUPPORT AND FOR NOT GIVING UP ... DUAL SID TUNE BY RAYDEN OF ALPHA FLIGHT ... THIS SCROLLY WILL NOW RESTART           *WRAP*                    "
   .byte 0
+.segment Data
 .pc = $fc0 "SONG"
   // Music at an absolute address
 SONG:
 .import c64 "DiscoZak_2SID_patched.prg"
 
+.segment Data
 .pc = $2c00 "SINE"
   // Sine Values 0-183
 SINE:
 .fill 256, 91.5 + 91.5*sin(i*2*PI/256)
 
+.segment Data
 .pc = $3000 "rasters"
   // Moving Raster Bars
   rasters: .fill RASTER_LINES, 0
+.segment Data
 .pc = $2d00 "PAL_RED"
   PAL_RED: .byte 0, $f3, $d4, $b5, $a6, $97, $88, $79, $1a, $fa, $eb, $ec, $bd, $be, $af, $ff, $16, $c6, $a7, $88, $49, $5a, $2b, $1c, $ac, $ad, $8e, $8f, $ff, $ff, $ff, $ff, $c6, $77, $48, $29, $e9, $fa, $cb, $cc, $5d, $4e, $2f, $ff, $ff, $ff, $ff, $ff, $57, $18, $f8, $d9, $aa, $8b, $6c, $5d, $ed, $de, $cf, $ff, $ff, $ff, $ff, $ff, $26, $e6, $b7, $a8, $69, $5a, $3b, $3c, $dc, $cd, $ae, $9f, $ff, $ff, $ff, $ff, $65, $16, $17, $f7, $d8, $b9, $9a, $8b, $2c, $d, $fd, $ee, $cf, $ff, $ff, $ff, $64, $15, 6, $e6, $c7, $a8, $99, $8a, $1b, $c, $fc, $fd, $ee, $cf, $ff, $ff, $12, $d2, $d3, $b4, $95, $86, $77, $78, 9, $69, $ea, $fb, $dc, $ad, $ae, $af, $f0, $c1, $c2, $a3, $84, $85, $76, $67, 8, $f8, $e9, $da, $db, $bc, $bd, $ae, $40, $11, $12, $f2, $e3, $d4, $c5, $c6, $47, $38, $39, $2a, $1b, $c, $d, $ed, 0, 0, $f0, $d1, $c2, $b3, $a4, $95, $36, $27, $28, $29, $f9, $ea, $eb, $ec, $70, $41, $22, $23, $f3, $f4, $e5, $e6, $77, $78, $69, $7a, $3b, $3c, $3d, $3e, $a1, $82, $63, $54, $35, $26, 7, 8, $98, $99, $8a, $7b, $5c, $5d, $3e, $3f, $33, 4, $d4, $d5, $a6, $a7, $88, $89, $1a, $ab, $fb, $ec, $cd, $be, $af, $ff, $b4, $85, $56, $47, $18, 9, $f9, $ea, $7b, $7c, $5d, $5e, $2f, $ef, $ff, $ff, 6, $d6, $a7, $98, $59, $4a, $2b, $2c, $bc, $ad, $8e, $8f, $ff, $ff, $ff, $ff
+.segment Data
 .pc = $2e00 "PAL_GREEN"
   PAL_GREEN: .byte 0, $e3, $c4, $b5, $96, $87, $78, $79, $a, $fa, $eb, $dc, $bd, $ae, $af, $ff, $e2, $b3, $a4, $85, $76, $67, $48, $49, $d9, $da, $bb, $bc, $8d, $8e, $7f, $ff, $42, 3, 4, $e4, $d5, $c6, $b7, $a8, $39, $3a, $1b, $2c, $fc, $fd, $de, $df, $61, $32, $13, 4, $e4, $e5, $d6, $d7, $78, $59, $4a, $4b, $2c, $1d, $e, $fe, $e0, $b1, $a2, $93, $74, $75, $56, $57, $e7, $d8, $79, $ca, $ab, $9c, $9d, $8e, $f0, $d1, $c2, $a3, $84, $85, $76, $77, 8, 9, $f9, $fa, $db, $cc, $bd, $ae, $61, $22, $23, $14, $f4, $e5, $d6, $c7, $58, $59, $3a, $3b, $1c, $d, $fd, $fe, $92, $53, $44, $35, $16, $f6, $e7, $e8, $79, $6a, $5b, $4c, $2d, $3e, $1f, $ef, $53, $14, 5, $e5, $c6, $b7, $a8, $99, $2a, $2b, $c, $d, $dd, $ce, $cf, $ff, $f3, $b4, $95, $86, $57, $38, $29, $1a, $ba, $ab, $9c, $8d, $6e, $5f, $ff, $ff, $95, $56, $27, $18, $e8, $d9, $ca, $bb, $4c, $3d, $2e, $1f, $ef, $ff, $ff, $ff, $c5, $86, $57, $38, $19, $a, $ea, $db, $6c, $5d, $3e, $3f, $ef, $ff, $ff, $ff, $65, $26, 7, $e7, $c8, $b9, $9a, $9b, $2c, $1d, $fd, $fe, $cf, $ff, $ff, $ff, $b4, $75, $56, $37, $28, $19, $e9, $ea, $7b, $6c, $5d, $4e, $2f, $ff, $ff, $ff, $c3, $94, $75, $56, $47, $38, $19, $1a, $aa, $ab, $7c, $7d, $5e, $4f, $ff, $ff, $e2, $a3, $94, $85, $76, $67, $38, $49, $d9, $ca, $ab, $bc, $7d, $7e, $6f, $ff
+.segment Data
 .pc = $2f00 "PAL_BLUE"
   PAL_BLUE: .byte 0, $f3, $d4, $b5, $a6, $97, $88, $79, $1a, $fa, $eb, $ec, $bd, $be, $af, $ff, 0, 0, 0, 0, $c0, $b1, $a2, $a3, $34, $35, $26, $27, $f7, $f8, $f9, $ea, 0, 0, $30, $11, $22, $13, $14, 5, $b5, $96, $97, $98, $79, $6a, $5b, $4c, $81, $42, $43, $34, 5, 6, $f6, $f7, $78, $69, $5a, $5b, $4c, $3d, $1e, $f, $17, $c7, $a8, $89, $5a, $5b, $3c, $1d, $ad, $9e, $7f, $ff, $ff, $ff, $ff, $ff, $78, 9, $e9, $ca, $ab, $7c, $5d, $5e, $de, $cf, $ff, $ff, $ff, $ff, $ff, $ff, $59, $a, $ca, $bb, $8c, $6d, $3e, $2f, $bf, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $49, $f9, $da, $ab, $7c, $5d, $2e, $2f, $af, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $48, $d8, $b9, $aa, $7b, $5c, $2d, $2e, $be, $9f, $ff, $ff, $ff, $ff, $ff, $ff, 7, $97, $88, $69, $4a, $2b, $1c, $2d, $9d, $7e, $6f, $ff, $ff, $ff, $ff, $ff, $81, $62, $53, $44, 5, 6, $f6, $e7, $78, $69, $5a, $5b, $3c, $2d, $2e, $1f, 0, 0, 0, 0, $b0, $b1, $a2, $b3, $44, $35, $36, $37, 8, $f8, $a, $b, 0, 0, 0, 0, 0, $70, $61, $62, $f2, $e3, $d4, $c5, $b6, $b7, $b8, $99, 0, 0, 0, 0, 0, 0, $f0, $f1, $82, $83, $84, $85, $66, $57, $58, $59, 0, 0, 0, 0, 0, $70, $61, $62, $e2, $e3, $d4, $d5, $b6, $a7, $b8, $a9, 0, 0, 0, 0, $a0, $b1, $a2, $a3, $44, $35, $26, $37, $f7, $19, $f9, $fa
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -3067,13 +3095,13 @@ Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction ldz #0
 Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
-Fixing long branch [145] bne __b3 to beq
-Fixing long branch [155] bcc __b18 to bcs
-Fixing long branch [162] bne __b20 to beq
+Fixing long branch [148] bne __b3 to beq
+Fixing long branch [158] bcc __b18 to bcs
+Fixing long branch [165] bne __b20 to beq
 
 FINAL SYMBOL TABLE
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const COLORRAM = (char *) 55296
 __constant char * const DEFAULT_SCREEN = (char *) 1024
 __constant char GREETING[] = "   DOUBLEFLASH        ADTBM          SY2002          TAYGER         SERIOUSLY   LIBI IN PARADIZE       LGB          BLUEWAYSW        SAUSAGE       BIT SHIFTER     INDIOCOLIFA     GRUMPYNINJA      0-LIMITS         CHEVERON     DR. COMMODORE "
@@ -3122,18 +3150,16 @@ __constant char SONG[] = kickasm {{ .import c64 "DiscoZak_2SID_patched.prg"
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
 __constant struct MOS4569_VICIII * const VICIII = (struct MOS4569_VICIII *) 53248
 __constant struct MEGA65_VICIV * const VICIV = (struct MEGA65_VICIV *) 53248
-void __start()
-__loadstore volatile char greet_idx // zp[1]:8 0.6153846153846154
-__loadstore volatile char greet_zoomx // zp[1]:7 1.3939393939393938
-__interrupt(hardware_clobber) void irq()
+__loadstore volatile char greet_idx // zp[1]:008 (0x08) 0.6153846153846154
+__loadstore volatile char greet_zoomx // zp[1]:007 (0x07) 1.3939393939393938
 char irq::$10 // reg byte a 22.0
 char irq::$26 // reg byte a 22.0
 char irq::$27 // reg byte a 22.0
 char irq::$29 // reg byte a 22.0
 char irq::$33 // reg byte a 4.0
 char irq::barcnt
-char irq::barcnt#1 // barcnt zp[1]:5 22.0
-char irq::barcnt#2 // barcnt zp[1]:5 2.588235294117647
+char irq::barcnt#1 // barcnt zp[1]:005 (0x05) 22.0
+char irq::barcnt#2 // barcnt zp[1]:005 (0x05) 2.588235294117647
 char irq::barcol
 char irq::barcol#0 // reg byte y 22.0
 char irq::barcol#1 // reg byte y 101.0
@@ -3177,8 +3203,8 @@ char irq::l
 char irq::l#1 // reg byte x 22.0
 char irq::l#2 // reg byte x 14.666666666666666
 char irq::line
-char irq::line#1 // line zp[1]:4 22.0
-char irq::line#10 // line zp[1]:4 3.259259259259259
+char irq::line#1 // line zp[1]:004 (0x04) 22.0
+char irq::line#10 // line zp[1]:004 (0x04) 3.259259259259259
 char irq::nxt
 char irq::nxt#0 // reg byte a 2.0
 char irq::nxt#1 // reg byte a 4.0
@@ -3186,9 +3212,9 @@ char irq::nxt#2 // reg byte a 6.0
 char irq::raster
 char irq::raster#0 // reg byte a 56.0
 char irq::sin_bar
-char irq::sin_bar#0 // sin_bar zp[1]:6 4.0
-char irq::sin_bar#1 // sin_bar zp[1]:6 11.0
-char irq::sin_bar#2 // sin_bar zp[1]:6 2.1875
+char irq::sin_bar#0 // sin_bar zp[1]:006 (0x06) 4.0
+char irq::sin_bar#1 // sin_bar zp[1]:006 (0x06) 11.0
+char irq::sin_bar#2 // sin_bar zp[1]:006 (0x06) 2.1875
 char irq::sin_col
 char irq::sin_col#0 // reg byte y 4.0
 char irq::sin_col#1 // reg byte y 11.0
@@ -3200,7 +3226,6 @@ char irq::wobble_idx#10 // reg byte x 4.590909090909091
 char irq::wobble_idx#7 // reg byte x 22.0
 char irq::zoomval
 char irq::zoomval#0 // reg byte a 11.0
-void main()
 char main::i
 char main::i#1 // reg byte x 151.5
 char main::i#2 // reg byte x 202.0
@@ -3210,12 +3235,11 @@ char main::i1#2 // reg byte x 168.33333333333331
 char main::i2
 char main::i2#1 // reg byte x 202.0
 char main::i2#2 // reg byte x 134.66666666666666
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 2002.0
-char *memset::dst#2 // dst zp[2]:2 1334.6666666666667
+char *memset::dst#1 // dst zp[2]:002 (0x02) 2002.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 1334.6666666666667
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -3224,52 +3248,29 @@ void *memset::return
 void *memset::str
 __constant void *memset::str#0 = (void *)DEFAULT_SCREEN // str
 __constant char rasters[RASTER_LINES] = { fill( RASTER_LINES, 0) }
-__loadstore char * volatile scroll_ptr // zp[2]:11 0.19672131147540986
-__loadstore volatile char scroll_soft // zp[1]:10 0.2441860465116279
-__loadstore volatile char sin_idx // zp[1]:9 0.49999999999999994
+__loadstore char * volatile scroll_ptr // zp[2]:011 (0x0b) 0.19672131147540986
+__loadstore volatile char scroll_soft // zp[1]:010 (0x0a) 0.2441860465116279
+__loadstore volatile char sin_idx // zp[1]:009 (0x09) 0.49999999999999994
 __constant void (*songInit)() = (void (*)())SONG
 __constant void (*songPlay)() = (void (*)())SONG+3
 
-zp[1]:4 [ irq::line#10 irq::line#1 ]
-reg byte x [ irq::wobble_idx#10 irq::wobble_idx#0 irq::wobble_idx#7 irq::wobble_idx#1 ]
-reg byte x [ irq::i#2 irq::i#1 ]
-reg byte y [ irq::sin_col#2 irq::sin_col#0 irq::sin_col#1 ]
-reg byte x [ irq::l#2 irq::l#1 ]
-zp[1]:5 [ irq::barcnt#2 irq::barcnt#1 ]
-zp[1]:6 [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
-reg byte x [ irq::i3#2 irq::i3#1 ]
-reg byte x [ irq::i4#2 irq::i4#1 ]
-reg byte y [ irq::greet_offset#2 irq::greet_offset#0 irq::greet_offset#1 ]
-reg byte x [ irq::i5#2 irq::i5#1 ]
-reg byte a [ irq::nxt#2 irq::nxt#0 irq::nxt#1 ]
-reg byte z [ irq::i1#2 irq::i1#1 ]
-reg byte z [ irq::i2#2 irq::i2#1 ]
-reg byte y [ irq::barcol#4 irq::barcol#3 irq::barcol#0 irq::barcol#1 irq::barcol#2 ]
-reg byte x [ irq::idx#4 irq::idx#3 irq::idx#0 irq::idx#1 irq::idx#2 ]
-reg byte x [ main::i1#2 main::i1#1 ]
-reg byte x [ main::i2#2 main::i2#1 ]
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ memset::dst#2 memset::dst#1 ]
-zp[1]:9 [ sin_idx ]
-zp[1]:10 [ scroll_soft ]
-zp[2]:11 [ scroll_ptr ]
-zp[1]:7 [ greet_zoomx ]
-zp[1]:8 [ greet_idx ]
-reg byte a [ irq::$33 ]
-reg byte a [ irq::$29 ]
-reg byte a [ irq::$26 ]
-reg byte a [ irq::$27 ]
-reg byte a [ irq::col1#0 ]
-reg byte a [ irq::col1#1 ]
-reg byte a [ irq::col#0 ]
-reg byte a [ irq::zoomval#0 ]
-reg byte a [ irq::$10 ]
-reg byte a [ irq::raster#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 10519
 
+  // Upstart
+.cpu _45gs02
+  // MEGA65 platform executable starting in C64 mode.
+.file [name="raster65.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 // Raster65 Demo re-implementation in C by Jesper Gravgaard
 // Based on RASTER65 assembler demo made in 2015 and updated in 2020 by DEFT 
@@ -3281,19 +3282,10 @@ Score: 10519
 /// The MOS 6526 Complex Interface Adapter (CIA)
 ///
 /// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-  // Upstart
-.cpu _45gs02
-  // MEGA65 platform executable starting in C64 mode.
-.file [name="raster65.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -3301,43 +3293,43 @@ Score: 10519
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
+  .label IRQ_RASTER = 1
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
+  .label PROCPORT_RAM_IO = 5
   // Logo start screen row 
-  .const LOGO_ROW = 3
+  .label LOGO_ROW = 3
   // Scroll screen row
-  .const SCROLL_ROW = $d
+  .label SCROLL_ROW = $d
   // Greeting screen row
-  .const GREET_ROW = $14
+  .label GREET_ROW = $14
   // y rasterline where IRQ starts
-  .const IRQ_Y = $16
+  .label IRQ_Y = $16
   // y rasterline where scrolly starts
-  .const SCROLL_Y = $66
+  .label SCROLL_Y = $66
   // size of raster behind scrolly
-  .const SCROLL_BLACKBARS = $13
+  .label SCROLL_BLACKBARS = $13
   // The number of raster lines
-  .const RASTER_LINES = $d8
+  .label RASTER_LINES = $d8
   // The number of greetings
-  .const GREET_COUNT = $f
-  .const OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
-  .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
-  .const OFFSET_STRUCT_MEGA65_VICIV_RASLINE0 = $6f
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-  .const OFFSET_STRUCT_MOS4569_VICIII_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MOS4569_VICIII_BG_COLOR = $21
-  .const OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL = $5a
-  .const SIZEOF_CHAR = 1
+  .label GREET_COUNT = $f
+  .label OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+  .label OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
+  .label OFFSET_STRUCT_MEGA65_VICIV_RASLINE0 = $6f
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
+  .label OFFSET_STRUCT_MOS4569_VICIII_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MOS4569_VICIII_BG_COLOR = $21
+  .label OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL = $5a
+  .label SIZEOF_CHAR = 1
   /// Processor port data direction register
   .label PROCPORT_DDR = 0
   /// Processor Port Register controlling RAM/ROM configuration and the datasette
@@ -3366,6 +3358,8 @@ Score: 10519
   .label songInit = SONG
   // Pointer to the song play routine
   .label songPlay = SONG+3
+  // variables
+  // variables-zero-page
   // Sine Position (used across effects)
   .label sin_idx = 9
   // scroll soft position of text scrolly (0-7)
@@ -3376,9 +3370,14 @@ Score: 10519
   .label greet_zoomx = 7
   // The greeting currently being shown
   .label greet_idx = 8
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile char sin_idx
     // [1] sin_idx = 0 -- vbuz1=vbuc1 
@@ -3409,9 +3408,15 @@ __start: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
 // BIG INTERRUPT LOOP
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     .label line = 4
     .label sin_bar = 6
     .label barcnt = 5
@@ -3931,8 +3936,14 @@ irq: {
     stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL
     jmp __b8
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // VICIII->KEY = 0x47
     // [111] *((char *)VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY) = $47 -- _deref_pbuc1=vbuc2 
     // Enable MEGA65 features
@@ -4017,10 +4028,10 @@ main: {
     // asm { sei  }
     // Set up raster interrupts C64 style
     sei
-    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+    // [130] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    ldz #CIA_INTERRUPT_CLEAR
+    ldz #CIA_INTERRUPT_CLEAR_ALL
     stz CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // VICII->RASTER = IRQ_Y
     // [131] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) = IRQ_Y -- _deref_pbuc1=vbuc2 
@@ -4091,14 +4102,19 @@ main: {
     // [119] phi main::i1#2 = main::i1#1 [phi:main::@3->main::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $28*$19
     .label str = DEFAULT_SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 2
     // [145] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [145] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -4134,33 +4150,125 @@ memset: {
     // [145] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // A MEGA logo
   MEGA_LOGO: .byte $20, $20, $20, $20, $20, $cf, $cf, $cf, $20, $cf, $cf, $20, $20, $cf, $cf, $cf, $20, $20, $cf, $cf, $cf, $20, $20, $20, $cf, $cf, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $cf, $20, $cf, $cf, $20, $cf, $20, $cf, $20, $20, $20, $cf, $cf, $20, $20, $20, $20, $cf, $cf, $20, $20, $20, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $cf, $20, $20, $cf, $20, $cf, $cf, $cf, $cf, $cf, $20, $cf, $cf, $20, $cf, $cf, $cf, $cf, $cf, $20, $20, $20, $cf, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $cf, $cf, $20, $20, $20, $cf, $cf, $cf, $20, $20, $20, $20, $cf, $20, $20, $20, $cf, $cf, $cf, $20, $cf, $cf, $cf, $cf, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $cf, $20, $20, $20, $20, $cf, $cf, $20, $cf, $cf, $cf, $20, $20, $cf, $cf, $cf, $20, $20, $cf, $20, $20, $20, $cf
+.segment Data
   // Greetings
   GREETING: .text "   DOUBLEFLASH        ADTBM          SY2002          TAYGER         SERIOUSLY   LIBI IN PARADIZE       LGB          BLUEWAYSW        SAUSAGE       BIT SHIFTER     INDIOCOLIFA     GRUMPYNINJA      0-LIMITS         CHEVERON     DR. COMMODORE "
   .byte 0
+.segment Data
   // Scroll text
   SCROLL_TEXT: .text "    THIS SMALL MEGA65 RASTER INTRO ... WAS MADE BY DEFT IN 2015 ... AND BROUGHT BACK TO LIFE 5 YEARS LATER IN 2020 ... BECAUSE THE MEGA65 HARDWARE CHANGED SO MUCH IN THE PAST 5 YEARS ... UNFORTUNATELY MY ASSEMBLER SKILLS DID NOT SO THIS IS THE FIRST APPROACH TO GET BETTER ... HOPEFULLY DR.MUTTI WILL HAVE TO SCOLD ME LESS ... THE PAST 5 YEARS HAVE BEEN AN UNFORGETTABLE & UNIQUE RIDE ... IF YOU DO WATCH THIS DEMO ON YOUR VERY OWN MEGA65 THERE IS ENOUGH EVIDENCE OF WHAT WE ACTUALLY ACHIEVED ... BELOW ARE THE GREETINGS TO DEAR AND VERY SPECIAL PEOPLE WHO HELPED TO GET THERE ... THANK YOU SO MUCH FOR YOUR SUPPORT AND FOR NOT GIVING UP ... DUAL SID TUNE BY RAYDEN OF ALPHA FLIGHT ... THIS SCROLLY WILL NOW RESTART           *WRAP*                    "
   .byte 0
+.segment Data
 .pc = $fc0 "SONG"
   // Music at an absolute address
 SONG:
 .import c64 "DiscoZak_2SID_patched.prg"
 
+.segment Data
 .pc = $2c00 "SINE"
   // Sine Values 0-183
 SINE:
 .fill 256, 91.5 + 91.5*sin(i*2*PI/256)
 
+.segment Data
 .pc = $3000 "rasters"
   // Moving Raster Bars
   rasters: .fill RASTER_LINES, 0
+.segment Data
 .pc = $2d00 "PAL_RED"
   PAL_RED: .byte 0, $f3, $d4, $b5, $a6, $97, $88, $79, $1a, $fa, $eb, $ec, $bd, $be, $af, $ff, $16, $c6, $a7, $88, $49, $5a, $2b, $1c, $ac, $ad, $8e, $8f, $ff, $ff, $ff, $ff, $c6, $77, $48, $29, $e9, $fa, $cb, $cc, $5d, $4e, $2f, $ff, $ff, $ff, $ff, $ff, $57, $18, $f8, $d9, $aa, $8b, $6c, $5d, $ed, $de, $cf, $ff, $ff, $ff, $ff, $ff, $26, $e6, $b7, $a8, $69, $5a, $3b, $3c, $dc, $cd, $ae, $9f, $ff, $ff, $ff, $ff, $65, $16, $17, $f7, $d8, $b9, $9a, $8b, $2c, $d, $fd, $ee, $cf, $ff, $ff, $ff, $64, $15, 6, $e6, $c7, $a8, $99, $8a, $1b, $c, $fc, $fd, $ee, $cf, $ff, $ff, $12, $d2, $d3, $b4, $95, $86, $77, $78, 9, $69, $ea, $fb, $dc, $ad, $ae, $af, $f0, $c1, $c2, $a3, $84, $85, $76, $67, 8, $f8, $e9, $da, $db, $bc, $bd, $ae, $40, $11, $12, $f2, $e3, $d4, $c5, $c6, $47, $38, $39, $2a, $1b, $c, $d, $ed, 0, 0, $f0, $d1, $c2, $b3, $a4, $95, $36, $27, $28, $29, $f9, $ea, $eb, $ec, $70, $41, $22, $23, $f3, $f4, $e5, $e6, $77, $78, $69, $7a, $3b, $3c, $3d, $3e, $a1, $82, $63, $54, $35, $26, 7, 8, $98, $99, $8a, $7b, $5c, $5d, $3e, $3f, $33, 4, $d4, $d5, $a6, $a7, $88, $89, $1a, $ab, $fb, $ec, $cd, $be, $af, $ff, $b4, $85, $56, $47, $18, 9, $f9, $ea, $7b, $7c, $5d, $5e, $2f, $ef, $ff, $ff, 6, $d6, $a7, $98, $59, $4a, $2b, $2c, $bc, $ad, $8e, $8f, $ff, $ff, $ff, $ff
+.segment Data
 .pc = $2e00 "PAL_GREEN"
   PAL_GREEN: .byte 0, $e3, $c4, $b5, $96, $87, $78, $79, $a, $fa, $eb, $dc, $bd, $ae, $af, $ff, $e2, $b3, $a4, $85, $76, $67, $48, $49, $d9, $da, $bb, $bc, $8d, $8e, $7f, $ff, $42, 3, 4, $e4, $d5, $c6, $b7, $a8, $39, $3a, $1b, $2c, $fc, $fd, $de, $df, $61, $32, $13, 4, $e4, $e5, $d6, $d7, $78, $59, $4a, $4b, $2c, $1d, $e, $fe, $e0, $b1, $a2, $93, $74, $75, $56, $57, $e7, $d8, $79, $ca, $ab, $9c, $9d, $8e, $f0, $d1, $c2, $a3, $84, $85, $76, $77, 8, 9, $f9, $fa, $db, $cc, $bd, $ae, $61, $22, $23, $14, $f4, $e5, $d6, $c7, $58, $59, $3a, $3b, $1c, $d, $fd, $fe, $92, $53, $44, $35, $16, $f6, $e7, $e8, $79, $6a, $5b, $4c, $2d, $3e, $1f, $ef, $53, $14, 5, $e5, $c6, $b7, $a8, $99, $2a, $2b, $c, $d, $dd, $ce, $cf, $ff, $f3, $b4, $95, $86, $57, $38, $29, $1a, $ba, $ab, $9c, $8d, $6e, $5f, $ff, $ff, $95, $56, $27, $18, $e8, $d9, $ca, $bb, $4c, $3d, $2e, $1f, $ef, $ff, $ff, $ff, $c5, $86, $57, $38, $19, $a, $ea, $db, $6c, $5d, $3e, $3f, $ef, $ff, $ff, $ff, $65, $26, 7, $e7, $c8, $b9, $9a, $9b, $2c, $1d, $fd, $fe, $cf, $ff, $ff, $ff, $b4, $75, $56, $37, $28, $19, $e9, $ea, $7b, $6c, $5d, $4e, $2f, $ff, $ff, $ff, $c3, $94, $75, $56, $47, $38, $19, $1a, $aa, $ab, $7c, $7d, $5e, $4f, $ff, $ff, $e2, $a3, $94, $85, $76, $67, $38, $49, $d9, $ca, $ab, $bc, $7d, $7e, $6f, $ff
+.segment Data
 .pc = $2f00 "PAL_BLUE"
   PAL_BLUE: .byte 0, $f3, $d4, $b5, $a6, $97, $88, $79, $1a, $fa, $eb, $ec, $bd, $be, $af, $ff, 0, 0, 0, 0, $c0, $b1, $a2, $a3, $34, $35, $26, $27, $f7, $f8, $f9, $ea, 0, 0, $30, $11, $22, $13, $14, 5, $b5, $96, $97, $98, $79, $6a, $5b, $4c, $81, $42, $43, $34, 5, 6, $f6, $f7, $78, $69, $5a, $5b, $4c, $3d, $1e, $f, $17, $c7, $a8, $89, $5a, $5b, $3c, $1d, $ad, $9e, $7f, $ff, $ff, $ff, $ff, $ff, $78, 9, $e9, $ca, $ab, $7c, $5d, $5e, $de, $cf, $ff, $ff, $ff, $ff, $ff, $ff, $59, $a, $ca, $bb, $8c, $6d, $3e, $2f, $bf, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $49, $f9, $da, $ab, $7c, $5d, $2e, $2f, $af, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $48, $d8, $b9, $aa, $7b, $5c, $2d, $2e, $be, $9f, $ff, $ff, $ff, $ff, $ff, $ff, 7, $97, $88, $69, $4a, $2b, $1c, $2d, $9d, $7e, $6f, $ff, $ff, $ff, $ff, $ff, $81, $62, $53, $44, 5, 6, $f6, $e7, $78, $69, $5a, $5b, $3c, $2d, $2e, $1f, 0, 0, 0, 0, $b0, $b1, $a2, $b3, $44, $35, $36, $37, 8, $f8, $a, $b, 0, 0, 0, 0, 0, $70, $61, $62, $f2, $e3, $d4, $c5, $b6, $b7, $b8, $99, 0, 0, 0, 0, 0, 0, $f0, $f1, $82, $83, $84, $85, $66, $57, $58, $59, 0, 0, 0, 0, 0, $70, $61, $62, $e2, $e3, $d4, $d5, $b6, $a7, $b8, $a9, 0, 0, 0, 0, $a0, $b1, $a2, $a3, $44, $35, $26, $37, $f7, $19, $f9, $fa
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char greet_idx // zp[1]:008 (0x08) 0.6153846153846154
+__loadstore volatile char greet_zoomx // zp[1]:007 (0x07) 1.3939393939393938
+char irq::$10 // reg byte a 22.0
+char irq::$26 // reg byte a 22.0
+char irq::$27 // reg byte a 22.0
+char irq::$29 // reg byte a 22.0
+char irq::$33 // reg byte a 4.0
+char irq::barcnt#1 // barcnt zp[1]:005 (0x05) 22.0
+char irq::barcnt#2 // barcnt zp[1]:005 (0x05) 2.588235294117647
+char irq::barcol#0 // reg byte y 22.0
+char irq::barcol#1 // reg byte y 101.0
+char irq::barcol#2 // reg byte y 75.75
+char irq::barcol#3 // reg byte y 103.75
+char irq::barcol#4 // reg byte y 151.5
+char irq::col#0 // reg byte a 16.5
+char irq::col1#0 // reg byte a 16.5
+char irq::col1#1 // reg byte a 12.833333333333334
+char irq::greet_offset#0 // reg byte y 4.0
+char irq::greet_offset#1 // reg byte y 11.0
+char irq::greet_offset#2 // reg byte y 8.75
+char irq::i#1 // reg byte x 22.0
+char irq::i#2 // reg byte x 9.307692307692307
+char irq::i1#1 // reg byte z 202.0
+char irq::i1#2 // reg byte z 60.599999999999994
+char irq::i2#1 // reg byte z 202.0
+char irq::i2#2 // reg byte z 60.599999999999994
+char irq::i3#1 // reg byte x 22.0
+char irq::i3#2 // reg byte x 11.0
+char irq::i4#1 // reg byte x 22.0
+char irq::i4#2 // reg byte x 8.8
+char irq::i5#1 // reg byte x 22.0
+char irq::i5#2 // reg byte x 18.333333333333332
+char irq::idx#0 // reg byte x 11.0
+char irq::idx#1 // reg byte x 67.33333333333333
+char irq::idx#2 // reg byte x 101.0
+char irq::idx#3 // reg byte x 138.33333333333331
+char irq::idx#4 // reg byte x 101.0
+char irq::l#1 // reg byte x 22.0
+char irq::l#2 // reg byte x 14.666666666666666
+char irq::line#1 // line zp[1]:004 (0x04) 22.0
+char irq::line#10 // line zp[1]:004 (0x04) 3.259259259259259
+char irq::nxt#0 // reg byte a 2.0
+char irq::nxt#1 // reg byte a 4.0
+char irq::nxt#2 // reg byte a 6.0
+char irq::raster#0 // reg byte a 56.0
+char irq::sin_bar#0 // sin_bar zp[1]:006 (0x06) 4.0
+char irq::sin_bar#1 // sin_bar zp[1]:006 (0x06) 11.0
+char irq::sin_bar#2 // sin_bar zp[1]:006 (0x06) 2.1875
+char irq::sin_col#0 // reg byte y 4.0
+char irq::sin_col#1 // reg byte y 11.0
+char irq::sin_col#2 // reg byte y 3.833333333333333
+char irq::wobble_idx#0 // reg byte x 4.0
+char irq::wobble_idx#1 // reg byte x 11.0
+char irq::wobble_idx#10 // reg byte x 4.590909090909091
+char irq::wobble_idx#7 // reg byte x 22.0
+char irq::zoomval#0 // reg byte a 11.0
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 202.0
+char main::i1#1 // reg byte x 202.0
+char main::i1#2 // reg byte x 168.33333333333331
+char main::i2#1 // reg byte x 202.0
+char main::i2#2 // reg byte x 134.66666666666666
+char *memset::dst#1 // dst zp[2]:002 (0x02) 2002.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 1334.6666666666667
+__loadstore char * volatile scroll_ptr // zp[2]:011 (0x0b) 0.19672131147540986
+__loadstore volatile char scroll_soft // zp[1]:010 (0x0a) 0.2441860465116279
+__loadstore volatile char sin_idx // zp[1]:009 (0x09) 0.49999999999999994
+
+zp[1]:004 (0x04) [ irq::line#10 irq::line#1 ]
+zp[1]:005 (0x05) [ irq::barcnt#2 irq::barcnt#1 ]
+zp[1]:006 (0x06) [ irq::sin_bar#2 irq::sin_bar#0 irq::sin_bar#1 ]
+zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ]
+zp[1]:009 (0x09) [ sin_idx ]
+zp[1]:010 (0x0a) [ scroll_soft ]
+zp[2]:011 (0x0b) [ scroll_ptr ]
+zp[1]:007 (0x07) [ greet_zoomx ]
+zp[1]:008 (0x08) [ greet_idx ]
+
+Maximum zeropage register consumed: 11 (0xb)
+
 

@@ -27,10 +27,8 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 __constant char c1 = 'o'
 __constant char c2 = 'k'
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = c1
 Adding number conversion cast (unumber) 1 in SCREEN[1] = c2
@@ -54,6 +52,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -71,7 +70,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -87,9 +85,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests static initialization code
-// No initializer code should be needed (since all values are constant)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-init-code-2.prg", type="prg", segments="Program"]
@@ -99,13 +94,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const c1 = 'o'
-  .const c2 = 'k'
+  // start-assembler
+  // File Comments
+// Tests static initialization code
+// No initializer code should be needed (since all values are constant)
+  // Global constants and variables
+  // constants
+  .label c1 = 'o'
+  .label c2 = 'k'
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = c1 -- _deref_pbuc1=vbuc2 
     lda #c1
     sta SCREEN
@@ -118,7 +125,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -130,16 +138,13 @@ FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 __constant char c1 = 'o'
 __constant char c2 = 'k'
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Tests static initialization code
-// No initializer code should be needed (since all values are constant)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-init-code-2.prg", type="prg", segments="Program"]
@@ -149,13 +154,25 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const c1 = 'o'
-  .const c2 = 'k'
+  // start-assembler
+  // File Comments
+// Tests static initialization code
+// No initializer code should be needed (since all values are constant)
+  // Global constants and variables
+  // constants
+  .label c1 = 'o'
+  .label c2 = 'k'
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = c1
     // [0] *SCREEN = c1 -- _deref_pbuc1=vbuc2 
     lda #c1
@@ -169,5 +186,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

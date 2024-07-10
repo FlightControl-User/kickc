@@ -7,19 +7,37 @@ import dk.camelot64.kickc.model.types.SymbolTypeStruct;
 /**
  * A struct definition containing a set of variables.
  * The struct definition can either represent a struct (member memory-layout is linearly consecutive ) or a union (member start at the same memory address)
+ * #820/50 - Link the typedef to the structure definition, if any.
  */
 public class StructDefinition extends Scope {
 
    private boolean isUnion;
 
+   private SymbolTypeStruct typeDefStruct;
+
    public StructDefinition(String name, boolean isUnion, Scope parentScope) {
       super(name, parentScope, SEGMENT_DATA_DEFAULT);
       this.isUnion = isUnion;
+      this.typeDefStruct = null;
    }
 
    @Override
    public SymbolType getType() {
-      return new SymbolTypeStruct(this, false, false);
+      if(typeDefStruct == null) {
+         return new SymbolTypeStruct(this, false, false);
+      } else {
+         return typeDefStruct;
+      }
+   }
+
+   public void setName(String typedefName) {setFullName();}
+
+   public SymbolTypeStruct getTypeDefStruct() {
+      return typeDefStruct;
+   }
+
+   public void setTypeDefStruct(SymbolTypeStruct typeDefStruct) {
+      this.typeDefStruct = typeDefStruct;
    }
 
    public boolean isUnion() {

@@ -41,11 +41,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 __constant const char brick = $e6
-void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii
-void main()
 number main::$0
 bool main::$2
 char main::k
@@ -86,6 +83,7 @@ Added new block during phi lifting main::@3(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to chrout:5 
+Calls in [chrout] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [9] main::k#4 = main::k#1
@@ -124,9 +122,7 @@ chrout::@return: scope:[chrout]  from chrout
 
 
 VARIABLE REGISTER WEIGHTS
-void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii // 11.0
-void main()
 char main::$0 // 22.0
 char main::k
 char main::k#1 // 16.5
@@ -140,44 +136,39 @@ Complete equivalence classes
 [ main::k#2 main::k#1 ]
 [ main::$0 ]
 [ chrout::petscii ]
-Allocated zp[1]:2 [ main::k#2 main::k#1 ]
-Allocated zp[1]:3 [ main::$0 ]
-Allocated zp[1]:4 [ chrout::petscii ]
+Allocated to zp[1]:002 (0x02) [ main::k#2 main::k#1 ] // 23.1
+Allocated to zp[1]:003 (0x03) [ main::$0 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ chrout::petscii ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$0 = main::k#2 << 2 [ main::k#2 main::$0 ] (  [ main::k#2 main::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::k#2 main::k#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::k#2 main::k#1 ]
 Statement [4] chrout::petscii = brick [ main::k#2 chrout::petscii ] (  [ main::k#2 chrout::petscii ] { }  ) always clobbers reg byte a 
 Statement asm { ldapetscii jsr$ffd2  } always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:2 [ main::k#2 main::k#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::k#2 main::k#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:002 (0x02) [ main::k#2 main::k#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::k#2 main::k#1 ]
 Statement [2] main::$0 = main::k#2 << 2 [ main::k#2 main::$0 ] (  [ main::k#2 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [4] chrout::petscii = brick [ main::k#2 chrout::petscii ] (  [ main::k#2 chrout::petscii ] { }  ) always clobbers reg byte a 
 Statement [7] if(main::k#1<5) goto main::@1 [ main::k#1 ] (  [ main::k#1 ] { }  ) always clobbers reg byte a 
 Statement asm { ldapetscii jsr$ffd2  } always clobbers reg byte a reg byte x reg byte y 
-Potential registers zp[1]:2 [ main::k#2 main::k#1 ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ main::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ chrout::petscii ] : zp[1]:4 , 
+Potential registers zp[1]:002 (0x02) [ main::k#2 main::k#1 ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:003 (0x03) [ main::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ chrout::petscii ] : zp[1]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 23.1: zp[1]:2 [ main::k#2 main::k#1 ] 22: zp[1]:3 [ main::$0 ] 
-Uplift Scope [chrout] 11: zp[1]:4 [ chrout::petscii ] 
+Uplift Scope [main] 23.1: zp[1]:002 (0x02) [ main::k#2 main::k#1 ] 22: zp[1]:003 (0x03) [ main::$0 ] 
+Uplift Scope [chrout] 11: zp[1]:004 (0x04) [ chrout::petscii ] 
 Uplift Scope [] 
 
-Uplifting [main] best 530 combination zp[1]:2 [ main::k#2 main::k#1 ] reg byte a [ main::$0 ] 
-Uplifting [chrout] best 530 combination zp[1]:4 [ chrout::petscii ] 
+Uplifting [main] best 530 combination zp[1]:002 (0x02) [ main::k#2 main::k#1 ] reg byte a [ main::$0 ] 
+Uplifting [chrout] best 530 combination zp[1]:004 (0x04) [ chrout::petscii ] 
 Uplifting [] best 530 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::k#2 main::k#1 ]
-Uplifting [main] best 530 combination zp[1]:2 [ main::k#2 main::k#1 ] 
-Attempting to uplift remaining variables inzp[1]:4 [ chrout::petscii ]
-Uplifting [chrout] best 530 combination zp[1]:4 [ chrout::petscii ] 
-Allocated (was zp[1]:4) zp[1]:3 [ chrout::petscii ]
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::k#2 main::k#1 ]
+Uplifting [main] best 530 combination zp[1]:002 (0x02) [ main::k#2 main::k#1 ] 
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ chrout::petscii ]
+Uplifting [chrout] best 530 combination zp[1]:004 (0x04) [ chrout::petscii ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:003 (0x03) [ chrout::petscii ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// PEEK and POKE macros for those who want to write BASIC code in C
-///
-/// Based on https://github.com/cc65/cc65/blob/master/include/peekpoke.h
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ducks-loop211.prg", type="prg", segments="Program"]
@@ -187,11 +178,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const brick = $e6
+  // start-assembler
+  // File Comments
+/// @file
+/// PEEK and POKE macros for those who want to write BASIC code in C
+///
+/// Based on https://github.com/cc65/cc65/blob/master/include/peekpoke.h
+  // Global constants and variables
+  // constants
+  .label brick = $e6
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label k = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -231,9 +236,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__zp(3) volatile char petscii)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     .label petscii = 3
     // asm { ldapetscii jsr$ffd2  }
     lda petscii
@@ -244,7 +254,8 @@ chrout: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -265,27 +276,18 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant const char brick = $e6
-void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // zp[1]:3 11.0
-void main()
+__loadstore volatile char chrout::petscii // zp[1]:003 (0x03) 11.0
 char main::$0 // reg byte a 22.0
 char main::k
-char main::k#1 // k zp[1]:2 16.5
-char main::k#2 // k zp[1]:2 6.6000000000000005
+char main::k#1 // k zp[1]:002 (0x02) 16.5
+char main::k#2 // k zp[1]:002 (0x02) 6.6000000000000005
 
-zp[1]:2 [ main::k#2 main::k#1 ]
-reg byte a [ main::$0 ]
-zp[1]:3 [ chrout::petscii ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 407
 
-  // File Comments
-/// @file
-/// PEEK and POKE macros for those who want to write BASIC code in C
-///
-/// Based on https://github.com/cc65/cc65/blob/master/include/peekpoke.h
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ducks-loop211.prg", type="prg", segments="Program"]
@@ -295,11 +297,25 @@ Score: 407
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const brick = $e6
+  // start-assembler
+  // File Comments
+/// @file
+/// PEEK and POKE macros for those who want to write BASIC code in C
+///
+/// Based on https://github.com/cc65/cc65/blob/master/include/peekpoke.h
+  // Global constants and variables
+  // constants
+  .label brick = $e6
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label k = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::k#2 = 1 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -336,9 +352,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__zp(3) volatile char petscii)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     .label petscii = 3
     // asm
     // asm { ldapetscii jsr$ffd2  }
@@ -349,5 +370,19 @@ chrout: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char chrout::petscii // zp[1]:003 (0x03) 11.0
+char main::$0 // reg byte a 22.0
+char main::k#1 // k zp[1]:002 (0x02) 16.5
+char main::k#2 // k zp[1]:002 (0x02) 6.6000000000000005
+
+zp[1]:002 (0x02) [ main::k#2 main::k#1 ]
+zp[1]:003 (0x03) [ chrout::petscii ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

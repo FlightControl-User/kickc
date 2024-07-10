@@ -7,7 +7,7 @@ CONTROL FLOW GRAPH SSA
 void main()
 main: scope:[main]  from __start::@1
   asm { sei  }
-  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   *VICII_CONTROL1 = *VICII_CONTROL1 & $7f
   *RASTER = $60
   *IRQ_ENABLE = IRQ_RASTER
@@ -82,7 +82,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char IRQ_CHANGE_IDX[] = { $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT }
 __constant const char IRQ_CHANGE_NEXT = $7f
 __constant char IRQ_CHANGE_VAL[] = { $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60 }
@@ -96,10 +96,7 @@ __constant char * const SCREEN = (char *)$400
 __constant char * const VICII_BASE = (char *)$d000
 __constant char * const VICII_CONTROL1 = (char *)$d011
 __constant const char VICII_SIZE = $30
-void __start()
 __loadstore volatile char irq_idx
-void main()
-__interrupt(rom_min_c64) void table_driven_irq()
 bool table_driven_irq::$0
 bool table_driven_irq::$1
 bool table_driven_irq::$2
@@ -185,6 +182,8 @@ Adding NOP phi() at start of table_driven_irq
 Adding NOP phi() at start of table_driven_irq::@4
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [table_driven_irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -248,7 +247,7 @@ table_driven_irq::@2: scope:[table_driven_irq]  from table_driven_irq::@1
 void main()
 main: scope:[main]  from __start::@1
   asm { sei  }
-  [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL
   [20] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f
   [21] *RASTER = $60
   [22] *IRQ_ENABLE = IRQ_RASTER
@@ -262,10 +261,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore volatile char irq_idx // 6.0
-void main()
-__interrupt(rom_min_c64) void table_driven_irq()
 char table_driven_irq::idx
 char table_driven_irq::idx#0 // 11.0
 char table_driven_irq::val
@@ -279,20 +275,20 @@ Complete equivalence classes
 [ irq_idx ]
 [ table_driven_irq::idx#0 ]
 [ table_driven_irq::val#0 ]
-Allocated zp[1]:2 [ table_driven_irq::idx#0 ]
-Allocated zp[1]:3 [ table_driven_irq::val#0 ]
-Allocated zp[1]:4 [ irq_idx ]
+Allocated to zp[1]:002 (0x02) [ table_driven_irq::idx#0 ] // 11.0
+Allocated to zp[1]:003 (0x03) [ table_driven_irq::val#0 ] // 6.166666666666666
+Allocated to zp[1]:004 (0x04) [ irq_idx ] // 6.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] irq_idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] table_driven_irq::idx#0 = IRQ_CHANGE_IDX[irq_idx] [ irq_idx table_driven_irq::idx#0 ] (  [ irq_idx table_driven_irq::idx#0 ] { }  ) always clobbers reg byte y 
 Statement [7] table_driven_irq::val#0 = IRQ_CHANGE_VAL[irq_idx] [ irq_idx table_driven_irq::idx#0 table_driven_irq::val#0 ] (  [ irq_idx table_driven_irq::idx#0 table_driven_irq::val#0 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ table_driven_irq::idx#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ table_driven_irq::idx#0 ]
 Statement [11] *IRQ_STATUS = IRQ_RASTER [ table_driven_irq::val#0 ] (  [ table_driven_irq::val#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ table_driven_irq::val#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ table_driven_irq::val#0 ]
 Statement [14] irq_idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [16] (SCREEN+-VICII_SIZE+$3f8)[table_driven_irq::idx#0] = table_driven_irq::val#0 [ irq_idx ] (  [ irq_idx ] { }  ) always clobbers reg byte a 
 Statement [17] VICII_BASE[table_driven_irq::idx#0] = table_driven_irq::val#0 [ irq_idx ] (  [ irq_idx ] { }  ) always clobbers reg byte a 
-Statement [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [20] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [21] *RASTER = $60 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [22] *IRQ_ENABLE = IRQ_RASTER [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
@@ -305,19 +301,19 @@ Statement [11] *IRQ_STATUS = IRQ_RASTER [ table_driven_irq::val#0 ] (  [ table_d
 Statement [14] irq_idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [16] (SCREEN+-VICII_SIZE+$3f8)[table_driven_irq::idx#0] = table_driven_irq::val#0 [ irq_idx ] (  [ irq_idx ] { }  ) always clobbers reg byte a 
 Statement [17] VICII_BASE[table_driven_irq::idx#0] = table_driven_irq::val#0 [ irq_idx ] (  [ irq_idx ] { }  ) always clobbers reg byte a 
-Statement [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [20] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [21] *RASTER = $60 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [22] *IRQ_ENABLE = IRQ_RASTER [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [23] *IRQ_STATUS = IRQ_RASTER [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [24] *KERNEL_IRQ = &table_driven_irq [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ irq_idx ] : zp[1]:4 , 
-Potential registers zp[1]:2 [ table_driven_irq::idx#0 ] : zp[1]:2 , reg byte a , reg byte x , 
-Potential registers zp[1]:3 [ table_driven_irq::val#0 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ irq_idx ] : zp[1]:004 (0x04) , 
+Potential registers zp[1]:002 (0x02) [ table_driven_irq::idx#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , 
+Potential registers zp[1]:003 (0x03) [ table_driven_irq::val#0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [table_driven_irq] 11: zp[1]:2 [ table_driven_irq::idx#0 ] 6.17: zp[1]:3 [ table_driven_irq::val#0 ] 
-Uplift Scope [] 6: zp[1]:4 [ irq_idx ] 
+Uplift Scope [table_driven_irq] 11: zp[1]:002 (0x02) [ table_driven_irq::idx#0 ] 6.17: zp[1]:003 (0x03) [ table_driven_irq::val#0 ] 
+Uplift Scope [] 6: zp[1]:004 (0x04) [ irq_idx ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -325,25 +321,17 @@ Uplift Scope [main]
 Uplift Scope [__start] 
 
 Uplifting [table_driven_irq] best 789 combination reg byte a [ table_driven_irq::idx#0 ] reg byte x [ table_driven_irq::val#0 ] 
-Uplifting [] best 789 combination zp[1]:4 [ irq_idx ] 
+Uplifting [] best 789 combination zp[1]:004 (0x04) [ irq_idx ] 
 Uplifting [MOS6526_CIA] best 789 combination 
 Uplifting [MOS6569_VICII] best 789 combination 
 Uplifting [MOS6581_SID] best 789 combination 
 Uplifting [main] best 789 combination 
 Uplifting [__start] best 789 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ irq_idx ]
-Uplifting [] best 789 combination zp[1]:4 [ irq_idx ] 
-Allocated (was zp[1]:4) zp[1]:2 [ irq_idx ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ irq_idx ]
+Uplifting [] best 789 combination zp[1]:004 (0x04) [ irq_idx ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ irq_idx ] // 6.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test interrupt routine using a variable between calls (irq_idx)
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-idx-problem.prg", type="prg", segments="Program"]
@@ -353,9 +341,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test interrupt routine using a variable between calls (irq_idx)
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -363,10 +361,10 @@ ASSEMBLER BEFORE OPTIMIZATION
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
-  .const VICII_SIZE = $30
-  .const IRQ_CHANGE_NEXT = $7f
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label IRQ_RASTER = 1
+  .label VICII_SIZE = $30
+  .label IRQ_CHANGE_NEXT = $7f
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D011 Control Register #1
@@ -392,10 +390,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label KERNEL_IRQ = $314
   .label SCREEN = $400
   .label VICII_BASE = $d000
+  // variables
+  // variables-zero-page
   .label irq_idx = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -415,8 +420,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // table_driven_irq
+// void table_driven_irq()
 table_driven_irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     jmp __b1
     // table_driven_irq::@1
@@ -476,13 +487,19 @@ table_driven_irq: {
     sta VICII_BASE,y
     jmp __b1
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
-    // [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // [20] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
     // Set raster line to $60
@@ -514,10 +531,12 @@ main: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   IRQ_CHANGE_IDX: .byte $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT
+.segment Data
   IRQ_CHANGE_VAL: .byte $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -547,11 +566,11 @@ Skipping double jump to $ea81 in bcs __breturn
 Succesful ASM optimization Pass5DoubleJumpElimination
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
-Fixing long branch [75] bcs $ea81 to bcc
+Fixing long branch [78] bcs $ea81 to bcc
 
 FINAL SYMBOL TABLE
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char IRQ_CHANGE_IDX[] = { $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT }
 __constant const char IRQ_CHANGE_NEXT = $7f
 __constant char IRQ_CHANGE_VAL[] = { $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60 }
@@ -565,31 +584,18 @@ __constant char * const SCREEN = (char *) 1024
 __constant char * const VICII_BASE = (char *) 53248
 __constant char * const VICII_CONTROL1 = (char *) 53265
 __constant const char VICII_SIZE = $30
-void __start()
-__loadstore volatile char irq_idx // zp[1]:2 6.0
-void main()
-__interrupt(rom_min_c64) void table_driven_irq()
+__loadstore volatile char irq_idx // zp[1]:002 (0x02) 6.0
 char table_driven_irq::idx
 char table_driven_irq::idx#0 // reg byte a 11.0
 char table_driven_irq::val
 char table_driven_irq::val#0 // reg byte x 6.166666666666666
 
-zp[1]:2 [ irq_idx ]
-reg byte a [ table_driven_irq::idx#0 ]
-reg byte x [ table_driven_irq::val#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 625
 
-  // File Comments
-// Test interrupt routine using a variable between calls (irq_idx)
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-idx-problem.prg", type="prg", segments="Program"]
@@ -599,9 +605,19 @@ Score: 625
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test interrupt routine using a variable between calls (irq_idx)
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -609,10 +625,10 @@ Score: 625
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
-  .const VICII_SIZE = $30
-  .const IRQ_CHANGE_NEXT = $7f
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label IRQ_RASTER = 1
+  .label VICII_SIZE = $30
+  .label IRQ_CHANGE_NEXT = $7f
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D011 Control Register #1
@@ -638,10 +654,17 @@ Score: 625
   .label KERNEL_IRQ = $314
   .label SCREEN = $400
   .label VICII_BASE = $d000
+  // variables
+  // variables-zero-page
   .label irq_idx = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile byte irq_idx = 0
     // [1] irq_idx = 0 -- vbuz1=vbuc1 
@@ -655,8 +678,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // table_driven_irq
+// void table_driven_irq()
 table_driven_irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // table_driven_irq::@1
   __b1:
@@ -720,15 +749,21 @@ table_driven_irq: {
     sta VICII_BASE,y
     jmp __b1
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
-    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+    // [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // *VICII_CONTROL1 &=$7f
     // [20] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
@@ -764,8 +799,21 @@ main: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   IRQ_CHANGE_IDX: .byte $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT
+.segment Data
   IRQ_CHANGE_VAL: .byte $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char irq_idx // zp[1]:002 (0x02) 6.0
+char table_driven_irq::idx#0 // reg byte a 11.0
+char table_driven_irq::val#0 // reg byte x 6.166666666666666
+
+zp[1]:002 (0x02) [ irq_idx ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

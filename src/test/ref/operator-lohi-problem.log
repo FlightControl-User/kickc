@@ -33,8 +33,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 number main::$1
 char main::$3
 char main::$4
@@ -107,6 +105,7 @@ Consolidated array index constant in *(SCREEN+3)
 Consolidated array index constant in *(SCREEN+4)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -126,7 +125,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned int main::w1
 unsigned int main::w2
 
@@ -146,12 +144,6 @@ Uplifting [main] best 33 combination
 Uplifting [] best 33 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates problem with constant evaluation of lo/hi-operator
-// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
-// which currently relies on getting the type from the literal value.
-// A fix could be adding support for "declared" types for constant literal values
-// - enabling the lo/hi to know that their operand is a word (from the cast).
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-lohi-problem.prg", type="prg", segments="Program"]
@@ -161,14 +153,29 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates problem with constant evaluation of lo/hi-operator
+// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
+// which currently relies on getting the type from the literal value.
+// A fix could be adding support for "declared" types for constant literal values
+// - enabling the lo/hi to know that their operand is a word (from the cast).
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const dw = $2000
     .const w1 = dw&$ffff
     .const w2 = dw+1&$ffff
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN
@@ -187,7 +194,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -197,7 +205,6 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void main()
 __constant unsigned long main::dw = $2000
 unsigned int main::w1
 __constant unsigned int main::w1#0 = word0 main::dw // w1
@@ -205,16 +212,11 @@ unsigned int main::w2
 __constant unsigned int main::w2#0 = word0 main::dw+1 // w2
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Illustrates problem with constant evaluation of lo/hi-operator
-// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
-// which currently relies on getting the type from the literal value.
-// A fix could be adding support for "declared" types for constant literal values
-// - enabling the lo/hi to know that their operand is a word (from the cast).
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-lohi-problem.prg", type="prg", segments="Program"]
@@ -224,14 +226,29 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates problem with constant evaluation of lo/hi-operator
+// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
+// which currently relies on getting the type from the literal value.
+// A fix could be adding support for "declared" types for constant literal values
+// - enabling the lo/hi to know that their operand is a word (from the cast).
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const dw = $2000
     .const w1 = dw&$ffff
     .const w2 = dw+1&$ffff
+    // variables
+    // variables-zero-page
     // SCREEN[0] = BYTE0(w1)
     // [0] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -253,5 +270,13 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

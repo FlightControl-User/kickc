@@ -1,4 +1,0 @@
-void main()
-char main::bError
-__constant char * const main::screen = (char *) 1024
-

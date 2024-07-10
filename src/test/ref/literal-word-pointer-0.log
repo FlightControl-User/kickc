@@ -32,10 +32,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char main::str[4] = "qwe"
-void print(char *str)
 char *print::str
 char *print::str#0
 char *print::str#1
@@ -58,6 +55,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to print:1 
+Calls in [print] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -85,8 +83,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *str)
 char *print::str
 
 Initial phi equivalence classes
@@ -104,8 +100,6 @@ Uplifting [print] best 34 combination
 Uplifting [] best 34 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests assigning a literal word pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="literal-word-pointer-0.prg", type="prg", segments="Program"]
@@ -115,10 +109,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests assigning a literal word pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print
     jsr print
     jmp __breturn
@@ -130,10 +135,14 @@ main: {
     str: .text "qwe"
     .byte 0
 }
+  // code segment
 .segment Code
   // print
 // void print(char *str)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // [3] *((char **) 128) = main::str -- _deref_qbuc1=pbuc2 
     lda #<main.str
     sta.z $80
@@ -145,7 +154,8 @@ print: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -156,18 +166,15 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char main::str[4] = "qwe"
-void print(char *str)
 char *print::str
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 28
 
-  // File Comments
-// Tests assigning a literal word pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="literal-word-pointer-0.prg", type="prg", segments="Program"]
@@ -177,10 +184,21 @@ Score: 28
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests assigning a literal word pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print("qwe")
     // [1] call print
     jsr print
@@ -192,10 +210,14 @@ main: {
     str: .text "qwe"
     .byte 0
 }
+  // code segment
 .segment Code
   // print
 // void print(char *str)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(char**)0x80 = (char*)str
     // [3] *((char **) 128) = main::str -- _deref_qbuc1=pbuc2 
     lda #<main.str
@@ -207,5 +229,13 @@ print: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

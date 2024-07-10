@@ -75,8 +75,7 @@ public class Pass1AddressOfHandling extends Pass2SsaOptimization {
                   //getLog().append("Setting inferred volatile on symbol affected by address-of: " + variable.toString() + " in " + stmtStr);
                }
             }
-         } else if(toSymbol instanceof Procedure) {
-            Procedure procedure = (Procedure) toSymbol;
+         } else if(toSymbol instanceof Procedure procedure) {
             if(procedure.getParameters().size() > 0 || !SymbolType.VOID.equals(procedure.getReturnType())) {
                procedure.setCallingConvention(Procedure.CallingConvention.STACK_CALL);
                getLog().append("Setting inferred __stackcall on procedure affected by address-of " + toSymbol.toString(getProgram()) + " caused by statement " + stmtStr);

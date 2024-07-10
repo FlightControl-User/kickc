@@ -22,8 +22,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char * const BG_COLOR = (char *)$d021
 __constant const char RED = 2
-void __start()
-void main()
 
 Simplifying constant pointer cast (char *) 53281
 Successful SSA optimization PassNCastSimplification
@@ -33,6 +31,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -49,7 +48,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -64,7 +62,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="double-import.prg", type="prg", segments="Program"]
@@ -74,12 +71,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label RED = 2
   .label BG_COLOR = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *BG_COLOR = RED -- _deref_pbuc1=vbuc2 
     lda #RED
     sta BG_COLOR
@@ -89,7 +96,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -100,14 +108,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char * const BG_COLOR = (char *) 53281
 __constant const char RED = 2
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="double-import.prg", type="prg", segments="Program"]
@@ -117,12 +124,22 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label RED = 2
   .label BG_COLOR = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *BG_COLOR = RED
     // [0] *BG_COLOR = RED -- _deref_pbuc1=vbuc2 
     lda #RED
@@ -132,5 +149,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

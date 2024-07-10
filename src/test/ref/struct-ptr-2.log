@@ -57,8 +57,6 @@ SYMBOL TABLE SSA
 __constant const char OFFS_X = 0
 __constant const char OFFS_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 char *main::$1
 char main::$10
 char *main::$11
@@ -169,6 +167,7 @@ Added new block during phi lifting main::@5(between main::@3 and main::@3)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [18] main::i1#3 = main::i1#1
@@ -211,7 +210,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$10 // 16.5
 char main::$3 // 22.0
 char main::$9 // 16.5
@@ -242,29 +240,29 @@ Complete equivalence classes
 [ main::$3 ]
 [ main::$10 ]
 [ main::point_i1#0 ]
-Allocated zp[1]:2 [ main::i1#2 main::i1#1 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
-Allocated zp[1]:4 [ main::$3 ]
-Allocated zp[1]:5 [ main::$9 ]
-Allocated zp[1]:6 [ main::$10 ]
-Allocated zp[2]:7 [ main::point_i1#0 ]
-Allocated zp[2]:9 [ main::point_i#0 ]
+Allocated to zp[1]:002 (0x02) [ main::i1#2 main::i1#1 ] // 27.5
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 25.666666666666664
+Allocated to zp[1]:004 (0x04) [ main::$3 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$9 ] // 16.5
+Allocated to zp[1]:006 (0x06) [ main::$10 ] // 16.5
+Allocated to zp[2]:007 (0x07) [ main::point_i1#0 ] // 5.5
+Allocated to zp[2]:009 (0x09) [ main::point_i#0 ] // 3.6666666666666665
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$9 = main::i#2 << 1 [ main::i#2 main::$9 ] (  [ main::i#2 main::$9 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement [3] main::point_i#0 = points + main::$9 [ main::i#2 main::$9 main::point_i#0 ] (  [ main::i#2 main::$9 main::point_i#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::$9 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::$9 ]
 Statement [4] ((char *)points)[main::$9] = main::i#2 [ main::i#2 main::point_i#0 ] (  [ main::i#2 main::point_i#0 ] { }  ) always clobbers reg byte a 
 Statement [5] main::$3 = main::i#2 + 4 [ main::i#2 main::point_i#0 main::$3 ] (  [ main::i#2 main::point_i#0 main::$3 ] { }  ) always clobbers reg byte a 
 Statement [6] ((char *)main::point_i#0)[OFFS_Y] = main::$3 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement [10] main::$10 = main::i1#2 << 1 [ main::i1#2 main::$10 ] (  [ main::i1#2 main::$10 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i1#2 main::i1#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i1#2 main::i1#1 ]
 Statement [11] main::point_i1#0 = points + main::$10 [ main::i1#2 main::$10 main::point_i1#0 ] (  [ main::i1#2 main::$10 main::point_i1#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::$10 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::$10 ]
 Statement [12] main::SCREEN[main::i1#2] = ((char *)points)[main::$10] [ main::i1#2 main::point_i1#0 ] (  [ main::i1#2 main::point_i1#0 ] { }  ) always clobbers reg byte a 
 Statement [13] (main::SCREEN+$28)[main::i1#2] = ((char *)main::point_i1#0)[OFFS_Y] [ main::i1#2 ] (  [ main::i1#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i1#2 main::i1#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i1#2 main::i1#1 ]
 Statement [2] main::$9 = main::i#2 << 1 [ main::i#2 main::$9 ] (  [ main::i#2 main::$9 ] { }  ) always clobbers reg byte a 
 Statement [3] main::point_i#0 = points + main::$9 [ main::i#2 main::$9 main::point_i#0 ] (  [ main::i#2 main::$9 main::point_i#0 ] { }  ) always clobbers reg byte a 
 Statement [4] ((char *)points)[main::$9] = main::i#2 [ main::i#2 main::point_i#0 ] (  [ main::i#2 main::point_i#0 ] { }  ) always clobbers reg byte a 
@@ -274,31 +272,29 @@ Statement [10] main::$10 = main::i1#2 << 1 [ main::i1#2 main::$10 ] (  [ main::i
 Statement [11] main::point_i1#0 = points + main::$10 [ main::i1#2 main::$10 main::point_i1#0 ] (  [ main::i1#2 main::$10 main::point_i1#0 ] { }  ) always clobbers reg byte a 
 Statement [12] main::SCREEN[main::i1#2] = ((char *)points)[main::$10] [ main::i1#2 main::point_i1#0 ] (  [ main::i1#2 main::point_i1#0 ] { }  ) always clobbers reg byte a 
 Statement [13] (main::SCREEN+$28)[main::i1#2] = ((char *)main::point_i1#0)[OFFS_Y] [ main::i1#2 ] (  [ main::i1#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , reg byte x , 
-Potential registers zp[1]:2 [ main::i1#2 main::i1#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[1]:5 [ main::$9 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[2]:9 [ main::point_i#0 ] : zp[2]:9 , 
-Potential registers zp[1]:4 [ main::$3 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$10 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[2]:7 [ main::point_i1#0 ] : zp[2]:7 , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ main::i1#2 main::i1#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[1]:005 (0x05) [ main::$9 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[2]:009 (0x09) [ main::point_i#0 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:004 (0x04) [ main::$3 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$10 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[2]:007 (0x07) [ main::point_i1#0 ] : zp[2]:007 (0x07) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::i1#2 main::i1#1 ] 25.67: zp[1]:3 [ main::i#2 main::i#1 ] 22: zp[1]:4 [ main::$3 ] 16.5: zp[1]:5 [ main::$9 ] 16.5: zp[1]:6 [ main::$10 ] 5.5: zp[2]:7 [ main::point_i1#0 ] 3.67: zp[2]:9 [ main::point_i#0 ] 
+Uplift Scope [main] 27.5: zp[1]:002 (0x02) [ main::i1#2 main::i1#1 ] 25.67: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 22: zp[1]:004 (0x04) [ main::$3 ] 16.5: zp[1]:005 (0x05) [ main::$9 ] 16.5: zp[1]:006 (0x06) [ main::$10 ] 5.5: zp[2]:007 (0x07) [ main::point_i1#0 ] 3.67: zp[2]:009 (0x09) [ main::point_i#0 ] 
 Uplift Scope [Point] 
 Uplift Scope [] 
 
-Uplifting [main] best 1246 combination reg byte x [ main::i1#2 main::i1#1 ] reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$3 ] reg byte y [ main::$9 ] zp[1]:6 [ main::$10 ] zp[2]:7 [ main::point_i1#0 ] zp[2]:9 [ main::point_i#0 ] 
+Uplifting [main] best 1246 combination reg byte x [ main::i1#2 main::i1#1 ] reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$3 ] reg byte y [ main::$9 ] zp[1]:006 (0x06) [ main::$10 ] zp[2]:007 (0x07) [ main::point_i1#0 ] zp[2]:009 (0x09) [ main::point_i#0 ] 
 Limited combination testing to 100 combinations of 144 possible.
 Uplifting [Point] best 1246 combination 
 Uplifting [] best 1246 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ main::$10 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ main::$10 ]
 Uplifting [main] best 1196 combination reg byte y [ main::$10 ] 
-Allocated (was zp[2]:7) zp[2]:2 [ main::point_i1#0 ]
-Allocated (was zp[2]:9) zp[2]:4 [ main::point_i#0 ]
+Re-allocated zp[2]:007 (0x07) to zp[2]:002 (0x02) [ main::point_i1#0 ] // 5.5
+Re-allocated zp[2]:009 (0x09) to zp[2]:004 (0x04) [ main::point_i#0 ] // 3.6666666666666665
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - array of struct - far pointer math indexing
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-2.prg", type="prg", segments="Program"]
@@ -308,12 +304,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFS_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - array of struct - far pointer math indexing
+  // Global constants and variables
+  // constants
+  .label OFFS_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label point_i = 4
     .label point_i1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -397,9 +404,10 @@ main: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*4, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -421,7 +429,6 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant const char OFFS_Y = 1
-void main()
 char main::$10 // reg byte y 16.5
 char main::$3 // reg byte a 22.0
 char main::$9 // reg byte y 16.5
@@ -433,25 +440,17 @@ char main::i1
 char main::i1#1 // reg byte x 16.5
 char main::i1#2 // reg byte x 11.0
 struct Point *main::point_i
-struct Point *main::point_i#0 // point_i zp[2]:4 3.6666666666666665
+struct Point *main::point_i#0 // point_i zp[2]:004 (0x04) 3.6666666666666665
 struct Point *main::point_i1
-struct Point *main::point_i1#0 // point_i1 zp[2]:2 5.5
+struct Point *main::point_i1#0 // point_i1 zp[2]:002 (0x02) 5.5
 __constant struct Point points[4] = { fill( 4, 0) }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::i1#2 main::i1#1 ]
-reg byte y [ main::$9 ]
-zp[2]:4 [ main::point_i#0 ]
-reg byte a [ main::$3 ]
-reg byte y [ main::$10 ]
-zp[2]:2 [ main::point_i1#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1046
 
-  // File Comments
-// Minimal struct - array of struct - far pointer math indexing
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-2.prg", type="prg", segments="Program"]
@@ -461,12 +460,23 @@ Score: 1046
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFS_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - array of struct - far pointer math indexing
+  // Global constants and variables
+  // constants
+  .label OFFS_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label point_i = 4
     .label point_i1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -550,7 +560,26 @@ main: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*4, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$10 // reg byte y 16.5
+char main::$3 // reg byte a 22.0
+char main::$9 // reg byte y 16.5
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 9.166666666666666
+char main::i1#1 // reg byte x 16.5
+char main::i1#2 // reg byte x 11.0
+struct Point *main::point_i#0 // point_i zp[2]:004 (0x04) 3.6666666666666665
+struct Point *main::point_i1#0 // point_i1 zp[2]:002 (0x02) 5.5
+
+zp[2]:004 (0x04) [ main::point_i#0 ]
+zp[2]:002 (0x02) [ main::point_i1#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

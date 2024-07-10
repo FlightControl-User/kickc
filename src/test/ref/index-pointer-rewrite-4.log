@@ -35,9 +35,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 __constant char fibs[$19] = { fill( $19, 0) }
-void main()
 bool main::$0
 number main::$1
 number main::$2
@@ -107,6 +105,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying constant integer cast $19-2
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -134,7 +133,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$3 // 22.0
 char main::i
 char main::i#1 // 22.0
@@ -146,31 +144,27 @@ Added variable main::$3 to live range equivalence class [ main::$3 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$3 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$3 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
+Allocated to zp[1]:003 (0x03) [ main::$3 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *fibs = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(fibs+1) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] main::$3 = fibs[main::i#2] + (fibs+1)[main::i#2] [ main::i#2 main::$3 ] (  [ main::i#2 main::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [0] *fibs = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(fibs+1) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] main::$3 = fibs[main::i#2] + (fibs+1)[main::i#2] [ main::i#2 main::$3 ] (  [ main::i#2 main::$3 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$3 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$3 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$3 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$3 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 353 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$3 ] 
 Uplifting [] best 353 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test array index pointer rewriting
-// 8bit array with 8bit index
-// Fibonacci calculation uses adjacent indices inside the loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="index-pointer-rewrite-4.prg", type="prg", segments="Program"]
@@ -180,10 +174,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test array index pointer rewriting
+// 8bit array with 8bit index
+// Fibonacci calculation uses adjacent indices inside the loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta fibs
@@ -220,9 +227,10 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   fibs: .fill $19, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -235,23 +243,17 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char fibs[$19] = { fill( $19, 0) }
-void main()
 char main::$3 // reg byte a 22.0
 char main::i
 char main::i#1 // reg byte x 22.0
 char main::i#2 // reg byte x 16.5
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 293
 
-  // File Comments
-// Test array index pointer rewriting
-// 8bit array with 8bit index
-// Fibonacci calculation uses adjacent indices inside the loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="index-pointer-rewrite-4.prg", type="prg", segments="Program"]
@@ -261,10 +263,23 @@ Score: 293
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test array index pointer rewriting
+// 8bit array with 8bit index
+// Fibonacci calculation uses adjacent indices inside the loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // fibs[0] = 0
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -303,7 +318,18 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   fibs: .fill $19, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$3 // reg byte a 22.0
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

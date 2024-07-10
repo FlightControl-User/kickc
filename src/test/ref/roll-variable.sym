@@ -1,9 +1,0 @@
-void main()
-char main::$0 // reg byte a 22.0
-char main::b
-char main::b#1 // b zp[1]:2 16.5
-char main::b#2 // b zp[1]:2 14.666666666666666
-__constant char *main::screen = (char *) 1024
-
-zp[1]:2 [ main::b#2 main::b#1 ]
-reg byte a [ main::$0 ]

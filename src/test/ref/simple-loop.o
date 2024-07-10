@@ -1,0 +1,43 @@
+
+{
+    "target_platform": {
+        "platform": "c64",
+        "cpu": "mos6502x"
+    },
+    "asm_upstart": "// Commodore 64 PRG executable file\r\n.file [name=\"simple-loop.prg\", type=\"prg\", segments=\"Program\"]\r\n.segmentdef Program [segments=\"Basic, Code, Data\"]\r\n.segmentdef Basic [start=$0801]\r\n.segmentdef Code [start=$80d]\r\n.segmentdef Data [startAfter=\"Code\"]\r\n.segment Basic\r\n:BasicUpstart(main)",
+    "zp_reserved": [
+        0,
+        1,
+        252,
+        253,
+        254,
+        255
+    ],
+    "call_graph": {
+        "main": [
+        ]
+    },
+    "globals": {
+        "zp": {
+            "zp_fields": {
+            }
+        },
+        "asm_begin": "  // File Comments\n  // Global constants and variables\n",
+        "asm_constants": "  // constants\n",
+        "asm_variables": "  // variables\n",
+        "asm_end": "  // File Data Internal or Ignore\n"
+    },
+    "procedures": {
+        "main": {
+            "zp": {
+                "zp_fields": {
+                }
+            },
+            "exported": false,
+            "asm_begin": "  // code segment\n.segment Code\n  // main\n// void main()\nmain: {\n",
+            "asm_constants": "  // constants\n  .label SCREEN = $400\n",
+            "asm_variables": "  // variables\n",
+            "asm_end": "  // [1] phi from main to main::@1 [phi:main->main::@1]\n  // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 \n  ldx #0\n  // main::@1\n__b1:\n  // [2] if(main::i#2<$80) goto main::@2 -- vbuxx_lt_vbuc1_then_la1 \n  cpx #$80\n  bcc __b2\n  // main::@return\n  // [3] return \n  rts\n  // main::@2\n__b2:\n  // [4] main::SCREEN[main::i#2] = 'a' -- pbuc1_derefidx_vbuxx=vbuc2 \n  lda #'a'\n  sta SCREEN,x\n  // [5] *((char *) 53280) = 0 -- _deref_pbuc1=vbuc2 \n  lda #0\n  sta $d020\n  // [6] main::i#1 = main::i#2 + 2 -- vbuxx=vbuxx_plus_2 \n  inx\n  inx\n  // [1] phi from main::@2 to main::@1 [phi:main::@2->main::@1]\n  // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy \n  jmp __b1\n}\n"
+        }
+    }
+}

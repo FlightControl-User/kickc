@@ -126,8 +126,6 @@ __constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
 __constant char * const SCREEN = (char *)$400
 __constant const char TEXT[] = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void fillscreen(char *screen , char fill)
 char *fillscreen::$0
 bool fillscreen::$1
 char *fillscreen::cursor
@@ -145,7 +143,6 @@ char *fillscreen::screen#0
 char *fillscreen::screen#1
 char *fillscreen::screen#2
 char *fillscreen::screen#3
-void main()
 bool main::$1
 bool main::$2
 bool main::$4
@@ -313,6 +310,7 @@ Adding NOP phi() at start of main::@4
 Adding NOP phi() at start of fillscreen
 CALL GRAPH
 Calls in [main] to fillscreen:1 
+Calls in [fillscreen] to 
 
 Created 8 initial phi equivalence classes
 Coalesced [15] main::c#4 = main::c#1
@@ -408,13 +406,11 @@ fillscreen::@2: scope:[fillscreen]  from fillscreen::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void fillscreen(char *screen , char fill)
 char *fillscreen::cursor
 char *fillscreen::cursor#1 // 202.0
 char *fillscreen::cursor#2 // 134.66666666666666
 char fillscreen::fill
 char *fillscreen::screen
-void main()
 char main::c
 char main::c#0 // 16.5
 char main::c#1 // 22.0
@@ -444,18 +440,18 @@ Complete equivalence classes
 [ main::c#2 main::c#0 main::c#1 ]
 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:3 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
-Allocated zp[1]:5 [ main::scroll#7 main::scroll#4 main::scroll#1 ]
-Allocated zp[1]:6 [ main::c#2 main::c#0 main::c#1 ]
-Allocated zp[2]:7 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 370.3333333333333
+Allocated to zp[2]:003 (0x03) [ fillscreen::cursor#2 fillscreen::cursor#1 ] // 336.66666666666663
+Allocated to zp[1]:005 (0x05) [ main::scroll#7 main::scroll#4 main::scroll#1 ] // 83.5
+Allocated to zp[1]:006 (0x06) [ main::c#2 main::c#0 main::c#1 ] // 71.5
+Allocated to zp[2]:007 (0x07) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] // 64.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fe) goto main::@1 [ main::scroll#7 main::nxt#10 ] (  [ main::scroll#7 main::nxt#10 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::scroll#7 main::scroll#4 main::scroll#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::scroll#7 main::scroll#4 main::scroll#1 ]
 Statement [4] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$ff) goto main::@2 [ main::scroll#7 main::nxt#10 ] (  [ main::scroll#7 main::nxt#10 ] { }  ) always clobbers reg byte a 
 Statement [10] main::c#0 = *main::nxt#10 [ main::nxt#10 main::c#0 ] (  [ main::nxt#10 main::c#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [19] main::line[main::i#2] = (main::line+1)[main::i#2] [ main::nxt#10 main::i#2 ] (  [ main::nxt#10 main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [23] if(fillscreen::cursor#2<SCREEN+$3e8) goto fillscreen::@2 [ fillscreen::cursor#2 ] ( fillscreen:1 [ fillscreen::cursor#2 ] { }  ) always clobbers reg byte a 
 Statement [25] *fillscreen::cursor#2 = fillscreen::fill#0 [ fillscreen::cursor#2 ] ( fillscreen:1 [ fillscreen::cursor#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fe) goto main::@1 [ main::scroll#7 main::nxt#10 ] (  [ main::scroll#7 main::nxt#10 ] { }  ) always clobbers reg byte a 
@@ -464,37 +460,30 @@ Statement [10] main::c#0 = *main::nxt#10 [ main::nxt#10 main::c#0 ] (  [ main::n
 Statement [19] main::line[main::i#2] = (main::line+1)[main::i#2] [ main::nxt#10 main::i#2 ] (  [ main::nxt#10 main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [23] if(fillscreen::cursor#2<SCREEN+$3e8) goto fillscreen::@2 [ fillscreen::cursor#2 ] ( fillscreen:1 [ fillscreen::cursor#2 ] { }  ) always clobbers reg byte a 
 Statement [25] *fillscreen::cursor#2 = fillscreen::fill#0 [ fillscreen::cursor#2 ] ( fillscreen:1 [ fillscreen::cursor#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:5 [ main::scroll#7 main::scroll#4 main::scroll#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::c#2 main::c#0 main::c#1 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:7 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] : zp[2]:7 , 
-Potential registers zp[2]:3 [ fillscreen::cursor#2 fillscreen::cursor#1 ] : zp[2]:3 , 
+Potential registers zp[1]:005 (0x05) [ main::scroll#7 main::scroll#4 main::scroll#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::c#2 main::c#0 main::c#1 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:007 (0x07) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:003 (0x03) [ fillscreen::cursor#2 fillscreen::cursor#1 ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 370.33: zp[1]:2 [ main::i#2 main::i#1 ] 83.5: zp[1]:5 [ main::scroll#7 main::scroll#4 main::scroll#1 ] 71.5: zp[1]:6 [ main::c#2 main::c#0 main::c#1 ] 64.5: zp[2]:7 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] 
-Uplift Scope [fillscreen] 336.67: zp[2]:3 [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
+Uplift Scope [main] 370.33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 83.5: zp[1]:005 (0x05) [ main::scroll#7 main::scroll#4 main::scroll#1 ] 71.5: zp[1]:006 (0x06) [ main::c#2 main::c#0 main::c#1 ] 64.5: zp[2]:007 (0x07) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] 
+Uplift Scope [fillscreen] 336.67: zp[2]:003 (0x03) [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
-Uplifting [main] best 8272 combination reg byte x [ main::i#2 main::i#1 ] reg byte x [ main::scroll#7 main::scroll#4 main::scroll#1 ] reg byte x [ main::c#2 main::c#0 main::c#1 ] zp[2]:7 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] 
-Uplifting [fillscreen] best 8272 combination zp[2]:3 [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
+Uplifting [main] best 8272 combination reg byte x [ main::i#2 main::i#1 ] reg byte x [ main::scroll#7 main::scroll#4 main::scroll#1 ] reg byte x [ main::c#2 main::c#0 main::c#1 ] zp[2]:007 (0x07) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] 
+Uplifting [fillscreen] best 8272 combination zp[2]:003 (0x03) [ fillscreen::cursor#2 fillscreen::cursor#1 ] 
 Uplifting [MOS6526_CIA] best 8272 combination 
 Uplifting [MOS6569_VICII] best 8272 combination 
 Uplifting [MOS6581_SID] best 8272 combination 
 Uplifting [] best 8272 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
-Allocated (was zp[2]:7) zp[2]:4 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ fillscreen::cursor#2 fillscreen::cursor#1 ] // 336.66666666666663
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ] // 64.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scroll.prg", type="prg", segments="Program"]
@@ -504,17 +493,33 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
+  // start-assembler
+  // File Comments
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
   /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label line = SCREEN+$28
+    // variables
+    // variables-zero-page
     .label nxt = 4
     // [1] call fillscreen
     // [21] phi from main to fillscreen [phi:main->fillscreen]
@@ -640,10 +645,15 @@ main: {
     // [8] phi main::i#2 = main::i#1 [phi:main::@6->main::@5#0] -- register_copy 
     jmp __b5
 }
+  // code segment
+.segment Code
   // fillscreen
 // void fillscreen(char *screen, char fill)
 fillscreen: {
+    // constants
     .const fill = $20
+    // variables
+    // variables-zero-page
     .label cursor = 2
     // [22] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
   __b1_from_fillscreen:
@@ -685,10 +695,11 @@ fillscreen: {
     // [22] phi fillscreen::cursor#2 = fillscreen::cursor#1 [phi:fillscreen::@2->fillscreen::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -736,14 +747,12 @@ __constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
 __constant char * const SCREEN = (char *) 1024
 __constant const char TEXT[] = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void fillscreen(char *screen , char fill)
 char *fillscreen::cursor
-char *fillscreen::cursor#1 // cursor zp[2]:2 202.0
-char *fillscreen::cursor#2 // cursor zp[2]:2 134.66666666666666
+char *fillscreen::cursor#1 // cursor zp[2]:002 (0x02) 202.0
+char *fillscreen::cursor#2 // cursor zp[2]:002 (0x02) 134.66666666666666
 char fillscreen::fill
 __constant char fillscreen::fill#0 = $20 // fill
 char *fillscreen::screen
-void main()
 char main::c
 char main::c#0 // reg byte x 16.5
 char main::c#1 // reg byte x 22.0
@@ -753,32 +762,21 @@ char main::i#1 // reg byte x 202.0
 char main::i#2 // reg byte x 168.33333333333331
 __constant char * const main::line = SCREEN+$28
 char *main::nxt
-char *main::nxt#1 // nxt zp[2]:4 22.0
-char *main::nxt#10 // nxt zp[2]:4 20.500000000000004
-char *main::nxt#11 // nxt zp[2]:4 11.0
-char *main::nxt#4 // nxt zp[2]:4 11.0
+char *main::nxt#1 // nxt zp[2]:004 (0x04) 22.0
+char *main::nxt#10 // nxt zp[2]:004 (0x04) 20.500000000000004
+char *main::nxt#11 // nxt zp[2]:004 (0x04) 11.0
+char *main::nxt#4 // nxt zp[2]:004 (0x04) 11.0
 char main::scroll
 char main::scroll#1 // reg byte x 16.5
 char main::scroll#4 // reg byte x 11.0
 char main::scroll#7 // reg byte x 56.0
 
-reg byte x [ main::scroll#7 main::scroll#4 main::scroll#1 ]
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::c#2 main::c#0 main::c#1 ]
-zp[2]:4 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
-zp[2]:2 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6262
 
-  // File Comments
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scroll.prg", type="prg", segments="Program"]
@@ -788,17 +786,33 @@ Score: 6262
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
+  // start-assembler
+  // File Comments
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
   /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label line = SCREEN+$28
+    // variables
+    // variables-zero-page
     .label nxt = 4
     // fillscreen(SCREEN, $20)
     // [1] call fillscreen
@@ -915,10 +929,15 @@ main: {
     // [8] phi main::i#2 = main::i#1 [phi:main::@6->main::@5#0] -- register_copy 
     jmp __b5
 }
+  // code segment
+.segment Code
   // fillscreen
 // void fillscreen(char *screen, char fill)
 fillscreen: {
+    // constants
     .const fill = $20
+    // variables
+    // variables-zero-page
     .label cursor = 2
     // [22] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
     // [22] phi fillscreen::cursor#2 = SCREEN [phi:fillscreen->fillscreen::@1#0] -- pbuz1=pbuc1 
@@ -959,8 +978,32 @@ fillscreen: {
     // [22] phi fillscreen::cursor#2 = fillscreen::cursor#1 [phi:fillscreen::@2->fillscreen::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *fillscreen::cursor#1 // cursor zp[2]:002 (0x02) 202.0
+char *fillscreen::cursor#2 // cursor zp[2]:002 (0x02) 134.66666666666666
+char main::c#0 // reg byte x 16.5
+char main::c#1 // reg byte x 22.0
+char main::c#2 // reg byte x 33.0
+char main::i#1 // reg byte x 202.0
+char main::i#2 // reg byte x 168.33333333333331
+char *main::nxt#1 // nxt zp[2]:004 (0x04) 22.0
+char *main::nxt#10 // nxt zp[2]:004 (0x04) 20.500000000000004
+char *main::nxt#11 // nxt zp[2]:004 (0x04) 11.0
+char *main::nxt#4 // nxt zp[2]:004 (0x04) 11.0
+char main::scroll#1 // reg byte x 16.5
+char main::scroll#4 // reg byte x 11.0
+char main::scroll#7 // reg byte x 56.0
+
+zp[2]:004 (0x04) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
+zp[2]:002 (0x02) [ fillscreen::cursor#2 fillscreen::cursor#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

@@ -1,4 +1,0 @@
-__stackcall void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *) 53280
-void main()
-

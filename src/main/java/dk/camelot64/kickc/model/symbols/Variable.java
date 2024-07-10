@@ -1,14 +1,12 @@
 package dk.camelot64.kickc.model.symbols;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.types.SymbolTypeStruct;
-import dk.camelot64.kickc.model.values.ConstantRef;
-import dk.camelot64.kickc.model.values.ConstantValue;
-import dk.camelot64.kickc.model.values.SymbolVariableRef;
-import dk.camelot64.kickc.model.values.VariableRef;
+import dk.camelot64.kickc.model.values.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -104,6 +102,32 @@ public class Variable implements Symbol {
    /** If the variable is a struct that is/should be unwound to variables for each member. */
    private boolean structUnwind;
 
+
+   public void setAsmExportLibrary(String asmLibraryName) {
+      if(asmLibraryName != null) {
+         this.asmExportLibrary = new AsmIdentifier(asmLibraryName);
+         setExport(true);
+         setDeclarationOnly(false);
+      }
+   }
+
+   public void setAsmImportLibrary(String asmLibraryName) {
+      if(asmLibraryName != null) {
+         this.asmImportLibrary = new AsmIdentifier(asmLibraryName);
+         setExport(false);
+         setDeclarationOnly(false);
+      }
+   }
+
+   public String getAsmExportLibraryLabel() {
+      return asmExportLibrary != null ? asmExportLibrary.getAsm() : null;
+   }
+
+   /** The imported asm library where the variable is declared for specific cases */
+   private AsmIdentifier asmExportLibrary;
+
+   private AsmIdentifier asmImportLibrary;
+
    /**
     * Create a variable (or constant)
     *
@@ -147,6 +171,8 @@ public class Variable implements Symbol {
       version.setExport(phiMaster.isExport());
       version.setComments(phiMaster.getComments());
       version.setStructUnwind(phiMaster.isStructUnwind());
+      version.asmImportLibrary = phiMaster.asmImportLibrary;
+      version.asmExportLibrary = phiMaster.asmExportLibrary;
       return version;
    }
 
@@ -190,6 +216,8 @@ public class Variable implements Symbol {
       constVar.setExport(variable.isExport());
       constVar.setComments(variable.getComments());
       constVar.setStructUnwind(variable.isStructUnwind());
+      constVar.setAsmImportLibrary(variable.getImportAsmLibraryName());
+//      constVar.setAsmExportLibrary(variable.getExportAsmLibrary());
       return constVar;
    }
 
@@ -210,6 +238,8 @@ public class Variable implements Symbol {
       copy.setRegister(original.getRegister());
       copy.setComments(original.getComments());
       copy.setStructUnwind(original.isStructUnwind());
+      copy.asmImportLibrary = original.asmImportLibrary;
+      copy.asmExportLibrary = original.asmExportLibrary;
       return copy;
    }
 
@@ -284,6 +314,54 @@ public class Variable implements Symbol {
 
    public boolean isKindLoadStore() {
       return Kind.LOAD_STORE.equals(getKind());
+   }
+
+   public boolean isAsmLibraryProcedureParameter() {
+      Procedure procedure = this.getContainingProcedure();
+      if(procedure != null)
+         return procedure.isAsmLibraryProcedure() && procedure.getParameters().contains(this);
+      else
+         return false;
+   }
+
+   public boolean isAsmLibraryProcedureReturn() {
+      Procedure procedure = this.getContainingProcedure();
+      if(procedure != null)
+         return procedure.isAsmLibraryProcedure() && procedure.isReturn(this);
+      else
+         return false;
+   }
+
+   public boolean isAsmExportLibraryGlobal() {
+      return this.asmExportLibrary != null && this.getScope().getRef().equals(ScopeRef.ROOT);
+   }
+
+   public boolean isAsmImportLibraryGlobal() {
+      return this.asmImportLibrary != null;
+   }
+
+   public String getExportAsmLibraryName() {
+      return asmExportLibrary != null ? asmExportLibrary.toString() : null;
+   }
+
+   public String getExportAsmLibraryLabel() {
+      return asmExportLibrary != null ? asmExportLibrary.getAsm() : null;
+   }
+
+   public String getImportAsmLibraryName() {
+      return asmImportLibrary != null ? asmImportLibrary.toString() : null;
+   }
+
+   public String getImportAsmLibraryLabel() {
+      return asmImportLibrary != null ? asmImportLibrary.getAsm() : null;
+   }
+
+   public boolean isAsmLibraryImport() {
+      return asmImportLibrary != null;
+   }
+
+   public boolean isAsmLibraryExport() {
+      return asmExportLibrary != null;
    }
 
    public boolean isKindIntermediate() {
@@ -403,7 +481,9 @@ public class Variable implements Symbol {
    }
 
    public String getAsmName() {
-      return asmName;
+      if(asmName != null)
+         return asmName;
+      return name;
    }
 
    public void setAsmName(String asmName) {
@@ -486,6 +566,10 @@ public class Variable implements Symbol {
 
    public boolean isMemoryAreaMain() {
       return MemoryArea.MAIN_MEMORY.equals(getMemoryArea());
+   }
+
+   public boolean isMemoryAreaZP() {
+      return MemoryArea.ZEROPAGE_MEMORY.equals(getMemoryArea());
    }
 
    public Integer getMemoryAlignment() {

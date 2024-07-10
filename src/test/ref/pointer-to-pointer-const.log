@@ -21,8 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant void ** const IRQ = (void **)$fffe
-void __start()
-void main()
 
 Simplifying constant pointer cast (void **) 65534
 Simplifying constant pointer cast (void *) 4099
@@ -33,6 +31,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -49,7 +48,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -64,8 +62,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates const pointer to pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-to-pointer-const.prg", type="prg", segments="Program"]
@@ -75,11 +71,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates const pointer to pointer
+  // Global constants and variables
+  // constants
   .label IRQ = $fffe
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *IRQ = (void *) 4099 -- _deref_qvoc1=pvoc2 
     lda #<$1003
     sta IRQ
@@ -91,7 +98,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -101,15 +109,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant void ** const IRQ = (void **) 65534
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Demonstrates const pointer to pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-to-pointer-const.prg", type="prg", segments="Program"]
@@ -119,11 +125,22 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates const pointer to pointer
+  // Global constants and variables
+  // constants
   .label IRQ = $fffe
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *IRQ = (void*) 0x1003
     // [0] *IRQ = (void *) 4099 -- _deref_qvoc1=pvoc2 
     lda #<$1003
@@ -135,5 +152,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

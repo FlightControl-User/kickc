@@ -1,9 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-void bool_const_if()
-void bool_const_inline()
-void bool_const_vars()
-bool bool_const_vars::b
-bool bool_const_vars::b1
-bool bool_const_vars::b2
-void main()
-

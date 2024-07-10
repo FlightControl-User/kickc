@@ -30,8 +30,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
 __constant char OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
 __constant struct MOS6561_VIC * const VIC = (struct MOS6561_VIC *)$9000
-void __start()
-void main()
 bool main::$0
 
 Simplifying constant pointer cast (struct MOS6561_VIC *) 36864
@@ -49,6 +47,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -67,7 +66,6 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -86,6 +84,16 @@ Uplifting [main] best 115 combination
 Uplifting [] best 115 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore VIC 20 unexpanded executable PRG file
+.file [name="vic20-raster.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1001]
+.segmentdef Code [start=$100d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
   // File Comments
 // VIC 20 Raster bars
 /// @file
@@ -98,23 +106,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 ///
 /// Used in VIC 20
 /// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
-  // Upstart
-  // Commodore VIC 20 unexpanded executable PRG file
-.file [name="vic20-raster.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1001]
-.segmentdef Code [start=$100d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
-  .const OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
+  .label OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
   /// The MOS 6560/6561 VIC Video Interface Chip
   .label VIC = $9000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     jmp __b1
@@ -125,7 +132,8 @@ main: {
     sta VIC+OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -135,13 +143,23 @@ FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
 __constant char OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
 __constant struct MOS6561_VIC * const VIC = (struct MOS6561_VIC *) 36864
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 112
 
+  // Upstart
+  // Commodore VIC 20 unexpanded executable PRG file
+.file [name="vic20-raster.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1001]
+.segmentdef Code [start=$100d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
   // File Comments
 // VIC 20 Raster bars
 /// @file
@@ -154,23 +172,22 @@ Score: 112
 ///
 /// Used in VIC 20
 /// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
-  // Upstart
-  // Commodore VIC 20 unexpanded executable PRG file
-.file [name="vic20-raster.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1001]
-.segmentdef Code [start=$100d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
-  .const OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
+  .label OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
   /// The MOS 6560/6561 VIC Video Interface Chip
   .label VIC = $9000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -182,5 +199,13 @@ main: {
     sta VIC+OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

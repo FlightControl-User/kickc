@@ -27,8 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 __constant char *main::SCREEN = (char *)$400
 char main::i
@@ -117,6 +115,7 @@ Simplifying constant integer increment ++1
 Successful SSA optimization Pass2ConstantSimplification
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -143,7 +142,6 @@ main::@return: scope:[main]  from main::@1_2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 
 Initial phi equivalence classes
@@ -161,8 +159,6 @@ Uplifting [main] best 63 combination
 Uplifting [] best 63 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal unrolled ranged for() loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unroll-for-min.prg", type="prg", segments="Program"]
@@ -172,11 +168,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal unrolled ranged for() loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -201,7 +208,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -219,17 +227,15 @@ Removing instruction lda #'a'
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::SCREEN = (char *) 1024
 char main::i
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 20
 
-  // File Comments
-// Minimal unrolled ranged for() loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unroll-for-min.prg", type="prg", segments="Program"]
@@ -239,11 +245,22 @@ Score: 20
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal unrolled ranged for() loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // main::@1
     // SCREEN[i] = 'a'
     // [1] *main::SCREEN = 'a' -- _deref_pbuc1=vbuc2 
@@ -260,5 +277,13 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

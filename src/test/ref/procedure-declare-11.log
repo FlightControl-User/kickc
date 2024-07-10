@@ -30,9 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant void (** const IRQ)() = (void (**)())$314
 __constant char * const SCREEN = (char *)$400
-void __start()
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ++ SCREEN[0]
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ++ SCREEN[(unumber)0]
@@ -54,6 +51,8 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
+Calls in [irq] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -78,8 +77,6 @@ irq::@return: scope:[irq]  from irq
 
 
 VARIABLE REGISTER WEIGHTS
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -96,8 +93,6 @@ Uplifting [main] best 60 combination
 Uplifting [] best 60 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Pointer to pointer to procedure without typedef (uses a very complex cast)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-11.prg", type="prg", segments="Program"]
@@ -107,13 +102,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Pointer to pointer to procedure without typedef (uses a very complex cast)
+  // Global constants and variables
+  // constants
   // Define const pointer to pointer to no-arg-noreturn procedure
   .label IRQ = $314
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
     sta IRQ
@@ -125,8 +131,14 @@ main: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // [2] *SCREEN = ++ *SCREEN -- _deref_pbuc1=_inc__deref_pbuc1 
     inc SCREEN
@@ -137,7 +149,8 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -150,16 +163,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant void (** const IRQ)() = (void (**)()) 788
 __constant char * const SCREEN = (char *) 1024
-__interrupt(rom_min_c64) void irq()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
 
-  // File Comments
-// Pointer to pointer to procedure without typedef (uses a very complex cast)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-11.prg", type="prg", segments="Program"]
@@ -169,13 +179,24 @@ Score: 54
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Pointer to pointer to procedure without typedef (uses a very complex cast)
+  // Global constants and variables
+  // constants
   // Define const pointer to pointer to no-arg-noreturn procedure
   .label IRQ = $314
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *IRQ = &irq
     // [0] *IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
@@ -187,8 +208,14 @@ main: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // SCREEN[0]++;
     // [2] *SCREEN = ++ *SCREEN -- _deref_pbuc1=_inc__deref_pbuc1 
@@ -199,5 +226,13 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

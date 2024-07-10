@@ -1,8 +1,7 @@
 Setting inferred __stackcall on procedure affected by address-of __stackcall void cputc(char x) caused by statement call printf_str(&cputc, "Commodore is ")
-Setting inferred __stackcall on procedure affected by address-of __stackcall void cputc(char x) caused by statement call printf_uint(&cputc, main::pct, { 0, 0, 0, 0, 0, HEXADECIMAL })
+Setting inferred __stackcall on procedure affected by address-of __stackcall void cputc(char x) caused by statement call printf_uint(&cputc, main::pct, 0, 0, 0, 0, 0, HEXADECIMAL)
 Setting inferred __stackcall on procedure affected by address-of __stackcall void cputc(char x) caused by statement call printf_str(&cputc, " cool")
 Adding parameter assignment in __stackcall procedure cputc::x = param(cputc::x)
-Added struct type cast to parameter value list call printf_uint(&cputc, main::pct, (struct printf_format_number){ 0, 0, 0, 0, 0, HEXADECIMAL })
 Inlined call call __init
 Eliminating unused variable with no statement main::$0
 Calling convention STACK_CALL replacing param(cputc::x) with stackidx(char,cputc::OFFSET_STACK_X)
@@ -132,17 +131,13 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall void cputc(char x)
 __constant char cputc::OFFSET_STACK_X = 0
 char cputc::x
 char cputc::x#0
-void main()
 __constant unsigned int main::pct = $156
 __constant char main::str[$e] = "Commodore is "
 __constant char main::str1[6] = " cool"
 __constant const char printf_hextab[] = "0123456789abcdef"z
-void printf_str(void (*putc)(char) , char *str)
 bool printf_str::$0
 void (*printf_str::putc)(char)
 void (*printf_str::putc#0)(char)
@@ -154,7 +149,6 @@ char *printf_str::str#2
 char *printf_str::str#3
 char *printf_str::str#4
 char *printf_str::str#5
-void printf_uint(void (*putc)(char) , unsigned int uvalue , char format_min_length , char format_justify_left , char format_sign_always , char format_zero_padding , char format_upper_case , char format_radix)
 char printf_uint::$0
 char printf_uint::$1
 char printf_uint::$2
@@ -163,7 +157,6 @@ char printf_uint::$4
 char printf_uint::$5
 char printf_uint::$6
 number printf_uint::$7
-struct printf_format_number printf_uint::format
 char printf_uint::format_justify_left
 char printf_uint::format_justify_left#0
 char printf_uint::format_min_length
@@ -347,6 +340,8 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@3
 CALL GRAPH
 Calls in [main] to printf_str:1 printf_uint:3 printf_str:5 
+Calls in [printf_str] to 
+Calls in [printf_uint] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [4] screen#28 = screen#17
@@ -415,15 +410,11 @@ printf_uint::@return: scope:[printf_uint]  from printf_uint
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void printf_str(void (*putc)(char) , char *str)
 void (*printf_str::putc)(char)
 char *printf_str::str
 char *printf_str::str#0 // 202.0
 char *printf_str::str#3 // 103.75
 char *printf_str::str#5 // 11.0
-void printf_uint(void (*putc)(char) , unsigned int uvalue , char format_min_length , char format_justify_left , char format_sign_always , char format_zero_padding , char format_upper_case , char format_radix)
-struct printf_format_number printf_uint::format
 char printf_uint::format_justify_left
 char printf_uint::format_min_length
 char printf_uint::format_radix
@@ -453,11 +444,11 @@ Complete equivalence classes
 [ screen#2 ]
 [ screen#3 ]
 [ screen#4 ]
-Allocated zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
-Allocated zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 ]
-Allocated zp[2]:6 [ screen#2 ]
-Allocated zp[2]:8 [ screen#3 ]
-Allocated zp[2]:10 [ screen#4 ]
+Allocated to zp[2]:002 (0x02) [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] // 316.75
+Allocated to zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 ] // 165.25
+Allocated to zp[2]:006 (0x06) [ screen#2 ] // 16.5
+Allocated to zp[2]:008 (0x08) [ screen#3 ] // 16.5
+Allocated to zp[2]:010 (0x0a) [ screen#4 ] // 16.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] if(0!=*printf_str::str#3) goto printf_str::@2 [ printf_str::str#3 screen#1 ] ( printf_str:1 [ printf_str::str#3 screen#1 ] { }  printf_str:5 [ printf_str::str#3 screen#1 ] { { screen#17 = screen#27 } }  ) always clobbers reg byte a reg byte y 
 Statement [11] *screen#1 = *printf_str::str#3 [ printf_str::str#3 screen#1 ] ( printf_str:1 [ printf_str::str#3 screen#1 ] { }  printf_str:5 [ printf_str::str#3 screen#1 ] { { screen#17 = screen#27 } }  ) always clobbers reg byte a reg byte y 
@@ -469,34 +460,31 @@ Statement [18] *screen#3 = *(printf_hextab+byte0 main::pct>>4) [ screen#3 ] ( pr
 Statement [19] screen#4 = ++ screen#3 [ screen#4 ] ( printf_uint:3 [ screen#4 ] { }  ) always clobbers reg byte a 
 Statement [20] *screen#4 = *(printf_hextab+byte0 main::pct&$f) [ screen#4 ] ( printf_uint:3 [ screen#4 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [21] screen#17 = ++ screen#4 [ screen#17 ] ( printf_uint:3 [ screen#17 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ screen#2 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ screen#3 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ screen#4 ] : zp[2]:10 , 
+Potential registers zp[2]:002 (0x02) [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ screen#2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ screen#3 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ screen#4 ] : zp[2]:010 (0x0a) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [printf_str] 316.75: zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] 
-Uplift Scope [] 165.25: zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 ] 16.5: zp[2]:6 [ screen#2 ] 16.5: zp[2]:8 [ screen#3 ] 16.5: zp[2]:10 [ screen#4 ] 
+Uplift Scope [printf_str] 316.75: zp[2]:002 (0x02) [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] 
+Uplift Scope [] 165.25: zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 ] 16.5: zp[2]:006 (0x06) [ screen#2 ] 16.5: zp[2]:008 (0x08) [ screen#3 ] 16.5: zp[2]:010 (0x0a) [ screen#4 ] 
 Uplift Scope [RADIX] 
 Uplift Scope [printf_format_number] 
 Uplift Scope [printf_uint] 
 Uplift Scope [main] 
 
-Uplifting [printf_str] best 813 combination zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] 
-Uplifting [] best 813 combination zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 ] zp[2]:6 [ screen#2 ] zp[2]:8 [ screen#3 ] zp[2]:10 [ screen#4 ] 
+Uplifting [printf_str] best 813 combination zp[2]:002 (0x02) [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ] 
+Uplifting [] best 813 combination zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 ] zp[2]:006 (0x06) [ screen#2 ] zp[2]:008 (0x08) [ screen#3 ] zp[2]:010 (0x0a) [ screen#4 ] 
 Uplifting [RADIX] best 813 combination 
 Uplifting [printf_format_number] best 813 combination 
 Uplifting [printf_uint] best 813 combination 
 Uplifting [main] best 813 combination 
-Coalescing zero page register [ zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 ] ] with [ zp[2]:6 [ screen#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 screen#2 ] ] with [ zp[2]:10 [ screen#4 ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 ] ] with [ zp[2]:8 [ screen#3 ] ] - score: 2
+Coalescing zero page register [ zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 ] ] with [ zp[2]:006 (0x06) [ screen#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 screen#2 ] ] with [ zp[2]:010 (0x0a) [ screen#4 ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 ] ] with [ zp[2]:008 (0x08) [ screen#3 ] ] - score: 2
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests printf function call rewriting
-// A simple number - with the printf-sub funtions in the same file.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="printf-11.prg", type="prg", segments="Program"]
@@ -506,13 +494,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Tests printf function call rewriting
+// A simple number - with the printf-sub funtions in the same file.
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label pct = $156
+    // variables
+    // variables-zero-page
     // [1] call printf_str
     // [7] phi from main to printf_str [phi:main->printf_str]
   printf_str_from_main:
@@ -557,13 +557,18 @@ main: {
   .segment Data
     str: .text "Commodore is "
     .byte 0
+  .segment Data
     str1: .text " cool"
     .byte 0
 }
+  // code segment
 .segment Code
   // printf_str
 // void printf_str(void (*putc)(char), __zp(2) char *str)
 printf_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 2
     // [8] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   __b1_from_printf_str:
@@ -602,11 +607,16 @@ printf_str: {
   !:
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // printf_uint
 // Print an unsigned int using a specific format
 // Always prints hexadecimals - ignores min_length and flags
 // void printf_uint(void (*putc)(char), unsigned int uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     // [14] *screen#1 = *printf_hextab -- _deref_pbuz1=_deref_pbuc1 
     lda printf_hextab
     ldy #0
@@ -649,9 +659,10 @@ printf_uint: {
     // [22] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   printf_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -684,19 +695,15 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
-void main()
 __constant unsigned int main::pct = $156
 __constant char main::str[$e] = "Commodore is "
 __constant char main::str1[6] = " cool"
 __constant const char printf_hextab[] = "0123456789abcdef"z
-void printf_str(void (*putc)(char) , char *str)
 void (*printf_str::putc)(char)
 char *printf_str::str
-char *printf_str::str#0 // str zp[2]:2 202.0
-char *printf_str::str#3 // str zp[2]:2 103.75
-char *printf_str::str#5 // str zp[2]:2 11.0
-void printf_uint(void (*putc)(char) , unsigned int uvalue , char format_min_length , char format_justify_left , char format_sign_always , char format_zero_padding , char format_upper_case , char format_radix)
-struct printf_format_number printf_uint::format
+char *printf_str::str#0 // str zp[2]:002 (0x02) 202.0
+char *printf_str::str#3 // str zp[2]:002 (0x02) 103.75
+char *printf_str::str#5 // str zp[2]:002 (0x02) 11.0
 char printf_uint::format_justify_left
 char printf_uint::format_min_length
 char printf_uint::format_radix
@@ -706,24 +713,20 @@ char printf_uint::format_zero_padding
 void (*printf_uint::putc)(char)
 unsigned int printf_uint::uvalue
 char *screen
-char *screen#0 // screen zp[2]:4 101.0
-char *screen#1 // screen zp[2]:4 48.0
-char *screen#17 // screen zp[2]:4 3.25
-char *screen#2 // screen zp[2]:4 16.5
-char *screen#27 // screen zp[2]:4 13.0
-char *screen#3 // screen zp[2]:4 16.5
-char *screen#4 // screen zp[2]:4 16.5
+char *screen#0 // screen zp[2]:004 (0x04) 101.0
+char *screen#1 // screen zp[2]:004 (0x04) 48.0
+char *screen#17 // screen zp[2]:004 (0x04) 3.25
+char *screen#2 // screen zp[2]:004 (0x04) 16.5
+char *screen#27 // screen zp[2]:004 (0x04) 13.0
+char *screen#3 // screen zp[2]:004 (0x04) 16.5
+char *screen#4 // screen zp[2]:004 (0x04) 16.5
 
-zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
-zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 screen#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 697
 
-  // File Comments
-// Tests printf function call rewriting
-// A simple number - with the printf-sub funtions in the same file.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="printf-11.prg", type="prg", segments="Program"]
@@ -733,13 +736,25 @@ Score: 697
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Tests printf function call rewriting
+// A simple number - with the printf-sub funtions in the same file.
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label pct = $156
+    // variables
+    // variables-zero-page
     // printf("Commodore is %x cool", pct)
     // [1] call printf_str
     // [7] phi from main to printf_str [phi:main->printf_str]
@@ -778,13 +793,18 @@ main: {
   .segment Data
     str: .text "Commodore is "
     .byte 0
+  .segment Data
     str1: .text " cool"
     .byte 0
 }
+  // code segment
 .segment Code
   // printf_str
 // void printf_str(void (*putc)(char), __zp(2) char *str)
 printf_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 2
     // [8] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
     // [8] phi screen#1 = screen#27 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
@@ -821,11 +841,16 @@ printf_str: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // printf_uint
 // Print an unsigned int using a specific format
 // Always prints hexadecimals - ignores min_length and flags
 // void printf_uint(void (*putc)(char), unsigned int uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     // *screen++ = printf_hextab[BYTE1(uvalue)>>4]
     // [14] *screen#1 = *printf_hextab -- _deref_pbuz1=_deref_pbuc1 
     lda printf_hextab
@@ -875,7 +900,27 @@ printf_uint: {
     // [22] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   printf_hextab: .text "0123456789abcdef"
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *printf_str::str#0 // str zp[2]:002 (0x02) 202.0
+char *printf_str::str#3 // str zp[2]:002 (0x02) 103.75
+char *printf_str::str#5 // str zp[2]:002 (0x02) 11.0
+char *screen#0 // screen zp[2]:004 (0x04) 101.0
+char *screen#1 // screen zp[2]:004 (0x04) 48.0
+char *screen#17 // screen zp[2]:004 (0x04) 3.25
+char *screen#2 // screen zp[2]:004 (0x04) 16.5
+char *screen#27 // screen zp[2]:004 (0x04) 13.0
+char *screen#3 // screen zp[2]:004 (0x04) 16.5
+char *screen#4 // screen zp[2]:004 (0x04) 16.5
+
+zp[2]:002 (0x02) [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
+zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 screen#3 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

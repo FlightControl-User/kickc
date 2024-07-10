@@ -1,4 +1,0 @@
-__constant char MESSAGE[] = "camelot!"
-__constant char *SCREEN = (char *) 1024
-void main()
-

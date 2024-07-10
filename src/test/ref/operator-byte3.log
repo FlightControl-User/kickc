@@ -54,8 +54,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 char main::$0
 char main::$1
 char main::$2
@@ -211,6 +209,7 @@ Successful SSA optimization Pass2ConstantSimplification
 Finalized unsigned number type (unsigned long) $13def0f1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -240,7 +239,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$4 // 4.0
 char main::$5 // 4.0
 __loadstore volatile long main::ds // 0.4
@@ -257,10 +255,10 @@ Complete equivalence classes
 [ main::ds ]
 [ main::$4 ]
 [ main::$5 ]
-Allocated zp[1]:2 [ main::$4 ]
-Allocated zp[1]:3 [ main::$5 ]
-Allocated zp[4]:4 [ main::du ]
-Allocated zp[4]:8 [ main::ds ]
+Allocated to zp[1]:002 (0x02) [ main::$4 ] // 4.0
+Allocated to zp[1]:003 (0x03) [ main::$5 ] // 4.0
+Allocated to zp[4]:004 (0x04) [ main::du ] // 0.4444444444444444
+Allocated to zp[4]:008 (0x08) [ main::ds ] // 0.4
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::du = $1e8480 [ main::du ] (  [ main::du ] { }  ) always clobbers reg byte a 
 Statement [1] main::ds = -$39a4f1 [ main::du main::ds ] (  [ main::du main::ds ] { }  ) always clobbers reg byte a 
@@ -272,23 +270,21 @@ Statement [6] *(main::SCREEN+4) = 0 [ main::du main::ds ] (  [ main::du main::ds
 Statement [7] *(main::SCREEN+5) = 0 [ main::du main::ds ] (  [ main::du main::ds ] { }  ) always clobbers reg byte a 
 Statement [8] *(main::SCREEN+6) = 0 [ main::du main::ds ] (  [ main::du main::ds ] { }  ) always clobbers reg byte a 
 Statement [13] *(main::SCREEN+9) = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[4]:4 [ main::du ] : zp[4]:4 , 
-Potential registers zp[4]:8 [ main::ds ] : zp[4]:8 , 
-Potential registers zp[1]:2 [ main::$4 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$5 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[4]:004 (0x04) [ main::du ] : zp[4]:004 (0x04) , 
+Potential registers zp[4]:008 (0x08) [ main::ds ] : zp[4]:008 (0x08) , 
+Potential registers zp[1]:002 (0x02) [ main::$4 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$5 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 4: zp[1]:2 [ main::$4 ] 4: zp[1]:3 [ main::$5 ] 0.44: zp[4]:4 [ main::du ] 0.4: zp[4]:8 [ main::ds ] 
+Uplift Scope [main] 4: zp[1]:002 (0x02) [ main::$4 ] 4: zp[1]:003 (0x03) [ main::$5 ] 0.44: zp[4]:004 (0x04) [ main::du ] 0.4: zp[4]:008 (0x08) [ main::ds ] 
 Uplift Scope [] 
 
-Uplifting [main] best 111 combination reg byte a [ main::$4 ] reg byte a [ main::$5 ] zp[4]:4 [ main::du ] zp[4]:8 [ main::ds ] 
+Uplifting [main] best 111 combination reg byte a [ main::$4 ] reg byte a [ main::$5 ] zp[4]:004 (0x04) [ main::du ] zp[4]:008 (0x08) [ main::ds ] 
 Uplifting [] best 111 combination 
-Allocated (was zp[4]:4) zp[4]:2 [ main::du ]
-Allocated (was zp[4]:8) zp[4]:6 [ main::ds ]
+Re-allocated zp[4]:004 (0x04) to zp[4]:002 (0x02) [ main::du ] // 0.4444444444444444
+Re-allocated zp[4]:008 (0x08) to zp[4]:006 (0x06) [ main::ds ] // 0.4
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test operator BYTE3()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-byte3.prg", type="prg", segments="Program"]
@@ -298,11 +294,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test operator BYTE3()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label du = 2
     .label ds = 6
     // [0] main::du = $1e8480 -- vduz1=vduc1 
@@ -361,7 +368,8 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -375,25 +383,19 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 char main::$4 // reg byte a 4.0
 char main::$5 // reg byte a 4.0
 __constant char * const main::SCREEN = (char *) 1024
-__loadstore volatile long main::ds // zp[4]:6 0.4
-__loadstore volatile unsigned long main::du // zp[4]:2 0.4444444444444444
+__loadstore volatile long main::ds // zp[4]:006 (0x06) 0.4
+__loadstore volatile unsigned long main::du // zp[4]:002 (0x02) 0.4444444444444444
 char main::i
 
-zp[4]:2 [ main::du ]
-zp[4]:6 [ main::ds ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 100
 
-  // File Comments
-// Test operator BYTE3()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-byte3.prg", type="prg", segments="Program"]
@@ -403,11 +405,22 @@ Score: 100
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test operator BYTE3()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label du = 2
     .label ds = 6
     // volatile unsigned long du = 2000000
@@ -475,5 +488,19 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$4 // reg byte a 4.0
+char main::$5 // reg byte a 4.0
+__loadstore volatile long main::ds // zp[4]:006 (0x06) 0.4
+__loadstore volatile unsigned long main::du // zp[4]:002 (0x02) 0.4444444444444444
+
+zp[4]:002 (0x02) [ main::du ]
+zp[4]:006 (0x06) [ main::ds ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

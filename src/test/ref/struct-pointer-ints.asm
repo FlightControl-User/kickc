@@ -1,5 +1,3 @@
-// Demonstrates missing fragment _deref_pwuc1=_deref_pwuc1_plus_vwuc2
-// https://gitlab.com/camelot/kickc/-/issues/435 reported by G.B.
   // Commodore 64 PRG executable file
 .file [name="struct-pointer-ints.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -8,34 +6,65 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_STRUCT_MYSTRUCT = 4
+    // File Comments
+// Demonstrates missing fragment _deref_pwuc1=_deref_pwuc1_plus_vwuc2
+// https://gitlab.com/camelot/kickc/-/issues/435 reported by G.B.
+  // Global constants and variables
+
+    // constants
+  .label SIZEOF_STRUCT_MYSTRUCT = 4
+
+    // variables
+
+    // code segment
 .segment Code
-main: {
-    .label s = 2
-    // myStruct s
-    ldy #SIZEOF_STRUCT_MYSTRUCT
-    lda #0
-  !:
-    dey
-    sta s,y
-    bne !-
-    // update(&s, 1000)
-    jsr update
-    // }
-    rts
-}
+  // update
 // void update(struct myStruct *s, unsigned int size)
 update: {
-    .const size = $3e8
-    .label s = main.s
-    // s->a += size
-    lda.z s
-    clc
-    adc #<size
-    sta.z s
-    lda.z s+1
-    adc #>size
-    sta.z s+1
-    // }
-    rts
+
+    // constants
+  .const size = $3e8
+  .label s = main.s
+
+    // variables
+
+    // [3] *((unsigned int *)update::s#0) = *((unsigned int *)update::s#0) + update::size#0 -- _deref_pwuc1=_deref_pwuc1_plus_vwuc2 
+  lda.z s
+  clc
+  adc #<size
+  sta.z s
+  lda.z s+1
+  adc #>size
+  sta.z s+1
+  // update::@return
+  // [4] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // main
+// int main()
+main: {
+
+    // constants
+
+    // variables
+
+  .label s = 2
+    // [0] *(&main::s) = memset(struct myStruct, SIZEOF_STRUCT_MYSTRUCT) -- _deref_pssc1=_memset_vbuc2 
+  ldy #SIZEOF_STRUCT_MYSTRUCT
+  lda #0
+!:
+  dey
+  sta s,y
+  bne !-
+  // [1] call update
+  jsr update
+  // main::@return
+  // [2] return 
+  rts
+}
+
+    // File Data Internal or Ignore
+

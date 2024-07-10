@@ -248,8 +248,6 @@ __constant char TYPEID_LONG = 6
 __constant char TYPEID_SIGNED_CHAR = 2
 __constant char TYPEID_UNSIGNED_INT = 3
 __constant char TYPEID_UNSIGNED_LONG = 5
-void __start()
-void assertType(char t1 , char t2)
 bool assertType::$0
 char assertType::t1
 char assertType::t1#0
@@ -347,14 +345,12 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
 bool main::$1
 char *main::s
 char *main::s#0
 char *main::s#1
 char *main::s#2
 char *main::s#3
-void testSimpleTypes()
 char testSimpleTypes::$0
 char testSimpleTypes::$10
 char testSimpleTypes::$12
@@ -569,6 +565,7 @@ Adding NOP phi() at start of testSimpleTypes::@16
 CALL GRAPH
 Calls in [main] to testSimpleTypes:4 
 Calls in [testSimpleTypes] to assertType:11 assertType:13 assertType:15 assertType:17 assertType:19 assertType:21 assertType:23 assertType:25 assertType:27 assertType:29 assertType:31 assertType:33 assertType:35 assertType:37 assertType:39 assertType:41 
+Calls in [assertType] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [9] main::s#4 = main::s#1
@@ -723,7 +720,6 @@ assertType::@1: scope:[assertType]  from assertType
 
 
 VARIABLE REGISTER WEIGHTS
-void assertType(char t1 , char t2)
 char assertType::t1
 char assertType::t1#16 // 50.5
 char assertType::t2
@@ -731,11 +727,9 @@ char assertType::t2#16 // 101.0
 char idx
 char idx#20 // 8.3125
 char idx#44 // 113.8
-void main()
 char *main::s
 char *main::s#1 // 22.0
 char *main::s#2 // 14.666666666666666
-void testSimpleTypes()
 
 Initial phi equivalence classes
 [ main::s#2 main::s#1 ]
@@ -747,16 +741,16 @@ Complete equivalence classes
 [ assertType::t1#16 ]
 [ assertType::t2#16 ]
 [ idx#44 idx#20 ]
-Allocated zp[1]:2 [ idx#44 idx#20 ]
-Allocated zp[1]:3 [ assertType::t2#16 ]
-Allocated zp[1]:4 [ assertType::t1#16 ]
-Allocated zp[2]:5 [ main::s#2 main::s#1 ]
+Allocated to zp[1]:002 (0x02) [ idx#44 idx#20 ] // 122.1125
+Allocated to zp[1]:003 (0x03) [ assertType::t2#16 ] // 101.0
+Allocated to zp[1]:004 (0x04) [ assertType::t1#16 ] // 50.5
+Allocated to zp[2]:005 (0x05) [ main::s#2 main::s#1 ] // 36.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::s#2<SCREEN+$3e8) goto main::@2 [ main::s#2 ] (  [ main::s#2 ] { }  ) always clobbers reg byte a 
 Statement [6] *main::s#2 = ' ' [ main::s#2 ] (  [ main::s#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [43] COLS[idx#44] = RED [ assertType::t1#16 idx#44 ] ( testSimpleTypes:4::assertType:9 [ assertType::t1#16 idx#44 ] { }  testSimpleTypes:4::assertType:11 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:13 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:15 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:17 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:19 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:21 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:23 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:25 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:27 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:29 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:31 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:33 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:35 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:37 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:39 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ assertType::t1#16 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ idx#44 idx#20 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ assertType::t1#16 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ idx#44 idx#20 ]
 Statement [44] SCREEN[idx#44] = assertType::t1#16 [ idx#44 ] ( testSimpleTypes:4::assertType:9 [ idx#44 ] { }  testSimpleTypes:4::assertType:11 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:13 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:15 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:17 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:19 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:21 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:23 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:25 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:27 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:29 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:31 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:33 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:35 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:37 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:39 [ idx#44 ] { { idx#20 = idx#44 } }  ) always clobbers reg byte a 
 Statement [47] COLS[idx#44] = GREEN [ assertType::t1#16 idx#44 ] ( testSimpleTypes:4::assertType:9 [ assertType::t1#16 idx#44 ] { }  testSimpleTypes:4::assertType:11 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:13 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:15 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:17 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:19 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:21 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:23 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:25 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:27 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:29 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:31 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:33 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:35 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:37 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:39 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  ) always clobbers reg byte a 
 Statement [2] if(main::s#2<SCREEN+$3e8) goto main::@2 [ main::s#2 ] (  [ main::s#2 ] { }  ) always clobbers reg byte a 
@@ -764,28 +758,26 @@ Statement [6] *main::s#2 = ' ' [ main::s#2 ] (  [ main::s#2 ] { }  ) always clob
 Statement [43] COLS[idx#44] = RED [ assertType::t1#16 idx#44 ] ( testSimpleTypes:4::assertType:9 [ assertType::t1#16 idx#44 ] { }  testSimpleTypes:4::assertType:11 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:13 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:15 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:17 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:19 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:21 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:23 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:25 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:27 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:29 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:31 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:33 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:35 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:37 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:39 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  ) always clobbers reg byte a 
 Statement [44] SCREEN[idx#44] = assertType::t1#16 [ idx#44 ] ( testSimpleTypes:4::assertType:9 [ idx#44 ] { }  testSimpleTypes:4::assertType:11 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:13 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:15 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:17 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:19 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:21 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:23 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:25 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:27 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:29 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:31 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:33 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:35 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:37 [ idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:39 [ idx#44 ] { { idx#20 = idx#44 } }  ) always clobbers reg byte a 
 Statement [47] COLS[idx#44] = GREEN [ assertType::t1#16 idx#44 ] ( testSimpleTypes:4::assertType:9 [ assertType::t1#16 idx#44 ] { }  testSimpleTypes:4::assertType:11 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:13 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:15 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:17 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:19 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:21 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:23 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:25 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:27 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:29 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:31 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:33 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:35 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:37 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  testSimpleTypes:4::assertType:39 [ assertType::t1#16 idx#44 ] { { idx#20 = idx#44 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:5 [ main::s#2 main::s#1 ] : zp[2]:5 , 
-Potential registers zp[1]:4 [ assertType::t1#16 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ assertType::t2#16 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ idx#44 idx#20 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ main::s#2 main::s#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:004 (0x04) [ assertType::t1#16 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ assertType::t2#16 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ idx#44 idx#20 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [assertType] 101: zp[1]:3 [ assertType::t2#16 ] 50.5: zp[1]:4 [ assertType::t1#16 ] 
-Uplift Scope [] 122.11: zp[1]:2 [ idx#44 idx#20 ] 
-Uplift Scope [main] 36.67: zp[2]:5 [ main::s#2 main::s#1 ] 
+Uplift Scope [assertType] 101: zp[1]:003 (0x03) [ assertType::t2#16 ] 50.5: zp[1]:004 (0x04) [ assertType::t1#16 ] 
+Uplift Scope [] 122.11: zp[1]:002 (0x02) [ idx#44 idx#20 ] 
+Uplift Scope [main] 36.67: zp[2]:005 (0x05) [ main::s#2 main::s#1 ] 
 Uplift Scope [testSimpleTypes] 
 
 Uplifting [assertType] best 858 combination reg byte y [ assertType::t2#16 ] reg byte x [ assertType::t1#16 ] 
-Uplifting [] best 858 combination zp[1]:2 [ idx#44 idx#20 ] 
-Uplifting [main] best 858 combination zp[2]:5 [ main::s#2 main::s#1 ] 
+Uplifting [] best 858 combination zp[1]:002 (0x02) [ idx#44 idx#20 ] 
+Uplifting [main] best 858 combination zp[2]:005 (0x05) [ main::s#2 main::s#1 ] 
 Uplifting [testSimpleTypes] best 858 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ idx#44 idx#20 ]
-Uplifting [] best 858 combination zp[1]:2 [ idx#44 idx#20 ] 
-Allocated (was zp[2]:5) zp[2]:3 [ main::s#2 main::s#1 ]
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ idx#44 idx#20 ]
+Uplifting [] best 858 combination zp[1]:002 (0x02) [ idx#44 idx#20 ] 
+Re-allocated zp[2]:005 (0x05) to zp[2]:003 (0x03) [ main::s#2 main::s#1 ] // 36.666666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests different integer literal types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="int-literals.prg", type="prg", segments="Program"]
@@ -795,21 +787,32 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
-  .const GREEN = 5
-  .const TYPEID_CHAR = 1
-  .const TYPEID_SIGNED_CHAR = 2
-  .const TYPEID_UNSIGNED_INT = 3
-  .const TYPEID_INT = 4
-  .const TYPEID_UNSIGNED_LONG = 5
-  .const TYPEID_LONG = 6
+  // start-assembler
+  // File Comments
+// Tests different integer literal types
+  // Global constants and variables
+  // constants
+  .label RED = 2
+  .label GREEN = 5
+  .label TYPEID_CHAR = 1
+  .label TYPEID_SIGNED_CHAR = 2
+  .label TYPEID_UNSIGNED_INT = 3
+  .label TYPEID_INT = 4
+  .label TYPEID_UNSIGNED_LONG = 5
+  .label TYPEID_LONG = 6
   .label SCREEN = $400
   .label COLS = $d800
+  // variables
+  // variables-zero-page
   .label idx = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = 3
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -860,8 +863,14 @@ main: {
     // [1] phi main::s#2 = main::s#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // testSimpleTypes
+// void testSimpleTypes()
 testSimpleTypes: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] call assertType
   // Simple types
     // [41] phi from testSimpleTypes to assertType [phi:testSimpleTypes->assertType]
@@ -1090,12 +1099,17 @@ testSimpleTypes: {
     // [40] return 
     rts
 }
+  // code segment
+.segment Code
   // assertType
 // Check that the two passed type IDs are equal.
 // Shows a letter symbolizing t1
 // If they are equal the letter is green - if not it is red.
 // void assertType(__register(X) char t1, __register(Y) char t2)
 assertType: {
+    // constants
+    // variables
+    // variables-zero-page
     // [42] if(assertType::t1#16==assertType::t2#16) goto assertType::@1 -- vbuxx_eq_vbuyy_then_la1 
     sty.z $ff
     cpx.z $ff
@@ -1129,7 +1143,8 @@ assertType: {
     sta COLS,y
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1224,31 +1239,23 @@ __constant char TYPEID_LONG = 6
 __constant char TYPEID_SIGNED_CHAR = 2
 __constant char TYPEID_UNSIGNED_INT = 3
 __constant char TYPEID_UNSIGNED_LONG = 5
-void assertType(char t1 , char t2)
 char assertType::t1
 char assertType::t1#16 // reg byte x 50.5
 char assertType::t2
 char assertType::t2#16 // reg byte y 101.0
 char idx
-char idx#20 // idx zp[1]:2 8.3125
-char idx#44 // idx zp[1]:2 113.8
-void main()
+char idx#20 // idx zp[1]:002 (0x02) 8.3125
+char idx#44 // idx zp[1]:002 (0x02) 113.8
 char *main::s
-char *main::s#1 // s zp[2]:3 22.0
-char *main::s#2 // s zp[2]:3 14.666666666666666
-void testSimpleTypes()
+char *main::s#1 // s zp[2]:003 (0x03) 22.0
+char *main::s#2 // s zp[2]:003 (0x03) 14.666666666666666
 
-zp[2]:3 [ main::s#2 main::s#1 ]
-reg byte x [ assertType::t1#16 ]
-reg byte y [ assertType::t2#16 ]
-zp[1]:2 [ idx#44 idx#20 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 765
 
-  // File Comments
-// Tests different integer literal types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="int-literals.prg", type="prg", segments="Program"]
@@ -1258,21 +1265,32 @@ Score: 765
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
-  .const GREEN = 5
-  .const TYPEID_CHAR = 1
-  .const TYPEID_SIGNED_CHAR = 2
-  .const TYPEID_UNSIGNED_INT = 3
-  .const TYPEID_INT = 4
-  .const TYPEID_UNSIGNED_LONG = 5
-  .const TYPEID_LONG = 6
+  // start-assembler
+  // File Comments
+// Tests different integer literal types
+  // Global constants and variables
+  // constants
+  .label RED = 2
+  .label GREEN = 5
+  .label TYPEID_CHAR = 1
+  .label TYPEID_SIGNED_CHAR = 2
+  .label TYPEID_UNSIGNED_INT = 3
+  .label TYPEID_INT = 4
+  .label TYPEID_UNSIGNED_LONG = 5
+  .label TYPEID_LONG = 6
   .label SCREEN = $400
   .label COLS = $d800
+  // variables
+  // variables-zero-page
   .label idx = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = 3
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::s#2 = SCREEN [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -1319,8 +1337,14 @@ main: {
     // [1] phi main::s#2 = main::s#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // testSimpleTypes
+// void testSimpleTypes()
 testSimpleTypes: {
+    // constants
+    // variables
+    // variables-zero-page
     // assertType(typeid(12ub), typeid(unsigned byte))
     // [9] call assertType
   // Simple types
@@ -1503,12 +1527,17 @@ testSimpleTypes: {
     // [40] return 
     rts
 }
+  // code segment
+.segment Code
   // assertType
 // Check that the two passed type IDs are equal.
 // Shows a letter symbolizing t1
 // If they are equal the letter is green - if not it is red.
 // void assertType(__register(X) char t1, __register(Y) char t2)
 assertType: {
+    // constants
+    // variables
+    // variables-zero-page
     // if(t1==t2)
     // [42] if(assertType::t1#16==assertType::t2#16) goto assertType::@1 -- vbuxx_eq_vbuyy_then_la1 
     sty.z $ff
@@ -1543,5 +1572,21 @@ assertType: {
     sta COLS,y
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char assertType::t1#16 // reg byte x 50.5
+char assertType::t2#16 // reg byte y 101.0
+char idx#20 // idx zp[1]:002 (0x02) 8.3125
+char idx#44 // idx zp[1]:002 (0x02) 113.8
+char *main::s#1 // s zp[2]:003 (0x03) 22.0
+char *main::s#2 // s zp[2]:003 (0x03) 14.666666666666666
+
+zp[2]:003 (0x03) [ main::s#2 main::s#1 ]
+zp[1]:002 (0x02) [ idx#44 idx#20 ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

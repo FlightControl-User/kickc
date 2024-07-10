@@ -1,0 +1,609 @@
+Loading link script "call-banked-stack.ld"
+Adding parameter assignment in __stackcall procedure min::b = param(min::b)
+Adding parameter assignment in __stackcall procedure min::a = param(min::a)
+Calling convention __stackcall adding prepare/execute/finalize for plus::$0 = call min(plus::a, plus::b)
+Calling convention STACK_CALL replacing param(min::a) with stackidx(char,min::OFFSET_STACK_A)
+Calling convention STACK_CALL replacing param(min::b) with stackidx(char,min::OFFSET_STACK_B)
+Calling convention STACK_CALL adding stack return stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return
+Calling convention STACK_CALL adding stack pull plus::$0 = stackpull(char)
+Calling convention STACK_CALL adding stack push stackpush(char) = plus::a
+Calling convention STACK_CALL adding stack push stackpush(char) = plus::b
+
+CONTROL FLOW GRAPH SSA
+
+void main()
+main: scope:[main]  from __start
+  plus::a#0 = '0'
+  plus::b#0 = 7
+  call plus
+  plus::return#0 = plus::return#2
+  to:main::@1
+main::@1: scope:[main]  from main
+  plus::return#3 = phi( main/plus::return#0 )
+  main::$0 = plus::return#3
+  SCREEN[0] = main::$0
+  to:main::@return
+main::@return: scope:[main]  from main::@1
+  return 
+  to:@return
+
+__bank(cx16_ram, 1) char plus(char a , char b)
+plus: scope:[plus]  from main
+  plus::b#1 = phi( main/plus::b#0 )
+  plus::a#1 = phi( main/plus::a#0 )
+  stackpush(char) = plus::a#1
+  stackpush(char) = plus::b#1
+  callexecute min 
+  sideeffect stackpullpadding(1)
+  plus::$0 = stackpull(char)
+  plus::return#1 = plus::$0
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  plus::return#4 = phi( plus/plus::return#1 )
+  plus::return#2 = plus::return#4
+  return 
+  to:@return
+
+__bank(cx16_ram, 2) __stackcall char min(char a , char b)
+min: scope:[min]  from
+  min::a#0 = stackidx(char,min::OFFSET_STACK_A)
+  min::b#0 = stackidx(char,min::OFFSET_STACK_B)
+  min::$0 = min::a#0 + min::b#0
+  min::return#0 = min::$0
+  to:min::@return
+min::@return: scope:[min]  from min
+  min::return#1 = phi( min/min::return#0 )
+  stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#1
+  return 
+  to:@return
+
+void __start()
+__start: scope:[__start]  from
+  call main
+  to:__start::@1
+__start::@1: scope:[__start]  from __start
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant unsigned int STACK_BASE = $103
+char main::$0
+char min::$0
+__constant char min::OFFSET_STACK_A = 1
+__constant char min::OFFSET_STACK_B = 0
+__constant char min::OFFSET_STACK_RETURN_1 = 1
+char min::a
+char min::a#0
+char min::b
+char min::b#0
+char min::return
+char min::return#0
+char min::return#1
+char plus::$0
+char plus::a
+char plus::a#0
+char plus::a#1
+char plus::b
+char plus::b#0
+char plus::b#1
+char plus::return
+char plus::return#0
+char plus::return#1
+char plus::return#2
+char plus::return#3
+char plus::return#4
+
+Adding number conversion cast (unumber) 7 in plus::b#0 = 7
+Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
+Successful SSA optimization PassNAddNumberTypeConversions
+Inlining cast plus::b#0 = (unumber)7
+Successful SSA optimization Pass2InlineCast
+Simplifying constant pointer cast (char *) 1024
+Simplifying constant integer cast 7
+Simplifying constant integer cast 0
+Successful SSA optimization PassNCastSimplification
+Finalized unsigned number type (char) 7
+Finalized unsigned number type (char) 0
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Alias plus::return#0 = plus::return#3 
+Alias plus::return#1 = plus::$0 plus::return#4 plus::return#2 
+Alias min::return#0 = min::$0 min::return#1 
+Successful SSA optimization Pass2AliasElimination
+Identical Phi Values plus::a#1 plus::a#0
+Identical Phi Values plus::b#1 plus::b#0
+Successful SSA optimization Pass2IdenticalPhiElimination
+Constant plus::a#0 = '0'
+Constant plus::b#0 = 7
+Successful SSA optimization Pass2ConstantIdentification
+Simplifying expression containing zero SCREEN in [5] SCREEN[0] = main::$0
+Successful SSA optimization PassNSimplifyExpressionWithZero
+Removing unused procedure __start
+Removing unused procedure block __start
+Removing unused procedure block __start::@1
+Removing unused procedure block __start::@return
+Successful SSA optimization PassNEliminateEmptyStart
+Finalized unsigned number type (char) 1
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Adding NOP phi() at start of main
+CALL GRAPH
+Calls in [min] to 
+Calls in [main] to plus:6 
+Calls in [plus] to min:13 
+
+Created 0 initial phi equivalence classes
+Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of main
+
+FINAL CONTROL FLOW GRAPH
+
+__bank(cx16_ram, 2) __stackcall char min(char a , char b)
+min: scope:[min]  from
+  [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A)
+  [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B)
+  [2] min::return#0 = min::a#0 + min::b#0
+  to:min::@return
+min::@return: scope:[min]  from min
+  [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from
+  [5] phi()
+  [6] call plus
+  [7] plus::return#0 = plus::return#1
+  to:main::@1
+main::@1: scope:[main]  from main
+  [8] main::$0 = plus::return#0
+  [9] *SCREEN = main::$0
+  to:main::@return
+main::@return: scope:[main]  from main::@1
+  [10] return 
+  to:@return
+
+__bank(cx16_ram, 1) char plus(char a , char b)
+plus: scope:[plus]  from main
+  [11] stackpush(char) = plus::a#0
+  [12] stackpush(char) = plus::b#0
+  [13] callexecute min 
+  sideeffect stackpullpadding(1)
+  [15] plus::return#1 = stackpull(char)
+  to:plus::@return
+plus::@return: scope:[plus]  from plus
+  [16] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+char main::$0 // 4.0
+char min::a
+char min::a#0 // 101.0
+char min::b
+char min::b#0 // 202.0
+char min::return
+char min::return#0 // 202.0
+char plus::a
+char plus::b
+char plus::return
+char plus::return#0 // 4.0
+char plus::return#1 // 4.333333333333333
+
+Initial phi equivalence classes
+Added variable min::a#0 to live range equivalence class [ min::a#0 ]
+Added variable min::b#0 to live range equivalence class [ min::b#0 ]
+Added variable min::return#0 to live range equivalence class [ min::return#0 ]
+Added variable plus::return#0 to live range equivalence class [ plus::return#0 ]
+Added variable main::$0 to live range equivalence class [ main::$0 ]
+Added variable plus::return#1 to live range equivalence class [ plus::return#1 ]
+Complete equivalence classes
+[ min::a#0 ]
+[ min::b#0 ]
+[ min::return#0 ]
+[ plus::return#0 ]
+[ main::$0 ]
+[ plus::return#1 ]
+Allocated to zp[1]:002 (0x02) [ min::b#0 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ min::return#0 ] // 202.0
+Allocated to zp[1]:004 (0x04) [ min::a#0 ] // 101.0
+Allocated to zp[1]:005 (0x05) [ plus::return#1 ] // 4.333333333333333
+Allocated to zp[1]:006 (0x06) [ plus::return#0 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ main::$0 ] // 4.0
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) [ min::a#0 ] ( plus:6::min:13 [ min::a#0 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] ( plus:6::min:13 [ min::a#0 min::b#0 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a reg byte x 
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ min::a#0 ]
+Removing always clobbered register reg byte x as potential for zp[1]:004 (0x04) [ min::a#0 ]
+Statement [2] min::return#0 = min::a#0 + min::b#0 [ min::return#0 ] ( plus:6::min:13 [ min::return#0 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( plus:6::min:13 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte x 
+Statement [6] call plus [ plus::return#1 ] (  [ plus::return#1 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ plus::return#1 ]
+Statement [11] stackpush(char) = plus::a#0 [ ] ( plus:6 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [12] stackpush(char) = plus::b#0 [ ] ( plus:6 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [13] callexecute min  [ ] ( plus:6 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
+Statement [15] plus::return#1 = stackpull(char) [ plus::return#1 ] ( plus:6 [ plus::return#1 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) [ min::a#0 ] ( plus:6::min:13 [ min::a#0 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] ( plus:6::min:13 [ min::a#0 min::b#0 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a reg byte x 
+Statement [2] min::return#0 = min::a#0 + min::b#0 [ min::return#0 ] ( plus:6::min:13 [ min::return#0 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( plus:6::min:13 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte x 
+Statement [6] call plus [ plus::return#1 ] (  [ plus::return#1 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [11] stackpush(char) = plus::a#0 [ ] ( plus:6 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [12] stackpush(char) = plus::b#0 [ ] ( plus:6 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Statement [13] callexecute min  [ ] ( plus:6 [ ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
+Statement [15] plus::return#1 = stackpull(char) [ plus::return#1 ] ( plus:6 [ plus::return#1 ] { { plus::return#0 = plus::return#1 } }  ) always clobbers reg byte a 
+Potential registers zp[1]:004 (0x04) [ min::a#0 ] : zp[1]:004 (0x04) , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ min::b#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ min::return#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ plus::return#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::$0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ plus::return#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [min] 202: zp[1]:002 (0x02) [ min::b#0 ] 202: zp[1]:003 (0x03) [ min::return#0 ] 101: zp[1]:004 (0x04) [ min::a#0 ] 
+Uplift Scope [plus] 4.33: zp[1]:005 (0x05) [ plus::return#1 ] 4: zp[1]:006 (0x06) [ plus::return#0 ] 
+Uplift Scope [main] 4: zp[1]:007 (0x07) [ main::$0 ] 
+Uplift Scope [] 
+
+Uplifting [min] best 139 combination reg byte a [ min::b#0 ] reg byte a [ min::return#0 ] zp[1]:004 (0x04) [ min::a#0 ] 
+Uplifting [plus] best 129 combination reg byte x [ plus::return#1 ] reg byte x [ plus::return#0 ] 
+Uplifting [main] best 123 combination reg byte x [ main::$0 ] 
+Uplifting [] best 123 combination 
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ min::a#0 ]
+Uplifting [min] best 123 combination zp[1]:004 (0x04) [ min::a#0 ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ min::a#0 ] // 101.0
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  .file                               [name="call-banked-stack-case-5-far-0.prg", type="prg", segments="Program"]
+.segmentdef Program                 [segments="Basic, Code, Data"]
+.segmentdef Basic                   [start=$0801]
+.segmentdef Code                    [start=$80d]
+.segmentdef Data                    [startAfter="Code"]
+.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
+.segment Basic
+:BasicUpstart(main)
+.segment Code
+.segment Data
+
+
+  // start-assembler
+  // File Comments
+/**
+ * @file call-banked-stack-case-5-far-0.c
+ * @author Sven Van de Velde (sven.van.de.velde@telenet.be), 
+ * @author Jesper Gravgaard
+ * @brief Test a procedure with calling convention PHI - case #5.
+ * The compiler will throw an error because the far call is a __stackcall
+ * and this is not (yet) implemented and supported. 
+ * @version 0.1
+ * @date 2023-04-11
+ * 
+ * @copyright Copyright (c) 2023
+ * 
+ * The following cases exist in banked calling implementations:
+ * 
+ *   - case #1 - unbanked to unbanked and no banking areas
+ *   - case #2 - unbanked to banked to any bank area
+ *   - case #3 - banked to unbanked from any bank area
+ *   - case #4 - banked to same bank in same bank area
+ *   - case #5 - banked to different bank in same bank area
+ *   - case #6 - banked to any bank between different bank areas
+ * 
+ * This brings us to the call types:
+ * 
+ *   - near = case #1, #3, #4
+ *   - close = case #2, #6
+ *   - far = case #5 
+ * 
+ */
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
+.segment RAM_Bank2
+  // min
+// __register(A) char min(__zp(2) char a, __register(A) char b)
+// __bank(cx16_ram, 2) 
+min: {
+    // constants
+    .const OFFSET_STACK_A = 1
+    .const OFFSET_STACK_B = 0
+    .const OFFSET_STACK_RETURN_1 = 1
+    // variables
+    // variables-zero-page
+    .label a = 2
+    // [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_A,x
+    sta.z a
+    // [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_B,x
+    // [2] min::return#0 = min::a#0 + min::b#0 -- vbuaa=vbuz1_plus_vbuaa 
+    clc
+    adc.z a
+    jmp __breturn
+    // min::@return
+  __breturn:
+    // [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+    tsx
+    sta STACK_BASE+OFFSET_STACK_RETURN_1,x
+    // [4] return 
+    rts
+}
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [6] call plus -- call_phi_close_cx16_ram 
+    sta.z $ff
+    lda.z 0
+    pha
+    lda #1
+    sta.z 0
+    lda.z $ff
+    jsr plus
+    sta.z $ff
+    pla
+    sta.z 0
+    lda.z $ff
+    // [7] plus::return#0 = plus::return#1
+    jmp __b1
+    // main::@1
+  __b1:
+    // [8] main::$0 = plus::return#0
+    // [9] *SCREEN = main::$0 -- _deref_pbuc1=vbuxx 
+    stx SCREEN
+    jmp __breturn
+    // main::@return
+  __breturn:
+    // [10] return 
+    rts
+}
+  // code segment
+.segment RAM_Bank1
+  // plus
+// __register(X) char plus(char a, char b)
+// __bank(cx16_ram, 1) 
+plus: {
+    // constants
+    .const a = '0'
+    .const b = 7
+    // variables
+    // variables-zero-page
+    // [11] stackpush(char) = plus::a#0 -- _stackpushbyte_=vbuc1 
+    lda #a
+    pha
+    // [12] stackpush(char) = plus::b#0 -- _stackpushbyte_=vbuc1 
+    lda #b
+    pha
+    // [13] callexecute min  -- call_vprc1 
+    jsr min
+    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+    pla
+    // [15] plus::return#1 = stackpull(char) -- vbuxx=_stackpullbyte_ 
+    pla
+    tax
+    jmp __breturn
+    // plus::@return
+  __breturn:
+    // [16] return 
+    rts
+}
+  // File Data Internal or Ignore
+  // end-assembler
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __breturn
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
+Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+
+FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant unsigned int STACK_BASE = $103
+char main::$0 // reg byte x 4.0
+__constant char min::OFFSET_STACK_A = 1
+__constant char min::OFFSET_STACK_B = 0
+__constant char min::OFFSET_STACK_RETURN_1 = 1
+char min::a
+char min::a#0 // a zp[1]:002 (0x02) 101.0
+char min::b
+char min::b#0 // reg byte a 202.0
+char min::return
+char min::return#0 // reg byte a 202.0
+char plus::a
+__constant char plus::a#0 = '0' // a
+char plus::b
+__constant char plus::b#0 = 7 // b
+char plus::return
+char plus::return#0 // reg byte x 4.0
+char plus::return#1 // reg byte x 4.333333333333333
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 111
+
+  // Upstart
+  .file                               [name="call-banked-stack-case-5-far-0.prg", type="prg", segments="Program"]
+.segmentdef Program                 [segments="Basic, Code, Data"]
+.segmentdef Basic                   [start=$0801]
+.segmentdef Code                    [start=$80d]
+.segmentdef Data                    [startAfter="Code"]
+.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
+.segment Basic
+:BasicUpstart(main)
+.segment Code
+.segment Data
+
+
+  // start-assembler
+  // File Comments
+/**
+ * @file call-banked-stack-case-5-far-0.c
+ * @author Sven Van de Velde (sven.van.de.velde@telenet.be), 
+ * @author Jesper Gravgaard
+ * @brief Test a procedure with calling convention PHI - case #5.
+ * The compiler will throw an error because the far call is a __stackcall
+ * and this is not (yet) implemented and supported. 
+ * @version 0.1
+ * @date 2023-04-11
+ * 
+ * @copyright Copyright (c) 2023
+ * 
+ * The following cases exist in banked calling implementations:
+ * 
+ *   - case #1 - unbanked to unbanked and no banking areas
+ *   - case #2 - unbanked to banked to any bank area
+ *   - case #3 - banked to unbanked from any bank area
+ *   - case #4 - banked to same bank in same bank area
+ *   - case #5 - banked to different bank in same bank area
+ *   - case #6 - banked to any bank between different bank areas
+ * 
+ * This brings us to the call types:
+ * 
+ *   - near = case #1, #3, #4
+ *   - close = case #2, #6
+ *   - far = case #5 
+ * 
+ */
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
+.segment RAM_Bank2
+  // min
+// __register(A) char min(__zp(2) char a, __register(A) char b)
+// __bank(cx16_ram, 2) 
+min: {
+    // constants
+    .const OFFSET_STACK_A = 1
+    .const OFFSET_STACK_B = 0
+    .const OFFSET_STACK_RETURN_1 = 1
+    // variables
+    // variables-zero-page
+    .label a = 2
+    // [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_A,x
+    sta.z a
+    // [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+    tsx
+    lda STACK_BASE+OFFSET_STACK_B,x
+    // return a+b;
+    // [2] min::return#0 = min::a#0 + min::b#0 -- vbuaa=vbuz1_plus_vbuaa 
+    clc
+    adc.z a
+    // min::@return
+    // }
+    // [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+    tsx
+    sta STACK_BASE+OFFSET_STACK_RETURN_1,x
+    // [4] return 
+    rts
+}
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    // variables
+    // variables-zero-page
+    // plus('0', 7)
+    // [6] call plus -- call_phi_close_cx16_ram 
+    sta.z $ff
+    lda.z 0
+    pha
+    lda #1
+    sta.z 0
+    lda.z $ff
+    jsr plus
+    sta.z $ff
+    pla
+    sta.z 0
+    lda.z $ff
+    // [7] plus::return#0 = plus::return#1
+    // main::@1
+    // [8] main::$0 = plus::return#0
+    // SCREEN[0] = plus('0', 7)
+    // [9] *SCREEN = main::$0 -- _deref_pbuc1=vbuxx 
+    stx SCREEN
+    // main::@return
+    // }
+    // [10] return 
+    rts
+}
+  // code segment
+.segment RAM_Bank1
+  // plus
+// __register(X) char plus(char a, char b)
+// __bank(cx16_ram, 1) 
+plus: {
+    // constants
+    .const a = '0'
+    .const b = 7
+    // variables
+    // variables-zero-page
+    // min(a, b)
+    // [11] stackpush(char) = plus::a#0 -- _stackpushbyte_=vbuc1 
+    lda #a
+    pha
+    // [12] stackpush(char) = plus::b#0 -- _stackpushbyte_=vbuc1 
+    lda #b
+    pha
+    // [13] callexecute min  -- call_vprc1 
+    jsr min
+    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+    pla
+    // [15] plus::return#1 = stackpull(char) -- vbuxx=_stackpullbyte_ 
+    pla
+    tax
+    // plus::@return
+    // }
+    // [16] return 
+    rts
+}
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0 // reg byte x 4.0
+char min::a#0 // a zp[1]:002 (0x02) 101.0
+char min::b#0 // reg byte a 202.0
+char min::return#0 // reg byte a 202.0
+char plus::return#0 // reg byte x 4.0
+char plus::return#1 // reg byte x 4.333333333333333
+
+zp[1]:002 (0x02) [ min::a#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
+

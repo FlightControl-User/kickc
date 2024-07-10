@@ -33,8 +33,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_INT = 2
-void __start()
-void main()
 bool main::$0
 char main::$1
 char main::$2
@@ -72,6 +70,7 @@ Eliminating unused constant SIZEOF_INT
 Successful SSA optimization PassNEliminateUnusedVars
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -100,7 +99,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$1 // 22.0
 char main::$2 // 22.0
 int main::i
@@ -115,30 +113,27 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$2 ]
 [ main::$1 ]
-Allocated zp[2]:256 [ main::i#2 main::i#1 ]
-Allocated zp[1]:258 [ main::$2 ]
-Allocated zp[1]:259 [ main::$1 ]
+Allocated to zp[2]:256 (0x100) [ main::i#2 main::i#1 ] // 30.8
+Allocated to zp[1]:258 (0x102) [ main::$2 ] // 22.0
+Allocated to zp[1]:259 (0x103) [ main::$1 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::i#2<$a) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [4] main::$2 = (char)main::i#2 [ main::i#2 main::$2 ] (  [ main::i#2 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [5] main::$1 = main::$2 << 1 [ main::i#2 main::$1 ] (  [ main::i#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [6] main::SCREEN[main::$1] = main::i#2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:256 [ main::i#2 main::i#1 ] : zp[2]:256 , 
-Potential registers zp[1]:258 [ main::$2 ] : zp[1]:258 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:259 [ main::$1 ] : zp[1]:259 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:256 (0x100) [ main::i#2 main::i#1 ] : zp[2]:256 (0x100) , 
+Potential registers zp[1]:258 (0x102) [ main::$2 ] : zp[1]:258 (0x102) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:259 (0x103) [ main::$1 ] : zp[1]:259 (0x103) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 30.8: zp[2]:256 [ main::i#2 main::i#1 ] 22: zp[1]:258 [ main::$2 ] 22: zp[1]:259 [ main::$1 ] 
+Uplift Scope [main] 30.8: zp[2]:256 (0x100) [ main::i#2 main::i#1 ] 22: zp[1]:258 (0x102) [ main::$2 ] 22: zp[1]:259 (0x103) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 751 combination zp[2]:256 [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] reg byte a [ main::$1 ] 
+Uplifting [main] best 751 combination zp[2]:256 (0x100) [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] reg byte a [ main::$1 ] 
 Uplifting [] best 751 combination 
-Zero-page exhausted. Moving allocation to main memory main::i#2
-Allocated (was zp[2]:256) mem[2] [ main::i#2 main::i#1 ]
+Re-allocated zp[2]:256 (0x100) to mem[2] [ main::i#2 main::i#1 ] // 30.8
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests warning when running out of zeropage-addresses for variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="zeropage-exhausted.prg", type="prg", segments="Program"]
@@ -148,12 +143,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests warning when running out of zeropage-addresses for variables
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // And then allocate a 2-byte-variable
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwsm1=vwsc1 
@@ -203,7 +209,8 @@ main: {
   .segment Data
     i: .word 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -217,7 +224,6 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 char main::$1 // reg byte a 22.0
 char main::$2 // reg byte a 22.0
 __constant int * const main::SCREEN = (int *) 1024
@@ -225,16 +231,12 @@ int main::i
 int main::i#1 // i mem[2] 22.0
 int main::i#2 // i mem[2] 8.8
 
-mem[2] [ main::i#2 main::i#1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 761
 
-  // File Comments
-// Tests warning when running out of zeropage-addresses for variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="zeropage-exhausted.prg", type="prg", segments="Program"]
@@ -244,12 +246,23 @@ Score: 761
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests warning when running out of zeropage-addresses for variables
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // And then allocate a 2-byte-variable
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwsm1=vwsc1 
     lda #<0
@@ -297,5 +310,17 @@ main: {
   .segment Data
     i: .word 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$1 // reg byte a 22.0
+char main::$2 // reg byte a 22.0
+int main::i#1 // i mem[2] 22.0
+int main::i#2 // i mem[2] 8.8
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

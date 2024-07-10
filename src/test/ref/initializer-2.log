@@ -37,8 +37,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 bool main::$0
 char main::$1
 char main::$2
@@ -94,6 +92,7 @@ Successful SSA optimization PassNEliminateUnusedVars
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [10] main::i#3 = main::i#1
@@ -125,7 +124,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$2 // 11.0
 char main::i
 char main::i#1 // 16.5
@@ -145,41 +143,38 @@ Complete equivalence classes
 [ main::idx#3 main::idx#2 ]
 [ main::$2 ]
 [ main::idx#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::idx#3 main::idx#2 ]
-Allocated zp[1]:4 [ main::idx#1 ]
-Allocated zp[1]:5 [ main::$2 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ main::idx#3 main::idx#2 ] // 18.333333333333332
+Allocated to zp[1]:004 (0x04) [ main::idx#1 ] // 16.5
+Allocated to zp[1]:005 (0x05) [ main::$2 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$2 = main::i#2 << 1 [ main::i#2 main::idx#3 main::$2 ] (  [ main::i#2 main::idx#3 main::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::idx#3 main::idx#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::idx#3 main::idx#2 ]
 Statement [3] main::SCREEN[main::idx#3] = ((char *)points)[main::$2] [ main::i#2 main::idx#3 main::$2 ] (  [ main::i#2 main::idx#3 main::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::$2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::$2 ]
 Statement [5] main::SCREEN[main::idx#1] = ((char *)points+OFFSET_STRUCT_POINT_Y)[main::$2] [ main::i#2 main::idx#1 ] (  [ main::i#2 main::idx#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::idx#1 ]
 Statement [2] main::$2 = main::i#2 << 1 [ main::i#2 main::idx#3 main::$2 ] (  [ main::i#2 main::idx#3 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [3] main::SCREEN[main::idx#3] = ((char *)points)[main::$2] [ main::i#2 main::idx#3 main::$2 ] (  [ main::i#2 main::idx#3 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [5] main::SCREEN[main::idx#1] = ((char *)points+OFFSET_STRUCT_POINT_Y)[main::$2] [ main::i#2 main::idx#1 ] (  [ main::i#2 main::idx#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::idx#3 main::idx#2 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$2 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::idx#1 ] : zp[1]:4 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::idx#3 main::idx#2 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$2 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::idx#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:2 [ main::i#2 main::i#1 ] 18.33: zp[1]:3 [ main::idx#3 main::idx#2 ] 16.5: zp[1]:4 [ main::idx#1 ] 11: zp[1]:5 [ main::$2 ] 
+Uplift Scope [main] 22: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 18.33: zp[1]:003 (0x03) [ main::idx#3 main::idx#2 ] 16.5: zp[1]:004 (0x04) [ main::idx#1 ] 11: zp[1]:005 (0x05) [ main::$2 ] 
 Uplift Scope [Point] 
 Uplift Scope [] 
 
-Uplifting [main] best 591 combination zp[1]:2 [ main::i#2 main::i#1 ] reg byte y [ main::idx#3 main::idx#2 ] reg byte y [ main::idx#1 ] reg byte x [ main::$2 ] 
+Uplifting [main] best 591 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] reg byte y [ main::idx#3 main::idx#2 ] reg byte y [ main::idx#1 ] reg byte x [ main::$2 ] 
 Uplifting [Point] best 591 combination 
 Uplifting [] best 591 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i#2 main::i#1 ]
-Uplifting [main] best 591 combination zp[1]:2 [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Uplifting [main] best 591 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates initializing an array of structs
-// Array of structs containing chars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="initializer-2.prg", type="prg", segments="Program"]
@@ -189,12 +184,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates initializing an array of structs
+// Array of structs containing chars
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -237,9 +244,10 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .byte 1, 2, 3, 4, 5, 6
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -257,30 +265,23 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
-void main()
 char main::$2 // reg byte x 11.0
 __constant char * const main::SCREEN = (char *) 1024
 char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 5.5
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 5.5
 char main::idx
 char main::idx#1 // reg byte y 16.5
 char main::idx#2 // reg byte y 7.333333333333333
 char main::idx#3 // reg byte y 11.0
 __constant struct Point points[] = { { x: 1, y: 2 }, { x: 3, y: 4 }, { x: 5, y: 6 } }
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte y [ main::idx#3 main::idx#2 ]
-reg byte x [ main::$2 ]
-reg byte y [ main::idx#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 501
 
-  // File Comments
-// Demonstrates initializing an array of structs
-// Array of structs containing chars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="initializer-2.prg", type="prg", segments="Program"]
@@ -290,12 +291,24 @@ Score: 501
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates initializing an array of structs
+// Array of structs containing chars
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#3 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -338,7 +351,22 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .byte 1, 2, 3, 4, 5, 6
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$2 // reg byte x 11.0
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 5.5
+char main::idx#1 // reg byte y 16.5
+char main::idx#2 // reg byte y 7.333333333333333
+char main::idx#3 // reg byte y 11.0
+
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

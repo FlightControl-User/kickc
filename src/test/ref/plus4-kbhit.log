@@ -50,8 +50,6 @@ __constant struct MOS6529_PIO * const KEYBOARD_PORT = (struct MOS6529_PIO *)$fd3
 __constant char OFFSET_STRUCT_MOS6529_PIO_PORT = 0
 __constant char OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
 __constant struct MOS7360_TED * const TED = (struct MOS7360_TED *)$ff00
-void __start()
-char kbhit()
 char kbhit::$0
 char kbhit::return
 char kbhit::return#0
@@ -59,7 +57,6 @@ char kbhit::return#1
 char kbhit::return#2
 char kbhit::return#3
 char kbhit::return#4
-void main()
 char main::$0
 bool main::$1
 bool main::$2
@@ -104,6 +101,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to kbhit:2 
+Calls in [kbhit] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -141,11 +139,9 @@ kbhit::@return: scope:[kbhit]  from kbhit
 
 
 VARIABLE REGISTER WEIGHTS
-char kbhit()
 char kbhit::return
 char kbhit::return#0 // 22.0
 char kbhit::return#1 // 37.33333333333333
-void main()
 char main::$0 // 22.0
 
 Initial phi equivalence classes
@@ -156,20 +152,20 @@ Complete equivalence classes
 [ kbhit::return#0 ]
 [ main::$0 ]
 [ kbhit::return#1 ]
-Allocated zp[1]:2 [ kbhit::return#1 ]
-Allocated zp[1]:3 [ kbhit::return#0 ]
-Allocated zp[1]:4 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ kbhit::return#1 ] // 37.33333333333333
+Allocated to zp[1]:003 (0x03) [ kbhit::return#0 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ main::$0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] *((char *)KEYBOARD_PORT) = 0 [ ] ( kbhit:2 [ ] { { kbhit::return#0 = kbhit::return#1 } }  ) always clobbers reg byte a 
 Statement [8] *((volatile char *)TED+OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT) = 0 [ ] ( kbhit:2 [ ] { { kbhit::return#0 = kbhit::return#1 } }  ) always clobbers reg byte a 
 Statement [9] kbhit::return#1 = ~ *((volatile char *)TED+OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT) [ kbhit::return#1 ] ( kbhit:2 [ kbhit::return#1 ] { { kbhit::return#0 = kbhit::return#1 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ kbhit::return#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ kbhit::return#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ kbhit::return#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ kbhit::return#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [kbhit] 37.33: zp[1]:2 [ kbhit::return#1 ] 22: zp[1]:3 [ kbhit::return#0 ] 
-Uplift Scope [main] 22: zp[1]:4 [ main::$0 ] 
+Uplift Scope [kbhit] 37.33: zp[1]:002 (0x02) [ kbhit::return#1 ] 22: zp[1]:003 (0x03) [ kbhit::return#0 ] 
+Uplift Scope [main] 22: zp[1]:004 (0x04) [ main::$0 ] 
 Uplift Scope [MOS7360_TED] 
 Uplift Scope [MOS6551_ACIA] 
 Uplift Scope [MOS6529_PIO] 
@@ -187,6 +183,16 @@ Uplifting [PLUS4_ROM_BANKING] best 228 combination
 Uplifting [] best 228 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 16 / Plus/4 executable PRG file
+.file [name="plus4-kbhit.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1001]
+.segmentdef Code [start=$100d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
   // File Comments
 // Test implementation of kbhit() for Plus/4
 /// @file
@@ -201,25 +207,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 ///
 /// https://www.karlstechnology.com/commodore/TED7360-datasheet.pdf
 /// http://mclauchlan.site.net.au/scott/C=Hacking/C-Hacking12/gfx.html
-  // Upstart
-  // Commodore 16 / Plus/4 executable PRG file
-.file [name="plus4-kbhit.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1001]
-.segmentdef Code [start=$100d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
   /// Keyboard Port PIO (P0-P7)
   /// The input latch is part of the TED.
   .label KEYBOARD_PORT = $fd30
   /// The TED chip controlling video and sound on the Plus/4 and Commodore 16
   .label TED = $ff00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main main::@2 to main::@1 [phi:main/main::@2->main::@1]
   __b1_from_main:
   __b1_from___b2:
@@ -242,9 +247,15 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // kbhit
 // Return true if there's a key waiting, return false if not
+// __register(A) char kbhit()
 kbhit: {
+    // constants
+    // variables
+    // variables-zero-page
     // [7] *((char *)KEYBOARD_PORT) = 0 -- _deref_pbuc1=vbuc2 
     // Read all keyboard matrix rows
     lda #0
@@ -262,7 +273,8 @@ kbhit: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -286,21 +298,27 @@ FINAL SYMBOL TABLE
 __constant struct MOS6529_PIO * const KEYBOARD_PORT = (struct MOS6529_PIO *) 64816
 __constant char OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
 __constant struct MOS7360_TED * const TED = (struct MOS7360_TED *) 65280
-char kbhit()
 char kbhit::return
 char kbhit::return#0 // reg byte a 22.0
 char kbhit::return#1 // reg byte a 37.33333333333333
-void main()
 char main::$0 // reg byte a 22.0
 
-reg byte a [ kbhit::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ kbhit::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 129
 
+  // Upstart
+  // Commodore 16 / Plus/4 executable PRG file
+.file [name="plus4-kbhit.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1001]
+.segmentdef Code [start=$100d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
   // File Comments
 // Test implementation of kbhit() for Plus/4
 /// @file
@@ -315,25 +333,24 @@ Score: 129
 ///
 /// https://www.karlstechnology.com/commodore/TED7360-datasheet.pdf
 /// http://mclauchlan.site.net.au/scott/C=Hacking/C-Hacking12/gfx.html
-  // Upstart
-  // Commodore 16 / Plus/4 executable PRG file
-.file [name="plus4-kbhit.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1001]
-.segmentdef Code [start=$100d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
   /// Keyboard Port PIO (P0-P7)
   /// The input latch is part of the TED.
   .label KEYBOARD_PORT = $fd30
   /// The TED chip controlling video and sound on the Plus/4 and Commodore 16
   .label TED = $ff00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main main::@2 to main::@1 [phi:main/main::@2->main::@1]
     // main::@1
   __b1:
@@ -352,9 +369,15 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // kbhit
 // Return true if there's a key waiting, return false if not
+// __register(A) char kbhit()
 kbhit: {
+    // constants
+    // variables
+    // variables-zero-page
     // KEYBOARD_PORT->PORT = 0x00
     // [7] *((char *)KEYBOARD_PORT) = 0 -- _deref_pbuc1=vbuc2 
     // Read all keyboard matrix rows
@@ -372,5 +395,16 @@ kbhit: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char kbhit::return#0 // reg byte a 22.0
+char kbhit::return#1 // reg byte a 37.33333333333333
+char main::$0 // reg byte a 22.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

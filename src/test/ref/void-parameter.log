@@ -61,7 +61,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -82,8 +81,6 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
-void print()
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -116,6 +113,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
 Calls in [main] to print:1 print:3 print:5 
+Calls in [print] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [2] idx#19 = idx#14
@@ -160,22 +158,20 @@ VARIABLE REGISTER WEIGHTS
 char idx
 char idx#13 // 13.0
 char idx#14 // 2.5
-void main()
-void print()
 
 Initial phi equivalence classes
 [ idx#13 idx#14 ]
 Complete equivalence classes
 [ idx#13 idx#14 ]
-Allocated zp[1]:2 [ idx#13 idx#14 ]
+Allocated to zp[1]:002 (0x02) [ idx#13 idx#14 ] // 15.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [8] SCREEN[idx#13] = '.' [ idx#13 ] ( print:1 [ idx#13 ] { }  print:3 [ idx#13 ] { { idx#13 = idx#14 } }  print:5 [ idx#13 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ idx#13 idx#14 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ idx#13 idx#14 ]
 Statement [8] SCREEN[idx#13] = '.' [ idx#13 ] ( print:1 [ idx#13 ] { }  print:3 [ idx#13 ] { { idx#13 = idx#14 } }  print:5 [ idx#13 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ idx#13 idx#14 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ idx#13 idx#14 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 15.5: zp[1]:2 [ idx#13 idx#14 ] 
+Uplift Scope [] 15.5: zp[1]:002 (0x02) [ idx#13 idx#14 ] 
 Uplift Scope [main] 
 Uplift Scope [print] 
 
@@ -184,9 +180,6 @@ Uplifting [main] best 53 combination
 Uplifting [print] best 53 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that void-parameter works top specify function takes no parameters
-// Output is "..." in the top left corner of the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="void-parameter.prg", type="prg", segments="Program"]
@@ -196,11 +189,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that void-parameter works top specify function takes no parameters
+// Output is "..." in the top left corner of the screen
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print
     // [7] phi from main to print [phi:main->print]
   print_from_main:
@@ -233,8 +238,14 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // print
+// void print()
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // [8] SCREEN[idx#13] = '.' -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #'.'
     sta SCREEN,x
@@ -246,7 +257,8 @@ print: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -271,18 +283,13 @@ __constant char * const SCREEN = (char *) 1024
 char idx
 char idx#13 // reg byte x 13.0
 char idx#14 // reg byte x 2.5
-void main()
-void print()
 
-reg byte x [ idx#13 idx#14 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 41
 
-  // File Comments
-// Test that void-parameter works top specify function takes no parameters
-// Output is "..." in the top left corner of the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="void-parameter.prg", type="prg", segments="Program"]
@@ -292,11 +299,23 @@ Score: 41
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that void-parameter works top specify function takes no parameters
+// Output is "..." in the top left corner of the screen
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print()
     // [1] call print
     // [7] phi from main to print [phi:main->print]
@@ -322,8 +341,14 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // print
+// void print()
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = '.'
     // [8] SCREEN[idx#13] = '.' -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #'.'
@@ -336,5 +361,15 @@ print: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char idx#13 // reg byte x 13.0
+char idx#14 // reg byte x 2.5
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

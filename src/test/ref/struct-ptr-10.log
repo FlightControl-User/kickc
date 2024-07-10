@@ -46,8 +46,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 bool main::$0
 bool main::$1
 unsigned int main::$2
@@ -118,6 +116,7 @@ Added new block during phi lifting main::@5(between main::@3 and main::@3)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [17] main::i1#3 = main::i1#1
@@ -159,7 +158,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned int main::$2 // 22.0
 unsigned int main::$3 // 16.5
 char *main::$5 // 16.5
@@ -188,13 +186,13 @@ Complete equivalence classes
 [ main::$3 ]
 [ main::$6 ]
 [ main::$7 ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::i1#2 main::i1#1 ]
-Allocated zp[2]:6 [ main::$2 ]
-Allocated zp[2]:8 [ main::$7 ]
-Allocated zp[2]:10 [ main::$5 ]
-Allocated zp[2]:12 [ main::$3 ]
-Allocated zp[2]:14 [ main::$6 ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 23.1
+Allocated to zp[2]:004 (0x04) [ main::i1#2 main::i1#1 ] // 23.1
+Allocated to zp[2]:006 (0x06) [ main::$2 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ main::$7 ] // 22.0
+Allocated to zp[2]:010 (0x0a) [ main::$5 ] // 16.5
+Allocated to zp[2]:012 (0x0c) [ main::$3 ] // 16.5
+Allocated to zp[2]:014 (0x0e) [ main::$6 ] // 5.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$2 = main::i#2 << 1 [ main::i#2 main::$2 ] (  [ main::i#2 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$5 = (char *)points + main::$2 [ main::i#2 main::$5 ] (  [ main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
@@ -206,33 +204,31 @@ Statement [10] main::$6 = points + main::$3 [ main::i1#2 main::$3 main::$6 ] (  
 Statement [11] main::$7 = main::SCREEN + main::$3 [ main::i1#2 main::$6 main::$7 ] (  [ main::i1#2 main::$6 main::$7 ] { }  ) always clobbers reg byte a 
 Statement [12] *main::$7 = memcpy(*main::$6, struct Point, SIZEOF_STRUCT_POINT) [ main::i1#2 ] (  [ main::i1#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [14] if(main::i1#1!=$1f4) goto main::@2 [ main::i1#1 ] (  [ main::i1#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::i1#2 main::i1#1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ main::$2 ] : zp[2]:6 , 
-Potential registers zp[2]:10 [ main::$5 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ main::$3 ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ main::$6 ] : zp[2]:14 , 
-Potential registers zp[2]:8 [ main::$7 ] : zp[2]:8 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::i1#2 main::i1#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ main::$2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:010 (0x0a) [ main::$5 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ main::$3 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ main::$6 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:008 (0x08) [ main::$7 ] : zp[2]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 23.1: zp[2]:2 [ main::i#2 main::i#1 ] 23.1: zp[2]:4 [ main::i1#2 main::i1#1 ] 22: zp[2]:6 [ main::$2 ] 22: zp[2]:8 [ main::$7 ] 16.5: zp[2]:10 [ main::$5 ] 16.5: zp[2]:12 [ main::$3 ] 5.5: zp[2]:14 [ main::$6 ] 
+Uplift Scope [main] 23.1: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 23.1: zp[2]:004 (0x04) [ main::i1#2 main::i1#1 ] 22: zp[2]:006 (0x06) [ main::$2 ] 22: zp[2]:008 (0x08) [ main::$7 ] 16.5: zp[2]:010 (0x0a) [ main::$5 ] 16.5: zp[2]:012 (0x0c) [ main::$3 ] 5.5: zp[2]:014 (0x0e) [ main::$6 ] 
 Uplift Scope [Point] 
 Uplift Scope [] 
 
-Uplifting [main] best 2176 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::i1#2 main::i1#1 ] zp[2]:6 [ main::$2 ] zp[2]:8 [ main::$7 ] zp[2]:10 [ main::$5 ] zp[2]:12 [ main::$3 ] zp[2]:14 [ main::$6 ] 
+Uplifting [main] best 2176 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::i1#2 main::i1#1 ] zp[2]:006 (0x06) [ main::$2 ] zp[2]:008 (0x08) [ main::$7 ] zp[2]:010 (0x0a) [ main::$5 ] zp[2]:012 (0x0c) [ main::$3 ] zp[2]:014 (0x0e) [ main::$6 ] 
 Uplifting [Point] best 2176 combination 
 Uplifting [] best 2176 combination 
-Coalescing zero page register [ zp[2]:6 [ main::$2 ] ] with [ zp[2]:10 [ main::$5 ] ] - score: 1
-Coalescing zero page register [ zp[2]:12 [ main::$3 ] ] with [ zp[2]:8 [ main::$7 ] ] - score: 1
-Allocated (was zp[2]:6) zp[2]:2 [ main::$2 main::$5 ]
-Allocated (was zp[2]:12) zp[2]:4 [ main::$3 main::$7 ]
-Allocated (was zp[2]:2) zp[2]:6 [ main::i#2 main::i#1 ]
-Allocated (was zp[2]:4) zp[2]:8 [ main::i1#2 main::i1#1 ]
-Allocated (was zp[2]:14) zp[2]:10 [ main::$6 ]
+Coalescing zero page register [ zp[2]:006 (0x06) [ main::$2 ] ] with [ zp[2]:010 (0x0a) [ main::$5 ] ] - score: 1
+Coalescing zero page register [ zp[2]:012 (0x0c) [ main::$3 ] ] with [ zp[2]:008 (0x08) [ main::$7 ] ] - score: 1
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ main::$2 main::$5 ] // 38.5
+Re-allocated zp[2]:012 (0x0c) to zp[2]:004 (0x04) [ main::$3 main::$7 ] // 38.5
+Re-allocated zp[2]:002 (0x02) to zp[2]:006 (0x06) [ main::i#2 main::i#1 ] // 23.1
+Re-allocated zp[2]:004 (0x04) to zp[2]:008 (0x08) [ main::i1#2 main::i1#1 ] // 23.1
+Re-allocated zp[2]:014 (0x0e) to zp[2]:010 (0x0a) [ main::$6 ] // 5.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct -  array with 256+ structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-10.prg", type="prg", segments="Program"]
@@ -242,20 +238,31 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct -  array with 256+ structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
-    .label __2 = 2
-    .label __3 = 4
-    .label __5 = 2
+    // variables
+    // variables-zero-page
+    .label main__2 = 2
+    .label main__3 = 4
+    .label main__5 = 2
     .label i = 6
     .label i1 = 8
-    .label __6 = $a
-    .label __7 = 4
+    .label main__6 = $a
+    .label main__7 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -273,26 +280,26 @@ main: {
     // [2] main::$2 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     rol
-    sta.z __2+1
+    sta.z main__2+1
     // [3] main::$5 = (char *)points + main::$2 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __5
+    lda.z main__5
     clc
     adc #<points
-    sta.z __5
-    lda.z __5+1
+    sta.z main__5
+    lda.z main__5+1
     adc #>points
-    sta.z __5+1
+    sta.z main__5+1
     // [4] *main::$5 = 2 -- _deref_pbuz1=vbuc1 
     lda #2
     ldy #0
-    sta (__5),y
+    sta (main__5),y
     // [5] main::$5[OFFSET_STRUCT_POINT_Y] = (char)main::i#2 -- pbuz1_derefidx_vbuc1=_byte_vwuz2 
     ldy #OFFSET_STRUCT_POINT_Y
     lda.z i
-    sta (__5),y
+    sta (main__5),y
     // [6] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -322,31 +329,31 @@ main: {
     // [9] main::$3 = main::i1#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i1
     asl
-    sta.z __3
+    sta.z main__3
     lda.z i1+1
     rol
-    sta.z __3+1
+    sta.z main__3+1
     // [10] main::$6 = points + main::$3 -- pssz1=pssc1_plus_vwuz2 
-    lda.z __3
+    lda.z main__3
     clc
     adc #<points
-    sta.z __6
-    lda.z __3+1
+    sta.z main__6
+    lda.z main__3+1
     adc #>points
-    sta.z __6+1
+    sta.z main__6+1
     // [11] main::$7 = main::SCREEN + main::$3 -- pssz1=pssc1_plus_vwuz1 
-    lda.z __7
+    lda.z main__7
     clc
     adc #<SCREEN
-    sta.z __7
-    lda.z __7+1
+    sta.z main__7
+    lda.z main__7+1
     adc #>SCREEN
-    sta.z __7+1
+    sta.z main__7+1
     // [12] *main::$7 = memcpy(*main::$6, struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssz1=_deref_pssz2_memcpy_vbuc1 
     ldy #0
   !:
-    lda (__6),y
-    sta (__7),y
+    lda (main__6),y
+    sta (main__7),y
     iny
     cpy #SIZEOF_STRUCT_POINT
     bne !-
@@ -368,9 +375,10 @@ main: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*$1f4, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -398,33 +406,26 @@ Succesful ASM optimization Pass5NextJumpElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
-unsigned int main::$2 // zp[2]:2 22.0
-unsigned int main::$3 // zp[2]:4 16.5
-char *main::$5 // zp[2]:2 16.5
-struct Point *main::$6 // zp[2]:10 5.5
-struct Point *main::$7 // zp[2]:4 22.0
+unsigned int main::$2 // zp[2]:002 (0x02) 22.0
+unsigned int main::$3 // zp[2]:004 (0x04) 16.5
+char *main::$5 // zp[2]:002 (0x02) 16.5
+struct Point *main::$6 // zp[2]:010 (0x0a) 5.5
+struct Point *main::$7 // zp[2]:004 (0x04) 22.0
 __constant struct Point * const main::SCREEN = (struct Point *) 1024
 unsigned int main::i
-unsigned int main::i#1 // i zp[2]:6 16.5
-unsigned int main::i#2 // i zp[2]:6 6.6000000000000005
+unsigned int main::i#1 // i zp[2]:006 (0x06) 16.5
+unsigned int main::i#2 // i zp[2]:006 (0x06) 6.6000000000000005
 unsigned int main::i1
-unsigned int main::i1#1 // i1 zp[2]:8 16.5
-unsigned int main::i1#2 // i1 zp[2]:8 6.6000000000000005
+unsigned int main::i1#1 // i1 zp[2]:008 (0x08) 16.5
+unsigned int main::i1#2 // i1 zp[2]:008 (0x08) 6.6000000000000005
 __constant struct Point points[$1f4] = { fill( $1f4, 0) }
 
-zp[2]:6 [ main::i#2 main::i#1 ]
-zp[2]:8 [ main::i1#2 main::i1#1 ]
-zp[2]:2 [ main::$2 main::$5 ]
-zp[2]:4 [ main::$3 main::$7 ]
-zp[2]:10 [ main::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1986
 
-  // File Comments
-// Minimal struct -  array with 256+ structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-10.prg", type="prg", segments="Program"]
@@ -434,20 +435,31 @@ Score: 1986
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct -  array with 256+ structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
-    .label __2 = 2
-    .label __3 = 4
-    .label __5 = 2
+    // variables
+    // variables-zero-page
+    .label main__2 = 2
+    .label main__3 = 4
+    .label main__5 = 2
     .label i = 6
     .label i1 = 8
-    .label __6 = $a
-    .label __7 = 4
+    .label main__6 = $a
+    .label main__7 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -461,26 +473,26 @@ main: {
     // [2] main::$2 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     rol
-    sta.z __2+1
+    sta.z main__2+1
     // [3] main::$5 = (char *)points + main::$2 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __5
+    lda.z main__5
     clc
     adc #<points
-    sta.z __5
-    lda.z __5+1
+    sta.z main__5
+    lda.z main__5+1
     adc #>points
-    sta.z __5+1
+    sta.z main__5+1
     // [4] *main::$5 = 2 -- _deref_pbuz1=vbuc1 
     lda #2
     ldy #0
-    sta (__5),y
+    sta (main__5),y
     // [5] main::$5[OFFSET_STRUCT_POINT_Y] = (char)main::i#2 -- pbuz1_derefidx_vbuc1=_byte_vwuz2 
     ldy #OFFSET_STRUCT_POINT_Y
     lda.z i
-    sta (__5),y
+    sta (main__5),y
     // for( word i: 0..499)
     // [6] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -507,31 +519,31 @@ main: {
     // [9] main::$3 = main::i1#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i1
     asl
-    sta.z __3
+    sta.z main__3
     lda.z i1+1
     rol
-    sta.z __3+1
+    sta.z main__3+1
     // [10] main::$6 = points + main::$3 -- pssz1=pssc1_plus_vwuz2 
-    lda.z __3
+    lda.z main__3
     clc
     adc #<points
-    sta.z __6
-    lda.z __3+1
+    sta.z main__6
+    lda.z main__3+1
     adc #>points
-    sta.z __6+1
+    sta.z main__6+1
     // [11] main::$7 = main::SCREEN + main::$3 -- pssz1=pssc1_plus_vwuz1 
-    lda.z __7
+    lda.z main__7
     clc
     adc #<SCREEN
-    sta.z __7
-    lda.z __7+1
+    sta.z main__7
+    lda.z main__7+1
     adc #>SCREEN
-    sta.z __7+1
+    sta.z main__7+1
     // [12] *main::$7 = memcpy(*main::$6, struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssz1=_deref_pssz2_memcpy_vbuc1 
     ldy #0
   !:
-    lda (__6),y
-    sta (__7),y
+    lda (main__6),y
+    sta (main__7),y
     iny
     cpy #SIZEOF_STRUCT_POINT
     bne !-
@@ -553,7 +565,29 @@ main: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .fill 2*$1f4, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::$2 // zp[2]:002 (0x02) 22.0
+unsigned int main::$3 // zp[2]:004 (0x04) 16.5
+char *main::$5 // zp[2]:002 (0x02) 16.5
+struct Point *main::$6 // zp[2]:010 (0x0a) 5.5
+struct Point *main::$7 // zp[2]:004 (0x04) 22.0
+unsigned int main::i#1 // i zp[2]:006 (0x06) 16.5
+unsigned int main::i#2 // i zp[2]:006 (0x06) 6.6000000000000005
+unsigned int main::i1#1 // i1 zp[2]:008 (0x08) 16.5
+unsigned int main::i1#2 // i1 zp[2]:008 (0x08) 6.6000000000000005
+
+zp[2]:006 (0x06) [ main::i#2 main::i#1 ]
+zp[2]:008 (0x08) [ main::i1#2 main::i1#1 ]
+zp[2]:002 (0x02) [ main::$2 main::$5 ]
+zp[2]:004 (0x04) [ main::$3 main::$7 ]
+zp[2]:010 (0x0a) [ main::$6 ]
+
+Maximum zeropage register consumed: 10 (0xa)
+
 

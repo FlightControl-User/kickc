@@ -78,8 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char *TEXT = "cml "
-void __start()
-void main()
 char main::$0
 bool main::$1
 __constant char *main::SCREEN = (char *)$400
@@ -88,7 +86,6 @@ char main::i#0
 char main::i#1
 char main::i#2
 char main::i#3
-char next_char()
 bool next_char::$0
 bool next_char::$1
 char next_char::c
@@ -177,6 +174,7 @@ Added new block during phi lifting next_char::@3(between next_char and next_char
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to next_char:2 
+Calls in [next_char] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [9] nxt#18 = nxt#12
@@ -230,12 +228,10 @@ next_char::@return: scope:[next_char]  from next_char::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$0 // 22.0
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 6.6000000000000005
-char next_char()
 char next_char::c
 char next_char::c#0 // 151.5
 char next_char::c#1 // 202.0
@@ -259,38 +255,36 @@ Complete equivalence classes
 [ next_char::return#1 next_char::c#0 next_char::c#1 ]
 [ next_char::return#0 ]
 [ main::$0 ]
-Allocated zp[1]:2 [ next_char::return#1 next_char::c#0 next_char::c#1 ]
-Allocated zp[2]:3 [ nxt#11 nxt#15 nxt#12 ]
-Allocated zp[1]:5 [ main::i#2 main::i#1 ]
-Allocated zp[1]:6 [ next_char::return#0 ]
-Allocated zp[1]:7 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ next_char::return#1 next_char::c#0 next_char::c#1 ] // 406.75
+Allocated to zp[2]:003 (0x03) [ nxt#11 nxt#15 nxt#12 ] // 287.0
+Allocated to zp[1]:005 (0x05) [ main::i#2 main::i#1 ] // 23.1
+Allocated to zp[1]:006 (0x06) [ next_char::return#0 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ main::$0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] next_char::c#0 = *nxt#15 [ nxt#15 next_char::c#0 ] ( next_char:2 [ main::i#2 nxt#15 next_char::c#0 ] { { next_char::return#0 = next_char::return#1 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
 Statement [9] next_char::c#0 = *nxt#15 [ nxt#15 next_char::c#0 ] ( next_char:2 [ main::i#2 nxt#15 next_char::c#0 ] { { next_char::return#0 = next_char::return#1 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:5 [ main::i#2 main::i#1 ] : zp[1]:5 , reg byte x , 
-Potential registers zp[2]:3 [ nxt#11 nxt#15 nxt#12 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ next_char::return#1 next_char::c#0 next_char::c#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ next_char::return#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::$0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::i#2 main::i#1 ] : zp[1]:005 (0x05) , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ nxt#11 nxt#15 nxt#12 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ next_char::return#1 next_char::c#0 next_char::c#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ next_char::return#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::$0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [next_char] 406.75: zp[1]:2 [ next_char::return#1 next_char::c#0 next_char::c#1 ] 22: zp[1]:6 [ next_char::return#0 ] 
-Uplift Scope [] 287: zp[2]:3 [ nxt#11 nxt#15 nxt#12 ] 
-Uplift Scope [main] 23.1: zp[1]:5 [ main::i#2 main::i#1 ] 22: zp[1]:7 [ main::$0 ] 
+Uplift Scope [next_char] 406.75: zp[1]:002 (0x02) [ next_char::return#1 next_char::c#0 next_char::c#1 ] 22: zp[1]:006 (0x06) [ next_char::return#0 ] 
+Uplift Scope [] 287: zp[2]:003 (0x03) [ nxt#11 nxt#15 nxt#12 ] 
+Uplift Scope [main] 23.1: zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 22: zp[1]:007 (0x07) [ main::$0 ] 
 
 Uplifting [next_char] best 638 combination reg byte x [ next_char::return#1 next_char::c#0 next_char::c#1 ] reg byte x [ next_char::return#0 ] 
-Uplifting [] best 638 combination zp[2]:3 [ nxt#11 nxt#15 nxt#12 ] 
-Uplifting [main] best 598 combination zp[1]:5 [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] 
-Attempting to uplift remaining variables inzp[1]:5 [ main::i#2 main::i#1 ]
-Uplifting [main] best 598 combination zp[1]:5 [ main::i#2 main::i#1 ] 
-Allocated (was zp[2]:3) zp[2]:2 [ nxt#11 nxt#15 nxt#12 ]
-Allocated (was zp[1]:5) zp[1]:4 [ main::i#2 main::i#1 ]
+Uplifting [] best 638 combination zp[2]:003 (0x03) [ nxt#11 nxt#15 nxt#12 ] 
+Uplifting [main] best 598 combination zp[1]:005 (0x05) [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] 
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ main::i#2 main::i#1 ]
+Uplifting [main] best 598 combination zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ nxt#11 nxt#15 nxt#12 ] // 287.0
+Re-allocated zp[1]:005 (0x05) to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 23.1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Clobber problem in next_char return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scrollbig-clobber.prg", type="prg", segments="Program"]
@@ -300,12 +294,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Clobber problem in next_char return value
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label nxt = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label i = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -347,9 +352,15 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // next_char
 // Find the next char of the text
+// __register(X) char next_char()
 next_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] next_char::c#0 = *nxt#15 -- vbuxx=_deref_pbuz1 
     ldy #0
     lda (nxt),y
@@ -389,10 +400,11 @@ next_char: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "cml "
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -420,13 +432,11 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char *TEXT = "cml "
-void main()
 char main::$0 // reg byte a 22.0
 __constant char *main::SCREEN = (char *) 1024
 char main::i
-char main::i#1 // i zp[1]:4 16.5
-char main::i#2 // i zp[1]:4 6.6000000000000005
-char next_char()
+char main::i#1 // i zp[1]:004 (0x04) 16.5
+char main::i#2 // i zp[1]:004 (0x04) 6.6000000000000005
 char next_char::c
 char next_char::c#0 // reg byte x 151.5
 char next_char::c#1 // reg byte x 202.0
@@ -434,22 +444,16 @@ char next_char::return
 char next_char::return#0 // reg byte x 22.0
 char next_char::return#1 // reg byte x 53.25
 char *nxt
-char *nxt#11 // nxt zp[2]:2 202.0
-char *nxt#12 // nxt zp[2]:2 14.0
-char *nxt#15 // nxt zp[2]:2 71.0
+char *nxt#11 // nxt zp[2]:002 (0x02) 202.0
+char *nxt#12 // nxt zp[2]:002 (0x02) 14.0
+char *nxt#15 // nxt zp[2]:002 (0x02) 71.0
 
-zp[1]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ nxt#11 nxt#15 nxt#12 ]
-reg byte x [ next_char::return#1 next_char::c#0 next_char::c#1 ]
-reg byte x [ next_char::return#0 ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 466
 
-  // File Comments
-// Clobber problem in next_char return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scrollbig-clobber.prg", type="prg", segments="Program"]
@@ -459,12 +463,23 @@ Score: 466
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Clobber problem in next_char return value
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label nxt = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label i = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -502,9 +517,15 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // next_char
 // Find the next char of the text
+// __register(X) char next_char()
 next_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // byte c = *nxt
     // [9] next_char::c#0 = *nxt#15 -- vbuxx=_deref_pbuz1 
     ldy #0
@@ -541,8 +562,28 @@ next_char: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "cml "
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+char main::i#1 // i zp[1]:004 (0x04) 16.5
+char main::i#2 // i zp[1]:004 (0x04) 6.6000000000000005
+char next_char::c#0 // reg byte x 151.5
+char next_char::c#1 // reg byte x 202.0
+char next_char::return#0 // reg byte x 22.0
+char next_char::return#1 // reg byte x 53.25
+char *nxt#11 // nxt zp[2]:002 (0x02) 202.0
+char *nxt#12 // nxt zp[2]:002 (0x02) 14.0
+char *nxt#15 // nxt zp[2]:002 (0x02) 71.0
+
+zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
+zp[2]:002 (0x02) [ nxt#11 nxt#15 nxt#12 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

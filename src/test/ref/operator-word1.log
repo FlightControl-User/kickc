@@ -62,8 +62,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 unsigned int main::$0
 unsigned int main::$1
 char main::$10
@@ -248,6 +246,7 @@ Simplifying constant integer increment ++6
 Simplifying constant integer increment ++7
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -276,7 +275,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned int main::$4 // 4.0
 unsigned int main::$5 // 4.0
 __loadstore volatile long main::ds // 0.4444444444444444
@@ -293,10 +291,10 @@ Complete equivalence classes
 [ main::ds ]
 [ main::$4 ]
 [ main::$5 ]
-Allocated zp[2]:2 [ main::$4 ]
-Allocated zp[2]:4 [ main::$5 ]
-Allocated zp[4]:6 [ main::du ]
-Allocated zp[4]:10 [ main::ds ]
+Allocated to zp[2]:002 (0x02) [ main::$4 ] // 4.0
+Allocated to zp[2]:004 (0x04) [ main::$5 ] // 4.0
+Allocated to zp[4]:006 (0x06) [ main::du ] // 0.5
+Allocated to zp[4]:010 (0x0a) [ main::ds ] // 0.4444444444444444
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::du = $1e8480 [ main::du ] (  [ main::du ] { }  ) always clobbers reg byte a 
 Statement [1] main::ds = -$39a4f1 [ main::du main::ds ] (  [ main::du main::ds ] { }  ) always clobbers reg byte a 
@@ -311,21 +309,19 @@ Statement [9] *(main::SCREEN+6*SIZEOF_UNSIGNED_INT) = main::$4 [ main::ds ] (  [
 Statement [10] main::$5 = word1  main::ds [ main::$5 ] (  [ main::$5 ] { }  ) always clobbers reg byte a 
 Statement [11] *(main::SCREEN+7*SIZEOF_UNSIGNED_INT) = main::$5 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [12] *(main::SCREEN+8*SIZEOF_UNSIGNED_INT) = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[4]:6 [ main::du ] : zp[4]:6 , 
-Potential registers zp[4]:10 [ main::ds ] : zp[4]:10 , 
-Potential registers zp[2]:2 [ main::$4 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$5 ] : zp[2]:4 , 
+Potential registers zp[4]:006 (0x06) [ main::du ] : zp[4]:006 (0x06) , 
+Potential registers zp[4]:010 (0x0a) [ main::ds ] : zp[4]:010 (0x0a) , 
+Potential registers zp[2]:002 (0x02) [ main::$4 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$5 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 4: zp[2]:2 [ main::$4 ] 4: zp[2]:4 [ main::$5 ] 0.5: zp[4]:6 [ main::du ] 0.44: zp[4]:10 [ main::ds ] 
+Uplift Scope [main] 4: zp[2]:002 (0x02) [ main::$4 ] 4: zp[2]:004 (0x04) [ main::$5 ] 0.5: zp[4]:006 (0x06) [ main::du ] 0.44: zp[4]:010 (0x0a) [ main::ds ] 
 Uplift Scope [] 
 
-Uplifting [main] best 185 combination zp[2]:2 [ main::$4 ] zp[2]:4 [ main::$5 ] zp[4]:6 [ main::du ] zp[4]:10 [ main::ds ] 
+Uplifting [main] best 185 combination zp[2]:002 (0x02) [ main::$4 ] zp[2]:004 (0x04) [ main::$5 ] zp[4]:006 (0x06) [ main::du ] zp[4]:010 (0x0a) [ main::ds ] 
 Uplifting [] best 185 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test operator WORD1()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-word1.prg", type="prg", segments="Program"]
@@ -335,16 +331,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Test operator WORD1()
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label du = 6
     .label ds = $a
-    .label __4 = 2
-    .label __5 = 4
+    .label main__4 = 2
+    .label main__5 = 4
     // [0] main::du = $1e8480 -- vduz1=vduc1 
     lda #<$1e8480
     sta.z du
@@ -395,23 +402,23 @@ main: {
     sta SCREEN+5*SIZEOF_UNSIGNED_INT+1
     // [8] main::$4 = word1  main::du -- vwuz1=_word1_vduz2 
     lda.z du+2
-    sta.z __4
+    sta.z main__4
     lda.z du+3
-    sta.z __4+1
+    sta.z main__4+1
     // [9] *(main::SCREEN+6*SIZEOF_UNSIGNED_INT) = main::$4 -- _deref_pwuc1=vwuz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
     // [10] main::$5 = word1  main::ds -- vwuz1=_word1_vdsz2 
     lda.z ds+2
-    sta.z __5
+    sta.z main__5
     lda.z ds+3
-    sta.z __5+1
+    sta.z main__5+1
     // [11] *(main::SCREEN+7*SIZEOF_UNSIGNED_INT) = main::$5 -- _deref_pwuc1=vwuz1 
-    lda.z __5
+    lda.z main__5
     sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
+    lda.z main__5+1
     sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
     // [12] *(main::SCREEN+8*SIZEOF_UNSIGNED_INT) = 0 -- _deref_pwuc1=vwuc2 
     lda #<0
@@ -424,7 +431,8 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -447,25 +455,19 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-unsigned int main::$4 // zp[2]:2 4.0
-unsigned int main::$5 // zp[2]:4 4.0
+unsigned int main::$4 // zp[2]:002 (0x02) 4.0
+unsigned int main::$5 // zp[2]:004 (0x04) 4.0
 __constant unsigned int * const main::SCREEN = (char *) 1024
-__loadstore volatile long main::ds // zp[4]:10 0.4444444444444444
-__loadstore volatile unsigned long main::du // zp[4]:6 0.5
+__loadstore volatile long main::ds // zp[4]:010 (0x0a) 0.4444444444444444
+__loadstore volatile unsigned long main::du // zp[4]:006 (0x06) 0.5
 char main::i
 
-zp[4]:6 [ main::du ]
-zp[4]:10 [ main::ds ]
-zp[2]:2 [ main::$4 ]
-zp[2]:4 [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 158
 
-  // File Comments
-// Test operator WORD1()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-word1.prg", type="prg", segments="Program"]
@@ -475,16 +477,27 @@ Score: 158
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Test operator WORD1()
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label du = 6
     .label ds = $a
-    .label __4 = 2
-    .label __5 = 4
+    .label main__4 = 2
+    .label main__5 = 4
     // volatile unsigned long du = 2000000
     // [0] main::du = $1e8480 -- vduz1=vduc1 
     lda #<$1e8480
@@ -533,26 +546,26 @@ main: {
     // WORD1(du)
     // [8] main::$4 = word1  main::du -- vwuz1=_word1_vduz2 
     lda.z du+2
-    sta.z __4
+    sta.z main__4
     lda.z du+3
-    sta.z __4+1
+    sta.z main__4+1
     // SCREEN[i++] = WORD1(du)
     // [9] *(main::SCREEN+6*SIZEOF_UNSIGNED_INT) = main::$4 -- _deref_pwuc1=vwuz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
     // WORD1(ds)
     // [10] main::$5 = word1  main::ds -- vwuz1=_word1_vdsz2 
     lda.z ds+2
-    sta.z __5
+    sta.z main__5
     lda.z ds+3
-    sta.z __5+1
+    sta.z main__5+1
     // SCREEN[i++] = WORD1(ds)
     // [11] *(main::SCREEN+7*SIZEOF_UNSIGNED_INT) = main::$5 -- _deref_pwuc1=vwuz1 
-    lda.z __5
+    lda.z main__5
     sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
+    lda.z main__5+1
     sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
     // SCREEN[i++] = WORD1(ptr)
     // [12] *(main::SCREEN+8*SIZEOF_UNSIGNED_INT) = 0 -- _deref_pwuc1=vwuc2 
@@ -564,5 +577,21 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::$4 // zp[2]:002 (0x02) 4.0
+unsigned int main::$5 // zp[2]:004 (0x04) 4.0
+__loadstore volatile long main::ds // zp[4]:010 (0x0a) 0.4444444444444444
+__loadstore volatile unsigned long main::du // zp[4]:006 (0x06) 0.5
+
+zp[4]:006 (0x06) [ main::du ]
+zp[4]:010 (0x0a) [ main::ds ]
+zp[2]:002 (0x02) [ main::$4 ]
+zp[2]:004 (0x04) [ main::$5 ]
+
+Maximum zeropage register consumed: 10 (0xa)
+
 

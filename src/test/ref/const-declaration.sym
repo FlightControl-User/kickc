@@ -1,9 +1,0 @@
-__constant char * const BODY1 = SCREEN+MARGIN_TOP*LINE_LEN+MARGIN_LEFT
-__constant char * const BODY2 = SCREEN+OFFSET
-__constant const char LINE_LEN = $28
-__constant const char MARGIN_LEFT = 4
-__constant const char MARGIN_TOP = 4
-__constant const unsigned int OFFSET = (unsigned int)$28*5+5
-__constant char * const SCREEN = (char *) 1024
-void main()
-

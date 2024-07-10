@@ -53,15 +53,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
 bool fn1::$0
 char *fn1::screen
 char *fn1::screen#0
 char *fn1::screen#1
 char *fn1::screen#2
 char *fn1::screen#3
-void main()
 bool main::$0
 __constant void (*main::cls)() = &fn1
 char *main::cols
@@ -113,6 +110,7 @@ Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of fn1
 CALL GRAPH
 Calls in [main] to fn1:5 
+Calls in [fn1] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] main::cols#5 = main::cols#1
@@ -162,11 +160,9 @@ fn1::@2: scope:[fn1]  from fn1::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall void fn1()
 char *fn1::screen
 char *fn1::screen#1 // 20002.0
 char *fn1::screen#2 // 16668.333333333332
-void main()
 char *main::cols
 char *main::cols#1 // 22.0
 char *main::cols#2 // 11.0
@@ -177,28 +173,27 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::cols#2 main::cols#1 ]
 [ fn1::screen#2 fn1::screen#1 ]
-Allocated zp[2]:2 [ fn1::screen#2 fn1::screen#1 ]
-Allocated zp[2]:4 [ main::cols#2 main::cols#1 ]
+Allocated to zp[2]:002 (0x02) [ fn1::screen#2 fn1::screen#1 ] // 36670.33333333333
+Allocated to zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ] // 33.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::cols#2<$d800+$3e8) goto main::@2 [ main::cols#2 ] (  [ main::cols#2 ] { }  ) always clobbers reg byte a 
+Statement [5] callexecute fn1  [ main::cols#2 ] (  [ main::cols#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [6] *main::cols#2 = ++ *main::cols#2 [ main::cols#2 ] (  [ main::cols#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] if(fn1::screen#2<$400+$3e8) goto fn1::@2 [ fn1::screen#2 ] ( fn1:5 [ main::cols#2 fn1::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [12] *fn1::screen#2 = ++ *fn1::screen#2 [ fn1::screen#2 ] ( fn1:5 [ main::cols#2 fn1::screen#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:4 [ main::cols#2 main::cols#1 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ fn1::screen#2 fn1::screen#1 ] : zp[2]:2 , 
+Potential registers zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ fn1::screen#2 fn1::screen#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fn1] 36,670.33: zp[2]:2 [ fn1::screen#2 fn1::screen#1 ] 
-Uplift Scope [main] 33: zp[2]:4 [ main::cols#2 main::cols#1 ] 
+Uplift Scope [fn1] 36,670.33: zp[2]:002 (0x02) [ fn1::screen#2 fn1::screen#1 ] 
+Uplift Scope [main] 33: zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ] 
 Uplift Scope [] 
 
-Uplifting [fn1] best 7667 combination zp[2]:2 [ fn1::screen#2 fn1::screen#1 ] 
-Uplifting [main] best 7667 combination zp[2]:4 [ main::cols#2 main::cols#1 ] 
+Uplifting [fn1] best 7667 combination zp[2]:002 (0x02) [ fn1::screen#2 fn1::screen#1 ] 
+Uplifting [main] best 7667 combination zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ] 
 Uplifting [] best 7667 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests calling into a function pointer with local variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call-6.prg", type="prg", segments="Program"]
@@ -208,10 +203,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests calling into a function pointer with local variables
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cols = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -264,8 +270,14 @@ main: {
     // [1] phi main::cols#2 = main::cols#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [9] phi from fn1 to fn1::@1 [phi:fn1->fn1::@1]
   __b1_from_fn1:
@@ -310,7 +322,8 @@ fn1: {
     // [9] phi fn1::screen#2 = fn1::screen#1 [phi:fn1::@2->fn1::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -337,24 +350,19 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__stackcall void fn1()
 char *fn1::screen
-char *fn1::screen#1 // screen zp[2]:2 20002.0
-char *fn1::screen#2 // screen zp[2]:2 16668.333333333332
-void main()
+char *fn1::screen#1 // screen zp[2]:002 (0x02) 20002.0
+char *fn1::screen#2 // screen zp[2]:002 (0x02) 16668.333333333332
 char *main::cols
-char *main::cols#1 // cols zp[2]:4 22.0
-char *main::cols#2 // cols zp[2]:4 11.0
+char *main::cols#1 // cols zp[2]:004 (0x04) 22.0
+char *main::cols#2 // cols zp[2]:004 (0x04) 11.0
 
-zp[2]:4 [ main::cols#2 main::cols#1 ]
-zp[2]:2 [ fn1::screen#2 fn1::screen#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6727
 
-  // File Comments
-// Tests calling into a function pointer with local variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call-6.prg", type="prg", segments="Program"]
@@ -364,10 +372,21 @@ Score: 6727
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests calling into a function pointer with local variables
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cols = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::cols#2 = (char *) 55296 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -415,8 +434,14 @@ main: {
     // [1] phi main::cols#2 = main::cols#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [9] phi from fn1 to fn1::@1 [phi:fn1->fn1::@1]
     // [9] phi fn1::screen#2 = (char *) 1024 [phi:fn1->fn1::@1#0] -- pbuz1=pbuc1 
@@ -459,5 +484,19 @@ fn1: {
     // [9] phi fn1::screen#2 = fn1::screen#1 [phi:fn1::@2->fn1::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *fn1::screen#1 // screen zp[2]:002 (0x02) 20002.0
+char *fn1::screen#2 // screen zp[2]:002 (0x02) 16668.333333333332
+char *main::cols#1 // cols zp[2]:004 (0x04) 22.0
+char *main::cols#2 // cols zp[2]:004 (0x04) 11.0
+
+zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ]
+zp[2]:002 (0x02) [ fn1::screen#2 fn1::screen#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

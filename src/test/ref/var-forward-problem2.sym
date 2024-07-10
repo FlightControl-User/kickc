@@ -1,6 +1,0 @@
-char b
-__constant char b#0 = 'a' // b
-void main()
-char *screen
-__constant char *screen#0 = (char *) 1024 // screen
-

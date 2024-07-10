@@ -75,8 +75,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void line(char x0 , char x1)
 bool line::$0
 char line::x
 char line::x#0
@@ -93,7 +91,6 @@ char line::x1#1
 char line::x1#2
 char line::x1#3
 char line::x1#4
-void main()
 char *screen
 char *screen#0
 char *screen#1
@@ -181,6 +178,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to line:1 line:3 
+Calls in [line] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [2] screen#19 = screen#11
@@ -230,7 +228,6 @@ line::@2: scope:[line]  from line::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void line(char x0 , char x1)
 char line::x
 char line::x#0 // 11.0
 char line::x#1 // 202.0
@@ -238,7 +235,6 @@ char line::x#2 // 103.75
 char line::x0
 char line::x1
 char line::x1#3 // 16.833333333333332
-void main()
 char *screen
 char *screen#11 // 52.66666666666666
 char *screen#18 // 13.0
@@ -252,36 +248,32 @@ Complete equivalence classes
 [ line::x1#3 ]
 [ screen#18 screen#11 screen#3 ]
 [ line::x#2 line::x#0 line::x#1 ]
-Allocated zp[1]:2 [ line::x#2 line::x#0 line::x#1 ]
-Allocated zp[2]:3 [ screen#18 screen#11 screen#3 ]
-Allocated zp[1]:5 [ line::x1#3 ]
+Allocated to zp[1]:002 (0x02) [ line::x#2 line::x#0 line::x#1 ] // 316.75
+Allocated to zp[2]:003 (0x03) [ screen#18 screen#11 screen#3 ] // 166.66666666666666
+Allocated to zp[1]:005 (0x05) [ line::x1#3 ] // 16.833333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] *screen#11 = line::x#2 [ line::x1#3 screen#11 line::x#2 ] ( line:1 [ line::x1#3 screen#11 line::x#2 ] { }  line:3 [ line::x1#3 screen#11 line::x#2 ] { { screen#11 = screen#18 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ line::x1#3 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ line::x#2 line::x#0 line::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ line::x1#3 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ line::x#2 line::x#0 line::x#1 ]
 Statement [9] *screen#11 = line::x#2 [ line::x1#3 screen#11 line::x#2 ] ( line:1 [ line::x1#3 screen#11 line::x#2 ] { }  line:3 [ line::x1#3 screen#11 line::x#2 ] { { screen#11 = screen#18 } }  ) always clobbers reg byte y 
-Potential registers zp[1]:5 [ line::x1#3 ] : zp[1]:5 , reg byte a , reg byte x , 
-Potential registers zp[2]:3 [ screen#18 screen#11 screen#3 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ line::x#2 line::x#0 line::x#1 ] : zp[1]:2 , reg byte a , reg byte x , 
+Potential registers zp[1]:005 (0x05) [ line::x1#3 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ screen#18 screen#11 screen#3 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ line::x#2 line::x#0 line::x#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [line] 316.75: zp[1]:2 [ line::x#2 line::x#0 line::x#1 ] 16.83: zp[1]:5 [ line::x1#3 ] 
-Uplift Scope [] 166.67: zp[2]:3 [ screen#18 screen#11 screen#3 ] 
+Uplift Scope [line] 316.75: zp[1]:002 (0x02) [ line::x#2 line::x#0 line::x#1 ] 16.83: zp[1]:005 (0x05) [ line::x1#3 ] 
+Uplift Scope [] 166.67: zp[2]:003 (0x03) [ screen#18 screen#11 screen#3 ] 
 Uplift Scope [main] 
 
-Uplifting [line] best 444 combination reg byte x [ line::x#2 line::x#0 line::x#1 ] zp[1]:5 [ line::x1#3 ] 
-Uplifting [] best 444 combination zp[2]:3 [ screen#18 screen#11 screen#3 ] 
+Uplifting [line] best 444 combination reg byte x [ line::x#2 line::x#0 line::x#1 ] zp[1]:005 (0x05) [ line::x1#3 ] 
+Uplifting [] best 444 combination zp[2]:003 (0x03) [ screen#18 screen#11 screen#3 ] 
 Uplifting [main] best 444 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ line::x1#3 ]
-Uplifting [line] best 444 combination zp[1]:5 [ line::x1#3 ] 
-Allocated (was zp[2]:3) zp[2]:2 [ screen#18 screen#11 screen#3 ]
-Allocated (was zp[1]:5) zp[1]:4 [ line::x1#3 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ line::x1#3 ]
+Uplifting [line] best 444 combination zp[1]:005 (0x05) [ line::x1#3 ] 
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ screen#18 screen#11 screen#3 ] // 166.66666666666666
+Re-allocated zp[1]:005 (0x05) to zp[1]:004 (0x04) [ line::x1#3 ] // 16.833333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Multiple calls with different (constant?) parameters should yield different values at runtime
-// Currently the same constant parameter is passed on every call.
-// Reason: Multiple versioned parameter constants x0#0, x0#1 are only output as a single constant in the ASM .const x0 = 0
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="callconstparam.prg", type="prg", segments="Program"]
@@ -291,11 +283,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Multiple calls with different (constant?) parameters should yield different values at runtime
+// Currently the same constant parameter is passed on every call.
+// Reason: Multiple versioned parameter constants x0#0, x0#1 are only output as a single constant in the ASM .const x0 = 0
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call line
     // [5] phi from main to line [phi:main->line]
   line_from_main:
@@ -331,9 +336,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // line
 // void line(char x0, __zp(4) char x1)
 line: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x1 = 4
     // [6] phi from line line::@2 to line::@1 [phi:line/line::@2->line::@1]
   __b1_from_line:
@@ -366,7 +376,8 @@ line: {
     inx
     jmp __b1_from___b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -387,32 +398,24 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void line(char x0 , char x1)
 char line::x
 char line::x#0 // reg byte x 11.0
 char line::x#1 // reg byte x 202.0
 char line::x#2 // reg byte x 103.75
 char line::x0
 char line::x1
-char line::x1#3 // x1 zp[1]:4 16.833333333333332
-void main()
+char line::x1#3 // x1 zp[1]:004 (0x04) 16.833333333333332
 char *screen
-char *screen#11 // screen zp[2]:2 52.66666666666666
-char *screen#18 // screen zp[2]:2 13.0
-char *screen#3 // screen zp[2]:2 101.0
+char *screen#11 // screen zp[2]:002 (0x02) 52.66666666666666
+char *screen#18 // screen zp[2]:002 (0x02) 13.0
+char *screen#3 // screen zp[2]:002 (0x02) 101.0
 
-zp[1]:4 [ line::x1#3 ]
-zp[2]:2 [ screen#18 screen#11 screen#3 ]
-reg byte x [ line::x#2 line::x#0 line::x#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 378
 
-  // File Comments
-// Multiple calls with different (constant?) parameters should yield different values at runtime
-// Currently the same constant parameter is passed on every call.
-// Reason: Multiple versioned parameter constants x0#0, x0#1 are only output as a single constant in the ASM .const x0 = 0
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="callconstparam.prg", type="prg", segments="Program"]
@@ -422,11 +425,24 @@ Score: 378
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Multiple calls with different (constant?) parameters should yield different values at runtime
+// Currently the same constant parameter is passed on every call.
+// Reason: Multiple versioned parameter constants x0#0, x0#1 are only output as a single constant in the ASM .const x0 = 0
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // line(1,2)
     // [1] call line
     // [5] phi from main to line [phi:main->line]
@@ -458,9 +474,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // line
 // void line(char x0, __zp(4) char x1)
 line: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x1 = 4
     // [6] phi from line line::@2 to line::@1 [phi:line/line::@2->line::@1]
     // [6] phi screen#11 = screen#18 [phi:line/line::@2->line::@1#0] -- register_copy 
@@ -493,5 +514,22 @@ line: {
     inx
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char line::x#0 // reg byte x 11.0
+char line::x#1 // reg byte x 202.0
+char line::x#2 // reg byte x 103.75
+char line::x1#3 // x1 zp[1]:004 (0x04) 16.833333333333332
+char *screen#11 // screen zp[2]:002 (0x02) 52.66666666666666
+char *screen#18 // screen zp[2]:002 (0x02) 13.0
+char *screen#3 // screen zp[2]:002 (0x02) 101.0
+
+zp[1]:004 (0x04) [ line::x1#3 ]
+zp[2]:002 (0x02) [ screen#18 screen#11 screen#3 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

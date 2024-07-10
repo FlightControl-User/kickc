@@ -1,8 +1,6 @@
 package dk.camelot64.kickc.passes;
 
 import dk.camelot64.kickc.model.Comment;
-import dk.camelot64.kickc.model.ControlFlowBlock;
-import dk.camelot64.kickc.model.Graph;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.*;
 import dk.camelot64.kickc.model.symbols.Procedure;
@@ -63,6 +61,8 @@ public class Pass1CallVar extends Pass2SsaOptimization {
                   final LValue lValue = call.getlValue();
                   if(lValue!=null) {
                      Variable returnVar = procedure.getLocalVariable("return");
+                     // #820/11 - Procedure return value of an asm library.
+                     returnVar.setAsmExportLibrary(procedure.getAsmLibraryName());  // This is key to bind the variable during assembler generation!
                      generateCallFinalize(lValue, returnVar,  source, comments, stmtIt, statement);
                   }
                   stmtIt.remove();
@@ -87,6 +87,8 @@ public class Pass1CallVar extends Pass2SsaOptimization {
                   for(int i = 0; i < parameterDefs.size(); i++) {
                      final RValue parameterVal = call.getParameters().get(i);
                      final Variable parameterDef = parameterDefs.get(i);
+                     // 820/10 - Procedure parameters in an asm library.
+                     parameterDef.setAsmExportLibrary(procedure.getAsmLibraryName());
                      stmtIt.add(new StatementAssignment(parameterDef.getVariableRef(), parameterVal, false, source, comments));
                      comments = Comment.NO_COMMENTS;
                   }

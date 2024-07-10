@@ -1,5 +1,0 @@
-__constant char RED = 2
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-__constant char main::button_size = $18
-

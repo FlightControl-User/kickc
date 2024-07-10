@@ -1,5 +1,7 @@
 package dk.camelot64.kickc;
 
+import java.util.function.Supplier;
+
 /**
  * Log of actions & results during compile
  */
@@ -26,6 +28,12 @@ public class CompileLog {
     * Should ASM optimization be verbose.
     */
    private boolean verboseAsmOptimize = false;
+
+   /**
+    * Should ASM output be verbose.
+    */
+
+   private boolean verboseAsm = true;
 
    /**
     * Should SSA optimization be verbose.
@@ -56,6 +64,11 @@ public class CompileLog {
     * Should sequence planning be verbose.
     */
    private boolean verboseSequencePlan = false;
+
+   /**
+    * Should the file include sequence be verbose.
+    */
+   private boolean verboseInclude = false;
 
    /**
     * Should the parsing be verbose.
@@ -91,6 +104,11 @@ public class CompileLog {
    private boolean verboseFixLongBranch = false;
 
    /**
+    * Print info when linking object (.o) files
+    */
+   private boolean verboseLink = false;
+
+   /**
     * Should the log be output to System.out while being built
     */
    private boolean sysOut = false;
@@ -103,7 +121,15 @@ public class CompileLog {
       log.append(msg);
       log.append("\n");
       if(sysOut) {
-         System.out.append(msg + "\n");
+         System.out.append(msg).append("\n");
+      }
+   }
+
+   public void appendIf(Supplier<Boolean> condition, Supplier<String> msg) {
+      if(condition.get()) {
+         log.append(msg);
+         log.append("\n");
+         System.out.append(msg.get()).append("\n");
       }
    }
 
@@ -221,6 +247,10 @@ public class CompileLog {
       return this;
    }
 
+   public void setVerboseInclude(boolean verboseInclude) {
+      this.verboseInclude = verboseInclude;
+   }
+
    public void setVerboseParse(boolean verboseParse) {
       this.verboseParse = verboseParse;
    }
@@ -273,6 +303,10 @@ public class CompileLog {
       return this;
    }
 
+   public boolean isVerboseAsm() { return verboseAsm; }
+
+   public void setVerboseAsm(boolean verboseAsm) { this.verboseAsm = verboseAsm; }
+
    public boolean isVerboseAsmOptimize() {
       return verboseAsmOptimize;
    }
@@ -289,6 +323,8 @@ public class CompileLog {
       setVerboseSSAOptimize(true);
       return this;
    }
+
+
 
 
    public void setVerboseSSAOptimize(boolean verboseSSAOptimize) {
@@ -309,6 +345,10 @@ public class CompileLog {
 
    public boolean isVerboseSequencePlan() {
       return verboseSequencePlan;
+   }
+
+   public boolean isVerboseInclude() {
+      return verboseInclude;
    }
 
    public boolean isVerboseParse() {
@@ -334,5 +374,13 @@ public class CompileLog {
 
    public boolean isVerboseComments() {
       return verboseComments;
+   }
+
+   public void setVerboseLink(boolean verboseLink) {
+      this.verboseLink = verboseLink;
+   }
+
+   public boolean isVerboseLink() {
+      return verboseLink;
    }
 }

@@ -7,7 +7,7 @@ main: scope:[main]  from __start
   asm { sei  }
   *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   *PROCPORT = PROCPORT_RAM_IO
-  *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
+  *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
   *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   *RASTER = 0
   *IRQ_ENABLE = IRQ_RASTER
@@ -48,7 +48,7 @@ SYMBOL TABLE SSA
 __constant char * const BG_COLOR = (char *)$d020
 __constant const char BLACK = 0
 __constant char * const CIA1_INTERRUPT = (char *)$dc0d
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const FGCOL = (char *)$d021
 __constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
 __constant char * const IRQ_ENABLE = (char *)$d01a
@@ -61,9 +61,6 @@ __constant const char PROCPORT_RAM_IO = $35
 __constant char * const RASTER = (char *)$d012
 __constant char * const VICII_CONTROL1 = (char *)$d011
 __constant const char WHITE = 1
-void __start()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
@@ -97,6 +94,8 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -120,7 +119,7 @@ main: scope:[main]  from
   asm { sei  }
   [5] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   [6] *PROCPORT = PROCPORT_RAM_IO
-  [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
+  [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
   [8] *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   [9] *RASTER = 0
   [10] *IRQ_ENABLE = IRQ_RASTER
@@ -133,8 +132,6 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__interrupt(hardware_clobber) void irq()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -145,7 +142,7 @@ Statement [2] *IRQ_STATUS = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byt
 Statement [3] return  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [5] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] *PROCPORT = PROCPORT_RAM_IO [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *RASTER = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] *IRQ_ENABLE = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -162,8 +159,6 @@ Uplifting [] best 408 combination
 Interrupt procedure irq clobbers AnzP
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A minimal working raster hardware IRQ with clobber-based register savings
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-hardware-clobber.prg", type="prg", segments="Program"]
@@ -173,15 +168,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+  // start-assembler
+  // File Comments
+// A minimal working raster hardware IRQ with clobber-based register savings
+  // Global constants and variables
+  // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   // RAM in $A000, $E000 I/O in $D000
-  .const PROCPORT_RAM_IO = $35
+  .label PROCPORT_RAM_IO = $35
   .label HARDWARE_IRQ = $fffe
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -194,10 +193,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label PROCPORT_DDR = 0
   // Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     sta rega+1
     // [0] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
@@ -219,9 +225,15 @@ irq: {
     lda #0
     rti
 }
+  // code segment
+.segment Code
   // main
 // RAM in $A000, $E000 CHAR ROM in $D000
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [5] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
@@ -231,9 +243,9 @@ main: {
     // [6] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_IO
     sta.z PROCPORT
-    // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1_INTERRUPT
     // [8] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
@@ -262,7 +274,8 @@ main: {
     inc FGCOL
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -275,7 +288,7 @@ FINAL SYMBOL TABLE
 __constant char * const BG_COLOR = (char *) 53280
 __constant const char BLACK = 0
 __constant char * const CIA1_INTERRUPT = (char *) 56333
-__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const FGCOL = (char *) 53281
 __constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
 __constant char * const IRQ_ENABLE = (char *) 53274
@@ -288,16 +301,13 @@ __constant const char PROCPORT_RAM_IO = $35
 __constant char * const RASTER = (char *) 53266
 __constant char * const VICII_CONTROL1 = (char *) 53265
 __constant const char WHITE = 1
-__interrupt(hardware_clobber) void irq()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 282
 
-  // File Comments
-// A minimal working raster hardware IRQ with clobber-based register savings
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-hardware-clobber.prg", type="prg", segments="Program"]
@@ -307,15 +317,19 @@ Score: 282
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+  // start-assembler
+  // File Comments
+// A minimal working raster hardware IRQ with clobber-based register savings
+  // Global constants and variables
+  // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   // RAM in $A000, $E000 I/O in $D000
-  .const PROCPORT_RAM_IO = $35
+  .label PROCPORT_RAM_IO = $35
   .label HARDWARE_IRQ = $fffe
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -328,10 +342,17 @@ Score: 282
   .label PROCPORT_DDR = 0
   // Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     sta rega+1
     // *BG_COLOR = WHITE
@@ -355,9 +376,15 @@ irq: {
     lda #0
     rti
 }
+  // code segment
+.segment Code
   // main
 // RAM in $A000, $E000 CHAR ROM in $D000
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -370,10 +397,10 @@ main: {
     // [6] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_IO
     sta.z PROCPORT
-    // *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+    // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
+    lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1_INTERRUPT
     // *VICII_CONTROL1 |=$80
     // [8] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
@@ -407,5 +434,13 @@ main: {
     inc FGCOL
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

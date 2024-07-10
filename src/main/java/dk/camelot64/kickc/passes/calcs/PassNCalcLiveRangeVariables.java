@@ -5,6 +5,7 @@ import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementCalling;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ProcedureRef;
 import dk.camelot64.kickc.model.values.VariableRef;
@@ -75,6 +76,12 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
     * Calls to methods are also given special consideration.
     * Variables used inside the method must be propagated back to all callers while variables not used inside the method must skip the method entirely back to the statement before the call.
     *
+    * #820/26 - Ensure that in pass3, export library procedure parameters are registered as "alive",
+    *           so that during further pass4 calculations, the coalesce or uplift of these parameters are
+    *           considered as interfering when there are multiple input parameters within the procedure to be
+    *           coalesced. This to ensure that these input parameters are not simply allocated to one ZP!
+    *           I tested this thoroughly.
+    *
     * @param liveRanges The live ranges to propagate.
     * @return true if any live ranges was modified. false if no modification was performed (and the propagation is complete)
     */
@@ -86,8 +93,31 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
          List<VariableRef> aliveNextStmt = liveRangeVariablesByStatement.getAlive(
              nextStmt.getIndex());
          Collection<VariableRef> definedNextStmt = referenceInfo.getDefinedVars(nextStmt);
+         Collection<VariableRef> usedNextStmt = referenceInfo.getUsedVars(nextStmt);
          initLiveRange(liveRanges, definedNextStmt);
          Collection<PreviousStatement> previousStmts = getPreviousStatements(nextStmt);
+
+
+         if(previousStmts.isEmpty()) {
+            Graph.Block procBlock = getProgram().getStatementInfos().getBlock(nextStmt);
+            Procedure procedure = (Procedure) getProgram().getScope()
+                    .getSymbol(procBlock.getLabel());
+            if (procedure.isAsmExportLibraryProcedure()) {
+               // #820/26 - For export library procedures,
+               // propagate the parameters as alive, as there are no callers.
+               for (Variable parameter : procedure.getParameters()) {
+                  // We only propagate all parameters, even when they aren't used!
+                  // Necessary to avoid any register memory area conflicts when importing!
+                  boolean addAlive = liveRanges.addAlive(parameter.getVariableRef(),
+                          nextStmt.getIndex());
+                  modified |= addAlive;
+                  if (addAlive && getLog().isVerboseLiveRanges()) {
+                     getLog().append("Propagated exported library procedure parameter " + parameter + " to "
+                             + nextStmt.getIndex());
+                  }
+               }
+            }
+         }
          for (PreviousStatement previousStmt : previousStmts) {
             if (PreviousStatement.Type.NORMAL.equals(previousStmt.getType())) {
                // Add all vars alive in the next statement
@@ -133,13 +163,17 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                      // Add all variables to previous that are not used inside the method
                      if (!procReferenced.contains(aliveVar) && !definedNextStmt.contains(
                          aliveVar)) {
-                        boolean added = liveRanges.addAlive(aliveVar,
-                            previousStmt.getStatementIdx());
-                        modified |= added;
-                        if (added && getLog().isVerboseLiveRanges()) {
-                           getLog().append(
-                               "Propagated alive var unused in method by skipping call " + aliveVar
-                                   + " to " + previousStmt.getStatement());
+                        // #828/26 - We check if the last is not a return of imported library routines.
+                        Variable var = getProgram().getSymbolInfos().getVariable(aliveVar);
+                        if(!var.isAsmLibraryProcedureReturn()) { // #820/26 - if it is a return, we skip ...
+                           boolean added = liveRanges.addAlive(aliveVar,
+                                   previousStmt.getStatementIdx());
+                           modified |= added;
+                           if (added && getLog().isVerboseLiveRanges()) {
+                              getLog().append(
+                                      "Propagated alive var unused in method by skipping call " + aliveVar
+                                              + " to " + previousStmt.getStatement());
+                           }
                         }
                      }
                   }
@@ -148,30 +182,62 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                // Add all alive variables to previous that are used inside the method
                Graph.Block procBlock = getProgram().getStatementInfos().getBlock(nextStmt);
                Procedure procedure = (Procedure) getProgram().getScope()
-                   .getSymbol(procBlock.getLabel());
-               Collection<VariableRef> procReferenced = procedureReferencedVars.get(
-                   procedure.getRef());
-               // The call statement has no used or defined by itself so only work with the alive vars
-               for (VariableRef aliveVar : aliveNextStmt) {
-                  // Add all variables to previous that are used inside the method
-                  if (procReferenced.contains(aliveVar)) {
-                     if (!definedNextStmt.contains(aliveVar)) {
-                        boolean added = liveRanges.addAlive(aliveVar,
-                            previousStmt.getStatementIdx());
-                        modified |= added;
-                        if (added && getLog().isVerboseLiveRanges()) {
-                           getLog().append(
-                               "Propagated alive used in method out of method " + aliveVar + " to "
-                                   + previousStmt.getStatement());
-                        }
+                       .getSymbol(procBlock.getLabel());
+               if(procedure.isAsmExportLibraryProcedure()) {
+                  // #820/26 - For export library procedures,
+                  // propagate the parameters as alive, as there are no callers.
+                  for (Variable parameter : procedure.getParameters()) {
+                     // We only propagate all parameters, even when they aren't used!
+                     // Necessary to avoid any register memory area conflicts when importing!
+                     boolean addAlive = liveRanges.addAlive(parameter.getVariableRef(),
+                             nextStmt.getIndex());
+                     modified |= addAlive;
+                     if (addAlive && getLog().isVerboseLiveRanges()) {
+                        getLog().append("Propagated exported library procedure parameter " + parameter + " to "
+                                + nextStmt.getIndex());
                      }
-                  } else {
-                     // Do nothing
-                     // getLog().append("Not propagating "+aliveVar.toString(getProgram()) +" in BEFORE_METHOD case from "+nextStmt.toString(getProgram(), false)+ " to "+previousStmt.getStatement().toString(getProgram(), false));
                   }
                }
-               // Add all used variables to the previous statement (taking into account phi from blocks)
-               modified |= initUsedVars(liveRanges, nextStmt, previousStmt);
+               if (procedure.isAsmImportLibraryProcedure()) {
+                  // #820/26 - If the procedure is an imported library, there won't be any
+                  // procedure usage within the procedure block ... But we need to propagate the
+                  // variables manually to ensure that in the next iteration the callers get proper
+                  // alive variable awareness ...
+                  for (Variable parameter : procedure.getParameters()) {
+                     boolean added = liveRanges.addAlive(parameter.getVariableRef(),
+                             previousStmt.getStatementIdx());
+                     modified |= added;
+                     if (added && getLog().isVerboseLiveRanges()) {
+                        getLog().append(
+                                "Propagated imported library procedure parameter out of method " + parameter.getVariableRef() + " to "
+                                        + previousStmt.getStatement());
+                     }
+                  }
+               } else {
+                  Collection<VariableRef> procReferenced = procedureReferencedVars.get(
+                          procedure.getRef());
+                  // The call statement has no used or defined by itself so only work with the alive vars
+                  for (VariableRef aliveVar : aliveNextStmt) {
+                     // Add all variables to previous that are used inside the method
+                     if (procReferenced.contains(aliveVar)) {
+                        if (!definedNextStmt.contains(aliveVar)) {
+                           boolean added = liveRanges.addAlive(aliveVar,
+                                   previousStmt.getStatementIdx());
+                           modified |= added;
+                           if (added && getLog().isVerboseLiveRanges()) {
+                              getLog().append(
+                                      "Propagated alive used in method out of method " + aliveVar + " to "
+                                              + previousStmt.getStatement());
+                           }
+                        }
+                     } else {
+                        // Do nothing
+                        // getLog().append("Not propagating "+aliveVar.toString(getProgram()) +" in BEFORE_METHOD case from "+nextStmt.toString(getProgram(), false)+ " to "+previousStmt.getStatement().toString(getProgram(), false));
+                     }
+                  }
+                  // Add all used variables to the previous statement (taking into account phi from blocks)
+                  modified |= initUsedVars(liveRanges, nextStmt, previousStmt);
+               }
             }
          }
       }

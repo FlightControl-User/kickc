@@ -24,8 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 number main::$0
 __constant char * const main::SCREEN = (char *)$400
 char main::p_x
@@ -69,6 +67,7 @@ Successful SSA optimization Pass2ConstantInlining
 Consolidated array index constant in *(main::SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -86,7 +85,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::p_x
 char main::p_y
 
@@ -106,8 +104,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - initializing using a value list
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-4.prg", type="prg", segments="Program"]
@@ -117,14 +113,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - initializing using a value list
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const x = 2
     .const y = 3
     .const p_y = y+1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::x -- _deref_pbuc1=vbuc2 
     lda #x
     sta SCREEN
@@ -137,7 +144,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -146,7 +154,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 char main::p_x
 char main::p_y
@@ -155,12 +162,11 @@ __constant char main::x = 2
 __constant char main::y = 3
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Minimal struct - initializing using a value list
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-4.prg", type="prg", segments="Program"]
@@ -170,14 +176,25 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - initializing using a value list
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const x = 2
     .const y = 3
     .const p_y = y+1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = p.x
     // [0] *main::SCREEN = main::x -- _deref_pbuc1=vbuc2 
     lda #x
@@ -191,5 +208,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

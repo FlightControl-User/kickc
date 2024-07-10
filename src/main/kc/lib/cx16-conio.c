@@ -26,7 +26,7 @@
 #define CONIO_TEXTCOLOR_DEFAULT WHITE // The default text color
 #define CONIO_BACKCOLOR_DEFAULT BLUE  // The default back color
 
-struct cx16_conio_s {
+struct {
     unsigned char cursor_x;             ///< current cursor x-position
     unsigned char cursor_y;             ///< current cursor y-position
     unsigned char layer;
@@ -47,9 +47,9 @@ struct cx16_conio_s {
     unsigned char hscroll[2];
     unsigned int offset;                ///< The current offset
     unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
-};
+} cx16_conio_t;
 
-__mem __asm_export struct cx16_conio_s __conio;
+cx16_conio_t __conio;
 
 
 /// Initializer for conio.h on X16 Commander.
@@ -74,7 +74,7 @@ void conio_x16_init() {
 }
 
 // Returns a value if a key is pressed.
-unsigned char kbhit()
+inline unsigned char kbhit(void) 
 {
     cbm_k_clrchn();
     return cbm_k_getin();
@@ -159,9 +159,7 @@ unsigned char wherey(void) {
 // Moves the cursor forward. Scrolls the entire screen if needed
 void cputc(char c) {
 
-    if(c=='\n') {
-        cputln();
-    } else {
+    if(c!='\n') {
 
 #ifdef __CONIO_BSOUT
         cbm_k_plot_set(0,0);
@@ -193,6 +191,8 @@ void cputc(char c) {
                 __conio.offset++;
             }
         }
+    } else {
+        cputln();
     }
 }
 

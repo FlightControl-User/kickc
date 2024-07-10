@@ -42,8 +42,6 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
-void __start()
-void main()
 char *main::$0
 char *main::$1
 char *main::$10
@@ -133,6 +131,7 @@ Consolidated array index constant in *((char *)points+OFFSET_STRUCT_POINT_Y)
 Consolidated array index constant in *(main::SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -152,7 +151,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -172,8 +170,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - modifying pointer to struct in memory using arrow operator
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-13.prg", type="prg", segments="Program"]
@@ -183,13 +179,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - modifying pointer to struct in memory using arrow operator
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label points = $1000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *((char *)points) = *((char *)points) + 5 -- _deref_pbuc1=_deref_pbuc1_plus_vbuc2 
     lax points
     axs #-[5]
@@ -210,7 +217,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -221,17 +229,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 __constant struct Point *points = (struct Point *) 4096
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 40
 
-  // File Comments
-// Minimal struct - modifying pointer to struct in memory using arrow operator
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-13.prg", type="prg", segments="Program"]
@@ -241,13 +247,24 @@ Score: 40
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - modifying pointer to struct in memory using arrow operator
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label points = $1000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // points->x += 5
     // [0] *((char *)points) = *((char *)points) + 5 -- _deref_pbuc1=_deref_pbuc1_plus_vbuc2 
     lax points
@@ -271,5 +288,13 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

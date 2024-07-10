@@ -47,8 +47,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char MESSAGE[$14] = "camelot"
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 char main::$0
 bool main::$1
 bool main::$2
@@ -104,6 +102,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@5(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [14] main::i#4 = main::i#1
@@ -144,7 +143,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$0 // 11.0
 char main::i
 char main::i#1 // 22.0
@@ -167,11 +165,11 @@ Complete equivalence classes
 [ main::$0 ]
 [ main::msg#2 ]
 [ main::msg#3 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:3 [ main::msg#4 main::msg#1 ]
-Allocated zp[1]:5 [ main::$0 ]
-Allocated zp[2]:6 [ main::msg#3 ]
-Allocated zp[2]:8 [ main::msg#2 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 40.33333333333333
+Allocated to zp[2]:003 (0x03) [ main::msg#4 main::msg#1 ] // 28.5
+Allocated to zp[1]:005 (0x05) [ main::$0 ] // 11.0
+Allocated to zp[2]:006 (0x06) [ main::msg#3 ] // 4.0
+Allocated to zp[2]:008 (0x08) [ main::msg#2 ] // 3.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$0 = *main::msg#4 [ main::msg#4 main::$0 ] (  [ main::msg#4 main::$0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] main::msg#2 = -- main::msg#1 [ main::msg#2 ] (  [ main::msg#2 ] { }  ) always clobbers reg byte a 
@@ -179,7 +177,7 @@ Statement [6] *main::msg#2 = 'x' [ main::msg#2 ] (  [ main::msg#2 ] { }  ) alway
 Statement [7] main::msg#3 = ++ main::msg#2 [ main::msg#3 ] (  [ main::msg#3 ] { }  ) always clobbers reg byte a 
 Statement [8] *main::msg#3 = 0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] if(0!=MESSAGE[main::i#2]) goto main::@4 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [12] SCREEN[main::i#2] = MESSAGE[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [2] main::$0 = *main::msg#4 [ main::msg#4 main::$0 ] (  [ main::msg#4 main::$0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] main::msg#2 = -- main::msg#1 [ main::msg#2 ] (  [ main::msg#2 ] { }  ) always clobbers reg byte a 
@@ -188,25 +186,23 @@ Statement [7] main::msg#3 = ++ main::msg#2 [ main::msg#3 ] (  [ main::msg#3 ] { 
 Statement [8] *main::msg#3 = 0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] if(0!=MESSAGE[main::i#2]) goto main::@4 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [12] SCREEN[main::i#2] = MESSAGE[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:3 [ main::msg#4 main::msg#1 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:8 [ main::msg#2 ] : zp[2]:8 , 
-Potential registers zp[2]:6 [ main::msg#3 ] : zp[2]:6 , 
+Potential registers zp[2]:003 (0x03) [ main::msg#4 main::msg#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:008 (0x08) [ main::msg#2 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:006 (0x06) [ main::msg#3 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 40.33: zp[1]:2 [ main::i#2 main::i#1 ] 28.5: zp[2]:3 [ main::msg#4 main::msg#1 ] 11: zp[1]:5 [ main::$0 ] 4: zp[2]:6 [ main::msg#3 ] 3: zp[2]:8 [ main::msg#2 ] 
+Uplift Scope [main] 40.33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 28.5: zp[2]:003 (0x03) [ main::msg#4 main::msg#1 ] 11: zp[1]:005 (0x05) [ main::$0 ] 4: zp[2]:006 (0x06) [ main::msg#3 ] 3: zp[2]:008 (0x08) [ main::msg#2 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 812 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:3 [ main::msg#4 main::msg#1 ] reg byte a [ main::$0 ] zp[2]:6 [ main::msg#3 ] zp[2]:8 [ main::msg#2 ] 
+Uplifting [main] best 812 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:003 (0x03) [ main::msg#4 main::msg#1 ] reg byte a [ main::$0 ] zp[2]:006 (0x06) [ main::msg#3 ] zp[2]:008 (0x08) [ main::msg#2 ] 
 Uplifting [] best 812 combination 
-Coalescing zero page register [ zp[2]:3 [ main::msg#4 main::msg#1 ] ] with [ zp[2]:8 [ main::msg#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:3 [ main::msg#4 main::msg#1 main::msg#2 ] ] with [ zp[2]:6 [ main::msg#3 ] ] - score: 1
-Allocated (was zp[2]:3) zp[2]:2 [ main::msg#4 main::msg#1 main::msg#2 main::msg#3 ]
+Coalescing zero page register [ zp[2]:003 (0x03) [ main::msg#4 main::msg#1 ] ] with [ zp[2]:008 (0x08) [ main::msg#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:003 (0x03) [ main::msg#4 main::msg#1 main::msg#2 ] ] with [ zp[2]:006 (0x06) [ main::msg#3 ] ] - score: 1
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::msg#4 main::msg#1 main::msg#2 main::msg#3 ] // 35.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates a problem with post-incrementing a pointer used in a loop comparison
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="post-increment-problem.prg", type="prg", segments="Program"]
@@ -216,11 +212,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates a problem with post-incrementing a pointer used in a loop comparison
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -299,11 +306,12 @@ main: {
     // [9] phi main::i#2 = main::i#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text "camelot"
   .byte 0
   .fill $c, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -328,27 +336,22 @@ Replacing instruction ldx #0 with TAX
 FINAL SYMBOL TABLE
 __constant char MESSAGE[$14] = "camelot"
 __constant char * const SCREEN = (char *) 1024
-void main()
 char main::$0 // reg byte a 11.0
 char main::i
 char main::i#1 // reg byte x 22.0
 char main::i#2 // reg byte x 18.333333333333332
 char *main::msg
-char *main::msg#1 // msg zp[2]:2 12.0
-char *main::msg#2 // msg zp[2]:2 3.0
-char *main::msg#3 // msg zp[2]:2 4.0
-char *main::msg#4 // msg zp[2]:2 16.5
+char *main::msg#1 // msg zp[2]:002 (0x02) 12.0
+char *main::msg#2 // msg zp[2]:002 (0x02) 3.0
+char *main::msg#3 // msg zp[2]:002 (0x02) 4.0
+char *main::msg#4 // msg zp[2]:002 (0x02) 16.5
 
-zp[2]:2 [ main::msg#4 main::msg#1 main::msg#2 main::msg#3 ]
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 653
 
-  // File Comments
-// Illustrates a problem with post-incrementing a pointer used in a loop comparison
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="post-increment-problem.prg", type="prg", segments="Program"]
@@ -358,11 +361,22 @@ Score: 653
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates a problem with post-incrementing a pointer used in a loop comparison
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::msg#4 = MESSAGE [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -439,9 +453,25 @@ main: {
     // [9] phi main::i#2 = main::i#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text "camelot"
   .byte 0
   .fill $c, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0 // reg byte a 11.0
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
+char *main::msg#1 // msg zp[2]:002 (0x02) 12.0
+char *main::msg#2 // msg zp[2]:002 (0x02) 3.0
+char *main::msg#3 // msg zp[2]:002 (0x02) 4.0
+char *main::msg#4 // msg zp[2]:002 (0x02) 16.5
+
+zp[2]:002 (0x02) [ main::msg#4 main::msg#1 main::msg#2 main::msg#3 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

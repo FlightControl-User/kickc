@@ -1,13 +1,4 @@
-// MEGA65 DMA test using F018 directly
-// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-.cpu _45gs02
-  // MEGA65 platform PRG executable starting in MEGA65 mode.
+  .cpu _45gs02// MEGA65 platform PRG executable starting in MEGA65 mode.
 .file [name="dma-test.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$2001]
@@ -18,45 +9,34 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
+    // File Comments
+// MEGA65 DMA test using F018 directly
+// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+
+    // constants
   /// DMA command copy
-  .const DMA_COMMAND_COPY = 0
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label DMA_COMMAND_COPY = 0
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
   /// DMAgic F018 Controller
   .label DMA = $d700
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
+
+    // variables
+
+    // code segment
 .segment Code
-main: {
-    // memoryRemap(0,0,0)
-    // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
-    jsr memoryRemap
-    // DMA->EN018B = 1
-    // Enable enable F018B mode
-    ldz #1
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
-    // DMA->ADDRMB = 0
-    // Set address of DMA list
-    ldz #0
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
-    // DMA->ADDRBANK = 0
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
-    // DMA-> ADDRMSB = BYTE1(&DMA_SCREEN_UP)
-    ldz #>DMA_SCREEN_UP
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
-    // DMA-> ADDRLSBTRIG = BYTE0(&DMA_SCREEN_UP)
-    // Trigger the DMA (without option lists)
-    ldz #<DMA_SCREEN_UP
-    stz DMA
-    // DMA->EN018B = 0
-    // Re-enable F018A mode
-    ldz #0
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
-    // }
-    rts
-}
+  // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
@@ -83,32 +63,80 @@ main: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 5
-    .label xVal = 4
-    .label yVal = 3
-    .label zVal = 2
-    // char aVal = BYTE0(lowerPageOffset)
-    // lower blocks offset page low
-    ldz #0
-    stz.z aVal
-    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
-    // lower blocks to map + lower blocks offset high nibble
-    stz.z xVal
-    // char yVal = BYTE0(upperPageOffset)
-    // upper blocks offset page
-    stz.z yVal
-    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
-    // upper blocks to map + upper blocks offset page high nibble
-    stz.z zVal
-    // asm
-    lda aVal
-    ldx xVal
-    ldy yVal
-    map
-    eom
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+  .label aVal = 0
+  .label xVal = 1
+  .label yVal = 2
+  .label zVal = 3
+    // [9] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
+  // lower blocks offset page low
+  ldz #0
+  stz.z aVal
+  // [10] memoryRemap::xVal = 0 -- vbuz1=vbuc1 
+  // lower blocks to map + lower blocks offset high nibble
+  stz.z xVal
+  // [11] memoryRemap::yVal = 0 -- vbuz1=vbuc1 
+  // upper blocks offset page
+  stz.z yVal
+  // [12] memoryRemap::zVal = 0 -- vbuz1=vbuc1 
+  // upper blocks to map + upper blocks offset page high nibble
+  stz.z zVal
+  // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+  lda aVal
+  ldx xVal
+  ldy yVal
+  map
+  eom
+  // memoryRemap::@return
+  // [14] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+
+    // variables
+
+    // [1] call memoryRemap
+  // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
+  jsr memoryRemap
+  // main::@1
+  // [2] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) = 1 -- _deref_pbuc1=vbuc2 
+  // Enable enable F018B mode
+  ldz #1
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+  // [3] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB) = 0 -- _deref_pbuc1=vbuc2 
+  // Set address of DMA list
+  ldz #0
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
+  // [4] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK) = 0 -- _deref_pbuc1=vbuc2 
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
+  // [5] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB) = byte1 &DMA_SCREEN_UP -- _deref_pbuc1=vbuc2 
+  ldz #>DMA_SCREEN_UP
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
+  // [6] *((char *)DMA) = byte0 &DMA_SCREEN_UP -- _deref_pbuc1=vbuc2 
+  // Trigger the DMA (without option lists)
+  ldz #<DMA_SCREEN_UP
+  stz DMA
+  // [7] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) = 0 -- _deref_pbuc1=vbuc2 
+  // Re-enable F018A mode
+  ldz #0
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+  // main::@return
+  // [8] return 
+  rts
+}
+
+    // File Data Internal or Ignore
 .segment Data
   // DMA list entry that scrolls the default screen up
   DMA_SCREEN_UP: .byte DMA_COMMAND_COPY
@@ -117,3 +145,4 @@ memoryRemap: {
   .word DEFAULT_SCREEN
   .byte 0, 0
   .word 0
+

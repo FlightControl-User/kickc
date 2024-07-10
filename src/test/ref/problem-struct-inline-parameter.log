@@ -61,7 +61,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -80,8 +79,6 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
-void print(char c , char fmt_prefix , char fmt_postfix)
 char print::c
 char print::c#0
 char print::c#1
@@ -124,11 +121,16 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Constant right-side identified [3] idx#2 = ++ idx#16
+Removing unused procedure main
+Removing unused procedure block main
+Removing unused procedure block main::@1
+Removing unused procedure block main::@return
+Successful SSA optimization PassNEliminateEmptyStart
+Constant right-side identified [1] idx#2 = ++ idx#16
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#2 = ++idx#16
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [4] idx#3 = ++ idx#2
+Constant right-side identified [2] idx#3 = ++ idx#2
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#3 = ++idx#2
 Successful SSA optimization Pass2ConstantIdentification
@@ -147,42 +149,27 @@ Simplifying constant integer increment ++0
 Successful SSA optimization Pass2ConstantSimplification
 Simplifying constant integer increment ++1
 Successful SSA optimization Pass2ConstantSimplification
-Adding NOP phi() at start of main
-Adding NOP phi() at start of main::@1
 CALL GRAPH
-Calls in [main] to print:1 
+Calls in [print] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
-Culled Empty Block label main::@1
-Adding NOP phi() at start of main
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
-  [0] phi()
-  [1] call print
-  to:main::@return
-main::@return: scope:[main]  from main
-  [2] return 
-  to:@return
-
 void print(char c , char fmt_prefix , char fmt_postfix)
-print: scope:[print]  from main
-  [3] *SCREEN = print::fmt_prefix#0
-  [4] *(SCREEN+1) = print::c#0
-  [5] *(SCREEN+2) = print::fmt_postfix#0
+print: scope:[print]  from
+  [0] *SCREEN = print::fmt_prefix#0
+  [1] *(SCREEN+1) = print::c#0
+  [2] *(SCREEN+2) = print::fmt_postfix#0
   to:print::@return
 print::@return: scope:[print]  from print
-  [6] return 
+  [3] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
 char idx
-void main()
-void print(char c , char fmt_prefix , char fmt_postfix)
 char print::c
 struct format print::fmt
 char print::fmt_postfix
@@ -191,24 +178,20 @@ char print::fmt_prefix
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [3] *SCREEN = print::fmt_prefix#0 [ ] ( print:1 [ ] { }  ) always clobbers reg byte a 
-Statement [4] *(SCREEN+1) = print::c#0 [ ] ( print:1 [ ] { }  ) always clobbers reg byte a 
-Statement [5] *(SCREEN+2) = print::fmt_postfix#0 [ ] ( print:1 [ ] { }  ) always clobbers reg byte a 
+Statement [0] *SCREEN = print::fmt_prefix#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] *(SCREEN+1) = print::c#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] *(SCREEN+2) = print::fmt_postfix#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [format] 
-Uplift Scope [main] 
 Uplift Scope [print] 
 Uplift Scope [] 
 
-Uplifting [format] best 42 combination 
-Uplifting [main] best 42 combination 
-Uplifting [print] best 42 combination 
-Uplifting [] best 42 combination 
+Uplifting [format] best 27 combination 
+Uplifting [print] best 27 combination 
+Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates problem with passing an inline struct value as a parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="problem-struct-inline-parameter.prg", type="prg", segments="Program"]
@@ -217,56 +200,53 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(print)
+  // start-assembler
+  // File Comments
+// Illustrates problem with passing an inline struct value as a parameter
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // [1] call print
-    jsr print
-    jmp __breturn
-    // main::@return
-  __breturn:
-    // [2] return 
-    rts
-}
   // print
 // void print(char c, char fmt_prefix, char fmt_postfix)
 print: {
+    // constants
     .const c = 'c'
     .const fmt_prefix = '-'
     .const fmt_postfix = '-'
-    // [3] *SCREEN = print::fmt_prefix#0 -- _deref_pbuc1=vbuc2 
+    // variables
+    // variables-zero-page
+    // [0] *SCREEN = print::fmt_prefix#0 -- _deref_pbuc1=vbuc2 
     lda #fmt_prefix
     sta SCREEN
-    // [4] *(SCREEN+1) = print::c#0 -- _deref_pbuc1=vbuc2 
+    // [1] *(SCREEN+1) = print::c#0 -- _deref_pbuc1=vbuc2 
     lda #c
     sta SCREEN+1
-    // [5] *(SCREEN+2) = print::fmt_postfix#0 -- _deref_pbuc1=vbuc2 
+    // [2] *(SCREEN+2) = print::fmt_postfix#0 -- _deref_pbuc1=vbuc2 
     lda #fmt_postfix
     sta SCREEN+2
     jmp __breturn
     // print::@return
   __breturn:
-    // [6] return 
+    // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
-Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 char idx
-void main()
-void print(char c , char fmt_prefix , char fmt_postfix)
 char print::c
 __constant char print::c#0 = 'c' // c
 struct format print::fmt
@@ -276,12 +256,11 @@ char print::fmt_prefix
 __constant char print::fmt_prefix#0 = '-' // fmt_prefix
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 36
+Score: 24
 
-  // File Comments
-// Illustrates problem with passing an inline struct value as a parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="problem-struct-inline-parameter.prg", type="prg", segments="Program"]
@@ -290,42 +269,50 @@ Score: 36
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(print)
+  // start-assembler
+  // File Comments
+// Illustrates problem with passing an inline struct value as a parameter
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // print('c', (struct format){ '-', '-' } )
-    // [1] call print
-    jsr print
-    // main::@return
-    // }
-    // [2] return 
-    rts
-}
   // print
 // void print(char c, char fmt_prefix, char fmt_postfix)
 print: {
+    // constants
     .const c = 'c'
     .const fmt_prefix = '-'
     .const fmt_postfix = '-'
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = fmt.prefix
-    // [3] *SCREEN = print::fmt_prefix#0 -- _deref_pbuc1=vbuc2 
+    // [0] *SCREEN = print::fmt_prefix#0 -- _deref_pbuc1=vbuc2 
     lda #fmt_prefix
     sta SCREEN
     // SCREEN[idx++] = c
-    // [4] *(SCREEN+1) = print::c#0 -- _deref_pbuc1=vbuc2 
+    // [1] *(SCREEN+1) = print::c#0 -- _deref_pbuc1=vbuc2 
     lda #c
     sta SCREEN+1
     // SCREEN[idx++] = fmt.postfix
-    // [5] *(SCREEN+2) = print::fmt_postfix#0 -- _deref_pbuc1=vbuc2 
+    // [2] *(SCREEN+2) = print::fmt_postfix#0 -- _deref_pbuc1=vbuc2 
     lda #fmt_postfix
     sta SCREEN+2
     // print::@return
     // }
-    // [6] return 
+    // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

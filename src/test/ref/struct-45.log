@@ -64,8 +64,6 @@ __constant char OFFSET_STRUCT_DEVICESLOT_MODE = 1
 __constant char * const OUT = (char *)$8000
 __constant char SIZEOF_STRUCT_DEVICESLOT = $42
 __constant char SIZEOF_STRUCT_DEVICESLOTSA = $84
-void __start()
-void main()
 char *main::$0
 bool main::$1
 struct deviceslot *main::$10
@@ -168,6 +166,7 @@ Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [14] main::i#3 = main::i#1
@@ -200,7 +199,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$11 // 22.0
 char main::$12 // 22.0
 char main::$4 // 11.0
@@ -230,14 +228,14 @@ Complete equivalence classes
 [ main::s2 ]
 [ main::ssA ]
 [ main::ds ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$11 ]
-Allocated zp[1]:4 [ main::$12 ]
-Allocated zp[1]:5 [ main::$4 ]
-Allocated mem[66] [ main::s1 ]
-Allocated mem[66] [ main::s2 ]
-Allocated mem[132] [ main::ssA ]
-Allocated mem[66] [ main::ds ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 25.666666666666664
+Allocated to zp[1]:003 (0x03) [ main::$11 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ main::$12 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$4 ] // 11.0
+Allocated to mem[66] [ main::s1 ] // 0.0
+Allocated to mem[66] [ main::s2 ] // 0.0
+Allocated to mem[132] [ main::ssA ] // 0.0
+Allocated to mem[66] [ main::ds ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::s2 main::ssA main::s1 main::ds ] (  [ main::s2 main::ssA main::s1 main::ds ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *(&main::s2) = memcpy(*(&$1), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::s2 main::ssA main::s1 main::ds ] (  [ main::s2 main::ssA main::s1 main::ds ] { }  ) always clobbers reg byte a reg byte y 
@@ -245,12 +243,12 @@ Statement [2] *(&main::ssA) = memset(struct deviceslotsA, SIZEOF_STRUCT_DEVICESL
 Statement [3] *((struct deviceslot *)main::slotsA) = memcpy(*(&main::s1), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::s2 main::ds ] (  [ main::s2 main::ds ] { }  ) always clobbers reg byte a reg byte y 
 Statement [4] *((struct deviceslot *)main::slotsA+1*SIZEOF_STRUCT_DEVICESLOT) = memcpy(*(&main::s2), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::ds ] (  [ main::ds ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] main::$11 = main::i#2 << 5 [ main::i#2 main::$11 main::ds ] (  [ main::i#2 main::$11 main::ds ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [7] main::$12 = main::$11 + main::i#2 [ main::i#2 main::$12 main::ds ] (  [ main::i#2 main::$12 main::ds ] { }  ) always clobbers reg byte a 
 Statement [8] main::$4 = main::$12 << 1 [ main::i#2 main::$4 main::ds ] (  [ main::i#2 main::$4 main::ds ] { }  ) always clobbers reg byte a 
 Statement [9] *(&main::ds) = memcpy(((struct deviceslot *)main::slotsA)[main::$4], struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::i#2 main::ds ] (  [ main::i#2 main::ds ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [10] OUT[main::i#2] = *((char *)&main::ds+OFFSET_STRUCT_DEVICESLOT_MODE) [ main::i#2 main::ds ] (  [ main::i#2 main::ds ] { }  ) always clobbers reg byte a reg byte y 
 Statement [12] if(main::i#1!=2) goto main::@1 [ main::i#1 main::ds ] (  [ main::i#1 main::ds ] { }  ) always clobbers reg byte a 
 Statement [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::s2 main::ssA main::s1 main::ds ] (  [ main::s2 main::ssA main::s1 main::ds ] { }  ) always clobbers reg byte a reg byte y 
@@ -264,31 +262,29 @@ Statement [8] main::$4 = main::$12 << 1 [ main::i#2 main::$4 main::ds ] (  [ mai
 Statement [9] *(&main::ds) = memcpy(((struct deviceslot *)main::slotsA)[main::$4], struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::i#2 main::ds ] (  [ main::i#2 main::ds ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [10] OUT[main::i#2] = *((char *)&main::ds+OFFSET_STRUCT_DEVICESLOT_MODE) [ main::i#2 main::ds ] (  [ main::i#2 main::ds ] { }  ) always clobbers reg byte a reg byte y 
 Statement [12] if(main::i#1!=2) goto main::@1 [ main::i#1 main::ds ] (  [ main::i#1 main::ds ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ main::$11 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$12 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$4 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:003 (0x03) [ main::$11 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$12 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$4 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 Potential registers mem[66] [ main::s1 ] : mem[66] , 
 Potential registers mem[66] [ main::s2 ] : mem[66] , 
 Potential registers mem[132] [ main::ssA ] : mem[132] , 
 Potential registers mem[66] [ main::ds ] : mem[66] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 25.67: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$11 ] 22: zp[1]:4 [ main::$12 ] 11: zp[1]:5 [ main::$4 ] 0: mem[66] [ main::s1 ] 0: mem[66] [ main::s2 ] 0: mem[132] [ main::ssA ] 0: mem[66] [ main::ds ] 
+Uplift Scope [main] 25.67: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$11 ] 22: zp[1]:004 (0x04) [ main::$12 ] 11: zp[1]:005 (0x05) [ main::$4 ] 0: mem[66] [ main::s1 ] 0: mem[66] [ main::s2 ] 0: mem[132] [ main::ssA ] 0: mem[66] [ main::ds ] 
 Uplift Scope [deviceslot] 
 Uplift Scope [deviceslotsA] 
 Uplift Scope [] 
 
-Uplifting [main] best 888 combination zp[1]:2 [ main::i#2 main::i#1 ] reg byte a [ main::$11 ] reg byte a [ main::$12 ] reg byte a [ main::$4 ] mem[66] [ main::s1 ] mem[66] [ main::s2 ] mem[132] [ main::ssA ] mem[66] [ main::ds ] 
+Uplifting [main] best 888 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] reg byte a [ main::$11 ] reg byte a [ main::$12 ] reg byte a [ main::$4 ] mem[66] [ main::s1 ] mem[66] [ main::s2 ] mem[132] [ main::ssA ] mem[66] [ main::ds ] 
 Uplifting [deviceslot] best 888 combination 
 Uplifting [deviceslotsA] best 888 combination 
 Uplifting [] best 888 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i#2 main::i#1 ]
-Uplifting [main] best 888 combination zp[1]:2 [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Uplifting [main] best 888 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/590
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-45.prg", type="prg", segments="Program"]
@@ -298,15 +294,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_DEVICESLOT = $42
-  .const SIZEOF_STRUCT_DEVICESLOTSA = $84
-  .const OFFSET_STRUCT_DEVICESLOT_MODE = 1
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/590
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_DEVICESLOT = $42
+  .label SIZEOF_STRUCT_DEVICESLOTSA = $84
+  .label OFFSET_STRUCT_DEVICESLOT_MODE = 1
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label slotsA = ssA
+    // variables
+    // variables-zero-page
     .label i = 2
     // [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_DEVICESLOT
@@ -394,19 +401,25 @@ main: {
     rts
   .segment Data
     s1: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     s2: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     ssA: .fill SIZEOF_STRUCT_DEVICESLOTSA, 0
+  .segment Data
     ds: .fill SIZEOF_STRUCT_DEVICESLOT, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   __0: .byte 'A', 'R'
   .text "f1"
   .byte 0
   .fill $3d, 0
+.segment Data
   __1: .byte 'B', 'W'
   .text "f2"
   .byte 0
   .fill $3d, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -428,34 +441,24 @@ __constant char OFFSET_STRUCT_DEVICESLOT_MODE = 1
 __constant char * const OUT = (char *) 32768
 __constant char SIZEOF_STRUCT_DEVICESLOT = $42
 __constant char SIZEOF_STRUCT_DEVICESLOTSA = $84
-void main()
 char main::$11 // reg byte a 22.0
 char main::$12 // reg byte a 22.0
 char main::$4 // reg byte a 11.0
 __loadstore struct deviceslot main::ds // mem[66]
 char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 9.166666666666666
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 9.166666666666666
 __loadstore struct deviceslot main::s1 // mem[66]
 __loadstore struct deviceslot main::s2 // mem[66]
 __constant struct deviceslotsA *main::slotsA = &main::ssA
 __loadstore volatile struct deviceslotsA main::ssA // mem[132]
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte a [ main::$11 ]
-reg byte a [ main::$12 ]
-reg byte a [ main::$4 ]
-mem[66] [ main::s1 ]
-mem[66] [ main::s2 ]
-mem[132] [ main::ssA ]
-mem[66] [ main::ds ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 798
 
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/590
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-45.prg", type="prg", segments="Program"]
@@ -465,15 +468,26 @@ Score: 798
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_DEVICESLOT = $42
-  .const SIZEOF_STRUCT_DEVICESLOTSA = $84
-  .const OFFSET_STRUCT_DEVICESLOT_MODE = 1
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/590
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_DEVICESLOT = $42
+  .label SIZEOF_STRUCT_DEVICESLOTSA = $84
+  .label OFFSET_STRUCT_DEVICESLOT_MODE = 1
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label slotsA = ssA
+    // variables
+    // variables-zero-page
     .label i = 2
     // deviceslot_t s1 = {'A', 'R', "f1"}
     // [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
@@ -564,17 +578,36 @@ main: {
     rts
   .segment Data
     s1: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     s2: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     ssA: .fill SIZEOF_STRUCT_DEVICESLOTSA, 0
+  .segment Data
     ds: .fill SIZEOF_STRUCT_DEVICESLOT, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   __0: .byte 'A', 'R'
   .text "f1"
   .byte 0
   .fill $3d, 0
+.segment Data
   __1: .byte 'B', 'W'
   .text "f2"
   .byte 0
   .fill $3d, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$11 // reg byte a 22.0
+char main::$12 // reg byte a 22.0
+char main::$4 // reg byte a 11.0
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 9.166666666666666
+
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

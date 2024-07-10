@@ -32,8 +32,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 bool main::$2
 bool main::$3
 number main::$4
@@ -94,6 +92,7 @@ Successful SSA optimization Pass2ConstantIdentification
 if() condition always false - eliminating [2] if(main::w#0<=$ff) goto main::@return
 Successful SSA optimization Pass2ConstantIfs
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -113,7 +112,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::b2
 unsigned int main::w
 
@@ -131,9 +129,6 @@ Uplifting [main] best 30 combination
 Uplifting [] best 30 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test inference of number types using a long sum
-// Currently fails - because the compiler does not handle byte+byte correctly (not truncating the result to 8 bits)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-inference-sum.prg", type="prg", segments="Program"]
@@ -143,16 +138,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inference of number types using a long sum
+// Currently fails - because the compiler does not handle byte+byte correctly (not truncating the result to 8 bits)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const RED = 2
     .const b1 = $fa
     .const b2 = b1+$fa
     .const w = b2+1
     .label screen = $400
     .label BG_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [0] *main::screen = main::w#0 -- _deref_pwuc1=vwuc2 
     lda #<w
     sta screen
@@ -170,7 +177,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -181,7 +189,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::BG_COLOR = (char *) 53280
 __constant const char main::RED = 2
 __constant char main::b1 = $fa
@@ -192,13 +199,11 @@ unsigned int main::w
 __constant unsigned int main::w#0 = main::b2#0+1 // w
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Test inference of number types using a long sum
-// Currently fails - because the compiler does not handle byte+byte correctly (not truncating the result to 8 bits)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-inference-sum.prg", type="prg", segments="Program"]
@@ -208,16 +213,28 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inference of number types using a long sum
+// Currently fails - because the compiler does not handle byte+byte correctly (not truncating the result to 8 bits)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const RED = 2
     .const b1 = $fa
     .const b2 = b1+$fa
     .const w = b2+1
     .label screen = $400
     .label BG_COLOR = $d020
+    // variables
+    // variables-zero-page
     // screen[0] = w
     // [0] *main::screen = main::w#0 -- _deref_pwuc1=vwuc2 
     lda #<w
@@ -234,5 +251,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

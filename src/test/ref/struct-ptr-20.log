@@ -63,8 +63,6 @@ __constant char OFFSET_STRUCT_SETTING_ID = 1
 __constant char OFFSET_STRUCT_SETTING_OFF = 0
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_STRUCT_SETTING = 2
-void __start()
-void main()
 unsigned int main::$0
 unsigned int main::$1
 char *main::$10
@@ -181,6 +179,7 @@ Successful SSA optimization PassNCastSimplification
 Added new block during phi lifting main::@5(between main::@2 and main::@3)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [7] main::idx#8 = main::idx#1
@@ -219,7 +218,6 @@ main::@3: scope:[main]  from main::@2 main::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::idx
 char main::idx#1 // 22.0
 char main::idx#2 // 11.0
@@ -235,35 +233,33 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::setting#2 main::setting#1 ]
 [ main::idx#2 main::idx#5 main::idx#1 ]
-Allocated zp[1]:2 [ main::idx#2 main::idx#5 main::idx#1 ]
-Allocated zp[2]:3 [ main::setting#2 main::setting#1 ]
+Allocated to zp[1]:002 (0x02) [ main::idx#2 main::idx#5 main::idx#1 ] // 49.5
+Allocated to zp[2]:003 (0x03) [ main::setting#2 main::setting#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::setting#2<settings+main::len#0*SIZEOF_STRUCT_SETTING) goto main::@2 [ main::setting#2 main::idx#2 ] (  [ main::setting#2 main::idx#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::idx#2 main::idx#5 main::idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::idx#2 main::idx#5 main::idx#1 ]
 Statement [4] if(0!=*((char *)main::setting#2)) goto main::@3 [ main::setting#2 main::idx#2 ] (  [ main::setting#2 main::idx#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::idx#2 main::idx#5 main::idx#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::idx#2 main::idx#5 main::idx#1 ]
 Statement [5] SCREEN[main::idx#2] = ((char *)main::setting#2)[OFFSET_STRUCT_SETTING_ID] [ main::setting#2 main::idx#2 ] (  [ main::setting#2 main::idx#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] main::setting#1 = main::setting#2 + SIZEOF_STRUCT_SETTING [ main::setting#1 main::idx#5 ] (  [ main::setting#1 main::idx#5 ] { }  ) always clobbers reg byte a 
 Statement [2] if(main::setting#2<settings+main::len#0*SIZEOF_STRUCT_SETTING) goto main::@2 [ main::setting#2 main::idx#2 ] (  [ main::setting#2 main::idx#2 ] { }  ) always clobbers reg byte a 
 Statement [4] if(0!=*((char *)main::setting#2)) goto main::@3 [ main::setting#2 main::idx#2 ] (  [ main::setting#2 main::idx#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] SCREEN[main::idx#2] = ((char *)main::setting#2)[OFFSET_STRUCT_SETTING_ID] [ main::setting#2 main::idx#2 ] (  [ main::setting#2 main::idx#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] main::setting#1 = main::setting#2 + SIZEOF_STRUCT_SETTING [ main::setting#1 main::idx#5 ] (  [ main::setting#1 main::idx#5 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:3 [ main::setting#2 main::setting#1 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ main::idx#2 main::idx#5 main::idx#1 ] : zp[1]:2 , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ main::setting#2 main::setting#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ main::idx#2 main::idx#5 main::idx#1 ] : zp[1]:002 (0x02) , reg byte x , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 49.5: zp[1]:2 [ main::idx#2 main::idx#5 main::idx#1 ] 27.5: zp[2]:3 [ main::setting#2 main::setting#1 ] 
+Uplift Scope [main] 49.5: zp[1]:002 (0x02) [ main::idx#2 main::idx#5 main::idx#1 ] 27.5: zp[2]:003 (0x03) [ main::setting#2 main::setting#1 ] 
 Uplift Scope [Setting] 
 Uplift Scope [] 
 
-Uplifting [main] best 891 combination reg byte x [ main::idx#2 main::idx#5 main::idx#1 ] zp[2]:3 [ main::setting#2 main::setting#1 ] 
+Uplifting [main] best 891 combination reg byte x [ main::idx#2 main::idx#5 main::idx#1 ] zp[2]:003 (0x03) [ main::setting#2 main::setting#1 ] 
 Uplifting [Setting] best 891 combination 
 Uplifting [] best 891 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::setting#2 main::setting#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::setting#2 main::setting#1 ] // 27.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem with conditions using negated struct references
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-20.prg", type="prg", segments="Program"]
@@ -273,14 +269,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_SETTING = 2
-  .const OFFSET_STRUCT_SETTING_ID = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with conditions using negated struct references
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_SETTING = 2
+  .label OFFSET_STRUCT_SETTING_ID = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const len = 3*SIZEOF_STRUCT_SETTING/SIZEOF_STRUCT_SETTING
+    // variables
+    // variables-zero-page
     .label setting = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -345,9 +352,10 @@ main: {
     // [1] phi main::setting#2 = main::setting#1 [phi:main::@3->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   settings: .byte 0, 'a', 1, 'b', 0, 'c'
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -369,7 +377,6 @@ FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_SETTING_ID = 1
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_STRUCT_SETTING = 2
-void main()
 char main::idx
 char main::idx#1 // reg byte x 22.0
 char main::idx#2 // reg byte x 11.0
@@ -377,19 +384,16 @@ char main::idx#5 // reg byte x 16.5
 char main::len
 __constant char main::len#0 = 3*SIZEOF_STRUCT_SETTING/SIZEOF_STRUCT_SETTING // len
 struct Setting *main::setting
-struct Setting *main::setting#1 // setting zp[2]:2 22.0
-struct Setting *main::setting#2 // setting zp[2]:2 5.5
+struct Setting *main::setting#1 // setting zp[2]:002 (0x02) 22.0
+struct Setting *main::setting#2 // setting zp[2]:002 (0x02) 5.5
 __constant const struct Setting settings[] = { { off: 0, id: 'a' }, { off: 1, id: 'b' }, { off: 0, id: 'c' } }
 
-zp[2]:2 [ main::setting#2 main::setting#1 ]
-reg byte x [ main::idx#2 main::idx#5 main::idx#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 771
 
-  // File Comments
-// Demonstrates problem with conditions using negated struct references
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-20.prg", type="prg", segments="Program"]
@@ -399,14 +403,25 @@ Score: 771
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_SETTING = 2
-  .const OFFSET_STRUCT_SETTING_ID = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with conditions using negated struct references
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_SETTING = 2
+  .label OFFSET_STRUCT_SETTING_ID = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const len = 3*SIZEOF_STRUCT_SETTING/SIZEOF_STRUCT_SETTING
+    // variables
+    // variables-zero-page
     .label setting = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -467,7 +482,21 @@ main: {
     // [1] phi main::setting#2 = main::setting#1 [phi:main::@3->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   settings: .byte 0, 'a', 1, 'b', 0, 'c'
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::idx#1 // reg byte x 22.0
+char main::idx#2 // reg byte x 11.0
+char main::idx#5 // reg byte x 16.5
+struct Setting *main::setting#1 // setting zp[2]:002 (0x02) 22.0
+struct Setting *main::setting#2 // setting zp[2]:002 (0x02) 5.5
+
+zp[2]:002 (0x02) [ main::setting#2 main::setting#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

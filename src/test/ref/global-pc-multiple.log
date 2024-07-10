@@ -45,9 +45,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char * const BG_COLOR = (char *)$d021
 __constant char * const RASTER = (char *)$d012
-void __start()
-void incScreen()
-void main()
 bool main::$0
 
 Adding number conversion cast (unumber) $1e in main::$0 = *RASTER < $1e
@@ -79,6 +76,7 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@5
 CALL GRAPH
 Calls in [main] to incScreen:5 
+Calls in [incScreen] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -116,8 +114,6 @@ incScreen::@return: scope:[incScreen]  from incScreen
 
 
 VARIABLE REGISTER WEIGHTS
-void incScreen()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -136,8 +132,6 @@ Uplifting [incScreen] best 347 combination
 Uplifting [] best 347 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test setting the program PC through a #pc directive
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="global-pc-multiple.prg", type="prg", segments="Program"]
@@ -147,12 +141,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test setting the program PC through a #pc directive
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d021
   .label RASTER = $d012
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     jmp __b1
@@ -178,8 +183,14 @@ main: {
     jsr incScreen
     jmp __b1
 }
+  // code segment
+.segment Code
   // incScreen
+// void incScreen()
 incScreen: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] *BG_COLOR = *RASTER -- _deref_pbuc1=_deref_pbuc2 
     lda RASTER
     sta BG_COLOR
@@ -189,7 +200,8 @@ incScreen: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -207,16 +219,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char * const BG_COLOR = (char *) 53281
 __constant char * const RASTER = (char *) 53266
-void incScreen()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 281
 
-  // File Comments
-// Test setting the program PC through a #pc directive
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="global-pc-multiple.prg", type="prg", segments="Program"]
@@ -226,12 +235,23 @@ Score: 281
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test setting the program PC through a #pc directive
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d021
   .label RASTER = $d012
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -256,8 +276,14 @@ main: {
     jsr incScreen
     jmp __b1
 }
+  // code segment
+.segment Code
   // incScreen
+// void incScreen()
 incScreen: {
+    // constants
+    // variables
+    // variables-zero-page
     // *BG_COLOR = *RASTER
     // [5] *BG_COLOR = *RASTER -- _deref_pbuc1=_deref_pbuc2 
     lda RASTER
@@ -267,5 +293,13 @@ incScreen: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

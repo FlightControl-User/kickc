@@ -108,8 +108,6 @@ __constant char TYPEID_SIGNED_CHAR = 2
 __constant char TYPEID_UNSIGNED_INT = 3
 __constant char TYPEID_UNSIGNED_LONG = 5
 __constant char TYPEID_VOID = 0
-void __start()
-void main()
 __constant char * const main::SCREEN = (char *)$400
 char main::idx
 char main::idx#0
@@ -463,6 +461,7 @@ Finalized unsigned number type (char) $1f
 Finalized unsigned number type (char) $21
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -513,7 +512,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::idx
 
 Initial phi equivalence classes
@@ -563,8 +561,6 @@ Uplifting [main] best 219 combination
 Uplifting [] best 219 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test typeid() of the different types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="typeid-simple.prg", type="prg", segments="Program"]
@@ -574,28 +570,39 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const TYPEID_VOID = 0
-  .const TYPEID_CHAR = 1
-  .const TYPEID_SIGNED_CHAR = 2
-  .const TYPEID_UNSIGNED_INT = 3
-  .const TYPEID_INT = 4
-  .const TYPEID_UNSIGNED_LONG = 5
-  .const TYPEID_LONG = 6
-  .const TYPEID_BOOL = 7
-  .const TYPEID_POINTER_CHAR = $11
-  .const TYPEID_POINTER_SIGNED_CHAR = $12
-  .const TYPEID_POINTER_UNSIGNED_INT = $13
-  .const TYPEID_POINTER_INT = $14
-  .const TYPEID_POINTER_UNSIGNED_LONG = $15
-  .const TYPEID_POINTER_LONG = $16
-  .const TYPEID_POINTER_BOOL = $17
-  .const TYPEID_POINTER_PROCEDURE = $1f
-  .const TYPEID_POINTER_POINTER_CHAR = $21
+  // start-assembler
+  // File Comments
+// Test typeid() of the different types
+  // Global constants and variables
+  // constants
+  .label TYPEID_VOID = 0
+  .label TYPEID_CHAR = 1
+  .label TYPEID_SIGNED_CHAR = 2
+  .label TYPEID_UNSIGNED_INT = 3
+  .label TYPEID_INT = 4
+  .label TYPEID_UNSIGNED_LONG = 5
+  .label TYPEID_LONG = 6
+  .label TYPEID_BOOL = 7
+  .label TYPEID_POINTER_CHAR = $11
+  .label TYPEID_POINTER_SIGNED_CHAR = $12
+  .label TYPEID_POINTER_UNSIGNED_INT = $13
+  .label TYPEID_POINTER_INT = $14
+  .label TYPEID_POINTER_UNSIGNED_LONG = $15
+  .label TYPEID_POINTER_LONG = $16
+  .label TYPEID_POINTER_BOOL = $17
+  .label TYPEID_POINTER_PROCEDURE = $1f
+  .label TYPEID_POINTER_POINTER_CHAR = $21
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = TYPEID_VOID -- _deref_pbuc1=vbuc2 
     // Simple types
     lda #TYPEID_VOID
@@ -712,7 +719,8 @@ main: {
     // [35] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -750,17 +758,15 @@ __constant char TYPEID_SIGNED_CHAR = 2
 __constant char TYPEID_UNSIGNED_INT = 3
 __constant char TYPEID_UNSIGNED_LONG = 5
 __constant char TYPEID_VOID = 0
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 char main::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 194
 
-  // File Comments
-// Test typeid() of the different types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="typeid-simple.prg", type="prg", segments="Program"]
@@ -770,28 +776,39 @@ Score: 194
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const TYPEID_VOID = 0
-  .const TYPEID_CHAR = 1
-  .const TYPEID_SIGNED_CHAR = 2
-  .const TYPEID_UNSIGNED_INT = 3
-  .const TYPEID_INT = 4
-  .const TYPEID_UNSIGNED_LONG = 5
-  .const TYPEID_LONG = 6
-  .const TYPEID_BOOL = 7
-  .const TYPEID_POINTER_CHAR = $11
-  .const TYPEID_POINTER_SIGNED_CHAR = $12
-  .const TYPEID_POINTER_UNSIGNED_INT = $13
-  .const TYPEID_POINTER_INT = $14
-  .const TYPEID_POINTER_UNSIGNED_LONG = $15
-  .const TYPEID_POINTER_LONG = $16
-  .const TYPEID_POINTER_BOOL = $17
-  .const TYPEID_POINTER_PROCEDURE = $1f
-  .const TYPEID_POINTER_POINTER_CHAR = $21
+  // start-assembler
+  // File Comments
+// Test typeid() of the different types
+  // Global constants and variables
+  // constants
+  .label TYPEID_VOID = 0
+  .label TYPEID_CHAR = 1
+  .label TYPEID_SIGNED_CHAR = 2
+  .label TYPEID_UNSIGNED_INT = 3
+  .label TYPEID_INT = 4
+  .label TYPEID_UNSIGNED_LONG = 5
+  .label TYPEID_LONG = 6
+  .label TYPEID_BOOL = 7
+  .label TYPEID_POINTER_CHAR = $11
+  .label TYPEID_POINTER_SIGNED_CHAR = $12
+  .label TYPEID_POINTER_UNSIGNED_INT = $13
+  .label TYPEID_POINTER_INT = $14
+  .label TYPEID_POINTER_UNSIGNED_LONG = $15
+  .label TYPEID_POINTER_LONG = $16
+  .label TYPEID_POINTER_BOOL = $17
+  .label TYPEID_POINTER_PROCEDURE = $1f
+  .label TYPEID_POINTER_POINTER_CHAR = $21
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = typeid(void)
     // [0] *main::SCREEN = TYPEID_VOID -- _deref_pbuc1=vbuc2 
     // Simple types
@@ -931,5 +948,13 @@ main: {
     // [35] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -1,7 +1,0 @@
-char b
-__constant char b#0 = 3 // b
-void main()
-__constant char *main::screen = (char *) 1024
-char s
-__constant char s#0 = 1 // s
-

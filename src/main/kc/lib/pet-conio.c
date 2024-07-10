@@ -40,7 +40,7 @@ unsigned char kbhit (void) {
     // char* const CIA1_PORT_B = (char*)0xdc01;
     // *CIA1_PORT_A = 0;
     // return ~*CIA1_PORT_B;
-    return 0;
+    return getch();
 }
 
 // Set the color for the background. The old color setting is returned.

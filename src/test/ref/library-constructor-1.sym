@@ -1,8 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-void __start()
-void main()
-void my_init()
-__loadstore volatile char my_value // zp[1]:2 22.8
-void print()
-
-zp[1]:2 [ my_value ]

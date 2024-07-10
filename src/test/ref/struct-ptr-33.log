@@ -35,8 +35,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_PERSON_NAME = 1
 __constant char SIZEOF_STRUCT_PERSON = $10
-void __start()
-void main()
 char *main::$0
 char *main::$1
 char *main::$2
@@ -102,6 +100,7 @@ Finalized unsigned number type (char) $d
 Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -119,7 +118,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 struct Person *main::person
 
 Initial phi equivalence classes
@@ -138,8 +136,6 @@ Uplifting [main] best 25 combination
 Uplifting [] best 25 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-33.prg", type="prg", segments="Program"]
@@ -149,14 +145,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_PERSON = $10
-  .const OFFSET_STRUCT_PERSON_NAME = 1
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_PERSON = $10
+  .label OFFSET_STRUCT_PERSON_NAME = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label person = persons+SIZEOF_STRUCT_PERSON
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = *((char *)persons+OFFSET_STRUCT_PERSON_NAME+2) -- _deref_pbuc1=_deref_pbuc2 
     lda persons+OFFSET_STRUCT_PERSON_NAME+2
     sta SCREEN
@@ -169,7 +176,7 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   persons: .byte 7
   .text "jesper"
@@ -181,6 +188,7 @@ main: {
   .byte 0
   .fill 7, 0
   .word $7b
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -191,19 +199,17 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_PERSON_NAME = 1
 __constant char SIZEOF_STRUCT_PERSON = $10
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 struct Person *main::person
 __constant struct Person *main::person#1 = persons+SIZEOF_STRUCT_PERSON // person
 __constant struct Person persons[2] = { { id: 7, name: "jesper", age: $141 }, { id: 9, name: "henry", age: $7b } }
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 22
 
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-33.prg", type="prg", segments="Program"]
@@ -213,14 +219,25 @@ Score: 22
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_PERSON = $10
-  .const OFFSET_STRUCT_PERSON_NAME = 1
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_PERSON = $10
+  .label OFFSET_STRUCT_PERSON_NAME = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label person = persons+SIZEOF_STRUCT_PERSON
+    // variables
+    // variables-zero-page
     // SCREEN[0] = person->name[2]
     // [0] *main::SCREEN = *((char *)persons+OFFSET_STRUCT_PERSON_NAME+2) -- _deref_pbuc1=_deref_pbuc2 
     lda persons+OFFSET_STRUCT_PERSON_NAME+2
@@ -234,7 +251,7 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   persons: .byte 7
   .text "jesper"
@@ -246,4 +263,12 @@ main: {
   .byte 0
   .fill 7, 0
   .word $7b
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

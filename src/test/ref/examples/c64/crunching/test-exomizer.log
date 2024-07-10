@@ -68,8 +68,6 @@ __constant char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
 __constant char * const SPRITES_XPOS = (char *)$d000
 __constant char * const SPRITES_YPOS = (char *)$d001
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void main()
 char main::$0
 number main::toSpritePtr1_$0
 unsigned int main::toSpritePtr1_$1
@@ -151,6 +149,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main::toSpritePtr1
 Adding NOP phi() at start of main::toSpritePtr1_@return
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -180,7 +179,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::toSpritePtr1_return
 char *main::toSpritePtr1_sprite
 
@@ -207,10 +205,6 @@ Uplifting [main] best 328 combination
 Uplifting [] best 328 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
-// Exomizer Example
-// https://github.com/p-a/kickass-cruncher-plugins
   // Upstart
   // Commodore 64 PRG executable file - with the cruncher plugin enabled
 .plugin "se.triad.kickass.CruncherPlugins"
@@ -221,11 +215,17 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
+// Exomizer Example
+// https://github.com/p-a/kickass-cruncher-plugins
+  // Global constants and variables
+  // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -239,10 +239,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   // Address to decrunch the sprite to
   .label SPRITE = $2000
   .label SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = SPRITE/$40
+    // variables
+    // variables-zero-page
     // kickasm() {{ :EXO_DECRUNCH(CRUNCHED_SPRITE_END)      }}
     // Decrunch sprite file into memory
     :EXO_DECRUNCH(CRUNCHED_SPRITE_END)
@@ -277,7 +284,7 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // The exomizer decruncher
 EXOMIZER:
@@ -286,6 +293,7 @@ EXOMIZER:
     .const EXO_DECRUNCH_TABLE = $0200
     #import "exomizer_decrunch.asm"
 
+.segment Data
 // Array with crunched data created using inline kickasm
 CRUNCHED_SPRITE:
 .modify MemExomizer(false, true) {
@@ -297,6 +305,7 @@ CRUNCHED_SPRITE:
     }
     CRUNCHED_SPRITE_END:
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp toSpritePtr1
@@ -335,20 +344,16 @@ __constant char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
 __constant char * const SPRITES_XPOS = (char *) 53248
 __constant char * const SPRITES_YPOS = (char *) 53249
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void main()
 char main::toSpritePtr1_return
 __constant char main::toSpritePtr1_return#0 = (char)(unsigned int)SPRITE/$40 // toSpritePtr1_return
 char *main::toSpritePtr1_sprite
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 292
 
-  // File Comments
-// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
-// Exomizer Example
-// https://github.com/p-a/kickass-cruncher-plugins
   // Upstart
   // Commodore 64 PRG executable file - with the cruncher plugin enabled
 .plugin "se.triad.kickass.CruncherPlugins"
@@ -359,11 +364,17 @@ Score: 292
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
+// Exomizer Example
+// https://github.com/p-a/kickass-cruncher-plugins
+  // Global constants and variables
+  // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -377,10 +388,17 @@ Score: 292
   // Address to decrunch the sprite to
   .label SPRITE = $2000
   .label SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = SPRITE/$40
+    // variables
+    // variables-zero-page
     // kickasm
     // kickasm() {{ :EXO_DECRUNCH(CRUNCHED_SPRITE_END)      }}
     // Decrunch sprite file into memory
@@ -415,7 +433,7 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // The exomizer decruncher
 EXOMIZER:
@@ -424,6 +442,7 @@ EXOMIZER:
     .const EXO_DECRUNCH_TABLE = $0200
     #import "exomizer_decrunch.asm"
 
+.segment Data
 // Array with crunched data created using inline kickasm
 CRUNCHED_SPRITE:
 .modify MemExomizer(false, true) {
@@ -434,5 +453,13 @@ CRUNCHED_SPRITE:
                 .byte pic.getSinglecolorByte(x,y)
     }
     CRUNCHED_SPRITE_END:
+
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
 
 

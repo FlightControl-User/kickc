@@ -54,14 +54,14 @@ public class LiveRangeEquivalenceClassSet {
          return equivalenceClass;
       }
       // Not found - create it
-      equivalenceClass = new LiveRangeEquivalenceClass(this);
+      equivalenceClass = new LiveRangeEquivalenceClass(this, program);
       equivalenceClasses.add(equivalenceClass);
       equivalenceClass.addVariable(variable);
       return equivalenceClass;
    }
 
    /**
-    * Consolidates two live range equivalence calsses into one.
+    * Consolidates two live range equivalence classes into one.
     * All variables and live ranges from the other class is added to the first one - and the other one is deleted.
     *
     * @param equivalenceClass The first live range equivalence class.

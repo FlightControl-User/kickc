@@ -1,6 +1,0 @@
-__constant char *SCREEN = (char *) 1024
-__constant char b[3] = { fill( 3, 0) }
-__constant char c[] = { 'c', 'm', 'l' }
-__constant char d[] = "cml"z
-void main()
-

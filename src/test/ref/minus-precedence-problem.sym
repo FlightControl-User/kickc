@@ -1,4 +1,0 @@
-void main()
-__constant const char matrixSize = 8
-__constant const char matrixSizeMask = $ff-matrixSize-1
-

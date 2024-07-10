@@ -101,6 +101,13 @@ public interface SymbolType {
       return null;
    }
 
+   /** #820/50 - Get the type definition of the type, if any */
+   default String getTypeDefName() {
+      return "";
+   }
+
+   default void setTypeDefName(String typeDefName) {}
+
    /**
     * Get the size of the type (in bytes).
     *

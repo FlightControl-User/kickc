@@ -20,8 +20,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char * const main::screen = (char *)$400
 
 Adding number conversion cast (unumber) $28*$a in main::screen[$28*$a] = 'a'
@@ -45,6 +43,7 @@ Finalized unsigned number type (char) $28
 Finalized unsigned number type (char) $a
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -61,7 +60,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -76,8 +74,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that array-indexing by a constant word is turned into a constant pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="derefidx-word-1.prg", type="prg", segments="Program"]
@@ -87,11 +83,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that array-indexing by a constant word is turned into a constant pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *(main::screen+(unsigned int)$28*$a) = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
     sta screen+$28*$a
@@ -101,7 +108,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -110,16 +118,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::screen = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Tests that array-indexing by a constant word is turned into a constant pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="derefidx-word-1.prg", type="prg", segments="Program"]
@@ -129,11 +135,22 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that array-indexing by a constant word is turned into a constant pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // screen[40*10] = 'a'
     // [0] *(main::screen+(unsigned int)$28*$a) = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
@@ -143,5 +160,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

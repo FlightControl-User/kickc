@@ -86,8 +86,6 @@ __constant struct Entry *ENTRIES = (struct Entry *)$1000
 __constant char OFFSET_STRUCT_ENTRY_NEXT = 1
 __constant char OFFSET_STRUCT_ENTRY_VALUE = 0
 __constant char SIZEOF_STRUCT_ENTRY = 3
-void __start()
-void main()
 char *main::$10
 struct Entry **main::$11
 char *main::$12
@@ -255,6 +253,7 @@ Consolidated array index constant in *((struct Entry **)main::entry2#0+OFFSET_ST
 Consolidated array index constant in *((struct Entry **)main::entry1#0+OFFSET_STRUCT_ENTRY_NEXT)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [21] main::entry#4 = main::entry#1
@@ -297,7 +296,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$2 // 22.0
 char main::$3 // 22.0
 char main::$4 // 22.0
@@ -332,14 +330,14 @@ Complete equivalence classes
 [ main::idx#2 ]
 [ main::$4 ]
 [ main::idx#3 ]
-Allocated zp[2]:2 [ main::entry#2 main::entry#1 ]
-Allocated zp[1]:4 [ main::$2 ]
-Allocated zp[1]:5 [ main::$3 ]
-Allocated zp[1]:6 [ main::$4 ]
-Allocated zp[1]:7 [ main::idx#5 main::idx#4 ]
-Allocated zp[1]:8 [ main::idx#3 ]
-Allocated zp[1]:9 [ main::idx#1 ]
-Allocated zp[1]:10 [ main::idx#2 ]
+Allocated to zp[2]:002 (0x02) [ main::entry#2 main::entry#1 ] // 23.692307692307693
+Allocated to zp[1]:004 (0x04) [ main::$2 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$3 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ main::$4 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ main::idx#5 main::idx#4 ] // 19.25
+Allocated to zp[1]:008 (0x08) [ main::idx#3 ] // 16.5
+Allocated to zp[1]:009 (0x09) [ main::idx#1 ] // 11.0
+Allocated to zp[1]:010 (0x0a) [ main::idx#2 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((struct Entry **)ENTRIES+OFFSET_STRUCT_ENTRY_NEXT) = main::entry2#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)ENTRIES) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -348,17 +346,17 @@ Statement [3] *((char *)main::entry2#0) = 2 [ ] (  [ ] { }  ) always clobbers re
 Statement [4] *((struct Entry **)main::entry1#0+OFFSET_STRUCT_ENTRY_NEXT) = (struct Entry *) 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *((char *)main::entry1#0) = 3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] if((struct Entry *)0!=main::entry#2) goto main::@2 [ main::entry#2 main::idx#5 ] (  [ main::entry#2 main::idx#5 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::idx#5 main::idx#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::idx#5 main::idx#4 ]
 Statement [9] main::$2 = '0' + *((char *)main::entry#2) [ main::entry#2 main::idx#5 main::$2 ] (  [ main::entry#2 main::idx#5 main::$2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ main::idx#5 main::idx#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ main::idx#5 main::idx#4 ]
 Statement [12] main::$3 = byte0  ((struct Entry **)main::entry#2)[OFFSET_STRUCT_ENTRY_NEXT] [ main::entry#2 main::idx#1 main::$3 ] (  [ main::entry#2 main::idx#1 main::$3 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ main::idx#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:9 [ main::idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ main::idx#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:009 (0x09) [ main::idx#1 ]
 Statement [15] main::$4 = byte1  ((struct Entry **)main::entry#2)[OFFSET_STRUCT_ENTRY_NEXT] [ main::entry#2 main::idx#2 main::$4 ] (  [ main::entry#2 main::idx#2 main::$4 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ main::idx#2 ]
-Removing always clobbered register reg byte y as potential for zp[1]:10 [ main::idx#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ main::idx#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:010 (0x0a) [ main::idx#2 ]
 Statement [18] main::SCREEN[main::idx#3] = ' ' [ main::entry#2 main::idx#3 ] (  [ main::entry#2 main::idx#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::idx#3 ]
 Statement [20] main::entry#1 = ((struct Entry **)main::entry#2)[OFFSET_STRUCT_ENTRY_NEXT] [ main::entry#1 main::idx#4 ] (  [ main::entry#1 main::idx#4 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [0] *((struct Entry **)ENTRIES+OFFSET_STRUCT_ENTRY_NEXT) = main::entry2#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)ENTRIES) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -372,34 +370,32 @@ Statement [12] main::$3 = byte0  ((struct Entry **)main::entry#2)[OFFSET_STRUCT_
 Statement [15] main::$4 = byte1  ((struct Entry **)main::entry#2)[OFFSET_STRUCT_ENTRY_NEXT] [ main::entry#2 main::idx#2 main::$4 ] (  [ main::entry#2 main::idx#2 main::$4 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [18] main::SCREEN[main::idx#3] = ' ' [ main::entry#2 main::idx#3 ] (  [ main::entry#2 main::idx#3 ] { }  ) always clobbers reg byte a 
 Statement [20] main::entry#1 = ((struct Entry **)main::entry#2)[OFFSET_STRUCT_ENTRY_NEXT] [ main::entry#1 main::idx#4 ] (  [ main::entry#1 main::idx#4 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::entry#2 main::entry#1 ] : zp[2]:2 , 
-Potential registers zp[1]:7 [ main::idx#5 main::idx#4 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[1]:4 [ main::$2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::idx#1 ] : zp[1]:9 , reg byte x , 
-Potential registers zp[1]:5 [ main::$3 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::idx#2 ] : zp[1]:10 , reg byte x , 
-Potential registers zp[1]:6 [ main::$4 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::idx#3 ] : zp[1]:8 , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ main::entry#2 main::entry#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:007 (0x07) [ main::idx#5 main::idx#4 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ main::$2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::idx#1 ] : zp[1]:009 (0x09) , reg byte x , 
+Potential registers zp[1]:005 (0x05) [ main::$3 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::idx#2 ] : zp[1]:010 (0x0a) , reg byte x , 
+Potential registers zp[1]:006 (0x06) [ main::$4 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::idx#3 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 23.69: zp[2]:2 [ main::entry#2 main::entry#1 ] 22: zp[1]:4 [ main::$2 ] 22: zp[1]:5 [ main::$3 ] 22: zp[1]:6 [ main::$4 ] 19.25: zp[1]:7 [ main::idx#5 main::idx#4 ] 16.5: zp[1]:8 [ main::idx#3 ] 11: zp[1]:9 [ main::idx#1 ] 11: zp[1]:10 [ main::idx#2 ] 
+Uplift Scope [main] 23.69: zp[2]:002 (0x02) [ main::entry#2 main::entry#1 ] 22: zp[1]:004 (0x04) [ main::$2 ] 22: zp[1]:005 (0x05) [ main::$3 ] 22: zp[1]:006 (0x06) [ main::$4 ] 19.25: zp[1]:007 (0x07) [ main::idx#5 main::idx#4 ] 16.5: zp[1]:008 (0x08) [ main::idx#3 ] 11: zp[1]:009 (0x09) [ main::idx#1 ] 11: zp[1]:010 (0x0a) [ main::idx#2 ] 
 Uplift Scope [Entry] 
 Uplift Scope [] 
 
-Uplifting [main] best 1535 combination zp[2]:2 [ main::entry#2 main::entry#1 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] reg byte a [ main::$4 ] reg byte x [ main::idx#5 main::idx#4 ] zp[1]:8 [ main::idx#3 ] zp[1]:9 [ main::idx#1 ] zp[1]:10 [ main::idx#2 ] 
+Uplifting [main] best 1535 combination zp[2]:002 (0x02) [ main::entry#2 main::entry#1 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] reg byte a [ main::$4 ] reg byte x [ main::idx#5 main::idx#4 ] zp[1]:008 (0x08) [ main::idx#3 ] zp[1]:009 (0x09) [ main::idx#1 ] zp[1]:010 (0x0a) [ main::idx#2 ] 
 Limited combination testing to 100 combinations of 1536 possible.
 Uplifting [Entry] best 1535 combination 
 Uplifting [] best 1535 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ main::idx#3 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::idx#3 ]
 Uplifting [main] best 1445 combination reg byte x [ main::idx#3 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ main::idx#1 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ main::idx#1 ]
 Uplifting [main] best 1355 combination reg byte x [ main::idx#1 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ main::idx#2 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ main::idx#2 ]
 Uplifting [main] best 1265 combination reg byte x [ main::idx#2 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - simple linked list implemented using pointers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-5.prg", type="prg", segments="Program"]
@@ -409,17 +405,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_ENTRY = 3
-  .const OFFSET_STRUCT_ENTRY_NEXT = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - simple linked list implemented using pointers
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_ENTRY = 3
+  .label OFFSET_STRUCT_ENTRY_NEXT = 1
   .label ENTRIES = $1000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // Run through the linked list
     .label SCREEN = $400
     .label entry1 = ENTRIES+1*SIZEOF_STRUCT_ENTRY
     .label entry2 = ENTRIES+2*SIZEOF_STRUCT_ENTRY
+    // variables
+    // variables-zero-page
     .label entry = 2
     // [0] *((struct Entry **)ENTRIES+OFFSET_STRUCT_ENTRY_NEXT) = main::entry2#0 -- _deref_qssc1=pssc2 
     lda #<entry2
@@ -514,7 +521,8 @@ main: {
     // [6] phi main::entry#2 = main::entry#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -531,14 +539,13 @@ FINAL SYMBOL TABLE
 __constant struct Entry *ENTRIES = (struct Entry *) 4096
 __constant char OFFSET_STRUCT_ENTRY_NEXT = 1
 __constant char SIZEOF_STRUCT_ENTRY = 3
-void main()
 char main::$2 // reg byte a 22.0
 char main::$3 // reg byte a 22.0
 char main::$4 // reg byte a 22.0
 __constant char * const main::SCREEN = (char *) 1024
 struct Entry *main::entry
-struct Entry *main::entry#1 // entry zp[2]:2 22.0
-struct Entry *main::entry#2 // entry zp[2]:2 1.6923076923076923
+struct Entry *main::entry#1 // entry zp[2]:002 (0x02) 22.0
+struct Entry *main::entry#2 // entry zp[2]:002 (0x02) 1.6923076923076923
 struct Entry *main::entry0
 struct Entry *main::entry1
 __constant struct Entry *main::entry1#0 = ENTRIES+1*SIZEOF_STRUCT_ENTRY // entry1
@@ -551,21 +558,12 @@ char main::idx#3 // reg byte x 16.5
 char main::idx#4 // reg byte x 11.0
 char main::idx#5 // reg byte x 8.25
 
-zp[2]:2 [ main::entry#2 main::entry#1 ]
-reg byte x [ main::idx#5 main::idx#4 ]
-reg byte a [ main::$2 ]
-reg byte x [ main::idx#1 ]
-reg byte a [ main::$3 ]
-reg byte x [ main::idx#2 ]
-reg byte a [ main::$4 ]
-reg byte x [ main::idx#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1203
 
-  // File Comments
-// Minimal struct - simple linked list implemented using pointers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-5.prg", type="prg", segments="Program"]
@@ -575,17 +573,28 @@ Score: 1203
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_ENTRY = 3
-  .const OFFSET_STRUCT_ENTRY_NEXT = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - simple linked list implemented using pointers
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_ENTRY = 3
+  .label OFFSET_STRUCT_ENTRY_NEXT = 1
   .label ENTRIES = $1000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // Run through the linked list
     .label SCREEN = $400
     .label entry1 = ENTRIES+1*SIZEOF_STRUCT_ENTRY
     .label entry2 = ENTRIES+2*SIZEOF_STRUCT_ENTRY
+    // variables
+    // variables-zero-page
     .label entry = 2
     // entry0->next = entry2
     // [0] *((struct Entry **)ENTRIES+OFFSET_STRUCT_ENTRY_NEXT) = main::entry2#0 -- _deref_qssc1=pssc2 
@@ -694,5 +703,24 @@ main: {
     // [6] phi main::entry#2 = main::entry#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$2 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+char main::$4 // reg byte a 22.0
+struct Entry *main::entry#1 // entry zp[2]:002 (0x02) 22.0
+struct Entry *main::entry#2 // entry zp[2]:002 (0x02) 1.6923076923076923
+char main::idx#1 // reg byte x 11.0
+char main::idx#2 // reg byte x 11.0
+char main::idx#3 // reg byte x 16.5
+char main::idx#4 // reg byte x 11.0
+char main::idx#5 // reg byte x 8.25
+
+zp[2]:002 (0x02) [ main::entry#2 main::entry#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

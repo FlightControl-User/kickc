@@ -1,6 +1,0 @@
-void bne(char jsr)
-char bne::jsr
-__constant char * const lda = (char *) 1024
-void main()
-__constant char main::jmp = 1
-

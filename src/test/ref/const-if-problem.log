@@ -53,11 +53,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char *SCREEN = (char *)$400
-void __start()
 __constant char cc = 'b'
-void doit()
-void doit2()
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'a'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = cc
@@ -97,6 +93,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -117,7 +114,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -132,8 +128,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Constant if() contains call to (unused) function - should be optimized away
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-if-problem.prg", type="prg", segments="Program"]
@@ -143,11 +137,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Constant if() contains call to (unused) function - should be optimized away
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -160,7 +165,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -172,15 +178,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char *SCREEN = (char *) 1024
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Constant if() contains call to (unused) function - should be optimized away
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-if-problem.prg", type="prg", segments="Program"]
@@ -190,11 +194,22 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Constant if() contains call to (unused) function - should be optimized away
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
     // SCREEN[0] = 'a'
     // [1] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
@@ -205,5 +220,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

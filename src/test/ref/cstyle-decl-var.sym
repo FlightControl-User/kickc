@@ -1,4 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-char idx
-void main()
-

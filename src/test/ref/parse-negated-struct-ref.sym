@@ -1,6 +1,0 @@
-__loadstore volatile struct A aa = { b: 1 } // mem[1]
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-__constant struct A *main::a = &aa
-
-mem[1] [ aa ]

@@ -140,9 +140,6 @@ __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRLSBTRIG = 0
 __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
 __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
 __constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-void __start()
-void main()
-void memcpy_dma4(char dest_bank , void *dest , char src_bank , void *src , unsigned int num)
 void *memcpy_dma4::dest
 void *memcpy_dma4::dest#0
 void *memcpy_dma4::dest#1
@@ -161,7 +158,6 @@ char memcpy_dma4::src_bank
 char memcpy_dma4::src_bank#0
 char memcpy_dma4::src_bank#1
 __loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 char memoryRemap::$1
 char memoryRemap::$2
 number memoryRemap::$3
@@ -334,6 +330,8 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to memoryRemap:1 memcpy_dma4:3 
+Calls in [memoryRemap] to 
+Calls in [memcpy_dma4] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -389,8 +387,6 @@ memcpy_dma4::@return: scope:[memcpy_dma4]  from memcpy_dma4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void memcpy_dma4(char dest_bank , void *dest , char src_bank , void *src , unsigned int num)
 void *memcpy_dma4::dest
 char memcpy_dma4::dest_bank
 char memcpy_dma4::dmaMode
@@ -399,7 +395,6 @@ unsigned int memcpy_dma4::num
 void *memcpy_dma4::src
 char memcpy_dma4::src_bank
 __loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // 2.75
 unsigned int memoryRemap::lowerPageOffset
 char memoryRemap::remapBlocks
@@ -422,12 +417,12 @@ Complete equivalence classes
 [ memoryRemap::zVal ]
 [ memcpy_dma4::dmaMode#0 ]
 [ memcpy_dma_command4 ]
-Allocated zp[1]:2 [ memoryRemap::zVal ]
-Allocated zp[1]:3 [ memoryRemap::yVal ]
-Allocated zp[1]:4 [ memoryRemap::xVal ]
-Allocated zp[1]:5 [ memoryRemap::aVal ]
-Allocated zp[1]:6 [ memcpy_dma4::dmaMode#0 ]
-Allocated mem[12] [ memcpy_dma_command4 ]
+Allocated to zp[1]:002 (0x02) [ memoryRemap::zVal ] // 11.0
+Allocated to zp[1]:003 (0x03) [ memoryRemap::yVal ] // 5.5
+Allocated to zp[1]:004 (0x04) [ memoryRemap::xVal ] // 3.6666666666666665
+Allocated to zp[1]:005 (0x05) [ memoryRemap::aVal ] // 2.75
+Allocated to zp[1]:006 (0x06) [ memcpy_dma4::dmaMode#0 ] // 2.0
+Allocated to mem[12] [ memcpy_dma_command4 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] memoryRemap::aVal = 0 [ memoryRemap::aVal ] ( memoryRemap:1 [ memcpy_dma_command4 memoryRemap::aVal ] { }  ) always clobbers reg byte z 
 Statement [6] memoryRemap::xVal = 0 [ memoryRemap::aVal memoryRemap::xVal ] ( memoryRemap:1 [ memcpy_dma_command4 memoryRemap::aVal memoryRemap::xVal ] { }  ) always clobbers reg byte z 
@@ -435,9 +430,9 @@ Statement [7] memoryRemap::yVal = 0 [ memoryRemap::aVal memoryRemap::xVal memory
 Statement [8] memoryRemap::zVal = 0 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::zVal ] ( memoryRemap:1 [ memcpy_dma_command4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::zVal ] { }  ) always clobbers reg byte z 
 Statement asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [12] *((unsigned int *)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_COUNT) = memcpy_dma4::num#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ memcpy_dma4::dmaMode#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ memcpy_dma4::dmaMode#0 ]
 Statement [13] *((char *)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK) = memcpy_dma4::src_bank#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
-Removing always clobbered register reg byte z as potential for zp[1]:6 [ memcpy_dma4::dmaMode#0 ]
+Removing always clobbered register reg byte z as potential for zp[1]:006 (0x06) [ memcpy_dma4::dmaMode#0 ]
 Statement [14] *((char **)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC) = (char *)memcpy_dma4::src#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte a 
 Statement [15] *((char *)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK) = memcpy_dma4::dest_bank#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
 Statement [16] *((char **)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST) = (char *)memcpy_dma4::dest#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte a 
@@ -461,16 +456,16 @@ Statement [18] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB) = 0 [ memcpy_dma4
 Statement [19] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK) = 0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
 Statement [20] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB) = byte1 &memcpy_dma_command4 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
 Statement [21] *((char *)DMA) = byte0 &memcpy_dma_command4 [ memcpy_dma4::dmaMode#0 ] ( memcpy_dma4:3 [ memcpy_dma4::dmaMode#0 ] { }  ) always clobbers reg byte z 
-Potential registers zp[1]:5 [ memoryRemap::aVal ] : zp[1]:5 , 
-Potential registers zp[1]:4 [ memoryRemap::xVal ] : zp[1]:4 , 
-Potential registers zp[1]:3 [ memoryRemap::yVal ] : zp[1]:3 , 
-Potential registers zp[1]:2 [ memoryRemap::zVal ] : zp[1]:2 , 
-Potential registers zp[1]:6 [ memcpy_dma4::dmaMode#0 ] : zp[1]:6 , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ memoryRemap::aVal ] : zp[1]:005 (0x05) , 
+Potential registers zp[1]:004 (0x04) [ memoryRemap::xVal ] : zp[1]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ memoryRemap::yVal ] : zp[1]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ memoryRemap::zVal ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:006 (0x06) [ memcpy_dma4::dmaMode#0 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
 Potential registers mem[12] [ memcpy_dma_command4 ] : mem[12] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memoryRemap] 11: zp[1]:2 [ memoryRemap::zVal ] 5.5: zp[1]:3 [ memoryRemap::yVal ] 3.67: zp[1]:4 [ memoryRemap::xVal ] 2.75: zp[1]:5 [ memoryRemap::aVal ] 
-Uplift Scope [memcpy_dma4] 2: zp[1]:6 [ memcpy_dma4::dmaMode#0 ] 
+Uplift Scope [memoryRemap] 11: zp[1]:002 (0x02) [ memoryRemap::zVal ] 5.5: zp[1]:003 (0x03) [ memoryRemap::yVal ] 3.67: zp[1]:004 (0x04) [ memoryRemap::xVal ] 2.75: zp[1]:005 (0x05) [ memoryRemap::aVal ] 
+Uplift Scope [memcpy_dma4] 2: zp[1]:006 (0x06) [ memcpy_dma4::dmaMode#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -482,7 +477,7 @@ Uplift Scope [DMA_LIST_F018B]
 Uplift Scope [main] 
 Uplift Scope [] 0: mem[12] [ memcpy_dma_command4 ] 
 
-Uplifting [memoryRemap] best 173 combination zp[1]:2 [ memoryRemap::zVal ] zp[1]:3 [ memoryRemap::yVal ] zp[1]:4 [ memoryRemap::xVal ] zp[1]:5 [ memoryRemap::aVal ] 
+Uplifting [memoryRemap] best 173 combination zp[1]:002 (0x02) [ memoryRemap::zVal ] zp[1]:003 (0x03) [ memoryRemap::yVal ] zp[1]:004 (0x04) [ memoryRemap::xVal ] zp[1]:005 (0x05) [ memoryRemap::aVal ] 
 Uplifting [memcpy_dma4] best 167 combination reg byte x [ memcpy_dma4::dmaMode#0 ] 
 Uplifting [MOS6526_CIA] best 167 combination 
 Uplifting [MOS6569_VICII] best 167 combination 
@@ -494,27 +489,16 @@ Uplifting [DMA_LIST_F018A] best 167 combination
 Uplifting [DMA_LIST_F018B] best 167 combination 
 Uplifting [main] best 167 combination 
 Uplifting [] best 167 combination mem[12] [ memcpy_dma_command4 ] 
-Attempting to uplift remaining variables inzp[1]:2 [ memoryRemap::zVal ]
-Uplifting [memoryRemap] best 167 combination zp[1]:2 [ memoryRemap::zVal ] 
-Attempting to uplift remaining variables inzp[1]:3 [ memoryRemap::yVal ]
-Uplifting [memoryRemap] best 167 combination zp[1]:3 [ memoryRemap::yVal ] 
-Attempting to uplift remaining variables inzp[1]:4 [ memoryRemap::xVal ]
-Uplifting [memoryRemap] best 167 combination zp[1]:4 [ memoryRemap::xVal ] 
-Attempting to uplift remaining variables inzp[1]:5 [ memoryRemap::aVal ]
-Uplifting [memoryRemap] best 167 combination zp[1]:5 [ memoryRemap::aVal ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ memoryRemap::zVal ]
+Uplifting [memoryRemap] best 167 combination zp[1]:002 (0x02) [ memoryRemap::zVal ] 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ memoryRemap::yVal ]
+Uplifting [memoryRemap] best 167 combination zp[1]:003 (0x03) [ memoryRemap::yVal ] 
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ memoryRemap::xVal ]
+Uplifting [memoryRemap] best 167 combination zp[1]:004 (0x04) [ memoryRemap::xVal ] 
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ memoryRemap::aVal ]
+Uplifting [memoryRemap] best 167 combination zp[1]:005 (0x05) [ memoryRemap::aVal ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// MEGA65 DMA test using 4MB version
-// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
-/// @file
-/// Functions for using the F018 DMA for very fast copying or filling of memory
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -528,25 +512,45 @@ ASSEMBLER BEFORE OPTIMIZATION
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// MEGA65 DMA test using 4MB version
+// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
+/// @file
+/// Functions for using the F018 DMA for very fast copying or filling of memory
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// DMA command copy
-  .const DMA_COMMAND_COPY = 0
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+  .label DMA_COMMAND_COPY = 0
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
   /// DMAgic F018 Controller
   .label DMA = $d700
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call memoryRemap
     // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
     jsr memoryRemap
@@ -564,6 +568,8 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
@@ -591,6 +597,9 @@ main: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aVal = 5
     .label xVal = 4
     .label yVal = 3
@@ -624,6 +633,8 @@ memoryRemap: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // memcpy_dma4
 // Copy a memory block anywhere in first 4MB memory space using MEGA65 DMagic DMA
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
@@ -634,11 +645,14 @@ memoryRemap: {
 // - num The number of bytes to copy
 // void memcpy_dma4(char dest_bank, void *dest, char src_bank, void *src, unsigned int num)
 memcpy_dma4: {
+    // constants
     .const dest_bank = 0
     .const src_bank = 0
     .const num = $18*$50
     .label dest = DEFAULT_SCREEN
     .label src = DEFAULT_SCREEN+$50
+    // variables
+    // variables-zero-page
     // [11] memcpy_dma4::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
@@ -691,7 +705,7 @@ memcpy_dma4: {
     // [23] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
@@ -700,6 +714,7 @@ memcpy_dma4: {
   .word 0
   .byte 0, 0
   .word 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -734,8 +749,6 @@ __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
 __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
 __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
 __constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-void main()
-void memcpy_dma4(char dest_bank , void *dest , char src_bank , void *src , unsigned int num)
 void *memcpy_dma4::dest
 __constant void *memcpy_dma4::dest#0 = (void *)DEFAULT_SCREEN // dest
 char memcpy_dma4::dest_bank
@@ -749,37 +762,20 @@ __constant void *memcpy_dma4::src#0 = (void *)DEFAULT_SCREEN+$50 // src
 char memcpy_dma4::src_bank
 __constant char memcpy_dma4::src_bank#0 = 0 // src_bank
 __loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-__loadstore volatile char memoryRemap::aVal // zp[1]:5 2.75
+__loadstore volatile char memoryRemap::aVal // zp[1]:005 (0x05) 2.75
 unsigned int memoryRemap::lowerPageOffset
 char memoryRemap::remapBlocks
 unsigned int memoryRemap::upperPageOffset
-__loadstore volatile char memoryRemap::xVal // zp[1]:4 3.6666666666666665
-__loadstore volatile char memoryRemap::yVal // zp[1]:3 5.5
-__loadstore volatile char memoryRemap::zVal // zp[1]:2 11.0
+__loadstore volatile char memoryRemap::xVal // zp[1]:004 (0x04) 3.6666666666666665
+__loadstore volatile char memoryRemap::yVal // zp[1]:003 (0x03) 5.5
+__loadstore volatile char memoryRemap::zVal // zp[1]:002 (0x02) 11.0
 
-zp[1]:5 [ memoryRemap::aVal ]
-zp[1]:4 [ memoryRemap::xVal ]
-zp[1]:3 [ memoryRemap::yVal ]
-zp[1]:2 [ memoryRemap::zVal ]
-reg byte x [ memcpy_dma4::dmaMode#0 ]
-mem[12] [ memcpy_dma_command4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 143
 
-  // File Comments
-// MEGA65 DMA test using 4MB version
-// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
-/// @file
-/// Functions for using the F018 DMA for very fast copying or filling of memory
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -793,25 +789,45 @@ Score: 143
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// MEGA65 DMA test using 4MB version
+// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
+/// @file
+/// Functions for using the F018 DMA for very fast copying or filling of memory
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// DMA command copy
-  .const DMA_COMMAND_COPY = 0
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+  .label DMA_COMMAND_COPY = 0
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
   /// DMAgic F018 Controller
   .label DMA = $d700
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // memoryRemap(0,0,0)
     // [1] call memoryRemap
     // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
@@ -827,6 +843,8 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
@@ -854,6 +872,9 @@ main: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aVal = 5
     .label xVal = 4
     .label yVal = 3
@@ -887,6 +908,8 @@ memoryRemap: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // memcpy_dma4
 // Copy a memory block anywhere in first 4MB memory space using MEGA65 DMagic DMA
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
@@ -897,11 +920,14 @@ memoryRemap: {
 // - num The number of bytes to copy
 // void memcpy_dma4(char dest_bank, void *dest, char src_bank, void *src, unsigned int num)
 memcpy_dma4: {
+    // constants
     .const dest_bank = 0
     .const src_bank = 0
     .const num = $18*$50
     .label dest = DEFAULT_SCREEN
     .label src = DEFAULT_SCREEN+$50
+    // variables
+    // variables-zero-page
     // char dmaMode = DMA->EN018B
     // [11] memcpy_dma4::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
     // Remember current F018 A/B mode
@@ -964,7 +990,7 @@ memcpy_dma4: {
     // [23] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
@@ -973,4 +999,21 @@ memcpy_dma4: {
   .word 0
   .byte 0, 0
   .word 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char memcpy_dma4::dmaMode#0 // reg byte x 2.0
+__loadstore volatile char memoryRemap::aVal // zp[1]:005 (0x05) 2.75
+__loadstore volatile char memoryRemap::xVal // zp[1]:004 (0x04) 3.6666666666666665
+__loadstore volatile char memoryRemap::yVal // zp[1]:003 (0x03) 5.5
+__loadstore volatile char memoryRemap::zVal // zp[1]:002 (0x02) 11.0
+
+zp[1]:005 (0x05) [ memoryRemap::aVal ]
+zp[1]:004 (0x04) [ memoryRemap::xVal ]
+zp[1]:003 (0x03) [ memoryRemap::yVal ]
+zp[1]:002 (0x02) [ memoryRemap::zVal ]
+
+Maximum zeropage register consumed: 5 (0x5)
+
 

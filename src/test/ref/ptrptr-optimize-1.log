@@ -42,11 +42,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char **main::pscreen = &main::screen
 __loadstore char * volatile main::screen
-void sub(char ch , char **dst)
 char sub::ch
 char sub::ch#0
 char sub::ch#1
@@ -83,6 +80,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to sub:1 sub:3 
+Calls in [sub] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -116,9 +114,7 @@ sub::@return: scope:[sub]  from sub
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore char * volatile main::screen // 20.0
-void sub(char ch , char **dst)
 char sub::ch
 char sub::ch#2 // 11.0
 char **sub::dst
@@ -129,26 +125,24 @@ Added variable main::screen to live range equivalence class [ main::screen ]
 Complete equivalence classes
 [ sub::ch#2 ]
 [ main::screen ]
-Allocated zp[2]:2 [ main::screen ]
-Allocated zp[1]:4 [ sub::ch#2 ]
+Allocated to zp[2]:002 (0x02) [ main::screen ] // 20.0
+Allocated to zp[1]:004 (0x04) [ sub::ch#2 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::screen = (char *) 1024 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] *(*main::pscreen) = sub::ch#2 [ ] ( sub:1 [ ] { }  sub:3 [ ] { }  ) always clobbers reg byte y 
-Potential registers zp[1]:4 [ sub::ch#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ main::screen ] : zp[2]:2 , 
+Potential registers zp[1]:004 (0x04) [ sub::ch#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ main::screen ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 20: zp[2]:2 [ main::screen ] 
-Uplift Scope [sub] 11: zp[1]:4 [ sub::ch#2 ] 
+Uplift Scope [main] 20: zp[2]:002 (0x02) [ main::screen ] 
+Uplift Scope [sub] 11: zp[1]:004 (0x04) [ sub::ch#2 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 88 combination zp[2]:2 [ main::screen ] 
+Uplifting [main] best 88 combination zp[2]:002 (0x02) [ main::screen ] 
 Uplifting [sub] best 79 combination reg byte a [ sub::ch#2 ] 
 Uplifting [] best 79 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests optimization of constant pointers to pointers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ptrptr-optimize-1.prg", type="prg", segments="Program"]
@@ -158,11 +152,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests optimization of constant pointers to pointers
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label pscreen = screen
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [0] main::screen = (char *) 1024 -- pbuz1=pbuc1 
     lda #<$400
@@ -192,9 +197,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // sub
 // void sub(__register(A) char ch, char **dst)
 sub: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] *(*main::pscreen) = sub::ch#2 -- _deref_(_deref_qbuc1)=vbuaa 
     ldy.z main.pscreen
     sty.z $fe
@@ -213,7 +223,8 @@ sub: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -230,23 +241,18 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char **main::pscreen = &main::screen
-__loadstore char * volatile main::screen // zp[2]:2 20.0
-void sub(char ch , char **dst)
+__loadstore char * volatile main::screen // zp[2]:002 (0x02) 20.0
 char sub::ch
 char sub::ch#2 // reg byte a 11.0
 char **sub::dst
 
-reg byte a [ sub::ch#2 ]
-zp[2]:2 [ main::screen ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 70
 
-  // File Comments
-// Tests optimization of constant pointers to pointers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ptrptr-optimize-1.prg", type="prg", segments="Program"]
@@ -256,11 +262,22 @@ Score: 70
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests optimization of constant pointers to pointers
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label pscreen = screen
+    // variables
+    // variables-zero-page
     .label screen = 2
     // byte* screen = (char*)0x400
     // [0] main::screen = (char *) 1024 -- pbuz1=pbuc1 
@@ -287,9 +304,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // sub
 // void sub(__register(A) char ch, char **dst)
 sub: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(*dst)++ = ch
     // [6] *(*main::pscreen) = sub::ch#2 -- _deref_(_deref_qbuc1)=vbuaa 
     ldy.z main.pscreen
@@ -309,5 +331,16 @@ sub: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore char * volatile main::screen // zp[2]:002 (0x02) 20.0
+char sub::ch#2 // reg byte a 11.0
+
+zp[2]:002 (0x02) [ main::screen ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

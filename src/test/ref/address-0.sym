@@ -1,6 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-void __start()
-__loadstore char i // !zp[-1]:2 zp[1]:2 84.49999999999999
-void main()
-
-zp[1]:2 [ i ]

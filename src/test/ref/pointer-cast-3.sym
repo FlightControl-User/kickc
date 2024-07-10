@@ -1,4 +1,0 @@
-void main()
-__constant signed char main::sb = $ff
-__constant signed char * const main::sb_screen = (signed char *) 1024
-

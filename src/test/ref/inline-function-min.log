@@ -78,8 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 char main::$0
 char main::$1
 char main::$2
@@ -204,6 +202,7 @@ Adding NOP phi() at start of main::sum2_@return
 Adding NOP phi() at start of main::sum3
 Adding NOP phi() at start of main::sum3_@return
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -245,7 +244,6 @@ main::@return: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::sum1_a
 char main::sum1_b
 char main::sum1_return
@@ -271,8 +269,6 @@ Uplifting [main] best 126 combination
 Uplifting [] best 126 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test minimal inline function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-function-min.prg", type="prg", segments="Program"]
@@ -282,11 +278,20 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test minimal inline function
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sum1_a = 2
     .const sum1_b = 1
     .const sum2_a = $a
@@ -296,6 +301,8 @@ main: {
     .const sum1_return = sum1_a+sum1_b
     .const sum2_return = sum2_a+sum2_b
     .const sum3_return = sum3_a+sum3_b
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::sum1 [phi:main->main::sum1]
   sum1_from_main:
     jmp sum1
@@ -335,7 +342,8 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp sum1
@@ -360,7 +368,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 char main::sum1_a
 __constant char main::sum1_a#0 = 2 // sum1_a
 char main::sum1_b
@@ -382,12 +389,11 @@ __constant char main::sum3_return#0 = main::sum3_a#0+main::sum3_b#0 // sum3_retu
 __constant char *screen = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Test minimal inline function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-function-min.prg", type="prg", segments="Program"]
@@ -397,11 +403,20 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test minimal inline function
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sum1_a = 2
     .const sum1_b = 1
     .const sum2_a = $a
@@ -411,6 +426,8 @@ main: {
     .const sum1_return = sum1_a+sum1_b
     .const sum2_return = sum2_a+sum2_b
     .const sum3_return = sum3_a+sum3_b
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::sum1 [phi:main->main::sum1]
     // main::sum1
     // main::@1
@@ -437,5 +454,13 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

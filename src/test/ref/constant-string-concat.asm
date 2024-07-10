@@ -1,4 +1,3 @@
-// Concatenates string constants in different ways
   // Commodore 64 PRG executable file
 .file [name="constant-string-concat.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,21 +6,47 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Concatenates string constants in different ways
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    ldx #0
-  __b1:
-    // SCREEN[i] = s[i]
-    lda s,x
-    sta SCREEN,x
-    // for( byte i: 0..7)
-    inx
-    cpx #8
-    bne __b1
-    // }
-    rts
-  .segment Data
-    s: .text "camelot"
-    .byte 0
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [1] phi from main to main::@1 [phi:main->main::@1]
+  // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
+  ldx #0
+  // [1] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
+  // [1] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
+  // main::@1
+__b1:
+  // [2] main::SCREEN[main::i#2] = main::s[main::i#2] -- pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx 
+  lda s,x
+  sta SCREEN,x
+  // [3] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
+  inx
+  // [4] if(main::i#1!=8) goto main::@1 -- vbuxx_neq_vbuc1_then_la1 
+  cpx #8
+  bne __b1
+  // main::@return
+  // [5] return 
+  rts
+.segment Data
+  s: .text "camelot"
+  .byte 0
 }
+
+    // File Data Internal or Ignore
+

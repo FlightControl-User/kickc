@@ -1,3 +1,0 @@
-__constant char *BG_COLOR = (char *) 53280
-void main()
-

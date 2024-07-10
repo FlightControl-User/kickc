@@ -40,8 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 number main::$0
 char *main::$1
 bool main::$2
@@ -898,6 +896,7 @@ Adding NOP phi() at start of main::@3_9
 Adding NOP phi() at start of main::@1_10
 Adding NOP phi() at start of main::@3_10
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -1301,7 +1300,6 @@ main::@return: scope:[main]  from main::@2_120
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::line
 char main::x
 
@@ -1438,8 +1436,6 @@ Uplifting [main] best 1125 combination
 Uplifting [] best 1125 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Fills the screen using two unrolled ranged for()-loops
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unroll-screenfill-for-double.prg", type="prg", segments="Program"]
@@ -1449,11 +1445,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Fills the screen using two unrolled ranged for()-loops
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -2186,7 +2193,8 @@ main: {
     // [122] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -2548,18 +2556,16 @@ Removing instruction lda #$a
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::SCREEN = (char *) 1024
 char main::line
 char main::x
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 512
 
-  // File Comments
-// Fills the screen using two unrolled ranged for()-loops
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unroll-screenfill-for-double.prg", type="prg", segments="Program"]
@@ -2569,11 +2575,22 @@ Score: 512
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Fills the screen using two unrolled ranged for()-loops
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // main::@1
     // (SCREEN+line*40)[x] = x
     // [1] *main::SCREEN = 0 -- _deref_pbuc1=vbuc2 
@@ -2954,5 +2971,13 @@ main: {
     // [122] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

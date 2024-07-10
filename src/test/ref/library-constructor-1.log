@@ -48,11 +48,7 @@ __start::@return: scope:[__start]  from __start::@3
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-void my_init()
 __loadstore volatile char my_value
-void print()
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -64,7 +60,9 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [__start] to my_init:2 main:5 
+Calls in [my_init] to 
 Calls in [main] to print:11 
+Calls in [print] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -120,42 +118,35 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-void my_init()
 __loadstore volatile char my_value // 22.8
-void print()
 
 Initial phi equivalence classes
 Added variable my_value to live range equivalence class [ my_value ]
 Complete equivalence classes
 [ my_value ]
-Allocated zp[1]:2 [ my_value ]
+Allocated to zp[1]:002 (0x02) [ my_value ] // 22.8
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] my_value = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] my_value = '*' [ my_value ] (  [ my_value ] { }  my_init:2 [ my_value ] { }  ) always clobbers reg byte a 
 Statement [11] *SCREEN = my_value [ ] ( main:4::print:9 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ my_value ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ my_value ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 22.8: zp[1]:2 [ my_value ] 
+Uplift Scope [] 22.8: zp[1]:002 (0x02) [ my_value ] 
 Uplift Scope [my_init] 
 Uplift Scope [main] 
 Uplift Scope [print] 
 Uplift Scope [__start] 
 
-Uplifting [] best 104 combination zp[1]:2 [ my_value ] 
+Uplifting [] best 104 combination zp[1]:002 (0x02) [ my_value ] 
 Uplifting [my_init] best 104 combination 
 Uplifting [main] best 104 combination 
 Uplifting [print] best 104 combination 
 Uplifting [__start] best 104 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ my_value ]
-Uplifting [] best 104 combination zp[1]:2 [ my_value ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ my_value ]
+Uplifting [] best 104 combination zp[1]:002 (0x02) [ my_value ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates Library Constructor Functionality
-// #pragma constructor_for() declares named constructors for other symbols
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="library-constructor-1.prg", type="prg", segments="Program"]
@@ -165,12 +156,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates Library Constructor Functionality
+// #pragma constructor_for() declares named constructors for other symbols
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label my_value = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -194,8 +197,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // my_init
+// void my_init()
 my_init: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] my_value = '*' -- vbuz1=vbuc1 
     lda #'*'
     sta.z my_value
@@ -205,8 +214,14 @@ my_init: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] call print
     jsr print
     jmp __breturn
@@ -215,8 +230,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // print
+// void print()
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // [11] *SCREEN = my_value -- _deref_pbuc1=vbuz1 
     lda.z my_value
     sta SCREEN
@@ -226,7 +247,8 @@ print: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -249,21 +271,14 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void __start()
-void main()
-void my_init()
-__loadstore volatile char my_value // zp[1]:2 22.8
-void print()
+__loadstore volatile char my_value // zp[1]:002 (0x02) 22.8
 
-zp[1]:2 [ my_value ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 59
 
-  // File Comments
-// Demonstrates Library Constructor Functionality
-// #pragma constructor_for() declares named constructors for other symbols
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="library-constructor-1.prg", type="prg", segments="Program"]
@@ -273,12 +288,24 @@ Score: 59
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates Library Constructor Functionality
+// #pragma constructor_for() declares named constructors for other symbols
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label my_value = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile char my_value
     // [1] my_value = 0 -- vbuz1=vbuc1 
@@ -296,8 +323,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // my_init
+// void my_init()
 my_init: {
+    // constants
+    // variables
+    // variables-zero-page
     // my_value = '*'
     // [6] my_value = '*' -- vbuz1=vbuc1 
     lda #'*'
@@ -307,8 +340,14 @@ my_init: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print()
     // [9] call print
     jsr print
@@ -317,8 +356,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // print
+// void print()
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // *SCREEN = my_value
     // [11] *SCREEN = my_value -- _deref_pbuc1=vbuz1 
     lda.z my_value
@@ -328,5 +373,15 @@ print: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char my_value // zp[1]:002 (0x02) 22.8
+
+zp[1]:002 (0x02) [ my_value ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

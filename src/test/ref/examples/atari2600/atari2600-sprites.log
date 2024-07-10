@@ -218,7 +218,6 @@ __constant struct ATARI_TIA_WRITE * const TIA = (struct ATARI_TIA_WRITE *)0
 __constant char * const TIA_HMP0 = (char *)$20
 __constant char * const TIA_RESP0 = (char *)$10
 __constant char * const TIA_WSYNC = (char *)2
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -273,7 +272,6 @@ char idx2#6
 char idx2#7
 char idx2#8
 char idx2#9
-void main()
 bool main::$0
 bool main::$1
 bool main::$2
@@ -555,6 +553,7 @@ Adding NOP phi() at start of main::@13
 Adding NOP phi() at start of main::@11
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [34] idx#26 = idx#0
@@ -673,14 +672,12 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 char idx
 char idx#0 // 39.357142857142854
 char idx#1 // 133.66666666666669
 char idx2
 char idx2#0 // 42.38461538461539
 char idx2#1 // 109.36363636363637
-void main()
 char main::gfx
 char main::gfx#0 // 1501.5
 char main::i
@@ -710,21 +707,21 @@ Complete equivalence classes
 [ p0_xpos ]
 [ p0_ypos#0 ]
 [ main::gfx#0 ]
-Allocated zp[1]:128 [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ]
-Allocated zp[1]:129 [ main::i#2 main::i#1 ]
-Allocated zp[1]:130 [ main::gfx#0 ]
-Allocated zp[1]:131 [ idx#1 idx#0 ]
-Allocated zp[1]:132 [ idx2#1 idx2#0 ]
-Allocated zp[1]:133 [ p0_ypos#0 ]
-Allocated zp[1]:134 [ p0_xpos ]
+Allocated to zp[1]:128 (0x80) [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ] // 4004.0
+Allocated to zp[1]:129 (0x81) [ main::i#2 main::i#1 ] // 2419.0833333333335
+Allocated to zp[1]:130 (0x82) [ main::gfx#0 ] // 1501.5
+Allocated to zp[1]:131 (0x83) [ idx#1 idx#0 ] // 173.02380952380955
+Allocated to zp[1]:132 (0x84) [ idx2#1 idx2#0 ] // 151.74825174825176
+Allocated to zp[1]:133 (0x85) [ p0_ypos#0 ] // 52.476190476190474
+Allocated to zp[1]:134 (0x86) [ p0_xpos ] // 2.452380952380952
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] p0_xpos = 0 [ p0_xpos ] (  [ p0_xpos ] { }  ) always clobbers reg byte a 
 Statement [6] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0) = $f0 [ p0_xpos ] ( main:3 [ p0_xpos ] { }  ) always clobbers reg byte a 
 Statement [7] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_GRP0) = $af [ p0_xpos ] ( main:3 [ p0_xpos ] { }  ) always clobbers reg byte a 
 Statement [8] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_NUSIZ0) = 5 [ p0_xpos ] ( main:3 [ p0_xpos ] { }  ) always clobbers reg byte a 
 Statement [10] *((char *)TIA) = 2 [ p0_xpos idx#1 idx2#1 ] ( main:3 [ p0_xpos idx#1 idx2#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:131 [ idx#1 idx#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:132 [ idx2#1 idx2#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:131 (0x83) [ idx#1 idx#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:132 (0x84) [ idx2#1 idx2#0 ]
 Statement [11] *((char *)RIOT+OFFSET_STRUCT_MOS6532_RIOT_TIM64T) = $29*CYCLES_PER_SCANLINE/$40 [ p0_xpos idx#1 idx2#1 ] ( main:3 [ p0_xpos idx#1 idx2#1 ] { }  ) always clobbers reg byte a 
 Statement [12] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#1 idx2#1 ] ( main:3 [ p0_xpos idx#1 idx2#1 ] { }  ) always clobbers reg byte a 
 Statement [13] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#1 idx2#1 ] ( main:3 [ p0_xpos idx#1 idx2#1 ] { }  ) always clobbers reg byte a 
@@ -733,7 +730,7 @@ Statement [15] *((char *)TIA) = 0 [ p0_xpos idx#1 idx2#1 ] ( main:3 [ p0_xpos id
 Statement asm { ldap0_xpos staTIA_WSYNC sec !: sbc#$f bcs!- eor#7 asl asl asl asl staTIA_HMP0 staTIA_RESP0  } always clobbers reg byte a 
 Statement [17] p0_xpos = SINTABLE_160[idx#1] [ p0_xpos idx#1 idx2#1 ] ( main:3 [ p0_xpos idx#1 idx2#1 ] { }  ) always clobbers reg byte a 
 Statement [21] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:133 [ p0_ypos#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:133 (0x85) [ p0_ypos#0 ]
 Statement [22] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] { }  ) always clobbers reg byte a 
 Statement [23] if(0!=*((char *)RIOT+OFFSET_STRUCT_MOS6532_RIOT_INTIM)) goto main::@4 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] { }  ) always clobbers reg byte a 
 Statement [24] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] { }  ) always clobbers reg byte a 
@@ -745,8 +742,8 @@ Statement [31] *((char *)RIOT+OFFSET_STRUCT_MOS6532_RIOT_TIM64T) = $1b*CYCLES_PE
 Statement [32] if(0!=*((char *)RIOT+OFFSET_STRUCT_MOS6532_RIOT_INTIM)) goto main::@14 [ p0_xpos idx#0 idx2#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 ] { }  ) always clobbers reg byte a 
 Statement [33] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 ] { }  ) always clobbers reg byte a 
 Statement [34] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 main::i#2 main::p0_idx#4 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 main::i#2 main::p0_idx#4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:129 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:128 [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:129 (0x81) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:128 (0x80) [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ]
 Statement [45] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] { }  ) always clobbers reg byte a 
 Statement [1] p0_xpos = 0 [ p0_xpos ] (  [ p0_xpos ] { }  ) always clobbers reg byte a 
 Statement [6] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0) = $f0 [ p0_xpos ] ( main:3 [ p0_xpos ] { }  ) always clobbers reg byte a 
@@ -773,49 +770,42 @@ Statement [32] if(0!=*((char *)RIOT+OFFSET_STRUCT_MOS6532_RIOT_INTIM)) goto main
 Statement [33] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 ] { }  ) always clobbers reg byte a 
 Statement [34] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 main::i#2 main::p0_idx#4 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 main::i#2 main::p0_idx#4 ] { }  ) always clobbers reg byte a 
 Statement [45] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC) = 0 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] ( main:3 [ p0_xpos idx#0 idx2#0 p0_ypos#0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:131 [ idx#1 idx#0 ] : zp[1]:131 , reg byte x , reg byte y , 
-Potential registers zp[1]:132 [ idx2#1 idx2#0 ] : zp[1]:132 , reg byte x , reg byte y , 
-Potential registers zp[1]:129 [ main::i#2 main::i#1 ] : zp[1]:129 , reg byte x , reg byte y , 
-Potential registers zp[1]:128 [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ] : zp[1]:128 , reg byte x , reg byte y , 
-Potential registers zp[1]:134 [ p0_xpos ] : zp[1]:134 , 
-Potential registers zp[1]:133 [ p0_ypos#0 ] : zp[1]:133 , reg byte x , reg byte y , 
-Potential registers zp[1]:130 [ main::gfx#0 ] : zp[1]:130 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:131 (0x83) [ idx#1 idx#0 ] : zp[1]:131 (0x83) , reg byte x , reg byte y , 
+Potential registers zp[1]:132 (0x84) [ idx2#1 idx2#0 ] : zp[1]:132 (0x84) , reg byte x , reg byte y , 
+Potential registers zp[1]:129 (0x81) [ main::i#2 main::i#1 ] : zp[1]:129 (0x81) , reg byte x , reg byte y , 
+Potential registers zp[1]:128 (0x80) [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ] : zp[1]:128 (0x80) , reg byte x , reg byte y , 
+Potential registers zp[1]:134 (0x86) [ p0_xpos ] : zp[1]:134 (0x86) , 
+Potential registers zp[1]:133 (0x85) [ p0_ypos#0 ] : zp[1]:133 (0x85) , reg byte x , reg byte y , 
+Potential registers zp[1]:130 (0x82) [ main::gfx#0 ] : zp[1]:130 (0x82) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 4,004: zp[1]:128 [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ] 2,419.08: zp[1]:129 [ main::i#2 main::i#1 ] 1,501.5: zp[1]:130 [ main::gfx#0 ] 
-Uplift Scope [] 173.02: zp[1]:131 [ idx#1 idx#0 ] 151.75: zp[1]:132 [ idx2#1 idx2#0 ] 52.48: zp[1]:133 [ p0_ypos#0 ] 2.45: zp[1]:134 [ p0_xpos ] 
+Uplift Scope [main] 4,004: zp[1]:128 (0x80) [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ] 2,419.08: zp[1]:129 (0x81) [ main::i#2 main::i#1 ] 1,501.5: zp[1]:130 (0x82) [ main::gfx#0 ] 
+Uplift Scope [] 173.02: zp[1]:131 (0x83) [ idx#1 idx#0 ] 151.75: zp[1]:132 (0x84) [ idx2#1 idx2#0 ] 52.48: zp[1]:133 (0x85) [ p0_ypos#0 ] 2.45: zp[1]:134 (0x86) [ p0_xpos ] 
 Uplift Scope [ATARI_TIA_WRITE] 
 Uplift Scope [ATARI_TIA_READ] 
 Uplift Scope [MOS6532_RIOT] 
 Uplift Scope [__start] 
 
 Uplifting [main] best 12525 combination reg byte y [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ] reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::gfx#0 ] 
-Uplifting [] best 12525 combination zp[1]:131 [ idx#1 idx#0 ] zp[1]:132 [ idx2#1 idx2#0 ] zp[1]:133 [ p0_ypos#0 ] zp[1]:134 [ p0_xpos ] 
+Uplifting [] best 12525 combination zp[1]:131 (0x83) [ idx#1 idx#0 ] zp[1]:132 (0x84) [ idx2#1 idx2#0 ] zp[1]:133 (0x85) [ p0_ypos#0 ] zp[1]:134 (0x86) [ p0_xpos ] 
 Uplifting [ATARI_TIA_WRITE] best 12525 combination 
 Uplifting [ATARI_TIA_READ] best 12525 combination 
 Uplifting [MOS6532_RIOT] best 12525 combination 
 Uplifting [__start] best 12525 combination 
-Attempting to uplift remaining variables inzp[1]:131 [ idx#1 idx#0 ]
-Uplifting [] best 12525 combination zp[1]:131 [ idx#1 idx#0 ] 
-Attempting to uplift remaining variables inzp[1]:132 [ idx2#1 idx2#0 ]
-Uplifting [] best 12525 combination zp[1]:132 [ idx2#1 idx2#0 ] 
-Attempting to uplift remaining variables inzp[1]:133 [ p0_ypos#0 ]
-Uplifting [] best 12525 combination zp[1]:133 [ p0_ypos#0 ] 
-Attempting to uplift remaining variables inzp[1]:134 [ p0_xpos ]
-Uplifting [] best 12525 combination zp[1]:134 [ p0_xpos ] 
-Allocated (was zp[1]:131) zp[1]:128 [ idx#1 idx#0 ]
-Allocated (was zp[1]:132) zp[1]:129 [ idx2#1 idx2#0 ]
-Allocated (was zp[1]:133) zp[1]:130 [ p0_ypos#0 ]
-Allocated (was zp[1]:134) zp[1]:131 [ p0_xpos ]
+Attempting to uplift remaining variables inzp[1]:131 (0x83) [ idx#1 idx#0 ]
+Uplifting [] best 12525 combination zp[1]:131 (0x83) [ idx#1 idx#0 ] 
+Attempting to uplift remaining variables inzp[1]:132 (0x84) [ idx2#1 idx2#0 ]
+Uplifting [] best 12525 combination zp[1]:132 (0x84) [ idx2#1 idx2#0 ] 
+Attempting to uplift remaining variables inzp[1]:133 (0x85) [ p0_ypos#0 ]
+Uplifting [] best 12525 combination zp[1]:133 (0x85) [ p0_ypos#0 ] 
+Attempting to uplift remaining variables inzp[1]:134 (0x86) [ p0_xpos ]
+Uplifting [] best 12525 combination zp[1]:134 (0x86) [ p0_xpos ] 
+Re-allocated zp[1]:131 (0x83) to zp[1]:128 (0x80) [ idx#1 idx#0 ] // 173.02380952380955
+Re-allocated zp[1]:132 (0x84) to zp[1]:129 (0x81) [ idx2#1 idx2#0 ] // 151.74825174825176
+Re-allocated zp[1]:133 (0x85) to zp[1]:130 (0x82) [ p0_ypos#0 ] // 52.476190476190474
+Re-allocated zp[1]:134 (0x86) to zp[1]:131 (0x83) [ p0_xpos ] // 2.452380952380952
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal Atari 2600 VCS Program using Sprites
-// Source: https://atariage.com/forums/blogs/entry/11109-step-1-generate-a-stable-display/
-/// @file
-/// Atari 2600 Registers and Constants
-///
-/// https://web.archive.org/web/20170215054248/http://www.atariguide.com/pdfs/Atari_2600_VCS_Domestic_Field_Service_Manual.pdf
   // Upstart
   // Atari 2600 VCS 2K ROM in A26 executable file
 .file [name="atari2600-sprites.a26", type="bin", segments="Code, Data, Vectors"]
@@ -826,18 +816,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .word __start // NMI
 .word __start // RESET
 .word __start // IRQ
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal Atari 2600 VCS Program using Sprites
+// Source: https://atariage.com/forums/blogs/entry/11109-step-1-generate-a-stable-display/
+/// @file
+/// Atari 2600 Registers and Constants
+///
+/// https://web.archive.org/web/20170215054248/http://www.atariguide.com/pdfs/Atari_2600_VCS_Domestic_Field_Service_Manual.pdf
+  // Global constants and variables
+  // constants
   /// The number of CPU cycles per scanline
-  .const CYCLES_PER_SCANLINE = $4c
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0 = 6
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_GRP0 = $1b
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_NUSIZ0 = 4
-  .const OFFSET_STRUCT_MOS6532_RIOT_TIM64T = $16
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC = 2
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE = $2a
-  .const OFFSET_STRUCT_MOS6532_RIOT_INTIM = 4
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK = 1
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_COLUBK = 9
+  .label CYCLES_PER_SCANLINE = $4c
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0 = 6
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_GRP0 = $1b
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_NUSIZ0 = 4
+  .label OFFSET_STRUCT_MOS6532_RIOT_TIM64T = $16
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC = 2
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE = $2a
+  .label OFFSET_STRUCT_MOS6532_RIOT_INTIM = 4
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK = 1
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_COLUBK = 9
   /// The TIA WSYNC register (for access from inline ASM)
   .label TIA_WSYNC = 2
   /// The TIA RESP0 register (for access from inline ASM)
@@ -848,6 +847,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label TIA = 0
   /// Atari RIOT registers
   .label RIOT = $280
+  // variables
+  // variables-zero-page
   // Player 0 X position
   .label p0_xpos = $83
   // Counts frames
@@ -855,9 +856,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   // Player 0 Y position
   .label p0_ypos = $82
   .label idx2 = $81
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -877,8 +883,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { cld  }
     cld
     // [6] *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0) = $f0 -- _deref_pbuc1=vbuc2 
@@ -1107,14 +1119,16 @@ main: {
     sta.z TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Sine table
 SINTABLE_160:
 .fill $100, 10+round(64.5+64.5*sin(2*PI*i/256))
 
+.segment Data
   // The letter C
   SPRITE_C: .byte 0, $18, $18, $18, $18, $3c, $3c, $3c, $3c, $66, $66, $66, $66, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $66, $66, $66, $66, $3c, $3c, $3c, $3c, $18, $18, $18, $18, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -1190,14 +1204,12 @@ __constant struct ATARI_TIA_WRITE * const TIA = (struct ATARI_TIA_WRITE *) 0
 __constant char * const TIA_HMP0 = (char *) 32
 __constant char * const TIA_RESP0 = (char *) 16
 __constant char * const TIA_WSYNC = (char *) 2
-void __start()
 char idx
-char idx#0 // idx zp[1]:128 39.357142857142854
-char idx#1 // idx zp[1]:128 133.66666666666669
+char idx#0 // idx zp[1]:128 (0x80) 39.357142857142854
+char idx#1 // idx zp[1]:128 (0x80) 133.66666666666669
 char idx2
-char idx2#0 // idx2 zp[1]:129 42.38461538461539
-char idx2#1 // idx2 zp[1]:129 109.36363636363637
-void main()
+char idx2#0 // idx2 zp[1]:129 (0x81) 42.38461538461539
+char idx2#1 // idx2 zp[1]:129 (0x81) 109.36363636363637
 char main::gfx
 char main::gfx#0 // reg byte a 1501.5
 char main::i
@@ -1207,29 +1219,16 @@ char main::p0_idx
 char main::p0_idx#3 // reg byte y 2002.0
 char main::p0_idx#4 // reg byte y 500.5
 char main::p0_idx#8 // reg byte y 1501.5
-__loadstore volatile char p0_xpos // zp[1]:131 2.452380952380952
+__loadstore volatile char p0_xpos // zp[1]:131 (0x83) 2.452380952380952
 char p0_ypos
-char p0_ypos#0 // p0_ypos zp[1]:130 52.476190476190474
+char p0_ypos#0 // p0_ypos zp[1]:130 (0x82) 52.476190476190474
 
-zp[1]:128 [ idx#1 idx#0 ]
-zp[1]:129 [ idx2#1 idx2#0 ]
-reg byte x [ main::i#2 main::i#1 ]
-reg byte y [ main::p0_idx#4 main::p0_idx#8 main::p0_idx#3 ]
-zp[1]:131 [ p0_xpos ]
-zp[1]:130 [ p0_ypos#0 ]
-reg byte a [ main::gfx#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 9869
 
-  // File Comments
-// Minimal Atari 2600 VCS Program using Sprites
-// Source: https://atariage.com/forums/blogs/entry/11109-step-1-generate-a-stable-display/
-/// @file
-/// Atari 2600 Registers and Constants
-///
-/// https://web.archive.org/web/20170215054248/http://www.atariguide.com/pdfs/Atari_2600_VCS_Domestic_Field_Service_Manual.pdf
   // Upstart
   // Atari 2600 VCS 2K ROM in A26 executable file
 .file [name="atari2600-sprites.a26", type="bin", segments="Code, Data, Vectors"]
@@ -1240,18 +1239,27 @@ Score: 9869
 .word __start // NMI
 .word __start // RESET
 .word __start // IRQ
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal Atari 2600 VCS Program using Sprites
+// Source: https://atariage.com/forums/blogs/entry/11109-step-1-generate-a-stable-display/
+/// @file
+/// Atari 2600 Registers and Constants
+///
+/// https://web.archive.org/web/20170215054248/http://www.atariguide.com/pdfs/Atari_2600_VCS_Domestic_Field_Service_Manual.pdf
+  // Global constants and variables
+  // constants
   /// The number of CPU cycles per scanline
-  .const CYCLES_PER_SCANLINE = $4c
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0 = 6
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_GRP0 = $1b
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_NUSIZ0 = 4
-  .const OFFSET_STRUCT_MOS6532_RIOT_TIM64T = $16
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC = 2
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE = $2a
-  .const OFFSET_STRUCT_MOS6532_RIOT_INTIM = 4
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK = 1
-  .const OFFSET_STRUCT_ATARI_TIA_WRITE_COLUBK = 9
+  .label CYCLES_PER_SCANLINE = $4c
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_COLUP0 = 6
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_GRP0 = $1b
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_NUSIZ0 = 4
+  .label OFFSET_STRUCT_MOS6532_RIOT_TIM64T = $16
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC = 2
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE = $2a
+  .label OFFSET_STRUCT_MOS6532_RIOT_INTIM = 4
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK = 1
+  .label OFFSET_STRUCT_ATARI_TIA_WRITE_COLUBK = 9
   /// The TIA WSYNC register (for access from inline ASM)
   .label TIA_WSYNC = 2
   /// The TIA RESP0 register (for access from inline ASM)
@@ -1262,6 +1270,8 @@ Score: 9869
   .label TIA = 0
   /// Atari RIOT registers
   .label RIOT = $280
+  // variables
+  // variables-zero-page
   // Player 0 X position
   .label p0_xpos = $83
   // Counts frames
@@ -1269,9 +1279,14 @@ Score: 9869
   // Player 0 Y position
   .label p0_ypos = $82
   .label idx2 = $81
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // __ma char p0_xpos
     // [1] p0_xpos = 0 -- vbuz1=vbuc1 
@@ -1285,8 +1300,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { cld  }
     cld
@@ -1518,12 +1539,37 @@ main: {
     sta.z TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Sine table
 SINTABLE_160:
 .fill $100, 10+round(64.5+64.5*sin(2*PI*i/256))
 
+.segment Data
   // The letter C
   SPRITE_C: .byte 0, $18, $18, $18, $18, $3c, $3c, $3c, $3c, $66, $66, $66, $66, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $66, $66, $66, $66, $3c, $3c, $3c, $3c, $18, $18, $18, $18, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char idx#0 // idx zp[1]:128 (0x80) 39.357142857142854
+char idx#1 // idx zp[1]:128 (0x80) 133.66666666666669
+char idx2#0 // idx2 zp[1]:129 (0x81) 42.38461538461539
+char idx2#1 // idx2 zp[1]:129 (0x81) 109.36363636363637
+char main::gfx#0 // reg byte a 1501.5
+char main::i#1 // reg byte x 2002.0
+char main::i#2 // reg byte x 417.08333333333337
+char main::p0_idx#3 // reg byte y 2002.0
+char main::p0_idx#4 // reg byte y 500.5
+char main::p0_idx#8 // reg byte y 1501.5
+__loadstore volatile char p0_xpos // zp[1]:131 (0x83) 2.452380952380952
+char p0_ypos#0 // p0_ypos zp[1]:130 (0x82) 52.476190476190474
+
+zp[1]:128 (0x80) [ idx#1 idx#0 ]
+zp[1]:129 (0x81) [ idx2#1 idx2#0 ]
+zp[1]:131 (0x83) [ p0_xpos ]
+zp[1]:130 (0x82) [ p0_ypos#0 ]
+
+Maximum zeropage register consumed: 131 (0x83)
+
 

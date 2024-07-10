@@ -1,3 +1,0 @@
-__constant void ** const IRQ = (void **) 65534
-void main()
-

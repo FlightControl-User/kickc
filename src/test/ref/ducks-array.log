@@ -116,10 +116,7 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
-void __start()
-void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii
-void conio_c64_init()
 bool conio_c64_init::$0
 bool conio_c64_init::$1
 __constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
@@ -127,7 +124,6 @@ char conio_c64_init::line
 char conio_c64_init::line#0
 char conio_c64_init::line#1
 char conio_c64_init::line#2
-void gotoxy(char x , char y)
 bool gotoxy::$0
 bool gotoxy::$1
 bool gotoxy::$2
@@ -142,7 +138,6 @@ char gotoxy::y
 char gotoxy::y#0
 char gotoxy::y#1
 char gotoxy::y#2
-void main()
 __constant char points[] = { 1, 2, 3, 4 }
 
 Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#2 > $19
@@ -257,6 +252,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main::@5
 CALL GRAPH
 Calls in [main] to chrout:1 chrout:3 chrout:5 chrout:7 chrout:9 
+Calls in [chrout] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -299,15 +295,13 @@ chrout::@return: scope:[chrout]  from chrout
 
 
 VARIABLE REGISTER WEIGHTS
-void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii // 100.0
-void main()
 
 Initial phi equivalence classes
 Added variable chrout::petscii to live range equivalence class [ chrout::petscii ]
 Complete equivalence classes
 [ chrout::petscii ]
-Allocated zp[1]:2 [ chrout::petscii ]
+Allocated to zp[1]:002 (0x02) [ chrout::petscii ] // 100.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] chrout::petscii = $95 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] chrout::petscii = *points [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -315,10 +309,10 @@ Statement [4] chrout::petscii = *(points+1) [ ] (  [ ] { }  ) always clobbers re
 Statement [6] chrout::petscii = *(points+2) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] chrout::petscii = *(points+3) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$ffd2  } always clobbers reg byte a reg byte x reg byte y 
-Potential registers zp[1]:2 [ chrout::petscii ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ chrout::petscii ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [chrout] 100: zp[1]:2 [ chrout::petscii ] 
+Uplift Scope [chrout] 100: zp[1]:002 (0x02) [ chrout::petscii ] 
 Uplift Scope [RADIX] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
@@ -329,7 +323,7 @@ Uplift Scope [printf_format_string]
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [chrout] best 99 combination zp[1]:2 [ chrout::petscii ] 
+Uplifting [chrout] best 99 combination zp[1]:002 (0x02) [ chrout::petscii ] 
 Uplifting [RADIX] best 99 combination 
 Uplifting [MOS6526_CIA] best 99 combination 
 Uplifting [MOS6569_VICII] best 99 combination 
@@ -339,13 +333,10 @@ Uplifting [printf_buffer_number] best 99 combination
 Uplifting [printf_format_string] best 99 combination 
 Uplifting [main] best 99 combination 
 Uplifting [] best 99 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ chrout::petscii ]
-Uplifting [chrout] best 99 combination zp[1]:2 [ chrout::petscii ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ chrout::petscii ]
+Uplifting [chrout] best 99 combination zp[1]:002 (0x02) [ chrout::petscii ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// Functions for performing input and output.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ducks-array.prg", type="prg", segments="Program"]
@@ -355,10 +346,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// Functions for performing input and output.
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] chrout::petscii = $95 -- vbuz1=vbuc1 
     lda #$95
     sta.z chrout.petscii
@@ -402,9 +405,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__zp(2) volatile char petscii)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     .label petscii = 2
     // asm { jsr$ffd2  }
     jsr $ffd2
@@ -414,9 +422,10 @@ chrout: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .byte 1, 2, 3, 4
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -439,20 +448,15 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
-void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // zp[1]:2 100.0
-void main()
+__loadstore volatile char chrout::petscii // zp[1]:002 (0x02) 100.0
 __constant char points[] = { 1, 2, 3, 4 }
 
-zp[1]:2 [ chrout::petscii ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 81
 
-  // File Comments
-/// @file
-/// Functions for performing input and output.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ducks-array.prg", type="prg", segments="Program"]
@@ -462,10 +466,22 @@ Score: 81
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// Functions for performing input and output.
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // chrout(149)
     // [0] chrout::petscii = $95 -- vbuz1=vbuc1 
     lda #$95
@@ -505,9 +521,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__zp(2) volatile char petscii)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     .label petscii = 2
     // asm
     // asm { jsr$ffd2  }
@@ -517,7 +538,17 @@ chrout: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   points: .byte 1, 2, 3, 4
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char chrout::petscii // zp[1]:002 (0x02) 100.0
+
+zp[1]:002 (0x02) [ chrout::petscii ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

@@ -24,8 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 unsigned int main::$1
 __constant unsigned int * const main::SCREEN = (unsigned int *)$400
 __constant unsigned int *main::w1 = (unsigned int *)$1000
@@ -53,6 +51,7 @@ Successful SSA optimization Pass2ConstantIdentification
 Constant inlined main::$1 = main::w2-main::w1
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -69,7 +68,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned int main::wd
 
 Initial phi equivalence classes
@@ -85,8 +83,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests word pointer math - subtracting two word pointers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="word-pointer-math-1.prg", type="prg", segments="Program"]
@@ -96,15 +92,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests word pointer math - subtracting two word pointers
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const wd = (w2-w1)/SIZEOF_UNSIGNED_INT
     .label SCREEN = $400
     .label w1 = $1000
     .label w2 = $1140
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::wd#0 -- _deref_pwuc1=vwuc2 
     lda #<wd
     sta SCREEN
@@ -116,7 +123,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -126,7 +134,6 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char SIZEOF_UNSIGNED_INT = 2
-void main()
 __constant unsigned int * const main::SCREEN = (unsigned int *) 1024
 __constant unsigned int *main::w1 = (unsigned int *) 4096
 __constant unsigned int *main::w2 = (unsigned int *) 4416
@@ -134,12 +141,11 @@ unsigned int main::wd
 __constant unsigned int main::wd#0 = main::w2-main::w1/SIZEOF_UNSIGNED_INT // wd
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Tests word pointer math - subtracting two word pointers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="word-pointer-math-1.prg", type="prg", segments="Program"]
@@ -149,15 +155,26 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests word pointer math - subtracting two word pointers
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const wd = (w2-w1)/SIZEOF_UNSIGNED_INT
     .label SCREEN = $400
     .label w1 = $1000
     .label w2 = $1140
+    // variables
+    // variables-zero-page
     // *SCREEN = wd
     // [0] *main::SCREEN = main::wd#0 -- _deref_pwuc1=vwuc2 
     lda #<wd
@@ -169,5 +186,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -34,8 +34,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 __constant char * const main::SCREEN = (char *)$400
 char main::i
@@ -79,6 +77,7 @@ Constant inlined main::sc#0 = main::SCREEN+$27
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -108,7 +107,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 11.0
 char main::i#2 // 14.666666666666666
@@ -122,29 +120,26 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::sc#2 main::sc#1 ]
-Allocated zp[2]:2 [ main::sc#2 main::sc#1 ]
-Allocated zp[1]:4 [ main::i#2 main::i#1 ]
+Allocated to zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] // 30.25
+Allocated to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 25.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] *main::sc#2 = main::i#2 [ main::i#2 main::sc#2 ] (  [ main::i#2 main::sc#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [6] main::sc#1 = -- main::sc#2 [ main::i#1 main::sc#1 ] (  [ main::i#1 main::sc#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [4] *main::sc#2 = main::i#2 [ main::i#2 main::sc#2 ] (  [ main::i#2 main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] main::sc#1 = -- main::sc#2 [ main::i#1 main::sc#1 ] (  [ main::i#1 main::sc#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:2 [ main::sc#2 main::sc#1 ] : zp[2]:2 , 
+Potential registers zp[1]:004 (0x04) [ main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 30.25: zp[2]:2 [ main::sc#2 main::sc#1 ] 25.67: zp[1]:4 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 30.25: zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] 25.67: zp[1]:004 (0x04) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 536 combination zp[2]:2 [ main::sc#2 main::sc#1 ] reg byte x [ main::i#2 main::i#1 ] 
+Uplifting [main] best 536 combination zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 536 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a for-loop with two iterating variables
-// Illustrates that for()-loops currently cannot contain two variable declarations.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="for-two-vars.prg", type="prg", segments="Program"]
@@ -154,11 +149,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a for-loop with two iterating variables
+// Illustrates that for()-loops currently cannot contain two variable declarations.
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -200,7 +207,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -212,25 +220,20 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 char main::i
 char main::i#1 // reg byte x 11.0
 char main::i#2 // reg byte x 14.666666666666666
 char *main::sc
-char *main::sc#1 // sc zp[2]:2 22.0
-char *main::sc#2 // sc zp[2]:2 8.25
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 8.25
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::sc#2 main::sc#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 476
 
-  // File Comments
-// Test a for-loop with two iterating variables
-// Illustrates that for()-loops currently cannot contain two variable declarations.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="for-two-vars.prg", type="prg", segments="Program"]
@@ -240,11 +243,23 @@ Score: 476
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a for-loop with two iterating variables
+// Illustrates that for()-loops currently cannot contain two variable declarations.
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::sc#2 = main::SCREEN+$27 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -285,5 +300,18 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 11.0
+char main::i#2 // reg byte x 14.666666666666666
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 8.25
+
+zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

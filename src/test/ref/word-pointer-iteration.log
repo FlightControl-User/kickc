@@ -40,8 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 char main::$0
 char main::$1
 bool main::$2
@@ -95,6 +93,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [14] main::wp#3 = main::wp#1
@@ -132,7 +131,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$0 // 22.0
 char main::$1 // 22.0
 char main::i
@@ -167,50 +165,48 @@ Complete equivalence classes
 [ main::idx#1 ]
 [ main::$1 ]
 [ main::idx#2 ]
-Allocated zp[1]:2 [ main::$0 ]
-Allocated zp[1]:3 [ main::$1 ]
-Allocated zp[1]:4 [ main::idx#2 ]
-Allocated zp[2]:5 [ main::wp#2 main::wp#1 ]
-Allocated zp[1]:7 [ main::i#2 main::i#1 ]
-Allocated zp[1]:8 [ main::idx#4 main::idx#3 ]
-Allocated zp[1]:9 [ main::idx#1 ]
-Allocated zp[2]:10 [ main::w#0 ]
+Allocated to zp[1]:002 (0x02) [ main::$0 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ main::$1 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ main::idx#2 ] // 22.0
+Allocated to zp[2]:005 (0x05) [ main::wp#2 main::wp#1 ] // 18.7
+Allocated to zp[1]:007 (0x07) [ main::i#2 main::i#1 ] // 18.7
+Allocated to zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ] // 13.933333333333334
+Allocated to zp[1]:009 (0x09) [ main::idx#1 ] // 11.0
+Allocated to zp[2]:010 (0x0a) [ main::w#0 ] // 6.6000000000000005
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::w#0 = *main::wp#2 [ main::wp#2 main::idx#4 main::i#2 main::w#0 ] (  [ main::wp#2 main::idx#4 main::i#2 main::w#0 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::idx#4 main::idx#3 ]
-Removing always clobbered register reg byte y as potential for zp[1]:8 [ main::idx#4 main::idx#3 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ]
+Removing always clobbered register reg byte y as potential for zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ main::i#2 main::i#1 ]
 Statement [3] main::wp#1 = main::wp#2 + SIZEOF_UNSIGNED_INT [ main::idx#4 main::i#2 main::wp#1 main::w#0 ] (  [ main::idx#4 main::i#2 main::wp#1 main::w#0 ] { }  ) always clobbers reg byte a 
 Statement [2] main::w#0 = *main::wp#2 [ main::wp#2 main::idx#4 main::i#2 main::w#0 ] (  [ main::wp#2 main::idx#4 main::i#2 main::w#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] main::wp#1 = main::wp#2 + SIZEOF_UNSIGNED_INT [ main::idx#4 main::i#2 main::wp#1 main::w#0 ] (  [ main::idx#4 main::i#2 main::wp#1 main::w#0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:5 [ main::wp#2 main::wp#1 ] : zp[2]:5 , 
-Potential registers zp[1]:8 [ main::idx#4 main::idx#3 ] : zp[1]:8 , reg byte x , 
-Potential registers zp[1]:7 [ main::i#2 main::i#1 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[2]:10 [ main::w#0 ] : zp[2]:10 , 
-Potential registers zp[1]:2 [ main::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::idx#1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::idx#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ main::wp#2 main::wp#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ] : zp[1]:008 (0x08) , reg byte x , 
+Potential registers zp[1]:007 (0x07) [ main::i#2 main::i#1 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[2]:010 (0x0a) [ main::w#0 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:002 (0x02) [ main::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::idx#1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::idx#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:2 [ main::$0 ] 22: zp[1]:3 [ main::$1 ] 22: zp[1]:4 [ main::idx#2 ] 18.7: zp[2]:5 [ main::wp#2 main::wp#1 ] 18.7: zp[1]:7 [ main::i#2 main::i#1 ] 13.93: zp[1]:8 [ main::idx#4 main::idx#3 ] 11: zp[1]:9 [ main::idx#1 ] 6.6: zp[2]:10 [ main::w#0 ] 
+Uplift Scope [main] 22: zp[1]:002 (0x02) [ main::$0 ] 22: zp[1]:003 (0x03) [ main::$1 ] 22: zp[1]:004 (0x04) [ main::idx#2 ] 18.7: zp[2]:005 (0x05) [ main::wp#2 main::wp#1 ] 18.7: zp[1]:007 (0x07) [ main::i#2 main::i#1 ] 13.93: zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ] 11: zp[1]:009 (0x09) [ main::idx#1 ] 6.6: zp[2]:010 (0x0a) [ main::w#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1156 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::idx#2 ] zp[2]:5 [ main::wp#2 main::wp#1 ] reg byte x [ main::i#2 main::i#1 ] zp[1]:8 [ main::idx#4 main::idx#3 ] zp[1]:9 [ main::idx#1 ] zp[2]:10 [ main::w#0 ] 
+Uplifting [main] best 1156 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::idx#2 ] zp[2]:005 (0x05) [ main::wp#2 main::wp#1 ] reg byte x [ main::i#2 main::i#1 ] zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ] zp[1]:009 (0x09) [ main::idx#1 ] zp[2]:010 (0x0a) [ main::w#0 ] 
 Limited combination testing to 100 combinations of 1024 possible.
 Uplifting [] best 1156 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ main::idx#4 main::idx#3 ]
-Uplifting [main] best 1156 combination zp[1]:8 [ main::idx#4 main::idx#3 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ main::idx#1 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::idx#4 main::idx#3 ]
+Uplifting [main] best 1156 combination zp[1]:008 (0x08) [ main::idx#4 main::idx#3 ] 
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ main::idx#1 ]
 Uplifting [main] best 1066 combination reg byte y [ main::idx#1 ] 
-Allocated (was zp[2]:5) zp[2]:2 [ main::wp#2 main::wp#1 ]
-Allocated (was zp[1]:8) zp[1]:4 [ main::idx#4 main::idx#3 ]
-Allocated (was zp[2]:10) zp[2]:5 [ main::w#0 ]
+Re-allocated zp[2]:005 (0x05) to zp[2]:002 (0x02) [ main::wp#2 main::wp#1 ] // 18.7
+Re-allocated zp[1]:008 (0x08) to zp[1]:004 (0x04) [ main::idx#4 main::idx#3 ] // 13.933333333333334
+Re-allocated zp[2]:010 (0x0a) to zp[2]:005 (0x05) [ main::w#0 ] // 6.6000000000000005
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests simple word pointer iteration
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="word-pointer-iteration.prg", type="prg", segments="Program"]
@@ -220,12 +216,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests simple word pointer iteration
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label w = 5
     .label wp = 2
     .label idx = 4
@@ -298,7 +305,8 @@ main: {
     // Clever word array that represents C64 numbers 0-7
     words: .word $3130, $3332, $3534, $3736
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -318,7 +326,6 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char SIZEOF_UNSIGNED_INT = 2
-void main()
 char main::$0 // reg byte a 22.0
 char main::$1 // reg byte a 22.0
 __constant char * const main::SCREEN = (char *) 1024
@@ -328,30 +335,21 @@ char main::i#2 // reg byte x 2.2
 char main::idx
 char main::idx#1 // reg byte y 11.0
 char main::idx#2 // reg byte a 22.0
-char main::idx#3 // idx zp[1]:4 7.333333333333333
-char main::idx#4 // idx zp[1]:4 6.6000000000000005
+char main::idx#3 // idx zp[1]:004 (0x04) 7.333333333333333
+char main::idx#4 // idx zp[1]:004 (0x04) 6.6000000000000005
 unsigned int main::w
-unsigned int main::w#0 // w zp[2]:5 6.6000000000000005
+unsigned int main::w#0 // w zp[2]:005 (0x05) 6.6000000000000005
 __constant unsigned int main::words[] = { $3130, $3332, $3534, $3736 }
 unsigned int *main::wp
-unsigned int *main::wp#1 // wp zp[2]:2 2.2
-unsigned int *main::wp#2 // wp zp[2]:2 16.5
+unsigned int *main::wp#1 // wp zp[2]:002 (0x02) 2.2
+unsigned int *main::wp#2 // wp zp[2]:002 (0x02) 16.5
 
-zp[2]:2 [ main::wp#2 main::wp#1 ]
-zp[1]:4 [ main::idx#4 main::idx#3 ]
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:5 [ main::w#0 ]
-reg byte a [ main::$0 ]
-reg byte y [ main::idx#1 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::idx#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 946
 
-  // File Comments
-// Tests simple word pointer iteration
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="word-pointer-iteration.prg", type="prg", segments="Program"]
@@ -361,12 +359,23 @@ Score: 946
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests simple word pointer iteration
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label w = 5
     .label wp = 2
     .label idx = 4
@@ -442,5 +451,27 @@ main: {
     // Clever word array that represents C64 numbers 0-7
     words: .word $3130, $3332, $3534, $3736
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+char main::$1 // reg byte a 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 2.2
+char main::idx#1 // reg byte y 11.0
+char main::idx#2 // reg byte a 22.0
+char main::idx#3 // idx zp[1]:004 (0x04) 7.333333333333333
+char main::idx#4 // idx zp[1]:004 (0x04) 6.6000000000000005
+unsigned int main::w#0 // w zp[2]:005 (0x05) 6.6000000000000005
+unsigned int *main::wp#1 // wp zp[2]:002 (0x02) 2.2
+unsigned int *main::wp#2 // wp zp[2]:002 (0x02) 16.5
+
+zp[2]:002 (0x02) [ main::wp#2 main::wp#1 ]
+zp[1]:004 (0x04) [ main::idx#4 main::idx#3 ]
+zp[2]:005 (0x05) [ main::w#0 ]
+
+Maximum zeropage register consumed: 5 (0x5)
+
 

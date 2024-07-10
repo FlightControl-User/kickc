@@ -48,15 +48,11 @@ __constant char * const BG_COLOR = (char *)$c01a
 __constant char MESSAGE[] = "hello world"
 __constant char SCREEN[$32] = { fill( $32, 0) }
 __constant void (*VECTORS[])() = { &nmiHandler, &entryPoint }
-void __start()
-void entryPoint()
 bool entryPoint::$0
 char entryPoint::i
 char entryPoint::i#0
 char entryPoint::i#1
 char entryPoint::i#2
-void main()
-__interrupt(hardware_clobber) void nmiHandler()
 
 Simplifying constant pointer cast (char *) 49178
 Successful SSA optimization PassNCastSimplification
@@ -86,6 +82,9 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting entryPoint::@2(between entryPoint::@1 and entryPoint::@1)
 Adding NOP phi() at start of entryPoint
 CALL GRAPH
+Calls in [main] to 
+Calls in [nmiHandler] to 
+Calls in [entryPoint] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [10] entryPoint::i#3 = entryPoint::i#1
@@ -127,28 +126,25 @@ entryPoint::@return: scope:[entryPoint]  from entryPoint::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void entryPoint()
 char entryPoint::i
 char entryPoint::i#1 // 16.5
 char entryPoint::i#2 // 22.0
-void main()
-__interrupt(hardware_clobber) void nmiHandler()
 
 Initial phi equivalence classes
 [ entryPoint::i#2 entryPoint::i#1 ]
 Complete equivalence classes
 [ entryPoint::i#2 entryPoint::i#1 ]
-Allocated zp[1]:2 [ entryPoint::i#2 entryPoint::i#1 ]
+Allocated to zp[1]:002 (0x02) [ entryPoint::i#2 entryPoint::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] return  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [6] SCREEN[entryPoint::i#2] = MESSAGE[entryPoint::i#2] [ entryPoint::i#2 ] (  [ entryPoint::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ entryPoint::i#2 entryPoint::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ entryPoint::i#2 entryPoint::i#1 ]
 Statement [3] return  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [6] SCREEN[entryPoint::i#2] = MESSAGE[entryPoint::i#2] [ entryPoint::i#2 ] (  [ entryPoint::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ entryPoint::i#2 entryPoint::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ entryPoint::i#2 entryPoint::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [entryPoint] 38.5: zp[1]:2 [ entryPoint::i#2 entryPoint::i#1 ] 
+Uplift Scope [entryPoint] 38.5: zp[1]:002 (0x02) [ entryPoint::i#2 entryPoint::i#1 ] 
 Uplift Scope [nmiHandler] 
 Uplift Scope [main] 
 Uplift Scope [] 
@@ -160,10 +156,6 @@ Uplifting [] best 650 combination
 Interrupt procedure nmiHandler clobbers nzP
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Atari Tempest ROM Development Template
-// Each function of the kernal is a no-args function
-// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
   // Upstart
 .cpu _6502
   .file [name="ataritempest.bin", type="bin", segments="AtariTempest"]
@@ -174,11 +166,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Vectors [start=$FFFA, min=$FFFA, max=$FFFF, fill]
 .segment Code
 init:
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Atari Tempest ROM Development Template
+// Each function of the kernal is a no-args function
+// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $c01a
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     jmp __breturn
@@ -187,8 +192,14 @@ main: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // nmiHandler
+// void nmiHandler()
 nmiHandler: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     // [2] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -199,8 +210,14 @@ nmiHandler: {
     // interrupt(isr_hardware_clobber_exit) -- isr_hardware_all_exit 
     rti
 }
+  // code segment
+.segment Code
   // entryPoint
+// void entryPoint()
 entryPoint: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] phi from entryPoint to entryPoint::@1 [phi:entryPoint->entryPoint::@1]
   __b1_from_entryPoint:
     // [5] phi entryPoint::i#2 = 0 [phi:entryPoint->entryPoint::@1#0] -- vbuxx=vbuc1 
@@ -226,7 +243,7 @@ entryPoint: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment RomData
   MESSAGE: .text "hello world"
   .byte 0
@@ -234,6 +251,7 @@ entryPoint: {
   SCREEN: .fill $32, 0
 .segment Vectors
   VECTORS: .word nmiHandler, entryPoint
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -257,23 +275,16 @@ __constant char * const BG_COLOR = (char *) 49178
 __constant char MESSAGE[] = "hello world"
 __constant char SCREEN[$32] = { fill( $32, 0) }
 __constant void (*VECTORS[])() = { &nmiHandler, &entryPoint }
-void entryPoint()
 char entryPoint::i
 char entryPoint::i#1 // reg byte x 16.5
 char entryPoint::i#2 // reg byte x 22.0
-void main()
-__interrupt(hardware_clobber) void nmiHandler()
 
-reg byte x [ entryPoint::i#2 entryPoint::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 264
 
-  // File Comments
-// Atari Tempest ROM Development Template
-// Each function of the kernal is a no-args function
-// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
   // Upstart
 .cpu _6502
   .file [name="ataritempest.bin", type="bin", segments="AtariTempest"]
@@ -284,11 +295,24 @@ Score: 264
 .segmentdef Vectors [start=$FFFA, min=$FFFA, max=$FFFF, fill]
 .segment Code
 init:
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Atari Tempest ROM Development Template
+// Each function of the kernal is a no-args function
+// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $c01a
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // (*BG_COLOR)++;
     // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -297,8 +321,14 @@ main: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // nmiHandler
+// void nmiHandler()
 nmiHandler: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     // (*BG_COLOR)++;
     // [2] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
@@ -309,8 +339,14 @@ nmiHandler: {
     // interrupt(isr_hardware_clobber_exit) -- isr_hardware_all_exit 
     rti
 }
+  // code segment
+.segment Code
   // entryPoint
+// void entryPoint()
 entryPoint: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] phi from entryPoint to entryPoint::@1 [phi:entryPoint->entryPoint::@1]
     // [5] phi entryPoint::i#2 = 0 [phi:entryPoint->entryPoint::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -333,7 +369,7 @@ entryPoint: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment RomData
   MESSAGE: .text "hello world"
   .byte 0
@@ -341,4 +377,14 @@ entryPoint: {
   SCREEN: .fill $32, 0
 .segment Vectors
   VECTORS: .word nmiHandler, entryPoint
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char entryPoint::i#1 // reg byte x 16.5
+char entryPoint::i#2 // reg byte x 22.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

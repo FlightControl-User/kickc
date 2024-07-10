@@ -143,8 +143,6 @@ SYMBOL TABLE SSA
 __constant char * const DEFAULT_SCREEN = (char *)$c00
 __constant char * const KEYBOARD_INPUT = (char *)$ff08
 __constant char * const KEYBOARD_SCAN = (char *)$fd30
-void __start()
-void main()
 bool main::$1
 number main::$2
 number main::$3
@@ -187,7 +185,6 @@ char main::y#5
 char main::y#6
 char main::y#7
 char main::y#8
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -364,6 +361,7 @@ Adding NOP phi() at start of memset::@2
 Adding NOP phi() at start of memset::@1
 CALL GRAPH
 Calls in [main] to memset:1 
+Calls in [memset] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [12] main::key_bit#6 = main::key_bit#0
@@ -447,7 +445,6 @@ memset::@2: scope:[memset]  from memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$2 // 22.0
 char main::$3 // 22.0
 char main::$6 // 202.0
@@ -464,7 +461,6 @@ char main::x#2 // 67.33333333333333
 char main::y
 char main::y#1 // 22.0
 char main::y#2 // 8.933333333333332
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
 char *memset::dst#1 // 202.0
@@ -492,24 +488,24 @@ Complete equivalence classes
 [ main::$2 ]
 [ main::$3 ]
 [ main::$6 ]
-Allocated zp[2]:2 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[1]:4 [ main::x#2 main::x#1 ]
-Allocated zp[1]:5 [ main::$6 ]
-Allocated zp[1]:6 [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ]
-Allocated zp[1]:7 [ main::y#2 main::y#1 ]
-Allocated zp[1]:8 [ main::$2 ]
-Allocated zp[1]:9 [ main::$3 ]
-Allocated zp[2]:10 [ main::row#6 main::row#1 ]
+Allocated to zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] // 336.66666666666663
+Allocated to zp[1]:004 (0x04) [ main::x#2 main::x#1 ] // 269.3333333333333
+Allocated to zp[1]:005 (0x05) [ main::$6 ] // 202.0
+Allocated to zp[1]:006 (0x06) [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] // 185.8
+Allocated to zp[1]:007 (0x07) [ main::y#2 main::y#1 ] // 30.93333333333333
+Allocated to zp[1]:008 (0x08) [ main::$2 ] // 22.0
+Allocated to zp[1]:009 (0x09) [ main::$3 ] // 22.0
+Allocated to zp[2]:010 (0x0a) [ main::row#6 main::row#1 ] // 19.785714285714285
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] main::$2 = 1 << main::y#2 [ main::y#2 main::row#6 main::$2 ] (  [ main::y#2 main::row#6 main::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::y#2 main::y#1 ]
 Statement [5] main::$3 = $ff ^ main::$2 [ main::y#2 main::row#6 main::$3 ] (  [ main::y#2 main::row#6 main::$3 ] { }  ) always clobbers reg byte a 
 Statement [7] *KEYBOARD_INPUT = 0 [ main::y#2 main::row#6 ] (  [ main::y#2 main::row#6 ] { }  ) always clobbers reg byte a 
 Statement [8] main::key_bit#0 = *KEYBOARD_INPUT ^ $ff [ main::y#2 main::row#6 main::key_bit#0 ] (  [ main::y#2 main::row#6 main::key_bit#0 ] { }  ) always clobbers reg byte a 
 Statement [11] main::row#1 = main::row#6 + $28 [ main::y#2 main::row#1 ] (  [ main::y#2 main::row#1 ] { }  ) always clobbers reg byte a 
 Statement [15] main::row#6[main::x#2] = '*' [ main::y#2 main::row#6 main::x#2 main::key_bit#2 ] (  [ main::y#2 main::row#6 main::x#2 main::key_bit#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::x#2 main::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ]
 Statement [20] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [22] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [4] main::$2 = 1 << main::y#2 [ main::y#2 main::row#6 main::$2 ] (  [ main::y#2 main::row#6 main::$2 ] { }  ) always clobbers reg byte a 
@@ -521,41 +517,34 @@ Statement [13] main::$6 = main::key_bit#2 & $80 [ main::y#2 main::row#6 main::x#
 Statement [15] main::row#6[main::x#2] = '*' [ main::y#2 main::row#6 main::x#2 main::key_bit#2 ] (  [ main::y#2 main::row#6 main::x#2 main::key_bit#2 ] { }  ) always clobbers reg byte a 
 Statement [20] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [22] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:7 [ main::y#2 main::y#1 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[2]:10 [ main::row#6 main::row#1 ] : zp[2]:10 , 
-Potential registers zp[1]:4 [ main::x#2 main::x#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ memset::dst#2 memset::dst#1 ] : zp[2]:2 , 
-Potential registers zp[1]:8 [ main::$2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::$3 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$6 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::y#2 main::y#1 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[2]:010 (0x0a) [ main::row#6 main::row#1 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:004 (0x04) [ main::x#2 main::x#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:008 (0x08) [ main::$2 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::$3 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$6 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 269.33: zp[1]:4 [ main::x#2 main::x#1 ] 202: zp[1]:5 [ main::$6 ] 185.8: zp[1]:6 [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] 30.93: zp[1]:7 [ main::y#2 main::y#1 ] 22: zp[1]:8 [ main::$2 ] 22: zp[1]:9 [ main::$3 ] 19.79: zp[2]:10 [ main::row#6 main::row#1 ] 
-Uplift Scope [memset] 336.67: zp[2]:2 [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [main] 269.33: zp[1]:004 (0x04) [ main::x#2 main::x#1 ] 202: zp[1]:005 (0x05) [ main::$6 ] 185.8: zp[1]:006 (0x06) [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] 30.93: zp[1]:007 (0x07) [ main::y#2 main::y#1 ] 22: zp[1]:008 (0x08) [ main::$2 ] 22: zp[1]:009 (0x09) [ main::$3 ] 19.79: zp[2]:010 (0x0a) [ main::row#6 main::row#1 ] 
+Uplift Scope [memset] 336.67: zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 9034 combination reg byte y [ main::x#2 main::x#1 ] reg byte a [ main::$6 ] reg byte x [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] zp[1]:7 [ main::y#2 main::y#1 ] zp[1]:8 [ main::$2 ] zp[1]:9 [ main::$3 ] zp[2]:10 [ main::row#6 main::row#1 ] 
+Uplifting [main] best 9034 combination reg byte y [ main::x#2 main::x#1 ] reg byte a [ main::$6 ] reg byte x [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ] zp[1]:007 (0x07) [ main::y#2 main::y#1 ] zp[1]:008 (0x08) [ main::$2 ] zp[1]:009 (0x09) [ main::$3 ] zp[2]:010 (0x0a) [ main::row#6 main::row#1 ] 
 Limited combination testing to 100 combinations of 1728 possible.
-Uplifting [memset] best 9034 combination zp[2]:2 [ memset::dst#2 memset::dst#1 ] 
+Uplifting [memset] best 9034 combination zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] 
 Uplifting [] best 9034 combination 
-Attempting to uplift remaining variables inzp[1]:7 [ main::y#2 main::y#1 ]
-Uplifting [main] best 9034 combination zp[1]:7 [ main::y#2 main::y#1 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ main::$2 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ main::y#2 main::y#1 ]
+Uplifting [main] best 9034 combination zp[1]:007 (0x07) [ main::y#2 main::y#1 ] 
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::$2 ]
 Uplifting [main] best 8974 combination reg byte a [ main::$2 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ main::$3 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ main::$3 ]
 Uplifting [main] best 8914 combination reg byte a [ main::$3 ] 
-Allocated (was zp[1]:7) zp[1]:4 [ main::y#2 main::y#1 ]
-Allocated (was zp[2]:10) zp[2]:5 [ main::row#6 main::row#1 ]
+Re-allocated zp[1]:007 (0x07) to zp[1]:004 (0x04) [ main::y#2 main::y#1 ] // 30.93333333333333
+Re-allocated zp[2]:010 (0x0a) to zp[2]:005 (0x05) [ main::row#6 main::row#1 ] // 19.785714285714285
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test reading keyboard port on the TED of the Plus/4
-/// @file
-/// C standard library string.h
-///
-/// Functions to manipulate C strings and arrays.
-/// NULL pointer
   // Upstart
   // Commodore 16 / Plus/4 executable PRG file
 .file [name="plus4-keyboard-test.prg", type="prg", segments="Program"]
@@ -565,16 +554,32 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test reading keyboard port on the TED of the Plus/4
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
+  // Global constants and variables
+  // constants
   // Keyboard latch
   .label KEYBOARD_INPUT = $ff08
   // Keyboard scan
   .label KEYBOARD_SCAN = $fd30
   // Default address of screen character matrix
   .label DEFAULT_SCREEN = $c00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label row = 5
     .label y = 4
     // asm { sei  }
@@ -683,14 +688,19 @@ main: {
     // [9] phi main::x#2 = main::x#1 [phi:main::@6->main::@3#1] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $400
     .label str = DEFAULT_SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 2
     // [19] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -730,7 +740,8 @@ memset: {
     // [19] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -760,7 +771,6 @@ FINAL SYMBOL TABLE
 __constant char * const DEFAULT_SCREEN = (char *) 3072
 __constant char * const KEYBOARD_INPUT = (char *) 65288
 __constant char * const KEYBOARD_SCAN = (char *) 64816
-void main()
 char main::$2 // reg byte a 22.0
 char main::$3 // reg byte a 22.0
 char main::$6 // reg byte a 202.0
@@ -769,20 +779,19 @@ char main::key_bit#0 // reg byte x 22.0
 char main::key_bit#1 // reg byte x 101.0
 char main::key_bit#2 // reg byte x 62.8
 char *main::row
-char *main::row#1 // row zp[2]:5 11.0
-char *main::row#6 // row zp[2]:5 8.785714285714286
+char *main::row#1 // row zp[2]:005 (0x05) 11.0
+char *main::row#6 // row zp[2]:005 (0x05) 8.785714285714286
 char main::x
 char main::x#1 // reg byte y 202.0
 char main::x#2 // reg byte y 67.33333333333333
 char main::y
-char main::y#1 // y zp[1]:4 22.0
-char main::y#2 // y zp[1]:4 8.933333333333332
-void * memset(void *str , char c , unsigned int num)
+char main::y#1 // y zp[1]:004 (0x04) 22.0
+char main::y#2 // y zp[1]:004 (0x04) 8.933333333333332
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 202.0
-char *memset::dst#2 // dst zp[2]:2 134.66666666666666
+char *memset::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 134.66666666666666
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -791,26 +800,12 @@ void *memset::return
 void *memset::str
 __constant void *memset::str#0 = (void *)DEFAULT_SCREEN // str
 
-zp[1]:4 [ main::y#2 main::y#1 ]
-zp[2]:5 [ main::row#6 main::row#1 ]
-reg byte y [ main::x#2 main::x#1 ]
-reg byte x [ main::key_bit#2 main::key_bit#0 main::key_bit#1 ]
-zp[2]:2 [ memset::dst#2 memset::dst#1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 7354
 
-  // File Comments
-// Test reading keyboard port on the TED of the Plus/4
-/// @file
-/// C standard library string.h
-///
-/// Functions to manipulate C strings and arrays.
-/// NULL pointer
   // Upstart
   // Commodore 16 / Plus/4 executable PRG file
 .file [name="plus4-keyboard-test.prg", type="prg", segments="Program"]
@@ -820,16 +815,32 @@ Score: 7354
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test reading keyboard port on the TED of the Plus/4
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
+  // Global constants and variables
+  // constants
   // Keyboard latch
   .label KEYBOARD_INPUT = $ff08
   // Keyboard scan
   .label KEYBOARD_SCAN = $fd30
   // Default address of screen character matrix
   .label DEFAULT_SCREEN = $c00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label row = 5
     .label y = 4
     // asm
@@ -942,14 +953,19 @@ main: {
     // [9] phi main::x#2 = main::x#1 [phi:main::@6->main::@3#1] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $400
     .label str = DEFAULT_SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 2
     // [19] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [19] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -988,5 +1004,30 @@ memset: {
     // [19] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$2 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+char main::$6 // reg byte a 202.0
+char main::key_bit#0 // reg byte x 22.0
+char main::key_bit#1 // reg byte x 101.0
+char main::key_bit#2 // reg byte x 62.8
+char *main::row#1 // row zp[2]:005 (0x05) 11.0
+char *main::row#6 // row zp[2]:005 (0x05) 8.785714285714286
+char main::x#1 // reg byte y 202.0
+char main::x#2 // reg byte y 67.33333333333333
+char main::y#1 // y zp[1]:004 (0x04) 22.0
+char main::y#2 // y zp[1]:004 (0x04) 8.933333333333332
+char *memset::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 134.66666666666666
+
+zp[1]:004 (0x04) [ main::y#2 main::y#1 ]
+zp[2]:005 (0x05) [ main::row#6 main::row#1 ]
+zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ]
+
+Maximum zeropage register consumed: 5 (0x5)
+
 

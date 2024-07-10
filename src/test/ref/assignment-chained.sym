@@ -1,6 +1,0 @@
-void main()
-char main::a
-char main::a#2 // reg byte a 4.0
-__constant char *main::screen = (char *) 1024
-
-reg byte a [ main::a#2 ]

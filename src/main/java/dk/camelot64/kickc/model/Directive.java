@@ -94,7 +94,13 @@ public class Directive {
 
    /** Variable __zp */
    public static class MemZp extends Directive {
-      public MemZp() { super("__zp"); }
+      public Integer zp;
+      public MemZp(Integer zp) {
+         super("__zp");
+         this.zp = zp;
+      }
+
+      public MemZp() {super( "__zp");}
    }
 
    /** Variable __mem */
@@ -176,5 +182,37 @@ public class Directive {
       }
    }
 
+   /** Indicates the location is in an asm library. */
+   public static class AsmLibraryDirective extends Directive {
+      public String getAsmLibraryName() {
+         return asmLibraryName;
+      }
+
+      public void setAsmLibraryName(String asmLibraryName) {
+         this.asmLibraryName = asmLibraryName;
+      }
+
+      private String asmLibraryName;
+
+      public AsmLibraryDirective(String name) {
+         super(name);
+      }
+   }
+
+   /** Indicates the item is imported from an asm library during compilation. */
+   public static class AsmImportDirective extends AsmLibraryDirective {
+      public AsmImportDirective(String asmImportLibrary) {
+         super("__lib_import");
+         this.setAsmLibraryName(asmImportLibrary);
+      }
+   }
+
+   /** Indicates the item is exported to an asm library during compilation. */
+   public static class AsmExportDirective extends AsmLibraryDirective {
+      public AsmExportDirective(String asmExportLibrary) {
+         super("__lib_export");
+         this.setAsmLibraryName(asmExportLibrary);
+      }
+   }
 
 }

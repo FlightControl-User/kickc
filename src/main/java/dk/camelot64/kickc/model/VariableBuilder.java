@@ -41,7 +41,10 @@ public class VariableBuilder {
    /** Configuration of how to setup optimization/memory area for variables. */
    private VariableBuilderConfig config;
 
-   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, VariableBuilderConfig config) {
+   /** Reference to the program, to capture program-level configurations */
+   private Program program;
+
+   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, VariableBuilderConfig config, Program program) {
       this.varName = varName;
       this.scope = scope;
       this.isIntermediate = isIntermediate;
@@ -50,6 +53,7 @@ public class VariableBuilder {
       this.directives = directives;
       this.dataSegment = dataSegment;
       this.config = config;
+      this.program = program;
    }
 
    /**
@@ -62,8 +66,8 @@ public class VariableBuilder {
     * @return The new intermediate variable
     */
    public static Variable createIntermediate(Scope scope, SymbolType type, Program program) {
-      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), program.getTargetPlatform().getVariableBuilderConfig());
-      return builder.build();
+      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), program.getTargetPlatform().getVariableBuilderConfig(), program);
+      return builder.build(true);
    }
 
    /**
@@ -71,7 +75,7 @@ public class VariableBuilder {
     *
     * @return The variable
     */
-   public Variable build() {
+   public Variable build(boolean handleLibrary) {
 
       Variable variable = new Variable(this.varName, getKind(), this.type, scope, getMemoryArea(), this.dataSegment, null);
       variable.setExport(this.isExport());
@@ -87,6 +91,13 @@ public class VariableBuilder {
       variable.setDeclarationOnly(this.isDeclarationOnly());
       variable.setStructUnwind(this.getStructUnwind());
 
+      // Set the Export and Import and associated variable flags.
+      // (note that these are set inside these procedures).
+      if(handleLibrary && !isIntermediate) {
+         variable.setAsmExportLibrary(this.getAsmExportLibrary());
+         variable.setAsmImportLibrary(this.getAsmImportLibrary());
+      }
+
       // Check if the symbol has already been declared
       Symbol declaredSymbol = this.scope.getLocalSymbol(this.varName);
       if(declaredSymbol != null && !declaredSymbol.getFullName().equals(variable.getFullName()))
@@ -94,12 +105,24 @@ public class VariableBuilder {
          declaredSymbol = null;
 
       if(declaredSymbol != null) {
-         if(!(declaredSymbol instanceof Variable))
+         if(!(declaredSymbol instanceof Variable declaredVar))
             throw new CompileError("Error! Conflicting declarations for: " + variable.getFullName());
-         Variable declaredVar = (Variable) declaredSymbol;
-         if(!declaredVar.isDeclarationOnly() && !variable.isDeclarationOnly())
+         if(!declaredVar.isDeclarationOnly() && !variable.isDeclarationOnly()) {
+            if(declaredVar.isAsmImportLibraryGlobal()) {
+               // In the case the declaration of the import is BEFORE the actual declaration/definition.
+               return declaredVar;
+            }
+            if(variable.isAsmImportLibraryGlobal()) {
+               // In the case the declaration of the import is AFTER the actual declaration and/or definition of the procedure.
+               // In this case we clean up the original and return the variable, which is the imported version.
+               this.scope.remove(declaredSymbol);
+               this.scope.add(variable);
+               return variable;
+            }
             throw new CompileError("Error! Redefinition of variable: " + variable.getFullName());
-         if(!SymbolTypeConversion.variableDeclarationMatch(declaredVar, variable))
+         }
+         // TODO: Sven to check if this condition does not need rework.
+         if(!SymbolTypeConversion.variableDeclarationMatch(declaredVar, variable) && !variable.isAsmExportLibraryGlobal())
             throw new CompileError("Error! Conflicting declarations for: " + variable.getFullName());
 
          // Update the variable with the definition
@@ -302,12 +325,21 @@ public class VariableBuilder {
    }
 
    /**
+    * Declared as extern (__extern keyword)
+    *
+    * @return true if declared as __extern
+    */
+   public boolean isExtern() {
+      return hasDirective(Directive.Extern.class);
+   }
+
+   /**
     * Declared but not defined. ( "extern" keyword)
     *
     * @return true if the variable is declared but not defined.
     */
    public boolean isDeclarationOnly() {
-      return hasDirective(Directive.Extern.class);
+      return hasDirective(Directive.Extern.class) && getAsmImportLibrary() == null;
    }
 
    /**
@@ -430,6 +462,39 @@ public class VariableBuilder {
    }
 
    /**
+    * Get the export library of the variables data
+    *
+    * @return The export library
+    */
+   public String getAsmExportLibrary() {
+      if(scope instanceof Procedure proc && proc.isAsmExportLibraryProcedure()) {
+         return proc.getAsmLibraryName();
+      } else {
+         Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
+         if (asmLibraryDirective != null) {
+            return asmLibraryDirective.getAsmLibraryName();
+         }
+//         AsmExportLibrary asmExportLibrary = this.program.getAsmExportLibraryFromSymbol(variable);
+//         if (asmExportLibrary != null) {
+//            return asmExportLibrary.getAsmLibraryName();
+//         }
+      }
+      return null;
+   }
+
+   public String getAsmImportLibrary() {
+      if(scope instanceof Procedure proc && proc.isAsmImportLibraryProcedure()) {
+         return proc.getAsmLibraryName();
+      } else {
+         Directive.AsmImportDirective asmLibraryDirective = findDirective(Directive.AsmImportDirective.class, directives);
+         if (asmLibraryDirective != null) {
+            return asmLibraryDirective.getAsmLibraryName();
+         }
+      }
+      return null;
+   }
+
+   /**
     * Get any hard-coded register allocation.
     *
     * @return Hard-coded register allocation. Null if not hard-coded.
@@ -459,6 +524,11 @@ public class VariableBuilder {
             throw new CompileError("Error! Unknown register " + registerDirective.name);
          }
          return register;
+      }
+
+      Directive.MemZp zpDirective = findDirective(Directive.MemZp.class, directives);
+      if(zpDirective != null && zpDirective.zp != null) {
+         return new Registers.RegisterZpMem(zpDirective.zp, -1, true);
       }
 
       // No hard-coded register

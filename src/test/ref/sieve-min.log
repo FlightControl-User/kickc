@@ -271,8 +271,6 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char * const SCREEN = (char *)$400
 __constant const char SQRT_COUNT = $80
-void __start()
-void main()
 bool main::$10
 bool main::$14
 bool main::$15
@@ -318,7 +316,6 @@ char *main::sieve_i#4
 char *main::sieve_i#5
 char *main::sieve_i#6
 char *main::sieve_i#7
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -354,7 +351,6 @@ void *memset::str#2
 void *memset::str#3
 void *memset::str#4
 void *memset::str#5
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0
 char print_char::ch#1
@@ -419,7 +415,6 @@ char *print_screen#1
 char *print_screen#2
 char *print_screen#3
 char *print_screen#4
-void print_uchar(char b)
 char print_uchar::$0
 number print_uchar::$2
 char print_uchar::b
@@ -427,7 +422,6 @@ char print_uchar::b#0
 char print_uchar::b#1
 char print_uchar::b#2
 char print_uchar::b#3
-void print_uint(unsigned int w)
 char print_uint::$0
 char print_uint::$2
 unsigned int print_uint::w
@@ -631,7 +625,9 @@ Adding NOP phi() at start of print_uint::@2
 Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
 Calls in [main] to memset:1 print_uint:13 print_char:15 
+Calls in [memset] to 
 Calls in [print_uint] to print_uchar:50 print_uchar:54 
+Calls in [print_char] to 
 Calls in [print_uchar] to print_char:66 print_char:71 
 
 Created 12 initial phi equivalence classes
@@ -798,7 +794,6 @@ print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::$16 // 22.0
 unsigned int main::i
 unsigned int main::i#10 // 6.111111111111112
@@ -816,7 +811,6 @@ char *main::s#2 // 104.66666666666666
 char *main::sieve_i
 char *main::sieve_i#1 // 22.0
 char *main::sieve_i#2 // 3.0
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
 char *memset::dst#1 // 202.0
@@ -825,7 +819,6 @@ char *memset::end
 unsigned int memset::num
 void *memset::return
 void *memset::str
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // 2002.0
 char print_char::ch#1 // 2002.0
@@ -838,14 +831,12 @@ char *print_char_cursor#29 // 20.5
 char *print_char_cursor#35 // 16.5
 char *print_line_cursor
 char *print_screen
-void print_uchar(char b)
 char print_uchar::$0 // 2002.0
 char print_uchar::$2 // 2002.0
 char print_uchar::b
 char print_uchar::b#0 // 202.0
 char print_uchar::b#1 // 202.0
 char print_uchar::b#2 // 551.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // 71.0
 
@@ -877,19 +868,19 @@ Complete equivalence classes
 [ print_uint::w#0 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[1]:2 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ]
-Allocated zp[2]:3 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ]
-Allocated zp[1]:5 [ print_uchar::$0 ]
-Allocated zp[1]:6 [ print_uchar::$2 ]
-Allocated zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[2]:8 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[2]:10 [ main::j#2 main::j#1 main::j#0 ]
-Allocated zp[2]:12 [ main::s#2 main::s#1 main::s#0 ]
-Allocated zp[2]:14 [ print_uint::w#0 ]
-Allocated zp[2]:16 [ main::i#12 main::i#2 ]
-Allocated zp[2]:18 [ main::i#10 main::i#3 ]
-Allocated zp[2]:20 [ main::sieve_i#2 main::sieve_i#1 ]
-Allocated zp[2]:22 [ main::$16 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ] // 16007.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] // 12240.142857142857
+Allocated to zp[1]:005 (0x05) [ print_uchar::$0 ] // 2002.0
+Allocated to zp[1]:006 (0x06) [ print_uchar::$2 ] // 2002.0
+Allocated to zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 955.0
+Allocated to zp[2]:008 (0x08) [ memset::dst#2 memset::dst#1 ] // 336.66666666666663
+Allocated to zp[2]:010 (0x0a) [ main::j#2 main::j#1 main::j#0 ] // 297.0
+Allocated to zp[2]:012 (0x0c) [ main::s#2 main::s#1 main::s#0 ] // 227.66666666666666
+Allocated to zp[2]:014 (0x0e) [ print_uint::w#0 ] // 71.0
+Allocated to zp[2]:016 (0x10) [ main::i#12 main::i#2 ] // 35.6
+Allocated to zp[2]:018 (0x12) [ main::i#10 main::i#3 ] // 28.11111111111111
+Allocated to zp[2]:020 (0x14) [ main::sieve_i#2 main::sieve_i#1 ] // 25.0
+Allocated to zp[2]:022 (0x16) [ main::$16 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] if(main::i#12<SQRT_COUNT) goto main::@2 [ main::i#12 main::sieve_i#2 ] (  [ main::i#12 main::sieve_i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] if(main::i#10<$4c7) goto main::@8 [ main::i#10 print_char_cursor#29 ] (  [ main::i#10 print_char_cursor#29 ] { }  ) always clobbers reg byte a 
@@ -906,9 +897,9 @@ Statement [24] main::j#1 = main::j#2 + main::i#12 [ main::i#12 main::sieve_i#2 m
 Statement [27] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [29] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [37] *print_char_cursor#20 = print_char::ch#3 [ print_char_cursor#20 ] ( print_char:12 [ main::i#10 print_char_cursor#20 ] { { print_char_cursor#20 = print_char_cursor#21 } }  print_uint:10::print_uchar:32::print_char:43 [ main::i#10 print_uint::w#0 print_uchar::b#2 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#29 } { print_char::ch#0 = print_char::ch#3 } }  print_uint:10::print_uchar:34::print_char:43 [ main::i#10 print_uchar::b#2 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#0 = print_char::ch#3 } }  print_uint:10::print_uchar:32::print_char:46 [ main::i#10 print_uint::w#0 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#28 = print_char_cursor#29 } { print_char::ch#1 = print_char::ch#3 } { print_char_cursor#20 = print_char_cursor#21 } }  print_uint:10::print_uchar:34::print_char:46 [ main::i#10 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [41] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_char_cursor#28 print_uchar::b#2 print_uchar::$0 ] ( print_uint:10::print_uchar:32 [ main::i#10 print_uint::w#0 print_char_cursor#28 print_uchar::b#2 print_uchar::$0 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#29 } { print_char::ch#0 = print_char::ch#3 } }  print_uint:10::print_uchar:34 [ main::i#10 print_char_cursor#28 print_uchar::b#2 print_uchar::$0 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#0 = print_char::ch#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [44] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#21 print_uchar::$2 ] ( print_uint:10::print_uchar:32 [ main::i#10 print_uint::w#0 print_char_cursor#21 print_uchar::$2 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#28 = print_char_cursor#29 } { print_char::ch#1 = print_char::ch#3 } { print_char_cursor#20 = print_char_cursor#21 } }  print_uint:10::print_uchar:34 [ main::i#10 print_char_cursor#21 print_uchar::$2 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte a 
 Statement [3] if(main::i#12<SQRT_COUNT) goto main::@2 [ main::i#12 main::sieve_i#2 ] (  [ main::i#12 main::sieve_i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] if(main::i#10<$4c7) goto main::@8 [ main::i#10 print_char_cursor#29 ] (  [ main::i#10 print_char_cursor#29 ] { }  ) always clobbers reg byte a 
@@ -927,59 +918,53 @@ Statement [29] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memse
 Statement [37] *print_char_cursor#20 = print_char::ch#3 [ print_char_cursor#20 ] ( print_char:12 [ main::i#10 print_char_cursor#20 ] { { print_char_cursor#20 = print_char_cursor#21 } }  print_uint:10::print_uchar:32::print_char:43 [ main::i#10 print_uint::w#0 print_uchar::b#2 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#29 } { print_char::ch#0 = print_char::ch#3 } }  print_uint:10::print_uchar:34::print_char:43 [ main::i#10 print_uchar::b#2 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#0 = print_char::ch#3 } }  print_uint:10::print_uchar:32::print_char:46 [ main::i#10 print_uint::w#0 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#28 = print_char_cursor#29 } { print_char::ch#1 = print_char::ch#3 } { print_char_cursor#20 = print_char_cursor#21 } }  print_uint:10::print_uchar:34::print_char:46 [ main::i#10 print_char_cursor#20 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte y 
 Statement [41] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_char_cursor#28 print_uchar::b#2 print_uchar::$0 ] ( print_uint:10::print_uchar:32 [ main::i#10 print_uint::w#0 print_char_cursor#28 print_uchar::b#2 print_uchar::$0 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#29 } { print_char::ch#0 = print_char::ch#3 } }  print_uint:10::print_uchar:34 [ main::i#10 print_char_cursor#28 print_uchar::b#2 print_uchar::$0 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#0 = print_char::ch#3 } }  ) always clobbers reg byte a 
 Statement [44] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#21 print_uchar::$2 ] ( print_uint:10::print_uchar:32 [ main::i#10 print_uint::w#0 print_char_cursor#21 print_uchar::$2 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#28 = print_char_cursor#29 } { print_char::ch#1 = print_char::ch#3 } { print_char_cursor#20 = print_char_cursor#21 } }  print_uint:10::print_uchar:34 [ main::i#10 print_char_cursor#21 print_uchar::$2 ] { { print_uint::w#0 = main::i#10 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#20 = print_char_cursor#28 print_char_cursor#21 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:16 [ main::i#12 main::i#2 ] : zp[2]:16 , 
-Potential registers zp[2]:20 [ main::sieve_i#2 main::sieve_i#1 ] : zp[2]:20 , 
-Potential registers zp[2]:18 [ main::i#10 main::i#3 ] : zp[2]:18 , 
-Potential registers zp[2]:10 [ main::j#2 main::j#1 main::j#0 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ main::s#2 main::s#1 main::s#0 ] : zp[2]:12 , 
-Potential registers zp[2]:8 [ memset::dst#2 memset::dst#1 ] : zp[2]:8 , 
-Potential registers zp[1]:2 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] : zp[2]:3 , 
-Potential registers zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[2]:22 [ main::$16 ] : zp[2]:22 , 
-Potential registers zp[2]:14 [ print_uint::w#0 ] : zp[2]:14 , 
-Potential registers zp[1]:5 [ print_uchar::$0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ print_uchar::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:016 (0x10) [ main::i#12 main::i#2 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:020 (0x14) [ main::sieve_i#2 main::sieve_i#1 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:018 (0x12) [ main::i#10 main::i#3 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:010 (0x0a) [ main::j#2 main::j#1 main::j#0 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ main::s#2 main::s#1 main::s#0 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:008 (0x08) [ memset::dst#2 memset::dst#1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[2]:022 (0x16) [ main::$16 ] : zp[2]:022 (0x16) , 
+Potential registers zp[2]:014 (0x0e) [ print_uint::w#0 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:005 (0x05) [ print_uchar::$0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ print_uchar::$2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 16,007: zp[1]:2 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [] 12,240.14: zp[2]:3 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] 
-Uplift Scope [print_uchar] 2,002: zp[1]:5 [ print_uchar::$0 ] 2,002: zp[1]:6 [ print_uchar::$2 ] 955: zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [main] 297: zp[2]:10 [ main::j#2 main::j#1 main::j#0 ] 227.67: zp[2]:12 [ main::s#2 main::s#1 main::s#0 ] 35.6: zp[2]:16 [ main::i#12 main::i#2 ] 28.11: zp[2]:18 [ main::i#10 main::i#3 ] 25: zp[2]:20 [ main::sieve_i#2 main::sieve_i#1 ] 22: zp[2]:22 [ main::$16 ] 
-Uplift Scope [memset] 336.67: zp[2]:8 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [print_uint] 71: zp[2]:14 [ print_uint::w#0 ] 
+Uplift Scope [print_char] 16,007: zp[1]:002 (0x02) [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [] 12,240.14: zp[2]:003 (0x03) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] 
+Uplift Scope [print_uchar] 2,002: zp[1]:005 (0x05) [ print_uchar::$0 ] 2,002: zp[1]:006 (0x06) [ print_uchar::$2 ] 955: zp[1]:007 (0x07) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [main] 297: zp[2]:010 (0x0a) [ main::j#2 main::j#1 main::j#0 ] 227.67: zp[2]:012 (0x0c) [ main::s#2 main::s#1 main::s#0 ] 35.6: zp[2]:016 (0x10) [ main::i#12 main::i#2 ] 28.11: zp[2]:018 (0x12) [ main::i#10 main::i#3 ] 25: zp[2]:020 (0x14) [ main::sieve_i#2 main::sieve_i#1 ] 22: zp[2]:022 (0x16) [ main::$16 ] 
+Uplift Scope [memset] 336.67: zp[2]:008 (0x08) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [print_uint] 71: zp[2]:014 (0x0e) [ print_uint::w#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [RADIX] 
 
 Uplifting [print_char] best 10740 combination reg byte a [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [] best 10740 combination zp[2]:3 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] 
+Uplifting [] best 10740 combination zp[2]:003 (0x03) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] 
 Uplifting [print_uchar] best 10722 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [main] best 10722 combination zp[2]:10 [ main::j#2 main::j#1 main::j#0 ] zp[2]:12 [ main::s#2 main::s#1 main::s#0 ] zp[2]:16 [ main::i#12 main::i#2 ] zp[2]:18 [ main::i#10 main::i#3 ] zp[2]:20 [ main::sieve_i#2 main::sieve_i#1 ] zp[2]:22 [ main::$16 ] 
-Uplifting [memset] best 10722 combination zp[2]:8 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [print_uint] best 10722 combination zp[2]:14 [ print_uint::w#0 ] 
+Uplifting [main] best 10722 combination zp[2]:010 (0x0a) [ main::j#2 main::j#1 main::j#0 ] zp[2]:012 (0x0c) [ main::s#2 main::s#1 main::s#0 ] zp[2]:016 (0x10) [ main::i#12 main::i#2 ] zp[2]:018 (0x12) [ main::i#10 main::i#3 ] zp[2]:020 (0x14) [ main::sieve_i#2 main::sieve_i#1 ] zp[2]:022 (0x16) [ main::$16 ] 
+Uplifting [memset] best 10722 combination zp[2]:008 (0x08) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [print_uint] best 10722 combination zp[2]:014 (0x0e) [ print_uint::w#0 ] 
 Uplifting [MOS6526_CIA] best 10722 combination 
 Uplifting [MOS6569_VICII] best 10722 combination 
 Uplifting [MOS6581_SID] best 10722 combination 
 Uplifting [RADIX] best 10722 combination 
-Coalescing zero page register [ zp[2]:18 [ main::i#10 main::i#3 ] ] with [ zp[2]:14 [ print_uint::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:3 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] ] with [ zp[2]:16 [ main::i#12 main::i#2 ] ]
-Coalescing zero page register [ zp[2]:22 [ main::$16 ] ] with [ zp[2]:8 [ memset::dst#2 memset::dst#1 ] ]
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 main::i#12 main::i#2 ]
-Allocated (was zp[2]:22) zp[2]:4 [ main::$16 memset::dst#2 memset::dst#1 ]
-Allocated (was zp[2]:10) zp[2]:6 [ main::j#2 main::j#1 main::j#0 ]
-Allocated (was zp[2]:12) zp[2]:8 [ main::s#2 main::s#1 main::s#0 ]
-Allocated (was zp[2]:18) zp[2]:10 [ main::i#10 main::i#3 print_uint::w#0 ]
-Allocated (was zp[2]:20) zp[2]:12 [ main::sieve_i#2 main::sieve_i#1 ]
+Coalescing zero page register [ zp[2]:018 (0x12) [ main::i#10 main::i#3 ] ] with [ zp[2]:014 (0x0e) [ print_uint::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:003 (0x03) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 ] ] with [ zp[2]:016 (0x10) [ main::i#12 main::i#2 ] ]
+Coalescing zero page register [ zp[2]:022 (0x16) [ main::$16 ] ] with [ zp[2]:008 (0x08) [ memset::dst#2 memset::dst#1 ] ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 main::i#12 main::i#2 ] // 12275.742857142857
+Re-allocated zp[2]:022 (0x16) to zp[2]:004 (0x04) [ main::$16 memset::dst#2 memset::dst#1 ] // 358.66666666666663
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ main::j#2 main::j#1 main::j#0 ] // 297.0
+Re-allocated zp[2]:012 (0x0c) to zp[2]:008 (0x08) [ main::s#2 main::s#1 main::s#0 ] // 227.66666666666666
+Re-allocated zp[2]:018 (0x12) to zp[2]:010 (0x0a) [ main::i#10 main::i#3 print_uint::w#0 ] // 99.11111111111111
+Re-allocated zp[2]:020 (0x14) to zp[2]:012 (0x0c) [ main::sieve_i#2 main::sieve_i#1 ] // 25.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// C standard library string.h
-///
-/// Functions to manipulate C strings and arrays.
-/// NULL pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sieve-min.prg", type="prg", segments="Program"]
@@ -989,24 +974,39 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const COUNT = $4000
+  // start-assembler
+  // File Comments
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
+  // Global constants and variables
+  // constants
+  .label COUNT = $4000
   /* Up to what number? */
-  .const SQRT_COUNT = $80
+  .label SQRT_COUNT = $80
   .label SCREEN = $400
   /* Sqrt of COUNT */
   .label sieve = $1000
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label sieve_i = $c
     .label j = 6
     .label s = 8
     .label i_1 = $a
-    .label __16 = 4
+    .label main__16 = 4
     // [1] call memset
   // Fill sieve with zeros
     // [25] phi from main to memset [phi:main->memset]
@@ -1070,13 +1070,13 @@ main: {
     lda.z i_1
     clc
     adc #<sieve
-    sta.z __16
+    sta.z main__16
     lda.z i_1+1
     adc #>sieve
-    sta.z __16+1
+    sta.z main__16+1
     // [8] if(0!=*main::$16) goto main::@9 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
-    lda (__16),y
+    lda (main__16),y
     cmp #0
     bne __b9_from___b8
     jmp __b10
@@ -1199,13 +1199,18 @@ main: {
     sta.z j+1
     jmp __b4_from___b5
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = 0
     .label str = sieve
     .label end = str+COUNT
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [26] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -1245,10 +1250,15 @@ memset: {
     // [26] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp($a) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $a
     // [31] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -1275,10 +1285,15 @@ print_uint: {
     // [35] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [37] *print_char_cursor#20 = print_char::ch#3 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -1293,10 +1308,15 @@ print_char: {
     // [39] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [41] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -1333,9 +1353,10 @@ print_uchar: {
     // [47] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1394,84 +1415,64 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char * const SCREEN = (char *) 1024
 __constant const char SQRT_COUNT = $80
-void main()
-char *main::$16 // zp[2]:4 22.0
+char *main::$16 // zp[2]:004 (0x04) 22.0
 unsigned int main::i
-unsigned int main::i#10 // i_1 zp[2]:10 6.111111111111112
-unsigned int main::i#12 // i zp[2]:2 24.6
-unsigned int main::i#2 // i zp[2]:2 11.0
-unsigned int main::i#3 // i_1 zp[2]:10 22.0
+unsigned int main::i#10 // i_1 zp[2]:010 (0x0a) 6.111111111111112
+unsigned int main::i#12 // i zp[2]:002 (0x02) 24.6
+unsigned int main::i#2 // i zp[2]:002 (0x02) 11.0
+unsigned int main::i#3 // i_1 zp[2]:010 (0x0a) 22.0
 unsigned int main::j
-unsigned int main::j#0 // j zp[2]:6 16.5
-unsigned int main::j#1 // j zp[2]:6 202.0
-unsigned int main::j#2 // j zp[2]:6 78.5
+unsigned int main::j#0 // j zp[2]:006 (0x06) 16.5
+unsigned int main::j#1 // j zp[2]:006 (0x06) 202.0
+unsigned int main::j#2 // j zp[2]:006 (0x06) 78.5
 char *main::s
-char *main::s#0 // s zp[2]:8 22.0
-char *main::s#1 // s zp[2]:8 101.0
-char *main::s#2 // s zp[2]:8 104.66666666666666
+char *main::s#0 // s zp[2]:008 (0x08) 22.0
+char *main::s#1 // s zp[2]:008 (0x08) 101.0
+char *main::s#2 // s zp[2]:008 (0x08) 104.66666666666666
 char *main::sieve_i
-char *main::sieve_i#1 // sieve_i zp[2]:12 22.0
-char *main::sieve_i#2 // sieve_i zp[2]:12 3.0
-void * memset(void *str , char c , unsigned int num)
+char *main::sieve_i#1 // sieve_i zp[2]:012 (0x0c) 22.0
+char *main::sieve_i#2 // sieve_i zp[2]:012 (0x0c) 3.0
 char memset::c
 __constant char memset::c#0 = 0 // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:4 202.0
-char *memset::dst#2 // dst zp[2]:4 134.66666666666666
+char *memset::dst#1 // dst zp[2]:004 (0x04) 202.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 134.66666666666666
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+COUNT // end
 unsigned int memset::num
 void *memset::return
 void *memset::str
 __constant void *memset::str#0 = (void *)sieve // str
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // reg byte a 2002.0
 char print_char::ch#1 // reg byte a 2002.0
 char print_char::ch#3 // reg byte a 12003.0
 char *print_char_cursor
-char *print_char_cursor#20 // print_char_cursor zp[2]:2 11007.5
-char *print_char_cursor#21 // print_char_cursor zp[2]:2 794.6428571428571
-char *print_char_cursor#28 // print_char_cursor zp[2]:2 401.00000000000006
-char *print_char_cursor#29 // print_char_cursor zp[2]:2 20.5
-char *print_char_cursor#35 // print_char_cursor zp[2]:2 16.5
+char *print_char_cursor#20 // print_char_cursor zp[2]:002 (0x02) 11007.5
+char *print_char_cursor#21 // print_char_cursor zp[2]:002 (0x02) 794.6428571428571
+char *print_char_cursor#28 // print_char_cursor zp[2]:002 (0x02) 401.00000000000006
+char *print_char_cursor#29 // print_char_cursor zp[2]:002 (0x02) 20.5
+char *print_char_cursor#35 // print_char_cursor zp[2]:002 (0x02) 16.5
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_uchar(char b)
 char print_uchar::$0 // reg byte a 2002.0
 char print_uchar::$2 // reg byte x 2002.0
 char print_uchar::b
 char print_uchar::b#0 // reg byte x 202.0
 char print_uchar::b#1 // reg byte x 202.0
 char print_uchar::b#2 // reg byte x 551.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:10 71.0
+unsigned int print_uint::w#0 // w zp[2]:010 (0x0a) 71.0
 __constant char *sieve = (char *) 4096
 
-zp[2]:12 [ main::sieve_i#2 main::sieve_i#1 ]
-zp[2]:10 [ main::i#10 main::i#3 print_uint::w#0 ]
-zp[2]:6 [ main::j#2 main::j#1 main::j#0 ]
-zp[2]:8 [ main::s#2 main::s#1 main::s#0 ]
-reg byte a [ print_char::ch#3 print_char::ch#0 print_char::ch#1 ]
-zp[2]:2 [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 main::i#12 main::i#2 ]
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-zp[2]:4 [ main::$16 memset::dst#2 memset::dst#1 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 9717
 
-  // File Comments
-/// @file
-/// C standard library string.h
-///
-/// Functions to manipulate C strings and arrays.
-/// NULL pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sieve-min.prg", type="prg", segments="Program"]
@@ -1481,24 +1482,39 @@ Score: 9717
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const COUNT = $4000
+  // start-assembler
+  // File Comments
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
+  // Global constants and variables
+  // constants
+  .label COUNT = $4000
   /* Up to what number? */
-  .const SQRT_COUNT = $80
+  .label SQRT_COUNT = $80
   .label SCREEN = $400
   /* Sqrt of COUNT */
   .label sieve = $1000
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label sieve_i = $c
     .label j = 6
     .label s = 8
     .label i_1 = $a
-    .label __16 = 4
+    .label main__16 = 4
     // memset(sieve, 0, COUNT)
     // [1] call memset
   // Fill sieve with zeros
@@ -1561,13 +1577,13 @@ main: {
     lda.z i_1
     clc
     adc #<sieve
-    sta.z __16
+    sta.z main__16
     lda.z i_1+1
     adc #>sieve
-    sta.z __16+1
+    sta.z main__16+1
     // [8] if(0!=*main::$16) goto main::@9 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
-    lda (__16),y
+    lda (main__16),y
     cmp #0
     bne __b9
     // main::@10
@@ -1685,13 +1701,18 @@ main: {
     sta.z j+1
     jmp __b4
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = 0
     .label str = sieve
     .label end = str+COUNT
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [26] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [26] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -1730,10 +1751,15 @@ memset: {
     // [26] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp($a) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $a
     // print_uchar(BYTE1(w))
     // [31] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
@@ -1757,10 +1783,15 @@ print_uint: {
     // [35] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [37] *print_char_cursor#20 = print_char::ch#3 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -1776,10 +1807,15 @@ print_char: {
     // [39] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [41] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -1798,11 +1834,11 @@ print_uchar: {
     // [36] phi print_char::ch#3 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
-    // b&$f
+    // b&0xf
     // [44] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // print_char(print_hextab[b&$f])
+    // print_char(print_hextab[b&0xf])
     // [45] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
     // [46] call print_char
@@ -1815,7 +1851,50 @@ print_uchar: {
     // [47] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *main::$16 // zp[2]:004 (0x04) 22.0
+unsigned int main::i#10 // i_1 zp[2]:010 (0x0a) 6.111111111111112
+unsigned int main::i#12 // i zp[2]:002 (0x02) 24.6
+unsigned int main::i#2 // i zp[2]:002 (0x02) 11.0
+unsigned int main::i#3 // i_1 zp[2]:010 (0x0a) 22.0
+unsigned int main::j#0 // j zp[2]:006 (0x06) 16.5
+unsigned int main::j#1 // j zp[2]:006 (0x06) 202.0
+unsigned int main::j#2 // j zp[2]:006 (0x06) 78.5
+char *main::s#0 // s zp[2]:008 (0x08) 22.0
+char *main::s#1 // s zp[2]:008 (0x08) 101.0
+char *main::s#2 // s zp[2]:008 (0x08) 104.66666666666666
+char *main::sieve_i#1 // sieve_i zp[2]:012 (0x0c) 22.0
+char *main::sieve_i#2 // sieve_i zp[2]:012 (0x0c) 3.0
+char *memset::dst#1 // dst zp[2]:004 (0x04) 202.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 134.66666666666666
+char print_char::ch#0 // reg byte a 2002.0
+char print_char::ch#1 // reg byte a 2002.0
+char print_char::ch#3 // reg byte a 12003.0
+char *print_char_cursor#20 // print_char_cursor zp[2]:002 (0x02) 11007.5
+char *print_char_cursor#21 // print_char_cursor zp[2]:002 (0x02) 794.6428571428571
+char *print_char_cursor#28 // print_char_cursor zp[2]:002 (0x02) 401.00000000000006
+char *print_char_cursor#29 // print_char_cursor zp[2]:002 (0x02) 20.5
+char *print_char_cursor#35 // print_char_cursor zp[2]:002 (0x02) 16.5
+char print_uchar::$0 // reg byte a 2002.0
+char print_uchar::$2 // reg byte x 2002.0
+char print_uchar::b#0 // reg byte x 202.0
+char print_uchar::b#1 // reg byte x 202.0
+char print_uchar::b#2 // reg byte x 551.0
+unsigned int print_uint::w#0 // w zp[2]:010 (0x0a) 71.0
+
+zp[2]:012 (0x0c) [ main::sieve_i#2 main::sieve_i#1 ]
+zp[2]:010 (0x0a) [ main::i#10 main::i#3 print_uint::w#0 ]
+zp[2]:006 (0x06) [ main::j#2 main::j#1 main::j#0 ]
+zp[2]:008 (0x08) [ main::s#2 main::s#1 main::s#0 ]
+zp[2]:002 (0x02) [ print_char_cursor#20 print_char_cursor#29 print_char_cursor#35 print_char_cursor#21 print_char_cursor#28 main::i#12 main::i#2 ]
+zp[2]:004 (0x04) [ main::$16 memset::dst#2 memset::dst#1 ]
+
+Maximum zeropage register consumed: 12 (0xc)
+
 

@@ -1,7 +1,0 @@
-void main()
-__constant char * const main::BITMAP = (char *) 8192
-char *main::b
-char *main::b#1 // b zp[2]:2 16.5
-char *main::b#2 // b zp[2]:2 16.5
-
-zp[2]:2 [ main::b#2 main::b#1 ]

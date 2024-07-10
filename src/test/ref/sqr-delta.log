@@ -70,8 +70,6 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant unsigned long *SCREEN = (char *)$400
 __constant char SIZEOF_UNSIGNED_LONG = 4
-void __start()
-unsigned long ifunc(unsigned long a)
 bool ifunc::$0
 unsigned long ifunc::a
 unsigned long ifunc::a#0
@@ -101,7 +99,6 @@ unsigned long ifunc::xsqr#0
 unsigned long ifunc::xsqr#1
 unsigned long ifunc::xsqr#2
 unsigned long ifunc::xsqr#3
-void main()
 unsigned long main::$0
 number main::$1
 
@@ -176,6 +173,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of ifunc
 CALL GRAPH
 Calls in [main] to ifunc:1 
+Calls in [ifunc] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [14] ifunc::xsqr#4 = ifunc::xsqr#1
@@ -225,7 +223,6 @@ ifunc::@2: scope:[ifunc]  from ifunc::@1
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned long ifunc(unsigned long a)
 unsigned long ifunc::a
 unsigned long ifunc::delta
 unsigned long ifunc::delta#1 // 202.0
@@ -239,7 +236,6 @@ unsigned long ifunc::x#3 // 106.5
 unsigned long ifunc::xsqr
 unsigned long ifunc::xsqr#1 // 101.0
 unsigned long ifunc::xsqr#2 // 101.0
-void main()
 unsigned long main::$0 // 4.0
 
 Initial phi equivalence classes
@@ -256,12 +252,12 @@ Complete equivalence classes
 [ ifunc::return#2 ]
 [ main::$0 ]
 [ ifunc::return#0 ]
-Allocated zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ]
-Allocated zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
-Allocated zp[4]:10 [ ifunc::x#3 ifunc::x#1 ]
-Allocated zp[4]:14 [ ifunc::return#0 ]
-Allocated zp[4]:18 [ ifunc::return#2 ]
-Allocated zp[4]:22 [ main::$0 ]
+Allocated to zp[4]:002 (0x02) [ ifunc::delta#2 ifunc::delta#1 ] // 277.75
+Allocated to zp[4]:006 (0x06) [ ifunc::xsqr#2 ifunc::xsqr#1 ] // 202.0
+Allocated to zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ] // 173.83333333333331
+Allocated to zp[4]:014 (0x0e) [ ifunc::return#0 ] // 4.333333333333333
+Allocated to zp[4]:018 (0x12) [ ifunc::return#2 ] // 4.0
+Allocated to zp[4]:022 (0x16) [ main::$0 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] ifunc::return#2 = ifunc::return#0 [ ifunc::return#2 ] (  [ ifunc::return#2 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
 Statement [3] main::$0 = ifunc::return#2 [ main::$0 ] (  [ main::$0 ] { }  ) always clobbers reg byte a 
@@ -270,27 +266,26 @@ Statement [8] if(ifunc::xsqr#2<ifunc::a#0+1) goto ifunc::@2 [ ifunc::xsqr#2 ifun
 Statement [9] ifunc::return#0 = -- ifunc::x#3 [ ifunc::return#0 ] ( ifunc:1 [ ifunc::return#0 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
 Statement [12] ifunc::xsqr#1 = ifunc::xsqr#2 + ifunc::delta#2 [ ifunc::delta#2 ifunc::xsqr#1 ifunc::x#1 ] ( ifunc:1 [ ifunc::delta#2 ifunc::xsqr#1 ifunc::x#1 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
 Statement [13] ifunc::delta#1 = ifunc::delta#2 + 2 [ ifunc::xsqr#1 ifunc::x#1 ifunc::delta#1 ] ( ifunc:1 [ ifunc::xsqr#1 ifunc::x#1 ifunc::delta#1 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
-Potential registers zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ] : zp[4]:6 , 
-Potential registers zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] : zp[4]:10 , 
-Potential registers zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ] : zp[4]:2 , 
-Potential registers zp[4]:18 [ ifunc::return#2 ] : zp[4]:18 , 
-Potential registers zp[4]:22 [ main::$0 ] : zp[4]:22 , 
-Potential registers zp[4]:14 [ ifunc::return#0 ] : zp[4]:14 , 
+Potential registers zp[4]:006 (0x06) [ ifunc::xsqr#2 ifunc::xsqr#1 ] : zp[4]:006 (0x06) , 
+Potential registers zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ] : zp[4]:010 (0x0a) , 
+Potential registers zp[4]:002 (0x02) [ ifunc::delta#2 ifunc::delta#1 ] : zp[4]:002 (0x02) , 
+Potential registers zp[4]:018 (0x12) [ ifunc::return#2 ] : zp[4]:018 (0x12) , 
+Potential registers zp[4]:022 (0x16) [ main::$0 ] : zp[4]:022 (0x16) , 
+Potential registers zp[4]:014 (0x0e) [ ifunc::return#0 ] : zp[4]:014 (0x0e) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [ifunc] 277.75: zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ] 202: zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ] 173.83: zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] 4.33: zp[4]:14 [ ifunc::return#0 ] 4: zp[4]:18 [ ifunc::return#2 ] 
-Uplift Scope [main] 4: zp[4]:22 [ main::$0 ] 
+Uplift Scope [ifunc] 277.75: zp[4]:002 (0x02) [ ifunc::delta#2 ifunc::delta#1 ] 202: zp[4]:006 (0x06) [ ifunc::xsqr#2 ifunc::xsqr#1 ] 173.83: zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ] 4.33: zp[4]:014 (0x0e) [ ifunc::return#0 ] 4: zp[4]:018 (0x12) [ ifunc::return#2 ] 
+Uplift Scope [main] 4: zp[4]:022 (0x16) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [ifunc] best 2182 combination zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ] zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ] zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] zp[4]:14 [ ifunc::return#0 ] zp[4]:18 [ ifunc::return#2 ] 
-Uplifting [main] best 2182 combination zp[4]:22 [ main::$0 ] 
+Uplifting [ifunc] best 2182 combination zp[4]:002 (0x02) [ ifunc::delta#2 ifunc::delta#1 ] zp[4]:006 (0x06) [ ifunc::xsqr#2 ifunc::xsqr#1 ] zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ] zp[4]:014 (0x0e) [ ifunc::return#0 ] zp[4]:018 (0x12) [ ifunc::return#2 ] 
+Uplifting [main] best 2182 combination zp[4]:022 (0x16) [ main::$0 ] 
 Uplifting [] best 2182 combination 
-Coalescing zero page register [ zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] ] with [ zp[4]:14 [ ifunc::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:18 [ ifunc::return#2 ] ] with [ zp[4]:22 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:10 [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ] ] with [ zp[4]:18 [ ifunc::return#2 main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ] ] with [ zp[4]:014 (0x0e) [ ifunc::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:018 (0x12) [ ifunc::return#2 ] ] with [ zp[4]:022 (0x16) [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ] ] with [ zp[4]:018 (0x12) [ ifunc::return#2 main::$0 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sqr-delta.prg", type="prg", segments="Program"]
@@ -300,12 +295,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __0 = $a
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__0 = $a
     // [1] call ifunc
     // [6] phi from main to ifunc [phi:main->ifunc]
   ifunc_from_main:
@@ -316,13 +321,13 @@ main: {
   __b1:
     // [3] main::$0 = ifunc::return#2
     // [4] *SCREEN = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
-    lda.z __0+2
+    lda.z main__0+2
     sta SCREEN+2
-    lda.z __0+3
+    lda.z main__0+3
     sta SCREEN+3
     jmp __breturn
     // main::@return
@@ -330,10 +335,15 @@ main: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // ifunc
 // __zp($a) unsigned long ifunc(unsigned long a)
 ifunc: {
+    // constants
     .const a = 8
+    // variables
+    // variables-zero-page
     .label x = $a
     .label xsqr = 6
     .label delta = 2
@@ -453,7 +463,8 @@ ifunc: {
     // [7] phi ifunc::xsqr#2 = ifunc::xsqr#1 [phi:ifunc::@2->ifunc::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -473,33 +484,28 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant unsigned long *SCREEN = (char *) 1024
-unsigned long ifunc(unsigned long a)
 unsigned long ifunc::a
 __constant unsigned long ifunc::a#0 = 8 // a
 unsigned long ifunc::delta
-unsigned long ifunc::delta#1 // delta zp[4]:2 202.0
-unsigned long ifunc::delta#2 // delta zp[4]:2 75.75
+unsigned long ifunc::delta#1 // delta zp[4]:002 (0x02) 202.0
+unsigned long ifunc::delta#2 // delta zp[4]:002 (0x02) 75.75
 unsigned long ifunc::return
-unsigned long ifunc::return#0 // return zp[4]:10 4.333333333333333
-unsigned long ifunc::return#2 // return zp[4]:10 4.0
+unsigned long ifunc::return#0 // return zp[4]:010 (0x0a) 4.333333333333333
+unsigned long ifunc::return#2 // return zp[4]:010 (0x0a) 4.0
 unsigned long ifunc::x
-unsigned long ifunc::x#1 // x zp[4]:10 67.33333333333333
-unsigned long ifunc::x#3 // x zp[4]:10 106.5
+unsigned long ifunc::x#1 // x zp[4]:010 (0x0a) 67.33333333333333
+unsigned long ifunc::x#3 // x zp[4]:010 (0x0a) 106.5
 unsigned long ifunc::xsqr
-unsigned long ifunc::xsqr#1 // xsqr zp[4]:6 101.0
-unsigned long ifunc::xsqr#2 // xsqr zp[4]:6 101.0
-void main()
-unsigned long main::$0 // zp[4]:10 4.0
+unsigned long ifunc::xsqr#1 // xsqr zp[4]:006 (0x06) 101.0
+unsigned long ifunc::xsqr#2 // xsqr zp[4]:006 (0x06) 101.0
+unsigned long main::$0 // zp[4]:010 (0x0a) 4.0
 
-zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
-zp[4]:10 [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ifunc::return#2 main::$0 ]
-zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2065
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sqr-delta.prg", type="prg", segments="Program"]
@@ -509,12 +515,22 @@ Score: 2065
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __0 = $a
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__0 = $a
     // ifunc(8)
     // [1] call ifunc
     // [6] phi from main to ifunc [phi:main->ifunc]
@@ -525,23 +541,28 @@ main: {
     // [3] main::$0 = ifunc::return#2
     // SCREEN[0] = ifunc(8)
     // [4] *SCREEN = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
-    lda.z __0+2
+    lda.z main__0+2
     sta SCREEN+2
-    lda.z __0+3
+    lda.z main__0+3
     sta SCREEN+3
     // main::@return
     // }
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // ifunc
 // __zp($a) unsigned long ifunc(unsigned long a)
 ifunc: {
+    // constants
     .const a = 8
+    // variables
+    // variables-zero-page
     .label x = $a
     .label xsqr = 6
     .label delta = 2
@@ -660,5 +681,25 @@ ifunc: {
     // [7] phi ifunc::xsqr#2 = ifunc::xsqr#1 [phi:ifunc::@2->ifunc::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned long ifunc::delta#1 // delta zp[4]:002 (0x02) 202.0
+unsigned long ifunc::delta#2 // delta zp[4]:002 (0x02) 75.75
+unsigned long ifunc::return#0 // return zp[4]:010 (0x0a) 4.333333333333333
+unsigned long ifunc::return#2 // return zp[4]:010 (0x0a) 4.0
+unsigned long ifunc::x#1 // x zp[4]:010 (0x0a) 67.33333333333333
+unsigned long ifunc::x#3 // x zp[4]:010 (0x0a) 106.5
+unsigned long ifunc::xsqr#1 // xsqr zp[4]:006 (0x06) 101.0
+unsigned long ifunc::xsqr#2 // xsqr zp[4]:006 (0x06) 101.0
+unsigned long main::$0 // zp[4]:010 (0x0a) 4.0
+
+zp[4]:006 (0x06) [ ifunc::xsqr#2 ifunc::xsqr#1 ]
+zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ifunc::return#2 main::$0 ]
+zp[4]:002 (0x02) [ ifunc::delta#2 ifunc::delta#1 ]
+
+Maximum zeropage register consumed: 10 (0xa)
+
 

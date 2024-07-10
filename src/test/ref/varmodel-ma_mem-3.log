@@ -60,13 +60,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void model_ma_mem()
 bool model_ma_mem::$0
 __loadstore char model_ma_mem::i
 __loadstore char *model_ma_mem::screen
-void model_ssa_zp()
 bool model_ssa_zp::$0
 char model_ssa_zp::i
 char model_ssa_zp::i#0
@@ -116,6 +112,8 @@ Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of model_ssa_zp
 CALL GRAPH
 Calls in [main] to model_ma_mem:1 model_ssa_zp:3 
+Calls in [model_ma_mem] to 
+Calls in [model_ssa_zp] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [20] model_ssa_zp::screen#3 = model_ssa_zp::screen#1
@@ -175,11 +173,8 @@ model_ssa_zp::@return: scope:[model_ssa_zp]  from model_ssa_zp::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void model_ma_mem()
 __loadstore char model_ma_mem::i // 62.8
 __loadstore char *model_ma_mem::screen // 52.33333333333333
-void model_ssa_zp()
 char model_ssa_zp::i
 char model_ssa_zp::i#1 // 151.5
 char model_ssa_zp::i#2 // 67.33333333333333
@@ -197,35 +192,35 @@ Complete equivalence classes
 [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
 [ model_ma_mem::screen ]
 [ model_ma_mem::i ]
-Allocated zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ]
-Allocated zp[1]:4 [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
-Allocated mem[1] [ model_ma_mem::i ]
-Allocated mem[2] [ model_ma_mem::screen ]
+Allocated to zp[2]:002 (0x02) [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] // 218.83333333333331
+Allocated to zp[1]:004 (0x04) [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] // 218.83333333333331
+Allocated to mem[1] [ model_ma_mem::i ] // 62.8
+Allocated to mem[2] [ model_ma_mem::screen ] // 52.33333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] model_ma_mem::screen = (char *) 1024 [ model_ma_mem::screen ] ( model_ma_mem:1 [ model_ma_mem::screen ] { }  ) always clobbers reg byte a 
 Statement [6] model_ma_mem::i = 0 [ model_ma_mem::screen model_ma_mem::i ] ( model_ma_mem:1 [ model_ma_mem::screen model_ma_mem::i ] { }  ) always clobbers reg byte a 
 Statement [7] *model_ma_mem::screen = 'a' [ model_ma_mem::screen model_ma_mem::i ] ( model_ma_mem:1 [ model_ma_mem::screen model_ma_mem::i ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] if(model_ma_mem::i!=6) goto model_ma_mem::@1 [ model_ma_mem::screen model_ma_mem::i ] ( model_ma_mem:1 [ model_ma_mem::screen model_ma_mem::i ] { }  ) always clobbers reg byte a 
 Statement [14] *model_ssa_zp::screen#2 = 'b' [ model_ssa_zp::screen#2 model_ssa_zp::i#2 ] ( model_ssa_zp:3 [ model_ssa_zp::screen#2 model_ssa_zp::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
 Statement [5] model_ma_mem::screen = (char *) 1024 [ model_ma_mem::screen ] ( model_ma_mem:1 [ model_ma_mem::screen ] { }  ) always clobbers reg byte a 
 Statement [6] model_ma_mem::i = 0 [ model_ma_mem::screen model_ma_mem::i ] ( model_ma_mem:1 [ model_ma_mem::screen model_ma_mem::i ] { }  ) always clobbers reg byte a 
 Statement [7] *model_ma_mem::screen = 'a' [ model_ma_mem::screen model_ma_mem::i ] ( model_ma_mem:1 [ model_ma_mem::screen model_ma_mem::i ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] if(model_ma_mem::i!=6) goto model_ma_mem::@1 [ model_ma_mem::screen model_ma_mem::i ] ( model_ma_mem:1 [ model_ma_mem::screen model_ma_mem::i ] { }  ) always clobbers reg byte a 
 Statement [14] *model_ssa_zp::screen#2 = 'b' [ model_ssa_zp::screen#2 model_ssa_zp::i#2 ] ( model_ssa_zp:3 [ model_ssa_zp::screen#2 model_ssa_zp::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] : zp[1]:4 , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] : zp[1]:004 (0x04) , reg byte x , 
 Potential registers mem[2] [ model_ma_mem::screen ] : mem[2] , 
 Potential registers mem[1] [ model_ma_mem::i ] : mem[1] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [model_ssa_zp] 218.83: zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] 218.83: zp[1]:4 [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] 
+Uplift Scope [model_ssa_zp] 218.83: zp[2]:002 (0x02) [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] 218.83: zp[1]:004 (0x04) [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] 
 Uplift Scope [model_ma_mem] 62.8: mem[1] [ model_ma_mem::i ] 52.33: mem[2] [ model_ma_mem::screen ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [model_ssa_zp] best 1117 combination zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] reg byte x [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] 
+Uplifting [model_ssa_zp] best 1117 combination zp[2]:002 (0x02) [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ] reg byte x [ model_ssa_zp::i#2 model_ssa_zp::i#1 ] 
 Uplifting [model_ma_mem] best 1117 combination mem[1] [ model_ma_mem::i ] mem[2] [ model_ma_mem::screen ] 
 Uplifting [main] best 1117 combination 
 Uplifting [] best 1117 combination 
@@ -233,8 +228,6 @@ Attempting to uplift remaining variables inmem[1] [ model_ma_mem::i ]
 Uplifting [model_ma_mem] best 1117 combination mem[1] [ model_ma_mem::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test two different memory models
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem-3.prg", type="prg", segments="Program"]
@@ -244,10 +237,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test two different memory models
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call model_ma_mem
     jsr model_ma_mem
     // [2] phi from main to main::@1 [phi:main->main::@1]
@@ -265,8 +269,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // model_ma_mem
+// void model_ma_mem()
 model_ma_mem: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] model_ma_mem::screen = (char *) 1024 -- pbum1=pbuc1 
     // A local pointer
     lda #<$400
@@ -306,11 +316,17 @@ model_ma_mem: {
     rts
   .segment Data
     screen: .word 0
+  .segment Data
     i: .byte 0
 }
+  // code segment
 .segment Code
   // model_ssa_zp
+// void model_ssa_zp()
 model_ssa_zp: {
+    // constants
+    // variables
+    // variables-zero-page
     // A local pointer
     .label screen = 2
     // [13] phi from model_ssa_zp to model_ssa_zp::@1 [phi:model_ssa_zp->model_ssa_zp::@1]
@@ -351,7 +367,8 @@ model_ssa_zp: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -376,29 +393,21 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-void model_ma_mem()
 __loadstore char model_ma_mem::i // mem[1] 62.8
 __loadstore char *model_ma_mem::screen // mem[2] 52.33333333333333
-void model_ssa_zp()
 char model_ssa_zp::i
 char model_ssa_zp::i#1 // reg byte x 151.5
 char model_ssa_zp::i#2 // reg byte x 67.33333333333333
 char *model_ssa_zp::screen
-char *model_ssa_zp::screen#1 // screen zp[2]:2 67.33333333333333
-char *model_ssa_zp::screen#2 // screen zp[2]:2 151.5
+char *model_ssa_zp::screen#1 // screen zp[2]:002 (0x02) 67.33333333333333
+char *model_ssa_zp::screen#2 // screen zp[2]:002 (0x02) 151.5
 
-zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ]
-reg byte x [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
-mem[2] [ model_ma_mem::screen ]
-mem[1] [ model_ma_mem::i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 988
 
-  // File Comments
-// Test two different memory models
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem-3.prg", type="prg", segments="Program"]
@@ -408,10 +417,21 @@ Score: 988
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test two different memory models
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // model_ma_mem()
     // [1] call model_ma_mem
     jsr model_ma_mem
@@ -426,8 +446,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // model_ma_mem
+// void model_ma_mem()
 model_ma_mem: {
+    // constants
+    // variables
+    // variables-zero-page
     // char* screen = (char*)0x0400
     // [5] model_ma_mem::screen = (char *) 1024 -- pbum1=pbuc1 
     // A local pointer
@@ -470,11 +496,17 @@ model_ma_mem: {
     rts
   .segment Data
     screen: .word 0
+  .segment Data
     i: .byte 0
 }
+  // code segment
 .segment Code
   // model_ssa_zp
+// void model_ssa_zp()
 model_ssa_zp: {
+    // constants
+    // variables
+    // variables-zero-page
     // A local pointer
     .label screen = 2
     // [13] phi from model_ssa_zp to model_ssa_zp::@1 [phi:model_ssa_zp->model_ssa_zp::@1]
@@ -513,5 +545,18 @@ model_ssa_zp: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char model_ssa_zp::i#1 // reg byte x 151.5
+char model_ssa_zp::i#2 // reg byte x 67.33333333333333
+char *model_ssa_zp::screen#1 // screen zp[2]:002 (0x02) 67.33333333333333
+char *model_ssa_zp::screen#2 // screen zp[2]:002 (0x02) 151.5
+
+zp[2]:002 (0x02) [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

@@ -75,12 +75,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char main::msg[$b] = "message 3 "
 __constant char main::msg2[] = "message 2 "
 __constant char msg1[] = "message 1 "
-void print(char *msg)
 bool print::$0
 char *print::msg
 char *print::msg#0
@@ -161,6 +158,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
 Calls in [main] to print:1 print:3 print:5 
+Calls in [print] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [2] screen#21 = screen#13
@@ -215,8 +213,6 @@ print::@2: scope:[print]  from print::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *msg)
 char *print::msg
 char *print::msg#3 // 202.0
 char *print::msg#4 // 103.75
@@ -232,26 +228,24 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ screen#20 screen#13 screen#4 ]
 [ print::msg#4 print::msg#6 print::msg#3 ]
-Allocated zp[2]:2 [ print::msg#4 print::msg#6 print::msg#3 ]
-Allocated zp[2]:4 [ screen#20 screen#13 screen#4 ]
+Allocated to zp[2]:002 (0x02) [ print::msg#4 print::msg#6 print::msg#3 ] // 316.75
+Allocated to zp[2]:004 (0x04) [ screen#20 screen#13 screen#4 ] // 155.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] if(0!=*print::msg#4) goto print::@2 [ screen#13 print::msg#4 ] ( print:1 [ screen#13 print::msg#4 ] { }  print:3 [ screen#13 print::msg#4 ] { { screen#13 = screen#20 } }  print:5 [ screen#13 print::msg#4 ] { { screen#13 = screen#20 } }  ) always clobbers reg byte a reg byte y 
 Statement [11] *screen#13 = *print::msg#4 [ screen#13 print::msg#4 ] ( print:1 [ screen#13 print::msg#4 ] { }  print:3 [ screen#13 print::msg#4 ] { { screen#13 = screen#20 } }  print:5 [ screen#13 print::msg#4 ] { { screen#13 = screen#20 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:4 [ screen#20 screen#13 screen#4 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ print::msg#4 print::msg#6 print::msg#3 ] : zp[2]:2 , 
+Potential registers zp[2]:004 (0x04) [ screen#20 screen#13 screen#4 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ print::msg#4 print::msg#6 print::msg#3 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 316.75: zp[2]:2 [ print::msg#4 print::msg#6 print::msg#3 ] 
-Uplift Scope [] 155.75: zp[2]:4 [ screen#20 screen#13 screen#4 ] 
+Uplift Scope [print] 316.75: zp[2]:002 (0x02) [ print::msg#4 print::msg#6 print::msg#3 ] 
+Uplift Scope [] 155.75: zp[2]:004 (0x04) [ screen#20 screen#13 screen#4 ] 
 Uplift Scope [main] 
 
-Uplifting [print] best 694 combination zp[2]:2 [ print::msg#4 print::msg#6 print::msg#3 ] 
-Uplifting [] best 694 combination zp[2]:4 [ screen#20 screen#13 screen#4 ] 
+Uplifting [print] best 694 combination zp[2]:002 (0x02) [ print::msg#4 print::msg#6 print::msg#3 ] 
+Uplifting [] best 694 combination zp[2]:004 (0x04) [ screen#20 screen#13 screen#4 ] 
 Uplifting [main] best 694 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Inline Strings in method calls are automatically converted to local constant variables byte st[] = "..."; - generating an ASM .text).
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-string.prg", type="prg", segments="Program"]
@@ -261,11 +255,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Inline Strings in method calls are automatically converted to local constant variables byte st[] = "..."; - generating an ASM .text).
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print
     // [7] phi from main to print [phi:main->print]
   print_from_main:
@@ -318,13 +323,18 @@ main: {
   .segment Data
     msg2: .text "message 2 "
     .byte 0
+  .segment Data
     msg: .text "message 3 "
     .byte 0
 }
+  // code segment
 .segment Code
   // print
 // void print(__zp(2) char *msg)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [8] phi from print print::@2 to print::@1 [phi:print/print::@2->print::@1]
   __b1_from_print:
@@ -363,10 +373,11 @@ print: {
   !:
     jmp __b1_from___b2
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg1: .text "message 1 "
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -393,29 +404,24 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char main::msg[$b] = "message 3 "
 __constant char main::msg2[] = "message 2 "
 __constant char msg1[] = "message 1 "
-void print(char *msg)
 char *print::msg
-char *print::msg#3 // msg zp[2]:2 202.0
-char *print::msg#4 // msg zp[2]:2 103.75
-char *print::msg#6 // msg zp[2]:2 11.0
+char *print::msg#3 // msg zp[2]:002 (0x02) 202.0
+char *print::msg#4 // msg zp[2]:002 (0x02) 103.75
+char *print::msg#6 // msg zp[2]:002 (0x02) 11.0
 char *screen
-char *screen#13 // screen zp[2]:4 39.75
-char *screen#20 // screen zp[2]:4 15.0
-char *screen#4 // screen zp[2]:4 101.0
+char *screen#13 // screen zp[2]:004 (0x04) 39.75
+char *screen#20 // screen zp[2]:004 (0x04) 15.0
+char *screen#4 // screen zp[2]:004 (0x04) 101.0
 
-zp[2]:4 [ screen#20 screen#13 screen#4 ]
-zp[2]:2 [ print::msg#4 print::msg#6 print::msg#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 605
 
-  // File Comments
-// Inline Strings in method calls are automatically converted to local constant variables byte st[] = "..."; - generating an ASM .text).
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-string.prg", type="prg", segments="Program"]
@@ -425,11 +431,22 @@ Score: 605
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Inline Strings in method calls are automatically converted to local constant variables byte st[] = "..."; - generating an ASM .text).
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print(msg1)
     // [1] call print
     // [7] phi from main to print [phi:main->print]
@@ -475,13 +492,18 @@ main: {
   .segment Data
     msg2: .text "message 2 "
     .byte 0
+  .segment Data
     msg: .text "message 3 "
     .byte 0
 }
+  // code segment
 .segment Code
   // print
 // void print(__zp(2) char *msg)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [8] phi from print print::@2 to print::@1 [phi:print/print::@2->print::@1]
     // [8] phi screen#13 = screen#20 [phi:print/print::@2->print::@1#0] -- register_copy 
@@ -518,8 +540,24 @@ print: {
   !:
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg1: .text "message 1 "
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *print::msg#3 // msg zp[2]:002 (0x02) 202.0
+char *print::msg#4 // msg zp[2]:002 (0x02) 103.75
+char *print::msg#6 // msg zp[2]:002 (0x02) 11.0
+char *screen#13 // screen zp[2]:004 (0x04) 39.75
+char *screen#20 // screen zp[2]:004 (0x04) 15.0
+char *screen#4 // screen zp[2]:004 (0x04) 101.0
+
+zp[2]:004 (0x04) [ screen#20 screen#13 screen#4 ]
+zp[2]:002 (0x02) [ print::msg#4 print::msg#6 print::msg#3 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

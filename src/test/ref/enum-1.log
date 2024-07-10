@@ -24,8 +24,6 @@ __constant char BROKEN = 9
 __constant char State::BROKEN = 9
 __constant char State::OFF = 0
 __constant char State::ON = 8
-void __start()
-void main()
 __constant char * const main::SCREEN = (char *)$400
 __constant char main::state = BROKEN
 
@@ -41,6 +39,7 @@ Successful SSA optimization Pass2ConstantInlining
 Finalized unsigned number type (char) 8
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -57,7 +56,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -74,8 +72,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test of simple enum - three-value enum with specified integer values and increment
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-1.prg", type="prg", segments="Program"]
@@ -85,12 +81,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const BROKEN = 9
+  // start-assembler
+  // File Comments
+// Test of simple enum - three-value enum with specified integer values and increment
+  // Global constants and variables
+  // constants
+  .label BROKEN = 9
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = BROKEN -- _deref_pbuc1=vbuc2 
     lda #BROKEN
     sta SCREEN
@@ -100,7 +107,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -113,16 +121,14 @@ __constant char BROKEN = 9
 __constant char State::BROKEN = 9
 __constant char State::OFF = 0
 __constant char State::ON = 8
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Test of simple enum - three-value enum with specified integer values and increment
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-1.prg", type="prg", segments="Program"]
@@ -132,12 +138,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const BROKEN = 9
+  // start-assembler
+  // File Comments
+// Test of simple enum - three-value enum with specified integer values and increment
+  // Global constants and variables
+  // constants
+  .label BROKEN = 9
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // *SCREEN = state
     // [0] *main::SCREEN = BROKEN -- _deref_pbuc1=vbuc2 
     lda #BROKEN
@@ -147,5 +164,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

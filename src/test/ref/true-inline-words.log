@@ -34,8 +34,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 unsigned int main::$1
 bool main::$3
 __constant char *main::BG_COLOR = (char *)$d021
@@ -109,6 +107,7 @@ Finalized unsigned number type (char) 1
 Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -132,7 +131,6 @@ main::@1: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::sc
 unsigned int main::w
 unsigned int main::w2
@@ -153,7 +151,6 @@ Uplifting [main] best 43 combination
 Uplifting [] best 43 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="true-inline-words.prg", type="prg", segments="Program"]
@@ -163,10 +160,18 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // constant byte array
     .const b = 4
     // constant byte
@@ -177,6 +182,8 @@ main: {
     .label BG_COLOR = $d021
     // constant inline words inside expression
     .label sc = w2
+    // variables
+    // variables-zero-page
     // [0] *main::sc#0 = *(main::bs+1) -- _deref_pbuc1=_deref_pbuc2 
     // cast to (byte*)
     lda bs+1
@@ -205,7 +212,8 @@ main: {
   .segment Data
     bs: .byte 'c', 'm'
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -219,7 +227,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::BG_COLOR = (char *) 53281
 __constant char main::b = 4
 __constant char main::bs[] = { 'c', 'm' }
@@ -232,11 +239,11 @@ unsigned int main::w2
 __constant unsigned int main::w2#0 = 1w=1+main::w#0 // w2
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 40
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="true-inline-words.prg", type="prg", segments="Program"]
@@ -246,10 +253,18 @@ Score: 40
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // constant byte array
     .const b = 4
     // constant byte
@@ -260,6 +275,8 @@ main: {
     .label BG_COLOR = $d021
     // constant inline words inside expression
     .label sc = w2
+    // variables
+    // variables-zero-page
     // *sc = bs[1]
     // [0] *main::sc#0 = *(main::bs+1) -- _deref_pbuc1=_deref_pbuc2 
     // cast to (byte*)
@@ -289,5 +306,13 @@ main: {
   .segment Data
     bs: .byte 'c', 'm'
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

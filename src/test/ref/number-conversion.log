@@ -358,8 +358,6 @@ __constant char TYPEID_LONG = 6
 __constant char TYPEID_SIGNED_CHAR = 2
 __constant char TYPEID_UNSIGNED_INT = 3
 __constant char TYPEID_UNSIGNED_LONG = 5
-void __start()
-void assertType(char t1 , char t2)
 bool assertType::$0
 char assertType::t1
 char assertType::t1#0
@@ -527,7 +525,6 @@ char idx#85
 char idx#86
 char idx#87
 char idx#9
-void main()
 char main::$0
 char main::$10
 char main::$12
@@ -1070,6 +1067,7 @@ Adding NOP phi() at start of main::@21
 Adding NOP phi() at start of main::@35
 CALL GRAPH
 Calls in [main] to assertType:1 assertType:3 assertType:5 assertType:7 assertType:9 assertType:11 assertType:13 assertType:15 assertType:17 assertType:19 assertType:21 assertType:23 assertType:25 assertType:27 assertType:29 assertType:31 assertType:33 assertType:35 assertType:37 assertType:39 assertType:41 assertType:43 assertType:45 assertType:47 assertType:49 assertType:51 assertType:53 assertType:55 assertType:57 assertType:59 assertType:61 assertType:63 assertType:65 assertType:67 assertType:69 
+Calls in [assertType] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [2] idx#88 = idx#39
@@ -1312,7 +1310,6 @@ assertType::@1: scope:[assertType]  from assertType
 
 
 VARIABLE REGISTER WEIGHTS
-void assertType(char t1 , char t2)
 char assertType::t1
 char assertType::t1#35 // 5.5
 char assertType::t2
@@ -1320,7 +1317,6 @@ char assertType::t2#35 // 11.0
 char idx
 char idx#39 // 1.1363636363636358
 char idx#80 // 21.600000000000005
-void main()
 
 Initial phi equivalence classes
 [ assertType::t1#35 ]
@@ -1330,38 +1326,35 @@ Complete equivalence classes
 [ assertType::t1#35 ]
 [ assertType::t2#35 ]
 [ idx#80 idx#39 ]
-Allocated zp[1]:2 [ idx#80 idx#39 ]
-Allocated zp[1]:3 [ assertType::t2#35 ]
-Allocated zp[1]:4 [ assertType::t1#35 ]
+Allocated to zp[1]:002 (0x02) [ idx#80 idx#39 ] // 22.73636363636364
+Allocated to zp[1]:003 (0x03) [ assertType::t2#35 ] // 11.0
+Allocated to zp[1]:004 (0x04) [ assertType::t1#35 ] // 5.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [73] COLS[idx#80] = RED [ assertType::t1#35 idx#80 ] ( assertType:1 [ assertType::t1#35 idx#80 ] { }  assertType:3 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:5 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:7 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:9 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:11 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:13 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:15 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:17 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:19 [ assertType::t1#35 idx#80 ] { }  assertType:21 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:23 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:25 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:27 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:29 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:31 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:33 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:35 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:37 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:39 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:41 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:43 [ assertType::t1#35 idx#80 ] { }  assertType:45 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:47 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:49 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:51 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:53 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:55 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:57 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:59 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:61 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:63 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:65 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:67 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:69 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ assertType::t1#35 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ idx#80 idx#39 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ assertType::t1#35 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ idx#80 idx#39 ]
 Statement [74] SCREEN[idx#80] = assertType::t1#35 [ idx#80 ] ( assertType:1 [ idx#80 ] { }  assertType:3 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:5 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:7 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:9 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:11 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:13 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:15 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:17 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:19 [ idx#80 ] { }  assertType:21 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:23 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:25 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:27 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:29 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:31 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:33 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:35 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:37 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:39 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:41 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:43 [ idx#80 ] { }  assertType:45 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:47 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:49 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:51 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:53 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:55 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:57 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:59 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:61 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:63 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:65 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:67 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:69 [ idx#80 ] { { idx#39 = idx#80 } }  ) always clobbers reg byte a 
 Statement [77] COLS[idx#80] = GREEN [ assertType::t1#35 idx#80 ] ( assertType:1 [ assertType::t1#35 idx#80 ] { }  assertType:3 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:5 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:7 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:9 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:11 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:13 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:15 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:17 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:19 [ assertType::t1#35 idx#80 ] { }  assertType:21 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:23 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:25 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:27 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:29 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:31 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:33 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:35 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:37 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:39 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:41 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:43 [ assertType::t1#35 idx#80 ] { }  assertType:45 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:47 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:49 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:51 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:53 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:55 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:57 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:59 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:61 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:63 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:65 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:67 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:69 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  ) always clobbers reg byte a 
 Statement [73] COLS[idx#80] = RED [ assertType::t1#35 idx#80 ] ( assertType:1 [ assertType::t1#35 idx#80 ] { }  assertType:3 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:5 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:7 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:9 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:11 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:13 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:15 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:17 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:19 [ assertType::t1#35 idx#80 ] { }  assertType:21 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:23 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:25 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:27 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:29 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:31 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:33 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:35 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:37 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:39 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:41 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:43 [ assertType::t1#35 idx#80 ] { }  assertType:45 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:47 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:49 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:51 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:53 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:55 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:57 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:59 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:61 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:63 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:65 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:67 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:69 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  ) always clobbers reg byte a 
 Statement [74] SCREEN[idx#80] = assertType::t1#35 [ idx#80 ] ( assertType:1 [ idx#80 ] { }  assertType:3 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:5 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:7 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:9 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:11 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:13 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:15 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:17 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:19 [ idx#80 ] { }  assertType:21 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:23 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:25 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:27 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:29 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:31 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:33 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:35 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:37 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:39 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:41 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:43 [ idx#80 ] { }  assertType:45 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:47 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:49 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:51 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:53 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:55 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:57 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:59 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:61 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:63 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:65 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:67 [ idx#80 ] { { idx#39 = idx#80 } }  assertType:69 [ idx#80 ] { { idx#39 = idx#80 } }  ) always clobbers reg byte a 
 Statement [77] COLS[idx#80] = GREEN [ assertType::t1#35 idx#80 ] ( assertType:1 [ assertType::t1#35 idx#80 ] { }  assertType:3 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:5 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:7 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:9 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:11 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:13 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:15 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:17 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:19 [ assertType::t1#35 idx#80 ] { }  assertType:21 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:23 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:25 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:27 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:29 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:31 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:33 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:35 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:37 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:39 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:41 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:43 [ assertType::t1#35 idx#80 ] { }  assertType:45 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:47 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:49 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:51 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:53 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:55 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:57 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:59 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:61 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:63 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:65 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:67 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  assertType:69 [ assertType::t1#35 idx#80 ] { { idx#39 = idx#80 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ assertType::t1#35 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ assertType::t2#35 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ idx#80 idx#39 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ assertType::t1#35 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ assertType::t2#35 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ idx#80 idx#39 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 22.74: zp[1]:2 [ idx#80 idx#39 ] 
-Uplift Scope [assertType] 11: zp[1]:3 [ assertType::t2#35 ] 5.5: zp[1]:4 [ assertType::t1#35 ] 
+Uplift Scope [] 22.74: zp[1]:002 (0x02) [ idx#80 idx#39 ] 
+Uplift Scope [assertType] 11: zp[1]:003 (0x03) [ assertType::t2#35 ] 5.5: zp[1]:004 (0x04) [ assertType::t1#35 ] 
 Uplift Scope [main] 
 
 Uplifting [] best 727 combination reg byte x [ idx#80 idx#39 ] 
-Uplifting [assertType] best 620 combination zp[1]:3 [ assertType::t2#35 ] reg byte y [ assertType::t1#35 ] 
+Uplifting [assertType] best 620 combination zp[1]:003 (0x03) [ assertType::t2#35 ] reg byte y [ assertType::t1#35 ] 
 Uplifting [main] best 620 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ assertType::t2#35 ]
-Uplifting [assertType] best 620 combination zp[1]:3 [ assertType::t2#35 ] 
-Allocated (was zp[1]:3) zp[1]:2 [ assertType::t2#35 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ assertType::t2#35 ]
+Uplifting [assertType] best 620 combination zp[1]:003 (0x03) [ assertType::t2#35 ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ assertType::t2#35 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests conversion of numbers to correct int types
-// See https://gitlab.com/camelot/kickc/issues/181
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-conversion.prg", type="prg", segments="Program"]
@@ -1371,20 +1364,32 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const TYPEID_SIGNED_CHAR = 2
-  .const TYPEID_INT = 4
-  .const TYPEID_LONG = 6
-  .const TYPEID_CHAR = 1
-  .const TYPEID_UNSIGNED_INT = 3
-  .const TYPEID_UNSIGNED_LONG = 5
-  .const RED = 2
-  .const GREEN = 5
+  // start-assembler
+  // File Comments
+// Tests conversion of numbers to correct int types
+// See https://gitlab.com/camelot/kickc/issues/181
+  // Global constants and variables
+  // constants
+  .label TYPEID_SIGNED_CHAR = 2
+  .label TYPEID_INT = 4
+  .label TYPEID_LONG = 6
+  .label TYPEID_CHAR = 1
+  .label TYPEID_UNSIGNED_INT = 3
+  .label TYPEID_UNSIGNED_LONG = 5
+  .label RED = 2
+  .label GREEN = 5
   .label SCREEN = $400
   .label COLS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call assertType
     // [71] phi from main to assertType [phi:main->assertType]
   assertType_from_main:
@@ -1914,12 +1919,17 @@ main: {
     // [70] return 
     rts
 }
+  // code segment
+.segment Code
   // assertType
 // Check that the two passed type IDs are equal.
 // Shows a letter symbolizing t1
 // If they are equal the letter is green - if not it is red.
 // void assertType(__register(Y) char t1, __zp(2) char t2)
 assertType: {
+    // constants
+    // variables
+    // variables-zero-page
     .label t2 = 2
     // [72] if(assertType::t1#35==assertType::t2#35) goto assertType::@1 -- vbuyy_eq_vbuz1_then_la1 
     tya
@@ -1951,7 +1961,8 @@ assertType: {
     sta COLS,x
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -2147,27 +2158,20 @@ __constant char TYPEID_LONG = 6
 __constant char TYPEID_SIGNED_CHAR = 2
 __constant char TYPEID_UNSIGNED_INT = 3
 __constant char TYPEID_UNSIGNED_LONG = 5
-void assertType(char t1 , char t2)
 char assertType::t1
 char assertType::t1#35 // reg byte y 5.5
 char assertType::t2
-char assertType::t2#35 // t2 zp[1]:2 11.0
+char assertType::t2#35 // t2 zp[1]:002 (0x02) 11.0
 char idx
 char idx#39 // reg byte x 1.1363636363636358
 char idx#80 // reg byte x 21.600000000000005
-void main()
 
-reg byte y [ assertType::t1#35 ]
-zp[1]:2 [ assertType::t2#35 ]
-reg byte x [ idx#80 idx#39 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 506
 
-  // File Comments
-// Tests conversion of numbers to correct int types
-// See https://gitlab.com/camelot/kickc/issues/181
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-conversion.prg", type="prg", segments="Program"]
@@ -2177,20 +2181,32 @@ Score: 506
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const TYPEID_SIGNED_CHAR = 2
-  .const TYPEID_INT = 4
-  .const TYPEID_LONG = 6
-  .const TYPEID_CHAR = 1
-  .const TYPEID_UNSIGNED_INT = 3
-  .const TYPEID_UNSIGNED_LONG = 5
-  .const RED = 2
-  .const GREEN = 5
+  // start-assembler
+  // File Comments
+// Tests conversion of numbers to correct int types
+// See https://gitlab.com/camelot/kickc/issues/181
+  // Global constants and variables
+  // constants
+  .label TYPEID_SIGNED_CHAR = 2
+  .label TYPEID_INT = 4
+  .label TYPEID_LONG = 6
+  .label TYPEID_CHAR = 1
+  .label TYPEID_UNSIGNED_INT = 3
+  .label TYPEID_UNSIGNED_LONG = 5
+  .label RED = 2
+  .label GREEN = 5
   .label SCREEN = $400
   .label COLS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // assertType(typeid(12sb+12), typeid(signed byte))
     // [1] call assertType
     // [71] phi from main to assertType [phi:main->assertType]
@@ -2617,12 +2633,17 @@ main: {
     // [70] return 
     rts
 }
+  // code segment
+.segment Code
   // assertType
 // Check that the two passed type IDs are equal.
 // Shows a letter symbolizing t1
 // If they are equal the letter is green - if not it is red.
 // void assertType(__register(Y) char t1, __zp(2) char t2)
 assertType: {
+    // constants
+    // variables
+    // variables-zero-page
     .label t2 = 2
     // if(t1==t2)
     // [72] if(assertType::t1#35==assertType::t2#35) goto assertType::@1 -- vbuyy_eq_vbuz1_then_la1 
@@ -2655,5 +2676,18 @@ assertType: {
     sta COLS,x
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char assertType::t1#35 // reg byte y 5.5
+char assertType::t2#35 // t2 zp[1]:002 (0x02) 11.0
+char idx#39 // reg byte x 1.1363636363636358
+char idx#80 // reg byte x 21.600000000000005
+
+zp[1]:002 (0x02) [ assertType::t2#35 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

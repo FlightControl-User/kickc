@@ -60,14 +60,11 @@ __constant struct Cols * const COLS = (struct Cols * const )$d020
 __constant char OFFSET_STRUCT_COLS_BG = 1
 __constant char OFFSET_STRUCT_COLS_BORDER = 0
 __constant char SIZEOF_STRUCT_COLS = 2
-void __start()
 __loadstore struct Cols a = {}
-void main()
 char main::$0_bg
 char main::$0_border
 char main::$1_bg
 char main::$1_border
-__varcall struct Cols make(char v)
 char make::$0
 char make::c_bg
 char make::c_bg#0
@@ -119,6 +116,7 @@ Alias candidate removed (volatile)make::c_bg#1 = make::$0 make::return_bg
 Alias candidate removed (volatile)make::c_border#1 = make::return_border 
 CALL GRAPH
 Calls in [main] to make:1 make:8 
+Calls in [make] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -161,12 +159,10 @@ make::@return: scope:[make]  from make
 
 VARIABLE REGISTER WEIGHTS
 __loadstore struct Cols a = {}
-void main()
 char main::$0_bg // 2.0
 char main::$0_border // 2.0
 char main::$1_bg // 2.0
 char main::$1_border // 2.0
-__varcall struct Cols make(char v)
 char make::$0 // 22.0
 char make::c_bg
 char make::c_bg#1 // 11.0
@@ -200,68 +196,69 @@ Complete equivalence classes
 [ make::return_border ]
 [ make::return_bg ]
 [ a ]
-Allocated zp[1]:2 [ make::$0 ]
-Allocated zp[1]:3 [ make::v ]
-Allocated zp[1]:4 [ make::c_bg#1 ]
-Allocated zp[1]:5 [ make::c_border#1 ]
-Allocated zp[1]:6 [ make::return_border ]
-Allocated zp[1]:7 [ make::return_bg ]
-Allocated zp[1]:8 [ main::$0_border ]
-Allocated zp[1]:9 [ main::$0_bg ]
-Allocated zp[1]:10 [ main::$1_border ]
-Allocated zp[1]:11 [ main::$1_bg ]
-Allocated mem[2] [ a ]
+Allocated to zp[1]:002 (0x02) [ make::$0 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ make::v ] // 12.333333333333332
+Allocated to zp[1]:004 (0x04) [ make::c_bg#1 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ make::c_border#1 ] // 7.333333333333333
+Allocated to zp[1]:006 (0x06) [ make::return_border ] // 3.0
+Allocated to zp[1]:007 (0x07) [ make::return_bg ] // 2.5
+Allocated to zp[1]:008 (0x08) [ main::$0_border ] // 2.0
+Allocated to zp[1]:009 (0x09) [ main::$0_bg ] // 2.0
+Allocated to zp[1]:010 (0x0a) [ main::$1_border ] // 2.0
+Allocated to zp[1]:011 (0x0b) [ main::$1_bg ] // 2.0
+Allocated to mem[2] [ a ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] make::v = 1 [ make::v a ] (  [ make::v a ] { }  ) always clobbers reg byte a 
+Statement [1] callexecute make  [ make::return_border make::return_bg a ] (  [ make::return_border make::return_bg a ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [6] *COLS = memcpy(*(&a), struct Cols, SIZEOF_STRUCT_COLS) [ a ] (  [ a ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] make::v = 2 [ make::v a ] (  [ make::v a ] { }  ) always clobbers reg byte a 
+Statement [8] callexecute make  [ make::return_border make::return_bg a ] (  [ make::return_border make::return_bg a ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [13] *COLS = memcpy(*(&a), struct Cols, SIZEOF_STRUCT_COLS) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] make::$0 = make::v + make::v [ make::c_border#1 make::$0 ] ( make:1 [ a make::c_border#1 make::$0 ] { }  make:8 [ a make::c_border#1 make::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ make::c_border#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ make::c_border#1 ]
 Statement [0] make::v = 1 [ make::v a ] (  [ make::v a ] { }  ) always clobbers reg byte a 
+Statement [1] callexecute make  [ make::return_border make::return_bg a ] (  [ make::return_border make::return_bg a ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [6] *COLS = memcpy(*(&a), struct Cols, SIZEOF_STRUCT_COLS) [ a ] (  [ a ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] make::v = 2 [ make::v a ] (  [ make::v a ] { }  ) always clobbers reg byte a 
+Statement [8] callexecute make  [ make::return_border make::return_bg a ] (  [ make::return_border make::return_bg a ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [13] *COLS = memcpy(*(&a), struct Cols, SIZEOF_STRUCT_COLS) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] make::$0 = make::v + make::v [ make::c_border#1 make::$0 ] ( make:1 [ a make::c_border#1 make::$0 ] { }  make:8 [ a make::c_border#1 make::$0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ make::v ] : zp[1]:3 , 
-Potential registers zp[1]:8 [ main::$0_border ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::$0_bg ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::$1_border ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ main::$1_bg ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ make::c_border#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ make::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ make::c_bg#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ make::return_border ] : zp[1]:6 , 
-Potential registers zp[1]:7 [ make::return_bg ] : zp[1]:7 , 
+Potential registers zp[1]:003 (0x03) [ make::v ] : zp[1]:003 (0x03) , 
+Potential registers zp[1]:008 (0x08) [ main::$0_border ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::$0_bg ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::$1_border ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ main::$1_bg ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ make::c_border#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ make::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ make::c_bg#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ make::return_border ] : zp[1]:006 (0x06) , 
+Potential registers zp[1]:007 (0x07) [ make::return_bg ] : zp[1]:007 (0x07) , 
 Potential registers mem[2] [ a ] : mem[2] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [make] 22: zp[1]:2 [ make::$0 ] 12.33: zp[1]:3 [ make::v ] 11: zp[1]:4 [ make::c_bg#1 ] 7.33: zp[1]:5 [ make::c_border#1 ] 3: zp[1]:6 [ make::return_border ] 2.5: zp[1]:7 [ make::return_bg ] 
-Uplift Scope [main] 2: zp[1]:8 [ main::$0_border ] 2: zp[1]:9 [ main::$0_bg ] 2: zp[1]:10 [ main::$1_border ] 2: zp[1]:11 [ main::$1_bg ] 
+Uplift Scope [make] 22: zp[1]:002 (0x02) [ make::$0 ] 12.33: zp[1]:003 (0x03) [ make::v ] 11: zp[1]:004 (0x04) [ make::c_bg#1 ] 7.33: zp[1]:005 (0x05) [ make::c_border#1 ] 3: zp[1]:006 (0x06) [ make::return_border ] 2.5: zp[1]:007 (0x07) [ make::return_bg ] 
+Uplift Scope [main] 2: zp[1]:008 (0x08) [ main::$0_border ] 2: zp[1]:009 (0x09) [ main::$0_bg ] 2: zp[1]:010 (0x0a) [ main::$1_border ] 2: zp[1]:011 (0x0b) [ main::$1_bg ] 
 Uplift Scope [Cols] 
 Uplift Scope [] 0: mem[2] [ a ] 
 
-Uplifting [make] best 138 combination reg byte a [ make::$0 ] zp[1]:3 [ make::v ] reg byte a [ make::c_bg#1 ] reg byte x [ make::c_border#1 ] zp[1]:6 [ make::return_border ] zp[1]:7 [ make::return_bg ] 
-Uplifting [main] best 120 combination reg byte x [ main::$0_border ] reg byte a [ main::$0_bg ] reg byte x [ main::$1_border ] zp[1]:11 [ main::$1_bg ] 
+Uplifting [make] best 138 combination reg byte a [ make::$0 ] zp[1]:003 (0x03) [ make::v ] reg byte a [ make::c_bg#1 ] reg byte x [ make::c_border#1 ] zp[1]:006 (0x06) [ make::return_border ] zp[1]:007 (0x07) [ make::return_bg ] 
+Uplifting [main] best 120 combination reg byte x [ main::$0_border ] reg byte a [ main::$0_bg ] reg byte x [ main::$1_border ] zp[1]:011 (0x0b) [ main::$1_bg ] 
 Limited combination testing to 100 combinations of 256 possible.
 Uplifting [Cols] best 120 combination 
 Uplifting [] best 120 combination mem[2] [ a ] 
-Attempting to uplift remaining variables inzp[1]:3 [ make::v ]
-Uplifting [make] best 120 combination zp[1]:3 [ make::v ] 
-Attempting to uplift remaining variables inzp[1]:6 [ make::return_border ]
-Uplifting [make] best 120 combination zp[1]:6 [ make::return_border ] 
-Attempting to uplift remaining variables inzp[1]:7 [ make::return_bg ]
-Uplifting [make] best 120 combination zp[1]:7 [ make::return_bg ] 
-Attempting to uplift remaining variables inzp[1]:11 [ main::$1_bg ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ make::v ]
+Uplifting [make] best 120 combination zp[1]:003 (0x03) [ make::v ] 
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ make::return_border ]
+Uplifting [make] best 120 combination zp[1]:006 (0x06) [ make::return_border ] 
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ make::return_bg ]
+Uplifting [make] best 120 combination zp[1]:007 (0x07) [ make::return_bg ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ main::$1_bg ]
 Uplifting [main] best 114 combination reg byte a [ main::$1_bg ] 
-Allocated (was zp[1]:3) zp[1]:2 [ make::v ]
-Allocated (was zp[1]:6) zp[1]:3 [ make::return_border ]
-Allocated (was zp[1]:7) zp[1]:4 [ make::return_bg ]
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ make::v ] // 12.333333333333332
+Re-allocated zp[1]:006 (0x06) to zp[1]:003 (0x03) [ make::return_border ] // 3.0
+Re-allocated zp[1]:007 (0x07) to zp[1]:004 (0x04) [ make::return_bg ] // 2.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Struct return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-5.prg", type="prg", segments="Program"]
@@ -271,13 +268,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
-  .const SIZEOF_STRUCT_COLS = 2
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct return value
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
+  .label SIZEOF_STRUCT_COLS = 2
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] make::v = 1 -- vbuz1=vbuc1 
     lda #1
     sta.z make.v
@@ -324,9 +333,14 @@ main: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // make
 // struct Cols make(__zp(2) char v)
 make: {
+    // constants
+    // variables
+    // variables-zero-page
     .label v = 2
     .label return_border = 3
     .label return_bg = 4
@@ -346,9 +360,10 @@ make: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   a: .fill SIZEOF_STRUCT_COLS, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -364,40 +379,25 @@ __constant struct Cols * const COLS = (struct Cols *) 53280
 __constant char OFFSET_STRUCT_COLS_BG = 1
 __constant char SIZEOF_STRUCT_COLS = 2
 __loadstore struct Cols a = {} // mem[2]
-void main()
 char main::$0_bg // reg byte a 2.0
 char main::$0_border // reg byte x 2.0
 char main::$1_bg // reg byte a 2.0
 char main::$1_border // reg byte x 2.0
-__varcall struct Cols make(char v)
 char make::$0 // reg byte a 22.0
 char make::c_bg
 char make::c_bg#1 // reg byte a 11.0
 char make::c_border
 char make::c_border#1 // reg byte x 7.333333333333333
-__loadstore char make::return_bg // zp[1]:4 2.5
-__loadstore char make::return_border // zp[1]:3 3.0
-__loadstore char make::v // zp[1]:2 12.333333333333332
+__loadstore char make::return_bg // zp[1]:004 (0x04) 2.5
+__loadstore char make::return_border // zp[1]:003 (0x03) 3.0
+__loadstore char make::v // zp[1]:002 (0x02) 12.333333333333332
 
-zp[1]:2 [ make::v ]
-reg byte x [ main::$0_border ]
-reg byte a [ main::$0_bg ]
-reg byte x [ main::$1_border ]
-reg byte a [ main::$1_bg ]
-reg byte x [ make::c_border#1 ]
-reg byte a [ make::$0 ]
-reg byte a [ make::c_bg#1 ]
-zp[1]:3 [ make::return_border ]
-zp[1]:4 [ make::return_bg ]
-mem[2] [ a ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 107
 
-  // File Comments
-// Test __varcall calling convention
-// Struct return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-5.prg", type="prg", segments="Program"]
@@ -407,13 +407,25 @@ Score: 107
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
-  .const SIZEOF_STRUCT_COLS = 2
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct return value
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
+  .label SIZEOF_STRUCT_COLS = 2
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // make(1)
     // [0] make::v = 1 -- vbuz1=vbuc1 
     lda #1
@@ -465,9 +477,14 @@ main: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // make
 // struct Cols make(__zp(2) char v)
 make: {
+    // constants
+    // variables
+    // variables-zero-page
     .label v = 2
     .label return_border = 3
     .label return_bg = 4
@@ -490,7 +507,28 @@ make: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   a: .fill SIZEOF_STRUCT_COLS, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0_bg // reg byte a 2.0
+char main::$0_border // reg byte x 2.0
+char main::$1_bg // reg byte a 2.0
+char main::$1_border // reg byte x 2.0
+char make::$0 // reg byte a 22.0
+char make::c_bg#1 // reg byte a 11.0
+char make::c_border#1 // reg byte x 7.333333333333333
+__loadstore char make::return_bg // zp[1]:004 (0x04) 2.5
+__loadstore char make::return_border // zp[1]:003 (0x03) 3.0
+__loadstore char make::v // zp[1]:002 (0x02) 12.333333333333332
+
+zp[1]:002 (0x02) [ make::v ]
+zp[1]:003 (0x03) [ make::return_border ]
+zp[1]:004 (0x04) [ make::return_bg ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

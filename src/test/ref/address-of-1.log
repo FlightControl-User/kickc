@@ -53,13 +53,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char *main::SCREEN = (char *)$400
 __loadstore volatile char main::b1
 __loadstore volatile char main::b2
 __loadstore volatile char main::b3
-void setByte(char *ptr , char b)
 char setByte::b
 char setByte::b#0
 char setByte::b#1
@@ -118,6 +115,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to setByte:3 setByte:5 setByte:7 
+Calls in [setByte] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -162,11 +160,9 @@ setByte::@return: scope:[setByte]  from setByte
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore volatile char main::b1 // 0.36363636363636365
 __loadstore volatile char main::b2 // 0.36363636363636365
 __loadstore volatile char main::b3 // 0.36363636363636365
-void setByte(char *ptr , char b)
 char setByte::b
 char setByte::b#3 // 11.0
 char *setByte::ptr
@@ -184,11 +180,11 @@ Complete equivalence classes
 [ main::b1 ]
 [ main::b2 ]
 [ main::b3 ]
-Allocated zp[1]:2 [ setByte::b#3 ]
-Allocated zp[2]:3 [ setByte::ptr#3 ]
-Allocated zp[1]:5 [ main::b1 ]
-Allocated zp[1]:6 [ main::b2 ]
-Allocated zp[1]:7 [ main::b3 ]
+Allocated to zp[1]:002 (0x02) [ setByte::b#3 ] // 11.0
+Allocated to zp[2]:003 (0x03) [ setByte::ptr#3 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ main::b1 ] // 0.36363636363636365
+Allocated to zp[1]:006 (0x06) [ main::b2 ] // 0.36363636363636365
+Allocated to zp[1]:007 (0x07) [ main::b3 ] // 0.36363636363636365
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::b1 = 0 [ main::b1 ] (  [ main::b1 ] { }  ) always clobbers reg byte a 
 Statement [1] main::b2 = 0 [ main::b1 main::b2 ] (  [ main::b1 main::b2 ] { }  ) always clobbers reg byte a 
@@ -197,34 +193,32 @@ Statement [8] *main::SCREEN = main::b1 [ main::b2 main::b3 ] (  [ main::b2 main:
 Statement [9] *(main::SCREEN+1) = main::b2 [ main::b3 ] (  [ main::b3 ] { }  ) always clobbers reg byte a 
 Statement [10] *(main::SCREEN+2) = main::b3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [13] *setByte::ptr#3 = setByte::b#3 [ main::b1 main::b2 main::b3 ] ( setByte:3 [ main::b1 main::b2 main::b3 ] { }  setByte:5 [ main::b1 main::b2 main::b3 ] { }  setByte:7 [ main::b1 main::b2 main::b3 ] { }  ) always clobbers reg byte y 
-Potential registers zp[1]:2 [ setByte::b#3 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ setByte::ptr#3 ] : zp[2]:3 , 
-Potential registers zp[1]:5 [ main::b1 ] : zp[1]:5 , 
-Potential registers zp[1]:6 [ main::b2 ] : zp[1]:6 , 
-Potential registers zp[1]:7 [ main::b3 ] : zp[1]:7 , 
+Potential registers zp[1]:002 (0x02) [ setByte::b#3 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ setByte::ptr#3 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:005 (0x05) [ main::b1 ] : zp[1]:005 (0x05) , 
+Potential registers zp[1]:006 (0x06) [ main::b2 ] : zp[1]:006 (0x06) , 
+Potential registers zp[1]:007 (0x07) [ main::b3 ] : zp[1]:007 (0x07) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [setByte] 11: zp[1]:2 [ setByte::b#3 ] 11: zp[2]:3 [ setByte::ptr#3 ] 
-Uplift Scope [main] 0.36: zp[1]:5 [ main::b1 ] 0.36: zp[1]:6 [ main::b2 ] 0.36: zp[1]:7 [ main::b3 ] 
+Uplift Scope [setByte] 11: zp[1]:002 (0x02) [ setByte::b#3 ] 11: zp[2]:003 (0x03) [ setByte::ptr#3 ] 
+Uplift Scope [main] 0.36: zp[1]:005 (0x05) [ main::b1 ] 0.36: zp[1]:006 (0x06) [ main::b2 ] 0.36: zp[1]:007 (0x07) [ main::b3 ] 
 Uplift Scope [] 
 
-Uplifting [setByte] best 127 combination reg byte x [ setByte::b#3 ] zp[2]:3 [ setByte::ptr#3 ] 
-Uplifting [main] best 127 combination zp[1]:5 [ main::b1 ] zp[1]:6 [ main::b2 ] zp[1]:7 [ main::b3 ] 
+Uplifting [setByte] best 127 combination reg byte x [ setByte::b#3 ] zp[2]:003 (0x03) [ setByte::ptr#3 ] 
+Uplifting [main] best 127 combination zp[1]:005 (0x05) [ main::b1 ] zp[1]:006 (0x06) [ main::b2 ] zp[1]:007 (0x07) [ main::b3 ] 
 Uplifting [] best 127 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ main::b1 ]
-Uplifting [main] best 127 combination zp[1]:5 [ main::b1 ] 
-Attempting to uplift remaining variables inzp[1]:6 [ main::b2 ]
-Uplifting [main] best 127 combination zp[1]:6 [ main::b2 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ main::b3 ]
-Uplifting [main] best 127 combination zp[1]:7 [ main::b3 ] 
-Allocated (was zp[2]:3) zp[2]:2 [ setByte::ptr#3 ]
-Allocated (was zp[1]:5) zp[1]:4 [ main::b1 ]
-Allocated (was zp[1]:6) zp[1]:5 [ main::b2 ]
-Allocated (was zp[1]:7) zp[1]:6 [ main::b3 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ main::b1 ]
+Uplifting [main] best 127 combination zp[1]:005 (0x05) [ main::b1 ] 
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ main::b2 ]
+Uplifting [main] best 127 combination zp[1]:006 (0x06) [ main::b2 ] 
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ main::b3 ]
+Uplifting [main] best 127 combination zp[1]:007 (0x07) [ main::b3 ] 
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ setByte::ptr#3 ] // 11.0
+Re-allocated zp[1]:005 (0x05) to zp[1]:004 (0x04) [ main::b1 ] // 0.36363636363636365
+Re-allocated zp[1]:006 (0x06) to zp[1]:005 (0x05) [ main::b2 ] // 0.36363636363636365
+Re-allocated zp[1]:007 (0x07) to zp[1]:006 (0x06) [ main::b3 ] // 0.36363636363636365
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test address-of - pass the pointer as parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-of-1.prg", type="prg", segments="Program"]
@@ -234,11 +228,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test address-of - pass the pointer as parameter
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label b1 = 4
     .label b2 = 5
     .label b3 = 6
@@ -312,9 +317,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // setByte
 // void setByte(__zp(2) char *ptr, __register(X) char b)
 setByte: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // [13] *setByte::ptr#3 = setByte::b#3 -- _deref_pbuz1=vbuxx 
     txa
@@ -326,7 +336,8 @@ setByte: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -352,29 +363,21 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::SCREEN = (char *) 1024
-__loadstore volatile char main::b1 // zp[1]:4 0.36363636363636365
-__loadstore volatile char main::b2 // zp[1]:5 0.36363636363636365
-__loadstore volatile char main::b3 // zp[1]:6 0.36363636363636365
-void setByte(char *ptr , char b)
+__loadstore volatile char main::b1 // zp[1]:004 (0x04) 0.36363636363636365
+__loadstore volatile char main::b2 // zp[1]:005 (0x05) 0.36363636363636365
+__loadstore volatile char main::b3 // zp[1]:006 (0x06) 0.36363636363636365
 char setByte::b
 char setByte::b#3 // reg byte x 11.0
 char *setByte::ptr
-char *setByte::ptr#3 // ptr zp[2]:2 11.0
+char *setByte::ptr#3 // ptr zp[2]:002 (0x02) 11.0
 
-reg byte x [ setByte::b#3 ]
-zp[2]:2 [ setByte::ptr#3 ]
-zp[1]:4 [ main::b1 ]
-zp[1]:5 [ main::b2 ]
-zp[1]:6 [ main::b3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 108
 
-  // File Comments
-// Test address-of - pass the pointer as parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-of-1.prg", type="prg", segments="Program"]
@@ -384,11 +387,22 @@ Score: 108
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test address-of - pass the pointer as parameter
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label b1 = 4
     .label b2 = 5
     .label b3 = 6
@@ -457,9 +471,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // setByte
 // void setByte(__zp(2) char *ptr, __register(X) char b)
 setByte: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // *ptr = b
     // [13] *setByte::ptr#3 = setByte::b#3 -- _deref_pbuz1=vbuxx 
@@ -471,5 +490,22 @@ setByte: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char main::b1 // zp[1]:004 (0x04) 0.36363636363636365
+__loadstore volatile char main::b2 // zp[1]:005 (0x05) 0.36363636363636365
+__loadstore volatile char main::b3 // zp[1]:006 (0x06) 0.36363636363636365
+char setByte::b#3 // reg byte x 11.0
+char *setByte::ptr#3 // ptr zp[2]:002 (0x02) 11.0
+
+zp[2]:002 (0x02) [ setByte::ptr#3 ]
+zp[1]:004 (0x04) [ main::b1 ]
+zp[1]:005 (0x05) [ main::b2 ]
+zp[1]:006 (0x06) [ main::b3 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

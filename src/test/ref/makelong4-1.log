@@ -21,13 +21,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
 char MAKELONG4::hihi
 char MAKELONG4::hilo
 char MAKELONG4::lohi
 char MAKELONG4::lolo
-void __start()
-void main()
 unsigned long main::$0
 __constant unsigned long * const main::SCREEN = (unsigned int *)$400
 
@@ -58,6 +55,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Constant inlined main::$0 = 1*$1000000+2*$10000+3*$100+4
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -74,12 +72,10 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
 char MAKELONG4::hihi
 char MAKELONG4::hilo
 char MAKELONG4::lohi
 char MAKELONG4::lolo
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -96,8 +92,6 @@ Uplifting [MAKELONG4] best 33 combination
 Uplifting [] best 33 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test MAKELONG4() with constants
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="makelong4-1.prg", type="prg", segments="Program"]
@@ -107,11 +101,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test MAKELONG4() with constants
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = 1*$1000000+2*$10000+3*$100+4 -- _deref_pduc1=vduc2 
     lda #<1*$1000000+2*$10000+3*$100+4
     sta SCREEN
@@ -127,7 +132,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -136,21 +142,18 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
 char MAKELONG4::hihi
 char MAKELONG4::hilo
 char MAKELONG4::lohi
 char MAKELONG4::lolo
-void main()
 __constant unsigned long * const main::SCREEN = (unsigned int *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Test MAKELONG4() with constants
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="makelong4-1.prg", type="prg", segments="Program"]
@@ -160,11 +163,22 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test MAKELONG4() with constants
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // *SCREEN = MAKELONG4(1, 2, 3, 4)
     // [0] *main::SCREEN = 1*$1000000+2*$10000+3*$100+4 -- _deref_pduc1=vduc2 
     lda #<1*$1000000+2*$10000+3*$100+4
@@ -180,5 +194,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

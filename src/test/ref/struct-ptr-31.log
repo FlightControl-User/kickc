@@ -99,7 +99,6 @@ __constant char OFFSET_STRUCT_PERSON_ID = 0
 __constant char OFFSET_STRUCT_PERSON_NAME = 1
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_STRUCT_PERSON = $11
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -124,9 +123,7 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
 __constant struct Person persons[] = { { id: 4, name: "jesper" }, { id: 7, name: "henriette" } }
-void print_person(struct Person *person)
 char *print_person::$0
 char *print_person::$1
 char *print_person::$2
@@ -215,6 +212,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print_person:1 print_person:3 
+Calls in [print_person] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [2] idx#23 = idx#17
@@ -279,8 +277,6 @@ char idx#17 // 3.25
 char idx#3 // 16.5
 char idx#4 // 22.0
 char idx#5 // 101.0
-void main()
-void print_person(struct Person *person)
 char *print_person::$1 // 202.0
 char *print_person::$2 // 202.0
 char print_person::i
@@ -305,22 +301,22 @@ Complete equivalence classes
 [ idx#3 ]
 [ print_person::$1 ]
 [ print_person::$2 ]
-Allocated zp[1]:2 [ print_person::i#2 print_person::i#1 ]
-Allocated zp[2]:3 [ print_person::$1 ]
-Allocated zp[2]:5 [ print_person::$2 ]
-Allocated zp[1]:7 [ idx#15 idx#4 idx#5 ]
-Allocated zp[1]:8 [ idx#3 ]
-Allocated zp[1]:9 [ idx#14 idx#17 ]
-Allocated zp[2]:10 [ print_person::person#2 ]
+Allocated to zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] // 269.3333333333333
+Allocated to zp[2]:003 (0x03) [ print_person::$1 ] // 202.0
+Allocated to zp[2]:005 (0x05) [ print_person::$2 ] // 202.0
+Allocated to zp[1]:007 (0x07) [ idx#15 idx#4 idx#5 ] // 179.0
+Allocated to zp[1]:008 (0x08) [ idx#3 ] // 16.5
+Allocated to zp[1]:009 (0x09) [ idx#14 idx#17 ] // 15.25
+Allocated to zp[2]:010 (0x0a) [ print_person::person#2 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [6] SCREEN[idx#14] = DIGIT[*((char *)print_person::person#2)] [ print_person::person#2 idx#14 ] ( print_person:1 [ print_person::person#2 idx#14 ] { }  print_person:3 [ print_person::person#2 idx#14 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ idx#14 idx#17 ]
-Removing always clobbered register reg byte y as potential for zp[1]:9 [ idx#14 idx#17 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ idx#14 idx#17 ]
+Removing always clobbered register reg byte y as potential for zp[1]:009 (0x09) [ idx#14 idx#17 ]
 Statement [8] SCREEN[idx#3] = ' ' [ print_person::person#2 idx#3 ] ( print_person:1 [ print_person::person#2 idx#3 ] { }  print_person:3 [ print_person::person#2 idx#3 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ idx#3 ]
 Statement [11] print_person::$1 = (char *)print_person::person#2 + OFFSET_STRUCT_PERSON_NAME [ print_person::person#2 print_person::i#2 idx#15 print_person::$1 ] ( print_person:1 [ print_person::person#2 print_person::i#2 idx#15 print_person::$1 ] { }  print_person:3 [ print_person::person#2 print_person::i#2 idx#15 print_person::$1 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ print_person::i#2 print_person::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ idx#15 idx#4 idx#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ idx#15 idx#4 idx#5 ]
 Statement [12] if(0!=print_person::$1[print_person::i#2]) goto print_person::@2 [ print_person::person#2 print_person::i#2 idx#15 ] ( print_person:1 [ print_person::person#2 print_person::i#2 idx#15 ] { }  print_person:3 [ print_person::person#2 print_person::i#2 idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [13] SCREEN[idx#15] = ' ' [ idx#15 ] ( print_person:1 [ idx#15 ] { }  print_person:3 [ idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [16] print_person::$2 = (char *)print_person::person#2 + OFFSET_STRUCT_PERSON_NAME [ print_person::person#2 print_person::i#2 idx#15 print_person::$2 ] ( print_person:1 [ print_person::person#2 print_person::i#2 idx#15 print_person::$2 ] { }  print_person:3 [ print_person::person#2 print_person::i#2 idx#15 print_person::$2 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
@@ -332,31 +328,29 @@ Statement [12] if(0!=print_person::$1[print_person::i#2]) goto print_person::@2 
 Statement [13] SCREEN[idx#15] = ' ' [ idx#15 ] ( print_person:1 [ idx#15 ] { }  print_person:3 [ idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [16] print_person::$2 = (char *)print_person::person#2 + OFFSET_STRUCT_PERSON_NAME [ print_person::person#2 print_person::i#2 idx#15 print_person::$2 ] ( print_person:1 [ print_person::person#2 print_person::i#2 idx#15 print_person::$2 ] { }  print_person:3 [ print_person::person#2 print_person::i#2 idx#15 print_person::$2 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [17] SCREEN[idx#15] = print_person::$2[print_person::i#2] [ print_person::person#2 print_person::i#2 idx#15 ] ( print_person:1 [ print_person::person#2 print_person::i#2 idx#15 ] { }  print_person:3 [ print_person::person#2 print_person::i#2 idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:10 [ print_person::person#2 ] : zp[2]:10 , 
-Potential registers zp[1]:9 [ idx#14 idx#17 ] : zp[1]:9 , reg byte x , 
-Potential registers zp[1]:2 [ print_person::i#2 print_person::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ idx#15 idx#4 idx#5 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ idx#3 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ print_person::$1 ] : zp[2]:3 , 
-Potential registers zp[2]:5 [ print_person::$2 ] : zp[2]:5 , 
+Potential registers zp[2]:010 (0x0a) [ print_person::person#2 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:009 (0x09) [ idx#14 idx#17 ] : zp[1]:009 (0x09) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ idx#15 idx#4 idx#5 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ idx#3 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ print_person::$1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:005 (0x05) [ print_person::$2 ] : zp[2]:005 (0x05) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_person] 269.33: zp[1]:2 [ print_person::i#2 print_person::i#1 ] 202: zp[2]:3 [ print_person::$1 ] 202: zp[2]:5 [ print_person::$2 ] 0: zp[2]:10 [ print_person::person#2 ] 
-Uplift Scope [] 179: zp[1]:7 [ idx#15 idx#4 idx#5 ] 16.5: zp[1]:8 [ idx#3 ] 15.25: zp[1]:9 [ idx#14 idx#17 ] 
+Uplift Scope [print_person] 269.33: zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] 202: zp[2]:003 (0x03) [ print_person::$1 ] 202: zp[2]:005 (0x05) [ print_person::$2 ] 0: zp[2]:010 (0x0a) [ print_person::person#2 ] 
+Uplift Scope [] 179: zp[1]:007 (0x07) [ idx#15 idx#4 idx#5 ] 16.5: zp[1]:008 (0x08) [ idx#3 ] 15.25: zp[1]:009 (0x09) [ idx#14 idx#17 ] 
 Uplift Scope [Person] 
 Uplift Scope [main] 
 
-Uplifting [print_person] best 899 combination reg byte y [ print_person::i#2 print_person::i#1 ] zp[2]:3 [ print_person::$1 ] zp[2]:5 [ print_person::$2 ] zp[2]:10 [ print_person::person#2 ] 
+Uplifting [print_person] best 899 combination reg byte y [ print_person::i#2 print_person::i#1 ] zp[2]:003 (0x03) [ print_person::$1 ] zp[2]:005 (0x05) [ print_person::$2 ] zp[2]:010 (0x0a) [ print_person::person#2 ] 
 Uplifting [] best 809 combination reg byte x [ idx#15 idx#4 idx#5 ] reg byte x [ idx#3 ] reg byte x [ idx#14 idx#17 ] 
 Uplifting [Person] best 809 combination 
 Uplifting [main] best 809 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ print_person::$1 ]
-Allocated (was zp[2]:5) zp[2]:4 [ print_person::$2 ]
-Allocated (was zp[2]:10) zp[2]:6 [ print_person::person#2 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_person::$1 ] // 202.0
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ print_person::$2 ] // 202.0
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ print_person::person#2 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-31.prg", type="prg", segments="Program"]
@@ -366,13 +360,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_PERSON = $11
-  .const OFFSET_STRUCT_PERSON_NAME = 1
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_PERSON = $11
+  .label OFFSET_STRUCT_PERSON_NAME = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print_person
     // [5] phi from main to print_person [phi:main->print_person]
   print_person_from_main:
@@ -405,11 +410,16 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_person
 // void print_person(__zp(6) struct Person *person)
 print_person: {
-    .label __1 = 2
-    .label __2 = 4
+    // constants
+    // variables
+    // variables-zero-page
+    .label print_person__1 = 2
+    .label print_person__2 = 4
     .label person = 6
     // [6] SCREEN[idx#14] = DIGIT[*((char *)print_person::person#2)] -- pbuc1_derefidx_vbuxx=pbuc2_derefidx_(_deref_pbuz1) 
     ldy #0
@@ -436,12 +446,12 @@ print_person: {
     lda #OFFSET_STRUCT_PERSON_NAME
     clc
     adc.z person
-    sta.z __1
+    sta.z print_person__1
     lda #0
     adc.z person+1
-    sta.z __1+1
+    sta.z print_person__1+1
     // [12] if(0!=print_person::$1[print_person::i#2]) goto print_person::@2 -- 0_neq_pbuz1_derefidx_vbuyy_then_la1 
-    lda (__1),y
+    lda (print_person__1),y
     cmp #0
     bne __b2
     jmp __b3
@@ -463,12 +473,12 @@ print_person: {
     lda #OFFSET_STRUCT_PERSON_NAME
     clc
     adc.z person
-    sta.z __2
+    sta.z print_person__2
     lda #0
     adc.z person+1
-    sta.z __2+1
+    sta.z print_person__2+1
     // [17] SCREEN[idx#15] = print_person::$2[print_person::i#2] -- pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy 
-    lda (__2),y
+    lda (print_person__2),y
     sta SCREEN,x
     // [18] idx#5 = ++ idx#15 -- vbuxx=_inc_vbuxx 
     inx
@@ -480,7 +490,7 @@ print_person: {
     // [10] phi print_person::i#2 = print_person::i#1 [phi:print_person::@2->print_person::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   persons: .byte 4
   .text "jesper"
@@ -490,8 +500,10 @@ print_person: {
   .text "henriette"
   .byte 0
   .fill 6, 0
+.segment Data
   DIGIT: .text "0123456789"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -524,31 +536,21 @@ char idx#17 // reg byte x 3.25
 char idx#3 // reg byte x 16.5
 char idx#4 // reg byte x 22.0
 char idx#5 // reg byte x 101.0
-void main()
 __constant struct Person persons[] = { { id: 4, name: "jesper" }, { id: 7, name: "henriette" } }
-void print_person(struct Person *person)
-char *print_person::$1 // zp[2]:2 202.0
-char *print_person::$2 // zp[2]:4 202.0
+char *print_person::$1 // zp[2]:002 (0x02) 202.0
+char *print_person::$2 // zp[2]:004 (0x04) 202.0
 char print_person::i
 char print_person::i#1 // reg byte y 202.0
 char print_person::i#2 // reg byte y 67.33333333333333
 struct Person *print_person::person
-struct Person *print_person::person#2 // person zp[2]:6
+struct Person *print_person::person#2 // person zp[2]:006 (0x06)
 
-zp[2]:6 [ print_person::person#2 ]
-reg byte x [ idx#14 idx#17 ]
-reg byte y [ print_person::i#2 print_person::i#1 ]
-reg byte x [ idx#15 idx#4 idx#5 ]
-reg byte x [ idx#3 ]
-zp[2]:2 [ print_person::$1 ]
-zp[2]:4 [ print_person::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 740
 
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-31.prg", type="prg", segments="Program"]
@@ -558,13 +560,24 @@ Score: 740
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_PERSON = $11
-  .const OFFSET_STRUCT_PERSON_NAME = 1
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_PERSON = $11
+  .label OFFSET_STRUCT_PERSON_NAME = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print_person(persons)
     // [1] call print_person
     // [5] phi from main to print_person [phi:main->print_person]
@@ -593,11 +606,16 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_person
 // void print_person(__zp(6) struct Person *person)
 print_person: {
-    .label __1 = 2
-    .label __2 = 4
+    // constants
+    // variables
+    // variables-zero-page
+    .label print_person__1 = 2
+    .label print_person__2 = 4
     .label person = 6
     // SCREEN[idx++] = DIGIT[person->id]
     // [6] SCREEN[idx#14] = DIGIT[*((char *)print_person::person#2)] -- pbuc1_derefidx_vbuxx=pbuc2_derefidx_(_deref_pbuz1) 
@@ -627,12 +645,12 @@ print_person: {
     lda #OFFSET_STRUCT_PERSON_NAME
     clc
     adc.z person
-    sta.z __1
+    sta.z print_person__1
     lda #0
     adc.z person+1
-    sta.z __1+1
+    sta.z print_person__1+1
     // [12] if(0!=print_person::$1[print_person::i#2]) goto print_person::@2 -- 0_neq_pbuz1_derefidx_vbuyy_then_la1 
-    lda (__1),y
+    lda (print_person__1),y
     cmp #0
     bne __b2
     // print_person::@3
@@ -654,12 +672,12 @@ print_person: {
     lda #OFFSET_STRUCT_PERSON_NAME
     clc
     adc.z person
-    sta.z __2
+    sta.z print_person__2
     lda #0
     adc.z person+1
-    sta.z __2+1
+    sta.z print_person__2+1
     // [17] SCREEN[idx#15] = print_person::$2[print_person::i#2] -- pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy 
-    lda (__2),y
+    lda (print_person__2),y
     sta SCREEN,x
     // SCREEN[idx++] = person->name[i];
     // [18] idx#5 = ++ idx#15 -- vbuxx=_inc_vbuxx 
@@ -672,7 +690,7 @@ print_person: {
     // [10] phi print_person::i#2 = print_person::i#1 [phi:print_person::@2->print_person::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   persons: .byte 4
   .text "jesper"
@@ -682,6 +700,29 @@ print_person: {
   .text "henriette"
   .byte 0
   .fill 6, 0
+.segment Data
   DIGIT: .text "0123456789"
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char idx#14 // reg byte x 12.0
+char idx#15 // reg byte x 55.999999999999986
+char idx#17 // reg byte x 3.25
+char idx#3 // reg byte x 16.5
+char idx#4 // reg byte x 22.0
+char idx#5 // reg byte x 101.0
+char *print_person::$1 // zp[2]:002 (0x02) 202.0
+char *print_person::$2 // zp[2]:004 (0x04) 202.0
+char print_person::i#1 // reg byte y 202.0
+char print_person::i#2 // reg byte y 67.33333333333333
+struct Person *print_person::person#2 // person zp[2]:006 (0x06)
+
+zp[2]:006 (0x06) [ print_person::person#2 ]
+zp[2]:002 (0x02) [ print_person::$1 ]
+zp[2]:004 (0x04) [ print_person::$2 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

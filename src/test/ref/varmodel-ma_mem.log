@@ -28,8 +28,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 __loadstore char main::i
 __loadstore char *main::screen
@@ -52,6 +50,7 @@ Successful SSA optimization PassNCastSimplification
 Finalized unsigned number type (char) 6
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -75,7 +74,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore char main::i // 7.000000000000001
 __loadstore char *main::screen // 5.833333333333333
 
@@ -85,8 +83,8 @@ Added variable main::i to live range equivalence class [ main::i ]
 Complete equivalence classes
 [ main::screen ]
 [ main::i ]
-Allocated mem[1] [ main::i ]
-Allocated mem[2] [ main::screen ]
+Allocated to mem[1] [ main::i ] // 7.000000000000001
+Allocated to mem[2] [ main::screen ] // 5.833333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::screen = (char *) 1024 [ main::screen ] (  [ main::screen ] { }  ) always clobbers reg byte a 
 Statement [1] main::i = 0 [ main::screen main::i ] (  [ main::screen main::i ] { }  ) always clobbers reg byte a 
@@ -105,8 +103,6 @@ Attempting to uplift remaining variables inmem[1] [ main::i ]
 Uplifting [main] best 587 combination mem[1] [ main::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test memory model multiple-assignment/main memory for all variables (here  local variables)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem.prg", type="prg", segments="Program"]
@@ -116,10 +112,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test memory model multiple-assignment/main memory for all variables (here  local variables)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] main::screen = (char *) 1024 -- pbum1=pbuc1 
     // A local pointer 
     lda #<$400
@@ -159,9 +166,11 @@ main: {
     rts
   .segment Data
     screen: .word 0
+  .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -171,19 +180,15 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __loadstore char main::i // mem[1] 7.000000000000001
 __loadstore char *main::screen // mem[2] 5.833333333333333
 
-mem[2] [ main::screen ]
-mem[1] [ main::i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 554
 
-  // File Comments
-// Test memory model multiple-assignment/main memory for all variables (here  local variables)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem.prg", type="prg", segments="Program"]
@@ -193,10 +198,21 @@ Score: 554
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test memory model multiple-assignment/main memory for all variables (here  local variables)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // char* screen = (char*)0x0400
     // [0] main::screen = (char *) 1024 -- pbum1=pbuc1 
     // A local pointer 
@@ -239,7 +255,16 @@ main: {
     rts
   .segment Data
     screen: .word 0
+  .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

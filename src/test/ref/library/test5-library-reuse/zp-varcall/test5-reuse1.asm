@@ -1,0 +1,301 @@
+  // Commodore 64 PRG executable file
+.file [name="calc-lib.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+    // File Comments
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+  .label screen = $17
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+
+    // variables
+
+  .label x = $1c
+    // [6] phi from main to main::@1 [phi:main->main::@1]
+  // [6] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+  lda #0
+  sta.z x
+  // main::@1
+__b1:
+  // [7] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
+  lda.z x
+  cmp #$28
+  bcs !__b2+
+  jmp __b2
+!__b2:
+  // main::@2
+  // [8] screen = (char *) 1024 -- pbuz1=pbuc1 
+  lda #<$400
+  sta.z screen
+  lda #>$400
+  sta.z screen+1
+  // [9] *screen = $f -- _deref_pbuz1=vbuc1 
+  lda #$f
+  ldy #0
+  sta (screen),y
+  // [10] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // [11] plus::a = 2 -- vbuz1=vbuc1 
+  lda #2
+  sta.z calc_lib.plus.a
+  // [12] plus::b = 4 -- vbuz1=vbuc1 
+  lda #4
+  sta.z calc_lib.plus.b
+  // [13] callexecute plus  -- call_var_near 
+  jsr calc_lib.plus
+  // [14] main::r#2 = plus::return -- vbuaa=vbuz1 
+  lda.z calc_lib.plus.return
+  // [15] main::$1 = main::r#2 - 1 -- vbuaa=vbuaa_minus_1 
+  sec
+  sbc #1
+  // [16] *screen = main::$1 -- _deref_pbuz1=vbuaa 
+  ldy #0
+  sta (screen),y
+  // [17] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // [18] plus::a = 9 -- vbuz1=vbuc1 
+  lda #9
+  sta.z calc_lib.plus.a
+  // [19] plus::b = 7 -- vbuz1=vbuc1 
+  lda #7
+  sta.z calc_lib.plus.b
+  // [20] callexecute plus  -- call_var_near 
+  jsr calc_lib.plus
+  // [21] main::r#3 = plus::return -- vbuaa=vbuz1 
+  lda.z calc_lib.plus.return
+  // [22] *screen = main::r#3 -- _deref_pbuz1=vbuaa 
+  ldy #0
+  sta (screen),y
+  // [23] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // [24] min::a = $1f -- vbuz1=vbuc1 
+  lda #$1f
+  sta.z calc_lib.min.a
+  // [25] min::b = 8 -- vbuz1=vbuc1 
+  lda #8
+  sta.z calc_lib.min.b
+  // [26] callexecute min  -- call_var_near 
+  jsr calc_lib.min
+  // [27] main::r#4 = min::return -- vbuaa=vbuz1 
+  lda.z calc_lib.min.return
+  // [28] *screen = main::r#4 -- _deref_pbuz1=vbuaa 
+  ldy #0
+  sta (screen),y
+  // [29] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // [30] min::a = $26 -- vbuz1=vbuc1 
+  lda #$26
+  sta.z calc_lib.min.a
+  // [31] min::b = $f -- vbuz1=vbuc1 
+  lda #$f
+  sta.z calc_lib.min.b
+  // [32] callexecute min  -- call_var_near 
+  jsr calc_lib.min
+  // [33] main::r#5 = min::return -- vbuaa=vbuz1 
+  lda.z calc_lib.min.return
+  // [34] *screen = main::r#5 -- _deref_pbuz1=vbuaa 
+  ldy #0
+  sta (screen),y
+  // [35] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // [36] plus::a = $b -- vbuz1=vbuc1 
+  lda #$b
+  sta.z calc_lib.plus.a
+  // [37] plus::b = $c -- vbuz1=vbuc1 
+  lda #$c
+  sta.z calc_lib.plus.b
+  // [38] callexecute plus  -- call_var_near 
+  jsr calc_lib.plus
+  // [39] main::r#6 = plus::return -- vbuaa=vbuz1 
+  lda.z calc_lib.plus.return
+  // [40] *screen = main::r#6 -- _deref_pbuz1=vbuaa 
+  ldy #0
+  sta (screen),y
+  // [41] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // main::@return
+  // [42] return 
+  rts
+  // [43] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+__b2:
+  // [43] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuxx=vbuc1 
+  ldx #0
+  // main::@3
+__b3:
+  // [44] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
+  cpx #$19
+  bcc __b4
+  // main::@5
+  // [45] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
+  inc.z x
+  // [6] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+  // [6] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
+  jmp __b1
+  // main::@4
+__b4:
+  // [46] *screen = $20 -- _deref_pbuz1=vbuc1 
+  lda #$20
+  ldy #0
+  sta (screen),y
+  // [47] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  inc.z screen
+  bne !+
+  inc.z screen+1
+!:
+  // [48] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
+  inx
+  // [43] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+  // [43] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
+  jmp __b3
+}
+
+    // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+
+    // constants
+
+    // variables
+
+    // __start::__init1
+  // [1] screen = (char *) 1024 -- pbuz1=pbuc1 
+  lda #<$400
+  sta.z screen
+  lda #>$400
+  sta.z screen+1
+  // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  // __start::@1
+  // [3] callexecute main  -- call_vprc1 
+  jsr main
+  // __start::@return
+  // [4] return 
+  rts
+}
+
+    // File Data Internal or Ignore
+
+.namespace calc_lib {
+    // File Comments
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
+.segment Code
+  // plus
+// __zp($17) char calc_lib.plus(__zp($18) char a, __zp($19) char b)
+plus: {
+
+    // constants
+
+    // variables
+
+  .label a = $19
+  .label b = $1a
+  .label return = $1b
+    // [6] plus::r#0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
+  lda.z a
+  clc
+  adc.z b
+  // [7] multiply::d#0 = plus::r#0
+  // [8] call multiply
+  // [13] phi from plus to multiply [phi:plus->multiply]
+  // [13] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+  jsr multiply
+  // [9] multiply::return#0 = multiply::return#2
+  // plus::@1
+  // [10] plus::$1 = multiply::return#0
+  // [11] plus::return = plus::$1 -- vbuz1=vbuaa 
+  sta.z return
+  // plus::@return
+  // [12] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // min
+// __zp($17) char calc_lib.min(__zp($18) char a, __zp($19) char b)
+min: {
+
+    // constants
+
+    // variables
+
+  .label a = $19
+  .label b = $1a
+  .label return = $1b
+    // [0] multiply::d#1 = min::a - min::b -- vbuaa=vbuz1_minus_vbuz2 
+  lda.z a
+  sec
+  sbc.z b
+  // [1] call multiply
+  // [13] phi from min to multiply [phi:min->multiply]
+  // [13] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+  jsr multiply
+  // [2] multiply::return#1 = multiply::return#2
+  // min::@1
+  // [3] min::$1 = multiply::return#1
+  // [4] min::return = min::$1 -- vbuz1=vbuaa 
+  sta.z return
+  // min::@return
+  // [5] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // multiply
+// __register(A) char multiply(__register(A) char d)
+multiply: {
+
+    // constants
+
+    // variables
+
+    // [14] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+  asl
+  // multiply::@return
+  // [15] return 
+  rts
+}
+
+    // Exported Global Data
+
+} // namespace

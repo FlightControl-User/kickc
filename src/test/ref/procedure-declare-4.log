@@ -51,12 +51,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 char main::$0
 char main::$1
 __constant char * const main::SCREEN = (char *)$400
-char sum(char q , char w)
 char sum::$0
 number sum::$1
 char sum::q
@@ -130,6 +127,7 @@ Successful SSA optimization Pass2ConstantAdditionElimination
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to sum:1 sum:5 
+Calls in [sum] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -170,10 +168,8 @@ sum::@return: scope:[sum]  from sum
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$0 // 4.0
 char main::$1 // 4.0
-char sum(char q , char w)
 char sum::$0 // 22.0
 char sum::q
 char sum::q#2 // 11.0
@@ -202,42 +198,40 @@ Complete equivalence classes
 [ main::$1 ]
 [ sum::$0 ]
 [ sum::return#0 ]
-Allocated zp[1]:2 [ sum::$0 ]
-Allocated zp[1]:3 [ sum::q#2 ]
-Allocated zp[1]:4 [ sum::w#2 ]
-Allocated zp[1]:5 [ sum::return#2 ]
-Allocated zp[1]:6 [ main::$0 ]
-Allocated zp[1]:7 [ sum::return#3 ]
-Allocated zp[1]:8 [ main::$1 ]
-Allocated zp[1]:9 [ sum::return#0 ]
+Allocated to zp[1]:002 (0x02) [ sum::$0 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ sum::q#2 ] // 11.0
+Allocated to zp[1]:004 (0x04) [ sum::w#2 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ sum::return#2 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ main::$0 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ sum::return#3 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ main::$1 ] // 4.0
+Allocated to zp[1]:009 (0x09) [ sum::return#0 ] // 3.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [11] sum::$0 = sum::q#2 + sum::w#2 [ sum::$0 ] ( sum:1 [ sum::$0 ] { { sum::return#0 = sum::return#2 } }  sum:5 [ sum::$0 ] { { sum::return#0 = sum::return#3 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ sum::q#2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ sum::w#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ sum::return#2 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ sum::return#3 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$1 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ sum::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ sum::return#0 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ sum::q#2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ sum::w#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ sum::return#2 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ sum::return#3 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::$1 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ sum::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ sum::return#0 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [sum] 22: zp[1]:2 [ sum::$0 ] 11: zp[1]:3 [ sum::q#2 ] 11: zp[1]:4 [ sum::w#2 ] 4: zp[1]:5 [ sum::return#2 ] 4: zp[1]:7 [ sum::return#3 ] 3.75: zp[1]:9 [ sum::return#0 ] 
-Uplift Scope [main] 4: zp[1]:6 [ main::$0 ] 4: zp[1]:8 [ main::$1 ] 
+Uplift Scope [sum] 22: zp[1]:002 (0x02) [ sum::$0 ] 11: zp[1]:003 (0x03) [ sum::q#2 ] 11: zp[1]:004 (0x04) [ sum::w#2 ] 4: zp[1]:005 (0x05) [ sum::return#2 ] 4: zp[1]:007 (0x07) [ sum::return#3 ] 3.75: zp[1]:009 (0x09) [ sum::return#0 ] 
+Uplift Scope [main] 4: zp[1]:006 (0x06) [ main::$0 ] 4: zp[1]:008 (0x08) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [sum] best 91 combination reg byte a [ sum::$0 ] reg byte x [ sum::q#2 ] reg byte a [ sum::w#2 ] reg byte a [ sum::return#2 ] zp[1]:7 [ sum::return#3 ] zp[1]:9 [ sum::return#0 ] 
+Uplifting [sum] best 91 combination reg byte a [ sum::$0 ] reg byte x [ sum::q#2 ] reg byte a [ sum::w#2 ] reg byte a [ sum::return#2 ] zp[1]:007 (0x07) [ sum::return#3 ] zp[1]:009 (0x09) [ sum::return#0 ] 
 Limited combination testing to 100 combinations of 4096 possible.
 Uplifting [main] best 79 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] 
 Uplifting [] best 79 combination 
-Attempting to uplift remaining variables inzp[1]:7 [ sum::return#3 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ sum::return#3 ]
 Uplifting [sum] best 73 combination reg byte a [ sum::return#3 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ sum::return#0 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ sum::return#0 ]
 Uplifting [sum] best 64 combination reg byte a [ sum::return#0 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Procedure Declaration - a procedure with paramters&return declared multiple times & defined
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-4.prg", type="prg", segments="Program"]
@@ -247,11 +241,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Procedure Declaration - a procedure with paramters&return declared multiple times & defined
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] call sum
     // [10] phi from main to sum [phi:main->sum]
   sum_from_main:
@@ -288,10 +293,15 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 // Calculate sum of two integers plus 1
 // __register(A) char sum(__register(X) char q, __register(A) char w)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     // [11] sum::$0 = sum::q#2 + sum::w#2 -- vbuaa=vbuxx_plus_vbuaa 
     stx.z $ff
     clc
@@ -305,7 +315,8 @@ sum: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -322,11 +333,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 char main::$0 // reg byte a 4.0
 char main::$1 // reg byte a 4.0
 __constant char * const main::SCREEN = (char *) 1024
-char sum(char q , char w)
 char sum::$0 // reg byte a 22.0
 char sum::q
 char sum::q#2 // reg byte x 11.0
@@ -337,21 +346,12 @@ char sum::return#3 // reg byte a 4.0
 char sum::w
 char sum::w#2 // reg byte a 11.0
 
-reg byte x [ sum::q#2 ]
-reg byte a [ sum::w#2 ]
-reg byte a [ sum::return#2 ]
-reg byte a [ main::$0 ]
-reg byte a [ sum::return#3 ]
-reg byte a [ main::$1 ]
-reg byte a [ sum::$0 ]
-reg byte a [ sum::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 52
 
-  // File Comments
-// Procedure Declaration - a procedure with paramters&return declared multiple times & defined
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-4.prg", type="prg", segments="Program"]
@@ -361,11 +361,22 @@ Score: 52
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Procedure Declaration - a procedure with paramters&return declared multiple times & defined
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // sum('a', 1)
     // [1] call sum
     // [10] phi from main to sum [phi:main->sum]
@@ -401,10 +412,15 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 // Calculate sum of two integers plus 1
 // __register(A) char sum(__register(X) char q, __register(A) char w)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     // q+w
     // [11] sum::$0 = sum::q#2 + sum::w#2 -- vbuaa=vbuxx_plus_vbuaa 
     stx.z $ff
@@ -419,5 +435,21 @@ sum: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+char sum::$0 // reg byte a 22.0
+char sum::q#2 // reg byte x 11.0
+char sum::return#0 // reg byte a 3.75
+char sum::return#2 // reg byte a 4.0
+char sum::return#3 // reg byte a 4.0
+char sum::w#2 // reg byte a 11.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

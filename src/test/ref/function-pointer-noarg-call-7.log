@@ -68,8 +68,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void do10(void (*fn)())
 bool do10::$1
 void (*do10::fn)()
 void (*do10::fn#0)()
@@ -81,14 +79,12 @@ char do10::i#0
 char do10::i#1
 char do10::i#2
 char do10::i#3
-void hello()
 bool hello::$0
 char hello::i
 char hello::i#0
 char hello::i#1
 char hello::i#2
 __loadstore volatile char idx
-void main()
 __constant void (*main::f)() = &hello
 __constant const char msg[] = "hello "
 
@@ -142,6 +138,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of do10
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [hello] to 
 Calls in [main] to do10:15 
 Calls in [do10] to hello:20 
 
@@ -219,18 +216,14 @@ do10::@return: scope:[do10]  from do10::@2
 null depth in calling loop Loop head: do10::@1 tails: do10::@2 blocks: do10::@2 do10::@1  in scope hello
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void do10(void (*fn)())
 void (*do10::fn)()
 char do10::i
 char do10::i#1 // 1501.5
 char do10::i#2 // 1001.0
-__stackcall void hello()
 char hello::i
 char hello::i#1 // 150001.5
 char hello::i#2 // 100001.0
 __loadstore volatile char idx // 20000.333333333336
-void main()
 
 Initial phi equivalence classes
 [ hello::i#2 hello::i#1 ]
@@ -240,46 +233,49 @@ Complete equivalence classes
 [ hello::i#2 hello::i#1 ]
 [ do10::i#2 do10::i#1 ]
 [ idx ]
-Allocated zp[1]:2 [ hello::i#2 hello::i#1 ]
-Allocated zp[1]:3 [ idx ]
-Allocated zp[1]:4 [ do10::i#2 do10::i#1 ]
+Allocated to zp[1]:002 (0x02) [ hello::i#2 hello::i#1 ] // 250002.5
+Allocated to zp[1]:003 (0x03) [ idx ] // 20000.333333333336
+Allocated to zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ] // 2502.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN[idx] = msg[hello::i#2] [ idx hello::i#2 ] ( main:3::do10:13::hello:17 [ do10::i#2 idx hello::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ do10::i#2 do10::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ do10::i#2 do10::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ hello::i#2 hello::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ hello::i#2 hello::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ hello::i#2 hello::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ hello::i#2 hello::i#1 ]
 Statement [10] if(0!=msg[hello::i#1]) goto hello::@1 [ idx hello::i#1 ] ( main:3::do10:13::hello:17 [ do10::i#2 idx hello::i#1 ] { }  ) always clobbers reg byte a 
+Statement [17] callexecute hello  [ idx do10::i#2 ] ( main:3::do10:13 [ idx do10::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Removing always clobbered register reg byte x as potential for zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ]
+Statement [19] if(do10::i#1!=$a) goto do10::@1 [ idx do10::i#1 ] ( main:3::do10:13 [ idx do10::i#1 ] { }  ) always clobbers reg byte a 
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN[idx] = msg[hello::i#2] [ idx hello::i#2 ] ( main:3::do10:13::hello:17 [ do10::i#2 idx hello::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] if(0!=msg[hello::i#1]) goto hello::@1 [ idx hello::i#1 ] ( main:3::do10:13::hello:17 [ do10::i#2 idx hello::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ hello::i#2 hello::i#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[1]:4 [ do10::i#2 do10::i#1 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[1]:3 [ idx ] : zp[1]:3 , 
+Statement [17] callexecute hello  [ idx do10::i#2 ] ( main:3::do10:13 [ idx do10::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [19] if(do10::i#1!=$a) goto do10::@1 [ idx do10::i#1 ] ( main:3::do10:13 [ idx do10::i#1 ] { }  ) always clobbers reg byte a 
+Potential registers zp[1]:002 (0x02) [ hello::i#2 hello::i#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ] : zp[1]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ idx ] : zp[1]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [hello] 250,002.5: zp[1]:2 [ hello::i#2 hello::i#1 ] 
-Uplift Scope [] 20,000.33: zp[1]:3 [ idx ] 
-Uplift Scope [do10] 2,502.5: zp[1]:4 [ do10::i#2 do10::i#1 ] 
+Uplift Scope [hello] 250,002.5: zp[1]:002 (0x02) [ hello::i#2 hello::i#1 ] 
+Uplift Scope [] 20,000.33: zp[1]:003 (0x03) [ idx ] 
+Uplift Scope [do10] 2,502.5: zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
 Uplifting [hello] best 830 combination reg byte x [ hello::i#2 hello::i#1 ] 
-Uplifting [] best 830 combination zp[1]:3 [ idx ] 
-Uplifting [do10] best 830 combination zp[1]:4 [ do10::i#2 do10::i#1 ] 
+Uplifting [] best 830 combination zp[1]:003 (0x03) [ idx ] 
+Uplifting [do10] best 830 combination zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ] 
 Uplifting [main] best 830 combination 
 Uplifting [__start] best 830 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ idx ]
-Uplifting [] best 830 combination zp[1]:3 [ idx ] 
-Attempting to uplift remaining variables inzp[1]:4 [ do10::i#2 do10::i#1 ]
-Uplifting [do10] best 830 combination zp[1]:4 [ do10::i#2 do10::i#1 ] 
-Allocated (was zp[1]:3) zp[1]:2 [ idx ]
-Allocated (was zp[1]:4) zp[1]:3 [ do10::i#2 do10::i#1 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ idx ]
+Uplifting [] best 830 combination zp[1]:003 (0x03) [ idx ] 
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ do10::i#2 do10::i#1 ]
+Uplifting [do10] best 830 combination zp[1]:004 (0x04) [ do10::i#2 do10::i#1 ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ idx ] // 20000.333333333336
+Re-allocated zp[1]:004 (0x04) to zp[1]:003 (0x03) [ do10::i#2 do10::i#1 ] // 2502.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests calling into a function pointer with local variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call-7.prg", type="prg", segments="Program"]
@@ -289,12 +285,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests calling into a function pointer with local variables
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -316,8 +323,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // hello
+// void hello()
 hello: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] phi from hello to hello::@1 [phi:hello->hello::@1]
   __b1_from_hello:
     // [6] phi hello::i#2 = 0 [phi:hello->hello::@1#0] -- vbuxx=vbuc1 
@@ -347,8 +360,14 @@ hello: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [13] call do10
     // [15] phi from main to do10 [phi:main->do10]
   do10_from_main:
@@ -359,9 +378,14 @@ main: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // do10
 // void do10(void (*fn)())
 do10: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 3
     // [16] phi from do10 to do10::@1 [phi:do10->do10::@1]
   __b1_from_do10:
@@ -392,10 +416,11 @@ do10: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg: .text "hello "
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -432,30 +457,22 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void __start()
-void do10(void (*fn)())
 void (*do10::fn)()
 char do10::i
-char do10::i#1 // i zp[1]:3 1501.5
-char do10::i#2 // i zp[1]:3 1001.0
-__stackcall void hello()
+char do10::i#1 // i zp[1]:003 (0x03) 1501.5
+char do10::i#2 // i zp[1]:003 (0x03) 1001.0
 char hello::i
 char hello::i#1 // reg byte x 150001.5
 char hello::i#2 // reg byte x 100001.0
-__loadstore volatile char idx // zp[1]:2 20000.333333333336
-void main()
+__loadstore volatile char idx // zp[1]:002 (0x02) 20000.333333333336
 __constant const char msg[] = "hello "
 
-reg byte x [ hello::i#2 hello::i#1 ]
-zp[1]:3 [ do10::i#2 do10::i#1 ]
-zp[1]:2 [ idx ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 581
 
-  // File Comments
-// Tests calling into a function pointer with local variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call-7.prg", type="prg", segments="Program"]
@@ -465,12 +482,23 @@ Score: 581
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests calling into a function pointer with local variables
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile byte idx = 0
     // [1] idx = 0 -- vbuz1=vbuc1 
@@ -485,8 +513,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // hello
+// void hello()
 hello: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] phi from hello to hello::@1 [phi:hello->hello::@1]
     // [6] phi hello::i#2 = 0 [phi:hello->hello::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -514,8 +548,14 @@ hello: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // do10(f)
     // [13] call do10
     // [15] phi from main to do10 [phi:main->do10]
@@ -525,9 +565,14 @@ main: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // do10
 // void do10(void (*fn)())
 do10: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 3
     // [16] phi from do10 to do10::@1 [phi:do10->do10::@1]
     // [16] phi do10::i#2 = 0 [phi:do10->do10::@1#0] -- vbuz1=vbuc1 
@@ -553,8 +598,23 @@ do10: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg: .text "hello "
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char do10::i#1 // i zp[1]:003 (0x03) 1501.5
+char do10::i#2 // i zp[1]:003 (0x03) 1001.0
+char hello::i#1 // reg byte x 150001.5
+char hello::i#2 // reg byte x 100001.0
+__loadstore volatile char idx // zp[1]:002 (0x02) 20000.333333333336
+
+zp[1]:003 (0x03) [ do10::i#2 do10::i#1 ]
+zp[1]:002 (0x02) [ idx ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

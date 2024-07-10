@@ -47,9 +47,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 __constant char a = 'a'
-void main()
 bool main::$0
 __constant char main::b = 'b'
 __loadstore char main::i
@@ -101,6 +99,7 @@ Constant inlined screen#12 = (char *) 1024
 Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [11] screen#13 = screen#2
@@ -130,7 +129,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore char main::i // 4.6000000000000005
 char *screen
 char *screen#0 // 16.5
@@ -148,10 +146,10 @@ Complete equivalence classes
 [ main::i ]
 [ screen#0 ]
 [ screen#1 ]
-Allocated zp[2]:2 [ screen#7 screen#2 ]
-Allocated zp[2]:4 [ screen#0 ]
-Allocated zp[2]:6 [ screen#1 ]
-Allocated mem[1] [ main::i ]
+Allocated to zp[2]:002 (0x02) [ screen#7 screen#2 ] // 23.833333333333332
+Allocated to zp[2]:004 (0x04) [ screen#0 ] // 16.5
+Allocated to zp[2]:006 (0x06) [ screen#1 ] // 16.5
+Allocated to mem[1] [ main::i ] // 4.6000000000000005
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 0 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [2] *screen#7 = a [ main::i screen#7 ] (  [ main::i screen#7 ] { }  ) always clobbers reg byte a reg byte y 
@@ -161,26 +159,23 @@ Statement [5] screen#1 = ++ screen#0 [ main::i screen#1 ] (  [ main::i screen#1 
 Statement [6] *screen#1 = main::i [ main::i screen#1 ] (  [ main::i screen#1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] screen#2 = ++ screen#1 [ main::i screen#2 ] (  [ main::i screen#2 ] { }  ) always clobbers reg byte a 
 Statement [9] if(main::i!=6) goto main::@1 [ main::i screen#2 ] (  [ main::i screen#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ screen#7 screen#2 ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ screen#7 screen#2 ] : zp[2]:002 (0x02) , 
 Potential registers mem[1] [ main::i ] : mem[1] , 
-Potential registers zp[2]:4 [ screen#0 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ screen#1 ] : zp[2]:6 , 
+Potential registers zp[2]:004 (0x04) [ screen#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ screen#1 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 23.83: zp[2]:2 [ screen#7 screen#2 ] 16.5: zp[2]:4 [ screen#0 ] 16.5: zp[2]:6 [ screen#1 ] 
+Uplift Scope [] 23.83: zp[2]:002 (0x02) [ screen#7 screen#2 ] 16.5: zp[2]:004 (0x04) [ screen#0 ] 16.5: zp[2]:006 (0x06) [ screen#1 ] 
 Uplift Scope [main] 4.6: mem[1] [ main::i ] 
 
-Uplifting [] best 1207 combination zp[2]:2 [ screen#7 screen#2 ] zp[2]:4 [ screen#0 ] zp[2]:6 [ screen#1 ] 
+Uplifting [] best 1207 combination zp[2]:002 (0x02) [ screen#7 screen#2 ] zp[2]:004 (0x04) [ screen#0 ] zp[2]:006 (0x06) [ screen#1 ] 
 Uplifting [main] best 1207 combination mem[1] [ main::i ] 
 Attempting to uplift remaining variables inmem[1] [ main::i ]
 Uplifting [main] best 1207 combination mem[1] [ main::i ] 
-Coalescing zero page register [ zp[2]:2 [ screen#7 screen#2 ] ] with [ zp[2]:4 [ screen#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ screen#7 screen#2 screen#0 ] ] with [ zp[2]:6 [ screen#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ screen#7 screen#2 ] ] with [ zp[2]:004 (0x04) [ screen#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ screen#7 screen#2 screen#0 ] ] with [ zp[2]:006 (0x06) [ screen#1 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test memory model
-// Constant memory variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem-4.prg", type="prg", segments="Program"]
@@ -190,13 +185,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const a = 'a'
+  // start-assembler
+  // File Comments
+// Test memory model
+// Constant memory variables
+  // Global constants and variables
+  // constants
+  .label a = 'a'
+  // variables
+  // variables-zero-page
   .label screen = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const b = 'b'
+    // variables
+    // variables-zero-page
     // [0] main::i = 0 -- vbum1=vbuc1 
     lda #0
     sta i
@@ -255,7 +262,8 @@ main: {
   .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -272,25 +280,20 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char a = 'a'
-void main()
 __constant char main::b = 'b'
 __loadstore char main::i // mem[1] 4.6000000000000005
 char *screen
-char *screen#0 // screen zp[2]:2 16.5
-char *screen#1 // screen zp[2]:2 16.5
-char *screen#2 // screen zp[2]:2 7.333333333333333
-char *screen#7 // screen zp[2]:2 16.5
+char *screen#0 // screen zp[2]:002 (0x02) 16.5
+char *screen#1 // screen zp[2]:002 (0x02) 16.5
+char *screen#2 // screen zp[2]:002 (0x02) 7.333333333333333
+char *screen#7 // screen zp[2]:002 (0x02) 16.5
 
-zp[2]:2 [ screen#7 screen#2 screen#0 screen#1 ]
-mem[1] [ main::i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 952
 
-  // File Comments
-// Test memory model
-// Constant memory variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varmodel-ma_mem-4.prg", type="prg", segments="Program"]
@@ -300,13 +303,25 @@ Score: 952
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const a = 'a'
+  // start-assembler
+  // File Comments
+// Test memory model
+// Constant memory variables
+  // Global constants and variables
+  // constants
+  .label a = 'a'
+  // variables
+  // variables-zero-page
   .label screen = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const b = 'b'
+    // variables
+    // variables-zero-page
     // for( char i: 0..5 )
     // [0] main::i = 0 -- vbum1=vbuc1 
     lda #0
@@ -368,5 +383,18 @@ main: {
   .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *screen#0 // screen zp[2]:002 (0x02) 16.5
+char *screen#1 // screen zp[2]:002 (0x02) 16.5
+char *screen#2 // screen zp[2]:002 (0x02) 7.333333333333333
+char *screen#7 // screen zp[2]:002 (0x02) 16.5
+
+zp[2]:002 (0x02) [ screen#7 screen#2 screen#0 screen#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

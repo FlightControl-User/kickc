@@ -142,8 +142,6 @@ __constant struct SysCall SYSCALLS[] = { { xjmp: JMP, syscall: &syscall1, xnop: 
 __constant struct SysCall SYSCALL_RESET[] = { { xjmp: JMP, syscall: &main, xnop: NOP } }
 __constant char * const VICII_MEMORY = (char *)$d018
 __constant const char WHITE = 1
-void __start()
-void main()
 bool main::$2
 bool main::$3
 bool main::$4
@@ -158,7 +156,6 @@ char *main::sc#0
 char *main::sc#1
 char *main::sc#2
 char *main::sc#3
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -198,8 +195,6 @@ void *memset::str#3
 void *memset::str#4
 void *memset::str#5
 void *memset::str#6
-void syscall1()
-void syscall2()
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) $14 in *VICII_MEMORY = $14
@@ -326,7 +321,10 @@ Adding NOP phi() at start of main::@8
 Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of memset::@1
 CALL GRAPH
+Calls in [syscall2] to 
+Calls in [syscall1] to 
 Calls in [main] to memset:5 memset:7 
+Calls in [memset] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [19] main::msg#4 = main::msg#1
@@ -419,14 +417,12 @@ memset::@3: scope:[memset]  from memset::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::msg
 char *main::msg#1 // 22.0
 char *main::msg#2 // 11.0
 char *main::sc
 char *main::sc#1 // 11.0
 char *main::sc#2 // 11.0
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char memset::c#4 // 14.428571428571429
 char *memset::dst
@@ -439,8 +435,6 @@ unsigned int memset::num
 void *memset::return
 void *memset::str
 void *memset::str#3
-void syscall1()
-void syscall2()
 
 Initial phi equivalence classes
 [ main::msg#2 main::msg#1 ]
@@ -456,12 +450,12 @@ Complete equivalence classes
 [ memset::c#4 ]
 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
 [ memset::end#0 ]
-Allocated zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
-Allocated zp[2]:4 [ main::msg#2 main::msg#1 ]
-Allocated zp[2]:6 [ main::sc#2 main::sc#1 ]
-Allocated zp[2]:8 [ memset::end#0 ]
-Allocated zp[1]:10 [ memset::c#4 ]
-Allocated zp[2]:11 [ memset::str#3 ]
+Allocated to zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] // 362.3333333333333
+Allocated to zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ] // 33.0
+Allocated to zp[2]:006 (0x06) [ main::sc#2 main::sc#1 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ memset::end#0 ] // 18.666666666666664
+Allocated to zp[1]:010 (0x0a) [ memset::c#4 ] // 14.428571428571429
+Allocated to zp[2]:011 (0x0b) [ memset::str#3 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(SCREEN+$4e) = '<' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *(SCREEN+$4f) = '>' [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -473,11 +467,11 @@ Statement [12] *BG_COLOR = BLACK [ ] (  [ ] { }  ) always clobbers reg byte a
 Statement [13] *BG_COLOR = WHITE [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [14] *main::sc#2 = *main::msg#2 [ main::msg#2 main::sc#2 ] (  [ main::msg#2 main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [18] memset::end#0 = (char *)memset::str#3 + (unsigned int)$28*$19 [ memset::str#3 memset::c#4 memset::end#0 ] ( memset:5 [ memset::str#3 memset::c#4 memset::end#0 ] { }  memset:7 [ memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ memset::c#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ memset::c#4 ]
 Statement [19] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( memset:5 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  memset:7 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
 Statement [21] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( memset:5 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  memset:7 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [23] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( memset:5 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  memset:7 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:10 [ memset::c#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:010 (0x0a) [ memset::c#4 ]
 Statement [0] *(SCREEN+$4e) = '<' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *(SCREEN+$4f) = '>' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [4] *VICII_MEMORY = $14 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -491,35 +485,31 @@ Statement [18] memset::end#0 = (char *)memset::str#3 + (unsigned int)$28*$19 [ m
 Statement [19] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( memset:5 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  memset:7 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
 Statement [21] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( memset:5 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  memset:7 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [23] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( memset:5 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  memset:7 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:4 [ main::msg#2 main::msg#1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ main::sc#2 main::sc#1 ] : zp[2]:6 , 
-Potential registers zp[2]:11 [ memset::str#3 ] : zp[2]:11 , 
-Potential registers zp[1]:10 [ memset::c#4 ] : zp[1]:10 , reg byte x , 
-Potential registers zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:2 , 
-Potential registers zp[2]:8 [ memset::end#0 ] : zp[2]:8 , 
+Potential registers zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ main::sc#2 main::sc#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:011 (0x0b) [ memset::str#3 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:010 (0x0a) [ memset::c#4 ] : zp[1]:010 (0x0a) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:008 (0x08) [ memset::end#0 ] : zp[2]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memset] 362.33: zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] 18.67: zp[2]:8 [ memset::end#0 ] 14.43: zp[1]:10 [ memset::c#4 ] 0: zp[2]:11 [ memset::str#3 ] 
-Uplift Scope [main] 33: zp[2]:4 [ main::msg#2 main::msg#1 ] 22: zp[2]:6 [ main::sc#2 main::sc#1 ] 
+Uplift Scope [memset] 362.33: zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] 18.67: zp[2]:008 (0x08) [ memset::end#0 ] 14.43: zp[1]:010 (0x0a) [ memset::c#4 ] 0: zp[2]:011 (0x0b) [ memset::str#3 ] 
+Uplift Scope [main] 33: zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ] 22: zp[2]:006 (0x06) [ main::sc#2 main::sc#1 ] 
 Uplift Scope [syscall1] 
 Uplift Scope [syscall2] 
 Uplift Scope [SysCall] 
 Uplift Scope [] 
 
-Uplifting [memset] best 1851 combination zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:8 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:11 [ memset::str#3 ] 
-Uplifting [main] best 1851 combination zp[2]:4 [ main::msg#2 main::msg#1 ] zp[2]:6 [ main::sc#2 main::sc#1 ] 
+Uplifting [memset] best 1851 combination zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:008 (0x08) [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:011 (0x0b) [ memset::str#3 ] 
+Uplifting [main] best 1851 combination zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ] zp[2]:006 (0x06) [ main::sc#2 main::sc#1 ] 
 Uplifting [syscall1] best 1851 combination 
 Uplifting [syscall2] best 1851 combination 
 Uplifting [SysCall] best 1851 combination 
 Uplifting [] best 1851 combination 
-Coalescing zero page register [ zp[2]:11 [ memset::str#3 ] ] with [ zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
-Allocated (was zp[2]:11) zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
+Coalescing zero page register [ zp[2]:011 (0x0b) [ memset::str#3 ] ] with [ zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
+Re-allocated zp[2]:011 (0x0b) to zp[2]:002 (0x02) [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] // 362.3333333333333
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// XMega65 Kernal Development Template
-// Each function of the kernal is a no-args function
-// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
   // Upstart
   .file [name="xmega65.bin", type="bin", segments="XMega65Bin"]
 .segmentdef XMega65Bin [segments="Syscall, Code, Data, Stack, Zeropage"]
@@ -528,19 +518,32 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code", min=$8200, max=$bdff]
 .segmentdef Stack [min=$be00, max=$beff, fill]
 .segmentdef Zeropage [min=$bf00, max=$bfff, fill]
-  // Global Constants & labels
-  .const BLACK = 0
-  .const WHITE = 1
-  .const JMP = $4c
-  .const NOP = $ea
+  // start-assembler
+  // File Comments
+// XMega65 Kernal Development Template
+// Each function of the kernal is a no-args function
+// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
+  // Global constants and variables
+  // constants
+  .label BLACK = 0
+  .label WHITE = 1
+  .label JMP = $4c
+  .label NOP = $ea
   .label RASTER = $d012
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BG_COLOR = $d021
   .label COLS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // syscall2
+// void syscall2()
 syscall2: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *(SCREEN+$4e) = '<' -- _deref_pbuc1=vbuc2 
     lda #'<'
     sta SCREEN+$4e
@@ -550,8 +553,14 @@ syscall2: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // syscall1
+// void syscall1()
 syscall1: {
+    // constants
+    // variables
+    // variables-zero-page
     // [2] *(SCREEN+$4f) = '>' -- _deref_pbuc1=vbuc2 
     lda #'>'
     sta SCREEN+$4f
@@ -561,8 +570,14 @@ syscall1: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // Print message
     .label sc = 6
     .label msg = 4
@@ -668,10 +683,15 @@ main: {
     // [8] phi main::msg#2 = main::msg#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = 8
     .label dst = 2
     .label str = 2
@@ -719,7 +739,7 @@ memset: {
   !:
     jmp __b2_from___b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text "hello world!"
   .byte 0
@@ -729,10 +749,12 @@ memset: {
   .byte NOP, JMP
   .word syscall2
   .byte NOP
+.segment Syscall
   .align $100
   SYSCALL_RESET: .byte JMP
   .word main
   .byte NOP
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -779,43 +801,31 @@ __constant struct SysCall SYSCALLS[] = { { xjmp: JMP, syscall: &syscall1, xnop: 
 __constant struct SysCall SYSCALL_RESET[] = { { xjmp: JMP, syscall: &main, xnop: NOP } }
 __constant char * const VICII_MEMORY = (char *) 53272
 __constant const char WHITE = 1
-void main()
 char *main::msg
-char *main::msg#1 // msg zp[2]:4 22.0
-char *main::msg#2 // msg zp[2]:4 11.0
+char *main::msg#1 // msg zp[2]:004 (0x04) 22.0
+char *main::msg#2 // msg zp[2]:004 (0x04) 11.0
 char *main::sc
-char *main::sc#1 // sc zp[2]:6 11.0
-char *main::sc#2 // sc zp[2]:6 11.0
-void * memset(void *str , char c , unsigned int num)
+char *main::sc#1 // sc zp[2]:006 (0x06) 11.0
+char *main::sc#2 // sc zp[2]:006 (0x06) 11.0
 char memset::c
 char memset::c#4 // reg byte x 14.428571428571429
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 202.0
-char *memset::dst#2 // dst zp[2]:2 138.33333333333331
-char *memset::dst#4 // dst zp[2]:2 22.0
+char *memset::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 138.33333333333331
+char *memset::dst#4 // dst zp[2]:002 (0x02) 22.0
 char *memset::end
-char *memset::end#0 // end zp[2]:8 18.666666666666664
+char *memset::end#0 // end zp[2]:008 (0x08) 18.666666666666664
 unsigned int memset::num
 void *memset::return
 void *memset::str
-void *memset::str#3 // str zp[2]:2
-void syscall1()
-void syscall2()
+void *memset::str#3 // str zp[2]:002 (0x02)
 
-zp[2]:4 [ main::msg#2 main::msg#1 ]
-zp[2]:6 [ main::sc#2 main::sc#1 ]
-zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
-reg byte x [ memset::c#4 ]
-zp[2]:8 [ memset::end#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1600
 
-  // File Comments
-// XMega65 Kernal Development Template
-// Each function of the kernal is a no-args function
-// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
   // Upstart
   .file [name="xmega65.bin", type="bin", segments="XMega65Bin"]
 .segmentdef XMega65Bin [segments="Syscall, Code, Data, Stack, Zeropage"]
@@ -824,19 +834,32 @@ Score: 1600
 .segmentdef Data [startAfter="Code", min=$8200, max=$bdff]
 .segmentdef Stack [min=$be00, max=$beff, fill]
 .segmentdef Zeropage [min=$bf00, max=$bfff, fill]
-  // Global Constants & labels
-  .const BLACK = 0
-  .const WHITE = 1
-  .const JMP = $4c
-  .const NOP = $ea
+  // start-assembler
+  // File Comments
+// XMega65 Kernal Development Template
+// Each function of the kernal is a no-args function
+// The functions are placed in the SYSCALLS table surrounded by JMP and NOP
+  // Global constants and variables
+  // constants
+  .label BLACK = 0
+  .label WHITE = 1
+  .label JMP = $4c
+  .label NOP = $ea
   .label RASTER = $d012
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BG_COLOR = $d021
   .label COLS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // syscall2
+// void syscall2()
 syscall2: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(SCREEN+78) = '<'
     // [0] *(SCREEN+$4e) = '<' -- _deref_pbuc1=vbuc2 
     lda #'<'
@@ -846,8 +869,14 @@ syscall2: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // syscall1
+// void syscall1()
 syscall1: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(SCREEN+79) = '>'
     // [2] *(SCREEN+$4f) = '>' -- _deref_pbuc1=vbuc2 
     lda #'>'
@@ -857,8 +886,14 @@ syscall1: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // Print message
     .label sc = 6
     .label msg = 4
@@ -959,10 +994,15 @@ main: {
     // [8] phi main::msg#2 = main::msg#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = 8
     .label dst = 2
     .label str = 2
@@ -1008,7 +1048,7 @@ memset: {
   !:
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text "hello world!"
   .byte 0
@@ -1018,8 +1058,31 @@ memset: {
   .byte NOP, JMP
   .word syscall2
   .byte NOP
+.segment Syscall
   .align $100
   SYSCALL_RESET: .byte JMP
   .word main
   .byte NOP
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *main::msg#1 // msg zp[2]:004 (0x04) 22.0
+char *main::msg#2 // msg zp[2]:004 (0x04) 11.0
+char *main::sc#1 // sc zp[2]:006 (0x06) 11.0
+char *main::sc#2 // sc zp[2]:006 (0x06) 11.0
+char memset::c#4 // reg byte x 14.428571428571429
+char *memset::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 138.33333333333331
+char *memset::dst#4 // dst zp[2]:002 (0x02) 22.0
+char *memset::end#0 // end zp[2]:008 (0x08) 18.666666666666664
+void *memset::str#3 // str zp[2]:002 (0x02)
+
+zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ]
+zp[2]:006 (0x06) [ main::sc#2 main::sc#1 ]
+zp[2]:002 (0x02) [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:008 (0x08) [ memset::end#0 ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

@@ -31,9 +31,7 @@ SYMBOL TABLE SSA
 __constant char OFFSET_UNION_IPV4_B = 0
 __constant char OFFSET_UNION_IPV4_D = 0
 __constant char * const SCREEN = (char *)$400
-void __start()
 __loadstore union IPV4 ipv4 = {}
-void main()
 
 Adding number conversion cast (unumber) 3 in SCREEN[0] = ((char *)&ipv4+OFFSET_UNION_IPV4_B)[3]
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ((char *)&ipv4+OFFSET_UNION_IPV4_B)[(unumber)3]
@@ -90,6 +88,7 @@ Finalized unsigned number type (char) 4
 Finalized unsigned number type (char) 4
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -111,13 +110,12 @@ main::@return: scope:[main]  from main
 
 VARIABLE REGISTER WEIGHTS
 __loadstore union IPV4 ipv4 = {}
-void main()
 
 Initial phi equivalence classes
 Added variable ipv4 to live range equivalence class [ ipv4 ]
 Complete equivalence classes
 [ ipv4 ]
-Allocated mem[4] [ ipv4 ]
+Allocated to mem[4] [ ipv4 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((unsigned long *)&ipv4) = $12345678 [ ipv4 ] (  [ ipv4 ] { }  ) always clobbers reg byte a 
 Statement [1] *SCREEN = *((char *)&ipv4+3) [ ipv4 ] (  [ ipv4 ] { }  ) always clobbers reg byte a 
@@ -136,8 +134,6 @@ Uplifting [main] best 65 combination
 Uplifting [] best 65 combination mem[4] [ ipv4 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal union with C-Standard behavior - union with array member
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-4.prg", type="prg", segments="Program"]
@@ -147,12 +143,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_IPV4 = 4
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union with array member
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_IPV4 = 4
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((unsigned long *)&ipv4) = $12345678 -- _deref_pduc1=vduc2 
     lda #<$12345678
     sta ipv4
@@ -180,9 +187,10 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   ipv4: .fill SIZEOF_UNION_IPV4, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -196,16 +204,13 @@ FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_UNION_IPV4 = 4
 __loadstore union IPV4 ipv4 = {} // mem[4]
-void main()
 
-mem[4] [ ipv4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 58
 
-  // File Comments
-// Minimal union with C-Standard behavior - union with array member
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-4.prg", type="prg", segments="Program"]
@@ -215,12 +220,23 @@ Score: 58
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_IPV4 = 4
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union with array member
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_IPV4 = 4
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // ipv4.d = 0x12345678ul
     // [0] *((unsigned long *)&ipv4) = $12345678 -- _deref_pduc1=vduc2 
     lda #<$12345678
@@ -251,7 +267,15 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   ipv4: .fill SIZEOF_UNION_IPV4, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

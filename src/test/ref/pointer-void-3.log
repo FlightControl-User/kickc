@@ -71,7 +71,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 char *heap_head
 char *heap_head#0
 char *heap_head#1
@@ -90,13 +89,11 @@ char *heap_head#6
 char *heap_head#7
 char *heap_head#8
 char *heap_head#9
-void main()
 char *main::buf1
 char *main::buf1#0
 char *main::buf1#1
 char *main::buf2
 char *main::buf2#0
-void * malloc()
 void *malloc::return
 void *malloc::return#0
 void *malloc::return#1
@@ -155,6 +152,7 @@ Successful SSA optimization Pass2ConstantAdditionElimination
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to malloc:1 malloc:5 
+Calls in [malloc] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [4] heap_head#17 = heap_head#12
@@ -200,12 +198,10 @@ VARIABLE REGISTER WEIGHTS
 char *heap_head
 char *heap_head#11 // 13.0
 char *heap_head#12 // 2.1666666666666665
-void main()
 char *main::buf1
 char *main::buf1#0 // 1.0
 char *main::buf2
 char *main::buf2#0 // 1.5
-void * malloc()
 void *malloc::return
 void *malloc::return#0 // 2.0
 void *malloc::return#1 // 2.0
@@ -225,12 +221,12 @@ Complete equivalence classes
 [ malloc::return#1 ]
 [ main::buf2#0 ]
 [ malloc::return#2 ]
-Allocated zp[2]:2 [ heap_head#11 heap_head#12 ]
-Allocated zp[2]:4 [ malloc::return#2 ]
-Allocated zp[2]:6 [ malloc::return#0 ]
-Allocated zp[2]:8 [ malloc::return#1 ]
-Allocated zp[2]:10 [ main::buf2#0 ]
-Allocated zp[2]:12 [ main::buf1#0 ]
+Allocated to zp[2]:002 (0x02) [ heap_head#11 heap_head#12 ] // 15.166666666666666
+Allocated to zp[2]:004 (0x04) [ malloc::return#2 ] // 3.75
+Allocated to zp[2]:006 (0x06) [ malloc::return#0 ] // 2.0
+Allocated to zp[2]:008 (0x08) [ malloc::return#1 ] // 2.0
+Allocated to zp[2]:010 (0x0a) [ main::buf2#0 ] // 1.5
+Allocated to zp[2]:012 (0x0c) [ main::buf1#0 ] // 1.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] malloc::return#0 = malloc::return#2 [ malloc::return#0 heap_head#12 ] (  [ malloc::return#0 heap_head#12 ] { { malloc::return#0 = malloc::return#2 } }  ) always clobbers reg byte a 
 Statement [3] main::buf1#0 = (char *)malloc::return#0 [ main::buf1#0 heap_head#12 ] (  [ main::buf1#0 heap_head#12 ] { { heap_head#11 = heap_head#12 } { malloc::return#1 = malloc::return#2 } }  ) always clobbers reg byte a 
@@ -241,29 +237,27 @@ Statement [8] *main::buf2#0 = 'b' [ main::buf1#0 main::buf2#0 ] (  [ main::buf1#
 Statement [9] *SCREEN = *main::buf1#0 [ main::buf2#0 ] (  [ main::buf2#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [10] *(SCREEN+1) = *main::buf2#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [14] malloc::return#2 = (void *)heap_head#12 [ malloc::return#2 heap_head#12 ] ( malloc:1 [ malloc::return#2 heap_head#12 ] { { malloc::return#0 = malloc::return#2 } }  malloc:4 [ main::buf1#0 malloc::return#2 heap_head#12 ] { { heap_head#11 = heap_head#12 } { malloc::return#1 = malloc::return#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ heap_head#11 heap_head#12 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ malloc::return#0 ] : zp[2]:6 , 
-Potential registers zp[2]:12 [ main::buf1#0 ] : zp[2]:12 , 
-Potential registers zp[2]:8 [ malloc::return#1 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ main::buf2#0 ] : zp[2]:10 , 
-Potential registers zp[2]:4 [ malloc::return#2 ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ heap_head#11 heap_head#12 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ malloc::return#0 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:012 (0x0c) [ main::buf1#0 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:008 (0x08) [ malloc::return#1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ main::buf2#0 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:004 (0x04) [ malloc::return#2 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 15.17: zp[2]:2 [ heap_head#11 heap_head#12 ] 
-Uplift Scope [malloc] 3.75: zp[2]:4 [ malloc::return#2 ] 2: zp[2]:6 [ malloc::return#0 ] 2: zp[2]:8 [ malloc::return#1 ] 
-Uplift Scope [main] 1.5: zp[2]:10 [ main::buf2#0 ] 1: zp[2]:12 [ main::buf1#0 ] 
+Uplift Scope [] 15.17: zp[2]:002 (0x02) [ heap_head#11 heap_head#12 ] 
+Uplift Scope [malloc] 3.75: zp[2]:004 (0x04) [ malloc::return#2 ] 2: zp[2]:006 (0x06) [ malloc::return#0 ] 2: zp[2]:008 (0x08) [ malloc::return#1 ] 
+Uplift Scope [main] 1.5: zp[2]:010 (0x0a) [ main::buf2#0 ] 1: zp[2]:012 (0x0c) [ main::buf1#0 ] 
 
-Uplifting [] best 160 combination zp[2]:2 [ heap_head#11 heap_head#12 ] 
-Uplifting [malloc] best 160 combination zp[2]:4 [ malloc::return#2 ] zp[2]:6 [ malloc::return#0 ] zp[2]:8 [ malloc::return#1 ] 
-Uplifting [main] best 160 combination zp[2]:10 [ main::buf2#0 ] zp[2]:12 [ main::buf1#0 ] 
-Coalescing zero page register [ zp[2]:6 [ malloc::return#0 ] ] with [ zp[2]:12 [ main::buf1#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ malloc::return#1 ] ] with [ zp[2]:10 [ main::buf2#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ malloc::return#1 main::buf2#0 ] ] with [ zp[2]:4 [ malloc::return#2 ] ] - score: 1
-Allocated (was zp[2]:8) zp[2]:4 [ malloc::return#1 main::buf2#0 malloc::return#2 ]
+Uplifting [] best 160 combination zp[2]:002 (0x02) [ heap_head#11 heap_head#12 ] 
+Uplifting [malloc] best 160 combination zp[2]:004 (0x04) [ malloc::return#2 ] zp[2]:006 (0x06) [ malloc::return#0 ] zp[2]:008 (0x08) [ malloc::return#1 ] 
+Uplifting [main] best 160 combination zp[2]:010 (0x0a) [ main::buf2#0 ] zp[2]:012 (0x0c) [ main::buf1#0 ] 
+Coalescing zero page register [ zp[2]:006 (0x06) [ malloc::return#0 ] ] with [ zp[2]:012 (0x0c) [ main::buf1#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ malloc::return#1 ] ] with [ zp[2]:010 (0x0a) [ main::buf2#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ malloc::return#1 main::buf2#0 ] ] with [ zp[2]:004 (0x04) [ malloc::return#2 ] ] - score: 1
+Re-allocated zp[2]:008 (0x08) to zp[2]:004 (0x04) [ malloc::return#1 main::buf2#0 malloc::return#2 ] // 7.25
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test void pointer - issues when assigning returns from malloc()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-void-3.prg", type="prg", segments="Program"]
@@ -273,12 +267,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test void pointer - issues when assigning returns from malloc()
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label heap_head = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label buf1 = 6
     .label buf2 = 4
     // [1] call malloc
@@ -331,8 +336,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
+// __zp(4) void * malloc()
 malloc: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 6
     .label return_1 = 4
     // [13] heap_head#12 = ++ heap_head#11 -- pbuz1=_inc_pbuz1 
@@ -351,7 +362,8 @@ malloc: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -375,29 +387,23 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 char *heap_head
-char *heap_head#11 // heap_head zp[2]:2 13.0
-char *heap_head#12 // heap_head zp[2]:2 2.1666666666666665
-void main()
+char *heap_head#11 // heap_head zp[2]:002 (0x02) 13.0
+char *heap_head#12 // heap_head zp[2]:002 (0x02) 2.1666666666666665
 char *main::buf1
-char *main::buf1#0 // buf1 zp[2]:6 1.0
+char *main::buf1#0 // buf1 zp[2]:006 (0x06) 1.0
 char *main::buf2
-char *main::buf2#0 // buf2 zp[2]:4 1.5
-void * malloc()
+char *main::buf2#0 // buf2 zp[2]:004 (0x04) 1.5
 void *malloc::return
-void *malloc::return#0 // return zp[2]:6 2.0
-void *malloc::return#1 // return_1 zp[2]:4 2.0
-void *malloc::return#2 // return_1 zp[2]:4 3.75
+void *malloc::return#0 // return zp[2]:006 (0x06) 2.0
+void *malloc::return#1 // return_1 zp[2]:004 (0x04) 2.0
+void *malloc::return#2 // return_1 zp[2]:004 (0x04) 3.75
 
-zp[2]:2 [ heap_head#11 heap_head#12 ]
-zp[2]:6 [ malloc::return#0 main::buf1#0 ]
-zp[2]:4 [ malloc::return#1 main::buf2#0 malloc::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 106
 
-  // File Comments
-// Test void pointer - issues when assigning returns from malloc()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-void-3.prg", type="prg", segments="Program"]
@@ -407,12 +413,23 @@ Score: 106
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test void pointer - issues when assigning returns from malloc()
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label heap_head = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label buf1 = 6
     .label buf2 = 4
     // byte* buf1 = malloc()
@@ -463,8 +480,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
+// __zp(4) void * malloc()
 malloc: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 6
     .label return_1 = 4
     // heap_head++;
@@ -484,5 +507,23 @@ malloc: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *heap_head#11 // heap_head zp[2]:002 (0x02) 13.0
+char *heap_head#12 // heap_head zp[2]:002 (0x02) 2.1666666666666665
+char *main::buf1#0 // buf1 zp[2]:006 (0x06) 1.0
+char *main::buf2#0 // buf2 zp[2]:004 (0x04) 1.5
+void *malloc::return#0 // return zp[2]:006 (0x06) 2.0
+void *malloc::return#1 // return_1 zp[2]:004 (0x04) 2.0
+void *malloc::return#2 // return_1 zp[2]:004 (0x04) 3.75
+
+zp[2]:002 (0x02) [ heap_head#11 heap_head#12 ]
+zp[2]:006 (0x06) [ malloc::return#0 main::buf1#0 ]
+zp[2]:004 (0x04) [ malloc::return#1 main::buf2#0 malloc::return#2 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

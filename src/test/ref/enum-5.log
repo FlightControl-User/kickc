@@ -31,12 +31,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char main::ON = 1
 __constant char * const main::SCREEN = (char *)$400
 __constant char main::state = main::ON
-void test()
 __constant char test::ON = 8
 __constant char * const test::SCREEN = (char *)$428
 __constant char test::state = test::ON
@@ -55,6 +52,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to test:1 
+Calls in [test] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -81,8 +79,6 @@ test::@return: scope:[test]  from test
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void test()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -100,8 +96,6 @@ Uplifting [test] best 36 combination
 Uplifting [] best 36 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test of simple enum - multiple inline enum definitions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-5.prg", type="prg", segments="Program"]
@@ -111,12 +105,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test of simple enum - multiple inline enum definitions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const ON = 1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::ON -- _deref_pbuc1=vbuc2 
     lda #ON
     sta SCREEN
@@ -128,10 +133,16 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // test
+// void test()
 test: {
+    // constants
     .const ON = 8
     .label SCREEN = $428
+    // variables
+    // variables-zero-page
     // [3] *test::SCREEN = test::ON -- _deref_pbuc1=vbuc2 
     lda #ON
     sta SCREEN
@@ -141,7 +152,8 @@ test: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -152,20 +164,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char main::ON = 1
 __constant char * const main::SCREEN = (char *) 1024
-void test()
 __constant char test::ON = 8
 __constant char * const test::SCREEN = (char *) 1064
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Test of simple enum - multiple inline enum definitions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-5.prg", type="prg", segments="Program"]
@@ -175,12 +184,23 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test of simple enum - multiple inline enum definitions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const ON = 1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // *SCREEN = state
     // [0] *main::SCREEN = main::ON -- _deref_pbuc1=vbuc2 
     lda #ON
@@ -193,10 +213,16 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // test
+// void test()
 test: {
+    // constants
     .const ON = 8
     .label SCREEN = $428
+    // variables
+    // variables-zero-page
     // *SCREEN = state
     // [3] *test::SCREEN = test::ON -- _deref_pbuc1=vbuc2 
     lda #ON
@@ -206,5 +232,13 @@ test: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

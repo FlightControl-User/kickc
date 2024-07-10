@@ -32,9 +32,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 __constant char fibs[$f] = { fill( $f, 0) }
-void main()
 number main::$0
 number main::$1
 char main::$2
@@ -100,6 +98,7 @@ Finalized unsigned number type (char) $f
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#3 = main::i#1
@@ -126,7 +125,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$2 // 22.0
 char main::i
 char main::i#1 // 16.5
@@ -138,28 +136,27 @@ Added variable main::$2 to live range equivalence class [ main::$2 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$2 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$2 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 34.83333333333333
+Allocated to zp[1]:003 (0x03) [ main::$2 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *fibs = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(fibs+1) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] main::$2 = fibs[main::i#2] + (fibs+1)[main::i#2] [ main::i#2 main::$2 ] (  [ main::i#2 main::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [0] *fibs = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(fibs+1) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] main::$2 = fibs[main::i#2] + (fibs+1)[main::i#2] [ main::i#2 main::$2 ] (  [ main::i#2 main::$2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 34.83: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$2 ] 
+Uplift Scope [main] 34.83: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$2 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 353 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] 
 Uplifting [] best 353 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fibmem.prg", type="prg", segments="Program"]
@@ -169,10 +166,20 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta fibs
@@ -207,9 +214,10 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   fibs: .fill $f, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -226,20 +234,17 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char fibs[$f] = { fill( $f, 0) }
-void main()
 char main::$2 // reg byte a 22.0
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#2 // reg byte x 18.333333333333332
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 263
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fibmem.prg", type="prg", segments="Program"]
@@ -249,10 +254,20 @@ Score: 263
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // fibs[0] = 0
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -287,7 +302,18 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   fibs: .fill $f, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$2 // reg byte a 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 18.333333333333332
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

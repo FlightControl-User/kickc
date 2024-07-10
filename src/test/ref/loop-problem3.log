@@ -32,8 +32,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 bool main::$0
 char *main::sc
 char *main::sc#0
@@ -67,6 +65,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::sc#4 = main::sc#1
@@ -93,7 +92,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::sc
 char *main::sc#1 // 22.0
 char *main::sc#2 // 48.33333333333332
@@ -102,22 +100,20 @@ Initial phi equivalence classes
 [ main::sc#2 main::sc#1 ]
 Complete equivalence classes
 [ main::sc#2 main::sc#1 ]
-Allocated zp[2]:2 [ main::sc#2 main::sc#1 ]
+Allocated to zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] // 70.33333333333331
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::sc#2<$800) goto main::@2 [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a 
 Statement [3] *main::sc#2 = ++ *main::sc#2 [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::sc#2 main::sc#1 ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 70.33: zp[2]:2 [ main::sc#2 main::sc#1 ] 
+Uplift Scope [main] 70.33: zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 3970 combination zp[2]:2 [ main::sc#2 main::sc#1 ] 
+Uplifting [main] best 3970 combination zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] 
 Uplifting [] best 3970 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A loop that compiles to a wrong sequence - skipping the initilization
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-problem3.prg", type="prg", segments="Program"]
@@ -127,10 +123,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A loop that compiles to a wrong sequence - skipping the initilization
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [1] phi from main main::@1 to main::@1 [phi:main/main::@1->main::@1]
   __b1_from_main:
@@ -172,7 +179,8 @@ main: {
     // [1] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -187,19 +195,16 @@ Relabelling long label __b1_from___b1 to __b3
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-void main()
 char *main::sc
-char *main::sc#1 // sc zp[2]:2 22.0
-char *main::sc#2 // sc zp[2]:2 48.33333333333332
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 48.33333333333332
 
-zp[2]:2 [ main::sc#2 main::sc#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3650
 
-  // File Comments
-// A loop that compiles to a wrong sequence - skipping the initilization
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-problem3.prg", type="prg", segments="Program"]
@@ -209,10 +214,21 @@ Score: 3650
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A loop that compiles to a wrong sequence - skipping the initilization
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [1] phi from main main::@1 to main::@1 [phi:main/main::@1->main::@1]
   __b3:
@@ -253,5 +269,16 @@ main: {
     // [1] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 48.33333333333332
+
+zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

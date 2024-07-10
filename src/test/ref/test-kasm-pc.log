@@ -31,8 +31,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char TABLE[] = kickasm {{ .byte 1, 2, 3
  }}
-void __start()
-void main()
 __constant char *main::BORDER_COLOR = (char *)$d020
 char main::i
 char main::i#0
@@ -62,6 +60,7 @@ Finalized unsigned number type (unsigned int) $2000
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [4] main::i#4 = main::i#1
@@ -84,7 +83,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 22.0
 char main::i#2 // 16.5
@@ -93,23 +91,21 @@ Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *main::BORDER_COLOR = TABLE[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [2] *main::BORDER_COLOR = TABLE[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 215 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 215 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test inline KickAssembler code with PC location specification
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-kasm-pc.prg", type="prg", segments="Program"]
@@ -119,11 +115,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inline KickAssembler code with PC location specification
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -144,12 +151,13 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $2000 "TABLE"
 TABLE:
 .byte 1, 2, 3
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -165,20 +173,17 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char TABLE[] = kickasm {{ .byte 1, 2, 3
  }}
-void main()
 __constant char *main::BORDER_COLOR = (char *) 53280
 char main::i
 char main::i#1 // reg byte x 22.0
 char main::i#2 // reg byte x 16.5
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 155
 
-  // File Comments
-// Test inline KickAssembler code with PC location specification
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-kasm-pc.prg", type="prg", segments="Program"]
@@ -188,11 +193,22 @@ Score: 155
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inline KickAssembler code with PC location specification
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -210,10 +226,20 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $2000 "TABLE"
 TABLE:
 .byte 1, 2, 3
+
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
+
+
+Maximum zeropage register consumed: 0 (0x0)
 
 

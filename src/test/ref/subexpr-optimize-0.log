@@ -34,8 +34,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 number main::$0
 number main::$1
 bool main::$2
@@ -95,6 +93,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [10] main::i#3 = main::i#1
@@ -126,7 +125,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$1 // 11.0
 char main::i
 char main::i#1 // 16.5
@@ -146,18 +144,18 @@ Complete equivalence classes
 [ main::screen#3 main::screen#2 ]
 [ main::$1 ]
 [ main::screen#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:3 [ main::screen#3 main::screen#2 ]
-Allocated zp[2]:5 [ main::screen#1 ]
-Allocated zp[1]:7 [ main::$1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 22.0
+Allocated to zp[2]:003 (0x03) [ main::screen#3 main::screen#2 ] // 18.333333333333332
+Allocated to zp[2]:005 (0x05) [ main::screen#1 ] // 16.5
+Allocated to zp[1]:007 (0x07) [ main::$1 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$1 = main::i#2 << 1 [ main::i#2 main::screen#3 main::$1 ] (  [ main::i#2 main::screen#3 main::$1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [3] *main::screen#3 = main::$1 [ main::i#2 main::screen#3 main::$1 ] (  [ main::i#2 main::screen#3 main::$1 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ main::$1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ main::$1 ]
 Statement [4] main::screen#1 = ++ main::screen#3 [ main::i#2 main::$1 main::screen#1 ] (  [ main::i#2 main::$1 main::screen#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::$1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::$1 ]
 Statement [5] *main::screen#1 = main::$1 [ main::i#2 main::screen#1 ] (  [ main::i#2 main::screen#1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] main::screen#2 = ++ main::screen#1 [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [2] main::$1 = main::i#2 << 1 [ main::i#2 main::screen#3 main::$1 ] (  [ main::i#2 main::screen#3 main::$1 ] { }  ) always clobbers reg byte a 
@@ -165,27 +163,24 @@ Statement [3] *main::screen#3 = main::$1 [ main::i#2 main::screen#3 main::$1 ] (
 Statement [4] main::screen#1 = ++ main::screen#3 [ main::i#2 main::$1 main::screen#1 ] (  [ main::i#2 main::$1 main::screen#1 ] { }  ) always clobbers reg byte a 
 Statement [5] *main::screen#1 = main::$1 [ main::i#2 main::screen#1 ] (  [ main::i#2 main::screen#1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] main::screen#2 = ++ main::screen#1 [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[2]:3 [ main::screen#3 main::screen#2 ] : zp[2]:3 , 
-Potential registers zp[1]:7 [ main::$1 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[2]:5 [ main::screen#1 ] : zp[2]:5 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ main::screen#3 main::screen#2 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:007 (0x07) [ main::$1 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[2]:005 (0x05) [ main::screen#1 ] : zp[2]:005 (0x05) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:2 [ main::i#2 main::i#1 ] 18.33: zp[2]:3 [ main::screen#3 main::screen#2 ] 16.5: zp[2]:5 [ main::screen#1 ] 11: zp[1]:7 [ main::$1 ] 
+Uplift Scope [main] 22: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 18.33: zp[2]:003 (0x03) [ main::screen#3 main::screen#2 ] 16.5: zp[2]:005 (0x05) [ main::screen#1 ] 11: zp[1]:007 (0x07) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 931 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:3 [ main::screen#3 main::screen#2 ] zp[2]:5 [ main::screen#1 ] zp[1]:7 [ main::$1 ] 
+Uplifting [main] best 931 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:003 (0x03) [ main::screen#3 main::screen#2 ] zp[2]:005 (0x05) [ main::screen#1 ] zp[1]:007 (0x07) [ main::$1 ] 
 Uplifting [] best 931 combination 
-Attempting to uplift remaining variables inzp[1]:7 [ main::$1 ]
-Uplifting [main] best 931 combination zp[1]:7 [ main::$1 ] 
-Coalescing zero page register [ zp[2]:3 [ main::screen#3 main::screen#2 ] ] with [ zp[2]:5 [ main::screen#1 ] ] - score: 2
-Allocated (was zp[2]:3) zp[2]:2 [ main::screen#3 main::screen#2 main::screen#1 ]
-Allocated (was zp[1]:7) zp[1]:4 [ main::$1 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ main::$1 ]
+Uplifting [main] best 931 combination zp[1]:007 (0x07) [ main::$1 ] 
+Coalescing zero page register [ zp[2]:003 (0x03) [ main::screen#3 main::screen#2 ] ] with [ zp[2]:005 (0x05) [ main::screen#1 ] ] - score: 2
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::screen#3 main::screen#2 main::screen#1 ] // 34.83333333333333
+Re-allocated zp[1]:007 (0x07) to zp[1]:004 (0x04) [ main::$1 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests optimization of identical sub-expressions
-// The two examples of i*2 is detected as identical leading to optimized ASM where *2 is only calculated once
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="subexpr-optimize-0.prg", type="prg", segments="Program"]
@@ -195,11 +190,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests optimization of identical sub-expressions
+// The two examples of i*2 is detected as identical leading to optimized ASM where *2 is only calculated once
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __1 = 4
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__1 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -221,9 +228,9 @@ main: {
     // [2] main::$1 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __1
+    sta.z main__1
     // [3] *main::screen#3 = main::$1 -- _deref_pbuz1=vbuz2 
-    lda.z __1
+    lda.z main__1
     ldy #0
     sta (screen),y
     // [4] main::screen#1 = ++ main::screen#3 -- pbuz1=_inc_pbuz1 
@@ -232,7 +239,7 @@ main: {
     inc.z screen+1
   !:
     // [5] *main::screen#1 = main::$1 -- _deref_pbuz1=vbuz2 
-    lda.z __1
+    lda.z main__1
     ldy #0
     sta (screen),y
     // [6] main::screen#2 = ++ main::screen#1 -- pbuz1=_inc_pbuz1 
@@ -251,13 +258,14 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction lda.z __1
+Removing instruction lda.z main__1
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b1_from___b1 with __b1
 Removing instruction __b1_from___b1:
@@ -269,27 +277,21 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // zp[1]:4 11.0
+char main::$1 // zp[1]:004 (0x04) 11.0
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#2 // reg byte x 5.5
 char *main::screen
-char *main::screen#1 // screen zp[2]:2 16.5
-char *main::screen#2 // screen zp[2]:2 7.333333333333333
-char *main::screen#3 // screen zp[2]:2 11.0
+char *main::screen#1 // screen zp[2]:002 (0x02) 16.5
+char *main::screen#2 // screen zp[2]:002 (0x02) 7.333333333333333
+char *main::screen#3 // screen zp[2]:002 (0x02) 11.0
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::screen#3 main::screen#2 main::screen#1 ]
-zp[1]:4 [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 701
 
-  // File Comments
-// Tests optimization of identical sub-expressions
-// The two examples of i*2 is detected as identical leading to optimized ASM where *2 is only calculated once
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="subexpr-optimize-0.prg", type="prg", segments="Program"]
@@ -299,11 +301,23 @@ Score: 701
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests optimization of identical sub-expressions
+// The two examples of i*2 is detected as identical leading to optimized ASM where *2 is only calculated once
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
-    .label __1 = 4
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__1 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#3 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -322,7 +336,7 @@ main: {
     // [2] main::$1 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __1
+    sta.z main__1
     // *screen++ = i*2
     // [3] *main::screen#3 = main::$1 -- _deref_pbuz1=vbuz2 
     ldy #0
@@ -335,7 +349,7 @@ main: {
   !:
     // *screen++ = i*2
     // [5] *main::screen#1 = main::$1 -- _deref_pbuz1=vbuz2 
-    lda.z __1
+    lda.z main__1
     ldy #0
     sta (screen),y
     // *screen++ = i*2;
@@ -355,5 +369,21 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$1 // zp[1]:004 (0x04) 11.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 5.5
+char *main::screen#1 // screen zp[2]:002 (0x02) 16.5
+char *main::screen#2 // screen zp[2]:002 (0x02) 7.333333333333333
+char *main::screen#3 // screen zp[2]:002 (0x02) 11.0
+
+zp[2]:002 (0x02) [ main::screen#3 main::screen#2 main::screen#1 ]
+zp[1]:004 (0x04) [ main::$1 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

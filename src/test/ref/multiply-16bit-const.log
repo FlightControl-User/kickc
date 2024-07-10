@@ -436,9 +436,7 @@ __constant unsigned long RADIX_DECIMAL_VALUES_LONG[] = { $3b9aca00, $5f5e100, $9
 __constant unsigned long RADIX_HEXADECIMAL_VALUES_LONG[] = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
 __constant unsigned long RADIX_OCTAL_VALUES_LONG[] = { $40000000, $8000000, $1000000, $200000, $40000, $8000, $1000, $200, $40, 8 }
 __constant char SIZEOF_UNSIGNED_LONG = 4
-void __start()
 __constant char decimal_digits_long[$b] = { fill( $b, 0) }
-void main()
 bool main::$1
 number main::$2
 unsigned long main::i
@@ -448,7 +446,6 @@ unsigned long main::i#2
 unsigned long main::i#3
 unsigned long main::i#4
 unsigned long main::i#5
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -484,7 +481,6 @@ void *memset::str#2
 void *memset::str#3
 void *memset::str#4
 void *memset::str#5
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0
 char print_char::ch#1
@@ -531,7 +527,6 @@ char *print_char_cursor#6
 char *print_char_cursor#7
 char *print_char_cursor#8
 char *print_char_cursor#9
-void print_cls()
 char *print_line_cursor
 char *print_line_cursor#0
 char *print_line_cursor#1
@@ -558,7 +553,6 @@ char *print_line_cursor#6
 char *print_line_cursor#7
 char *print_line_cursor#8
 char *print_line_cursor#9
-void print_ln()
 char *print_ln::$0
 bool print_ln::$1
 char *print_screen
@@ -570,7 +564,6 @@ char *print_screen#4
 char *print_screen#5
 char *print_screen#6
 char *print_screen#7
-void print_str(char *str)
 bool print_str::$1
 char *print_str::str
 char *print_str::str#0
@@ -579,11 +572,9 @@ char *print_str::str#2
 char *print_str::str#3
 char *print_str::str#4
 char *print_str::str#5
-void print_ulong_decimal(unsigned long w)
 unsigned long print_ulong_decimal::w
 unsigned long print_ulong_decimal::w#0
 unsigned long print_ulong_decimal::w#1
-void ultoa(unsigned long value , char *buffer , char radix)
 bool ultoa::$0
 bool ultoa::$1
 char ultoa::$10
@@ -683,7 +674,6 @@ unsigned long ultoa::value#6
 unsigned long ultoa::value#7
 unsigned long ultoa::value#8
 unsigned long ultoa::value#9
-unsigned long ultoa_append(char *buffer , unsigned long value , unsigned long sub)
 bool ultoa_append::$0
 char *ultoa_append::buffer
 char *ultoa_append::buffer#0
@@ -1037,8 +1027,12 @@ CALL GRAPH
 Calls in [main] to print_cls:1 print_ulong_decimal:14 print_ln:16 
 Calls in [print_cls] to memset:22 
 Calls in [print_ulong_decimal] to ultoa:26 print_str:28 
+Calls in [print_ln] to 
+Calls in [memset] to 
 Calls in [ultoa] to ultoa_append:73 
 Calls in [print_str] to print_char:84 
+Calls in [ultoa_append] to 
+Calls in [print_char] to 
 
 Created 16 initial phi equivalence classes
 Coalesced [18] main::i#6 = main::i#1
@@ -1281,7 +1275,6 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 unsigned long main::$10 // 22.0
 unsigned long main::$11 // 22.0
 unsigned long main::$5 // 22.0
@@ -1292,7 +1285,6 @@ unsigned long main::$9 // 22.0
 unsigned long main::i
 unsigned long main::i#1 // 11.0
 unsigned long main::i#2 // 6.769230769230768
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
 char *memset::dst#1 // 2002.0
@@ -1301,7 +1293,6 @@ char *memset::end
 unsigned int memset::num
 void *memset::return
 void *memset::str
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // 1100002.0
 char *print_char_cursor
@@ -1309,23 +1300,18 @@ char *print_char_cursor#1 // 150786.07142857142
 char *print_char_cursor#13 // 77.84615384615384
 char *print_char_cursor#24 // 275000.5
 char *print_char_cursor#42 // 2002.0
-void print_cls()
 char *print_line_cursor
 char *print_line_cursor#0 // 5004.166666666666
 char *print_line_cursor#10 // 20103.0
 char *print_line_cursor#16 // 8.615384615384615
 char *print_line_cursor#26 // 20002.0
 char *print_line_cursor#27 // 22.0
-void print_ln()
 char *print_screen
-void print_str(char *str)
 char *print_str::str
 char *print_str::str#0 // 200002.0
 char *print_str::str#2 // 100001.0
-void print_ulong_decimal(unsigned long w)
 unsigned long print_ulong_decimal::w
 unsigned long print_ulong_decimal::w#0 // 112.0
-void ultoa(unsigned long value , char *buffer , char radix)
 char ultoa::$10 // 200002.0
 char ultoa::$11 // 2002.0
 char *ultoa::buffer
@@ -1349,7 +1335,6 @@ unsigned long ultoa::value#0 // 551.0
 unsigned long ultoa::value#1 // 100001.0
 unsigned long ultoa::value#2 // 57286.42857142857
 unsigned long ultoa::value#6 // 150001.5
-unsigned long ultoa_append(char *buffer , unsigned long value , unsigned long sub)
 char *ultoa_append::buffer
 char *ultoa_append::buffer#0 // 137500.25
 char ultoa_append::digit
@@ -1422,34 +1407,34 @@ Complete equivalence classes
 [ ultoa_append::sub#0 ]
 [ ultoa_append::return#0 ]
 [ print_char::ch#0 ]
-Allocated zp[4]:2 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ]
-Allocated zp[1]:6 [ ultoa_append::digit#2 ultoa_append::digit#1 ]
-Allocated zp[4]:7 [ ultoa_append::sub#0 ]
-Allocated zp[1]:11 [ print_char::ch#0 ]
-Allocated zp[2]:12 [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ]
-Allocated zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ]
-Allocated zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ]
-Allocated zp[2]:20 [ print_str::str#2 print_str::str#0 ]
-Allocated zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ]
-Allocated zp[1]:23 [ ultoa::$10 ]
-Allocated zp[4]:24 [ ultoa_append::return#0 ]
-Allocated zp[1]:28 [ ultoa::started#2 ultoa::started#4 ]
-Allocated zp[2]:29 [ ultoa_append::buffer#0 ]
-Allocated zp[4]:31 [ ultoa::digit_value#0 ]
-Allocated zp[2]:35 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ]
-Allocated zp[2]:37 [ print_char_cursor#13 print_line_cursor#0 ]
-Allocated zp[2]:39 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[1]:41 [ ultoa::$11 ]
-Allocated zp[2]:42 [ ultoa::buffer#4 ]
-Allocated zp[4]:44 [ print_ulong_decimal::w#0 ]
-Allocated zp[4]:48 [ main::$5 ]
-Allocated zp[4]:52 [ main::$6 ]
-Allocated zp[4]:56 [ main::$7 ]
-Allocated zp[4]:60 [ main::$8 ]
-Allocated zp[4]:64 [ main::$9 ]
-Allocated zp[4]:68 [ main::$10 ]
-Allocated zp[4]:72 [ main::$11 ]
-Allocated zp[4]:76 [ main::i#2 main::i#1 ]
+Allocated to zp[4]:002 (0x02) [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] // 2.5005500035E9
+Allocated to zp[1]:006 (0x06) [ ultoa_append::digit#2 ultoa_append::digit#1 ] // 2.0005000025E9
+Allocated to zp[4]:007 (0x07) [ ultoa_append::sub#0 ] // 3.333500005E8
+Allocated to zp[1]:011 (0x0b) [ print_char::ch#0 ] // 1100002.0
+Allocated to zp[2]:012 (0x0c) [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] // 427788.5714285714
+Allocated to zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] // 378718.2142857143
+Allocated to zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] // 307839.9285714286
+Allocated to zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] // 300003.0
+Allocated to zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ] // 228573.7142857143
+Allocated to zp[1]:023 (0x17) [ ultoa::$10 ] // 200002.0
+Allocated to zp[4]:024 (0x18) [ ultoa_append::return#0 ] // 200002.0
+Allocated to zp[1]:028 (0x1c) [ ultoa::started#2 ultoa::started#4 ] // 150001.5
+Allocated to zp[2]:029 (0x1d) [ ultoa_append::buffer#0 ] // 137500.25
+Allocated to zp[4]:031 (0x1f) [ ultoa::digit_value#0 ] // 60000.600000000006
+Allocated to zp[2]:035 (0x23) [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] // 40135.61538461538
+Allocated to zp[2]:037 (0x25) [ print_char_cursor#13 print_line_cursor#0 ] // 5082.01282051282
+Allocated to zp[2]:039 (0x27) [ memset::dst#2 memset::dst#1 ] // 3336.666666666667
+Allocated to zp[1]:041 (0x29) [ ultoa::$11 ] // 2002.0
+Allocated to zp[2]:042 (0x2a) [ ultoa::buffer#4 ] // 2002.0
+Allocated to zp[4]:044 (0x2c) [ print_ulong_decimal::w#0 ] // 112.0
+Allocated to zp[4]:048 (0x30) [ main::$5 ] // 22.0
+Allocated to zp[4]:052 (0x34) [ main::$6 ] // 22.0
+Allocated to zp[4]:056 (0x38) [ main::$7 ] // 22.0
+Allocated to zp[4]:060 (0x3c) [ main::$8 ] // 22.0
+Allocated to zp[4]:064 (0x40) [ main::$9 ] // 22.0
+Allocated to zp[4]:068 (0x44) [ main::$10 ] // 22.0
+Allocated to zp[4]:072 (0x48) [ main::$11 ] // 22.0
+Allocated to zp[4]:076 (0x4c) [ main::i#2 main::i#1 ] // 17.769230769230766
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] if(main::i#2<$d02) goto main::@2 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ] (  [ main::i#2 print_line_cursor#16 print_char_cursor#13 ] { }  ) always clobbers reg byte a 
 Statement [5] main::$5 = main::i#2 << 4 [ main::i#2 print_line_cursor#16 print_char_cursor#13 main::$5 ] (  [ main::i#2 print_line_cursor#16 print_char_cursor#13 main::$5 ] { }  ) always clobbers reg byte a 
@@ -1473,8 +1458,8 @@ Statement [42] *ultoa::buffer#11 = DIGITS[ultoa::$11] [ ultoa::buffer#11 ] ( pri
 Statement [43] ultoa::buffer#4 = ++ ultoa::buffer#11 [ ultoa::buffer#4 ] ( print_ulong_decimal:13::ultoa:22 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::buffer#4 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } }  ) always clobbers reg byte a 
 Statement [44] *ultoa::buffer#4 = 0 [ ] ( print_ulong_decimal:13::ultoa:22 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } }  ) always clobbers reg byte a reg byte y 
 Statement [46] ultoa::$10 = ultoa::digit#2 << 2 [ ultoa::digit#2 ultoa::value#2 ultoa::started#2 ultoa::buffer#11 ultoa::$10 ] ( print_ulong_decimal:13::ultoa:22 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::value#2 ultoa::started#2 ultoa::buffer#11 ultoa::$10 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:28 [ ultoa::started#2 ultoa::started#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:028 (0x1c) [ ultoa::started#2 ultoa::started#4 ]
 Statement [47] ultoa::digit_value#0 = RADIX_DECIMAL_VALUES_LONG[ultoa::$10] [ ultoa::digit#2 ultoa::value#2 ultoa::started#2 ultoa::buffer#11 ultoa::digit_value#0 ] ( print_ulong_decimal:13::ultoa:22 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::value#2 ultoa::started#2 ultoa::buffer#11 ultoa::digit_value#0 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } }  ) always clobbers reg byte a 
 Statement [49] if(ultoa::value#2>=ultoa::digit_value#0) goto ultoa::@5 [ ultoa::digit#2 ultoa::value#2 ultoa::started#2 ultoa::buffer#11 ultoa::digit_value#0 ] ( print_ulong_decimal:13::ultoa:22 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::value#2 ultoa::started#2 ultoa::buffer#11 ultoa::digit_value#0 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } }  ) always clobbers reg byte a 
 Statement [52] ultoa_append::buffer#0 = ultoa::buffer#11 [ ultoa::digit#2 ultoa::value#2 ultoa::buffer#11 ultoa::digit_value#0 ultoa_append::buffer#0 ] ( print_ulong_decimal:13::ultoa:22 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::value#2 ultoa::buffer#11 ultoa::digit_value#0 ultoa_append::buffer#0 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } { ultoa_append::buffer#0 = ultoa::buffer#11 } { ultoa_append::value#0 = ultoa::value#2 } { ultoa_append::sub#0 = ultoa::digit_value#0 } { ultoa_append::return#0 = ultoa_append::value#2 } }  ) always clobbers reg byte a 
@@ -1486,9 +1471,9 @@ Statement [59] print_char_cursor#42 = print_char_cursor#13 [ print_char_cursor#4
 Statement [61] if(0!=*print_str::str#2) goto print_str::@2 [ print_char_cursor#1 print_str::str#2 ] ( print_ulong_decimal:13::print_str:24 [ main::i#2 print_line_cursor#16 print_char_cursor#1 print_str::str#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [63] print_char::ch#0 = *print_str::str#2 [ print_char_cursor#1 print_str::str#2 print_char::ch#0 ] ( print_ulong_decimal:13::print_str:24 [ main::i#2 print_line_cursor#16 print_char_cursor#1 print_str::str#2 print_char::ch#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [68] if(ultoa_append::value#2>=ultoa_append::sub#0) goto ultoa_append::@2 [ ultoa_append::buffer#0 ultoa_append::sub#0 ultoa_append::value#2 ultoa_append::digit#2 ] ( print_ulong_decimal:13::ultoa:22::ultoa_append:55 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::buffer#11 ultoa_append::buffer#0 ultoa_append::sub#0 ultoa_append::value#2 ultoa_append::digit#2 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } { ultoa_append::buffer#0 = ultoa::buffer#11 } { ultoa_append::value#0 = ultoa::value#2 } { ultoa_append::sub#0 = ultoa::digit_value#0 } { ultoa_append::return#0 = ultoa_append::value#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ ultoa_append::digit#2 ultoa_append::digit#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ ultoa_append::digit#2 ultoa_append::digit#1 ]
 Statement [69] *ultoa_append::buffer#0 = DIGITS[ultoa_append::digit#2] [ ultoa_append::value#2 ] ( print_ulong_decimal:13::ultoa:22::ultoa_append:55 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::buffer#11 ultoa_append::value#2 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } { ultoa_append::buffer#0 = ultoa::buffer#11 } { ultoa_append::value#0 = ultoa::value#2 } { ultoa_append::sub#0 = ultoa::digit_value#0 } { ultoa_append::return#0 = ultoa_append::value#2 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ]
 Statement [72] ultoa_append::value#1 = ultoa_append::value#2 - ultoa_append::sub#0 [ ultoa_append::buffer#0 ultoa_append::sub#0 ultoa_append::value#1 ultoa_append::digit#1 ] ( print_ulong_decimal:13::ultoa:22::ultoa_append:55 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::buffer#11 ultoa_append::buffer#0 ultoa_append::sub#0 ultoa_append::value#1 ultoa_append::digit#1 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } { ultoa_append::buffer#0 = ultoa::buffer#11 } { ultoa_append::value#0 = ultoa::value#2 } { ultoa_append::sub#0 = ultoa::digit_value#0 } { ultoa_append::return#0 = ultoa_append::value#2 } }  ) always clobbers reg byte a 
 Statement [73] *print_char_cursor#1 = print_char::ch#0 [ print_char_cursor#1 ] ( print_ulong_decimal:13::print_str:24::print_char:64 [ main::i#2 print_line_cursor#16 print_str::str#2 print_char_cursor#1 ] { }  ) always clobbers reg byte y 
 Statement [3] if(main::i#2<$d02) goto main::@2 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ] (  [ main::i#2 print_line_cursor#16 print_char_cursor#13 ] { }  ) always clobbers reg byte a 
@@ -1527,90 +1512,85 @@ Statement [68] if(ultoa_append::value#2>=ultoa_append::sub#0) goto ultoa_append:
 Statement [69] *ultoa_append::buffer#0 = DIGITS[ultoa_append::digit#2] [ ultoa_append::value#2 ] ( print_ulong_decimal:13::ultoa:22::ultoa_append:55 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::buffer#11 ultoa_append::value#2 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } { ultoa_append::buffer#0 = ultoa::buffer#11 } { ultoa_append::value#0 = ultoa::value#2 } { ultoa_append::sub#0 = ultoa::digit_value#0 } { ultoa_append::return#0 = ultoa_append::value#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [72] ultoa_append::value#1 = ultoa_append::value#2 - ultoa_append::sub#0 [ ultoa_append::buffer#0 ultoa_append::sub#0 ultoa_append::value#1 ultoa_append::digit#1 ] ( print_ulong_decimal:13::ultoa:22::ultoa_append:55 [ main::i#2 print_line_cursor#16 print_char_cursor#13 ultoa::digit#2 ultoa::buffer#11 ultoa_append::buffer#0 ultoa_append::sub#0 ultoa_append::value#1 ultoa_append::digit#1 ] { { ultoa::value#0 = print_ulong_decimal::w#0 } { ultoa_append::buffer#0 = ultoa::buffer#11 } { ultoa_append::value#0 = ultoa::value#2 } { ultoa_append::sub#0 = ultoa::digit_value#0 } { ultoa_append::return#0 = ultoa_append::value#2 } }  ) always clobbers reg byte a 
 Statement [73] *print_char_cursor#1 = print_char::ch#0 [ print_char_cursor#1 ] ( print_ulong_decimal:13::print_str:24::print_char:64 [ main::i#2 print_line_cursor#16 print_str::str#2 print_char_cursor#1 ] { }  ) always clobbers reg byte y 
-Potential registers zp[4]:76 [ main::i#2 main::i#1 ] : zp[4]:76 , 
-Potential registers zp[2]:37 [ print_char_cursor#13 print_line_cursor#0 ] : zp[2]:37 , 
-Potential registers zp[2]:35 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] : zp[2]:35 , 
-Potential registers zp[2]:39 [ memset::dst#2 memset::dst#1 ] : zp[2]:39 , 
-Potential registers zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ] : zp[1]:22 , reg byte x , 
-Potential registers zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] : zp[4]:16 , 
-Potential registers zp[1]:28 [ ultoa::started#2 ultoa::started#4 ] : zp[1]:28 , reg byte x , reg byte y , 
-Potential registers zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] : zp[2]:14 , 
-Potential registers zp[2]:20 [ print_str::str#2 print_str::str#0 ] : zp[2]:20 , 
-Potential registers zp[2]:12 [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] : zp[2]:12 , 
-Potential registers zp[4]:2 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] : zp[4]:2 , 
-Potential registers zp[1]:6 [ ultoa_append::digit#2 ultoa_append::digit#1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[4]:48 [ main::$5 ] : zp[4]:48 , 
-Potential registers zp[4]:52 [ main::$6 ] : zp[4]:52 , 
-Potential registers zp[4]:56 [ main::$7 ] : zp[4]:56 , 
-Potential registers zp[4]:60 [ main::$8 ] : zp[4]:60 , 
-Potential registers zp[4]:64 [ main::$9 ] : zp[4]:64 , 
-Potential registers zp[4]:68 [ main::$10 ] : zp[4]:68 , 
-Potential registers zp[4]:72 [ main::$11 ] : zp[4]:72 , 
-Potential registers zp[4]:44 [ print_ulong_decimal::w#0 ] : zp[4]:44 , 
-Potential registers zp[1]:41 [ ultoa::$11 ] : zp[1]:41 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:42 [ ultoa::buffer#4 ] : zp[2]:42 , 
-Potential registers zp[1]:23 [ ultoa::$10 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[4]:31 [ ultoa::digit_value#0 ] : zp[4]:31 , 
-Potential registers zp[2]:29 [ ultoa_append::buffer#0 ] : zp[2]:29 , 
-Potential registers zp[4]:7 [ ultoa_append::sub#0 ] : zp[4]:7 , 
-Potential registers zp[4]:24 [ ultoa_append::return#0 ] : zp[4]:24 , 
-Potential registers zp[1]:11 [ print_char::ch#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[4]:076 (0x4c) [ main::i#2 main::i#1 ] : zp[4]:076 (0x4c) , 
+Potential registers zp[2]:037 (0x25) [ print_char_cursor#13 print_line_cursor#0 ] : zp[2]:037 (0x25) , 
+Potential registers zp[2]:035 (0x23) [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] : zp[2]:035 (0x23) , 
+Potential registers zp[2]:039 (0x27) [ memset::dst#2 memset::dst#1 ] : zp[2]:039 (0x27) , 
+Potential registers zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ] : zp[1]:022 (0x16) , reg byte x , 
+Potential registers zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] : zp[4]:016 (0x10) , 
+Potential registers zp[1]:028 (0x1c) [ ultoa::started#2 ultoa::started#4 ] : zp[1]:028 (0x1c) , reg byte x , reg byte y , 
+Potential registers zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:012 (0x0c) [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[4]:002 (0x02) [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] : zp[4]:002 (0x02) , 
+Potential registers zp[1]:006 (0x06) [ ultoa_append::digit#2 ultoa_append::digit#1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[4]:048 (0x30) [ main::$5 ] : zp[4]:048 (0x30) , 
+Potential registers zp[4]:052 (0x34) [ main::$6 ] : zp[4]:052 (0x34) , 
+Potential registers zp[4]:056 (0x38) [ main::$7 ] : zp[4]:056 (0x38) , 
+Potential registers zp[4]:060 (0x3c) [ main::$8 ] : zp[4]:060 (0x3c) , 
+Potential registers zp[4]:064 (0x40) [ main::$9 ] : zp[4]:064 (0x40) , 
+Potential registers zp[4]:068 (0x44) [ main::$10 ] : zp[4]:068 (0x44) , 
+Potential registers zp[4]:072 (0x48) [ main::$11 ] : zp[4]:072 (0x48) , 
+Potential registers zp[4]:044 (0x2c) [ print_ulong_decimal::w#0 ] : zp[4]:044 (0x2c) , 
+Potential registers zp[1]:041 (0x29) [ ultoa::$11 ] : zp[1]:041 (0x29) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:042 (0x2a) [ ultoa::buffer#4 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[1]:023 (0x17) [ ultoa::$10 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[4]:031 (0x1f) [ ultoa::digit_value#0 ] : zp[4]:031 (0x1f) , 
+Potential registers zp[2]:029 (0x1d) [ ultoa_append::buffer#0 ] : zp[2]:029 (0x1d) , 
+Potential registers zp[4]:007 (0x07) [ ultoa_append::sub#0 ] : zp[4]:007 (0x07) , 
+Potential registers zp[4]:024 (0x18) [ ultoa_append::return#0 ] : zp[4]:024 (0x18) , 
+Potential registers zp[1]:011 (0x0b) [ print_char::ch#0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [ultoa_append] 2,500,550,003.5: zp[4]:2 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] 2,000,500,002.5: zp[1]:6 [ ultoa_append::digit#2 ultoa_append::digit#1 ] 333,350,000.5: zp[4]:7 [ ultoa_append::sub#0 ] 200,002: zp[4]:24 [ ultoa_append::return#0 ] 137,500.25: zp[2]:29 [ ultoa_append::buffer#0 ] 
-Uplift Scope [ultoa] 378,718.21: zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] 307,839.93: zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] 228,573.71: zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ] 200,002: zp[1]:23 [ ultoa::$10 ] 150,001.5: zp[1]:28 [ ultoa::started#2 ultoa::started#4 ] 60,000.6: zp[4]:31 [ ultoa::digit_value#0 ] 2,002: zp[1]:41 [ ultoa::$11 ] 2,002: zp[2]:42 [ ultoa::buffer#4 ] 
-Uplift Scope [print_char] 1,100,002: zp[1]:11 [ print_char::ch#0 ] 
-Uplift Scope [] 427,788.57: zp[2]:12 [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] 40,135.62: zp[2]:35 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] 5,082.01: zp[2]:37 [ print_char_cursor#13 print_line_cursor#0 ] 
-Uplift Scope [print_str] 300,003: zp[2]:20 [ print_str::str#2 print_str::str#0 ] 
-Uplift Scope [memset] 3,336.67: zp[2]:39 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [main] 22: zp[4]:48 [ main::$5 ] 22: zp[4]:52 [ main::$6 ] 22: zp[4]:56 [ main::$7 ] 22: zp[4]:60 [ main::$8 ] 22: zp[4]:64 [ main::$9 ] 22: zp[4]:68 [ main::$10 ] 22: zp[4]:72 [ main::$11 ] 17.77: zp[4]:76 [ main::i#2 main::i#1 ] 
-Uplift Scope [print_ulong_decimal] 112: zp[4]:44 [ print_ulong_decimal::w#0 ] 
+Uplift Scope [ultoa_append] 2,500,550,003.5: zp[4]:002 (0x02) [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] 2,000,500,002.5: zp[1]:006 (0x06) [ ultoa_append::digit#2 ultoa_append::digit#1 ] 333,350,000.5: zp[4]:007 (0x07) [ ultoa_append::sub#0 ] 200,002: zp[4]:024 (0x18) [ ultoa_append::return#0 ] 137,500.25: zp[2]:029 (0x1d) [ ultoa_append::buffer#0 ] 
+Uplift Scope [ultoa] 378,718.21: zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] 307,839.93: zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] 228,573.71: zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ] 200,002: zp[1]:023 (0x17) [ ultoa::$10 ] 150,001.5: zp[1]:028 (0x1c) [ ultoa::started#2 ultoa::started#4 ] 60,000.6: zp[4]:031 (0x1f) [ ultoa::digit_value#0 ] 2,002: zp[1]:041 (0x29) [ ultoa::$11 ] 2,002: zp[2]:042 (0x2a) [ ultoa::buffer#4 ] 
+Uplift Scope [print_char] 1,100,002: zp[1]:011 (0x0b) [ print_char::ch#0 ] 
+Uplift Scope [] 427,788.57: zp[2]:012 (0x0c) [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] 40,135.62: zp[2]:035 (0x23) [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] 5,082.01: zp[2]:037 (0x25) [ print_char_cursor#13 print_line_cursor#0 ] 
+Uplift Scope [print_str] 300,003: zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] 
+Uplift Scope [memset] 3,336.67: zp[2]:039 (0x27) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [main] 22: zp[4]:048 (0x30) [ main::$5 ] 22: zp[4]:052 (0x34) [ main::$6 ] 22: zp[4]:056 (0x38) [ main::$7 ] 22: zp[4]:060 (0x3c) [ main::$8 ] 22: zp[4]:064 (0x40) [ main::$9 ] 22: zp[4]:068 (0x44) [ main::$10 ] 22: zp[4]:072 (0x48) [ main::$11 ] 17.77: zp[4]:076 (0x4c) [ main::i#2 main::i#1 ] 
+Uplift Scope [print_ulong_decimal] 112: zp[4]:044 (0x2c) [ print_ulong_decimal::w#0 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [print_cls] 
 Uplift Scope [RADIX] 
 
-Uplifting [ultoa_append] best 137561 combination zp[4]:2 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] reg byte x [ ultoa_append::digit#2 ultoa_append::digit#1 ] zp[4]:7 [ ultoa_append::sub#0 ] zp[4]:24 [ ultoa_append::return#0 ] zp[2]:29 [ ultoa_append::buffer#0 ] 
-Uplifting [ultoa] best 136457 combination zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ] reg byte a [ ultoa::$10 ] reg byte x [ ultoa::started#2 ultoa::started#4 ] zp[4]:31 [ ultoa::digit_value#0 ] reg byte a [ ultoa::$11 ] zp[2]:42 [ ultoa::buffer#4 ] 
+Uplifting [ultoa_append] best 137561 combination zp[4]:002 (0x02) [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] reg byte x [ ultoa_append::digit#2 ultoa_append::digit#1 ] zp[4]:007 (0x07) [ ultoa_append::sub#0 ] zp[4]:024 (0x18) [ ultoa_append::return#0 ] zp[2]:029 (0x1d) [ ultoa_append::buffer#0 ] 
+Uplifting [ultoa] best 136457 combination zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ] reg byte a [ ultoa::$10 ] reg byte x [ ultoa::started#2 ultoa::started#4 ] zp[4]:031 (0x1f) [ ultoa::digit_value#0 ] reg byte a [ ultoa::$11 ] zp[2]:042 (0x2a) [ ultoa::buffer#4 ] 
 Uplifting [print_char] best 136154 combination reg byte a [ print_char::ch#0 ] 
-Uplifting [] best 136154 combination zp[2]:12 [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] zp[2]:35 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] zp[2]:37 [ print_char_cursor#13 print_line_cursor#0 ] 
-Uplifting [print_str] best 136154 combination zp[2]:20 [ print_str::str#2 print_str::str#0 ] 
-Uplifting [memset] best 136154 combination zp[2]:39 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [main] best 136154 combination zp[4]:48 [ main::$5 ] zp[4]:52 [ main::$6 ] zp[4]:56 [ main::$7 ] zp[4]:60 [ main::$8 ] zp[4]:64 [ main::$9 ] zp[4]:68 [ main::$10 ] zp[4]:72 [ main::$11 ] zp[4]:76 [ main::i#2 main::i#1 ] 
-Uplifting [print_ulong_decimal] best 136154 combination zp[4]:44 [ print_ulong_decimal::w#0 ] 
+Uplifting [] best 136154 combination zp[2]:012 (0x0c) [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ] zp[2]:035 (0x23) [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] zp[2]:037 (0x25) [ print_char_cursor#13 print_line_cursor#0 ] 
+Uplifting [print_str] best 136154 combination zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] 
+Uplifting [memset] best 136154 combination zp[2]:039 (0x27) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [main] best 136154 combination zp[4]:048 (0x30) [ main::$5 ] zp[4]:052 (0x34) [ main::$6 ] zp[4]:056 (0x38) [ main::$7 ] zp[4]:060 (0x3c) [ main::$8 ] zp[4]:064 (0x40) [ main::$9 ] zp[4]:068 (0x44) [ main::$10 ] zp[4]:072 (0x48) [ main::$11 ] zp[4]:076 (0x4c) [ main::i#2 main::i#1 ] 
+Uplifting [print_ulong_decimal] best 136154 combination zp[4]:044 (0x2c) [ print_ulong_decimal::w#0 ] 
 Uplifting [print_ln] best 136154 combination 
 Uplifting [print_cls] best 136154 combination 
 Uplifting [RADIX] best 136154 combination 
-Attempting to uplift remaining variables inzp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ]
-Uplifting [ultoa] best 136154 combination zp[1]:22 [ ultoa::digit#2 ultoa::digit#1 ] 
-Coalescing zero page register [ zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] ] with [ zp[4]:2 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] ] - score: 1
-Coalescing zero page register [ zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] ] with [ zp[4]:44 [ print_ulong_decimal::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ] ] with [ zp[4]:24 [ ultoa_append::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] ] with [ zp[2]:42 [ ultoa::buffer#4 ] ] - score: 1
-Coalescing zero page register [ zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ] ] with [ zp[2]:29 [ ultoa_append::buffer#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:48 [ main::$5 ] ] with [ zp[4]:52 [ main::$6 ] ] - score: 1
-Coalescing zero page register [ zp[4]:56 [ main::$7 ] ] with [ zp[4]:60 [ main::$8 ] ] - score: 1
-Coalescing zero page register [ zp[4]:64 [ main::$9 ] ] with [ zp[4]:68 [ main::$10 ] ] - score: 1
-Coalescing zero page register [ zp[4]:31 [ ultoa::digit_value#0 ] ] with [ zp[4]:7 [ ultoa_append::sub#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 ] ] with [ zp[4]:72 [ main::$11 ] ] - score: 1
-Coalescing zero page register [ zp[4]:48 [ main::$5 main::$6 ] ] with [ zp[4]:56 [ main::$7 main::$8 ] ] - score: 1
-Coalescing zero page register [ zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 ] ] with [ zp[4]:64 [ main::$9 main::$10 ] ] - score: 1
-Coalescing zero page register [ zp[4]:16 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 main::$9 main::$10 ] ] with [ zp[4]:48 [ main::$5 main::$6 main::$7 main::$8 ] ] - score: 1
-Coalescing zero page register [ zp[2]:39 [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:37 [ print_char_cursor#13 print_line_cursor#0 ] ]
-Coalescing zero page register [ zp[2]:20 [ print_str::str#2 print_str::str#0 ] ] with [ zp[2]:14 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ultoa_append::buffer#0 ] ]
-Allocated (was zp[4]:16) zp[4]:2 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 main::$9 main::$10 main::$5 main::$6 main::$7 main::$8 ]
-Allocated (was zp[4]:31) zp[4]:6 [ ultoa::digit_value#0 ultoa_append::sub#0 ]
-Allocated (was zp[2]:20) zp[2]:10 [ print_str::str#2 print_str::str#0 ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ultoa_append::buffer#0 ]
-Allocated (was zp[1]:22) zp[1]:14 [ ultoa::digit#2 ultoa::digit#1 ]
-Allocated (was zp[2]:35) zp[2]:15 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ]
-Allocated (was zp[2]:39) zp[2]:17 [ memset::dst#2 memset::dst#1 print_char_cursor#13 print_line_cursor#0 ]
-Allocated (was zp[4]:76) zp[4]:19 [ main::i#2 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ]
+Uplifting [ultoa] best 136154 combination zp[1]:022 (0x16) [ ultoa::digit#2 ultoa::digit#1 ] 
+Coalescing zero page register [ zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ] ] with [ zp[4]:002 (0x02) [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] ] - score: 1
+Coalescing zero page register [ zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] ] with [ zp[4]:044 (0x2c) [ print_ulong_decimal::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ] ] with [ zp[4]:024 (0x18) [ ultoa_append::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ] ] with [ zp[2]:042 (0x2a) [ ultoa::buffer#4 ] ] - score: 1
+Coalescing zero page register [ zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ] ] with [ zp[2]:029 (0x1d) [ ultoa_append::buffer#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:048 (0x30) [ main::$5 ] ] with [ zp[4]:052 (0x34) [ main::$6 ] ] - score: 1
+Coalescing zero page register [ zp[4]:056 (0x38) [ main::$7 ] ] with [ zp[4]:060 (0x3c) [ main::$8 ] ] - score: 1
+Coalescing zero page register [ zp[4]:064 (0x40) [ main::$9 ] ] with [ zp[4]:068 (0x44) [ main::$10 ] ] - score: 1
+Coalescing zero page register [ zp[4]:031 (0x1f) [ ultoa::digit_value#0 ] ] with [ zp[4]:007 (0x07) [ ultoa_append::sub#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 ] ] with [ zp[4]:072 (0x48) [ main::$11 ] ] - score: 1
+Coalescing zero page register [ zp[4]:048 (0x30) [ main::$5 main::$6 ] ] with [ zp[4]:056 (0x38) [ main::$7 main::$8 ] ] - score: 1
+Coalescing zero page register [ zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 ] ] with [ zp[4]:064 (0x40) [ main::$9 main::$10 ] ] - score: 1
+Coalescing zero page register [ zp[4]:016 (0x10) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 main::$9 main::$10 ] ] with [ zp[4]:048 (0x30) [ main::$5 main::$6 main::$7 main::$8 ] ] - score: 1
+Coalescing zero page register [ zp[2]:039 (0x27) [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:037 (0x25) [ print_char_cursor#13 print_line_cursor#0 ] ]
+Coalescing zero page register [ zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] ] with [ zp[2]:014 (0x0e) [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ultoa_append::buffer#0 ] ]
+Re-allocated zp[4]:016 (0x10) to zp[4]:002 (0x02) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 main::$9 main::$10 main::$5 main::$6 main::$7 main::$8 ] // 2.5010581114285717E9
+Re-allocated zp[4]:031 (0x1f) to zp[4]:006 (0x06) [ ultoa::digit_value#0 ultoa_append::sub#0 ] // 3.334100011E8
+Re-allocated zp[2]:020 (0x14) to zp[2]:010 (0x0a) [ print_str::str#2 print_str::str#0 ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ultoa_append::buffer#0 ] // 818223.4642857143
+Re-allocated zp[1]:022 (0x16) to zp[1]:014 (0x0e) [ ultoa::digit#2 ultoa::digit#1 ] // 228573.7142857143
+Re-allocated zp[2]:035 (0x23) to zp[2]:015 (0x0f) [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ] // 40135.61538461538
+Re-allocated zp[2]:039 (0x27) to zp[2]:017 (0x11) [ memset::dst#2 memset::dst#1 print_char_cursor#13 print_line_cursor#0 ] // 8418.679487179486
+Re-allocated zp[4]:076 (0x4c) to zp[4]:019 (0x13) [ main::i#2 main::i#1 ] // 17.769230769230766
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="multiply-16bit-const.prg", type="prg", segments="Program"]
@@ -1620,23 +1600,37 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = $c
   .label print_line_cursor = $11
   .label print_char_cursor_1 = $11
   .label print_line_cursor_1 = $f
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = $13
-    .label __5 = 2
-    .label __6 = 2
-    .label __7 = 2
-    .label __8 = 2
-    .label __9 = 2
-    .label __10 = 2
-    .label __11 = 2
+    .label main__5 = 2
+    .label main__6 = 2
+    .label main__7 = 2
+    .label main__8 = 2
+    .label main__9 = 2
+    .label main__10 = 2
+    .label main__11 = 2
     // [1] call print_cls
     // [18] phi from main to print_cls [phi:main->print_cls]
   print_cls_from_main:
@@ -1692,93 +1686,93 @@ main: {
     // [5] main::$5 = main::i#2 << 4 -- vduz1=vduz2_rol_4 
     lda.z i
     asl
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     rol
-    sta.z __5+1
+    sta.z main__5+1
     lda.z i+2
     rol
-    sta.z __5+2
+    sta.z main__5+2
     lda.z i+3
     rol
-    sta.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
+    sta.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
     // [6] main::$6 = main::$5 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
-    lda.z __6
+    lda.z main__6
     adc.z i
-    sta.z __6
-    lda.z __6+1
+    sta.z main__6
+    lda.z main__6+1
     adc.z i+1
-    sta.z __6+1
-    lda.z __6+2
+    sta.z main__6+1
+    lda.z main__6+2
     adc.z i+2
-    sta.z __6+2
-    lda.z __6+3
+    sta.z main__6+2
+    lda.z main__6+3
     adc.z i+3
-    sta.z __6+3
+    sta.z main__6+3
     // [7] main::$7 = main::$6 << 2 -- vduz1=vduz1_rol_2 
-    asl.z __7
-    rol.z __7+1
-    rol.z __7+2
-    rol.z __7+3
-    asl.z __7
-    rol.z __7+1
-    rol.z __7+2
-    rol.z __7+3
+    asl.z main__7
+    rol.z main__7+1
+    rol.z main__7+2
+    rol.z main__7+3
+    asl.z main__7
+    rol.z main__7+1
+    rol.z main__7+2
+    rol.z main__7+3
     // [8] main::$8 = main::$7 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
-    lda.z __8
+    lda.z main__8
     adc.z i
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc.z i+1
-    sta.z __8+1
-    lda.z __8+2
+    sta.z main__8+1
+    lda.z main__8+2
     adc.z i+2
-    sta.z __8+2
-    lda.z __8+3
+    sta.z main__8+2
+    lda.z main__8+3
     adc.z i+3
-    sta.z __8+3
+    sta.z main__8+3
     // [9] main::$9 = main::$8 << 2 -- vduz1=vduz1_rol_2 
-    asl.z __9
-    rol.z __9+1
-    rol.z __9+2
-    rol.z __9+3
-    asl.z __9
-    rol.z __9+1
-    rol.z __9+2
-    rol.z __9+3
+    asl.z main__9
+    rol.z main__9+1
+    rol.z main__9+2
+    rol.z main__9+3
+    asl.z main__9
+    rol.z main__9+1
+    rol.z main__9+2
+    rol.z main__9+3
     // [10] main::$10 = main::$9 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
-    lda.z __10
+    lda.z main__10
     adc.z i
-    sta.z __10
-    lda.z __10+1
+    sta.z main__10
+    lda.z main__10+1
     adc.z i+1
-    sta.z __10+1
-    lda.z __10+2
+    sta.z main__10+1
+    lda.z main__10+2
     adc.z i+2
-    sta.z __10+2
-    lda.z __10+3
+    sta.z main__10+2
+    lda.z main__10+3
     adc.z i+3
-    sta.z __10+3
+    sta.z main__10+3
     // [11] main::$11 = main::$10 << 1 -- vduz1=vduz1_rol_1 
-    asl.z __11
-    rol.z __11+1
-    rol.z __11+2
-    rol.z __11+3
+    asl.z main__11
+    rol.z main__11+1
+    rol.z main__11+2
+    rol.z main__11+3
     // [12] print_ulong_decimal::w#0 = main::$11 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
     lda.z print_ulong_decimal.w
@@ -1833,9 +1827,15 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // [19] call memset
     // [32] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
@@ -1846,10 +1846,15 @@ print_cls: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ulong_decimal
 // Print a unsigned long as DECIMAL
 // void print_ulong_decimal(__zp(2) unsigned long w)
 print_ulong_decimal: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [21] ultoa::value#0 = print_ulong_decimal::w#0
     // [22] call ultoa
@@ -1869,9 +1874,15 @@ print_ulong_decimal: {
     // [25] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [27] phi from print_ln print_ln::@2 to print_ln::@1 [phi:print_ln/print_ln::@2->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b2:
@@ -1910,14 +1921,19 @@ print_ln: {
     sta.z print_line_cursor_1+1
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = $11
     // [33] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -1957,6 +1973,8 @@ memset: {
     // [33] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // ultoa
 // Converts unsigned number value to a string representing it in RADIX format.
 // If the leading digits are zero they are not included in the string.
@@ -1965,7 +1983,10 @@ memset: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void ultoa(__zp(2) unsigned long value, __zp($a) char *buffer, char radix)
 ultoa: {
+    // constants
     .const max_digits = $a
+    // variables
+    // variables-zero-page
     .label value = 2
     .label digit_value = 6
     .label buffer = $a
@@ -2097,10 +2118,15 @@ ultoa: {
     // [50] phi ultoa::value#6 = ultoa::value#1 [phi:ultoa::@6->ultoa::@4#2] -- register_copy 
     jmp __b4
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp($a) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = $a
     // [59] print_char_cursor#42 = print_char_cursor#13 -- pbuz1=pbuz2 
     lda.z print_char_cursor_1
@@ -2149,6 +2175,8 @@ print_str: {
     // [60] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // ultoa_append
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
@@ -2160,6 +2188,9 @@ print_str: {
 // returns : the value reduced by sub * digit so that it is less than sub.
 // __zp(2) unsigned long ultoa_append(__zp($a) char *buffer, __zp(2) unsigned long value, __zp(6) unsigned long sub)
 ultoa_append: {
+    // constants
+    // variables
+    // variables-zero-page
     .label buffer = $a
     .label value = 2
     .label sub = 6
@@ -2225,10 +2256,15 @@ ultoa_append: {
     // [67] phi ultoa_append::value#2 = ultoa_append::value#1 [phi:ultoa_append::@2->ultoa_append::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [73] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -2243,14 +2279,17 @@ print_char: {
     // [75] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // The digits used for numbers
   DIGITS: .text "0123456789abcdef"
+.segment Data
   // Values of decimal digits
   RADIX_DECIMAL_VALUES_LONG: .dword $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a
+.segment Data
   // Digits used for storing the decimal unsigned int
   decimal_digits_long: .fill $b, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -2333,23 +2372,21 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant unsigned long RADIX_DECIMAL_VALUES_LONG[] = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
 __constant char decimal_digits_long[$b] = { fill( $b, 0) }
-void main()
-unsigned long main::$10 // zp[4]:2 22.0
-unsigned long main::$11 // zp[4]:2 22.0
-unsigned long main::$5 // zp[4]:2 22.0
-unsigned long main::$6 // zp[4]:2 22.0
-unsigned long main::$7 // zp[4]:2 22.0
-unsigned long main::$8 // zp[4]:2 22.0
-unsigned long main::$9 // zp[4]:2 22.0
+unsigned long main::$10 // zp[4]:002 (0x02) 22.0
+unsigned long main::$11 // zp[4]:002 (0x02) 22.0
+unsigned long main::$5 // zp[4]:002 (0x02) 22.0
+unsigned long main::$6 // zp[4]:002 (0x02) 22.0
+unsigned long main::$7 // zp[4]:002 (0x02) 22.0
+unsigned long main::$8 // zp[4]:002 (0x02) 22.0
+unsigned long main::$9 // zp[4]:002 (0x02) 22.0
 unsigned long main::i
-unsigned long main::i#1 // i zp[4]:19 11.0
-unsigned long main::i#2 // i zp[4]:19 6.769230769230768
-void * memset(void *str , char c , unsigned int num)
+unsigned long main::i#1 // i zp[4]:019 (0x13) 11.0
+unsigned long main::i#2 // i zp[4]:019 (0x13) 6.769230769230768
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:17 2002.0
-char *memset::dst#2 // dst zp[2]:17 1334.6666666666667
+char *memset::dst#1 // dst zp[2]:017 (0x11) 2002.0
+char *memset::dst#2 // dst zp[2]:017 (0x11) 1334.6666666666667
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -2357,44 +2394,38 @@ __constant unsigned int memset::num#0 = $3e8 // num
 void *memset::return
 void *memset::str
 __constant void *memset::str#0 = (void *)print_screen#0 // str
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // reg byte a 1100002.0
 char *print_char_cursor
-char *print_char_cursor#1 // print_char_cursor zp[2]:12 150786.07142857142
-char *print_char_cursor#13 // print_char_cursor_1 zp[2]:17 77.84615384615384
-char *print_char_cursor#24 // print_char_cursor zp[2]:12 275000.5
-char *print_char_cursor#42 // print_char_cursor zp[2]:12 2002.0
-void print_cls()
+char *print_char_cursor#1 // print_char_cursor zp[2]:012 (0x0c) 150786.07142857142
+char *print_char_cursor#13 // print_char_cursor_1 zp[2]:017 (0x11) 77.84615384615384
+char *print_char_cursor#24 // print_char_cursor zp[2]:012 (0x0c) 275000.5
+char *print_char_cursor#42 // print_char_cursor zp[2]:012 (0x0c) 2002.0
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:17 5004.166666666666
-char *print_line_cursor#10 // print_line_cursor_1 zp[2]:15 20103.0
-char *print_line_cursor#16 // print_line_cursor_1 zp[2]:15 8.615384615384615
-char *print_line_cursor#26 // print_line_cursor_1 zp[2]:15 20002.0
-char *print_line_cursor#27 // print_line_cursor_1 zp[2]:15 22.0
-void print_ln()
+char *print_line_cursor#0 // print_line_cursor zp[2]:017 (0x11) 5004.166666666666
+char *print_line_cursor#10 // print_line_cursor_1 zp[2]:015 (0x0f) 20103.0
+char *print_line_cursor#16 // print_line_cursor_1 zp[2]:015 (0x0f) 8.615384615384615
+char *print_line_cursor#26 // print_line_cursor_1 zp[2]:015 (0x0f) 20002.0
+char *print_line_cursor#27 // print_line_cursor_1 zp[2]:015 (0x0f) 22.0
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // str zp[2]:10 200002.0
-char *print_str::str#2 // str zp[2]:10 100001.0
-void print_ulong_decimal(unsigned long w)
+char *print_str::str#0 // str zp[2]:010 (0x0a) 200002.0
+char *print_str::str#2 // str zp[2]:010 (0x0a) 100001.0
 unsigned long print_ulong_decimal::w
-unsigned long print_ulong_decimal::w#0 // w zp[4]:2 112.0
-void ultoa(unsigned long value , char *buffer , char radix)
+unsigned long print_ulong_decimal::w#0 // w zp[4]:002 (0x02) 112.0
 char ultoa::$10 // reg byte a 200002.0
 char ultoa::$11 // reg byte a 2002.0
 char *ultoa::buffer
-char *ultoa::buffer#11 // buffer zp[2]:10 28714.714285714286
-char *ultoa::buffer#14 // buffer zp[2]:10 150001.5
-char *ultoa::buffer#4 // buffer zp[2]:10 2002.0
-char *ultoa::buffer#5 // buffer zp[2]:10 200002.0
+char *ultoa::buffer#11 // buffer zp[2]:010 (0x0a) 28714.714285714286
+char *ultoa::buffer#14 // buffer zp[2]:010 (0x0a) 150001.5
+char *ultoa::buffer#4 // buffer zp[2]:010 (0x0a) 2002.0
+char *ultoa::buffer#5 // buffer zp[2]:010 (0x0a) 200002.0
 char ultoa::digit
-char ultoa::digit#1 // digit zp[1]:14 200002.0
-char ultoa::digit#2 // digit zp[1]:14 28571.714285714286
+char ultoa::digit#1 // digit zp[1]:014 (0x0e) 200002.0
+char ultoa::digit#2 // digit zp[1]:014 (0x0e) 28571.714285714286
 unsigned long ultoa::digit_value
-unsigned long ultoa::digit_value#0 // digit_value zp[4]:6 60000.600000000006
+unsigned long ultoa::digit_value#0 // digit_value zp[4]:006 (0x06) 60000.600000000006
 unsigned long *ultoa::digit_values
 char ultoa::max_digits
 __constant char ultoa::max_digits#1 = $a // max_digits
@@ -2403,48 +2434,30 @@ char ultoa::started
 char ultoa::started#2 // reg byte x 50000.5
 char ultoa::started#4 // reg byte x 100001.0
 unsigned long ultoa::value
-unsigned long ultoa::value#0 // value zp[4]:2 551.0
-unsigned long ultoa::value#1 // value zp[4]:2 100001.0
-unsigned long ultoa::value#2 // value zp[4]:2 57286.42857142857
-unsigned long ultoa::value#6 // value zp[4]:2 150001.5
-unsigned long ultoa_append(char *buffer , unsigned long value , unsigned long sub)
+unsigned long ultoa::value#0 // value zp[4]:002 (0x02) 551.0
+unsigned long ultoa::value#1 // value zp[4]:002 (0x02) 100001.0
+unsigned long ultoa::value#2 // value zp[4]:002 (0x02) 57286.42857142857
+unsigned long ultoa::value#6 // value zp[4]:002 (0x02) 150001.5
 char *ultoa_append::buffer
-char *ultoa_append::buffer#0 // buffer zp[2]:10 137500.25
+char *ultoa_append::buffer#0 // buffer zp[2]:010 (0x0a) 137500.25
 char ultoa_append::digit
 char ultoa_append::digit#1 // reg byte x 1.000000001E9
 char ultoa_append::digit#2 // reg byte x 1.0005000015E9
 unsigned long ultoa_append::return
-unsigned long ultoa_append::return#0 // return zp[4]:2 200002.0
+unsigned long ultoa_append::return#0 // return zp[4]:002 (0x02) 200002.0
 unsigned long ultoa_append::sub
-unsigned long ultoa_append::sub#0 // sub zp[4]:6 3.333500005E8
+unsigned long ultoa_append::sub#0 // sub zp[4]:006 (0x06) 3.333500005E8
 unsigned long ultoa_append::value
-unsigned long ultoa_append::value#0 // value zp[4]:2 366667.3333333334
-unsigned long ultoa_append::value#1 // value zp[4]:2 2.000000002E9
-unsigned long ultoa_append::value#2 // value zp[4]:2 5.0018333416666675E8
+unsigned long ultoa_append::value#0 // value zp[4]:002 (0x02) 366667.3333333334
+unsigned long ultoa_append::value#1 // value zp[4]:002 (0x02) 2.000000002E9
+unsigned long ultoa_append::value#2 // value zp[4]:002 (0x02) 5.0018333416666675E8
 
-zp[4]:19 [ main::i#2 main::i#1 ]
-zp[2]:15 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ]
-zp[2]:17 [ memset::dst#2 memset::dst#1 print_char_cursor#13 print_line_cursor#0 ]
-zp[1]:14 [ ultoa::digit#2 ultoa::digit#1 ]
-zp[4]:2 [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 main::$9 main::$10 main::$5 main::$6 main::$7 main::$8 ]
-reg byte x [ ultoa::started#2 ultoa::started#4 ]
-zp[2]:10 [ print_str::str#2 print_str::str#0 ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ultoa_append::buffer#0 ]
-zp[2]:12 [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ]
-reg byte x [ ultoa_append::digit#2 ultoa_append::digit#1 ]
-reg byte a [ ultoa::$11 ]
-reg byte a [ ultoa::$10 ]
-zp[4]:6 [ ultoa::digit_value#0 ultoa_append::sub#0 ]
-reg byte a [ print_char::ch#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 115473
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="multiply-16bit-const.prg", type="prg", segments="Program"]
@@ -2454,23 +2467,37 @@ Score: 115473
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = $c
   .label print_line_cursor = $11
   .label print_char_cursor_1 = $11
   .label print_line_cursor_1 = $f
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = $13
-    .label __5 = 2
-    .label __6 = 2
-    .label __7 = 2
-    .label __8 = 2
-    .label __9 = 2
-    .label __10 = 2
-    .label __11 = 2
+    .label main__5 = 2
+    .label main__6 = 2
+    .label main__7 = 2
+    .label main__8 = 2
+    .label main__9 = 2
+    .label main__10 = 2
+    .label main__11 = 2
     // print_cls()
     // [1] call print_cls
     // [18] phi from main to print_cls [phi:main->print_cls]
@@ -2524,93 +2551,93 @@ main: {
     // [5] main::$5 = main::i#2 << 4 -- vduz1=vduz2_rol_4 
     lda.z i
     asl
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     rol
-    sta.z __5+1
+    sta.z main__5+1
     lda.z i+2
     rol
-    sta.z __5+2
+    sta.z main__5+2
     lda.z i+3
     rol
-    sta.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
+    sta.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
     // [6] main::$6 = main::$5 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
-    lda.z __6
+    lda.z main__6
     adc.z i
-    sta.z __6
-    lda.z __6+1
+    sta.z main__6
+    lda.z main__6+1
     adc.z i+1
-    sta.z __6+1
-    lda.z __6+2
+    sta.z main__6+1
+    lda.z main__6+2
     adc.z i+2
-    sta.z __6+2
-    lda.z __6+3
+    sta.z main__6+2
+    lda.z main__6+3
     adc.z i+3
-    sta.z __6+3
+    sta.z main__6+3
     // [7] main::$7 = main::$6 << 2 -- vduz1=vduz1_rol_2 
-    asl.z __7
-    rol.z __7+1
-    rol.z __7+2
-    rol.z __7+3
-    asl.z __7
-    rol.z __7+1
-    rol.z __7+2
-    rol.z __7+3
+    asl.z main__7
+    rol.z main__7+1
+    rol.z main__7+2
+    rol.z main__7+3
+    asl.z main__7
+    rol.z main__7+1
+    rol.z main__7+2
+    rol.z main__7+3
     // [8] main::$8 = main::$7 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
-    lda.z __8
+    lda.z main__8
     adc.z i
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc.z i+1
-    sta.z __8+1
-    lda.z __8+2
+    sta.z main__8+1
+    lda.z main__8+2
     adc.z i+2
-    sta.z __8+2
-    lda.z __8+3
+    sta.z main__8+2
+    lda.z main__8+3
     adc.z i+3
-    sta.z __8+3
+    sta.z main__8+3
     // [9] main::$9 = main::$8 << 2 -- vduz1=vduz1_rol_2 
-    asl.z __9
-    rol.z __9+1
-    rol.z __9+2
-    rol.z __9+3
-    asl.z __9
-    rol.z __9+1
-    rol.z __9+2
-    rol.z __9+3
+    asl.z main__9
+    rol.z main__9+1
+    rol.z main__9+2
+    rol.z main__9+3
+    asl.z main__9
+    rol.z main__9+1
+    rol.z main__9+2
+    rol.z main__9+3
     // [10] main::$10 = main::$9 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
-    lda.z __10
+    lda.z main__10
     adc.z i
-    sta.z __10
-    lda.z __10+1
+    sta.z main__10
+    lda.z main__10+1
     adc.z i+1
-    sta.z __10+1
-    lda.z __10+2
+    sta.z main__10+1
+    lda.z main__10+2
     adc.z i+2
-    sta.z __10+2
-    lda.z __10+3
+    sta.z main__10+2
+    lda.z main__10+3
     adc.z i+3
-    sta.z __10+3
+    sta.z main__10+3
     // [11] main::$11 = main::$10 << 1 -- vduz1=vduz1_rol_1 
-    asl.z __11
-    rol.z __11+1
-    rol.z __11+2
-    rol.z __11+3
+    asl.z main__11
+    rol.z main__11+1
+    rol.z main__11+2
+    rol.z main__11+3
     // [12] print_ulong_decimal::w#0 = main::$11 + main::i#2 -- vduz1=vduz1_plus_vduz2 
     clc
     lda.z print_ulong_decimal.w
@@ -2660,9 +2687,15 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // memset(print_screen, ' ', 1000)
     // [19] call memset
     // [32] phi from print_cls to memset [phi:print_cls->memset]
@@ -2672,10 +2705,15 @@ print_cls: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ulong_decimal
 // Print a unsigned long as DECIMAL
 // void print_ulong_decimal(__zp(2) unsigned long w)
 print_ulong_decimal: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // ultoa(w, decimal_digits_long, DECIMAL)
     // [21] ultoa::value#0 = print_ulong_decimal::w#0
@@ -2692,14 +2730,20 @@ print_ulong_decimal: {
     // [25] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [27] phi from print_ln print_ln::@2 to print_ln::@1 [phi:print_ln/print_ln::@2->print_ln::@1]
     // [27] phi print_line_cursor#10 = print_line_cursor#16 [phi:print_ln/print_ln::@2->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
-    // print_line_cursor + $28
+    // print_line_cursor + 0x28
     // [28] print_line_cursor#0 = print_line_cursor#10 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc
@@ -2730,14 +2774,19 @@ print_ln: {
     sta.z print_line_cursor_1+1
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = $11
     // [33] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [33] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -2776,6 +2825,8 @@ memset: {
     // [33] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // ultoa
 // Converts unsigned number value to a string representing it in RADIX format.
 // If the leading digits are zero they are not included in the string.
@@ -2784,7 +2835,10 @@ memset: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void ultoa(__zp(2) unsigned long value, __zp($a) char *buffer, char radix)
 ultoa: {
+    // constants
     .const max_digits = $a
+    // variables
+    // variables-zero-page
     .label value = 2
     .label digit_value = 6
     .label buffer = $a
@@ -2913,10 +2967,15 @@ ultoa: {
     // [50] phi ultoa::value#6 = ultoa::value#1 [phi:ultoa::@6->ultoa::@4#2] -- register_copy 
     jmp __b4
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp($a) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = $a
     // [59] print_char_cursor#42 = print_char_cursor#13 -- pbuz1=pbuz2 
     lda.z print_char_cursor_1
@@ -2962,6 +3021,8 @@ print_str: {
     // [60] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // ultoa_append
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
@@ -2973,6 +3034,9 @@ print_str: {
 // returns : the value reduced by sub * digit so that it is less than sub.
 // __zp(2) unsigned long ultoa_append(__zp($a) char *buffer, __zp(2) unsigned long value, __zp(6) unsigned long sub)
 ultoa_append: {
+    // constants
+    // variables
+    // variables-zero-page
     .label buffer = $a
     .label value = 2
     .label sub = 6
@@ -3036,10 +3100,15 @@ ultoa_append: {
     // [67] phi ultoa_append::value#2 = ultoa_append::value#1 [phi:ultoa_append::@2->ultoa_append::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [73] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -3055,12 +3124,77 @@ print_char: {
     // [75] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // The digits used for numbers
   DIGITS: .text "0123456789abcdef"
+.segment Data
   // Values of decimal digits
   RADIX_DECIMAL_VALUES_LONG: .dword $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a
+.segment Data
   // Digits used for storing the decimal unsigned int
   decimal_digits_long: .fill $b, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned long main::$10 // zp[4]:002 (0x02) 22.0
+unsigned long main::$11 // zp[4]:002 (0x02) 22.0
+unsigned long main::$5 // zp[4]:002 (0x02) 22.0
+unsigned long main::$6 // zp[4]:002 (0x02) 22.0
+unsigned long main::$7 // zp[4]:002 (0x02) 22.0
+unsigned long main::$8 // zp[4]:002 (0x02) 22.0
+unsigned long main::$9 // zp[4]:002 (0x02) 22.0
+unsigned long main::i#1 // i zp[4]:019 (0x13) 11.0
+unsigned long main::i#2 // i zp[4]:019 (0x13) 6.769230769230768
+char *memset::dst#1 // dst zp[2]:017 (0x11) 2002.0
+char *memset::dst#2 // dst zp[2]:017 (0x11) 1334.6666666666667
+char print_char::ch#0 // reg byte a 1100002.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:012 (0x0c) 150786.07142857142
+char *print_char_cursor#13 // print_char_cursor_1 zp[2]:017 (0x11) 77.84615384615384
+char *print_char_cursor#24 // print_char_cursor zp[2]:012 (0x0c) 275000.5
+char *print_char_cursor#42 // print_char_cursor zp[2]:012 (0x0c) 2002.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:017 (0x11) 5004.166666666666
+char *print_line_cursor#10 // print_line_cursor_1 zp[2]:015 (0x0f) 20103.0
+char *print_line_cursor#16 // print_line_cursor_1 zp[2]:015 (0x0f) 8.615384615384615
+char *print_line_cursor#26 // print_line_cursor_1 zp[2]:015 (0x0f) 20002.0
+char *print_line_cursor#27 // print_line_cursor_1 zp[2]:015 (0x0f) 22.0
+char *print_str::str#0 // str zp[2]:010 (0x0a) 200002.0
+char *print_str::str#2 // str zp[2]:010 (0x0a) 100001.0
+unsigned long print_ulong_decimal::w#0 // w zp[4]:002 (0x02) 112.0
+char ultoa::$10 // reg byte a 200002.0
+char ultoa::$11 // reg byte a 2002.0
+char *ultoa::buffer#11 // buffer zp[2]:010 (0x0a) 28714.714285714286
+char *ultoa::buffer#14 // buffer zp[2]:010 (0x0a) 150001.5
+char *ultoa::buffer#4 // buffer zp[2]:010 (0x0a) 2002.0
+char *ultoa::buffer#5 // buffer zp[2]:010 (0x0a) 200002.0
+char ultoa::digit#1 // digit zp[1]:014 (0x0e) 200002.0
+char ultoa::digit#2 // digit zp[1]:014 (0x0e) 28571.714285714286
+unsigned long ultoa::digit_value#0 // digit_value zp[4]:006 (0x06) 60000.600000000006
+char ultoa::started#2 // reg byte x 50000.5
+char ultoa::started#4 // reg byte x 100001.0
+unsigned long ultoa::value#0 // value zp[4]:002 (0x02) 551.0
+unsigned long ultoa::value#1 // value zp[4]:002 (0x02) 100001.0
+unsigned long ultoa::value#2 // value zp[4]:002 (0x02) 57286.42857142857
+unsigned long ultoa::value#6 // value zp[4]:002 (0x02) 150001.5
+char *ultoa_append::buffer#0 // buffer zp[2]:010 (0x0a) 137500.25
+char ultoa_append::digit#1 // reg byte x 1.000000001E9
+char ultoa_append::digit#2 // reg byte x 1.0005000015E9
+unsigned long ultoa_append::return#0 // return zp[4]:002 (0x02) 200002.0
+unsigned long ultoa_append::sub#0 // sub zp[4]:006 (0x06) 3.333500005E8
+unsigned long ultoa_append::value#0 // value zp[4]:002 (0x02) 366667.3333333334
+unsigned long ultoa_append::value#1 // value zp[4]:002 (0x02) 2.000000002E9
+unsigned long ultoa_append::value#2 // value zp[4]:002 (0x02) 5.0018333416666675E8
+
+zp[4]:019 (0x13) [ main::i#2 main::i#1 ]
+zp[2]:015 (0x0f) [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#27 print_line_cursor#26 ]
+zp[2]:017 (0x11) [ memset::dst#2 memset::dst#1 print_char_cursor#13 print_line_cursor#0 ]
+zp[1]:014 (0x0e) [ ultoa::digit#2 ultoa::digit#1 ]
+zp[4]:002 (0x02) [ ultoa::value#2 ultoa::value#6 ultoa::value#0 ultoa::value#1 ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 print_ulong_decimal::w#0 ultoa_append::return#0 main::$11 main::$9 main::$10 main::$5 main::$6 main::$7 main::$8 ]
+zp[2]:010 (0x0a) [ print_str::str#2 print_str::str#0 ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#5 ultoa::buffer#4 ultoa_append::buffer#0 ]
+zp[2]:012 (0x0c) [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24 ]
+zp[4]:006 (0x06) [ ultoa::digit_value#0 ultoa_append::sub#0 ]
+
+Maximum zeropage register consumed: 19 (0x13)
+
 

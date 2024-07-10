@@ -61,8 +61,6 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 char main::idx
 char main::idx#0
 char main::idx#1
@@ -284,6 +282,7 @@ Simplifying constant integer increment ++$d
 Simplifying constant integer increment ++$e
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -315,7 +314,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::idx
 struct Point main::v1_p
 struct Point main::v1_q
@@ -366,8 +364,6 @@ Uplifting [main] best 105 combination
 Uplifting [] best 105 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with Unwound behavior - struct containing struct copying
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-40.prg", type="prg", segments="Program"]
@@ -377,11 +373,20 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct with Unwound behavior - struct containing struct copying
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const v1_p_x = 2
     .const v1_p_y = 3
     .const v1_q_x = 4
@@ -390,6 +395,8 @@ main: {
     .const v3_q_y = 7
     .const v4_q_x = 8
     .const v4_q_y = 9
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = main::v1_p_x -- _deref_pbuc1=vbuc2 
     lda #v1_p_x
     sta SCREEN
@@ -444,7 +451,8 @@ main: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -454,7 +462,6 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void main()
 char main::idx
 struct Point main::v1_p
 __constant char main::v1_p_x = 2
@@ -482,12 +489,11 @@ __constant char main::v4_q_x = 8
 __constant char main::v4_q_y = 9
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 102
 
-  // File Comments
-// Minimal struct with Unwound behavior - struct containing struct copying
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-40.prg", type="prg", segments="Program"]
@@ -497,11 +503,20 @@ Score: 102
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct with Unwound behavior - struct containing struct copying
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const v1_p_x = 2
     .const v1_p_y = 3
     .const v1_q_x = 4
@@ -510,6 +525,8 @@ main: {
     .const v3_q_y = 7
     .const v4_q_x = 8
     .const v4_q_y = 9
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = v1.p.x
     // [0] *SCREEN = main::v1_p_x -- _deref_pbuc1=vbuc2 
     lda #v1_p_x
@@ -579,5 +596,13 @@ main: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -1,4 +1,3 @@
-// Test operator WORD0()
   // Commodore 64 PRG executable file
 .file [name="operator-word0.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,144 +6,164 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_UNSIGNED_INT = 2
+    // File Comments
+// Test operator WORD0()
+  // Global constants and variables
+
+    // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    .label bu = $10
-    .label bs = $11
-    .label wu = $12
-    .label ws = $14
-    .label du = $16
-    .label ds = $1a
-    .label ptr = $1e
-    .label __0 = 2
-    .label __1 = 4
-    .label __2 = 6
-    .label __3 = 8
-    .label __4 = $a
-    .label __5 = $c
-    .label __6 = $e
-    // volatile unsigned char bu = 7
-    lda #7
-    sta.z bu
-    // volatile signed char bs = 7
-    sta.z bs
-    // volatile unsigned int wu = 20000
-    lda #<$4e20
-    sta.z wu
-    lda #>$4e20
-    sta.z wu+1
-    // volatile signed int ws = -177
-    lda #<-$b1
-    sta.z ws
-    lda #>-$b1
-    sta.z ws+1
-    // volatile unsigned long du = 2000000
-    lda #<$1e8480
-    sta.z du
-    lda #>$1e8480
-    sta.z du+1
-    lda #<$1e8480>>$10
-    sta.z du+2
-    lda #>$1e8480>>$10
-    sta.z du+3
-    // volatile signed long ds = -3777777
-    lda #<-$39a4f1
-    sta.z ds
-    lda #>-$39a4f1
-    sta.z ds+1
-    lda #<-$39a4f1>>$10
-    sta.z ds+2
-    lda #>-$39a4f1>>$10
-    sta.z ds+3
-    // char * volatile ptr = (char*)0x0000
-    lda #<0
-    sta.z ptr
-    sta.z ptr+1
-    // SCREEN[i++] = WORD0(17)
-    lda #<$11&$ffff
-    sta SCREEN
-    lda #>$11&$ffff
-    sta SCREEN+1
-    // SCREEN[i++] = WORD0(377)
-    lda #<$179&$ffff
-    sta SCREEN+1*SIZEOF_UNSIGNED_INT
-    lda #>$179&$ffff
-    sta SCREEN+1*SIZEOF_UNSIGNED_INT+1
-    // WORD0(bu)
-    lda.z bu
-    sta.z __0
-    lda #0
-    sta.z __0+1
-    // SCREEN[i++] = WORD0(bu)
-    lda.z __0
-    sta SCREEN+2*SIZEOF_UNSIGNED_INT
-    lda.z __0+1
-    sta SCREEN+2*SIZEOF_UNSIGNED_INT+1
-    // WORD0(bs)
-    lda.z bs
-    sta.z __1
-    ora #$7f
-    bmi !+
-    lda #0
-  !:
-    sta.z __1+1
-    // SCREEN[i++] = WORD0(bs)
-    lda.z __1
-    sta SCREEN+3*SIZEOF_UNSIGNED_INT
-    lda.z __1+1
-    sta SCREEN+3*SIZEOF_UNSIGNED_INT+1
-    // WORD0(wu)
-    lda.z wu
-    sta.z __2
-    lda.z wu+1
-    sta.z __2+1
-    // SCREEN[i++] = WORD0(wu)
-    lda.z __2
-    sta SCREEN+4*SIZEOF_UNSIGNED_INT
-    lda.z __2+1
-    sta SCREEN+4*SIZEOF_UNSIGNED_INT+1
-    // WORD0(ws)
-    lda.z ws
-    sta.z __3
-    lda.z ws+1
-    sta.z __3+1
-    // SCREEN[i++] = WORD0(ws)
-    lda.z __3
-    sta SCREEN+5*SIZEOF_UNSIGNED_INT
-    lda.z __3+1
-    sta SCREEN+5*SIZEOF_UNSIGNED_INT+1
-    // WORD0(du)
-    lda.z du
-    sta.z __4
-    lda.z du+1
-    sta.z __4+1
-    // SCREEN[i++] = WORD0(du)
-    lda.z __4
-    sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
-    sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
-    // WORD0(ds)
-    lda.z ds
-    sta.z __5
-    lda.z ds+1
-    sta.z __5+1
-    // SCREEN[i++] = WORD0(ds)
-    lda.z __5
-    sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
-    sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
-    // WORD0(ptr)
-    lda.z ptr
-    sta.z __6
-    lda.z ptr+1
-    sta.z __6+1
-    // SCREEN[i++] = WORD0(ptr)
-    lda.z __6
-    sta SCREEN+8*SIZEOF_UNSIGNED_INT
-    lda.z __6+1
-    sta SCREEN+8*SIZEOF_UNSIGNED_INT+1
-    // }
-    rts
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+  .label bs = 2
+  .label bu = 3
+  .label ds = 4
+  .label du = 8
+  .label main__0 = $c
+  .label main__1 = $e
+  .label main__2 = $10
+  .label main__3 = $12
+  .label main__4 = $14
+  .label main__5 = $16
+  .label main__6 = $18
+  .label ptr = $1a
+  .label ws = $1c
+  .label wu = $1e
+    // [0] main::bu = 7 -- vbuz1=vbuc1 
+  lda #7
+  sta.z bu
+  // [1] main::bs = 7 -- vbsz1=vbsc1 
+  sta.z bs
+  // [2] main::wu = $4e20 -- vwuz1=vwuc1 
+  lda #<$4e20
+  sta.z wu
+  lda #>$4e20
+  sta.z wu+1
+  // [3] main::ws = -$b1 -- vwsz1=vwsc1 
+  lda #<-$b1
+  sta.z ws
+  lda #>-$b1
+  sta.z ws+1
+  // [4] main::du = $1e8480 -- vduz1=vduc1 
+  lda #<$1e8480
+  sta.z du
+  lda #>$1e8480
+  sta.z du+1
+  lda #<$1e8480>>$10
+  sta.z du+2
+  lda #>$1e8480>>$10
+  sta.z du+3
+  // [5] main::ds = -$39a4f1 -- vdsz1=vdsc1 
+  lda #<-$39a4f1
+  sta.z ds
+  lda #>-$39a4f1
+  sta.z ds+1
+  lda #<-$39a4f1>>$10
+  sta.z ds+2
+  lda #>-$39a4f1>>$10
+  sta.z ds+3
+  // [6] main::ptr = (char *) 0 -- pbuz1=pbuc1 
+  lda #<0
+  sta.z ptr
+  sta.z ptr+1
+  // [7] *main::SCREEN = word0 $11 -- _deref_pwuc1=vwuc2 
+  lda #<$11&$ffff
+  sta SCREEN
+  lda #>$11&$ffff
+  sta SCREEN+1
+  // [8] *(main::SCREEN+1*SIZEOF_UNSIGNED_INT) = word0 $179 -- _deref_pwuc1=vwuc2 
+  lda #<$179&$ffff
+  sta SCREEN+1*SIZEOF_UNSIGNED_INT
+  lda #>$179&$ffff
+  sta SCREEN+1*SIZEOF_UNSIGNED_INT+1
+  // [9] main::$0 = word0  main::bu -- vwuz1=_word0_vbuz2 
+  lda.z bu
+  sta.z main__0
+  lda #0
+  sta.z main__0+1
+  // [10] *(main::SCREEN+2*SIZEOF_UNSIGNED_INT) = main::$0 -- _deref_pwuc1=vwuz1 
+  lda.z main__0
+  sta SCREEN+2*SIZEOF_UNSIGNED_INT
+  lda.z main__0+1
+  sta SCREEN+2*SIZEOF_UNSIGNED_INT+1
+  // [11] main::$1 = word0  main::bs -- vwuz1=_word0_vbsz2 
+  lda.z bs
+  sta.z main__1
+  ora #$7f
+  bmi !+
+  lda #0
+!:
+  sta.z main__1+1
+  // [12] *(main::SCREEN+3*SIZEOF_UNSIGNED_INT) = main::$1 -- _deref_pwuc1=vwuz1 
+  lda.z main__1
+  sta SCREEN+3*SIZEOF_UNSIGNED_INT
+  lda.z main__1+1
+  sta SCREEN+3*SIZEOF_UNSIGNED_INT+1
+  // [13] main::$2 = word0  main::wu -- vwuz1=_word0_vwuz2 
+  lda.z wu
+  sta.z main__2
+  lda.z wu+1
+  sta.z main__2+1
+  // [14] *(main::SCREEN+4*SIZEOF_UNSIGNED_INT) = main::$2 -- _deref_pwuc1=vwuz1 
+  lda.z main__2
+  sta SCREEN+4*SIZEOF_UNSIGNED_INT
+  lda.z main__2+1
+  sta SCREEN+4*SIZEOF_UNSIGNED_INT+1
+  // [15] main::$3 = word0  main::ws -- vwuz1=_word0_vwsz2 
+  lda.z ws
+  sta.z main__3
+  lda.z ws+1
+  sta.z main__3+1
+  // [16] *(main::SCREEN+5*SIZEOF_UNSIGNED_INT) = main::$3 -- _deref_pwuc1=vwuz1 
+  lda.z main__3
+  sta SCREEN+5*SIZEOF_UNSIGNED_INT
+  lda.z main__3+1
+  sta SCREEN+5*SIZEOF_UNSIGNED_INT+1
+  // [17] main::$4 = word0  main::du -- vwuz1=_word0_vduz2 
+  lda.z du
+  sta.z main__4
+  lda.z du+1
+  sta.z main__4+1
+  // [18] *(main::SCREEN+6*SIZEOF_UNSIGNED_INT) = main::$4 -- _deref_pwuc1=vwuz1 
+  lda.z main__4
+  sta SCREEN+6*SIZEOF_UNSIGNED_INT
+  lda.z main__4+1
+  sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
+  // [19] main::$5 = word0  main::ds -- vwuz1=_word0_vdsz2 
+  lda.z ds
+  sta.z main__5
+  lda.z ds+1
+  sta.z main__5+1
+  // [20] *(main::SCREEN+7*SIZEOF_UNSIGNED_INT) = main::$5 -- _deref_pwuc1=vwuz1 
+  lda.z main__5
+  sta SCREEN+7*SIZEOF_UNSIGNED_INT
+  lda.z main__5+1
+  sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
+  // [21] main::$6 = word0  main::ptr -- vwuz1=_word0_pbuz2 
+  lda.z ptr
+  sta.z main__6
+  lda.z ptr+1
+  sta.z main__6+1
+  // [22] *(main::SCREEN+8*SIZEOF_UNSIGNED_INT) = main::$6 -- _deref_pwuc1=vwuz1 
+  lda.z main__6
+  sta SCREEN+8*SIZEOF_UNSIGNED_INT
+  lda.z main__6+1
+  sta SCREEN+8*SIZEOF_UNSIGNED_INT+1
+  // main::@return
+  // [23] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

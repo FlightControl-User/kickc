@@ -1,4 +1,3 @@
-// Test an array with mixed byte/number types
   // Commodore 64 PRG executable file
 .file [name="mixed-array-1.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,20 +6,40 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Test an array with mixed byte/number types
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    // SCREEN[0] = msg[0]
-    lda msg
-    sta SCREEN
-    // SCREEN[1] = msg[1]
-    lda msg+1
-    sta SCREEN+1
-    // SCREEN[2] = msg[2]
-    lda msg+2
-    sta SCREEN+2
-    // }
-    rts
-  .segment Data
-    msg: .byte -1, 0, 1
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *main::SCREEN = *main::msg -- _deref_pbsc1=_deref_pbsc2 
+  lda msg
+  sta SCREEN
+  // [1] *(main::SCREEN+1) = *(main::msg+1) -- _deref_pbsc1=_deref_pbsc2 
+  lda msg+1
+  sta SCREEN+1
+  // [2] *(main::SCREEN+2) = *(main::msg+2) -- _deref_pbsc1=_deref_pbsc2 
+  lda msg+2
+  sta SCREEN+2
+  // main::@return
+  // [3] return 
+  rts
+.segment Data
+  msg: .byte -1, 0, 1
 }
+
+    // File Data Internal or Ignore
+

@@ -79,8 +79,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 char *main::$1
 __constant char *main::hello = "hello world!"
 bool main::print21_$0
@@ -202,6 +200,7 @@ Adding NOP phi() at start of main::print21
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::print22
 CALL GRAPH
+Calls in [main] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [12] main::print22_i#4 = main::print22_i#1
@@ -252,7 +251,6 @@ main::print21_@2: scope:[main]  from main::print21_@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::print21_at
 char main::print21_i
 char main::print21_i#1 // 22.0
@@ -280,37 +278,36 @@ Complete equivalence classes
 [ main::print21_j#2 main::print21_j#1 ]
 [ main::print22_i#2 main::print22_i#1 ]
 [ main::print22_j#2 main::print22_j#1 ]
-Allocated zp[1]:2 [ main::print21_i#2 main::print21_i#1 ]
-Allocated zp[1]:3 [ main::print22_i#2 main::print22_i#1 ]
-Allocated zp[1]:4 [ main::print21_j#2 main::print21_j#1 ]
-Allocated zp[1]:5 [ main::print22_j#2 main::print22_j#1 ]
+Allocated to zp[1]:002 (0x02) [ main::print21_i#2 main::print21_i#1 ] // 33.0
+Allocated to zp[1]:003 (0x03) [ main::print22_i#2 main::print22_i#1 ] // 33.0
+Allocated to zp[1]:004 (0x04) [ main::print21_j#2 main::print21_j#1 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::print22_j#2 main::print22_j#1 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] if(0!=main::hello[main::print21_i#2]) goto main::print21_@2 [ main::print21_i#2 main::print21_j#2 ] (  [ main::print21_i#2 main::print21_j#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::print21_i#2 main::print21_i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::print21_j#2 main::print21_j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::print21_i#2 main::print21_i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::print21_j#2 main::print21_j#1 ]
 Statement [6] if(0!=main::hello[main::print22_i#2]) goto main::print22_@2 [ main::print22_i#2 main::print22_j#2 ] (  [ main::print22_i#2 main::print22_j#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::print22_i#2 main::print22_i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::print22_j#2 main::print22_j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::print22_i#2 main::print22_i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::print22_j#2 main::print22_j#1 ]
 Statement [8] main::print22_at#0[main::print22_j#2] = main::hello[main::print22_i#2] [ main::print22_i#2 main::print22_j#2 ] (  [ main::print22_i#2 main::print22_j#2 ] { }  ) always clobbers reg byte a 
 Statement [11] screen[main::print21_j#2] = main::hello[main::print21_i#2] [ main::print21_i#2 main::print21_j#2 ] (  [ main::print21_i#2 main::print21_j#2 ] { }  ) always clobbers reg byte a 
 Statement [3] if(0!=main::hello[main::print21_i#2]) goto main::print21_@2 [ main::print21_i#2 main::print21_j#2 ] (  [ main::print21_i#2 main::print21_j#2 ] { }  ) always clobbers reg byte a 
 Statement [6] if(0!=main::hello[main::print22_i#2]) goto main::print22_@2 [ main::print22_i#2 main::print22_j#2 ] (  [ main::print22_i#2 main::print22_j#2 ] { }  ) always clobbers reg byte a 
 Statement [8] main::print22_at#0[main::print22_j#2] = main::hello[main::print22_i#2] [ main::print22_i#2 main::print22_j#2 ] (  [ main::print22_i#2 main::print22_j#2 ] { }  ) always clobbers reg byte a 
 Statement [11] screen[main::print21_j#2] = main::hello[main::print21_i#2] [ main::print21_i#2 main::print21_j#2 ] (  [ main::print21_i#2 main::print21_j#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::print21_i#2 main::print21_i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::print21_j#2 main::print21_j#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::print22_i#2 main::print22_i#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::print22_j#2 main::print22_j#1 ] : zp[1]:5 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::print21_i#2 main::print21_i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::print21_j#2 main::print21_j#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::print22_i#2 main::print22_i#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::print22_j#2 main::print22_j#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::print21_i#2 main::print21_i#1 ] 33: zp[1]:3 [ main::print22_i#2 main::print22_i#1 ] 22: zp[1]:4 [ main::print21_j#2 main::print21_j#1 ] 22: zp[1]:5 [ main::print22_j#2 main::print22_j#1 ] 
+Uplift Scope [main] 33: zp[1]:002 (0x02) [ main::print21_i#2 main::print21_i#1 ] 33: zp[1]:003 (0x03) [ main::print22_i#2 main::print22_i#1 ] 22: zp[1]:004 (0x04) [ main::print21_j#2 main::print21_j#1 ] 22: zp[1]:005 (0x05) [ main::print22_j#2 main::print22_j#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 732 combination reg byte y [ main::print21_i#2 main::print21_i#1 ] reg byte y [ main::print22_i#2 main::print22_i#1 ] reg byte x [ main::print21_j#2 main::print21_j#1 ] reg byte x [ main::print22_j#2 main::print22_j#1 ] 
 Uplifting [] best 732 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="helloworld2-inline.prg", type="prg", segments="Program"]
@@ -320,12 +317,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label print22_at = screen+$50
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::print21 [phi:main->main::print21]
   print21_from_main:
     jmp print21
@@ -401,7 +408,8 @@ main: {
     hello: .text "hello world!"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp print21
@@ -423,7 +431,6 @@ Removing instruction print21___b1_from_print21___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char *main::hello = "hello world!"
 char *main::print21_at
 char main::print21_i
@@ -444,16 +451,12 @@ char main::print22_j#2 // reg byte x 11.0
 char *main::print22_msg
 __constant char *screen = (char *) 1024
 
-reg byte y [ main::print21_i#2 main::print21_i#1 ]
-reg byte x [ main::print21_j#2 main::print21_j#1 ]
-reg byte y [ main::print22_i#2 main::print22_i#1 ]
-reg byte x [ main::print22_j#2 main::print22_j#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 636
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="helloworld2-inline.prg", type="prg", segments="Program"]
@@ -463,12 +466,22 @@ Score: 636
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label print22_at = screen+$50
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::print21 [phi:main->main::print21]
     // main::print21
     // [2] phi from main::print21 to main::print21_@1 [phi:main::print21->main::print21_@1]
@@ -539,5 +552,21 @@ main: {
     hello: .text "hello world!"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::print21_i#1 // reg byte y 22.0
+char main::print21_i#2 // reg byte y 11.0
+char main::print21_j#1 // reg byte x 11.0
+char main::print21_j#2 // reg byte x 11.0
+char main::print22_i#1 // reg byte y 22.0
+char main::print22_i#2 // reg byte y 11.0
+char main::print22_j#1 // reg byte x 11.0
+char main::print22_j#2 // reg byte x 11.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

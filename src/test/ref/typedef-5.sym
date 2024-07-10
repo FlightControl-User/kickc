@@ -1,5 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-__constant const char *cp = (const char *) 40963
-void main()
-__constant volatile char *vp = (volatile char *) 40964
-

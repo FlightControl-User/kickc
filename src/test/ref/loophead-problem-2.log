@@ -78,9 +78,7 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_INT = 2
-void __start()
 __constant int ball_y[8] = { $32, $64, -$c8, $c, -$64, $4b, 0, -$79 }
-void main()
 char main::$1
 char main::$2
 char main::$3
@@ -88,7 +86,6 @@ char main::$4
 char main::hit_check
 char main::hit_check#0
 __constant char * const main::screen = (char *)$400
-char scan_for_lowest()
 bool scan_for_lowest::$0
 bool scan_for_lowest::$1
 bool scan_for_lowest::$2
@@ -193,6 +190,7 @@ Adding NOP phi() at start of scan_for_lowest
 Adding NOP phi() at start of scan_for_lowest::@3
 CALL GRAPH
 Calls in [main] to scan_for_lowest:1 
+Calls in [scan_for_lowest] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [19] scan_for_lowest::height#7 = scan_for_lowest::height#1
@@ -260,13 +258,11 @@ scan_for_lowest::@3: scope:[scan_for_lowest]  from scan_for_lowest::@2 scan_for_
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$1 // 4.0
 char main::$2 // 4.0
 char main::$4 // 2.0
 char main::hit_check
 char main::hit_check#0 // 3.0
-char scan_for_lowest()
 char scan_for_lowest::$4 // 151.5
 int scan_for_lowest::height
 int scan_for_lowest::height#1 // 101.0
@@ -302,25 +298,25 @@ Complete equivalence classes
 [ main::$1 ]
 [ main::$2 ]
 [ scan_for_lowest::$4 ]
-Allocated zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
-Allocated zp[2]:3 [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ]
-Allocated zp[1]:5 [ scan_for_lowest::i#2 scan_for_lowest::i#1 ]
-Allocated zp[1]:6 [ scan_for_lowest::$4 ]
-Allocated zp[1]:7 [ scan_for_lowest::return#0 ]
-Allocated zp[1]:8 [ main::$1 ]
-Allocated zp[1]:9 [ main::$2 ]
-Allocated zp[1]:10 [ main::hit_check#0 ]
-Allocated zp[1]:11 [ main::$4 ]
+Allocated to zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] // 387.5
+Allocated to zp[2]:003 (0x03) [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] // 328.25
+Allocated to zp[1]:005 (0x05) [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] // 274.1428571428571
+Allocated to zp[1]:006 (0x06) [ scan_for_lowest::$4 ] // 151.5
+Allocated to zp[1]:007 (0x07) [ scan_for_lowest::return#0 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ main::$1 ] // 4.0
+Allocated to zp[1]:009 (0x09) [ main::$2 ] // 4.0
+Allocated to zp[1]:010 (0x0a) [ main::hit_check#0 ] // 3.0
+Allocated to zp[1]:011 (0x0b) [ main::$4 ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] main::$4 = main::hit_check#0 << 1 [ main::$4 ] (  [ main::$4 ] { }  ) always clobbers reg byte a 
 Statement [6] main::$1 = byte0  ball_y[main::$4] [ main::$4 main::$1 ] (  [ main::$4 main::$1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ main::$4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ main::$4 ]
 Statement [8] main::$2 = byte1  ball_y[main::$4] [ main::$2 ] (  [ main::$2 ] { }  ) always clobbers reg byte a 
 Statement [15] scan_for_lowest::$4 = scan_for_lowest::i#2 << 1 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] ( scan_for_lowest:1 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] { { scan_for_lowest::return#0 = scan_for_lowest::lowest#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ scan_for_lowest::i#2 scan_for_lowest::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ scan_for_lowest::i#2 scan_for_lowest::i#1 ]
 Statement [16] if(ball_y[scan_for_lowest::$4]>=scan_for_lowest::height#2) goto scan_for_lowest::@3 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] ( scan_for_lowest:1 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] { { scan_for_lowest::return#0 = scan_for_lowest::lowest#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ scan_for_lowest::$4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ scan_for_lowest::$4 ]
 Statement [17] scan_for_lowest::height#1 = ball_y[scan_for_lowest::$4] [ scan_for_lowest::i#2 scan_for_lowest::height#1 ] ( scan_for_lowest:1 [ scan_for_lowest::i#2 scan_for_lowest::height#1 ] { { scan_for_lowest::return#0 = scan_for_lowest::lowest#2 } }  ) always clobbers reg byte a 
 Statement [5] main::$4 = main::hit_check#0 << 1 [ main::$4 ] (  [ main::$4 ] { }  ) always clobbers reg byte a 
 Statement [6] main::$1 = byte0  ball_y[main::$4] [ main::$4 main::$1 ] (  [ main::$4 main::$1 ] { }  ) always clobbers reg byte a 
@@ -328,34 +324,30 @@ Statement [8] main::$2 = byte1  ball_y[main::$4] [ main::$2 ] (  [ main::$2 ] { 
 Statement [15] scan_for_lowest::$4 = scan_for_lowest::i#2 << 1 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] ( scan_for_lowest:1 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] { { scan_for_lowest::return#0 = scan_for_lowest::lowest#2 } }  ) always clobbers reg byte a 
 Statement [16] if(ball_y[scan_for_lowest::$4]>=scan_for_lowest::height#2) goto scan_for_lowest::@3 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] ( scan_for_lowest:1 [ scan_for_lowest::lowest#2 scan_for_lowest::i#2 scan_for_lowest::height#2 scan_for_lowest::$4 ] { { scan_for_lowest::return#0 = scan_for_lowest::lowest#2 } }  ) always clobbers reg byte a 
 Statement [17] scan_for_lowest::height#1 = ball_y[scan_for_lowest::$4] [ scan_for_lowest::i#2 scan_for_lowest::height#1 ] ( scan_for_lowest:1 [ scan_for_lowest::i#2 scan_for_lowest::height#1 ] { { scan_for_lowest::return#0 = scan_for_lowest::lowest#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:5 [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ scan_for_lowest::return#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::hit_check#0 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ main::$4 ] : zp[1]:11 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$1 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::$2 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ scan_for_lowest::$4 ] : zp[1]:6 , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ scan_for_lowest::return#0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::hit_check#0 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ main::$4 ] : zp[1]:011 (0x0b) , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::$1 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::$2 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ scan_for_lowest::$4 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [scan_for_lowest] 387.5: zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] 328.25: zp[2]:3 [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] 274.14: zp[1]:5 [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] 151.5: zp[1]:6 [ scan_for_lowest::$4 ] 4: zp[1]:7 [ scan_for_lowest::return#0 ] 
-Uplift Scope [main] 4: zp[1]:8 [ main::$1 ] 4: zp[1]:9 [ main::$2 ] 3: zp[1]:10 [ main::hit_check#0 ] 2: zp[1]:11 [ main::$4 ] 
+Uplift Scope [scan_for_lowest] 387.5: zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] 328.25: zp[2]:003 (0x03) [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] 274.14: zp[1]:005 (0x05) [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] 151.5: zp[1]:006 (0x06) [ scan_for_lowest::$4 ] 4: zp[1]:007 (0x07) [ scan_for_lowest::return#0 ] 
+Uplift Scope [main] 4: zp[1]:008 (0x08) [ main::$1 ] 4: zp[1]:009 (0x09) [ main::$2 ] 3: zp[1]:010 (0x0a) [ main::hit_check#0 ] 2: zp[1]:011 (0x0b) [ main::$4 ] 
 Uplift Scope [] 
 
-Uplifting [scan_for_lowest] best 924 combination zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] zp[2]:3 [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] reg byte y [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] reg byte x [ scan_for_lowest::$4 ] reg byte a [ scan_for_lowest::return#0 ] 
+Uplifting [scan_for_lowest] best 924 combination zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] zp[2]:003 (0x03) [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ] reg byte y [ scan_for_lowest::i#2 scan_for_lowest::i#1 ] reg byte x [ scan_for_lowest::$4 ] reg byte a [ scan_for_lowest::return#0 ] 
 Limited combination testing to 100 combinations of 108 possible.
 Uplifting [main] best 896 combination reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte a [ main::hit_check#0 ] reg byte x [ main::$4 ] 
 Limited combination testing to 100 combinations of 192 possible.
 Uplifting [] best 896 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
-Uplifting [scan_for_lowest] best 896 combination zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
+Uplifting [scan_for_lowest] best 896 combination zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Call returns wrong value
-// Reported by Clay Cowgill as an NPE (which has been fixed - but this return-value problem has popped up instead)
-// Caused by constant loop head unroll
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loophead-problem-2.prg", type="prg", segments="Program"]
@@ -365,11 +357,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Call returns wrong value
+// Reported by Clay Cowgill as an NPE (which has been fixed - but this return-value problem has popped up instead)
+// Caused by constant loop head unroll
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [1] call scan_for_lowest
     // [11] phi from main to scan_for_lowest [phi:main->scan_for_lowest]
   scan_for_lowest_from_main:
@@ -399,8 +404,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // scan_for_lowest
+// __register(A) char scan_for_lowest()
 scan_for_lowest: {
+    // constants
+    // variables
+    // variables-zero-page
     .label height = 3
     .label lowest = 2
     // [12] phi from scan_for_lowest to scan_for_lowest::@1 [phi:scan_for_lowest->scan_for_lowest::@1]
@@ -468,9 +479,10 @@ scan_for_lowest: {
     // [12] phi scan_for_lowest::i#2 = scan_for_lowest::i#1 [phi:scan_for_lowest::@3->scan_for_lowest::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   ball_y: .word $32, $64, -$c8, $c, -$64, $4b, 0, -$79
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -495,47 +507,33 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant int ball_y[8] = { $32, $64, -$c8, $c, -$64, $4b, 0, -$79 }
-void main()
 char main::$1 // reg byte a 4.0
 char main::$2 // reg byte a 4.0
 char main::$4 // reg byte x 2.0
 char main::hit_check
 char main::hit_check#0 // reg byte a 3.0
 __constant char * const main::screen = (char *) 1024
-char scan_for_lowest()
 char scan_for_lowest::$4 // reg byte x 151.5
 int scan_for_lowest::height
-int scan_for_lowest::height#1 // height zp[2]:3 101.0
-int scan_for_lowest::height#2 // height zp[2]:3 75.75
-int scan_for_lowest::height#4 // height zp[2]:3 151.5
+int scan_for_lowest::height#1 // height zp[2]:003 (0x03) 101.0
+int scan_for_lowest::height#2 // height zp[2]:003 (0x03) 75.75
+int scan_for_lowest::height#4 // height zp[2]:003 (0x03) 151.5
 char scan_for_lowest::i
 char scan_for_lowest::i#1 // reg byte y 202.0
 char scan_for_lowest::i#2 // reg byte y 72.14285714285714
 char scan_for_lowest::lowest
-char scan_for_lowest::lowest#2 // lowest zp[1]:2 34.0
-char scan_for_lowest::lowest#4 // lowest zp[1]:2 151.5
-char scan_for_lowest::lowest#8 // lowest zp[1]:2 202.0
+char scan_for_lowest::lowest#2 // lowest zp[1]:002 (0x02) 34.0
+char scan_for_lowest::lowest#4 // lowest zp[1]:002 (0x02) 151.5
+char scan_for_lowest::lowest#8 // lowest zp[1]:002 (0x02) 202.0
 char scan_for_lowest::return
 char scan_for_lowest::return#0 // reg byte a 4.0
 
-reg byte y [ scan_for_lowest::i#2 scan_for_lowest::i#1 ]
-zp[2]:3 [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ]
-zp[1]:2 [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
-reg byte a [ scan_for_lowest::return#0 ]
-reg byte a [ main::hit_check#0 ]
-reg byte x [ main::$4 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
-reg byte x [ scan_for_lowest::$4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 770
 
-  // File Comments
-// Call returns wrong value
-// Reported by Clay Cowgill as an NPE (which has been fixed - but this return-value problem has popped up instead)
-// Caused by constant loop head unroll
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loophead-problem-2.prg", type="prg", segments="Program"]
@@ -545,11 +543,24 @@ Score: 770
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Call returns wrong value
+// Reported by Clay Cowgill as an NPE (which has been fixed - but this return-value problem has popped up instead)
+// Caused by constant loop head unroll
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // char hit_check=scan_for_lowest()
     // [1] call scan_for_lowest
     // [11] phi from main to scan_for_lowest [phi:main->scan_for_lowest]
@@ -582,8 +593,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // scan_for_lowest
+// __register(A) char scan_for_lowest()
 scan_for_lowest: {
+    // constants
+    // variables
+    // variables-zero-page
     .label height = 3
     .label lowest = 2
     // [12] phi from scan_for_lowest to scan_for_lowest::@1 [phi:scan_for_lowest->scan_for_lowest::@1]
@@ -647,7 +664,31 @@ scan_for_lowest: {
     // [12] phi scan_for_lowest::i#2 = scan_for_lowest::i#1 [phi:scan_for_lowest::@3->scan_for_lowest::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   ball_y: .word $32, $64, -$c8, $c, -$64, $4b, 0, -$79
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$1 // reg byte a 4.0
+char main::$2 // reg byte a 4.0
+char main::$4 // reg byte x 2.0
+char main::hit_check#0 // reg byte a 3.0
+char scan_for_lowest::$4 // reg byte x 151.5
+int scan_for_lowest::height#1 // height zp[2]:003 (0x03) 101.0
+int scan_for_lowest::height#2 // height zp[2]:003 (0x03) 75.75
+int scan_for_lowest::height#4 // height zp[2]:003 (0x03) 151.5
+char scan_for_lowest::i#1 // reg byte y 202.0
+char scan_for_lowest::i#2 // reg byte y 72.14285714285714
+char scan_for_lowest::lowest#2 // lowest zp[1]:002 (0x02) 34.0
+char scan_for_lowest::lowest#4 // lowest zp[1]:002 (0x02) 151.5
+char scan_for_lowest::lowest#8 // lowest zp[1]:002 (0x02) 202.0
+char scan_for_lowest::return#0 // reg byte a 4.0
+
+zp[2]:003 (0x03) [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_lowest::height#1 ]
+zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
+
+Maximum zeropage register consumed: 3 (0x3)
+
 

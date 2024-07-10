@@ -23,8 +23,6 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant const unsigned long DVAL = $20000
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 
 Adding number conversion cast (unumber) $400 in SCREEN[0] = byte0 (unsigned int)DVAL/$400
 Adding number conversion cast (unumber) 0 in SCREEN[0] = byte0 (unsigned int)DVAL/(unumber)$400
@@ -54,6 +52,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -71,7 +70,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -87,12 +85,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates problem with constant evaluation of lo/hi-operator
-// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
-// which currently relies on getting the type from the literal value.
-// A fix could be adding support for "declared" types for constant literal values
-// - enabling the lo/hi to know that their operand is a word (from the cast).
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-lohi-problem-1.prg", type="prg", segments="Program"]
@@ -102,12 +94,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const DVAL = $20000
+  // start-assembler
+  // File Comments
+// Illustrates problem with constant evaluation of lo/hi-operator
+// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
+// which currently relies on getting the type from the literal value.
+// A fix could be adding support for "declared" types for constant literal values
+// - enabling the lo/hi to know that their operand is a word (from the cast).
+  // Global constants and variables
+  // constants
+  .label DVAL = $20000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = byte0 (unsigned int)DVAL/$400 -- _deref_pbuc1=vbuc2 
     lda #<DVAL/$400
     sta SCREEN
@@ -120,7 +127,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -131,19 +139,13 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant const unsigned long DVAL = $20000
 __constant char * const SCREEN = (char *) 1024
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Illustrates problem with constant evaluation of lo/hi-operator
-// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
-// which currently relies on getting the type from the literal value.
-// A fix could be adding support for "declared" types for constant literal values
-// - enabling the lo/hi to know that their operand is a word (from the cast).
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="operator-lohi-problem-1.prg", type="prg", segments="Program"]
@@ -153,12 +155,27 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const DVAL = $20000
+  // start-assembler
+  // File Comments
+// Illustrates problem with constant evaluation of lo/hi-operator
+// $20000 /$400 results in a byte value - confusing the lo/hi-evaluation
+// which currently relies on getting the type from the literal value.
+// A fix could be adding support for "declared" types for constant literal values
+// - enabling the lo/hi to know that their operand is a word (from the cast).
+  // Global constants and variables
+  // constants
+  .label DVAL = $20000
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = BYTE0((word)(DVAL/$400))
     // [0] *SCREEN = byte0 (unsigned int)DVAL/$400 -- _deref_pbuc1=vbuc2 
     lda #<DVAL/$400
@@ -172,5 +189,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

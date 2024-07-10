@@ -97,7 +97,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -127,10 +126,8 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
 __constant char main::msg[2] = "a"
 __constant char main::msg1[2] = "b"
-void print(char *msg)
 bool print::$0
 char *print::msg
 char *print::msg#0
@@ -141,7 +138,6 @@ char *print::msg#4
 char *print::msg#5
 char *print::msg#6
 char *print::msg#7
-void print1()
 __constant char print1::msg[2] = "c"
 __constant char print1::msg1[2] = "a"
 
@@ -207,6 +203,7 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of print1::@2
 CALL GRAPH
 Calls in [main] to print:1 print:3 print1:5 
+Calls in [print] to 
 Calls in [print1] to print:20 print:22 
 
 Created 4 initial phi equivalence classes
@@ -283,13 +280,10 @@ char idx
 char idx#19 // 284.3636363636364
 char idx#27 // 125.0
 char idx#7 // 1001.0
-void main()
-void print(char *msg)
 char *print::msg
 char *print::msg#4 // 2002.0
 char *print::msg#5 // 1026.25
 char *print::msg#7 // 101.0
-void print1()
 
 Initial phi equivalence classes
 [ idx#27 idx#19 idx#7 ]
@@ -297,33 +291,30 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ idx#27 idx#19 idx#7 ]
 [ print::msg#5 print::msg#7 print::msg#4 ]
-Allocated zp[2]:2 [ print::msg#5 print::msg#7 print::msg#4 ]
-Allocated zp[1]:4 [ idx#27 idx#19 idx#7 ]
+Allocated to zp[2]:002 (0x02) [ print::msg#5 print::msg#7 print::msg#4 ] // 3129.25
+Allocated to zp[1]:004 (0x04) [ idx#27 idx#19 idx#7 ] // 1410.3636363636365
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] if(0!=*print::msg#5) goto print::@2 [ idx#19 print::msg#5 ] ( print:1 [ idx#19 print::msg#5 ] { }  print:3 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:15 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:17 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ idx#27 idx#19 idx#7 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ idx#27 idx#19 idx#7 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ idx#27 idx#19 idx#7 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ idx#27 idx#19 idx#7 ]
 Statement [11] SCREEN[idx#19] = *print::msg#5 [ idx#19 print::msg#5 ] ( print:1 [ idx#19 print::msg#5 ] { }  print:3 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:15 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:17 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  ) always clobbers reg byte a reg byte y 
 Statement [9] if(0!=*print::msg#5) goto print::@2 [ idx#19 print::msg#5 ] ( print:1 [ idx#19 print::msg#5 ] { }  print:3 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:15 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:17 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  ) always clobbers reg byte a reg byte y 
 Statement [11] SCREEN[idx#19] = *print::msg#5 [ idx#19 print::msg#5 ] ( print:1 [ idx#19 print::msg#5 ] { }  print:3 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:15 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  print1:5::print:17 [ idx#19 print::msg#5 ] { { idx#19 = idx#27 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:4 [ idx#27 idx#19 idx#7 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:2 [ print::msg#5 print::msg#7 print::msg#4 ] : zp[2]:2 , 
+Potential registers zp[1]:004 (0x04) [ idx#27 idx#19 idx#7 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ print::msg#5 print::msg#7 print::msg#4 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 3,129.25: zp[2]:2 [ print::msg#5 print::msg#7 print::msg#4 ] 
-Uplift Scope [] 1,410.36: zp[1]:4 [ idx#27 idx#19 idx#7 ] 
+Uplift Scope [print] 3,129.25: zp[2]:002 (0x02) [ print::msg#5 print::msg#7 print::msg#4 ] 
+Uplift Scope [] 1,410.36: zp[1]:004 (0x04) [ idx#27 idx#19 idx#7 ] 
 Uplift Scope [main] 
 Uplift Scope [print1] 
 
-Uplifting [print] best 648 combination zp[2]:2 [ print::msg#5 print::msg#7 print::msg#4 ] 
+Uplifting [print] best 648 combination zp[2]:002 (0x02) [ print::msg#5 print::msg#7 print::msg#4 ] 
 Uplifting [] best 585 combination reg byte x [ idx#27 idx#19 idx#7 ] 
 Uplifting [main] best 585 combination 
 Uplifting [print1] best 585 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problems with local labels overwriting global labels
-// This should produce "abca" - but produces "abcc" because the local variable containing "c" overrides the global variable containing "a"
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="global-label-problem.prg", type="prg", segments="Program"]
@@ -333,12 +324,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problems with local labels overwriting global labels
+// This should produce "abca" - but produces "abcc" because the local variable containing "c" overrides the global variable containing "a"
+  // Global constants and variables
+  // constants
   // Screen pointer and index
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print
     // [7] phi from main to print [phi:main->print]
   print_from_main:
@@ -383,10 +386,14 @@ main: {
     msg1: .text "b"
     .byte 0
 }
+  // code segment
 .segment Code
   // print
 // void print(__zp(2) char *msg)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [8] phi from print print::@2 to print::@1 [phi:print/print::@2->print::@1]
   __b1_from_print:
@@ -421,8 +428,14 @@ print: {
   !:
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // print1
+// void print1()
 print1: {
+    // constants
+    // variables
+    // variables-zero-page
     // [15] call print
     // [7] phi from print1 to print [phi:print1->print]
   print_from_print1:
@@ -457,9 +470,11 @@ print1: {
     msg: .text "c"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   msg: .text "a"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -496,27 +511,20 @@ char idx
 char idx#19 // reg byte x 284.3636363636364
 char idx#27 // reg byte x 125.0
 char idx#7 // reg byte x 1001.0
-void main()
 __constant char main::msg1[2] = "b"
 __constant char msg[2] = "a"
-void print(char *msg)
 char *print::msg
-char *print::msg#4 // msg zp[2]:2 2002.0
-char *print::msg#5 // msg zp[2]:2 1026.25
-char *print::msg#7 // msg zp[2]:2 101.0
-void print1()
+char *print::msg#4 // msg zp[2]:002 (0x02) 2002.0
+char *print::msg#5 // msg zp[2]:002 (0x02) 1026.25
+char *print::msg#7 // msg zp[2]:002 (0x02) 101.0
 __constant char print1::msg[2] = "c"
 
-reg byte x [ idx#27 idx#19 idx#7 ]
-zp[2]:2 [ print::msg#5 print::msg#7 print::msg#4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 510
 
-  // File Comments
-// Demonstrates problems with local labels overwriting global labels
-// This should produce "abca" - but produces "abcc" because the local variable containing "c" overrides the global variable containing "a"
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="global-label-problem.prg", type="prg", segments="Program"]
@@ -526,12 +534,24 @@ Score: 510
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problems with local labels overwriting global labels
+// This should produce "abca" - but produces "abcc" because the local variable containing "c" overrides the global variable containing "a"
+  // Global constants and variables
+  // constants
   // Screen pointer and index
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print("a")
     // [1] call print
     // [7] phi from main to print [phi:main->print]
@@ -569,10 +589,14 @@ main: {
     msg1: .text "b"
     .byte 0
 }
+  // code segment
 .segment Code
   // print
 // void print(__zp(2) char *msg)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [8] phi from print print::@2 to print::@1 [phi:print/print::@2->print::@1]
     // [8] phi idx#19 = idx#27 [phi:print/print::@2->print::@1#0] -- register_copy 
@@ -606,8 +630,14 @@ print: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // print1
+// void print1()
 print1: {
+    // constants
+    // variables
+    // variables-zero-page
     // print("c")
     // [15] call print
     // [7] phi from print1 to print [phi:print1->print]
@@ -638,7 +668,23 @@ print1: {
     msg: .text "c"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   msg: .text "a"
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char idx#19 // reg byte x 284.3636363636364
+char idx#27 // reg byte x 125.0
+char idx#7 // reg byte x 1001.0
+char *print::msg#4 // msg zp[2]:002 (0x02) 2002.0
+char *print::msg#5 // msg zp[2]:002 (0x02) 1026.25
+char *print::msg#7 // msg zp[2]:002 (0x02) 101.0
+
+zp[2]:002 (0x02) [ print::msg#5 print::msg#7 print::msg#4 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

@@ -229,8 +229,6 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant struct MOS7360_TED * const TED = (struct MOS7360_TED *)$ff00
 __constant char VISITS[$3e8] = { fill( $3e8, 0) }
-void __start()
-void main()
 unsigned int main::$10
 number main::$12
 number main::$13
@@ -298,7 +296,6 @@ char main::y#6
 char main::y#7
 char main::y#8
 char main::y#9
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -342,7 +339,6 @@ void *memset::str#4
 void *memset::str#5
 void *memset::str#6
 void *memset::str#7
-unsigned int rand()
 unsigned int rand::$0
 unsigned int rand::$1
 unsigned int rand::$2
@@ -604,6 +600,8 @@ Adding NOP phi() at start of memset::@1
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to memset:7 memset:9 memset:11 rand:26 
+Calls in [memset] to 
+Calls in [rand] to 
 
 Created 7 initial phi equivalence classes
 Coalesced [36] main::x#19 = main::x#11
@@ -796,8 +794,6 @@ rand::@return: scope:[rand]  from rand
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
 unsigned int main::$10 // 202.0
 char main::$12 // 202.0
 char main::$13 // 202.0
@@ -825,7 +821,6 @@ char main::y#1 // 101.0
 char main::y#10 // 1804.5
 char main::y#11 // 57.392857142857125
 char main::y#2 // 101.0
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char memset::c#5 // 143.0
 char *memset::dst
@@ -838,7 +833,6 @@ unsigned int memset::num
 void *memset::return
 void *memset::str
 void *memset::str#4
-unsigned int rand()
 unsigned int rand::$0 // 2002.0
 unsigned int rand::$1 // 2002.0
 unsigned int rand::$2 // 2002.0
@@ -901,61 +895,61 @@ Complete equivalence classes
 [ rand::$1 ]
 [ rand::$2 ]
 [ rand::return#0 ]
-Allocated zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
-Allocated zp[1]:4 [ main::x#11 main::x#10 main::x#2 main::x#1 ]
-Allocated zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-Allocated zp[2]:6 [ rand::$0 ]
-Allocated zp[2]:8 [ rand::$1 ]
-Allocated zp[2]:10 [ rand::$2 ]
-Allocated zp[2]:12 [ rand::return#0 ]
-Allocated zp[2]:14 [ main::$29 ]
-Allocated zp[2]:16 [ main::$30 ]
-Allocated zp[2]:18 [ main::$3 ]
-Allocated zp[2]:20 [ main::$6 ]
-Allocated zp[1]:22 [ main::$9 ]
-Allocated zp[2]:23 [ rand::return#2 ]
-Allocated zp[2]:25 [ main::$10 ]
-Allocated zp[1]:27 [ main::$12 ]
-Allocated zp[1]:28 [ main::$13 ]
-Allocated zp[1]:29 [ main::$18 ]
-Allocated zp[2]:30 [ rand_state ]
-Allocated zp[2]:32 [ memset::end#0 ]
-Allocated zp[2]:34 [ main::$24 ]
-Allocated zp[1]:36 [ memset::c#5 ]
-Allocated zp[1]:37 [ main::rnd#0 ]
-Allocated zp[1]:38 [ main::cnt#0 ]
-Allocated zp[2]:39 [ main::$8 ]
-Allocated zp[2]:41 [ main::offset#0 ]
-Allocated zp[2]:43 [ memset::str#4 ]
+Allocated to zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] // 3572.3333333333335
+Allocated to zp[1]:004 (0x04) [ main::x#11 main::x#10 main::x#2 main::x#1 ] // 2067.5
+Allocated to zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ] // 2063.892857142857
+Allocated to zp[2]:006 (0x06) [ rand::$0 ] // 2002.0
+Allocated to zp[2]:008 (0x08) [ rand::$1 ] // 2002.0
+Allocated to zp[2]:010 (0x0a) [ rand::$2 ] // 2002.0
+Allocated to zp[2]:012 (0x0c) [ rand::return#0 ] // 367.33333333333337
+Allocated to zp[2]:014 (0x0e) [ main::$29 ] // 202.0
+Allocated to zp[2]:016 (0x10) [ main::$30 ] // 202.0
+Allocated to zp[2]:018 (0x12) [ main::$3 ] // 202.0
+Allocated to zp[2]:020 (0x14) [ main::$6 ] // 202.0
+Allocated to zp[1]:022 (0x16) [ main::$9 ] // 202.0
+Allocated to zp[2]:023 (0x17) [ rand::return#2 ] // 202.0
+Allocated to zp[2]:025 (0x19) [ main::$10 ] // 202.0
+Allocated to zp[1]:027 (0x1b) [ main::$12 ] // 202.0
+Allocated to zp[1]:028 (0x1c) [ main::$13 ] // 202.0
+Allocated to zp[1]:029 (0x1d) [ main::$18 ] // 202.0
+Allocated to zp[2]:030 (0x1e) [ rand_state ] // 185.40740740740742
+Allocated to zp[2]:032 (0x20) [ memset::end#0 ] // 183.66666666666669
+Allocated to zp[2]:034 (0x22) [ main::$24 ] // 151.5
+Allocated to zp[1]:036 (0x24) [ memset::c#5 ] // 143.0
+Allocated to zp[1]:037 (0x25) [ main::rnd#0 ] // 134.66666666666666
+Allocated to zp[1]:038 (0x26) [ main::cnt#0 ] // 101.0
+Allocated to zp[2]:039 (0x27) [ main::$8 ] // 101.0
+Allocated to zp[2]:041 (0x29) [ main::offset#0 ] // 75.75
+Allocated to zp[2]:043 (0x2b) [ memset::str#4 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] rand_state = 1 [ rand_state ] (  [ rand_state ] { }  ) always clobbers reg byte a 
 Statement [11] *((char *)TED+OFFSET_STRUCT_MOS7360_TED_BG_COLOR) = 0 [ rand_state ] ( main:3 [ rand_state ] { }  ) always clobbers reg byte a 
 Statement [12] *((char *)TED+OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR) = 0 [ rand_state ] ( main:3 [ rand_state ] { }  ) always clobbers reg byte a 
 Statement [14] main::$24 = (unsigned int)main::y#11 [ rand_state main::y#11 main::x#11 main::$24 ] ( main:3 [ rand_state main::y#11 main::x#11 main::$24 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::x#11 main::x#10 main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::x#11 main::x#10 main::x#2 main::x#1 ]
 Statement [15] main::$29 = main::$24 << 2 [ rand_state main::y#11 main::x#11 main::$24 main::$29 ] ( main:3 [ rand_state main::y#11 main::x#11 main::$24 main::$29 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [16] main::$30 = main::$29 + main::$24 [ rand_state main::y#11 main::x#11 main::$30 ] ( main:3 [ rand_state main::y#11 main::x#11 main::$30 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [17] main::$3 = main::$30 << 3 [ rand_state main::y#11 main::x#11 main::$3 ] ( main:3 [ rand_state main::y#11 main::x#11 main::$3 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [18] main::offset#0 = main::$3 + main::x#11 [ rand_state main::y#11 main::x#11 main::offset#0 ] ( main:3 [ rand_state main::y#11 main::x#11 main::offset#0 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [19] main::$6 = VISITS + main::offset#0 [ rand_state main::y#11 main::x#11 main::offset#0 main::$6 ] ( main:3 [ rand_state main::y#11 main::x#11 main::offset#0 main::$6 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [20] *main::$6 = ++ *main::$6 [ rand_state main::y#11 main::x#11 main::offset#0 main::$6 ] ( main:3 [ rand_state main::y#11 main::x#11 main::offset#0 main::$6 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ main::x#11 main::x#10 main::x#2 main::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ main::x#11 main::x#10 main::x#2 main::x#1 ]
 Statement [21] main::cnt#0 = *main::$6 [ rand_state main::y#11 main::x#11 main::offset#0 main::cnt#0 ] ( main:3 [ rand_state main::y#11 main::x#11 main::offset#0 main::cnt#0 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [22] main::$8 = DEFAULT_COLORRAM + main::offset#0 [ rand_state main::y#11 main::x#11 main::cnt#0 main::$8 ] ( main:3 [ rand_state main::y#11 main::x#11 main::cnt#0 main::$8 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:38 [ main::cnt#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:038 (0x26) [ main::cnt#0 ]
 Statement [23] main::$9 = main::cnt#0 & $f [ rand_state main::y#11 main::x#11 main::$8 main::$9 ] ( main:3 [ rand_state main::y#11 main::x#11 main::$8 main::$9 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [24] *main::$8 = FADE[main::$9] [ rand_state main::y#11 main::x#11 ] ( main:3 [ rand_state main::y#11 main::x#11 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [26] rand::return#2 = rand::return#0 [ rand_state main::y#11 main::x#11 rand::return#2 ] ( main:3 [ rand_state main::y#11 main::x#11 rand::return#2 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [27] main::$10 = rand::return#2 [ rand_state main::y#11 main::x#11 main::$10 ] ( main:3 [ rand_state main::y#11 main::x#11 main::$10 ] { }  ) always clobbers reg byte a 
 Statement [37] if(*((char *)TED+OFFSET_STRUCT_MOS7360_TED_RASTER_LO)!=$ff) goto main::@6 [ rand_state main::y#10 main::x#10 ] ( main:3 [ rand_state main::y#10 main::x#10 ] { }  ) always clobbers reg byte a 
 Statement [50] memset::end#0 = (char *)memset::str#4 + $3e8 [ memset::str#4 memset::c#5 memset::end#0 ] ( main:3::memset:6 [ rand_state memset::str#4 memset::c#5 memset::end#0 ] { }  main:3::memset:8 [ rand_state memset::str#4 memset::c#5 memset::end#0 ] { }  main:3::memset:10 [ rand_state memset::str#4 memset::c#5 memset::end#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:36 [ memset::c#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:036 (0x24) [ memset::c#5 ]
 Statement [51] memset::dst#4 = (char *)memset::str#4 [ memset::c#5 memset::end#0 memset::dst#4 ] ( main:3::memset:6 [ rand_state memset::c#5 memset::end#0 memset::dst#4 ] { }  main:3::memset:8 [ rand_state memset::c#5 memset::end#0 memset::dst#4 ] { }  main:3::memset:10 [ rand_state memset::c#5 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
 Statement [53] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#5 memset::end#0 memset::dst#2 ] ( main:3::memset:6 [ rand_state memset::c#5 memset::end#0 memset::dst#2 ] { }  main:3::memset:8 [ rand_state memset::c#5 memset::end#0 memset::dst#2 ] { }  main:3::memset:10 [ rand_state memset::c#5 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [55] *memset::dst#2 = memset::c#5 [ memset::c#5 memset::end#0 memset::dst#2 ] ( main:3::memset:6 [ rand_state memset::c#5 memset::end#0 memset::dst#2 ] { }  main:3::memset:8 [ rand_state memset::c#5 memset::end#0 memset::dst#2 ] { }  main:3::memset:10 [ rand_state memset::c#5 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:36 [ memset::c#5 ]
+Removing always clobbered register reg byte y as potential for zp[1]:036 (0x24) [ memset::c#5 ]
 Statement [57] rand::$0 = rand_state << 7 [ rand_state rand::$0 ] ( main:3::rand:25 [ main::y#11 main::x#11 rand_state rand::$0 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [58] rand_state = rand_state ^ rand::$0 [ rand_state ] ( main:3::rand:25 [ main::y#11 main::x#11 rand_state ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [59] rand::$1 = rand_state >> 9 [ rand_state rand::$1 ] ( main:3::rand:25 [ main::y#11 main::x#11 rand_state rand::$1 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
@@ -991,38 +985,38 @@ Statement [60] rand_state = rand_state ^ rand::$1 [ rand_state ] ( main:3::rand:
 Statement [61] rand::$2 = rand_state << 8 [ rand_state rand::$2 ] ( main:3::rand:25 [ main::y#11 main::x#11 rand_state rand::$2 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [62] rand_state = rand_state ^ rand::$2 [ rand_state ] ( main:3::rand:25 [ main::y#11 main::x#11 rand_state ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
 Statement [63] rand::return#0 = rand_state [ rand_state rand::return#0 ] ( main:3::rand:25 [ main::y#11 main::x#11 rand_state rand::return#0 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ] : zp[1]:5 , reg byte x , 
-Potential registers zp[1]:4 [ main::x#11 main::x#10 main::x#2 main::x#1 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:43 [ memset::str#4 ] : zp[2]:43 , 
-Potential registers zp[1]:36 [ memset::c#5 ] : zp[1]:36 , reg byte x , 
-Potential registers zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:2 , 
-Potential registers zp[2]:30 [ rand_state ] : zp[2]:30 , 
-Potential registers zp[2]:34 [ main::$24 ] : zp[2]:34 , 
-Potential registers zp[2]:14 [ main::$29 ] : zp[2]:14 , 
-Potential registers zp[2]:16 [ main::$30 ] : zp[2]:16 , 
-Potential registers zp[2]:18 [ main::$3 ] : zp[2]:18 , 
-Potential registers zp[2]:41 [ main::offset#0 ] : zp[2]:41 , 
-Potential registers zp[2]:20 [ main::$6 ] : zp[2]:20 , 
-Potential registers zp[1]:38 [ main::cnt#0 ] : zp[1]:38 , reg byte x , reg byte y , 
-Potential registers zp[2]:39 [ main::$8 ] : zp[2]:39 , 
-Potential registers zp[1]:22 [ main::$9 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:23 [ rand::return#2 ] : zp[2]:23 , 
-Potential registers zp[2]:25 [ main::$10 ] : zp[2]:25 , 
-Potential registers zp[1]:37 [ main::rnd#0 ] : zp[1]:37 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:27 [ main::$12 ] : zp[1]:27 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:28 [ main::$13 ] : zp[1]:28 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:29 [ main::$18 ] : zp[1]:29 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:32 [ memset::end#0 ] : zp[2]:32 , 
-Potential registers zp[2]:6 [ rand::$0 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ rand::$1 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ rand::$2 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ rand::return#0 ] : zp[2]:12 , 
+Potential registers zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ] : zp[1]:005 (0x05) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ main::x#11 main::x#10 main::x#2 main::x#1 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[2]:043 (0x2b) [ memset::str#4 ] : zp[2]:043 (0x2b) , 
+Potential registers zp[1]:036 (0x24) [ memset::c#5 ] : zp[1]:036 (0x24) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:030 (0x1e) [ rand_state ] : zp[2]:030 (0x1e) , 
+Potential registers zp[2]:034 (0x22) [ main::$24 ] : zp[2]:034 (0x22) , 
+Potential registers zp[2]:014 (0x0e) [ main::$29 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:016 (0x10) [ main::$30 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:018 (0x12) [ main::$3 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:041 (0x29) [ main::offset#0 ] : zp[2]:041 (0x29) , 
+Potential registers zp[2]:020 (0x14) [ main::$6 ] : zp[2]:020 (0x14) , 
+Potential registers zp[1]:038 (0x26) [ main::cnt#0 ] : zp[1]:038 (0x26) , reg byte x , reg byte y , 
+Potential registers zp[2]:039 (0x27) [ main::$8 ] : zp[2]:039 (0x27) , 
+Potential registers zp[1]:022 (0x16) [ main::$9 ] : zp[1]:022 (0x16) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:023 (0x17) [ rand::return#2 ] : zp[2]:023 (0x17) , 
+Potential registers zp[2]:025 (0x19) [ main::$10 ] : zp[2]:025 (0x19) , 
+Potential registers zp[1]:037 (0x25) [ main::rnd#0 ] : zp[1]:037 (0x25) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:027 (0x1b) [ main::$12 ] : zp[1]:027 (0x1b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:028 (0x1c) [ main::$13 ] : zp[1]:028 (0x1c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:029 (0x1d) [ main::$18 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:032 (0x20) [ memset::end#0 ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:006 (0x06) [ rand::$0 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ rand::$1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ rand::$2 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ rand::return#0 ] : zp[2]:012 (0x0c) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [rand] 2,002: zp[2]:6 [ rand::$0 ] 2,002: zp[2]:8 [ rand::$1 ] 2,002: zp[2]:10 [ rand::$2 ] 367.33: zp[2]:12 [ rand::return#0 ] 202: zp[2]:23 [ rand::return#2 ] 
-Uplift Scope [main] 2,067.5: zp[1]:4 [ main::x#11 main::x#10 main::x#2 main::x#1 ] 2,063.89: zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ] 202: zp[2]:14 [ main::$29 ] 202: zp[2]:16 [ main::$30 ] 202: zp[2]:18 [ main::$3 ] 202: zp[2]:20 [ main::$6 ] 202: zp[1]:22 [ main::$9 ] 202: zp[2]:25 [ main::$10 ] 202: zp[1]:27 [ main::$12 ] 202: zp[1]:28 [ main::$13 ] 202: zp[1]:29 [ main::$18 ] 151.5: zp[2]:34 [ main::$24 ] 134.67: zp[1]:37 [ main::rnd#0 ] 101: zp[1]:38 [ main::cnt#0 ] 101: zp[2]:39 [ main::$8 ] 75.75: zp[2]:41 [ main::offset#0 ] 
-Uplift Scope [memset] 3,572.33: zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] 183.67: zp[2]:32 [ memset::end#0 ] 143: zp[1]:36 [ memset::c#5 ] 0: zp[2]:43 [ memset::str#4 ] 
-Uplift Scope [] 185.41: zp[2]:30 [ rand_state ] 
+Uplift Scope [rand] 2,002: zp[2]:006 (0x06) [ rand::$0 ] 2,002: zp[2]:008 (0x08) [ rand::$1 ] 2,002: zp[2]:010 (0x0a) [ rand::$2 ] 367.33: zp[2]:012 (0x0c) [ rand::return#0 ] 202: zp[2]:023 (0x17) [ rand::return#2 ] 
+Uplift Scope [main] 2,067.5: zp[1]:004 (0x04) [ main::x#11 main::x#10 main::x#2 main::x#1 ] 2,063.89: zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ] 202: zp[2]:014 (0x0e) [ main::$29 ] 202: zp[2]:016 (0x10) [ main::$30 ] 202: zp[2]:018 (0x12) [ main::$3 ] 202: zp[2]:020 (0x14) [ main::$6 ] 202: zp[1]:022 (0x16) [ main::$9 ] 202: zp[2]:025 (0x19) [ main::$10 ] 202: zp[1]:027 (0x1b) [ main::$12 ] 202: zp[1]:028 (0x1c) [ main::$13 ] 202: zp[1]:029 (0x1d) [ main::$18 ] 151.5: zp[2]:034 (0x22) [ main::$24 ] 134.67: zp[1]:037 (0x25) [ main::rnd#0 ] 101: zp[1]:038 (0x26) [ main::cnt#0 ] 101: zp[2]:039 (0x27) [ main::$8 ] 75.75: zp[2]:041 (0x29) [ main::offset#0 ] 
+Uplift Scope [memset] 3,572.33: zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] 183.67: zp[2]:032 (0x20) [ memset::end#0 ] 143: zp[1]:036 (0x24) [ memset::c#5 ] 0: zp[2]:043 (0x2b) [ memset::str#4 ] 
+Uplift Scope [] 185.41: zp[2]:030 (0x1e) [ rand_state ] 
 Uplift Scope [MOS7360_TED] 
 Uplift Scope [MOS6551_ACIA] 
 Uplift Scope [MOS6529_PIO] 
@@ -1031,11 +1025,11 @@ Uplift Scope [PLUS4_ROM_BANKING]
 Uplift Scope [RADIX] 
 Uplift Scope [__start] 
 
-Uplifting [rand] best 8972 combination zp[2]:6 [ rand::$0 ] zp[2]:8 [ rand::$1 ] zp[2]:10 [ rand::$2 ] zp[2]:12 [ rand::return#0 ] zp[2]:23 [ rand::return#2 ] 
-Uplifting [main] best 8092 combination reg byte x [ main::x#11 main::x#10 main::x#2 main::x#1 ] zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ] zp[2]:14 [ main::$29 ] zp[2]:16 [ main::$30 ] zp[2]:18 [ main::$3 ] zp[2]:20 [ main::$6 ] reg byte a [ main::$9 ] zp[2]:25 [ main::$10 ] reg byte a [ main::$12 ] reg byte a [ main::$13 ] zp[1]:29 [ main::$18 ] zp[2]:34 [ main::$24 ] zp[1]:37 [ main::rnd#0 ] zp[1]:38 [ main::cnt#0 ] zp[2]:39 [ main::$8 ] zp[2]:41 [ main::offset#0 ] 
+Uplifting [rand] best 8972 combination zp[2]:006 (0x06) [ rand::$0 ] zp[2]:008 (0x08) [ rand::$1 ] zp[2]:010 (0x0a) [ rand::$2 ] zp[2]:012 (0x0c) [ rand::return#0 ] zp[2]:023 (0x17) [ rand::return#2 ] 
+Uplifting [main] best 8092 combination reg byte x [ main::x#11 main::x#10 main::x#2 main::x#1 ] zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ] zp[2]:014 (0x0e) [ main::$29 ] zp[2]:016 (0x10) [ main::$30 ] zp[2]:018 (0x12) [ main::$3 ] zp[2]:020 (0x14) [ main::$6 ] reg byte a [ main::$9 ] zp[2]:025 (0x19) [ main::$10 ] reg byte a [ main::$12 ] reg byte a [ main::$13 ] zp[1]:029 (0x1d) [ main::$18 ] zp[2]:034 (0x22) [ main::$24 ] zp[1]:037 (0x25) [ main::rnd#0 ] zp[1]:038 (0x26) [ main::cnt#0 ] zp[2]:039 (0x27) [ main::$8 ] zp[2]:041 (0x29) [ main::offset#0 ] 
 Limited combination testing to 100 combinations of 12288 possible.
-Uplifting [memset] best 8073 combination zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:32 [ memset::end#0 ] reg byte x [ memset::c#5 ] zp[2]:43 [ memset::str#4 ] 
-Uplifting [] best 8073 combination zp[2]:30 [ rand_state ] 
+Uplifting [memset] best 8073 combination zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:032 (0x20) [ memset::end#0 ] reg byte x [ memset::c#5 ] zp[2]:043 (0x2b) [ memset::str#4 ] 
+Uplifting [] best 8073 combination zp[2]:030 (0x1e) [ rand_state ] 
 Uplifting [MOS7360_TED] best 8073 combination 
 Uplifting [MOS6551_ACIA] best 8073 combination 
 Uplifting [MOS6529_PIO] best 8073 combination 
@@ -1043,34 +1037,44 @@ Uplifting [MOS7501_PORT] best 8073 combination
 Uplifting [PLUS4_ROM_BANKING] best 8073 combination 
 Uplifting [RADIX] best 8073 combination 
 Uplifting [__start] best 8073 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-Uplifting [main] best 8073 combination zp[1]:5 [ main::y#11 main::y#10 main::y#2 main::y#1 ] 
-Attempting to uplift remaining variables inzp[1]:29 [ main::$18 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ]
+Uplifting [main] best 8073 combination zp[1]:005 (0x05) [ main::y#11 main::y#10 main::y#2 main::y#1 ] 
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::$18 ]
 Uplifting [main] best 8033 combination reg byte a [ main::$18 ] 
-Attempting to uplift remaining variables inzp[1]:37 [ main::rnd#0 ]
+Attempting to uplift remaining variables inzp[1]:037 (0x25) [ main::rnd#0 ]
 Uplifting [main] best 7973 combination reg byte y [ main::rnd#0 ] 
-Attempting to uplift remaining variables inzp[1]:38 [ main::cnt#0 ]
+Attempting to uplift remaining variables inzp[1]:038 (0x26) [ main::cnt#0 ]
 Uplifting [main] best 7953 combination reg byte y [ main::cnt#0 ] 
-Coalescing zero page register [ zp[2]:43 [ memset::str#4 ] ] with [ zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:34 [ main::$24 ] ] with [ zp[2]:16 [ main::$30 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ main::$3 ] ] with [ zp[2]:41 [ main::offset#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:23 [ rand::return#2 ] ] with [ zp[2]:25 [ main::$10 ] ] - score: 1
-Coalescing zero page register [ zp[2]:23 [ rand::return#2 main::$10 ] ] with [ zp[2]:12 [ rand::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:34 [ main::$24 main::$30 ] ] with [ zp[2]:18 [ main::$3 main::offset#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:34 [ main::$24 main::$30 main::$3 main::offset#0 ] ] with [ zp[2]:39 [ main::$8 ] ] - score: 1
-Coalescing zero page register [ zp[2]:34 [ main::$24 main::$30 main::$3 main::offset#0 main::$8 ] ] with [ zp[2]:43 [ memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ] ]
-Coalescing zero page register [ zp[2]:6 [ rand::$0 ] ] with [ zp[2]:32 [ memset::end#0 ] ]
-Allocated (was zp[2]:34) zp[2]:2 [ main::$24 main::$30 main::$3 main::offset#0 main::$8 memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ]
-Allocated (was zp[2]:6) zp[2]:4 [ rand::$0 memset::end#0 ]
-Allocated (was zp[1]:5) zp[1]:6 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-Allocated (was zp[2]:8) zp[2]:7 [ rand::$1 ]
-Allocated (was zp[2]:10) zp[2]:9 [ rand::$2 ]
-Allocated (was zp[2]:23) zp[2]:11 [ rand::return#2 main::$10 rand::return#0 ]
-Allocated (was zp[2]:14) zp[2]:13 [ main::$29 ]
-Allocated (was zp[2]:20) zp[2]:15 [ main::$6 ]
-Allocated (was zp[2]:30) zp[2]:17 [ rand_state ]
+Coalescing zero page register [ zp[2]:043 (0x2b) [ memset::str#4 ] ] with [ zp[2]:002 (0x02) [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:034 (0x22) [ main::$24 ] ] with [ zp[2]:016 (0x10) [ main::$30 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ main::$3 ] ] with [ zp[2]:041 (0x29) [ main::offset#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:023 (0x17) [ rand::return#2 ] ] with [ zp[2]:025 (0x19) [ main::$10 ] ] - score: 1
+Coalescing zero page register [ zp[2]:023 (0x17) [ rand::return#2 main::$10 ] ] with [ zp[2]:012 (0x0c) [ rand::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:034 (0x22) [ main::$24 main::$30 ] ] with [ zp[2]:018 (0x12) [ main::$3 main::offset#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:034 (0x22) [ main::$24 main::$30 main::$3 main::offset#0 ] ] with [ zp[2]:039 (0x27) [ main::$8 ] ] - score: 1
+Coalescing zero page register [ zp[2]:034 (0x22) [ main::$24 main::$30 main::$3 main::offset#0 main::$8 ] ] with [ zp[2]:043 (0x2b) [ memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ] ]
+Coalescing zero page register [ zp[2]:006 (0x06) [ rand::$0 ] ] with [ zp[2]:032 (0x20) [ memset::end#0 ] ]
+Re-allocated zp[2]:034 (0x22) to zp[2]:002 (0x02) [ main::$24 main::$30 main::$3 main::offset#0 main::$8 memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ] // 4304.583333333334
+Re-allocated zp[2]:006 (0x06) to zp[2]:004 (0x04) [ rand::$0 memset::end#0 ] // 2185.6666666666665
+Re-allocated zp[1]:005 (0x05) to zp[1]:006 (0x06) [ main::y#11 main::y#10 main::y#2 main::y#1 ] // 2063.892857142857
+Re-allocated zp[2]:008 (0x08) to zp[2]:007 (0x07) [ rand::$1 ] // 2002.0
+Re-allocated zp[2]:010 (0x0a) to zp[2]:009 (0x09) [ rand::$2 ] // 2002.0
+Re-allocated zp[2]:023 (0x17) to zp[2]:011 (0x0b) [ rand::return#2 main::$10 rand::return#0 ] // 771.3333333333334
+Re-allocated zp[2]:014 (0x0e) to zp[2]:013 (0x0d) [ main::$29 ] // 202.0
+Re-allocated zp[2]:020 (0x14) to zp[2]:015 (0x0f) [ main::$6 ] // 202.0
+Re-allocated zp[2]:030 (0x1e) to zp[2]:017 (0x11) [ rand_state ] // 185.40740740740742
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 16 / Plus/4 executable PRG file
+.file [name="plus4-randomwalk.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1001]
+.segmentdef Code [start=$100d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 // Random walk with color fading for Commodore Plus/4 / C16
 /// @file
@@ -1085,30 +1089,29 @@ ASSEMBLER BEFORE OPTIMIZATION
 ///
 /// https://www.karlstechnology.com/commodore/TED7360-datasheet.pdf
 /// http://mclauchlan.site.net.au/scott/C=Hacking/C-Hacking12/gfx.html
-  // Upstart
-  // Commodore 16 / Plus/4 executable PRG file
-.file [name="plus4-randomwalk.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1001]
-.segmentdef Code [start=$100d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
-  .const OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
-  .const OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
+  .label OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
+  .label OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
   /// Default address of screen luminance/color matrix
   .label DEFAULT_COLORRAM = $800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $c00
   /// The TED chip controlling video and sound on the Plus/4 and Commodore 16
   .label TED = $ff00
+  // variables
+  // variables-zero-page
   // The random state variable
   .label rand_state = $11
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -1132,17 +1135,23 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
-    .label __3 = 2
-    .label __6 = $f
-    .label __8 = 2
-    .label __10 = $b
-    .label __24 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__3 = 2
+    .label main__6 = $f
+    .label main__8 = 2
+    .label main__10 = $b
+    .label main__24 = 2
     .label offset = 2
     .label y = 6
-    .label __29 = $d
-    .label __30 = 2
+    .label main__29 = $d
+    .label main__30 = 2
     // [6] call memset
     // [49] phi from main to memset [phi:main->memset]
   memset_from_main:
@@ -1210,33 +1219,33 @@ main: {
   __b2:
     // [14] main::$24 = (unsigned int)main::y#11 -- vwuz1=_word_vbuz2 
     lda.z y
-    sta.z __24
+    sta.z main__24
     lda #0
-    sta.z __24+1
+    sta.z main__24+1
     // [15] main::$29 = main::$24 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __24
+    lda.z main__24
     asl
-    sta.z __29
-    lda.z __24+1
+    sta.z main__29
+    lda.z main__24+1
     rol
-    sta.z __29+1
-    asl.z __29
-    rol.z __29+1
+    sta.z main__29+1
+    asl.z main__29
+    rol.z main__29+1
     // [16] main::$30 = main::$29 + main::$24 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __30
-    adc.z __29
-    sta.z __30
-    lda.z __30+1
-    adc.z __29+1
-    sta.z __30+1
+    lda.z main__30
+    adc.z main__29
+    sta.z main__30
+    lda.z main__30+1
+    adc.z main__29+1
+    sta.z main__30+1
     // [17] main::$3 = main::$30 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
     // [18] main::offset#0 = main::$3 + main::x#11 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
@@ -1249,29 +1258,29 @@ main: {
     lda.z offset
     clc
     adc #<VISITS
-    sta.z __6
+    sta.z main__6
     lda.z offset+1
     adc #>VISITS
-    sta.z __6+1
+    sta.z main__6+1
     // [20] *main::$6 = ++ *main::$6 -- _deref_pbuz1=_inc__deref_pbuz1 
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     clc
     adc #1
     ldy #0
-    sta (__6),y
+    sta (main__6),y
     // [21] main::cnt#0 = *main::$6 -- vbuyy=_deref_pbuz1 
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     tay
     // [22] main::$8 = DEFAULT_COLORRAM + main::offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<DEFAULT_COLORRAM
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>DEFAULT_COLORRAM
-    sta.z __8+1
+    sta.z main__8+1
     // [23] main::$9 = main::cnt#0 & $f -- vbuaa=vbuyy_band_vbuc1 
     tya
     and #$f
@@ -1279,7 +1288,7 @@ main: {
     tay
     lda FADE,y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // [25] call rand
     jsr rand
     // [26] rand::return#2 = rand::return#0
@@ -1288,7 +1297,7 @@ main: {
   __b13:
     // [27] main::$10 = rand::return#2
     // [28] main::rnd#0 = byte1  main::$10 -- vbuyy=_byte1_vwuz1 
-    ldy.z __10+1
+    ldy.z main__10+1
     // [29] main::$12 = main::rnd#0 & $80 -- vbuaa=vbuyy_band_vbuc1 
     tya
     and #$80
@@ -1414,10 +1423,15 @@ main: {
   __b17:
     jmp __b6_from___b17
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = 4
     .label dst = 2
     .label str = 2
@@ -1465,56 +1479,62 @@ memset: {
   !:
     jmp __b2_from___b3
 }
+  // code segment
+.segment Code
   // rand
 // Returns a pseudo-random number in the range of 0 to RAND_MAX (65535)
 // Uses an xorshift pseudorandom number generator that hits all different values
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
+// __zp($b) unsigned int rand()
 rand: {
-    .label __0 = 4
-    .label __1 = 7
-    .label __2 = 9
+    // constants
+    // variables
+    // variables-zero-page
+    .label rand__0 = 4
+    .label rand__1 = 7
+    .label rand__2 = 9
     .label return = $b
     // [57] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
     lda.z rand_state+1
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // [58] rand_state = rand_state ^ rand::$0 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // [59] rand::$1 = rand_state >> 9 -- vwuz1=vwuz2_ror_9 
     lda.z rand_state+1
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // [60] rand_state = rand_state ^ rand::$1 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // [61] rand::$2 = rand_state << 8 -- vwuz1=vwuz2_rol_8 
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // [62] rand_state = rand_state ^ rand::$2 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // [63] rand::return#0 = rand_state -- vwuz1=vwuz2 
     lda.z rand_state
@@ -1527,12 +1547,14 @@ rand: {
     // [64] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Colors to fade up/down when visiting a char multiple times
   FADE: .byte 2, $12, $22, $32, $42, $52, $62, $72, $76, $66, $56, $46, $36, $26, $16, 6
+.segment Data
   // The number of times each character has been visited
   VISITS: .fill $3e8, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -1641,23 +1663,21 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant struct MOS7360_TED * const TED = (struct MOS7360_TED *) 65280
 __constant char VISITS[$3e8] = { fill( $3e8, 0) }
-void __start()
-void main()
-unsigned int main::$10 // zp[2]:11 202.0
+unsigned int main::$10 // zp[2]:011 (0x0b) 202.0
 char main::$12 // reg byte a 202.0
 char main::$13 // reg byte a 202.0
 char main::$18 // reg byte a 202.0
-unsigned int main::$24 // zp[2]:2 151.5
-unsigned int main::$29 // zp[2]:13 202.0
-unsigned int main::$3 // zp[2]:2 202.0
-unsigned int main::$30 // zp[2]:2 202.0
-char *main::$6 // zp[2]:15 202.0
-char *main::$8 // zp[2]:2 101.0
+unsigned int main::$24 // zp[2]:002 (0x02) 151.5
+unsigned int main::$29 // zp[2]:013 (0x0d) 202.0
+unsigned int main::$3 // zp[2]:002 (0x02) 202.0
+unsigned int main::$30 // zp[2]:002 (0x02) 202.0
+char *main::$6 // zp[2]:015 (0x0f) 202.0
+char *main::$8 // zp[2]:002 (0x02) 101.0
 char main::$9 // reg byte a 202.0
 char main::cnt
 char main::cnt#0 // reg byte y 101.0
 unsigned int main::offset
-unsigned int main::offset#0 // offset zp[2]:2 75.75
+unsigned int main::offset#0 // offset zp[2]:002 (0x02) 75.75
 char main::rnd
 char main::rnd#0 // reg byte y 134.66666666666666
 char main::x
@@ -1666,54 +1686,46 @@ char main::x#10 // reg byte x 1804.5
 char main::x#11 // reg byte x 60.99999999999998
 char main::x#2 // reg byte x 101.0
 char main::y
-char main::y#1 // y zp[1]:6 101.0
-char main::y#10 // y zp[1]:6 1804.5
-char main::y#11 // y zp[1]:6 57.392857142857125
-char main::y#2 // y zp[1]:6 101.0
-void * memset(void *str , char c , unsigned int num)
+char main::y#1 // y zp[1]:006 (0x06) 101.0
+char main::y#10 // y zp[1]:006 (0x06) 1804.5
+char main::y#11 // y zp[1]:006 (0x06) 57.392857142857125
+char main::y#2 // y zp[1]:006 (0x06) 101.0
 char memset::c
 char memset::c#5 // reg byte x 143.0
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 2002.0
-char *memset::dst#2 // dst zp[2]:2 1368.3333333333335
-char *memset::dst#4 // dst zp[2]:2 202.0
+char *memset::dst#1 // dst zp[2]:002 (0x02) 2002.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 1368.3333333333335
+char *memset::dst#4 // dst zp[2]:002 (0x02) 202.0
 char *memset::end
-char *memset::end#0 // end zp[2]:4 183.66666666666669
+char *memset::end#0 // end zp[2]:004 (0x04) 183.66666666666669
 unsigned int memset::num
 void *memset::return
 void *memset::str
-void *memset::str#4 // str zp[2]:2
-unsigned int rand()
-unsigned int rand::$0 // zp[2]:4 2002.0
-unsigned int rand::$1 // zp[2]:7 2002.0
-unsigned int rand::$2 // zp[2]:9 2002.0
+void *memset::str#4 // str zp[2]:002 (0x02)
+unsigned int rand::$0 // zp[2]:004 (0x04) 2002.0
+unsigned int rand::$1 // zp[2]:007 (0x07) 2002.0
+unsigned int rand::$2 // zp[2]:009 (0x09) 2002.0
 unsigned int rand::return
-unsigned int rand::return#0 // return zp[2]:11 367.33333333333337
-unsigned int rand::return#2 // return zp[2]:11 202.0
-__loadstore volatile unsigned int rand_state // zp[2]:17 185.40740740740742
+unsigned int rand::return#0 // return zp[2]:011 (0x0b) 367.33333333333337
+unsigned int rand::return#2 // return zp[2]:011 (0x0b) 202.0
+__loadstore volatile unsigned int rand_state // zp[2]:017 (0x11) 185.40740740740742
 
-zp[1]:6 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-reg byte x [ main::x#11 main::x#10 main::x#2 main::x#1 ]
-reg byte x [ memset::c#5 ]
-zp[2]:17 [ rand_state ]
-zp[2]:2 [ main::$24 main::$30 main::$3 main::offset#0 main::$8 memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ]
-zp[2]:13 [ main::$29 ]
-zp[2]:15 [ main::$6 ]
-reg byte y [ main::cnt#0 ]
-reg byte a [ main::$9 ]
-zp[2]:11 [ rand::return#2 main::$10 rand::return#0 ]
-reg byte y [ main::rnd#0 ]
-reg byte a [ main::$12 ]
-reg byte a [ main::$13 ]
-reg byte a [ main::$18 ]
-zp[2]:4 [ rand::$0 memset::end#0 ]
-zp[2]:7 [ rand::$1 ]
-zp[2]:9 [ rand::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6463
 
+  // Upstart
+  // Commodore 16 / Plus/4 executable PRG file
+.file [name="plus4-randomwalk.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1001]
+.segmentdef Code [start=$100d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 // Random walk with color fading for Commodore Plus/4 / C16
 /// @file
@@ -1728,30 +1740,29 @@ Score: 6463
 ///
 /// https://www.karlstechnology.com/commodore/TED7360-datasheet.pdf
 /// http://mclauchlan.site.net.au/scott/C=Hacking/C-Hacking12/gfx.html
-  // Upstart
-  // Commodore 16 / Plus/4 executable PRG file
-.file [name="plus4-randomwalk.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1001]
-.segmentdef Code [start=$100d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
-  .const OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
-  .const OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
+  .label OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
+  .label OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
   /// Default address of screen luminance/color matrix
   .label DEFAULT_COLORRAM = $800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $c00
   /// The TED chip controlling video and sound on the Plus/4 and Commodore 16
   .label TED = $ff00
+  // variables
+  // variables-zero-page
   // The random state variable
   .label rand_state = $11
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile unsigned int rand_state = 1
     // [1] rand_state = 1 -- vwuz1=vwuc1 
@@ -1768,17 +1779,23 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
-    .label __3 = 2
-    .label __6 = $f
-    .label __8 = 2
-    .label __10 = $b
-    .label __24 = 2
+    // constants
+    // variables
+    // variables-zero-page
+    .label main__3 = 2
+    .label main__6 = $f
+    .label main__8 = 2
+    .label main__10 = $b
+    .label main__24 = 2
     .label offset = 2
     .label y = 6
-    .label __29 = $d
-    .label __30 = 2
+    .label main__29 = $d
+    .label main__30 = 2
     // memset(DEFAULT_SCREEN, 0xa0, 1000)
     // [6] call memset
     // [49] phi from main to memset [phi:main->memset]
@@ -1836,33 +1853,33 @@ main: {
     // (unsigned int)y*40
     // [14] main::$24 = (unsigned int)main::y#11 -- vwuz1=_word_vbuz2 
     lda.z y
-    sta.z __24
+    sta.z main__24
     lda #0
-    sta.z __24+1
+    sta.z main__24+1
     // [15] main::$29 = main::$24 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __24
+    lda.z main__24
     asl
-    sta.z __29
-    lda.z __24+1
+    sta.z main__29
+    lda.z main__24+1
     rol
-    sta.z __29+1
-    asl.z __29
-    rol.z __29+1
+    sta.z main__29+1
+    asl.z main__29
+    rol.z main__29+1
     // [16] main::$30 = main::$29 + main::$24 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __30
-    adc.z __29
-    sta.z __30
-    lda.z __30+1
-    adc.z __29+1
-    sta.z __30+1
+    lda.z main__30
+    adc.z main__29
+    sta.z main__30
+    lda.z main__30+1
+    adc.z main__29+1
+    sta.z main__30+1
     // [17] main::$3 = main::$30 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
     // unsigned int offset = (unsigned int)y*40+x
     // [18] main::offset#0 = main::$3 + main::x#11 -- vwuz1=vwuz1_plus_vbuxx 
     txa
@@ -1877,29 +1894,29 @@ main: {
     lda.z offset
     clc
     adc #<VISITS
-    sta.z __6
+    sta.z main__6
     lda.z offset+1
     adc #>VISITS
-    sta.z __6+1
+    sta.z main__6+1
     // char cnt = ++*(VISITS+offset)
     // [20] *main::$6 = ++ *main::$6 -- _deref_pbuz1=_inc__deref_pbuz1 
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     clc
     adc #1
-    sta (__6),y
+    sta (main__6),y
     // [21] main::cnt#0 = *main::$6 -- vbuyy=_deref_pbuz1 
-    lda (__6),y
+    lda (main__6),y
     tay
     // DEFAULT_COLORRAM+offset
     // [22] main::$8 = DEFAULT_COLORRAM + main::offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<DEFAULT_COLORRAM
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>DEFAULT_COLORRAM
-    sta.z __8+1
+    sta.z main__8+1
     // cnt&0xf
     // [23] main::$9 = main::cnt#0 & $f -- vbuaa=vbuyy_band_vbuc1 
     tya
@@ -1909,7 +1926,7 @@ main: {
     tay
     lda FADE,y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // rand()
     // [25] call rand
     jsr rand
@@ -1918,7 +1935,7 @@ main: {
     // [27] main::$10 = rand::return#2
     // char rnd = BYTE1(rand())
     // [28] main::rnd#0 = byte1  main::$10 -- vbuyy=_byte1_vwuz1 
-    ldy.z __10+1
+    ldy.z main__10+1
     // rnd & 0x80
     // [29] main::$12 = main::rnd#0 & $80 -- vbuaa=vbuyy_band_vbuc1 
     tya
@@ -2026,10 +2043,15 @@ main: {
     // [48] phi from main::@5 to main::@17 [phi:main::@5->main::@17]
     // main::@17
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = 4
     .label dst = 2
     .label str = 2
@@ -2075,15 +2097,21 @@ memset: {
   !:
     jmp __b2
 }
+  // code segment
+.segment Code
   // rand
 // Returns a pseudo-random number in the range of 0 to RAND_MAX (65535)
 // Uses an xorshift pseudorandom number generator that hits all different values
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
+// __zp($b) unsigned int rand()
 rand: {
-    .label __0 = 4
-    .label __1 = 7
-    .label __2 = 9
+    // constants
+    // variables
+    // variables-zero-page
+    .label rand__0 = 4
+    .label rand__1 = 7
+    .label rand__2 = 9
     .label return = $b
     // rand_state << 7
     // [57] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
@@ -2091,45 +2119,45 @@ rand: {
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // rand_state ^= rand_state << 7
     // [58] rand_state = rand_state ^ rand::$0 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // rand_state >> 9
     // [59] rand::$1 = rand_state >> 9 -- vwuz1=vwuz2_ror_9 
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // rand_state ^= rand_state >> 9
     // [60] rand_state = rand_state ^ rand::$1 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // rand_state << 8
     // [61] rand::$2 = rand_state << 8 -- vwuz1=vwuz2_rol_8 
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // rand_state ^= rand_state << 8
     // [62] rand_state = rand_state ^ rand::$2 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // return rand_state;
     // [63] rand::return#0 = rand_state -- vwuz1=vwuz2 
@@ -2142,10 +2170,62 @@ rand: {
     // [64] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Colors to fade up/down when visiting a char multiple times
   FADE: .byte 2, $12, $22, $32, $42, $52, $62, $72, $76, $66, $56, $46, $36, $26, $16, 6
+.segment Data
   // The number of times each character has been visited
   VISITS: .fill $3e8, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::$10 // zp[2]:011 (0x0b) 202.0
+char main::$12 // reg byte a 202.0
+char main::$13 // reg byte a 202.0
+char main::$18 // reg byte a 202.0
+unsigned int main::$24 // zp[2]:002 (0x02) 151.5
+unsigned int main::$29 // zp[2]:013 (0x0d) 202.0
+unsigned int main::$3 // zp[2]:002 (0x02) 202.0
+unsigned int main::$30 // zp[2]:002 (0x02) 202.0
+char *main::$6 // zp[2]:015 (0x0f) 202.0
+char *main::$8 // zp[2]:002 (0x02) 101.0
+char main::$9 // reg byte a 202.0
+char main::cnt#0 // reg byte y 101.0
+unsigned int main::offset#0 // offset zp[2]:002 (0x02) 75.75
+char main::rnd#0 // reg byte y 134.66666666666666
+char main::x#1 // reg byte x 101.0
+char main::x#10 // reg byte x 1804.5
+char main::x#11 // reg byte x 60.99999999999998
+char main::x#2 // reg byte x 101.0
+char main::y#1 // y zp[1]:006 (0x06) 101.0
+char main::y#10 // y zp[1]:006 (0x06) 1804.5
+char main::y#11 // y zp[1]:006 (0x06) 57.392857142857125
+char main::y#2 // y zp[1]:006 (0x06) 101.0
+char memset::c#5 // reg byte x 143.0
+char *memset::dst#1 // dst zp[2]:002 (0x02) 2002.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 1368.3333333333335
+char *memset::dst#4 // dst zp[2]:002 (0x02) 202.0
+char *memset::end#0 // end zp[2]:004 (0x04) 183.66666666666669
+void *memset::str#4 // str zp[2]:002 (0x02)
+unsigned int rand::$0 // zp[2]:004 (0x04) 2002.0
+unsigned int rand::$1 // zp[2]:007 (0x07) 2002.0
+unsigned int rand::$2 // zp[2]:009 (0x09) 2002.0
+unsigned int rand::return#0 // return zp[2]:011 (0x0b) 367.33333333333337
+unsigned int rand::return#2 // return zp[2]:011 (0x0b) 202.0
+__loadstore volatile unsigned int rand_state // zp[2]:017 (0x11) 185.40740740740742
+
+zp[1]:006 (0x06) [ main::y#11 main::y#10 main::y#2 main::y#1 ]
+zp[2]:017 (0x11) [ rand_state ]
+zp[2]:002 (0x02) [ main::$24 main::$30 main::$3 main::offset#0 main::$8 memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:013 (0x0d) [ main::$29 ]
+zp[2]:015 (0x0f) [ main::$6 ]
+zp[2]:011 (0x0b) [ rand::return#2 main::$10 rand::return#0 ]
+zp[2]:004 (0x04) [ rand::$0 memset::end#0 ]
+zp[2]:007 (0x07) [ rand::$1 ]
+zp[2]:009 (0x09) [ rand::$2 ]
+
+Maximum zeropage register consumed: 17 (0x11)
+
 

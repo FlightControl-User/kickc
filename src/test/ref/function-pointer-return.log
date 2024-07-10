@@ -76,22 +76,18 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall char fn1()
 __constant char * const fn1::BORDER_COLOR = (char *)$d020
 __constant char fn1::OFFSET_STACK_RETURN_0 = 0
 char fn1::return
 char fn1::return#0
 char fn1::return#1
 char fn1::return#2
-__stackcall char fn2()
 __constant char * const fn2::BG_COLOR = (char *)$d021
 __constant char fn2::OFFSET_STACK_RETURN_0 = 0
 char fn2::return
 char fn2::return#0
 char fn2::return#1
 char fn2::return#2
-void main()
 number main::$0
 bool main::$1
 __constant char * const main::SCREEN = (char *)$400
@@ -164,6 +160,9 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@5
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [fn2] to 
+Calls in [fn1] to 
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [16] main::i#7 = main::i#1
@@ -216,13 +215,10 @@ main::@4: scope:[main]  from main::@2 main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall char fn1()
 char fn1::return
 char fn1::return#0 // 4.0
-__stackcall char fn2()
 char fn2::return
 char fn2::return#0 // 4.0
-void main()
 char main::$0 // 22.0
 char (*main::f)()
 char (*main::f#3)()
@@ -242,41 +238,39 @@ Complete equivalence classes
 [ fn2::return#0 ]
 [ fn1::return#0 ]
 [ main::$0 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$0 ]
-Allocated zp[1]:4 [ fn2::return#0 ]
-Allocated zp[1]:5 [ fn1::return#0 ]
-Allocated zp[2]:6 [ main::f#3 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 27.5
+Allocated to zp[1]:003 (0x03) [ main::$0 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ fn2::return#0 ] // 4.0
+Allocated to zp[1]:005 (0x05) [ fn1::return#0 ] // 4.0
+Allocated to zp[2]:006 (0x06) [ main::f#3 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] stackidx(char,fn2::OFFSET_STACK_RETURN_0) = fn2::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
 Statement [6] stackidx(char,fn1::OFFSET_STACK_RETURN_0) = fn1::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
 Statement [15] *main::SCREEN = (char)main::f#3 [ main::i#1 ] (  [ main::i#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [2] stackidx(char,fn2::OFFSET_STACK_RETURN_0) = fn2::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
 Statement [6] stackidx(char,fn1::OFFSET_STACK_RETURN_0) = fn1::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
 Statement [11] main::$0 = main::i#1 & 1 [ main::i#1 main::$0 ] (  [ main::i#1 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [15] *main::SCREEN = (char)main::f#3 [ main::i#1 ] (  [ main::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:6 [ main::f#3 ] : zp[2]:6 , 
-Potential registers zp[1]:4 [ fn2::return#0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ fn1::return#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ main::f#3 ] : zp[2]:006 (0x06) , 
+Potential registers zp[1]:004 (0x04) [ fn2::return#0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ fn1::return#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$0 ] 0: zp[2]:6 [ main::f#3 ] 
-Uplift Scope [fn1] 4: zp[1]:5 [ fn1::return#0 ] 
-Uplift Scope [fn2] 4: zp[1]:4 [ fn2::return#0 ] 
+Uplift Scope [main] 27.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$0 ] 0: zp[2]:006 (0x06) [ main::f#3 ] 
+Uplift Scope [fn1] 4: zp[1]:005 (0x05) [ fn1::return#0 ] 
+Uplift Scope [fn2] 4: zp[1]:004 (0x04) [ fn2::return#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 639 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] zp[2]:6 [ main::f#3 ] 
+Uplifting [main] best 639 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] zp[2]:006 (0x06) [ main::f#3 ] 
 Uplifting [fn1] best 633 combination reg byte a [ fn1::return#0 ] 
 Uplifting [fn2] best 627 combination reg byte a [ fn2::return#0 ] 
 Uplifting [] best 627 combination 
-Allocated (was zp[2]:6) zp[2]:2 [ main::f#3 ]
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ main::f#3 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating and assigning pointers to non-args return with function value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-return.prg", type="prg", segments="Program"]
@@ -286,13 +280,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Tests creating and assigning pointers to non-args return with function value
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn2
+// __register(A) char fn2()
 fn2: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // [0] *fn2::BG_COLOR = ++ *fn2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     // [1] fn2::return#0 = *fn2::BG_COLOR -- vbuaa=_deref_pbuc1 
@@ -306,10 +311,16 @@ fn2: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// __register(A) char fn1()
 fn1: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [4] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
     // [5] fn1::return#0 = *fn1::BORDER_COLOR -- vbuaa=_deref_pbuc1 
@@ -323,9 +334,15 @@ fn1: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label f = 2
     // [9] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -376,7 +393,8 @@ main: {
     // [9] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -401,37 +419,28 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant unsigned int STACK_BASE = $103
-__stackcall char fn1()
 __constant char * const fn1::BORDER_COLOR = (char *) 53280
 __constant char fn1::OFFSET_STACK_RETURN_0 = 0
 char fn1::return
 char fn1::return#0 // reg byte a 4.0
-__stackcall char fn2()
 __constant char * const fn2::BG_COLOR = (char *) 53281
 __constant char fn2::OFFSET_STACK_RETURN_0 = 0
 char fn2::return
 char fn2::return#0 // reg byte a 4.0
-void main()
 char main::$0 // reg byte a 22.0
 __constant char * const main::SCREEN = (char *) 1024
 char (*main::f)()
-char (*main::f#3)() // f zp[2]:2
+char (*main::f#3)() // f zp[2]:002 (0x02)
 char main::i
 char main::i#1 // reg byte x 5.5
 char main::i#2 // reg byte x 22.0
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::f#3 ]
-reg byte a [ fn2::return#0 ]
-reg byte a [ fn1::return#0 ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 501
 
-  // File Comments
-// Tests creating and assigning pointers to non-args return with function value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-return.prg", type="prg", segments="Program"]
@@ -441,13 +450,24 @@ Score: 501
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Tests creating and assigning pointers to non-args return with function value
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn2
+// __register(A) char fn2()
 fn2: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // (*BG_COLOR)++;
     // [0] *fn2::BG_COLOR = ++ *fn2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -462,10 +482,16 @@ fn2: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// __register(A) char fn1()
 fn1: {
+    // constants
     .const OFFSET_STACK_RETURN_0 = 0
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // (*BORDER_COLOR)++;
     // [4] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
@@ -480,9 +506,15 @@ fn1: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label f = 2
     // [9] phi from main to main::@1 [phi:main->main::@1]
     // [9] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -527,5 +559,20 @@ main: {
     // [9] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#0] -- register_copy 
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char fn1::return#0 // reg byte a 4.0
+char fn2::return#0 // reg byte a 4.0
+char main::$0 // reg byte a 22.0
+char (*main::f#3)() // f zp[2]:002 (0x02)
+char main::i#1 // reg byte x 5.5
+char main::i#2 // reg byte x 22.0
+
+zp[2]:002 (0x02) [ main::f#3 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

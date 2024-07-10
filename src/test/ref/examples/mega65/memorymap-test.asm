@@ -1,14 +1,4 @@
-// Test the MAP instruction for remapping memory
-// See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
-// See Appendix G in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf for a description of the CPU memory remapper of the MEGA65.
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-.cpu _45gs02
-  // MEGA65 platform PRG executable starting in MEGA65 mode.
+  .cpu _45gs02// MEGA65 platform PRG executable starting in MEGA65 mode.
 .file [name="memorymap-test.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$2001]
@@ -19,156 +9,31 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
+    // File Comments
+// Test the MAP instruction for remapping memory
+// See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
+// See Appendix G in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf for a description of the CPU memory remapper of the MEGA65.
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+
+    // constants
   /// Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
-  .const MEMORYBLOCK_4000 = 4
+  .label MEMORYBLOCK_4000 = 4
   /// Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
-  .const MEMORYBLOCK_8000 = $10
+  .label MEMORYBLOCK_8000 = $10
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
+
+    // variables
+
+    // code segment
 .segment Code
-main: {
-    .label BLOCK_4000 = $4000
-    .label BLOCK_8000 = $8000
-    // memoryRemapBlock(0x40, 0x100)
-  // Remap [$4000-$5fff] to point to [$10000-$11fff]
-    ldx #$40
-    jsr memoryRemapBlock
-    // BLOCK_4000[0] = '-'
-    // Put '-', '*' into $10000
-    ldz #'-'
-    stz BLOCK_4000
-    // BLOCK_4000[1] = '*'
-    ldz #'*'
-    stz BLOCK_4000+1
-    // memoryRemapBlock(0x80, 0x100)
-  // Remap [$8000-$9fff] to point to [$10000-$11fff]
-    ldx #$80
-    jsr memoryRemapBlock
-    // BLOCK_8000[2] = '-'
-    // Put '-', '*' into $10002
-    ldz #'-'
-    stz BLOCK_8000+2
-    // BLOCK_8000[3] = '*'
-    ldz #'*'
-    stz BLOCK_8000+3
-    // memoryRemap(MEMORYBLOCK_4000|MEMORYBLOCK_8000, 0x0c0, 0x080)
-  // Remap [$4000-$5fff] and [$8000-$9fff] to both point to [$10000-$11fff] (notice usage of page offsets)
-    lda #<$80
-    sta.z memoryRemap.upperPageOffset
-    lda #>$80
-    sta.z memoryRemap.upperPageOffset+1
-    ldz #MEMORYBLOCK_4000|MEMORYBLOCK_8000
-    lda #<$c0
-    sta.z memoryRemap.lowerPageOffset
-    lda #>$c0
-    sta.z memoryRemap.lowerPageOffset+1
-    jsr memoryRemap
-    // BLOCK_8000[4] = BLOCK_4000[2]
-    // Put '-', '*' into $10004 in a convoluted way
-    lda BLOCK_4000+2
-    sta BLOCK_8000+4
-    // BLOCK_4000[5] = BLOCK_8000[1]
-    lda BLOCK_8000+1
-    sta BLOCK_4000+5
-    ldx #0
-  // copy the resulting values onto the screen - it should show '-*-*-*'
-  __b1:
-    // for(char i=0;i<6;i++)
-    cpx #6
-    bcc __b2
-    // memoryRemap256M(MEMORYBLOCK_4000, 0xff800-0x00040, 0)
-  // Remap [$4000-$5fff] to point to [$ff80000-$ff81fff] COLORRAM! (notice usage of page offsets)
-    ldx #MEMORYBLOCK_4000
-    lda #<$ff800-$40
-    sta.z memoryRemap256M.lowerPageOffset
-    lda #>$ff800-$40
-    sta.z memoryRemap256M.lowerPageOffset+1
-    lda #<$ff800-$40>>$10
-    sta.z memoryRemap256M.lowerPageOffset+2
-    lda #>$ff800-$40>>$10
-    sta.z memoryRemap256M.lowerPageOffset+3
-    jsr memoryRemap256M
-    ldx #0
-  // Put colors in the upper screen line
-  __b4:
-    // for( char i=0; i<16; i++)
-    cpx #$10
-    bcc __b5
-    // memoryRemap256M(0, 0, 0)
-  // Remap [$4000-$5fff] back to normal memory!
-    ldx #0
-    txa
-    sta.z memoryRemap256M.lowerPageOffset
-    sta.z memoryRemap256M.lowerPageOffset+1
-    sta.z memoryRemap256M.lowerPageOffset+2
-    sta.z memoryRemap256M.lowerPageOffset+3
-    jsr memoryRemap256M
-    // }
-    rts
-  __b5:
-    // 0x40+i
-    txa
-    clc
-    adc #$40
-    // BLOCK_4000[i] = 0x40+i
-    sta BLOCK_4000,x
-    // for( char i=0; i<16; i++)
-    inx
-    jmp __b4
-  __b2:
-    // (DEFAULT_SCREEN+80-6)[i] = BLOCK_4000[i]
-    lda BLOCK_4000,x
-    sta DEFAULT_SCREEN+$50-6,x
-    // for(char i=0;i<6;i++)
-    inx
-    jmp __b1
-}
-// Remap a single 8K memory block in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
-// All the other 8K memory blocks will not be mapped and will point to their own address in the lowest 64K of the MEGA65 memory.
-// blockPage: Page address of the 8K memory block to remap (ie. the block that is remapped is $100 * the passed page address.)
-// memoryPage: Page address of the memory that the block should point to in the 1MB memory space of the MEGA65.
-// Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
-// void memoryRemapBlock(__register(X) char blockPage, unsigned int memoryPage)
-memoryRemapBlock: {
-    .label pageOffset = 3
-    // unsigned int pageOffset = memoryPage-blockPage
-    // Find the page offset (the number of pages to offset the block)
-    stx.z $ff
-    lda #<$100
-    sec
-    sbc.z $ff
-    sta.z pageOffset
-    lda #>$100
-    sbc #0
-    sta.z pageOffset+1
-    // char block = blockPage / $20
-    // Which block is being remapped? (0-7)
-    txa
-    lsr
-    lsr
-    lsr
-    lsr
-    lsr
-    // char blockBits = 1<<block
-    tay
-    lda #1
-    cpy #0
-    beq !e+
-  !:
-    asl
-    dey
-    bne !-
-  !e:
-    // memoryRemap(blockBits, pageOffset, pageOffset)
-    taz
-    lda.z pageOffset
-    sta.z memoryRemap.upperPageOffset
-    lda.z pageOffset+1
-    sta.z memoryRemap.upperPageOffset+1
-    jsr memoryRemap
-    // }
-    rts
-}
+  // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
@@ -195,59 +60,132 @@ memoryRemapBlock: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = $10
-    .label xVal = $a
-    .label __1 = 5
-    .label yVal = 9
-    .label zVal = 2
-    .label __6 = 6
-    .label lowerPageOffset = 3
-    .label upperPageOffset = 7
-    // char aVal = BYTE0(lowerPageOffset)
-    // lower blocks offset page low
-    lda.z lowerPageOffset
-    sta.z aVal
-    // remapBlocks << 4
-    tza
-    asl
-    asl
-    asl
-    asl
-    sta.z __1
-    // BYTE1(lowerPageOffset)
-    lda.z lowerPageOffset+1
-    // BYTE1(lowerPageOffset) & 0xf
-    and #$f
-    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
-    // lower blocks to map + lower blocks offset high nibble
-    ora.z __1
-    sta.z xVal
-    // char yVal = BYTE0(upperPageOffset)
-    // upper blocks offset page
-    lda.z upperPageOffset
-    sta.z yVal
-    // remapBlocks & 0xf0
-    tza
-    and #$f0
-    sta.z __6
-    // BYTE1(upperPageOffset)
-    lda.z upperPageOffset+1
-    // BYTE1(upperPageOffset) & 0xf
-    and #$f
-    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
-    // upper blocks to map + upper blocks offset page high nibble
-    ora.z __6
-    sta.z zVal
-    // asm
-    lda aVal
-    ldx xVal
-    ldy yVal
-    ldz zVal
-    map
-    eom
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+  .label aVal = 0
+  .label lowerPageOffset = 1
+  .label memoryRemap__1 = 3
+  .label memoryRemap__6 = 4
+  .label upperPageOffset = 5
+  .label xVal = 7
+  .label yVal = 8
+  .label zVal = 9
+    // [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 -- vbuz1=_byte0_vwuz2 
+  // lower blocks offset page low
+  lda.z lowerPageOffset
+  sta.z aVal
+  // [35] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
+  tza
+  asl
+  asl
+  asl
+  asl
+  sta.z memoryRemap__1
+  // [36] memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2 -- vbuaa=_byte1_vwuz1 
+  lda.z lowerPageOffset+1
+  // [37] memoryRemap::$3 = memoryRemap::$2 & $f -- vbuaa=vbuaa_band_vbuc1 
+  and #$f
+  // [38] memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3 -- vbuz1=vbuz2_bor_vbuaa 
+  // lower blocks to map + lower blocks offset high nibble
+  ora.z memoryRemap__1
+  sta.z xVal
+  // [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 -- vbuz1=_byte0_vwuz2 
+  // upper blocks offset page
+  lda.z upperPageOffset
+  sta.z yVal
+  // [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
+  tza
+  and #$f0
+  sta.z memoryRemap__6
+  // [41] memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2 -- vbuaa=_byte1_vwuz1 
+  lda.z upperPageOffset+1
+  // [42] memoryRemap::$8 = memoryRemap::$7 & $f -- vbuaa=vbuaa_band_vbuc1 
+  and #$f
+  // [43] memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8 -- vbuz1=vbuz2_bor_vbuaa 
+  // upper blocks to map + upper blocks offset page high nibble
+  ora.z memoryRemap__6
+  sta.z zVal
+  // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+  lda aVal
+  ldx xVal
+  ldy yVal
+  ldz zVal
+  map
+  eom
+  // memoryRemap::@return
+  // [45] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // memoryRemapBlock
+// Remap a single 8K memory block in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
+// All the other 8K memory blocks will not be mapped and will point to their own address in the lowest 64K of the MEGA65 memory.
+// blockPage: Page address of the 8K memory block to remap (ie. the block that is remapped is $100 * the passed page address.)
+// memoryPage: Page address of the memory that the block should point to in the 1MB memory space of the MEGA65.
+// Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
+// void memoryRemapBlock(__register(X) char blockPage, unsigned int memoryPage)
+memoryRemapBlock: {
+
+    // constants
+
+    // variables
+
+  .label pageOffset = 1
+    // [25] memoryRemapBlock::pageOffset#0 = $100 - memoryRemapBlock::blockPage#2 -- vwuz1=vwuc1_minus_vbuxx 
+  // Find the page offset (the number of pages to offset the block)
+  stx.z $ff
+  lda #<$100
+  sec
+  sbc.z $ff
+  sta.z pageOffset
+  lda #>$100
+  sbc #0
+  sta.z pageOffset+1
+  // [26] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 >> 5 -- vbuaa=vbuxx_ror_5 
+  // Which block is being remapped? (0-7)
+  txa
+  lsr
+  lsr
+  lsr
+  lsr
+  lsr
+  // [27] memoryRemapBlock::blockBits#0 = 1 << memoryRemapBlock::block#0 -- vbuaa=vbuc1_rol_vbuaa 
+  tay
+  lda #1
+  cpy #0
+  beq !e+
+!:
+  asl
+  dey
+  bne !-
+!e:
+  // [28] memoryRemap::remapBlocks#0 = memoryRemapBlock::blockBits#0 -- vbuzz=vbuaa 
+  taz
+  // [29] memoryRemap::lowerPageOffset#0 = memoryRemapBlock::pageOffset#0
+  // [30] memoryRemap::upperPageOffset#0 = memoryRemapBlock::pageOffset#0 -- vwuz1=vwuz2 
+  lda.z pageOffset
+  sta.z memoryRemap.upperPageOffset
+  lda.z pageOffset+1
+  sta.z memoryRemap.upperPageOffset+1
+  // [31] call memoryRemap
+  // [33] phi from memoryRemapBlock to memoryRemap [phi:memoryRemapBlock->memoryRemap]
+  // [33] phi memoryRemap::upperPageOffset#2 = memoryRemap::upperPageOffset#0 [phi:memoryRemapBlock->memoryRemap#0] -- register_copy 
+  // [33] phi memoryRemap::remapBlocks#2 = memoryRemap::remapBlocks#0 [phi:memoryRemapBlock->memoryRemap#1] -- register_copy 
+  // [33] phi memoryRemap::lowerPageOffset#2 = memoryRemap::lowerPageOffset#0 [phi:memoryRemapBlock->memoryRemap#2] -- register_copy 
+  jsr memoryRemap
+  // memoryRemapBlock::@return
+  // [32] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // memoryRemap256M
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the entire 256MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
@@ -275,88 +213,238 @@ memoryRemap: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap256M(__register(X) char remapBlocks, __zp($11) unsigned long lowerPageOffset, unsigned long upperPageOffset)
 memoryRemap256M: {
-    .label lMb = $19
-    .label __0 = $b
-    .label uMb = $18
-    .label aVal = $17
-    .label xVal = $16
-    .label __5 = 5
-    .label yVal = $15
-    .label zVal = $f
-    .label lowerPageOffset = $11
-    // lowerPageOffset>>4
-    lda.z lowerPageOffset+3
-    lsr
-    sta.z __0+3
-    lda.z lowerPageOffset+2
-    ror
-    sta.z __0+2
-    lda.z lowerPageOffset+1
-    ror
-    sta.z __0+1
-    lda.z lowerPageOffset
-    ror
-    sta.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    // char lMb = BYTE1((unsigned int)(lowerPageOffset>>4))
-    // lower blocks offset megabytes
-    lda.z __0+1
-    sta.z lMb
-    // char uMb = BYTE1((unsigned int)(upperPageOffset>>4))
-    // upper blocks offset megabytes
-    ldz #0
-    stz.z uMb
-    // char aVal = BYTE0(lowerPageOffset)
-    // lower blocks offset page low
-    lda.z lowerPageOffset
-    sta.z aVal
-    // remapBlocks << 4
-    txa
-    asl
-    asl
-    asl
-    asl
-    sta.z __5
-    // BYTE1(lowerPageOffset)
-    lda.z lowerPageOffset+1
-    // BYTE1(lowerPageOffset) & 0xf
-    and #$f
-    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
-    // lower blocks to map + lower blocks offset high nibble
-    ora.z __5
-    sta.z xVal
-    // char yVal = BYTE0(upperPageOffset)
-    // upper blocks offset page
-    stz.z yVal
-    // remapBlocks & 0xf0
-    txa
-    and #$f0
-    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
-    // upper blocks to map + upper blocks offset page high nibble
-    sta.z zVal
-    // asm
-    lda lMb
-    ldx #$f
-    ldy uMb
-    ldz #$f
-    map
-    lda aVal
-    ldx xVal
-    ldy yVal
-    ldz zVal
-    map
-    eom
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+  .label aVal = $a
+  .label lMb = $b
+  .label lowerPageOffset = $c
+  .label memoryRemap256M__0 = $10
+  .label memoryRemap256M__5 = 3
+  .label uMb = $14
+  .label xVal = $15
+  .label yVal = $16
+  .label zVal = $17
+    // [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
+  lda.z lowerPageOffset+3
+  lsr
+  sta.z memoryRemap256M__0+3
+  lda.z lowerPageOffset+2
+  ror
+  sta.z memoryRemap256M__0+2
+  lda.z lowerPageOffset+1
+  ror
+  sta.z memoryRemap256M__0+1
+  lda.z lowerPageOffset
+  ror
+  sta.z memoryRemap256M__0
+  lsr.z memoryRemap256M__0+3
+  ror.z memoryRemap256M__0+2
+  ror.z memoryRemap256M__0+1
+  ror.z memoryRemap256M__0
+  lsr.z memoryRemap256M__0+3
+  ror.z memoryRemap256M__0+2
+  ror.z memoryRemap256M__0+1
+  ror.z memoryRemap256M__0
+  lsr.z memoryRemap256M__0+3
+  ror.z memoryRemap256M__0+2
+  ror.z memoryRemap256M__0+1
+  ror.z memoryRemap256M__0
+  // [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 -- vbuz1=_byte1__word_vduz2 
+  // lower blocks offset megabytes
+  lda.z memoryRemap256M__0+1
+  sta.z lMb
+  // [49] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
+  // upper blocks offset megabytes
+  ldz #0
+  stz.z uMb
+  // [50] memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2 -- vbuz1=_byte0_vduz2 
+  // lower blocks offset page low
+  lda.z lowerPageOffset
+  sta.z aVal
+  // [51] memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4 -- vbuz1=vbuxx_rol_4 
+  txa
+  asl
+  asl
+  asl
+  asl
+  sta.z memoryRemap256M__5
+  // [52] memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2 -- vbuaa=_byte1_vduz1 
+  lda.z lowerPageOffset+1
+  // [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f -- vbuaa=vbuaa_band_vbuc1 
+  and #$f
+  // [54] memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7 -- vbuz1=vbuz2_bor_vbuaa 
+  // lower blocks to map + lower blocks offset high nibble
+  ora.z memoryRemap256M__5
+  sta.z xVal
+  // [55] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 
+  // upper blocks offset page
+  stz.z yVal
+  // [56] memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0 -- vbuaa=vbuxx_band_vbuc1 
+  txa
+  and #$f0
+  // [57] memoryRemap256M::zVal = memoryRemap256M::$10 -- vbuz1=vbuaa 
+  // upper blocks to map + upper blocks offset page high nibble
+  sta.z zVal
+  // asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+  lda lMb
+  ldx #$f
+  ldy uMb
+  ldz #$f
+  map
+  lda aVal
+  ldx xVal
+  ldy yVal
+  ldz zVal
+  map
+  eom
+  // memoryRemap256M::@return
+  // [59] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+  .label BLOCK_4000 = $4000
+  .label BLOCK_8000 = $8000
+
+    // variables
+
+    // [1] call memoryRemapBlock
+// Remap [$4000-$5fff] to point to [$10000-$11fff]
+  // [24] phi from main to memoryRemapBlock [phi:main->memoryRemapBlock]
+  // [24] phi memoryRemapBlock::blockPage#2 = $40 [phi:main->memoryRemapBlock#0] -- vbuxx=vbuc1 
+  ldx #$40
+  jsr memoryRemapBlock
+  // main::@7
+  // [2] *main::BLOCK_4000 = '-' -- _deref_pbuc1=vbuc2 
+  // Put '-', '*' into $10000
+  ldz #'-'
+  stz BLOCK_4000
+  // [3] *(main::BLOCK_4000+1) = '*' -- _deref_pbuc1=vbuc2 
+  ldz #'*'
+  stz BLOCK_4000+1
+  // [4] call memoryRemapBlock
+// Remap [$8000-$9fff] to point to [$10000-$11fff]
+  // [24] phi from main::@7 to memoryRemapBlock [phi:main::@7->memoryRemapBlock]
+  // [24] phi memoryRemapBlock::blockPage#2 = $80 [phi:main::@7->memoryRemapBlock#0] -- vbuxx=vbuc1 
+  ldx #$80
+  jsr memoryRemapBlock
+  // main::@8
+  // [5] *(main::BLOCK_8000+2) = '-' -- _deref_pbuc1=vbuc2 
+  // Put '-', '*' into $10002
+  ldz #'-'
+  stz BLOCK_8000+2
+  // [6] *(main::BLOCK_8000+3) = '*' -- _deref_pbuc1=vbuc2 
+  ldz #'*'
+  stz BLOCK_8000+3
+  // [7] call memoryRemap
+// Remap [$4000-$5fff] and [$8000-$9fff] to both point to [$10000-$11fff] (notice usage of page offsets)
+  // [33] phi from main::@8 to memoryRemap [phi:main::@8->memoryRemap]
+  // [33] phi memoryRemap::upperPageOffset#2 = $80 [phi:main::@8->memoryRemap#0] -- vwuz1=vbuc1 
+  lda #<$80
+  sta.z memoryRemap.upperPageOffset
+  lda #>$80
+  sta.z memoryRemap.upperPageOffset+1
+  // [33] phi memoryRemap::remapBlocks#2 = MEMORYBLOCK_4000|MEMORYBLOCK_8000 [phi:main::@8->memoryRemap#1] -- vbuzz=vbuc1 
+  ldz #MEMORYBLOCK_4000|MEMORYBLOCK_8000
+  // [33] phi memoryRemap::lowerPageOffset#2 = $c0 [phi:main::@8->memoryRemap#2] -- vwuz1=vbuc1 
+  lda #<$c0
+  sta.z memoryRemap.lowerPageOffset
+  lda #>$c0
+  sta.z memoryRemap.lowerPageOffset+1
+  jsr memoryRemap
+  // main::@9
+  // [8] *(main::BLOCK_8000+4) = *(main::BLOCK_4000+2) -- _deref_pbuc1=_deref_pbuc2 
+  // Put '-', '*' into $10004 in a convoluted way
+  lda BLOCK_4000+2
+  sta BLOCK_8000+4
+  // [9] *(main::BLOCK_4000+5) = *(main::BLOCK_8000+1) -- _deref_pbuc1=_deref_pbuc2 
+  lda BLOCK_8000+1
+  sta BLOCK_4000+5
+  // [10] phi from main::@9 to main::@1 [phi:main::@9->main::@1]
+  // [10] phi main::i#2 = 0 [phi:main::@9->main::@1#0] -- vbuxx=vbuc1 
+  ldx #0
+// copy the resulting values onto the screen - it should show '-*-*-*'
+  // main::@1
+__b1:
+  // [11] if(main::i#2<6) goto main::@2 -- vbuxx_lt_vbuc1_then_la1 
+  cpx #6
+  bcc __b2
+  // [12] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  // main::@3
+  // [13] call memoryRemap256M
+// Remap [$4000-$5fff] to point to [$ff80000-$ff81fff] COLORRAM! (notice usage of page offsets)
+  // [46] phi from main::@3 to memoryRemap256M [phi:main::@3->memoryRemap256M]
+  // [46] phi memoryRemap256M::remapBlocks#2 = MEMORYBLOCK_4000 [phi:main::@3->memoryRemap256M#0] -- vbuxx=vbuc1 
+  ldx #MEMORYBLOCK_4000
+  // [46] phi memoryRemap256M::lowerPageOffset#2 = $ff800-$40 [phi:main::@3->memoryRemap256M#1] -- vduz1=vduc1 
+  lda #<$ff800-$40
+  sta.z memoryRemap256M.lowerPageOffset
+  lda #>$ff800-$40
+  sta.z memoryRemap256M.lowerPageOffset+1
+  lda #<$ff800-$40>>$10
+  sta.z memoryRemap256M.lowerPageOffset+2
+  lda #>$ff800-$40>>$10
+  sta.z memoryRemap256M.lowerPageOffset+3
+  jsr memoryRemap256M
+  // [14] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
+  // [14] phi main::i1#2 = 0 [phi:main::@3->main::@4#0] -- vbuxx=vbuc1 
+  ldx #0
+// Put colors in the upper screen line
+  // main::@4
+__b4:
+  // [15] if(main::i1#2<$10) goto main::@5 -- vbuxx_lt_vbuc1_then_la1 
+  cpx #$10
+  bcc __b5
+  // [16] phi from main::@4 to main::@6 [phi:main::@4->main::@6]
+  // main::@6
+  // [17] call memoryRemap256M
+// Remap [$4000-$5fff] back to normal memory!
+  // [46] phi from main::@6 to memoryRemap256M [phi:main::@6->memoryRemap256M]
+  // [46] phi memoryRemap256M::remapBlocks#2 = 0 [phi:main::@6->memoryRemap256M#0] -- vbuxx=vbuc1 
+  ldx #0
+  // [46] phi memoryRemap256M::lowerPageOffset#2 = 0 [phi:main::@6->memoryRemap256M#1] -- vduz1=vbuc1 
+  txa
+  sta.z memoryRemap256M.lowerPageOffset
+  sta.z memoryRemap256M.lowerPageOffset+1
+  sta.z memoryRemap256M.lowerPageOffset+2
+  sta.z memoryRemap256M.lowerPageOffset+3
+  jsr memoryRemap256M
+  // main::@return
+  // [18] return 
+  rts
+  // main::@5
+__b5:
+  // [19] main::$7 = $40 + main::i1#2 -- vbuaa=vbuc1_plus_vbuxx 
+  txa
+  clc
+  adc #$40
+  // [20] main::BLOCK_4000[main::i1#2] = main::$7 -- pbuc1_derefidx_vbuxx=vbuaa 
+  sta BLOCK_4000,x
+  // [21] main::i1#1 = ++ main::i1#2 -- vbuxx=_inc_vbuxx 
+  inx
+  // [14] phi from main::@5 to main::@4 [phi:main::@5->main::@4]
+  // [14] phi main::i1#2 = main::i1#1 [phi:main::@5->main::@4#0] -- register_copy 
+  jmp __b4
+  // main::@2
+__b2:
+  // [22] (DEFAULT_SCREEN+$50-6)[main::i#2] = main::BLOCK_4000[main::i#2] -- pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx 
+  lda BLOCK_4000,x
+  sta DEFAULT_SCREEN+$50-6,x
+  // [23] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
+  inx
+  // [10] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
+  // [10] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
+  jmp __b1
+}
+
+    // File Data Internal or Ignore
+

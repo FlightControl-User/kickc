@@ -35,10 +35,8 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
 __constant char * const _s1 = (char *)$ee
 __constant unsigned int * const _s2 = (unsigned int *)$ef
-void main()
 bool main::$0
 char main::i
 char main::i#0
@@ -91,6 +89,7 @@ Inlining constant with var siblings main::i#0
 Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -118,7 +117,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 22.0
 char main::i#2 // 14.666666666666666
@@ -127,30 +125,27 @@ Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 36.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *_s1 = 7 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *_s2 = $32c [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *(_s2-1*SIZEOF_UNSIGNED_INT) = $32c [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] _s1[main::i#2] = $c [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [0] *_s1 = 7 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *_s2 = $32c [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *(_s2-1*SIZEOF_UNSIGNED_INT) = $32c [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] _s1[main::i#2] = $c [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 36.67: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 36.67: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 266 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 266 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// These pointers lives on zeropage
-// KickAss should be able to add .z to the STAs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pcea-pointer-1.prg", type="prg", segments="Program"]
@@ -160,13 +155,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// These pointers lives on zeropage
+// KickAss should be able to add .z to the STAs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
   .label _s1 = $ee
   .label _s2 = $ef
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *_s1 = 7 -- _deref_pbuc1=vbuc2 
     lda #7
     sta.z _s1
@@ -207,7 +214,8 @@ main: {
     // [3] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -222,20 +230,16 @@ FINAL SYMBOL TABLE
 __constant char SIZEOF_UNSIGNED_INT = 2
 __constant char * const _s1 = (char *) 238
 __constant unsigned int * const _s2 = (unsigned int *) 239
-void main()
 char main::i
 char main::i#1 // reg byte x 22.0
 char main::i#2 // reg byte x 14.666666666666666
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 206
 
-  // File Comments
-// These pointers lives on zeropage
-// KickAss should be able to add .z to the STAs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pcea-pointer-1.prg", type="prg", segments="Program"]
@@ -245,13 +249,25 @@ Score: 206
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// These pointers lives on zeropage
+// KickAss should be able to add .z to the STAs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
   .label _s1 = $ee
   .label _s2 = $ef
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *_s1 = 7
     // [0] *_s1 = 7 -- _deref_pbuc1=vbuc2 
     lda #7
@@ -294,5 +310,15 @@ main: {
     // [3] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 14.666666666666666
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

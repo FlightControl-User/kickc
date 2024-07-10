@@ -49,8 +49,6 @@ __constant struct Point $0 = { x: 2, y: 3 }
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 char *main::$1
 char *main::$2
 char *main::$3
@@ -58,7 +56,6 @@ char *main::$4
 __constant char * const main::SCREEN = (char *)$400
 __loadstore volatile struct Point main::p
 __constant struct Point *main::q = &main::p
-void set(struct Point *ptr)
 char *set::$0
 char *set::$1
 char *set::$2
@@ -132,6 +129,7 @@ Consolidated array index constant in *((char *)main::q+OFFSET_STRUCT_POINT_Y)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
 Calls in [main] to set:1 
+Calls in [set] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -162,38 +160,34 @@ set::@return: scope:[set]  from set
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore volatile struct Point main::p
-void set(struct Point *ptr)
 struct Point *set::ptr
 
 Initial phi equivalence classes
 Added variable main::p to live range equivalence class [ main::p ]
 Complete equivalence classes
 [ main::p ]
-Allocated zp[2]:2 [ main::p ]
+Allocated to zp[2]:002 (0x02) [ main::p ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::p) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [2] *main::SCREEN = *((char *)main::q) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] *(main::SCREEN+1) = *((char *)main::q+OFFSET_STRUCT_POINT_Y) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *((char *)main::q) = 4 [ ] ( set:1 [ ] { }  ) always clobbers reg byte a 
 Statement [6] *((char *)main::q+OFFSET_STRUCT_POINT_Y) = 5 [ ] ( set:1 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::p ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ main::p ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [Point] 
-Uplift Scope [main] 0: zp[2]:2 [ main::p ] 
+Uplift Scope [main] 0: zp[2]:002 (0x02) [ main::p ] 
 Uplift Scope [set] 
 Uplift Scope [] 
 
 Uplifting [Point] best 67 combination 
-Uplifting [main] best 67 combination zp[2]:2 [ main::p ] 
+Uplifting [main] best 67 combination zp[2]:002 (0x02) [ main::p ] 
 Uplifting [set] best 67 combination 
 Uplifting [] best 67 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct -  using address-of and passing it to a function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-14.prg", type="prg", segments="Program"]
@@ -203,14 +197,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct -  using address-of and passing it to a function
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label q = p
+    // variables
+    // variables-zero-page
     .label p = 2
     // [0] *(&main::p) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_POINT
@@ -236,9 +241,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // set
 // void set(struct Point *ptr)
 set: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] *((char *)main::q) = 4 -- _deref_pbuc1=vbuc2 
     lda #4
     sta.z main.q
@@ -251,9 +261,10 @@ set: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 2, 3
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -269,21 +280,17 @@ FINAL SYMBOL TABLE
 __constant struct Point $0 = { x: 2, y: 3 }
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
 __constant char * const main::SCREEN = (char *) 1024
-__loadstore volatile struct Point main::p // zp[2]:2
+__loadstore volatile struct Point main::p // zp[2]:002 (0x02)
 __constant struct Point *main::q = &main::p
-void set(struct Point *ptr)
 struct Point *set::ptr
 
-zp[2]:2 [ main::p ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 58
 
-  // File Comments
-// Minimal struct -  using address-of and passing it to a function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-14.prg", type="prg", segments="Program"]
@@ -293,14 +300,25 @@ Score: 58
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct -  using address-of and passing it to a function
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label q = p
+    // variables
+    // variables-zero-page
     .label p = 2
     // volatile struct Point p = { 2, 3 }
     // [0] *(&main::p) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
@@ -327,9 +345,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // set
 // void set(struct Point *ptr)
 set: {
+    // constants
+    // variables
+    // variables-zero-page
     // ptr->x = 4
     // [5] *((char *)main::q) = 4 -- _deref_pbuc1=vbuc2 
     lda #4
@@ -343,7 +366,17 @@ set: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 2, 3
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile struct Point main::p // zp[2]:002 (0x02)
+
+zp[2]:002 (0x02) [ main::p ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

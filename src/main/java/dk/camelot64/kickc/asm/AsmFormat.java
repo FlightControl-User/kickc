@@ -13,6 +13,8 @@ import dk.camelot64.kickc.model.types.SymbolTypeInference;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.values.*;
 
+import java.util.HashMap;
+
 /** Formatting of numbers, constants, names and more for KickAssembler */
 public class AsmFormat {
 
@@ -287,25 +289,78 @@ public class AsmFormat {
    public static String getAsmSymbolName(Program program, Symbol symbol, ScopeRef codeScopeRef) {
       ScopeRef symbolScopeRef = symbol.getScope().getRef();
       String asmName = symbol.getLocalName();
-      if(symbol instanceof Variable && ((Variable) symbol).getAsmName() != null)
-         asmName = ((Variable) symbol).getAsmName();
+      String asmLibraryLabel = "";
+      if(symbol instanceof Variable boundVariable) {
+         if (boundVariable.getAsmName() != null) {
+               asmName = boundVariable.getAsmName();
+               if(boundVariable.getAsmExportLibraryLabel() != null)
+                  asmLibraryLabel = boundVariable.getAsmExportLibraryLabel();
+         }
+      }
       if(!symbolScopeRef.equals(codeScopeRef)) {
-         if(symbolScopeRef.getFullName().length() > 0)
+         if(!symbolScopeRef.getFullName().isEmpty()) {
+            if (codeScopeRef instanceof ProcedureRef procedureRef) {
+               Procedure procedure = program.getScope().getProcedure(procedureRef);
+               String procedureAsmLibraryLabel = procedure.getAsmLibraryLabel();
+               // #820/34 - Handle global variables within libraries correctly.
+               if (!asmLibraryLabel.isEmpty()) {
+                  if (procedureAsmLibraryLabel != null && procedureAsmLibraryLabel.equals(asmLibraryLabel)) {
+                     return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+                  } else {
+                     return asmFix2(asmLibraryLabel + "." + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+                  }
+               }
+            }
             // Reference to symbol in another scope
-            return asmFix(symbolScopeRef.getFullName() + "." + asmName);
-         else {
+            // #820/29 - Deal with the library prefix to reference the correct namespace.
+            return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+         } else {
             // Check if the local code scope has a symbol with the same name
             final Scope codeScope = program.getScope().getScope(codeScopeRef);
             if(codeScope.getLocalSymbol(symbol.getLocalName()) != null)
                // Explicit reference to global symbol
                return "@" + asmFix(asmName);
             else
-               // Implicit reference to global symbol
-               return asmFix(asmName);
+               if (symbol instanceof Procedure) {
+                  // Implicit reference to imported library procedure.
+                  String namespace = ((Procedure)symbol).getAsmLibraryLabel();
+                  if (namespace != null)
+                     return namespace + "." + asmName;
+               } else if(symbol instanceof Variable var) {
+                  // Reference to imported global library variable.
+                  String importLibraryName = ((Variable)symbol).getImportAsmLibraryLabel();
+                  if(importLibraryName != null)
+                     return importLibraryName + "." + asmName;
+                  // Reference to exported global library variable.
+                  String exportLibraryName = ((Variable)symbol).getExportAsmLibraryLabel();
+                  if(exportLibraryName != null)
+                     return /*exportLibraryName + "." +*/ asmName;
+               }
+            return asmFix(asmName);
          }
       } else {
          // Reference to local symbol
-         return asmFix(asmName);
+         if (symbol instanceof Procedure) {
+            String namespace = ((Procedure)symbol).getAsmLibraryLabel();
+            if (namespace != null)
+               asmName = namespace + "." + asmName;
+         }
+         // #820/34 - Handle global variables within libraries.
+         if(codeScopeRef.equals(ScopeRef.ROOT)) {
+//            String asmLibraryName = program.getScope().getAsmLibraryName();
+            HashMap<String, Symbol> asmLibraryNameSpaceSymbols = program.getAsmLibraryNamespaceSymbols();
+            if(program.isAsmLibraryNamespace()) {
+               asmLibraryNameSpaceSymbols.put(asmName, symbol);
+            }
+            if(asmLibraryLabel.isEmpty() || asmLibraryNameSpaceSymbols.get(asmName) == null) {
+               return asmFix2(asmName, codeScopeRef.getLocalName());
+            } else {
+//               asmLibraryName = asmLibraryName + ".";
+               return asmLibraryLabel + "." + asmFix2(asmName, codeScopeRef.getLocalName());
+            }
+         } else {
+            return asmFix2(asmName, codeScopeRef.getLocalName());
+         }
       }
    }
 
@@ -337,5 +392,32 @@ public class AsmFormat {
       return result.toString();
    }
 
+   /**
+    * Fix characters in an ASM parameter/label name. Handles '@:$#'
+    *
+    * @param source The source string
+    * @return The fixed string
+    */
+   public static String asmFix2(String source, String prefix) {
+      StringBuilder result = new StringBuilder();
+      char[] sourceChars = source.toCharArray();
+      for(char sourceChar : sourceChars) {
+         switch(sourceChar) {
+            case '@':
+               result.append("__b");
+               break;
+            case ':':
+            case '#':
+               result.append('_');
+               break;
+            case '$':
+               result.append( prefix + "__");
+               break;
+            default:
+               result.append(sourceChar);
+         }
+      }
+      return result.toString();
+   }
 
 }

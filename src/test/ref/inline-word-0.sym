@@ -1,4 +1,0 @@
-void main()
-__constant unsigned int *main::screen = (char *) 1024
-__constant unsigned int main::w = 2w=1
-

@@ -369,16 +369,12 @@ unsigned int Ticks#6
 unsigned int Ticks#7
 unsigned int Ticks#8
 unsigned int Ticks#9
-void __start()
-void end()
 __loadstore volatile unsigned int last_time
-int main()
 int main::return
 int main::return#0
 int main::return#1
 int main::return#2
 int main::return#3
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0
 char print_char::ch#1
@@ -474,7 +470,6 @@ char *print_line_cursor#6
 char *print_line_cursor#7
 char *print_line_cursor#8
 char *print_line_cursor#9
-void print_ln()
 char *print_ln::$0
 bool print_ln::$1
 char *print_screen
@@ -483,7 +478,6 @@ char *print_screen#1
 char *print_screen#2
 char *print_screen#3
 char *print_screen#4
-void print_uchar(char b)
 char print_uchar::$0
 number print_uchar::$2
 char print_uchar::b
@@ -491,14 +485,12 @@ char print_uchar::b#0
 char print_uchar::b#1
 char print_uchar::b#2
 char print_uchar::b#3
-void print_uint(unsigned int w)
 char print_uint::$0
 char print_uint::$2
 unsigned int print_uint::w
 unsigned int print_uint::w#0
 unsigned int print_uint::w#1
 unsigned int print_uint::w#2
-void round()
 bool round::$0
 bool round::$1
 bool round::$2
@@ -527,7 +519,6 @@ char *round::p#0
 char *round::p#1
 char *round::p#2
 char *round::p#3
-void start()
 __constant unsigned int * const start::LAST_TIME = &last_time
 
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#9 + $28
@@ -693,9 +684,13 @@ Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to start:7 round:9 round:11 round:13 round:15 round:17 round:19 round:21 round:23 round:25 round:27 end:29 
+Calls in [start] to 
+Calls in [round] to 
 Calls in [end] to start:56 print_uint:60 print_ln:62 
 Calls in [print_uint] to print_uchar:67 print_uchar:71 
+Calls in [print_ln] to 
 Calls in [print_uchar] to print_char:86 print_char:91 
+Calls in [print_char] to 
 
 Created 8 initial phi equivalence classes
 Coalesced [44] round::S#6 = round::S#1
@@ -937,12 +932,8 @@ VARIABLE REGISTER WEIGHTS
 unsigned int Ticks
 unsigned int Ticks#0 // 101.0
 unsigned int Ticks#1 // 202.0
-void __start()
-void end()
 __loadstore volatile unsigned int last_time // 14.500000000000002
-int main()
 int main::return
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // 20002.0
 char print_char::ch#1 // 20002.0
@@ -954,19 +945,15 @@ char *print_char_cursor#37 // 3667.333333333333
 char *print_line_cursor
 char *print_line_cursor#0 // 15001.5
 char *print_line_cursor#9 // 20002.0
-void print_ln()
 char *print_screen
-void print_uchar(char b)
 char print_uchar::$0 // 20002.0
 char print_uchar::$2 // 20002.0
 char print_uchar::b
 char print_uchar::b#0 // 2002.0
 char print_uchar::b#1 // 2002.0
 char print_uchar::b#2 // 5501.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // 701.0
-void round()
 char round::$4 // 2002.0
 char round::I
 char round::I#2 // 2002.0
@@ -978,7 +965,6 @@ char *round::S#3 // 13668.333333333332
 char *round::p
 char *round::p#1 // 2002.0
 char *round::p#2 // 1334.6666666666667
-void start()
 
 Initial phi equivalence classes
 [ round::p#2 round::p#1 ]
@@ -1010,31 +996,31 @@ Complete equivalence classes
 [ print_uint::w#0 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-Allocated zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
-Allocated zp[2]:5 [ round::S#3 round::S#2 round::S#1 ]
-Allocated zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ]
-Allocated zp[1]:9 [ print_uchar::$0 ]
-Allocated zp[1]:10 [ print_uchar::$2 ]
-Allocated zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[1]:12 [ round::I#3 round::I#2 ]
-Allocated zp[2]:13 [ round::p#2 round::p#1 ]
-Allocated zp[1]:15 [ round::$4 ]
-Allocated zp[2]:16 [ print_uint::w#0 ]
-Allocated zp[2]:18 [ Ticks#1 ]
-Allocated zp[2]:20 [ Ticks#0 ]
-Allocated zp[2]:22 [ last_time ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] // 160007.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] // 120787.2156862745
+Allocated to zp[2]:005 (0x05) [ round::S#3 round::S#2 round::S#1 ] // 35672.33333333333
+Allocated to zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#0 ] // 35003.5
+Allocated to zp[1]:009 (0x09) [ print_uchar::$0 ] // 20002.0
+Allocated to zp[1]:010 (0x0a) [ print_uchar::$2 ] // 20002.0
+Allocated to zp[1]:011 (0x0b) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 9505.0
+Allocated to zp[1]:012 (0x0c) [ round::I#3 round::I#2 ] // 3669.333333333333
+Allocated to zp[2]:013 (0x0d) [ round::p#2 round::p#1 ] // 3336.666666666667
+Allocated to zp[1]:015 (0x0f) [ round::$4 ] // 2002.0
+Allocated to zp[2]:016 (0x10) [ print_uint::w#0 ] // 701.0
+Allocated to zp[2]:018 (0x12) [ Ticks#1 ] // 202.0
+Allocated to zp[2]:020 (0x14) [ Ticks#0 ] // 101.0
+Allocated to zp[2]:022 (0x16) [ last_time ] // 14.500000000000002
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] last_time = 0 [ last_time ] (  [ last_time ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  } always clobbers reg byte a reg byte x reg byte y 
 Statement [34] if(round::p#2<Sieve+COUNT) goto round::@2 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a 
 Statement [38] if(Sieve[round::I#3]!=0) goto round::@5 [ round::I#3 ] ( main:3::round:8 [ last_time round::I#3 ] { }  main:3::round:10 [ last_time round::I#3 ] { }  main:3::round:12 [ last_time round::I#3 ] { }  main:3::round:14 [ last_time round::I#3 ] { }  main:3::round:16 [ last_time round::I#3 ] { }  main:3::round:18 [ last_time round::I#3 ] { }  main:3::round:20 [ last_time round::I#3 ] { }  main:3::round:22 [ last_time round::I#3 ] { }  main:3::round:24 [ last_time round::I#3 ] { }  main:3::round:26 [ last_time round::I#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ round::I#3 round::I#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ round::I#3 round::I#2 ]
 Statement [39] round::$4 = round::I#3 << 1 [ round::I#3 round::$4 ] ( main:3::round:8 [ last_time round::I#3 round::$4 ] { }  main:3::round:10 [ last_time round::I#3 round::$4 ] { }  main:3::round:12 [ last_time round::I#3 round::$4 ] { }  main:3::round:14 [ last_time round::I#3 round::$4 ] { }  main:3::round:16 [ last_time round::I#3 round::$4 ] { }  main:3::round:18 [ last_time round::I#3 round::$4 ] { }  main:3::round:20 [ last_time round::I#3 round::$4 ] { }  main:3::round:22 [ last_time round::I#3 round::$4 ] { }  main:3::round:24 [ last_time round::I#3 round::$4 ] { }  main:3::round:26 [ last_time round::I#3 round::$4 ] { }  ) always clobbers reg byte a 
 Statement [40] round::S#1 = Sieve + round::$4 [ round::I#3 round::S#1 ] ( main:3::round:8 [ last_time round::I#3 round::S#1 ] { }  main:3::round:10 [ last_time round::I#3 round::S#1 ] { }  main:3::round:12 [ last_time round::I#3 round::S#1 ] { }  main:3::round:14 [ last_time round::I#3 round::S#1 ] { }  main:3::round:16 [ last_time round::I#3 round::S#1 ] { }  main:3::round:18 [ last_time round::I#3 round::S#1 ] { }  main:3::round:20 [ last_time round::I#3 round::S#1 ] { }  main:3::round:22 [ last_time round::I#3 round::S#1 ] { }  main:3::round:24 [ last_time round::I#3 round::S#1 ] { }  main:3::round:26 [ last_time round::I#3 round::S#1 ] { }  ) always clobbers reg byte a 
 Statement [42] if(round::S#3<Sieve+COUNT) goto round::@7 [ round::I#3 round::S#3 ] ( main:3::round:8 [ last_time round::I#3 round::S#3 ] { }  main:3::round:10 [ last_time round::I#3 round::S#3 ] { }  main:3::round:12 [ last_time round::I#3 round::S#3 ] { }  main:3::round:14 [ last_time round::I#3 round::S#3 ] { }  main:3::round:16 [ last_time round::I#3 round::S#3 ] { }  main:3::round:18 [ last_time round::I#3 round::S#3 ] { }  main:3::round:20 [ last_time round::I#3 round::S#3 ] { }  main:3::round:22 [ last_time round::I#3 round::S#3 ] { }  main:3::round:24 [ last_time round::I#3 round::S#3 ] { }  main:3::round:26 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a 
 Statement [44] *round::S#3 = 1 [ round::I#3 round::S#3 ] ( main:3::round:8 [ last_time round::I#3 round::S#3 ] { }  main:3::round:10 [ last_time round::I#3 round::S#3 ] { }  main:3::round:12 [ last_time round::I#3 round::S#3 ] { }  main:3::round:14 [ last_time round::I#3 round::S#3 ] { }  main:3::round:16 [ last_time round::I#3 round::S#3 ] { }  main:3::round:18 [ last_time round::I#3 round::S#3 ] { }  main:3::round:20 [ last_time round::I#3 round::S#3 ] { }  main:3::round:22 [ last_time round::I#3 round::S#3 ] { }  main:3::round:24 [ last_time round::I#3 round::S#3 ] { }  main:3::round:26 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:12 [ round::I#3 round::I#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:012 (0x0c) [ round::I#3 round::I#2 ]
 Statement [45] round::S#2 = round::S#3 + round::I#3 [ round::I#3 round::S#2 ] ( main:3::round:8 [ last_time round::I#3 round::S#2 ] { }  main:3::round:10 [ last_time round::I#3 round::S#2 ] { }  main:3::round:12 [ last_time round::I#3 round::S#2 ] { }  main:3::round:14 [ last_time round::I#3 round::S#2 ] { }  main:3::round:16 [ last_time round::I#3 round::S#2 ] { }  main:3::round:18 [ last_time round::I#3 round::S#2 ] { }  main:3::round:20 [ last_time round::I#3 round::S#2 ] { }  main:3::round:22 [ last_time round::I#3 round::S#2 ] { }  main:3::round:24 [ last_time round::I#3 round::S#2 ] { }  main:3::round:26 [ last_time round::I#3 round::S#2 ] { }  ) always clobbers reg byte a 
 Statement [46] *round::p#2 = 0 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [48] Ticks#0 = last_time [ last_time Ticks#0 ] ( main:3::end:28 [ last_time Ticks#0 ] { }  ) always clobbers reg byte a 
@@ -1044,10 +1030,10 @@ Statement [52] print_uint::w#0 = Ticks#1 [ print_uint::w#0 ] ( main:3::end:28 [ 
 Statement [64] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#27 ] ( main:3::end:28::print_ln:55 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
 Statement [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#27 ] ( main:3::end:28::print_ln:55 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
 Statement [68] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [71] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [76] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:3::end:28::print_uint:53::print_uchar:58::print_char:70 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:70 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:3::end:28::print_uint:53::print_uchar:58::print_char:73 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:73 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:011 (0x0b) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [1] last_time = 0 [ last_time ] (  [ last_time ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  } always clobbers reg byte a reg byte x reg byte y 
 Statement [34] if(round::p#2<Sieve+COUNT) goto round::@2 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a 
@@ -1067,27 +1053,27 @@ Statement [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ 
 Statement [68] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [71] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [76] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:3::end:28::print_uint:53::print_uchar:58::print_char:70 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:70 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:3::end:28::print_uint:53::print_uchar:58::print_char:73 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:73 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:13 [ round::p#2 round::p#1 ] : zp[2]:13 , 
-Potential registers zp[1]:12 [ round::I#3 round::I#2 ] : zp[1]:12 , reg byte x , 
-Potential registers zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] : zp[2]:5 , 
-Potential registers zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] : zp[2]:7 , 
-Potential registers zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:11 , reg byte x , 
-Potential registers zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] : zp[2]:3 , 
-Potential registers zp[2]:22 [ last_time ] : zp[2]:22 , 
-Potential registers zp[1]:15 [ round::$4 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:20 [ Ticks#0 ] : zp[2]:20 , 
-Potential registers zp[2]:18 [ Ticks#1 ] : zp[2]:18 , 
-Potential registers zp[2]:16 [ print_uint::w#0 ] : zp[2]:16 , 
-Potential registers zp[1]:9 [ print_uchar::$0 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ print_uchar::$2 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:013 (0x0d) [ round::p#2 round::p#1 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[1]:012 (0x0c) [ round::I#3 round::I#2 ] : zp[1]:012 (0x0c) , reg byte x , 
+Potential registers zp[2]:005 (0x05) [ round::S#3 round::S#2 round::S#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#0 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:011 (0x0b) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:011 (0x0b) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:022 (0x16) [ last_time ] : zp[2]:022 (0x16) , 
+Potential registers zp[1]:015 (0x0f) [ round::$4 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:020 (0x14) [ Ticks#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:018 (0x12) [ Ticks#1 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:016 (0x10) [ print_uint::w#0 ] : zp[2]:016 (0x10) , 
+Potential registers zp[1]:009 (0x09) [ print_uchar::$0 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ print_uchar::$2 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 160,007: zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [] 120,787.22: zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] 35,003.5: zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] 202: zp[2]:18 [ Ticks#1 ] 101: zp[2]:20 [ Ticks#0 ] 14.5: zp[2]:22 [ last_time ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:9 [ print_uchar::$0 ] 20,002: zp[1]:10 [ print_uchar::$2 ] 9,505: zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [round] 35,672.33: zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] 3,669.33: zp[1]:12 [ round::I#3 round::I#2 ] 3,336.67: zp[2]:13 [ round::p#2 round::p#1 ] 2,002: zp[1]:15 [ round::$4 ] 
-Uplift Scope [print_uint] 701: zp[2]:16 [ print_uint::w#0 ] 
+Uplift Scope [print_char] 160,007: zp[1]:002 (0x02) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [] 120,787.22: zp[2]:003 (0x03) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] 35,003.5: zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#0 ] 202: zp[2]:018 (0x12) [ Ticks#1 ] 101: zp[2]:020 (0x14) [ Ticks#0 ] 14.5: zp[2]:022 (0x16) [ last_time ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:009 (0x09) [ print_uchar::$0 ] 20,002: zp[1]:010 (0x0a) [ print_uchar::$2 ] 9,505: zp[1]:011 (0x0b) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [round] 35,672.33: zp[2]:005 (0x05) [ round::S#3 round::S#2 round::S#1 ] 3,669.33: zp[1]:012 (0x0c) [ round::I#3 round::I#2 ] 3,336.67: zp[2]:013 (0x0d) [ round::p#2 round::p#1 ] 2,002: zp[1]:015 (0x0f) [ round::$4 ] 
+Uplift Scope [print_uint] 701: zp[2]:016 (0x10) [ print_uint::w#0 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
 Uplift Scope [MOS6526_CIA] 
@@ -1099,10 +1085,10 @@ Uplift Scope [main]
 Uplift Scope [__start] 
 
 Uplifting [print_char] best 7716 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [] best 7716 combination zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] zp[2]:18 [ Ticks#1 ] zp[2]:20 [ Ticks#0 ] zp[2]:22 [ last_time ] 
+Uplifting [] best 7716 combination zp[2]:003 (0x03) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#0 ] zp[2]:018 (0x12) [ Ticks#1 ] zp[2]:020 (0x14) [ Ticks#0 ] zp[2]:022 (0x16) [ last_time ] 
 Uplifting [print_uchar] best 7698 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [round] best 7408 combination zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] reg byte x [ round::I#3 round::I#2 ] zp[2]:13 [ round::p#2 round::p#1 ] reg byte a [ round::$4 ] 
-Uplifting [print_uint] best 7408 combination zp[2]:16 [ print_uint::w#0 ] 
+Uplifting [round] best 7408 combination zp[2]:005 (0x05) [ round::S#3 round::S#2 round::S#1 ] reg byte x [ round::I#3 round::I#2 ] zp[2]:013 (0x0d) [ round::p#2 round::p#1 ] reg byte a [ round::$4 ] 
+Uplifting [print_uint] best 7408 combination zp[2]:016 (0x10) [ print_uint::w#0 ] 
 Uplifting [print_ln] best 7408 combination 
 Uplifting [RADIX] best 7408 combination 
 Uplifting [MOS6526_CIA] best 7408 combination 
@@ -1112,21 +1098,16 @@ Uplifting [start] best 7408 combination
 Uplifting [end] best 7408 combination 
 Uplifting [main] best 7408 combination 
 Uplifting [__start] best 7408 combination 
-Coalescing zero page register [ zp[2]:18 [ Ticks#1 ] ] with [ zp[2]:16 [ print_uint::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] ] with [ zp[2]:13 [ round::p#2 round::p#1 ] ]
-Coalescing zero page register [ zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] ] with [ zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] ]
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
-Allocated (was zp[2]:7) zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
-Allocated (was zp[2]:18) zp[2]:6 [ Ticks#1 print_uint::w#0 ]
-Allocated (was zp[2]:20) zp[2]:8 [ Ticks#0 ]
-Allocated (was zp[2]:22) zp[2]:10 [ last_time ]
+Coalescing zero page register [ zp[2]:018 (0x12) [ Ticks#1 ] ] with [ zp[2]:016 (0x10) [ print_uint::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#0 ] ] with [ zp[2]:013 (0x0d) [ round::p#2 round::p#1 ] ]
+Coalescing zero page register [ zp[2]:003 (0x03) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] ] with [ zp[2]:005 (0x05) [ round::S#3 round::S#2 round::S#1 ] ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ] // 156459.54901960783
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ] // 38340.166666666664
+Re-allocated zp[2]:018 (0x12) to zp[2]:006 (0x06) [ Ticks#1 print_uint::w#0 ] // 903.0
+Re-allocated zp[2]:020 (0x14) to zp[2]:008 (0x08) [ Ticks#0 ] // 101.0
+Re-allocated zp[2]:022 (0x16) to zp[2]:010 (0x0a) [ last_time ] // 14.500000000000002
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sieve-kc.prg", type="prg", segments="Program"]
@@ -1136,18 +1117,32 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const COUNT = $4000
-  .const SQRT_COUNT = $80
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
+  .label COUNT = $4000
+  .label SQRT_COUNT = $80
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label last_time = $a
   .label print_line_cursor = 4
   .label Ticks = 8
   .label Ticks_1 = 6
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -1171,8 +1166,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// int main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] call start
     jsr start
     // [7] phi from main to main::@1 [phi:main->main::@1]
@@ -1278,9 +1279,15 @@ main: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // start
+// void start()
 start: {
+    // constants
     .label LAST_TIME = last_time
+    // variables
+    // variables-zero-page
     // asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  }
     jsr $ffde
     sta LAST_TIME
@@ -1291,8 +1298,14 @@ start: {
     // [31] return 
     rts
 }
+  // code segment
+.segment Code
   // round
+// void round()
 round: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p = 4
     .label S = 2
     // [33] phi from round to round::@1 [phi:round->round::@1]
@@ -1404,8 +1417,14 @@ round: {
     // [33] phi round::p#2 = round::p#1 [phi:round::@2->round::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // end
+// void end()
 end: {
+    // constants
+    // variables
+    // variables-zero-page
     // [48] Ticks#0 = last_time -- vwuz1=vwuz2 
     lda.z last_time
     sta.z Ticks
@@ -1447,10 +1466,15 @@ end: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(6) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 6
     // [57] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -1481,9 +1505,15 @@ print_uint: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [63] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
   __b1_from_print_ln:
     // [63] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
@@ -1521,10 +1551,15 @@ print_ln: {
     // [66] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [68] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -1561,10 +1596,15 @@ print_uchar: {
     // [74] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [76] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -1579,11 +1619,13 @@ print_char: {
     // [78] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   .align $100
   Sieve: .fill COUNT, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -1703,75 +1745,51 @@ __constant char RADIX::OCTAL = 8
 __constant const char SQRT_COUNT = $80
 __constant char Sieve[COUNT] = { fill( COUNT, 0) }
 unsigned int Ticks
-unsigned int Ticks#0 // Ticks zp[2]:8 101.0
-unsigned int Ticks#1 // Ticks_1 zp[2]:6 202.0
-void __start()
-void end()
-__loadstore volatile unsigned int last_time // zp[2]:10 14.500000000000002
-int main()
+unsigned int Ticks#0 // Ticks zp[2]:008 (0x08) 101.0
+unsigned int Ticks#1 // Ticks_1 zp[2]:006 (0x06) 202.0
+__loadstore volatile unsigned int last_time // zp[2]:010 (0x0a) 14.500000000000002
 int main::return
-void print_char(char ch)
 char print_char::ch
 char print_char::ch#0 // reg byte a 20002.0
 char print_char::ch#1 // reg byte a 20002.0
 char print_char::ch#2 // reg byte a 120003.0
 char *print_char_cursor
-char *print_char_cursor#26 // print_char_cursor zp[2]:2 110002.0
-char *print_char_cursor#27 // print_char_cursor zp[2]:2 7117.882352941177
-char *print_char_cursor#37 // print_char_cursor zp[2]:2 3667.333333333333
+char *print_char_cursor#26 // print_char_cursor zp[2]:002 (0x02) 110002.0
+char *print_char_cursor#27 // print_char_cursor zp[2]:002 (0x02) 7117.882352941177
+char *print_char_cursor#37 // print_char_cursor zp[2]:002 (0x02) 3667.333333333333
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:4 15001.5
-char *print_line_cursor#9 // print_line_cursor zp[2]:4 20002.0
-void print_ln()
+char *print_line_cursor#0 // print_line_cursor zp[2]:004 (0x04) 15001.5
+char *print_line_cursor#9 // print_line_cursor zp[2]:004 (0x04) 20002.0
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_uchar(char b)
 char print_uchar::$0 // reg byte a 20002.0
 char print_uchar::$2 // reg byte x 20002.0
 char print_uchar::b
 char print_uchar::b#0 // reg byte x 2002.0
 char print_uchar::b#1 // reg byte x 2002.0
 char print_uchar::b#2 // reg byte x 5501.0
-void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:6 701.0
-void round()
+unsigned int print_uint::w#0 // w zp[2]:006 (0x06) 701.0
 char round::$4 // reg byte a 2002.0
 char round::I
 char round::I#2 // reg byte x 2002.0
 char round::I#3 // reg byte x 1667.3333333333333
 char *round::S
-char *round::S#1 // S zp[2]:2 2002.0
-char *round::S#2 // S zp[2]:2 20002.0
-char *round::S#3 // S zp[2]:2 13668.333333333332
+char *round::S#1 // S zp[2]:002 (0x02) 2002.0
+char *round::S#2 // S zp[2]:002 (0x02) 20002.0
+char *round::S#3 // S zp[2]:002 (0x02) 13668.333333333332
 char *round::p
-char *round::p#1 // p zp[2]:4 2002.0
-char *round::p#2 // p zp[2]:4 1334.6666666666667
-void start()
+char *round::p#1 // p zp[2]:004 (0x04) 2002.0
+char *round::p#2 // p zp[2]:004 (0x04) 1334.6666666666667
 __constant unsigned int * const start::LAST_TIME = &last_time
 
-reg byte x [ round::I#3 round::I#2 ]
-zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
-zp[2]:10 [ last_time ]
-reg byte a [ round::$4 ]
-zp[2]:8 [ Ticks#0 ]
-zp[2]:6 [ Ticks#1 print_uint::w#0 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6485
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sieve-kc.prg", type="prg", segments="Program"]
@@ -1781,18 +1799,32 @@ Score: 6485
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const COUNT = $4000
-  .const SQRT_COUNT = $80
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
+  .label COUNT = $4000
+  .label SQRT_COUNT = $80
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label last_time = $a
   .label print_line_cursor = 4
   .label Ticks = 8
   .label Ticks_1 = 6
   .label print_char_cursor = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // unsigned int last_time
     // [1] last_time = 0 -- vwuz1=vwuc1 
@@ -1808,8 +1840,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// int main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // start()
     // [6] call start
     jsr start
@@ -1883,9 +1921,15 @@ main: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // start
+// void start()
 start: {
+    // constants
     .label LAST_TIME = last_time
+    // variables
+    // variables-zero-page
     // asm
     // asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  }
     jsr $ffde
@@ -1896,8 +1940,14 @@ start: {
     // [31] return 
     rts
 }
+  // code segment
+.segment Code
   // round
+// void round()
 round: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p = 4
     .label S = 2
     // [33] phi from round to round::@1 [phi:round->round::@1]
@@ -2007,8 +2057,14 @@ round: {
     // [33] phi round::p#2 = round::p#1 [phi:round::@2->round::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // end
+// void end()
 end: {
+    // constants
+    // variables
+    // variables-zero-page
     // Ticks = last_time
     // [48] Ticks#0 = last_time -- vwuz1=vwuz2 
     lda.z last_time
@@ -2049,10 +2105,15 @@ end: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(6) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 6
     // print_uchar(BYTE1(w))
     // [57] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
@@ -2080,9 +2141,15 @@ print_uint: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [63] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
     // [63] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
@@ -2093,7 +2160,7 @@ print_ln: {
     // [63] phi print_line_cursor#9 = print_line_cursor#0 [phi:print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
-    // print_line_cursor + $28
+    // print_line_cursor + 0x28
     // [64] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
@@ -2117,10 +2184,15 @@ print_ln: {
     // [66] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [68] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -2139,11 +2211,11 @@ print_uchar: {
     // [75] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
-    // b&$f
+    // b&0xf
     // [71] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // print_char(print_hextab[b&$f])
+    // print_char(print_hextab[b&0xf])
     // [72] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
     // [73] call print_char
@@ -2156,10 +2228,15 @@ print_uchar: {
     // [74] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [76] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2175,9 +2252,48 @@ print_char: {
     // [78] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   .align $100
   Sieve: .fill COUNT, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int Ticks#0 // Ticks zp[2]:008 (0x08) 101.0
+unsigned int Ticks#1 // Ticks_1 zp[2]:006 (0x06) 202.0
+__loadstore volatile unsigned int last_time // zp[2]:010 (0x0a) 14.500000000000002
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#1 // reg byte a 20002.0
+char print_char::ch#2 // reg byte a 120003.0
+char *print_char_cursor#26 // print_char_cursor zp[2]:002 (0x02) 110002.0
+char *print_char_cursor#27 // print_char_cursor zp[2]:002 (0x02) 7117.882352941177
+char *print_char_cursor#37 // print_char_cursor zp[2]:002 (0x02) 3667.333333333333
+char *print_line_cursor#0 // print_line_cursor zp[2]:004 (0x04) 15001.5
+char *print_line_cursor#9 // print_line_cursor zp[2]:004 (0x04) 20002.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+unsigned int print_uint::w#0 // w zp[2]:006 (0x06) 701.0
+char round::$4 // reg byte a 2002.0
+char round::I#2 // reg byte x 2002.0
+char round::I#3 // reg byte x 1667.3333333333333
+char *round::S#1 // S zp[2]:002 (0x02) 2002.0
+char *round::S#2 // S zp[2]:002 (0x02) 20002.0
+char *round::S#3 // S zp[2]:002 (0x02) 13668.333333333332
+char *round::p#1 // p zp[2]:004 (0x04) 2002.0
+char *round::p#2 // p zp[2]:004 (0x04) 1334.6666666666667
+
+zp[2]:004 (0x04) [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
+zp[2]:002 (0x02) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
+zp[2]:010 (0x0a) [ last_time ]
+zp[2]:008 (0x08) [ Ticks#0 ]
+zp[2]:006 (0x06) [ Ticks#1 print_uint::w#0 ]
+
+Maximum zeropage register consumed: 10 (0xa)
+
 

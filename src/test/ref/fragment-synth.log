@@ -60,8 +60,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-char fct(char x , char *z)
 char fct::a // !reg byte a
 char fct::a#0 // !reg byte a
 char fct::return
@@ -80,7 +78,6 @@ char *fct::z
 char *fct::z#0
 char *fct::z#1
 char *fct::z#2
-void main()
 char main::a1
 char main::a1#0
 char main::a2
@@ -176,6 +173,7 @@ Consolidated array index constant in *(main::screen+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
 Calls in [main] to fct:2 fct:6 
+Calls in [fct] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -215,7 +213,6 @@ fct::@return: scope:[fct]  from fct
 
 
 VARIABLE REGISTER WEIGHTS
-char fct(char x , char *z)
 char fct::a // !reg byte a
 char fct::return
 char fct::return#0 // 4.0
@@ -225,7 +222,6 @@ char fct::x
 char fct::x#2 // 11.0
 char *fct::z
 char *fct::z#2 // 11.0
-void main()
 char main::a1
 char main::a1#0 // 4.0
 char main::a2
@@ -249,40 +245,37 @@ Complete equivalence classes
 [ fct::return#1 ]
 [ main::a2#0 ]
 [ fct::return#2 ]
-Allocated zp[1]:2 [ fct::x#2 ]
-Allocated zp[2]:3 [ fct::z#2 ]
-Allocated zp[1]:5 [ fct::return#0 ]
-Allocated zp[1]:6 [ main::a1#0 ]
-Allocated zp[1]:7 [ fct::return#1 ]
-Allocated zp[1]:8 [ main::a2#0 ]
-Allocated zp[1]:9 [ fct::return#2 ]
+Allocated to zp[1]:002 (0x02) [ fct::x#2 ] // 11.0
+Allocated to zp[2]:003 (0x03) [ fct::z#2 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ fct::return#0 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ main::a1#0 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ fct::return#1 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ main::a2#0 ] // 4.0
+Allocated to zp[1]:009 (0x09) [ fct::return#2 ] // 3.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *) 1104+2) = $f0 [ ] (  [ ] { { fct::return#0 = fct::return#2 } }  ) always clobbers reg byte a 
 Statement [1] *((char *) 1104+3) = $f [ ] (  [ ] { { fct::return#0 = fct::return#2 } }  ) always clobbers reg byte a 
 Statement [12] fct::return#2 = fct::x#2 & fct::z#2[2] [ fct::return#2 ] ( fct:2 [ fct::return#2 ] { { fct::return#0 = fct::return#2 } }  fct:6 [ fct::return#2 ] { { fct::return#1 = fct::return#2 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:2 [ fct::x#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ fct::z#2 ] : zp[2]:3 , 
-Potential registers zp[1]:5 [ fct::return#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::a1#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ fct::return#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::a2#0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ fct::return#2 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ fct::x#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ fct::z#2 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:005 (0x05) [ fct::return#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::a1#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ fct::return#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::a2#0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ fct::return#2 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fct] 11: zp[1]:2 [ fct::x#2 ] 11: zp[2]:3 [ fct::z#2 ] 4: zp[1]:5 [ fct::return#0 ] 4: zp[1]:7 [ fct::return#1 ] 3.75: zp[1]:9 [ fct::return#2 ] 
-Uplift Scope [main] 4: zp[1]:6 [ main::a1#0 ] 4: zp[1]:8 [ main::a2#0 ] 
+Uplift Scope [fct] 11: zp[1]:002 (0x02) [ fct::x#2 ] 11: zp[2]:003 (0x03) [ fct::z#2 ] 4: zp[1]:005 (0x05) [ fct::return#0 ] 4: zp[1]:007 (0x07) [ fct::return#1 ] 3.75: zp[1]:009 (0x09) [ fct::return#2 ] 
+Uplift Scope [main] 4: zp[1]:006 (0x06) [ main::a1#0 ] 4: zp[1]:008 (0x08) [ main::a2#0 ] 
 Uplift Scope [] 
 
-Uplifting [fct] best 101 combination reg byte x [ fct::x#2 ] zp[2]:3 [ fct::z#2 ] reg byte a [ fct::return#0 ] reg byte a [ fct::return#1 ] reg byte a [ fct::return#2 ] 
+Uplifting [fct] best 101 combination reg byte x [ fct::x#2 ] zp[2]:003 (0x03) [ fct::z#2 ] reg byte a [ fct::return#0 ] reg byte a [ fct::return#1 ] reg byte a [ fct::return#2 ] 
 Limited combination testing to 100 combinations of 256 possible.
 Uplifting [main] best 89 combination reg byte a [ main::a1#0 ] reg byte a [ main::a2#0 ] 
 Uplifting [] best 89 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ fct::z#2 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ fct::z#2 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a sub-optimal fragment synthesis
-// vbuaa=vbuxx_band_pbuz1_derefidx_vbuc1 < vbuaa=pbuz1_derefidx_vbuc1_band_vbuxx < vbuaa=pbuz1_derefidx_vbuaa_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuaa < vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy - clobber:A Y  cycles:11.5
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fragment-synth.prg", type="prg", segments="Program"]
@@ -292,11 +285,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a sub-optimal fragment synthesis
+// vbuaa=vbuxx_band_pbuz1_derefidx_vbuc1 < vbuaa=pbuz1_derefidx_vbuc1_band_vbuxx < vbuaa=pbuz1_derefidx_vbuaa_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuaa < vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy - clobber:A Y  cycles:11.5
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *((char *) 1104+2) = $f0 -- _deref_pbuc1=vbuc2 
     lda #$f0
     sta $450+2
@@ -345,9 +350,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // fct
 // __register(A) char fct(__register(X) char x, __zp(2) char *z)
 fct: {
+    // constants
+    // variables
+    // variables-zero-page
     .label z = 2
     // [12] fct::return#2 = fct::x#2 & fct::z#2[2] -- vbuaa=vbuxx_band_pbuz1_derefidx_vbuc1 
     ldy #2
@@ -359,7 +369,8 @@ fct: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -376,7 +387,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char fct(char x , char *z)
 char fct::a // !reg byte a
 char fct::return
 char fct::return#0 // reg byte a 4.0
@@ -385,8 +395,7 @@ char fct::return#2 // reg byte a 3.75
 char fct::x
 char fct::x#2 // reg byte x 11.0
 char *fct::z
-char *fct::z#2 // z zp[2]:2 11.0
-void main()
+char *fct::z#2 // z zp[2]:002 (0x02) 11.0
 char main::a1
 char main::a1#0 // reg byte a 4.0
 char main::a2
@@ -395,21 +404,12 @@ __constant char *main::screen = (char *) 1024
 char main::x
 char *main::z
 
-reg byte x [ fct::x#2 ]
-zp[2]:2 [ fct::z#2 ]
-reg byte a [ fct::return#0 ]
-reg byte a [ main::a1#0 ]
-reg byte a [ fct::return#1 ]
-reg byte a [ main::a2#0 ]
-reg byte a [ fct::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 77
 
-  // File Comments
-// Tests a sub-optimal fragment synthesis
-// vbuaa=vbuxx_band_pbuz1_derefidx_vbuc1 < vbuaa=pbuz1_derefidx_vbuc1_band_vbuxx < vbuaa=pbuz1_derefidx_vbuaa_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuaa < vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy - clobber:A Y  cycles:11.5
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fragment-synth.prg", type="prg", segments="Program"]
@@ -419,11 +419,23 @@ Score: 77
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a sub-optimal fragment synthesis
+// vbuaa=vbuxx_band_pbuz1_derefidx_vbuc1 < vbuaa=pbuz1_derefidx_vbuc1_band_vbuxx < vbuaa=pbuz1_derefidx_vbuaa_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuxx < vbuaa=pbuz1_derefidx_vbuyy_band_vbuaa < vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy - clobber:A Y  cycles:11.5
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // z[2] = $f0
     // [0] *((char *) 1104+2) = $f0 -- _deref_pbuc1=vbuc2 
     lda #$f0
@@ -473,9 +485,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // fct
 // __register(A) char fct(__register(X) char x, __zp(2) char *z)
 fct: {
+    // constants
+    // variables
+    // variables-zero-page
     .label z = 2
     // byte register(A) a = x & z[2]
     // [12] fct::return#2 = fct::x#2 & fct::z#2[2] -- vbuaa=vbuxx_band_pbuz1_derefidx_vbuc1 
@@ -487,5 +504,21 @@ fct: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char fct::return#0 // reg byte a 4.0
+char fct::return#1 // reg byte a 4.0
+char fct::return#2 // reg byte a 3.75
+char fct::x#2 // reg byte x 11.0
+char *fct::z#2 // z zp[2]:002 (0x02) 11.0
+char main::a1#0 // reg byte a 4.0
+char main::a2#0 // reg byte a 4.0
+
+zp[2]:002 (0x02) [ fct::z#2 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

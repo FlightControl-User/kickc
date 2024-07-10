@@ -27,9 +27,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 __loadstore volatile const char i
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = i
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -45,6 +43,7 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -79,34 +78,30 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore volatile const char i // 6.5
-void main()
 
 Initial phi equivalence classes
 Added variable i to live range equivalence class [ i ]
 Complete equivalence classes
 [ i ]
-Allocated zp[1]:2 [ i ]
+Allocated to zp[1]:002 (0x02) [ i ] // 6.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] i = 7 [ i ] (  [ i ] { }  ) always clobbers reg byte a 
 Statement [5] *SCREEN = i [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ i ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ i ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 6.5: zp[1]:2 [ i ] 
+Uplift Scope [] 6.5: zp[1]:002 (0x02) [ i ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [] best 69 combination zp[1]:2 [ i ] 
+Uplifting [] best 69 combination zp[1]:002 (0x02) [ i ] 
 Uplifting [main] best 69 combination 
 Uplifting [__start] best 69 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ i ]
-Uplifting [] best 69 combination zp[1]:2 [ i ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ i ]
+Uplifting [] best 69 combination zp[1]:002 (0x02) [ i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that a volatile nomodify-variable works as expected
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="nomodify-3.prg", type="prg", segments="Program"]
@@ -116,12 +111,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that a volatile nomodify-variable works as expected
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label i = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -141,8 +147,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] *SCREEN = i -- _deref_pbuc1=vbuz1 
     lda.z i
     sta SCREEN
@@ -152,7 +164,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -170,18 +183,14 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void __start()
-__loadstore volatile const char i // zp[1]:2 6.5
-void main()
+__loadstore volatile const char i // zp[1]:002 (0x02) 6.5
 
-zp[1]:2 [ i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Test that a volatile nomodify-variable works as expected
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="nomodify-3.prg", type="prg", segments="Program"]
@@ -191,12 +200,23 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that a volatile nomodify-variable works as expected
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label i = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // const volatile char i = 7
     // [1] i = 7 -- vbuz1=vbuc1 
@@ -210,8 +230,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = i
     // [5] *SCREEN = i -- _deref_pbuc1=vbuz1 
     lda.z i
@@ -221,5 +247,15 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile const char i // zp[1]:002 (0x02) 6.5
+
+zp[1]:002 (0x02) [ i ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

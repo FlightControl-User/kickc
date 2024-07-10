@@ -33,9 +33,7 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_A_B = 0
-void __start()
 __loadstore volatile struct A aa = { b: 1 }
-void main()
 bool main::$0
 bool main::$1
 char *main::$2
@@ -76,6 +74,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Constant inlined main::$3 = (char *)main::a
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -99,13 +98,12 @@ main::@return: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 __loadstore volatile struct A aa = { b: 1 }
-void main()
 
 Initial phi equivalence classes
 Added variable aa to live range equivalence class [ aa ]
 Complete equivalence classes
 [ aa ]
-Allocated mem[1] [ aa ]
+Allocated to mem[1] [ aa ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] if(0!=*((char *)main::a)) goto main::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *main::SCREEN = 'a' [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -123,9 +121,6 @@ Attempting to uplift remaining variables inmem[1] [ aa ]
 Uplifting [] best 30 combination mem[1] [ aa ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test parsing a negated struct reference - which causes problems with the ASMREL labels !a++
-// https://gitlab.com/camelot/kickc/issues/266
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="parse-negated-struct-ref.prg", type="prg", segments="Program"]
@@ -135,12 +130,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test parsing a negated struct reference - which causes problems with the ASMREL labels !a++
+// https://gitlab.com/camelot/kickc/issues/266
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label a = aa
+    // variables
+    // variables-zero-page
     // [0] if(0!=*((char *)main::a)) goto main::@1 -- 0_neq__deref_pbuc1_then_la1 
     lda a
     bne __b1
@@ -163,9 +170,10 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   aa: .byte 1
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -182,19 +190,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __loadstore volatile struct A aa = { b: 1 } // mem[1]
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 __constant struct A *main::a = &aa
 
-mem[1] [ aa ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 21
 
-  // File Comments
-// Test parsing a negated struct reference - which causes problems with the ASMREL labels !a++
-// https://gitlab.com/camelot/kickc/issues/266
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="parse-negated-struct-ref.prg", type="prg", segments="Program"]
@@ -204,12 +208,24 @@ Score: 21
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test parsing a negated struct reference - which causes problems with the ASMREL labels !a++
+// https://gitlab.com/camelot/kickc/issues/266
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label a = aa
+    // variables
+    // variables-zero-page
     // if(!a->b)
     // [0] if(0!=*((char *)main::a)) goto main::@1 -- 0_neq__deref_pbuc1_then_la1 
     lda a
@@ -230,7 +246,15 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   aa: .byte 1
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

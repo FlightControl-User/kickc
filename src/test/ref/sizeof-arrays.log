@@ -59,8 +59,6 @@ SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_CHAR = 1
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 unsigned int main::$0
 unsigned int main::$1
 unsigned int main::$10
@@ -277,6 +275,7 @@ Simplifying constant integer cast 8*SIZEOF_CHAR/SIZEOF_CHAR
 Simplifying constant integer cast 4*SIZEOF_CHAR/SIZEOF_CHAR
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -298,7 +297,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::idx
 
 Initial phi equivalence classes
@@ -319,8 +317,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the sizeof() operator on arrays
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-arrays.prg", type="prg", segments="Program"]
@@ -330,14 +326,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on arrays
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_UNSIGNED_INT = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sz = 7
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0'+3*SIZEOF_CHAR/SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+3*SIZEOF_CHAR/SIZEOF_CHAR
     sta SCREEN
@@ -362,7 +369,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -374,17 +382,15 @@ FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_CHAR = 1
 __constant char SIZEOF_UNSIGNED_INT = 2
-void main()
 char main::idx
 __constant const char main::sz = 7
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Tests the sizeof() operator on arrays
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-arrays.prg", type="prg", segments="Program"]
@@ -394,14 +400,25 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on arrays
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_UNSIGNED_INT = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sz = 7
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = '0'+(char)(sizeof(ba)/sizeof(byte))
     // [0] *SCREEN = '0'+3*SIZEOF_CHAR/SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+3*SIZEOF_CHAR/SIZEOF_CHAR
@@ -431,5 +448,13 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

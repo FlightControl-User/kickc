@@ -291,10 +291,8 @@ __constant char * const SPRITES_MC = (char *)$d01c
 __constant char * const SPRITES_XMSB = (char *)$d010
 __constant const char WHITE = 1
 __constant const char YELLOW = 7
-void __start()
 __constant char * const charset = (char *)$2000
 __constant char * const colors = (char *)$d800
-void draw_block(char tileno , char x , char y , char color)
 char draw_block::$0
 number draw_block::$10
 char draw_block::$2
@@ -326,7 +324,6 @@ char draw_block::y#2
 unsigned int draw_block::z
 unsigned int draw_block::z#0
 unsigned int draw_block::z#1
-void init()
 char init::$3
 number init::toD0181_$0
 number init::toD0181_$1
@@ -347,9 +344,7 @@ char init::toD0181_return#3
 char *init::toD0181_screen
 char *init::toD0181_screen#0
 char *init::toD0181_screen#1
-void init_sprites()
 __constant char * const level_address = (char *)$3000
-void main()
 bool main::$1
 bool main::$2
 char main::tile
@@ -371,7 +366,6 @@ char main::y#3
 char main::y#4
 char main::z
 char main::z#0
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -411,7 +405,6 @@ void *memset::str#3
 void *memset::str#4
 void *memset::str#5
 void *memset::str#6
-unsigned int mul8u(char a , char b)
 bool mul8u::$0
 number mul8u::$1
 bool mul8u::$2
@@ -789,6 +782,9 @@ CALL GRAPH
 Calls in [main] to init:1 draw_block:16 
 Calls in [init] to init_sprites:20 memset:22 memset:24 
 Calls in [draw_block] to mul8u:40 
+Calls in [init_sprites] to 
+Calls in [memset] to 
+Calls in [mul8u] to 
 
 Created 9 initial phi equivalence classes
 Coalesced [10] main::x#8 = main::x#1
@@ -987,7 +983,6 @@ mul8u::@3: scope:[mul8u]  from mul8u::@2 mul8u::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void draw_block(char tileno , char x , char y , char color)
 unsigned int draw_block::$10 // 1001.0
 char *draw_block::$11 // 2002.0
 char *draw_block::$12 // 2002.0
@@ -1015,12 +1010,9 @@ char draw_block::y#1 // 2002.0
 unsigned int draw_block::z
 unsigned int draw_block::z#0 // 2002.0
 unsigned int draw_block::z#1 // 375.375
-void init()
 char *init::toD0181_gfx
 char init::toD0181_return
 char *init::toD0181_screen
-void init_sprites()
-void main()
 char main::tile
 char main::tile#0 // 202.0
 char main::x
@@ -1031,7 +1023,6 @@ char main::y#1 // 202.0
 char main::y#2 // 63.125
 char main::z
 char main::z#0 // 202.0
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char memset::c#4 // 143.0
 char *memset::dst
@@ -1044,7 +1035,6 @@ unsigned int memset::num
 void *memset::return
 void *memset::str
 void *memset::str#3
-unsigned int mul8u(char a , char b)
 char mul8u::$1 // 2.0000002E7
 char mul8u::a
 char mul8u::a#0 // 1.0000001E7
@@ -1129,43 +1119,43 @@ Complete equivalence classes
 [ draw_block::$18 ]
 [ memset::end#0 ]
 [ mul8u::$1 ]
-Allocated zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ]
-Allocated zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ]
-Allocated zp[1]:6 [ mul8u::$1 ]
-Allocated zp[1]:7 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
-Allocated zp[2]:8 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
-Allocated zp[1]:10 [ draw_block::y#1 ]
-Allocated zp[2]:11 [ mul8u::return#2 ]
-Allocated zp[2]:13 [ draw_block::z#0 ]
-Allocated zp[2]:15 [ draw_block::$11 ]
-Allocated zp[2]:17 [ draw_block::$12 ]
-Allocated zp[2]:19 [ draw_block::$13 ]
-Allocated zp[2]:21 [ draw_block::$14 ]
-Allocated zp[2]:23 [ draw_block::$15 ]
-Allocated zp[2]:25 [ draw_block::$16 ]
-Allocated zp[2]:27 [ draw_block::$17 ]
-Allocated zp[2]:29 [ draw_block::$18 ]
-Allocated zp[1]:31 [ draw_block::drawtile#0 ]
-Allocated zp[2]:32 [ draw_block::$6 ]
-Allocated zp[2]:34 [ draw_block::$8 ]
-Allocated zp[2]:36 [ draw_block::$10 ]
-Allocated zp[2]:38 [ draw_block::z#1 ]
-Allocated zp[1]:40 [ draw_block::tileno#0 ]
-Allocated zp[1]:41 [ draw_block::x#0 ]
-Allocated zp[1]:42 [ draw_block::y#0 ]
-Allocated zp[2]:43 [ draw_block::x1#0 ]
-Allocated zp[1]:45 [ main::y#2 main::y#1 ]
-Allocated zp[1]:46 [ draw_block::tileno#1 ]
-Allocated zp[1]:47 [ main::z#0 ]
-Allocated zp[1]:48 [ main::tile#0 ]
-Allocated zp[2]:49 [ memset::end#0 ]
-Allocated zp[1]:51 [ memset::c#4 ]
-Allocated zp[1]:52 [ main::x#2 main::x#1 ]
-Allocated zp[2]:53 [ memset::str#3 ]
+Allocated to zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] // 3.500017033333333E7
+Allocated to zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] // 2.4285716714285716E7
+Allocated to zp[1]:006 (0x06) [ mul8u::$1 ] // 2.0000002E7
+Allocated to zp[1]:007 (0x07) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] // 1.6673836166666666E7
+Allocated to zp[2]:008 (0x08) [ memset::dst#2 memset::dst#4 memset::dst#1 ] // 3572.3333333333335
+Allocated to zp[1]:010 (0x0a) [ draw_block::y#1 ] // 2002.0
+Allocated to zp[2]:011 (0x0b) [ mul8u::return#2 ] // 2002.0
+Allocated to zp[2]:013 (0x0d) [ draw_block::z#0 ] // 2002.0
+Allocated to zp[2]:015 (0x0f) [ draw_block::$11 ] // 2002.0
+Allocated to zp[2]:017 (0x11) [ draw_block::$12 ] // 2002.0
+Allocated to zp[2]:019 (0x13) [ draw_block::$13 ] // 2002.0
+Allocated to zp[2]:021 (0x15) [ draw_block::$14 ] // 2002.0
+Allocated to zp[2]:023 (0x17) [ draw_block::$15 ] // 2002.0
+Allocated to zp[2]:025 (0x19) [ draw_block::$16 ] // 2002.0
+Allocated to zp[2]:027 (0x1b) [ draw_block::$17 ] // 2002.0
+Allocated to zp[2]:029 (0x1d) [ draw_block::$18 ] // 2002.0
+Allocated to zp[1]:031 (0x1f) [ draw_block::drawtile#0 ] // 1001.0
+Allocated to zp[2]:032 (0x20) [ draw_block::$6 ] // 1001.0
+Allocated to zp[2]:034 (0x22) [ draw_block::$8 ] // 1001.0
+Allocated to zp[2]:036 (0x24) [ draw_block::$10 ] // 1001.0
+Allocated to zp[2]:038 (0x26) [ draw_block::z#1 ] // 375.375
+Allocated to zp[1]:040 (0x28) [ draw_block::tileno#0 ] // 367.33333333333337
+Allocated to zp[1]:041 (0x29) [ draw_block::x#0 ] // 367.33333333333337
+Allocated to zp[1]:042 (0x2a) [ draw_block::y#0 ] // 367.33333333333337
+Allocated to zp[2]:043 (0x2b) [ draw_block::x1#0 ] // 333.6666666666667
+Allocated to zp[1]:045 (0x2d) [ main::y#2 main::y#1 ] // 265.125
+Allocated to zp[1]:046 (0x2e) [ draw_block::tileno#1 ] // 250.25
+Allocated to zp[1]:047 (0x2f) [ main::z#0 ] // 202.0
+Allocated to zp[1]:048 (0x30) [ main::tile#0 ] // 202.0
+Allocated to zp[2]:049 (0x31) [ memset::end#0 ] // 183.66666666666669
+Allocated to zp[1]:051 (0x33) [ memset::c#4 ] // 143.0
+Allocated to zp[1]:052 (0x34) [ main::x#2 main::x#1 ] // 43.36363636363636
+Allocated to zp[2]:053 (0x35) [ memset::str#3 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [8] main::z#0 = main::x#2 + main::y#2 [ main::x#2 main::y#2 main::z#0 ] (  [ main::x#2 main::y#2 main::z#0 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:52 [ main::x#2 main::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:45 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:052 (0x34) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:045 (0x2d) [ main::y#2 main::y#1 ]
 Statement [22] *D018 = init::toD0181_return#0 [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
 Statement asm { lda#$5b sta$d011  } always clobbers reg byte a 
 Statement [24] *BORDER_COLOR = BLACK [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
@@ -1174,19 +1164,19 @@ Statement [26] *BG_COLOR1 = RED [ ] ( init:1 [ ] { }  ) always clobbers reg byte
 Statement [27] *BG_COLOR2 = BLUE [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
 Statement [28] *BG_COLOR3 = GREEN [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
 Statement [30] draw_block::tileno#1 = draw_block::tileno#0 << 2 [ draw_block::x#0 draw_block::y#0 draw_block::tileno#1 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::x#0 draw_block::y#0 draw_block::tileno#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:41 [ draw_block::x#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:42 [ draw_block::y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:041 (0x29) [ draw_block::x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:042 (0x2a) [ draw_block::y#0 ]
 Statement [31] draw_block::x1#0 = draw_block::x#0 << 1 [ draw_block::y#0 draw_block::tileno#1 draw_block::x1#0 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::y#0 draw_block::tileno#1 draw_block::x1#0 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:46 [ draw_block::tileno#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:046 (0x2e) [ draw_block::tileno#1 ]
 Statement [32] draw_block::y#1 = draw_block::y#0 << 1 [ draw_block::tileno#1 draw_block::x1#0 draw_block::y#1 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::x1#0 draw_block::y#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [35] mul8u::return#2 = mul8u::res#2 [ draw_block::tileno#1 draw_block::x1#0 mul8u::return#2 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::x1#0 mul8u::return#2 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [36] draw_block::z#0 = mul8u::return#2 [ draw_block::tileno#1 draw_block::x1#0 draw_block::z#0 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::x1#0 draw_block::z#0 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
 Statement [37] draw_block::z#1 = draw_block::z#0 + draw_block::x1#0 [ draw_block::tileno#1 draw_block::z#1 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::z#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
 Statement [39] draw_block::$11 = screen + draw_block::z#1 [ draw_block::z#1 draw_block::drawtile#0 draw_block::$11 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::z#1 draw_block::drawtile#0 draw_block::$11 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:31 [ draw_block::drawtile#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:031 (0x1f) [ draw_block::drawtile#0 ]
 Statement [40] *draw_block::$11 = draw_block::drawtile#0 [ draw_block::z#1 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::z#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:52 [ main::x#2 main::x#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:45 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:052 (0x34) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:045 (0x2d) [ main::y#2 main::y#1 ]
 Statement [41] draw_block::$12 = colors + draw_block::z#1 [ draw_block::z#1 draw_block::$12 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::z#1 draw_block::$12 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
 Statement [42] *draw_block::$12 = YELLOW [ draw_block::z#1 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::z#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [43] draw_block::$6 = draw_block::z#1 + 1 [ draw_block::z#1 draw_block::$6 ] ( draw_block:13 [ main::x#2 main::y#2 draw_block::z#1 draw_block::$6 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
@@ -1211,13 +1201,13 @@ Statement [62] *SPRITES_XMSB = 0 [ ] ( init:1::init_sprites:16 [ ] { }  ) always
 Statement [63] *SPRITES_COLOR = WHITE [ ] ( init:1::init_sprites:16 [ ] { }  ) always clobbers reg byte a 
 Statement [64] *SPRITES_MC = 0 [ ] ( init:1::init_sprites:16 [ ] { }  ) always clobbers reg byte a 
 Statement [67] memset::end#0 = (char *)memset::str#3 + $3e8 [ memset::str#3 memset::c#4 memset::end#0 ] ( init:1::memset:18 [ memset::str#3 memset::c#4 memset::end#0 ] { }  init:1::memset:20 [ memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:51 [ memset::c#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:051 (0x33) [ memset::c#4 ]
 Statement [68] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( init:1::memset:18 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  init:1::memset:20 [ memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
 Statement [70] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( init:1::memset:18 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  init:1::memset:20 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [72] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( init:1::memset:18 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  init:1::memset:20 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:51 [ memset::c#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:051 (0x33) [ memset::c#4 ]
 Statement [80] mul8u::res#1 = mul8u::res#2 + mul8u::mb#2 [ mul8u::a#2 mul8u::mb#2 mul8u::res#1 ] ( draw_block:13::mul8u:34 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::x1#0 mul8u::a#2 mul8u::mb#2 mul8u::res#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
 Statement [8] main::z#0 = main::x#2 + main::y#2 [ main::x#2 main::y#2 main::z#0 ] (  [ main::x#2 main::y#2 main::z#0 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } }  ) always clobbers reg byte a 
 Statement [22] *D018 = init::toD0181_return#0 [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
 Statement asm { lda#$5b sta$d011  } always clobbers reg byte a 
@@ -1263,45 +1253,45 @@ Statement [70] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 me
 Statement [72] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( init:1::memset:18 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  init:1::memset:20 [ memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [78] mul8u::$1 = mul8u::a#2 & 1 [ mul8u::res#2 mul8u::a#2 mul8u::mb#2 mul8u::$1 ] ( draw_block:13::mul8u:34 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::x1#0 mul8u::res#2 mul8u::a#2 mul8u::mb#2 mul8u::$1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [80] mul8u::res#1 = mul8u::res#2 + mul8u::mb#2 [ mul8u::a#2 mul8u::mb#2 mul8u::res#1 ] ( draw_block:13::mul8u:34 [ main::x#2 main::y#2 draw_block::tileno#1 draw_block::x1#0 mul8u::a#2 mul8u::mb#2 mul8u::res#1 ] { { draw_block::tileno#0 = main::tile#0 } { draw_block::x#0 = main::x#2 } { draw_block::y#0 = main::y#2 } { mul8u::a#1 = draw_block::y#1 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:52 [ main::x#2 main::x#1 ] : zp[1]:52 , reg byte x , 
-Potential registers zp[1]:45 [ main::y#2 main::y#1 ] : zp[1]:45 , reg byte x , 
-Potential registers zp[2]:53 [ memset::str#3 ] : zp[2]:53 , 
-Potential registers zp[1]:51 [ memset::c#4 ] : zp[1]:51 , reg byte x , 
-Potential registers zp[2]:8 [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:8 , 
-Potential registers zp[1]:7 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] : zp[2]:4 , 
-Potential registers zp[1]:47 [ main::z#0 ] : zp[1]:47 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:48 [ main::tile#0 ] : zp[1]:48 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:40 [ draw_block::tileno#0 ] : zp[1]:40 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:41 [ draw_block::x#0 ] : zp[1]:41 , reg byte x , reg byte y , 
-Potential registers zp[1]:42 [ draw_block::y#0 ] : zp[1]:42 , reg byte x , reg byte y , 
-Potential registers zp[1]:46 [ draw_block::tileno#1 ] : zp[1]:46 , reg byte x , reg byte y , 
-Potential registers zp[2]:43 [ draw_block::x1#0 ] : zp[2]:43 , 
-Potential registers zp[1]:10 [ draw_block::y#1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:11 [ mul8u::return#2 ] : zp[2]:11 , 
-Potential registers zp[2]:13 [ draw_block::z#0 ] : zp[2]:13 , 
-Potential registers zp[2]:38 [ draw_block::z#1 ] : zp[2]:38 , 
-Potential registers zp[1]:31 [ draw_block::drawtile#0 ] : zp[1]:31 , reg byte x , reg byte y , 
-Potential registers zp[2]:15 [ draw_block::$11 ] : zp[2]:15 , 
-Potential registers zp[2]:17 [ draw_block::$12 ] : zp[2]:17 , 
-Potential registers zp[2]:32 [ draw_block::$6 ] : zp[2]:32 , 
-Potential registers zp[2]:19 [ draw_block::$13 ] : zp[2]:19 , 
-Potential registers zp[2]:21 [ draw_block::$14 ] : zp[2]:21 , 
-Potential registers zp[2]:34 [ draw_block::$8 ] : zp[2]:34 , 
-Potential registers zp[2]:23 [ draw_block::$15 ] : zp[2]:23 , 
-Potential registers zp[2]:25 [ draw_block::$16 ] : zp[2]:25 , 
-Potential registers zp[2]:36 [ draw_block::$10 ] : zp[2]:36 , 
-Potential registers zp[2]:27 [ draw_block::$17 ] : zp[2]:27 , 
-Potential registers zp[2]:29 [ draw_block::$18 ] : zp[2]:29 , 
-Potential registers zp[2]:49 [ memset::end#0 ] : zp[2]:49 , 
-Potential registers zp[1]:6 [ mul8u::$1 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:052 (0x34) [ main::x#2 main::x#1 ] : zp[1]:052 (0x34) , reg byte x , 
+Potential registers zp[1]:045 (0x2d) [ main::y#2 main::y#1 ] : zp[1]:045 (0x2d) , reg byte x , 
+Potential registers zp[2]:053 (0x35) [ memset::str#3 ] : zp[2]:053 (0x35) , 
+Potential registers zp[1]:051 (0x33) [ memset::c#4 ] : zp[1]:051 (0x33) , reg byte x , 
+Potential registers zp[2]:008 (0x08) [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:007 (0x07) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:047 (0x2f) [ main::z#0 ] : zp[1]:047 (0x2f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:048 (0x30) [ main::tile#0 ] : zp[1]:048 (0x30) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:040 (0x28) [ draw_block::tileno#0 ] : zp[1]:040 (0x28) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:041 (0x29) [ draw_block::x#0 ] : zp[1]:041 (0x29) , reg byte x , reg byte y , 
+Potential registers zp[1]:042 (0x2a) [ draw_block::y#0 ] : zp[1]:042 (0x2a) , reg byte x , reg byte y , 
+Potential registers zp[1]:046 (0x2e) [ draw_block::tileno#1 ] : zp[1]:046 (0x2e) , reg byte x , reg byte y , 
+Potential registers zp[2]:043 (0x2b) [ draw_block::x1#0 ] : zp[2]:043 (0x2b) , 
+Potential registers zp[1]:010 (0x0a) [ draw_block::y#1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:011 (0x0b) [ mul8u::return#2 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[2]:013 (0x0d) [ draw_block::z#0 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[2]:038 (0x26) [ draw_block::z#1 ] : zp[2]:038 (0x26) , 
+Potential registers zp[1]:031 (0x1f) [ draw_block::drawtile#0 ] : zp[1]:031 (0x1f) , reg byte x , reg byte y , 
+Potential registers zp[2]:015 (0x0f) [ draw_block::$11 ] : zp[2]:015 (0x0f) , 
+Potential registers zp[2]:017 (0x11) [ draw_block::$12 ] : zp[2]:017 (0x11) , 
+Potential registers zp[2]:032 (0x20) [ draw_block::$6 ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:019 (0x13) [ draw_block::$13 ] : zp[2]:019 (0x13) , 
+Potential registers zp[2]:021 (0x15) [ draw_block::$14 ] : zp[2]:021 (0x15) , 
+Potential registers zp[2]:034 (0x22) [ draw_block::$8 ] : zp[2]:034 (0x22) , 
+Potential registers zp[2]:023 (0x17) [ draw_block::$15 ] : zp[2]:023 (0x17) , 
+Potential registers zp[2]:025 (0x19) [ draw_block::$16 ] : zp[2]:025 (0x19) , 
+Potential registers zp[2]:036 (0x24) [ draw_block::$10 ] : zp[2]:036 (0x24) , 
+Potential registers zp[2]:027 (0x1b) [ draw_block::$17 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[2]:029 (0x1d) [ draw_block::$18 ] : zp[2]:029 (0x1d) , 
+Potential registers zp[2]:049 (0x31) [ memset::end#0 ] : zp[2]:049 (0x31) , 
+Potential registers zp[1]:006 (0x06) [ mul8u::$1 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [mul8u] 35,000,170.33: zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] 24,285,716.71: zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] 20,000,002: zp[1]:6 [ mul8u::$1 ] 16,673,836.17: zp[1]:7 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] 2,002: zp[2]:11 [ mul8u::return#2 ] 
-Uplift Scope [draw_block] 2,002: zp[1]:10 [ draw_block::y#1 ] 2,002: zp[2]:13 [ draw_block::z#0 ] 2,002: zp[2]:15 [ draw_block::$11 ] 2,002: zp[2]:17 [ draw_block::$12 ] 2,002: zp[2]:19 [ draw_block::$13 ] 2,002: zp[2]:21 [ draw_block::$14 ] 2,002: zp[2]:23 [ draw_block::$15 ] 2,002: zp[2]:25 [ draw_block::$16 ] 2,002: zp[2]:27 [ draw_block::$17 ] 2,002: zp[2]:29 [ draw_block::$18 ] 1,001: zp[1]:31 [ draw_block::drawtile#0 ] 1,001: zp[2]:32 [ draw_block::$6 ] 1,001: zp[2]:34 [ draw_block::$8 ] 1,001: zp[2]:36 [ draw_block::$10 ] 375.38: zp[2]:38 [ draw_block::z#1 ] 367.33: zp[1]:40 [ draw_block::tileno#0 ] 367.33: zp[1]:41 [ draw_block::x#0 ] 367.33: zp[1]:42 [ draw_block::y#0 ] 333.67: zp[2]:43 [ draw_block::x1#0 ] 250.25: zp[1]:46 [ draw_block::tileno#1 ] 
-Uplift Scope [memset] 3,572.33: zp[2]:8 [ memset::dst#2 memset::dst#4 memset::dst#1 ] 183.67: zp[2]:49 [ memset::end#0 ] 143: zp[1]:51 [ memset::c#4 ] 0: zp[2]:53 [ memset::str#3 ] 
-Uplift Scope [main] 265.12: zp[1]:45 [ main::y#2 main::y#1 ] 202: zp[1]:47 [ main::z#0 ] 202: zp[1]:48 [ main::tile#0 ] 43.36: zp[1]:52 [ main::x#2 main::x#1 ] 
+Uplift Scope [mul8u] 35,000,170.33: zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] 24,285,716.71: zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] 20,000,002: zp[1]:006 (0x06) [ mul8u::$1 ] 16,673,836.17: zp[1]:007 (0x07) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] 2,002: zp[2]:011 (0x0b) [ mul8u::return#2 ] 
+Uplift Scope [draw_block] 2,002: zp[1]:010 (0x0a) [ draw_block::y#1 ] 2,002: zp[2]:013 (0x0d) [ draw_block::z#0 ] 2,002: zp[2]:015 (0x0f) [ draw_block::$11 ] 2,002: zp[2]:017 (0x11) [ draw_block::$12 ] 2,002: zp[2]:019 (0x13) [ draw_block::$13 ] 2,002: zp[2]:021 (0x15) [ draw_block::$14 ] 2,002: zp[2]:023 (0x17) [ draw_block::$15 ] 2,002: zp[2]:025 (0x19) [ draw_block::$16 ] 2,002: zp[2]:027 (0x1b) [ draw_block::$17 ] 2,002: zp[2]:029 (0x1d) [ draw_block::$18 ] 1,001: zp[1]:031 (0x1f) [ draw_block::drawtile#0 ] 1,001: zp[2]:032 (0x20) [ draw_block::$6 ] 1,001: zp[2]:034 (0x22) [ draw_block::$8 ] 1,001: zp[2]:036 (0x24) [ draw_block::$10 ] 375.38: zp[2]:038 (0x26) [ draw_block::z#1 ] 367.33: zp[1]:040 (0x28) [ draw_block::tileno#0 ] 367.33: zp[1]:041 (0x29) [ draw_block::x#0 ] 367.33: zp[1]:042 (0x2a) [ draw_block::y#0 ] 333.67: zp[2]:043 (0x2b) [ draw_block::x1#0 ] 250.25: zp[1]:046 (0x2e) [ draw_block::tileno#1 ] 
+Uplift Scope [memset] 3,572.33: zp[2]:008 (0x08) [ memset::dst#2 memset::dst#4 memset::dst#1 ] 183.67: zp[2]:049 (0x31) [ memset::end#0 ] 143: zp[1]:051 (0x33) [ memset::c#4 ] 0: zp[2]:053 (0x35) [ memset::str#3 ] 
+Uplift Scope [main] 265.12: zp[1]:045 (0x2d) [ main::y#2 main::y#1 ] 202: zp[1]:047 (0x2f) [ main::z#0 ] 202: zp[1]:048 (0x30) [ main::tile#0 ] 43.36: zp[1]:052 (0x34) [ main::x#2 main::x#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -1309,57 +1299,49 @@ Uplift Scope [init]
 Uplift Scope [init_sprites] 
 Uplift Scope [] 
 
-Uplifting [mul8u] best 92938 combination zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] reg byte a [ mul8u::$1 ] reg byte x [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] zp[2]:11 [ mul8u::return#2 ] 
-Uplifting [draw_block] best 92328 combination reg byte a [ draw_block::y#1 ] zp[2]:13 [ draw_block::z#0 ] zp[2]:15 [ draw_block::$11 ] zp[2]:17 [ draw_block::$12 ] zp[2]:19 [ draw_block::$13 ] zp[2]:21 [ draw_block::$14 ] zp[2]:23 [ draw_block::$15 ] zp[2]:25 [ draw_block::$16 ] zp[2]:27 [ draw_block::$17 ] zp[2]:29 [ draw_block::$18 ] reg byte x [ draw_block::drawtile#0 ] zp[2]:32 [ draw_block::$6 ] zp[2]:34 [ draw_block::$8 ] zp[2]:36 [ draw_block::$10 ] zp[2]:38 [ draw_block::z#1 ] reg byte y [ draw_block::tileno#0 ] reg byte x [ draw_block::x#0 ] zp[1]:42 [ draw_block::y#0 ] zp[2]:43 [ draw_block::x1#0 ] zp[1]:46 [ draw_block::tileno#1 ] 
+Uplifting [mul8u] best 92938 combination zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] reg byte a [ mul8u::$1 ] reg byte x [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] zp[2]:011 (0x0b) [ mul8u::return#2 ] 
+Uplifting [draw_block] best 92328 combination reg byte a [ draw_block::y#1 ] zp[2]:013 (0x0d) [ draw_block::z#0 ] zp[2]:015 (0x0f) [ draw_block::$11 ] zp[2]:017 (0x11) [ draw_block::$12 ] zp[2]:019 (0x13) [ draw_block::$13 ] zp[2]:021 (0x15) [ draw_block::$14 ] zp[2]:023 (0x17) [ draw_block::$15 ] zp[2]:025 (0x19) [ draw_block::$16 ] zp[2]:027 (0x1b) [ draw_block::$17 ] zp[2]:029 (0x1d) [ draw_block::$18 ] reg byte x [ draw_block::drawtile#0 ] zp[2]:032 (0x20) [ draw_block::$6 ] zp[2]:034 (0x22) [ draw_block::$8 ] zp[2]:036 (0x24) [ draw_block::$10 ] zp[2]:038 (0x26) [ draw_block::z#1 ] reg byte y [ draw_block::tileno#0 ] reg byte x [ draw_block::x#0 ] zp[1]:042 (0x2a) [ draw_block::y#0 ] zp[2]:043 (0x2b) [ draw_block::x1#0 ] zp[1]:046 (0x2e) [ draw_block::tileno#1 ] 
 Limited combination testing to 100 combinations of 1296 possible.
-Uplifting [memset] best 92312 combination zp[2]:8 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:49 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:53 [ memset::str#3 ] 
-Uplifting [main] best 91312 combination zp[1]:45 [ main::y#2 main::y#1 ] reg byte a [ main::z#0 ] reg byte y [ main::tile#0 ] zp[1]:52 [ main::x#2 main::x#1 ] 
+Uplifting [memset] best 92312 combination zp[2]:008 (0x08) [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:049 (0x31) [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:053 (0x35) [ memset::str#3 ] 
+Uplifting [main] best 91312 combination zp[1]:045 (0x2d) [ main::y#2 main::y#1 ] reg byte a [ main::z#0 ] reg byte y [ main::tile#0 ] zp[1]:052 (0x34) [ main::x#2 main::x#1 ] 
 Uplifting [MOS6526_CIA] best 91312 combination 
 Uplifting [MOS6569_VICII] best 91312 combination 
 Uplifting [MOS6581_SID] best 91312 combination 
 Uplifting [init] best 91312 combination 
 Uplifting [init_sprites] best 91312 combination 
 Uplifting [] best 91312 combination 
-Attempting to uplift remaining variables inzp[1]:42 [ draw_block::y#0 ]
-Uplifting [draw_block] best 91312 combination zp[1]:42 [ draw_block::y#0 ] 
-Attempting to uplift remaining variables inzp[1]:45 [ main::y#2 main::y#1 ]
-Uplifting [main] best 91312 combination zp[1]:45 [ main::y#2 main::y#1 ] 
-Attempting to uplift remaining variables inzp[1]:46 [ draw_block::tileno#1 ]
+Attempting to uplift remaining variables inzp[1]:042 (0x2a) [ draw_block::y#0 ]
+Uplifting [draw_block] best 91312 combination zp[1]:042 (0x2a) [ draw_block::y#0 ] 
+Attempting to uplift remaining variables inzp[1]:045 (0x2d) [ main::y#2 main::y#1 ]
+Uplifting [main] best 91312 combination zp[1]:045 (0x2d) [ main::y#2 main::y#1 ] 
+Attempting to uplift remaining variables inzp[1]:046 (0x2e) [ draw_block::tileno#1 ]
 Uplifting [draw_block] best 91308 combination reg byte y [ draw_block::tileno#1 ] 
-Attempting to uplift remaining variables inzp[1]:52 [ main::x#2 main::x#1 ]
-Uplifting [main] best 91308 combination zp[1]:52 [ main::x#2 main::x#1 ] 
-Coalescing zero page register [ zp[1]:45 [ main::y#2 main::y#1 ] ] with [ zp[1]:42 [ draw_block::y#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:53 [ memset::str#3 ] ] with [ zp[2]:8 [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] ] with [ zp[2]:11 [ mul8u::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:43 [ draw_block::x1#0 ] ] with [ zp[2]:38 [ draw_block::z#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:32 [ draw_block::$6 ] ] with [ zp[2]:21 [ draw_block::$14 ] ] - score: 1
-Coalescing zero page register [ zp[2]:34 [ draw_block::$8 ] ] with [ zp[2]:25 [ draw_block::$16 ] ] - score: 1
-Coalescing zero page register [ zp[2]:36 [ draw_block::$10 ] ] with [ zp[2]:29 [ draw_block::$18 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 ] ] with [ zp[2]:13 [ draw_block::z#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:43 [ draw_block::x1#0 draw_block::z#1 ] ] with [ zp[2]:36 [ draw_block::$10 draw_block::$18 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 draw_block::z#0 ] ] with [ zp[2]:53 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] ]
-Coalescing zero page register [ zp[2]:15 [ draw_block::$11 ] ] with [ zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] ]
-Coalescing zero page register [ zp[2]:49 [ memset::end#0 ] ] with [ zp[2]:43 [ draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ] ]
-Allocated (was zp[2]:15) zp[2]:4 [ draw_block::$11 mul8u::mb#2 mul8u::mb#1 ]
-Allocated (was zp[2]:49) zp[2]:6 [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ]
-Allocated (was zp[2]:32) zp[2]:8 [ draw_block::$6 draw_block::$14 ]
-Allocated (was zp[2]:34) zp[2]:10 [ draw_block::$8 draw_block::$16 ]
-Allocated (was zp[2]:17) zp[2]:12 [ draw_block::$12 ]
-Allocated (was zp[2]:19) zp[2]:14 [ draw_block::$13 ]
-Allocated (was zp[2]:23) zp[2]:16 [ draw_block::$15 ]
-Allocated (was zp[2]:27) zp[2]:18 [ draw_block::$17 ]
-Allocated (was zp[1]:45) zp[1]:20 [ main::y#2 main::y#1 draw_block::y#0 ]
-Allocated (was zp[1]:52) zp[1]:21 [ main::x#2 main::x#1 ]
+Attempting to uplift remaining variables inzp[1]:052 (0x34) [ main::x#2 main::x#1 ]
+Uplifting [main] best 91308 combination zp[1]:052 (0x34) [ main::x#2 main::x#1 ] 
+Coalescing zero page register [ zp[1]:045 (0x2d) [ main::y#2 main::y#1 ] ] with [ zp[1]:042 (0x2a) [ draw_block::y#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:053 (0x35) [ memset::str#3 ] ] with [ zp[2]:008 (0x08) [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] ] with [ zp[2]:011 (0x0b) [ mul8u::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:043 (0x2b) [ draw_block::x1#0 ] ] with [ zp[2]:038 (0x26) [ draw_block::z#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:032 (0x20) [ draw_block::$6 ] ] with [ zp[2]:021 (0x15) [ draw_block::$14 ] ] - score: 1
+Coalescing zero page register [ zp[2]:034 (0x22) [ draw_block::$8 ] ] with [ zp[2]:025 (0x19) [ draw_block::$16 ] ] - score: 1
+Coalescing zero page register [ zp[2]:036 (0x24) [ draw_block::$10 ] ] with [ zp[2]:029 (0x1d) [ draw_block::$18 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 ] ] with [ zp[2]:013 (0x0d) [ draw_block::z#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:043 (0x2b) [ draw_block::x1#0 draw_block::z#1 ] ] with [ zp[2]:036 (0x24) [ draw_block::$10 draw_block::$18 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 draw_block::z#0 ] ] with [ zp[2]:053 (0x35) [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] ]
+Coalescing zero page register [ zp[2]:015 (0x0f) [ draw_block::$11 ] ] with [ zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] ]
+Coalescing zero page register [ zp[2]:049 (0x31) [ memset::end#0 ] ] with [ zp[2]:043 (0x2b) [ draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ] ]
+Re-allocated zp[2]:015 (0x0f) to zp[2]:004 (0x04) [ draw_block::$11 mul8u::mb#2 mul8u::mb#1 ] // 2.4287718714285716E7
+Re-allocated zp[2]:049 (0x31) to zp[2]:006 (0x06) [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ] // 3895.7083333333335
+Re-allocated zp[2]:032 (0x20) to zp[2]:008 (0x08) [ draw_block::$6 draw_block::$14 ] // 3003.0
+Re-allocated zp[2]:034 (0x22) to zp[2]:010 (0x0a) [ draw_block::$8 draw_block::$16 ] // 3003.0
+Re-allocated zp[2]:017 (0x11) to zp[2]:012 (0x0c) [ draw_block::$12 ] // 2002.0
+Re-allocated zp[2]:019 (0x13) to zp[2]:014 (0x0e) [ draw_block::$13 ] // 2002.0
+Re-allocated zp[2]:023 (0x17) to zp[2]:016 (0x10) [ draw_block::$15 ] // 2002.0
+Re-allocated zp[2]:027 (0x1b) to zp[2]:018 (0x12) [ draw_block::$17 ] // 2002.0
+Re-allocated zp[1]:045 (0x2d) to zp[1]:020 (0x14) [ main::y#2 main::y#1 draw_block::y#0 ] // 632.4583333333334
+Re-allocated zp[1]:052 (0x34) to zp[1]:021 (0x15) [ main::x#2 main::x#1 ] // 43.36363636363636
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates a problem with a missing fragment - pbuc1_derefidx_vwuz1=vbuz2
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scan-desire-problem.prg", type="prg", segments="Program"]
@@ -1369,14 +1351,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates a problem with a missing fragment - pbuc1_derefidx_vwuz1=vbuz2
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
-  .const RED = 2
-  .const GREEN = 5
-  .const BLUE = 6
-  .const YELLOW = 7
+  .label BLACK = 0
+  .label WHITE = 1
+  .label RED = 2
+  .label GREEN = 5
+  .label BLUE = 6
+  .label YELLOW = 7
   /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
   /// Sprite colors register for sprite #0
@@ -1407,9 +1399,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label tileset = $2800
   .label colors = $d800
   .label level_address = $3000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label y = $14
     .label x = $15
     // [1] call init
@@ -1481,9 +1480,15 @@ main: {
     // [5] phi main::y#2 = main::y#1 [phi:main::@6->main::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // init
+// void init()
 init: {
+    // constants
     .const toD0181_return = (>(screen&$3fff)*4)|(>charset)/4&$f
+    // variables
+    // variables-zero-page
     // [16] call init_sprites
     jsr init_sprites
     // [17] phi from init to init::@2 [phi:init->init::@2]
@@ -1553,24 +1558,29 @@ init: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // draw_block
 // void draw_block(__register(Y) char tileno, __register(X) char x, __zp($14) char y, char color)
 draw_block: {
-    .label __6 = 8
-    .label __8 = $a
-    .label __10 = 6
+    // constants
+    // variables
+    // variables-zero-page
+    .label draw_block__6 = 8
+    .label draw_block__8 = $a
+    .label draw_block__10 = 6
     .label y = $14
     .label x1 = 6
     .label z = 2
     .label z_1 = 6
-    .label __11 = 4
-    .label __12 = $c
-    .label __13 = $e
-    .label __14 = 8
-    .label __15 = $10
-    .label __16 = $a
-    .label __17 = $12
-    .label __18 = 6
+    .label draw_block__11 = 4
+    .label draw_block__12 = $c
+    .label draw_block__13 = $e
+    .label draw_block__14 = 8
+    .label draw_block__15 = $10
+    .label draw_block__16 = $a
+    .label draw_block__17 = $12
+    .label draw_block__18 = 6
     // [30] draw_block::tileno#1 = draw_block::tileno#0 << 2 -- vbuyy=vbuyy_rol_2 
     tya
     asl
@@ -1611,130 +1621,136 @@ draw_block: {
     lda.z z_1
     clc
     adc #<screen
-    sta.z __11
+    sta.z draw_block__11
     lda.z z_1+1
     adc #>screen
-    sta.z __11+1
+    sta.z draw_block__11+1
     // [40] *draw_block::$11 = draw_block::drawtile#0 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
-    sta (__11),y
+    sta (draw_block__11),y
     // [41] draw_block::$12 = colors + draw_block::z#1 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z z_1
     clc
     adc #<colors
-    sta.z __12
+    sta.z draw_block__12
     lda.z z_1+1
     adc #>colors
-    sta.z __12+1
+    sta.z draw_block__12+1
     // [42] *draw_block::$12 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__12),y
+    sta (draw_block__12),y
     // [43] draw_block::$6 = draw_block::z#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z z_1
     adc #1
-    sta.z __6
+    sta.z draw_block__6
     lda.z z_1+1
     adc #0
-    sta.z __6+1
+    sta.z draw_block__6+1
     // [44] draw_block::$13 = screen + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __6
+    lda.z draw_block__6
     clc
     adc #<screen
-    sta.z __13
-    lda.z __6+1
+    sta.z draw_block__13
+    lda.z draw_block__6+1
     adc #>screen
-    sta.z __13+1
+    sta.z draw_block__13+1
     // [45] *draw_block::$13 = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__13),y
+    sta (draw_block__13),y
     // [46] draw_block::$14 = colors + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __14
+    lda.z draw_block__14
     clc
     adc #<colors
-    sta.z __14
-    lda.z __14+1
+    sta.z draw_block__14
+    lda.z draw_block__14+1
     adc #>colors
-    sta.z __14+1
+    sta.z draw_block__14+1
     // [47] *draw_block::$14 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__14),y
+    sta (draw_block__14),y
     // [48] draw_block::$8 = draw_block::z#1 + $28 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z z_1
-    sta.z __8
+    sta.z draw_block__8
     lda #0
     adc.z z_1+1
-    sta.z __8+1
+    sta.z draw_block__8+1
     // [49] draw_block::$15 = screen + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __8
+    lda.z draw_block__8
     clc
     adc #<screen
-    sta.z __15
-    lda.z __8+1
+    sta.z draw_block__15
+    lda.z draw_block__8+1
     adc #>screen
-    sta.z __15+1
+    sta.z draw_block__15+1
     // [50] *draw_block::$15 = 2 -- _deref_pbuz1=vbuc1 
     lda #2
     ldy #0
-    sta (__15),y
+    sta (draw_block__15),y
     // [51] draw_block::$16 = colors + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __16
+    lda.z draw_block__16
     clc
     adc #<colors
-    sta.z __16
-    lda.z __16+1
+    sta.z draw_block__16
+    lda.z draw_block__16+1
     adc #>colors
-    sta.z __16+1
+    sta.z draw_block__16+1
     // [52] *draw_block::$16 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__16),y
+    sta (draw_block__16),y
     // [53] draw_block::$10 = draw_block::z#1 + $29 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$29
     clc
-    adc.z __10
-    sta.z __10
+    adc.z draw_block__10
+    sta.z draw_block__10
     bcc !+
-    inc.z __10+1
+    inc.z draw_block__10+1
   !:
     // [54] draw_block::$17 = screen + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __10
+    lda.z draw_block__10
     clc
     adc #<screen
-    sta.z __17
-    lda.z __10+1
+    sta.z draw_block__17
+    lda.z draw_block__10+1
     adc #>screen
-    sta.z __17+1
+    sta.z draw_block__17+1
     // [55] *draw_block::$17 = 3 -- _deref_pbuz1=vbuc1 
     lda #3
     ldy #0
-    sta (__17),y
+    sta (draw_block__17),y
     // [56] draw_block::$18 = colors + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z draw_block__18
     clc
     adc #<colors
-    sta.z __18
-    lda.z __18+1
+    sta.z draw_block__18
+    lda.z draw_block__18+1
     adc #>colors
-    sta.z __18+1
+    sta.z draw_block__18+1
     // [57] *draw_block::$18 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__18),y
+    sta (draw_block__18),y
     jmp __breturn
     // draw_block::@return
   __breturn:
     // [58] return 
     rts
 }
+  // code segment
+.segment Code
   // init_sprites
+// void init_sprites()
 init_sprites: {
+    // constants
+    // variables
+    // variables-zero-page
     // [59] *SPRITES_ENABLE = 1 -- _deref_pbuc1=vbuc2 
     lda #1
     sta SPRITES_ENABLE
@@ -1760,10 +1776,15 @@ init_sprites: {
     // [65] return 
     rts
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = 6
     .label dst = 2
     .label str = 2
@@ -1811,11 +1832,16 @@ memset: {
   !:
     jmp __b2_from___b3
 }
+  // code segment
+.segment Code
   // mul8u
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
 // __zp(2) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
+    // constants
     .const b = $28
+    // variables
+    // variables-zero-page
     .label mb = 4
     .label res = 2
     .label return = 2
@@ -1883,7 +1909,8 @@ mul8u: {
     // [75] phi mul8u::a#2 = mul8u::a#0 [phi:mul8u::@3->mul8u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1980,18 +2007,17 @@ __constant const char WHITE = 1
 __constant const char YELLOW = 7
 __constant char * const charset = (char *) 8192
 __constant char * const colors = (char *) 55296
-void draw_block(char tileno , char x , char y , char color)
-unsigned int draw_block::$10 // zp[2]:6 1001.0
-char *draw_block::$11 // zp[2]:4 2002.0
-char *draw_block::$12 // zp[2]:12 2002.0
-char *draw_block::$13 // zp[2]:14 2002.0
-char *draw_block::$14 // zp[2]:8 2002.0
-char *draw_block::$15 // zp[2]:16 2002.0
-char *draw_block::$16 // zp[2]:10 2002.0
-char *draw_block::$17 // zp[2]:18 2002.0
-char *draw_block::$18 // zp[2]:6 2002.0
-unsigned int draw_block::$6 // zp[2]:8 1001.0
-unsigned int draw_block::$8 // zp[2]:10 1001.0
+unsigned int draw_block::$10 // zp[2]:006 (0x06) 1001.0
+char *draw_block::$11 // zp[2]:004 (0x04) 2002.0
+char *draw_block::$12 // zp[2]:012 (0x0c) 2002.0
+char *draw_block::$13 // zp[2]:014 (0x0e) 2002.0
+char *draw_block::$14 // zp[2]:008 (0x08) 2002.0
+char *draw_block::$15 // zp[2]:016 (0x10) 2002.0
+char *draw_block::$16 // zp[2]:010 (0x0a) 2002.0
+char *draw_block::$17 // zp[2]:018 (0x12) 2002.0
+char *draw_block::$18 // zp[2]:006 (0x06) 2002.0
+unsigned int draw_block::$6 // zp[2]:008 (0x08) 1001.0
+unsigned int draw_block::$8 // zp[2]:010 (0x0a) 1001.0
 char draw_block::color
 char draw_block::drawtile
 char draw_block::drawtile#0 // reg byte x 1001.0
@@ -2001,45 +2027,40 @@ char draw_block::tileno#1 // reg byte y 250.25
 char draw_block::x
 char draw_block::x#0 // reg byte x 367.33333333333337
 unsigned int draw_block::x1
-unsigned int draw_block::x1#0 // x1 zp[2]:6 333.6666666666667
+unsigned int draw_block::x1#0 // x1 zp[2]:006 (0x06) 333.6666666666667
 char draw_block::y
-char draw_block::y#0 // y zp[1]:20 367.33333333333337
+char draw_block::y#0 // y zp[1]:020 (0x14) 367.33333333333337
 char draw_block::y#1 // reg byte a 2002.0
 unsigned int draw_block::z
-unsigned int draw_block::z#0 // z zp[2]:2 2002.0
-unsigned int draw_block::z#1 // z_1 zp[2]:6 375.375
-void init()
+unsigned int draw_block::z#0 // z zp[2]:002 (0x02) 2002.0
+unsigned int draw_block::z#1 // z_1 zp[2]:006 (0x06) 375.375
 char *init::toD0181_gfx
 char init::toD0181_return
 __constant char init::toD0181_return#0 = byte1 (unsigned int)screen&$3fff*4|byte1 (unsigned int)charset/4&$f // toD0181_return
 char *init::toD0181_screen
-void init_sprites()
 __constant char * const level_address = (char *) 12288
-void main()
 char main::tile
 char main::tile#0 // reg byte y 202.0
 char main::x
-char main::x#1 // x zp[1]:21 22.0
-char main::x#2 // x zp[1]:21 21.363636363636363
+char main::x#1 // x zp[1]:021 (0x15) 22.0
+char main::x#2 // x zp[1]:021 (0x15) 21.363636363636363
 char main::y
-char main::y#1 // y zp[1]:20 202.0
-char main::y#2 // y zp[1]:20 63.125
+char main::y#1 // y zp[1]:020 (0x14) 202.0
+char main::y#2 // y zp[1]:020 (0x14) 63.125
 char main::z
 char main::z#0 // reg byte a 202.0
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char memset::c#4 // reg byte x 143.0
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 2002.0
-char *memset::dst#2 // dst zp[2]:2 1368.3333333333335
-char *memset::dst#4 // dst zp[2]:2 202.0
+char *memset::dst#1 // dst zp[2]:002 (0x02) 2002.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 1368.3333333333335
+char *memset::dst#4 // dst zp[2]:002 (0x02) 202.0
 char *memset::end
-char *memset::end#0 // end zp[2]:6 183.66666666666669
+char *memset::end#0 // end zp[2]:006 (0x06) 183.66666666666669
 unsigned int memset::num
 void *memset::return
 void *memset::str
-void *memset::str#3 // str zp[2]:2
-unsigned int mul8u(char a , char b)
+void *memset::str#3 // str zp[2]:002 (0x02)
 char mul8u::$1 // reg byte a 2.0000002E7
 char mul8u::a
 char mul8u::a#0 // reg byte x 1.0000001E7
@@ -2048,51 +2069,23 @@ char mul8u::a#2 // reg byte x 6668334.166666666
 char mul8u::b
 __constant char mul8u::b#0 = $28 // b
 unsigned int mul8u::mb
-unsigned int mul8u::mb#1 // mb zp[2]:4 2.0000002E7
-unsigned int mul8u::mb#2 // mb zp[2]:4 4285714.714285715
+unsigned int mul8u::mb#1 // mb zp[2]:004 (0x04) 2.0000002E7
+unsigned int mul8u::mb#2 // mb zp[2]:004 (0x04) 4285714.714285715
 unsigned int mul8u::res
-unsigned int mul8u::res#1 // res zp[2]:2 2.0000002E7
-unsigned int mul8u::res#2 // res zp[2]:2 5000167.333333333
-unsigned int mul8u::res#6 // res zp[2]:2 1.0000001E7
+unsigned int mul8u::res#1 // res zp[2]:002 (0x02) 2.0000002E7
+unsigned int mul8u::res#2 // res zp[2]:002 (0x02) 5000167.333333333
+unsigned int mul8u::res#6 // res zp[2]:002 (0x02) 1.0000001E7
 unsigned int mul8u::return
-unsigned int mul8u::return#2 // return zp[2]:2 2002.0
+unsigned int mul8u::return#2 // return zp[2]:002 (0x02) 2002.0
 __constant char * const screen = (char *) 1024
 __constant char * const tileset = (char *) 10240
 
-zp[1]:21 [ main::x#2 main::x#1 ]
-zp[1]:20 [ main::y#2 main::y#1 draw_block::y#0 ]
-reg byte x [ memset::c#4 ]
-reg byte x [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
-zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 draw_block::z#0 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
-reg byte a [ main::z#0 ]
-reg byte y [ main::tile#0 ]
-reg byte y [ draw_block::tileno#0 ]
-reg byte x [ draw_block::x#0 ]
-reg byte y [ draw_block::tileno#1 ]
-reg byte a [ draw_block::y#1 ]
-reg byte x [ draw_block::drawtile#0 ]
-zp[2]:4 [ draw_block::$11 mul8u::mb#2 mul8u::mb#1 ]
-zp[2]:12 [ draw_block::$12 ]
-zp[2]:8 [ draw_block::$6 draw_block::$14 ]
-zp[2]:14 [ draw_block::$13 ]
-zp[2]:10 [ draw_block::$8 draw_block::$16 ]
-zp[2]:16 [ draw_block::$15 ]
-zp[2]:18 [ draw_block::$17 ]
-zp[2]:6 [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ]
-reg byte a [ mul8u::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 75552
 
-  // File Comments
-// Illustrates a problem with a missing fragment - pbuc1_derefidx_vwuz1=vbuz2
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scan-desire-problem.prg", type="prg", segments="Program"]
@@ -2102,14 +2095,24 @@ Score: 75552
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates a problem with a missing fragment - pbuc1_derefidx_vwuz1=vbuz2
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
-  .const RED = 2
-  .const GREEN = 5
-  .const BLUE = 6
-  .const YELLOW = 7
+  .label BLACK = 0
+  .label WHITE = 1
+  .label RED = 2
+  .label GREEN = 5
+  .label BLUE = 6
+  .label YELLOW = 7
   /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
   /// Sprite colors register for sprite #0
@@ -2140,9 +2143,16 @@ Score: 75552
   .label tileset = $2800
   .label colors = $d800
   .label level_address = $3000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label y = $14
     .label x = $15
     // init()
@@ -2209,9 +2219,15 @@ main: {
     // [5] phi main::y#2 = main::y#1 [phi:main::@6->main::@2#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // init
+// void init()
 init: {
+    // constants
     .const toD0181_return = (>(screen&$3fff)*4)|(>charset)/4&$f
+    // variables
+    // variables-zero-page
     // init_sprites()
     // [16] call init_sprites
     jsr init_sprites
@@ -2276,24 +2292,29 @@ init: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // draw_block
 // void draw_block(__register(Y) char tileno, __register(X) char x, __zp($14) char y, char color)
 draw_block: {
-    .label __6 = 8
-    .label __8 = $a
-    .label __10 = 6
+    // constants
+    // variables
+    // variables-zero-page
+    .label draw_block__6 = 8
+    .label draw_block__8 = $a
+    .label draw_block__10 = 6
     .label y = $14
     .label x1 = 6
     .label z = 2
     .label z_1 = 6
-    .label __11 = 4
-    .label __12 = $c
-    .label __13 = $e
-    .label __14 = 8
-    .label __15 = $10
-    .label __16 = $a
-    .label __17 = $12
-    .label __18 = 6
+    .label draw_block__11 = 4
+    .label draw_block__12 = $c
+    .label draw_block__13 = $e
+    .label draw_block__14 = 8
+    .label draw_block__15 = $10
+    .label draw_block__16 = $a
+    .label draw_block__17 = $12
+    .label draw_block__18 = 6
     // tileno = tileno << 2
     // [30] draw_block::tileno#1 = draw_block::tileno#0 << 2 -- vbuyy=vbuyy_rol_2 
     tya
@@ -2339,133 +2360,139 @@ draw_block: {
     lda.z z_1
     clc
     adc #<screen
-    sta.z __11
+    sta.z draw_block__11
     lda.z z_1+1
     adc #>screen
-    sta.z __11+1
+    sta.z draw_block__11+1
     // [40] *draw_block::$11 = draw_block::drawtile#0 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
-    sta (__11),y
+    sta (draw_block__11),y
     // colors[z] = YELLOW
     // [41] draw_block::$12 = colors + draw_block::z#1 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z z_1
     clc
     adc #<colors
-    sta.z __12
+    sta.z draw_block__12
     lda.z z_1+1
     adc #>colors
-    sta.z __12+1
+    sta.z draw_block__12+1
     // [42] *draw_block::$12 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__12),y
+    sta (draw_block__12),y
     // z+1
     // [43] draw_block::$6 = draw_block::z#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z z_1
     adc #1
-    sta.z __6
+    sta.z draw_block__6
     lda.z z_1+1
     adc #0
-    sta.z __6+1
+    sta.z draw_block__6+1
     // screen[z+1] = 1
     // [44] draw_block::$13 = screen + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __6
+    lda.z draw_block__6
     clc
     adc #<screen
-    sta.z __13
-    lda.z __6+1
+    sta.z draw_block__13
+    lda.z draw_block__6+1
     adc #>screen
-    sta.z __13+1
+    sta.z draw_block__13+1
     // [45] *draw_block::$13 = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__13),y
+    sta (draw_block__13),y
     // colors[z+1] = YELLOW
     // [46] draw_block::$14 = colors + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __14
+    lda.z draw_block__14
     clc
     adc #<colors
-    sta.z __14
-    lda.z __14+1
+    sta.z draw_block__14
+    lda.z draw_block__14+1
     adc #>colors
-    sta.z __14+1
+    sta.z draw_block__14+1
     // [47] *draw_block::$14 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__14),y
+    sta (draw_block__14),y
     // z+40
     // [48] draw_block::$8 = draw_block::z#1 + $28 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z z_1
-    sta.z __8
+    sta.z draw_block__8
     tya
     adc.z z_1+1
-    sta.z __8+1
+    sta.z draw_block__8+1
     // screen[z+40] = 2
     // [49] draw_block::$15 = screen + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __8
+    lda.z draw_block__8
     clc
     adc #<screen
-    sta.z __15
-    lda.z __8+1
+    sta.z draw_block__15
+    lda.z draw_block__8+1
     adc #>screen
-    sta.z __15+1
+    sta.z draw_block__15+1
     // [50] *draw_block::$15 = 2 -- _deref_pbuz1=vbuc1 
     lda #2
-    sta (__15),y
+    sta (draw_block__15),y
     // colors[z+40] = YELLOW
     // [51] draw_block::$16 = colors + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __16
+    lda.z draw_block__16
     clc
     adc #<colors
-    sta.z __16
-    lda.z __16+1
+    sta.z draw_block__16
+    lda.z draw_block__16+1
     adc #>colors
-    sta.z __16+1
+    sta.z draw_block__16+1
     // [52] *draw_block::$16 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__16),y
+    sta (draw_block__16),y
     // z+41
     // [53] draw_block::$10 = draw_block::z#1 + $29 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$29
     clc
-    adc.z __10
-    sta.z __10
+    adc.z draw_block__10
+    sta.z draw_block__10
     bcc !+
-    inc.z __10+1
+    inc.z draw_block__10+1
   !:
     // screen[z+41] = 3
     // [54] draw_block::$17 = screen + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __10
+    lda.z draw_block__10
     clc
     adc #<screen
-    sta.z __17
-    lda.z __10+1
+    sta.z draw_block__17
+    lda.z draw_block__10+1
     adc #>screen
-    sta.z __17+1
+    sta.z draw_block__17+1
     // [55] *draw_block::$17 = 3 -- _deref_pbuz1=vbuc1 
     lda #3
     ldy #0
-    sta (__17),y
+    sta (draw_block__17),y
     // colors[z+41] = YELLOW
     // [56] draw_block::$18 = colors + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z draw_block__18
     clc
     adc #<colors
-    sta.z __18
-    lda.z __18+1
+    sta.z draw_block__18
+    lda.z draw_block__18+1
     adc #>colors
-    sta.z __18+1
+    sta.z draw_block__18+1
     // [57] *draw_block::$18 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__18),y
+    sta (draw_block__18),y
     // draw_block::@return
     // }
     // [58] return 
     rts
 }
+  // code segment
+.segment Code
   // init_sprites
+// void init_sprites()
 init_sprites: {
+    // constants
+    // variables
+    // variables-zero-page
     // *SPRITES_ENABLE = %00000001
     // [59] *SPRITES_ENABLE = 1 -- _deref_pbuc1=vbuc2 
     lda #1
@@ -2494,10 +2521,15 @@ init_sprites: {
     // [65] return 
     rts
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = 6
     .label dst = 2
     .label str = 2
@@ -2543,11 +2575,16 @@ memset: {
   !:
     jmp __b2
 }
+  // code segment
+.segment Code
   // mul8u
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
 // __zp(2) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
+    // constants
     .const b = $28
+    // variables
+    // variables-zero-page
     .label mb = 4
     .label res = 2
     .label return = 2
@@ -2611,5 +2648,66 @@ mul8u: {
     // [75] phi mul8u::a#2 = mul8u::a#0 [phi:mul8u::@3->mul8u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int draw_block::$10 // zp[2]:006 (0x06) 1001.0
+char *draw_block::$11 // zp[2]:004 (0x04) 2002.0
+char *draw_block::$12 // zp[2]:012 (0x0c) 2002.0
+char *draw_block::$13 // zp[2]:014 (0x0e) 2002.0
+char *draw_block::$14 // zp[2]:008 (0x08) 2002.0
+char *draw_block::$15 // zp[2]:016 (0x10) 2002.0
+char *draw_block::$16 // zp[2]:010 (0x0a) 2002.0
+char *draw_block::$17 // zp[2]:018 (0x12) 2002.0
+char *draw_block::$18 // zp[2]:006 (0x06) 2002.0
+unsigned int draw_block::$6 // zp[2]:008 (0x08) 1001.0
+unsigned int draw_block::$8 // zp[2]:010 (0x0a) 1001.0
+char draw_block::drawtile#0 // reg byte x 1001.0
+char draw_block::tileno#0 // reg byte y 367.33333333333337
+char draw_block::tileno#1 // reg byte y 250.25
+char draw_block::x#0 // reg byte x 367.33333333333337
+unsigned int draw_block::x1#0 // x1 zp[2]:006 (0x06) 333.6666666666667
+char draw_block::y#0 // y zp[1]:020 (0x14) 367.33333333333337
+char draw_block::y#1 // reg byte a 2002.0
+unsigned int draw_block::z#0 // z zp[2]:002 (0x02) 2002.0
+unsigned int draw_block::z#1 // z_1 zp[2]:006 (0x06) 375.375
+char main::tile#0 // reg byte y 202.0
+char main::x#1 // x zp[1]:021 (0x15) 22.0
+char main::x#2 // x zp[1]:021 (0x15) 21.363636363636363
+char main::y#1 // y zp[1]:020 (0x14) 202.0
+char main::y#2 // y zp[1]:020 (0x14) 63.125
+char main::z#0 // reg byte a 202.0
+char memset::c#4 // reg byte x 143.0
+char *memset::dst#1 // dst zp[2]:002 (0x02) 2002.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 1368.3333333333335
+char *memset::dst#4 // dst zp[2]:002 (0x02) 202.0
+char *memset::end#0 // end zp[2]:006 (0x06) 183.66666666666669
+void *memset::str#3 // str zp[2]:002 (0x02)
+char mul8u::$1 // reg byte a 2.0000002E7
+char mul8u::a#0 // reg byte x 1.0000001E7
+char mul8u::a#1 // reg byte x 5501.0
+char mul8u::a#2 // reg byte x 6668334.166666666
+unsigned int mul8u::mb#1 // mb zp[2]:004 (0x04) 2.0000002E7
+unsigned int mul8u::mb#2 // mb zp[2]:004 (0x04) 4285714.714285715
+unsigned int mul8u::res#1 // res zp[2]:002 (0x02) 2.0000002E7
+unsigned int mul8u::res#2 // res zp[2]:002 (0x02) 5000167.333333333
+unsigned int mul8u::res#6 // res zp[2]:002 (0x02) 1.0000001E7
+unsigned int mul8u::return#2 // return zp[2]:002 (0x02) 2002.0
+
+zp[1]:021 (0x15) [ main::x#2 main::x#1 ]
+zp[1]:020 (0x14) [ main::y#2 main::y#1 draw_block::y#0 ]
+zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 draw_block::z#0 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:004 (0x04) [ draw_block::$11 mul8u::mb#2 mul8u::mb#1 ]
+zp[2]:012 (0x0c) [ draw_block::$12 ]
+zp[2]:008 (0x08) [ draw_block::$6 draw_block::$14 ]
+zp[2]:014 (0x0e) [ draw_block::$13 ]
+zp[2]:010 (0x0a) [ draw_block::$8 draw_block::$16 ]
+zp[2]:016 (0x10) [ draw_block::$15 ]
+zp[2]:018 (0x12) [ draw_block::$17 ]
+zp[2]:006 (0x06) [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ]
+
+Maximum zeropage register consumed: 21 (0x15)
+
 

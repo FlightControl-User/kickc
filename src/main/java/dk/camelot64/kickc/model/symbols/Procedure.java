@@ -1,6 +1,9 @@
 package dk.camelot64.kickc.model.symbols;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.Comment;
+import dk.camelot64.kickc.model.Directive;
+import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -23,6 +26,10 @@ public class Procedure extends Scope {
    private List<String> parameterNames;
    /** True if the parameter list ends with a variable length parameter list "..." */
    private boolean variableLengthParameterList;
+   /** True if the procedure is declared extern, which will declare the procedure and it's parameters,
+    * but a coding block is not defined within the compilation and must be handled at an other place.
+    */
+   private boolean declaredExtern;
    /** true if the procedure is declared inline. */
    private boolean declaredInline;
    /** True if the procedure is declared intrinsic. */
@@ -41,6 +48,95 @@ public class Procedure extends Scope {
    private boolean isConstructor;
    /** The source of the procedure definition. */
    private StatementSource definitionSource;
+
+   /** The library where the procedure resides in compiled form. */
+   private AsmIdentifier asmLibraryIdentifier;
+   private boolean isAsmImportLibrary;
+   private boolean isAsmExportLibrary;
+
+   public String getAsmLibraryName() {
+      return asmLibraryIdentifier != null ? asmLibraryIdentifier.toString() : null;
+   }
+
+   public String getAsmLibraryLabel() {
+      return asmLibraryIdentifier != null ? asmLibraryIdentifier.getAsm() : null;
+   }
+
+   /**
+    * Attaches the library that is imported to a procedure.
+    * Note that the boolean this.asmImportLibrary of the procedure keeps the identity of the
+    * library for later enquiries!
+    *
+    * @param asmLibraryName The library name that is imported.
+    */
+   public void setAsmImportLibrary(String asmLibraryName) {
+      if(asmLibraryName != null)
+         asmLibraryIdentifier = new AsmIdentifier(asmLibraryName);
+      if(!isAsmExportLibrary)
+         isAsmImportLibrary = true;
+      else
+         throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
+   }
+
+   /**
+    * #820/19 - Enquire if the procedure is an import library procedure.
+    * @return true if the procedure is an import library procedure.
+    * Through #pragma lib_import or using the __lib_import() procedure directive.
+    */
+   public boolean isAsmImportLibraryProcedure() {
+      if(asmLibraryIdentifier != null && isAsmImportLibrary)
+         return true;
+      if(asmLibraryIdentifier == null && !isAsmImportLibrary || isAsmExportLibrary)
+         return false;
+      throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
+   }
+
+   public String getProcedureLibraryAndFullName() {
+      if(this.isAsmImportLibraryProcedure() || this.isAsmExportLibraryProcedure()) {
+         return this.getAsmLibraryLabel() + "." + this.getFullName();
+      } else {
+         return this.getFullName();
+      }
+   }
+
+   /**
+    * #820/19 - Attaches the library that is exported to a procedure.
+    * Note that the boolean this.asmExportLibrary of the procedure keeps the identity of the
+    * library for later enquiries!
+    *
+    * @param asmLibraryName The library name that is exported.
+    */
+   public void setAsmExportLibrary(String asmLibraryName) {
+      if(asmLibraryName != null)
+         asmLibraryIdentifier = new AsmIdentifier(asmLibraryName);
+      if(!isAsmImportLibrary)
+         isAsmExportLibrary = true;
+      else
+         throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
+   }
+
+   /**
+    * #820/19 - Enquire if the procedure is an export library procedure.
+    * @return true if the procedure is an export library procedure.
+    * Through #pragma lib_export or using the __lib_export() procedure directive.
+    */
+   public boolean isAsmExportLibraryProcedure() {
+      if(asmLibraryIdentifier != null && isAsmExportLibrary)
+         return true;
+      if(asmLibraryIdentifier == null && !isAsmExportLibrary || isAsmImportLibrary)
+         return false;
+      throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
+   }
+
+   public boolean isAsmLibraryProcedure() {
+      if(asmLibraryIdentifier != null && ((!isAsmImportLibrary && isAsmExportLibrary) || (isAsmImportLibrary && !isAsmExportLibrary)))
+         return true;
+      if(asmLibraryIdentifier == null && !isAsmImportLibrary && !isAsmExportLibrary)
+         return false;
+      throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
+   }
+
+
    /**
     * The bank that the procedure code is placed in.
     * Used to decide whether to produce near, close or far call code when generating calls.
@@ -92,7 +188,7 @@ public class Procedure extends Scope {
       }
 
       /** Get a calling convention by name. */
-      public static CallingConvention getCallingConvension(String name) {
+      public static CallingConvention getCallingConvention(String name) {
          for(CallingConvention value : CallingConvention.values()) {
             if(value.getName().equalsIgnoreCase(name)) {
                return value;
@@ -109,6 +205,7 @@ public class Procedure extends Scope {
       super(name, parentScope, segmentData);
       this.procedureType = procedureType;
       this.declaredInline = false;
+      this.declaredExtern = false;
       this.bank = Objects.requireNonNull(bank);
       this.interruptType = null;
       this.comments = new ArrayList<>();
@@ -116,6 +213,7 @@ public class Procedure extends Scope {
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
+      this.asmLibraryIdentifier = null;
    }
 
    public StatementSource getDefinitionSource() {
@@ -153,6 +251,13 @@ public class Procedure extends Scope {
    public boolean isVariableLengthParameterList() {
       return variableLengthParameterList;
    }
+   public boolean isDeclaredExtern() {
+      return declaredExtern;
+   }
+
+   public void setDeclaredExtern(boolean declaredExtern) {
+      this.declaredExtern = declaredExtern;
+   }
 
    public boolean isDeclaredIntrinsic() {
       return declaredIntrinsic;
@@ -170,6 +275,16 @@ public class Procedure extends Scope {
       return procedureType.getReturnType();
    }
 
+    // #820/11 - Check if the variable is a return variable of the procedure.
+   public boolean isReturn(Variable returnvar) {
+       return findVariable(returnvar.getLocalName()) != null && returnvar.isVariable() && returnvar.getLocalName().contains("return");
+   }
+
+   // #820/10 - Check if the variable is a parameter of the procedure.
+   public boolean isParameter(Variable variable) {
+      return parameterNames.contains(variable.getLocalName());
+   }
+
    public List<Variable> getParameters() {
       ArrayList<Variable> parameters = new ArrayList<>();
       for(String name : parameterNames) {
@@ -182,6 +297,10 @@ public class Procedure extends Scope {
       this.parameterNames = new ArrayList<>();
       for(Variable parameter : parameters) {
          parameterNames.add(parameter.getLocalName());
+         if(parameter.getRegister() instanceof Directive.Register.MemZp) {
+            if (((Directive.MemZp) parameter.getRegister()).zp != null)
+               this.addReservedZp(((Directive.MemZp) parameter.getRegister()).zp);
+         }
       }
    }
 
@@ -206,7 +325,7 @@ public class Procedure extends Scope {
       StringBuilder res = new StringBuilder();
       res.append(toString(program));
       res.append("\n");
-      res.append(super.toStringVars(program, onlyVars));
+      res.append(super.toStringVars(program, onlyVars, false));
       return res.toString();
    }
 
@@ -247,6 +366,10 @@ public class Procedure extends Scope {
     */
    public void setReservedZps(List<Integer> reservedZps) {
       this.reservedZps = reservedZps;
+   }
+
+   public void addReservedZp(Integer reservedZp) {
+      this.reservedZps.add(reservedZp);
    }
 
    /**

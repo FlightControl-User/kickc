@@ -83,12 +83,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 char *main::$1
 __constant char main::msg[6] = "hello"
 __constant char main::msg1[6] = "world"
-void print2(char *at , char *msg)
 bool print2::$1
 char *print2::at
 char *print2::at#0
@@ -116,7 +113,6 @@ char *print2::msg#2
 char *print2::msg#3
 char *print2::msg#4
 char *print2::msg#5
-void print_char(char *at , char idx , char ch)
 char *print_char::at
 char *print_char::at#0
 char *print_char::at#1
@@ -190,6 +186,7 @@ Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print2:1 print2:3 
 Calls in [print2] to print_char:13 
+Calls in [print_char] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [16] print2::i#5 = print2::i#1
@@ -248,8 +245,6 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print2(char *at , char *msg)
 char *print2::at
 char *print2::at#4 // 11.222222222222221
 char print2::i
@@ -260,7 +255,6 @@ char print2::j#1 // 101.0
 char print2::j#2 // 50.5
 char *print2::msg
 char *print2::msg#4 // 22.444444444444443
-void print_char(char *at , char idx , char ch)
 char *print_char::at
 char *print_char::at#0 // 367.33333333333337
 char print_char::ch
@@ -284,51 +278,49 @@ Complete equivalence classes
 [ print_char::at#0 ]
 [ print_char::idx#0 ]
 [ print_char::ch#0 ]
-Allocated zp[1]:2 [ print_char::ch#0 ]
-Allocated zp[1]:3 [ print_char::idx#0 ]
-Allocated zp[2]:4 [ print_char::at#0 ]
-Allocated zp[1]:6 [ print2::i#2 print2::i#1 ]
-Allocated zp[1]:7 [ print2::j#2 print2::j#1 ]
-Allocated zp[2]:8 [ print2::msg#4 ]
-Allocated zp[2]:10 [ print2::at#4 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#0 ] // 1102.0
+Allocated to zp[1]:003 (0x03) [ print_char::idx#0 ] // 551.0
+Allocated to zp[2]:004 (0x04) [ print_char::at#0 ] // 367.33333333333337
+Allocated to zp[1]:006 (0x06) [ print2::i#2 print2::i#1 ] // 259.7142857142857
+Allocated to zp[1]:007 (0x07) [ print2::j#2 print2::j#1 ] // 151.5
+Allocated to zp[2]:008 (0x08) [ print2::msg#4 ] // 22.444444444444443
+Allocated to zp[2]:010 (0x0a) [ print2::at#4 ] // 11.222222222222221
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] if(0!=print2::msg#4[print2::i#2]) goto print2::@2 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ print2::i#2 print2::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ print2::j#2 print2::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ print2::i#2 print2::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ print2::j#2 print2::j#1 ]
 Statement [9] print_char::at#0 = print2::at#4 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
 Statement [11] print_char::ch#0 = print2::msg#4[print2::i#2] [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ print_char::idx#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ print_char::idx#0 ]
 Statement [7] if(0!=print2::msg#4[print2::i#2]) goto print2::@2 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
 Statement [9] print_char::at#0 = print2::at#4 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
 Statement [11] print_char::ch#0 = print2::msg#4[print2::i#2] [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:8 [ print2::msg#4 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ print2::at#4 ] : zp[2]:10 , 
-Potential registers zp[1]:6 [ print2::i#2 print2::i#1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ print2::j#2 print2::j#1 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[2]:4 [ print_char::at#0 ] : zp[2]:4 , 
-Potential registers zp[1]:3 [ print_char::idx#0 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ print_char::ch#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:008 (0x08) [ print2::msg#4 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ print2::at#4 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:006 (0x06) [ print2::i#2 print2::i#1 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ print2::j#2 print2::j#1 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ print_char::at#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ print_char::idx#0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 1,102: zp[1]:2 [ print_char::ch#0 ] 551: zp[1]:3 [ print_char::idx#0 ] 367.33: zp[2]:4 [ print_char::at#0 ] 
-Uplift Scope [print2] 259.71: zp[1]:6 [ print2::i#2 print2::i#1 ] 151.5: zp[1]:7 [ print2::j#2 print2::j#1 ] 22.44: zp[2]:8 [ print2::msg#4 ] 11.22: zp[2]:10 [ print2::at#4 ] 
+Uplift Scope [print_char] 1,102: zp[1]:002 (0x02) [ print_char::ch#0 ] 551: zp[1]:003 (0x03) [ print_char::idx#0 ] 367.33: zp[2]:004 (0x04) [ print_char::at#0 ] 
+Uplift Scope [print2] 259.71: zp[1]:006 (0x06) [ print2::i#2 print2::i#1 ] 151.5: zp[1]:007 (0x07) [ print2::j#2 print2::j#1 ] 22.44: zp[2]:008 (0x08) [ print2::msg#4 ] 11.22: zp[2]:010 (0x0a) [ print2::at#4 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [print_char] best 886 combination reg byte a [ print_char::ch#0 ] reg byte x [ print_char::idx#0 ] zp[2]:4 [ print_char::at#0 ] 
-Uplifting [print2] best 766 combination zp[1]:6 [ print2::i#2 print2::i#1 ] reg byte x [ print2::j#2 print2::j#1 ] zp[2]:8 [ print2::msg#4 ] zp[2]:10 [ print2::at#4 ] 
+Uplifting [print_char] best 886 combination reg byte a [ print_char::ch#0 ] reg byte x [ print_char::idx#0 ] zp[2]:004 (0x04) [ print_char::at#0 ] 
+Uplifting [print2] best 766 combination zp[1]:006 (0x06) [ print2::i#2 print2::i#1 ] reg byte x [ print2::j#2 print2::j#1 ] zp[2]:008 (0x08) [ print2::msg#4 ] zp[2]:010 (0x0a) [ print2::at#4 ] 
 Uplifting [main] best 766 combination 
 Uplifting [] best 766 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ print2::i#2 print2::i#1 ]
-Uplifting [print2] best 766 combination zp[1]:6 [ print2::i#2 print2::i#1 ] 
-Coalescing zero page register [ zp[2]:10 [ print2::at#4 ] ] with [ zp[2]:4 [ print_char::at#0 ] ] - score: 1
-Allocated (was zp[2]:10) zp[2]:2 [ print2::at#4 print_char::at#0 ]
-Allocated (was zp[1]:6) zp[1]:4 [ print2::i#2 print2::i#1 ]
-Allocated (was zp[2]:8) zp[2]:5 [ print2::msg#4 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ print2::i#2 print2::i#1 ]
+Uplifting [print2] best 766 combination zp[1]:006 (0x06) [ print2::i#2 print2::i#1 ] 
+Coalescing zero page register [ zp[2]:010 (0x0a) [ print2::at#4 ] ] with [ zp[2]:004 (0x04) [ print_char::at#0 ] ] - score: 1
+Re-allocated zp[2]:010 (0x0a) to zp[2]:002 (0x02) [ print2::at#4 print_char::at#0 ] // 378.5555555555556
+Re-allocated zp[1]:006 (0x06) to zp[1]:004 (0x04) [ print2::i#2 print2::i#1 ] // 259.7142857142857
+Re-allocated zp[2]:008 (0x08) to zp[2]:005 (0x05) [ print2::msg#4 ] // 22.444444444444443
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as register on a specific ZP address
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="var-register-zp-3.prg", type="prg", segments="Program"]
@@ -338,11 +330,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as register on a specific ZP address
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print2
     // [5] phi from main to print2 [phi:main->print2]
   print2_from_main:
@@ -384,13 +387,18 @@ main: {
   .segment Data
     msg: .text "hello"
     .byte 0
+  .segment Data
     msg1: .text "world"
     .byte 0
 }
+  // code segment
 .segment Code
   // print2
 // void print2(__zp(2) char *at, __zp(5) char *msg)
 print2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 4
     .label msg = 5
     .label at = 2
@@ -437,9 +445,14 @@ print2: {
     // [6] phi print2::i#2 = print2::i#1 [phi:print2::@3->print2::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_char
 // void print_char(__zp(2) char *at, __register(X) char idx, __register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = 2
     // [15] print_char::at#0[print_char::idx#0] = print_char::ch#0 -- pbuz1_derefidx_vbuxx=vbuaa 
     stx.z $ff
@@ -451,7 +464,8 @@ print_char: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -476,42 +490,32 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char main::msg[6] = "hello"
 __constant char main::msg1[6] = "world"
-void print2(char *at , char *msg)
 char *print2::at
-char *print2::at#4 // at zp[2]:2 11.222222222222221
+char *print2::at#4 // at zp[2]:002 (0x02) 11.222222222222221
 char print2::i
-char print2::i#1 // i zp[1]:4 202.0
-char print2::i#2 // i zp[1]:4 57.714285714285715
+char print2::i#1 // i zp[1]:004 (0x04) 202.0
+char print2::i#2 // i zp[1]:004 (0x04) 57.714285714285715
 char print2::j
 char print2::j#1 // reg byte x 101.0
 char print2::j#2 // reg byte x 50.5
 char *print2::msg
-char *print2::msg#4 // msg zp[2]:5 22.444444444444443
-void print_char(char *at , char idx , char ch)
+char *print2::msg#4 // msg zp[2]:005 (0x05) 22.444444444444443
 char *print_char::at
-char *print_char::at#0 // at zp[2]:2 367.33333333333337
+char *print_char::at#0 // at zp[2]:002 (0x02) 367.33333333333337
 char print_char::ch
 char print_char::ch#0 // reg byte a 1102.0
 char print_char::idx
 char print_char::idx#0 // reg byte x 551.0
 __constant char *screen = (char *) 1024
 
-zp[2]:5 [ print2::msg#4 ]
-zp[2]:2 [ print2::at#4 print_char::at#0 ]
-zp[1]:4 [ print2::i#2 print2::i#1 ]
-reg byte x [ print2::j#2 print2::j#1 ]
-reg byte x [ print_char::idx#0 ]
-reg byte a [ print_char::ch#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 547
 
-  // File Comments
-// Test declaring a variable as register on a specific ZP address
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="var-register-zp-3.prg", type="prg", segments="Program"]
@@ -521,11 +525,22 @@ Score: 547
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as register on a specific ZP address
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print2(screen, "hello")
     // [1] call print2
     // [5] phi from main to print2 [phi:main->print2]
@@ -563,13 +578,18 @@ main: {
   .segment Data
     msg: .text "hello"
     .byte 0
+  .segment Data
     msg1: .text "world"
     .byte 0
 }
+  // code segment
 .segment Code
   // print2
 // void print2(__zp(2) char *at, __zp(5) char *msg)
 print2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 4
     .label msg = 5
     .label at = 2
@@ -614,9 +634,14 @@ print2: {
     // [6] phi print2::i#2 = print2::i#1 [phi:print2::@3->print2::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_char
 // void print_char(__zp(2) char *at, __register(X) char idx, __register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = 2
     // at[idx] = ch
     // [15] print_char::at#0[print_char::idx#0] = print_char::ch#0 -- pbuz1_derefidx_vbuxx=vbuaa 
@@ -628,5 +653,25 @@ print_char: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *print2::at#4 // at zp[2]:002 (0x02) 11.222222222222221
+char print2::i#1 // i zp[1]:004 (0x04) 202.0
+char print2::i#2 // i zp[1]:004 (0x04) 57.714285714285715
+char print2::j#1 // reg byte x 101.0
+char print2::j#2 // reg byte x 50.5
+char *print2::msg#4 // msg zp[2]:005 (0x05) 22.444444444444443
+char *print_char::at#0 // at zp[2]:002 (0x02) 367.33333333333337
+char print_char::ch#0 // reg byte a 1102.0
+char print_char::idx#0 // reg byte x 551.0
+
+zp[2]:005 (0x05) [ print2::msg#4 ]
+zp[2]:002 (0x02) [ print2::at#4 print_char::at#0 ]
+zp[1]:004 (0x04) [ print2::i#2 print2::i#1 ]
+
+Maximum zeropage register consumed: 5 (0x5)
+
 

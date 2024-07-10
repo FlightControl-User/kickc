@@ -64,12 +64,10 @@ __constant char OFFSET_STRUCT_COLS_BG = 1
 __constant char OFFSET_STRUCT_COLS_BORDER = 0
 __constant char OFFSET_STRUCT_COLS_FG = 2
 __constant char SIZEOF_STRUCT_COLS = 3
-void __start()
 __loadstore struct Cols a = { border: 1, bg: 2, fg: 3 }
 __loadstore struct Cols b = { border: 3, bg: 4, fg: 6 }
 __loadstore struct Cols c = { border: 5, bg: 6, fg: 7 }
 __loadstore struct Cols d = {}
-__varcall char fg_sum(char a_border , char a_bg , char a_fg , char b_border , char b_bg , char b_fg)
 char fg_sum::$0
 __loadstore char fg_sum::a_bg
 __loadstore char fg_sum::a_border
@@ -78,7 +76,6 @@ __loadstore char fg_sum::b_bg
 __loadstore char fg_sum::b_border
 __loadstore char fg_sum::b_fg
 __loadstore char fg_sum::return
-void main()
 char main::sum1
 char main::sum1#0
 char main::sum2
@@ -103,6 +100,7 @@ Alias candidate removed (volatile)fg_sum::return = fg_sum::$0
 Alias candidate removed (volatile)fg_sum::return = fg_sum::$0 
 Alias candidate removed (volatile)fg_sum::return = fg_sum::$0 
 CALL GRAPH
+Calls in [fg_sum] to 
 Calls in [main] to fg_sum:9 fg_sum:19 
 
 Created 0 initial phi equivalence classes
@@ -151,7 +149,6 @@ __loadstore struct Cols a = { border: 1, bg: 2, fg: 3 }
 __loadstore struct Cols b = { border: 3, bg: 4, fg: 6 }
 __loadstore struct Cols c = { border: 5, bg: 6, fg: 7 }
 __loadstore struct Cols d = {}
-__varcall char fg_sum(char a_border , char a_bg , char a_fg , char b_border , char b_bg , char b_fg)
 char fg_sum::$0 // 22.0
 __loadstore char fg_sum::a_bg // 40.0
 __loadstore char fg_sum::a_border // 40.0
@@ -160,7 +157,6 @@ __loadstore char fg_sum::b_bg // 40.0
 __loadstore char fg_sum::b_border // 40.0
 __loadstore char fg_sum::b_fg // 7.5
 __loadstore char fg_sum::return // 3.75
-void main()
 char main::sum1
 char main::sum1#0 // 4.0
 char main::sum2
@@ -196,20 +192,20 @@ Complete equivalence classes
 [ b ]
 [ c ]
 [ d ]
-Allocated zp[1]:2 [ fg_sum::a_border ]
-Allocated zp[1]:3 [ fg_sum::a_bg ]
-Allocated zp[1]:4 [ fg_sum::b_border ]
-Allocated zp[1]:5 [ fg_sum::b_bg ]
-Allocated zp[1]:6 [ fg_sum::$0 ]
-Allocated zp[1]:7 [ fg_sum::b_fg ]
-Allocated zp[1]:8 [ main::sum1#0 ]
-Allocated zp[1]:9 [ main::sum2#0 ]
-Allocated zp[1]:10 [ fg_sum::return ]
-Allocated zp[1]:11 [ fg_sum::a_fg ]
-Allocated mem[3] [ a ]
-Allocated mem[3] [ b ]
-Allocated mem[3] [ c ]
-Allocated mem[3] [ d ]
+Allocated to zp[1]:002 (0x02) [ fg_sum::a_border ] // 40.0
+Allocated to zp[1]:003 (0x03) [ fg_sum::a_bg ] // 40.0
+Allocated to zp[1]:004 (0x04) [ fg_sum::b_border ] // 40.0
+Allocated to zp[1]:005 (0x05) [ fg_sum::b_bg ] // 40.0
+Allocated to zp[1]:006 (0x06) [ fg_sum::$0 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ fg_sum::b_fg ] // 7.5
+Allocated to zp[1]:008 (0x08) [ main::sum1#0 ] // 4.0
+Allocated to zp[1]:009 (0x09) [ main::sum2#0 ] // 4.0
+Allocated to zp[1]:010 (0x0a) [ fg_sum::return ] // 3.75
+Allocated to zp[1]:011 (0x0b) [ fg_sum::a_fg ] // 1.875
+Allocated to mem[3] [ a ] // 0.0
+Allocated to mem[3] [ b ] // 0.0
+Allocated to mem[3] [ c ] // 0.0
+Allocated to mem[3] [ d ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] fg_sum::$0 = fg_sum::a_fg + fg_sum::b_fg [ fg_sum::$0 ] ( fg_sum:9 [ b d c fg_sum::$0 ] { }  fg_sum:19 [ fg_sum::$0 ] { }  ) always clobbers reg byte a 
 Statement [3] fg_sum::a_border = *((char *)&a) [ a b d c ] (  [ a b d c ] { }  ) always clobbers reg byte a 
@@ -218,6 +214,7 @@ Statement [5] fg_sum::a_fg = *((char *)&a+OFFSET_STRUCT_COLS_FG) [ fg_sum::a_fg 
 Statement [6] fg_sum::b_border = *((char *)&b) [ fg_sum::a_fg b d c ] (  [ fg_sum::a_fg b d c ] { }  ) always clobbers reg byte a 
 Statement [7] fg_sum::b_bg = *((char *)&b+OFFSET_STRUCT_COLS_BG) [ fg_sum::a_fg b d c ] (  [ fg_sum::a_fg b d c ] { }  ) always clobbers reg byte a 
 Statement [8] fg_sum::b_fg = *((char *)&b+OFFSET_STRUCT_COLS_FG) [ fg_sum::a_fg fg_sum::b_fg b d c ] (  [ fg_sum::a_fg fg_sum::b_fg b d c ] { }  ) always clobbers reg byte a 
+Statement [9] callexecute fg_sum  [ fg_sum::return b d c ] (  [ fg_sum::return b d c ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [12] *(&d) = memcpy(*(&b), struct Cols, SIZEOF_STRUCT_COLS) [ d c ] (  [ d c ] { }  ) always clobbers reg byte a reg byte y 
 Statement [13] fg_sum::a_border = *((char *)&c) [ d c ] (  [ d c ] { }  ) always clobbers reg byte a 
 Statement [14] fg_sum::a_bg = *((char *)&c+OFFSET_STRUCT_COLS_BG) [ d c ] (  [ d c ] { }  ) always clobbers reg byte a 
@@ -225,53 +222,51 @@ Statement [15] fg_sum::a_fg = *((char *)&c+OFFSET_STRUCT_COLS_FG) [ fg_sum::a_fg
 Statement [16] fg_sum::b_border = *((char *)&d) [ fg_sum::a_fg d ] (  [ fg_sum::a_fg d ] { }  ) always clobbers reg byte a 
 Statement [17] fg_sum::b_bg = *((char *)&d+OFFSET_STRUCT_COLS_BG) [ fg_sum::a_fg d ] (  [ fg_sum::a_fg d ] { }  ) always clobbers reg byte a 
 Statement [18] fg_sum::b_fg = *((char *)&d+OFFSET_STRUCT_COLS_FG) [ fg_sum::a_fg fg_sum::b_fg ] (  [ fg_sum::a_fg fg_sum::b_fg ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:6 [ fg_sum::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ fg_sum::return ] : zp[1]:10 , 
-Potential registers zp[1]:2 [ fg_sum::a_border ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ fg_sum::a_bg ] : zp[1]:3 , 
-Potential registers zp[1]:11 [ fg_sum::a_fg ] : zp[1]:11 , 
-Potential registers zp[1]:4 [ fg_sum::b_border ] : zp[1]:4 , 
-Potential registers zp[1]:5 [ fg_sum::b_bg ] : zp[1]:5 , 
-Potential registers zp[1]:7 [ fg_sum::b_fg ] : zp[1]:7 , 
-Potential registers zp[1]:8 [ main::sum1#0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::sum2#0 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
+Statement [19] callexecute fg_sum  [ fg_sum::return ] (  [ fg_sum::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Potential registers zp[1]:006 (0x06) [ fg_sum::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ fg_sum::return ] : zp[1]:010 (0x0a) , 
+Potential registers zp[1]:002 (0x02) [ fg_sum::a_border ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:003 (0x03) [ fg_sum::a_bg ] : zp[1]:003 (0x03) , 
+Potential registers zp[1]:011 (0x0b) [ fg_sum::a_fg ] : zp[1]:011 (0x0b) , 
+Potential registers zp[1]:004 (0x04) [ fg_sum::b_border ] : zp[1]:004 (0x04) , 
+Potential registers zp[1]:005 (0x05) [ fg_sum::b_bg ] : zp[1]:005 (0x05) , 
+Potential registers zp[1]:007 (0x07) [ fg_sum::b_fg ] : zp[1]:007 (0x07) , 
+Potential registers zp[1]:008 (0x08) [ main::sum1#0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::sum2#0 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
 Potential registers mem[3] [ a ] : mem[3] , 
 Potential registers mem[3] [ b ] : mem[3] , 
 Potential registers mem[3] [ c ] : mem[3] , 
 Potential registers mem[3] [ d ] : mem[3] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fg_sum] 40: zp[1]:2 [ fg_sum::a_border ] 40: zp[1]:3 [ fg_sum::a_bg ] 40: zp[1]:4 [ fg_sum::b_border ] 40: zp[1]:5 [ fg_sum::b_bg ] 22: zp[1]:6 [ fg_sum::$0 ] 7.5: zp[1]:7 [ fg_sum::b_fg ] 3.75: zp[1]:10 [ fg_sum::return ] 1.88: zp[1]:11 [ fg_sum::a_fg ] 
-Uplift Scope [main] 4: zp[1]:8 [ main::sum1#0 ] 4: zp[1]:9 [ main::sum2#0 ] 
+Uplift Scope [fg_sum] 40: zp[1]:002 (0x02) [ fg_sum::a_border ] 40: zp[1]:003 (0x03) [ fg_sum::a_bg ] 40: zp[1]:004 (0x04) [ fg_sum::b_border ] 40: zp[1]:005 (0x05) [ fg_sum::b_bg ] 22: zp[1]:006 (0x06) [ fg_sum::$0 ] 7.5: zp[1]:007 (0x07) [ fg_sum::b_fg ] 3.75: zp[1]:010 (0x0a) [ fg_sum::return ] 1.88: zp[1]:011 (0x0b) [ fg_sum::a_fg ] 
+Uplift Scope [main] 4: zp[1]:008 (0x08) [ main::sum1#0 ] 4: zp[1]:009 (0x09) [ main::sum2#0 ] 
 Uplift Scope [Cols] 
 Uplift Scope [] 0: mem[3] [ a ] 0: mem[3] [ b ] 0: mem[3] [ c ] 0: mem[3] [ d ] 
 
-Uplifting [fg_sum] best 167 combination zp[1]:2 [ fg_sum::a_border ] zp[1]:3 [ fg_sum::a_bg ] zp[1]:4 [ fg_sum::b_border ] zp[1]:5 [ fg_sum::b_bg ] reg byte a [ fg_sum::$0 ] zp[1]:7 [ fg_sum::b_fg ] zp[1]:10 [ fg_sum::return ] zp[1]:11 [ fg_sum::a_fg ] 
+Uplifting [fg_sum] best 167 combination zp[1]:002 (0x02) [ fg_sum::a_border ] zp[1]:003 (0x03) [ fg_sum::a_bg ] zp[1]:004 (0x04) [ fg_sum::b_border ] zp[1]:005 (0x05) [ fg_sum::b_bg ] reg byte a [ fg_sum::$0 ] zp[1]:007 (0x07) [ fg_sum::b_fg ] zp[1]:010 (0x0a) [ fg_sum::return ] zp[1]:011 (0x0b) [ fg_sum::a_fg ] 
 Uplifting [main] best 155 combination reg byte a [ main::sum1#0 ] reg byte a [ main::sum2#0 ] 
 Uplifting [Cols] best 155 combination 
 Uplifting [] best 155 combination mem[3] [ a ] mem[3] [ b ] mem[3] [ c ] mem[3] [ d ] 
-Attempting to uplift remaining variables inzp[1]:2 [ fg_sum::a_border ]
-Uplifting [fg_sum] best 155 combination zp[1]:2 [ fg_sum::a_border ] 
-Attempting to uplift remaining variables inzp[1]:3 [ fg_sum::a_bg ]
-Uplifting [fg_sum] best 155 combination zp[1]:3 [ fg_sum::a_bg ] 
-Attempting to uplift remaining variables inzp[1]:4 [ fg_sum::b_border ]
-Uplifting [fg_sum] best 155 combination zp[1]:4 [ fg_sum::b_border ] 
-Attempting to uplift remaining variables inzp[1]:5 [ fg_sum::b_bg ]
-Uplifting [fg_sum] best 155 combination zp[1]:5 [ fg_sum::b_bg ] 
-Attempting to uplift remaining variables inzp[1]:7 [ fg_sum::b_fg ]
-Uplifting [fg_sum] best 155 combination zp[1]:7 [ fg_sum::b_fg ] 
-Attempting to uplift remaining variables inzp[1]:10 [ fg_sum::return ]
-Uplifting [fg_sum] best 155 combination zp[1]:10 [ fg_sum::return ] 
-Attempting to uplift remaining variables inzp[1]:11 [ fg_sum::a_fg ]
-Uplifting [fg_sum] best 155 combination zp[1]:11 [ fg_sum::a_fg ] 
-Allocated (was zp[1]:7) zp[1]:6 [ fg_sum::b_fg ]
-Allocated (was zp[1]:10) zp[1]:7 [ fg_sum::return ]
-Allocated (was zp[1]:11) zp[1]:8 [ fg_sum::a_fg ]
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ fg_sum::a_border ]
+Uplifting [fg_sum] best 155 combination zp[1]:002 (0x02) [ fg_sum::a_border ] 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ fg_sum::a_bg ]
+Uplifting [fg_sum] best 155 combination zp[1]:003 (0x03) [ fg_sum::a_bg ] 
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ fg_sum::b_border ]
+Uplifting [fg_sum] best 155 combination zp[1]:004 (0x04) [ fg_sum::b_border ] 
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ fg_sum::b_bg ]
+Uplifting [fg_sum] best 155 combination zp[1]:005 (0x05) [ fg_sum::b_bg ] 
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ fg_sum::b_fg ]
+Uplifting [fg_sum] best 155 combination zp[1]:007 (0x07) [ fg_sum::b_fg ] 
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ fg_sum::return ]
+Uplifting [fg_sum] best 155 combination zp[1]:010 (0x0a) [ fg_sum::return ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ fg_sum::a_fg ]
+Uplifting [fg_sum] best 155 combination zp[1]:011 (0x0b) [ fg_sum::a_fg ] 
+Re-allocated zp[1]:007 (0x07) to zp[1]:006 (0x06) [ fg_sum::b_fg ] // 7.5
+Re-allocated zp[1]:010 (0x0a) to zp[1]:007 (0x07) [ fg_sum::return ] // 3.75
+Re-allocated zp[1]:011 (0x0b) to zp[1]:008 (0x08) [ fg_sum::a_fg ] // 1.875
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Struct parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-4.prg", type="prg", segments="Program"]
@@ -281,15 +276,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
-  .const OFFSET_STRUCT_COLS_FG = 2
-  .const SIZEOF_STRUCT_COLS = 3
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct parameter
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
+  .label OFFSET_STRUCT_COLS_FG = 2
+  .label SIZEOF_STRUCT_COLS = 3
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fg_sum
 // __zp(7) char fg_sum(__zp(2) char a_border, __zp(3) char a_bg, __zp(8) char a_fg, __zp(4) char b_border, __zp(5) char b_bg, __zp(6) char b_fg)
 fg_sum: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 7
     .label a_border = 2
     .label a_bg = 3
@@ -309,8 +315,14 @@ fg_sum: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [3] fg_sum::a_border = *((char *)&a) -- vbuz1=_deref_pbuc1 
     lda a
     sta.z fg_sum.a_border
@@ -372,12 +384,16 @@ main: {
     // [22] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   a: .byte 1, 2, 3
+.segment Data
   b: .byte 3, 4, 6
+.segment Data
   c: .byte 5, 6, 7
+.segment Data
   d: .fill SIZEOF_STRUCT_COLS, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -396,43 +412,25 @@ __loadstore struct Cols a = { border: 1, bg: 2, fg: 3 } // mem[3]
 __loadstore struct Cols b = { border: 3, bg: 4, fg: 6 } // mem[3]
 __loadstore struct Cols c = { border: 5, bg: 6, fg: 7 } // mem[3]
 __loadstore struct Cols d = {} // mem[3]
-__varcall char fg_sum(char a_border , char a_bg , char a_fg , char b_border , char b_bg , char b_fg)
 char fg_sum::$0 // reg byte a 22.0
-__loadstore char fg_sum::a_bg // zp[1]:3 40.0
-__loadstore char fg_sum::a_border // zp[1]:2 40.0
-__loadstore char fg_sum::a_fg // zp[1]:8 1.875
-__loadstore char fg_sum::b_bg // zp[1]:5 40.0
-__loadstore char fg_sum::b_border // zp[1]:4 40.0
-__loadstore char fg_sum::b_fg // zp[1]:6 7.5
-__loadstore char fg_sum::return // zp[1]:7 3.75
-void main()
+__loadstore char fg_sum::a_bg // zp[1]:003 (0x03) 40.0
+__loadstore char fg_sum::a_border // zp[1]:002 (0x02) 40.0
+__loadstore char fg_sum::a_fg // zp[1]:008 (0x08) 1.875
+__loadstore char fg_sum::b_bg // zp[1]:005 (0x05) 40.0
+__loadstore char fg_sum::b_border // zp[1]:004 (0x04) 40.0
+__loadstore char fg_sum::b_fg // zp[1]:006 (0x06) 7.5
+__loadstore char fg_sum::return // zp[1]:007 (0x07) 3.75
 char main::sum1
 char main::sum1#0 // reg byte a 4.0
 char main::sum2
 char main::sum2#0 // reg byte a 4.0
 
-reg byte a [ fg_sum::$0 ]
-zp[1]:7 [ fg_sum::return ]
-zp[1]:2 [ fg_sum::a_border ]
-zp[1]:3 [ fg_sum::a_bg ]
-zp[1]:8 [ fg_sum::a_fg ]
-zp[1]:4 [ fg_sum::b_border ]
-zp[1]:5 [ fg_sum::b_bg ]
-zp[1]:6 [ fg_sum::b_fg ]
-reg byte a [ main::sum1#0 ]
-reg byte a [ main::sum2#0 ]
-mem[3] [ a ]
-mem[3] [ b ]
-mem[3] [ c ]
-mem[3] [ d ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 149
 
-  // File Comments
-// Test __varcall calling convention
-// Struct parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-4.prg", type="prg", segments="Program"]
@@ -442,15 +440,26 @@ Score: 149
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
-  .const OFFSET_STRUCT_COLS_FG = 2
-  .const SIZEOF_STRUCT_COLS = 3
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct parameter
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
+  .label OFFSET_STRUCT_COLS_FG = 2
+  .label SIZEOF_STRUCT_COLS = 3
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fg_sum
 // __zp(7) char fg_sum(__zp(2) char a_border, __zp(3) char a_bg, __zp(8) char a_fg, __zp(4) char b_border, __zp(5) char b_bg, __zp(6) char b_fg)
 fg_sum: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 7
     .label a_border = 2
     .label a_bg = 3
@@ -471,8 +480,14 @@ fg_sum: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // char sum1 = fg_sum(a, b)
     // [3] fg_sum::a_border = *((char *)&a) -- vbuz1=_deref_pbuc1 
     lda a
@@ -538,10 +553,38 @@ main: {
     // [22] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   a: .byte 1, 2, 3
+.segment Data
   b: .byte 3, 4, 6
+.segment Data
   c: .byte 5, 6, 7
+.segment Data
   d: .fill SIZEOF_STRUCT_COLS, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char fg_sum::$0 // reg byte a 22.0
+__loadstore char fg_sum::a_bg // zp[1]:003 (0x03) 40.0
+__loadstore char fg_sum::a_border // zp[1]:002 (0x02) 40.0
+__loadstore char fg_sum::a_fg // zp[1]:008 (0x08) 1.875
+__loadstore char fg_sum::b_bg // zp[1]:005 (0x05) 40.0
+__loadstore char fg_sum::b_border // zp[1]:004 (0x04) 40.0
+__loadstore char fg_sum::b_fg // zp[1]:006 (0x06) 7.5
+__loadstore char fg_sum::return // zp[1]:007 (0x07) 3.75
+char main::sum1#0 // reg byte a 4.0
+char main::sum2#0 // reg byte a 4.0
+
+zp[1]:007 (0x07) [ fg_sum::return ]
+zp[1]:002 (0x02) [ fg_sum::a_border ]
+zp[1]:003 (0x03) [ fg_sum::a_bg ]
+zp[1]:008 (0x08) [ fg_sum::a_fg ]
+zp[1]:004 (0x04) [ fg_sum::b_border ]
+zp[1]:005 (0x05) [ fg_sum::b_bg ]
+zp[1]:006 (0x06) [ fg_sum::b_fg ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

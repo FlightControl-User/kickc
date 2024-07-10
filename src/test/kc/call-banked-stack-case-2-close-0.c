@@ -3,8 +3,8 @@
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be), 
  * @author Jesper Gravgaard
  * @brief Test a procedure with calling convention PHI - case #2 
- * The compiler will throw an error because the far call is a __stackcall
- * and this is not (yet) implemented and supported. 
+ * The compiler will not throw an error because close call using __stackcall
+ * calling convention is supported.
  * @version 0.1
  * @date 2023-04-11
  * 
@@ -36,7 +36,7 @@ void main(void) {
     SCREEN[0] = plus('0', 7); // close stack call
 }
 
-#pragma code_seg(Bank1)
+#pragma code_seg(RAM_Bank1)
 __stackcall __bank(cx16_ram, 1) char plus(char a, char b) {
     return a+b;
 }

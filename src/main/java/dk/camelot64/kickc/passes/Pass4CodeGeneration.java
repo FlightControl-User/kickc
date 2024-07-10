@@ -18,6 +18,7 @@ import dk.camelot64.kickc.model.values.*;
 import dk.camelot64.kickc.passes.calcs.PassNCalcVariableReferenceInfos;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
 
+import java.io.File;
 import java.util.*;
 
 /**
@@ -80,109 +81,197 @@ public class Pass4CodeGeneration {
         return program.getScope();
     }
 
-    public void generate() {
+    public boolean generateProcedure(Procedure procedure) {
+        if(!procedure.isDeclaredExtern()) {
+            /* In search for further source code library or object file filtering.
+            String primaryCFile = program.getOutputFileManager().getPrimaryCFile().getFileName().toString();
+            if(procedure.getDefinitionSource() != null) {
+                if(procedure.getDefinitionSource().getFileName().equals(primaryCFile) || procedure.isAsmExportLibrary()) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+            */
+            return true;
+        }
+        return false;
+    }
+
+    public void generate(String asmLibraryName) {
         AsmProgram asm = new AsmProgram(program.getTargetCpu());
+
         ScopeRef currentScope = ScopeRef.ROOT;
 
-        // Add file level comments
-        asm.startChunk(currentScope, null, "File Comments");
-        generateComments(asm, program.getMainFileComments());
+        // #820/24 - Create a namespace if the output of the compile is a library instead of a program.
+        if (program.getAsmExportLibraryName() != null) {
+            asm.startChunk(currentScope, null, "Library");
+            asm.addNamespaceBegin(program, program.getAsmExportLibraryLabel());
+        }
+
         asm.startChunk(currentScope, null, "Upstart");
+
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
         // Add Target CPU - if it is not the default
         final TargetCpu targetCpu = program.getTargetCpu();
         if (!targetCpu.equals(TargetCpu.DEFAULT)) asm.addLine(new AsmSetCpu(targetCpu));
 
-        String linkScriptBody = targetPlatform.getLinkScriptBody();
-        String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
-        linkScriptBody = linkScriptBody.replace("%O", outputFileName);
-        linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
-        linkScriptBody = linkScriptBody.replace("%^O", outputFileName.toUpperCase());
-        String entryName = program.getStartProcedure().getFullName();
-        linkScriptBody = linkScriptBody.replace("%E", entryName);
-        Number startAddress = program.getTargetPlatform().getStartAddress();
-        if (startAddress != null) linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
-        asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
+        File linkScriptFile = targetPlatform.getLinkScriptFile();
+        String linkScriptBody = "";
+        if((asmLibraryName == null) || ((asmLibraryName != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
+            linkScriptBody += targetPlatform.getLinkScriptBody();
+            String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
+            linkScriptBody = linkScriptBody.replace("%O", outputFileName);
+            linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
+            linkScriptBody = linkScriptBody.replace("%^O", outputFileName.toUpperCase());
+            String entryName = program.getStartProcedure().getFullName();
+            linkScriptBody = linkScriptBody.replace("%E", entryName);
+            Number startAddress = program.getTargetPlatform().getStartAddress();
+            if (startAddress != null)
+                linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
+        } else {
+            // #820/31 - Generate Code and Data segment stub for libraries,
+            // to have a Code and Data segment defined when exporting, but not when importing.
+            // This standard import will only get executed when there isn't a link script.
+            linkScriptBody += "\n" +
+                    "   .segmentdef Code\n" +
+                    "   .segmentdef Data\n";
+        }
+        asm.addInlinedKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
+
+        // !! This is a placeholder to indicate the start of the object (.o) file assembler.
+        asm.startChunk(currentScope, null, "start-assembler");
+
+        // Add file level comments
+        asm.startChunk(currentScope, null, "File Comments");
+        generateComments(asm, program.getMainFileComments());
 
         // Generate global ZP labels
-        asm.startChunk(currentScope, null, "Global Constants & labels");
-        addConstantsAndLabels(asm, currentScope);
+        asm.startChunk(currentScope, null, "Global constants and variables");
+        addConstantsAndLabels(asm, currentScope, null);
+        addZeroPage(asm, currentScope, null);
+
+        Procedure oldProcedure = null;
         for (Graph.Block block : getGraph().getAllBlocks()) {
+            /** #820 - Reworked the code generation, avoiding code to be generated
+             * for procedures which are external. These must be included through linkage.
+             * Also, code that is not part of the main library, is not generated.
+             */
+            Procedure procedure = program.getProcedure(block);
             if (!block.getScope().equals(currentScope)) {
-                // The current block is in a different scope. End the old scope.
-                generateScopeEnding(asm, currentScope);
+
+                if (oldProcedure != null && generateProcedure(oldProcedure)) {
+                    // The current block is in a different scope. End the old scope.
+                    generateScopeEnding(asm, currentScope);
+                }
                 currentScope = block.getScope();
-                if (program.isProcedureEntry(block)) {
-                    Procedure procedure = program.getProcedure(block);
-                    currentCodeSegmentName = procedure.getSegmentCode();
+                oldProcedure = procedure;
+
+                if(generateProcedure(procedure)) {
+                    if (program.isProcedureEntry(block)) {
+                        currentCodeSegmentName = procedure.getSegmentCode();
+                    }
+                    // Segment code chunk.
+                    asm.startChunk(currentScope, null, "code segment");
+                    setCurrentSegment(currentCodeSegmentName, asm);
+
+                    //  Procedure begin chunk.
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
+
+                    // Add any procedure comments
+                    if (program.isProcedureEntry(block)) {
+                        generateComments(asm, procedure.getComments());
+                        // Generate parameter information
+                        generateSignatureComments(asm, procedure);
+                    }
+
+                    // Start the new scope
+                    asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
+
+                    // Add all ZP labels for the scope
+                    addConstantsAndLabels(asm, currentScope, null);
+                    addZeroPage(asm,currentScope, null);
                 }
-                setCurrentSegment(currentCodeSegmentName, asm);
-                asm.startChunk(currentScope, null, block.getLabel().getFullName());
-                // Add any procedure comments
-                if (program.isProcedureEntry(block)) {
-                    Procedure procedure = program.getProcedure(block);
-                    generateComments(asm, procedure.getComments());
-                    // Generate parameter information
-                    generateSignatureComments(asm, procedure);
-                }
-                // Start the new scope
-                asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
-                // Add all ZP labels for the scope
-                addConstantsAndLabels(asm, currentScope);
             }
 
-            generateComments(asm, block.getComments());
-            // Generate entry points (if needed)
-            genBlockEntryPoints(asm, block);
+            if (generateProcedure(procedure)) {
+                generateComments(asm, block.getComments());
+                // Generate entry points (if needed)
+                genBlockEntryPoints(asm, block);
 
-            if (program.isProcedureEntry(block)) {
-                // Generate interrupt entry if needed
-                Procedure procedure = program.getProcedure(block);
-                if (procedure != null && procedure.getInterruptType() != null) {
-                    generateInterruptEntry(asm, procedure);
-                }
-            } else {
-                // Generate label for block inside procedure
-                asm.startChunk(currentScope, null, block.getLabel().getFullName());
-                asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
-            }
-            // Generate statements
-            genStatements(asm, block);
-            // Generate exit
-            Graph.Block defaultSuccessor = getGraph().getDefaultSuccessor(block);
-            if (defaultSuccessor != null) {
-                if (defaultSuccessor.hasPhiBlock()) {
-                    PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
-                    if (!transitionIsGenerated(transition)) {
-                        genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
-                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
-                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
-                    } else {
-                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName() + "_from_" + block.getLabel().getLocalName());
-                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                if (program.isProcedureEntry(block)) {
+                    // Generate interrupt entry if needed
+                    if (procedure != null && procedure.getInterruptType() != null) {
+                        generateInterruptEntry(asm, procedure);
                     }
                 } else {
-                    String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
-                    asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                    // Generate label for block inside procedure
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
+                    asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
+                }
+                // Generate statements
+                genStatements(asm, block);
+                // Generate exit
+                Graph.Block defaultSuccessor = getGraph().getDefaultSuccessor(block);
+                if (defaultSuccessor != null) {
+                    if (defaultSuccessor.hasPhiBlock()) {
+                        PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
+                        if (!transitionIsGenerated(transition)) {
+                            genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
+                            String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
+                            asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                        } else {
+                            String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName() + "_from_" + block.getLabel().getLocalName());
+                            asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                        }
+                    } else {
+                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
+                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                    }
                 }
             }
         }
-        generateScopeEnding(asm, currentScope);
+        // 820/24 - Scope ending of the normal assembler and/or asm library export generation.
+        if (oldProcedure != null && generateProcedure(oldProcedure)) {
+            // The current block is in a different scope. End the old scope.
+            generateScopeEnding(asm, currentScope);
+        }
 
-        currentScope = ScopeRef.ROOT;
-        asm.startChunk(currentScope, null, "File Data");
-        addData(asm, ScopeRef.ROOT);
-        addAbsoluteAddressData(asm, ScopeRef.ROOT);
+        if (program.getAsmExportLibraryName() == null) {
+            asm.startChunk(ScopeRef.ROOT, null, "File Data Internal or Ignore");
+            addData(asm, ScopeRef.ROOT, null);
+            addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
+        } else {
+            // #820/34 - Export the global data, but when the compilation is an export library.
+            asm.startChunk(ScopeRef.ROOT, null, "Exported Global Data");
+            // Add the global data elements for the ROOT scope of the library.
+            addData(asm, ScopeRef.ROOT, program.getAsmExportLibraryName());
+            addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmExportLibraryName());
+        }
+
+        // !! This is a placeholder to indicate the end of the object (.o) file assembler.
+        asm.startChunk(ScopeRef.ROOT, null, "end-assembler");
+
+        if (program.getAsmExportLibraryName() != null) {
+            // #820/24 - Close the namespace of the asm library.
+            asm.startChunk(ScopeRef.ROOT, null, "End Namespace");
+            asm.addNamespaceEnd(program);
+        }
+
+        // #820/25 - object library assembler stub code.
+        generateImportAsmLibraries(asm, program);
+
+
         program.setAsm(asm);
     }
 
     // Name of the current data segment
-    private String currentCodeSegmentName = Scope.SEGMENT_CODE_DEFAULT;
+    String currentCodeSegmentName = Scope.SEGMENT_CODE_DEFAULT;
     // Name of the current code segment
-    private final String currentDataSegmentName = Scope.SEGMENT_DATA_DEFAULT;
+    final String currentDataSegmentName = Scope.SEGMENT_DATA_DEFAULT;
     // Name of the current active segment
-    private String currentSegmentName = "";
+    String currentSegmentName = "";
 
     /**
      * Set the current ASM segment - if needed
@@ -191,10 +280,10 @@ public class Pass4CodeGeneration {
      * @param asm         The ASM program (where a .segment line is added if needed)
      */
     private void setCurrentSegment(String segmentName, AsmProgram asm) {
-        if (!currentSegmentName.equals(segmentName)) {
+//        if (!currentSegmentName.equals(segmentName)) {
             asm.addLine(new AsmSegment(segmentName));
             currentSegmentName = segmentName;
-        }
+//        }
     }
 
     /**
@@ -210,10 +299,10 @@ public class Pass4CodeGeneration {
      */
     private void generateScopeEnding(AsmProgram asm, ScopeRef currentScope) {
         if (!ScopeRef.ROOT.equals(currentScope)) {
-            if (asm.hasStash()) asm.startChunk(currentScope, null, "Outside Flow");
+            //if (asm.hasStash()) asm.startChunk(currentScope, null, "Outside Flow");
             // Generate all stashed ASM lines
             asm.addStash();
-            addData(asm, currentScope);
+            addData(asm, currentScope, program.getAsmExportLibraryName());
             asm.addScopeEnd();
         }
     }
@@ -229,7 +318,7 @@ public class Pass4CodeGeneration {
         signature.append(" ");
         generateSignatureVar(procedure.getLocalVar("return"), procedure, signature);
         signature.append(procedure.getReturnType().toCDecl());
-        signature.append(" ").append(procedure.getLocalName()).append("(");
+        signature.append(" ").append(procedure.getProcedureLibraryAndFullName()).append("(");
         int i = 0;
         for (Variable parameter : procedure.getParameters()) {
             if (i++ > 0) signature.append(", ");
@@ -237,9 +326,8 @@ public class Pass4CodeGeneration {
             signature.append(param.getType().toCDecl(parameter.getLocalName()));
         }
         signature.append(")");
-        if (i > 0) {
-            asm.addComment(signature.toString(), false);
-        }
+        // Always add the signature comments...
+        asm.addComment(signature.toString(), false);
         if(!procedure.getBank().isCommon()) {
             asm.addComment(" " + procedure.getBank(), false);
         }
@@ -299,6 +387,39 @@ public class Pass4CodeGeneration {
             asm.addComment(comment.getComment(), comment.isBlock());
         }
     }
+
+    /**
+     * 820/25 - Generate the stub kickasm pre-processor code,
+     * to be able to get the assembler library code compiled, including any external reference
+     * to other assembler library procedures and/or .labels.
+     * Therefore, assembler stub .labels for zero-page variables
+     * and stub empty procedures are defined as a temporary compile replacement.
+     *
+     * @param asm The assembler source code being generated.
+     * @param program The main program.
+     */
+    private void generateImportAsmLibraries(AsmProgram asm, Program program) {
+        for (AsmImportLibrary asmImportLibrary : program.getAsmImportLibraries().values()) {
+            asm.addAsmImportLibrary(asmImportLibrary);
+        }
+    }
+
+    private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibraryName) {
+        String varExportAsmLibraryName = constantVar.getExportAsmLibraryName();
+        if(varExportAsmLibraryName != null) {
+            if(exportAsmLibraryName != null) {
+                return varExportAsmLibraryName.equals(exportAsmLibraryName);
+            } else {
+                return true; // Bugfix
+            }
+        } else {
+        boolean isImportAsmLibraryGlobal = constantVar.isAsmImportLibraryGlobal();
+        boolean isExportAsmLibraryParameter = constantVar.isAsmLibraryProcedureParameter();
+        boolean isExportAsmLibraryReturn = constantVar.isAsmLibraryProcedureReturn();
+        return ( varExportAsmLibraryName == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
+                && !isImportAsmLibraryGlobal;
+    }
+}
 
     private boolean hasData(Variable constantVar) {
         ConstantValue constantValue = constantVar.getInitValue();
@@ -372,65 +493,52 @@ public class Pass4CodeGeneration {
     }
 
     /**
+     * Add global exported struct size constant declarations for structure variables that are exported and thus global.
+     * Added for all structure variables in a library at the end code of the ROOT scope.
+     *
+     * This is a dirty copy but I feel that the code to handle and create the size structure type symbols
+     * was also a bit "dirty" and this whole size thing is candidate for a some serious code rework overall ...
+     *
+     * @param asm      The ASM program
+     * @param scopeRef The scope
+     */
+    private void addGlobalStructSizeConstant(AsmProgram asm, ScopeRef scopeRef, Variable var) {
+        Scope scope = program.getScope().getScope(scopeRef);
+        Set<String> added = new LinkedHashSet<>();
+        Collection<Variable> scopeConstants = scope.getAllConstants(false);
+        String asmExportLibraryName = program.getAsmExportLibraryName();
+
+        if(var.isStruct()) {
+//            String typeVar = "SIZEOF_" + var.getType().getConstantFriendlyName();
+//            // First add all constants without data that can become constants in KickAsm
+//            for (Variable constantVar : scopeConstants) {
+//                if (!hasData(constantVar)) {
+//                    String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
+//                    if (asmName != null && !added.contains(asmName)) {
+//                        if (constantVar.getLocalName().equals(typeVar)) {
+//                            // Use constant otherwise
+//                            added.add(asmName);
+//                            // Find the constant value calculation
+//                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+//                            addConstant(asmName, constantVar, asmConstant, asm);
+//                        }
+//                    }
+//                }
+//            }
+        }
+    }
+
+    /**
      * Add constant declarations for constants without data and labels for memory variables without data.
      * Added before the the code of the scope.
      *
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addConstantsAndLabels(AsmProgram asm, ScopeRef scopeRef) {
+    private void addZeroPage(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
+        asm.startChunk(scopeRef, null, "variables-zero-page");
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
-        Collection<Variable> scopeConstants = scope.getAllConstants(false);
-
-        // First add all constants without data that can become constants in KickAsm
-        for (Variable constantVar : scopeConstants) {
-            if (!hasData(constantVar)) {
-                String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
-                if (asmName != null && !added.contains(asmName)) {
-                    if (isIntTypeInScope(constantVar)) {
-                        // Use label for integers/bools referenced in other scope - to allow cross-scope referencing
-                        if (!useLabelForConst(scopeRef, constantVar)) {
-                            // Use constant for constant integers not referenced outside scope
-                            added.add(asmName);
-                            // Find the constant value calculation
-                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                            addConstant(asmName, constantVar, asmConstant, asm);
-                        }
-                    } else if (!(constantVar.getType() instanceof SymbolTypePointer)) {
-                        // Use constant otherwise
-                        added.add(asmName);
-                        // Find the constant value calculation
-                        String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                        addConstant(asmName, constantVar, asmConstant, asm);
-                    }
-                }
-            }
-        }
-
-        // Add constants without data that must be labels in KickAsm
-        for (Variable constantVar : scopeConstants) {
-            if (!hasData(constantVar)) {
-                String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
-                if (asmName != null && !added.contains(asmName)) {
-                    if (constantVar.getType() instanceof SymbolTypePointer) {
-                        // Must use a label for pointers
-                        added.add(asmName);
-                        String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                        addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
-                    } else if (isIntTypeInScope(constantVar)) {
-                        // Use label for integers referenced in other scope - to allow cross-scope referencing
-                        if (useLabelForConst(scopeRef, constantVar)) {
-                            // Use label for integers referenced in other scope - to allow cross-scope referencing
-                            added.add(asmName);
-                            // Add any comments
-                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                            addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
-                        }
-                    }
-                }
-            }
-        }
 
         // Add labels for memory variables without data
         Collection<Variable> scopeVars = scope.getAllVariables(false);
@@ -441,13 +549,110 @@ public class Pass4CodeGeneration {
                     Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
                     String asmName = scopeVar.getAsmName();
                     if (asmName != null && !added.contains(asmName)) {
+                        Integer allocatedZp = registerZp.getZp();
+                        if(!program.getReservedZps().contains(allocatedZp)) {
+                            added.add(asmName);
+                            program.getAsmLibraryNamespaceSymbols().put(asmName, scopeVar);
+                            addConstantLabelDecl(asmName, scopeVar, AsmFormat.getAsmNumber(registerZp.getZp()), asm);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Add constant declarations for constants without data and labels for memory variables without data.
+     * Added before the the code of the scope.
+     *
+     * @param asm      The ASM program
+     * @param scopeRef The scope
+     */
+    private void addConstantsAndLabels(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
+        Scope scope = program.getScope().getScope(scopeRef);
+        Set<String> added = new LinkedHashSet<>();
+        Collection<Variable> scopeConstants = scope.getAllConstants(false);
+
+        asm.startChunk(scopeRef, null, "constants");
+
+        // First add all constants without data that can become constants in KickAsm
+        for (Variable constantVar : scopeConstants) {
+            if (!hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
+                String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
+                if (asmName != null && !added.contains(asmName)) {
+                    if (isIntTypeInScope(constantVar)) {
+                        // Use label for integers/bools referenced in other scope - to allow cross-scope referencing
+                        if (!useLabelForConst(scopeRef, constantVar)) {
+                            // Use constant for constant integers not referenced outside scope
+                            added.add(asmName);
+                            program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
+                            // Find the constant value calculation
+                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+                            addConstant(asmName, constantVar, asmConstant, asm);
+                        }
+                    } else if (!(constantVar.getType() instanceof SymbolTypePointer)) {
+                        // Use constant otherwise
                         added.add(asmName);
-                        addConstantLabelDecl(asmName, scopeVar, AsmFormat.getAsmNumber(registerZp.getZp()), asm);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
+                        // Find the constant value calculation
+                        String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+//                        constantVar.setAsmExportLibrary(exportAsmLibrary);
+                        addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
+//                        addConstant(asmName, constantVar, asmConstant, asm);
+                    }
+                }
+            }
+        }
+
+        // Add constants without data that must be labels in KickAsm
+        for (Variable constantVar : scopeConstants) {
+            if (!hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
+                String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
+                if (asmName != null && !added.contains(asmName)) {
+                    if (constantVar.getType() instanceof SymbolTypePointer) {
+                        // Must use a label for pointers
+                        added.add(asmName);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
+                        String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+                        addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
+                    } else if (isIntTypeInScope(constantVar)) {
+                        // Use label for integers referenced in other scope - to allow cross-scope referencing
+                        if (useLabelForConst(scopeRef, constantVar)) {
+                            // Use label for integers referenced in other scope - to allow cross-scope referencing
+                            added.add(asmName);
+                            program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
+                            // Add any comments
+                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+                            addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Add labels for memory variables without data
+        asm.startChunk(scopeRef, null, "variables");
+        Collection<Variable> scopeVars = scope.getAllVariables(false);
+        for (Variable scopeVar : scopeVars) {
+            Registers.Register register = scopeVar.getAllocation();
+            if (register != null) {
+                if (Registers.RegisterType.ZP_MEM.equals(register.getType())) {
+                    Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
+                    String asmName = scopeVar.getAsmName();
+                    if (asmName != null && !added.contains(asmName)) {
+                        Integer allocatedZp = registerZp.getZp();
+                        if(program.getReservedZps().contains(allocatedZp)) {
+                            added.add(asmName);
+                            program.getAsmLibraryNamespaceSymbols().put(asmName, scopeVar);
+                            addConstantLabelDecl(asmName, scopeVar, AsmFormat.getAsmNumber(registerZp.getZp()), asm);
+                        }
                     }
                 } else if (Registers.RegisterType.MAIN_MEM.equals(register.getType()) && ((Registers.RegisterMainMem) register).getAddress() != null) {
                     String asmName = scopeVar.getAsmName();
                     if (asmName != null && !added.contains(asmName)) {
                         added.add(asmName);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, scopeVar);
                         // Add the label declaration
                         Long address = ((Registers.RegisterMainMem) register).getAddress();
                         addConstantLabelDecl(asmName, scopeVar, AsmFormat.getAsmNumber(address), asm);
@@ -455,7 +660,6 @@ public class Pass4CodeGeneration {
                 }
             }
         }
-
     }
 
     private boolean isIntTypeInScope(Variable constantVar) {
@@ -476,7 +680,7 @@ public class Pass4CodeGeneration {
         // Ensure encoding is good
         AsmEncodingHelper.ensureEncoding(asm, variable.getInitValue());
         // Find the constant value calculation
-        asm.addLabelDecl(AsmFormat.asmFix(asmName), asmConstant);
+        asm.addLabelDecl(AsmFormat.asmFix2(asmName, variable.getScope().getLocalName()), asmConstant);
     }
 
     /**
@@ -486,13 +690,13 @@ public class Pass4CodeGeneration {
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addAbsoluteAddressData(AsmProgram asm, ScopeRef scopeRef) {
+    private void addAbsoluteAddressData(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
         Scope scope = program.getScope().getScope(scopeRef);
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
         Set<String> added = new LinkedHashSet<>();
         // Add all constants arrays incl. strings with data
         for (Variable constantVar : scopeConstants) {
-            if (hasData(constantVar)) {
+            if (hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
                 // Skip if already added
                 String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
                 if (added.contains(asmName)) {
@@ -533,13 +737,13 @@ public class Pass4CodeGeneration {
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addData(AsmProgram asm, ScopeRef scopeRef) {
+    private void addData(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
         Scope scope = program.getScope().getScope(scopeRef);
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
         Set<String> added = new LinkedHashSet<>();
         // Add all constants arrays incl. strings with data
         for (Variable constantVar : scopeConstants) {
-            if (hasData(constantVar)) {
+            if (hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
                 // Skip if already added
                 String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
                 if (added.contains(asmName)) {
@@ -548,7 +752,12 @@ public class Pass4CodeGeneration {
                 // Skip if address is absolute
                 if (constantVar.getMemoryAddress() != null) continue;
                 // Set segment
-                setCurrentSegment(constantVar.getDataSegment(), asm);
+                // We use a dummy segment if a library for data to be ignored during import.
+                String dataSegment = constantVar.getDataSegment();
+//                if(exportAsmLibrary == null && scopeRef == ScopeRef.ROOT) {
+//                    dataSegment = "Default";
+//                }
+                setCurrentSegment(dataSegment, asm);
                 // Add any comments
                 generateComments(asm, constantVar.getComments());
                 // Add any alignment
@@ -561,7 +770,7 @@ public class Pass4CodeGeneration {
                 if (constantValue instanceof ConstantArray || constantValue instanceof ConstantString || constantValue instanceof ConstantStructValue) {
                     AsmDataChunk asmDataChunk = new AsmDataChunk();
                     addChunkData(asmDataChunk, constantValue, constantVar.getType(), constantVar.getArraySpec(), scopeRef);
-                    asmDataChunk.addToAsm(AsmFormat.asmFix(asmName), asm);
+                    asmDataChunk.addToAsm(AsmFormat.asmFix2(asmName, constantVar.getScope().getLocalName()), asm);
                 } else {
                     throw new InternalError("Constant Variable not handled " + constantVar.toString(program));
                 }
@@ -571,50 +780,55 @@ public class Pass4CodeGeneration {
         // Add all memory variables
         Collection<Variable> scopeVariables = scope.getAllVariables(false);
         for (Variable variable : scopeVariables) {
-            Registers.Register allocation = variable.getAllocation();
-            if (variable.getAllocation() instanceof Registers.RegisterMainMem) {
-                Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
-                // Skip PHI masters
-                if (variable.isKindPhiMaster()) continue;
-                // Skip if already added
-                if (added.contains(variable.getAsmName())) continue;
-                if (variable.isKindLoadStore() || variable.isKindPhiVersion() || variable.isKindIntermediate()) {
-                    final Variable mainVar = program.getScope().getVariable(registerMainMem.getVariableRef());
-                    if (registerMainMem.getAddress() == null) {
-                        // Generate into the data segment
-                        // Set segment
-                        setCurrentSegment(variable.getDataSegment(), asm);
-                        // Add any comments
-                        generateComments(asm, variable.getComments());
-                        final String mainAsmName = AsmFormat.getAsmConstant(program, new ConstantSymbolPointer(mainVar.getRef()), 99, scopeRef);
-                        final String asmSymbolName = AsmFormat.getAsmSymbolName(program, variable, scopeRef);
-                        if (!mainAsmName.equals(asmSymbolName)) {
-                            asm.addLabelDecl(asmSymbolName, mainAsmName);
-                        } else {
-                            // Add any alignment
-                            Integer declaredAlignment = variable.getMemoryAlignment();
-                            if (declaredAlignment != null) {
-                                String alignment = AsmFormat.getAsmNumber(declaredAlignment);
-                                asm.addDataAlignment(alignment);
-                            }
-                            if (variable.getInitValue() != null) {
-                                // Variable has a constant init Value
-                                ConstantValue constantValue = variable.getInitValue();
-                                AsmDataChunk asmDataChunk = new AsmDataChunk();
-                                addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+            if(hasExportAsmLibrary(variable, exportAsmLibrary)) {
+                Registers.Register allocation = variable.getAllocation();
+                if (variable.getAllocation() instanceof Registers.RegisterMainMem) {
+                    Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
+                    // Skip PHI masters
+                    if (variable.isKindPhiMaster()) continue;
+                    // Skip if already added
+                    if (added.contains(variable.getAsmName())) continue;
+                    if (variable.isKindLoadStore() || variable.isKindPhiVersion() || variable.isKindIntermediate()) {
+                        final Variable mainVar = program.getScope().getVariable(registerMainMem.getVariableRef());
+                        if (registerMainMem.getAddress() == null) {
+                            // Generate into the data segment
+                            // Set segment
+                            setCurrentSegment(variable.getDataSegment(), asm);
+                            // Add any comments
+                            generateComments(asm, variable.getComments());
+                            final String mainAsmName = AsmFormat.getAsmConstant(program, new ConstantSymbolPointer(mainVar.getRef()), 99, scopeRef);
+                            final String asmSymbolName = AsmFormat.getAsmSymbolName(program, variable, scopeRef);
+                            if (!mainAsmName.equals(asmSymbolName)) {
+                                asm.addLabelDecl(asmSymbolName, mainAsmName);
                             } else {
-                                // Zero-fill variable
-                                AsmDataChunk asmDataChunk = new AsmDataChunk();
-                                ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
-                                addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                // Add any alignment
+                                Integer declaredAlignment = variable.getMemoryAlignment();
+                                if (declaredAlignment != null) {
+                                    String alignment = AsmFormat.getAsmNumber(declaredAlignment);
+                                    asm.addDataAlignment(alignment);
+                                }
+                                if (variable.getInitValue() != null) {
+                                    // Variable has a constant init Value
+                                    if(exportAsmLibrary != null)
+                                        addGlobalStructSizeConstant(asm, scopeRef, variable);
+                                    ConstantValue constantValue = variable.getInitValue();
+                                    AsmDataChunk asmDataChunk = new AsmDataChunk();
+                                    addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
+                                    asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
+                                } else {
+                                    // Zero-fill variable
+                                    AsmDataChunk asmDataChunk = new AsmDataChunk();
+                                    ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
+                                    addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
+                                    asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
+                                }
+
                             }
+                            added.add(variable.getAsmName());
                         }
-                        added.add(variable.getAsmName());
+                    } else {
+                        throw new InternalError("Not handled variable storage " + variable.toString());
                     }
-                } else {
-                    throw new InternalError("Not handled variable storage " + variable.toString());
                 }
             }
         }
@@ -878,14 +1092,21 @@ public class Pass4CodeGeneration {
                     }
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getProcedureLibraryAndFullName(), false);
                     }  else {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
                     }
                 } else if (Procedure.CallingConvention.STACK_CALL.equals(toProcedure.getCallingConvention())) {
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        if(!toProcedure.isAsmLibraryProcedure()) {
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        } else {
+                            // Call the library routine and clobber all registers.
+                            // Possibly an option to be given that specific routines only clobber specific registers.
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getProcedureLibraryAndFullName(), false);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
+                        }
                     } else {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     }
@@ -896,12 +1117,25 @@ public class Pass4CodeGeneration {
                 if(procedureRef != null) {
                     ProgramScope scope = getScope();
                     Procedure toProcedure = scope.getProcedure(procedureRef);
-                    Procedure fromProcedure = program.getProcedure(block);
+                    Procedure fromProcedure = program.getProcedure(block); // We obtain from where the procedure is called, to validate the bank equality.
+//                    RValue procedureRVal = call.getProcedureRVal();
+                    // Same as PHI
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
-                    if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
-                    } else {
+                    if (Bank.CallingDistance.FAR.equals(callingDistance)) {
+//                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
+                    } else {
+                        if (!toProcedure.isAsmLibraryProcedure()) {
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
+                        } else {
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
+
+                            // Call the library routine and clobber all registers.
+                            // Possibly an option to be given that specific routines only clobber specific registers.
+                            //asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
+                        }
                     }
                     RValue procedureRVal = call.getProcedureRVal();
                     if (!(procedureRVal instanceof ProcedureRef)) {
@@ -947,11 +1181,47 @@ public class Pass4CodeGeneration {
                         }
                     }
                 }
+                /* author: sven.van.de.velde@telenet.be - 2023-03-21
+                   The following logic ensures that inlined asm{} blocks placed in inline functions()
+                   are replacing the used C constants or variables with the inlined version
+                   of these C constants or variables.
+                   During pass1, in the functions inlineStatement() and execute() in the Pass1ProcedureInline.c,
+                   the asm fragment gets scanned for referenced constants or variables and the
+                   referenced constant names get updated with the modified inlined referenced constant names.
+                   These modified reference names are then used here in the asm generation, to scan the asm fragment,
+                   of which the source is the bare, parsed antlr source, and really directly in the cut/pasted source
+                   search for any constant or variable in operand1 and replace with the inlined reference
+                   constant or variable name using the Operand1 structure.
+                   This is the only pragmatic way I saw possible.
+                   However, this section gets called during coalescing many, many times and
+                   slows the compiler. However, such solution requires a complete redesign and cannot
+                   just be put in scope to add this fix. So I hope that this change is acceptable.
+                 */
+                for (AsmLine asmLine : currentChunk.getLines()) {
+                    if (asmLine instanceof AsmInstruction) {
+                        AsmInstruction asmInstruction = (AsmInstruction) asmLine;
+                        Map<String, SymbolRef> referenced = statementAsm.getReferenced();
+                        for(String reference : referenced.keySet()) {
+                            String operand = asmInstruction.getOperand1();
+                            if(operand != null) {
+                                String replace = referenced.get(reference).getLocalName();
+                                if(operand.startsWith(replace)) {
+                                } else {
+                                    if(operand.contains(reference)) {
+                                        operand = operand.replaceAll(reference, replace);
+                                        asmInstruction.setOperand1(operand);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             } else if (statement instanceof StatementKickAsm) {
                 StatementKickAsm statementKasm = (StatementKickAsm) statement;
                 addKickAsm(asm, statementKasm);
+                AsmChunk currentChunk = asm.getCurrentChunk();
                 if (statementKasm.getDeclaredClobber() != null) {
-                    asm.getCurrentChunk().setClobberOverwrite(statementKasm.getDeclaredClobber());
+                    currentChunk.setClobberOverwrite(statementKasm.getDeclaredClobber());
                 }
             } else if (statement instanceof StatementCallPointer) {
                 throw new InternalError("Statement not supported " + statement);

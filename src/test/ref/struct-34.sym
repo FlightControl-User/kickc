@@ -1,7 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-void main()
-char point_x
-__constant char point_x#0 = 2 // point_x
-char point_y
-__constant char point_y#0 = 3 // point_y
-

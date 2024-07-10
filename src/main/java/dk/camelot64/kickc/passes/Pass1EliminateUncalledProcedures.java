@@ -2,7 +2,6 @@ package dk.camelot64.kickc.passes;
 
 import dk.camelot64.kickc.model.Graph;
 import dk.camelot64.kickc.model.Program;
-import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementCalling;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.values.ProcedureRef;
@@ -28,12 +27,14 @@ public class Pass1EliminateUncalledProcedures extends Pass1Base {
       Collection<Procedure> allProcedures = getProgram().getScope().getAllProcedures(true);
       for(Procedure procedure : allProcedures)
          if(!ProcedureUtils.isEntrypoint(procedure.getRef(), getProgram()))
-            if(!calledProcedures.contains(procedure.getRef()))
-               // The procedure is not used - mark for removal!
-               unusedProcedures.add(procedure.getRef());
+            if(!this.getProgram().isProcedureAsmExport(procedure.getFullName()))
+               if(!calledProcedures.contains(procedure.getRef()))
+                  // The procedure is not used - mark for removal!
+                  unusedProcedures.add(procedure.getRef());
 
       for(ProcedureRef unusedProcedure : unusedProcedures) {
-         removeProcedure(getProgram(), unusedProcedure);
+         if(!this.getProgram().isProcedureAsmExport(unusedProcedure.getFullName()))
+            removeProcedure(getProgram(), unusedProcedure);
       }
 
       return unusedProcedures.size() > 0;

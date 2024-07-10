@@ -38,9 +38,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char *SCREEN = (char *)$400
-void __start()
 __constant char ch = 'a'
-void main()
 number main::$0
 number main::$1
 bool main::$2
@@ -104,6 +102,7 @@ Alias main::i#2 = main::$0 main::$1
 Successful SSA optimization Pass2AliasElimination
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#3 = main::i#1
@@ -130,7 +129,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 22.0
@@ -139,28 +137,27 @@ Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *SCREEN = ch [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+2) = num [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] (SCREEN+4)[main::i#2] = str[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [4] (SCREEN+9)[main::i#2] = nums[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [0] *SCREEN = ch [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+2) = num [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] (SCREEN+4)[main::i#2] = str[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [4] (SCREEN+9)[main::i#2] = nums[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 383 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 383 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="literals.prg", type="prg", segments="Program"]
@@ -170,13 +167,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const ch = 'a'
-  .const num = 1
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label ch = 'a'
+  .label num = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = ch -- _deref_pbuc1=vbuc2 
     lda #ch
     sta SCREEN
@@ -211,11 +218,13 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   str: .text "bcde"
   .byte 0
+.segment Data
   nums: .byte 2, 3, 4, 5
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -233,7 +242,6 @@ Succesful ASM optimization Pass5NextJumpElimination
 FINAL SYMBOL TABLE
 __constant char *SCREEN = (char *) 1024
 __constant char ch = 'a'
-void main()
 char main::i
 char main::i#1 // reg byte x 16.5
 char main::i#2 // reg byte x 22.0
@@ -241,13 +249,12 @@ __constant char num = 1
 __constant char nums[] = { 2, 3, 4, 5 }
 __constant char str[] = "bcde"
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 293
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="literals.prg", type="prg", segments="Program"]
@@ -257,13 +264,23 @@ Score: 293
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const ch = 'a'
-  .const num = 1
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label ch = 'a'
+  .label num = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = ch
     // [0] *SCREEN = ch -- _deref_pbuc1=vbuc2 
     lda #ch
@@ -298,9 +315,20 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   str: .text "bcde"
   .byte 0
+.segment Data
   nums: .byte 2, 3, 4, 5
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

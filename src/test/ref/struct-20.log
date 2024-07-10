@@ -38,8 +38,6 @@ __constant char OFFSET_STRUCT_VECTOR_P = 0
 __constant char OFFSET_STRUCT_VECTOR_Q = 2
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
 __loadstore struct Point main::p1
 __loadstore struct Point main::p2
 __loadstore struct Vector main::v
@@ -80,6 +78,7 @@ Consolidated array index constant in *(SCREEN+2)
 Consolidated array index constant in *(SCREEN+3)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -103,7 +102,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore struct Point main::p1
 __loadstore struct Point main::p2
 __loadstore struct Vector main::v
@@ -116,9 +114,9 @@ Complete equivalence classes
 [ main::p1 ]
 [ main::p2 ]
 [ main::v ]
-Allocated zp[2]:2 [ main::p1 ]
-Allocated zp[2]:4 [ main::p2 ]
-Allocated zp[4]:6 [ main::v ]
+Allocated to zp[2]:002 (0x02) [ main::p1 ] // 0.0
+Allocated to zp[2]:004 (0x04) [ main::p2 ] // 0.0
+Allocated to zp[4]:006 (0x06) [ main::v ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ main::p2 main::v main::p1 ] (  [ main::p2 main::v main::p1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *(&main::p2) = memcpy(*(&$1), struct Point, SIZEOF_STRUCT_POINT) [ main::p2 main::v main::p1 ] (  [ main::p2 main::v main::p1 ] { }  ) always clobbers reg byte a reg byte y 
@@ -128,24 +126,22 @@ Statement [4] *SCREEN = *((char *)(struct Point *)&main::v) [ main::v ] (  [ mai
 Statement [5] *(SCREEN+1) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_POINT_Y) [ main::v ] (  [ main::v ] { }  ) always clobbers reg byte a 
 Statement [6] *(SCREEN+2) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q) [ main::v ] (  [ main::v ] { }  ) always clobbers reg byte a 
 Statement [7] *(SCREEN+3) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q+OFFSET_STRUCT_POINT_Y) [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::p1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::p2 ] : zp[2]:4 , 
-Potential registers zp[4]:6 [ main::v ] : zp[4]:6 , 
+Potential registers zp[2]:002 (0x02) [ main::p1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::p2 ] : zp[2]:004 (0x04) , 
+Potential registers zp[4]:006 (0x06) [ main::v ] : zp[4]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [Point] 
 Uplift Scope [Vector] 
-Uplift Scope [main] 0: zp[2]:2 [ main::p1 ] 0: zp[2]:4 [ main::p2 ] 0: zp[4]:6 [ main::v ] 
+Uplift Scope [main] 0: zp[2]:002 (0x02) [ main::p1 ] 0: zp[2]:004 (0x04) [ main::p2 ] 0: zp[4]:006 (0x06) [ main::v ] 
 Uplift Scope [] 
 
 Uplifting [Point] best 101 combination 
 Uplifting [Vector] best 101 combination 
-Uplifting [main] best 101 combination zp[2]:2 [ main::p1 ] zp[2]:4 [ main::p2 ] zp[4]:6 [ main::v ] 
+Uplifting [main] best 101 combination zp[2]:002 (0x02) [ main::p1 ] zp[2]:004 (0x04) [ main::p2 ] zp[4]:006 (0x06) [ main::v ] 
 Uplifting [] best 101 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with C-Standard behavior - struct containing struct with initializer using sub-struct value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-20.prg", type="prg", segments="Program"]
@@ -155,14 +151,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_VECTOR_Q = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - struct containing struct with initializer using sub-struct value
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_VECTOR_Q = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p1 = 2
     .label p2 = 4
     .label v = 6
@@ -212,10 +219,12 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 2, 3
+.segment Data
   __1: .byte 4, 5
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -230,21 +239,16 @@ __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char OFFSET_STRUCT_VECTOR_Q = 2
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__loadstore struct Point main::p1 // zp[2]:2
-__loadstore struct Point main::p2 // zp[2]:4
-__loadstore struct Vector main::v // zp[4]:6
+__loadstore struct Point main::p1 // zp[2]:002 (0x02)
+__loadstore struct Point main::p2 // zp[2]:004 (0x04)
+__loadstore struct Vector main::v // zp[4]:006 (0x06)
 
-zp[2]:2 [ main::p1 ]
-zp[2]:4 [ main::p2 ]
-zp[4]:6 [ main::v ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 98
 
-  // File Comments
-// Minimal struct with C-Standard behavior - struct containing struct with initializer using sub-struct value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-20.prg", type="prg", segments="Program"]
@@ -254,14 +258,25 @@ Score: 98
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_VECTOR_Q = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - struct containing struct with initializer using sub-struct value
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_VECTOR_Q = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label p1 = 2
     .label p2 = 4
     .label v = 6
@@ -317,8 +332,23 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 2, 3
+.segment Data
   __1: .byte 4, 5
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore struct Point main::p1 // zp[2]:002 (0x02)
+__loadstore struct Point main::p2 // zp[2]:004 (0x04)
+__loadstore struct Vector main::v // zp[4]:006 (0x06)
+
+zp[2]:002 (0x02) [ main::p1 ]
+zp[2]:004 (0x04) [ main::p2 ]
+zp[4]:006 (0x06) [ main::v ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

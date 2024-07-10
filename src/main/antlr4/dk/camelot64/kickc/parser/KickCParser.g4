@@ -36,6 +36,7 @@ declSeq
 decl
     : declVariables ';'
     | declFunction
+    | structForwardDef
     | structDef ';'
     | enumDef ';'
     | pragma
@@ -97,8 +98,12 @@ structRef
     : (STRUCT|UNION) NAME
     ;
 
+structForwardDef
+    : (STRUCT|UNION) NAME ';'
+    ;
+
 structDef
-    : (STRUCT|UNION) NAME? CURLY_BEGIN structMembers+ CURLY_END
+    : (STRUCT|UNION) NAME? CURLY_BEGIN structMembers+ CURLY_END #structDefinition
     ;
 
 structMembers
@@ -151,8 +156,8 @@ directive
     : CONST #directiveConst
     | ALIGN PAR_BEGIN NUMBER PAR_END #directiveAlign
     | REGISTER ( PAR_BEGIN ( NAME ) PAR_END)? #directiveRegister
-    | ADDRESS_ZEROPAGE #directiveMemoryAreaZp
-    | ADDRESS_MAINMEM #directiveMemoryAreaMain
+    | ADDRESS_ZEROPAGE ( PAR_BEGIN ( NUMBER ) PAR_END )? #directiveMemoryAreaZp
+    | ADDRESS_MAINMEM ( PAR_BEGIN () PAR_END )? #directiveMemoryAreaMain
     | ADDRESS PAR_BEGIN ( expr ) PAR_END #directiveMemoryAreaAddress
     | VOLATILE #directiveVolatile
     | STATIC #directiveStatic
@@ -166,6 +171,8 @@ directive
     | INTERRUPT ( PAR_BEGIN NAME PAR_END )? #directiveInterrupt
     | LOCAL_RESERVE PAR_BEGIN pragmaParam ( COMMA pragmaParam )* PAR_END  #directiveReserveZp
     | CALLINGCONVENTION #directiveCallingConvention
+    | ASM_IMPORT PAR_BEGIN pragmaParam PAR_END #directiveAsmImport
+    | ASM_EXPORT #directiveAsmExport
     ;
 
 stmtSeq

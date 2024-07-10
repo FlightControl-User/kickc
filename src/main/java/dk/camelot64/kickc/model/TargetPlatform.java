@@ -32,6 +32,12 @@ public class TargetPlatform {
    /** The link script file. */
    private File linkScriptFile;
 
+   /** Holds if the link script is a default link script file or given by the program.
+    * true if default
+    * false in all other cases
+    */
+   private boolean defaultLinkScriptFile;
+
    /** The command to use for starting an emulator. */
    private String emulatorCommand;
 
@@ -89,8 +95,11 @@ public class TargetPlatform {
       return linkScriptFile;
    }
 
-   public void setLinkScriptFile(File linkScriptFile) {
+   public boolean isDefaultLinkScriptFile() { return this.defaultLinkScriptFile; }
+
+   public void setLinkScriptFile(File linkScriptFile, boolean defaultLinkScriptFile) {
       this.linkScriptFile = linkScriptFile;
+      this.defaultLinkScriptFile = defaultLinkScriptFile;
    }
 
    public String getLinkScriptBody() {

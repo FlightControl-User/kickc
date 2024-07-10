@@ -16,6 +16,7 @@ import org.antlr.v4.runtime.TokenSource;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +27,10 @@ import java.util.Map;
 public class Compiler {
 
    private Program program;
+
+   public Compiler(Program program) {
+      this.program = program;
+   }
 
    /** The number of combinations to test when uplifting variables into registers. */
    private int upliftCombinations = 100;
@@ -50,10 +55,6 @@ public class Compiler {
 
    /** The initial calling convention to use when compiling (from command line parameter). */
    private Procedure.CallingConvention callingConvention;
-
-   public Compiler() {
-      this.program = new Program();
-   }
 
    public Program getProgram() {
       return program;
@@ -119,18 +120,6 @@ public class Compiler {
       return program.getLog();
    }
 
-   public void addIncludePath(String path) {
-      program.getIncludePaths().add(path);
-   }
-
-   public void addLibraryPath(String path) {
-      program.getLibraryPaths().add(path);
-   }
-
-   public void addTargetPlatformPath(String path) {
-      program.getTargetPlatformPaths().add(path);
-   }
-
    /**
     * Create a CParser and initialize it by adding any command-line defines and loading the files.
     *
@@ -146,6 +135,17 @@ public class Compiler {
             cParser.define(macroName, defines.get(macroName));
          }
       }
+
+      // Search for the related object file of the first file in the compile list (this is the output file).
+      // If the timestamp is smaller than any c file that is modified, then a compilation is required!
+      Instant lastModifiedTimeStamp = Instant.MIN;
+      Path objectPath = FileNameUtils.replaceExtension(cFiles.get(0), ".o");
+      File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getLibraryPaths());
+      if(objectFile != null) {
+         lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(objectFile.toPath());
+         cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);
+      }
+
       for(Path cFile : cFiles) {
          final TokenSource cFileTokens = cParser.loadCFile(cFile.toString(), currentPath, program.getIncludePaths(), false);
          cParser.addSourceLast(cFileTokens);
@@ -166,7 +166,7 @@ public class Compiler {
       System.out.println();
    }
 
-   public void compile(List<Path> cFiles, Map<String, String> defines) {
+   public boolean compile(List<Path> cFiles, Map<String, String> defines) {
       if(cFiles.size() == 0)
          throw new CompileError("Error! You must supply at least one file to compile!");
 
@@ -176,36 +176,41 @@ public class Compiler {
       // Parse the files
       KickCParser.FileContext cFileContext = cParser.getParser().file();
 
-      if(callingConvention == null) {
-         callingConvention = Procedure.CallingConvention.PHI_CALL;
+      if(cParser.iscFilesModified()) {
+
+         if(callingConvention == null) {
+            callingConvention = Procedure.CallingConvention.PHI_CALL;
+         }
+
+         // Find encoding
+         StringEncoding encoding = program.getTargetPlatform().getEncoding();
+         if(encoding==null)
+            encoding = StringEncoding.SCREENCODE_MIXED;
+
+         // Find default interrupt type
+         String interruptType = program.getTargetPlatform().getInterruptType();
+
+         Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
+         pass0GenerateStatementSequence.generate();
+
+         pass1GenerateSSA();
+         pass2Optimize();
+         pass2UnrollLoops();
+         pass2InlineConstants();
+         pass2FinalizeAllNumbers();
+
+         //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
+         //getLog().append(program.prettyControlFlowGraph());
+
+         //getLog().append("SYMBOL TABLE PASS 2");
+         //getLog().append(program.getScope().toString(program, null));
+
+         pass3Analysis();
+         pass4RegisterAllocation();
+         pass5GenerateAndOptimizeAsm();
+         return true;
       }
-
-      // Find encoding
-      StringEncoding encoding = program.getTargetPlatform().getEncoding();
-      if(encoding==null)
-         encoding = StringEncoding.SCREENCODE_MIXED;
-
-      // Find default interrupt type
-      String interruptType = program.getTargetPlatform().getInterruptType();
-
-      Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
-      pass0GenerateStatementSequence.generate();
-
-      pass1GenerateSSA();
-      pass2Optimize();
-      pass2UnrollLoops();
-      pass2InlineConstants();
-      pass2FinalizeAllNumbers();
-
-      //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
-      //getLog().append(program.prettyControlFlowGraph());
-
-      //getLog().append("SYMBOL TABLE PASS 2");
-      //getLog().append(program.getScope().toString(program, null));
-
-      pass3Analysis();
-      pass4RegisterAllocation();
-      pass5GenerateAndOptimizeAsm();
+      return false;
    }
 
    private void pass1GenerateSSA() {
@@ -242,14 +247,16 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("SYMBOLS");
-         getLog().append(program.getScope().toStringVars(program, false));
+         getLog().append(program.getScope().toStringVars(program, false, false));
       }
 
       new Pass1FixLValuesLoHi(program).execute();
       new Pass1AssertNoLValueIntermediate(program).execute();
       new PassNAddTypeConversionAssignment(program, true).execute();
       new Pass1AddressOfHandling(program).execute();
+
       new Pass1AsmUsesHandling(program).execute();
+
       new Pass1AssertProcedureCallParameters(program).execute();
       new Pass1ModifiedVarsAnalysis(program).execute();
       new Pass1CallStackVarPrepare(program).execute();
@@ -337,7 +344,7 @@ public class Compiler {
       getLog().append(program.prettyControlFlowGraph());
 
       getLog().append("SYMBOL TABLE SSA");
-      getLog().append(program.getScope().toStringVars(program, false));
+      getLog().append(program.getScope().toStringVars(program, false, false));
 
       program.endPass1();
 
@@ -673,13 +680,13 @@ public class Compiler {
 
       getLog().append("\nVARIABLE REGISTER WEIGHTS");
       program.getVariableRegisterWeights();
-      getLog().append(program.getScope().toStringVars(program, true));
+      getLog().append(program.getScope().toStringVars(program, true, false));
 
       new Pass4LiveRangeEquivalenceClassesFinalize(program).allocate();
       new Pass4RegistersFinalize(program).allocate(true, false);
 
       // Initial Code generation
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
       //getLog().append("\nINITIAL ASM");
       //getLog().append("Target platform is " + program.getTargetPlatform().getName() + " / " + program.getTargetCpu().getName().toUpperCase(Locale.ENGLISH));
       //getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
@@ -717,11 +724,12 @@ public class Compiler {
          new Pass4RegisterUpliftRemains(program).performUplift(upliftCombinations);
       }
 
-      // Register coalesce on assignment (saving bytes & cycles)
-      new Pass4MemoryCoalesceAssignment(program).coalesce();
-
       // Coalesce can be completely disabled for compilation speed reasons during programming and testing.
       if(!disableCoalesce) {
+
+         // Register coalesce on assignment (saving bytes & cycles)
+         new Pass4MemoryCoalesceAssignment(program).coalesce();
+
          // Register coalesce on call graph (saving ZP)
          new Pass4MemoryCoalesceCallGraph(program).coalesce();
 
@@ -735,7 +743,7 @@ public class Compiler {
 
       // Final ASM code generation before optimization
       program.clearPhiTransitions();
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
       new Pass4AssertNoCpuClobber(program).check();
 
       // Remove unnecessary register savings from interrupts {@link InterruptType#HARDWARE_NOCLOBBER}
@@ -747,8 +755,10 @@ public class Compiler {
 
    private void pass5GenerateAndOptimizeAsm() {
 
-      getLog().append("\nASSEMBLER BEFORE OPTIMIZATION");
-      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      if(getLog().isVerboseAsm()) {
+         getLog().append("\nASSEMBLER BEFORE OPTIMIZATION");
+         getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      }
 
       getLog().append("ASSEMBLER OPTIMIZATIONS");
       List<Pass5AsmOptimization> pass5Optimizations = new ArrayList<>();
@@ -769,8 +779,10 @@ public class Compiler {
                getLog().append("Succesful ASM optimization " + optimization.getClass().getSimpleName());
                asmOptimized = true;
                if(getLog().isVerboseAsmOptimize()) {
-                  getLog().append("ASSEMBLER");
-                  getLog().append(program.getAsm().toString());
+                  if(getLog().isVerboseAsm()) {
+                     getLog().append("ASSEMBLER");
+                     getLog().append(program.getAsm().toString());
+                  }
                }
             }
          }
@@ -784,11 +796,16 @@ public class Compiler {
       }
 
       getLog().append("\nFINAL SYMBOL TABLE");
-      getLog().append(program.getScope().toStringVars(program, false));
+      getLog().append(program.getScope().toStringVars(program, false, false));
 
-      getLog().append("\nFINAL ASSEMBLER");
-      getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
-      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+      if(getLog().isVerboseAsm()) {
+         getLog().append("\nFINAL ASSEMBLER");
+         getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
+         getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+      }
+
+      getLog().append("\nZERO PAGE TABLE");
+      getLog().append(program.getScope().toStringVars(program, true, true));
 
    }
 

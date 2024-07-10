@@ -48,12 +48,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
 __constant char * const fn1::BORDER_COLOR = (char *)$d020
-void fn2()
 __constant char * const fn2::BG_COLOR = (char *)$d021
-void main()
 char main::$0
 char main::$1
 char main::$2
@@ -124,6 +120,9 @@ Consolidated array index constant in *(main::SCREEN+2)
 Consolidated array index constant in *(main::SCREEN+3)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [fn2] to 
+Calls in [fn1] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -159,9 +158,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void fn1()
-void fn2()
-void main()
 void (*main::f)()
 
 Initial phi equivalence classes
@@ -184,8 +180,6 @@ Uplifting [fn2] best 63 combination
 Uplifting [] best 63 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg.prg", type="prg", segments="Program"]
@@ -195,11 +189,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn2
+// void fn2()
 fn2: {
+    // constants
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // [0] *fn2::BG_COLOR = ++ *fn2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     jmp __breturn
@@ -208,9 +213,15 @@ fn2: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [2] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
     jmp __breturn
@@ -219,9 +230,15 @@ fn1: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [4] *main::SCREEN = byte0 (unsigned int)&fn1 -- _deref_pbuc1=vbuc2 
     lda #<fn1
     sta SCREEN
@@ -240,7 +257,8 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -253,21 +271,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void fn1()
 __constant char * const fn1::BORDER_COLOR = (char *) 53280
-void fn2()
 __constant char * const fn2::BG_COLOR = (char *) 53281
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 void (*main::f)()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
 
-  // File Comments
-// Tests creating pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg.prg", type="prg", segments="Program"]
@@ -277,11 +291,22 @@ Score: 54
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn2
+// void fn2()
 fn2: {
+    // constants
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // (*BG_COLOR)++;
     // [0] *fn2::BG_COLOR = ++ *fn2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -290,9 +315,15 @@ fn2: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // (*BORDER_COLOR)++;
     // [2] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
@@ -301,9 +332,15 @@ fn1: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = BYTE0((word)f)
     // [4] *main::SCREEN = byte0 (unsigned int)&fn1 -- _deref_pbuc1=vbuc2 
     lda #<fn1
@@ -325,5 +362,13 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

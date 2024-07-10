@@ -39,26 +39,26 @@ struct printf_buffer_number {
 };
 
 /// Print a signed long using a specific format
-void printf_slong(void (*putc)(char), signed long value, struct printf_format_number format);
+void printf_slong(void (*putc)(char), signed long value, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Print an unsigned int using a specific format
-void printf_ulong(void (*putc)(char), unsigned long uvalue, struct printf_format_number format);
+void printf_ulong(void (*putc)(char), unsigned long uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Print a signed integer using a specific format
-void printf_sint(void (*putc)(char), signed int value, struct printf_format_number format);
+void printf_sint(void (*putc)(char), signed int value, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Print an unsigned int using a specific format
-void printf_uint(void (*putc)(char), unsigned int uvalue, struct printf_format_number format);
+void printf_uint(void (*putc)(char), unsigned int uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Print a signed char using a specific format
-void printf_schar(void (*putc)(char), signed char value, struct printf_format_number format);
+void printf_schar(void (*putc)(char), signed char value, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Print an unsigned char using a specific format
-void printf_uchar(void (*putc)(char), unsigned char uvalue, struct printf_format_number format);
+void printf_uchar(void (*putc)(char), unsigned char uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Print the contents of the number buffer using a specific format.
 /// This handles minimum length, zero-filling, and left/right justification from the format
-void printf_number_buffer(void (*putc)(char), struct printf_buffer_number buffer, struct printf_format_number format);
+void printf_number_buffer(void (*putc)(char), struct printf_buffer_number buffer, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix);
 
 /// Format specifying how to format a printed string
 struct printf_format_string {

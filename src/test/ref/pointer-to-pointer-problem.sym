@@ -1,4 +1,0 @@
-void main()
-__constant unsigned int **p1 = (unsigned int **) 0
-__constant unsigned int **p2 = (unsigned int **) 0
-

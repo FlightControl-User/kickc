@@ -26,8 +26,6 @@ SYMBOL TABLE SSA
 __constant char OFFSET_STRUCT_POINT_X = 0
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char * const SCREEN = (char *)$400
-void __start()
-void main()
 __loadstore struct Point point = {}
 
 Adding number conversion cast (unumber) 2 in *((char *)&point+OFFSET_STRUCT_POINT_X) = 2
@@ -63,6 +61,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -82,14 +81,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 __loadstore struct Point point = {}
 
 Initial phi equivalence classes
 Added variable point to live range equivalence class [ point ]
 Complete equivalence classes
 [ point ]
-Allocated mem[2] [ point ]
+Allocated to mem[2] [ point ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)&point) = 2 [ point ] (  [ point ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)&point+OFFSET_STRUCT_POINT_Y) = 3 [ point ] (  [ point ] { }  ) always clobbers reg byte a 
@@ -107,8 +105,6 @@ Uplifting [main] best 37 combination
 Uplifting [] best 37 combination mem[2] [ point ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with C-Standard behavior - declaration, instantiation and usage
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-13.prg", type="prg", segments="Program"]
@@ -118,13 +114,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const SIZEOF_STRUCT_POINT = 2
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - declaration, instantiation and usage
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label SIZEOF_STRUCT_POINT = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *)&point) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
     sta point
@@ -143,9 +150,10 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point: .fill SIZEOF_STRUCT_POINT, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -157,17 +165,14 @@ FINAL SYMBOL TABLE
 __constant char OFFSET_STRUCT_POINT_Y = 1
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_STRUCT_POINT = 2
-void main()
 __loadstore struct Point point = {} // mem[2]
 
-mem[2] [ point ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 34
 
-  // File Comments
-// Minimal struct with C-Standard behavior - declaration, instantiation and usage
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-13.prg", type="prg", segments="Program"]
@@ -177,13 +182,24 @@ Score: 34
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const SIZEOF_STRUCT_POINT = 2
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - declaration, instantiation and usage
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label SIZEOF_STRUCT_POINT = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // point.x = 2
     // [0] *((char *)&point) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
@@ -205,7 +221,15 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point: .fill SIZEOF_STRUCT_POINT, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

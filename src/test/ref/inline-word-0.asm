@@ -1,4 +1,3 @@
-// Tests minimal inline word
   // Commodore 64 PRG executable file
 .file [name="inline-word-0.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,15 +6,35 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Tests minimal inline word
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .const w = 2*$100+1
-    .label screen = $400
-    // screen[0] = w
-    lda #<w
-    sta screen
-    lda #>w
-    sta screen+1
-    // }
-    rts
+
+    // constants
+  .const w = 2*$100+1
+  .label screen = $400
+
+    // variables
+
+    // [0] *main::screen = main::w -- _deref_pwuc1=vwuc2 
+  lda #<w
+  sta screen
+  lda #>w
+  sta screen+1
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

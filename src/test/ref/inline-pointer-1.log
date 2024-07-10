@@ -41,9 +41,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void puta(char ph , char pl)
 unsigned int puta::$0
 char puta::ph
 char puta::ph#0
@@ -102,6 +99,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to puta:1 puta:3 
+Calls in [puta] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -137,8 +135,6 @@ puta::@return: scope:[puta]  from puta
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void puta(char ph , char pl)
 char puta::ph
 char puta::ph#2 // 11.0
 char puta::pl
@@ -154,28 +150,26 @@ Complete equivalence classes
 [ puta::ph#2 ]
 [ puta::pl#2 ]
 [ puta::screen#0 ]
-Allocated zp[1]:2 [ puta::ph#2 ]
-Allocated zp[1]:3 [ puta::pl#2 ]
-Allocated zp[2]:4 [ puta::screen#0 ]
+Allocated to zp[1]:002 (0x02) [ puta::ph#2 ] // 11.0
+Allocated to zp[1]:003 (0x03) [ puta::pl#2 ] // 11.0
+Allocated to zp[2]:004 (0x04) [ puta::screen#0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] *((char *)puta::screen#0) = 'a' [ ] ( puta:1 [ ] { }  puta:3 [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:2 [ puta::ph#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ puta::pl#2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:4 [ puta::screen#0 ] : zp[2]:4 , 
+Potential registers zp[1]:002 (0x02) [ puta::ph#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ puta::pl#2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ puta::screen#0 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [puta] 11: zp[1]:2 [ puta::ph#2 ] 11: zp[1]:3 [ puta::pl#2 ] 11: zp[2]:4 [ puta::screen#0 ] 
+Uplift Scope [puta] 11: zp[1]:002 (0x02) [ puta::ph#2 ] 11: zp[1]:003 (0x03) [ puta::pl#2 ] 11: zp[2]:004 (0x04) [ puta::screen#0 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [puta] best 57 combination reg byte x [ puta::ph#2 ] reg byte a [ puta::pl#2 ] zp[2]:4 [ puta::screen#0 ] 
+Uplifting [puta] best 57 combination reg byte x [ puta::ph#2 ] reg byte a [ puta::pl#2 ] zp[2]:004 (0x04) [ puta::screen#0 ] 
 Uplifting [main] best 57 combination 
 Uplifting [] best 57 combination 
-Allocated (was zp[2]:4) zp[2]:2 [ puta::screen#0 ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ puta::screen#0 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating a literal pointer from two bytes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-pointer-1.prg", type="prg", segments="Program"]
@@ -185,10 +179,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating a literal pointer from two bytes
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call puta
     // [5] phi from main to puta [phi:main->puta]
   puta_from_main:
@@ -216,9 +221,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // puta
 // void puta(__register(X) char ph, __register(A) char pl)
 puta: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [6] puta::screen#0 = puta::ph#2 w= puta::pl#2 -- vwuz1=vbuxx_word_vbuaa 
     stx.z screen+1
@@ -233,7 +243,8 @@ puta: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -250,25 +261,19 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void puta(char ph , char pl)
 char puta::ph
 char puta::ph#2 // reg byte x 11.0
 char puta::pl
 char puta::pl#2 // reg byte a 11.0
 char *puta::screen
-unsigned int puta::screen#0 // screen zp[2]:2 11.0
+unsigned int puta::screen#0 // screen zp[2]:002 (0x02) 11.0
 
-reg byte x [ puta::ph#2 ]
-reg byte a [ puta::pl#2 ]
-zp[2]:2 [ puta::screen#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 48
 
-  // File Comments
-// Tests creating a literal pointer from two bytes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-pointer-1.prg", type="prg", segments="Program"]
@@ -278,10 +283,21 @@ Score: 48
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating a literal pointer from two bytes
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // puta(4, 0x00)
     // [1] call puta
     // [5] phi from main to puta [phi:main->puta]
@@ -305,9 +321,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // puta
 // void puta(__register(X) char ph, __register(A) char pl)
 puta: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // MAKEWORD( ph, pl )
     // [6] puta::screen#0 = puta::ph#2 w= puta::pl#2 -- vwuz1=vbuxx_word_vbuaa 
@@ -323,5 +344,17 @@ puta: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char puta::ph#2 // reg byte x 11.0
+char puta::pl#2 // reg byte a 11.0
+unsigned int puta::screen#0 // screen zp[2]:002 (0x02) 11.0
+
+zp[2]:002 (0x02) [ puta::screen#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

@@ -1,9 +1,0 @@
-__constant char *COLORS = (char *) 55296
-__constant char MSG[] = "hello world!"
-__constant char *SCREEN = (char *) 2048
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 19.25
-
-reg byte x [ main::i#2 main::i#1 ]

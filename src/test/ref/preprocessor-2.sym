@@ -1,4 +1,0 @@
-__constant char *SCREEN = (char *) 1024
-void main()
-__constant char main::a = 'a'
-

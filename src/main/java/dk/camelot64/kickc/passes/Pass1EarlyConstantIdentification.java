@@ -39,6 +39,7 @@ public class Pass1EarlyConstantIdentification extends Pass1Base {
             if(variable.getRegister()!=null && variable.getRegister().isMem())
                // Skip variables allocated into memory
                continue;
+            if(variable.isAsmExportLibraryGlobal()) continue; // Don't convert exported constant global variables.
             if(!isParameter(variableRef)) {
                final List<VarAssignments.VarAssignment> varAssignments = VarAssignments.get(variableRef, getGraph(), getProgramScope());
                if(varAssignments.size() == 1) {

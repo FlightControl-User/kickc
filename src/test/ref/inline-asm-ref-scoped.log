@@ -31,9 +31,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void sub()
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -43,6 +40,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to sub:1 
+Calls in [sub] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -69,8 +67,6 @@ sub::@return: scope:[sub]  from sub
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void sub()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -88,8 +84,6 @@ Uplifting [sub] best 36 combination
 Uplifting [] best 36 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that references to labels in other scopes is possible from inline ASM
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-ref-scoped.prg", type="prg", segments="Program"]
@@ -99,10 +93,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that references to labels in other scopes is possible from inline ASM
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { lda#'c' stasub.ll+1  }
     lda #'c'
     sta sub.ll+1
@@ -114,8 +119,14 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // sub
+// void sub()
 sub: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { ll: lda#0 sta$400  }
   ll:
     lda #0
@@ -126,7 +137,8 @@ sub: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -137,16 +149,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void sub()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Tests that references to labels in other scopes is possible from inline ASM
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-ref-scoped.prg", type="prg", segments="Program"]
@@ -156,10 +165,21 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that references to labels in other scopes is possible from inline ASM
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { lda#'c' stasub.ll+1  }
     lda #'c'
@@ -172,8 +192,14 @@ main: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // sub
+// void sub()
 sub: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { ll: lda#0 sta$400  }
   ll:
@@ -184,5 +210,13 @@ sub: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

@@ -1,5 +1,0 @@
-void main()
-__constant char *main::c = (char *)&main::t
-__loadstore volatile unsigned long main::t // zp[4]:2 20.0
-
-zp[4]:2 [ main::t ]

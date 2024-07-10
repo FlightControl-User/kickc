@@ -30,6 +30,8 @@ public class ProcedureUtils {
          return true;
       if(Pass2ConstantIdentification.isAddressOfUsed(procedureRef, program))
          return true;
+      if(program.isProcedureAsmExport(procedureRef.getFullName()))
+         return true;
       return false;
    }
 

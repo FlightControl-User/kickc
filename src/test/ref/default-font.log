@@ -108,8 +108,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char *SCREEN = (char *)$400
-void __start()
-void main()
 char *main::$1
 bool main::$3
 bool main::$4
@@ -136,7 +134,6 @@ char main::y
 char main::y#0
 char main::y#1
 char main::y#2
-void * memset(void *str , char c , unsigned int num)
 bool memset::$0
 bool memset::$1
 bool memset::$3
@@ -294,6 +291,7 @@ Adding NOP phi() at start of memset::@2
 Adding NOP phi() at start of memset::@1
 CALL GRAPH
 Calls in [main] to memset:1 
+Calls in [memset] to 
 
 Created 7 initial phi equivalence classes
 Coalesced [4] main::ch#6 = main::ch#3
@@ -365,7 +363,6 @@ memset::@2: scope:[memset]  from memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::ch
 char main::ch#1 // 35.5
 char main::ch#2 // 104.66666666666666
@@ -381,7 +378,6 @@ char main::x#4 // 2.75
 char main::y
 char main::y#1 // 151.5
 char main::y#2 // 50.5
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
 char *memset::dst#1 // 202.0
@@ -403,23 +399,23 @@ Complete equivalence classes
 [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ]
 [ main::y#2 main::y#1 ]
 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[2]:2 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[2]:4 [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ]
-Allocated zp[1]:6 [ main::y#2 main::y#1 ]
-Allocated zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ]
-Allocated zp[1]:8 [ main::x#4 main::x#1 ]
+Allocated to zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] // 336.66666666666663
+Allocated to zp[2]:004 (0x04) [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] // 239.58333333333334
+Allocated to zp[1]:006 (0x06) [ main::y#2 main::y#1 ] // 202.0
+Allocated to zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ] // 162.16666666666666
+Allocated to zp[1]:008 (0x08) [ main::x#4 main::x#1 ] // 19.25
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] *main::screen#3 = main::ch#2 [ main::x#4 main::ch#2 main::screen#3 main::y#2 ] (  [ main::x#4 main::ch#2 main::screen#3 main::y#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:8 [ main::x#4 main::x#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:6 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:008 (0x08) [ main::x#4 main::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:006 (0x06) [ main::y#2 main::y#1 ]
 Statement [9] main::screen#2 = main::screen#1 + $28-$10 [ main::x#4 main::ch#1 main::screen#2 ] (  [ main::x#4 main::ch#1 main::screen#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::x#4 main::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::x#4 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ]
 Statement [15] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [17] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [4] *main::screen#3 = main::ch#2 [ main::x#4 main::ch#2 main::screen#3 main::y#2 ] (  [ main::x#4 main::ch#2 main::screen#3 main::y#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::y#2 main::y#1 ]
 Statement [9] main::screen#2 = main::screen#1 + $28-$10 [ main::x#4 main::ch#1 main::screen#2 ] (  [ main::x#4 main::ch#1 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [15] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [17] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -427,30 +423,28 @@ Statement [4] *main::screen#3 = main::ch#2 [ main::x#4 main::ch#2 main::screen#3
 Statement [9] main::screen#2 = main::screen#1 + $28-$10 [ main::x#4 main::ch#1 main::screen#2 ] (  [ main::x#4 main::ch#1 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [15] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [17] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:1 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:8 [ main::x#4 main::x#1 ] : zp[1]:8 , reg byte x , 
-Potential registers zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[2]:4 [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] : zp[2]:4 , 
-Potential registers zp[1]:6 [ main::y#2 main::y#1 ] : zp[1]:6 , reg byte x , 
-Potential registers zp[2]:2 [ memset::dst#2 memset::dst#1 ] : zp[2]:2 , 
+Potential registers zp[1]:008 (0x08) [ main::x#4 main::x#1 ] : zp[1]:008 (0x08) , reg byte x , 
+Potential registers zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[2]:004 (0x04) [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:006 (0x06) [ main::y#2 main::y#1 ] : zp[1]:006 (0x06) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 239.58: zp[2]:4 [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] 202: zp[1]:6 [ main::y#2 main::y#1 ] 162.17: zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ] 19.25: zp[1]:8 [ main::x#4 main::x#1 ] 
-Uplift Scope [memset] 336.67: zp[2]:2 [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [main] 239.58: zp[2]:004 (0x04) [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] 202: zp[1]:006 (0x06) [ main::y#2 main::y#1 ] 162.17: zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ] 19.25: zp[1]:008 (0x08) [ main::x#4 main::x#1 ] 
+Uplift Scope [memset] 336.67: zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 5773 combination zp[2]:4 [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] reg byte x [ main::y#2 main::y#1 ] zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ] zp[1]:8 [ main::x#4 main::x#1 ] 
-Uplifting [memset] best 5773 combination zp[2]:2 [ memset::dst#2 memset::dst#1 ] 
+Uplifting [main] best 5773 combination zp[2]:004 (0x04) [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ] reg byte x [ main::y#2 main::y#1 ] zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ] zp[1]:008 (0x08) [ main::x#4 main::x#1 ] 
+Uplifting [memset] best 5773 combination zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ] 
 Uplifting [] best 5773 combination 
-Attempting to uplift remaining variables inzp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ]
-Uplifting [main] best 5773 combination zp[1]:7 [ main::ch#2 main::ch#3 main::ch#1 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ main::x#4 main::x#1 ]
-Uplifting [main] best 5773 combination zp[1]:8 [ main::x#4 main::x#1 ] 
-Allocated (was zp[1]:7) zp[1]:6 [ main::ch#2 main::ch#3 main::ch#1 ]
-Allocated (was zp[1]:8) zp[1]:7 [ main::x#4 main::x#1 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ]
+Uplifting [main] best 5773 combination zp[1]:007 (0x07) [ main::ch#2 main::ch#3 main::ch#1 ] 
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::x#4 main::x#1 ]
+Uplifting [main] best 5773 combination zp[1]:008 (0x08) [ main::x#4 main::x#1 ] 
+Re-allocated zp[1]:007 (0x07) to zp[1]:006 (0x06) [ main::ch#2 main::ch#3 main::ch#1 ] // 162.16666666666666
+Re-allocated zp[1]:008 (0x08) to zp[1]:007 (0x07) [ main::x#4 main::x#1 ] // 19.25
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Show default font on screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="default-font.prg", type="prg", segments="Program"]
@@ -460,11 +454,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Show default font on screen
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 4
     .label ch = 6
     .label x = 7
@@ -548,14 +553,19 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 2
     // [14] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -595,7 +605,8 @@ memset: {
     // [14] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -625,28 +636,26 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char *SCREEN = (char *) 1024
-void main()
 char main::ch
-char main::ch#1 // ch zp[1]:6 35.5
-char main::ch#2 // ch zp[1]:6 104.66666666666666
-char main::ch#3 // ch zp[1]:6 22.0
+char main::ch#1 // ch zp[1]:006 (0x06) 35.5
+char main::ch#2 // ch zp[1]:006 (0x06) 104.66666666666666
+char main::ch#3 // ch zp[1]:006 (0x06) 22.0
 char *main::screen
-char *main::screen#1 // screen zp[2]:4 53.25
-char *main::screen#2 // screen zp[2]:4 7.333333333333333
-char *main::screen#3 // screen zp[2]:4 157.0
-char *main::screen#5 // screen zp[2]:4 22.0
+char *main::screen#1 // screen zp[2]:004 (0x04) 53.25
+char *main::screen#2 // screen zp[2]:004 (0x04) 7.333333333333333
+char *main::screen#3 // screen zp[2]:004 (0x04) 157.0
+char *main::screen#5 // screen zp[2]:004 (0x04) 22.0
 char main::x
-char main::x#1 // x zp[1]:7 16.5
-char main::x#4 // x zp[1]:7 2.75
+char main::x#1 // x zp[1]:007 (0x07) 16.5
+char main::x#4 // x zp[1]:007 (0x07) 2.75
 char main::y
 char main::y#1 // reg byte x 151.5
 char main::y#2 // reg byte x 50.5
-void * memset(void *str , char c , unsigned int num)
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 202.0
-char *memset::dst#2 // dst zp[2]:2 134.66666666666666
+char *memset::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 134.66666666666666
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -655,18 +664,12 @@ void *memset::return
 void *memset::str
 __constant void *memset::str#0 = (void *)SCREEN // str
 
-zp[1]:7 [ main::x#4 main::x#1 ]
-zp[1]:6 [ main::ch#2 main::ch#3 main::ch#1 ]
-zp[2]:4 [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ]
-reg byte x [ main::y#2 main::y#1 ]
-zp[2]:2 [ memset::dst#2 memset::dst#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 4723
 
-  // File Comments
-// Show default font on screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="default-font.prg", type="prg", segments="Program"]
@@ -676,11 +679,22 @@ Score: 4723
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Show default font on screen
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 4
     .label ch = 6
     .label x = 7
@@ -758,14 +772,19 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 2
     // [14] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [14] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -804,5 +823,30 @@ memset: {
     // [14] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::ch#1 // ch zp[1]:006 (0x06) 35.5
+char main::ch#2 // ch zp[1]:006 (0x06) 104.66666666666666
+char main::ch#3 // ch zp[1]:006 (0x06) 22.0
+char *main::screen#1 // screen zp[2]:004 (0x04) 53.25
+char *main::screen#2 // screen zp[2]:004 (0x04) 7.333333333333333
+char *main::screen#3 // screen zp[2]:004 (0x04) 157.0
+char *main::screen#5 // screen zp[2]:004 (0x04) 22.0
+char main::x#1 // x zp[1]:007 (0x07) 16.5
+char main::x#4 // x zp[1]:007 (0x07) 2.75
+char main::y#1 // reg byte x 151.5
+char main::y#2 // reg byte x 50.5
+char *memset::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *memset::dst#2 // dst zp[2]:002 (0x02) 134.66666666666666
+
+zp[1]:007 (0x07) [ main::x#4 main::x#1 ]
+zp[1]:006 (0x06) [ main::ch#2 main::ch#3 main::ch#1 ]
+zp[2]:004 (0x04) [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ]
+zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ]
+
+Maximum zeropage register consumed: 7 (0x7)
+
 

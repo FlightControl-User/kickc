@@ -55,7 +55,6 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 char b
 char b#0
 char b#1
@@ -73,8 +72,6 @@ char b#6
 char b#7
 char b#8
 char b#9
-void bb()
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = b#7
 Adding number conversion cast (unumber) 1 in SCREEN[1] = b#1
@@ -120,6 +117,7 @@ Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -137,7 +135,6 @@ main::@return: scope:[main]  from main
 
 VARIABLE REGISTER WEIGHTS
 char b
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -152,8 +149,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test code after return in main()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="code-after-return-1.prg", type="prg", segments="Program"]
@@ -163,12 +158,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const b = 0
+  // start-assembler
+  // File Comments
+// Test code after return in main()
+  // Global constants and variables
+  // constants
+  .label b = 0
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = b#14 -- _deref_pbuc1=vbuc2 
     lda #b
     sta SCREEN
@@ -178,7 +184,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -190,15 +197,13 @@ FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
 char b
 __constant char b#14 = 0 // b
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Test code after return in main()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="code-after-return-1.prg", type="prg", segments="Program"]
@@ -208,12 +213,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const b = 0
+  // start-assembler
+  // File Comments
+// Test code after return in main()
+  // Global constants and variables
+  // constants
+  .label b = 0
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = b
     // [0] *SCREEN = b#14 -- _deref_pbuc1=vbuc2 
     lda #b
@@ -223,5 +239,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

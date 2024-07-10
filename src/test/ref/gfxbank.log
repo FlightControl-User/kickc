@@ -46,8 +46,6 @@ SYMBOL TABLE SSA
 __constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
 __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A = 0
 __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-void __start()
-void main()
 __constant char * const main::PLAYFIELD_CHARSET = (char *)$2800
 char main::vicSelectGfxBank1_$0
 char *main::vicSelectGfxBank1_gfx
@@ -126,6 +124,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::vicSelectGfxBank1_toDd001
 Adding NOP phi() at start of main::vicSelectGfxBank1_toDd001_@return
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -154,7 +153,6 @@ main::@return: scope:[main]  from main::vicSelectGfxBank1_@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::vicSelectGfxBank1_gfx
 char *main::vicSelectGfxBank1_toDd001_gfx
 char main::vicSelectGfxBank1_toDd001_return
@@ -179,8 +177,6 @@ Uplifting [main] best 84 combination
 Uplifting [] best 84 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test minimization of constants
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="gfxbank.prg", type="prg", segments="Program"]
@@ -190,14 +186,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  // start-assembler
+  // File Comments
+// Test minimization of constants
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const vicSelectGfxBank1_toDd001_return = 3
+    // variables
+    // variables-zero-page
     jmp vicSelectGfxBank1
     // main::vicSelectGfxBank1
   vicSelectGfxBank1:
@@ -221,7 +228,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp vicSelectGfxBank1
@@ -240,19 +248,17 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
 __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-void main()
 char *main::vicSelectGfxBank1_gfx
 char *main::vicSelectGfxBank1_toDd001_gfx
 char main::vicSelectGfxBank1_toDd001_return
 __constant char main::vicSelectGfxBank1_toDd001_return#0 = 3 // vicSelectGfxBank1_toDd001_return
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Test minimization of constants
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="gfxbank.prg", type="prg", segments="Program"]
@@ -262,16 +268,27 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  // start-assembler
+  // File Comments
+// Test minimization of constants
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const vicSelectGfxBank1_toDd001_return = 3
+    // variables
+    // variables-zero-page
     // main::vicSelectGfxBank1
-    // CIA2->PORT_A_DDR = %00000011
+    // CIA2->PORT_A_DDR = 0b00000011
     // [1] *((char *)CIA2+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR) = 3 -- _deref_pbuc1=vbuc2 
     lda #3
     sta CIA2+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR
@@ -287,5 +304,13 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

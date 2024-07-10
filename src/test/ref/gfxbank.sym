@@ -1,8 +1,0 @@
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-void main()
-char *main::vicSelectGfxBank1_gfx
-char *main::vicSelectGfxBank1_toDd001_gfx
-char main::vicSelectGfxBank1_toDd001_return
-__constant char main::vicSelectGfxBank1_toDd001_return#0 = 3 // vicSelectGfxBank1_toDd001_return
-

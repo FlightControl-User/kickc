@@ -47,8 +47,12 @@ public class Pass1StructTypeSizeFix extends Pass2SsaOptimization {
 
       // Update all SIZEOF_XXX constants
       for(Scope subScope : getProgramScope().getAllScopes(false)) {
-         if(subScope instanceof StructDefinition) {
-            SymbolTypeStruct typeStruct = new SymbolTypeStruct((StructDefinition) subScope, false, false);
+         // #820/50 - Ensure that the structure definitions within the scope are used.
+         if(subScope instanceof StructDefinition structDef) {
+            SymbolTypeStruct typeStruct = structDef.getTypeDefStruct();
+            if(typeStruct == null) {
+               typeStruct = new SymbolTypeStruct((StructDefinition) subScope, false, false);
+            }
             StructDefinition structDefinition = typeStruct.getStructDefinition(getProgramScope());
             int sizeBytes = typeStruct.calculateSizeBytes(structDefinition, getProgramScope());
             if(sizeBytes != typeStruct.getSizeBytes()) {

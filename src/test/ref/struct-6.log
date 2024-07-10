@@ -24,8 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant char * const main::SCREEN = (char *)$400
 struct Point main::c_center
 char main::c_center_x
@@ -66,6 +64,7 @@ Consolidated array index constant in *(main::SCREEN+1)
 Consolidated array index constant in *(main::SCREEN+2)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -84,7 +83,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 struct Point main::c_center
 char main::c_center_x
 char main::c_center_y
@@ -108,8 +106,6 @@ Uplifting [main] best 27 combination
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - nesting structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-6.prg", type="prg", segments="Program"]
@@ -119,14 +115,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - nesting structs
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const p_x = $a
     .const p_y = $a
     .const c_radius = 5
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::p_x -- _deref_pbuc1=vbuc2 
     lda #p_x
     sta SCREEN
@@ -142,7 +149,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -151,7 +159,6 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::SCREEN = (char *) 1024
 struct Point main::c_center
 char main::c_center_x
@@ -161,12 +168,11 @@ __constant char main::p_x = $a
 __constant char main::p_y = $a
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Minimal struct - nesting structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-6.prg", type="prg", segments="Program"]
@@ -176,14 +182,25 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - nesting structs
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const p_x = $a
     .const p_y = $a
     .const c_radius = 5
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = c.center.x
     // [0] *main::SCREEN = main::p_x -- _deref_pbuc1=vbuc2 
     lda #p_x
@@ -201,5 +218,13 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

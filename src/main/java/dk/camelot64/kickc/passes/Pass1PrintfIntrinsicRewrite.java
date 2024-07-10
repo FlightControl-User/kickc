@@ -129,7 +129,9 @@ public class Pass1PrintfIntrinsicRewrite extends Pass2SsaOptimization {
       Symbol putcSymbol = getProgramScope().getGlobalSymbol(putcName);
       if(putcSymbol==null)
          throw new CompileError("Needed printf sub-procedure not found " + putcName + "().", ((Statement) printfCall).getSource());
-      ConstantValue putcRef = new ConstantSymbolPointer(putcSymbol.getRef());
+//      ConstantValue putcRef = new ConstantSymbolPointer(putcSymbol.getRef());
+//    Sven:
+      ProcedureRef putcRef = new ProcedureRef(putcSymbol.getRef().toString());
 
       // Printf Placeholder Format String - source: https://en.wikipedia.org/wiki/Printf_format_string
       // "%"                  start
@@ -263,16 +265,12 @@ public class Pass1PrintfIntrinsicRewrite extends Pass2SsaOptimization {
             // char upper_case; // Upper-case the letters in the number
             // enum RADIX radix; // The number radix to use for formatting
             // };
-            final ValueList format_number_struct =
-                  new ValueList(Arrays.asList(
-                        new ConstantInteger(width, SymbolType.BYTE),
-                        new ConstantInteger(leftJustify, SymbolType.BYTE),
-                        new ConstantInteger(signAlways, SymbolType.BYTE),
-                        new ConstantInteger(zeroPadding, SymbolType.BYTE),
-                        new ConstantInteger(upperCase, SymbolType.BYTE),
-                        radix
-                  ));
-            addPrintfCall(printf_number_procedure, Arrays.asList(putcRef, getParameterValue(parameters, paramIdx, printfCall), format_number_struct), stmtIt, printfCall);
+            final ConstantInteger widthParameter = new ConstantInteger(width, SymbolType.BYTE);
+            final ConstantInteger leftJustifyParameter = new ConstantInteger(leftJustify, SymbolType.BYTE);
+            final ConstantInteger signAlwaysParameter = new ConstantInteger(signAlways, SymbolType.BYTE);
+            final ConstantInteger zeroPaddingParameter = new ConstantInteger(zeroPadding, SymbolType.BYTE);
+            final ConstantInteger upperCaseParameter = new ConstantInteger(upperCase, SymbolType.BYTE);
+            addPrintfCall(printf_number_procedure, Arrays.asList(putcRef, getParameterValue(parameters, paramIdx, printfCall), widthParameter, leftJustifyParameter, signAlwaysParameter, zeroPaddingParameter, upperCaseParameter, radix), stmtIt, printfCall);
             paramIdx++;
          } else if(typeField.equals("c")) {
             // Print char
@@ -289,7 +287,13 @@ public class Pass1PrintfIntrinsicRewrite extends Pass2SsaOptimization {
                         new ConstantInteger(upperCase, SymbolType.BYTE),
                         getProgramScope().getLocalConstant(HEXADECIMAL).getRef()
                   ));
-            addPrintfCall(PRINTF_UINT, Arrays.asList(putcRef, new CastValue(SymbolType.WORD, getParameterValue(parameters, paramIdx, printfCall)), format_number_struct), stmtIt, printfCall);
+            final ConstantInteger widthParameter = new ConstantInteger(width, SymbolType.BYTE);
+            final ConstantInteger leftJustifyParameter = new ConstantInteger(leftJustify, SymbolType.BYTE);
+            final ConstantInteger signAlwaysParameter = new ConstantInteger(signAlways, SymbolType.BYTE);
+            final ConstantInteger zeroPaddingParameter = new ConstantInteger(zeroPadding, SymbolType.BYTE);
+            final ConstantInteger upperCaseParameter = new ConstantInteger(upperCase, SymbolType.BYTE);
+            final SymbolVariableRef radix = getProgramScope().getLocalConstant(HEXADECIMAL).getRef();
+            addPrintfCall(PRINTF_UINT, Arrays.asList(putcRef, new CastValue(SymbolType.WORD, getParameterValue(parameters, paramIdx, printfCall)), widthParameter, leftJustifyParameter, signAlwaysParameter, zeroPaddingParameter, upperCaseParameter, radix), stmtIt, printfCall);
             paramIdx++;
          }
       }

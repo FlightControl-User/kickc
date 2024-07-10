@@ -15,6 +15,9 @@ kickc.iml
 **/.vscode/*
 **/.vscode/*.log
 **/target/*
+**/.target/*
 */workspace.xml
 /gen/*
-/src/main/fragment/cache
+**/fragment/cache/*
+/src/test/kc/library/.target/
+/src/test/kc/library/lib (will be deleted)/.target/

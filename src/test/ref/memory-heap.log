@@ -117,8 +117,6 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
-void __start()
-void free(void *ptr)
 void *free::ptr
 void *free::ptr#0
 void *free::ptr#1
@@ -144,7 +142,6 @@ char *heap_head#6
 char *heap_head#7
 char *heap_head#8
 char *heap_head#9
-void main()
 number main::$4
 bool main::$5
 char *main::buf1
@@ -165,7 +162,6 @@ char main::i#0
 char main::i#1
 char main::i#2
 __constant char *main::screen = (char *)$400
-void * malloc(unsigned int size)
 char *malloc::mem
 char *malloc::mem#0
 void *malloc::return
@@ -292,6 +288,7 @@ Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of main::@5
 CALL GRAPH
 Calls in [main] to malloc:1 malloc:4 
+Calls in [malloc] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [3] heap_head#21 = heap_head#0
@@ -351,7 +348,6 @@ VARIABLE REGISTER WEIGHTS
 char *heap_head
 char *heap_head#0 // 3.25
 char *heap_head#8 // 13.0
-void main()
 char main::$4 // 22.0
 char *main::buf1
 char *main::buf1#0 // 1.666666666666667
@@ -360,7 +356,6 @@ char *main::buf2#0 // 1.875
 char main::i
 char main::i#1 // 16.5
 char main::i#2 // 16.5
-void * malloc(unsigned int size)
 char *malloc::mem
 char *malloc::mem#0 // 4.4
 void *malloc::return
@@ -380,17 +375,17 @@ Complete equivalence classes
 [ main::buf2#0 ]
 [ main::$4 ]
 [ malloc::mem#0 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$4 ]
-Allocated zp[2]:4 [ heap_head#8 heap_head#0 ]
-Allocated zp[2]:6 [ malloc::mem#0 ]
-Allocated zp[2]:8 [ main::buf2#0 ]
-Allocated zp[2]:10 [ main::buf1#0 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 33.0
+Allocated to zp[1]:003 (0x03) [ main::$4 ] // 22.0
+Allocated to zp[2]:004 (0x04) [ heap_head#8 heap_head#0 ] // 16.25
+Allocated to zp[2]:006 (0x06) [ malloc::mem#0 ] // 4.4
+Allocated to zp[2]:008 (0x08) [ main::buf2#0 ] // 1.875
+Allocated to zp[2]:010 (0x0a) [ main::buf1#0 ] // 1.666666666666667
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::buf1#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 heap_head#0 ] (  [ main::buf1#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
 Statement [4] main::buf2#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 main::buf2#0 ] (  [ main::buf1#0 main::buf2#0 ] { }  ) always clobbers reg byte a 
 Statement [7] main::$4 = $ff - main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] (  [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [11] *main::screen = *main::buf1#0 [ main::buf2#0 ] (  [ main::buf2#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [12] *(main::screen+1) = *main::buf2#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [15] malloc::mem#0 = heap_head#8 - $64 [ malloc::mem#0 ] ( malloc:1 [ malloc::mem#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
@@ -403,31 +398,29 @@ Statement [11] *main::screen = *main::buf1#0 [ main::buf2#0 ] (  [ main::buf2#0 
 Statement [12] *(main::screen+1) = *main::buf2#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [15] malloc::mem#0 = heap_head#8 - $64 [ malloc::mem#0 ] ( malloc:1 [ malloc::mem#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
 Statement [16] heap_head#0 = malloc::mem#0 [ malloc::mem#0 heap_head#0 ] ( malloc:1 [ malloc::mem#0 heap_head#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:4 [ heap_head#8 heap_head#0 ] : zp[2]:4 , 
-Potential registers zp[2]:10 [ main::buf1#0 ] : zp[2]:10 , 
-Potential registers zp[2]:8 [ main::buf2#0 ] : zp[2]:8 , 
-Potential registers zp[1]:3 [ main::$4 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:6 [ malloc::mem#0 ] : zp[2]:6 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ heap_head#8 heap_head#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:010 (0x0a) [ main::buf1#0 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:008 (0x08) [ main::buf2#0 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:003 (0x03) [ main::$4 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ malloc::mem#0 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$4 ] 1.88: zp[2]:8 [ main::buf2#0 ] 1.67: zp[2]:10 [ main::buf1#0 ] 
-Uplift Scope [] 16.25: zp[2]:4 [ heap_head#8 heap_head#0 ] 
-Uplift Scope [malloc] 4.4: zp[2]:6 [ malloc::mem#0 ] 
+Uplift Scope [main] 33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$4 ] 1.88: zp[2]:008 (0x08) [ main::buf2#0 ] 1.67: zp[2]:010 (0x0a) [ main::buf1#0 ] 
+Uplift Scope [] 16.25: zp[2]:004 (0x04) [ heap_head#8 heap_head#0 ] 
+Uplift Scope [malloc] 4.4: zp[2]:006 (0x06) [ malloc::mem#0 ] 
 Uplift Scope [RADIX] 
 
-Uplifting [main] best 517 combination reg byte y [ main::i#2 main::i#1 ] reg byte a [ main::$4 ] zp[2]:8 [ main::buf2#0 ] zp[2]:10 [ main::buf1#0 ] 
-Uplifting [] best 517 combination zp[2]:4 [ heap_head#8 heap_head#0 ] 
-Uplifting [malloc] best 517 combination zp[2]:6 [ malloc::mem#0 ] 
+Uplifting [main] best 517 combination reg byte y [ main::i#2 main::i#1 ] reg byte a [ main::$4 ] zp[2]:008 (0x08) [ main::buf2#0 ] zp[2]:010 (0x0a) [ main::buf1#0 ] 
+Uplifting [] best 517 combination zp[2]:004 (0x04) [ heap_head#8 heap_head#0 ] 
+Uplifting [malloc] best 517 combination zp[2]:006 (0x06) [ malloc::mem#0 ] 
 Uplifting [RADIX] best 517 combination 
-Coalescing zero page register [ zp[2]:8 [ main::buf2#0 ] ] with [ zp[2]:6 [ malloc::mem#0 ] ] - score: 1
-Allocated (was zp[2]:4) zp[2]:2 [ heap_head#8 heap_head#0 ]
-Allocated (was zp[2]:8) zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
-Allocated (was zp[2]:10) zp[2]:6 [ main::buf1#0 ]
+Coalescing zero page register [ zp[2]:008 (0x08) [ main::buf2#0 ] ] with [ zp[2]:006 (0x06) [ malloc::mem#0 ] ] - score: 1
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ heap_head#8 heap_head#0 ] // 16.25
+Re-allocated zp[2]:008 (0x08) to zp[2]:004 (0x04) [ main::buf2#0 malloc::mem#0 ] // 6.275
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ main::buf1#0 ] // 1.666666666666667
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Experiments with malloc()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="memory-heap.prg", type="prg", segments="Program"]
@@ -437,15 +430,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Experiments with malloc()
+  // Global constants and variables
+  // constants
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // variables
+  // variables-zero-page
   // Head of the heap. Moved backward each malloc()
   .label heap_head = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label buf1 = 6
     .label buf2 = 4
     // [1] call malloc
@@ -517,11 +521,16 @@ main: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mem = 4
     // [15] malloc::mem#0 = heap_head#8 - $64 -- pbuz1=pbuz2_minus_vbuc1 
     sec
@@ -542,7 +551,8 @@ malloc: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -576,36 +586,28 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 char *heap_head
-char *heap_head#0 // heap_head zp[2]:2 3.25
-char *heap_head#8 // heap_head zp[2]:2 13.0
-void main()
+char *heap_head#0 // heap_head zp[2]:002 (0x02) 3.25
+char *heap_head#8 // heap_head zp[2]:002 (0x02) 13.0
 char main::$4 // reg byte a 22.0
 char *main::buf1
-char *main::buf1#0 // buf1 zp[2]:6 1.666666666666667
+char *main::buf1#0 // buf1 zp[2]:006 (0x06) 1.666666666666667
 char *main::buf2
-char *main::buf2#0 // buf2 zp[2]:4 1.875
+char *main::buf2#0 // buf2 zp[2]:004 (0x04) 1.875
 char main::i
 char main::i#1 // reg byte y 16.5
 char main::i#2 // reg byte y 16.5
 __constant char *main::screen = (char *) 1024
-void * malloc(unsigned int size)
 char *malloc::mem
-char *malloc::mem#0 // mem zp[2]:4 4.4
+char *malloc::mem#0 // mem zp[2]:004 (0x04) 4.4
 void *malloc::return
 unsigned int malloc::size
 
-reg byte y [ main::i#2 main::i#1 ]
-zp[2]:2 [ heap_head#8 heap_head#0 ]
-zp[2]:6 [ main::buf1#0 ]
-zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
-reg byte a [ main::$4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 401
 
-  // File Comments
-// Experiments with malloc()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="memory-heap.prg", type="prg", segments="Program"]
@@ -615,15 +617,26 @@ Score: 401
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Experiments with malloc()
+  // Global constants and variables
+  // constants
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // variables
+  // variables-zero-page
   // Head of the heap. Moved backward each malloc()
   .label heap_head = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label buf1 = 6
     .label buf2 = 4
     // unsigned char* buf1 = malloc(100)
@@ -691,11 +704,16 @@ main: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mem = 4
     // unsigned char* mem = heap_head-size
     // [15] malloc::mem#0 = heap_head#8 - $64 -- pbuz1=pbuz2_minus_vbuc1 
@@ -717,5 +735,24 @@ malloc: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *heap_head#0 // heap_head zp[2]:002 (0x02) 3.25
+char *heap_head#8 // heap_head zp[2]:002 (0x02) 13.0
+char main::$4 // reg byte a 22.0
+char *main::buf1#0 // buf1 zp[2]:006 (0x06) 1.666666666666667
+char *main::buf2#0 // buf2 zp[2]:004 (0x04) 1.875
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 16.5
+char *malloc::mem#0 // mem zp[2]:004 (0x04) 4.4
+
+zp[2]:002 (0x02) [ heap_head#8 heap_head#0 ]
+zp[2]:006 (0x06) [ main::buf1#0 ]
+zp[2]:004 (0x04) [ main::buf2#0 malloc::mem#0 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

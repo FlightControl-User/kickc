@@ -35,9 +35,7 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant char * const SCREEN = (char *)$400
-void __start()
 __loadstore char idx // !mem[-1]:4096
-void main()
 bool main::$0
 char main::i
 char main::i#0
@@ -68,6 +66,7 @@ Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [13] main::i#3 = main::i#1
@@ -112,9 +111,7 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
 __loadstore char idx // !mem[-1]:4096 38.125
-void main()
 char main::i
 char main::i#1 // 151.5
 char main::i#2 // 134.66666666666666
@@ -125,20 +122,20 @@ Added variable idx to live range equivalence class [ idx ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ idx ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 286.16666666666663
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN[main::i#2] = idx [ idx main::i#2 ] ( main:3 [ idx main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [8] idx = idx + main::i#2 [ idx main::i#2 ] ( main:3 [ idx main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN[main::i#2] = idx [ idx main::i#2 ] ( main:3 [ idx main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [8] idx = idx + main::i#2 [ idx main::i#2 ] ( main:3 [ idx main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 Potential registers mem[1]:4096 [ idx ] : mem[1]:4096 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 286.17: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 286.17: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 38.12: mem[1]:4096 [ idx ] 
 Uplift Scope [__start] 
 
@@ -149,9 +146,6 @@ Attempting to uplift remaining variables inmem[1]:4096 [ idx ]
 Uplifting [] best 445 combination mem[1]:4096 [ idx ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as "memory", meaning it will be stored in main memory
-// Test a fixed main memory address __notssa variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-memory-var-8.prg", type="prg", segments="Program"]
@@ -161,12 +155,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as "memory", meaning it will be stored in main memory
+// Test a fixed main memory address __notssa variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
   .label idx = $1000
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -188,8 +194,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [6] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -220,7 +232,8 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -245,23 +258,17 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
-void __start()
 __loadstore char idx // !mem[-1]:4096 mem[1]:4096 38.125
-void main()
 char main::i
 char main::i#1 // reg byte x 151.5
 char main::i#2 // reg byte x 134.66666666666666
 
-reg byte x [ main::i#2 main::i#1 ]
-mem[1]:4096 [ idx ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 319
 
-  // File Comments
-// Test declaring a variable as "memory", meaning it will be stored in main memory
-// Test a fixed main memory address __notssa variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-memory-var-8.prg", type="prg", segments="Program"]
@@ -271,12 +278,24 @@ Score: 319
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as "memory", meaning it will be stored in main memory
+// Test a fixed main memory address __notssa variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
   .label idx = $1000
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // __ma __address(0x1000) char idx
     // [1] idx = 0 -- vbum1=vbuc1 
@@ -291,8 +310,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] phi from main to main::@1 [phi:main->main::@1]
     // [6] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -321,5 +346,15 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 134.66666666666666
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

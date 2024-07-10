@@ -1,3 +1,0 @@
-__constant char far[] = { $60 }
-void main()
-

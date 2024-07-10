@@ -115,16 +115,12 @@ __start::@return: scope:[__start]  from __start::@2
 
 SYMBOL TABLE SSA
 __constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall void cputc(char x)
 __constant char cputc::OFFSET_STACK_X = 0
 char cputc::x
 char cputc::x#0
-void main()
 __constant char *main::name = "Jesper"
 __constant char main::str[$d] = "Hello, I am "
 __constant char main::str1[$f] = ". who are you?"
-void printf_str(void (*putc)(char) , char *str)
 bool printf_str::$0
 void (*printf_str::putc)(char)
 void (*printf_str::putc#0)(char)
@@ -138,7 +134,6 @@ char *printf_str::str#3
 char *printf_str::str#4
 char *printf_str::str#5
 char *printf_str::str#6
-void printf_string(void (*putc)(char) , char *str , char format_min_length , char format_justify_left)
 struct printf_format_string printf_string::format
 char printf_string::format_justify_left
 char printf_string::format_justify_left#0
@@ -256,6 +251,7 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of printf_string::@1
 CALL GRAPH
 Calls in [main] to printf_str:1 printf_string:3 printf_str:5 
+Calls in [printf_str] to 
 Calls in [printf_string] to printf_str:20 
 
 Created 4 initial phi equivalence classes
@@ -322,14 +318,11 @@ printf_string::@return: scope:[printf_string]  from printf_string
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void printf_str(void (*putc)(char) , char *str)
 void (*printf_str::putc)(char)
 char *printf_str::str
 char *printf_str::str#0 // 2002.0
 char *printf_str::str#4 // 1026.25
 char *printf_str::str#6 // 101.0
-void printf_string(void (*putc)(char) , char *str , char format_min_length , char format_justify_left)
 struct printf_format_string printf_string::format
 char printf_string::format_justify_left
 char printf_string::format_min_length
@@ -346,31 +339,28 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ screen#25 screen#1 screen#0 ]
 [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ]
-Allocated zp[2]:2 [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ]
-Allocated zp[2]:4 [ screen#25 screen#1 screen#0 ]
+Allocated to zp[2]:002 (0x02) [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] // 3129.25
+Allocated to zp[2]:004 (0x04) [ screen#25 screen#1 screen#0 ] // 1398.3636363636365
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] if(0!=*printf_str::str#4) goto printf_str::@2 [ screen#1 printf_str::str#4 ] ( printf_str:1 [ screen#1 printf_str::str#4 ] { }  printf_str:5 [ screen#1 printf_str::str#4 ] { { screen#1 = screen#25 } }  printf_string:3::printf_str:15 [ screen#1 printf_str::str#4 ] { { screen#1 = screen#25 } }  ) always clobbers reg byte a reg byte y 
 Statement [11] *screen#1 = *printf_str::str#4 [ screen#1 printf_str::str#4 ] ( printf_str:1 [ screen#1 printf_str::str#4 ] { }  printf_str:5 [ screen#1 printf_str::str#4 ] { { screen#1 = screen#25 } }  printf_string:3::printf_str:15 [ screen#1 printf_str::str#4 ] { { screen#1 = screen#25 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:4 [ screen#25 screen#1 screen#0 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] : zp[2]:2 , 
+Potential registers zp[2]:004 (0x04) [ screen#25 screen#1 screen#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [printf_str] 3,129.25: zp[2]:2 [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] 
-Uplift Scope [] 1,398.36: zp[2]:4 [ screen#25 screen#1 screen#0 ] 
+Uplift Scope [printf_str] 3,129.25: zp[2]:002 (0x02) [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] 
+Uplift Scope [] 1,398.36: zp[2]:004 (0x04) [ screen#25 screen#1 screen#0 ] 
 Uplift Scope [printf_format_string] 
 Uplift Scope [printf_string] 
 Uplift Scope [main] 
 
-Uplifting [printf_str] best 709 combination zp[2]:2 [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] 
-Uplifting [] best 709 combination zp[2]:4 [ screen#25 screen#1 screen#0 ] 
+Uplifting [printf_str] best 709 combination zp[2]:002 (0x02) [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ] 
+Uplifting [] best 709 combination zp[2]:004 (0x04) [ screen#25 screen#1 screen#0 ] 
 Uplifting [printf_format_string] best 709 combination 
 Uplifting [printf_string] best 709 combination 
 Uplifting [main] best 709 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests printf function call rewriting
-// A simple string - with the printf-sub funtions in the same file.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="printf-10.prg", type="prg", segments="Program"]
@@ -380,12 +370,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Tests printf function call rewriting
+// A simple string - with the printf-sub funtions in the same file.
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call printf_str
     // [7] phi from main to printf_str [phi:main->printf_str]
   printf_str_from_main:
@@ -432,15 +434,21 @@ main: {
   .segment Data
     name: .text "Jesper"
     .byte 0
+  .segment Data
     str: .text "Hello, I am "
     .byte 0
+  .segment Data
     str1: .text ". who are you?"
     .byte 0
 }
+  // code segment
 .segment Code
   // printf_str
 // void printf_str(void (*putc)(char), __zp(2) char *str)
 printf_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 2
     // [8] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   __b1_from_printf_str:
@@ -479,11 +487,16 @@ printf_str: {
   !:
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // printf_string
 // Print a string value using a specific format
 // Handles justification and min length
 // void printf_string(void (*putc)(char), char *str, char format_min_length, char format_justify_left)
 printf_string: {
+    // constants
+    // variables
+    // variables-zero-page
     // [15] call printf_str
     // [7] phi from printf_string to printf_str [phi:printf_string->printf_str]
   printf_str_from_printf_string:
@@ -500,7 +513,8 @@ printf_string: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -531,37 +545,30 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant unsigned int STACK_BASE = $103
-void main()
 __constant char *main::name = "Jesper"
 __constant char main::str[$d] = "Hello, I am "
 __constant char main::str1[$f] = ". who are you?"
-void printf_str(void (*putc)(char) , char *str)
 void (*printf_str::putc)(char)
 char *printf_str::str
-char *printf_str::str#0 // str zp[2]:2 2002.0
-char *printf_str::str#4 // str zp[2]:2 1026.25
-char *printf_str::str#6 // str zp[2]:2 101.0
-void printf_string(void (*putc)(char) , char *str , char format_min_length , char format_justify_left)
+char *printf_str::str#0 // str zp[2]:002 (0x02) 2002.0
+char *printf_str::str#4 // str zp[2]:002 (0x02) 1026.25
+char *printf_str::str#6 // str zp[2]:002 (0x02) 101.0
 struct printf_format_string printf_string::format
 char printf_string::format_justify_left
 char printf_string::format_min_length
 void (*printf_string::putc)(char)
 char *printf_string::str
 char *screen
-char *screen#0 // screen zp[2]:4 1001.0
-char *screen#1 // screen zp[2]:4 283.3636363636364
-char *screen#25 // screen zp[2]:4 114.0
+char *screen#0 // screen zp[2]:004 (0x04) 1001.0
+char *screen#1 // screen zp[2]:004 (0x04) 283.3636363636364
+char *screen#25 // screen zp[2]:004 (0x04) 114.0
 
-zp[2]:4 [ screen#25 screen#1 screen#0 ]
-zp[2]:2 [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 617
 
-  // File Comments
-// Tests printf function call rewriting
-// A simple string - with the printf-sub funtions in the same file.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="printf-10.prg", type="prg", segments="Program"]
@@ -571,12 +578,24 @@ Score: 617
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Tests printf function call rewriting
+// A simple string - with the printf-sub funtions in the same file.
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // printf("Hello, I am %s. who are you?", name)
     // [1] call printf_str
     // [7] phi from main to printf_str [phi:main->printf_str]
@@ -616,15 +635,21 @@ main: {
   .segment Data
     name: .text "Jesper"
     .byte 0
+  .segment Data
     str: .text "Hello, I am "
     .byte 0
+  .segment Data
     str1: .text ". who are you?"
     .byte 0
 }
+  // code segment
 .segment Code
   // printf_str
 // void printf_str(void (*putc)(char), __zp(2) char *str)
 printf_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 2
     // [8] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
     // [8] phi screen#1 = screen#25 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
@@ -661,11 +686,16 @@ printf_str: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // printf_string
 // Print a string value using a specific format
 // Handles justification and min length
 // void printf_string(void (*putc)(char), char *str, char format_min_length, char format_justify_left)
 printf_string: {
+    // constants
+    // variables
+    // variables-zero-page
     // printf_str(putc, str)
     // [15] call printf_str
     // [7] phi from printf_string to printf_str [phi:printf_string->printf_str]
@@ -681,5 +711,21 @@ printf_string: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *printf_str::str#0 // str zp[2]:002 (0x02) 2002.0
+char *printf_str::str#4 // str zp[2]:002 (0x02) 1026.25
+char *printf_str::str#6 // str zp[2]:002 (0x02) 101.0
+char *screen#0 // screen zp[2]:004 (0x04) 1001.0
+char *screen#1 // screen zp[2]:004 (0x04) 283.3636363636364
+char *screen#25 // screen zp[2]:004 (0x04) 114.0
+
+zp[2]:004 (0x04) [ screen#25 screen#1 screen#0 ]
+zp[2]:002 (0x02) [ printf_str::str#4 printf_str::str#6 printf_str::str#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)
+
 

@@ -1,5 +1,3 @@
-// Demonstrates problem with Casting of negative signed values
-// https://gitlab.com/camelot/kickc/-/issues/496
   // Commodore 64 PRG executable file
 .file [name="casting-negative.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -8,618 +6,687 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  .const LIGHT_BLUE = $e
-  .const OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-  .const STACK_BASE = $103
-  .const SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
+    // File Comments
+// Demonstrates problem with Casting of negative signed values
+// https://gitlab.com/camelot/kickc/-/issues/496
+  // Global constants and variables
+
+    // constants
+  .label LIGHT_BLUE = $e
+  .label OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+  .label STACK_BASE = $103
+  .label SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
   /// Color Ram
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
-  // The number of bytes on the screen
-  // The current cursor x-position
-  .label conio_cursor_x = $14
-  // The current cursor y-position
-  .label conio_cursor_y = $f
-  // The current text cursor line start
-  .label conio_line_text = $12
-  // The current color cursor line start
-  .label conio_line_color = $10
+
+    // variables
+
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
+  .label conio_line_text = 6
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
+    // code segment
 .segment Code
-__start: {
-    // __ma char conio_cursor_x = 0
-    lda #0
-    sta.z conio_cursor_x
-    // __ma char conio_cursor_y = 0
-    sta.z conio_cursor_y
-    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
-    lda #<DEFAULT_SCREEN
-    sta.z conio_line_text
-    lda #>DEFAULT_SCREEN
-    sta.z conio_line_text+1
-    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
-    lda #<COLORRAM
-    sta.z conio_line_color
-    lda #>COLORRAM
-    sta.z conio_line_color+1
-    // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
-    jsr conio_c64_init
-    jsr main
-    rts
+  // clrscr
+// clears the screen and moves the cursor to the upper left-hand corner of the screen.
+// void clrscr()
+clrscr: {
+
+    // constants
+
+    // variables
+
+  .label line_cols = $1a
+  .label line_text = $18
+    // [58] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
+  // [58] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
+  lda #<COLORRAM
+  sta.z line_cols
+  lda #>COLORRAM
+  sta.z line_cols+1
+  // [58] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
+  lda #<DEFAULT_SCREEN
+  sta.z line_text
+  lda #>DEFAULT_SCREEN
+  sta.z line_text+1
+  // [58] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
+  ldx #0
+  // clrscr::@1
+__b1:
+  // [59] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
+  cpx #$19
+  bcc __b2
+  // clrscr::@2
+  // [60] conio_cursor_x = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z conio_cursor_x
+  // [61] conio_cursor_y = 0 -- vbuz1=vbuc1 
+  sta.z conio_cursor_y
+  // [62] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+  lda #<DEFAULT_SCREEN
+  sta.z conio_line_text
+  lda #>DEFAULT_SCREEN
+  sta.z conio_line_text+1
+  // [63] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+  lda #<COLORRAM
+  sta.z conio_line_color
+  lda #>COLORRAM
+  sta.z conio_line_color+1
+  // clrscr::@return
+  // [64] return 
+  rts
+  // [65] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
+__b2:
+  // [65] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
+  ldy #0
+  // clrscr::@3
+__b3:
+  // [66] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
+  cpy #$28
+  bcc __b4
+  // clrscr::@5
+  // [67] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+  lda #$28
+  clc
+  adc.z line_text
+  sta.z line_text
+  bcc !+
+  inc.z line_text+1
+!:
+  // [68] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+  lda #$28
+  clc
+  adc.z line_cols
+  sta.z line_cols
+  bcc !+
+  inc.z line_cols+1
+!:
+  // [69] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
+  inx
+  // [58] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
+  // [58] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
+  // [58] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
+  // [58] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
+  jmp __b1
+  // clrscr::@4
+__b4:
+  // [70] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
+  lda #' '
+  sta (line_text),y
+  // [71] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE -- pbuz1_derefidx_vbuyy=vbuc1 
+  lda #LIGHT_BLUE
+  sta (line_cols),y
+  // [72] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
+  iny
+  // [65] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
+  // [65] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
+  jmp __b3
 }
-// Set initial cursor position
-conio_c64_init: {
-    // Position cursor at current line
-    .label BASIC_CURSOR_LINE = $d6
-    // char line = *BASIC_CURSOR_LINE
-    ldx.z BASIC_CURSOR_LINE
-    // if(line>=CONIO_HEIGHT)
-    cpx #$19
-    bcc __b1
-    ldx #$19-1
-  __b1:
-    // gotoxy(0, line)
-    jsr gotoxy
-    // }
-    rts
+
+    // code segment
+.segment Code
+  // gotoxy
+// Set the cursor to the specified position
+// void gotoxy(char x, __register(X) char y)
+gotoxy: {
+
+    // constants
+
+    // variables
+
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
+  .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
+    // [37] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
+  cpx #$19+1
+  bcc __b2
+  // [39] phi from gotoxy to gotoxy::@1 [phi:gotoxy->gotoxy::@1]
+  // [39] phi gotoxy::y#4 = 0 [phi:gotoxy->gotoxy::@1#0] -- vbuxx=vbuc1 
+  ldx #0
+  // [38] phi from gotoxy to gotoxy::@3 [phi:gotoxy->gotoxy::@3]
+  // gotoxy::@3
+  // [39] phi from gotoxy::@3 to gotoxy::@1 [phi:gotoxy::@3->gotoxy::@1]
+  // [39] phi gotoxy::y#4 = gotoxy::y#3 [phi:gotoxy::@3->gotoxy::@1#0] -- register_copy 
+  // gotoxy::@1
+  // gotoxy::@2
+__b2:
+  // [40] conio_cursor_x = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z conio_cursor_x
+  // [41] conio_cursor_y = gotoxy::y#4 -- vbuz1=vbuxx 
+  stx.z conio_cursor_y
+  // [42] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
+  txa
+  sta.z gotoxy__7
+  lda #0
+  sta.z gotoxy__7+1
+  // [43] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
+  lda.z gotoxy__7
+  asl
+  sta.z gotoxy__8
+  lda.z gotoxy__7+1
+  rol
+  sta.z gotoxy__8+1
+  asl.z gotoxy__8
+  rol.z gotoxy__8+1
+  // [44] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
+  clc
+  lda.z gotoxy__9
+  adc.z gotoxy__8
+  sta.z gotoxy__9
+  lda.z gotoxy__9+1
+  adc.z gotoxy__8+1
+  sta.z gotoxy__9+1
+  // [45] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
+  asl.z line_offset
+  rol.z line_offset+1
+  asl.z line_offset
+  rol.z line_offset+1
+  asl.z line_offset
+  rol.z line_offset+1
+  // [46] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz2 
+  lda.z line_offset
+  clc
+  adc #<DEFAULT_SCREEN
+  sta.z gotoxy__5
+  lda.z line_offset+1
+  adc #>DEFAULT_SCREEN
+  sta.z gotoxy__5+1
+  // [47] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
+  lda.z gotoxy__5
+  sta.z conio_line_text
+  lda.z gotoxy__5+1
+  sta.z conio_line_text+1
+  // [48] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
+  lda.z gotoxy__6
+  clc
+  adc #<COLORRAM
+  sta.z gotoxy__6
+  lda.z gotoxy__6+1
+  adc #>COLORRAM
+  sta.z gotoxy__6+1
+  // [49] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
+  lda.z gotoxy__6
+  sta.z conio_line_color
+  lda.z gotoxy__6+1
+  sta.z conio_line_color+1
+  // gotoxy::@return
+  // [50] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // cputc
 // Output one character at the current cursor position
 // Moves the cursor forward. Scrolls the entire screen if needed
 // void cputc(__register(A) char c)
 cputc: {
-    .const OFFSET_STACK_C = 0
-    tsx
-    lda STACK_BASE+OFFSET_STACK_C,x
-    // if(c=='\n')
-    cmp #'\n'
-    beq __b1
-    // conio_line_text[conio_cursor_x] = c
-    ldy.z conio_cursor_x
-    sta (conio_line_text),y
-    // conio_line_color[conio_cursor_x] = conio_textcolor
-    lda #LIGHT_BLUE
-    sta (conio_line_color),y
-    // if(++conio_cursor_x==CONIO_WIDTH)
-    inc.z conio_cursor_x
-    lda #$28
-    cmp.z conio_cursor_x
-    bne __breturn
-    // cputln()
-    jsr cputln
-  __breturn:
-    // }
-    rts
-  __b1:
-    // cputln()
-    jsr cputln
-    rts
+
+    // constants
+  .const OFFSET_STACK_C = 0
+
+    // variables
+
+    // [17] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
+  tsx
+  lda STACK_BASE+OFFSET_STACK_C,x
+  // [18] if(cputc::c#0==' ') goto cputc::@1 -- vbuaa_eq_vbuc1_then_la1 
+  cmp #'\n'
+  beq __b1
+  // cputc::@2
+  // [19] conio_line_text[conio_cursor_x] = cputc::c#0 -- pbuz1_derefidx_vbuz2=vbuaa 
+  ldy.z conio_cursor_x
+  sta (conio_line_text),y
+  // [20] conio_line_color[conio_cursor_x] = conio_textcolor#22 -- pbuz1_derefidx_vbuz2=vbuz3 
+  lda.z conio_textcolor
+  sta (conio_line_color),y
+  // [21] conio_cursor_x = ++ conio_cursor_x -- vbuz1=_inc_vbuz1 
+  inc.z conio_cursor_x
+  // [22] if(conio_cursor_x!=$28) goto cputc::@return -- vbuz1_neq_vbuc1_then_la1 
+  lda #$28
+  cmp.z conio_cursor_x
+  bne __breturn
+  // [23] phi from cputc::@2 to cputc::@3 [phi:cputc::@2->cputc::@3]
+  // cputc::@3
+  // [24] call cputln
+  jsr cputln
+  // cputc::@return
+__breturn:
+  // [25] return 
+  rts
+  // [26] phi from cputc to cputc::@1 [phi:cputc->cputc::@1]
+  // cputc::@1
+__b1:
+  // [27] call cputln
+  jsr cputln
+  rts
 }
-main: {
-    .label signed_char_value = $17
-    // clrscr()
-    jsr clrscr
-    lda #-5
-    sta.z signed_char_value
-  __b1:
-    // while (signed_char_value != 0)
-    lda.z signed_char_value
-    cmp #0
-    bne __b2
-    // }
-    rts
-  __b2:
-    // ++signed_char_value;
-    inc.z signed_char_value
-    // test_casting(signed_char_value)
-    lda.z signed_char_value
-    sta.z test_casting.signed_short_value
-    and #$80
-    beq !+
-    lda #$ff
-  !:
-    sta.z test_casting.signed_short_value+1
-    jsr test_casting
-    jmp __b1
-}
-// Set the cursor to the specified position
-// void gotoxy(char x, __register(X) char y)
-gotoxy: {
-    .const x = 0
-    .label __5 = $1a
-    .label __6 = $15
-    .label __7 = $15
-    .label line_offset = $15
-    .label __8 = $18
-    .label __9 = $15
-    // if(y>CONIO_HEIGHT)
-    cpx #$19+1
-    bcc __b2
-    ldx #0
-  __b2:
-    // conio_cursor_x = x
-    lda #x
-    sta.z conio_cursor_x
-    // conio_cursor_y = y
-    stx.z conio_cursor_y
-    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
-    txa
-    sta.z __7
-    lda #0
-    sta.z __7+1
-    lda.z __7
-    asl
-    sta.z __8
-    lda.z __7+1
-    rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
-    clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
-    asl.z line_offset
-    rol.z line_offset+1
-    asl.z line_offset
-    rol.z line_offset+1
-    asl.z line_offset
-    rol.z line_offset+1
-    // CONIO_SCREEN_TEXT + line_offset
-    lda.z line_offset
-    clc
-    adc #<DEFAULT_SCREEN
-    sta.z __5
-    lda.z line_offset+1
-    adc #>DEFAULT_SCREEN
-    sta.z __5+1
-    // conio_line_text = CONIO_SCREEN_TEXT + line_offset
-    lda.z __5
-    sta.z conio_line_text
-    lda.z __5+1
-    sta.z conio_line_text+1
-    // CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
-    clc
-    adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
-    adc #>COLORRAM
-    sta.z __6+1
-    // conio_line_color = CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
-    sta.z conio_line_color
-    lda.z __6+1
-    sta.z conio_line_color+1
-    // }
-    rts
-}
-// Print a newline
-cputln: {
-    // conio_line_text +=  CONIO_WIDTH
-    lda #$28
-    clc
-    adc.z conio_line_text
-    sta.z conio_line_text
-    bcc !+
-    inc.z conio_line_text+1
-  !:
-    // conio_line_color += CONIO_WIDTH
-    lda #$28
-    clc
-    adc.z conio_line_color
-    sta.z conio_line_color
-    bcc !+
-    inc.z conio_line_color+1
-  !:
-    // conio_cursor_x = 0
-    lda #0
-    sta.z conio_cursor_x
-    // conio_cursor_y++;
-    inc.z conio_cursor_y
-    // cscroll()
-    jsr cscroll
-    // }
-    rts
-}
-// clears the screen and moves the cursor to the upper left-hand corner of the screen.
-clrscr: {
-    .label line_text = 4
-    .label line_cols = 8
-    lda #<COLORRAM
-    sta.z line_cols
-    lda #>COLORRAM
-    sta.z line_cols+1
-    lda #<DEFAULT_SCREEN
-    sta.z line_text
-    lda #>DEFAULT_SCREEN
-    sta.z line_text+1
-    ldx #0
-  __b1:
-    // for( char l=0;l<CONIO_HEIGHT; l++ )
-    cpx #$19
-    bcc __b2
-    // conio_cursor_x = 0
-    lda #0
-    sta.z conio_cursor_x
-    // conio_cursor_y = 0
-    sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
-    lda #<DEFAULT_SCREEN
-    sta.z conio_line_text
-    lda #>DEFAULT_SCREEN
-    sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
-    lda #<COLORRAM
-    sta.z conio_line_color
-    lda #>COLORRAM
-    sta.z conio_line_color+1
-    // }
-    rts
-  __b2:
-    ldy #0
-  __b3:
-    // for( char c=0;c<CONIO_WIDTH; c++ )
-    cpy #$28
-    bcc __b4
-    // line_text += CONIO_WIDTH
-    lda #$28
-    clc
-    adc.z line_text
-    sta.z line_text
-    bcc !+
-    inc.z line_text+1
-  !:
-    // line_cols += CONIO_WIDTH
-    lda #$28
-    clc
-    adc.z line_cols
-    sta.z line_cols
-    bcc !+
-    inc.z line_cols+1
-  !:
-    // for( char l=0;l<CONIO_HEIGHT; l++ )
-    inx
-    jmp __b1
-  __b4:
-    // line_text[c] = ' '
-    lda #' '
-    sta (line_text),y
-    // line_cols[c] = conio_textcolor
-    lda #LIGHT_BLUE
-    sta (line_cols),y
-    // for( char c=0;c<CONIO_WIDTH; c++ )
-    iny
-    jmp __b3
-}
-// void test_casting(__zp(4) int signed_short_value)
-test_casting: {
-    .label signed_short_value = 4
-    // printf("%d\n", signed_short_value)
-    jsr printf_sint
-    // printf("%d\n", signed_short_value)
-    lda #<cputc
-    sta.z printf_str.putc
-    lda #>cputc
-    sta.z printf_str.putc+1
-    lda #<s
-    sta.z printf_str.s
-    lda #>s
-    sta.z printf_str.s+1
-    jsr printf_str
-    // }
-    rts
-  .segment Data
-    s: .text @"\n"
-    .byte 0
-}
+
+    // code segment
 .segment Code
-// Scroll the entire screen if the cursor is beyond the last line
-cscroll: {
-    // if(conio_cursor_y==CONIO_HEIGHT)
-    lda #$19
-    cmp.z conio_cursor_y
-    bne __breturn
-    // memcpy(CONIO_SCREEN_TEXT, CONIO_SCREEN_TEXT+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
-    lda #<DEFAULT_SCREEN
-    sta.z memcpy.destination
-    lda #>DEFAULT_SCREEN
-    sta.z memcpy.destination+1
-    lda #<DEFAULT_SCREEN+$28
-    sta.z memcpy.source
-    lda #>DEFAULT_SCREEN+$28
-    sta.z memcpy.source+1
-    jsr memcpy
-    // memcpy(CONIO_SCREEN_COLORS, CONIO_SCREEN_COLORS+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
-    lda #<COLORRAM
-    sta.z memcpy.destination
-    lda #>COLORRAM
-    sta.z memcpy.destination+1
-    lda #<COLORRAM+$28
-    sta.z memcpy.source
-    lda #>COLORRAM+$28
-    sta.z memcpy.source+1
-    jsr memcpy
-    // memset(CONIO_SCREEN_TEXT+CONIO_BYTES-CONIO_WIDTH, ' ', CONIO_WIDTH)
-    ldx #' '
-    lda #<DEFAULT_SCREEN+$19*$28-$28
-    sta.z memset.str
-    lda #>DEFAULT_SCREEN+$19*$28-$28
-    sta.z memset.str+1
-    jsr memset
-    // memset(CONIO_SCREEN_COLORS+CONIO_BYTES-CONIO_WIDTH, conio_textcolor, CONIO_WIDTH)
-    ldx #LIGHT_BLUE
-    lda #<COLORRAM+$19*$28-$28
-    sta.z memset.str
-    lda #>COLORRAM+$19*$28-$28
-    sta.z memset.str+1
-    jsr memset
-    // conio_line_text -= CONIO_WIDTH
-    sec
-    lda.z conio_line_text
-    sbc #$28
-    sta.z conio_line_text
-    lda.z conio_line_text+1
-    sbc #0
-    sta.z conio_line_text+1
-    // conio_line_color -= CONIO_WIDTH
-    sec
-    lda.z conio_line_color
-    sbc #$28
-    sta.z conio_line_color
-    lda.z conio_line_color+1
-    sbc #0
-    sta.z conio_line_color+1
-    // conio_cursor_y--;
-    dec.z conio_cursor_y
-  __breturn:
-    // }
-    rts
+  // cputln
+// Print a newline
+// void cputln()
+cputln: {
+
+    // constants
+
+    // variables
+
+    // [51] conio_line_text = conio_line_text + $28 -- pbuz1=pbuz1_plus_vbuc1 
+  lda #$28
+  clc
+  adc.z conio_line_text
+  sta.z conio_line_text
+  bcc !+
+  inc.z conio_line_text+1
+!:
+  // [52] conio_line_color = conio_line_color + $28 -- pbuz1=pbuz1_plus_vbuc1 
+  lda #$28
+  clc
+  adc.z conio_line_color
+  sta.z conio_line_color
+  bcc !+
+  inc.z conio_line_color+1
+!:
+  // [53] conio_cursor_x = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z conio_cursor_x
+  // [54] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
+  inc.z conio_cursor_y
+  // [55] call cscroll
+  jsr cscroll
+  // cputln::@return
+  // [56] return 
+  rts
 }
-// Print a signed integer using a specific format
-// void printf_sint(void (*putc)(char), __zp(4) int value, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
-printf_sint: {
-    .label putc = cputc
-    .label value = 4
-    // printf_buffer.sign = 0
-    // Handle any sign
-    lda #0
-    sta printf_buffer
-    // if(value<0)
-    lda.z value+1
-    bmi __b1
-    jmp __b2
-  __b1:
-    // value = -value
-    lda #0
-    sec
-    sbc.z value
-    sta.z value
-    lda #0
-    sbc.z value+1
-    sta.z value+1
-    // printf_buffer.sign = '-'
-    lda #'-'
-    sta printf_buffer
-  __b2:
-    // utoa(uvalue, printf_buffer.digits, format.radix)
-    jsr utoa
-    // printf_number_buffer(putc, printf_buffer, format)
-    lda printf_buffer
-  // Print using format
-    jsr printf_number_buffer
-    // }
-    rts
-}
-/// Print a NUL-terminated string
-// void printf_str(__zp(8) void (*putc)(char), __zp($c) const char *s)
-printf_str: {
-    .label s = $c
-    .label putc = 8
-  __b1:
-    // while(c=*s++)
-    ldy #0
-    lda (s),y
-    inc.z s
-    bne !+
-    inc.z s+1
-  !:
-    cmp #0
-    bne __b2
-    // }
-    rts
-  __b2:
-    // putc(c)
-    pha
-    jsr icall1
-    pla
-    jmp __b1
-  icall1:
-    jmp (putc)
-}
+
+    // code segment
+.segment Code
+  // memcpy
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 // void * memcpy(__zp(6) void *destination, __zp(2) void *source, unsigned int num)
 memcpy: {
-    .label src_end = $a
-    .label dst = 6
-    .label src = 2
-    .label source = 2
-    .label destination = 6
-    // char* src_end = (char*)source+num
-    lda.z source
-    clc
-    adc #<$19*$28-$28
-    sta.z src_end
-    lda.z source+1
-    adc #>$19*$28-$28
-    sta.z src_end+1
-  __b1:
-    // while(src!=src_end)
-    lda.z src+1
-    cmp.z src_end+1
-    bne __b2
-    lda.z src
-    cmp.z src_end
-    bne __b2
-    // }
-    rts
-  __b2:
-    // *dst++ = *src++
-    ldy #0
-    lda (src),y
-    sta (dst),y
-    // *dst++ = *src++;
-    inc.z dst
-    bne !+
-    inc.z dst+1
-  !:
-    inc.z src
-    bne !+
-    inc.z src+1
-  !:
-    jmp __b1
+
+    // constants
+
+    // variables
+
+  .label destination = $10
+  .label dst = $10
+  .label source = $12
+  .label src = $12
+  .label src_end = $14
+    // [114] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
+  lda.z source
+  clc
+  adc #<$19*$28-$28
+  sta.z src_end
+  lda.z source+1
+  adc #>$19*$28-$28
+  sta.z src_end+1
+  // [115] memcpy::src#4 = (char *)memcpy::source#2
+  // [116] memcpy::dst#4 = (char *)memcpy::destination#2
+  // [117] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
+  // [117] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
+  // [117] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
+  // memcpy::@1
+__b1:
+  // [118] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
+  lda.z src+1
+  cmp.z src_end+1
+  bne __b2
+  lda.z src
+  cmp.z src_end
+  bne __b2
+  // memcpy::@return
+  // [119] return 
+  rts
+  // memcpy::@2
+__b2:
+  // [120] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
+  ldy #0
+  lda (src),y
+  sta (dst),y
+  // [121] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
+  inc.z dst
+  bne !+
+  inc.z dst+1
+!:
+  // [122] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
+  inc.z src
+  bne !+
+  inc.z src+1
+!:
+  jmp __b1
 }
+
+    // code segment
+.segment Code
+  // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
-    .label end = 6
-    .label dst = 2
-    .label str = 2
-    // char* end = (char*)str + num
-    lda #$28
-    clc
-    adc.z str
-    sta.z end
-    lda #0
-    adc.z str+1
-    sta.z end+1
-  __b2:
-    // for(char* dst = str; dst!=end; dst++)
-    lda.z dst+1
-    cmp.z end+1
-    bne __b3
-    lda.z dst
-    cmp.z end
-    bne __b3
-    // }
-    rts
-  __b3:
-    // *dst = c
-    txa
-    ldy #0
-    sta (dst),y
-    // for(char* dst = str; dst!=end; dst++)
-    inc.z dst
-    bne !+
-    inc.z dst+1
-  !:
-    jmp __b2
+
+    // constants
+
+    // variables
+
+  .label dst = $12
+  .label end = $10
+  .label str = $12
+    // memset::@1
+  // [124] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
+  lda #$28
+  clc
+  adc.z str
+  sta.z end
+  lda #0
+  adc.z str+1
+  sta.z end+1
+  // [125] memset::dst#4 = (char *)memset::str#3
+  // [126] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
+  // [126] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
+  // memset::@2
+__b2:
+  // [127] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
+  lda.z dst+1
+  cmp.z end+1
+  bne __b3
+  lda.z dst
+  cmp.z end
+  bne __b3
+  // memset::@return
+  // [128] return 
+  rts
+  // memset::@3
+__b3:
+  // [129] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
+  txa
+  ldy #0
+  sta (dst),y
+  // [130] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+  inc.z dst
+  bne !+
+  inc.z dst+1
+!:
+  jmp __b2
 }
+
+    // code segment
+.segment Code
+  // cscroll
+// Scroll the entire screen if the cursor is beyond the last line
+// void cscroll()
+cscroll: {
+
+    // constants
+
+    // variables
+
+    // [78] if(conio_cursor_y!=$19) goto cscroll::@return -- vbuz1_neq_vbuc1_then_la1 
+  lda #$19
+  cmp.z conio_cursor_y
+  bne __breturn
+  // cscroll::@1
+  // [79] if(0!=conio_scroll_enable#11) goto cscroll::@3 -- 0_neq_vbuz1_then_la1 
+  lda.z conio_scroll_enable
+  bne __b3
+  // [80] phi from cscroll::@1 to cscroll::@2 [phi:cscroll::@1->cscroll::@2]
+  // cscroll::@2
+  // [81] call gotoxy
+  // [36] phi from cscroll::@2 to gotoxy [phi:cscroll::@2->gotoxy]
+  // [36] phi gotoxy::y#3 = 0 [phi:cscroll::@2->gotoxy#0] -- vbuxx=vbuc1 
+  ldx #0
+  jsr gotoxy
+  // cscroll::@return
+__breturn:
+  // [82] return 
+  rts
+  // [83] phi from cscroll::@1 to cscroll::@3 [phi:cscroll::@1->cscroll::@3]
+  // cscroll::@3
+__b3:
+  // [84] call memcpy
+  // [113] phi from cscroll::@3 to memcpy [phi:cscroll::@3->memcpy]
+  // [113] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@3->memcpy#0] -- pvoz1=pvoc1 
+  lda #<DEFAULT_SCREEN
+  sta.z memcpy.destination
+  lda #>DEFAULT_SCREEN
+  sta.z memcpy.destination+1
+  // [113] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@3->memcpy#1] -- pvoz1=pvoc1 
+  lda #<DEFAULT_SCREEN+$28
+  sta.z memcpy.source
+  lda #>DEFAULT_SCREEN+$28
+  sta.z memcpy.source+1
+  jsr memcpy
+  // [85] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
+  // cscroll::@4
+  // [86] call memcpy
+  // [113] phi from cscroll::@4 to memcpy [phi:cscroll::@4->memcpy]
+  // [113] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@4->memcpy#0] -- pvoz1=pvoc1 
+  lda #<COLORRAM
+  sta.z memcpy.destination
+  lda #>COLORRAM
+  sta.z memcpy.destination+1
+  // [113] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@4->memcpy#1] -- pvoz1=pvoc1 
+  lda #<COLORRAM+$28
+  sta.z memcpy.source
+  lda #>COLORRAM+$28
+  sta.z memcpy.source+1
+  jsr memcpy
+  // [87] phi from cscroll::@4 to cscroll::@5 [phi:cscroll::@4->cscroll::@5]
+  // cscroll::@5
+  // [88] call memset
+  // [123] phi from cscroll::@5 to memset [phi:cscroll::@5->memset]
+  // [123] phi memset::c#4 = ' ' [phi:cscroll::@5->memset#0] -- vbuxx=vbuc1 
+  ldx #' '
+  // [123] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@5->memset#1] -- pvoz1=pvoc1 
+  lda #<DEFAULT_SCREEN+$19*$28-$28
+  sta.z memset.str
+  lda #>DEFAULT_SCREEN+$19*$28-$28
+  sta.z memset.str+1
+  jsr memset
+  // cscroll::@6
+  // [89] memset::c#1 = conio_textcolor#22 -- vbuxx=vbuz1 
+  ldx.z conio_textcolor
+  // [90] call memset
+  // [123] phi from cscroll::@6 to memset [phi:cscroll::@6->memset]
+  // [123] phi memset::c#4 = memset::c#1 [phi:cscroll::@6->memset#0] -- register_copy 
+  // [123] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@6->memset#1] -- pvoz1=pvoc1 
+  lda #<COLORRAM+$19*$28-$28
+  sta.z memset.str
+  lda #>COLORRAM+$19*$28-$28
+  sta.z memset.str+1
+  jsr memset
+  // cscroll::@7
+  // [91] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
+  sec
+  lda.z conio_line_text
+  sbc #$28
+  sta.z conio_line_text
+  lda.z conio_line_text+1
+  sbc #0
+  sta.z conio_line_text+1
+  // [92] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
+  sec
+  lda.z conio_line_color
+  sbc #$28
+  sta.z conio_line_color
+  lda.z conio_line_color+1
+  sbc #0
+  sta.z conio_line_color+1
+  // [93] conio_cursor_y = -- conio_cursor_y -- vbuz1=_dec_vbuz1 
+  dec.z conio_cursor_y
+  rts
+}
+
+    // code segment
+.segment Code
+  // conio_c64_init
+// Set initial cursor position
+// void conio_c64_init()
+conio_c64_init: {
+
+    // constants
+  // Position cursor at current line
+  .label BASIC_CURSOR_LINE = $d6
+
+    // variables
+
+    // [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
+  ldx.z BASIC_CURSOR_LINE
+  // [10] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuxx_lt_vbuc1_then_la1 
+  cpx #$19
+  bcc __b1
+  // [12] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
+  // [12] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuxx=vbuc1 
+  ldx #$19-1
+  // [11] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
+  // conio_c64_init::@2
+  // [12] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
+  // [12] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
+  // conio_c64_init::@1
+__b1:
+  // [13] gotoxy::y#2 = conio_c64_init::line#2
+  // [14] call gotoxy
+  // [36] phi from conio_c64_init::@1 to gotoxy [phi:conio_c64_init::@1->gotoxy]
+  // [36] phi gotoxy::y#3 = gotoxy::y#2 [phi:conio_c64_init::@1->gotoxy#0] -- register_copy 
+  jsr gotoxy
+  // conio_c64_init::@return
+  // [15] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // utoa
 // Converts unsigned number value to a string representing it in RADIX format.
 // If the leading digits are zero they are not included in the string.
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// void utoa(__zp(4) unsigned int value, __zp($c) char *buffer, char radix)
+// void utoa(__zp(4) unsigned int value, __zp($12) char *buffer, char radix)
 utoa: {
-    .const max_digits = 5
-    .label digit_value = 8
-    .label buffer = $c
-    .label digit = $e
-    .label value = 4
-    lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    sta.z buffer
-    lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    sta.z buffer+1
-    ldx #0
-    txa
-    sta.z digit
-  __b1:
-    // for( char digit=0; digit<max_digits-1; digit++ )
-    lda.z digit
-    cmp #max_digits-1
-    bcc __b2
-    // *buffer++ = DIGITS[(char)value]
-    ldx.z value
-    lda DIGITS,x
-    ldy #0
-    sta (buffer),y
-    // *buffer++ = DIGITS[(char)value];
-    inc.z buffer
-    bne !+
-    inc.z buffer+1
-  !:
-    // *buffer = 0
-    lda #0
-    tay
-    sta (buffer),y
-    // }
-    rts
-  __b2:
-    // unsigned int digit_value = digit_values[digit]
-    lda.z digit
-    asl
-    tay
-    lda RADIX_DECIMAL_VALUES,y
-    sta.z digit_value
-    lda RADIX_DECIMAL_VALUES+1,y
-    sta.z digit_value+1
-    // if (started || value >= digit_value)
-    cpx #0
-    bne __b5
-    cmp.z value+1
-    bne !+
-    lda.z digit_value
-    cmp.z value
-    beq __b5
-  !:
-    bcc __b5
-  __b4:
-    // for( char digit=0; digit<max_digits-1; digit++ )
-    inc.z digit
-    jmp __b1
-  __b5:
-    // utoa_append(buffer++, value, digit_value)
-    jsr utoa_append
-    // utoa_append(buffer++, value, digit_value)
-    // value = utoa_append(buffer++, value, digit_value)
-    // value = utoa_append(buffer++, value, digit_value);
-    inc.z buffer
-    bne !+
-    inc.z buffer+1
-  !:
-    ldx #1
-    jmp __b4
+
+    // constants
+  .const max_digits = 5
+
+    // variables
+
+  .label buffer = $16
+  .label digit = $1c
+  .label digit_value = $1a
+  .label value = $18
+    // [132] phi from utoa to utoa::@1 [phi:utoa->utoa::@1]
+  // [132] phi utoa::buffer#11 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:utoa->utoa::@1#0] -- pbuz1=pbuc1 
+  lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+  sta.z buffer
+  lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+  sta.z buffer+1
+  // [132] phi utoa::started#2 = 0 [phi:utoa->utoa::@1#1] -- vbuxx=vbuc1 
+  ldx #0
+  // [132] phi utoa::value#2 = utoa::value#1 [phi:utoa->utoa::@1#2] -- register_copy 
+  // [132] phi utoa::digit#2 = 0 [phi:utoa->utoa::@1#3] -- vbuz1=vbuc1 
+  txa
+  sta.z digit
+  // utoa::@1
+__b1:
+  // [133] if(utoa::digit#2<utoa::max_digits#1-1) goto utoa::@2 -- vbuz1_lt_vbuc1_then_la1 
+  lda.z digit
+  cmp #max_digits-1
+  bcc __b2
+  // utoa::@3
+  // [134] utoa::$11 = (char)utoa::value#2 -- vbuxx=_byte_vwuz1 
+  ldx.z value
+  // [135] *utoa::buffer#11 = DIGITS[utoa::$11] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
+  lda DIGITS,x
+  ldy #0
+  sta (buffer),y
+  // [136] utoa::buffer#3 = ++ utoa::buffer#11 -- pbuz1=_inc_pbuz1 
+  inc.z buffer
+  bne !+
+  inc.z buffer+1
+!:
+  // [137] *utoa::buffer#3 = 0 -- _deref_pbuz1=vbuc1 
+  lda #0
+  tay
+  sta (buffer),y
+  // utoa::@return
+  // [138] return 
+  rts
+  // utoa::@2
+__b2:
+  // [139] utoa::$10 = utoa::digit#2 << 1 -- vbuaa=vbuz1_rol_1 
+  lda.z digit
+  asl
+  // [140] utoa::digit_value#0 = RADIX_DECIMAL_VALUES[utoa::$10] -- vwuz1=pwuc1_derefidx_vbuaa 
+  tay
+  lda RADIX_DECIMAL_VALUES,y
+  sta.z digit_value
+  lda RADIX_DECIMAL_VALUES+1,y
+  sta.z digit_value+1
+  // [141] if(0!=utoa::started#2) goto utoa::@5 -- 0_neq_vbuxx_then_la1 
+  cpx #0
+  bne __b5
+  // utoa::@7
+  // [142] if(utoa::value#2>=utoa::digit_value#0) goto utoa::@5 -- vwuz1_ge_vwuz2_then_la1 
+  cmp.z value+1
+  bne !+
+  lda.z digit_value
+  cmp.z value
+  beq __b5
+!:
+  bcc __b5
+  // [143] phi from utoa::@7 to utoa::@4 [phi:utoa::@7->utoa::@4]
+  // [143] phi utoa::buffer#14 = utoa::buffer#11 [phi:utoa::@7->utoa::@4#0] -- register_copy 
+  // [143] phi utoa::started#4 = utoa::started#2 [phi:utoa::@7->utoa::@4#1] -- register_copy 
+  // [143] phi utoa::value#6 = utoa::value#2 [phi:utoa::@7->utoa::@4#2] -- register_copy 
+  // utoa::@4
+__b4:
+  // [144] utoa::digit#1 = ++ utoa::digit#2 -- vbuz1=_inc_vbuz1 
+  inc.z digit
+  // [132] phi from utoa::@4 to utoa::@1 [phi:utoa::@4->utoa::@1]
+  // [132] phi utoa::buffer#11 = utoa::buffer#14 [phi:utoa::@4->utoa::@1#0] -- register_copy 
+  // [132] phi utoa::started#2 = utoa::started#4 [phi:utoa::@4->utoa::@1#1] -- register_copy 
+  // [132] phi utoa::value#2 = utoa::value#6 [phi:utoa::@4->utoa::@1#2] -- register_copy 
+  // [132] phi utoa::digit#2 = utoa::digit#1 [phi:utoa::@4->utoa::@1#3] -- register_copy 
+  jmp __b1
+  // utoa::@5
+__b5:
+  // [145] utoa_append::buffer#0 = utoa::buffer#11
+  // [146] utoa_append::value#0 = utoa::value#2
+  // [147] utoa_append::sub#0 = utoa::digit_value#0
+  // [148] call utoa_append
+  // [160] phi from utoa::@5 to utoa_append [phi:utoa::@5->utoa_append]
+  jsr utoa_append
+  // [149] utoa_append::return#0 = utoa_append::value#2
+  // utoa::@6
+  // [150] utoa::value#0 = utoa_append::return#0
+  // [151] utoa::buffer#4 = ++ utoa::buffer#11 -- pbuz1=_inc_pbuz1 
+  inc.z buffer
+  bne !+
+  inc.z buffer+1
+!:
+  // [143] phi from utoa::@6 to utoa::@4 [phi:utoa::@6->utoa::@4]
+  // [143] phi utoa::buffer#14 = utoa::buffer#4 [phi:utoa::@6->utoa::@4#0] -- register_copy 
+  // [143] phi utoa::started#4 = 1 [phi:utoa::@6->utoa::@4#1] -- vbuxx=vbuc1 
+  ldx #1
+  // [143] phi utoa::value#6 = utoa::value#0 [phi:utoa::@6->utoa::@4#2] -- register_copy 
+  jmp __b4
 }
-// Print the contents of the number buffer using a specific format.
-// This handles minimum length, zero-filling, and left/right justification from the format
-// void printf_number_buffer(void (*putc)(char), __register(A) char buffer_sign, char *buffer_digits, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
-printf_number_buffer: {
-    .label buffer_digits = printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    // if(buffer.sign)
-    cmp #0
-    beq __b2
-    // putc(buffer.sign)
-    pha
-    jsr cputc
-    pla
-  __b2:
-    // printf_str(putc, buffer.digits)
-    lda #<printf_sint.putc
-    sta.z printf_str.putc
-    lda #>printf_sint.putc
-    sta.z printf_str.putc+1
-    lda #<buffer_digits
-    sta.z printf_str.s
-    lda #>buffer_digits
-    sta.z printf_str.s+1
-    jsr printf_str
-    // }
-    rts
-}
+
+    // code segment
+.segment Code
+  // utoa_append
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
 // Each time the digit is increased sub is subtracted from value.
@@ -628,46 +695,330 @@ printf_number_buffer: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// __zp(4) unsigned int utoa_append(__zp($c) char *buffer, __zp(4) unsigned int value, __zp(8) unsigned int sub)
+// __zp(4) unsigned int utoa_append(__zp($12) char *buffer, __zp(4) unsigned int value, __zp(8) unsigned int sub)
 utoa_append: {
-    .label buffer = $c
-    .label value = 4
-    .label sub = 8
-    .label return = 4
-    ldx #0
-  __b1:
-    // while (value >= sub)
-    lda.z sub+1
-    cmp.z value+1
-    bne !+
-    lda.z sub
-    cmp.z value
-    beq __b2
-  !:
-    bcc __b2
-    // *buffer = DIGITS[digit]
-    lda DIGITS,x
-    ldy #0
-    sta (buffer),y
-    // }
-    rts
-  __b2:
-    // digit++;
-    inx
-    // value -= sub
-    lda.z value
-    sec
-    sbc.z sub
-    sta.z value
-    lda.z value+1
-    sbc.z sub+1
-    sta.z value+1
-    jmp __b1
+
+    // constants
+
+    // variables
+
+  .label buffer = $16
+  .label return = $18
+  .label sub = $1a
+  .label value = $18
+    // [161] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
+  // [161] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
+  ldx #0
+  // [161] phi utoa_append::value#2 = utoa_append::value#0 [phi:utoa_append->utoa_append::@1#1] -- register_copy 
+  // utoa_append::@1
+__b1:
+  // [162] if(utoa_append::value#2>=utoa_append::sub#0) goto utoa_append::@2 -- vwuz1_ge_vwuz2_then_la1 
+  lda.z sub+1
+  cmp.z value+1
+  bne !+
+  lda.z sub
+  cmp.z value
+  beq __b2
+!:
+  bcc __b2
+  // utoa_append::@3
+  // [163] *utoa_append::buffer#0 = DIGITS[utoa_append::digit#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
+  lda DIGITS,x
+  ldy #0
+  sta (buffer),y
+  // utoa_append::@return
+  // [164] return 
+  rts
+  // utoa_append::@2
+__b2:
+  // [165] utoa_append::digit#1 = ++ utoa_append::digit#2 -- vbuxx=_inc_vbuxx 
+  inx
+  // [166] utoa_append::value#1 = utoa_append::value#2 - utoa_append::sub#0 -- vwuz1=vwuz1_minus_vwuz2 
+  lda.z value
+  sec
+  sbc.z sub
+  sta.z value
+  lda.z value+1
+  sbc.z sub+1
+  sta.z value+1
+  // [161] phi from utoa_append::@2 to utoa_append::@1 [phi:utoa_append::@2->utoa_append::@1]
+  // [161] phi utoa_append::digit#2 = utoa_append::digit#1 [phi:utoa_append::@2->utoa_append::@1#0] -- register_copy 
+  // [161] phi utoa_append::value#2 = utoa_append::value#1 [phi:utoa_append::@2->utoa_append::@1#1] -- register_copy 
+  jmp __b1
 }
+
+    // code segment
+.segment Code
+  // printf_str
+/// Print a NUL-terminated string
+// void printf_str(__zp(8) void (*putc)(char), __zp($12) const char *s)
+printf_str: {
+
+    // constants
+
+    // variables
+
+  .label putc = $1a
+  .label s = $16
+    // [105] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
+  // [105] phi printf_str::s#3 = printf_str::s#4 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
+  // printf_str::@1
+__b1:
+  // [106] printf_str::c#1 = *printf_str::s#3 -- vbuaa=_deref_pbuz1 
+  ldy #0
+  lda (s),y
+  // [107] printf_str::s#0 = ++ printf_str::s#3 -- pbuz1=_inc_pbuz1 
+  inc.z s
+  bne !+
+  inc.z s+1
+!:
+  // [108] if(0!=printf_str::c#1) goto printf_str::@2 -- 0_neq_vbuaa_then_la1 
+  cmp #0
+  bne __b2
+  // printf_str::@return
+  // [109] return 
+  rts
+  // printf_str::@2
+__b2:
+  // [110] stackpush(char) = printf_str::c#1 -- _stackpushbyte_=vbuaa 
+  pha
+  // [111] callexecute *printf_str::putc#4  -- call__deref_pprz1 
+  jsr icall1
+  // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+  pla
+  jmp __b1
+icall1:
+  jmp (putc)
+}
+
+    // code segment
+.segment Code
+  // printf_sint
+// // Print a signed integer using a specific format
+// void printf_sint(void (*putc)(char), __zp(4) int value, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
+printf_sint: {
+
+    // constants
+  .label putc = cputc
+
+    // variables
+
+  .label value = $18
+    // [94] *((char *)&printf_buffer) = 0 -- _deref_pbuc1=vbuc2 
+  // Handle any sign
+  lda #0
+  sta printf_buffer
+  // [95] if(printf_sint::value#1<0) goto printf_sint::@1 -- vwsz1_lt_0_then_la1 
+  lda.z value+1
+  bmi __b1
+  // [98] phi from printf_sint printf_sint::@1 to printf_sint::@2 [phi:printf_sint/printf_sint::@1->printf_sint::@2]
+  // [98] phi printf_sint::value#4 = printf_sint::value#1 [phi:printf_sint/printf_sint::@1->printf_sint::@2#0] -- register_copy 
+  jmp __b2
+  // printf_sint::@1
+__b1:
+  // [96] printf_sint::value#0 = - printf_sint::value#1 -- vwsz1=_neg_vwsz1 
+  lda #0
+  sec
+  sbc.z value
+  sta.z value
+  lda #0
+  sbc.z value+1
+  sta.z value+1
+  // [97] *((char *)&printf_buffer) = '-' -- _deref_pbuc1=vbuc2 
+  lda #'-'
+  sta printf_buffer
+  // printf_sint::@2
+__b2:
+  // [99] utoa::value#1 = (unsigned int)printf_sint::value#4
+  // [100] call utoa
+  // [131] phi from printf_sint::@2 to utoa [phi:printf_sint::@2->utoa]
+  jsr utoa
+  // printf_sint::@3
+  // [101] printf_number_buffer::buffer_sign#0 = *((char *)&printf_buffer) -- vbuaa=_deref_pbuc1 
+  lda printf_buffer
+  // [102] call printf_number_buffer
+// Print using format
+  // [152] phi from printf_sint::@3 to printf_number_buffer [phi:printf_sint::@3->printf_number_buffer]
+  jsr printf_number_buffer
+  // printf_sint::@return
+  // [103] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // printf_number_buffer
+// Print the contents of the number buffer using a specific format.
+// This handles minimum length, zero-filling, and left/right justification from the format
+// void printf_number_buffer(void (*putc)(char), __register(A) char buffer_sign, char *buffer_digits, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
+printf_number_buffer: {
+
+    // constants
+  .label buffer_digits = printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+
+    // variables
+
+    // printf_number_buffer::@1
+  // [153] if(0==printf_number_buffer::buffer_sign#0) goto printf_number_buffer::@2 -- 0_eq_vbuaa_then_la1 
+  cmp #0
+  beq __b2
+  // printf_number_buffer::@3
+  // [154] stackpush(char) = printf_number_buffer::buffer_sign#0 -- _stackpushbyte_=vbuaa 
+  pha
+  // [155] callexecute cputc  -- call_vprc1 
+  jsr cputc
+  // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+  pla
+  // [157] phi from printf_number_buffer::@1 printf_number_buffer::@3 to printf_number_buffer::@2 [phi:printf_number_buffer::@1/printf_number_buffer::@3->printf_number_buffer::@2]
+  // printf_number_buffer::@2
+__b2:
+  // [158] call printf_str
+  // [104] phi from printf_number_buffer::@2 to printf_str [phi:printf_number_buffer::@2->printf_str]
+  // [104] phi printf_str::putc#4 = printf_sint::putc#0 [phi:printf_number_buffer::@2->printf_str#0] -- pprz1=pprc1 
+  lda #<printf_sint.putc
+  sta.z printf_str.putc
+  lda #>printf_sint.putc
+  sta.z printf_str.putc+1
+  // [104] phi printf_str::s#4 = printf_number_buffer::buffer_digits#0 [phi:printf_number_buffer::@2->printf_str#1] -- pbuz1=pbuc1 
+  lda #<buffer_digits
+  sta.z printf_str.s
+  lda #>buffer_digits
+  sta.z printf_str.s+1
+  jsr printf_str
+  // printf_number_buffer::@return
+  // [159] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // test_casting
+// void test_casting(__zp(4) int signed_short_value)
+test_casting: {
+
+    // constants
+
+    // variables
+
+  .label signed_short_value = $18
+    // [73] printf_sint::value#1 = test_casting::signed_short_value#0
+  // [74] call printf_sint
+  jsr printf_sint
+  // [75] phi from test_casting to test_casting::@1 [phi:test_casting->test_casting::@1]
+  // test_casting::@1
+  // [76] call printf_str
+  // [104] phi from test_casting::@1 to printf_str [phi:test_casting::@1->printf_str]
+  // [104] phi printf_str::putc#4 = &cputc [phi:test_casting::@1->printf_str#0] -- pprz1=pprc1 
+  lda #<cputc
+  sta.z printf_str.putc
+  lda #>cputc
+  sta.z printf_str.putc+1
+  // [104] phi printf_str::s#4 = test_casting::s [phi:test_casting::@1->printf_str#1] -- pbuz1=pbuc1 
+  lda #<s
+  sta.z printf_str.s
+  lda #>s
+  sta.z printf_str.s+1
+  jsr printf_str
+  // test_casting::@return
+  // [77] return 
+  rts
+.segment Data
+  s: .text @"\n"
+  .byte 0
+}
+
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+
+    // variables
+
+  .label signed_char_value = $1d
+    // [29] call clrscr
+  // [57] phi from main to clrscr [phi:main->clrscr]
+  jsr clrscr
+  // [30] phi from main to main::@1 [phi:main->main::@1]
+  // [30] phi main::signed_char_value#2 = -5 [phi:main->main::@1#0] -- vbsz1=vbsc1 
+  lda #-5
+  sta.z signed_char_value
+  // main::@1
+__b1:
+  // [31] if(main::signed_char_value#2!=0) goto main::@2 -- vbsz1_neq_0_then_la1 
+  lda.z signed_char_value
+  cmp #0
+  bne __b2
+  // main::@return
+  // [32] return 
+  rts
+  // main::@2
+__b2:
+  // [33] main::signed_char_value#1 = ++ main::signed_char_value#2 -- vbsz1=_inc_vbsz1 
+  inc.z signed_char_value
+  // [34] test_casting::signed_short_value#0 = main::signed_char_value#1 -- vwsz1=vbsz2 
+  lda.z signed_char_value
+  sta.z test_casting.signed_short_value
+  and #$80
+  beq !+
+  lda #$ff
+!:
+  sta.z test_casting.signed_short_value+1
+  // [35] call test_casting
+  jsr test_casting
+  // [30] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
+  // [30] phi main::signed_char_value#2 = main::signed_char_value#1 [phi:main::@2->main::@1#0] -- register_copy 
+  jmp __b1
+}
+
+    // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+
+    // constants
+
+    // variables
+
+    // __start::__init1
+  // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z conio_cursor_x
+  // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
+  sta.z conio_cursor_y
+  // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+  lda #<DEFAULT_SCREEN
+  sta.z conio_line_text
+  lda #>DEFAULT_SCREEN
+  sta.z conio_line_text+1
+  // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+  lda #<COLORRAM
+  sta.z conio_line_color
+  lda #>COLORRAM
+  sta.z conio_line_color+1
+  // [5] call conio_c64_init
+  jsr conio_c64_init
+  // [6] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  // __start::@1
+  // [7] call main
+  // [28] phi from __start::@1 to main [phi:__start::@1->main]
+  jsr main
+  // __start::@return
+  // [8] return 
+  rts
+}
+
+    // File Data Internal or Ignore
 .segment Data
   // The digits used for numbers
   DIGITS: .text "0123456789abcdef"
+.segment Data
   // Values of decimal digits
   RADIX_DECIMAL_VALUES: .word $2710, $3e8, $64, $a
+.segment Data
   // Buffer used for stringified number being printed
   printf_buffer: .fill SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER, 0
+

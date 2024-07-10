@@ -1,4 +1,0 @@
-__constant const char b = 'a'
-void main()
-__constant char * const screen = (char *) 1024
-

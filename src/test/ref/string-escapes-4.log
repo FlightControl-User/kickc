@@ -60,10 +60,7 @@ __constant char MSG1[] = "cAmElot"pm
 __constant char MSG2[] = "CAMELOT"su
 __constant char *SCREEN1 = (char *)$400
 __constant char *SCREEN2 = (char *)$428
-void __start()
-void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii
-void main()
 bool main::$1
 char main::i
 char main::i#0
@@ -109,6 +106,7 @@ Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
 Calls in [main] to chrout:6 
+Calls in [chrout] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [9] main::i#5 = main::i#1
@@ -150,9 +148,7 @@ chrout::@return: scope:[chrout]  from chrout
 
 
 VARIABLE REGISTER WEIGHTS
-void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii // 11.0
-void main()
 char main::i
 char main::i#1 // 22.0
 char main::i#2 // 13.2
@@ -163,12 +159,12 @@ Added variable chrout::petscii to live range equivalence class [ chrout::petscii
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ chrout::petscii ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ chrout::petscii ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 35.2
+Allocated to zp[1]:003 (0x03) [ chrout::petscii ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *) 53272) = $17 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] if(0!=MSG1[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [3] *SCREEN2 = CH [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] chrout::petscii = MSG1[main::i#2] [ main::i#2 chrout::petscii ] (  [ main::i#2 chrout::petscii ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN1[main::i#2] = MSG2[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
@@ -177,25 +173,22 @@ Statement [2] if(0!=MSG1[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 
 Statement [3] *SCREEN2 = CH [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] chrout::petscii = MSG1[main::i#2] [ main::i#2 chrout::petscii ] (  [ main::i#2 chrout::petscii ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN1[main::i#2] = MSG2[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ chrout::petscii ] : zp[1]:3 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ chrout::petscii ] : zp[1]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 35.2: zp[1]:2 [ main::i#2 main::i#1 ] 
-Uplift Scope [chrout] 11: zp[1]:3 [ chrout::petscii ] 
+Uplift Scope [main] 35.2: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
+Uplift Scope [chrout] 11: zp[1]:003 (0x03) [ chrout::petscii ] 
 Uplift Scope [] 
 
 Uplifting [main] best 766 combination reg byte x [ main::i#2 main::i#1 ] 
-Uplifting [chrout] best 766 combination zp[1]:3 [ chrout::petscii ] 
+Uplifting [chrout] best 766 combination zp[1]:003 (0x03) [ chrout::petscii ] 
 Uplifting [] best 766 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ chrout::petscii ]
-Uplifting [chrout] best 766 combination zp[1]:3 [ chrout::petscii ] 
-Allocated (was zp[1]:3) zp[1]:2 [ chrout::petscii ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ chrout::petscii ]
+Uplifting [chrout] best 766 combination zp[1]:003 (0x03) [ chrout::petscii ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ chrout::petscii ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test using some simple supported string escape
-// Uses \xnn to add chars by hex-code
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-4.prg", type="prg", segments="Program"]
@@ -205,14 +198,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape
+// Uses \xnn to add chars by hex-code
+  // Global constants and variables
+  // constants
 .encoding "screencode_upper"
-  .const CH = '\$de'
+  .label CH = '\$de'
   .label SCREEN1 = $400
   .label SCREEN2 = $428
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *) 53272) = $17 -- _deref_pbuc1=vbuc2 
     // Show mixed chars on screen
     lda #$17
@@ -259,9 +264,14 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__zp(2) volatile char petscii)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     .label petscii = 2
     // kickasm( uses chrout::petscii) {{ jsr $ffd2      }}
     jsr $ffd2
@@ -272,14 +282,16 @@ chrout: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .encoding "petscii_mixed"
   MSG1: .text "cAmElot"
   .byte 0
+.segment Data
 .encoding "screencode_upper"
   MSG2: .text "CAMELOT"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -302,23 +314,17 @@ __constant char MSG1[] = "cAmElot"pm
 __constant char MSG2[] = "CAMELOT"su
 __constant char *SCREEN1 = (char *) 1024
 __constant char *SCREEN2 = (char *) 1064
-void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // zp[1]:2 11.0
-void main()
+__loadstore volatile char chrout::petscii // zp[1]:002 (0x02) 11.0
 char main::i
 char main::i#1 // reg byte x 22.0
 char main::i#2 // reg byte x 13.2
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[1]:2 [ chrout::petscii ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 670
 
-  // File Comments
-// Test using some simple supported string escape
-// Uses \xnn to add chars by hex-code
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-4.prg", type="prg", segments="Program"]
@@ -328,14 +334,26 @@ Score: 670
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape
+// Uses \xnn to add chars by hex-code
+  // Global constants and variables
+  // constants
 .encoding "screencode_upper"
-  .const CH = '\$de'
+  .label CH = '\$de'
   .label SCREEN1 = $400
   .label SCREEN2 = $428
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *((char*)0xd018) = 0x17
     // [0] *((char *) 53272) = $17 -- _deref_pbuc1=vbuc2 
     // Show mixed chars on screen
@@ -380,9 +398,14 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__zp(2) volatile char petscii)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     .label petscii = 2
     // kickasm
     // kickasm( uses chrout::petscii) {{ jsr $ffd2      }}
@@ -393,12 +416,25 @@ chrout: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .encoding "petscii_mixed"
   MSG1: .text "cAmElot"
   .byte 0
+.segment Data
 .encoding "screencode_upper"
   MSG2: .text "CAMELOT"
   .byte 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore volatile char chrout::petscii // zp[1]:002 (0x02) 11.0
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 13.2
+
+zp[1]:002 (0x02) [ chrout::petscii ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

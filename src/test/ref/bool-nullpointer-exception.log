@@ -45,7 +45,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 bool framedone
 bool framedone#0
 bool framedone#1
@@ -59,7 +58,6 @@ bool framedone#6
 bool framedone#7
 bool framedone#8
 bool framedone#9
-void main()
 bool main::$0
 
 Alias framedone#1 = framedone#6 framedone#9 
@@ -94,6 +92,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -117,26 +116,23 @@ main::@2: scope:[main]  from main::@1 main::@2
 VARIABLE REGISTER WEIGHTS
 bool framedone
 bool framedone#1 // 50.5
-void main()
 
 Initial phi equivalence classes
 [ framedone#1 ]
 Complete equivalence classes
 [ framedone#1 ]
-Allocated zp[1]:2 [ framedone#1 ]
+Allocated to zp[1]:002 (0x02) [ framedone#1 ] // 50.5
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ framedone#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ framedone#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 50.5: zp[1]:2 [ framedone#1 ] 
+Uplift Scope [] 50.5: zp[1]:002 (0x02) [ framedone#1 ] 
 Uplift Scope [main] 
 
 Uplifting [] best 880 combination reg byte a [ framedone#1 ] 
 Uplifting [main] best 880 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Some bool code that causes a NullPointerException
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bool-nullpointer-exception.prg", type="prg", segments="Program"]
@@ -146,10 +142,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Some bool code that causes a NullPointerException
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi framedone#1 = true [phi:main->main::@1#0] -- vboaa=vboc1 
@@ -170,7 +177,8 @@ main: {
     bne __b1_from___b2
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -187,16 +195,13 @@ Succesful ASM optimization Pass5RelabelLongLabels
 FINAL SYMBOL TABLE
 bool framedone
 bool framedone#1 // reg byte a 50.5
-void main()
 
-reg byte a [ framedone#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 820
 
-  // File Comments
-// Some bool code that causes a NullPointerException
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bool-nullpointer-exception.prg", type="prg", segments="Program"]
@@ -206,10 +211,21 @@ Score: 820
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Some bool code that causes a NullPointerException
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi framedone#1 = true [phi:main->main::@1#0] -- vboaa=vboc1 
     lda #1
@@ -227,5 +243,14 @@ main: {
     bne __b1
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+bool framedone#1 // reg byte a 50.5
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

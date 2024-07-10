@@ -168,7 +168,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
 char *cur_line
 char *cur_line#0
 char *cur_line#1
@@ -190,7 +189,6 @@ char *cur_line#6
 char *cur_line#7
 char *cur_line#8
 char *cur_line#9
-void main()
 bool main::$2
 bool main::line1_$1
 char main::line1_$2
@@ -455,6 +453,7 @@ Adding NOP phi() at start of main::line1
 Adding NOP phi() at start of main::@4
 Adding NOP phi() at start of main::line2
 CALL GRAPH
+Calls in [main] to 
 
 Created 7 initial phi equivalence classes
 Coalesced [17] main::line2_i#6 = main::line2_i#1
@@ -538,7 +537,6 @@ char *cur_line#1 // 11.0
 char *cur_line#10 // 6.6000000000000005
 char *cur_line#15 // 6.6000000000000005
 char *cur_line#3 // 11.0
-void main()
 char main::line1_ch
 char main::line1_i
 char main::line1_i#1 // 22.0
@@ -589,23 +587,23 @@ Complete equivalence classes
 [ cur_line#10 cur_line#3 ]
 [ main::plot2_xpos#0 ]
 [ main::plot1_xpos#0 ]
-Allocated zp[2]:2 [ main::sc#2 main::sc#1 ]
-Allocated zp[1]:4 [ main::line1_i#2 main::line1_i#1 ]
-Allocated zp[1]:5 [ main::line2_i#2 main::line2_i#1 ]
-Allocated zp[1]:6 [ main::plot2_xpos#0 ]
-Allocated zp[1]:7 [ main::plot1_xpos#0 ]
-Allocated zp[2]:8 [ cur_line#15 cur_line#1 ]
-Allocated zp[2]:10 [ cur_line#10 cur_line#3 ]
-Allocated zp[2]:12 [ main::line1_pos#2 main::line1_pos#1 ]
-Allocated zp[2]:14 [ main::line2_pos#2 main::line2_pos#1 ]
+Allocated to zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] // 36.666666666666664
+Allocated to zp[1]:004 (0x04) [ main::line1_i#2 main::line1_i#1 ] // 27.5
+Allocated to zp[1]:005 (0x05) [ main::line2_i#2 main::line2_i#1 ] // 27.5
+Allocated to zp[1]:006 (0x06) [ main::plot2_xpos#0 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ main::plot1_xpos#0 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ cur_line#15 cur_line#1 ] // 17.6
+Allocated to zp[2]:010 (0x0a) [ cur_line#10 cur_line#3 ] // 17.6
+Allocated to zp[2]:012 (0x0c) [ main::line1_pos#2 main::line1_pos#1 ] // 15.583333333333332
+Allocated to zp[2]:014 (0x0e) [ main::line2_pos#2 main::line2_pos#1 ] // 15.583333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::sc#2<$400+$3e8) goto main::@2 [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a 
 Statement [11] cur_line#10[main::plot2_xpos#0] = main::line2_ch#0 [ main::line2_i#2 main::line2_pos#2 cur_line#10 ] (  [ main::line2_i#2 main::line2_pos#2 cur_line#10 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::line2_i#2 main::line2_i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::line2_i#2 main::line2_i#1 ]
 Statement [12] main::line2_pos#1 = main::line2_pos#2 + main::line2_xadd#0 [ main::line2_i#2 cur_line#10 main::line2_pos#1 ] (  [ main::line2_i#2 cur_line#10 main::line2_pos#1 ] { }  ) always clobbers reg byte a 
 Statement [13] cur_line#3 = cur_line#10 + $28 [ main::line2_i#2 main::line2_pos#1 cur_line#3 ] (  [ main::line2_i#2 main::line2_pos#1 cur_line#3 ] { }  ) always clobbers reg byte a 
 Statement [16] cur_line#15[main::plot1_xpos#0] = main::line1_ch#0 [ main::line1_i#2 main::line1_pos#2 cur_line#15 ] (  [ main::line1_i#2 main::line1_pos#2 cur_line#15 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::line1_i#2 main::line1_i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::line1_i#2 main::line1_i#1 ]
 Statement [17] main::line1_pos#1 = main::line1_pos#2 + main::line1_xadd#0 [ main::line1_i#2 cur_line#15 main::line1_pos#1 ] (  [ main::line1_i#2 cur_line#15 main::line1_pos#1 ] { }  ) always clobbers reg byte a 
 Statement [18] cur_line#1 = cur_line#15 + $28 [ main::line1_i#2 main::line1_pos#1 cur_line#1 ] (  [ main::line1_i#2 main::line1_pos#1 cur_line#1 ] { }  ) always clobbers reg byte a 
 Statement [20] *main::sc#2 = ' ' [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -617,32 +615,30 @@ Statement [16] cur_line#15[main::plot1_xpos#0] = main::line1_ch#0 [ main::line1_
 Statement [17] main::line1_pos#1 = main::line1_pos#2 + main::line1_xadd#0 [ main::line1_i#2 cur_line#15 main::line1_pos#1 ] (  [ main::line1_i#2 cur_line#15 main::line1_pos#1 ] { }  ) always clobbers reg byte a 
 Statement [18] cur_line#1 = cur_line#15 + $28 [ main::line1_i#2 main::line1_pos#1 cur_line#1 ] (  [ main::line1_i#2 main::line1_pos#1 cur_line#1 ] { }  ) always clobbers reg byte a 
 Statement [20] *main::sc#2 = ' ' [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::sc#2 main::sc#1 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ main::line1_i#2 main::line1_i#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[2]:12 [ main::line1_pos#2 main::line1_pos#1 ] : zp[2]:12 , 
-Potential registers zp[2]:8 [ cur_line#15 cur_line#1 ] : zp[2]:8 , 
-Potential registers zp[1]:5 [ main::line2_i#2 main::line2_i#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[2]:14 [ main::line2_pos#2 main::line2_pos#1 ] : zp[2]:14 , 
-Potential registers zp[2]:10 [ cur_line#10 cur_line#3 ] : zp[2]:10 , 
-Potential registers zp[1]:6 [ main::plot2_xpos#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::plot1_xpos#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ main::line1_i#2 main::line1_i#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[2]:012 (0x0c) [ main::line1_pos#2 main::line1_pos#1 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:008 (0x08) [ cur_line#15 cur_line#1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:005 (0x05) [ main::line2_i#2 main::line2_i#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[2]:014 (0x0e) [ main::line2_pos#2 main::line2_pos#1 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:010 (0x0a) [ cur_line#10 cur_line#3 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:006 (0x06) [ main::plot2_xpos#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::plot1_xpos#0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 36.67: zp[2]:2 [ main::sc#2 main::sc#1 ] 27.5: zp[1]:4 [ main::line1_i#2 main::line1_i#1 ] 27.5: zp[1]:5 [ main::line2_i#2 main::line2_i#1 ] 22: zp[1]:6 [ main::plot2_xpos#0 ] 22: zp[1]:7 [ main::plot1_xpos#0 ] 15.58: zp[2]:12 [ main::line1_pos#2 main::line1_pos#1 ] 15.58: zp[2]:14 [ main::line2_pos#2 main::line2_pos#1 ] 
-Uplift Scope [] 17.6: zp[2]:8 [ cur_line#15 cur_line#1 ] 17.6: zp[2]:10 [ cur_line#10 cur_line#3 ] 
+Uplift Scope [main] 36.67: zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] 27.5: zp[1]:004 (0x04) [ main::line1_i#2 main::line1_i#1 ] 27.5: zp[1]:005 (0x05) [ main::line2_i#2 main::line2_i#1 ] 22: zp[1]:006 (0x06) [ main::plot2_xpos#0 ] 22: zp[1]:007 (0x07) [ main::plot1_xpos#0 ] 15.58: zp[2]:012 (0x0c) [ main::line1_pos#2 main::line1_pos#1 ] 15.58: zp[2]:014 (0x0e) [ main::line2_pos#2 main::line2_pos#1 ] 
+Uplift Scope [] 17.6: zp[2]:008 (0x08) [ cur_line#15 cur_line#1 ] 17.6: zp[2]:010 (0x0a) [ cur_line#10 cur_line#3 ] 
 
-Uplifting [main] best 2352 combination zp[2]:2 [ main::sc#2 main::sc#1 ] reg byte x [ main::line1_i#2 main::line1_i#1 ] reg byte x [ main::line2_i#2 main::line2_i#1 ] reg byte y [ main::plot2_xpos#0 ] reg byte a [ main::plot1_xpos#0 ] zp[2]:12 [ main::line1_pos#2 main::line1_pos#1 ] zp[2]:14 [ main::line2_pos#2 main::line2_pos#1 ] 
+Uplifting [main] best 2352 combination zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] reg byte x [ main::line1_i#2 main::line1_i#1 ] reg byte x [ main::line2_i#2 main::line2_i#1 ] reg byte y [ main::plot2_xpos#0 ] reg byte a [ main::plot1_xpos#0 ] zp[2]:012 (0x0c) [ main::line1_pos#2 main::line1_pos#1 ] zp[2]:014 (0x0e) [ main::line2_pos#2 main::line2_pos#1 ] 
 Limited combination testing to 100 combinations of 144 possible.
-Uplifting [] best 2352 combination zp[2]:8 [ cur_line#15 cur_line#1 ] zp[2]:10 [ cur_line#10 cur_line#3 ] 
-Coalescing zero page register [ zp[2]:8 [ cur_line#15 cur_line#1 ] ] with [ zp[2]:2 [ main::sc#2 main::sc#1 ] ]
-Coalescing zero page register [ zp[2]:10 [ cur_line#10 cur_line#3 ] ] with [ zp[2]:12 [ main::line1_pos#2 main::line1_pos#1 ] ]
-Allocated (was zp[2]:8) zp[2]:2 [ cur_line#15 cur_line#1 main::sc#2 main::sc#1 ]
-Allocated (was zp[2]:10) zp[2]:4 [ cur_line#10 cur_line#3 main::line1_pos#2 main::line1_pos#1 ]
-Allocated (was zp[2]:14) zp[2]:6 [ main::line2_pos#2 main::line2_pos#1 ]
+Uplifting [] best 2352 combination zp[2]:008 (0x08) [ cur_line#15 cur_line#1 ] zp[2]:010 (0x0a) [ cur_line#10 cur_line#3 ] 
+Coalescing zero page register [ zp[2]:008 (0x08) [ cur_line#15 cur_line#1 ] ] with [ zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] ]
+Coalescing zero page register [ zp[2]:010 (0x0a) [ cur_line#10 cur_line#3 ] ] with [ zp[2]:012 (0x0c) [ main::line1_pos#2 main::line1_pos#1 ] ]
+Re-allocated zp[2]:008 (0x08) to zp[2]:002 (0x02) [ cur_line#15 cur_line#1 main::sc#2 main::sc#1 ] // 54.266666666666666
+Re-allocated zp[2]:010 (0x0a) to zp[2]:004 (0x04) [ cur_line#10 cur_line#3 main::line1_pos#2 main::line1_pos#1 ] // 33.18333333333334
+Re-allocated zp[2]:014 (0x0e) to zp[2]:006 (0x06) [ main::line2_pos#2 main::line2_pos#1 ] // 15.583333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Inline functions in two levels
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-function-level2.prg", type="prg", segments="Program"]
@@ -652,12 +648,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Inline functions in two levels
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label cur_line = 2
   .label cur_line_1 = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const line1_xpos = 2
     .const line1_xadd = $40
     .const line1_ysize = $a
@@ -666,6 +671,8 @@ main: {
     .const line2_xadd = $80
     .const line2_ysize = $f
     .const line2_ch = '.'
+    // variables
+    // variables-zero-page
     .label sc = 2
     .label line1_pos = 4
     .label line2_pos = 6
@@ -834,7 +841,8 @@ main: {
     // [1] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -868,19 +876,18 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 char *cur_line
-char *cur_line#1 // cur_line zp[2]:2 11.0
-char *cur_line#10 // cur_line_1 zp[2]:4 6.6000000000000005
-char *cur_line#15 // cur_line zp[2]:2 6.6000000000000005
-char *cur_line#3 // cur_line_1 zp[2]:4 11.0
-void main()
+char *cur_line#1 // cur_line zp[2]:002 (0x02) 11.0
+char *cur_line#10 // cur_line_1 zp[2]:004 (0x04) 6.6000000000000005
+char *cur_line#15 // cur_line zp[2]:002 (0x02) 6.6000000000000005
+char *cur_line#3 // cur_line_1 zp[2]:004 (0x04) 11.0
 char main::line1_ch
 __constant char main::line1_ch#0 = '*' // line1_ch
 char main::line1_i
 char main::line1_i#1 // reg byte x 22.0
 char main::line1_i#2 // reg byte x 5.5
 unsigned int main::line1_pos
-unsigned int main::line1_pos#1 // line1_pos zp[2]:4 7.333333333333333
-unsigned int main::line1_pos#2 // line1_pos zp[2]:4 8.25
+unsigned int main::line1_pos#1 // line1_pos zp[2]:004 (0x04) 7.333333333333333
+unsigned int main::line1_pos#2 // line1_pos zp[2]:004 (0x04) 8.25
 char main::line1_xadd
 __constant char main::line1_xadd#0 = $40 // line1_xadd
 char main::line1_xpos
@@ -893,8 +900,8 @@ char main::line2_i
 char main::line2_i#1 // reg byte x 22.0
 char main::line2_i#2 // reg byte x 5.5
 unsigned int main::line2_pos
-unsigned int main::line2_pos#1 // line2_pos zp[2]:6 7.333333333333333
-unsigned int main::line2_pos#2 // line2_pos zp[2]:6 8.25
+unsigned int main::line2_pos#1 // line2_pos zp[2]:006 (0x06) 7.333333333333333
+unsigned int main::line2_pos#2 // line2_pos zp[2]:006 (0x06) 8.25
 char main::line2_xadd
 __constant char main::line2_xadd#0 = $80 // line2_xadd
 char main::line2_xpos
@@ -908,23 +915,15 @@ char main::plot2_ch
 char main::plot2_xpos
 char main::plot2_xpos#0 // reg byte y 22.0
 char *main::sc
-char *main::sc#1 // sc zp[2]:2 22.0
-char *main::sc#2 // sc zp[2]:2 14.666666666666666
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 14.666666666666666
 
-reg byte x [ main::line1_i#2 main::line1_i#1 ]
-zp[2]:2 [ cur_line#15 cur_line#1 main::sc#2 main::sc#1 ]
-reg byte x [ main::line2_i#2 main::line2_i#1 ]
-zp[2]:6 [ main::line2_pos#2 main::line2_pos#1 ]
-zp[2]:4 [ cur_line#10 cur_line#3 main::line1_pos#2 main::line1_pos#1 ]
-reg byte y [ main::plot2_xpos#0 ]
-reg byte a [ main::plot1_xpos#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2106
 
-  // File Comments
-// Inline functions in two levels
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-function-level2.prg", type="prg", segments="Program"]
@@ -934,12 +933,21 @@ Score: 2106
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Inline functions in two levels
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label cur_line = 2
   .label cur_line_1 = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const line1_xpos = 2
     .const line1_xadd = $40
     .const line1_ysize = $a
@@ -948,6 +956,8 @@ main: {
     .const line2_xadd = $80
     .const line2_ysize = $f
     .const line2_ch = '.'
+    // variables
+    // variables-zero-page
     .label sc = 2
     .label line1_pos = 4
     .label line2_pos = 6
@@ -1107,5 +1117,32 @@ main: {
     // [1] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char *cur_line#1 // cur_line zp[2]:002 (0x02) 11.0
+char *cur_line#10 // cur_line_1 zp[2]:004 (0x04) 6.6000000000000005
+char *cur_line#15 // cur_line zp[2]:002 (0x02) 6.6000000000000005
+char *cur_line#3 // cur_line_1 zp[2]:004 (0x04) 11.0
+char main::line1_i#1 // reg byte x 22.0
+char main::line1_i#2 // reg byte x 5.5
+unsigned int main::line1_pos#1 // line1_pos zp[2]:004 (0x04) 7.333333333333333
+unsigned int main::line1_pos#2 // line1_pos zp[2]:004 (0x04) 8.25
+char main::line2_i#1 // reg byte x 22.0
+char main::line2_i#2 // reg byte x 5.5
+unsigned int main::line2_pos#1 // line2_pos zp[2]:006 (0x06) 7.333333333333333
+unsigned int main::line2_pos#2 // line2_pos zp[2]:006 (0x06) 8.25
+char main::plot1_xpos#0 // reg byte a 22.0
+char main::plot2_xpos#0 // reg byte y 22.0
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 14.666666666666666
+
+zp[2]:002 (0x02) [ cur_line#15 cur_line#1 main::sc#2 main::sc#1 ]
+zp[2]:006 (0x06) [ main::line2_pos#2 main::line2_pos#1 ]
+zp[2]:004 (0x04) [ cur_line#10 cur_line#3 main::line1_pos#2 main::line1_pos#1 ]
+
+Maximum zeropage register consumed: 6 (0x6)
+
 

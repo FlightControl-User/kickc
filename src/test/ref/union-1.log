@@ -29,9 +29,7 @@ __constant char OFFSET_UNION_DATA_B = 0
 __constant char OFFSET_UNION_DATA_W = 0
 __constant char * const SCREEN = (char *)$400
 __constant char WORD = 1
-void __start()
 __loadstore struct Jig jig = {}
-void main()
 
 Adding number conversion cast (unumber) $4d2 in *((unsigned int *)(union Data *)&jig+OFFSET_STRUCT_JIG_DATA+OFFSET_UNION_DATA_W) = $4d2
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *((char *)&jig+OFFSET_STRUCT_JIG_TYPE)
@@ -65,6 +63,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -85,13 +84,12 @@ main::@return: scope:[main]  from main
 
 VARIABLE REGISTER WEIGHTS
 __loadstore struct Jig jig = {}
-void main()
 
 Initial phi equivalence classes
 Added variable jig to live range equivalence class [ jig ]
 Complete equivalence classes
 [ jig ]
-Allocated mem[3] [ jig ]
+Allocated to mem[3] [ jig ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)&jig) = WORD [ jig ] (  [ jig ] { }  ) always clobbers reg byte a 
 Statement [1] *((unsigned int *)(union Data *)&jig+OFFSET_STRUCT_JIG_DATA) = $4d2 [ jig ] (  [ jig ] { }  ) always clobbers reg byte a 
@@ -113,8 +111,6 @@ Uplifting [main] best 43 combination
 Uplifting [] best 43 combination mem[3] [ jig ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal union with C-Standard behavior - union nested inside struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-1.prg", type="prg", segments="Program"]
@@ -124,14 +120,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const WORD = 1
-  .const OFFSET_STRUCT_JIG_DATA = 1
-  .const SIZEOF_STRUCT_JIG = 3
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union nested inside struct
+  // Global constants and variables
+  // constants
+  .label WORD = 1
+  .label OFFSET_STRUCT_JIG_DATA = 1
+  .label SIZEOF_STRUCT_JIG = 3
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *)&jig) = WORD -- _deref_pbuc1=vbuc2 
     lda #WORD
     sta jig
@@ -152,9 +159,10 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   jig: .fill SIZEOF_STRUCT_JIG, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -168,16 +176,13 @@ __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_STRUCT_JIG = 3
 __constant char WORD = 1
 __loadstore struct Jig jig = {} // mem[3]
-void main()
 
-mem[3] [ jig ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 40
 
-  // File Comments
-// Minimal union with C-Standard behavior - union nested inside struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-1.prg", type="prg", segments="Program"]
@@ -187,14 +192,25 @@ Score: 40
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const WORD = 1
-  .const OFFSET_STRUCT_JIG_DATA = 1
-  .const SIZEOF_STRUCT_JIG = 3
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union nested inside struct
+  // Global constants and variables
+  // constants
+  .label WORD = 1
+  .label OFFSET_STRUCT_JIG_DATA = 1
+  .label SIZEOF_STRUCT_JIG = 3
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // jig.type = WORD
     // [0] *((char *)&jig) = WORD -- _deref_pbuc1=vbuc2 
     lda #WORD
@@ -218,7 +234,15 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   jig: .fill SIZEOF_STRUCT_JIG, 0
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

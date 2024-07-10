@@ -1,5 +1,0 @@
-__constant char * const SCREEN = (char *) 1024
-void main()
-__loadstore volatile struct $0 y = { x: 1, z: 2 } // mem[2]
-
-mem[2] [ y ]

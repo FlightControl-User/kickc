@@ -24,8 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 unsigned int main::$0
 __constant char * const main::PTR = (char *)$9ffe
 __constant char * const main::SCREEN = (char *)$400
@@ -52,6 +50,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Inlining Noop Cast [3] main::ptr#0 = (char *)main::$0 keeping main::ptr#0
 Successful SSA optimization Pass2NopCastInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -71,7 +70,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char *main::ptr
 unsigned int main::ptr#0 // 2.0
 
@@ -79,26 +77,22 @@ Initial phi equivalence classes
 Added variable main::ptr#0 to live range equivalence class [ main::ptr#0 ]
 Complete equivalence classes
 [ main::ptr#0 ]
-Allocated zp[2]:2 [ main::ptr#0 ]
+Allocated to zp[2]:002 (0x02) [ main::ptr#0 ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *main::PTR = byte0 main::STRING [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(main::PTR+1) = byte1 main::STRING [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] main::ptr#0 = *(main::PTR+1) w= *main::PTR [ main::ptr#0 ] (  [ main::ptr#0 ] { }  ) always clobbers reg byte a 
 Statement [3] *main::SCREEN = *((char *)main::ptr#0) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::ptr#0 ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ main::ptr#0 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 2: zp[2]:2 [ main::ptr#0 ] 
+Uplift Scope [main] 2: zp[2]:002 (0x02) [ main::ptr#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 46 combination zp[2]:2 [ main::ptr#0 ] 
+Uplifting [main] best 46 combination zp[2]:002 (0x02) [ main::ptr#0 ] 
 Uplifting [] best 46 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test assigning address of inline string to pointer
-// The result should be an labelled .text in the ASM
-// Erroneously tries to inline the string completely leading to a CompileError
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-string-3.prg", type="prg", segments="Program"]
@@ -108,12 +102,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test assigning address of inline string to pointer
+// The result should be an labelled .text in the ASM
+// Erroneously tries to inline the string completely leading to a CompileError
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label PTR = $9ffe
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // [0] *main::PTR = byte0 main::STRING -- _deref_pbuc1=vbuc2 
     lda #<STRING
@@ -138,7 +145,8 @@ main: {
   .segment Data
     STRING: .text "camelot"
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -149,23 +157,18 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant char * const main::PTR = (char *) 40958
 __constant char * const main::SCREEN = (char *) 1024
 __constant const char main::STRING[] = "camelot"z
 char *main::ptr
-unsigned int main::ptr#0 // ptr zp[2]:2 2.0
+unsigned int main::ptr#0 // ptr zp[2]:002 (0x02) 2.0
 
-zp[2]:2 [ main::ptr#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 39
 
-  // File Comments
-// Test assigning address of inline string to pointer
-// The result should be an labelled .text in the ASM
-// Erroneously tries to inline the string completely leading to a CompileError
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-string-3.prg", type="prg", segments="Program"]
@@ -175,12 +178,25 @@ Score: 39
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test assigning address of inline string to pointer
+// The result should be an labelled .text in the ASM
+// Erroneously tries to inline the string completely leading to a CompileError
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label PTR = $9ffe
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // *PTR = BYTE0(STRING)
     // [0] *main::PTR = byte0 main::STRING -- _deref_pbuc1=vbuc2 
@@ -207,5 +223,15 @@ main: {
   .segment Data
     STRING: .text "camelot"
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+unsigned int main::ptr#0 // ptr zp[2]:002 (0x02) 2.0
+
+zp[2]:002 (0x02) [ main::ptr#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

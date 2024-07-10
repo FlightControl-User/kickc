@@ -292,9 +292,7 @@ __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
 __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
 __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
 __constant char * const RASTER = (char *)$d012
-void __start()
 __constant const char keyboard_char_keycodes[] = { KEY_AT, KEY_A, KEY_B, KEY_C, KEY_D, KEY_E, KEY_F, KEY_G, KEY_H, KEY_I, KEY_J, KEY_K, KEY_L, KEY_M, KEY_N, KEY_O, KEY_P, KEY_Q, KEY_R, KEY_S, KEY_T, KEY_U, KEY_V, KEY_W, KEY_X, KEY_Y, KEY_Z, $3f, KEY_POUND, $3f, KEY_ARROW_UP, KEY_ARROW_LEFT, KEY_SPACE, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, KEY_ASTERISK, KEY_PLUS, KEY_COMMA, KEY_MINUS, KEY_DOT, KEY_SLASH, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_COLON, KEY_SEMICOLON, $3f, KEY_EQUALS, $3f, $3f }
-char keyboard_get_keycode(char ch)
 char keyboard_get_keycode::ch
 char keyboard_get_keycode::ch#0
 char keyboard_get_keycode::ch#1
@@ -304,8 +302,6 @@ char keyboard_get_keycode::return#1
 char keyboard_get_keycode::return#2
 char keyboard_get_keycode::return#3
 char keyboard_get_keycode::return#4
-void keyboard_init()
-char keyboard_key_pressed(char key)
 char keyboard_key_pressed::$2
 char keyboard_key_pressed::$3
 char keyboard_key_pressed::colidx
@@ -323,7 +319,6 @@ char keyboard_key_pressed::return#4
 char keyboard_key_pressed::rowidx
 char keyboard_key_pressed::rowidx#0
 __constant char keyboard_matrix_col_bitmask[8] = { 1, 2, 4, 8, $10, $20, $40, $80 }
-char keyboard_matrix_read(char rowid)
 char keyboard_matrix_read::return
 char keyboard_matrix_read::return#0
 char keyboard_matrix_read::return#1
@@ -339,7 +334,6 @@ char keyboard_matrix_read::rowid#0
 char keyboard_matrix_read::rowid#1
 char keyboard_matrix_read::rowid#2
 __constant char keyboard_matrix_row_bitmask[8] = { $fe, $fd, $fb, $f7, $ef, $df, $bf, $7f }
-void main()
 bool main::$1
 char *main::$10
 bool main::$12
@@ -610,6 +604,9 @@ Adding NOP phi() at start of main::@4
 Adding NOP phi() at start of main::@6
 CALL GRAPH
 Calls in [main] to keyboard_init:4 keyboard_matrix_read:12 keyboard_get_keycode:29 keyboard_key_pressed:34 
+Calls in [keyboard_init] to 
+Calls in [keyboard_matrix_read] to 
+Calls in [keyboard_get_keycode] to 
 Calls in [keyboard_key_pressed] to keyboard_matrix_read:75 
 
 Created 10 initial phi equivalence classes
@@ -795,14 +792,11 @@ keyboard_key_pressed::@return: scope:[keyboard_key_pressed]  from keyboard_key_p
 
 
 VARIABLE REGISTER WEIGHTS
-char keyboard_get_keycode(char ch)
 char keyboard_get_keycode::ch
 char keyboard_get_keycode::ch#0 // 1102.0
 char keyboard_get_keycode::return
 char keyboard_get_keycode::return#0 // 367.33333333333337
 char keyboard_get_keycode::return#2 // 202.0
-void keyboard_init()
-char keyboard_key_pressed(char key)
 char keyboard_key_pressed::$2 // 2002.0
 char keyboard_key_pressed::colidx
 char keyboard_key_pressed::colidx#0 // 333.6666666666667
@@ -813,7 +807,6 @@ char keyboard_key_pressed::return#0 // 367.33333333333337
 char keyboard_key_pressed::return#2 // 202.0
 char keyboard_key_pressed::rowidx
 char keyboard_key_pressed::rowidx#0 // 2002.0
-char keyboard_matrix_read(char rowid)
 char keyboard_matrix_read::return
 char keyboard_matrix_read::return#0 // 2775.75
 char keyboard_matrix_read::return#2 // 2002.0
@@ -823,7 +816,6 @@ char keyboard_matrix_read::rowid
 char keyboard_matrix_read::rowid#0 // 2002.0
 char keyboard_matrix_read::rowid#1 // 202.0
 char keyboard_matrix_read::rowid#2 // 11103.0
-void main()
 char main::$14 // 202.0
 char main::$4 // 2002.0
 char main::ch
@@ -905,48 +897,48 @@ Complete equivalence classes
 [ keyboard_matrix_read::return#2 ]
 [ keyboard_key_pressed::$2 ]
 [ keyboard_key_pressed::return#0 ]
-Allocated zp[1]:2 [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ]
-Allocated zp[1]:3 [ keyboard_matrix_read::return#0 ]
-Allocated zp[1]:4 [ main::col#2 main::col#1 ]
-Allocated zp[1]:5 [ main::$4 ]
-Allocated zp[1]:6 [ keyboard_key_pressed::rowidx#0 ]
-Allocated zp[1]:7 [ keyboard_matrix_read::return#2 ]
-Allocated zp[1]:8 [ keyboard_key_pressed::$2 ]
-Allocated zp[1]:9 [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ]
-Allocated zp[1]:10 [ keyboard_get_keycode::ch#0 ]
-Allocated zp[1]:11 [ keyboard_key_pressed::key#0 ]
-Allocated zp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
-Allocated zp[1]:13 [ keyboard_get_keycode::return#0 ]
-Allocated zp[1]:14 [ keyboard_key_pressed::return#0 ]
-Allocated zp[1]:15 [ keyboard_key_pressed::colidx#0 ]
-Allocated zp[2]:16 [ main::screen#13 main::screen#1 ]
-Allocated zp[1]:18 [ keyboard_matrix_read::return#3 ]
-Allocated zp[1]:19 [ keyboard_get_keycode::return#2 ]
-Allocated zp[1]:20 [ keyboard_key_pressed::return#2 ]
-Allocated zp[1]:21 [ main::$14 ]
-Allocated zp[1]:22 [ main::ch#2 main::ch#1 ]
-Allocated zp[1]:23 [ main::row#2 main::row#1 ]
-Allocated zp[1]:24 [ main::key#0 ]
-Allocated zp[2]:25 [ main::sc#2 main::sc#1 ]
-Allocated zp[2]:27 [ main::screen#2 ]
+Allocated to zp[1]:002 (0x02) [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ] // 13307.0
+Allocated to zp[1]:003 (0x03) [ keyboard_matrix_read::return#0 ] // 2775.75
+Allocated to zp[1]:004 (0x04) [ main::col#2 main::col#1 ] // 2168.8333333333335
+Allocated to zp[1]:005 (0x05) [ main::$4 ] // 2002.0
+Allocated to zp[1]:006 (0x06) [ keyboard_key_pressed::rowidx#0 ] // 2002.0
+Allocated to zp[1]:007 (0x07) [ keyboard_matrix_read::return#2 ] // 2002.0
+Allocated to zp[1]:008 (0x08) [ keyboard_key_pressed::$2 ] // 2002.0
+Allocated to zp[1]:009 (0x09) [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] // 1490.1333333333332
+Allocated to zp[1]:010 (0x0a) [ keyboard_get_keycode::ch#0 ] // 1102.0
+Allocated to zp[1]:011 (0x0b) [ keyboard_key_pressed::key#0 ] // 1051.5
+Allocated to zp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] // 765.9166666666666
+Allocated to zp[1]:013 (0x0d) [ keyboard_get_keycode::return#0 ] // 367.33333333333337
+Allocated to zp[1]:014 (0x0e) [ keyboard_key_pressed::return#0 ] // 367.33333333333337
+Allocated to zp[1]:015 (0x0f) [ keyboard_key_pressed::colidx#0 ] // 333.6666666666667
+Allocated to zp[2]:016 (0x10) [ main::screen#13 main::screen#1 ] // 240.53846153846155
+Allocated to zp[1]:018 (0x12) [ keyboard_matrix_read::return#3 ] // 202.0
+Allocated to zp[1]:019 (0x13) [ keyboard_get_keycode::return#2 ] // 202.0
+Allocated to zp[1]:020 (0x14) [ keyboard_key_pressed::return#2 ] // 202.0
+Allocated to zp[1]:021 (0x15) [ main::$14 ] // 202.0
+Allocated to zp[1]:022 (0x16) [ main::ch#2 main::ch#1 ] // 180.35714285714286
+Allocated to zp[1]:023 (0x17) [ main::row#2 main::row#1 ] // 173.14285714285714
+Allocated to zp[1]:024 (0x18) [ main::key#0 ] // 151.5
+Allocated to zp[2]:025 (0x19) [ main::sc#2 main::sc#1 ] // 36.666666666666664
+Allocated to zp[2]:027 (0x1b) [ main::screen#2 ] // 10.142857142857142
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::sc#2<$400+$3e8) goto main::@2 [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a 
 Statement [5] if(*RASTER!=$ff) goto main::@4 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [14] main::screen#13[main::col#2] = '0' [ main::row#2 main::screen#13 main::row_pressed_bits#2 main::col#2 ] (  [ main::row#2 main::screen#13 main::row_pressed_bits#2 main::col#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:23 [ main::row#2 main::row#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::col#2 main::col#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:023 (0x17) [ main::row#2 main::row#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::col#2 main::col#1 ]
 Statement [18] main::screen#1 = main::screen#13 + $28 [ main::row#2 main::screen#1 ] (  [ main::row#2 main::screen#1 ] { }  ) always clobbers reg byte a 
 Statement [21] main::screen#2 = main::screen#1 + $28 [ main::screen#2 ] (  [ main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [39] main::screen#2[main::i#4] = ' ' [ main::screen#2 main::i#4 ] (  [ main::screen#2 main::i#4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
 Statement [42] main::screen#13[main::col#2] = '1' [ main::row#2 main::screen#13 main::row_pressed_bits#2 main::col#2 ] (  [ main::row#2 main::screen#13 main::row_pressed_bits#2 main::col#2 ] { }  ) always clobbers reg byte a 
 Statement [43] *main::sc#2 = ' ' [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [45] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR) = $ff [ ] ( keyboard_init:4 [ ] { }  ) always clobbers reg byte a 
 Statement [46] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR) = 0 [ ] ( keyboard_init:4 [ ] { }  ) always clobbers reg byte a 
 Statement [49] *((char *)CIA1) = keyboard_matrix_row_bitmask[keyboard_matrix_read::rowid#2] [ ] ( keyboard_matrix_read:8 [ main::row#2 main::screen#13 ] { { keyboard_matrix_read::rowid#1 = keyboard_matrix_read::rowid#2 main::row#2 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#3 } }  keyboard_key_pressed:29::keyboard_matrix_read:57 [ main::screen#2 main::ch#2 main::i#3 keyboard_key_pressed::colidx#0 ] { { keyboard_key_pressed::key#0 = main::key#0 } { keyboard_key_pressed::return#0 = keyboard_key_pressed::return#2 } { keyboard_matrix_read::rowid#0 = keyboard_matrix_read::rowid#2 keyboard_key_pressed::rowidx#0 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ main::ch#2 main::ch#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ keyboard_key_pressed::colidx#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ main::ch#2 main::ch#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ keyboard_key_pressed::colidx#0 ]
 Statement [50] keyboard_matrix_read::return#0 = ~ *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B) [ keyboard_matrix_read::return#0 ] ( keyboard_matrix_read:8 [ main::row#2 main::screen#13 keyboard_matrix_read::return#0 ] { { keyboard_matrix_read::rowid#1 = keyboard_matrix_read::rowid#2 main::row#2 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#3 } }  keyboard_key_pressed:29::keyboard_matrix_read:57 [ main::screen#2 main::ch#2 main::i#3 keyboard_key_pressed::colidx#0 keyboard_matrix_read::return#0 ] { { keyboard_key_pressed::key#0 = main::key#0 } { keyboard_key_pressed::return#0 = keyboard_key_pressed::return#2 } { keyboard_matrix_read::rowid#0 = keyboard_matrix_read::rowid#2 keyboard_key_pressed::rowidx#0 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#2 } }  ) always clobbers reg byte a 
 Statement [55] keyboard_key_pressed::rowidx#0 = keyboard_key_pressed::key#0 >> 3 [ keyboard_key_pressed::colidx#0 keyboard_key_pressed::rowidx#0 ] ( keyboard_key_pressed:29 [ main::screen#2 main::ch#2 main::i#3 keyboard_key_pressed::colidx#0 keyboard_key_pressed::rowidx#0 ] { { keyboard_key_pressed::key#0 = main::key#0 } { keyboard_key_pressed::return#0 = keyboard_key_pressed::return#2 } { keyboard_matrix_read::rowid#0 = keyboard_matrix_read::rowid#2 keyboard_key_pressed::rowidx#0 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#2 } }  ) always clobbers reg byte a 
 Statement [2] if(main::sc#2<$400+$3e8) goto main::@2 [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a 
@@ -964,36 +956,36 @@ Statement [46] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR) = 0 [ ] ( ke
 Statement [49] *((char *)CIA1) = keyboard_matrix_row_bitmask[keyboard_matrix_read::rowid#2] [ ] ( keyboard_matrix_read:8 [ main::row#2 main::screen#13 ] { { keyboard_matrix_read::rowid#1 = keyboard_matrix_read::rowid#2 main::row#2 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#3 } }  keyboard_key_pressed:29::keyboard_matrix_read:57 [ main::screen#2 main::ch#2 main::i#3 keyboard_key_pressed::colidx#0 ] { { keyboard_key_pressed::key#0 = main::key#0 } { keyboard_key_pressed::return#0 = keyboard_key_pressed::return#2 } { keyboard_matrix_read::rowid#0 = keyboard_matrix_read::rowid#2 keyboard_key_pressed::rowidx#0 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#2 } }  ) always clobbers reg byte a 
 Statement [50] keyboard_matrix_read::return#0 = ~ *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B) [ keyboard_matrix_read::return#0 ] ( keyboard_matrix_read:8 [ main::row#2 main::screen#13 keyboard_matrix_read::return#0 ] { { keyboard_matrix_read::rowid#1 = keyboard_matrix_read::rowid#2 main::row#2 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#3 } }  keyboard_key_pressed:29::keyboard_matrix_read:57 [ main::screen#2 main::ch#2 main::i#3 keyboard_key_pressed::colidx#0 keyboard_matrix_read::return#0 ] { { keyboard_key_pressed::key#0 = main::key#0 } { keyboard_key_pressed::return#0 = keyboard_key_pressed::return#2 } { keyboard_matrix_read::rowid#0 = keyboard_matrix_read::rowid#2 keyboard_key_pressed::rowidx#0 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#2 } }  ) always clobbers reg byte a 
 Statement [55] keyboard_key_pressed::rowidx#0 = keyboard_key_pressed::key#0 >> 3 [ keyboard_key_pressed::colidx#0 keyboard_key_pressed::rowidx#0 ] ( keyboard_key_pressed:29 [ main::screen#2 main::ch#2 main::i#3 keyboard_key_pressed::colidx#0 keyboard_key_pressed::rowidx#0 ] { { keyboard_key_pressed::key#0 = main::key#0 } { keyboard_key_pressed::return#0 = keyboard_key_pressed::return#2 } { keyboard_matrix_read::rowid#0 = keyboard_matrix_read::rowid#2 keyboard_key_pressed::rowidx#0 } { keyboard_matrix_read::return#0 = keyboard_matrix_read::return#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:25 [ main::sc#2 main::sc#1 ] : zp[2]:25 , 
-Potential registers zp[1]:23 [ main::row#2 main::row#1 ] : zp[1]:23 , reg byte x , reg byte y , 
-Potential registers zp[2]:16 [ main::screen#13 main::screen#1 ] : zp[2]:16 , 
-Potential registers zp[1]:9 [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] : zp[1]:9 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::col#2 main::col#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ main::ch#2 main::ch#1 ] : zp[1]:22 , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] : zp[1]:12 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ keyboard_matrix_read::return#3 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$4 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:27 [ main::screen#2 ] : zp[2]:27 , 
-Potential registers zp[1]:10 [ keyboard_get_keycode::ch#0 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ keyboard_get_keycode::return#2 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:24 [ main::key#0 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ keyboard_key_pressed::key#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:20 [ keyboard_key_pressed::return#2 ] : zp[1]:20 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:21 [ main::$14 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ keyboard_matrix_read::return#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ keyboard_get_keycode::return#0 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ keyboard_key_pressed::colidx#0 ] : zp[1]:15 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ keyboard_key_pressed::rowidx#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ keyboard_matrix_read::return#2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ keyboard_key_pressed::$2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ keyboard_key_pressed::return#0 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:025 (0x19) [ main::sc#2 main::sc#1 ] : zp[2]:025 (0x19) , 
+Potential registers zp[1]:023 (0x17) [ main::row#2 main::row#1 ] : zp[1]:023 (0x17) , reg byte x , reg byte y , 
+Potential registers zp[2]:016 (0x10) [ main::screen#13 main::screen#1 ] : zp[2]:016 (0x10) , 
+Potential registers zp[1]:009 (0x09) [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] : zp[1]:009 (0x09) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::col#2 main::col#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ main::ch#2 main::ch#1 ] : zp[1]:022 (0x16) , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ keyboard_matrix_read::return#3 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$4 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:027 (0x1b) [ main::screen#2 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[1]:010 (0x0a) [ keyboard_get_keycode::ch#0 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:019 (0x13) [ keyboard_get_keycode::return#2 ] : zp[1]:019 (0x13) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:024 (0x18) [ main::key#0 ] : zp[1]:024 (0x18) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ keyboard_key_pressed::key#0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:020 (0x14) [ keyboard_key_pressed::return#2 ] : zp[1]:020 (0x14) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:021 (0x15) [ main::$14 ] : zp[1]:021 (0x15) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ keyboard_matrix_read::return#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ keyboard_get_keycode::return#0 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ keyboard_key_pressed::colidx#0 ] : zp[1]:015 (0x0f) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ keyboard_key_pressed::rowidx#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ keyboard_matrix_read::return#2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ keyboard_key_pressed::$2 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ keyboard_key_pressed::return#0 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [keyboard_matrix_read] 13,307: zp[1]:2 [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ] 2,775.75: zp[1]:3 [ keyboard_matrix_read::return#0 ] 2,002: zp[1]:7 [ keyboard_matrix_read::return#2 ] 202: zp[1]:18 [ keyboard_matrix_read::return#3 ] 
-Uplift Scope [main] 2,168.83: zp[1]:4 [ main::col#2 main::col#1 ] 2,002: zp[1]:5 [ main::$4 ] 1,490.13: zp[1]:9 [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] 765.92: zp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] 240.54: zp[2]:16 [ main::screen#13 main::screen#1 ] 202: zp[1]:21 [ main::$14 ] 180.36: zp[1]:22 [ main::ch#2 main::ch#1 ] 173.14: zp[1]:23 [ main::row#2 main::row#1 ] 151.5: zp[1]:24 [ main::key#0 ] 36.67: zp[2]:25 [ main::sc#2 main::sc#1 ] 10.14: zp[2]:27 [ main::screen#2 ] 
-Uplift Scope [keyboard_key_pressed] 2,002: zp[1]:6 [ keyboard_key_pressed::rowidx#0 ] 2,002: zp[1]:8 [ keyboard_key_pressed::$2 ] 1,051.5: zp[1]:11 [ keyboard_key_pressed::key#0 ] 367.33: zp[1]:14 [ keyboard_key_pressed::return#0 ] 333.67: zp[1]:15 [ keyboard_key_pressed::colidx#0 ] 202: zp[1]:20 [ keyboard_key_pressed::return#2 ] 
-Uplift Scope [keyboard_get_keycode] 1,102: zp[1]:10 [ keyboard_get_keycode::ch#0 ] 367.33: zp[1]:13 [ keyboard_get_keycode::return#0 ] 202: zp[1]:19 [ keyboard_get_keycode::return#2 ] 
+Uplift Scope [keyboard_matrix_read] 13,307: zp[1]:002 (0x02) [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ] 2,775.75: zp[1]:003 (0x03) [ keyboard_matrix_read::return#0 ] 2,002: zp[1]:007 (0x07) [ keyboard_matrix_read::return#2 ] 202: zp[1]:018 (0x12) [ keyboard_matrix_read::return#3 ] 
+Uplift Scope [main] 2,168.83: zp[1]:004 (0x04) [ main::col#2 main::col#1 ] 2,002: zp[1]:005 (0x05) [ main::$4 ] 1,490.13: zp[1]:009 (0x09) [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] 765.92: zp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] 240.54: zp[2]:016 (0x10) [ main::screen#13 main::screen#1 ] 202: zp[1]:021 (0x15) [ main::$14 ] 180.36: zp[1]:022 (0x16) [ main::ch#2 main::ch#1 ] 173.14: zp[1]:023 (0x17) [ main::row#2 main::row#1 ] 151.5: zp[1]:024 (0x18) [ main::key#0 ] 36.67: zp[2]:025 (0x19) [ main::sc#2 main::sc#1 ] 10.14: zp[2]:027 (0x1b) [ main::screen#2 ] 
+Uplift Scope [keyboard_key_pressed] 2,002: zp[1]:006 (0x06) [ keyboard_key_pressed::rowidx#0 ] 2,002: zp[1]:008 (0x08) [ keyboard_key_pressed::$2 ] 1,051.5: zp[1]:011 (0x0b) [ keyboard_key_pressed::key#0 ] 367.33: zp[1]:014 (0x0e) [ keyboard_key_pressed::return#0 ] 333.67: zp[1]:015 (0x0f) [ keyboard_key_pressed::colidx#0 ] 202: zp[1]:020 (0x14) [ keyboard_key_pressed::return#2 ] 
+Uplift Scope [keyboard_get_keycode] 1,102: zp[1]:010 (0x0a) [ keyboard_get_keycode::ch#0 ] 367.33: zp[1]:013 (0x0d) [ keyboard_get_keycode::return#0 ] 202: zp[1]:019 (0x13) [ keyboard_get_keycode::return#2 ] 
 Uplift Scope [keyboard_init] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
@@ -1002,9 +994,9 @@ Uplift Scope []
 
 Uplifting [keyboard_matrix_read] best 99128 combination reg byte x [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ] reg byte a [ keyboard_matrix_read::return#0 ] reg byte a [ keyboard_matrix_read::return#2 ] reg byte a [ keyboard_matrix_read::return#3 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [main] best 80028 combination reg byte y [ main::col#2 main::col#1 ] reg byte a [ main::$4 ] reg byte x [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] zp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] zp[2]:16 [ main::screen#13 main::screen#1 ] zp[1]:21 [ main::$14 ] zp[1]:22 [ main::ch#2 main::ch#1 ] zp[1]:23 [ main::row#2 main::row#1 ] zp[1]:24 [ main::key#0 ] zp[2]:25 [ main::sc#2 main::sc#1 ] zp[2]:27 [ main::screen#2 ] 
+Uplifting [main] best 80028 combination reg byte y [ main::col#2 main::col#1 ] reg byte a [ main::$4 ] reg byte x [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ] zp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] zp[2]:016 (0x10) [ main::screen#13 main::screen#1 ] zp[1]:021 (0x15) [ main::$14 ] zp[1]:022 (0x16) [ main::ch#2 main::ch#1 ] zp[1]:023 (0x17) [ main::row#2 main::row#1 ] zp[1]:024 (0x18) [ main::key#0 ] zp[2]:025 (0x19) [ main::sc#2 main::sc#1 ] zp[2]:027 (0x1b) [ main::screen#2 ] 
 Limited combination testing to 100 combinations of 15552 possible.
-Uplifting [keyboard_key_pressed] best 79417 combination reg byte a [ keyboard_key_pressed::rowidx#0 ] zp[1]:8 [ keyboard_key_pressed::$2 ] reg byte x [ keyboard_key_pressed::key#0 ] reg byte a [ keyboard_key_pressed::return#0 ] zp[1]:15 [ keyboard_key_pressed::colidx#0 ] zp[1]:20 [ keyboard_key_pressed::return#2 ] 
+Uplifting [keyboard_key_pressed] best 79417 combination reg byte a [ keyboard_key_pressed::rowidx#0 ] zp[1]:008 (0x08) [ keyboard_key_pressed::$2 ] reg byte x [ keyboard_key_pressed::key#0 ] reg byte a [ keyboard_key_pressed::return#0 ] zp[1]:015 (0x0f) [ keyboard_key_pressed::colidx#0 ] zp[1]:020 (0x14) [ keyboard_key_pressed::return#2 ] 
 Limited combination testing to 100 combinations of 3072 possible.
 Uplifting [keyboard_get_keycode] best 78211 combination reg byte x [ keyboard_get_keycode::ch#0 ] reg byte a [ keyboard_get_keycode::return#0 ] reg byte a [ keyboard_get_keycode::return#2 ] 
 Uplifting [keyboard_init] best 78211 combination 
@@ -1012,32 +1004,30 @@ Uplifting [MOS6526_CIA] best 78211 combination
 Uplifting [MOS6569_VICII] best 78211 combination 
 Uplifting [MOS6581_SID] best 78211 combination 
 Uplifting [] best 78211 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ keyboard_key_pressed::$2 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ keyboard_key_pressed::$2 ]
 Uplifting [keyboard_key_pressed] best 78205 combination reg byte a [ keyboard_key_pressed::$2 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
-Uplifting [main] best 78205 combination zp[1]:12 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ keyboard_key_pressed::colidx#0 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
+Uplifting [main] best 78205 combination zp[1]:012 (0x0c) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] 
+Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ keyboard_key_pressed::colidx#0 ]
 Uplifting [keyboard_key_pressed] best 78203 combination reg byte y [ keyboard_key_pressed::colidx#0 ] 
-Attempting to uplift remaining variables inzp[1]:20 [ keyboard_key_pressed::return#2 ]
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ keyboard_key_pressed::return#2 ]
 Uplifting [keyboard_key_pressed] best 77603 combination reg byte a [ keyboard_key_pressed::return#2 ] 
-Attempting to uplift remaining variables inzp[1]:21 [ main::$14 ]
+Attempting to uplift remaining variables inzp[1]:021 (0x15) [ main::$14 ]
 Uplifting [main] best 77203 combination reg byte a [ main::$14 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ main::ch#2 main::ch#1 ]
-Uplifting [main] best 77203 combination zp[1]:22 [ main::ch#2 main::ch#1 ] 
-Attempting to uplift remaining variables inzp[1]:23 [ main::row#2 main::row#1 ]
-Uplifting [main] best 77203 combination zp[1]:23 [ main::row#2 main::row#1 ] 
-Attempting to uplift remaining variables inzp[1]:24 [ main::key#0 ]
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ main::ch#2 main::ch#1 ]
+Uplifting [main] best 77203 combination zp[1]:022 (0x16) [ main::ch#2 main::ch#1 ] 
+Attempting to uplift remaining variables inzp[1]:023 (0x17) [ main::row#2 main::row#1 ]
+Uplifting [main] best 77203 combination zp[1]:023 (0x17) [ main::row#2 main::row#1 ] 
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ main::key#0 ]
 Uplifting [main] best 76503 combination reg byte a [ main::key#0 ] 
-Coalescing zero page register [ zp[2]:16 [ main::screen#13 main::screen#1 ] ] with [ zp[2]:27 [ main::screen#2 ] ] - score: 1
-Allocated (was zp[1]:12) zp[1]:2 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
-Allocated (was zp[2]:16) zp[2]:3 [ main::screen#13 main::screen#1 main::screen#2 ]
-Allocated (was zp[1]:22) zp[1]:5 [ main::ch#2 main::ch#1 ]
-Allocated (was zp[1]:23) zp[1]:6 [ main::row#2 main::row#1 ]
-Allocated (was zp[2]:25) zp[2]:7 [ main::sc#2 main::sc#1 ]
+Coalescing zero page register [ zp[2]:016 (0x10) [ main::screen#13 main::screen#1 ] ] with [ zp[2]:027 (0x1b) [ main::screen#2 ] ] - score: 1
+Re-allocated zp[1]:012 (0x0c) to zp[1]:002 (0x02) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ] // 765.9166666666666
+Re-allocated zp[2]:016 (0x10) to zp[2]:003 (0x03) [ main::screen#13 main::screen#1 main::screen#2 ] // 250.6813186813187
+Re-allocated zp[1]:022 (0x16) to zp[1]:005 (0x05) [ main::ch#2 main::ch#1 ] // 180.35714285714286
+Re-allocated zp[1]:023 (0x17) to zp[1]:006 (0x06) [ main::row#2 main::row#1 ] // 173.14285714285714
+Re-allocated zp[2]:025 (0x19) to zp[2]:007 (0x07) [ main::sc#2 main::sc#1 ] // 36.666666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test keyboard input - in the keyboard matrix and mapping screen codes to key codes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-keyboard.prg", type="prg", segments="Program"]
@@ -1047,67 +1037,78 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const KEY_3 = 8
-  .const KEY_W = 9
-  .const KEY_A = $a
-  .const KEY_4 = $b
-  .const KEY_Z = $c
-  .const KEY_S = $d
-  .const KEY_E = $e
-  .const KEY_5 = $10
-  .const KEY_R = $11
-  .const KEY_D = $12
-  .const KEY_6 = $13
-  .const KEY_C = $14
-  .const KEY_F = $15
-  .const KEY_T = $16
-  .const KEY_X = $17
-  .const KEY_7 = $18
-  .const KEY_Y = $19
-  .const KEY_G = $1a
-  .const KEY_8 = $1b
-  .const KEY_B = $1c
-  .const KEY_H = $1d
-  .const KEY_U = $1e
-  .const KEY_V = $1f
-  .const KEY_9 = $20
-  .const KEY_I = $21
-  .const KEY_J = $22
-  .const KEY_0 = $23
-  .const KEY_M = $24
-  .const KEY_K = $25
-  .const KEY_O = $26
-  .const KEY_N = $27
-  .const KEY_PLUS = $28
-  .const KEY_P = $29
-  .const KEY_L = $2a
-  .const KEY_MINUS = $2b
-  .const KEY_DOT = $2c
-  .const KEY_COLON = $2d
-  .const KEY_AT = $2e
-  .const KEY_COMMA = $2f
-  .const KEY_POUND = $30
-  .const KEY_ASTERISK = $31
-  .const KEY_SEMICOLON = $32
-  .const KEY_EQUALS = $35
-  .const KEY_ARROW_UP = $36
-  .const KEY_SLASH = $37
-  .const KEY_1 = $38
-  .const KEY_ARROW_LEFT = $39
-  .const KEY_2 = $3b
-  .const KEY_SPACE = $3c
-  .const KEY_Q = $3e
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
+  // start-assembler
+  // File Comments
+// Test keyboard input - in the keyboard matrix and mapping screen codes to key codes
+  // Global constants and variables
+  // constants
+  .label KEY_3 = 8
+  .label KEY_W = 9
+  .label KEY_A = $a
+  .label KEY_4 = $b
+  .label KEY_Z = $c
+  .label KEY_S = $d
+  .label KEY_E = $e
+  .label KEY_5 = $10
+  .label KEY_R = $11
+  .label KEY_D = $12
+  .label KEY_6 = $13
+  .label KEY_C = $14
+  .label KEY_F = $15
+  .label KEY_T = $16
+  .label KEY_X = $17
+  .label KEY_7 = $18
+  .label KEY_Y = $19
+  .label KEY_G = $1a
+  .label KEY_8 = $1b
+  .label KEY_B = $1c
+  .label KEY_H = $1d
+  .label KEY_U = $1e
+  .label KEY_V = $1f
+  .label KEY_9 = $20
+  .label KEY_I = $21
+  .label KEY_J = $22
+  .label KEY_0 = $23
+  .label KEY_M = $24
+  .label KEY_K = $25
+  .label KEY_O = $26
+  .label KEY_N = $27
+  .label KEY_PLUS = $28
+  .label KEY_P = $29
+  .label KEY_L = $2a
+  .label KEY_MINUS = $2b
+  .label KEY_DOT = $2c
+  .label KEY_COLON = $2d
+  .label KEY_AT = $2e
+  .label KEY_COMMA = $2f
+  .label KEY_POUND = $30
+  .label KEY_ASTERISK = $31
+  .label KEY_SEMICOLON = $32
+  .label KEY_EQUALS = $35
+  .label KEY_ARROW_UP = $36
+  .label KEY_SLASH = $37
+  .label KEY_1 = $38
+  .label KEY_ARROW_LEFT = $39
+  .label KEY_2 = $3b
+  .label KEY_SPACE = $3c
+  .label KEY_Q = $3e
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 7
     .label screen = 3
     .label row = 6
@@ -1353,9 +1354,15 @@ main: {
     // [1] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // keyboard_init
 // Initialize keyboard reading by setting CIA#1 Data Direction Registers
+// void keyboard_init()
 keyboard_init: {
+    // constants
+    // variables
+    // variables-zero-page
     // [45] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR) = $ff -- _deref_pbuc1=vbuc2 
     // Keyboard Matrix Columns Write Mode
     lda #$ff
@@ -1370,6 +1377,8 @@ keyboard_init: {
     // [47] return 
     rts
 }
+  // code segment
+.segment Code
   // keyboard_matrix_read
 // Read a single row of the keyboard matrix
 // The row ID (0-7) of the keyboard matrix row to read. See the C64 key matrix for row IDs.
@@ -1378,6 +1387,9 @@ keyboard_init: {
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
 // __register(A) char keyboard_matrix_read(__register(X) char rowid)
 keyboard_matrix_read: {
+    // constants
+    // variables
+    // variables-zero-page
     // [49] *((char *)CIA1) = keyboard_matrix_row_bitmask[keyboard_matrix_read::rowid#2] -- _deref_pbuc1=pbuc2_derefidx_vbuxx 
     lda keyboard_matrix_row_bitmask,x
     sta CIA1
@@ -1390,6 +1402,8 @@ keyboard_matrix_read: {
     // [51] return 
     rts
 }
+  // code segment
+.segment Code
   // keyboard_get_keycode
 // Get the keycode corresponding to a specific screen code character
 // ch is the character to get the key code for ($00-$3f)
@@ -1397,6 +1411,9 @@ keyboard_matrix_read: {
 // If there is no non-shifted key representing the char $3f is returned (representing RUN/STOP) .
 // __register(A) char keyboard_get_keycode(__register(X) char ch)
 keyboard_get_keycode: {
+    // constants
+    // variables
+    // variables-zero-page
     // [52] keyboard_get_keycode::return#0 = keyboard_char_keycodes[keyboard_get_keycode::ch#0] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda keyboard_char_keycodes,x
     jmp __breturn
@@ -1405,6 +1422,8 @@ keyboard_get_keycode: {
     // [53] return 
     rts
 }
+  // code segment
+.segment Code
   // keyboard_key_pressed
 // Determines whether a specific key is currently pressed by accessing the matrix directly
 // The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
@@ -1412,6 +1431,9 @@ keyboard_get_keycode: {
 // Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
 // __register(A) char keyboard_key_pressed(__register(X) char key)
 keyboard_key_pressed: {
+    // constants
+    // variables
+    // variables-zero-page
     // [54] keyboard_key_pressed::colidx#0 = keyboard_key_pressed::key#0 & 7 -- vbuyy=vbuxx_band_vbuc1 
     txa
     and #7
@@ -1441,15 +1463,18 @@ keyboard_key_pressed: {
     // [61] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Keycodes for each screen code character from $00-$3f.
   // Chars that do not have an unmodified keycode return $3f (representing RUN/STOP).
   keyboard_char_keycodes: .byte KEY_AT, KEY_A, KEY_B, KEY_C, KEY_D, KEY_E, KEY_F, KEY_G, KEY_H, KEY_I, KEY_J, KEY_K, KEY_L, KEY_M, KEY_N, KEY_O, KEY_P, KEY_Q, KEY_R, KEY_S, KEY_T, KEY_U, KEY_V, KEY_W, KEY_X, KEY_Y, KEY_Z, $3f, KEY_POUND, $3f, KEY_ARROW_UP, KEY_ARROW_LEFT, KEY_SPACE, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, KEY_ASTERISK, KEY_PLUS, KEY_COMMA, KEY_MINUS, KEY_DOT, KEY_SLASH, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_COLON, KEY_SEMICOLON, $3f, KEY_EQUALS, $3f, $3f
+.segment Data
   // Keyboard row bitmask as expected by CIA#1 Port A when reading a specific keyboard matrix row (rows are numbered 0-7)
   keyboard_matrix_row_bitmask: .byte $fe, $fd, $fb, $f7, $ef, $df, $bf, $7f
+.segment Data
   // Keyboard matrix column bitmasks for a specific keybooard matrix column when reading the keyboard. (columns are numbered 0-7)
   keyboard_matrix_col_bitmask: .byte 1, 2, 4, 8, $10, $20, $40, $80
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1520,8 +1545,8 @@ Removing instruction jmp __b5
 Removing instruction jmp __b6
 Removing instruction jmp __b12
 Succesful ASM optimization Pass5NextJumpElimination
-Fixing long branch [82] bcc __b2 to bcs
-Fixing long branch [88] bcc __b2 to bcs
+Fixing long branch [83] bcc __b2 to bcs
+Fixing long branch [89] bcc __b2 to bcs
 
 FINAL SYMBOL TABLE
 __constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
@@ -1580,14 +1605,11 @@ __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
 __constant char OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
 __constant char * const RASTER = (char *) 53266
 __constant const char keyboard_char_keycodes[] = { KEY_AT, KEY_A, KEY_B, KEY_C, KEY_D, KEY_E, KEY_F, KEY_G, KEY_H, KEY_I, KEY_J, KEY_K, KEY_L, KEY_M, KEY_N, KEY_O, KEY_P, KEY_Q, KEY_R, KEY_S, KEY_T, KEY_U, KEY_V, KEY_W, KEY_X, KEY_Y, KEY_Z, $3f, KEY_POUND, $3f, KEY_ARROW_UP, KEY_ARROW_LEFT, KEY_SPACE, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, KEY_ASTERISK, KEY_PLUS, KEY_COMMA, KEY_MINUS, KEY_DOT, KEY_SLASH, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_COLON, KEY_SEMICOLON, $3f, KEY_EQUALS, $3f, $3f }
-char keyboard_get_keycode(char ch)
 char keyboard_get_keycode::ch
 char keyboard_get_keycode::ch#0 // reg byte x 1102.0
 char keyboard_get_keycode::return
 char keyboard_get_keycode::return#0 // reg byte a 367.33333333333337
 char keyboard_get_keycode::return#2 // reg byte a 202.0
-void keyboard_init()
-char keyboard_key_pressed(char key)
 char keyboard_key_pressed::$2 // reg byte a 2002.0
 char keyboard_key_pressed::colidx
 char keyboard_key_pressed::colidx#0 // reg byte y 333.6666666666667
@@ -1599,7 +1621,6 @@ char keyboard_key_pressed::return#2 // reg byte a 202.0
 char keyboard_key_pressed::rowidx
 char keyboard_key_pressed::rowidx#0 // reg byte a 2002.0
 __constant char keyboard_matrix_col_bitmask[8] = { 1, 2, 4, 8, $10, $20, $40, $80 }
-char keyboard_matrix_read(char rowid)
 char keyboard_matrix_read::return
 char keyboard_matrix_read::return#0 // reg byte a 2775.75
 char keyboard_matrix_read::return#2 // reg byte a 2002.0
@@ -1610,68 +1631,43 @@ char keyboard_matrix_read::rowid#0 // reg byte x 2002.0
 char keyboard_matrix_read::rowid#1 // reg byte x 202.0
 char keyboard_matrix_read::rowid#2 // reg byte x 11103.0
 __constant char keyboard_matrix_row_bitmask[8] = { $fe, $fd, $fb, $f7, $ef, $df, $bf, $7f }
-void main()
 char main::$14 // reg byte a 202.0
 char main::$4 // reg byte a 2002.0
 char main::ch
-char main::ch#1 // ch zp[1]:5 151.5
-char main::ch#2 // ch zp[1]:5 28.857142857142858
+char main::ch#1 // ch zp[1]:005 (0x05) 151.5
+char main::ch#2 // ch zp[1]:005 (0x05) 28.857142857142858
 char main::col
 char main::col#1 // reg byte y 1501.5
 char main::col#2 // reg byte y 667.3333333333334
 char main::i
-char main::i#1 // i zp[1]:2 202.0
-char main::i#2 // i zp[1]:2 151.5
-char main::i#3 // i zp[1]:2 42.08333333333333
-char main::i#4 // i zp[1]:2 202.0
-char main::i#6 // i zp[1]:2 168.33333333333331
+char main::i#1 // i zp[1]:002 (0x02) 202.0
+char main::i#2 // i zp[1]:002 (0x02) 151.5
+char main::i#3 // i zp[1]:002 (0x02) 42.08333333333333
+char main::i#4 // i zp[1]:002 (0x02) 202.0
+char main::i#6 // i zp[1]:002 (0x02) 168.33333333333331
 char main::key
 char main::key#0 // reg byte a 151.5
 char main::row
-char main::row#1 // row zp[1]:6 151.5
-char main::row#2 // row zp[1]:6 21.642857142857142
+char main::row#1 // row zp[1]:006 (0x06) 151.5
+char main::row#2 // row zp[1]:006 (0x06) 21.642857142857142
 char main::row_pressed_bits
 char main::row_pressed_bits#0 // reg byte x 202.0
 char main::row_pressed_bits#1 // reg byte x 667.3333333333334
 char main::row_pressed_bits#2 // reg byte x 620.8
 char *main::sc
-char *main::sc#1 // sc zp[2]:7 22.0
-char *main::sc#2 // sc zp[2]:7 14.666666666666666
+char *main::sc#1 // sc zp[2]:007 (0x07) 22.0
+char *main::sc#2 // sc zp[2]:007 (0x07) 14.666666666666666
 char *main::screen
-char *main::screen#1 // screen zp[2]:3 71.0
-char *main::screen#13 // screen zp[2]:3 169.53846153846155
-char *main::screen#2 // screen zp[2]:3 10.142857142857142
+char *main::screen#1 // screen zp[2]:003 (0x03) 71.0
+char *main::screen#13 // screen zp[2]:003 (0x03) 169.53846153846155
+char *main::screen#2 // screen zp[2]:003 (0x03) 10.142857142857142
 
-zp[2]:7 [ main::sc#2 main::sc#1 ]
-zp[1]:6 [ main::row#2 main::row#1 ]
-zp[2]:3 [ main::screen#13 main::screen#1 main::screen#2 ]
-reg byte x [ main::row_pressed_bits#2 main::row_pressed_bits#1 main::row_pressed_bits#0 ]
-reg byte y [ main::col#2 main::col#1 ]
-zp[1]:5 [ main::ch#2 main::ch#1 ]
-zp[1]:2 [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
-reg byte x [ keyboard_matrix_read::rowid#2 keyboard_matrix_read::rowid#0 keyboard_matrix_read::rowid#1 ]
-reg byte a [ keyboard_matrix_read::return#3 ]
-reg byte a [ main::$4 ]
-reg byte x [ keyboard_get_keycode::ch#0 ]
-reg byte a [ keyboard_get_keycode::return#2 ]
-reg byte a [ main::key#0 ]
-reg byte x [ keyboard_key_pressed::key#0 ]
-reg byte a [ keyboard_key_pressed::return#2 ]
-reg byte a [ main::$14 ]
-reg byte a [ keyboard_matrix_read::return#0 ]
-reg byte a [ keyboard_get_keycode::return#0 ]
-reg byte y [ keyboard_key_pressed::colidx#0 ]
-reg byte a [ keyboard_key_pressed::rowidx#0 ]
-reg byte a [ keyboard_matrix_read::return#2 ]
-reg byte a [ keyboard_key_pressed::$2 ]
-reg byte a [ keyboard_key_pressed::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 57707
 
-  // File Comments
-// Test keyboard input - in the keyboard matrix and mapping screen codes to key codes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-keyboard.prg", type="prg", segments="Program"]
@@ -1681,67 +1677,78 @@ Score: 57707
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const KEY_3 = 8
-  .const KEY_W = 9
-  .const KEY_A = $a
-  .const KEY_4 = $b
-  .const KEY_Z = $c
-  .const KEY_S = $d
-  .const KEY_E = $e
-  .const KEY_5 = $10
-  .const KEY_R = $11
-  .const KEY_D = $12
-  .const KEY_6 = $13
-  .const KEY_C = $14
-  .const KEY_F = $15
-  .const KEY_T = $16
-  .const KEY_X = $17
-  .const KEY_7 = $18
-  .const KEY_Y = $19
-  .const KEY_G = $1a
-  .const KEY_8 = $1b
-  .const KEY_B = $1c
-  .const KEY_H = $1d
-  .const KEY_U = $1e
-  .const KEY_V = $1f
-  .const KEY_9 = $20
-  .const KEY_I = $21
-  .const KEY_J = $22
-  .const KEY_0 = $23
-  .const KEY_M = $24
-  .const KEY_K = $25
-  .const KEY_O = $26
-  .const KEY_N = $27
-  .const KEY_PLUS = $28
-  .const KEY_P = $29
-  .const KEY_L = $2a
-  .const KEY_MINUS = $2b
-  .const KEY_DOT = $2c
-  .const KEY_COLON = $2d
-  .const KEY_AT = $2e
-  .const KEY_COMMA = $2f
-  .const KEY_POUND = $30
-  .const KEY_ASTERISK = $31
-  .const KEY_SEMICOLON = $32
-  .const KEY_EQUALS = $35
-  .const KEY_ARROW_UP = $36
-  .const KEY_SLASH = $37
-  .const KEY_1 = $38
-  .const KEY_ARROW_LEFT = $39
-  .const KEY_2 = $3b
-  .const KEY_SPACE = $3c
-  .const KEY_Q = $3e
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
+  // start-assembler
+  // File Comments
+// Test keyboard input - in the keyboard matrix and mapping screen codes to key codes
+  // Global constants and variables
+  // constants
+  .label KEY_3 = 8
+  .label KEY_W = 9
+  .label KEY_A = $a
+  .label KEY_4 = $b
+  .label KEY_Z = $c
+  .label KEY_S = $d
+  .label KEY_E = $e
+  .label KEY_5 = $10
+  .label KEY_R = $11
+  .label KEY_D = $12
+  .label KEY_6 = $13
+  .label KEY_C = $14
+  .label KEY_F = $15
+  .label KEY_T = $16
+  .label KEY_X = $17
+  .label KEY_7 = $18
+  .label KEY_Y = $19
+  .label KEY_G = $1a
+  .label KEY_8 = $1b
+  .label KEY_B = $1c
+  .label KEY_H = $1d
+  .label KEY_U = $1e
+  .label KEY_V = $1f
+  .label KEY_9 = $20
+  .label KEY_I = $21
+  .label KEY_J = $22
+  .label KEY_0 = $23
+  .label KEY_M = $24
+  .label KEY_K = $25
+  .label KEY_O = $26
+  .label KEY_N = $27
+  .label KEY_PLUS = $28
+  .label KEY_P = $29
+  .label KEY_L = $2a
+  .label KEY_MINUS = $2b
+  .label KEY_DOT = $2c
+  .label KEY_COLON = $2d
+  .label KEY_AT = $2e
+  .label KEY_COMMA = $2f
+  .label KEY_POUND = $30
+  .label KEY_ASTERISK = $31
+  .label KEY_SEMICOLON = $32
+  .label KEY_EQUALS = $35
+  .label KEY_ARROW_UP = $36
+  .label KEY_SLASH = $37
+  .label KEY_1 = $38
+  .label KEY_ARROW_LEFT = $39
+  .label KEY_2 = $3b
+  .label KEY_SPACE = $3c
+  .label KEY_Q = $3e
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 7
     .label screen = 3
     .label row = 6
@@ -1972,15 +1979,21 @@ main: {
     // [1] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // keyboard_init
 // Initialize keyboard reading by setting CIA#1 Data Direction Registers
+// void keyboard_init()
 keyboard_init: {
-    // CIA1->PORT_A_DDR = $ff
+    // constants
+    // variables
+    // variables-zero-page
+    // CIA1->PORT_A_DDR = 0xff
     // [45] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR) = $ff -- _deref_pbuc1=vbuc2 
     // Keyboard Matrix Columns Write Mode
     lda #$ff
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR
-    // CIA1->PORT_B_DDR = $00
+    // CIA1->PORT_B_DDR = 0x00
     // [46] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR) = 0 -- _deref_pbuc1=vbuc2 
     // Keyboard Matrix Columns Read Mode
     lda #0
@@ -1990,6 +2003,8 @@ keyboard_init: {
     // [47] return 
     rts
 }
+  // code segment
+.segment Code
   // keyboard_matrix_read
 // Read a single row of the keyboard matrix
 // The row ID (0-7) of the keyboard matrix row to read. See the C64 key matrix for row IDs.
@@ -1998,6 +2013,9 @@ keyboard_init: {
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
 // __register(A) char keyboard_matrix_read(__register(X) char rowid)
 keyboard_matrix_read: {
+    // constants
+    // variables
+    // variables-zero-page
     // CIA1->PORT_A = keyboard_matrix_row_bitmask[rowid]
     // [49] *((char *)CIA1) = keyboard_matrix_row_bitmask[keyboard_matrix_read::rowid#2] -- _deref_pbuc1=pbuc2_derefidx_vbuxx 
     lda keyboard_matrix_row_bitmask,x
@@ -2011,6 +2029,8 @@ keyboard_matrix_read: {
     // [51] return 
     rts
 }
+  // code segment
+.segment Code
   // keyboard_get_keycode
 // Get the keycode corresponding to a specific screen code character
 // ch is the character to get the key code for ($00-$3f)
@@ -2018,6 +2038,9 @@ keyboard_matrix_read: {
 // If there is no non-shifted key representing the char $3f is returned (representing RUN/STOP) .
 // __register(A) char keyboard_get_keycode(__register(X) char ch)
 keyboard_get_keycode: {
+    // constants
+    // variables
+    // variables-zero-page
     // return keyboard_char_keycodes[ch];
     // [52] keyboard_get_keycode::return#0 = keyboard_char_keycodes[keyboard_get_keycode::ch#0] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda keyboard_char_keycodes,x
@@ -2026,6 +2049,8 @@ keyboard_get_keycode: {
     // [53] return 
     rts
 }
+  // code segment
+.segment Code
   // keyboard_key_pressed
 // Determines whether a specific key is currently pressed by accessing the matrix directly
 // The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
@@ -2033,6 +2058,9 @@ keyboard_get_keycode: {
 // Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
 // __register(A) char keyboard_key_pressed(__register(X) char key)
 keyboard_key_pressed: {
+    // constants
+    // variables
+    // variables-zero-page
     // char colidx = key&7
     // [54] keyboard_key_pressed::colidx#0 = keyboard_key_pressed::key#0 & 7 -- vbuyy=vbuxx_band_vbuc1 
     txa
@@ -2063,13 +2091,65 @@ keyboard_key_pressed: {
     // [61] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Keycodes for each screen code character from $00-$3f.
   // Chars that do not have an unmodified keycode return $3f (representing RUN/STOP).
   keyboard_char_keycodes: .byte KEY_AT, KEY_A, KEY_B, KEY_C, KEY_D, KEY_E, KEY_F, KEY_G, KEY_H, KEY_I, KEY_J, KEY_K, KEY_L, KEY_M, KEY_N, KEY_O, KEY_P, KEY_Q, KEY_R, KEY_S, KEY_T, KEY_U, KEY_V, KEY_W, KEY_X, KEY_Y, KEY_Z, $3f, KEY_POUND, $3f, KEY_ARROW_UP, KEY_ARROW_LEFT, KEY_SPACE, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, KEY_ASTERISK, KEY_PLUS, KEY_COMMA, KEY_MINUS, KEY_DOT, KEY_SLASH, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_COLON, KEY_SEMICOLON, $3f, KEY_EQUALS, $3f, $3f
+.segment Data
   // Keyboard row bitmask as expected by CIA#1 Port A when reading a specific keyboard matrix row (rows are numbered 0-7)
   keyboard_matrix_row_bitmask: .byte $fe, $fd, $fb, $f7, $ef, $df, $bf, $7f
+.segment Data
   // Keyboard matrix column bitmasks for a specific keybooard matrix column when reading the keyboard. (columns are numbered 0-7)
   keyboard_matrix_col_bitmask: .byte 1, 2, 4, 8, $10, $20, $40, $80
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char keyboard_get_keycode::ch#0 // reg byte x 1102.0
+char keyboard_get_keycode::return#0 // reg byte a 367.33333333333337
+char keyboard_get_keycode::return#2 // reg byte a 202.0
+char keyboard_key_pressed::$2 // reg byte a 2002.0
+char keyboard_key_pressed::colidx#0 // reg byte y 333.6666666666667
+char keyboard_key_pressed::key#0 // reg byte x 1051.5
+char keyboard_key_pressed::return#0 // reg byte a 367.33333333333337
+char keyboard_key_pressed::return#2 // reg byte a 202.0
+char keyboard_key_pressed::rowidx#0 // reg byte a 2002.0
+char keyboard_matrix_read::return#0 // reg byte a 2775.75
+char keyboard_matrix_read::return#2 // reg byte a 2002.0
+char keyboard_matrix_read::return#3 // reg byte a 202.0
+char keyboard_matrix_read::rowid#0 // reg byte x 2002.0
+char keyboard_matrix_read::rowid#1 // reg byte x 202.0
+char keyboard_matrix_read::rowid#2 // reg byte x 11103.0
+char main::$14 // reg byte a 202.0
+char main::$4 // reg byte a 2002.0
+char main::ch#1 // ch zp[1]:005 (0x05) 151.5
+char main::ch#2 // ch zp[1]:005 (0x05) 28.857142857142858
+char main::col#1 // reg byte y 1501.5
+char main::col#2 // reg byte y 667.3333333333334
+char main::i#1 // i zp[1]:002 (0x02) 202.0
+char main::i#2 // i zp[1]:002 (0x02) 151.5
+char main::i#3 // i zp[1]:002 (0x02) 42.08333333333333
+char main::i#4 // i zp[1]:002 (0x02) 202.0
+char main::i#6 // i zp[1]:002 (0x02) 168.33333333333331
+char main::key#0 // reg byte a 151.5
+char main::row#1 // row zp[1]:006 (0x06) 151.5
+char main::row#2 // row zp[1]:006 (0x06) 21.642857142857142
+char main::row_pressed_bits#0 // reg byte x 202.0
+char main::row_pressed_bits#1 // reg byte x 667.3333333333334
+char main::row_pressed_bits#2 // reg byte x 620.8
+char *main::sc#1 // sc zp[2]:007 (0x07) 22.0
+char *main::sc#2 // sc zp[2]:007 (0x07) 14.666666666666666
+char *main::screen#1 // screen zp[2]:003 (0x03) 71.0
+char *main::screen#13 // screen zp[2]:003 (0x03) 169.53846153846155
+char *main::screen#2 // screen zp[2]:003 (0x03) 10.142857142857142
+
+zp[2]:007 (0x07) [ main::sc#2 main::sc#1 ]
+zp[1]:006 (0x06) [ main::row#2 main::row#1 ]
+zp[2]:003 (0x03) [ main::screen#13 main::screen#1 main::screen#2 ]
+zp[1]:005 (0x05) [ main::ch#2 main::ch#1 ]
+zp[1]:002 (0x02) [ main::i#4 main::i#3 main::i#6 main::i#1 main::i#2 ]
+
+Maximum zeropage register consumed: 7 (0x7)
+
 

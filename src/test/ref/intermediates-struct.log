@@ -74,7 +74,6 @@ __constant char OFFSET_STRUCT_DATA_C = 0
 __constant char OFFSET_STRUCT_DATA_D = 1
 __constant char * const SCREEN = (char *)$400
 __constant char SIZEOF_STRUCT_DATA = 2
-void __start()
 char idx
 char idx#0
 char idx#1
@@ -89,10 +88,8 @@ char idx#6
 char idx#7
 char idx#8
 char idx#9
-void main()
 __loadstore struct Data main::x
 __loadstore struct Data main::y
-struct Data sum(char a , char b)
 char sum::$0
 char sum::a
 char sum::a#0
@@ -183,6 +180,7 @@ Removing C-classic struct-unwound assignment main::y = struct-unwound {*(&main::
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to sum:1 sum:4 
+Calls in [sum] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -224,10 +222,8 @@ sum::@return: scope:[sum]  from sum
 
 VARIABLE REGISTER WEIGHTS
 char idx
-void main()
 __loadstore struct Data main::x
 __loadstore struct Data main::y
-struct Data sum(char a , char b)
 char sum::$0 // 22.0
 char sum::a
 char sum::a#2 // 11.0
@@ -252,20 +248,20 @@ Complete equivalence classes
 [ main::y ]
 [ sum::return ]
 [ sum::d ]
-Allocated zp[1]:2 [ sum::$0 ]
-Allocated zp[1]:3 [ sum::a#2 ]
-Allocated zp[1]:4 [ sum::b#2 ]
-Allocated zp[2]:5 [ main::x ]
-Allocated zp[2]:7 [ main::y ]
-Allocated zp[2]:9 [ sum::return ]
-Allocated zp[2]:11 [ sum::d ]
+Allocated to zp[1]:002 (0x02) [ sum::$0 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ sum::a#2 ] // 11.0
+Allocated to zp[1]:004 (0x04) [ sum::b#2 ] // 7.333333333333333
+Allocated to zp[2]:005 (0x05) [ main::x ] // 0.0
+Allocated to zp[2]:007 (0x07) [ main::y ] // 0.0
+Allocated to zp[2]:009 (0x09) [ sum::return ] // 0.0
+Allocated to zp[2]:011 (0x0b) [ sum::d ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *(&main::x) = memcpy(*(&sum::return), struct Data, SIZEOF_STRUCT_DATA) [ main::x sum::return main::y sum::d ] (  [ main::x sum::return main::y sum::d ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] *SCREEN = *((char *)&main::x) [ sum::return main::y sum::d ] (  [ sum::return main::y sum::d ] { }  ) always clobbers reg byte a 
 Statement [5] *(&main::y) = memcpy(*(&sum::return), struct Data, SIZEOF_STRUCT_DATA) [ main::y ] (  [ main::y ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] *(SCREEN+1) = *((char *)&main::y+OFFSET_STRUCT_DATA_D) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] sum::$0 = sum::a#2 + sum::b#2 [ sum::return sum::b#2 sum::$0 sum::d ] ( sum:1 [ main::x main::y sum::return sum::b#2 sum::$0 sum::d ] { }  sum:4 [ main::y sum::return sum::b#2 sum::$0 sum::d ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ sum::b#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ sum::b#2 ]
 Statement [12] *(&sum::return) = memcpy(*(&sum::d), struct Data, SIZEOF_STRUCT_DATA) [ sum::return sum::d ] ( sum:1 [ main::x main::y sum::return sum::d ] { }  sum:4 [ main::y sum::return sum::d ] { }  ) always clobbers reg byte a reg byte y 
 Statement [2] *(&main::x) = memcpy(*(&sum::return), struct Data, SIZEOF_STRUCT_DATA) [ main::x sum::return main::y sum::d ] (  [ main::x sum::return main::y sum::d ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] *SCREEN = *((char *)&main::x) [ sum::return main::y sum::d ] (  [ sum::return main::y sum::d ] { }  ) always clobbers reg byte a 
@@ -273,32 +269,30 @@ Statement [5] *(&main::y) = memcpy(*(&sum::return), struct Data, SIZEOF_STRUCT_D
 Statement [6] *(SCREEN+1) = *((char *)&main::y+OFFSET_STRUCT_DATA_D) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] sum::$0 = sum::a#2 + sum::b#2 [ sum::return sum::b#2 sum::$0 sum::d ] ( sum:1 [ main::x main::y sum::return sum::b#2 sum::$0 sum::d ] { }  sum:4 [ main::y sum::return sum::b#2 sum::$0 sum::d ] { }  ) always clobbers reg byte a 
 Statement [12] *(&sum::return) = memcpy(*(&sum::d), struct Data, SIZEOF_STRUCT_DATA) [ sum::return sum::d ] ( sum:1 [ main::x main::y sum::return sum::d ] { }  sum:4 [ main::y sum::return sum::d ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:3 [ sum::a#2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ sum::b#2 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ sum::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:5 [ main::x ] : zp[2]:5 , 
-Potential registers zp[2]:7 [ main::y ] : zp[2]:7 , 
-Potential registers zp[2]:9 [ sum::return ] : zp[2]:9 , 
-Potential registers zp[2]:11 [ sum::d ] : zp[2]:11 , 
+Potential registers zp[1]:003 (0x03) [ sum::a#2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ sum::b#2 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ sum::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ main::x ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:007 (0x07) [ main::y ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:009 (0x09) [ sum::return ] : zp[2]:009 (0x09) , 
+Potential registers zp[2]:011 (0x0b) [ sum::d ] : zp[2]:011 (0x0b) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [sum] 22: zp[1]:2 [ sum::$0 ] 11: zp[1]:3 [ sum::a#2 ] 7.33: zp[1]:4 [ sum::b#2 ] 0: zp[2]:9 [ sum::return ] 0: zp[2]:11 [ sum::d ] 
+Uplift Scope [sum] 22: zp[1]:002 (0x02) [ sum::$0 ] 11: zp[1]:003 (0x03) [ sum::a#2 ] 7.33: zp[1]:004 (0x04) [ sum::b#2 ] 0: zp[2]:009 (0x09) [ sum::return ] 0: zp[2]:011 (0x0b) [ sum::d ] 
 Uplift Scope [Data] 
-Uplift Scope [main] 0: zp[2]:5 [ main::x ] 0: zp[2]:7 [ main::y ] 
+Uplift Scope [main] 0: zp[2]:005 (0x05) [ main::x ] 0: zp[2]:007 (0x07) [ main::y ] 
 Uplift Scope [] 
 
-Uplifting [sum] best 120 combination reg byte a [ sum::$0 ] reg byte a [ sum::a#2 ] reg byte x [ sum::b#2 ] zp[2]:9 [ sum::return ] zp[2]:11 [ sum::d ] 
+Uplifting [sum] best 120 combination reg byte a [ sum::$0 ] reg byte a [ sum::a#2 ] reg byte x [ sum::b#2 ] zp[2]:009 (0x09) [ sum::return ] zp[2]:011 (0x0b) [ sum::d ] 
 Uplifting [Data] best 120 combination 
-Uplifting [main] best 120 combination zp[2]:5 [ main::x ] zp[2]:7 [ main::y ] 
+Uplifting [main] best 120 combination zp[2]:005 (0x05) [ main::x ] zp[2]:007 (0x07) [ main::y ] 
 Uplifting [] best 120 combination 
-Allocated (was zp[2]:5) zp[2]:2 [ main::x ]
-Allocated (was zp[2]:7) zp[2]:4 [ main::y ]
-Allocated (was zp[2]:9) zp[2]:6 [ sum::return ]
-Allocated (was zp[2]:11) zp[2]:8 [ sum::d ]
+Re-allocated zp[2]:005 (0x05) to zp[2]:002 (0x02) [ main::x ] // 0.0
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ main::y ] // 0.0
+Re-allocated zp[2]:009 (0x09) to zp[2]:006 (0x06) [ sum::return ] // 0.0
+Re-allocated zp[2]:011 (0x0b) to zp[2]:008 (0x08) [ sum::d ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test intermediate vars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="intermediates-struct.prg", type="prg", segments="Program"]
@@ -308,13 +302,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_DATA_D = 1
-  .const SIZEOF_STRUCT_DATA = 2
+  // start-assembler
+  // File Comments
+// Test intermediate vars
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_DATA_D = 1
+  .label SIZEOF_STRUCT_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 2
     .label y = 4
     // [1] call sum
@@ -365,9 +370,14 @@ main: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 // __zp(6) struct Data sum(__register(A) char a, __register(X) char b)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 6
     .label d = 8
     // [9] sum::$0 = sum::a#2 + sum::b#2 -- vbuaa=vbuaa_plus_vbuxx 
@@ -391,7 +401,8 @@ sum: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -412,32 +423,22 @@ __constant char OFFSET_STRUCT_DATA_D = 1
 __constant char * const SCREEN = (char *) 1024
 __constant char SIZEOF_STRUCT_DATA = 2
 char idx
-void main()
-__loadstore struct Data main::x // zp[2]:2
-__loadstore struct Data main::y // zp[2]:4
-struct Data sum(char a , char b)
+__loadstore struct Data main::x // zp[2]:002 (0x02)
+__loadstore struct Data main::y // zp[2]:004 (0x04)
 char sum::$0 // reg byte a 22.0
 char sum::a
 char sum::a#2 // reg byte a 11.0
 char sum::b
 char sum::b#2 // reg byte x 7.333333333333333
-__loadstore struct Data sum::d // zp[2]:8
-__loadstore struct Data sum::return // zp[2]:6
+__loadstore struct Data sum::d // zp[2]:008 (0x08)
+__loadstore struct Data sum::return // zp[2]:006 (0x06)
 
-reg byte a [ sum::a#2 ]
-reg byte x [ sum::b#2 ]
-reg byte a [ sum::$0 ]
-zp[2]:2 [ main::x ]
-zp[2]:4 [ main::y ]
-zp[2]:6 [ sum::return ]
-zp[2]:8 [ sum::d ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 108
 
-  // File Comments
-// Test intermediate vars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="intermediates-struct.prg", type="prg", segments="Program"]
@@ -447,13 +448,24 @@ Score: 108
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_DATA_D = 1
-  .const SIZEOF_STRUCT_DATA = 2
+  // start-assembler
+  // File Comments
+// Test intermediate vars
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_DATA_D = 1
+  .label SIZEOF_STRUCT_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 2
     .label y = 4
     // struct Data x = sum(1,2)
@@ -503,9 +515,14 @@ main: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 // __zp(6) struct Data sum(__register(A) char a, __register(X) char b)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 6
     .label d = 8
     // a+b
@@ -531,5 +548,24 @@ sum: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore struct Data main::x // zp[2]:002 (0x02)
+__loadstore struct Data main::y // zp[2]:004 (0x04)
+char sum::$0 // reg byte a 22.0
+char sum::a#2 // reg byte a 11.0
+char sum::b#2 // reg byte x 7.333333333333333
+__loadstore struct Data sum::d // zp[2]:008 (0x08)
+__loadstore struct Data sum::return // zp[2]:006 (0x06)
+
+zp[2]:002 (0x02) [ main::x ]
+zp[2]:004 (0x04) [ main::y ]
+zp[2]:006 (0x06) [ sum::return ]
+zp[2]:008 (0x08) [ sum::d ]
+
+Maximum zeropage register consumed: 8 (0x8)
+
 

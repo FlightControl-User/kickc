@@ -1,4 +1,0 @@
-void main()
-__loadstore char * volatile main::zp2 // !zp[-1]:252 zp[2]:252 2.0
-
-zp[2]:252 [ main::zp2 ]

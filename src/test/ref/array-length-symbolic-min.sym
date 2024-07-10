@@ -1,8 +1,0 @@
-__constant const char SZ = $f
-__constant char items[SZ] = { fill( SZ, 0) }
-void main()
-char main::sub
-char main::sub#1 // reg byte x 16.5
-char main::sub#2 // reg byte x 22.0
-
-reg byte x [ main::sub#2 main::sub#1 ]

@@ -1,4 +1,0 @@
-__constant char DATA[$3e8] = { fill( $3e8, 0) }
-__constant char * const SCREEN = (char *) 1024
-void main()
-

@@ -39,13 +39,11 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 __constant unsigned int *SCREEN = (char *)$400
 __constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
 bool main::$0
 char main::$1
 char main::$2
 __constant const unsigned int main::ch = $102
-__loadstore char main::i // !zp[-1]:2
+__loadstore char main::i // !zp[-1]:002 (0x02)
 
 Adding number conversion cast (unumber) 8 in main::$0 = main::i < 8
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -69,6 +67,7 @@ Successful SSA optimization Pass2MultiplyToShiftRewriting
 Eliminating unused constant SIZEOF_UNSIGNED_INT
 Successful SSA optimization PassNEliminateUnusedVars
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -96,10 +95,9 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 char main::$1 // 22.0
 char main::$2 // 22.0
-__loadstore char main::i // !zp[-1]:2 9.875
+__loadstore char main::i // !zp[-1]:002 (0x02) 9.875
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -109,8 +107,8 @@ Complete equivalence classes
 [ main::i ]
 [ main::$1 ]
 [ main::$2 ]
-Allocated zp[1]:3 [ main::$1 ]
-Allocated zp[1]:4 [ main::$2 ]
+Allocated to zp[1]:003 (0x03) [ main::$1 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ main::$2 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 0 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [1] if(main::i<8) goto main::@2 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
@@ -118,23 +116,20 @@ Statement [3] main::$1 = main::i << 1 [ main::i main::$1 ] (  [ main::i main::$1
 Statement [4] SCREEN[main::$1] = main::ch [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [6] main::$2 = main::i << 1 [ main::i main::$2 ] (  [ main::i main::$2 ] { }  ) always clobbers reg byte a 
 Statement [7] SCREEN[main::$2] = main::ch [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ main::$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:003 (0x03) [ main::$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:3 [ main::$1 ] 22: zp[1]:4 [ main::$2 ] 9.88: zp[1]:2 [ main::i ] 
+Uplift Scope [main] 22: zp[1]:003 (0x03) [ main::$1 ] 22: zp[1]:004 (0x04) [ main::$2 ] 9.88: zp[1]:002 (0x02) [ main::i ] 
 Uplift Scope [] 
 
-Uplifting [main] best 669 combination reg byte a [ main::$1 ] reg byte a [ main::$2 ] zp[1]:2 [ main::i ] 
+Uplifting [main] best 669 combination reg byte a [ main::$1 ] reg byte a [ main::$2 ] zp[1]:002 (0x02) [ main::i ] 
 Uplifting [] best 669 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i ]
-Uplifting [main] best 669 combination zp[1]:2 [ main::i ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i ]
+Uplifting [main] best 669 combination zp[1]:002 (0x02) [ main::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as at a hard-coded address
-// Incrementing a load/store variable will result in cause two *SIZEOF's
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-4.prg", type="prg", segments="Program"]
@@ -144,12 +139,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as at a hard-coded address
+// Incrementing a load/store variable will result in cause two *SIZEOF's
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const ch = $102
+    // variables
+    // variables-zero-page
     .label i = 2
     // [0] main::i = 0 -- vbuz1=vbuc1 
     lda #0
@@ -192,7 +199,8 @@ main: {
     inc.z i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -203,23 +211,17 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant unsigned int *SCREEN = (char *) 1024
-void main()
 char main::$1 // reg byte a 22.0
 char main::$2 // reg byte a 22.0
 __constant const unsigned int main::ch = $102
-__loadstore char main::i // !zp[-1]:2 zp[1]:2 9.875
+__loadstore char main::i // !zp[-1]:002 (0x02) zp[1]:002 (0x02) 9.875
 
-zp[1]:2 [ main::i ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 636
 
-  // File Comments
-// Test declaring a variable as at a hard-coded address
-// Incrementing a load/store variable will result in cause two *SIZEOF's
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-4.prg", type="prg", segments="Program"]
@@ -229,12 +231,24 @@ Score: 636
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as at a hard-coded address
+// Incrementing a load/store variable will result in cause two *SIZEOF's
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const ch = $102
+    // variables
+    // variables-zero-page
     .label i = 2
     // __address(0x2) char i=0
     // [0] main::i = 0 -- vbuz1=vbuc1 
@@ -281,5 +295,17 @@ main: {
     inc.z i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+char main::$1 // reg byte a 22.0
+char main::$2 // reg byte a 22.0
+__loadstore char main::i // !zp[-1]:002 (0x02) zp[1]:002 (0x02) 9.875
+
+zp[1]:002 (0x02) [ main::i ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

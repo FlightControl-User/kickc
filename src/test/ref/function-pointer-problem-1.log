@@ -46,11 +46,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void enableDLI(void * volatile dliptr)
 __loadstore void * volatile enableDLI::dliptr
-void fn1()
-void main()
 __constant const char *r = (char *)$8000
 
 Adding number conversion cast (unumber) 1 in *r = 1
@@ -71,7 +67,9 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [fn1] to 
 Calls in [main] to enableDLI:3 
+Calls in [enableDLI] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -106,37 +104,31 @@ enableDLI::@return: scope:[enableDLI]  from enableDLI
 
 
 VARIABLE REGISTER WEIGHTS
-void enableDLI(void * volatile dliptr)
 __loadstore void * volatile enableDLI::dliptr // 2.0
-void fn1()
-void main()
 
 Initial phi equivalence classes
 Added variable enableDLI::dliptr to live range equivalence class [ enableDLI::dliptr ]
 Complete equivalence classes
 [ enableDLI::dliptr ]
-Allocated zp[2]:2 [ enableDLI::dliptr ]
+Allocated to zp[2]:002 (0x02) [ enableDLI::dliptr ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *r = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] enableDLI::dliptr = (void *)&fn1 [ enableDLI::dliptr ] (  [ enableDLI::dliptr ] { }  ) always clobbers reg byte a 
 Statement asm { ldadliptr stadlivec ldadliptr+1 stadlivec+1 jmp!+ dlivec: .byte0,0 !:  } always clobbers reg byte a 
-Potential registers zp[2]:2 [ enableDLI::dliptr ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ enableDLI::dliptr ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [enableDLI] 2: zp[2]:2 [ enableDLI::dliptr ] 
+Uplift Scope [enableDLI] 2: zp[2]:002 (0x02) [ enableDLI::dliptr ] 
 Uplift Scope [main] 
 Uplift Scope [fn1] 
 Uplift Scope [] 
 
-Uplifting [enableDLI] best 68 combination zp[2]:2 [ enableDLI::dliptr ] 
+Uplifting [enableDLI] best 68 combination zp[2]:002 (0x02) [ enableDLI::dliptr ] 
 Uplifting [main] best 68 combination 
 Uplifting [fn1] best 68 combination 
 Uplifting [] best 68 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// The following casuses an exception in pass 2
-// https://gitlab.com/camelot/kickc/-/issues/561
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-problem-1.prg", type="prg", segments="Program"]
@@ -146,11 +138,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// The following casuses an exception in pass 2
+// https://gitlab.com/camelot/kickc/-/issues/561
+  // Global constants and variables
+  // constants
   .label r = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *r = 1 -- _deref_pbuc1=vbuc2 
     lda #1
     sta r
@@ -160,8 +164,14 @@ fn1: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [2] enableDLI::dliptr = (void *)&fn1 -- pvoz1=pvoc1 
     lda #<fn1
     sta.z enableDLI.dliptr
@@ -175,9 +185,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // enableDLI
 // void enableDLI(__zp(2) void * volatile dliptr)
 enableDLI: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dliptr = 2
     // asm { ldadliptr stadlivec ldadliptr+1 stadlivec+1 jmp!+ dlivec: .byte0,0 !:  }
     lda dliptr
@@ -194,7 +209,8 @@ enableDLI: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -207,21 +223,15 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void enableDLI(void * volatile dliptr)
-__loadstore void * volatile enableDLI::dliptr // zp[2]:2 2.0
-void fn1()
-void main()
+__loadstore void * volatile enableDLI::dliptr // zp[2]:002 (0x02) 2.0
 __constant const char *r = (char *) 32768
 
-zp[2]:2 [ enableDLI::dliptr ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 59
 
-  // File Comments
-// The following casuses an exception in pass 2
-// https://gitlab.com/camelot/kickc/-/issues/561
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-problem-1.prg", type="prg", segments="Program"]
@@ -231,11 +241,23 @@ Score: 59
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// The following casuses an exception in pass 2
+// https://gitlab.com/camelot/kickc/-/issues/561
+  // Global constants and variables
+  // constants
   .label r = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
+    // variables
+    // variables-zero-page
     // *r = 1
     // [0] *r = 1 -- _deref_pbuc1=vbuc2 
     lda #1
@@ -245,8 +267,14 @@ fn1: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // enableDLI(&fn1)
     // [2] enableDLI::dliptr = (void *)&fn1 -- pvoz1=pvoc1 
     lda #<fn1
@@ -260,9 +288,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // enableDLI
 // void enableDLI(__zp(2) void * volatile dliptr)
 enableDLI: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dliptr = 2
     // asm
     // asm { ldadliptr stadlivec ldadliptr+1 stadlivec+1 jmp!+ dlivec: .byte0,0 !:  }
@@ -279,5 +312,15 @@ enableDLI: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+__loadstore void * volatile enableDLI::dliptr // zp[2]:002 (0x02) 2.0
+
+zp[2]:002 (0x02) [ enableDLI::dliptr ]
+
+Maximum zeropage register consumed: 2 (0x2)
+
 

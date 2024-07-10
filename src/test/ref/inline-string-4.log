@@ -32,11 +32,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
 __constant unsigned long main::dw = (unsigned long)main::msg
 __constant const char main::msg[] = "camelot"
-void output(unsigned long dw)
 unsigned long output::dw
 unsigned long output::dw#0
 unsigned long output::dw#1
@@ -59,6 +56,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to output:1 
+Calls in [output] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -86,8 +84,6 @@ output::@return: scope:[output]  from output
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void output(unsigned long dw)
 unsigned long output::dw
 
 Initial phi equivalence classes
@@ -105,8 +101,6 @@ Uplifting [output] best 48 combination
 Uplifting [] best 48 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test casting the address of an inline string to a dword.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-string-4.prg", type="prg", segments="Program"]
@@ -116,12 +110,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test casting the address of an inline string to a dword.
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label dw = msg
+    // variables
+    // variables-zero-page
     // [1] call output
     jsr output
     jmp __breturn
@@ -133,10 +138,14 @@ main: {
     msg: .text "camelot"
     .byte 0
 }
+  // code segment
 .segment Code
   // output
 // void output(unsigned long dw)
 output: {
+    // constants
+    // variables
+    // variables-zero-page
     // [3] *screen = main::dw -- _deref_pduc1=vduc2 
     lda #<main.dw
     sta screen
@@ -152,7 +161,8 @@ output: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -163,20 +173,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 __constant unsigned long main::dw = (unsigned long)main::msg
 __constant const char main::msg[] = "camelot"
-void output(unsigned long dw)
 unsigned long output::dw
 __constant unsigned long * const screen = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Test casting the address of an inline string to a dword.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-string-4.prg", type="prg", segments="Program"]
@@ -186,12 +193,23 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test casting the address of an inline string to a dword.
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label dw = msg
+    // variables
+    // variables-zero-page
     // output(dw)
     // [1] call output
     jsr output
@@ -203,10 +221,14 @@ main: {
     msg: .text "camelot"
     .byte 0
 }
+  // code segment
 .segment Code
   // output
 // void output(unsigned long dw)
 output: {
+    // constants
+    // variables
+    // variables-zero-page
     // *screen = dw
     // [3] *screen = main::dw -- _deref_pduc1=vduc2 
     lda #<main.dw
@@ -222,5 +244,13 @@ output: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
 

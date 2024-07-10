@@ -45,16 +45,16 @@ typedef union {
    byte_t b[2];
 } chks_t;
 
-extern chks_t chks;
+chks_t chks;
 
-extern void add_checksum(uint16_t v);
+void add_checksum(uint16_t v);
 #define checksum_init() {chks.u = 0;}
 #define checksum_result() (~chks.u)
 
 /**
  * Last checksum computation result.
  */
-chks_t chks;
+//chks_t chks;
 
 static byte_t _a, _b, _c;
 static unsigned int _b16;
