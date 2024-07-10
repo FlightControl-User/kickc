@@ -1,0 +1,542 @@
+Procedure plus exported to library calc-lib
+Procedure min exported to library calc-lib
+Procedure __calc_lib_start exported to library calc-lib
+Updating intermediate variable memory area to MAIN_MEMORY plus::$1
+Updating intermediate variable memory area to MAIN_MEMORY min::$0
+Updating intermediate variable memory area to MAIN_MEMORY min::$1
+Updating intermediate variable memory area to MAIN_MEMORY multiply::$0
+Converting parameter in __varcall procedure to load/store plus::a
+Converting parameter in __varcall procedure to load/store plus::b
+Converting return in __varcall procedure to load/store plus::return
+Converting parameter in __varcall procedure to load/store min::a
+Converting parameter in __varcall procedure to load/store min::b
+Converting return in __varcall procedure to load/store min::return
+Eliminating unused variable with no statement plus::$0
+
+CONTROL FLOW GRAPH SSA
+
+__varcall char plus(char a , char b)
+plus: scope:[plus]  from
+  plus::r#0 = plus::a + plus::b
+  multiply::d#0 = plus::r#0
+  call multiply
+  multiply::return#0 = multiply::return#3
+  to:plus::@1
+plus::@1: scope:[plus]  from plus
+  multiply::return#4 = phi( plus/multiply::return#0 )
+  plus::$1 = multiply::return#4
+  plus::return = plus::$1
+  to:plus::@return
+plus::@return: scope:[plus]  from plus::@1
+  return 
+  to:@return
+
+__varcall char min(char a , char b)
+min: scope:[min]  from
+  min::$0 = min::a - min::b
+  multiply::d#1 = min::$0
+  call multiply
+  multiply::return#1 = multiply::return#3
+  to:min::@1
+min::@1: scope:[min]  from min
+  multiply::return#5 = phi( min/multiply::return#1 )
+  min::$1 = multiply::return#5
+  min::return = min::$1
+  to:min::@return
+min::@return: scope:[min]  from min::@1
+  return 
+  to:@return
+
+char multiply(char d)
+multiply: scope:[multiply]  from min plus
+  multiply::d#2 = phi( min/multiply::d#1, plus/multiply::d#0 )
+  multiply::$0 = multiply::d#2 * 2
+  multiply::return#2 = multiply::$0
+  to:multiply::@return
+multiply::@return: scope:[multiply]  from multiply
+  multiply::return#6 = phi( multiply/multiply::return#2 )
+  multiply::return#3 = multiply::return#6
+  return 
+  to:@return
+
+void __calc_lib_start()
+__calc_lib_start: scope:[__calc_lib_start]  from
+  to:__calc_lib_start::@return
+__calc_lib_start::@return: scope:[__calc_lib_start]  from __calc_lib_start
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+char min::$0
+char min::$1
+__loadstore char min::a
+__loadstore char min::b
+__loadstore char min::return
+number multiply::$0
+char multiply::d
+char multiply::d#0
+char multiply::d#1
+char multiply::d#2
+char multiply::return
+char multiply::return#0
+char multiply::return#1
+char multiply::return#2
+char multiply::return#3
+char multiply::return#4
+char multiply::return#5
+char multiply::return#6
+char plus::$1
+__loadstore char plus::a
+__loadstore char plus::b
+char plus::r
+char plus::r#0
+__loadstore char plus::return
+
+Adding number conversion cast (unumber) 2 in multiply::$0 = multiply::d#2 * 2
+Adding number conversion cast (unumber) multiply::$0 in multiply::$0 = multiply::d#2 * (unumber)2
+Successful SSA optimization PassNAddNumberTypeConversions
+Simplifying constant integer cast 2
+Successful SSA optimization PassNCastSimplification
+Finalized unsigned number type (char) 2
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Inferred type updated to char in multiply::$0 = multiply::d#2 * 2
+Alias candidate removed (volatile)plus::return = plus::$1 
+Alias candidate removed (volatile)min::return = min::$1 
+Alias multiply::return#0 = multiply::return#4 
+Alias multiply::d#1 = min::$0 
+Alias multiply::return#1 = multiply::return#5 
+Alias multiply::return#2 = multiply::$0 multiply::return#6 multiply::return#3 
+Successful SSA optimization Pass2AliasElimination
+Alias candidate removed (volatile)plus::return = plus::$1 
+Alias candidate removed (volatile)min::return = min::$1 
+Removing unused procedure __calc_lib_start
+Removing unused procedure block __calc_lib_start
+Removing unused procedure block __calc_lib_start::@return
+Successful SSA optimization PassNEliminateEmptyProcedure
+Alias candidate removed (volatile)plus::return = plus::$1 
+Alias candidate removed (volatile)min::return = min::$1 
+Rewriting multiplication to use shift [14] multiply::return#2 = multiply::d#2 * 2
+Successful SSA optimization Pass2MultiplyToShiftRewriting
+Alias candidate removed (volatile)plus::return = plus::$1 
+Alias candidate removed (volatile)min::return = min::$1 
+Alias candidate removed (volatile)plus::return = plus::$1 
+Alias candidate removed (volatile)min::return = min::$1 
+Alias candidate removed (volatile)plus::return = plus::$1 
+Alias candidate removed (volatile)min::return = min::$1 
+CALL GRAPH
+Calls in [min] to multiply:2 
+Calls in [plus] to multiply:10 
+Calls in [multiply] to 
+
+Created 1 initial phi equivalence classes
+Coalesced [1] multiply::d#3 = multiply::d#1
+Coalesced [9] multiply::d#4 = multiply::d#0
+Coalesced down to 1 phi equivalence classes
+
+FINAL CONTROL FLOW GRAPH
+
+__varcall char min(char a , char b)
+min: scope:[min]  from
+  [0] multiply::d#1 = min::a - min::b
+  [1] call multiply
+  [2] multiply::return#1 = multiply::return#2
+  to:min::@1
+min::@1: scope:[min]  from min
+  [3] min::$1 = multiply::return#1
+  [4] min::return = min::$1
+  to:min::@return
+min::@return: scope:[min]  from min::@1
+  [5] return 
+  to:@return
+
+__varcall char plus(char a , char b)
+plus: scope:[plus]  from
+  [6] plus::r#0 = plus::a + plus::b
+  [7] multiply::d#0 = plus::r#0
+  [8] call multiply
+  [9] multiply::return#0 = multiply::return#2
+  to:plus::@1
+plus::@1: scope:[plus]  from plus
+  [10] plus::$1 = multiply::return#0
+  [11] plus::return = plus::$1
+  to:plus::@return
+plus::@return: scope:[plus]  from plus::@1
+  [12] return 
+  to:@return
+
+char multiply(char d)
+multiply: scope:[multiply]  from min plus
+  [13] multiply::d#2 = phi( min/multiply::d#1, plus/multiply::d#0 )
+  [14] multiply::return#2 = multiply::d#2 << 1
+  to:multiply::@return
+multiply::@return: scope:[multiply]  from multiply
+  [15] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+char min::$1 // 4.0
+__loadstore char min::a // 2.0
+__loadstore char min::b // 2.0
+__loadstore char min::return // 20.0
+char multiply::d
+char multiply::d#0 // 4.0
+char multiply::d#1 // 4.0
+char multiply::d#2 // 15.0
+char multiply::return
+char multiply::return#0 // 4.0
+char multiply::return#1 // 4.0
+char multiply::return#2 // 3.75
+char plus::$1 // 4.0
+__loadstore char plus::a // 2.0
+__loadstore char plus::b // 2.0
+char plus::r
+char plus::r#0 // 4.0
+__loadstore char plus::return // 20.0
+
+Initial phi equivalence classes
+[ multiply::d#2 multiply::d#1 multiply::d#0 ]
+Added variable multiply::return#1 to live range equivalence class [ multiply::return#1 ]
+Added variable min::$1 to live range equivalence class [ min::$1 ]
+Added variable min::return to live range equivalence class [ min::return ]
+Added variable plus::r#0 to live range equivalence class [ plus::r#0 ]
+Added variable multiply::return#0 to live range equivalence class [ multiply::return#0 ]
+Added variable plus::$1 to live range equivalence class [ plus::$1 ]
+Added variable plus::return to live range equivalence class [ plus::return ]
+Added variable multiply::return#2 to live range equivalence class [ multiply::return#2 ]
+Added variable plus::a to live range equivalence class [ plus::a ]
+Added variable plus::b to live range equivalence class [ plus::b ]
+Added variable min::a to live range equivalence class [ min::a ]
+Added variable min::b to live range equivalence class [ min::b ]
+Complete equivalence classes
+[ multiply::d#2 multiply::d#1 multiply::d#0 ]
+[ multiply::return#1 ]
+[ min::$1 ]
+[ min::return ]
+[ plus::r#0 ]
+[ multiply::return#0 ]
+[ plus::$1 ]
+[ plus::return ]
+[ multiply::return#2 ]
+[ plus::a ]
+[ plus::b ]
+[ min::a ]
+[ min::b ]
+Allocated to mem[1] [ multiply::d#2 multiply::d#1 multiply::d#0 ] // 23.0
+Allocated to mem[1] [ min::return ] // 20.0
+Allocated to mem[1] [ plus::return ] // 20.0
+Allocated to mem[1] [ multiply::return#1 ] // 4.0
+Allocated to mem[1] [ min::$1 ] // 4.0
+Allocated to mem[1] [ plus::r#0 ] // 4.0
+Allocated to mem[1] [ multiply::return#0 ] // 4.0
+Allocated to mem[1] [ plus::$1 ] // 4.0
+Allocated to mem[1] [ multiply::return#2 ] // 3.75
+Allocated to mem[1] [ plus::a ] // 2.0
+Allocated to mem[1] [ plus::b ] // 2.0
+Allocated to mem[1] [ min::a ] // 2.0
+Allocated to mem[1] [ min::b ] // 2.0
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [0] multiply::d#1 = min::a - min::b [ multiply::d#1 min::a min::b ] (  [ multiply::d#1 min::a min::b ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [6] plus::r#0 = plus::a + plus::b [ plus::r#0 plus::a plus::b ] (  [ plus::r#0 plus::a plus::b ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [14] multiply::return#2 = multiply::d#2 << 1 [ multiply::return#2 ] ( multiply:1 [ multiply::return#2 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  multiply:8 [ multiply::return#2 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
+Potential registers mem[1] [ multiply::d#2 multiply::d#1 multiply::d#0 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ multiply::return#1 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ min::$1 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ min::return ] : mem[1] , 
+Potential registers mem[1] [ plus::r#0 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ multiply::return#0 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ plus::$1 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ plus::return ] : mem[1] , 
+Potential registers mem[1] [ multiply::return#2 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ plus::a ] : mem[1] , 
+Potential registers mem[1] [ plus::b ] : mem[1] , 
+Potential registers mem[1] [ min::a ] : mem[1] , 
+Potential registers mem[1] [ min::b ] : mem[1] , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [multiply] 23: mem[1] [ multiply::d#2 multiply::d#1 multiply::d#0 ] 4: mem[1] [ multiply::return#1 ] 4: mem[1] [ multiply::return#0 ] 3.75: mem[1] [ multiply::return#2 ] 
+Uplift Scope [plus] 20: mem[1] [ plus::return ] 4: mem[1] [ plus::r#0 ] 4: mem[1] [ plus::$1 ] 2: mem[1] [ plus::a ] 2: mem[1] [ plus::b ] 
+Uplift Scope [min] 20: mem[1] [ min::return ] 4: mem[1] [ min::$1 ] 2: mem[1] [ min::a ] 2: mem[1] [ min::b ] 
+Uplift Scope [] 
+
+Uplifting [multiply] best 99 combination reg byte a [ multiply::d#2 multiply::d#1 multiply::d#0 ] reg byte a [ multiply::return#1 ] reg byte a [ multiply::return#0 ] reg byte a [ multiply::return#2 ] 
+Limited combination testing to 100 combinations of 256 possible.
+Uplifting [plus] best 83 combination mem[1] [ plus::return ] reg byte a [ plus::r#0 ] reg byte a [ plus::$1 ] mem[1] [ plus::a ] mem[1] [ plus::b ] 
+Uplifting [min] best 75 combination mem[1] [ min::return ] reg byte a [ min::$1 ] mem[1] [ min::a ] mem[1] [ min::b ] 
+Uplifting [] best 75 combination 
+Attempting to uplift remaining variables inmem[1] [ min::return ]
+Uplifting [min] best 75 combination mem[1] [ min::return ] 
+Attempting to uplift remaining variables inmem[1] [ plus::return ]
+Uplifting [plus] best 75 combination mem[1] [ plus::return ] 
+Attempting to uplift remaining variables inmem[1] [ plus::a ]
+Uplifting [plus] best 75 combination mem[1] [ plus::a ] 
+Attempting to uplift remaining variables inmem[1] [ plus::b ]
+Uplifting [plus] best 75 combination mem[1] [ plus::b ] 
+Attempting to uplift remaining variables inmem[1] [ min::a ]
+Uplifting [min] best 75 combination mem[1] [ min::a ] 
+Attempting to uplift remaining variables inmem[1] [ min::b ]
+Uplifting [min] best 75 combination mem[1] [ min::b ] 
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Library
+.namespace calc_lib {
+  // Upstart
+  
+   .segmentdef Code
+   .segmentdef Data
+
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // min
+// __mem() char calc_lib.min(__mem() char a, __mem() char b)
+min: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [0] multiply::d#1 = min::a - min::b -- vbuaa=vbum1_minus_vbum2 
+    lda a
+    sec
+    sbc b
+    // [1] call multiply
+    // [13] phi from min to multiply [phi:min->multiply]
+  multiply_from_min:
+    // [13] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+    jsr multiply
+    // [2] multiply::return#1 = multiply::return#2
+    jmp __b1
+    // min::@1
+  __b1:
+    // [3] min::$1 = multiply::return#1
+    // [4] min::return = min::$1 -- vbum1=vbuaa 
+    sta return
+    jmp __breturn
+    // min::@return
+  __breturn:
+    // [5] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // code segment
+.segment Code
+  // plus
+// __mem() char calc_lib.plus(__mem() char a, __mem() char b)
+plus: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [6] plus::r#0 = plus::a + plus::b -- vbuaa=vbum1_plus_vbum2 
+    lda a
+    clc
+    adc b
+    // [7] multiply::d#0 = plus::r#0
+    // [8] call multiply
+    // [13] phi from plus to multiply [phi:plus->multiply]
+  multiply_from_plus:
+    // [13] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+    jsr multiply
+    // [9] multiply::return#0 = multiply::return#2
+    jmp __b1
+    // plus::@1
+  __b1:
+    // [10] plus::$1 = multiply::return#0
+    // [11] plus::return = plus::$1 -- vbum1=vbuaa 
+    sta return
+    jmp __breturn
+    // plus::@return
+  __breturn:
+    // [12] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // code segment
+.segment Code
+  // multiply
+// __register(A) char multiply(__register(A) char d)
+multiply: {
+    // constants
+    // variables
+    // variables-zero-page
+    // [14] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    asl
+    jmp __breturn
+    // multiply::@return
+  __breturn:
+    // [15] return 
+    rts
+}
+  // Exported Global Data
+  // end-assembler
+  // End Namespace
+} // namespace
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction multiply_from_min:
+Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction multiply_from_plus:
+Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+
+FINAL SYMBOL TABLE
+char min::$1 // reg byte a 4.0
+__loadstore char min::a // mem[1] 2.0
+__loadstore char min::b // mem[1] 2.0
+__loadstore char min::return // mem[1] 20.0
+char multiply::d
+char multiply::d#0 // reg byte a 4.0
+char multiply::d#1 // reg byte a 4.0
+char multiply::d#2 // reg byte a 15.0
+char multiply::return
+char multiply::return#0 // reg byte a 4.0
+char multiply::return#1 // reg byte a 4.0
+char multiply::return#2 // reg byte a 3.75
+char plus::$1 // reg byte a 4.0
+__loadstore char plus::a // mem[1] 2.0
+__loadstore char plus::b // mem[1] 2.0
+char plus::r
+char plus::r#0 // reg byte a 4.0
+__loadstore char plus::return // mem[1] 20.0
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 60
+
+  // Library
+.namespace calc_lib {
+  // Upstart
+  
+   .segmentdef Code
+   .segmentdef Data
+
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // min
+// __mem() char calc_lib.min(__mem() char a, __mem() char b)
+min: {
+    // constants
+    // variables
+    // variables-zero-page
+    // multiply(a - b)
+    // [0] multiply::d#1 = min::a - min::b -- vbuaa=vbum1_minus_vbum2 
+    lda a
+    sec
+    sbc b
+    // [1] call multiply
+    // [13] phi from min to multiply [phi:min->multiply]
+    // [13] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+    jsr multiply
+    // multiply(a - b)
+    // [2] multiply::return#1 = multiply::return#2
+    // min::@1
+    // [3] min::$1 = multiply::return#1
+    // return multiply(a - b);
+    // [4] min::return = min::$1 -- vbum1=vbuaa 
+    sta return
+    // min::@return
+    // }
+    // [5] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // code segment
+.segment Code
+  // plus
+// __mem() char calc_lib.plus(__mem() char a, __mem() char b)
+plus: {
+    // constants
+    // variables
+    // variables-zero-page
+    // char r = a + b
+    // [6] plus::r#0 = plus::a + plus::b -- vbuaa=vbum1_plus_vbum2 
+    lda a
+    clc
+    adc b
+    // multiply(r)
+    // [7] multiply::d#0 = plus::r#0
+    // [8] call multiply
+    // [13] phi from plus to multiply [phi:plus->multiply]
+    // [13] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+    jsr multiply
+    // multiply(r)
+    // [9] multiply::return#0 = multiply::return#2
+    // plus::@1
+    // [10] plus::$1 = multiply::return#0
+    // return multiply(r);
+    // [11] plus::return = plus::$1 -- vbum1=vbuaa 
+    sta return
+    // plus::@return
+    // }
+    // [12] return 
+    rts
+  .segment Data
+    a: .byte 0
+  .segment Data
+    b: .byte 0
+  .segment Data
+    return: .byte 0
+}
+  // code segment
+.segment Code
+  // multiply
+// __register(A) char multiply(__register(A) char d)
+multiply: {
+    // constants
+    // variables
+    // variables-zero-page
+    // d * 2
+    // [14] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    asl
+    // multiply::@return
+    // }
+    // [15] return 
+    rts
+}
+  // Exported Global Data
+  // end-assembler
+  // End Namespace
+} // namespace
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+

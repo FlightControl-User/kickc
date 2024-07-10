@@ -550,20 +550,6 @@ Procedure plus imported from library calc-lib
 Procedure plus imported from library calc-lib
 Procedure min imported from library calc-lib
 Procedure min imported from library calc-lib
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
-Converting variable modified inside __varcall procedure malloc() to load/store heap_head
-Converting variable modified inside __varcall procedure clrscr() to load/store conio_cursor_x
-Converting variable modified inside __varcall procedure clrscr() to load/store conio_cursor_y
-Converting variable modified inside __varcall procedure clrscr() to load/store conio_line_text
-Converting variable modified inside __varcall procedure clrscr() to load/store conio_line_color
-Converting variable modified inside __varcall procedure textcolor() to load/store conio_textcolor
-Converting variable modified inside __varcall procedure cursor() to load/store conio_display_cursor
-Converting variable modified inside __varcall procedure scroll() to load/store conio_scroll_enable
-Converting variable modified inside __varcall procedure snprintf_init() to load/store __snprintf_buffer
 Converting variable modified inside __varcall procedure main() to load/store screen
 Converting parameter in __varcall procedure to load/store plus::a
 Converting parameter in __varcall procedure to load/store plus::b
@@ -571,204 +557,12 @@ Converting return in __varcall procedure to load/store plus::return
 Converting parameter in __varcall procedure to load/store min::a
 Converting parameter in __varcall procedure to load/store min::b
 Converting return in __varcall procedure to load/store min::return
-Converting parameter in __varcall procedure to load/store memcpy::destination
-Converting parameter in __varcall procedure to load/store memcpy::source
-Converting parameter in __varcall procedure to load/store memcpy::num
-Converting return in __varcall procedure to load/store memcpy::return
-Converting parameter in __varcall procedure to load/store memcpy_fast::destination
-Converting parameter in __varcall procedure to load/store memcpy_fast::source
-Converting parameter in __varcall procedure to load/store memcpy_fast::num
-Converting return in __varcall procedure to load/store memcpy_fast::return
-Converting parameter in __varcall procedure to load/store memmove::destination
-Converting parameter in __varcall procedure to load/store memmove::source
-Converting parameter in __varcall procedure to load/store memmove::num
-Converting return in __varcall procedure to load/store memmove::return
-Converting parameter in __varcall procedure to load/store memset::str
-Converting parameter in __varcall procedure to load/store memset::c
-Converting parameter in __varcall procedure to load/store memset::num
-Converting return in __varcall procedure to load/store memset::return
-Converting parameter in __varcall procedure to load/store memcmp::str1
-Converting parameter in __varcall procedure to load/store memcmp::str2
-Converting parameter in __varcall procedure to load/store memcmp::n
-Converting return in __varcall procedure to load/store memcmp::return
-Converting parameter in __varcall procedure to load/store strcpy::destination
-Converting parameter in __varcall procedure to load/store strcpy::source
-Converting return in __varcall procedure to load/store strcpy::return
-Converting parameter in __varcall procedure to load/store strcat::destination
-Converting parameter in __varcall procedure to load/store strcat::source
-Converting return in __varcall procedure to load/store strcat::return
-Converting parameter in __varcall procedure to load/store strncpy::dst
-Converting parameter in __varcall procedure to load/store strncpy::src
-Converting parameter in __varcall procedure to load/store strncpy::n
-Converting return in __varcall procedure to load/store strncpy::return
-Converting parameter in __varcall procedure to load/store strlen::str
-Converting return in __varcall procedure to load/store strlen::return
-Converting parameter in __varcall procedure to load/store strchr::str
-Converting parameter in __varcall procedure to load/store strchr::c
-Converting return in __varcall procedure to load/store strchr::return
-Converting parameter in __varcall procedure to load/store memchr::str
-Converting parameter in __varcall procedure to load/store memchr::c
-Converting parameter in __varcall procedure to load/store memchr::n
-Converting return in __varcall procedure to load/store memchr::return
-Converting parameter in __varcall procedure to load/store strcmp::str1
-Converting parameter in __varcall procedure to load/store strcmp::str2
-Converting return in __varcall procedure to load/store strcmp::return
-Converting parameter in __varcall procedure to load/store strncmp::str1
-Converting parameter in __varcall procedure to load/store strncmp::str2
-Converting parameter in __varcall procedure to load/store strncmp::n
-Converting return in __varcall procedure to load/store strncmp::return
-Converting parameter in __varcall procedure to load/store strerror::errnum
-Converting return in __varcall procedure to load/store strerror::return
-Converting parameter in __varcall procedure to load/store toupper::ch
-Converting return in __varcall procedure to load/store toupper::return
-Converting parameter in __varcall procedure to load/store strupr::str
-Converting return in __varcall procedure to load/store strupr::return
-Converting parameter in __varcall procedure to load/store malloc::size
-Converting return in __varcall procedure to load/store malloc::return
-Converting parameter in __varcall procedure to load/store free::ptr
-Converting parameter in __varcall procedure to load/store calloc::nitems
-Converting parameter in __varcall procedure to load/store calloc::size
-Converting return in __varcall procedure to load/store calloc::return
-Converting parameter in __varcall procedure to load/store bsearch16u::key
-Converting parameter in __varcall procedure to load/store bsearch16u::items
-Converting parameter in __varcall procedure to load/store bsearch16u::num
-Converting return in __varcall procedure to load/store bsearch16u::return
-Converting parameter in __varcall procedure to load/store utoa::value
-Converting parameter in __varcall procedure to load/store utoa::buffer
-Converting parameter in __varcall procedure to load/store utoa::radix
-Converting parameter in __varcall procedure to load/store ultoa::value
-Converting parameter in __varcall procedure to load/store ultoa::buffer
-Converting parameter in __varcall procedure to load/store ultoa::radix
-Converting parameter in __varcall procedure to load/store atoi::str
-Converting return in __varcall procedure to load/store atoi::return
-Converting return in __varcall procedure to load/store rand::return
-Converting parameter in __varcall procedure to load/store srand::seed
-Converting parameter in __varcall procedure to load/store uctoa::value
-Converting parameter in __varcall procedure to load/store uctoa::buffer
-Converting parameter in __varcall procedure to load/store uctoa::radix
-Converting parameter in __varcall procedure to load/store uctoa_append::buffer
-Converting parameter in __varcall procedure to load/store uctoa_append::value
-Converting parameter in __varcall procedure to load/store uctoa_append::sub
-Converting return in __varcall procedure to load/store uctoa_append::return
-Converting parameter in __varcall procedure to load/store utoa_append::buffer
-Converting parameter in __varcall procedure to load/store utoa_append::value
-Converting parameter in __varcall procedure to load/store utoa_append::sub
-Converting return in __varcall procedure to load/store utoa_append::return
-Converting parameter in __varcall procedure to load/store ultoa_append::buffer
-Converting parameter in __varcall procedure to load/store ultoa_append::value
-Converting parameter in __varcall procedure to load/store ultoa_append::sub
-Converting return in __varcall procedure to load/store ultoa_append::return
-Converting parameter in __varcall procedure to load/store gotoxy::x
-Converting parameter in __varcall procedure to load/store gotoxy::y
-Converting parameter in __varcall procedure to load/store screensize::x
-Converting parameter in __varcall procedure to load/store screensize::y
-Converting parameter in __varcall procedure to load/store cputc::c
-Converting parameter in __varcall procedure to load/store cputcxy::x
-Converting parameter in __varcall procedure to load/store cputcxy::y
-Converting parameter in __varcall procedure to load/store cputcxy::c
-Converting parameter in __varcall procedure to load/store cputs::s
-Converting parameter in __varcall procedure to load/store cputsxy::x
-Converting parameter in __varcall procedure to load/store cputsxy::y
-Converting parameter in __varcall procedure to load/store cputsxy::s
-Converting parameter in __varcall procedure to load/store textcolor::color
-Converting return in __varcall procedure to load/store textcolor::return
-Converting parameter in __varcall procedure to load/store bgcolor::color
-Converting return in __varcall procedure to load/store bgcolor::return
-Converting parameter in __varcall procedure to load/store bordercolor::color
-Converting return in __varcall procedure to load/store bordercolor::return
-Converting return in __varcall procedure to load/store kbhit::return
-Converting parameter in __varcall procedure to load/store cursor::onoff
-Converting return in __varcall procedure to load/store cursor::return
-Converting parameter in __varcall procedure to load/store scroll::onoff
-Converting return in __varcall procedure to load/store scroll::return
-Converting parameter in __varcall procedure to load/store printf::format
-Converting parameter in __varcall procedure to load/store printf_str::putc
-Converting parameter in __varcall procedure to load/store printf_str::s
-Converting parameter in __varcall procedure to load/store printf_padding::putc
-Converting parameter in __varcall procedure to load/store printf_padding::pad
-Converting parameter in __varcall procedure to load/store printf_padding::length
-Converting parameter in __varcall procedure to load/store printf_slong::putc
-Converting parameter in __varcall procedure to load/store printf_slong::value
-Converting parameter in __varcall procedure to load/store printf_slong::format_min_length
-Converting parameter in __varcall procedure to load/store printf_slong::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_slong::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_slong::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_slong::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_slong::format_radix
-Converting parameter in __varcall procedure to load/store printf_ulong::putc
-Converting parameter in __varcall procedure to load/store printf_ulong::uvalue
-Converting parameter in __varcall procedure to load/store printf_ulong::format_min_length
-Converting parameter in __varcall procedure to load/store printf_ulong::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_ulong::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_ulong::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_ulong::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_ulong::format_radix
-Converting parameter in __varcall procedure to load/store printf_sint::putc
-Converting parameter in __varcall procedure to load/store printf_sint::value
-Converting parameter in __varcall procedure to load/store printf_sint::format_min_length
-Converting parameter in __varcall procedure to load/store printf_sint::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_sint::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_sint::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_sint::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_sint::format_radix
-Converting parameter in __varcall procedure to load/store printf_uint::putc
-Converting parameter in __varcall procedure to load/store printf_uint::uvalue
-Converting parameter in __varcall procedure to load/store printf_uint::format_min_length
-Converting parameter in __varcall procedure to load/store printf_uint::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_uint::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_uint::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_uint::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_uint::format_radix
-Converting parameter in __varcall procedure to load/store printf_schar::putc
-Converting parameter in __varcall procedure to load/store printf_schar::value
-Converting parameter in __varcall procedure to load/store printf_schar::format_min_length
-Converting parameter in __varcall procedure to load/store printf_schar::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_schar::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_schar::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_schar::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_schar::format_radix
-Converting parameter in __varcall procedure to load/store printf_uchar::putc
-Converting parameter in __varcall procedure to load/store printf_uchar::uvalue
-Converting parameter in __varcall procedure to load/store printf_uchar::format_min_length
-Converting parameter in __varcall procedure to load/store printf_uchar::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_uchar::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_uchar::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_uchar::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_uchar::format_radix
-Converting parameter in __varcall procedure to load/store printf_number_buffer::putc
-Converting parameter in __varcall procedure to load/store printf_number_buffer::buffer
-Converting parameter in __varcall procedure to load/store printf_number_buffer::format_min_length
-Converting parameter in __varcall procedure to load/store printf_number_buffer::format_justify_left
-Converting parameter in __varcall procedure to load/store printf_number_buffer::format_sign_always
-Converting parameter in __varcall procedure to load/store printf_number_buffer::format_zero_padding
-Converting parameter in __varcall procedure to load/store printf_number_buffer::format_upper_case
-Converting parameter in __varcall procedure to load/store printf_number_buffer::format_radix
-Converting parameter in __varcall procedure to load/store printf_string::putc
-Converting parameter in __varcall procedure to load/store printf_string::str
-Converting parameter in __varcall procedure to load/store printf_string::format
-Converting parameter in __varcall procedure to load/store snprintf::s
-Converting parameter in __varcall procedure to load/store snprintf::n
-Converting parameter in __varcall procedure to load/store snprintf::format
-Converting return in __varcall procedure to load/store snprintf::return
-Converting parameter in __varcall procedure to load/store sprintf::s
-Converting parameter in __varcall procedure to load/store sprintf::format
-Converting return in __varcall procedure to load/store sprintf::return
-Converting parameter in __varcall procedure to load/store snprintf_init::s
-Converting parameter in __varcall procedure to load/store snprintf_init::n
-Converting parameter in __varcall procedure to load/store snputc::c
-Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
-Eliminating unused variable with no statement gotoxy::$4
-Eliminating unused variable with no statement printf_buffer
-Eliminating unused variable with no statement __snprintf_capacity
-Eliminating unused variable with no statement __snprintf_size
-Calling convention __varcall adding prepare/execute/finalize for call gotoxy(0, conio_c64_init::line)
 Calling convention __varcall adding prepare/execute/finalize for main::$0 = call plus(2, 4)
 Calling convention __varcall adding prepare/execute/finalize for main::$2 = call plus(9, 7)
 Calling convention __varcall adding prepare/execute/finalize for main::$3 = call min($1f, 8)
 Calling convention __varcall adding prepare/execute/finalize for main::$4 = call min($26, $f)
 Calling convention __varcall adding prepare/execute/finalize for main::$5 = call plus($b, $c)
-Calling convention __varcall adding prepare/execute/finalize for call conio_c64_init
 Calling convention __varcall adding prepare/execute/finalize for call main
 Calling convention VAR_CALL adding return value assignment main::$0 = plus::return
 Calling convention VAR_CALL adding return value assignment main::$2 = plus::return
@@ -789,47 +583,6 @@ __varcall char min(char a , char b)
 min: scope:[min]  from
   to:min::@return
 min::@return: scope:[min]  from min
-  return 
-  to:@return
-
-__varcall void gotoxy(char x , char y)
-gotoxy: scope:[gotoxy]  from
-  gotoxy::$0 = gotoxy::y > $19
-  gotoxy::$1 = ! gotoxy::$0
-  if(gotoxy::$1) goto gotoxy::@1
-  to:gotoxy::@2
-gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
-  gotoxy::$2 = gotoxy::x >= $28
-  gotoxy::$3 = ! gotoxy::$2
-  if(gotoxy::$3) goto gotoxy::@return
-  to:gotoxy::@3
-gotoxy::@2: scope:[gotoxy]  from gotoxy
-  gotoxy::y = 0
-  to:gotoxy::@1
-gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
-  gotoxy::x = 0
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
-  return 
-  to:@return
-
-__varcall void conio_c64_init()
-conio_c64_init: scope:[conio_c64_init]  from
-  conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-  conio_c64_init::$1 = ! conio_c64_init::$0
-  if(conio_c64_init::$1) goto conio_c64_init::@1
-  to:conio_c64_init::@2
-conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  conio_c64_init::line#2 = phi( conio_c64_init/conio_c64_init::line#0, conio_c64_init::@2/conio_c64_init::line#1 )
-  gotoxy::x = 0
-  gotoxy::y = conio_c64_init::line#2
-  callexecute gotoxy 
-  to:conio_c64_init::@return
-conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  conio_c64_init::line#1 = $19-1
-  to:conio_c64_init::@1
-conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@1
   return 
   to:@return
 
@@ -915,7 +668,6 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   screen = (char *)$400
-  callexecute conio_c64_init 
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   callexecute main 
@@ -925,23 +677,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-bool conio_c64_init::$0
-bool conio_c64_init::$1
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#1
-char conio_c64_init::line#2
-bool gotoxy::$0
-bool gotoxy::$1
-bool gotoxy::$2
-bool gotoxy::$3
-__loadstore char gotoxy::x
-__loadstore char gotoxy::y
 char main::$0
 number main::$1
 char main::$2
@@ -981,13 +716,6 @@ __loadstore char *screen
 
 
 Maximum zeropage register consumed: 0 (0x0)
-Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y > $19
-Adding number conversion cast (unumber) $28 in gotoxy::$2 = gotoxy::x >= $28
-Adding number conversion cast (unumber) 0 in gotoxy::y = 0
-Adding number conversion cast (unumber) 0 in gotoxy::x = 0
-Adding number conversion cast (unumber) $19 in conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Adding number conversion cast (unumber) 0 in gotoxy::x = 0
-Adding number conversion cast (unumber) $19-1 in conio_c64_init::line#1 = $19-1
 Adding number conversion cast (unumber) $28 in main::$6 = main::x#2 < $28
 Adding number conversion cast (unumber) $f in main::r#1 = $f
 Adding number conversion cast (unumber) 2 in plus::a = 2
@@ -1005,10 +733,6 @@ Adding number conversion cast (unumber) $c in plus::b = $c
 Adding number conversion cast (unumber) $19 in main::$7 = main::y#2 < $19
 Adding number conversion cast (unumber) $20 in *screen = $20
 Successful SSA optimization PassNAddNumberTypeConversions
-Inlining cast gotoxy::y = (unumber)0
-Inlining cast gotoxy::x = (unumber)0
-Inlining cast gotoxy::x = (unumber)0
-Inlining cast conio_c64_init::line#1 = (unumber)$19-1
 Inlining cast main::r#1 = (unumber)$f
 Inlining cast plus::a = (unumber)2
 Inlining cast plus::b = (unumber)4
@@ -1022,13 +746,6 @@ Inlining cast plus::a = (unumber)$b
 Inlining cast plus::b = (unumber)$c
 Inlining cast *screen = (unumber)$20
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (char *) 214
-Simplifying constant integer cast $19
-Simplifying constant integer cast $28
-Simplifying constant integer cast 0
-Simplifying constant integer cast 0
-Simplifying constant integer cast $19
-Simplifying constant integer cast 0
 Simplifying constant integer cast $28
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $f
@@ -1047,12 +764,6 @@ Simplifying constant integer cast $19
 Simplifying constant integer cast $20
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) $28
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) 0
 Finalized unsigned number type (char) $28
 Finalized unsigned number type (char) $f
 Finalized unsigned number type (char) 2
@@ -1070,10 +781,6 @@ Finalized unsigned number type (char) $19
 Finalized unsigned number type (char) $20
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inferred type updated to char in main::$1 = main::r#2 - 1
-Inversing boolean not [3] gotoxy::$1 = gotoxy::y <= $19 from [2] gotoxy::$0 = gotoxy::y > $19
-Inversing boolean not [6] gotoxy::$3 = gotoxy::x < $28 from [5] gotoxy::$2 = gotoxy::x >= $28
-Inversing boolean not [13] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [12] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Successful SSA optimization Pass2UnaryNotSimplification
 Alias main::x#2 = main::x#5 
 Alias main::r#2 = main::$0 
 Alias main::r#3 = main::$2 
@@ -1085,77 +792,40 @@ Alias main::x#3 = main::x#6 main::x#4
 Successful SSA optimization Pass2AliasElimination
 Identical Phi Values main::x#3 main::x#2
 Successful SSA optimization Pass2IdenticalPhiElimination
-Simple Condition gotoxy::$1 [3] if(gotoxy::y<=$19) goto gotoxy::@1
-Simple Condition gotoxy::$3 [5] if(gotoxy::x<$28) goto gotoxy::@return
-Simple Condition conio_c64_init::$1 [11] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
-Simple Condition main::$6 [22] if(main::x#2<$28) goto main::@2
-Simple Condition main::$7 [61] if(main::y#2<$19) goto main::@5
+Simple Condition main::$6 [6] if(main::x#2<$28) goto main::@2
+Simple Condition main::$7 [45] if(main::y#2<$19) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [16] conio_c64_init::line#1 = (unumber)$19-1
-Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant conio_c64_init::line#1 = (unumber)$19-1
 Constant main::r#0 = 0
 Constant main::x#0 = 0
 Constant main::y#0 = 0
 Constant main::r#1 = $f
 Successful SSA optimization Pass2ConstantIdentification
-Rewriting conditional comparison [3] if(gotoxy::y<=$19) goto gotoxy::@1
-Removing call to empty/unused procedure [68] callexecute conio_c64_init 
-Successful SSA optimization PassNEliminateUnusedConstructors
 Eliminating unused constant main::r#0
 Successful SSA optimization PassNEliminateUnusedVars
-Adding number conversion cast (unumber) $19+1 in if(gotoxy::y<$19+1) goto gotoxy::@1
-Adding number conversion cast (unumber) 1 in if(gotoxy::y<(unumber)$19+1) goto gotoxy::@1
-Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant integer cast $19+(unumber)1
-Simplifying constant integer cast 1
-Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (char) 1
-Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inlining constant with var siblings conio_c64_init::line#1
 Inlining constant with var siblings main::x#0
 Inlining constant with var siblings main::y#0
 Inlining constant with var siblings main::r#1
 Constant inlined main::r#1 = $f
-Constant inlined conio_c64_init::line#1 = (char)$19-1
 Constant inlined main::x#0 = 0
 Constant inlined main::y#0 = 0
 Successful SSA optimization Pass2ConstantInlining
-Finalized unsigned number type (char) 2
-Finalized unsigned number type (char) 8
-Finalized unsigned number type (char) $a
-Finalized unsigned number type (char) $10
-Finalized unsigned number type (char) $b
-Finalized unsigned number type (char) $b
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) 1
-Successful SSA optimization PassNFinalizeNumberTypeConversions
-Simplifying constant integer cast $19-1
-Successful SSA optimization PassNCastSimplification
-Added new block during phi lifting conio_c64_init::@3(between conio_c64_init and conio_c64_init::@1)
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
-Adding NOP phi() at start of conio_c64_init::@2
 Adding NOP phi() at start of min
 Adding NOP phi() at start of plus
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to plus:13 plus:20 min:26 min:32 plus:38 
-Calls in [conio_c64_init] to gotoxy:58 
-Calls in [gotoxy] to 
 Calls in [min] to 
 Calls in [plus] to 
 
-Created 3 initial phi equivalence classes
+Created 2 initial phi equivalence classes
 Coalesced [47] main::x#7 = main::x#1
 Coalesced [51] main::y#4 = main::y#1
-Coalesced [60] conio_c64_init::line#3 = conio_c64_init::line#0
-Coalesced down to 3 phi equivalence classes
+Coalesced down to 2 phi equivalence classes
 Culled Empty Block label main::@2
-Culled Empty Block label conio_c64_init::@2
-Renumbering block conio_c64_init::@3 to conio_c64_init::@2
 Renumbering block main::@3 to main::@2
 Renumbering block main::@4 to main::@3
 Renumbering block main::@5 to main::@4
@@ -1163,7 +833,6 @@ Renumbering block main::@6 to main::@5
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
-Adding NOP phi() at start of conio_c64_init::@2
 Adding NOP phi() at start of min
 Adding NOP phi() at start of plus
 
@@ -1244,64 +913,24 @@ main::@4: scope:[main]  from main::@3
   [48] main::y#1 = ++ main::y#2
   to:main::@3
 
-__varcall void conio_c64_init()
-conio_c64_init: scope:[conio_c64_init]  from
-  [49] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  [50] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2
-  to:conio_c64_init::@1
-conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  [51] phi()
-  to:conio_c64_init::@1
-conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  [52] conio_c64_init::line#2 = phi( conio_c64_init::@2/conio_c64_init::line#0, conio_c64_init/$19-1 )
-  [53] gotoxy::x = 0
-  [54] gotoxy::y = conio_c64_init::line#2
-  [55] callexecute gotoxy 
-  to:conio_c64_init::@return
-conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@1
-  [56] return 
-  to:@return
-
-__varcall void gotoxy(char x , char y)
-gotoxy: scope:[gotoxy]  from
-  [57] if(gotoxy::y<$19+1) goto gotoxy::@1
-  to:gotoxy::@2
-gotoxy::@2: scope:[gotoxy]  from gotoxy
-  [58] gotoxy::y = 0
-  to:gotoxy::@1
-gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
-  [59] if(gotoxy::x<$28) goto gotoxy::@return
-  to:gotoxy::@3
-gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
-  [60] gotoxy::x = 0
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
-  [61] return 
-  to:@return
-
 __varcall char min(char a , char b)
 min: scope:[min]  from
-  [62] phi()
+  [49] phi()
   to:min::@return
 min::@return: scope:[min]  from min
-  [63] return 
+  [50] return 
   to:@return
 
 __varcall char plus(char a , char b)
 plus: scope:[plus]  from
-  [64] phi()
+  [51] phi()
   to:plus::@return
 plus::@return: scope:[plus]  from plus
-  [65] return 
+  [52] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#2
-__loadstore char gotoxy::x
-__loadstore char gotoxy::y
 char main::$1
 char main::r
 char main::r#2
@@ -1328,7 +957,6 @@ Maximum zeropage register consumed: 0 (0x0)
 Initial phi equivalence classes
 [ main::x#2 main::x#1 ]
 [ main::y#2 main::y#1 ]
-[ conio_c64_init::line#2 conio_c64_init::line#0 ]
 Added variable screen to live range equivalence class [ screen ]
 Added variable plus::a to live range equivalence class [ plus::a ]
 Added variable plus::b to live range equivalence class [ plus::b ]
@@ -1340,14 +968,11 @@ Added variable min::b to live range equivalence class [ min::b ]
 Added variable main::r#4 to live range equivalence class [ main::r#4 ]
 Added variable main::r#5 to live range equivalence class [ main::r#5 ]
 Added variable main::r#6 to live range equivalence class [ main::r#6 ]
-Added variable gotoxy::x to live range equivalence class [ gotoxy::x ]
-Added variable gotoxy::y to live range equivalence class [ gotoxy::y ]
 Added variable plus::return to live range equivalence class [ plus::return ]
 Added variable min::return to live range equivalence class [ min::return ]
 Complete equivalence classes
 [ main::x#2 main::x#1 ]
 [ main::y#2 main::y#1 ]
-[ conio_c64_init::line#2 conio_c64_init::line#0 ]
 [ screen ]
 [ plus::a ]
 [ plus::b ]
@@ -1359,8 +984,6 @@ Complete equivalence classes
 [ main::r#4 ]
 [ main::r#5 ]
 [ main::r#6 ]
-[ gotoxy::x ]
-[ gotoxy::y ]
 [ plus::return ]
 [ min::return ]
 Allocated to zp[1]:023 (0x17) [ plus::return ] // 20.0
@@ -1371,16 +994,13 @@ Allocated to zp[1]:027 (0x1b) [ min::a ] // 2.0
 Allocated to zp[1]:028 (0x1c) [ min::b ] // 2.0
 Allocated to zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] // 0.0
 Allocated to zp[1]:030 (0x1e) [ main::y#2 main::y#1 ] // 0.0
-Allocated to zp[1]:031 (0x1f) [ conio_c64_init::line#2 conio_c64_init::line#0 ] // 0.0
-Allocated to zp[2]:032 (0x20) [ screen ] // 0.0
-Allocated to zp[1]:034 (0x22) [ main::r#2 ] // 0.0
-Allocated to zp[1]:035 (0x23) [ main::$1 ] // 0.0
-Allocated to zp[1]:036 (0x24) [ main::r#3 ] // 0.0
-Allocated to zp[1]:037 (0x25) [ main::r#4 ] // 0.0
-Allocated to zp[1]:038 (0x26) [ main::r#5 ] // 0.0
-Allocated to zp[1]:039 (0x27) [ main::r#6 ] // 0.0
-Allocated to zp[1]:040 (0x28) [ gotoxy::x ] // 0.0
-Allocated to zp[1]:041 (0x29) [ gotoxy::y ] // 0.0
+Allocated to zp[2]:031 (0x1f) [ screen ] // 0.0
+Allocated to zp[1]:033 (0x21) [ main::r#2 ] // 0.0
+Allocated to zp[1]:034 (0x22) [ main::$1 ] // 0.0
+Allocated to zp[1]:035 (0x23) [ main::r#3 ] // 0.0
+Allocated to zp[1]:036 (0x24) [ main::r#4 ] // 0.0
+Allocated to zp[1]:037 (0x25) [ main::r#5 ] // 0.0
+Allocated to zp[1]:038 (0x26) [ main::r#6 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
 Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
@@ -1411,12 +1031,6 @@ Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) 
 Removing always clobbered register reg byte y as potential for zp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ main::y#2 main::y#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:030 (0x1e) [ main::y#2 main::y#1 ]
-Statement [53] gotoxy::x = 0 [ conio_c64_init::line#2 gotoxy::x ] ( ) always clobbers reg byte a 
-Statement [55] callexecute gotoxy  [ ] ( ) always clobbers reg byte a reg byte x reg byte y 
-Statement [57] if(gotoxy::y<$19+1) goto gotoxy::@1 [ gotoxy::x ] ( ) always clobbers reg byte a 
-Statement [58] gotoxy::y = 0 [ gotoxy::x ] ( ) always clobbers reg byte a 
-Statement [59] if(gotoxy::x<$28) goto gotoxy::@return [ ] ( ) always clobbers reg byte a 
-Statement [60] gotoxy::x = 0 [ ] ( ) always clobbers reg byte a 
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
 Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [8] screen = (char *) 1024 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte a 
@@ -1442,90 +1056,56 @@ Statement [37] plus::b = $c [ screen plus::a plus::b ] ( main:3 [ screen plus::a
 Statement [38] callexecute plus  [ screen plus::return ] ( main:3 [ screen plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [40] *screen = main::r#6 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
 Statement [46] *screen = $20 [ screen main::x#2 main::y#2 ] ( main:3 [ screen main::x#2 main::y#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [53] gotoxy::x = 0 [ conio_c64_init::line#2 gotoxy::x ] ( ) always clobbers reg byte a 
-Statement [55] callexecute gotoxy  [ ] ( ) always clobbers reg byte a reg byte x reg byte y 
-Statement [57] if(gotoxy::y<$19+1) goto gotoxy::@1 [ gotoxy::x ] ( ) always clobbers reg byte a 
-Statement [58] gotoxy::y = 0 [ gotoxy::x ] ( ) always clobbers reg byte a 
-Statement [59] if(gotoxy::x<$28) goto gotoxy::@return [ ] ( ) always clobbers reg byte a 
-Statement [60] gotoxy::x = 0 [ ] ( ) always clobbers reg byte a 
 Potential registers zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] : zp[1]:029 (0x1d) , reg byte x , 
 Potential registers zp[1]:030 (0x1e) [ main::y#2 main::y#1 ] : zp[1]:030 (0x1e) , reg byte x , 
-Potential registers zp[1]:031 (0x1f) [ conio_c64_init::line#2 conio_c64_init::line#0 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:032 (0x20) [ screen ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:031 (0x1f) [ screen ] : zp[2]:031 (0x1f) , 
 Potential registers zp[1]:025 (0x19) [ plus::a ] : zp[1]:025 (0x19) , 
 Potential registers zp[1]:026 (0x1a) [ plus::b ] : zp[1]:026 (0x1a) , 
-Potential registers zp[1]:034 (0x22) [ main::r#2 ] : zp[1]:034 (0x22) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:035 (0x23) [ main::$1 ] : zp[1]:035 (0x23) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:036 (0x24) [ main::r#3 ] : zp[1]:036 (0x24) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:033 (0x21) [ main::r#2 ] : zp[1]:033 (0x21) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:034 (0x22) [ main::$1 ] : zp[1]:034 (0x22) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:035 (0x23) [ main::r#3 ] : zp[1]:035 (0x23) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:027 (0x1b) [ min::a ] : zp[1]:027 (0x1b) , 
 Potential registers zp[1]:028 (0x1c) [ min::b ] : zp[1]:028 (0x1c) , 
-Potential registers zp[1]:037 (0x25) [ main::r#4 ] : zp[1]:037 (0x25) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:038 (0x26) [ main::r#5 ] : zp[1]:038 (0x26) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:039 (0x27) [ main::r#6 ] : zp[1]:039 (0x27) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:040 (0x28) [ gotoxy::x ] : zp[1]:040 (0x28) , 
-Potential registers zp[1]:041 (0x29) [ gotoxy::y ] : zp[1]:041 (0x29) , 
+Potential registers zp[1]:036 (0x24) [ main::r#4 ] : zp[1]:036 (0x24) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:037 (0x25) [ main::r#5 ] : zp[1]:037 (0x25) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:038 (0x26) [ main::r#6 ] : zp[1]:038 (0x26) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:023 (0x17) [ plus::return ] : zp[1]:023 (0x17) , 
 Potential registers zp[1]:024 (0x18) [ min::return ] : zp[1]:024 (0x18) , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [plus] 20: zp[1]:023 (0x17) [ plus::return ] 2: zp[1]:025 (0x19) [ plus::a ] 2: zp[1]:026 (0x1a) [ plus::b ] 
 Uplift Scope [min] 20: zp[1]:024 (0x18) [ min::return ] 2: zp[1]:027 (0x1b) [ min::a ] 2: zp[1]:028 (0x1c) [ min::b ] 
-Uplift Scope [RADIX] 
-Uplift Scope [gotoxy] 0: zp[1]:040 (0x28) [ gotoxy::x ] 0: zp[1]:041 (0x29) [ gotoxy::y ] 
-Uplift Scope [MOS6526_CIA] 
-Uplift Scope [MOS6569_VICII] 
-Uplift Scope [MOS6581_SID] 
-Uplift Scope [conio_c64_init] 0: zp[1]:031 (0x1f) [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
-Uplift Scope [printf_format_number] 
-Uplift Scope [printf_buffer_number] 
-Uplift Scope [printf_format_string] 
-Uplift Scope [main] 0: zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 0: zp[1]:030 (0x1e) [ main::y#2 main::y#1 ] 0: zp[1]:034 (0x22) [ main::r#2 ] 0: zp[1]:035 (0x23) [ main::$1 ] 0: zp[1]:036 (0x24) [ main::r#3 ] 0: zp[1]:037 (0x25) [ main::r#4 ] 0: zp[1]:038 (0x26) [ main::r#5 ] 0: zp[1]:039 (0x27) [ main::r#6 ] 
+Uplift Scope [main] 0: zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 0: zp[1]:030 (0x1e) [ main::y#2 main::y#1 ] 0: zp[1]:033 (0x21) [ main::r#2 ] 0: zp[1]:034 (0x22) [ main::$1 ] 0: zp[1]:035 (0x23) [ main::r#3 ] 0: zp[1]:036 (0x24) [ main::r#4 ] 0: zp[1]:037 (0x25) [ main::r#5 ] 0: zp[1]:038 (0x26) [ main::r#6 ] 
 Uplift Scope [__start] 
-Uplift Scope [] 0: zp[2]:032 (0x20) [ screen ] 
+Uplift Scope [] 0: zp[2]:031 (0x1f) [ screen ] 
 
-Uplifting [plus] best 5592 combination zp[1]:023 (0x17) [ plus::return ] zp[1]:025 (0x19) [ plus::a ] zp[1]:026 (0x1a) [ plus::b ] 
-Uplifting [min] best 5592 combination zp[1]:024 (0x18) [ min::return ] zp[1]:027 (0x1b) [ min::a ] zp[1]:028 (0x1c) [ min::b ] 
-Uplifting [RADIX] best 5592 combination 
-Uplifting [gotoxy] best 5592 combination zp[1]:040 (0x28) [ gotoxy::x ] zp[1]:041 (0x29) [ gotoxy::y ] 
-Uplifting [MOS6526_CIA] best 5592 combination 
-Uplifting [MOS6569_VICII] best 5592 combination 
-Uplifting [MOS6581_SID] best 5592 combination 
-Uplifting [conio_c64_init] best 5580 combination reg byte a [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
-Uplifting [printf_format_number] best 5580 combination 
-Uplifting [printf_buffer_number] best 5580 combination 
-Uplifting [printf_format_string] best 5580 combination 
-Uplifting [main] best 4664 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] reg byte a [ main::r#2 ] reg byte a [ main::$1 ] reg byte a [ main::r#3 ] zp[1]:037 (0x25) [ main::r#4 ] zp[1]:038 (0x26) [ main::r#5 ] zp[1]:039 (0x27) [ main::r#6 ] 
+Uplifting [plus] best 5497 combination zp[1]:023 (0x17) [ plus::return ] zp[1]:025 (0x19) [ plus::a ] zp[1]:026 (0x1a) [ plus::b ] 
+Uplifting [min] best 5497 combination zp[1]:024 (0x18) [ min::return ] zp[1]:027 (0x1b) [ min::a ] zp[1]:028 (0x1c) [ min::b ] 
+Uplifting [main] best 4581 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] reg byte a [ main::r#2 ] reg byte a [ main::$1 ] reg byte a [ main::r#3 ] zp[1]:036 (0x24) [ main::r#4 ] zp[1]:037 (0x25) [ main::r#5 ] zp[1]:038 (0x26) [ main::r#6 ] 
 Limited combination testing to 100 combinations of 16384 possible.
-Uplifting [__start] best 4664 combination 
-Uplifting [] best 4664 combination zp[2]:032 (0x20) [ screen ] 
+Uplifting [__start] best 4581 combination 
+Uplifting [] best 4581 combination zp[2]:031 (0x1f) [ screen ] 
 Attempting to uplift remaining variables inzp[1]:023 (0x17) [ plus::return ]
-Uplifting [plus] best 4664 combination zp[1]:023 (0x17) [ plus::return ] 
+Uplifting [plus] best 4581 combination zp[1]:023 (0x17) [ plus::return ] 
 Attempting to uplift remaining variables inzp[1]:024 (0x18) [ min::return ]
-Uplifting [min] best 4664 combination zp[1]:024 (0x18) [ min::return ] 
+Uplifting [min] best 4581 combination zp[1]:024 (0x18) [ min::return ] 
 Attempting to uplift remaining variables inzp[1]:025 (0x19) [ plus::a ]
-Uplifting [plus] best 4664 combination zp[1]:025 (0x19) [ plus::a ] 
+Uplifting [plus] best 4581 combination zp[1]:025 (0x19) [ plus::a ] 
 Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ plus::b ]
-Uplifting [plus] best 4664 combination zp[1]:026 (0x1a) [ plus::b ] 
+Uplifting [plus] best 4581 combination zp[1]:026 (0x1a) [ plus::b ] 
 Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ min::a ]
-Uplifting [min] best 4664 combination zp[1]:027 (0x1b) [ min::a ] 
+Uplifting [min] best 4581 combination zp[1]:027 (0x1b) [ min::a ] 
 Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ min::b ]
-Uplifting [min] best 4664 combination zp[1]:028 (0x1c) [ min::b ] 
+Uplifting [min] best 4581 combination zp[1]:028 (0x1c) [ min::b ] 
 Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
-Uplifting [main] best 4664 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 
-Attempting to uplift remaining variables inzp[1]:037 (0x25) [ main::r#4 ]
-Uplifting [main] best 4658 combination reg byte a [ main::r#4 ] 
-Attempting to uplift remaining variables inzp[1]:038 (0x26) [ main::r#5 ]
-Uplifting [main] best 4652 combination reg byte a [ main::r#5 ] 
-Attempting to uplift remaining variables inzp[1]:039 (0x27) [ main::r#6 ]
-Uplifting [main] best 4646 combination reg byte a [ main::r#6 ] 
-Attempting to uplift remaining variables inzp[1]:040 (0x28) [ gotoxy::x ]
-Uplifting [gotoxy] best 4646 combination zp[1]:040 (0x28) [ gotoxy::x ] 
-Attempting to uplift remaining variables inzp[1]:041 (0x29) [ gotoxy::y ]
-Uplifting [gotoxy] best 4646 combination zp[1]:041 (0x29) [ gotoxy::y ] 
-Coalescing zero page register [ zp[1]:040 (0x28) [ gotoxy::x ] ] with [ zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] ]
-Re-allocated zp[2]:032 (0x20) to zp[2]:029 (0x1d) [ screen ] // 0.0
-Re-allocated zp[1]:040 (0x28) to zp[1]:031 (0x1f) [ gotoxy::x main::x#2 main::x#1 ] // 0.0
-Re-allocated zp[1]:041 (0x29) to zp[1]:032 (0x20) [ gotoxy::y ] // 0.0
+Uplifting [main] best 4581 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 
+Attempting to uplift remaining variables inzp[1]:036 (0x24) [ main::r#4 ]
+Uplifting [main] best 4575 combination reg byte a [ main::r#4 ] 
+Attempting to uplift remaining variables inzp[1]:037 (0x25) [ main::r#5 ]
+Uplifting [main] best 4569 combination reg byte a [ main::r#5 ] 
+Attempting to uplift remaining variables inzp[1]:038 (0x26) [ main::r#6 ]
+Uplifting [main] best 4563 combination reg byte a [ main::r#6 ] 
+Re-allocated zp[2]:031 (0x1f) to zp[2]:030 (0x1e) [ screen ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
   // Upstart
@@ -1543,7 +1123,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // constants
   // variables
   // variables-zero-page
-  .label screen = $1d
+  .label screen = $1e
   // code segment
 .segment Code
   // __start
@@ -1581,7 +1161,7 @@ main: {
     // constants
     // variables
     // variables-zero-page
-    .label x = $1f
+    .label x = $1d
     // [6] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [6] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -1746,91 +1326,6 @@ main: {
     // [43] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
-  // code segment
-.segment Code
-  // conio_c64_init
-// Set initial cursor position
-// void conio_c64_init()
-conio_c64_init: {
-    // constants
-    // Position cursor at current line
-    .label BASIC_CURSOR_LINE = $d6
-    // variables
-    // variables-zero-page
-    // [49] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuaa=_deref_pbuc1 
-    lda.z BASIC_CURSOR_LINE
-    // [50] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuaa_lt_vbuc1_then_la1 
-    cmp #$19
-    bcc __b2_from_conio_c64_init
-    // [52] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
-  __b1_from_conio_c64_init:
-    // [52] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuaa=vbuc1 
-    lda #$19-1
-    jmp __b1
-    // [51] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
-  __b2_from_conio_c64_init:
-    jmp __b2
-    // conio_c64_init::@2
-  __b2:
-    // [52] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
-  __b1_from___b2:
-    // [52] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
-    jmp __b1
-    // conio_c64_init::@1
-  __b1:
-    // [53] gotoxy::x = 0 -- vbuz1=vbuc1 
-    lda #0
-    sta.z gotoxy.x
-    // [54] gotoxy::y = conio_c64_init::line#2 -- vbuz1=vbuaa 
-    sta.z gotoxy.y
-    // [55] callexecute gotoxy  -- call_vprc1 
-    jsr gotoxy
-    jmp __breturn
-    // conio_c64_init::@return
-  __breturn:
-    // [56] return 
-    rts
-}
-  // code segment
-.segment Code
-  // gotoxy
-// Set the cursor to the specified position
-// void gotoxy(__zp($1f) char x, __zp($20) char y)
-gotoxy: {
-    // constants
-    // variables
-    // variables-zero-page
-    .label x = $1f
-    .label y = $20
-    // [57] if(gotoxy::y<$19+1) goto gotoxy::@1 -- vbuz1_lt_vbuc1_then_la1 
-    lda.z y
-    cmp #$19+1
-    bcc __b1
-    jmp __b2
-    // gotoxy::@2
-  __b2:
-    // [58] gotoxy::y = 0 -- vbuz1=vbuc1 
-    lda #0
-    sta.z y
-    jmp __b1
-    // gotoxy::@1
-  __b1:
-    // [59] if(gotoxy::x<$28) goto gotoxy::@return -- vbuz1_lt_vbuc1_then_la1 
-    lda.z x
-    cmp #$28
-    bcc __breturn
-    jmp __b3
-    // gotoxy::@3
-  __b3:
-    // [60] gotoxy::x = 0 -- vbuz1=vbuc1 
-    lda #0
-    sta.z x
-    jmp __breturn
-    // gotoxy::@return
-  __breturn:
-    // [61] return 
-    rts
-}
   // File Data Internal or Ignore
   // end-assembler
  // Asm import library calc-lib:
@@ -1857,19 +1352,8 @@ Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Removing instruction jmp __b3
 Removing instruction jmp __b5
-Removing instruction jmp __b2
-Removing instruction jmp __b1
-Removing instruction jmp __breturn
-Removing instruction jmp __b2
-Removing instruction jmp __b1
-Removing instruction jmp __b3
-Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Replacing label __b2_from_conio_c64_init with __b1
 Removing instruction __b1_from___init1:
-Removing instruction __b2_from_conio_c64_init:
-Removing instruction __b2:
-Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5RedundantLabelElimination
 Removing instruction __init1:
 Removing instruction __b1:
@@ -1880,28 +1364,12 @@ Removing instruction __breturn:
 Removing instruction __b5:
 Removing instruction __b1_from___b5:
 Removing instruction __b3_from___b4:
-Removing instruction __b1_from_conio_c64_init:
-Removing instruction __breturn:
-Removing instruction __b2:
-Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 Relabelling long label __b3_from___b1 to __b2
 Succesful ASM optimization Pass5RelabelLongLabels
-Removing instruction jmp __b1
-Succesful ASM optimization Pass5NextJumpElimination
 Fixing long branch [28] bcc __b2 to bcs
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
-char conio_c64_init::line
-char conio_c64_init::line#0 // reg byte a
-char conio_c64_init::line#2 // reg byte a
-__loadstore char gotoxy::x // zp[1]:031 (0x1f)
-__loadstore char gotoxy::y // zp[1]:032 (0x20)
 char main::$1 // reg byte a
 char main::r
 char main::r#2 // reg byte a
@@ -1910,8 +1378,8 @@ char main::r#4 // reg byte a
 char main::r#5 // reg byte a
 char main::r#6 // reg byte a
 char main::x
-char main::x#1 // x zp[1]:031 (0x1f)
-char main::x#2 // x zp[1]:031 (0x1f)
+char main::x#1 // x zp[1]:029 (0x1d)
+char main::x#2 // x zp[1]:029 (0x1d)
 char main::y
 char main::y#1 // reg byte x
 char main::y#2 // reg byte x
@@ -1921,13 +1389,13 @@ __loadstore char min::return // zp[1]:024 (0x18) 20.0
 __loadstore char plus::a // zp[1]:025 (0x19) 2.0
 __loadstore char plus::b // zp[1]:026 (0x1a) 2.0
 __loadstore char plus::return // zp[1]:023 (0x17) 20.0
-__loadstore char *screen // zp[2]:029 (0x1d)
+__loadstore char *screen // zp[2]:030 (0x1e)
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 3953
+Score: 3894
 
   // Upstart
   // Commodore 64 PRG executable file
@@ -1944,7 +1412,7 @@ Score: 3953
   // constants
   // variables
   // variables-zero-page
-  .label screen = $1d
+  .label screen = $1e
   // code segment
 .segment Code
   // __start
@@ -1976,7 +1444,7 @@ main: {
     // constants
     // variables
     // variables-zero-page
-    .label x = $1f
+    .label x = $1d
     // [6] phi from main to main::@1 [phi:main->main::@1]
     // [6] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
@@ -2163,85 +1631,6 @@ main: {
     // [43] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
-  // code segment
-.segment Code
-  // conio_c64_init
-// Set initial cursor position
-// void conio_c64_init()
-conio_c64_init: {
-    // constants
-    // Position cursor at current line
-    .label BASIC_CURSOR_LINE = $d6
-    // variables
-    // variables-zero-page
-    // char line = *BASIC_CURSOR_LINE
-    // [49] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuaa=_deref_pbuc1 
-    lda.z BASIC_CURSOR_LINE
-    // if(line>=CONIO_HEIGHT)
-    // [50] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuaa_lt_vbuc1_then_la1 
-    cmp #$19
-    bcc __b1
-    // [52] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
-    // [52] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuaa=vbuc1 
-    lda #$19-1
-    // [51] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
-    // conio_c64_init::@2
-    // [52] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
-    // [52] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
-    // conio_c64_init::@1
-  __b1:
-    // gotoxy(0, line)
-    // [53] gotoxy::x = 0 -- vbuz1=vbuc1 
-    lda #0
-    sta.z gotoxy.x
-    // [54] gotoxy::y = conio_c64_init::line#2 -- vbuz1=vbuaa 
-    sta.z gotoxy.y
-    // [55] callexecute gotoxy  -- call_vprc1 
-    jsr gotoxy
-    // conio_c64_init::@return
-    // }
-    // [56] return 
-    rts
-}
-  // code segment
-.segment Code
-  // gotoxy
-// Set the cursor to the specified position
-// void gotoxy(__zp($1f) char x, __zp($20) char y)
-gotoxy: {
-    // constants
-    // variables
-    // variables-zero-page
-    .label x = $1f
-    .label y = $20
-    // if(y>CONIO_HEIGHT)
-    // [57] if(gotoxy::y<$19+1) goto gotoxy::@1 -- vbuz1_lt_vbuc1_then_la1 
-    lda.z y
-    cmp #$19+1
-    bcc __b1
-    // gotoxy::@2
-    // y = 0
-    // [58] gotoxy::y = 0 -- vbuz1=vbuc1 
-    lda #0
-    sta.z y
-    // gotoxy::@1
-  __b1:
-    // if(x>=CONIO_WIDTH)
-    // [59] if(gotoxy::x<$28) goto gotoxy::@return -- vbuz1_lt_vbuc1_then_la1 
-    lda.z x
-    cmp #$28
-    bcc __breturn
-    // gotoxy::@3
-    // x = 0
-    // [60] gotoxy::x = 0 -- vbuz1=vbuc1 
-    lda #0
-    sta.z x
-    // gotoxy::@return
-  __breturn:
-    // }
-    // [61] return 
-    rts
-}
   // File Data Internal or Ignore
   // end-assembler
  // Asm import library calc-lib:
@@ -2261,18 +1650,14 @@ min: {
 
 
 ZERO PAGE TABLE
-char conio_c64_init::line#0 // reg byte a
-char conio_c64_init::line#2 // reg byte a
-__loadstore char gotoxy::x // zp[1]:031 (0x1f)
-__loadstore char gotoxy::y // zp[1]:032 (0x20)
 char main::$1 // reg byte a
 char main::r#2 // reg byte a
 char main::r#3 // reg byte a
 char main::r#4 // reg byte a
 char main::r#5 // reg byte a
 char main::r#6 // reg byte a
-char main::x#1 // x zp[1]:031 (0x1f)
-char main::x#2 // x zp[1]:031 (0x1f)
+char main::x#1 // x zp[1]:029 (0x1d)
+char main::x#2 // x zp[1]:029 (0x1d)
 char main::y#1 // reg byte x
 char main::y#2 // reg byte x
 __loadstore char min::a // zp[1]:027 (0x1b) 2.0
@@ -2281,18 +1666,17 @@ __loadstore char min::return // zp[1]:024 (0x18) 20.0
 __loadstore char plus::a // zp[1]:025 (0x19) 2.0
 __loadstore char plus::b // zp[1]:026 (0x1a) 2.0
 __loadstore char plus::return // zp[1]:023 (0x17) 20.0
-__loadstore char *screen // zp[2]:029 (0x1d)
+__loadstore char *screen // zp[2]:030 (0x1e)
 
-zp[2]:029 (0x1d) [ screen ]
+zp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
+zp[2]:030 (0x1e) [ screen ]
 zp[1]:025 (0x19) [ plus::a ]
 zp[1]:026 (0x1a) [ plus::b ]
 zp[1]:027 (0x1b) [ min::a ]
 zp[1]:028 (0x1c) [ min::b ]
-zp[1]:031 (0x1f) [ gotoxy::x main::x#2 main::x#1 ]
-zp[1]:032 (0x20) [ gotoxy::y ]
 zp[1]:023 (0x17) [ plus::return ]
 zp[1]:024 (0x18) [ min::return ]
 
-Maximum zeropage register consumed: 32 (0x20)
+Maximum zeropage register consumed: 30 (0x1e)
 
 

@@ -149,17 +149,26 @@ public class LinkObjectFile extends LinkBase {
         if (!targetCpu.equals(TargetCpu.DEFAULT))
             asmUpstart += new AsmSetCpu(targetCpu).getAsm();
 
-        String linkScriptBody = targetPlatform.getLinkScriptBody();
-        String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
-        linkScriptBody = linkScriptBody.replace("%O", outputFileName);
-        linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
-        linkScriptBody = linkScriptBody.replace("%^O", outputFileName.toUpperCase());
-        String entryName = program.getStartProcedure().getFullName();
-        linkScriptBody = linkScriptBody.replace("%E", entryName);
-        Number startAddress = program.getTargetPlatform().getStartAddress();
-        if (startAddress != null)
-            linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
-        asmUpstart += linkScriptBody;
+        if(!program.isAsmExportLibrary() || (program.isAsmExportLibrary() && !targetPlatform.isDefaultLinkScriptFile())) {
+            // If the output isn't a library or if it is a library but requiring the default link script file ...
+            String linkScriptBody = targetPlatform.getLinkScriptBody();
+            String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
+            linkScriptBody = linkScriptBody.replace("%O", outputFileName);
+            linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
+            linkScriptBody = linkScriptBody.replace("%^O", outputFileName.toUpperCase());
+            String entryName = program.getStartProcedure().getFullName();
+            linkScriptBody = linkScriptBody.replace("%E", entryName);
+            Number startAddress = program.getTargetPlatform().getStartAddress();
+            if (startAddress != null)
+                linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
+            asmUpstart += linkScriptBody;
+        } else {
+            // #820/31 - Generate Code and Data segment stub for libraries,
+            // to have a Code and Data segment defined when exporting, but not when importing.
+            asmUpstart += "\n" +
+                    "   .segmentdef Code\n" +
+                    "   .segmentdef Data\n";
+        }
 
         objectFileBuilder.add("asm_upstart", asmUpstart);
     }
@@ -261,7 +270,7 @@ public class LinkObjectFile extends LinkBase {
      */
     public void generateObjectFile(AsmProgram asm) {
         addTargetPlatform();
-        addLibrary(program.getAsmLibraryLabel());
+        addLibrary(program.getAsmExportLibraryLabel());
         addUpstart();
         addReservedZps();
         addCallGraph();

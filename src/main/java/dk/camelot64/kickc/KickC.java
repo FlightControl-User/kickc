@@ -263,6 +263,9 @@ public class KickC implements Callable<Integer> {
 
       program.setLog(new CompileLog());
 
+      /* For the final linkage of the program */
+      Linker linker = new Linker(program);
+
       if(processFiles != null && !processFiles.isEmpty()) {
 
          program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
@@ -509,8 +512,6 @@ public class KickC implements Callable<Integer> {
             final Path primaryOFile = program.getOutputFileManager().getCurrentDir().resolve(objectFiles.get(0));
             program.getOutputFileManager().setPrimaryCFile(primaryOFile);
 
-            /* linker mode */
-            Linker linker = new Linker(program);
             configVerbosity(linker);
 
             linker.link(objectFiles, program.getLibraryPaths());
@@ -547,7 +548,7 @@ public class KickC implements Callable<Integer> {
          assembleCommand.add("-log");
          assembleCommand.add(kasmLogPath.toString());
          final String linkScriptBody = program.getTargetPlatform().getLinkScriptBody();
-         if (program.getAsmLibraryName() == null) {
+         if (!linker.isExportLibrary()) {
             if (!linkScriptBody.contains(".file") && !linkScriptBody.contains(".disk")) {
                assembleCommand.add("-o");
                assembleCommand.add(outputBinaryFilePath.toString());
@@ -555,7 +556,7 @@ public class KickC implements Callable<Integer> {
             System.out.println("Assembling to " + outputBinaryFilePath.toString());
          } else {
             // #820/47 - Do not generate a .prg for asm libraries.
-            System.out.println("Assembling to library.");
+            System.out.println("Assembling to library, no executable artefact created.");
             assembleCommand.add("-binfile");
          }
          assembleCommand.add("-vicesymbols");

@@ -2,9 +2,6 @@
 
 #include "calc-lib.p"
 
-#include <stdio.h>
-#include <printf.h>
-
 __export char* screen = (char*)0x0400;
 
 void main() {

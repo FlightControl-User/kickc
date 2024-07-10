@@ -384,15 +384,15 @@ public class Program {
     }
 
 
-    public String getAsmLibraryName() {
+    public String getAsmExportLibraryName() {
         return asmLibraryName != null ? asmLibraryName.toString() : null;
     }
 
-    public String getAsmLibraryLabel() {
+    public String getAsmExportLibraryLabel() {
         return asmLibraryName != null ? asmLibraryName.getAsm() : null;
     }
 
-    public void setAsmLibraryName(String asmLibraryName) {
+    public void setAsmExportLibraryName(String asmLibraryName) {
         if (asmLibraryName != null)
             this.asmLibraryName = new AsmIdentifier(asmLibraryName);
     }
@@ -897,12 +897,17 @@ public class Program {
     }
 
     /**
-     * #820/20 - Retrieve all registered export libraries!
-     *
-     * @return All .asm export libraries!
+     * #820/20 - Retrieve export library!
      */
     public AsmExportLibrary getAsmExportLibrary() {
         return asmExportLibrary;
+    }
+
+    /**
+     * #820 - Check if the program is an export library!
+     */
+    public boolean isAsmExportLibrary() {
+        return asmExportLibrary != null;
     }
 
     /**

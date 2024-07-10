@@ -19,7 +19,7 @@ public class Pass2AssertPhiPredecessors extends Pass2SsaAssertion {
    public void check() throws AssertionFailed {
       // We cannot do this assertion if the output is an assembler library,
       // since an asm library does not contain a main function ...
-      if(this.getProgram().getAsmLibraryName() == null) {
+      if(this.getProgram().getAsmExportLibraryName() == null) {
          for (var block : getGraph().getAllBlocks()) {
             if (block.hasPhiBlock()) {
                StatementPhiBlock phiBlock = block.getPhiBlock();

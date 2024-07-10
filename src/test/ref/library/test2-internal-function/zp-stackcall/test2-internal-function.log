@@ -670,192 +670,22 @@ Procedure plus imported from library calc-lib
 Procedure plus imported from library calc-lib
 Procedure min imported from library calc-lib
 Procedure min imported from library calc-lib
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
-Converting variable modified inside __stackcall procedure malloc() to load/store heap_head
-Converting variable modified inside __stackcall procedure clrscr() to load/store conio_cursor_x
-Converting variable modified inside __stackcall procedure clrscr() to load/store conio_cursor_y
-Converting variable modified inside __stackcall procedure clrscr() to load/store conio_line_text
-Converting variable modified inside __stackcall procedure clrscr() to load/store conio_line_color
-Converting variable modified inside __stackcall procedure textcolor() to load/store conio_textcolor
-Converting variable modified inside __stackcall procedure cursor() to load/store conio_display_cursor
-Converting variable modified inside __stackcall procedure scroll() to load/store conio_scroll_enable
-Converting variable modified inside __stackcall procedure snprintf_init() to load/store __snprintf_buffer
 Converting variable modified inside __stackcall procedure main() to load/store screen
 Adding parameter assignment in __stackcall procedure plus::b = param(plus::b)
 Adding parameter assignment in __stackcall procedure plus::a = param(plus::a)
 Adding parameter assignment in __stackcall procedure min::b = param(min::b)
 Adding parameter assignment in __stackcall procedure min::a = param(min::a)
-Adding parameter assignment in __stackcall procedure memcpy::num = param(memcpy::num)
-Adding parameter assignment in __stackcall procedure memcpy::source = param(memcpy::source)
-Adding parameter assignment in __stackcall procedure memcpy::destination = param(memcpy::destination)
-Adding parameter assignment in __stackcall procedure memcpy_fast::num = param(memcpy_fast::num)
-Adding parameter assignment in __stackcall procedure memcpy_fast::source = param(memcpy_fast::source)
-Adding parameter assignment in __stackcall procedure memcpy_fast::destination = param(memcpy_fast::destination)
-Adding parameter assignment in __stackcall procedure memmove::num = param(memmove::num)
-Adding parameter assignment in __stackcall procedure memmove::source = param(memmove::source)
-Adding parameter assignment in __stackcall procedure memmove::destination = param(memmove::destination)
-Adding parameter assignment in __stackcall procedure memset::num = param(memset::num)
-Adding parameter assignment in __stackcall procedure memset::c = param(memset::c)
-Adding parameter assignment in __stackcall procedure memset::str = param(memset::str)
-Adding parameter assignment in __stackcall procedure memcmp::n = param(memcmp::n)
-Adding parameter assignment in __stackcall procedure memcmp::str2 = param(memcmp::str2)
-Adding parameter assignment in __stackcall procedure memcmp::str1 = param(memcmp::str1)
-Adding parameter assignment in __stackcall procedure strcpy::source = param(strcpy::source)
-Adding parameter assignment in __stackcall procedure strcpy::destination = param(strcpy::destination)
-Adding parameter assignment in __stackcall procedure strcat::source = param(strcat::source)
-Adding parameter assignment in __stackcall procedure strcat::destination = param(strcat::destination)
-Adding parameter assignment in __stackcall procedure strncpy::n = param(strncpy::n)
-Adding parameter assignment in __stackcall procedure strncpy::src = param(strncpy::src)
-Adding parameter assignment in __stackcall procedure strncpy::dst = param(strncpy::dst)
-Adding parameter assignment in __stackcall procedure strlen::str = param(strlen::str)
-Adding parameter assignment in __stackcall procedure strchr::c = param(strchr::c)
-Adding parameter assignment in __stackcall procedure strchr::str = param(strchr::str)
-Adding parameter assignment in __stackcall procedure memchr::n = param(memchr::n)
-Adding parameter assignment in __stackcall procedure memchr::c = param(memchr::c)
-Adding parameter assignment in __stackcall procedure memchr::str = param(memchr::str)
-Adding parameter assignment in __stackcall procedure strcmp::str2 = param(strcmp::str2)
-Adding parameter assignment in __stackcall procedure strcmp::str1 = param(strcmp::str1)
-Adding parameter assignment in __stackcall procedure strncmp::n = param(strncmp::n)
-Adding parameter assignment in __stackcall procedure strncmp::str2 = param(strncmp::str2)
-Adding parameter assignment in __stackcall procedure strncmp::str1 = param(strncmp::str1)
-Adding parameter assignment in __stackcall procedure strerror::errnum = param(strerror::errnum)
-Adding parameter assignment in __stackcall procedure toupper::ch = param(toupper::ch)
-Adding parameter assignment in __stackcall procedure strupr::str = param(strupr::str)
-Adding parameter assignment in __stackcall procedure malloc::size = param(malloc::size)
-Adding parameter assignment in __stackcall procedure free::ptr = param(free::ptr)
-Adding parameter assignment in __stackcall procedure calloc::size = param(calloc::size)
-Adding parameter assignment in __stackcall procedure calloc::nitems = param(calloc::nitems)
-Adding parameter assignment in __stackcall procedure bsearch16u::num = param(bsearch16u::num)
-Adding parameter assignment in __stackcall procedure bsearch16u::items = param(bsearch16u::items)
-Adding parameter assignment in __stackcall procedure bsearch16u::key = param(bsearch16u::key)
-Adding parameter assignment in __stackcall procedure utoa::radix = param(utoa::radix)
-Adding parameter assignment in __stackcall procedure utoa::buffer = param(utoa::buffer)
-Adding parameter assignment in __stackcall procedure utoa::value = param(utoa::value)
-Adding parameter assignment in __stackcall procedure ultoa::radix = param(ultoa::radix)
-Adding parameter assignment in __stackcall procedure ultoa::buffer = param(ultoa::buffer)
-Adding parameter assignment in __stackcall procedure ultoa::value = param(ultoa::value)
-Adding parameter assignment in __stackcall procedure atoi::str = param(atoi::str)
-Adding parameter assignment in __stackcall procedure srand::seed = param(srand::seed)
-Adding parameter assignment in __stackcall procedure uctoa::radix = param(uctoa::radix)
-Adding parameter assignment in __stackcall procedure uctoa::buffer = param(uctoa::buffer)
-Adding parameter assignment in __stackcall procedure uctoa::value = param(uctoa::value)
-Adding parameter assignment in __stackcall procedure uctoa_append::sub = param(uctoa_append::sub)
-Adding parameter assignment in __stackcall procedure uctoa_append::value = param(uctoa_append::value)
-Adding parameter assignment in __stackcall procedure uctoa_append::buffer = param(uctoa_append::buffer)
-Adding parameter assignment in __stackcall procedure utoa_append::sub = param(utoa_append::sub)
-Adding parameter assignment in __stackcall procedure utoa_append::value = param(utoa_append::value)
-Adding parameter assignment in __stackcall procedure utoa_append::buffer = param(utoa_append::buffer)
-Adding parameter assignment in __stackcall procedure ultoa_append::sub = param(ultoa_append::sub)
-Adding parameter assignment in __stackcall procedure ultoa_append::value = param(ultoa_append::value)
-Adding parameter assignment in __stackcall procedure ultoa_append::buffer = param(ultoa_append::buffer)
-Adding parameter assignment in __stackcall procedure gotoxy::y = param(gotoxy::y)
-Adding parameter assignment in __stackcall procedure gotoxy::x = param(gotoxy::x)
-Adding parameter assignment in __stackcall procedure screensize::y = param(screensize::y)
-Adding parameter assignment in __stackcall procedure screensize::x = param(screensize::x)
-Adding parameter assignment in __stackcall procedure cputc::c = param(cputc::c)
-Adding parameter assignment in __stackcall procedure cputcxy::c = param(cputcxy::c)
-Adding parameter assignment in __stackcall procedure cputcxy::y = param(cputcxy::y)
-Adding parameter assignment in __stackcall procedure cputcxy::x = param(cputcxy::x)
-Adding parameter assignment in __stackcall procedure cputs::s = param(cputs::s)
-Adding parameter assignment in __stackcall procedure cputsxy::s = param(cputsxy::s)
-Adding parameter assignment in __stackcall procedure cputsxy::y = param(cputsxy::y)
-Adding parameter assignment in __stackcall procedure cputsxy::x = param(cputsxy::x)
-Adding parameter assignment in __stackcall procedure textcolor::color = param(textcolor::color)
-Adding parameter assignment in __stackcall procedure bgcolor::color = param(bgcolor::color)
-Adding parameter assignment in __stackcall procedure bordercolor::color = param(bordercolor::color)
-Adding parameter assignment in __stackcall procedure cursor::onoff = param(cursor::onoff)
-Adding parameter assignment in __stackcall procedure scroll::onoff = param(scroll::onoff)
-Adding parameter assignment in __stackcall procedure printf_str::s = param(printf_str::s)
-Adding parameter assignment in __stackcall procedure printf_str::putc = param(printf_str::putc)
-Adding parameter assignment in __stackcall procedure printf_padding::length = param(printf_padding::length)
-Adding parameter assignment in __stackcall procedure printf_padding::pad = param(printf_padding::pad)
-Adding parameter assignment in __stackcall procedure printf_padding::putc = param(printf_padding::putc)
-Adding parameter assignment in __stackcall procedure printf_slong::format_radix = param(printf_slong::format_radix)
-Adding parameter assignment in __stackcall procedure printf_slong::format_upper_case = param(printf_slong::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_slong::format_zero_padding = param(printf_slong::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_slong::format_sign_always = param(printf_slong::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_slong::format_justify_left = param(printf_slong::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_slong::format_min_length = param(printf_slong::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_slong::value = param(printf_slong::value)
-Adding parameter assignment in __stackcall procedure printf_slong::putc = param(printf_slong::putc)
-Adding parameter assignment in __stackcall procedure printf_ulong::format_radix = param(printf_ulong::format_radix)
-Adding parameter assignment in __stackcall procedure printf_ulong::format_upper_case = param(printf_ulong::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_ulong::format_zero_padding = param(printf_ulong::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_ulong::format_sign_always = param(printf_ulong::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_ulong::format_justify_left = param(printf_ulong::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_ulong::format_min_length = param(printf_ulong::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_ulong::uvalue = param(printf_ulong::uvalue)
-Adding parameter assignment in __stackcall procedure printf_ulong::putc = param(printf_ulong::putc)
-Adding parameter assignment in __stackcall procedure printf_sint::format_radix = param(printf_sint::format_radix)
-Adding parameter assignment in __stackcall procedure printf_sint::format_upper_case = param(printf_sint::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_sint::format_zero_padding = param(printf_sint::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_sint::format_sign_always = param(printf_sint::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_sint::format_justify_left = param(printf_sint::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_sint::format_min_length = param(printf_sint::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_sint::value = param(printf_sint::value)
-Adding parameter assignment in __stackcall procedure printf_sint::putc = param(printf_sint::putc)
-Adding parameter assignment in __stackcall procedure printf_uint::format_radix = param(printf_uint::format_radix)
-Adding parameter assignment in __stackcall procedure printf_uint::format_upper_case = param(printf_uint::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_uint::format_zero_padding = param(printf_uint::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_uint::format_sign_always = param(printf_uint::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_uint::format_justify_left = param(printf_uint::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_uint::format_min_length = param(printf_uint::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_uint::uvalue = param(printf_uint::uvalue)
-Adding parameter assignment in __stackcall procedure printf_uint::putc = param(printf_uint::putc)
-Adding parameter assignment in __stackcall procedure printf_schar::format_radix = param(printf_schar::format_radix)
-Adding parameter assignment in __stackcall procedure printf_schar::format_upper_case = param(printf_schar::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_schar::format_zero_padding = param(printf_schar::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_schar::format_sign_always = param(printf_schar::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_schar::format_justify_left = param(printf_schar::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_schar::format_min_length = param(printf_schar::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_schar::value = param(printf_schar::value)
-Adding parameter assignment in __stackcall procedure printf_schar::putc = param(printf_schar::putc)
-Adding parameter assignment in __stackcall procedure printf_uchar::format_radix = param(printf_uchar::format_radix)
-Adding parameter assignment in __stackcall procedure printf_uchar::format_upper_case = param(printf_uchar::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_uchar::format_zero_padding = param(printf_uchar::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_uchar::format_sign_always = param(printf_uchar::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_uchar::format_justify_left = param(printf_uchar::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_uchar::format_min_length = param(printf_uchar::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_uchar::uvalue = param(printf_uchar::uvalue)
-Adding parameter assignment in __stackcall procedure printf_uchar::putc = param(printf_uchar::putc)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::format_radix = param(printf_number_buffer::format_radix)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::format_upper_case = param(printf_number_buffer::format_upper_case)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::format_zero_padding = param(printf_number_buffer::format_zero_padding)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::format_sign_always = param(printf_number_buffer::format_sign_always)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::format_justify_left = param(printf_number_buffer::format_justify_left)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::format_min_length = param(printf_number_buffer::format_min_length)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::buffer = param(printf_number_buffer::buffer)
-Adding parameter assignment in __stackcall procedure printf_number_buffer::putc = param(printf_number_buffer::putc)
-Adding parameter assignment in __stackcall procedure printf_string::format = param(printf_string::format)
-Adding parameter assignment in __stackcall procedure printf_string::str = param(printf_string::str)
-Adding parameter assignment in __stackcall procedure printf_string::putc = param(printf_string::putc)
-Adding parameter assignment in __stackcall procedure snprintf_init::n = param(snprintf_init::n)
-Adding parameter assignment in __stackcall procedure snprintf_init::s = param(snprintf_init::s)
-Adding parameter assignment in __stackcall procedure snputc::c = param(snputc::c)
-Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
-Eliminating unused variable with no statement gotoxy::$4
-Eliminating unused variable with no statement printf_buffer
-Eliminating unused variable with no statement __snprintf_capacity
-Eliminating unused variable with no statement __snprintf_size
-Calling convention __stackcall adding prepare/execute/finalize for call gotoxy(0, conio_c64_init::line)
 Calling convention __stackcall adding prepare/execute/finalize for main::$0 = call plus(2, 4)
 Calling convention __stackcall adding prepare/execute/finalize for main::$2 = call plus(9, 7)
 Calling convention __stackcall adding prepare/execute/finalize for main::$3 = call min($1f, 8)
 Calling convention __stackcall adding prepare/execute/finalize for main::$4 = call min($26, $f)
 Calling convention __stackcall adding prepare/execute/finalize for main::$5 = call plus($b, $c)
-Calling convention __stackcall adding prepare/execute/finalize for call conio_c64_init
 Calling convention __stackcall adding prepare/execute/finalize for call main
 Calling convention STACK_CALL replacing param(plus::a) with stackidx(char,plus::OFFSET_STACK_A)
 Calling convention STACK_CALL replacing param(plus::b) with stackidx(char,plus::OFFSET_STACK_B)
 Calling convention STACK_CALL replacing param(min::a) with stackidx(char,min::OFFSET_STACK_A)
 Calling convention STACK_CALL replacing param(min::b) with stackidx(char,min::OFFSET_STACK_B)
-Calling convention STACK_CALL replacing param(gotoxy::x) with stackidx(char,gotoxy::OFFSET_STACK_X)
-Calling convention STACK_CALL replacing param(gotoxy::y) with stackidx(char,gotoxy::OFFSET_STACK_Y)
 Calling convention STACK_CALL adding stack return stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return
 Calling convention STACK_CALL adding stack return stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return
 Calling convention STACK_CALL adding stack pull main::$0 = stackpull(char)
@@ -863,8 +693,6 @@ Calling convention STACK_CALL adding stack pull main::$2 = stackpull(char)
 Calling convention STACK_CALL adding stack pull main::$3 = stackpull(char)
 Calling convention STACK_CALL adding stack pull main::$4 = stackpull(char)
 Calling convention STACK_CALL adding stack pull main::$5 = stackpull(char)
-Calling convention STACK_CALL adding stack push stackpush(char) = 0
-Calling convention STACK_CALL adding stack push stackpush(char) = conio_c64_init::line
 Calling convention STACK_CALL adding stack push stackpush(char) = 2
 Calling convention STACK_CALL adding stack push stackpush(char) = 4
 Calling convention STACK_CALL adding stack push stackpush(char) = 9
@@ -899,52 +727,6 @@ min: scope:[min]  from
 min::@return: scope:[min]  from min
   min::return#0 = phi( min/min::return#1 )
   stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
-  return 
-  to:@return
-
-__stackcall void gotoxy(char x , char y)
-gotoxy: scope:[gotoxy]  from
-  gotoxy::x#0 = stackidx(char,gotoxy::OFFSET_STACK_X)
-  gotoxy::y#0 = stackidx(char,gotoxy::OFFSET_STACK_Y)
-  gotoxy::$0 = gotoxy::y#0 > $19
-  gotoxy::$1 = ! gotoxy::$0
-  if(gotoxy::$1) goto gotoxy::@1
-  to:gotoxy::@2
-gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
-  gotoxy::x#2 = phi( gotoxy/gotoxy::x#0, gotoxy::@2/gotoxy::x#3 )
-  gotoxy::$2 = gotoxy::x#2 >= $28
-  gotoxy::$3 = ! gotoxy::$2
-  if(gotoxy::$3) goto gotoxy::@return
-  to:gotoxy::@3
-gotoxy::@2: scope:[gotoxy]  from gotoxy
-  gotoxy::x#3 = phi( gotoxy/gotoxy::x#0 )
-  gotoxy::y#1 = 0
-  to:gotoxy::@1
-gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
-  gotoxy::x#1 = 0
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
-  return 
-  to:@return
-
-__stackcall void conio_c64_init()
-conio_c64_init: scope:[conio_c64_init]  from
-  conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-  conio_c64_init::$1 = ! conio_c64_init::$0
-  if(conio_c64_init::$1) goto conio_c64_init::@1
-  to:conio_c64_init::@2
-conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  conio_c64_init::line#2 = phi( conio_c64_init/conio_c64_init::line#0, conio_c64_init::@2/conio_c64_init::line#1 )
-  stackpush(char) = 0
-  stackpush(char) = conio_c64_init::line#2
-  callexecute gotoxy 
-  sideeffect stackpullpadding(2)
-  to:conio_c64_init::@return
-conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  conio_c64_init::line#1 = $19-1
-  to:conio_c64_init::@1
-conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@1
   return 
   to:@return
 
@@ -1035,7 +817,6 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   screen = (char *)$400
-  callexecute conio_c64_init 
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   callexecute main 
@@ -1045,32 +826,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
-bool conio_c64_init::$0
-bool conio_c64_init::$1
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#1
-char conio_c64_init::line#2
-bool gotoxy::$0
-bool gotoxy::$1
-bool gotoxy::$2
-bool gotoxy::$3
-__constant char gotoxy::OFFSET_STACK_X = 1
-__constant char gotoxy::OFFSET_STACK_Y = 0
-char gotoxy::x
-char gotoxy::x#0
-char gotoxy::x#1
-char gotoxy::x#2
-char gotoxy::x#3
-char gotoxy::y
-char gotoxy::y#0
-char gotoxy::y#1
 char main::$0
 number main::$1
 char main::$2
@@ -1124,13 +880,6 @@ __loadstore char *screen
 
 
 Maximum zeropage register consumed: 0 (0x0)
-Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#0 > $19
-Adding number conversion cast (unumber) $28 in gotoxy::$2 = gotoxy::x#2 >= $28
-Adding number conversion cast (unumber) 0 in gotoxy::y#1 = 0
-Adding number conversion cast (unumber) 0 in gotoxy::x#1 = 0
-Adding number conversion cast (unumber) $19 in conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Adding number conversion cast (unumber) 0 in stackpush(char) = 0
-Adding number conversion cast (unumber) $19-1 in conio_c64_init::line#1 = $19-1
 Adding number conversion cast (unumber) $28 in main::$6 = main::x#2 < $28
 Adding number conversion cast (unumber) $f in main::r#1 = $f
 Adding number conversion cast (unumber) 2 in stackpush(char) = 2
@@ -1148,10 +897,6 @@ Adding number conversion cast (unumber) $c in stackpush(char) = $c
 Adding number conversion cast (unumber) $19 in main::$7 = main::y#2 < $19
 Adding number conversion cast (unumber) $20 in *screen = $20
 Successful SSA optimization PassNAddNumberTypeConversions
-Inlining cast gotoxy::y#1 = (unumber)0
-Inlining cast gotoxy::x#1 = (unumber)0
-Inlining cast stackpush(char) = (unumber)0
-Inlining cast conio_c64_init::line#1 = (unumber)$19-1
 Inlining cast main::r#1 = (unumber)$f
 Inlining cast stackpush(char) = (unumber)2
 Inlining cast stackpush(char) = (unumber)4
@@ -1165,13 +910,6 @@ Inlining cast stackpush(char) = (unumber)$b
 Inlining cast stackpush(char) = (unumber)$c
 Inlining cast *screen = (unumber)$20
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (char *) 214
-Simplifying constant integer cast $19
-Simplifying constant integer cast $28
-Simplifying constant integer cast 0
-Simplifying constant integer cast 0
-Simplifying constant integer cast $19
-Simplifying constant integer cast 0
 Simplifying constant integer cast $28
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $f
@@ -1190,12 +928,6 @@ Simplifying constant integer cast $19
 Simplifying constant integer cast $20
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) $28
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) 0
 Finalized unsigned number type (char) $28
 Finalized unsigned number type (char) $f
 Finalized unsigned number type (char) 2
@@ -1213,13 +945,8 @@ Finalized unsigned number type (char) $19
 Finalized unsigned number type (char) $20
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inferred type updated to char in main::$1 = main::r#2 - 1
-Inversing boolean not [15] gotoxy::$1 = gotoxy::y#0 <= $19 from [14] gotoxy::$0 = gotoxy::y#0 > $19
-Inversing boolean not [19] gotoxy::$3 = gotoxy::x#2 < $28 from [18] gotoxy::$2 = gotoxy::x#2 >= $28
-Inversing boolean not [27] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [26] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Successful SSA optimization Pass2UnaryNotSimplification
 Alias plus::return#0 = plus::return#1 
 Alias min::return#0 = min::return#1 
-Alias gotoxy::x#0 = gotoxy::x#3 
 Alias main::x#2 = main::x#5 
 Alias main::r#2 = main::$0 
 Alias main::r#3 = main::$2 
@@ -1229,35 +956,20 @@ Alias main::r#6 = main::$5
 Alias main::y#2 = main::y#3 
 Alias main::x#3 = main::x#6 main::x#4 
 Successful SSA optimization Pass2AliasElimination
-Alias gotoxy::x#0 = gotoxy::x#2 
-Successful SSA optimization Pass2AliasElimination
 Identical Phi Values main::x#3 main::x#2
 Successful SSA optimization Pass2IdenticalPhiElimination
-Simple Condition gotoxy::$1 [13] if(gotoxy::y#0<=$19) goto gotoxy::@1
-Simple Condition gotoxy::$3 [15] if(gotoxy::x#0<$28) goto gotoxy::@return
-Simple Condition conio_c64_init::$1 [21] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
-Simple Condition main::$6 [33] if(main::x#2<$28) goto main::@2
-Simple Condition main::$7 [77] if(main::y#2<$19) goto main::@5
+Simple Condition main::$6 [14] if(main::x#2<$28) goto main::@2
+Simple Condition main::$7 [58] if(main::y#2<$19) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [27] conio_c64_init::line#1 = (unumber)$19-1
-Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant gotoxy::y#1 = 0
-Constant gotoxy::x#1 = 0
-Constant conio_c64_init::line#1 = (unumber)$19-1
 Constant main::r#0 = 0
 Constant main::x#0 = 0
 Constant main::y#0 = 0
 Constant main::r#1 = $f
 Successful SSA optimization Pass2ConstantIdentification
-Rewriting conditional comparison [13] if(gotoxy::y#0<=$19) goto gotoxy::@1
-Removing call to empty/unused procedure [84] callexecute conio_c64_init 
-Successful SSA optimization PassNEliminateUnusedConstructors
 Eliminating unused variable plus::a#0 and assignment [1] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A)
 Eliminating unused variable plus::b#0 and assignment [2] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B)
 Eliminating unused variable min::a#0 and assignment [6] min::a#0 = stackidx(char,min::OFFSET_STACK_A)
 Eliminating unused variable min::b#0 and assignment [7] min::b#0 = stackidx(char,min::OFFSET_STACK_B)
-Eliminating unused constant gotoxy::y#1
-Eliminating unused constant gotoxy::x#1
 Eliminating unused constant main::r#0
 Successful SSA optimization PassNEliminateUnusedVars
 Eliminating unused constant plus::OFFSET_STACK_A
@@ -1265,64 +977,34 @@ Eliminating unused constant plus::OFFSET_STACK_B
 Eliminating unused constant min::OFFSET_STACK_A
 Eliminating unused constant min::OFFSET_STACK_B
 Successful SSA optimization PassNEliminateUnusedVars
-Adding number conversion cast (unumber) $19+1 in if(gotoxy::y#0<$19+1) goto gotoxy::@1
-Adding number conversion cast (unumber) 1 in if(gotoxy::y#0<(unumber)$19+1) goto gotoxy::@1
-Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant integer cast $19+(unumber)1
-Simplifying constant integer cast 1
-Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (char) 1
-Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inlining constant with var siblings conio_c64_init::line#1
 Inlining constant with var siblings main::x#0
 Inlining constant with var siblings main::y#0
 Inlining constant with var siblings main::r#1
 Constant inlined main::r#1 = $f
-Constant inlined conio_c64_init::line#1 = (char)$19-1
 Constant inlined main::x#0 = 0
 Constant inlined main::y#0 = 0
 Successful SSA optimization Pass2ConstantInlining
-Finalized unsigned number type (char) 2
-Finalized unsigned number type (char) 8
-Finalized unsigned number type (char) $a
-Finalized unsigned number type (char) $10
-Finalized unsigned number type (char) $b
-Finalized unsigned number type (char) $b
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) 1
-Finalized unsigned number type (char) 2
 Finalized unsigned number type (char) 1
 Finalized unsigned number type (char) 1
 Finalized unsigned number type (char) 1
 Finalized unsigned number type (char) 1
 Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Simplifying constant integer cast $19-1
-Successful SSA optimization PassNCastSimplification
-Added new block during phi lifting conio_c64_init::@3(between conio_c64_init and conio_c64_init::@1)
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
-Adding NOP phi() at start of conio_c64_init::@2
-Adding NOP phi() at start of gotoxy::@2
-Adding NOP phi() at start of gotoxy::@3
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to plus:13 plus:21 min:28 min:35 plus:42 
-Calls in [conio_c64_init] to gotoxy:63 
-Calls in [gotoxy] to 
 Calls in [min] to 
 Calls in [plus] to 
 
-Created 5 initial phi equivalence classes
+Created 4 initial phi equivalence classes
 Coalesced [52] main::x#7 = main::x#1
 Coalesced [56] main::y#4 = main::y#1
-Coalesced [66] conio_c64_init::line#3 = conio_c64_init::line#0
-Coalesced down to 5 phi equivalence classes
+Coalesced down to 4 phi equivalence classes
 Culled Empty Block label main::@2
-Culled Empty Block label conio_c64_init::@2
-Renumbering block conio_c64_init::@3 to conio_c64_init::@2
 Renumbering block main::@3 to main::@2
 Renumbering block main::@4 to main::@3
 Renumbering block main::@5 to main::@4
@@ -1330,9 +1012,6 @@ Renumbering block main::@6 to main::@5
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
-Adding NOP phi() at start of conio_c64_init::@2
-Adding NOP phi() at start of gotoxy::@2
-Adding NOP phi() at start of gotoxy::@3
 
 FINAL CONTROL FLOW GRAPH
 
@@ -1416,71 +1095,26 @@ main::@4: scope:[main]  from main::@3
   [53] main::y#1 = ++ main::y#2
   to:main::@3
 
-__stackcall void conio_c64_init()
-conio_c64_init: scope:[conio_c64_init]  from
-  [54] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  [55] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2
-  to:conio_c64_init::@1
-conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  [56] phi()
-  to:conio_c64_init::@1
-conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  [57] conio_c64_init::line#2 = phi( conio_c64_init::@2/conio_c64_init::line#0, conio_c64_init/$19-1 )
-  [58] stackpush(char) = 0
-  [59] stackpush(char) = conio_c64_init::line#2
-  [60] callexecute gotoxy 
-  sideeffect stackpullpadding(2)
-  to:conio_c64_init::@return
-conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@1
-  [62] return 
-  to:@return
-
-__stackcall void gotoxy(char x , char y)
-gotoxy: scope:[gotoxy]  from
-  [63] gotoxy::x#0 = stackidx(char,gotoxy::OFFSET_STACK_X)
-  [64] gotoxy::y#0 = stackidx(char,gotoxy::OFFSET_STACK_Y)
-  [65] if(gotoxy::y#0<$19+1) goto gotoxy::@1
-  to:gotoxy::@2
-gotoxy::@2: scope:[gotoxy]  from gotoxy
-  [66] phi()
-  to:gotoxy::@1
-gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
-  [67] if(gotoxy::x#0<$28) goto gotoxy::@return
-  to:gotoxy::@3
-gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
-  [68] phi()
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
-  [69] return 
-  to:@return
-
 __stackcall char min(char a , char b)
 min: scope:[min]  from
-  [70] min::return#0 = phi( )
+  [54] min::return#0 = phi( )
   to:min::@return
 min::@return: scope:[min]  from min
-  [71] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
-  [72] return 
+  [55] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
+  [56] return 
   to:@return
 
 __stackcall char plus(char a , char b)
 plus: scope:[plus]  from
-  [73] plus::return#0 = phi( )
+  [57] plus::return#0 = phi( )
   to:plus::@return
 plus::@return: scope:[plus]  from plus
-  [74] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0
-  [75] return 
+  [58] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0
+  [59] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#2
-char gotoxy::x
-char gotoxy::x#0
-char gotoxy::y
-char gotoxy::y#0
 char main::$1
 char main::r
 char main::r#2
@@ -1509,7 +1143,6 @@ Maximum zeropage register consumed: 0 (0x0)
 Initial phi equivalence classes
 [ main::x#2 main::x#1 ]
 [ main::y#2 main::y#1 ]
-[ conio_c64_init::line#2 conio_c64_init::line#0 ]
 [ min::return#0 ]
 [ plus::return#0 ]
 Added variable screen to live range equivalence class [ screen ]
@@ -1519,8 +1152,6 @@ Added variable main::r#3 to live range equivalence class [ main::r#3 ]
 Added variable main::r#4 to live range equivalence class [ main::r#4 ]
 Added variable main::r#5 to live range equivalence class [ main::r#5 ]
 Added variable main::r#6 to live range equivalence class [ main::r#6 ]
-Added variable gotoxy::x#0 to live range equivalence class [ gotoxy::x#0 ]
-Added variable gotoxy::y#0 to live range equivalence class [ gotoxy::y#0 ]
 Added variable plus::a to live range equivalence class [ plus::a ]
 Added variable plus::b to live range equivalence class [ plus::b ]
 Added variable plus::return to live range equivalence class [ plus::return ]
@@ -1530,7 +1161,6 @@ Added variable min::return to live range equivalence class [ min::return ]
 Complete equivalence classes
 [ main::x#2 main::x#1 ]
 [ main::y#2 main::y#1 ]
-[ conio_c64_init::line#2 conio_c64_init::line#0 ]
 [ min::return#0 ]
 [ plus::return#0 ]
 [ screen ]
@@ -1540,8 +1170,6 @@ Complete equivalence classes
 [ main::r#4 ]
 [ main::r#5 ]
 [ main::r#6 ]
-[ gotoxy::x#0 ]
-[ gotoxy::y#0 ]
 [ plus::a ]
 [ plus::b ]
 [ plus::return ]
@@ -1550,34 +1178,31 @@ Complete equivalence classes
 [ min::return ]
 Allocated to zp[1]:023 (0x17) [ main::x#2 main::x#1 ] // 0.0
 Allocated to zp[1]:024 (0x18) [ main::y#2 main::y#1 ] // 0.0
-Allocated to zp[1]:025 (0x19) [ conio_c64_init::line#2 conio_c64_init::line#0 ] // 0.0
-Allocated to zp[2]:026 (0x1a) [ screen ] // 0.0
-Allocated to zp[1]:028 (0x1c) [ main::r#2 ] // 0.0
-Allocated to zp[1]:029 (0x1d) [ main::$1 ] // 0.0
-Allocated to zp[1]:030 (0x1e) [ main::r#3 ] // 0.0
-Allocated to zp[1]:031 (0x1f) [ main::r#4 ] // 0.0
-Allocated to zp[1]:032 (0x20) [ main::r#5 ] // 0.0
-Allocated to zp[1]:033 (0x21) [ main::r#6 ] // 0.0
-Allocated to zp[1]:034 (0x22) [ gotoxy::x#0 ] // 0.0
-Allocated to zp[1]:035 (0x23) [ gotoxy::y#0 ] // 0.0
-Allocated to zp[1]:036 (0x24) [ plus::a ] // 0.0
-Allocated to zp[1]:037 (0x25) [ min::a ] // 0.0
+Allocated to zp[2]:025 (0x19) [ screen ] // 0.0
+Allocated to zp[1]:027 (0x1b) [ main::r#2 ] // 0.0
+Allocated to zp[1]:028 (0x1c) [ main::$1 ] // 0.0
+Allocated to zp[1]:029 (0x1d) [ main::r#3 ] // 0.0
+Allocated to zp[1]:030 (0x1e) [ main::r#4 ] // 0.0
+Allocated to zp[1]:031 (0x1f) [ main::r#5 ] // 0.0
+Allocated to zp[1]:032 (0x20) [ main::r#6 ] // 0.0
+Allocated to zp[1]:033 (0x21) [ plus::a ] // 0.0
+Allocated to zp[1]:034 (0x22) [ min::a ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
 Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [8] screen = (char *) 1024 [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:037 (0x25) [ min::a ]
+Removing always clobbered register reg byte a as potential for zp[1]:034 (0x22) [ min::a ]
 Removing always clobbered register reg byte a as potential for reg byte a [ min::b ]
-Removing always clobbered register reg byte a as potential for zp[1]:036 (0x24) [ plus::a ]
+Removing always clobbered register reg byte a as potential for zp[1]:033 (0x21) [ plus::a ]
 Removing always clobbered register reg byte a as potential for reg byte a [ plus::b ]
 Statement [9] *screen = $f [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:037 (0x25) [ min::a ]
-Removing always clobbered register reg byte y as potential for zp[1]:036 (0x24) [ plus::a ]
+Removing always clobbered register reg byte y as potential for zp[1]:034 (0x22) [ min::a ]
+Removing always clobbered register reg byte y as potential for zp[1]:033 (0x21) [ plus::a ]
 Statement [11] stackpush(char) = 2 [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [12] stackpush(char) = 4 [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [13] callexecute plus  [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:037 (0x25) [ min::a ]
-Removing always clobbered register reg byte x as potential for zp[1]:036 (0x24) [ plus::a ]
+Removing always clobbered register reg byte x as potential for zp[1]:034 (0x22) [ min::a ]
+Removing always clobbered register reg byte x as potential for zp[1]:033 (0x21) [ plus::a ]
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [15] main::r#2 = stackpull(char) [ screen main::r#2 min::a min::b plus::a plus::b ] ( main:3 [ screen main::r#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Statement [17] *screen = main::$1 [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte y 
@@ -1610,13 +1235,8 @@ Removing always clobbered register reg byte a as potential for zp[1]:023 (0x17) 
 Removing always clobbered register reg byte y as potential for zp[1]:023 (0x17) [ main::x#2 main::x#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:024 (0x18) [ main::y#2 main::y#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:024 (0x18) [ main::y#2 main::y#1 ]
-Statement [58] stackpush(char) = 0 [ conio_c64_init::line#2 ] ( ) always clobbers reg byte a 
-Statement [60] callexecute gotoxy  [ ] ( ) always clobbers reg byte a reg byte x reg byte y 
-Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
-Statement [63] gotoxy::x#0 = stackidx(char,gotoxy::OFFSET_STACK_X) [ gotoxy::x#0 ] ( ) always clobbers reg byte a reg byte x 
-Statement [64] gotoxy::y#0 = stackidx(char,gotoxy::OFFSET_STACK_Y) [ gotoxy::x#0 gotoxy::y#0 ] ( ) always clobbers reg byte a reg byte x 
-Statement [71] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:3::min:28 [ screen min::a min::b plus::a plus::b ] { }  main:3::min:35 [ screen plus::a plus::b ] { }  ) always clobbers reg byte x 
-Statement [74] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:3::plus:13 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:21 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:42 [ screen ] { }  ) always clobbers reg byte x 
+Statement [55] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:3::min:28 [ screen min::a min::b plus::a plus::b ] { }  main:3::min:35 [ screen plus::a plus::b ] { }  ) always clobbers reg byte x 
+Statement [58] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:3::plus:13 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:21 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:42 [ screen ] { }  ) always clobbers reg byte x 
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
 Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [8] screen = (char *) 1024 [ screen min::a min::b plus::a plus::b ] ( main:3 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
@@ -1652,64 +1272,44 @@ Statement sideeffect stackpullpadding(1) always clobbers reg byte a
 Statement [44] main::r#6 = stackpull(char) [ screen main::r#6 ] ( main:3 [ screen main::r#6 ] { }  ) always clobbers reg byte a 
 Statement [45] *screen = main::r#6 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
 Statement [51] *screen = $20 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] ( main:3 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
-Statement [58] stackpush(char) = 0 [ conio_c64_init::line#2 ] ( ) always clobbers reg byte a 
-Statement [60] callexecute gotoxy  [ ] ( ) always clobbers reg byte a reg byte x reg byte y 
-Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
-Statement [63] gotoxy::x#0 = stackidx(char,gotoxy::OFFSET_STACK_X) [ gotoxy::x#0 ] ( ) always clobbers reg byte a reg byte x 
-Statement [64] gotoxy::y#0 = stackidx(char,gotoxy::OFFSET_STACK_Y) [ gotoxy::x#0 gotoxy::y#0 ] ( ) always clobbers reg byte a reg byte x 
-Statement [71] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:3::min:28 [ screen min::a min::b plus::a plus::b ] { }  main:3::min:35 [ screen plus::a plus::b ] { }  ) always clobbers reg byte x 
-Statement [74] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:3::plus:13 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:21 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:42 [ screen ] { }  ) always clobbers reg byte x 
+Statement [55] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:3::min:28 [ screen min::a min::b plus::a plus::b ] { }  main:3::min:35 [ screen plus::a plus::b ] { }  ) always clobbers reg byte x 
+Statement [58] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:3::plus:13 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:21 [ screen min::a min::b plus::a plus::b ] { }  main:3::plus:42 [ screen ] { }  ) always clobbers reg byte x 
 Potential registers zp[1]:023 (0x17) [ main::x#2 main::x#1 ] : zp[1]:023 (0x17) , reg byte x , 
 Potential registers zp[1]:024 (0x18) [ main::y#2 main::y#1 ] : zp[1]:024 (0x18) , reg byte x , 
-Potential registers zp[1]:025 (0x19) [ conio_c64_init::line#2 conio_c64_init::line#0 ] : zp[1]:025 (0x19) , reg byte a , reg byte x , reg byte y , 
 Potential registers reg byte a [ min::return#0 ] : reg byte a , 
 Potential registers reg byte a [ plus::return#0 ] : reg byte a , 
-Potential registers zp[2]:026 (0x1a) [ screen ] : zp[2]:026 (0x1a) , 
-Potential registers zp[1]:028 (0x1c) [ main::r#2 ] : zp[1]:028 (0x1c) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:029 (0x1d) [ main::$1 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:030 (0x1e) [ main::r#3 ] : zp[1]:030 (0x1e) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:031 (0x1f) [ main::r#4 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:032 (0x20) [ main::r#5 ] : zp[1]:032 (0x20) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:033 (0x21) [ main::r#6 ] : zp[1]:033 (0x21) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:034 (0x22) [ gotoxy::x#0 ] : zp[1]:034 (0x22) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:035 (0x23) [ gotoxy::y#0 ] : zp[1]:035 (0x23) , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:036 (0x24) [ plus::a ] : zp[1]:036 (0x24) , 
+Potential registers zp[2]:025 (0x19) [ screen ] : zp[2]:025 (0x19) , 
+Potential registers zp[1]:027 (0x1b) [ main::r#2 ] : zp[1]:027 (0x1b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:028 (0x1c) [ main::$1 ] : zp[1]:028 (0x1c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:029 (0x1d) [ main::r#3 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:030 (0x1e) [ main::r#4 ] : zp[1]:030 (0x1e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:031 (0x1f) [ main::r#5 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:032 (0x20) [ main::r#6 ] : zp[1]:032 (0x20) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:033 (0x21) [ plus::a ] : zp[1]:033 (0x21) , 
 Potential registers reg byte a [ plus::b ] : 
 Potential registers reg byte a [ plus::return ] : reg byte a , 
-Potential registers zp[1]:037 (0x25) [ min::a ] : zp[1]:037 (0x25) , 
+Potential registers zp[1]:034 (0x22) [ min::a ] : zp[1]:034 (0x22) , 
 Potential registers reg byte a [ min::b ] : 
 Potential registers reg byte a [ min::return ] : reg byte a , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plus] 4: reg byte a [ plus::return#0 ] 0: zp[1]:036 (0x24) [ plus::a ] 0: reg byte a [ plus::b ] 0: reg byte a [ plus::return ] 
-Uplift Scope [min] 4: reg byte a [ min::return#0 ] 0: zp[1]:037 (0x25) [ min::a ] 0: reg byte a [ min::b ] 0: reg byte a [ min::return ] 
-Uplift Scope [RADIX] 
-Uplift Scope [gotoxy] 0: zp[1]:034 (0x22) [ gotoxy::x#0 ] 0: zp[1]:035 (0x23) [ gotoxy::y#0 ] 
-Uplift Scope [MOS6526_CIA] 
-Uplift Scope [MOS6569_VICII] 
-Uplift Scope [MOS6581_SID] 
-Uplift Scope [conio_c64_init] 0: zp[1]:025 (0x19) [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
-Uplift Scope [printf_format_number] 
-Uplift Scope [printf_buffer_number] 
-Uplift Scope [printf_format_string] 
-Uplift Scope [main] 0: zp[1]:023 (0x17) [ main::x#2 main::x#1 ] 0: zp[1]:024 (0x18) [ main::y#2 main::y#1 ] 0: zp[1]:028 (0x1c) [ main::r#2 ] 0: zp[1]:029 (0x1d) [ main::$1 ] 0: zp[1]:030 (0x1e) [ main::r#3 ] 0: zp[1]:031 (0x1f) [ main::r#4 ] 0: zp[1]:032 (0x20) [ main::r#5 ] 0: zp[1]:033 (0x21) [ main::r#6 ] 
+Uplift Scope [plus] 4: reg byte a [ plus::return#0 ] 0: zp[1]:033 (0x21) [ plus::a ] 0: reg byte a [ plus::b ] 0: reg byte a [ plus::return ] 
+Uplift Scope [min] 4: reg byte a [ min::return#0 ] 0: zp[1]:034 (0x22) [ min::a ] 0: reg byte a [ min::b ] 0: reg byte a [ min::return ] 
+Uplift Scope [main] 0: zp[1]:023 (0x17) [ main::x#2 main::x#1 ] 0: zp[1]:024 (0x18) [ main::y#2 main::y#1 ] 0: zp[1]:027 (0x1b) [ main::r#2 ] 0: zp[1]:028 (0x1c) [ main::$1 ] 0: zp[1]:029 (0x1d) [ main::r#3 ] 0: zp[1]:030 (0x1e) [ main::r#4 ] 0: zp[1]:031 (0x1f) [ main::r#5 ] 0: zp[1]:032 (0x20) [ main::r#6 ] 
 Uplift Scope [__start] 
-Uplift Scope [] 0: zp[2]:026 (0x1a) [ screen ] 
+Uplift Scope [] 0: zp[2]:025 (0x19) [ screen ] 
 
 Limited combination testing to 100 combinations of 16384 possible.
 Attempting to uplift remaining variables inzp[1]:023 (0x17) [ main::x#2 main::x#1 ]
 Attempting to uplift remaining variables inzp[1]:024 (0x18) [ main::y#2 main::y#1 ]
-Attempting to uplift remaining variables inzp[1]:025 (0x19) [ conio_c64_init::line#2 conio_c64_init::line#0 ]
-Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ main::r#2 ]
-Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::$1 ]
-Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ main::r#3 ]
-Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ main::r#4 ]
-Attempting to uplift remaining variables inzp[1]:032 (0x20) [ main::r#5 ]
-Attempting to uplift remaining variables inzp[1]:033 (0x21) [ main::r#6 ]
-Attempting to uplift remaining variables inzp[1]:034 (0x22) [ gotoxy::x#0 ]
-Attempting to uplift remaining variables inzp[1]:035 (0x23) [ gotoxy::y#0 ]
-Attempting to uplift remaining variables inzp[1]:036 (0x24) [ plus::a ]
-Attempting to uplift remaining variables inzp[1]:037 (0x25) [ min::a ]
+Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ main::r#2 ]
+Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ main::$1 ]
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::r#3 ]
+Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ main::r#4 ]
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ main::r#5 ]
+Attempting to uplift remaining variables inzp[1]:032 (0x20) [ main::r#6 ]
+Attempting to uplift remaining variables inzp[1]:033 (0x21) [ plus::a ]
+Attempting to uplift remaining variables inzp[1]:034 (0x22) [ min::a ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // Upstart
@@ -1728,7 +1328,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label STACK_BASE = $103
   // variables
   // variables-zero-page
-  .label screen = $1a
+  .label screen = $19
   // code segment
 .segment Code
   // __start
@@ -1766,12 +1366,12 @@ main: {
     // constants
     // variables
     // variables-zero-page
-    .label main__1 = $1d
-    .label r = $1c
-    .label r_1 = $1e
-    .label r_2 = $1f
-    .label r_3 = $20
-    .label r_4 = $21
+    .label main__1 = $1c
+    .label r = $1b
+    .label r_1 = $1d
+    .label r_2 = $1e
+    .label r_3 = $1f
+    .label r_4 = $20
     .label y = $18
     .label x = $17
     // [6] phi from main to main::@1 [phi:main->main::@1]
@@ -1961,107 +1561,6 @@ main: {
     // [48] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
-  // code segment
-.segment Code
-  // conio_c64_init
-// Set initial cursor position
-// void conio_c64_init()
-conio_c64_init: {
-    // constants
-    // Position cursor at current line
-    .label BASIC_CURSOR_LINE = $d6
-    // variables
-    // variables-zero-page
-    .label line = $19
-    // [54] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuz1=_deref_pbuc1 
-    lda.z BASIC_CURSOR_LINE
-    sta.z line
-    // [55] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuz1_lt_vbuc1_then_la1 
-    lda.z line
-    cmp #$19
-    bcc __b2_from_conio_c64_init
-    // [57] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
-  __b1_from_conio_c64_init:
-    // [57] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuz1=vbuc1 
-    lda #$19-1
-    sta.z line
-    jmp __b1
-    // [56] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
-  __b2_from_conio_c64_init:
-    jmp __b2
-    // conio_c64_init::@2
-  __b2:
-    // [57] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
-  __b1_from___b2:
-    // [57] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
-    jmp __b1
-    // conio_c64_init::@1
-  __b1:
-    // [58] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-    lda #0
-    pha
-    // [59] stackpush(char) = conio_c64_init::line#2 -- _stackpushbyte_=vbuz1 
-    lda.z line
-    pha
-    // [60] callexecute gotoxy  -- call_vprc1 
-    jsr gotoxy
-    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
-    pla
-    pla
-    jmp __breturn
-    // conio_c64_init::@return
-  __breturn:
-    // [62] return 
-    rts
-}
-  // code segment
-.segment Code
-  // gotoxy
-// Set the cursor to the specified position
-// void gotoxy(__zp($22) char x, __zp($23) char y)
-gotoxy: {
-    // constants
-    .const OFFSET_STACK_X = 1
-    .const OFFSET_STACK_Y = 0
-    // variables
-    // variables-zero-page
-    .label x = $22
-    .label y = $23
-    // [63] gotoxy::x#0 = stackidx(char,gotoxy::OFFSET_STACK_X) -- vbuz1=_stackidxbyte_vbuc1 
-    tsx
-    lda STACK_BASE+OFFSET_STACK_X,x
-    sta.z x
-    // [64] gotoxy::y#0 = stackidx(char,gotoxy::OFFSET_STACK_Y) -- vbuz1=_stackidxbyte_vbuc1 
-    tsx
-    lda STACK_BASE+OFFSET_STACK_Y,x
-    sta.z y
-    // [65] if(gotoxy::y#0<$19+1) goto gotoxy::@1 -- vbuz1_lt_vbuc1_then_la1 
-    lda.z y
-    cmp #$19+1
-    bcc __b1
-    // [66] phi from gotoxy to gotoxy::@2 [phi:gotoxy->gotoxy::@2]
-  __b2_from_gotoxy:
-    jmp __b2
-    // gotoxy::@2
-  __b2:
-    jmp __b1
-    // gotoxy::@1
-  __b1:
-    // [67] if(gotoxy::x#0<$28) goto gotoxy::@return -- vbuz1_lt_vbuc1_then_la1 
-    lda.z x
-    cmp #$28
-    bcc __breturn
-    // [68] phi from gotoxy::@1 to gotoxy::@3 [phi:gotoxy::@1->gotoxy::@3]
-  __b3_from___b1:
-    jmp __b3
-    // gotoxy::@3
-  __b3:
-    jmp __breturn
-    // gotoxy::@return
-  __breturn:
-    // [69] return 
-    rts
-}
   // File Data Internal or Ignore
   // end-assembler
  // Asm import library calc-lib:
@@ -2088,13 +1587,6 @@ Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Removing instruction jmp __b3
 Removing instruction jmp __b5
-Removing instruction jmp __b2
-Removing instruction jmp __b1
-Removing instruction jmp __breturn
-Removing instruction jmp __b2
-Removing instruction jmp __b1
-Removing instruction jmp __b3
-Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Replacing instruction ldx.z r with TAX
 Replacing instruction lda.z main__1 with TXA
@@ -2102,19 +1594,8 @@ Removing instruction lda.z r_1
 Removing instruction lda.z r_2
 Removing instruction lda.z r_3
 Removing instruction lda.z r_4
-Removing instruction lda.z line
-Removing instruction lda.z y
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
-Replacing label __b2_from_conio_c64_init with __b1
-Replacing label __breturn with __b3
 Removing instruction __b1_from___init1:
-Removing instruction __b2_from_conio_c64_init:
-Removing instruction __b2:
-Removing instruction __b1_from___b2:
-Removing instruction __b2_from_gotoxy:
-Removing instruction __b2:
-Removing instruction __b3_from___b1:
-Removing instruction __breturn:
 Succesful ASM optimization Pass5RedundantLabelElimination
 Removing instruction __init1:
 Removing instruction __b1:
@@ -2125,43 +1606,20 @@ Removing instruction __breturn:
 Removing instruction __b5:
 Removing instruction __b1_from___b5:
 Removing instruction __b3_from___b4:
-Removing instruction __b1_from_conio_c64_init:
-Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 Relabelling long label __b3_from___b1 to __b2
 Succesful ASM optimization Pass5RelabelLongLabels
-Removing instruction jmp __b1
-Removing instruction bcc __b1
-Removing instruction bcc __b3
-Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __b1:
-Removing instruction __b3:
-Succesful ASM optimization Pass5UnusedLabelElimination
 Fixing long branch [36] bcc __b2 to bcs
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
-char conio_c64_init::line
-char conio_c64_init::line#0 // line zp[1]:025 (0x19)
-char conio_c64_init::line#2 // line zp[1]:025 (0x19)
-__constant char gotoxy::OFFSET_STACK_X = 1
-__constant char gotoxy::OFFSET_STACK_Y = 0
-char gotoxy::x
-char gotoxy::x#0 // x zp[1]:034 (0x22)
-char gotoxy::y
-char gotoxy::y#0 // y zp[1]:035 (0x23)
-char main::$1 // zp[1]:029 (0x1d)
+char main::$1 // zp[1]:028 (0x1c)
 char main::r
-char main::r#2 // r zp[1]:028 (0x1c)
-char main::r#3 // r_1 zp[1]:030 (0x1e)
-char main::r#4 // r_2 zp[1]:031 (0x1f)
-char main::r#5 // r_3 zp[1]:032 (0x20)
-char main::r#6 // r_4 zp[1]:033 (0x21)
+char main::r#2 // r zp[1]:027 (0x1b)
+char main::r#3 // r_1 zp[1]:029 (0x1d)
+char main::r#4 // r_2 zp[1]:030 (0x1e)
+char main::r#5 // r_3 zp[1]:031 (0x1f)
+char main::r#6 // r_4 zp[1]:032 (0x20)
 char main::x
 char main::x#1 // x zp[1]:023 (0x17)
 char main::x#2 // x zp[1]:023 (0x17)
@@ -2169,22 +1627,22 @@ char main::y
 char main::y#1 // y zp[1]:024 (0x18)
 char main::y#2 // y zp[1]:024 (0x18)
 __constant char min::OFFSET_STACK_RETURN_1 = 1
-char min::a // zp[1]:037 (0x25)
+char min::a // zp[1]:034 (0x22)
 char min::b // !reg byte a
 char min::return // !reg byte a
 char min::return#0 // !reg byte a 4.0
 __constant char plus::OFFSET_STACK_RETURN_1 = 1
-char plus::a // zp[1]:036 (0x24)
+char plus::a // zp[1]:033 (0x21)
 char plus::b // !reg byte a
 char plus::return // !reg byte a
 char plus::return#0 // !reg byte a 4.0
-__loadstore char *screen // zp[2]:026 (0x1a)
+__loadstore char *screen // zp[2]:025 (0x19)
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 4916
+Score: 4839
 
   // Upstart
   // Commodore 64 PRG executable file
@@ -2202,7 +1660,7 @@ Score: 4916
   .label STACK_BASE = $103
   // variables
   // variables-zero-page
-  .label screen = $1a
+  .label screen = $19
   // code segment
 .segment Code
   // __start
@@ -2234,12 +1692,12 @@ main: {
     // constants
     // variables
     // variables-zero-page
-    .label main__1 = $1d
-    .label r = $1c
-    .label r_1 = $1e
-    .label r_2 = $1f
-    .label r_3 = $20
-    .label r_4 = $21
+    .label main__1 = $1c
+    .label r = $1b
+    .label r_1 = $1d
+    .label r_2 = $1e
+    .label r_3 = $1f
+    .label r_4 = $20
     .label y = $18
     .label x = $17
     // [6] phi from main to main::@1 [phi:main->main::@1]
@@ -2447,91 +1905,6 @@ main: {
     // [48] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
-  // code segment
-.segment Code
-  // conio_c64_init
-// Set initial cursor position
-// void conio_c64_init()
-conio_c64_init: {
-    // constants
-    // Position cursor at current line
-    .label BASIC_CURSOR_LINE = $d6
-    // variables
-    // variables-zero-page
-    .label line = $19
-    // char line = *BASIC_CURSOR_LINE
-    // [54] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuz1=_deref_pbuc1 
-    lda.z BASIC_CURSOR_LINE
-    sta.z line
-    // if(line>=CONIO_HEIGHT)
-    // [55] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuz1_lt_vbuc1_then_la1 
-    cmp #$19
-    bcc __b1
-    // [57] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
-    // [57] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuz1=vbuc1 
-    lda #$19-1
-    sta.z line
-    // [56] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
-    // conio_c64_init::@2
-    // [57] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
-    // [57] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
-    // conio_c64_init::@1
-  __b1:
-    // gotoxy(0, line)
-    // [58] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-    lda #0
-    pha
-    // [59] stackpush(char) = conio_c64_init::line#2 -- _stackpushbyte_=vbuz1 
-    lda.z line
-    pha
-    // [60] callexecute gotoxy  -- call_vprc1 
-    jsr gotoxy
-    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
-    pla
-    pla
-    // conio_c64_init::@return
-    // }
-    // [62] return 
-    rts
-}
-  // code segment
-.segment Code
-  // gotoxy
-// Set the cursor to the specified position
-// void gotoxy(__zp($22) char x, __zp($23) char y)
-gotoxy: {
-    // constants
-    .const OFFSET_STACK_X = 1
-    .const OFFSET_STACK_Y = 0
-    // variables
-    // variables-zero-page
-    .label x = $22
-    .label y = $23
-    // [63] gotoxy::x#0 = stackidx(char,gotoxy::OFFSET_STACK_X) -- vbuz1=_stackidxbyte_vbuc1 
-    tsx
-    lda STACK_BASE+OFFSET_STACK_X,x
-    sta.z x
-    // [64] gotoxy::y#0 = stackidx(char,gotoxy::OFFSET_STACK_Y) -- vbuz1=_stackidxbyte_vbuc1 
-    tsx
-    lda STACK_BASE+OFFSET_STACK_Y,x
-    sta.z y
-    // if(y>CONIO_HEIGHT)
-    // [65] if(gotoxy::y#0<$19+1) goto gotoxy::@1 -- vbuz1_lt_vbuc1_then_la1 
-    cmp #$19+1
-    // [66] phi from gotoxy to gotoxy::@2 [phi:gotoxy->gotoxy::@2]
-    // gotoxy::@2
-    // gotoxy::@1
-    // if(x>=CONIO_WIDTH)
-    // [67] if(gotoxy::x#0<$28) goto gotoxy::@return -- vbuz1_lt_vbuc1_then_la1 
-    lda.z x
-    cmp #$28
-    // [68] phi from gotoxy::@1 to gotoxy::@3 [phi:gotoxy::@1->gotoxy::@3]
-    // gotoxy::@3
-    // gotoxy::@return
-    // }
-    // [69] return 
-    rts
-}
   // File Data Internal or Ignore
   // end-assembler
  // Asm import library calc-lib:
@@ -2551,45 +1924,38 @@ min: {
 
 
 ZERO PAGE TABLE
-char conio_c64_init::line#0 // line zp[1]:025 (0x19)
-char conio_c64_init::line#2 // line zp[1]:025 (0x19)
-char gotoxy::x#0 // x zp[1]:034 (0x22)
-char gotoxy::y#0 // y zp[1]:035 (0x23)
-char main::$1 // zp[1]:029 (0x1d)
-char main::r#2 // r zp[1]:028 (0x1c)
-char main::r#3 // r_1 zp[1]:030 (0x1e)
-char main::r#4 // r_2 zp[1]:031 (0x1f)
-char main::r#5 // r_3 zp[1]:032 (0x20)
-char main::r#6 // r_4 zp[1]:033 (0x21)
+char main::$1 // zp[1]:028 (0x1c)
+char main::r#2 // r zp[1]:027 (0x1b)
+char main::r#3 // r_1 zp[1]:029 (0x1d)
+char main::r#4 // r_2 zp[1]:030 (0x1e)
+char main::r#5 // r_3 zp[1]:031 (0x1f)
+char main::r#6 // r_4 zp[1]:032 (0x20)
 char main::x#1 // x zp[1]:023 (0x17)
 char main::x#2 // x zp[1]:023 (0x17)
 char main::y#1 // y zp[1]:024 (0x18)
 char main::y#2 // y zp[1]:024 (0x18)
-char min::a // zp[1]:037 (0x25)
+char min::a // zp[1]:034 (0x22)
 char min::b // !reg byte a
 char min::return // !reg byte a
 char min::return#0 // !reg byte a 4.0
-char plus::a // zp[1]:036 (0x24)
+char plus::a // zp[1]:033 (0x21)
 char plus::b // !reg byte a
 char plus::return // !reg byte a
 char plus::return#0 // !reg byte a 4.0
-__loadstore char *screen // zp[2]:026 (0x1a)
+__loadstore char *screen // zp[2]:025 (0x19)
 
 zp[1]:023 (0x17) [ main::x#2 main::x#1 ]
 zp[1]:024 (0x18) [ main::y#2 main::y#1 ]
-zp[1]:025 (0x19) [ conio_c64_init::line#2 conio_c64_init::line#0 ]
-zp[2]:026 (0x1a) [ screen ]
-zp[1]:028 (0x1c) [ main::r#2 ]
-zp[1]:029 (0x1d) [ main::$1 ]
-zp[1]:030 (0x1e) [ main::r#3 ]
-zp[1]:031 (0x1f) [ main::r#4 ]
-zp[1]:032 (0x20) [ main::r#5 ]
-zp[1]:033 (0x21) [ main::r#6 ]
-zp[1]:034 (0x22) [ gotoxy::x#0 ]
-zp[1]:035 (0x23) [ gotoxy::y#0 ]
-zp[1]:036 (0x24) [ plus::a ]
-zp[1]:037 (0x25) [ min::a ]
+zp[2]:025 (0x19) [ screen ]
+zp[1]:027 (0x1b) [ main::r#2 ]
+zp[1]:028 (0x1c) [ main::$1 ]
+zp[1]:029 (0x1d) [ main::r#3 ]
+zp[1]:030 (0x1e) [ main::r#4 ]
+zp[1]:031 (0x1f) [ main::r#5 ]
+zp[1]:032 (0x20) [ main::r#6 ]
+zp[1]:033 (0x21) [ plus::a ]
+zp[1]:034 (0x22) [ min::a ]
 
-Maximum zeropage register consumed: 37 (0x25)
+Maximum zeropage register consumed: 34 (0x22)
 
 

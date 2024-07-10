@@ -724,177 +724,6 @@ Procedure plus imported from library calc-lib
 Procedure plus imported from library calc-lib
 Procedure min imported from library calc-lib
 Procedure min imported from library calc-lib
-Updating intermediate variable memory area to MAIN_MEMORY memcpy::$1
-Updating intermediate variable memory area to MAIN_MEMORY memmove::$0
-Updating intermediate variable memory area to MAIN_MEMORY memmove::$3
-Updating intermediate variable memory area to MAIN_MEMORY memset::$0
-Updating intermediate variable memory area to MAIN_MEMORY memset::$1
-Updating intermediate variable memory area to MAIN_MEMORY memset::$3
-Updating intermediate variable memory area to MAIN_MEMORY memcmp::$0
-Updating intermediate variable memory area to MAIN_MEMORY memcmp::$1
-Updating intermediate variable memory area to MAIN_MEMORY memcmp::$2
-Updating intermediate variable memory area to MAIN_MEMORY memcmp::$3
-Updating intermediate variable memory area to MAIN_MEMORY strcat::$0
-Updating intermediate variable memory area to MAIN_MEMORY strncpy::$0
-Updating intermediate variable memory area to MAIN_MEMORY strncpy::$1
-Updating intermediate variable memory area to MAIN_MEMORY strchr::$0
-Updating intermediate variable memory area to MAIN_MEMORY strchr::$1
-Updating intermediate variable memory area to MAIN_MEMORY memchr::$0
-Updating intermediate variable memory area to MAIN_MEMORY memchr::$1
-Updating intermediate variable memory area to MAIN_MEMORY memchr::$2
-Updating intermediate variable memory area to MAIN_MEMORY strcmp::$0
-Updating intermediate variable memory area to MAIN_MEMORY strcmp::$1
-Updating intermediate variable memory area to MAIN_MEMORY strcmp::$2
-Updating intermediate variable memory area to MAIN_MEMORY strcmp::$3
-Updating intermediate variable memory area to MAIN_MEMORY strncmp::$0
-Updating intermediate variable memory area to MAIN_MEMORY strncmp::$1
-Updating intermediate variable memory area to MAIN_MEMORY strncmp::$2
-Updating intermediate variable memory area to MAIN_MEMORY strncmp::$3
-Updating intermediate variable memory area to MAIN_MEMORY strncmp::$4
-Updating intermediate variable memory area to MAIN_MEMORY strncmp::$5
-Updating intermediate variable memory area to MAIN_MEMORY toupper::$0
-Updating intermediate variable memory area to MAIN_MEMORY toupper::$1
-Updating intermediate variable memory area to MAIN_MEMORY toupper::$2
-Updating intermediate variable memory area to MAIN_MEMORY toupper::$3
-Updating intermediate variable memory area to MAIN_MEMORY strupr::$0
-Updating intermediate variable memory area to MAIN_MEMORY calloc::$0
-Updating intermediate variable memory area to MAIN_MEMORY calloc::$2
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$0
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$5
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$6
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$9
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$10
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$11
-Updating intermediate variable memory area to MAIN_MEMORY bsearch16u::$12
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$0
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$1
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$2
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$3
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$4
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$5
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$6
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$7
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$8
-Updating intermediate variable memory area to MAIN_MEMORY utoa::$9
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$0
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$1
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$2
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$3
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$4
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$5
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$6
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$7
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$8
-Updating intermediate variable memory area to MAIN_MEMORY ultoa::$9
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$0
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$1
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$2
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$3
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$4
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$5
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$6
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$7
-Updating intermediate variable memory area to MAIN_MEMORY atoi::$8
-Updating intermediate variable memory area to MAIN_MEMORY abs::$0
-Updating intermediate variable memory area to MAIN_MEMORY abs::$1
-Updating intermediate variable memory area to MAIN_MEMORY labs::$0
-Updating intermediate variable memory area to MAIN_MEMORY labs::$1
-Updating intermediate variable memory area to MAIN_MEMORY rand::$0
-Updating intermediate variable memory area to MAIN_MEMORY rand::$1
-Updating intermediate variable memory area to MAIN_MEMORY rand::$2
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$0
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$1
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$2
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$3
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$4
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$5
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$6
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$7
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$8
-Updating intermediate variable memory area to MAIN_MEMORY uctoa::$9
-Updating intermediate variable memory area to MAIN_MEMORY uctoa_append::$0
-Updating intermediate variable memory area to MAIN_MEMORY utoa_append::$0
-Updating intermediate variable memory area to MAIN_MEMORY ultoa_append::$0
-Updating intermediate variable memory area to MAIN_MEMORY clrscr::$0
-Updating intermediate variable memory area to MAIN_MEMORY clrscr::$1
-Updating intermediate variable memory area to MAIN_MEMORY gotoxy::$0
-Updating intermediate variable memory area to MAIN_MEMORY gotoxy::$1
-Updating intermediate variable memory area to MAIN_MEMORY gotoxy::$2
-Updating intermediate variable memory area to MAIN_MEMORY gotoxy::$3
-Updating intermediate variable memory area to MAIN_MEMORY cputc::$0
-Updating intermediate variable memory area to MAIN_MEMORY cputc::$1
-Updating intermediate variable memory area to MAIN_MEMORY cputc::$2
-Updating intermediate variable memory area to MAIN_MEMORY cputs::$0
-Updating intermediate variable memory area to MAIN_MEMORY kbhit::$0
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$0
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$1
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$2
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$3
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$4
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$5
-Updating intermediate variable memory area to MAIN_MEMORY toD018::$6
-Updating intermediate variable memory area to MAIN_MEMORY toDd00::$0
-Updating intermediate variable memory area to MAIN_MEMORY toDd00::$1
-Updating intermediate variable memory area to MAIN_MEMORY toDd00::$2
-Updating intermediate variable memory area to MAIN_MEMORY toSpritePtr::$0
-Updating intermediate variable memory area to MAIN_MEMORY vicSelectGfxBank::$0
-Updating intermediate variable memory area to MAIN_MEMORY cscroll::$0
-Updating intermediate variable memory area to MAIN_MEMORY cscroll::$1
-Updating intermediate variable memory area to MAIN_MEMORY conio_c64_init::$0
-Updating intermediate variable memory area to MAIN_MEMORY conio_c64_init::$1
-Updating intermediate variable memory area to MAIN_MEMORY printf_str::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_padding::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_slong::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_slong::$3
-Updating intermediate variable memory area to MAIN_MEMORY printf_slong::$4
-Updating intermediate variable memory area to MAIN_MEMORY printf_ulong::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_ulong::$1
-Updating intermediate variable memory area to MAIN_MEMORY printf_ulong::$2
-Updating intermediate variable memory area to MAIN_MEMORY printf_sint::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_sint::$3
-Updating intermediate variable memory area to MAIN_MEMORY printf_sint::$4
-Updating intermediate variable memory area to MAIN_MEMORY printf_uint::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_uint::$1
-Updating intermediate variable memory area to MAIN_MEMORY printf_uint::$2
-Updating intermediate variable memory area to MAIN_MEMORY printf_schar::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_schar::$3
-Updating intermediate variable memory area to MAIN_MEMORY printf_schar::$4
-Updating intermediate variable memory area to MAIN_MEMORY printf_uchar::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_uchar::$1
-Updating intermediate variable memory area to MAIN_MEMORY printf_uchar::$2
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$1
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$2
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$3
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$4
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$5
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$7
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$9
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$10
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$12
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$14
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$15
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$16
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$17
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$19
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$20
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$21
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$22
-Updating intermediate variable memory area to MAIN_MEMORY printf_number_buffer::$23
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$0
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$1
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$2
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$3
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$6
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$7
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$9
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$10
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$11
-Updating intermediate variable memory area to MAIN_MEMORY printf_string::$12
-Updating intermediate variable memory area to MAIN_MEMORY snputc::$0
-Updating intermediate variable memory area to MAIN_MEMORY snputc::$1
-Updating intermediate variable memory area to MAIN_MEMORY snputc::$2
-Updating intermediate variable memory area to MAIN_MEMORY snputc::$3
 Updating intermediate variable memory area to MAIN_MEMORY main::$0
 Updating intermediate variable memory area to MAIN_MEMORY main::$1
 Updating intermediate variable memory area to MAIN_MEMORY main::$2
@@ -902,24 +731,13 @@ Updating intermediate variable memory area to MAIN_MEMORY main::$3
 Updating intermediate variable memory area to MAIN_MEMORY main::$4
 Updating intermediate variable memory area to MAIN_MEMORY main::$5
 Updating intermediate variable memory area to MAIN_MEMORY main::$6
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Converting parameter in __varcall procedure to load/store plus::a
 Converting parameter in __varcall procedure to load/store plus::b
 Converting return in __varcall procedure to load/store plus::return
 Converting parameter in __varcall procedure to load/store min::a
 Converting parameter in __varcall procedure to load/store min::b
 Converting return in __varcall procedure to load/store min::return
-Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
-Eliminating unused variable with no statement rand_state
-Eliminating unused variable with no statement gotoxy::$4
-Eliminating unused variable with no statement printf_buffer
-Eliminating unused variable with no statement __snprintf_capacity
-Eliminating unused variable with no statement __snprintf_size
 Calling convention __varcall adding prepare/execute/finalize for main::$0 = call min($10116, $10100)
 Calling convention __varcall adding prepare/execute/finalize for main::$1 = call plus((unsigned int)$205, (unsigned int)$20b)
 Calling convention __varcall adding prepare/execute/finalize for main::$2 = call min($a0, $44)
@@ -947,68 +765,21 @@ min::@return: scope:[min]  from min
   return 
   to:@return
 
-void gotoxy(char x , char y)
-gotoxy: scope:[gotoxy]  from conio_c64_init::@1
-  gotoxy::x#3 = phi( conio_c64_init::@1/gotoxy::x#1 )
-  gotoxy::y#2 = phi( conio_c64_init::@1/gotoxy::y#1 )
-  gotoxy::$0 = gotoxy::y#2 > $19
-  gotoxy::$1 = ! gotoxy::$0
-  if(gotoxy::$1) goto gotoxy::@1
-  to:gotoxy::@2
-gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
-  gotoxy::x#2 = phi( gotoxy/gotoxy::x#3, gotoxy::@2/gotoxy::x#4 )
-  gotoxy::$2 = gotoxy::x#2 >= $28
-  gotoxy::$3 = ! gotoxy::$2
-  if(gotoxy::$3) goto gotoxy::@return
-  to:gotoxy::@3
-gotoxy::@2: scope:[gotoxy]  from gotoxy
-  gotoxy::x#4 = phi( gotoxy/gotoxy::x#3 )
-  gotoxy::y#0 = 0
-  to:gotoxy::@1
-gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
-  gotoxy::x#0 = 0
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
-  return 
-  to:@return
-
-void conio_c64_init()
-conio_c64_init: scope:[conio_c64_init]  from __start::__init1
-  conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-  conio_c64_init::$1 = ! conio_c64_init::$0
-  if(conio_c64_init::$1) goto conio_c64_init::@1
-  to:conio_c64_init::@2
-conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  conio_c64_init::line#2 = phi( conio_c64_init/conio_c64_init::line#0, conio_c64_init::@2/conio_c64_init::line#1 )
-  gotoxy::x#1 = 0
-  gotoxy::y#1 = conio_c64_init::line#2
-  call gotoxy
-  to:conio_c64_init::@3
-conio_c64_init::@3: scope:[conio_c64_init]  from conio_c64_init::@1
-  to:conio_c64_init::@return
-conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  conio_c64_init::line#1 = $19-1
-  to:conio_c64_init::@1
-conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@3
-  return 
-  to:@return
-
 void main()
 main: scope:[main]  from __start::@1
-  screen#21 = phi( __start::@1/screen#17 )
+  screen#20 = phi( __start::@1/screen#17 )
   main::r#0 = 0
   main::x#0 = 0
   to:main::@1
 main::@1: scope:[main]  from main main::@6
-  screen#20 = phi( main/screen#21, main::@6/screen#22 )
+  screen#19 = phi( main/screen#20, main::@6/screen#21 )
   main::x#2 = phi( main/main::x#0, main::@6/main::x#1 )
   main::$5 = main::x#2 < $28
   if(main::$5) goto main::@2
   to:main::@3
 main::@2: scope:[main]  from main::@1
   main::x#5 = phi( main::@1/main::x#2 )
-  screen#18 = phi( main::@1/screen#20 )
+  screen#18 = phi( main::@1/screen#19 )
   main::y#0 = 0
   to:main::@4
 main::@3: scope:[main]  from main::@1
@@ -1068,7 +839,7 @@ main::@5: scope:[main]  from main::@4
   main::y#1 = ++ main::y#3
   to:main::@4
 main::@6: scope:[main]  from main::@4
-  screen#22 = phi( main::@4/screen#16 )
+  screen#21 = phi( main::@4/screen#16 )
   main::x#3 = phi( main::@4/main::x#4 )
   main::x#1 = ++ main::x#3
   to:main::@1
@@ -1083,51 +854,22 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   screen#9 = (char *)$400
-  call conio_c64_init
-  to:__start::@2
-__start::@2: scope:[__start]  from __start::__init1
-  screen#19 = phi( __start::__init1/screen#9 )
   to:__start::@1
-__start::@1: scope:[__start]  from __start::@2
-  screen#17 = phi( __start::@2/screen#19 )
+__start::@1: scope:[__start]  from __start::__init1
+  screen#17 = phi( __start::__init1/screen#9 )
   call main
-  to:__start::@3
-__start::@3: scope:[__start]  from __start::@1
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
   screen#14 = phi( __start::@1/screen#8 )
   screen#10 = screen#14
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@3
-  screen#15 = phi( __start::@3/screen#10 )
+__start::@return: scope:[__start]  from __start::@2
+  screen#15 = phi( __start::@2/screen#10 )
   screen#11 = screen#15
   return 
   to:@return
 
 SYMBOL TABLE SSA
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-bool conio_c64_init::$0
-bool conio_c64_init::$1
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#1
-char conio_c64_init::line#2
-bool gotoxy::$0
-bool gotoxy::$1
-bool gotoxy::$2
-bool gotoxy::$3
-char gotoxy::x
-char gotoxy::x#0
-char gotoxy::x#1
-char gotoxy::x#2
-char gotoxy::x#3
-char gotoxy::x#4
-char gotoxy::y
-char gotoxy::y#0
-char gotoxy::y#1
-char gotoxy::y#2
 unsigned long main::$0
 unsigned int main::$1
 unsigned long main::$2
@@ -1178,7 +920,6 @@ char *screen#19
 char *screen#2
 char *screen#20
 char *screen#21
-char *screen#22
 char *screen#3
 char *screen#4
 char *screen#5
@@ -1189,13 +930,6 @@ char *screen#9
 
 
 Maximum zeropage register consumed: 0 (0x0)
-Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#2 > $19
-Adding number conversion cast (unumber) $28 in gotoxy::$2 = gotoxy::x#2 >= $28
-Adding number conversion cast (unumber) 0 in gotoxy::y#0 = 0
-Adding number conversion cast (unumber) 0 in gotoxy::x#0 = 0
-Adding number conversion cast (unumber) $19 in conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Adding number conversion cast (unumber) 0 in gotoxy::x#1 = 0
-Adding number conversion cast (unumber) $19-1 in conio_c64_init::line#1 = $19-1
 Adding number conversion cast (unumber) $28 in main::$5 = main::x#2 < $28
 Adding number conversion cast (unumber) $f in main::r#1 = $f
 Adding number conversion cast (unumber) $10116 in min::a = $10116
@@ -1209,10 +943,6 @@ Adding number conversion cast (unumber) $c in plus::b = $c
 Adding number conversion cast (unumber) $19 in main::$6 = main::y#2 < $19
 Adding number conversion cast (unumber) $20 in *screen#12 = $20
 Successful SSA optimization PassNAddNumberTypeConversions
-Inlining cast gotoxy::y#0 = (unumber)0
-Inlining cast gotoxy::x#0 = (unumber)0
-Inlining cast gotoxy::x#1 = (unumber)0
-Inlining cast conio_c64_init::line#1 = (unumber)$19-1
 Inlining cast main::r#1 = (unumber)$f
 Inlining cast min::a = (unumber)$10116
 Inlining cast min::b = (unumber)$10100
@@ -1224,13 +954,6 @@ Inlining cast plus::a = (unumber)$b
 Inlining cast plus::b = (unumber)$c
 Inlining cast *screen#12 = (unumber)$20
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (char *) 214
-Simplifying constant integer cast $19
-Simplifying constant integer cast $28
-Simplifying constant integer cast 0
-Simplifying constant integer cast 0
-Simplifying constant integer cast $19
-Simplifying constant integer cast 0
 Simplifying constant integer cast $28
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $f
@@ -1248,12 +971,6 @@ Simplifying constant integer cast $19
 Simplifying constant integer cast $20
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) $28
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) 0
 Finalized unsigned number type (char) $28
 Finalized unsigned number type (char) $f
 Finalized unsigned number type (unsigned long) $10116
@@ -1267,45 +984,27 @@ Finalized unsigned number type (char) $c
 Finalized unsigned number type (char) $19
 Finalized unsigned number type (char) $20
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inversing boolean not [4] gotoxy::$1 = gotoxy::y#2 <= $19 from [3] gotoxy::$0 = gotoxy::y#2 > $19
-Inversing boolean not [8] gotoxy::$3 = gotoxy::x#2 < $28 from [7] gotoxy::$2 = gotoxy::x#2 >= $28
-Inversing boolean not [16] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [15] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Successful SSA optimization Pass2UnaryNotSimplification
-Alias gotoxy::x#3 = gotoxy::x#4 
-Alias screen#18 = screen#20 
+Alias screen#18 = screen#19 
 Alias main::x#2 = main::x#5 
 Alias main::r#2 = main::$0 
 Alias main::r#3 = main::$1 
 Alias main::r#4 = main::$2 
 Alias main::r#5 = main::$3 
 Alias main::r#6 = main::$4 
-Alias screen#12 = screen#16 screen#22 
+Alias screen#12 = screen#16 screen#21 
 Alias main::y#2 = main::y#3 
 Alias main::x#3 = main::x#6 main::x#4 
 Alias screen#13 = screen#6 screen#8 
-Alias screen#17 = screen#19 screen#9 
+Alias screen#17 = screen#9 
 Alias screen#10 = screen#14 screen#15 screen#11 
 Successful SSA optimization Pass2AliasElimination
-Alias gotoxy::x#2 = gotoxy::x#3 
-Successful SSA optimization Pass2AliasElimination
-Identical Phi Values gotoxy::y#2 gotoxy::y#1
-Identical Phi Values gotoxy::x#2 gotoxy::x#1
-Identical Phi Values screen#21 screen#17
+Identical Phi Values screen#20 screen#17
 Identical Phi Values main::x#3 main::x#2
 Identical Phi Values screen#10 screen#13
 Successful SSA optimization Pass2IdenticalPhiElimination
-Simple Condition gotoxy::$1 [4] if(gotoxy::y#1<=$19) goto gotoxy::@1
-Simple Condition gotoxy::$3 [6] if(gotoxy::x#1<$28) goto gotoxy::@return
-Simple Condition conio_c64_init::$1 [12] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
-Simple Condition main::$5 [24] if(main::x#2<$28) goto main::@2
-Simple Condition main::$6 [62] if(main::y#2<$19) goto main::@5
+Simple Condition main::$5 [7] if(main::x#2<$28) goto main::@2
+Simple Condition main::$6 [45] if(main::y#2<$19) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [17] conio_c64_init::line#1 = (unumber)$19-1
-Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant gotoxy::y#0 = 0
-Constant gotoxy::x#0 = 0
-Constant gotoxy::x#1 = 0
-Constant conio_c64_init::line#1 = (unumber)$19-1
 Constant main::r#0 = 0
 Constant main::x#0 = 0
 Constant main::y#0 = 0
@@ -1313,36 +1012,13 @@ Constant screen#0 = (char *) 1024
 Constant main::r#1 = $f
 Constant screen#17 = (char *) 1024
 Successful SSA optimization Pass2ConstantIdentification
-if() condition always true - replacing block destination [6] if(gotoxy::x#1<$28) goto gotoxy::@return
-Successful SSA optimization Pass2ConstantIfs
-Rewriting conditional comparison [4] if(gotoxy::y#1<=$19) goto gotoxy::@1
-Removing call to empty/unused procedure [69] call conio_c64_init
-Successful SSA optimization PassNEliminateUnusedConstructors
-Eliminating variable conio_c64_init::line#0 from unused block conio_c64_init
-Eliminating variable conio_c64_init::line#2 from unused block conio_c64_init::@1
-Eliminating variable gotoxy::y#1 from unused block conio_c64_init::@1
-Removing unused procedure gotoxy
-Removing unused procedure block gotoxy
-Removing unused procedure block gotoxy::@1
-Removing unused procedure block gotoxy::@2
-Removing unused procedure block gotoxy::@3
-Removing unused procedure block gotoxy::@return
-Removing unused procedure conio_c64_init
-Removing unused procedure block conio_c64_init
-Removing PHI-reference to removed block (conio_c64_init) in block conio_c64_init::@1
-Removing unused procedure block conio_c64_init::@1
-Removing unused procedure block conio_c64_init::@3
-Removing unused procedure block conio_c64_init::@2
-Removing unused procedure block conio_c64_init::@return
-Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused constant main::r#0
 Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@2
 Removing unused procedure block __start::@1
-Removing unused procedure block __start::@3
+Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Constant right-side identified [5] screen#1 = ++ screen#0
@@ -1392,13 +1068,6 @@ Constant inlined screen#1 = ++(char *) 1024
 Constant inlined screen#0 = (char *) 1024
 Constant inlined screen#17 = (char *) 1024
 Successful SSA optimization Pass2ConstantInlining
-Finalized unsigned number type (char) 2
-Finalized unsigned number type (char) 8
-Finalized unsigned number type (char) $a
-Finalized unsigned number type (char) $10
-Finalized unsigned number type (char) $b
-Finalized unsigned number type (char) $b
-Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 Adding NOP phi() at start of min
 Adding NOP phi() at start of plus
@@ -1408,11 +1077,11 @@ Calls in [min] to
 Calls in [plus] to 
 
 Created 4 initial phi equivalence classes
-Coalesced [30] screen#24 = screen#18
+Coalesced [30] screen#23 = screen#18
 Coalesced [34] main::x#7 = main::x#1
-Coalesced (already) [35] screen#23 = screen#12
+Coalesced (already) [35] screen#22 = screen#12
 Coalesced [39] main::y#4 = main::y#1
-Coalesced [40] screen#25 = screen#7
+Coalesced [40] screen#24 = screen#7
 Coalesced down to 3 phi equivalence classes
 Culled Empty Block label main::@2
 Renumbering block main::@3 to main::@2
@@ -1643,25 +1312,11 @@ Potential registers mem[4] [ min::return ] : mem[4] ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [plus] 20: mem[2] [ plus::return ] 2: mem[2] [ plus::a ] 2: mem[2] [ plus::b ] 
 Uplift Scope [min] 20: mem[4] [ min::return ] 2: mem[4] [ min::a ] 2: mem[4] [ min::b ] 
-Uplift Scope [RADIX] 
-Uplift Scope [MOS6526_CIA] 
-Uplift Scope [MOS6569_VICII] 
-Uplift Scope [MOS6581_SID] 
-Uplift Scope [printf_format_number] 
-Uplift Scope [printf_buffer_number] 
-Uplift Scope [printf_format_string] 
 Uplift Scope [main] 0: mem[1] [ main::x#2 main::x#1 ] 0: mem[1] [ main::y#2 main::y#1 ] 0: mem[4] [ main::r#2 ] 0: mem[4] [ main::r#3 ] 0: mem[4] [ main::r#4 ] 0: mem[4] [ main::r#5 ] 0: mem[4] [ main::r#6 ] 
 Uplift Scope [] 0: zp[2]:023 (0x17) [ screen#18 screen#12 screen#7 ] 
 
 Uplifting [plus] best 6012 combination mem[2] [ plus::return ] mem[2] [ plus::a ] mem[2] [ plus::b ] 
 Uplifting [min] best 6012 combination mem[4] [ min::return ] mem[4] [ min::a ] mem[4] [ min::b ] 
-Uplifting [RADIX] best 6012 combination 
-Uplifting [MOS6526_CIA] best 6012 combination 
-Uplifting [MOS6569_VICII] best 6012 combination 
-Uplifting [MOS6581_SID] best 6012 combination 
-Uplifting [printf_format_number] best 6012 combination 
-Uplifting [printf_buffer_number] best 6012 combination 
-Uplifting [printf_format_string] best 6012 combination 
 Uplifting [main] best 4812 combination mem[1] [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] mem[4] [ main::r#2 ] mem[4] [ main::r#3 ] mem[4] [ main::r#4 ] mem[4] [ main::r#5 ] mem[4] [ main::r#6 ] 
 Uplifting [] best 4812 combination zp[2]:023 (0x17) [ screen#18 screen#12 screen#7 ] 
 Attempting to uplift remaining variables inmem[1] [ main::x#2 main::x#1 ]
@@ -1946,10 +1601,6 @@ Succesful ASM optimization Pass5RelabelLongLabels
 Fixing long branch [21] bcc __b2 to bcs
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
 unsigned long main::r
 unsigned long main::r#2 // r mem[4]
 unsigned long main::r#3 // r_1 mem[4]

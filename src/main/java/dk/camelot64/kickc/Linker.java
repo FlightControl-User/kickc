@@ -28,6 +28,8 @@ public class Linker {
     private static final int ZP_END = 255;
     private final List<Integer> allocatedZps;
 
+    private LinkLibrary linkExportLibrary;
+
     /**
      * Constructs a new Linker instance with the specified program.
      *
@@ -40,6 +42,7 @@ public class Linker {
         this.linkProcedures = new LinkProcedures(program);
         this.allocatedZps = new ArrayList<>();
         this.linkPlatform = null;
+        this.linkExportLibrary = null;
     }
 
     /**
@@ -286,6 +289,28 @@ public class Linker {
         this.linkPlatform = linkPlatform;
     }
 
+
+    /**
+     * Set the output of the linkage. If it is a library then there shall be no .prg.
+     * For this, on program level the library name must be set.
+     * @param linkLibrary The link library containing the name of the library.
+     */
+    public void setExportLibrary(LinkLibrary linkLibrary) {
+        if(linkLibrary.getLibraryName() != null)
+            // If the object file contains a library, and it is the first object file,
+            // then we register on linker level that the artefact of the linkage is a library,
+            // and not a program. Thus, there won't be any .prg created later on in KickC.java.
+            this.linkExportLibrary = linkLibrary;
+    }
+
+    /**
+     * If the main artefact of the linkage is an export library
+     * @return true if an export library, otherwise false.
+     */
+    public boolean isExportLibrary() {
+        return this.linkExportLibrary != null;
+    }
+
     /**
      * Gets the maximum zero-page address used by the specified zero-page variables.
      *
@@ -428,6 +453,7 @@ public class Linker {
 
         LinkObjectFile linkObjectMainFile = linkJson.getLinkObjectFiles().get(0);
         setLinkPlatform(linkObjectMainFile.parseTargetPlatform());
+        setExportLibrary(linkObjectMainFile.parseLibrary());
         setLinkUpstart(linkObjectMainFile.parseUpstart());
 
         for (LinkObjectFile linkObjectFile : linkJson.getLinkObjectFiles()) {
@@ -512,7 +538,7 @@ public class Linker {
             for (LinkProcedure linkProcedure : procedures.getLinkProcedures()) {
 
                 // Here we decide, whether to include the procedure assembler code.
-                if (linkProcedure.isCalled() || linkProcedure.isInterrupt()) {
+                if (isExportLibrary() ||  linkProcedure.isCalled() || linkProcedure.isInterrupt()) {
                     asm.addInlinedKickAsm(linkProcedure.getAsmBegin(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(linkProcedure.getAsmConstants(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(linkProcedure.getAsmVariables(), 0L, 0L, CpuClobber.CLOBBER_ALL);

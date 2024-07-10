@@ -2,7 +2,6 @@ package dk.camelot64.kickc.passes;
 
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.FileNameUtils;
-import dk.camelot64.kickc.KickC;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.AsmExportLibrary;
@@ -148,7 +147,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public void generate() {
       this.visit(fileCtx);
 
-      // TODO: Handle all forward references here?
+      boolean isAsmExportLibrary = program.isAsmExportLibrary();
 
       // Handle #pragma constructor_for()
       List<ProcedureRef> constructorProcs = new ArrayList<>();
@@ -177,10 +176,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                // Mark the constructor procedure
                constructorProc.setConstructor(true);
                // #820/41 - Export the constructor_for procedure(s) so that when imported, they are not generated.
-               AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
-               if(asmExportLibrary != null) {
+               if(isAsmExportLibrary) {
                   program.addAsmExportProcedure(Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
-                  constructorProc.setAsmExportLibrary(program.getAsmLibraryName());
+                  constructorProc.setAsmExportLibrary(program.getAsmExportLibraryName());
                }
             }
          }
@@ -200,27 +198,25 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       // Add the _start() procedure to the program
       {
          String startProcedureName = SymbolRef.START_PROC_NAME;
-         if (program.getAsmLibraryName() != null) {
-            startProcedureName = "__" + program.getAsmLibraryLabel() + "_start";
+         if (isAsmExportLibrary) {
+            startProcedureName = "__" + program.getAsmExportLibraryLabel() + "_start";
          }
          program.setStartProcedure(new ProcedureRef(startProcedureName));
          final Procedure startProcedure = new Procedure(program.getStartProcedureName(), new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
-         if(program.getAsmLibraryName() != null) {
+         if(isAsmExportLibrary) {
             AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
             program.addAsmExportProcedure(Procedure.CallingConvention.VAR_CALL, startProcedureName);
-            startProcedure.setAsmExportLibrary(program.getAsmLibraryName());
+            startProcedure.setAsmExportLibrary(program.getAsmExportLibraryName());
          }
          final StatementSequence startSequence = startProcedureCompilation.getStatementSequence();
          startSequence.addStatement(new StatementProcedureBegin(startProcedure.getRef(), StatementSource.NONE, Comment.NO_COMMENTS));
          if(initCompilation != null)
             startSequence.addStatement(new StatementCall(null, SymbolRef.INIT_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
 
-         // Only check for a main function if the compilation is not for a library.
-         // Libraries are activated using the #pragma lib_configure( library_name ) option.
-         if (program.getAsmLibraryName() == null) {
+         if (!isAsmExportLibrary) {
             // 820/17 - For each imported library, call the start procedure of the library.
             for(AsmLibrary importedLibrary: program.getAsmImportLibraries().values()) {
                String procedureStartName = "__" + importedLibrary.getAsmLibraryIdentifier() + "_start";
@@ -229,6 +225,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                   startSequence.addStatement(new StatementCall(null, procedureStartName, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
                }
             }
+            // Only check for a main function if the compilation is not for a library.
+            // Libraries are activated using the #pragma lib_configure( library_name ) option.
             final Procedure mainProc = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
             if (mainProc == null)
                throw new CompileError("Required main() not defined in program.");
@@ -371,13 +369,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             }
             if(asmLibraryName != null) {
                if(!program.hasAsmImportLibrary(asmLibraryName)) {
-                  program.setAsmLibraryName(asmLibraryName);
+                  program.setAsmExportLibraryName(asmLibraryName);
                   program.setAsmExportLibrary(asmLibraryName, exportAll);
                }
             }
          }
          case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the lib_configure.
-            String asmExportLibraryName = program.getAsmLibraryName();
+            String asmExportLibraryName = program.getAsmExportLibraryName();
 
             if(asmExportLibraryName != null) {
 
@@ -1531,7 +1529,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
-      String asmExport = program.getAsmLibraryName();
+      String asmExport = program.getAsmExportLibraryName();
 //      if(asmExport == null) {
 //         throw new CompileError("__lib_export directive used before #pragma lib_configure declaration.", new StatementSource(ctx));
 //      }

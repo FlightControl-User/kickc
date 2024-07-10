@@ -164,7 +164,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
             if (scopeRef.equals(ScopeRef.ROOT)) {
                 Procedure localProcedure = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
                 // Global variables in libraries are not linked to main because it is not there!
-                if (localProcedure != null && program.getAsmLibraryName() != null) {
+                if (localProcedure != null && program.getAsmExportLibraryName() != null) {
                     ProcedureRef mainThreadHead = localProcedure.getRef();
                     if (!threads.contains(mainThreadHead)) {
                         threads.add(mainThreadHead);

@@ -113,7 +113,7 @@ public class LinkGraph {
         // Collect all called procedures
         for (String callerName : procedureCalls.getCallerNames()) {
             LinkProcedures called = procedureCalls.getProceduresCalled(callerName);
-            if (called != null) {
+            if (!called.getLinkProcedures().isEmpty()) {
                 calledProcedures.addAll(called.getLinkProcedures());
             }
         }

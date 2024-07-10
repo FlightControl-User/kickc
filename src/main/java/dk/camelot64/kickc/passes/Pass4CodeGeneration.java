@@ -104,9 +104,9 @@ public class Pass4CodeGeneration {
         ScopeRef currentScope = ScopeRef.ROOT;
 
         // #820/24 - Create a namespace if the output of the compile is a library instead of a program.
-        if (program.getAsmLibraryName() != null) {
+        if (program.getAsmExportLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
-            asm.addNamespaceBegin(program, program.getAsmLibraryLabel());
+            asm.addNamespaceBegin(program, program.getAsmExportLibraryLabel());
         }
 
         asm.startChunk(currentScope, null, "Upstart");
@@ -238,7 +238,7 @@ public class Pass4CodeGeneration {
             generateScopeEnding(asm, currentScope);
         }
 
-        if (program.getAsmLibraryName() == null) {
+        if (program.getAsmExportLibraryName() == null) {
             asm.startChunk(ScopeRef.ROOT, null, "File Data Internal or Ignore");
             addData(asm, ScopeRef.ROOT, null);
             addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
@@ -246,14 +246,14 @@ public class Pass4CodeGeneration {
             // #820/34 - Export the global data, but when the compilation is an export library.
             asm.startChunk(ScopeRef.ROOT, null, "Exported Global Data");
             // Add the global data elements for the ROOT scope of the library.
-            addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
-            addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
+            addData(asm, ScopeRef.ROOT, program.getAsmExportLibraryName());
+            addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmExportLibraryName());
         }
 
         // !! This is a placeholder to indicate the end of the object (.o) file assembler.
         asm.startChunk(ScopeRef.ROOT, null, "end-assembler");
 
-        if (program.getAsmLibraryName() != null) {
+        if (program.getAsmExportLibraryName() != null) {
             // #820/24 - Close the namespace of the asm library.
             asm.startChunk(ScopeRef.ROOT, null, "End Namespace");
             asm.addNamespaceEnd(program);
@@ -302,7 +302,7 @@ public class Pass4CodeGeneration {
             //if (asm.hasStash()) asm.startChunk(currentScope, null, "Outside Flow");
             // Generate all stashed ASM lines
             asm.addStash();
-            addData(asm, currentScope, program.getAsmLibraryName());
+            addData(asm, currentScope, program.getAsmExportLibraryName());
             asm.addScopeEnd();
         }
     }
@@ -506,7 +506,7 @@ public class Pass4CodeGeneration {
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
-        String asmExportLibraryName = program.getAsmLibraryName();
+        String asmExportLibraryName = program.getAsmExportLibraryName();
 
         if(var.isStruct()) {
 //            String typeVar = "SIZEOF_" + var.getType().getConstantFriendlyName();

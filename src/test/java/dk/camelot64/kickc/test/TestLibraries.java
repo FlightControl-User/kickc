@@ -42,6 +42,38 @@ public class TestLibraries extends TestPrograms {
    }
 
    @Test
+   public void test4SingleCompileExportAll() throws IOException {
+      List<String> makeFiles = new ArrayList<String>();
+      makeFiles.add("library/test4-single-compile-export-all/mem-stackcall/test4-single-compile-export-all.m");
+      makeFiles.add("library/test4-single-compile-export-all/mem-varcall/test4-single-compile-export-all.m");
+      makeFiles.add("library/test4-single-compile-export-all/zp-stackcall/test4-single-compile-export-all.m");
+      makeFiles.add("library/test4-single-compile-export-all/zp-varcall/test4-single-compile-export-all.m");
+      makeAndCompare(makeFiles);
+   }
+
+   @Test
+   public void test5LibraryReuse() throws IOException {
+      List<String> makeFiles = new ArrayList<String>();
+      makeFiles.add("library/test5-library-reuse/mem-stackcall/test5-calc-lib.m");
+      makeFiles.add("library/test5-library-reuse/mem-varcall/test5-calc-lib.m");
+      makeFiles.add("library/test5-library-reuse/zp-stackcall/test5-calc-lib.m");
+      makeFiles.add("library/test5-library-reuse/zp-varcall/test5-calc-lib.m");
+      makeFiles.add("library/test5-library-reuse/mem-stackcall/test5-reuse1.m");
+      makeFiles.add("library/test5-library-reuse/mem-varcall/test5-reuse1.m");
+      makeFiles.add("library/test5-library-reuse/zp-stackcall/test5-reuse1.m");
+      makeFiles.add("library/test5-library-reuse/zp-varcall/test5-reuse1.m");
+      makeFiles.add("library/test5-library-reuse/mem-stackcall/test5-reuse2.m");
+      makeFiles.add("library/test5-library-reuse/mem-varcall/test5-reuse2.m");
+      makeFiles.add("library/test5-library-reuse/zp-stackcall/test5-reuse2.m");
+      makeFiles.add("library/test5-library-reuse/zp-varcall/test5-reuse2.m");
+      makeFiles.add("library/test5-library-reuse/mem-stackcall/test5-reuse3.m");
+      makeFiles.add("library/test5-library-reuse/mem-varcall/test5-reuse3.m");
+      makeFiles.add("library/test5-library-reuse/zp-stackcall/test5-reuse3.m");
+      makeFiles.add("library/test5-library-reuse/zp-varcall/test5-reuse3.m");
+      makeAndCompare(makeFiles);
+   }
+
+   @Test
    public void testSnake() throws IOException {
       List<String> makeFiles = new ArrayList<String>();
       makeFiles.add("library/snake/mem-stackcall/snake-library.m");

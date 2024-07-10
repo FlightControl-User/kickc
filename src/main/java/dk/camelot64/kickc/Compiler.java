@@ -686,7 +686,7 @@ public class Compiler {
       new Pass4RegistersFinalize(program).allocate(true, false);
 
       // Initial Code generation
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmLibraryName());
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
       //getLog().append("\nINITIAL ASM");
       //getLog().append("Target platform is " + program.getTargetPlatform().getName() + " / " + program.getTargetCpu().getName().toUpperCase(Locale.ENGLISH));
       //getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
@@ -743,7 +743,7 @@ public class Compiler {
 
       // Final ASM code generation before optimization
       program.clearPhiTransitions();
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmLibraryName());
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
       new Pass4AssertNoCpuClobber(program).check();
 
       // Remove unnecessary register savings from interrupts {@link InterruptType#HARDWARE_NOCLOBBER}

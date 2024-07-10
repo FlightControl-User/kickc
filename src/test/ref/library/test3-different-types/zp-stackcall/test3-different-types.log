@@ -878,21 +878,11 @@ Procedure plus imported from library calc-lib
 Procedure plus imported from library calc-lib
 Procedure min imported from library calc-lib
 Procedure min imported from library calc-lib
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type size struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
-Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Adding parameter assignment in __stackcall procedure plus::b = param(plus::b)
 Adding parameter assignment in __stackcall procedure plus::a = param(plus::a)
 Adding parameter assignment in __stackcall procedure min::b = param(min::b)
 Adding parameter assignment in __stackcall procedure min::a = param(min::a)
-Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
-Eliminating unused variable with no statement gotoxy::$4
-Eliminating unused variable with no statement printf_buffer
-Eliminating unused variable with no statement __snprintf_capacity
-Eliminating unused variable with no statement __snprintf_size
 Calling convention __stackcall adding prepare/execute/finalize for main::$0 = call min($10116, $10100)
 Calling convention __stackcall adding prepare/execute/finalize for main::$1 = call plus((unsigned int)$205, (unsigned int)$20b)
 Calling convention __stackcall adding prepare/execute/finalize for main::$2 = call min($a0, $44)
@@ -946,68 +936,21 @@ min::@return: scope:[min]  from min
   return 
   to:@return
 
-void gotoxy(char x , char y)
-gotoxy: scope:[gotoxy]  from conio_c64_init::@1
-  gotoxy::x#3 = phi( conio_c64_init::@1/gotoxy::x#1 )
-  gotoxy::y#2 = phi( conio_c64_init::@1/gotoxy::y#1 )
-  gotoxy::$0 = gotoxy::y#2 > $19
-  gotoxy::$1 = ! gotoxy::$0
-  if(gotoxy::$1) goto gotoxy::@1
-  to:gotoxy::@2
-gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@2
-  gotoxy::x#2 = phi( gotoxy/gotoxy::x#3, gotoxy::@2/gotoxy::x#4 )
-  gotoxy::$2 = gotoxy::x#2 >= $28
-  gotoxy::$3 = ! gotoxy::$2
-  if(gotoxy::$3) goto gotoxy::@return
-  to:gotoxy::@3
-gotoxy::@2: scope:[gotoxy]  from gotoxy
-  gotoxy::x#4 = phi( gotoxy/gotoxy::x#3 )
-  gotoxy::y#0 = 0
-  to:gotoxy::@1
-gotoxy::@3: scope:[gotoxy]  from gotoxy::@1
-  gotoxy::x#0 = 0
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1 gotoxy::@3
-  return 
-  to:@return
-
-void conio_c64_init()
-conio_c64_init: scope:[conio_c64_init]  from __start::__init1
-  conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-  conio_c64_init::$1 = ! conio_c64_init::$0
-  if(conio_c64_init::$1) goto conio_c64_init::@1
-  to:conio_c64_init::@2
-conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  conio_c64_init::line#2 = phi( conio_c64_init/conio_c64_init::line#0, conio_c64_init::@2/conio_c64_init::line#1 )
-  gotoxy::x#1 = 0
-  gotoxy::y#1 = conio_c64_init::line#2
-  call gotoxy
-  to:conio_c64_init::@3
-conio_c64_init::@3: scope:[conio_c64_init]  from conio_c64_init::@1
-  to:conio_c64_init::@return
-conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  conio_c64_init::line#1 = $19-1
-  to:conio_c64_init::@1
-conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@3
-  return 
-  to:@return
-
 void main()
 main: scope:[main]  from __start::@1
-  screen#21 = phi( __start::@1/screen#17 )
+  screen#20 = phi( __start::@1/screen#17 )
   main::r#0 = 0
   main::x#0 = 0
   to:main::@1
 main::@1: scope:[main]  from main main::@6
-  screen#20 = phi( main/screen#21, main::@6/screen#22 )
+  screen#19 = phi( main/screen#20, main::@6/screen#21 )
   main::x#2 = phi( main/main::x#0, main::@6/main::x#1 )
   main::$5 = main::x#2 < $28
   if(main::$5) goto main::@2
   to:main::@3
 main::@2: scope:[main]  from main::@1
   main::x#5 = phi( main::@1/main::x#2 )
-  screen#18 = phi( main::@1/screen#20 )
+  screen#18 = phi( main::@1/screen#19 )
   main::y#0 = 0
   to:main::@4
 main::@3: scope:[main]  from main::@1
@@ -1072,7 +1015,7 @@ main::@5: scope:[main]  from main::@4
   main::y#1 = ++ main::y#3
   to:main::@4
 main::@6: scope:[main]  from main::@4
-  screen#22 = phi( main::@4/screen#16 )
+  screen#21 = phi( main::@4/screen#16 )
   main::x#3 = phi( main::@4/main::x#4 )
   main::x#1 = ++ main::x#3
   to:main::@1
@@ -1087,52 +1030,23 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   screen#9 = (char *)$400
-  call conio_c64_init
-  to:__start::@2
-__start::@2: scope:[__start]  from __start::__init1
-  screen#19 = phi( __start::__init1/screen#9 )
   to:__start::@1
-__start::@1: scope:[__start]  from __start::@2
-  screen#17 = phi( __start::@2/screen#19 )
+__start::@1: scope:[__start]  from __start::__init1
+  screen#17 = phi( __start::__init1/screen#9 )
   call main
-  to:__start::@3
-__start::@3: scope:[__start]  from __start::@1
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
   screen#14 = phi( __start::@1/screen#8 )
   screen#10 = screen#14
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@3
-  screen#15 = phi( __start::@3/screen#10 )
+__start::@return: scope:[__start]  from __start::@2
+  screen#15 = phi( __start::@2/screen#10 )
   screen#11 = screen#15
   return 
   to:@return
 
 SYMBOL TABLE SSA
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
-bool conio_c64_init::$0
-bool conio_c64_init::$1
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#1
-char conio_c64_init::line#2
-bool gotoxy::$0
-bool gotoxy::$1
-bool gotoxy::$2
-bool gotoxy::$3
-char gotoxy::x
-char gotoxy::x#0
-char gotoxy::x#1
-char gotoxy::x#2
-char gotoxy::x#3
-char gotoxy::x#4
-char gotoxy::y
-char gotoxy::y#0
-char gotoxy::y#1
-char gotoxy::y#2
 unsigned long main::$0
 unsigned int main::$1
 unsigned long main::$2
@@ -1197,7 +1111,6 @@ char *screen#19
 char *screen#2
 char *screen#20
 char *screen#21
-char *screen#22
 char *screen#3
 char *screen#4
 char *screen#5
@@ -1208,13 +1121,6 @@ char *screen#9
 
 
 Maximum zeropage register consumed: 0 (0x0)
-Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#2 > $19
-Adding number conversion cast (unumber) $28 in gotoxy::$2 = gotoxy::x#2 >= $28
-Adding number conversion cast (unumber) 0 in gotoxy::y#0 = 0
-Adding number conversion cast (unumber) 0 in gotoxy::x#0 = 0
-Adding number conversion cast (unumber) $19 in conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Adding number conversion cast (unumber) 0 in gotoxy::x#1 = 0
-Adding number conversion cast (unumber) $19-1 in conio_c64_init::line#1 = $19-1
 Adding number conversion cast (unumber) $28 in main::$5 = main::x#2 < $28
 Adding number conversion cast (unumber) $f in main::r#1 = $f
 Adding number conversion cast (unumber) $10116 in stackpush(unsigned long) = $10116
@@ -1228,10 +1134,6 @@ Adding number conversion cast (unumber) $c in stackpush(unsigned int) = $c
 Adding number conversion cast (unumber) $19 in main::$6 = main::y#2 < $19
 Adding number conversion cast (unumber) $20 in *screen#12 = $20
 Successful SSA optimization PassNAddNumberTypeConversions
-Inlining cast gotoxy::y#0 = (unumber)0
-Inlining cast gotoxy::x#0 = (unumber)0
-Inlining cast gotoxy::x#1 = (unumber)0
-Inlining cast conio_c64_init::line#1 = (unumber)$19-1
 Inlining cast main::r#1 = (unumber)$f
 Inlining cast stackpush(unsigned long) = (unumber)$10116
 Inlining cast stackpush(unsigned long) = (unumber)$10100
@@ -1243,13 +1145,6 @@ Inlining cast stackpush(unsigned int) = (unumber)$b
 Inlining cast stackpush(unsigned int) = (unumber)$c
 Inlining cast *screen#12 = (unumber)$20
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (char *) 214
-Simplifying constant integer cast $19
-Simplifying constant integer cast $28
-Simplifying constant integer cast 0
-Simplifying constant integer cast 0
-Simplifying constant integer cast $19
-Simplifying constant integer cast 0
 Simplifying constant integer cast $28
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $f
@@ -1267,12 +1162,6 @@ Simplifying constant integer cast $19
 Simplifying constant integer cast $20
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) $28
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) 0
-Finalized unsigned number type (char) $19
-Finalized unsigned number type (char) 0
 Finalized unsigned number type (char) $28
 Finalized unsigned number type (char) $f
 Finalized unsigned number type (unsigned long) $10116
@@ -1286,47 +1175,29 @@ Finalized unsigned number type (char) $c
 Finalized unsigned number type (char) $19
 Finalized unsigned number type (char) $20
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inversing boolean not [14] gotoxy::$1 = gotoxy::y#2 <= $19 from [13] gotoxy::$0 = gotoxy::y#2 > $19
-Inversing boolean not [18] gotoxy::$3 = gotoxy::x#2 < $28 from [17] gotoxy::$2 = gotoxy::x#2 >= $28
-Inversing boolean not [26] conio_c64_init::$1 = conio_c64_init::line#0 < $19 from [25] conio_c64_init::$0 = conio_c64_init::line#0 >= $19
-Successful SSA optimization Pass2UnaryNotSimplification
 Alias plus::return#0 = plus::return#1 
 Alias min::return#0 = min::return#1 
-Alias gotoxy::x#3 = gotoxy::x#4 
-Alias screen#18 = screen#20 
+Alias screen#18 = screen#19 
 Alias main::x#2 = main::x#5 
 Alias main::r#2 = main::$0 
 Alias main::r#3 = main::$1 
 Alias main::r#4 = main::$2 
 Alias main::r#5 = main::$3 
 Alias main::r#6 = main::$4 
-Alias screen#12 = screen#16 screen#22 
+Alias screen#12 = screen#16 screen#21 
 Alias main::y#2 = main::y#3 
 Alias main::x#3 = main::x#6 main::x#4 
 Alias screen#13 = screen#6 screen#8 
-Alias screen#17 = screen#19 screen#9 
+Alias screen#17 = screen#9 
 Alias screen#10 = screen#14 screen#15 screen#11 
 Successful SSA optimization Pass2AliasElimination
-Alias gotoxy::x#2 = gotoxy::x#3 
-Successful SSA optimization Pass2AliasElimination
-Identical Phi Values gotoxy::y#2 gotoxy::y#1
-Identical Phi Values gotoxy::x#2 gotoxy::x#1
-Identical Phi Values screen#21 screen#17
+Identical Phi Values screen#20 screen#17
 Identical Phi Values main::x#3 main::x#2
 Identical Phi Values screen#10 screen#13
 Successful SSA optimization Pass2IdenticalPhiElimination
-Simple Condition gotoxy::$1 [12] if(gotoxy::y#1<=$19) goto gotoxy::@1
-Simple Condition gotoxy::$3 [14] if(gotoxy::x#1<$28) goto gotoxy::@return
-Simple Condition conio_c64_init::$1 [20] if(conio_c64_init::line#0<$19) goto conio_c64_init::@1
-Simple Condition main::$5 [32] if(main::x#2<$28) goto main::@2
-Simple Condition main::$6 [75] if(main::y#2<$19) goto main::@5
+Simple Condition main::$5 [15] if(main::x#2<$28) goto main::@2
+Simple Condition main::$6 [58] if(main::y#2<$19) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [25] conio_c64_init::line#1 = (unumber)$19-1
-Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant gotoxy::y#0 = 0
-Constant gotoxy::x#0 = 0
-Constant gotoxy::x#1 = 0
-Constant conio_c64_init::line#1 = (unumber)$19-1
 Constant main::r#0 = 0
 Constant main::x#0 = 0
 Constant main::y#0 = 0
@@ -1334,28 +1205,6 @@ Constant screen#0 = (char *) 1024
 Constant main::r#1 = $f
 Constant screen#17 = (char *) 1024
 Successful SSA optimization Pass2ConstantIdentification
-if() condition always true - replacing block destination [14] if(gotoxy::x#1<$28) goto gotoxy::@return
-Successful SSA optimization Pass2ConstantIfs
-Rewriting conditional comparison [12] if(gotoxy::y#1<=$19) goto gotoxy::@1
-Removing call to empty/unused procedure [82] call conio_c64_init
-Successful SSA optimization PassNEliminateUnusedConstructors
-Eliminating variable conio_c64_init::line#0 from unused block conio_c64_init
-Eliminating variable conio_c64_init::line#2 from unused block conio_c64_init::@1
-Eliminating variable gotoxy::y#1 from unused block conio_c64_init::@1
-Removing unused procedure gotoxy
-Removing unused procedure block gotoxy
-Removing unused procedure block gotoxy::@1
-Removing unused procedure block gotoxy::@2
-Removing unused procedure block gotoxy::@3
-Removing unused procedure block gotoxy::@return
-Removing unused procedure conio_c64_init
-Removing unused procedure block conio_c64_init
-Removing PHI-reference to removed block (conio_c64_init) in block conio_c64_init::@1
-Removing unused procedure block conio_c64_init::@1
-Removing unused procedure block conio_c64_init::@3
-Removing unused procedure block conio_c64_init::@2
-Removing unused procedure block conio_c64_init::@return
-Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused variable plus::a#0 and assignment [1] plus::a#0 = stackidx(unsigned int,plus::OFFSET_STACK_A)
 Eliminating unused variable plus::b#0 and assignment [2] plus::b#0 = stackidx(unsigned int,plus::OFFSET_STACK_B)
 Eliminating unused variable min::a#0 and assignment [6] min::a#0 = stackidx(unsigned long,min::OFFSET_STACK_A)
@@ -1370,9 +1219,8 @@ Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@2
 Removing unused procedure block __start::@1
-Removing unused procedure block __start::@3
+Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Constant right-side identified [9] screen#1 = ++ screen#0
@@ -1422,12 +1270,6 @@ Constant inlined screen#1 = ++(char *) 1024
 Constant inlined screen#0 = (char *) 1024
 Constant inlined screen#17 = (char *) 1024
 Successful SSA optimization Pass2ConstantInlining
-Finalized unsigned number type (char) 2
-Finalized unsigned number type (char) 8
-Finalized unsigned number type (char) $a
-Finalized unsigned number type (char) $10
-Finalized unsigned number type (char) $b
-Finalized unsigned number type (char) $b
 Finalized unsigned number type (char) 4
 Finalized unsigned number type (char) 2
 Finalized unsigned number type (char) 4
@@ -1441,11 +1283,11 @@ Calls in [min] to
 Calls in [plus] to 
 
 Created 6 initial phi equivalence classes
-Coalesced [35] screen#24 = screen#18
+Coalesced [35] screen#23 = screen#18
 Coalesced [39] main::x#7 = main::x#1
-Coalesced (already) [40] screen#23 = screen#12
+Coalesced (already) [40] screen#22 = screen#12
 Coalesced [44] main::y#4 = main::y#1
-Coalesced [45] screen#25 = screen#7
+Coalesced [45] screen#24 = screen#7
 Coalesced down to 5 phi equivalence classes
 Culled Empty Block label main::@2
 Renumbering block main::@3 to main::@2
@@ -1705,25 +1547,11 @@ Potential registers zp[4]:067 (0x43) [ min::return ] : zp[4]:067 (0x43) ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [plus] 4: zp[2]:027 (0x1b) [ plus::return#0 ] 0: zp[2]:053 (0x35) [ plus::a ] 0: zp[2]:055 (0x37) [ plus::b ] 0: zp[2]:057 (0x39) [ plus::return ] 
 Uplift Scope [min] 4: zp[4]:023 (0x17) [ min::return#0 ] 0: zp[4]:059 (0x3b) [ min::a ] 0: zp[4]:063 (0x3f) [ min::b ] 0: zp[4]:067 (0x43) [ min::return ] 
-Uplift Scope [RADIX] 
-Uplift Scope [MOS6526_CIA] 
-Uplift Scope [MOS6569_VICII] 
-Uplift Scope [MOS6581_SID] 
-Uplift Scope [printf_format_number] 
-Uplift Scope [printf_buffer_number] 
-Uplift Scope [printf_format_string] 
 Uplift Scope [main] 0: zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] 0: zp[1]:032 (0x20) [ main::y#2 main::y#1 ] 0: zp[4]:033 (0x21) [ main::r#2 ] 0: zp[4]:037 (0x25) [ main::r#3 ] 0: zp[4]:041 (0x29) [ main::r#4 ] 0: zp[4]:045 (0x2d) [ main::r#5 ] 0: zp[4]:049 (0x31) [ main::r#6 ] 
 Uplift Scope [] 0: zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
 
 Uplifting [plus] best 5673 combination zp[2]:027 (0x1b) [ plus::return#0 ] zp[2]:053 (0x35) [ plus::a ] zp[2]:055 (0x37) [ plus::b ] zp[2]:057 (0x39) [ plus::return ] 
 Uplifting [min] best 5673 combination zp[4]:023 (0x17) [ min::return#0 ] zp[4]:059 (0x3b) [ min::a ] zp[4]:063 (0x3f) [ min::b ] zp[4]:067 (0x43) [ min::return ] 
-Uplifting [RADIX] best 5673 combination 
-Uplifting [MOS6526_CIA] best 5673 combination 
-Uplifting [MOS6569_VICII] best 5673 combination 
-Uplifting [MOS6581_SID] best 5673 combination 
-Uplifting [printf_format_number] best 5673 combination 
-Uplifting [printf_buffer_number] best 5673 combination 
-Uplifting [printf_format_string] best 5673 combination 
 Uplifting [main] best 4773 combination zp[1]:029 (0x1d) [ main::x#2 main::x#1 ] reg byte x [ main::y#2 main::y#1 ] zp[4]:033 (0x21) [ main::r#2 ] zp[4]:037 (0x25) [ main::r#3 ] zp[4]:041 (0x29) [ main::r#4 ] zp[4]:045 (0x2d) [ main::r#5 ] zp[4]:049 (0x31) [ main::r#6 ] 
 Uplifting [] best 4773 combination zp[2]:030 (0x1e) [ screen#18 screen#12 screen#7 ] 
 Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::x#2 main::x#1 ]
@@ -2039,10 +1867,6 @@ Succesful ASM optimization Pass5RelabelLongLabels
 Fixing long branch [28] bcc __b2 to bcs
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
 unsigned long main::r
 unsigned long main::r#2 // r zp[4]:032 (0x20)
