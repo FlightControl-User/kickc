@@ -1121,9 +1121,9 @@ public class Pass4CodeGeneration {
 //                    RValue procedureRVal = call.getProcedureRVal();
                     // Same as PHI
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
-                    if (Bank.CallingDistance.FAR.equals(callingDistance)) {
+                    if (Procedure.CallingConvention.STACK_CALL.equals(toProcedure.getCallingConvention()) && Bank.CallingDistance.FAR.equals(callingDistance)) {
 //                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
-                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
+                        throw new CompileError("Stack far call not supported in banked mode " + toProcedure.toString(program));
                     } else {
                         if (!toProcedure.isAsmLibraryProcedure()) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);

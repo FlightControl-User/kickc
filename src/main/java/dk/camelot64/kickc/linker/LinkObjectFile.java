@@ -109,7 +109,7 @@ public class LinkObjectFile extends LinkBase {
         for (Variable scopeVar : scopeVars) {
             Registers.Register register = scopeVar.getAllocation();
             if (register != null && !scopeVar.isKindConstant()) {
-                if (Registers.RegisterType.ZP_MEM.equals(register.getType())) {
+                if (Registers.RegisterType.ZP_MEM.equals(register.getType()) && !register.isAddressHardcoded()) {
                     Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
                     String asmName = scopeVar.getAsmName();
                     if (asmName != null && !added.contains(asmName)) {

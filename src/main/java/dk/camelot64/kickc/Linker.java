@@ -26,7 +26,7 @@ public class Linker {
 
     private static final int ZP_START = 0;
     private static final int ZP_END = 255;
-    private final List<Integer> allocatedZps;
+    private final Set<Integer> allocatedZps;
 
     private LinkLibrary linkExportLibrary;
 
@@ -40,7 +40,7 @@ public class Linker {
         this.linkLibraries = new LinkLibraries();
         this.linkJson = new LinkJson(program);
         this.linkProcedures = new LinkProcedures(program);
-        this.allocatedZps = new ArrayList<>();
+        this.allocatedZps = new HashSet<>();
         this.linkPlatform = null;
         this.linkExportLibrary = null;
     }
@@ -52,7 +52,8 @@ public class Linker {
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             // Allocate the reserved zero-page addresses from each library.
             for (Integer zpAddress : linkLibrary.getLinkReservedZpAddresses().valuesLinkZpAddresses()) {
-                allocateZeroPageAddress(zpAddress);
+                if(!allocatedZps.contains(zpAddress))
+                    allocateZeroPageAddress(zpAddress);
             }
         }
     }
@@ -246,7 +247,9 @@ public class Linker {
                     allocatedZps.add(address + i);
                 }
             } else {
-                throw new CompileError("This zero page variable is conflicting with an already allocated zero page address in an other library: " + zpVariable.getFullLabel());
+                // If the address is a reserved zero-page, accept the conflict.
+                if(!program.getReservedZps().contains(address))
+                    throw new CompileError("This zero page variable is conflicting with an already allocated zero page address in an other library: " + zpVariable.getFullLabel());
             }
         } else {
             throw new CompileError("This zero page variable does not have a hardcoded zero page address: " + zpVariable.getFullLabel());
@@ -477,6 +480,13 @@ public class Linker {
         // Retrieve the set of procedures that are the root of a call graph (not called by anything).
         List<LinkProcedure> rootProcedures = linkGraph.getRootProcedures(linkLibraries);
 
+        for(LinkProcedure rootProcedure : rootProcedures) {
+            if(rootProcedure != null)
+                getLog().append("Root procedure: " + rootProcedure.getLinkProcedureLibraryName());
+            else
+                getLog().append("Root procedure null");
+        }
+
         // For this set, build the call graph(s), that is, return for each root procedure it's root Node.
         linkGraph.buildCallGraphsFromRootProcedures(rootProcedures);
 
@@ -495,6 +505,7 @@ public class Linker {
         // ** This is the most crucial part of the whole linker!!! **
         // Iterate through the levelled call graphs for each root procedure, and allocate zero page properly.
         for (List<LinkProcedures> levelledCallGraph : levelledCallGraphs.values()) {
+            getLog().append("Allocating zero page for root procedure : " + levelledCallGraph.size());
             allocateProceduresZeroPages(levelledCallGraph);
             logProcedureZeroPageUsagePerCallLevel(levelledCallGraph, true);
         }
@@ -518,6 +529,7 @@ public class Linker {
 
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             String libraryName = linkLibrary.getLibraryName();
+            getLog().append("Linking Library " + libraryName);
 
             if (libraryName != null) {
                 asm.addNamespaceBegin(program, libraryName);

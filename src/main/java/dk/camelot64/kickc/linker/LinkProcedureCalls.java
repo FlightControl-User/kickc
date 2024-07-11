@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.linker;
 
+import dk.camelot64.kickc.model.CompileError;
+
 import java.util.LinkedList;
 import java.util.Set;
 import java.util.TreeMap;
@@ -60,7 +62,8 @@ public class LinkProcedureCalls {
             LinkProcedures linkProcedures = linkLibrary.getLinkProcedures();
             for(String callerName : getCallerNames()) {
                 LinkProcedure linkProcedure = linkProcedures.getProcedure(callerName, linkLibrary.getLibraryName());
-                linkProcedureList.add(linkProcedure);
+                if(linkProcedure != null)
+                    linkProcedureList.add(linkProcedure);
             }
         }
         return linkProcedureList;
