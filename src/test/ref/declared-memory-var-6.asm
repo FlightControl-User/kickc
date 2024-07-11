@@ -33,8 +33,8 @@ main: {
   .label default_mem_abs = $1001
   .label reg_mem_abs = $1000
 
-  .label default_zp_abs = 2
-  .label reg_zp_abs = 3
+  .label default_zp_abs = $11
+  .label reg_zp_abs = $10
     // [0] main::reg_zp_abs#0 = '.' -- vbuz1=vbuc1 
   lda #'.'
   sta.z reg_zp_abs

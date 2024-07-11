@@ -109,10 +109,10 @@ public class LinkObjectFile extends LinkBase {
         for (Variable scopeVar : scopeVars) {
             Registers.Register register = scopeVar.getAllocation();
             if (register != null && !scopeVar.isKindConstant()) {
-                if (Registers.RegisterType.ZP_MEM.equals(register.getType()) && !register.isAddressHardcoded()) {
+                if (Registers.RegisterType.ZP_MEM.equals(register.getType())) {
                     Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
                     String asmName = scopeVar.getAsmName();
-                    if (asmName != null && !added.contains(asmName)) {
+                    if (asmName != null && !added.contains(asmName) && !program.getReservedZps().contains(registerZp.getZp())) {
                         added.add(asmName);
                         JsonArrayBuilder jsonZpProperties = Json.createArrayBuilder();
                         jsonZpProperties.add(registerZp.getZp());

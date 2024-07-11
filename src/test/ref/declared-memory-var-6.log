@@ -835,5 +835,8 @@ zp[1]:016 (0x10) [ main::reg_zp_abs#0 ]
 zp[1]:017 (0x11) [ main::default_zp_abs ]
 
 Maximum zeropage register consumed: 17 (0x11)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null
