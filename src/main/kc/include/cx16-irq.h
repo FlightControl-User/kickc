@@ -20,7 +20,6 @@
 
 #include <cx16.h>
 
-typedef void (*IRQ_TYPE)(void);                       ///< Pointer to interrupt function.
 
 /// Interrupt Vectors
 /// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling

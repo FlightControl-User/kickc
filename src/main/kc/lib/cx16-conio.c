@@ -26,7 +26,7 @@
 #define CONIO_TEXTCOLOR_DEFAULT WHITE // The default text color
 #define CONIO_BACKCOLOR_DEFAULT BLUE  // The default back color
 
-struct {
+struct __cx16_conio_s {
     unsigned char cursor_x;             ///< current cursor x-position
     unsigned char cursor_y;             ///< current cursor y-position
     unsigned char layer;
@@ -47,9 +47,9 @@ struct {
     unsigned char hscroll[2];
     unsigned int offset;                ///< The current offset
     unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
-} cx16_conio_t;
+};
 
-cx16_conio_t __conio;
+struct __cx16_conio_s __conio;
 
 
 /// Initializer for conio.h on X16 Commander.

@@ -22,3 +22,4 @@ typedef unsigned char*      bram_ptr_t;                 ///< Expresses a pointer
 typedef unsigned char*      brom_ptr_t;                 ///< Expresses a pointer location in banked rom of the CX16, excluding any bank information!
 typedef unsigned int        vram_offset_t;              ///< Expresses an offset location in vera ram, excluding any bank information!
 
+typedef void (*IRQ_TYPE)(void);                       ///< Pointer to interrupt function.
