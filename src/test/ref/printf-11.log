@@ -922,5 +922,8 @@ zp[2]:002 (0x02) [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
 zp[2]:004 (0x04) [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 screen#3 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

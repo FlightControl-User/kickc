@@ -345,5 +345,8 @@ int main::sw#2 // sw zp[2]:002 (0x02) 22.0
 zp[2]:002 (0x02) [ main::sw#2 main::sw#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

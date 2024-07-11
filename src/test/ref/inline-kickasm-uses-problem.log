@@ -379,5 +379,8 @@ zp[2]:128 (0x80) [ foo::v2 ]
 zp[1]:132 (0x84) [ foo::a2 ]
 
 Maximum zeropage register consumed: 132 (0x84)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

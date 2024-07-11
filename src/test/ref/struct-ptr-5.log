@@ -722,5 +722,8 @@ char main::idx#5 // reg byte x 8.25
 zp[2]:002 (0x02) [ main::entry#2 main::entry#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

@@ -565,5 +565,8 @@ char *print_person::person_initials#4 // person_initials zp[2]:002 (0x02) 33.666
 zp[2]:002 (0x02) [ print_person::person_initials#4 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

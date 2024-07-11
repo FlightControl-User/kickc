@@ -2674,5 +2674,8 @@ zp[4]:010 (0x0a) [ main::dw2#1 main::dw2#10 print_ulong::dw#0 ]
 zp[2]:002 (0x02) [ main::$6 main::$29 print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 5
+Linking Library null

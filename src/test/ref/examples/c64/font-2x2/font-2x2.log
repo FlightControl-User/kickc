@@ -4251,5 +4251,8 @@ zp[2]:006 (0x06) [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::gly
 zp[2]:004 (0x04) [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
 
 Maximum zeropage register consumed: 18 (0x12)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

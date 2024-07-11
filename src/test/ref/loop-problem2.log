@@ -509,5 +509,8 @@ char *print_cls::sc#2 // sc zp[2]:002 (0x02) 134.66666666666666
 zp[2]:002 (0x02) [ print_cls::sc#2 print_cls::sc#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

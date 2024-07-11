@@ -2065,5 +2065,10 @@ zp[1]:042 (0x2a) [ sin_idx ]
 zp[2]:034 (0x22) [ irq_line::bar#0 memset::dst#2 memset::dst#1 ]
 
 Maximum zeropage register consumed: 42 (0x2a)
+Root procedure: __start
+Root procedure: irq_line
 
 
+Allocating zero page for root procedure : 2
+Allocating zero page for root procedure : 2
+Linking Library null

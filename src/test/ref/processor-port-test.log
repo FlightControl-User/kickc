@@ -4671,5 +4671,8 @@ zp[2]:004 (0x04) [ memset::dst#2 memset::dst#1 print_str::str#10 print_str::str#
 zp[2]:002 (0x02) [ print_char_cursor#66 print_char_cursor#118 print_char_cursor#1 print_char_cursor#124 print_char_cursor#126 print_char_cursor#67 ]
 
 Maximum zeropage register consumed: 9 (0x9)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

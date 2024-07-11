@@ -3304,5 +3304,8 @@ zp[2]:019 (0x13) [ main::yw#0 atan2_16::y#0 ]
 zp[1]:013 (0x0d) [ init_font_hex::$0 ]
 
 Maximum zeropage register consumed: 23 (0x17)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

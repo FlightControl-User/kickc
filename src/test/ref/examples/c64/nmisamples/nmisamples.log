@@ -788,5 +788,12 @@ __loadstore char * volatile sample // zp[2]:002 (0x02) 1.9999999999999996
 zp[2]:002 (0x02) [ sample ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: __start
+Root procedure: nmi
+Root procedure: nmi2
 
 
+Allocating zero page for root procedure : 2
+Allocating zero page for root procedure : 1
+Allocating zero page for root procedure : 1
+Linking Library null

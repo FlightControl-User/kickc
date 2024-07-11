@@ -7688,5 +7688,9 @@ zp[2]:045 (0x2d) [ snake_game::$39 ]
 zp[2]:047 (0x2f) [ snake_game::$40 ]
 
 Maximum zeropage register consumed: 47 (0x2f)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null
+Linking Library plot_lib

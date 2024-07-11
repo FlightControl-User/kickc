@@ -876,5 +876,8 @@ zp[2]:004 (0x04) [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst
 zp[2]:006 (0x06) [ memcpy::num#2 memcpy::src_end#0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

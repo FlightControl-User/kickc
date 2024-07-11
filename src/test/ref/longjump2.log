@@ -1510,5 +1510,8 @@ char long2::i#2 // reg byte x 134.66666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

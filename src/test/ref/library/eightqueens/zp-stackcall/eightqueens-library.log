@@ -13097,5 +13097,9 @@ zp[1]:037 (0x25) [ uctoa::digit_value#0 uctoa_append::sub#0 ]
 zp[12]:038 (0x26) [ printf_number_buffer::buffer ]
 
 Maximum zeropage register consumed: 38 (0x26)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 11
+Linking Library null
+Linking Library conio_lib

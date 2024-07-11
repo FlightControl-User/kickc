@@ -728,5 +728,8 @@ zp[1]:004 (0x04) [ idx ]
 zp[1]:005 (0x05) [ print::spacing#0 ]
 
 Maximum zeropage register consumed: 5 (0x5)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

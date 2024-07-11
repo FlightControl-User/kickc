@@ -1898,5 +1898,10 @@ zp[1]:003 (0x03) [ sub_irq::i#6 sub_irq::i#1 ]
 zp[1]:002 (0x02) [ sub_main::i#6 sub_main::i#1 ]
 
 Maximum zeropage register consumed: 9 (0x9)
+Root procedure: irq
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Allocating zero page for root procedure : 2
+Linking Library null

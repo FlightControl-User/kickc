@@ -4412,5 +4412,8 @@ zp[2]:002 (0x02) [ main::$14 main::$15 utoa::value#2 utoa::value#6 utoa::value#0
 zp[2]:004 (0x04) [ utoa::digit_value#0 utoa_append::sub#0 ]
 
 Maximum zeropage register consumed: 19 (0x13)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

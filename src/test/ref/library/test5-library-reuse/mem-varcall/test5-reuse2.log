@@ -1816,5 +1816,9 @@ __loadstore char *screen // zp[2]:023 (0x17)
 zp[2]:023 (0x17) [ screen ]
 
 Maximum zeropage register consumed: 23 (0x17)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 4
+Linking Library null
+Linking Library calc_lib

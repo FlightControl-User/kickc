@@ -1361,5 +1361,8 @@ zp[2]:002 (0x02) [ print_char_at::at#2 print_char_at::at#0 print_char_at::at#1 ]
 zp[4]:009 (0x09) [ clock::return#2 print_ulong_at::dw#0 clock::return#0 ]
 
 Maximum zeropage register consumed: 9 (0x9)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 5
+Linking Library null

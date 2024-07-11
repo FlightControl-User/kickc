@@ -4022,5 +4022,10 @@ zp[1]:013 (0x0d) [ vblank::$28 ]
 zp[1]:008 (0x08) [ readJoy1::$1 ]
 
 Maximum zeropage register consumed: 16 (0x10)
+Root procedure: __start
+Root procedure: vblank
 
 
+Allocating zero page for root procedure : 3
+Allocating zero page for root procedure : 2
+Linking Library null

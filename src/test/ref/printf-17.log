@@ -7952,5 +7952,8 @@ zp[2]:020 (0x14) [ __snprintf_buffer ]
 zp[2]:004 (0x04) [ utoa::digit_value#0 utoa_append::sub#0 strupr::src#2 strupr::src#1 ]
 
 Maximum zeropage register consumed: 20 (0x14)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 6
+Linking Library null

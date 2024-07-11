@@ -338,5 +338,8 @@ __loadstore volatile struct myStruct main::s // zp[4]:002 (0x02)
 zp[4]:002 (0x02) [ main::s ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

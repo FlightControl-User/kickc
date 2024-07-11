@@ -189,5 +189,8 @@ __loadstore volatile unsigned long main::long_ptr // zp[4]:002 (0x02) 20.0
 zp[4]:002 (0x02) [ main::long_ptr ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

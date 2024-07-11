@@ -2808,5 +2808,8 @@ zp[1]:005 (0x05) [ gfx_init_plane_charset8::col#2 gfx_init_plane_charset8::col#5
 zp[1]:008 (0x08) [ gfx_init_screen0::$1 gfx_init_plane_charset8::cr#6 gfx_init_plane_charset8::cr#1 ]
 
 Maximum zeropage register consumed: 9 (0x9)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

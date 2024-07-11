@@ -2507,5 +2507,12 @@ zp[1]:009 (0x09) [ max::a#0 ]
 zp[1]:010 (0x0a) [ sum::a#0 ]
 
 Maximum zeropage register consumed: 11 (0xb)
+Root procedure: __start
+Root procedure: max
+Root procedure: min
+Root procedure: sum
+Root procedure: xor
 
 
+Allocating zero page for root procedure : 5
+Linking Library null

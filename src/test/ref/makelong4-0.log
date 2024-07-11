@@ -945,5 +945,8 @@ zp[1]:006 (0x06) [ main::lohi#2 main::lohi#1 ]
 zp[4]:002 (0x02) [ main::$4 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

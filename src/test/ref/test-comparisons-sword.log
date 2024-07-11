@@ -4220,5 +4220,8 @@ zp[2]:016 (0x10) [ main::w1#0 ]
 zp[2]:011 (0x0b) [ main::w2#0 compare::w2#0 ]
 
 Maximum zeropage register consumed: 18 (0x12)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 6
+Linking Library null

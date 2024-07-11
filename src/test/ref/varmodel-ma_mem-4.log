@@ -396,5 +396,8 @@ char *screen#7 // screen zp[2]:002 (0x02) 16.5
 zp[2]:002 (0x02) [ screen#7 screen#2 screen#0 screen#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

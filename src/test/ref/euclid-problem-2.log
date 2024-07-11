@@ -853,5 +853,8 @@ char main::$3 // reg byte a 4.0
 zp[1]:002 (0x02) [ euclid::a#5 euclid::a#10 euclid::a#4 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

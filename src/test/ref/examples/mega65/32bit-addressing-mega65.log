@@ -355,5 +355,8 @@ __loadstore volatile unsigned long ADDR32 // zp[4]:002 (0x02) 12.0
 zp[4]:002 (0x02) [ ADDR32 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -909,5 +909,8 @@ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 main::
 zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

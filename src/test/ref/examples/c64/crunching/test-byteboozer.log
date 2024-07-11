@@ -545,5 +545,8 @@ __loadstore char * volatile byteboozer_decrunch::crunched // zp[2]:002 (0x02) 2.
 zp[2]:002 (0x02) [ byteboozer_decrunch::crunched ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

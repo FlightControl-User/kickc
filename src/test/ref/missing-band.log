@@ -354,5 +354,8 @@ unsigned int main::a#1 // a zp[2]:002 (0x02) 2.0
 zp[2]:002 (0x02) [ main::a#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

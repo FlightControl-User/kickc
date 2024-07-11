@@ -1029,5 +1029,8 @@ zp[2]:005 (0x05) [ main::row#6 main::row#1 ]
 zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ]
 
 Maximum zeropage register consumed: 5 (0x5)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

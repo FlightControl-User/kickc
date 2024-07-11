@@ -3469,5 +3469,10 @@ zp[1]:004 (0x04) [ plexSort::nxt_idx#0 ]
 zp[1]:003 (0x03) [ plexSort::nxt_y#0 ]
 
 Maximum zeropage register consumed: 16 (0x10)
+Root procedure: __start
+Root procedure: plex_irq
 
 
+Allocating zero page for root procedure : 4
+Allocating zero page for root procedure : 2
+Linking Library null

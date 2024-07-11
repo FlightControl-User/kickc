@@ -815,5 +815,10 @@ char table_driven_irq::val#0 // reg byte x 6.166666666666666
 zp[1]:002 (0x02) [ irq_idx ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: __start
+Root procedure: table_driven_irq
 
 
+Allocating zero page for root procedure : 2
+Allocating zero page for root procedure : 1
+Linking Library null

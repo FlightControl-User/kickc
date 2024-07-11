@@ -482,5 +482,8 @@ zp[2]:006 (0x06) [ main::d2 ]
 zp[2]:008 (0x08) [ data::return ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

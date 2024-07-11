@@ -1005,5 +1005,8 @@ zp[2]:004 (0x04) [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
 zp[2]:002 (0x02) [ fillscreen::cursor#2 fillscreen::cursor#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -945,5 +945,8 @@ zp[1]:003 (0x03) [ memoryRemap::yVal ]
 zp[1]:002 (0x02) [ memoryRemap::zVal ]
 
 Maximum zeropage register consumed: 5 (0x5)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

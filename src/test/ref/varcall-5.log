@@ -530,5 +530,8 @@ zp[1]:003 (0x03) [ make::return_border ]
 zp[1]:004 (0x04) [ make::return_bg ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

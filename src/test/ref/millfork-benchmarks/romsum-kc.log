@@ -3775,5 +3775,8 @@ zp[2]:002 (0x02) [ Ticks#1 print_uint::w#0 sum::s#4 sum::s#3 sum::s#2 sum::retur
 zp[2]:004 (0x04) [ utoa::digit_value#0 utoa_append::sub#0 print_str::str#2 print_str::str#0 ]
 
 Maximum zeropage register consumed: 15 (0xf)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 6
+Linking Library null

@@ -8049,5 +8049,13 @@ zp[2]:053 (0x35) [ environmental_influence::index ]
 zp[2]:002 (0x02) [ rand::return ]
 
 Maximum zeropage register consumed: 53 (0x35)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 6
+Linking Library null
+Linking Library bacteria_environmental
+Linking Library bacteria_mutation
+Linking Library bacteria_reproduction
+Linking Library bacteria_rand
+Linking Library bacteria_survival

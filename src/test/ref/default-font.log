@@ -848,5 +848,8 @@ zp[2]:004 (0x04) [ main::screen#3 main::screen#5 main::screen#2 main::screen#1 ]
 zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -3166,5 +3166,8 @@ zp[2]:007 (0x07) [ makecharset::$17 makecharset::$15 makecharset::$16 makecharse
 zp[1]:009 (0x09) [ makecharset::$13 ]
 
 Maximum zeropage register consumed: 13 (0xd)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -449,5 +449,8 @@ char plus::return#0 // reg byte a 22.0
 zp[1]:002 (0x02) [ plus::a#0 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

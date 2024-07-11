@@ -1616,5 +1616,8 @@ zp[2]:004 (0x04) [ clrscr::line_text#5 clrscr::line_text#1 ]
 zp[2]:002 (0x02) [ clrscr::line_cols#5 clrscr::line_cols#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

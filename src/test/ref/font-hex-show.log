@@ -1256,5 +1256,8 @@ zp[1]:002 (0x02) [ init_font_hex::idx#5 init_font_hex::idx#2 ]
 zp[1]:003 (0x03) [ init_font_hex::$0 ]
 
 Maximum zeropage register consumed: 11 (0xb)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

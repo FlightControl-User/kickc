@@ -8257,5 +8257,9 @@ zp[1]:047 (0x2f) [ get_random::$4 ]
 zp[1]:048 (0x30) [ cbm_plot::c ]
 
 Maximum zeropage register consumed: 48 (0x30)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null
+Linking Library plot_lib

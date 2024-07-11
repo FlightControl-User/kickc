@@ -2227,5 +2227,8 @@ zp[2]:007 (0x07) [ rand::$1 ]
 zp[2]:009 (0x09) [ rand::$2 ]
 
 Maximum zeropage register consumed: 17 (0x11)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

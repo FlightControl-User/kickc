@@ -690,5 +690,8 @@ zp[2]:003 (0x03) [ scan_for_lowest::height#2 scan_for_lowest::height#4 scan_for_
 zp[1]:002 (0x02) [ scan_for_lowest::lowest#2 scan_for_lowest::lowest#4 scan_for_lowest::lowest#8 ]
 
 Maximum zeropage register consumed: 3 (0x3)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -2079,5 +2079,9 @@ zp[1]:039 (0x27) [ plus::a ]
 zp[1]:040 (0x28) [ min::a ]
 
 Maximum zeropage register consumed: 40 (0x28)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 4
+Linking Library null
+Linking Library calc_lib

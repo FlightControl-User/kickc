@@ -2835,5 +2835,8 @@ zp[1]:013 (0x0d) [ memoryRemap::yVal ]
 zp[1]:010 (0x0a) [ memoryRemap::zVal ]
 
 Maximum zeropage register consumed: 16 (0x10)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

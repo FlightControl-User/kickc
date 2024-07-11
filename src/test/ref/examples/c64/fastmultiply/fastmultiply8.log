@@ -2662,5 +2662,8 @@ zp[1]:011 (0x0b) [ fmul8::bb ]
 zp[1]:007 (0x07) [ fmul8::cc ]
 
 Maximum zeropage register consumed: 17 (0x11)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

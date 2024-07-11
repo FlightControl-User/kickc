@@ -751,5 +751,8 @@ zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#1 ]
 zp[2]:010 (0x0a) [ main::kaputt#0 mul16u::a#2 mul16u::a#0 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

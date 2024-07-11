@@ -2295,5 +2295,8 @@ zp[2]:008 (0x08) [ Ticks#0 ]
 zp[2]:006 (0x06) [ Ticks#1 print_uint::w#0 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 6
+Linking Library null

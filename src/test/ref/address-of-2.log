@@ -710,5 +710,8 @@ __loadstore volatile char val // zp[1]:002 (0x02) 14.692307692307692
 zp[1]:002 (0x02) [ val ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

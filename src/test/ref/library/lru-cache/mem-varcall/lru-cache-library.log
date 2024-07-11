@@ -29615,5 +29615,10 @@ zp[2]:010 (0x0a) [ utoa::buffer#3 ]
 zp[2]:012 (0x0c) [ utoa_append::buffer#0 ]
 
 Maximum zeropage register consumed: 12 (0xc)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 12
+Linking Library null
+Linking Library conio_lib
+Linking Library lru_cache_lib

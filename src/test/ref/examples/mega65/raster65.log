@@ -4270,5 +4270,10 @@ zp[1]:007 (0x07) [ greet_zoomx ]
 zp[1]:008 (0x08) [ greet_idx ]
 
 Maximum zeropage register consumed: 11 (0xb)
+Root procedure: __start
+Root procedure: irq
 
 
+Allocating zero page for root procedure : 3
+Allocating zero page for root procedure : 1
+Linking Library null

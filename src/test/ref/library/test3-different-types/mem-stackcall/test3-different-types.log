@@ -2223,5 +2223,9 @@ char *screen#7 // screen zp[2]:023 (0x17)
 zp[2]:023 (0x17) [ screen#18 screen#12 screen#7 ]
 
 Maximum zeropage register consumed: 23 (0x17)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null
+Linking Library calc_lib

@@ -1410,5 +1410,8 @@ char bool_or::i#2 // reg byte x 100.99999999999999
 
 
 Maximum zeropage register consumed: 0 (0x0)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

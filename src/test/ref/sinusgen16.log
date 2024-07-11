@@ -5739,5 +5739,8 @@ zp[2]:012 (0x0c) [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u:
 zp[2]:010 (0x0a) [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
 
 Maximum zeropage register consumed: 36 (0x24)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 5
+Linking Library null

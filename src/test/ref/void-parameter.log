@@ -371,5 +371,8 @@ char idx#14 // reg byte x 2.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

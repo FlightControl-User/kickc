@@ -2709,5 +2709,8 @@ zp[2]:018 (0x12) [ draw_block::$17 ]
 zp[2]:006 (0x06) [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ]
 
 Maximum zeropage register consumed: 21 (0x15)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

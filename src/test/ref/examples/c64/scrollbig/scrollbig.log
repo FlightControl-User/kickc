@@ -2502,5 +2502,8 @@ zp[2]:002 (0x02) [ scroll_bit::sc#2 scroll_bit::sc#1 ]
 zp[2]:004 (0x04) [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

@@ -4732,5 +4732,8 @@ zp[4]:019 (0x13) [ lin16u_gen::step#0 ]
 zp[2]:008 (0x08) [ lin16u_gen::$8 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#0 ]
 
 Maximum zeropage register consumed: 24 (0x18)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null
