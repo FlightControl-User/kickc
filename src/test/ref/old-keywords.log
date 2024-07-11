@@ -702,5 +702,8 @@ zp[1]:004 (0x04) [ main::clobbers#2 main::clobbers#1 ]
 zp[1]:003 (0x03) [ main::resource#2 main::resource#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

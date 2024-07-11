@@ -705,5 +705,8 @@ zp[2]:002 (0x02) [ main::xpos#2 main::xpos#1 position_sprite::x#0 ]
 zp[1]:004 (0x04) [ position_sprite::spriteno#0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -2720,5 +2720,8 @@ zp[1]:002 (0x02) [ atan2_8::angle#6 atan2_8::angle#12 atan2_8::angle#13 atan2_8:
 zp[1]:005 (0x05) [ atan2_8::xd#0 init_font_hex::$0 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

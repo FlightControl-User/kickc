@@ -857,5 +857,10 @@ zp[1]:002 (0x02) [ do10::i#2 do10::i#1 ]
 zp[1]:003 (0x03) [ idx ]
 
 Maximum zeropage register consumed: 6 (0x6)
+Root procedure: __start
+Root procedure: hello
+Root procedure: world
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

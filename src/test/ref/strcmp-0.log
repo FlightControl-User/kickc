@@ -11806,5 +11806,8 @@ zp[2]:004 (0x04) [ memset::end#0 memcpy::destination#2 memcpy::dst#2 memcpy::dst
 zp[1]:014 (0x0e) [ uctoa::digit_value#0 uctoa_append::sub#0 ]
 
 Maximum zeropage register consumed: 34 (0x22)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 9
+Linking Library null

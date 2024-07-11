@@ -13194,5 +13194,9 @@ char *utoa_append::buffer#0 // buffer zp[2]:023 (0x17)
 zp[2]:023 (0x17) [ uctoa::buffer#11 uctoa::buffer#14 uctoa::buffer#4 uctoa::buffer#3 uctoa_append::buffer#0 utoa::buffer#11 utoa::buffer#14 utoa::buffer#4 utoa::buffer#3 utoa_append::buffer#0 printf_str::s#11 printf_str::s#12 printf_str::s#0 ]
 
 Maximum zeropage register consumed: 23 (0x17)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 11
+Linking Library null
+Linking Library conio_lib

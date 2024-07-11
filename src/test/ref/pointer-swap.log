@@ -1076,5 +1076,8 @@ zp[2]:012 (0x0c) [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
 zp[2]:010 (0x0a) [ newbuffer#0 newbuffer#23 newbuffer#24 ]
 
 Maximum zeropage register consumed: 12 (0xc)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

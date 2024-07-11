@@ -1571,5 +1571,8 @@ zp[1]:131 (0x83) [ p0_xpos ]
 zp[1]:130 (0x82) [ p0_ypos#0 ]
 
 Maximum zeropage register consumed: 131 (0x83)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -754,5 +754,8 @@ zp[2]:006 (0x06) [ main::buf1#0 ]
 zp[2]:004 (0x04) [ main::buf2#0 malloc::mem#0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

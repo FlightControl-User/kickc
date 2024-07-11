@@ -766,5 +766,8 @@ zp[2]:006 (0x06) [ get::return ]
 zp[2]:008 (0x08) [ get::p ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

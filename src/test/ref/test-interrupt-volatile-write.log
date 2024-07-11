@@ -462,5 +462,10 @@ __loadstore volatile char col // zp[1]:002 (0x02) 139.5
 zp[1]:002 (0x02) [ col ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: __start
+Root procedure: irq
 
 
+Allocating zero page for root procedure : 2
+Allocating zero page for root procedure : 1
+Linking Library null

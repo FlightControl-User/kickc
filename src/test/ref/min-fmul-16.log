@@ -2663,5 +2663,8 @@ zp[2]:002 (0x02) [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#3
 zp[4]:010 (0x0a) [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
 
 Maximum zeropage register consumed: 16 (0x10)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 5
+Linking Library null

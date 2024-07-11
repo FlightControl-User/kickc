@@ -919,5 +919,8 @@ zp[2]:002 (0x02) [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
 zp[2]:006 (0x06) [ strncat::num#4 strncat::num#3 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

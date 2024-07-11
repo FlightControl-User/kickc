@@ -479,5 +479,8 @@ __loadstore union Data print::data // zp[2]:002 (0x02)
 zp[2]:002 (0x02) [ print::data ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

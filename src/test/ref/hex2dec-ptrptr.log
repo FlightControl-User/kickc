@@ -1467,5 +1467,8 @@ zp[2]:002 (0x02) [ utoa16w::value#5 cls::sc#2 cls::sc#1 ]
 zp[2]:004 (0x04) [ utoa16w::dst ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

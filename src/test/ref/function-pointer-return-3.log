@@ -692,5 +692,10 @@ zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 zp[2]:002 (0x02) [ run::task#0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
+Root procedure: set_bg
+Root procedure: set_border
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

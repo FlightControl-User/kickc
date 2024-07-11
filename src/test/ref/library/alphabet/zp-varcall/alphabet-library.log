@@ -2718,5 +2718,13 @@ zp[1]:013 (0x0d) [ letter_d::return ]
 zp[1]:014 (0x0e) [ letter_e::return ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 7
+Linking Library null
+Linking Library alphabet_e
+Linking Library alphabet_d
+Linking Library alphabet_a
+Linking Library alphabet_c
+Linking Library alphabet_b

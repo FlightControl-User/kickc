@@ -671,5 +671,8 @@ zp[2]:005 (0x05) [ main::points#5 main::points#3 ]
 zp[1]:002 (0x02) [ main::i1#2 main::i1#1 ]
 
 Maximum zeropage register consumed: 5 (0x5)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

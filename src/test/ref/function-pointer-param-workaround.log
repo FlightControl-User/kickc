@@ -1143,5 +1143,10 @@ zp[1]:005 (0x05) [ main::param_char ]
 zp[2]:002 (0x02) [ main::f#0 ]
 
 Maximum zeropage register consumed: 13 (0xd)
+Root procedure: __start
+Root procedure: fn1
+Root procedure: fn2
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

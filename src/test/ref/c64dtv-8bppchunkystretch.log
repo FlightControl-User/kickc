@@ -1942,5 +1942,8 @@ zp[2]:002 (0x02) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chun
 zp[2]:006 (0x06) [ gfx_init_chunky::$5 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

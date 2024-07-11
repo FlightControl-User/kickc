@@ -854,5 +854,8 @@ unsigned int SolveMaze::forward#3 // forward zp[2]:002 (0x02) 101.0
 zp[2]:002 (0x02) [ SolveMaze::forward#3 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

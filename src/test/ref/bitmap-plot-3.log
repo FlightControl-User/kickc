@@ -4608,5 +4608,8 @@ zp[2]:002 (0x02) [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sg
 zp[2]:004 (0x04) [ bitmap_plot::$1 ]
 
 Maximum zeropage register consumed: 28 (0x1c)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

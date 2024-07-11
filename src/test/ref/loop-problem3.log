@@ -280,5 +280,8 @@ char *main::sc#2 // sc zp[2]:002 (0x02) 48.33333333333332
 zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

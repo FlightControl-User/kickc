@@ -750,5 +750,8 @@ zp[1]:006 (0x06) [ plus::b_error_bg ]
 zp[1]:002 (0x02) [ plus::return ]
 
 Maximum zeropage register consumed: 10 (0xa)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

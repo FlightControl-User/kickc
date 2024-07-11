@@ -3163,5 +3163,10 @@ zp[2]:002 (0x02) [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 memset::str#3 m
 zp[2]:004 (0x04) [ bitmap_plot::$1 memset::num#2 memset::end#0 bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 ]
 
 Maximum zeropage register consumed: 13 (0xd)
+Root procedure: __start
+Root procedure: irq
 
 
+Allocating zero page for root procedure : 4
+Allocating zero page for root procedure : 1
+Linking Library null

@@ -498,5 +498,8 @@ zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ]
 zp[2]:002 (0x02) [ fn1::screen#2 fn1::screen#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

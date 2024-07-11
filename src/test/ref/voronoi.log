@@ -2467,5 +2467,8 @@ zp[1]:004 (0x04) [ findcol::xp#0 ]
 zp[1]:005 (0x05) [ findcol::yp#0 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

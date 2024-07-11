@@ -748,5 +748,8 @@ zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 zp[1]:002 (0x02) [ val ]
 
 Maximum zeropage register consumed: 3 (0x3)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

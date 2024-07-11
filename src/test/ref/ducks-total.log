@@ -20054,5 +20054,8 @@ zp[2]:009 (0x09) [ memcpy::src_end#0 read_chrono::$5 utoa::digit_value#0 utoa_ap
 zp[2]:018 (0x12) [ memset::end#0 read_chrono::$0 div16u8u::dividend#0 clear_screen::$4 ]
 
 Maximum zeropage register consumed: 108 (0x6c)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 7
+Linking Library null

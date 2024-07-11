@@ -433,5 +433,8 @@ zp[4]:007 (0x07) [ main::sum#2 main::sum#1 ]
 zp[4]:003 (0x03) [ main::addend#2 main::addend#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

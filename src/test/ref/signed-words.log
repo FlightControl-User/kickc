@@ -1813,5 +1813,8 @@ zp[2]:010 (0x0a) [ anim::$5 anim::sprite_x#0 ]
 zp[2]:008 (0x08) [ anim::$7 anim::sprite_y#0 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

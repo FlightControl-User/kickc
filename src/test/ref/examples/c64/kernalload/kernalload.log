@@ -1524,5 +1524,8 @@ zp[1]:006 (0x06) [ setnam::filename_len ]
 zp[1]:007 (0x07) [ load::status ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

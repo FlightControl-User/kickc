@@ -1084,5 +1084,10 @@ zp[2]:002 (0x02) [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
 zp[2]:008 (0x08) [ memset::end#0 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
+Root procedure: syscall1
+Root procedure: syscall2
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

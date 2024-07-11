@@ -409,5 +409,8 @@ char *main::nxt#4 // nxt zp[2]:002 (0x02) 7.333333333333333
 zp[2]:002 (0x02) [ main::nxt#4 main::nxt#3 main::nxt#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

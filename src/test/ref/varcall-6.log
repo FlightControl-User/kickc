@@ -579,5 +579,8 @@ zp[1]:004 (0x04) [ plus::return_border ]
 zp[1]:005 (0x05) [ plus::return_bg ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

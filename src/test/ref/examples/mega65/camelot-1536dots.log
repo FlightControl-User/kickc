@@ -6068,5 +6068,8 @@ zp[2]:018 (0x12) [ render_dots::$25 ]
 zp[2]:002 (0x02) [ plot::$3 plot::$4 plot::$0 ]
 
 Maximum zeropage register consumed: 45 (0x2d)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

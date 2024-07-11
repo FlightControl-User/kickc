@@ -425,5 +425,7 @@ char *memset::dst#2 // dst zp[2]:002 (0x02) 14.666666666666666
 zp[2]:002 (0x02) [ memset::dst#2 memset::dst#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: memset
 
 
+Linking Library null

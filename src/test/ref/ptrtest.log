@@ -1110,5 +1110,8 @@ char *rvaluevar::screen#2 // screen zp[2]:002 (0x02) 101.0
 zp[2]:002 (0x02) [ lvaluevar::screen#2 lvaluevar::screen#1 rvaluevar::screen#2 rvaluevar::screen#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

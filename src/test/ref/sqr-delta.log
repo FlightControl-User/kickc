@@ -701,5 +701,8 @@ zp[4]:010 (0x0a) [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ifunc::return#2 main::$
 zp[4]:002 (0x02) [ ifunc::delta#2 ifunc::delta#1 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

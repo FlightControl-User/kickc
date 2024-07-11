@@ -3074,5 +3074,8 @@ zp[2]:002 (0x02) [ print_char_cursor#87 print_char_cursor#77 print_char_cursor#9
 zp[2]:006 (0x06) [ print_line_cursor#25 print_line_cursor#49 print_line_cursor#52 print_line_cursor#0 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 5
+Linking Library null

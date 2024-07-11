@@ -3196,5 +3196,8 @@ zp[2]:012 (0x0c) [ print_char_cursor#1 print_char_cursor#42 print_char_cursor#24
 zp[4]:006 (0x06) [ ultoa::digit_value#0 ultoa_append::sub#0 ]
 
 Maximum zeropage register consumed: 19 (0x13)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

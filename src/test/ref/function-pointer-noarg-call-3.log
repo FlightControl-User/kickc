@@ -598,5 +598,10 @@ zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 zp[2]:002 (0x02) [ getfn::return#3 getfn::return#0 main::$0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: fn1
+Root procedure: fn2
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

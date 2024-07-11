@@ -444,5 +444,8 @@ zp[2]:004 (0x04) [ plus::b#0 ]
 zp[2]:002 (0x02) [ main::$0 plus::a#0 plus::return#0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

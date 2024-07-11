@@ -436,5 +436,8 @@ char main::i#2 // reg byte x 13.2
 zp[1]:002 (0x02) [ chrout::petscii ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -512,5 +512,8 @@ zp[2]:002 (0x02) [ main::$0 next::return#0 ]
 zp[2]:004 (0x04) [ main::$1 current ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

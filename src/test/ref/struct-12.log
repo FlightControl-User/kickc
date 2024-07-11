@@ -720,5 +720,8 @@ zp[1]:004 (0x04) [ idx#14 idx#17 ]
 zp[2]:002 (0x02) [ print_person::person_name#4 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

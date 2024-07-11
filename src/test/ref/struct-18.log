@@ -266,5 +266,8 @@ __loadstore struct Vector main::v // zp[4]:002 (0x02)
 zp[4]:002 (0x02) [ main::v ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

@@ -783,5 +783,8 @@ zp[17]:008 (0x08) [ main::jesper ]
 zp[17]:025 (0x19) [ main::henriette ]
 
 Maximum zeropage register consumed: 25 (0x19)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

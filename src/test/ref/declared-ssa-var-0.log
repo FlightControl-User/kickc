@@ -992,5 +992,8 @@ zp[1]:002 (0x02) [ idx_nssa_g ]
 zp[1]:003 (0x03) [ main::idx_nssa_l ]
 
 Maximum zeropage register consumed: 3 (0x3)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

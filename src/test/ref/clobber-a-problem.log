@@ -500,5 +500,10 @@ __loadstore volatile char irq_raster_next // zp[1]:002 (0x02) 4.0
 zp[1]:002 (0x02) [ irq_raster_next ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: __start
+Root procedure: irq
 
 
+Allocating zero page for root procedure : 2
+Allocating zero page for root procedure : 1
+Linking Library null

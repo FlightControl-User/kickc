@@ -3863,5 +3863,8 @@ zp[2]:017 (0x11) [ init_angle_screen::yw#0 atan2_16::y#0 ]
 zp[1]:013 (0x0d) [ init_angle_screen::ang_w#0 init_font_hex::$0 ]
 
 Maximum zeropage register consumed: 24 (0x18)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

@@ -357,5 +357,8 @@ char sub1::return#1 // reg byte a 37.33333333333333
 zp[1]:005 (0x05) [ main::i ]
 
 Maximum zeropage register consumed: 5 (0x5)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

@@ -406,5 +406,8 @@ char main::$0 // reg byte a 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

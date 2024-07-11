@@ -1431,5 +1431,8 @@ zp[2]:008 (0x08) [ scrollup3::$3 scrollup1::$5 ]
 zp[2]:004 (0x04) [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

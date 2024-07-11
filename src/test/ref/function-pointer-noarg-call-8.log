@@ -702,5 +702,8 @@ zp[2]:003 (0x03) [ msg ]
 zp[1]:002 (0x02) [ idx ]
 
 Maximum zeropage register consumed: 5 (0x5)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

@@ -1406,5 +1406,8 @@ zp[2]:004 (0x04) [ plot::line#5 plot::line#1 ]
 zp[1]:003 (0x03) [ plot::y#4 plot::y#1 flip::r#4 flip::r#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

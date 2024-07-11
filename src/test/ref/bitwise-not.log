@@ -264,5 +264,8 @@ char main::c#2 // reg byte x 14.666666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

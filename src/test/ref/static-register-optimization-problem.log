@@ -373,5 +373,8 @@ zp[2]:006 (0x06) [ main::lasti#2 main::lasti#1 ]
 zp[2]:004 (0x04) [ main::$1 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

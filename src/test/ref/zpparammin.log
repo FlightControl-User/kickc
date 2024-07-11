@@ -748,5 +748,8 @@ char sum2::return#1 // reg byte a 37.33333333333333
 zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

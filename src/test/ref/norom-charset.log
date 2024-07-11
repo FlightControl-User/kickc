@@ -1022,5 +1022,8 @@ zp[1]:004 (0x04) [ gen_char3::r#6 gen_char3::r#1 ]
 zp[2]:002 (0x02) [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

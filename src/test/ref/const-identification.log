@@ -631,5 +631,8 @@ char plot::x#1 // reg byte x 110002.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

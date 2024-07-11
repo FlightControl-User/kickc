@@ -2674,5 +2674,8 @@ zp[2]:006 (0x06) [ init_points::getPoint1_return#0 print_line_cursor#12 print_li
 zp[2]:009 (0x09) [ print_points::point#0 ]
 
 Maximum zeropage register consumed: 9 (0x9)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

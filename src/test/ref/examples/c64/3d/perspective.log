@@ -3532,5 +3532,8 @@ zp[2]:012 (0x0c) [ psp2 ]
 zp[1]:009 (0x09) [ mulf_init::val#0 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 6
+Linking Library null

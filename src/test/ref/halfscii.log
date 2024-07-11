@@ -1735,5 +1735,8 @@ zp[1]:009 (0x09) [ main::$21 ]
 zp[1]:004 (0x04) [ main::$30 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 1
+Linking Library null

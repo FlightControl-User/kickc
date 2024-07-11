@@ -2700,5 +2700,8 @@ zp[1]:007 (0x07) [ main::time_start#0 utoa10w::bStarted#2 ]
 zp[2]:008 (0x08) [ utoa16w::dst ]
 
 Maximum zeropage register consumed: 8 (0x8)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 3
+Linking Library null

@@ -1225,5 +1225,8 @@ char test::i#11 // reg byte x 16.5
 zp[1]:002 (0x02) [ test::a#11 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

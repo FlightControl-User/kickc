@@ -3228,5 +3228,8 @@ zp[1]:003 (0x03) [ plexSort::nxt_y#0 ]
 zp[1]:002 (0x02) [ plexShowSprite::plex_sprite_idx2#0 plexSort::m#2 plexSort::m#1 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 4
+Linking Library null

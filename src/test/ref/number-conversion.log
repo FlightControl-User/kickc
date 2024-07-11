@@ -2689,5 +2689,8 @@ char idx#80 // reg byte x 21.600000000000005
 zp[1]:002 (0x02) [ assertType::t2#35 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+Root procedure: main
 
 
+Allocating zero page for root procedure : 2
+Linking Library null

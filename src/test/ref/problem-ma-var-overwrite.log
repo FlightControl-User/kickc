@@ -516,5 +516,8 @@ zp[2]:002 (0x02) [ test::videoMem#0 test::diff#1 test::$1 ]
 zp[2]:004 (0x04) [ test::dst ]
 
 Maximum zeropage register consumed: 6 (0x6)
+Root procedure: __start
 
 
+Allocating zero page for root procedure : 3
+Linking Library null
