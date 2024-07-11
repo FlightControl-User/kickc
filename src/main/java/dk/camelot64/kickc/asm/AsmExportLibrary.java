@@ -37,7 +37,7 @@ public class AsmExportLibrary extends AsmLibrary {
     public void writePrototypes(Program program, Path outputHeaderPath) {
         try {
             String headers = program.getAsmExportLibrary().generateHeaders(program);
-            System.out.println("Writing object library header file " + outputHeaderPath);
+            System.out.println("Writing object library header file " + outputHeaderPath.toString().replace("\\", "/"));
             FileOutputStream asmExportOutputStream = new FileOutputStream(outputHeaderPath.toFile());
             OutputStreamWriter asmExportWriter = new OutputStreamWriter(asmExportOutputStream);
             asmExportWriter.write(headers);
