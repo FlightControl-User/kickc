@@ -11,6 +11,7 @@
  *
  */
 
+#include <stdlib.h>
 
 /**
  * @brief Sets the logical file channel.

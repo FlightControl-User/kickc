@@ -79,5 +79,6 @@ main: {
 
     // File Data Internal or Ignore
 .segment Data
+  //#define __STDIO_ERROR
   points: .byte 1, 2, 3, 4
 

@@ -105,10 +105,6 @@ Alias multiply::return#2 = multiply::$0 multiply::return#6 multiply::return#3
 Successful SSA optimization Pass2AliasElimination
 Alias candidate removed (volatile)plus::return = plus::$1 
 Alias candidate removed (volatile)min::return = min::$1 
-Removing unused procedure __calc_lib_start
-Removing unused procedure block __calc_lib_start
-Removing unused procedure block __calc_lib_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Alias candidate removed (volatile)plus::return = plus::$1 
 Alias candidate removed (volatile)min::return = min::$1 
 Rewriting multiplication to use shift [14] multiply::return#2 = multiply::d#2 * 2
@@ -119,54 +115,65 @@ Alias candidate removed (volatile)plus::return = plus::$1
 Alias candidate removed (volatile)min::return = min::$1 
 Alias candidate removed (volatile)plus::return = plus::$1 
 Alias candidate removed (volatile)min::return = min::$1 
+Adding NOP phi() at start of __calc_lib_start
 CALL GRAPH
-Calls in [min] to multiply:2 
-Calls in [plus] to multiply:10 
+Calls in [__calc_lib_start] to 
+Calls in [min] to multiply:4 
+Calls in [plus] to multiply:12 
 Calls in [multiply] to 
 
 Created 1 initial phi equivalence classes
-Coalesced [1] multiply::d#3 = multiply::d#1
-Coalesced [9] multiply::d#4 = multiply::d#0
+Coalesced [3] multiply::d#3 = multiply::d#1
+Coalesced [11] multiply::d#4 = multiply::d#0
 Coalesced down to 1 phi equivalence classes
+Adding NOP phi() at start of __calc_lib_start
 
 FINAL CONTROL FLOW GRAPH
 
+void __calc_lib_start()
+__calc_lib_start: scope:[__calc_lib_start]  from
+  [0] phi()
+  to:__calc_lib_start::@return
+__calc_lib_start::@return: scope:[__calc_lib_start]  from __calc_lib_start
+  [1] return 
+  to:@return
+
 __varcall char min(char a , char b)
 min: scope:[min]  from
-  [0] multiply::d#1 = min::a - min::b
-  [1] call multiply
-  [2] multiply::return#1 = multiply::return#2
+  [2] multiply::d#1 = min::a - min::b
+  [3] call multiply
+  [4] multiply::return#1 = multiply::return#2
   to:min::@1
 min::@1: scope:[min]  from min
-  [3] min::$1 = multiply::return#1
-  [4] min::return = min::$1
+  [5] min::$1 = multiply::return#1
+  [6] min::return = min::$1
   to:min::@return
 min::@return: scope:[min]  from min::@1
-  [5] return 
+  [7] return 
   to:@return
 
 __varcall char plus(char a , char b)
 plus: scope:[plus]  from
-  [6] plus::r#0 = plus::a + plus::b
-  [7] multiply::d#0 = plus::r#0
-  [8] call multiply
-  [9] multiply::return#0 = multiply::return#2
+  [8] plus::r#0 = plus::a + plus::b
+  [9] multiply::d#0 = plus::r#0
+  [10] call multiply
+  [11] multiply::return#0 = multiply::return#2
   to:plus::@1
 plus::@1: scope:[plus]  from plus
-  [10] plus::$1 = multiply::return#0
-  [11] plus::return = plus::$1
+  [12] plus::$1 = multiply::return#0
+  [13] plus::return = plus::$1
   to:plus::@return
 plus::@return: scope:[plus]  from plus::@1
-  [12] return 
+  [14] return 
   to:@return
 
 char multiply(char d)
 multiply: scope:[multiply]  from min plus
-  [13] multiply::d#2 = phi( min/multiply::d#1, plus/multiply::d#0 )
-  [14] multiply::return#2 = multiply::d#2 << 1
+  [15] multiply::d#2 = phi( min/multiply::d#1, plus/multiply::d#0 )
+  [16] multiply::return#2 = multiply::d#2 << 1
   to:multiply::@return
 multiply::@return: scope:[multiply]  from multiply
-  [15] return 
+  [17] return 
   to:@return
 
 
@@ -232,9 +239,9 @@ Allocated to zp[1]:033 (0x21) [ plus::b ] // 2.0
 Allocated to zp[1]:034 (0x22) [ min::a ] // 2.0
 Allocated to zp[1]:035 (0x23) [ min::b ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] multiply::d#1 = min::a - min::b [ multiply::d#1 min::a min::b ] (  [ multiply::d#1 min::a min::b ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  ) always clobbers reg byte a 
-Statement [6] plus::r#0 = plus::a + plus::b [ plus::r#0 plus::a plus::b ] (  [ plus::r#0 plus::a plus::b ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
-Statement [14] multiply::return#2 = multiply::d#2 << 1 [ multiply::return#2 ] ( multiply:1 [ multiply::return#2 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  multiply:8 [ multiply::return#2 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [2] multiply::d#1 = min::a - min::b [ multiply::d#1 min::a min::b ] (  [ multiply::d#1 min::a min::b ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [8] plus::r#0 = plus::a + plus::b [ plus::r#0 plus::a plus::b ] (  [ plus::r#0 plus::a plus::b ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [16] multiply::return#2 = multiply::d#2 << 1 [ multiply::return#2 ] ( multiply:3 [ multiply::return#2 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  multiply:10 [ multiply::return#2 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
 Potential registers zp[1]:023 (0x17) [ multiply::d#2 multiply::d#1 multiply::d#0 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:026 (0x1a) [ multiply::return#1 ] : zp[1]:026 (0x1a) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:027 (0x1b) [ min::$1 ] : zp[1]:027 (0x1b) , reg byte a , reg byte x , reg byte y , 
@@ -253,25 +260,27 @@ REGISTER UPLIFT SCOPES
 Uplift Scope [multiply] 23: zp[1]:023 (0x17) [ multiply::d#2 multiply::d#1 multiply::d#0 ] 4: zp[1]:026 (0x1a) [ multiply::return#1 ] 4: zp[1]:029 (0x1d) [ multiply::return#0 ] 3.75: zp[1]:031 (0x1f) [ multiply::return#2 ] 
 Uplift Scope [plus] 20: zp[1]:025 (0x19) [ plus::return ] 4: zp[1]:028 (0x1c) [ plus::r#0 ] 4: zp[1]:030 (0x1e) [ plus::$1 ] 2: zp[1]:032 (0x20) [ plus::a ] 2: zp[1]:033 (0x21) [ plus::b ] 
 Uplift Scope [min] 20: zp[1]:024 (0x18) [ min::return ] 4: zp[1]:027 (0x1b) [ min::$1 ] 2: zp[1]:034 (0x22) [ min::a ] 2: zp[1]:035 (0x23) [ min::b ] 
+Uplift Scope [__calc_lib_start] 
 Uplift Scope [] 
 
-Uplifting [multiply] best 87 combination reg byte a [ multiply::d#2 multiply::d#1 multiply::d#0 ] reg byte a [ multiply::return#1 ] reg byte a [ multiply::return#0 ] reg byte a [ multiply::return#2 ] 
+Uplifting [multiply] best 123 combination reg byte a [ multiply::d#2 multiply::d#1 multiply::d#0 ] reg byte a [ multiply::return#1 ] reg byte a [ multiply::return#0 ] reg byte a [ multiply::return#2 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [plus] best 75 combination zp[1]:025 (0x19) [ plus::return ] reg byte a [ plus::r#0 ] reg byte a [ plus::$1 ] zp[1]:032 (0x20) [ plus::a ] zp[1]:033 (0x21) [ plus::b ] 
-Uplifting [min] best 69 combination zp[1]:024 (0x18) [ min::return ] reg byte a [ min::$1 ] zp[1]:034 (0x22) [ min::a ] zp[1]:035 (0x23) [ min::b ] 
-Uplifting [] best 69 combination 
+Uplifting [plus] best 111 combination zp[1]:025 (0x19) [ plus::return ] reg byte a [ plus::r#0 ] reg byte a [ plus::$1 ] zp[1]:032 (0x20) [ plus::a ] zp[1]:033 (0x21) [ plus::b ] 
+Uplifting [min] best 105 combination zp[1]:024 (0x18) [ min::return ] reg byte a [ min::$1 ] zp[1]:034 (0x22) [ min::a ] zp[1]:035 (0x23) [ min::b ] 
+Uplifting [__calc_lib_start] best 105 combination 
+Uplifting [] best 105 combination 
 Attempting to uplift remaining variables inzp[1]:024 (0x18) [ min::return ]
-Uplifting [min] best 69 combination zp[1]:024 (0x18) [ min::return ] 
+Uplifting [min] best 105 combination zp[1]:024 (0x18) [ min::return ] 
 Attempting to uplift remaining variables inzp[1]:025 (0x19) [ plus::return ]
-Uplifting [plus] best 69 combination zp[1]:025 (0x19) [ plus::return ] 
+Uplifting [plus] best 105 combination zp[1]:025 (0x19) [ plus::return ] 
 Attempting to uplift remaining variables inzp[1]:032 (0x20) [ plus::a ]
-Uplifting [plus] best 69 combination zp[1]:032 (0x20) [ plus::a ] 
+Uplifting [plus] best 105 combination zp[1]:032 (0x20) [ plus::a ] 
 Attempting to uplift remaining variables inzp[1]:033 (0x21) [ plus::b ]
-Uplifting [plus] best 69 combination zp[1]:033 (0x21) [ plus::b ] 
+Uplifting [plus] best 105 combination zp[1]:033 (0x21) [ plus::b ] 
 Attempting to uplift remaining variables inzp[1]:034 (0x22) [ min::a ]
-Uplifting [min] best 69 combination zp[1]:034 (0x22) [ min::a ] 
+Uplifting [min] best 105 combination zp[1]:034 (0x22) [ min::a ] 
 Attempting to uplift remaining variables inzp[1]:035 (0x23) [ min::b ]
-Uplifting [min] best 69 combination zp[1]:035 (0x23) [ min::b ] 
+Uplifting [min] best 105 combination zp[1]:035 (0x23) [ min::b ] 
 Coalescing zero page register [ zp[1]:025 (0x19) [ plus::return ] ] with [ zp[1]:024 (0x18) [ min::return ] ]
 Coalescing zero page register [ zp[1]:034 (0x22) [ min::a ] ] with [ zp[1]:032 (0x20) [ plus::a ] ]
 Coalescing zero page register [ zp[1]:035 (0x23) [ min::b ] ] with [ zp[1]:033 (0x21) [ plus::b ] ]
@@ -295,6 +304,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __calc_lib_start
+// void calc_lib.__calc_lib_start()
+__calc_lib_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __calc_lib_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // min
 // __zp($17) char calc_lib.min(__zp($18) char a, __zp($19) char b)
 min: {
@@ -304,26 +327,26 @@ min: {
     .label a = $18
     .label b = $19
     .label return = $17
-    // [0] multiply::d#1 = min::a - min::b -- vbuaa=vbuz1_minus_vbuz2 
+    // [2] multiply::d#1 = min::a - min::b -- vbuaa=vbuz1_minus_vbuz2 
     lda.z a
     sec
     sbc.z b
-    // [1] call multiply
-    // [13] phi from min to multiply [phi:min->multiply]
+    // [3] call multiply
+    // [15] phi from min to multiply [phi:min->multiply]
   multiply_from_min:
-    // [13] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+    // [15] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
     jsr multiply
-    // [2] multiply::return#1 = multiply::return#2
+    // [4] multiply::return#1 = multiply::return#2
     jmp __b1
     // min::@1
   __b1:
-    // [3] min::$1 = multiply::return#1
-    // [4] min::return = min::$1 -- vbuz1=vbuaa 
+    // [5] min::$1 = multiply::return#1
+    // [6] min::return = min::$1 -- vbuz1=vbuaa 
     sta.z return
     jmp __breturn
     // min::@return
   __breturn:
-    // [5] return 
+    // [7] return 
     rts
 }
   // code segment
@@ -337,27 +360,27 @@ plus: {
     .label a = $18
     .label b = $19
     .label return = $17
-    // [6] plus::r#0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
+    // [8] plus::r#0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
     lda.z a
     clc
     adc.z b
-    // [7] multiply::d#0 = plus::r#0
-    // [8] call multiply
-    // [13] phi from plus to multiply [phi:plus->multiply]
+    // [9] multiply::d#0 = plus::r#0
+    // [10] call multiply
+    // [15] phi from plus to multiply [phi:plus->multiply]
   multiply_from_plus:
-    // [13] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+    // [15] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
     jsr multiply
-    // [9] multiply::return#0 = multiply::return#2
+    // [11] multiply::return#0 = multiply::return#2
     jmp __b1
     // plus::@1
   __b1:
-    // [10] plus::$1 = multiply::return#0
-    // [11] plus::return = plus::$1 -- vbuz1=vbuaa 
+    // [12] plus::$1 = multiply::return#0
+    // [13] plus::return = plus::$1 -- vbuz1=vbuaa 
     sta.z return
     jmp __breturn
     // plus::@return
   __breturn:
-    // [12] return 
+    // [14] return 
     rts
 }
   // code segment
@@ -368,12 +391,12 @@ multiply: {
     // constants
     // variables
     // variables-zero-page
-    // [14] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    // [16] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     jmp __breturn
     // multiply::@return
   __breturn:
-    // [15] return 
+    // [17] return 
     rts
 }
   // Exported Global Data
@@ -382,12 +405,14 @@ multiply: {
 } // namespace
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction multiply_from_min:
 Removing instruction __b1:
 Removing instruction __breturn:
@@ -421,7 +446,7 @@ __loadstore char plus::return // zp[1]:023 (0x17) 20.0
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 54
+Score: 60
 
   // Library
 .namespace calc_lib {
@@ -438,6 +463,18 @@ Score: 54
   // variables-zero-page
   // code segment
 .segment Code
+  // __calc_lib_start
+// void calc_lib.__calc_lib_start()
+__calc_lib_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __calc_lib_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // min
 // __zp($17) char calc_lib.min(__zp($18) char a, __zp($19) char b)
 min: {
@@ -448,24 +485,24 @@ min: {
     .label b = $19
     .label return = $17
     // multiply(a - b)
-    // [0] multiply::d#1 = min::a - min::b -- vbuaa=vbuz1_minus_vbuz2 
+    // [2] multiply::d#1 = min::a - min::b -- vbuaa=vbuz1_minus_vbuz2 
     lda.z a
     sec
     sbc.z b
-    // [1] call multiply
-    // [13] phi from min to multiply [phi:min->multiply]
-    // [13] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+    // [3] call multiply
+    // [15] phi from min to multiply [phi:min->multiply]
+    // [15] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
     jsr multiply
     // multiply(a - b)
-    // [2] multiply::return#1 = multiply::return#2
+    // [4] multiply::return#1 = multiply::return#2
     // min::@1
-    // [3] min::$1 = multiply::return#1
+    // [5] min::$1 = multiply::return#1
     // return multiply(a - b);
-    // [4] min::return = min::$1 -- vbuz1=vbuaa 
+    // [6] min::return = min::$1 -- vbuz1=vbuaa 
     sta.z return
     // min::@return
     // }
-    // [5] return 
+    // [7] return 
     rts
 }
   // code segment
@@ -480,26 +517,26 @@ plus: {
     .label b = $19
     .label return = $17
     // char r = a + b
-    // [6] plus::r#0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
+    // [8] plus::r#0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
     lda.z a
     clc
     adc.z b
     // multiply(r)
-    // [7] multiply::d#0 = plus::r#0
-    // [8] call multiply
-    // [13] phi from plus to multiply [phi:plus->multiply]
-    // [13] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+    // [9] multiply::d#0 = plus::r#0
+    // [10] call multiply
+    // [15] phi from plus to multiply [phi:plus->multiply]
+    // [15] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
     jsr multiply
     // multiply(r)
-    // [9] multiply::return#0 = multiply::return#2
+    // [11] multiply::return#0 = multiply::return#2
     // plus::@1
-    // [10] plus::$1 = multiply::return#0
+    // [12] plus::$1 = multiply::return#0
     // return multiply(r);
-    // [11] plus::return = plus::$1 -- vbuz1=vbuaa 
+    // [13] plus::return = plus::$1 -- vbuz1=vbuaa 
     sta.z return
     // plus::@return
     // }
-    // [12] return 
+    // [14] return 
     rts
 }
   // code segment
@@ -511,11 +548,11 @@ multiply: {
     // variables
     // variables-zero-page
     // d * 2
-    // [14] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    // [16] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     // multiply::@return
     // }
-    // [15] return 
+    // [17] return 
     rts
 }
   // Exported Global Data
@@ -550,6 +587,8 @@ Procedure plus imported from library calc-lib
 Procedure plus imported from library calc-lib
 Procedure min imported from library calc-lib
 Procedure min imported from library calc-lib
+Procedure __calc_lib_start imported from library calc-lib
+Procedure __calc_lib_start imported from library calc-lib
 Converting variable modified inside __varcall procedure main() to load/store screen
 Converting parameter in __varcall procedure to load/store plus::a
 Converting parameter in __varcall procedure to load/store plus::b
@@ -582,6 +621,13 @@ __varcall char min(char a , char b)
 min: scope:[min]  from
   to:min::@return
 min::@return: scope:[min]  from min
+  return 
+  to:@return
+
+void __calc_lib_start()
+__calc_lib_start: scope:[__calc_lib_start]  from __start::@1
+  to:__calc_lib_start::@return
+__calc_lib_start::@return: scope:[__calc_lib_start]  from __calc_lib_start
   return 
   to:@return
 
@@ -651,9 +697,12 @@ __start::__init1: scope:[__start]  from __start
   screen = (char *)$400
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
+  call __calc_lib_start
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
   callexecute main 
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@1
+__start::@return: scope:[__start]  from __start::@2
   return 
   to:@return
 
@@ -732,8 +781,8 @@ Alias main::r#3 = main::$11
 Successful SSA optimization Pass2AliasElimination
 Alias candidate removed (volatile)plus::a = main::$2 
 Alias candidate removed (volatile)plus::b = main::$3 
-Simple Condition main::$0 [7] if(main::i#2<3) goto main::@2
-Simple Condition main::$6 [22] if(main::i1#2<3) goto main::@5
+Simple Condition main::$0 [8] if(main::i#2<3) goto main::@2
+Simple Condition main::$6 [23] if(main::i1#2<3) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Constant main::r#0 = 0
 Constant main::i#0 = 0
@@ -756,26 +805,31 @@ Alias candidate removed (volatile)plus::a = main::$2
 Alias candidate removed (volatile)plus::b = main::$3 
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of min
 Adding NOP phi() at start of plus
+Adding NOP phi() at start of __calc_lib_start
 CALL GRAPH
-Calls in [__start] to main:3 
-Calls in [main] to plus:16 min:20 plus:34 
+Calls in [__start] to __calc_lib_start:3 main:5 
+Calls in [main] to plus:18 min:22 plus:36 
 Calls in [min] to 
 Calls in [plus] to 
+Calls in [__calc_lib_start] to 
 
 Created 2 initial phi equivalence classes
-Coalesced [28] main::i1#4 = main::i1#1
-Coalesced [40] main::i#4 = main::i#1
+Coalesced [30] main::i1#4 = main::i1#1
+Coalesced [42] main::i#4 = main::i#1
 Coalesced down to 2 phi equivalence classes
 Culled Empty Block label main::@3
 Renumbering block main::@4 to main::@3
 Renumbering block main::@5 to main::@4
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of min
 Adding NOP phi() at start of plus
+Adding NOP phi() at start of __calc_lib_start
 
 FINAL CONTROL FLOW GRAPH
 
@@ -788,73 +842,85 @@ __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   [2] phi()
-  [3] callexecute main 
+  [3] call __calc_lib_start
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
+  [4] phi()
+  [5] callexecute main 
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@1
-  [4] return 
+__start::@return: scope:[__start]  from __start::@2
+  [6] return 
   to:@return
 
 __varcall void main()
 main: scope:[main]  from
-  [5] screen = (char *) 1024
+  [7] screen = (char *) 1024
   to:main::@1
 main::@1: scope:[main]  from main main::@2
-  [6] main::i#2 = phi( main/0, main::@2/main::i#1 )
-  [7] if(main::i#2<3) goto main::@2
+  [8] main::i#2 = phi( main/0, main::@2/main::i#1 )
+  [9] if(main::i#2<3) goto main::@2
   to:main::@3
 main::@3: scope:[main]  from main::@1 main::@4
-  [8] main::i1#2 = phi( main::@1/0, main::@4/main::i1#1 )
-  [9] if(main::i1#2<3) goto main::@4
+  [10] main::i1#2 = phi( main::@1/0, main::@4/main::i1#1 )
+  [11] if(main::i1#2<3) goto main::@4
   to:main::@return
 main::@return: scope:[main]  from main::@3
-  [10] return 
+  [12] return 
   to:@return
 main::@4: scope:[main]  from main::@3
-  [11] main::a1#0 = main::i1#2 + 1
-  [12] main::b#0 = main::i1#2 - main::a1#0
-  [13] plus::a = main::a1#0
-  [14] plus::b = main::b#0
-  [15] callexecute plus 
-  [16] main::r#2 = plus::return
-  [17] min::a = main::a1#0
-  [18] min::b = main::b#0
-  [19] callexecute min 
-  [20] main::$10 = min::return
-  [21] main::r#3 = main::r#2 + main::$10
-  [22] main::$12 = main::r#3 - main::b#0
-  [23] main::$13 = main::$12 + main::a1#0
-  [24] *screen = main::$13
-  [25] screen = ++ screen
-  [26] main::i1#1 = ++ main::i1#2
+  [13] main::a1#0 = main::i1#2 + 1
+  [14] main::b#0 = main::i1#2 - main::a1#0
+  [15] plus::a = main::a1#0
+  [16] plus::b = main::b#0
+  [17] callexecute plus 
+  [18] main::r#2 = plus::return
+  [19] min::a = main::a1#0
+  [20] min::b = main::b#0
+  [21] callexecute min 
+  [22] main::$10 = min::return
+  [23] main::r#3 = main::r#2 + main::$10
+  [24] main::$12 = main::r#3 - main::b#0
+  [25] main::$13 = main::$12 + main::a1#0
+  [26] *screen = main::$13
+  [27] screen = ++ screen
+  [28] main::i1#1 = ++ main::i1#2
   to:main::@3
 main::@2: scope:[main]  from main::@1
-  [27] main::a#0 = main::i#2 + 1
-  [28] main::$2 = main::a#0 + 1
-  [29] main::$3 = main::i#2 - main::a#0
-  [30] plus::a = main::$2
-  [31] plus::b = main::$3
-  [32] callexecute plus 
-  [33] main::r#1 = plus::return
-  [34] main::$5 = main::r#1 - main::a#0
-  [35] *screen = main::$5
-  [36] screen = ++ screen
-  [37] main::i#1 = ++ main::i#2
+  [29] main::a#0 = main::i#2 + 1
+  [30] main::$2 = main::a#0 + 1
+  [31] main::$3 = main::i#2 - main::a#0
+  [32] plus::a = main::$2
+  [33] plus::b = main::$3
+  [34] callexecute plus 
+  [35] main::r#1 = plus::return
+  [36] main::$5 = main::r#1 - main::a#0
+  [37] *screen = main::$5
+  [38] screen = ++ screen
+  [39] main::i#1 = ++ main::i#2
   to:main::@1
 
 __varcall char min(char a , char b)
 min: scope:[min]  from
-  [38] phi()
+  [40] phi()
   to:min::@return
 min::@return: scope:[min]  from min
-  [39] return 
+  [41] return 
   to:@return
 
 __varcall char plus(char a , char b)
 plus: scope:[plus]  from
-  [40] phi()
+  [42] phi()
   to:plus::@return
 plus::@return: scope:[plus]  from plus
-  [41] return 
+  [43] return 
+  to:@return
+
+void __calc_lib_start()
+__calc_lib_start: scope:[__calc_lib_start]  from __start::@1
+  [44] phi()
+  to:__calc_lib_start::@return
+__calc_lib_start::@return: scope:[__calc_lib_start]  from __calc_lib_start
+  [45] return 
   to:@return
 
 
@@ -958,12 +1024,12 @@ Allocated to zp[1]:043 (0x2b) [ main::r#1 ] // 0.0
 Allocated to zp[1]:044 (0x2c) [ main::$5 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] screen = (char *) 1024 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [5] screen = (char *) 1024 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte a 
-Statement [12] main::b#0 = main::i1#2 - main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 ] { }  ) always clobbers reg byte a 
+Statement [5] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [7] screen = (char *) 1024 [ screen ] ( main:5 [ screen ] { }  ) always clobbers reg byte a 
+Statement [14] main::b#0 = main::i1#2 - main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:033 (0x21) [ main::a1#0 ]
-Statement [15] callexecute plus  [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [17] callexecute plus  [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Removing always clobbered register reg byte x as potential for zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ]
 Removing always clobbered register reg byte x as potential for zp[1]:033 (0x21) [ main::a1#0 ]
@@ -971,50 +1037,50 @@ Removing always clobbered register reg byte y as potential for zp[1]:033 (0x21) 
 Removing always clobbered register reg byte a as potential for zp[1]:034 (0x22) [ main::b#0 ]
 Removing always clobbered register reg byte x as potential for zp[1]:034 (0x22) [ main::b#0 ]
 Removing always clobbered register reg byte y as potential for zp[1]:034 (0x22) [ main::b#0 ]
-Statement [17] min::a = main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] { }  ) always clobbers reg byte a 
+Statement [19] min::a = main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:035 (0x23) [ main::r#2 ]
-Statement [18] min::b = main::b#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [19] callexecute min  [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [20] min::b = main::b#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [21] callexecute min  [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Removing always clobbered register reg byte x as potential for zp[1]:035 (0x23) [ main::r#2 ]
 Removing always clobbered register reg byte y as potential for zp[1]:035 (0x23) [ main::r#2 ]
-Statement [21] main::r#3 = main::r#2 + main::$10 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] { }  ) always clobbers reg byte a 
-Statement [22] main::$12 = main::r#3 - main::b#0 [ screen main::i1#2 main::a1#0 main::$12 ] ( main:3 [ screen main::i1#2 main::a1#0 main::$12 ] { }  ) always clobbers reg byte a 
-Statement [23] main::$13 = main::$12 + main::a1#0 [ screen main::i1#2 main::$13 ] ( main:3 [ screen main::i1#2 main::$13 ] { }  ) always clobbers reg byte a 
-Statement [24] *screen = main::$13 [ screen main::i1#2 ] ( main:3 [ screen main::i1#2 ] { }  ) always clobbers reg byte y 
-Statement [29] main::$3 = main::i#2 - main::a#0 [ screen main::i#2 main::a#0 main::$2 main::$3 ] ( main:3 [ screen main::i#2 main::a#0 main::$2 main::$3 ] { }  ) always clobbers reg byte a 
+Statement [23] main::r#3 = main::r#2 + main::$10 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] { }  ) always clobbers reg byte a 
+Statement [24] main::$12 = main::r#3 - main::b#0 [ screen main::i1#2 main::a1#0 main::$12 ] ( main:5 [ screen main::i1#2 main::a1#0 main::$12 ] { }  ) always clobbers reg byte a 
+Statement [25] main::$13 = main::$12 + main::a1#0 [ screen main::i1#2 main::$13 ] ( main:5 [ screen main::i1#2 main::$13 ] { }  ) always clobbers reg byte a 
+Statement [26] *screen = main::$13 [ screen main::i1#2 ] ( main:5 [ screen main::i1#2 ] { }  ) always clobbers reg byte y 
+Statement [31] main::$3 = main::i#2 - main::a#0 [ screen main::i#2 main::a#0 main::$2 main::$3 ] ( main:5 [ screen main::i#2 main::a#0 main::$2 main::$3 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) [ main::i#2 main::i#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:040 (0x28) [ main::a#0 ]
 Removing always clobbered register reg byte a as potential for zp[1]:041 (0x29) [ main::$2 ]
-Statement [32] callexecute plus  [ screen main::i#2 plus::return main::a#0 ] ( main:3 [ screen main::i#2 plus::return main::a#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [34] callexecute plus  [ screen main::i#2 plus::return main::a#0 ] ( main:5 [ screen main::i#2 plus::return main::a#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Removing always clobbered register reg byte x as potential for zp[1]:029 (0x1d) [ main::i#2 main::i#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:029 (0x1d) [ main::i#2 main::i#1 ]
 Removing always clobbered register reg byte x as potential for zp[1]:040 (0x28) [ main::a#0 ]
 Removing always clobbered register reg byte y as potential for zp[1]:040 (0x28) [ main::a#0 ]
-Statement [34] main::$5 = main::r#1 - main::a#0 [ screen main::i#2 main::$5 ] ( main:3 [ screen main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
-Statement [35] *screen = main::$5 [ screen main::i#2 ] ( main:3 [ screen main::i#2 ] { }  ) always clobbers reg byte y 
+Statement [36] main::$5 = main::r#1 - main::a#0 [ screen main::i#2 main::$5 ] ( main:5 [ screen main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
+Statement [37] *screen = main::$5 [ screen main::i#2 ] ( main:5 [ screen main::i#2 ] { }  ) always clobbers reg byte y 
 Statement [1] screen = (char *) 1024 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [5] screen = (char *) 1024 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte a 
-Statement [7] if(main::i#2<3) goto main::@2 [ screen main::i#2 ] ( main:3 [ screen main::i#2 ] { }  ) always clobbers reg byte a 
-Statement [9] if(main::i1#2<3) goto main::@4 [ screen main::i1#2 ] ( main:3 [ screen main::i1#2 ] { }  ) always clobbers reg byte a 
-Statement [11] main::a1#0 = main::i1#2 + 1 [ screen main::i1#2 main::a1#0 ] ( main:3 [ screen main::i1#2 main::a1#0 ] { }  ) always clobbers reg byte y 
-Statement [12] main::b#0 = main::i1#2 - main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 ] { }  ) always clobbers reg byte a 
-Statement [13] plus::a = main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 plus::a ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 plus::a ] { }  ) always clobbers reg byte a 
-Statement [14] plus::b = main::b#0 [ screen main::i1#2 main::a1#0 main::b#0 plus::a plus::b ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [15] callexecute plus  [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [16] main::r#2 = plus::return [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 ] { }  ) always clobbers reg byte a 
-Statement [17] min::a = main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] { }  ) always clobbers reg byte a 
-Statement [18] min::b = main::b#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [19] callexecute min  [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [21] main::r#3 = main::r#2 + main::$10 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] ( main:3 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] { }  ) always clobbers reg byte a 
-Statement [22] main::$12 = main::r#3 - main::b#0 [ screen main::i1#2 main::a1#0 main::$12 ] ( main:3 [ screen main::i1#2 main::a1#0 main::$12 ] { }  ) always clobbers reg byte a 
-Statement [23] main::$13 = main::$12 + main::a1#0 [ screen main::i1#2 main::$13 ] ( main:3 [ screen main::i1#2 main::$13 ] { }  ) always clobbers reg byte a 
-Statement [24] *screen = main::$13 [ screen main::i1#2 ] ( main:3 [ screen main::i1#2 ] { }  ) always clobbers reg byte y 
-Statement [27] main::a#0 = main::i#2 + 1 [ screen main::i#2 main::a#0 ] ( main:3 [ screen main::i#2 main::a#0 ] { }  ) always clobbers reg byte y 
-Statement [29] main::$3 = main::i#2 - main::a#0 [ screen main::i#2 main::a#0 main::$2 main::$3 ] ( main:3 [ screen main::i#2 main::a#0 main::$2 main::$3 ] { }  ) always clobbers reg byte a 
-Statement [32] callexecute plus  [ screen main::i#2 plus::return main::a#0 ] ( main:3 [ screen main::i#2 plus::return main::a#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [34] main::$5 = main::r#1 - main::a#0 [ screen main::i#2 main::$5 ] ( main:3 [ screen main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
-Statement [35] *screen = main::$5 [ screen main::i#2 ] ( main:3 [ screen main::i#2 ] { }  ) always clobbers reg byte y 
+Statement [5] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [7] screen = (char *) 1024 [ screen ] ( main:5 [ screen ] { }  ) always clobbers reg byte a 
+Statement [9] if(main::i#2<3) goto main::@2 [ screen main::i#2 ] ( main:5 [ screen main::i#2 ] { }  ) always clobbers reg byte a 
+Statement [11] if(main::i1#2<3) goto main::@4 [ screen main::i1#2 ] ( main:5 [ screen main::i1#2 ] { }  ) always clobbers reg byte a 
+Statement [13] main::a1#0 = main::i1#2 + 1 [ screen main::i1#2 main::a1#0 ] ( main:5 [ screen main::i1#2 main::a1#0 ] { }  ) always clobbers reg byte y 
+Statement [14] main::b#0 = main::i1#2 - main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 ] { }  ) always clobbers reg byte a 
+Statement [15] plus::a = main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 plus::a ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 plus::a ] { }  ) always clobbers reg byte a 
+Statement [16] plus::b = main::b#0 [ screen main::i1#2 main::a1#0 main::b#0 plus::a plus::b ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [17] callexecute plus  [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [18] main::r#2 = plus::return [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 ] { }  ) always clobbers reg byte a 
+Statement [19] min::a = main::a1#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a ] { }  ) always clobbers reg byte a 
+Statement [20] min::b = main::b#0 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [21] callexecute min  [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#2 min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [23] main::r#3 = main::r#2 + main::$10 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] ( main:5 [ screen main::i1#2 main::a1#0 main::b#0 main::r#3 ] { }  ) always clobbers reg byte a 
+Statement [24] main::$12 = main::r#3 - main::b#0 [ screen main::i1#2 main::a1#0 main::$12 ] ( main:5 [ screen main::i1#2 main::a1#0 main::$12 ] { }  ) always clobbers reg byte a 
+Statement [25] main::$13 = main::$12 + main::a1#0 [ screen main::i1#2 main::$13 ] ( main:5 [ screen main::i1#2 main::$13 ] { }  ) always clobbers reg byte a 
+Statement [26] *screen = main::$13 [ screen main::i1#2 ] ( main:5 [ screen main::i1#2 ] { }  ) always clobbers reg byte y 
+Statement [29] main::a#0 = main::i#2 + 1 [ screen main::i#2 main::a#0 ] ( main:5 [ screen main::i#2 main::a#0 ] { }  ) always clobbers reg byte y 
+Statement [31] main::$3 = main::i#2 - main::a#0 [ screen main::i#2 main::a#0 main::$2 main::$3 ] ( main:5 [ screen main::i#2 main::a#0 main::$2 main::$3 ] { }  ) always clobbers reg byte a 
+Statement [34] callexecute plus  [ screen main::i#2 plus::return main::a#0 ] ( main:5 [ screen main::i#2 plus::return main::a#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [36] main::$5 = main::r#1 - main::a#0 [ screen main::i#2 main::$5 ] ( main:5 [ screen main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
+Statement [37] *screen = main::$5 [ screen main::i#2 ] ( main:5 [ screen main::i#2 ] { }  ) always clobbers reg byte y 
 Potential registers zp[1]:029 (0x1d) [ main::i#2 main::i#1 ] : zp[1]:029 (0x1d) , 
 Potential registers zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ] : zp[1]:030 (0x1e) , 
 Potential registers zp[2]:031 (0x1f) [ screen ] : zp[2]:031 (0x1f) , 
@@ -1040,48 +1106,50 @@ Potential registers zp[1]:024 (0x18) [ min::return ] : zp[1]:024 (0x18) ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [plus] 20: zp[1]:023 (0x17) [ plus::return ] 2: zp[1]:025 (0x19) [ plus::a ] 2: zp[1]:026 (0x1a) [ plus::b ] 
 Uplift Scope [min] 20: zp[1]:024 (0x18) [ min::return ] 2: zp[1]:027 (0x1b) [ min::a ] 2: zp[1]:028 (0x1c) [ min::b ] 
+Uplift Scope [__calc_lib_start] 
 Uplift Scope [main] 0: zp[1]:029 (0x1d) [ main::i#2 main::i#1 ] 0: zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ] 0: zp[1]:033 (0x21) [ main::a1#0 ] 0: zp[1]:034 (0x22) [ main::b#0 ] 0: zp[1]:035 (0x23) [ main::r#2 ] 0: zp[1]:036 (0x24) [ main::$10 ] 0: zp[1]:037 (0x25) [ main::r#3 ] 0: zp[1]:038 (0x26) [ main::$12 ] 0: zp[1]:039 (0x27) [ main::$13 ] 0: zp[1]:040 (0x28) [ main::a#0 ] 0: zp[1]:041 (0x29) [ main::$2 ] 0: zp[1]:042 (0x2a) [ main::$3 ] 0: zp[1]:043 (0x2b) [ main::r#1 ] 0: zp[1]:044 (0x2c) [ main::$5 ] 
 Uplift Scope [__start] 
 Uplift Scope [] 0: zp[2]:031 (0x1f) [ screen ] 
 
-Uplifting [plus] best 2664 combination zp[1]:023 (0x17) [ plus::return ] zp[1]:025 (0x19) [ plus::a ] zp[1]:026 (0x1a) [ plus::b ] 
-Uplifting [min] best 2664 combination zp[1]:024 (0x18) [ min::return ] zp[1]:027 (0x1b) [ min::a ] zp[1]:028 (0x1c) [ min::b ] 
-Uplifting [main] best 2424 combination zp[1]:029 (0x1d) [ main::i#2 main::i#1 ] zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ] zp[1]:033 (0x21) [ main::a1#0 ] zp[1]:034 (0x22) [ main::b#0 ] zp[1]:035 (0x23) [ main::r#2 ] reg byte a [ main::$10 ] reg byte a [ main::r#3 ] reg byte a [ main::$12 ] reg byte a [ main::$13 ] zp[1]:040 (0x28) [ main::a#0 ] zp[1]:041 (0x29) [ main::$2 ] zp[1]:042 (0x2a) [ main::$3 ] zp[1]:043 (0x2b) [ main::r#1 ] zp[1]:044 (0x2c) [ main::$5 ] 
+Uplifting [plus] best 2673 combination zp[1]:023 (0x17) [ plus::return ] zp[1]:025 (0x19) [ plus::a ] zp[1]:026 (0x1a) [ plus::b ] 
+Uplifting [min] best 2673 combination zp[1]:024 (0x18) [ min::return ] zp[1]:027 (0x1b) [ min::a ] zp[1]:028 (0x1c) [ min::b ] 
+Uplifting [__calc_lib_start] best 2673 combination 
+Uplifting [main] best 2433 combination zp[1]:029 (0x1d) [ main::i#2 main::i#1 ] zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ] zp[1]:033 (0x21) [ main::a1#0 ] zp[1]:034 (0x22) [ main::b#0 ] zp[1]:035 (0x23) [ main::r#2 ] reg byte a [ main::$10 ] reg byte a [ main::r#3 ] reg byte a [ main::$12 ] reg byte a [ main::$13 ] zp[1]:040 (0x28) [ main::a#0 ] zp[1]:041 (0x29) [ main::$2 ] zp[1]:042 (0x2a) [ main::$3 ] zp[1]:043 (0x2b) [ main::r#1 ] zp[1]:044 (0x2c) [ main::$5 ] 
 Limited combination testing to 100 combinations of 49152 possible.
-Uplifting [__start] best 2424 combination 
-Uplifting [] best 2424 combination zp[2]:031 (0x1f) [ screen ] 
+Uplifting [__start] best 2433 combination 
+Uplifting [] best 2433 combination zp[2]:031 (0x1f) [ screen ] 
 Attempting to uplift remaining variables inzp[1]:023 (0x17) [ plus::return ]
-Uplifting [plus] best 2424 combination zp[1]:023 (0x17) [ plus::return ] 
+Uplifting [plus] best 2433 combination zp[1]:023 (0x17) [ plus::return ] 
 Attempting to uplift remaining variables inzp[1]:024 (0x18) [ min::return ]
-Uplifting [min] best 2424 combination zp[1]:024 (0x18) [ min::return ] 
+Uplifting [min] best 2433 combination zp[1]:024 (0x18) [ min::return ] 
 Attempting to uplift remaining variables inzp[1]:025 (0x19) [ plus::a ]
-Uplifting [plus] best 2424 combination zp[1]:025 (0x19) [ plus::a ] 
+Uplifting [plus] best 2433 combination zp[1]:025 (0x19) [ plus::a ] 
 Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ plus::b ]
-Uplifting [plus] best 2424 combination zp[1]:026 (0x1a) [ plus::b ] 
+Uplifting [plus] best 2433 combination zp[1]:026 (0x1a) [ plus::b ] 
 Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ min::a ]
-Uplifting [min] best 2424 combination zp[1]:027 (0x1b) [ min::a ] 
+Uplifting [min] best 2433 combination zp[1]:027 (0x1b) [ min::a ] 
 Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ min::b ]
-Uplifting [min] best 2424 combination zp[1]:028 (0x1c) [ min::b ] 
+Uplifting [min] best 2433 combination zp[1]:028 (0x1c) [ min::b ] 
 Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::i#2 main::i#1 ]
-Uplifting [main] best 2424 combination zp[1]:029 (0x1d) [ main::i#2 main::i#1 ] 
+Uplifting [main] best 2433 combination zp[1]:029 (0x1d) [ main::i#2 main::i#1 ] 
 Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ]
-Uplifting [main] best 2424 combination zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ] 
+Uplifting [main] best 2433 combination zp[1]:030 (0x1e) [ main::i1#2 main::i1#1 ] 
 Attempting to uplift remaining variables inzp[1]:033 (0x21) [ main::a1#0 ]
-Uplifting [main] best 2424 combination zp[1]:033 (0x21) [ main::a1#0 ] 
+Uplifting [main] best 2433 combination zp[1]:033 (0x21) [ main::a1#0 ] 
 Attempting to uplift remaining variables inzp[1]:034 (0x22) [ main::b#0 ]
-Uplifting [main] best 2424 combination zp[1]:034 (0x22) [ main::b#0 ] 
+Uplifting [main] best 2433 combination zp[1]:034 (0x22) [ main::b#0 ] 
 Attempting to uplift remaining variables inzp[1]:035 (0x23) [ main::r#2 ]
-Uplifting [main] best 2424 combination zp[1]:035 (0x23) [ main::r#2 ] 
+Uplifting [main] best 2433 combination zp[1]:035 (0x23) [ main::r#2 ] 
 Attempting to uplift remaining variables inzp[1]:040 (0x28) [ main::a#0 ]
-Uplifting [main] best 2424 combination zp[1]:040 (0x28) [ main::a#0 ] 
+Uplifting [main] best 2433 combination zp[1]:040 (0x28) [ main::a#0 ] 
 Attempting to uplift remaining variables inzp[1]:041 (0x29) [ main::$2 ]
-Uplifting [main] best 2364 combination reg byte x [ main::$2 ] 
+Uplifting [main] best 2373 combination reg byte x [ main::$2 ] 
 Attempting to uplift remaining variables inzp[1]:042 (0x2a) [ main::$3 ]
-Uplifting [main] best 2304 combination reg byte a [ main::$3 ] 
+Uplifting [main] best 2313 combination reg byte a [ main::$3 ] 
 Attempting to uplift remaining variables inzp[1]:043 (0x2b) [ main::r#1 ]
-Uplifting [main] best 2244 combination reg byte a [ main::r#1 ] 
+Uplifting [main] best 2253 combination reg byte a [ main::r#1 ] 
 Attempting to uplift remaining variables inzp[1]:044 (0x2c) [ main::$5 ]
-Uplifting [main] best 2184 combination reg byte a [ main::$5 ] 
+Uplifting [main] best 2193 combination reg byte a [ main::$5 ] 
 Re-allocated zp[1]:040 (0x28) to zp[1]:036 (0x24) [ main::a#0 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
@@ -1122,12 +1190,21 @@ __start: {
     jmp __b1
     // __start::@1
   __b1:
-    // [3] callexecute main  -- call_vprc1 
+    // [3] call __calc_lib_start
+    // [44] phi from __start::@1 to __calc_lib_start [phi:__start::@1->__calc_lib_start]
+  __calc_lib_start_from___b1:
+    jsr calc_lib.__calc_lib_start
+    // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+  __b2_from___b1:
+    jmp __b2
+    // __start::@2
+  __b2:
+    // [5] callexecute main  -- call_vprc1 
     jsr main
     jmp __breturn
     // __start::@return
   __breturn:
-    // [4] return 
+    // [6] return 
     rts
 }
   // code segment
@@ -1144,132 +1221,132 @@ main: {
     .label b = $22
     .label r = $23
     .label i1 = $1e
-    // [5] screen = (char *) 1024 -- pbuz1=pbuc1 
+    // [7] screen = (char *) 1024 -- pbuz1=pbuc1 
     lda #<$400
     sta.z screen
     lda #>$400
     sta.z screen+1
-    // [6] phi from main to main::@1 [phi:main->main::@1]
+    // [8] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
-    // [6] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [8] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
     sta.z i
     jmp __b1
     // main::@1
   __b1:
-    // [7] if(main::i#2<3) goto main::@2 -- vbuz1_lt_vbuc1_then_la1 
+    // [9] if(main::i#2<3) goto main::@2 -- vbuz1_lt_vbuc1_then_la1 
     lda.z i
     cmp #3
     bcc __b2
-    // [8] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+    // [10] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
   __b3_from___b1:
-    // [8] phi main::i1#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
+    // [10] phi main::i1#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
     lda #0
     sta.z i1
     jmp __b3
     // main::@3
   __b3:
-    // [9] if(main::i1#2<3) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
+    // [11] if(main::i1#2<3) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
     lda.z i1
     cmp #3
     bcc __b4
     jmp __breturn
     // main::@return
   __breturn:
-    // [10] return 
+    // [12] return 
     rts
     // main::@4
   __b4:
-    // [11] main::a1#0 = main::i1#2 + 1 -- vbuz1=vbuz2_plus_1 
+    // [13] main::a1#0 = main::i1#2 + 1 -- vbuz1=vbuz2_plus_1 
     ldy.z i1
     iny
     sty.z a1
-    // [12] main::b#0 = main::i1#2 - main::a1#0 -- vbuz1=vbuz2_minus_vbuz3 
+    // [14] main::b#0 = main::i1#2 - main::a1#0 -- vbuz1=vbuz2_minus_vbuz3 
     lda.z i1
     sec
     sbc.z a1
     sta.z b
-    // [13] plus::a = main::a1#0 -- vbuz1=vbuz2 
+    // [15] plus::a = main::a1#0 -- vbuz1=vbuz2 
     lda.z a1
     sta.z calc_lib.plus.a
-    // [14] plus::b = main::b#0 -- vbuz1=vbuz2 
+    // [16] plus::b = main::b#0 -- vbuz1=vbuz2 
     lda.z b
     sta.z calc_lib.plus.b
-    // [15] callexecute plus  -- call_var_near 
+    // [17] callexecute plus  -- call_var_near 
     jsr calc_lib.plus
-    // [16] main::r#2 = plus::return -- vbuz1=vbuz2 
+    // [18] main::r#2 = plus::return -- vbuz1=vbuz2 
     lda.z calc_lib.plus.return
     sta.z r
-    // [17] min::a = main::a1#0 -- vbuz1=vbuz2 
+    // [19] min::a = main::a1#0 -- vbuz1=vbuz2 
     lda.z a1
     sta.z calc_lib.min.a
-    // [18] min::b = main::b#0 -- vbuz1=vbuz2 
+    // [20] min::b = main::b#0 -- vbuz1=vbuz2 
     lda.z b
     sta.z calc_lib.min.b
-    // [19] callexecute min  -- call_var_near 
+    // [21] callexecute min  -- call_var_near 
     jsr calc_lib.min
-    // [20] main::$10 = min::return -- vbuaa=vbuz1 
+    // [22] main::$10 = min::return -- vbuaa=vbuz1 
     lda.z calc_lib.min.return
-    // [21] main::r#3 = main::r#2 + main::$10 -- vbuaa=vbuz1_plus_vbuaa 
+    // [23] main::r#3 = main::r#2 + main::$10 -- vbuaa=vbuz1_plus_vbuaa 
     clc
     adc.z r
-    // [22] main::$12 = main::r#3 - main::b#0 -- vbuaa=vbuaa_minus_vbuz1 
+    // [24] main::$12 = main::r#3 - main::b#0 -- vbuaa=vbuaa_minus_vbuz1 
     sec
     sbc.z b
-    // [23] main::$13 = main::$12 + main::a1#0 -- vbuaa=vbuaa_plus_vbuz1 
+    // [25] main::$13 = main::$12 + main::a1#0 -- vbuaa=vbuaa_plus_vbuz1 
     clc
     adc.z a1
-    // [24] *screen = main::$13 -- _deref_pbuz1=vbuaa 
+    // [26] *screen = main::$13 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
-    // [25] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [27] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // [26] main::i1#1 = ++ main::i1#2 -- vbuz1=_inc_vbuz1 
+    // [28] main::i1#1 = ++ main::i1#2 -- vbuz1=_inc_vbuz1 
     inc.z i1
-    // [8] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+    // [10] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
   __b3_from___b4:
-    // [8] phi main::i1#2 = main::i1#1 [phi:main::@4->main::@3#0] -- register_copy 
+    // [10] phi main::i1#2 = main::i1#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
     // main::@2
   __b2:
-    // [27] main::a#0 = main::i#2 + 1 -- vbuz1=vbuz2_plus_1 
+    // [29] main::a#0 = main::i#2 + 1 -- vbuz1=vbuz2_plus_1 
     ldy.z i
     iny
     sty.z a
-    // [28] main::$2 = main::a#0 + 1 -- vbuxx=vbuz1_plus_1 
+    // [30] main::$2 = main::a#0 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z a
     inx
-    // [29] main::$3 = main::i#2 - main::a#0 -- vbuaa=vbuz1_minus_vbuz2 
+    // [31] main::$3 = main::i#2 - main::a#0 -- vbuaa=vbuz1_minus_vbuz2 
     lda.z i
     sec
     sbc.z a
-    // [30] plus::a = main::$2 -- vbuz1=vbuxx 
+    // [32] plus::a = main::$2 -- vbuz1=vbuxx 
     stx.z calc_lib.plus.a
-    // [31] plus::b = main::$3 -- vbuz1=vbuaa 
+    // [33] plus::b = main::$3 -- vbuz1=vbuaa 
     sta.z calc_lib.plus.b
-    // [32] callexecute plus  -- call_var_near 
+    // [34] callexecute plus  -- call_var_near 
     jsr calc_lib.plus
-    // [33] main::r#1 = plus::return -- vbuaa=vbuz1 
+    // [35] main::r#1 = plus::return -- vbuaa=vbuz1 
     lda.z calc_lib.plus.return
-    // [34] main::$5 = main::r#1 - main::a#0 -- vbuaa=vbuaa_minus_vbuz1 
+    // [36] main::$5 = main::r#1 - main::a#0 -- vbuaa=vbuaa_minus_vbuz1 
     sec
     sbc.z a
-    // [35] *screen = main::$5 -- _deref_pbuz1=vbuaa 
+    // [37] *screen = main::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
-    // [36] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [38] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // [37] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
+    // [39] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [6] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
+    // [8] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
   __b1_from___b2:
-    // [6] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
+    // [8] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
   // File Data Internal or Ignore
@@ -1286,12 +1363,16 @@ min: {
   .label b = 0
   .label return = 0
 }
+__calc_lib_start: {
+  .label return = 0
+}
 } // namespacecalc_lib
 
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
 Removing instruction jmp __b1
+Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b3
@@ -1299,9 +1380,12 @@ Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Replacing instruction lda.z a1 with TYA
 Removing instruction __b1_from___init1:
+Removing instruction __calc_lib_start_from___b1:
+Removing instruction __b2_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
 Removing instruction __init1:
 Removing instruction __b1:
+Removing instruction __b2:
 Removing instruction __breturn:
 Removing instruction __b1_from_main:
 Removing instruction __b3_from___b1:
@@ -1345,7 +1429,7 @@ __loadstore char *screen // zp[2]:031 (0x1f)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 2048
+Score: 2054
 
   // Upstart
   // Commodore 64 PRG executable file
@@ -1380,10 +1464,15 @@ __start: {
     sta.z screen+1
     // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [3] callexecute main  -- call_vprc1 
+    // [3] call __calc_lib_start
+    // [44] phi from __start::@1 to __calc_lib_start [phi:__start::@1->__calc_lib_start]
+    jsr calc_lib.__calc_lib_start
+    // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+    // __start::@2
+    // [5] callexecute main  -- call_vprc1 
     jsr main
     // __start::@return
-    // [4] return 
+    // [6] return 
     rts
 }
   // code segment
@@ -1401,147 +1490,147 @@ main: {
     .label r = $23
     .label i1 = $1e
     // screen = (char*)0x0400
-    // [5] screen = (char *) 1024 -- pbuz1=pbuc1 
+    // [7] screen = (char *) 1024 -- pbuz1=pbuc1 
     lda #<$400
     sta.z screen
     lda #>$400
     sta.z screen+1
-    // [6] phi from main to main::@1 [phi:main->main::@1]
-    // [6] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [8] phi from main to main::@1 [phi:main->main::@1]
+    // [8] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
     sta.z i
     // main::@1
   __b1:
     // for(char i=0; i<3; i++)
-    // [7] if(main::i#2<3) goto main::@2 -- vbuz1_lt_vbuc1_then_la1 
+    // [9] if(main::i#2<3) goto main::@2 -- vbuz1_lt_vbuc1_then_la1 
     lda.z i
     cmp #3
     bcc __b2
-    // [8] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
-    // [8] phi main::i1#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
+    // [10] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+    // [10] phi main::i1#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
     lda #0
     sta.z i1
     // main::@3
   __b3:
     // for(char i=0; i<3; i++)
-    // [9] if(main::i1#2<3) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
+    // [11] if(main::i1#2<3) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
     lda.z i1
     cmp #3
     bcc __b4
     // main::@return
     // }
-    // [10] return 
+    // [12] return 
     rts
     // main::@4
   __b4:
     // char a = i+1
-    // [11] main::a1#0 = main::i1#2 + 1 -- vbuz1=vbuz2_plus_1 
+    // [13] main::a1#0 = main::i1#2 + 1 -- vbuz1=vbuz2_plus_1 
     ldy.z i1
     iny
     sty.z a1
     // char b = i-a
-    // [12] main::b#0 = main::i1#2 - main::a1#0 -- vbuz1=vbuz2_minus_vbuz3 
+    // [14] main::b#0 = main::i1#2 - main::a1#0 -- vbuz1=vbuz2_minus_vbuz3 
     lda.z i1
     sec
     sbc.z a1
     sta.z b
     // plus(a, b)
-    // [13] plus::a = main::a1#0 -- vbuz1=vbuz2 
+    // [15] plus::a = main::a1#0 -- vbuz1=vbuz2 
     tya
     sta.z calc_lib.plus.a
-    // [14] plus::b = main::b#0 -- vbuz1=vbuz2 
+    // [16] plus::b = main::b#0 -- vbuz1=vbuz2 
     lda.z b
     sta.z calc_lib.plus.b
-    // [15] callexecute plus  -- call_var_near 
+    // [17] callexecute plus  -- call_var_near 
     jsr calc_lib.plus
     // r = plus(a, b)
-    // [16] main::r#2 = plus::return -- vbuz1=vbuz2 
+    // [18] main::r#2 = plus::return -- vbuz1=vbuz2 
     lda.z calc_lib.plus.return
     sta.z r
     // min(a,b)
-    // [17] min::a = main::a1#0 -- vbuz1=vbuz2 
+    // [19] min::a = main::a1#0 -- vbuz1=vbuz2 
     lda.z a1
     sta.z calc_lib.min.a
-    // [18] min::b = main::b#0 -- vbuz1=vbuz2 
+    // [20] min::b = main::b#0 -- vbuz1=vbuz2 
     lda.z b
     sta.z calc_lib.min.b
-    // [19] callexecute min  -- call_var_near 
+    // [21] callexecute min  -- call_var_near 
     jsr calc_lib.min
-    // [20] main::$10 = min::return -- vbuaa=vbuz1 
+    // [22] main::$10 = min::return -- vbuaa=vbuz1 
     lda.z calc_lib.min.return
     // r = r + min(a,b)
-    // [21] main::r#3 = main::r#2 + main::$10 -- vbuaa=vbuz1_plus_vbuaa 
+    // [23] main::r#3 = main::r#2 + main::$10 -- vbuaa=vbuz1_plus_vbuaa 
     clc
     adc.z r
     // r-b
-    // [22] main::$12 = main::r#3 - main::b#0 -- vbuaa=vbuaa_minus_vbuz1 
+    // [24] main::$12 = main::r#3 - main::b#0 -- vbuaa=vbuaa_minus_vbuz1 
     sec
     sbc.z b
     // r-b+a
-    // [23] main::$13 = main::$12 + main::a1#0 -- vbuaa=vbuaa_plus_vbuz1 
+    // [25] main::$13 = main::$12 + main::a1#0 -- vbuaa=vbuaa_plus_vbuz1 
     clc
     adc.z a1
     // *screen++ = r-b+a
-    // [24] *screen = main::$13 -- _deref_pbuz1=vbuaa 
+    // [26] *screen = main::$13 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // *screen++ = r-b+a;
-    // [25] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [27] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // for(char i=0; i<3; i++)
-    // [26] main::i1#1 = ++ main::i1#2 -- vbuz1=_inc_vbuz1 
+    // [28] main::i1#1 = ++ main::i1#2 -- vbuz1=_inc_vbuz1 
     inc.z i1
-    // [8] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
-    // [8] phi main::i1#2 = main::i1#1 [phi:main::@4->main::@3#0] -- register_copy 
+    // [10] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+    // [10] phi main::i1#2 = main::i1#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
     // main::@2
   __b2:
     // char a = i+1
-    // [27] main::a#0 = main::i#2 + 1 -- vbuz1=vbuz2_plus_1 
+    // [29] main::a#0 = main::i#2 + 1 -- vbuz1=vbuz2_plus_1 
     ldy.z i
     iny
     sty.z a
     // a+1
-    // [28] main::$2 = main::a#0 + 1 -- vbuxx=vbuz1_plus_1 
+    // [30] main::$2 = main::a#0 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z a
     inx
     // i-a
-    // [29] main::$3 = main::i#2 - main::a#0 -- vbuaa=vbuz1_minus_vbuz2 
+    // [31] main::$3 = main::i#2 - main::a#0 -- vbuaa=vbuz1_minus_vbuz2 
     lda.z i
     sec
     sbc.z a
     // plus(a+1, i-a)
-    // [30] plus::a = main::$2 -- vbuz1=vbuxx 
+    // [32] plus::a = main::$2 -- vbuz1=vbuxx 
     stx.z calc_lib.plus.a
-    // [31] plus::b = main::$3 -- vbuz1=vbuaa 
+    // [33] plus::b = main::$3 -- vbuz1=vbuaa 
     sta.z calc_lib.plus.b
-    // [32] callexecute plus  -- call_var_near 
+    // [34] callexecute plus  -- call_var_near 
     jsr calc_lib.plus
     // r = plus(a+1, i-a)
-    // [33] main::r#1 = plus::return -- vbuaa=vbuz1 
+    // [35] main::r#1 = plus::return -- vbuaa=vbuz1 
     lda.z calc_lib.plus.return
     // r-a
-    // [34] main::$5 = main::r#1 - main::a#0 -- vbuaa=vbuaa_minus_vbuz1 
+    // [36] main::$5 = main::r#1 - main::a#0 -- vbuaa=vbuaa_minus_vbuz1 
     sec
     sbc.z a
     // *screen++ = r-a
-    // [35] *screen = main::$5 -- _deref_pbuz1=vbuaa 
+    // [37] *screen = main::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // *screen++ = r-a;
-    // [36] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [38] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // for(char i=0; i<3; i++)
-    // [37] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
+    // [39] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [6] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
-    // [6] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
+    // [8] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
+    // [8] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
   // File Data Internal or Ignore
@@ -1556,6 +1645,9 @@ plus: {
 min: {
   .label a = 0
   .label b = 0
+  .label return = 0
+}
+__calc_lib_start: {
   .label return = 0
 }
 } // namespacecalc_lib

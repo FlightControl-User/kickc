@@ -1,7 +1,7 @@
+#include "deploy_model.h"
+
 #pragma encoding(screencode_mixed)
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
-
-#pragma var_model(zp)
 
 #include <printf-lib.p>
 #include <printf.h>

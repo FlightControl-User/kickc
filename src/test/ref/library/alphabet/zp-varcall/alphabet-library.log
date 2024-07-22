@@ -35,28 +35,35 @@ Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inferred type updated to char in letter_a::$0 = letter_a::c + 1
 Alias candidate removed (volatile)letter_a::return = letter_a::$0 
-Removing unused procedure __alphabet_a_start
-Removing unused procedure block __alphabet_a_start
-Removing unused procedure block __alphabet_a_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Alias candidate removed (volatile)letter_a::return = letter_a::$0 
 Alias candidate removed (volatile)letter_a::return = letter_a::$0 
 Alias candidate removed (volatile)letter_a::return = letter_a::$0 
+Adding NOP phi() at start of __alphabet_a_start
 CALL GRAPH
+Calls in [__alphabet_a_start] to 
 Calls in [letter_a] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of __alphabet_a_start
 
 FINAL CONTROL FLOW GRAPH
 
+void __alphabet_a_start()
+__alphabet_a_start: scope:[__alphabet_a_start]  from
+  [0] phi()
+  to:__alphabet_a_start::@return
+__alphabet_a_start::@return: scope:[__alphabet_a_start]  from __alphabet_a_start
+  [1] return 
+  to:@return
+
 __varcall char letter_a(char c)
 letter_a: scope:[letter_a]  from
-  [0] letter_a::$0 = letter_a::c + 1
-  [1] letter_a::return = letter_a::$0
+  [2] letter_a::$0 = letter_a::c + 1
+  [3] letter_a::return = letter_a::$0
   to:letter_a::@return
 letter_a::@return: scope:[letter_a]  from letter_a
-  [2] return 
+  [4] return 
   to:@return
 
 
@@ -83,14 +90,16 @@ Potential registers zp[1]:004 (0x04) [ letter_a::c ] : zp[1]:004 (0x04) ,
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [letter_a] 20: zp[1]:002 (0x02) [ letter_a::return ] 4: zp[1]:003 (0x03) [ letter_a::$0 ] 2: zp[1]:004 (0x04) [ letter_a::c ] 
+Uplift Scope [__alphabet_a_start] 
 Uplift Scope [] 
 
-Uplifting [letter_a] best 17 combination zp[1]:002 (0x02) [ letter_a::return ] reg byte x [ letter_a::$0 ] zp[1]:004 (0x04) [ letter_a::c ] 
-Uplifting [] best 17 combination 
+Uplifting [letter_a] best 53 combination zp[1]:002 (0x02) [ letter_a::return ] reg byte x [ letter_a::$0 ] zp[1]:004 (0x04) [ letter_a::c ] 
+Uplifting [__alphabet_a_start] best 53 combination 
+Uplifting [] best 53 combination 
 Attempting to uplift remaining variables inzp[1]:002 (0x02) [ letter_a::return ]
-Uplifting [letter_a] best 17 combination zp[1]:002 (0x02) [ letter_a::return ] 
+Uplifting [letter_a] best 53 combination zp[1]:002 (0x02) [ letter_a::return ] 
 Attempting to uplift remaining variables inzp[1]:004 (0x04) [ letter_a::c ]
-Uplifting [letter_a] best 17 combination zp[1]:004 (0x04) [ letter_a::c ] 
+Uplifting [letter_a] best 53 combination zp[1]:004 (0x04) [ letter_a::c ] 
 Re-allocated zp[1]:004 (0x04) to zp[1]:003 (0x03) [ letter_a::c ] // 2.0
 
 ASSEMBLER BEFORE OPTIMIZATION
@@ -109,6 +118,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_a_start
+// void alphabet_a.__alphabet_a_start()
+__alphabet_a_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __alphabet_a_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_a
 // __zp(2) char alphabet_a.letter_a(__zp(3) char c)
 letter_a: {
@@ -117,15 +140,15 @@ letter_a: {
     // variables-zero-page
     .label c = 3
     .label return = 2
-    // [0] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
+    // [2] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z c
     inx
-    // [1] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
+    // [3] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_a::@return
   __breturn:
-    // [2] return 
+    // [4] return 
     rts
 }
   // Exported Global Data
@@ -135,7 +158,9 @@ letter_a: {
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
@@ -148,7 +173,7 @@ __loadstore char letter_a::return // zp[1]:002 (0x02) 20.0
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 14
+Score: 20
 
   // Library
 .namespace alphabet_a {
@@ -165,6 +190,18 @@ Score: 14
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_a_start
+// void alphabet_a.__alphabet_a_start()
+__alphabet_a_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __alphabet_a_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_a
 // __zp(2) char alphabet_a.letter_a(__zp(3) char c)
 letter_a: {
@@ -174,15 +211,15 @@ letter_a: {
     .label c = 3
     .label return = 2
     // c+1
-    // [0] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
+    // [2] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z c
     inx
     // return c+1;
-    // [1] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
+    // [3] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
     stx.z return
     // letter_a::@return
     // }
-    // [2] return 
+    // [4] return 
     rts
 }
   // Exported Global Data
@@ -202,6 +239,8 @@ zp[1]:003 (0x03) [ letter_a::c ]
 Maximum zeropage register consumed: 3 (0x3)
 Procedure letter_a imported from library alphabet-a
 Procedure letter_a imported from library alphabet-a
+Procedure __alphabet_a_start imported from library alphabet-a
+Procedure __alphabet_a_start imported from library alphabet-a
 Procedure letter_b exported to library alphabet-b
 Procedure __alphabet_b_start exported to library alphabet-b
 Converting parameter in __varcall procedure to load/store letter_a::c
@@ -258,42 +297,49 @@ Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inferred type updated to char in letter_b::$1 = letter_b::$0 + 1
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
-Removing unused procedure __alphabet_b_start
-Removing unused procedure block __alphabet_b_start
-Removing unused procedure block __alphabet_b_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
+Adding NOP phi() at start of __alphabet_b_start
 Adding NOP phi() at start of letter_a
 CALL GRAPH
-Calls in [letter_b] to letter_a:1 
+Calls in [__alphabet_b_start] to 
+Calls in [letter_b] to letter_a:3 
 Calls in [letter_a] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of __alphabet_b_start
 Adding NOP phi() at start of letter_a
 
 FINAL CONTROL FLOW GRAPH
 
+void __alphabet_b_start()
+__alphabet_b_start: scope:[__alphabet_b_start]  from
+  [0] phi()
+  to:__alphabet_b_start::@return
+__alphabet_b_start::@return: scope:[__alphabet_b_start]  from __alphabet_b_start
+  [1] return 
+  to:@return
+
 __varcall char letter_b(char c)
 letter_b: scope:[letter_b]  from
-  [0] letter_a::c = letter_b::c
-  [1] callexecute letter_a 
-  [2] letter_b::$0 = letter_a::return
-  [3] letter_b::$1 = letter_b::$0 + 1
-  [4] letter_b::return = letter_b::$1
+  [2] letter_a::c = letter_b::c
+  [3] callexecute letter_a 
+  [4] letter_b::$0 = letter_a::return
+  [5] letter_b::$1 = letter_b::$0 + 1
+  [6] letter_b::return = letter_b::$1
   to:letter_b::@return
 letter_b::@return: scope:[letter_b]  from letter_b
-  [5] return 
+  [7] return 
   to:@return
 
 __varcall char letter_a(char c)
 letter_a: scope:[letter_a]  from
-  [6] phi()
+  [8] phi()
   to:letter_a::@return
 letter_a::@return: scope:[letter_a]  from letter_a
-  [7] return 
+  [9] return 
   to:@return
 
 
@@ -328,8 +374,8 @@ Allocated to zp[1]:005 (0x05) [ letter_b::$1 ] // 0.0
 Allocated to zp[1]:006 (0x06) [ letter_b::return ] // 0.0
 Allocated to zp[1]:007 (0x07) [ letter_b::c ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] letter_a::c = letter_b::c [ letter_a::c letter_b::c ] (  [ letter_a::c letter_b::c ] { }  ) always clobbers reg byte a 
-Statement [1] callexecute letter_a  [ letter_a::return ] (  [ letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] letter_a::c = letter_b::c [ letter_a::c letter_b::c ] (  [ letter_a::c letter_b::c ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute letter_a  [ letter_a::return ] (  [ letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Potential registers zp[1]:003 (0x03) [ letter_a::c ] : zp[1]:003 (0x03) , 
 Potential registers zp[1]:004 (0x04) [ letter_b::$0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:005 (0x05) [ letter_b::$1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
@@ -340,19 +386,21 @@ Potential registers zp[1]:007 (0x07) [ letter_b::c ] : zp[1]:007 (0x07) ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [letter_a] 20: zp[1]:002 (0x02) [ letter_a::return ] 2: zp[1]:003 (0x03) [ letter_a::c ] 
 Uplift Scope [letter_b] 0: zp[1]:004 (0x04) [ letter_b::$0 ] 0: zp[1]:005 (0x05) [ letter_b::$1 ] 0: zp[1]:006 (0x06) [ letter_b::return ] 0: zp[1]:007 (0x07) [ letter_b::c ] 
+Uplift Scope [__alphabet_b_start] 
 Uplift Scope [] 
 
-Uplifting [letter_a] best 41 combination zp[1]:002 (0x02) [ letter_a::return ] zp[1]:003 (0x03) [ letter_a::c ] 
-Uplifting [letter_b] best 29 combination reg byte x [ letter_b::$0 ] reg byte x [ letter_b::$1 ] zp[1]:006 (0x06) [ letter_b::return ] zp[1]:007 (0x07) [ letter_b::c ] 
-Uplifting [] best 29 combination 
+Uplifting [letter_a] best 77 combination zp[1]:002 (0x02) [ letter_a::return ] zp[1]:003 (0x03) [ letter_a::c ] 
+Uplifting [letter_b] best 65 combination reg byte x [ letter_b::$0 ] reg byte x [ letter_b::$1 ] zp[1]:006 (0x06) [ letter_b::return ] zp[1]:007 (0x07) [ letter_b::c ] 
+Uplifting [__alphabet_b_start] best 65 combination 
+Uplifting [] best 65 combination 
 Attempting to uplift remaining variables inzp[1]:002 (0x02) [ letter_a::return ]
-Uplifting [letter_a] best 29 combination zp[1]:002 (0x02) [ letter_a::return ] 
+Uplifting [letter_a] best 65 combination zp[1]:002 (0x02) [ letter_a::return ] 
 Attempting to uplift remaining variables inzp[1]:003 (0x03) [ letter_a::c ]
-Uplifting [letter_a] best 29 combination zp[1]:003 (0x03) [ letter_a::c ] 
+Uplifting [letter_a] best 65 combination zp[1]:003 (0x03) [ letter_a::c ] 
 Attempting to uplift remaining variables inzp[1]:006 (0x06) [ letter_b::return ]
-Uplifting [letter_b] best 29 combination zp[1]:006 (0x06) [ letter_b::return ] 
+Uplifting [letter_b] best 65 combination zp[1]:006 (0x06) [ letter_b::return ] 
 Attempting to uplift remaining variables inzp[1]:007 (0x07) [ letter_b::c ]
-Uplifting [letter_b] best 29 combination zp[1]:007 (0x07) [ letter_b::c ] 
+Uplifting [letter_b] best 65 combination zp[1]:007 (0x07) [ letter_b::c ] 
 Re-allocated zp[1]:006 (0x06) to zp[1]:004 (0x04) [ letter_b::return ] // 0.0
 Re-allocated zp[1]:007 (0x07) to zp[1]:005 (0x05) [ letter_b::c ] // 0.0
 
@@ -372,6 +420,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_b_start
+// void alphabet_b.__alphabet_b_start()
+__alphabet_b_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __alphabet_b_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_b
 // __zp(4) char alphabet_b.letter_b(__zp(5) char c)
 letter_b: {
@@ -380,21 +442,21 @@ letter_b: {
     // variables-zero-page
     .label c = 5
     .label return = 4
-    // [0] letter_a::c = letter_b::c -- vbuz1=vbuz2 
+    // [2] letter_a::c = letter_b::c -- vbuz1=vbuz2 
     lda.z c
     sta.z alphabet_a.letter_a.c
-    // [1] callexecute letter_a  -- call_var_near 
+    // [3] callexecute letter_a  -- call_var_near 
     jsr alphabet_a.letter_a
-    // [2] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
+    // [4] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
     ldx.z alphabet_a.letter_a.return
-    // [3] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
-    // [4] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
+    // [6] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_b::@return
   __breturn:
-    // [5] return 
+    // [7] return 
     rts
 }
   // Exported Global Data
@@ -412,7 +474,9 @@ letter_a: {
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
@@ -428,7 +492,7 @@ __loadstore char letter_b::return // zp[1]:004 (0x04)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 26
+Score: 32
 
   // Library
 .namespace alphabet_b {
@@ -445,6 +509,18 @@ Score: 26
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_b_start
+// void alphabet_b.__alphabet_b_start()
+__alphabet_b_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __alphabet_b_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_b
 // __zp(4) char alphabet_b.letter_b(__zp(5) char c)
 letter_b: {
@@ -454,22 +530,22 @@ letter_b: {
     .label c = 5
     .label return = 4
     // letter_a(c)
-    // [0] letter_a::c = letter_b::c -- vbuz1=vbuz2 
+    // [2] letter_a::c = letter_b::c -- vbuz1=vbuz2 
     lda.z c
     sta.z alphabet_a.letter_a.c
-    // [1] callexecute letter_a  -- call_var_near 
+    // [3] callexecute letter_a  -- call_var_near 
     jsr alphabet_a.letter_a
-    // [2] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
+    // [4] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
     ldx.z alphabet_a.letter_a.return
     // letter_a(c)+1
-    // [3] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
     // return letter_a(c)+1;
-    // [4] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
+    // [6] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
     stx.z return
     // letter_b::@return
     // }
-    // [5] return 
+    // [7] return 
     rts
 }
   // Exported Global Data
@@ -502,8 +578,12 @@ zp[1]:005 (0x05) [ letter_b::c ]
 Maximum zeropage register consumed: 5 (0x5)
 Procedure letter_a imported from library alphabet-a
 Procedure letter_a imported from library alphabet-a
+Procedure __alphabet_a_start imported from library alphabet-a
+Procedure __alphabet_a_start imported from library alphabet-a
 Procedure letter_b imported from library alphabet-b
 Procedure letter_b imported from library alphabet-b
+Procedure __alphabet_b_start imported from library alphabet-b
+Procedure __alphabet_b_start imported from library alphabet-b
 Procedure letter_c exported to library alphabet-c
 Procedure __alphabet_c_start exported to library alphabet-c
 Converting parameter in __varcall procedure to load/store letter_a::c
@@ -562,42 +642,49 @@ Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inferred type updated to char in letter_c::$1 = letter_c::$0 + 1
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
-Removing unused procedure __alphabet_c_start
-Removing unused procedure block __alphabet_c_start
-Removing unused procedure block __alphabet_c_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
+Adding NOP phi() at start of __alphabet_c_start
 Adding NOP phi() at start of letter_b
 CALL GRAPH
-Calls in [letter_c] to letter_b:1 
+Calls in [__alphabet_c_start] to 
+Calls in [letter_c] to letter_b:3 
 Calls in [letter_b] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of __alphabet_c_start
 Adding NOP phi() at start of letter_b
 
 FINAL CONTROL FLOW GRAPH
 
+void __alphabet_c_start()
+__alphabet_c_start: scope:[__alphabet_c_start]  from
+  [0] phi()
+  to:__alphabet_c_start::@return
+__alphabet_c_start::@return: scope:[__alphabet_c_start]  from __alphabet_c_start
+  [1] return 
+  to:@return
+
 __varcall char letter_c(char c)
 letter_c: scope:[letter_c]  from
-  [0] letter_b::c = letter_c::c
-  [1] callexecute letter_b 
-  [2] letter_c::$0 = letter_b::return
-  [3] letter_c::$1 = letter_c::$0 + 1
-  [4] letter_c::return = letter_c::$1
+  [2] letter_b::c = letter_c::c
+  [3] callexecute letter_b 
+  [4] letter_c::$0 = letter_b::return
+  [5] letter_c::$1 = letter_c::$0 + 1
+  [6] letter_c::return = letter_c::$1
   to:letter_c::@return
 letter_c::@return: scope:[letter_c]  from letter_c
-  [5] return 
+  [7] return 
   to:@return
 
 __varcall char letter_b(char c)
 letter_b: scope:[letter_b]  from
-  [6] phi()
+  [8] phi()
   to:letter_b::@return
 letter_b::@return: scope:[letter_b]  from letter_b
-  [7] return 
+  [9] return 
   to:@return
 
 
@@ -632,8 +719,8 @@ Allocated to zp[1]:005 (0x05) [ letter_c::return ] // 0.0
 Allocated to zp[1]:006 (0x06) [ letter_b::return ] // 0.0
 Allocated to zp[1]:007 (0x07) [ letter_c::c ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] letter_b::c = letter_c::c [ letter_b::c letter_c::c ] (  [ letter_b::c letter_c::c ] { }  ) always clobbers reg byte a 
-Statement [1] callexecute letter_b  [ letter_b::return ] (  [ letter_b::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] letter_b::c = letter_c::c [ letter_b::c letter_c::c ] (  [ letter_b::c letter_c::c ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute letter_b  [ letter_b::return ] (  [ letter_b::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Potential registers zp[1]:002 (0x02) [ letter_b::c ] : zp[1]:002 (0x02) , 
 Potential registers zp[1]:003 (0x03) [ letter_c::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:004 (0x04) [ letter_c::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
@@ -644,19 +731,21 @@ Potential registers zp[1]:007 (0x07) [ letter_c::c ] : zp[1]:007 (0x07) ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [letter_b] 0: zp[1]:002 (0x02) [ letter_b::c ] 0: zp[1]:006 (0x06) [ letter_b::return ] 
 Uplift Scope [letter_c] 0: zp[1]:003 (0x03) [ letter_c::$0 ] 0: zp[1]:004 (0x04) [ letter_c::$1 ] 0: zp[1]:005 (0x05) [ letter_c::return ] 0: zp[1]:007 (0x07) [ letter_c::c ] 
+Uplift Scope [__alphabet_c_start] 
 Uplift Scope [] 
 
-Uplifting [letter_b] best 41 combination zp[1]:002 (0x02) [ letter_b::c ] zp[1]:006 (0x06) [ letter_b::return ] 
-Uplifting [letter_c] best 29 combination reg byte x [ letter_c::$0 ] reg byte x [ letter_c::$1 ] zp[1]:005 (0x05) [ letter_c::return ] zp[1]:007 (0x07) [ letter_c::c ] 
-Uplifting [] best 29 combination 
+Uplifting [letter_b] best 77 combination zp[1]:002 (0x02) [ letter_b::c ] zp[1]:006 (0x06) [ letter_b::return ] 
+Uplifting [letter_c] best 65 combination reg byte x [ letter_c::$0 ] reg byte x [ letter_c::$1 ] zp[1]:005 (0x05) [ letter_c::return ] zp[1]:007 (0x07) [ letter_c::c ] 
+Uplifting [__alphabet_c_start] best 65 combination 
+Uplifting [] best 65 combination 
 Attempting to uplift remaining variables inzp[1]:002 (0x02) [ letter_b::c ]
-Uplifting [letter_b] best 29 combination zp[1]:002 (0x02) [ letter_b::c ] 
+Uplifting [letter_b] best 65 combination zp[1]:002 (0x02) [ letter_b::c ] 
 Attempting to uplift remaining variables inzp[1]:005 (0x05) [ letter_c::return ]
-Uplifting [letter_c] best 29 combination zp[1]:005 (0x05) [ letter_c::return ] 
+Uplifting [letter_c] best 65 combination zp[1]:005 (0x05) [ letter_c::return ] 
 Attempting to uplift remaining variables inzp[1]:006 (0x06) [ letter_b::return ]
-Uplifting [letter_b] best 29 combination zp[1]:006 (0x06) [ letter_b::return ] 
+Uplifting [letter_b] best 65 combination zp[1]:006 (0x06) [ letter_b::return ] 
 Attempting to uplift remaining variables inzp[1]:007 (0x07) [ letter_c::c ]
-Uplifting [letter_c] best 29 combination zp[1]:007 (0x07) [ letter_c::c ] 
+Uplifting [letter_c] best 65 combination zp[1]:007 (0x07) [ letter_c::c ] 
 Re-allocated zp[1]:005 (0x05) to zp[1]:003 (0x03) [ letter_c::return ] // 0.0
 Re-allocated zp[1]:006 (0x06) to zp[1]:004 (0x04) [ letter_b::return ] // 0.0
 Re-allocated zp[1]:007 (0x07) to zp[1]:005 (0x05) [ letter_c::c ] // 0.0
@@ -677,6 +766,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_c_start
+// void alphabet_c.__alphabet_c_start()
+__alphabet_c_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __alphabet_c_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_c
 // __zp(3) char alphabet_c.letter_c(__zp(5) char c)
 letter_c: {
@@ -685,21 +788,21 @@ letter_c: {
     // variables-zero-page
     .label c = 5
     .label return = 3
-    // [0] letter_b::c = letter_c::c -- vbuz1=vbuz2 
+    // [2] letter_b::c = letter_c::c -- vbuz1=vbuz2 
     lda.z c
     sta.z alphabet_b.letter_b.c
-    // [1] callexecute letter_b  -- call_var_near 
+    // [3] callexecute letter_b  -- call_var_near 
     jsr alphabet_b.letter_b
-    // [2] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
+    // [4] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
     ldx.z alphabet_b.letter_b.return
-    // [3] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
-    // [4] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
+    // [6] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_c::@return
   __breturn:
-    // [5] return 
+    // [7] return 
     rts
 }
   // Exported Global Data
@@ -721,7 +824,9 @@ letter_b: {
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
@@ -737,7 +842,7 @@ __loadstore char letter_c::return // zp[1]:003 (0x03)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 26
+Score: 32
 
   // Library
 .namespace alphabet_c {
@@ -754,6 +859,18 @@ Score: 26
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_c_start
+// void alphabet_c.__alphabet_c_start()
+__alphabet_c_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __alphabet_c_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_c
 // __zp(3) char alphabet_c.letter_c(__zp(5) char c)
 letter_c: {
@@ -763,22 +880,22 @@ letter_c: {
     .label c = 5
     .label return = 3
     // letter_b(c)
-    // [0] letter_b::c = letter_c::c -- vbuz1=vbuz2 
+    // [2] letter_b::c = letter_c::c -- vbuz1=vbuz2 
     lda.z c
     sta.z alphabet_b.letter_b.c
-    // [1] callexecute letter_b  -- call_var_near 
+    // [3] callexecute letter_b  -- call_var_near 
     jsr alphabet_b.letter_b
-    // [2] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
+    // [4] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
     ldx.z alphabet_b.letter_b.return
     // letter_b(c)+1
-    // [3] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
     // return letter_b(c)+1;
-    // [4] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
+    // [6] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
     stx.z return
     // letter_c::@return
     // }
-    // [5] return 
+    // [7] return 
     rts
 }
   // Exported Global Data
@@ -930,10 +1047,6 @@ Alias candidate removed (volatile)letter_a::return = letter_a::$0
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
 Alias candidate removed (volatile)letter_d::return = letter_d::$1 
-Removing unused procedure __alphabet_d_start
-Removing unused procedure block __alphabet_d_start
-Removing unused procedure block __alphabet_d_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Alias candidate removed (volatile)letter_a::return = letter_a::$0 
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
@@ -946,60 +1059,71 @@ Alias candidate removed (volatile)letter_a::return = letter_a::$0
 Alias candidate removed (volatile)letter_b::return = letter_b::$1 
 Alias candidate removed (volatile)letter_c::return = letter_c::$1 
 Alias candidate removed (volatile)letter_d::return = letter_d::$1 
+Adding NOP phi() at start of __alphabet_d_start
 CALL GRAPH
-Calls in [letter_d] to letter_c:1 
-Calls in [letter_c] to letter_b:7 
-Calls in [letter_b] to letter_a:13 
+Calls in [__alphabet_d_start] to 
+Calls in [letter_d] to letter_c:3 
+Calls in [letter_c] to letter_b:9 
+Calls in [letter_b] to letter_a:15 
 Calls in [letter_a] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of __alphabet_d_start
 
 FINAL CONTROL FLOW GRAPH
 
+void __alphabet_d_start()
+__alphabet_d_start: scope:[__alphabet_d_start]  from
+  [0] phi()
+  to:__alphabet_d_start::@return
+__alphabet_d_start::@return: scope:[__alphabet_d_start]  from __alphabet_d_start
+  [1] return 
+  to:@return
+
 __varcall char letter_d(char c)
 letter_d: scope:[letter_d]  from
-  [0] letter_c::c = letter_d::c
-  [1] callexecute letter_c 
-  [2] letter_d::$0 = letter_c::return
-  [3] letter_d::$1 = letter_d::$0 + 1
-  [4] letter_d::return = letter_d::$1
+  [2] letter_c::c = letter_d::c
+  [3] callexecute letter_c 
+  [4] letter_d::$0 = letter_c::return
+  [5] letter_d::$1 = letter_d::$0 + 1
+  [6] letter_d::return = letter_d::$1
   to:letter_d::@return
 letter_d::@return: scope:[letter_d]  from letter_d
-  [5] return 
+  [7] return 
   to:@return
 
 __varcall char letter_c(char c)
 letter_c: scope:[letter_c]  from
-  [6] letter_b::c = letter_c::c
-  [7] callexecute letter_b 
-  [8] letter_c::$0 = letter_b::return
-  [9] letter_c::$1 = letter_c::$0 + 1
-  [10] letter_c::return = letter_c::$1
+  [8] letter_b::c = letter_c::c
+  [9] callexecute letter_b 
+  [10] letter_c::$0 = letter_b::return
+  [11] letter_c::$1 = letter_c::$0 + 1
+  [12] letter_c::return = letter_c::$1
   to:letter_c::@return
 letter_c::@return: scope:[letter_c]  from letter_c
-  [11] return 
+  [13] return 
   to:@return
 
 __varcall char letter_b(char c)
 letter_b: scope:[letter_b]  from
-  [12] letter_a::c = letter_b::c
-  [13] callexecute letter_a 
-  [14] letter_b::$0 = letter_a::return
-  [15] letter_b::$1 = letter_b::$0 + 1
-  [16] letter_b::return = letter_b::$1
+  [14] letter_a::c = letter_b::c
+  [15] callexecute letter_a 
+  [16] letter_b::$0 = letter_a::return
+  [17] letter_b::$1 = letter_b::$0 + 1
+  [18] letter_b::return = letter_b::$1
   to:letter_b::@return
 letter_b::@return: scope:[letter_b]  from letter_b
-  [17] return 
+  [19] return 
   to:@return
 
 __varcall char letter_a(char c)
 letter_a: scope:[letter_a]  from
-  [18] letter_a::$0 = letter_a::c + 1
-  [19] letter_a::return = letter_a::$0
+  [20] letter_a::$0 = letter_a::c + 1
+  [21] letter_a::return = letter_a::$0
   to:letter_a::@return
 letter_a::@return: scope:[letter_a]  from letter_a
-  [20] return 
+  [22] return 
   to:@return
 
 
@@ -1070,12 +1194,12 @@ Allocated to zp[1]:014 (0x0e) [ letter_b::$1 ] // 0.0
 Allocated to zp[1]:015 (0x0f) [ letter_b::return ] // 0.0
 Allocated to zp[1]:016 (0x10) [ letter_d::c ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] letter_c::c = letter_d::c [ letter_c::c letter_d::c ] (  [ letter_c::c letter_d::c ] { }  ) always clobbers reg byte a 
-Statement [1] callexecute letter_c  [ letter_c::return ] (  [ letter_c::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [6] letter_b::c = letter_c::c [ letter_b::c ] ( letter_c:1 [ letter_b::c ] { { letter_c::c = letter_d::c } }  ) always clobbers reg byte a 
-Statement [7] callexecute letter_b  [ letter_b::return ] ( letter_c:1 [ letter_b::return ] { { letter_c::c = letter_d::c } }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [12] letter_a::c = letter_b::c [ letter_a::c ] ( letter_c:1::letter_b:7 [ letter_a::c ] { { letter_c::c = letter_d::c letter_b::c } }  ) always clobbers reg byte a 
-Statement [13] callexecute letter_a  [ letter_a::return ] ( letter_c:1::letter_b:7 [ letter_a::return ] { { letter_c::c = letter_d::c letter_b::c } }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] letter_c::c = letter_d::c [ letter_c::c letter_d::c ] (  [ letter_c::c letter_d::c ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute letter_c  [ letter_c::return ] (  [ letter_c::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [8] letter_b::c = letter_c::c [ letter_b::c ] ( letter_c:3 [ letter_b::c ] { { letter_c::c = letter_d::c } }  ) always clobbers reg byte a 
+Statement [9] callexecute letter_b  [ letter_b::return ] ( letter_c:3 [ letter_b::return ] { { letter_c::c = letter_d::c } }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [14] letter_a::c = letter_b::c [ letter_a::c ] ( letter_c:3::letter_b:9 [ letter_a::c ] { { letter_c::c = letter_d::c letter_b::c } }  ) always clobbers reg byte a 
+Statement [15] callexecute letter_a  [ letter_a::return ] ( letter_c:3::letter_b:9 [ letter_a::return ] { { letter_c::c = letter_d::c letter_b::c } }  ) always clobbers reg byte a reg byte x reg byte y 
 Potential registers zp[1]:005 (0x05) [ letter_c::c ] : zp[1]:005 (0x05) , 
 Potential registers zp[1]:006 (0x06) [ letter_d::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:007 (0x07) [ letter_d::$1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
@@ -1097,29 +1221,31 @@ Uplift Scope [letter_a] 20: zp[1]:002 (0x02) [ letter_a::return ] 4: zp[1]:003 (
 Uplift Scope [letter_b] 0: zp[1]:009 (0x09) [ letter_b::c ] 0: zp[1]:013 (0x0d) [ letter_b::$0 ] 0: zp[1]:014 (0x0e) [ letter_b::$1 ] 0: zp[1]:015 (0x0f) [ letter_b::return ] 
 Uplift Scope [letter_c] 0: zp[1]:005 (0x05) [ letter_c::c ] 0: zp[1]:010 (0x0a) [ letter_c::$0 ] 0: zp[1]:011 (0x0b) [ letter_c::$1 ] 0: zp[1]:012 (0x0c) [ letter_c::return ] 
 Uplift Scope [letter_d] 0: zp[1]:006 (0x06) [ letter_d::$0 ] 0: zp[1]:007 (0x07) [ letter_d::$1 ] 0: zp[1]:008 (0x08) [ letter_d::return ] 0: zp[1]:016 (0x10) [ letter_d::c ] 
+Uplift Scope [__alphabet_d_start] 
 Uplift Scope [] 
 
-Uplifting [letter_a] best 140 combination zp[1]:002 (0x02) [ letter_a::return ] reg byte x [ letter_a::$0 ] zp[1]:004 (0x04) [ letter_a::c ] 
-Uplifting [letter_b] best 128 combination zp[1]:009 (0x09) [ letter_b::c ] reg byte x [ letter_b::$0 ] reg byte x [ letter_b::$1 ] zp[1]:015 (0x0f) [ letter_b::return ] 
-Uplifting [letter_c] best 116 combination zp[1]:005 (0x05) [ letter_c::c ] reg byte x [ letter_c::$0 ] reg byte x [ letter_c::$1 ] zp[1]:012 (0x0c) [ letter_c::return ] 
-Uplifting [letter_d] best 104 combination reg byte x [ letter_d::$0 ] reg byte x [ letter_d::$1 ] zp[1]:008 (0x08) [ letter_d::return ] zp[1]:016 (0x10) [ letter_d::c ] 
-Uplifting [] best 104 combination 
+Uplifting [letter_a] best 176 combination zp[1]:002 (0x02) [ letter_a::return ] reg byte x [ letter_a::$0 ] zp[1]:004 (0x04) [ letter_a::c ] 
+Uplifting [letter_b] best 164 combination zp[1]:009 (0x09) [ letter_b::c ] reg byte x [ letter_b::$0 ] reg byte x [ letter_b::$1 ] zp[1]:015 (0x0f) [ letter_b::return ] 
+Uplifting [letter_c] best 152 combination zp[1]:005 (0x05) [ letter_c::c ] reg byte x [ letter_c::$0 ] reg byte x [ letter_c::$1 ] zp[1]:012 (0x0c) [ letter_c::return ] 
+Uplifting [letter_d] best 140 combination reg byte x [ letter_d::$0 ] reg byte x [ letter_d::$1 ] zp[1]:008 (0x08) [ letter_d::return ] zp[1]:016 (0x10) [ letter_d::c ] 
+Uplifting [__alphabet_d_start] best 140 combination 
+Uplifting [] best 140 combination 
 Attempting to uplift remaining variables inzp[1]:002 (0x02) [ letter_a::return ]
-Uplifting [letter_a] best 104 combination zp[1]:002 (0x02) [ letter_a::return ] 
+Uplifting [letter_a] best 140 combination zp[1]:002 (0x02) [ letter_a::return ] 
 Attempting to uplift remaining variables inzp[1]:004 (0x04) [ letter_a::c ]
-Uplifting [letter_a] best 104 combination zp[1]:004 (0x04) [ letter_a::c ] 
+Uplifting [letter_a] best 140 combination zp[1]:004 (0x04) [ letter_a::c ] 
 Attempting to uplift remaining variables inzp[1]:005 (0x05) [ letter_c::c ]
-Uplifting [letter_c] best 104 combination zp[1]:005 (0x05) [ letter_c::c ] 
+Uplifting [letter_c] best 140 combination zp[1]:005 (0x05) [ letter_c::c ] 
 Attempting to uplift remaining variables inzp[1]:008 (0x08) [ letter_d::return ]
-Uplifting [letter_d] best 104 combination zp[1]:008 (0x08) [ letter_d::return ] 
+Uplifting [letter_d] best 140 combination zp[1]:008 (0x08) [ letter_d::return ] 
 Attempting to uplift remaining variables inzp[1]:009 (0x09) [ letter_b::c ]
-Uplifting [letter_b] best 104 combination zp[1]:009 (0x09) [ letter_b::c ] 
+Uplifting [letter_b] best 140 combination zp[1]:009 (0x09) [ letter_b::c ] 
 Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ letter_c::return ]
-Uplifting [letter_c] best 104 combination zp[1]:012 (0x0c) [ letter_c::return ] 
+Uplifting [letter_c] best 140 combination zp[1]:012 (0x0c) [ letter_c::return ] 
 Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ letter_b::return ]
-Uplifting [letter_b] best 104 combination zp[1]:015 (0x0f) [ letter_b::return ] 
+Uplifting [letter_b] best 140 combination zp[1]:015 (0x0f) [ letter_b::return ] 
 Attempting to uplift remaining variables inzp[1]:016 (0x10) [ letter_d::c ]
-Uplifting [letter_d] best 104 combination zp[1]:016 (0x10) [ letter_d::c ] 
+Uplifting [letter_d] best 140 combination zp[1]:016 (0x10) [ letter_d::c ] 
 Coalescing zero page register [ zp[1]:005 (0x05) [ letter_c::c ] ] with [ zp[1]:009 (0x09) [ letter_b::c ] ] - score: 1
 Coalescing zero page register [ zp[1]:005 (0x05) [ letter_c::c letter_b::c ] ] with [ zp[1]:004 (0x04) [ letter_a::c ] ] - score: 1
 Coalescing zero page register [ zp[1]:008 (0x08) [ letter_d::return ] ] with [ zp[1]:005 (0x05) [ letter_c::c letter_b::c letter_a::c ] ]
@@ -1145,6 +1271,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_d_start
+// void alphabet_d.__alphabet_d_start()
+__alphabet_d_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __alphabet_d_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_d
 // __zp(3) char alphabet_d.letter_d(__zp(2) char c)
 letter_d: {
@@ -1153,21 +1293,21 @@ letter_d: {
     // variables-zero-page
     .label c = 2
     .label return = 3
-    // [0] letter_c::c = letter_d::c -- vbuz1=vbuz2 
+    // [2] letter_c::c = letter_d::c -- vbuz1=vbuz2 
     lda.z c
     sta.z letter_c.c
-    // [1] callexecute letter_c  -- call_vprc1 
+    // [3] callexecute letter_c  -- call_vprc1 
     jsr letter_c
-    // [2] letter_d::$0 = letter_c::return -- vbuxx=vbuz1 
+    // [4] letter_d::$0 = letter_c::return -- vbuxx=vbuz1 
     ldx.z letter_c.return
-    // [3] letter_d::$1 = letter_d::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_d::$1 = letter_d::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
-    // [4] letter_d::return = letter_d::$1 -- vbuz1=vbuxx 
+    // [6] letter_d::return = letter_d::$1 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_d::@return
   __breturn:
-    // [5] return 
+    // [7] return 
     rts
 }
   // code segment
@@ -1180,19 +1320,19 @@ letter_c: {
     // variables-zero-page
     .label c = 3
     .label return = 2
-    // [6] letter_b::c = letter_c::c
-    // [7] callexecute letter_b  -- call_vprc1 
+    // [8] letter_b::c = letter_c::c
+    // [9] callexecute letter_b  -- call_vprc1 
     jsr letter_b
-    // [8] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
+    // [10] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
     ldx.z letter_b.return
-    // [9] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [11] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
-    // [10] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
+    // [12] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_c::@return
   __breturn:
-    // [11] return 
+    // [13] return 
     rts
 }
   // code segment
@@ -1205,19 +1345,19 @@ letter_b: {
     // variables-zero-page
     .label c = 3
     .label return = 2
-    // [12] letter_a::c = letter_b::c
-    // [13] callexecute letter_a  -- call_vprc1 
+    // [14] letter_a::c = letter_b::c
+    // [15] callexecute letter_a  -- call_vprc1 
     jsr letter_a
-    // [14] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
+    // [16] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
     ldx.z letter_a.return
-    // [15] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [17] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
-    // [16] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
+    // [18] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_b::@return
   __breturn:
-    // [17] return 
+    // [19] return 
     rts
 }
   // code segment
@@ -1230,15 +1370,15 @@ letter_a: {
     // variables-zero-page
     .label c = 3
     .label return = 2
-    // [18] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
+    // [20] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z c
     inx
-    // [19] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
+    // [21] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_a::@return
   __breturn:
-    // [20] return 
+    // [22] return 
     rts
 }
   // Exported Global Data
@@ -1251,7 +1391,9 @@ Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Removing instruction __breturn:
 Removing instruction __breturn:
@@ -1279,7 +1421,7 @@ __loadstore char letter_d::return // zp[1]:003 (0x03)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 80
+Score: 86
 
   // Library
 .namespace alphabet_d {
@@ -1296,6 +1438,18 @@ Score: 80
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_d_start
+// void alphabet_d.__alphabet_d_start()
+__alphabet_d_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __alphabet_d_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_d
 // __zp(3) char alphabet_d.letter_d(__zp(2) char c)
 letter_d: {
@@ -1305,22 +1459,22 @@ letter_d: {
     .label c = 2
     .label return = 3
     // letter_c(c)
-    // [0] letter_c::c = letter_d::c -- vbuz1=vbuz2 
+    // [2] letter_c::c = letter_d::c -- vbuz1=vbuz2 
     lda.z c
     sta.z letter_c.c
-    // [1] callexecute letter_c  -- call_vprc1 
+    // [3] callexecute letter_c  -- call_vprc1 
     jsr letter_c
-    // [2] letter_d::$0 = letter_c::return -- vbuxx=vbuz1 
+    // [4] letter_d::$0 = letter_c::return -- vbuxx=vbuz1 
     ldx.z letter_c.return
     // letter_c(c)+1
-    // [3] letter_d::$1 = letter_d::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_d::$1 = letter_d::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
     // return letter_c(c)+1;
-    // [4] letter_d::return = letter_d::$1 -- vbuz1=vbuxx 
+    // [6] letter_d::return = letter_d::$1 -- vbuz1=vbuxx 
     stx.z return
     // letter_d::@return
     // }
-    // [5] return 
+    // [7] return 
     rts
 }
   // code segment
@@ -1334,20 +1488,20 @@ letter_c: {
     .label c = 3
     .label return = 2
     // letter_b(c)
-    // [6] letter_b::c = letter_c::c
-    // [7] callexecute letter_b  -- call_vprc1 
+    // [8] letter_b::c = letter_c::c
+    // [9] callexecute letter_b  -- call_vprc1 
     jsr letter_b
-    // [8] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
+    // [10] letter_c::$0 = letter_b::return -- vbuxx=vbuz1 
     ldx.z letter_b.return
     // letter_b(c)+1
-    // [9] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [11] letter_c::$1 = letter_c::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
     // return letter_b(c)+1;
-    // [10] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
+    // [12] letter_c::return = letter_c::$1 -- vbuz1=vbuxx 
     stx.z return
     // letter_c::@return
     // }
-    // [11] return 
+    // [13] return 
     rts
 }
   // code segment
@@ -1361,20 +1515,20 @@ letter_b: {
     .label c = 3
     .label return = 2
     // letter_a(c)
-    // [12] letter_a::c = letter_b::c
-    // [13] callexecute letter_a  -- call_vprc1 
+    // [14] letter_a::c = letter_b::c
+    // [15] callexecute letter_a  -- call_vprc1 
     jsr letter_a
-    // [14] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
+    // [16] letter_b::$0 = letter_a::return -- vbuxx=vbuz1 
     ldx.z letter_a.return
     // letter_a(c)+1
-    // [15] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [17] letter_b::$1 = letter_b::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
     // return letter_a(c)+1;
-    // [16] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
+    // [18] letter_b::return = letter_b::$1 -- vbuz1=vbuxx 
     stx.z return
     // letter_b::@return
     // }
-    // [17] return 
+    // [19] return 
     rts
 }
   // code segment
@@ -1388,15 +1542,15 @@ letter_a: {
     .label c = 3
     .label return = 2
     // c+1
-    // [18] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
+    // [20] letter_a::$0 = letter_a::c + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z c
     inx
     // return c+1;
-    // [19] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
+    // [21] letter_a::return = letter_a::$0 -- vbuz1=vbuxx 
     stx.z return
     // letter_a::@return
     // }
-    // [20] return 
+    // [22] return 
     rts
 }
   // Exported Global Data
@@ -1428,6 +1582,8 @@ zp[1]:002 (0x02) [ letter_d::c letter_c::return letter_b::return letter_a::retur
 Maximum zeropage register consumed: 3 (0x3)
 Procedure letter_d imported from library alphabet-d
 Procedure letter_d imported from library alphabet-d
+Procedure __alphabet_d_start imported from library alphabet-d
+Procedure __alphabet_d_start imported from library alphabet-d
 Procedure letter_e exported to library alphabet-e
 Procedure __alphabet_e_start exported to library alphabet-e
 Converting parameter in __varcall procedure to load/store letter_d::c
@@ -1484,42 +1640,49 @@ Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inferred type updated to char in letter_e::$1 = letter_e::$0 + 1
 Alias candidate removed (volatile)letter_e::return = letter_e::$1 
-Removing unused procedure __alphabet_e_start
-Removing unused procedure block __alphabet_e_start
-Removing unused procedure block __alphabet_e_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Alias candidate removed (volatile)letter_e::return = letter_e::$1 
 Alias candidate removed (volatile)letter_e::return = letter_e::$1 
 Alias candidate removed (volatile)letter_e::return = letter_e::$1 
+Adding NOP phi() at start of __alphabet_e_start
 Adding NOP phi() at start of letter_d
 CALL GRAPH
-Calls in [letter_e] to letter_d:1 
+Calls in [__alphabet_e_start] to 
+Calls in [letter_e] to letter_d:3 
 Calls in [letter_d] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of __alphabet_e_start
 Adding NOP phi() at start of letter_d
 
 FINAL CONTROL FLOW GRAPH
 
+void __alphabet_e_start()
+__alphabet_e_start: scope:[__alphabet_e_start]  from
+  [0] phi()
+  to:__alphabet_e_start::@return
+__alphabet_e_start::@return: scope:[__alphabet_e_start]  from __alphabet_e_start
+  [1] return 
+  to:@return
+
 __varcall char letter_e(char c)
 letter_e: scope:[letter_e]  from
-  [0] letter_d::c = letter_e::c
-  [1] callexecute letter_d 
-  [2] letter_e::$0 = letter_d::return
-  [3] letter_e::$1 = letter_e::$0 + 1
-  [4] letter_e::return = letter_e::$1
+  [2] letter_d::c = letter_e::c
+  [3] callexecute letter_d 
+  [4] letter_e::$0 = letter_d::return
+  [5] letter_e::$1 = letter_e::$0 + 1
+  [6] letter_e::return = letter_e::$1
   to:letter_e::@return
 letter_e::@return: scope:[letter_e]  from letter_e
-  [5] return 
+  [7] return 
   to:@return
 
 __varcall char letter_d(char c)
 letter_d: scope:[letter_d]  from
-  [6] phi()
+  [8] phi()
   to:letter_d::@return
 letter_d::@return: scope:[letter_d]  from letter_d
-  [7] return 
+  [9] return 
   to:@return
 
 
@@ -1554,8 +1717,8 @@ Allocated to zp[1]:005 (0x05) [ letter_e::return ] // 0.0
 Allocated to zp[1]:006 (0x06) [ letter_d::return ] // 0.0
 Allocated to zp[1]:007 (0x07) [ letter_e::c ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] letter_d::c = letter_e::c [ letter_d::c letter_e::c ] (  [ letter_d::c letter_e::c ] { }  ) always clobbers reg byte a 
-Statement [1] callexecute letter_d  [ letter_d::return ] (  [ letter_d::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] letter_d::c = letter_e::c [ letter_d::c letter_e::c ] (  [ letter_d::c letter_e::c ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute letter_d  [ letter_d::return ] (  [ letter_d::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Potential registers zp[1]:002 (0x02) [ letter_d::c ] : zp[1]:002 (0x02) , 
 Potential registers zp[1]:003 (0x03) [ letter_e::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:004 (0x04) [ letter_e::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
@@ -1566,19 +1729,21 @@ Potential registers zp[1]:007 (0x07) [ letter_e::c ] : zp[1]:007 (0x07) ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [letter_d] 0: zp[1]:002 (0x02) [ letter_d::c ] 0: zp[1]:006 (0x06) [ letter_d::return ] 
 Uplift Scope [letter_e] 0: zp[1]:003 (0x03) [ letter_e::$0 ] 0: zp[1]:004 (0x04) [ letter_e::$1 ] 0: zp[1]:005 (0x05) [ letter_e::return ] 0: zp[1]:007 (0x07) [ letter_e::c ] 
+Uplift Scope [__alphabet_e_start] 
 Uplift Scope [] 
 
-Uplifting [letter_d] best 41 combination zp[1]:002 (0x02) [ letter_d::c ] zp[1]:006 (0x06) [ letter_d::return ] 
-Uplifting [letter_e] best 29 combination reg byte x [ letter_e::$0 ] reg byte x [ letter_e::$1 ] zp[1]:005 (0x05) [ letter_e::return ] zp[1]:007 (0x07) [ letter_e::c ] 
-Uplifting [] best 29 combination 
+Uplifting [letter_d] best 77 combination zp[1]:002 (0x02) [ letter_d::c ] zp[1]:006 (0x06) [ letter_d::return ] 
+Uplifting [letter_e] best 65 combination reg byte x [ letter_e::$0 ] reg byte x [ letter_e::$1 ] zp[1]:005 (0x05) [ letter_e::return ] zp[1]:007 (0x07) [ letter_e::c ] 
+Uplifting [__alphabet_e_start] best 65 combination 
+Uplifting [] best 65 combination 
 Attempting to uplift remaining variables inzp[1]:002 (0x02) [ letter_d::c ]
-Uplifting [letter_d] best 29 combination zp[1]:002 (0x02) [ letter_d::c ] 
+Uplifting [letter_d] best 65 combination zp[1]:002 (0x02) [ letter_d::c ] 
 Attempting to uplift remaining variables inzp[1]:005 (0x05) [ letter_e::return ]
-Uplifting [letter_e] best 29 combination zp[1]:005 (0x05) [ letter_e::return ] 
+Uplifting [letter_e] best 65 combination zp[1]:005 (0x05) [ letter_e::return ] 
 Attempting to uplift remaining variables inzp[1]:006 (0x06) [ letter_d::return ]
-Uplifting [letter_d] best 29 combination zp[1]:006 (0x06) [ letter_d::return ] 
+Uplifting [letter_d] best 65 combination zp[1]:006 (0x06) [ letter_d::return ] 
 Attempting to uplift remaining variables inzp[1]:007 (0x07) [ letter_e::c ]
-Uplifting [letter_e] best 29 combination zp[1]:007 (0x07) [ letter_e::c ] 
+Uplifting [letter_e] best 65 combination zp[1]:007 (0x07) [ letter_e::c ] 
 Re-allocated zp[1]:005 (0x05) to zp[1]:003 (0x03) [ letter_e::return ] // 0.0
 Re-allocated zp[1]:006 (0x06) to zp[1]:004 (0x04) [ letter_d::return ] // 0.0
 Re-allocated zp[1]:007 (0x07) to zp[1]:005 (0x05) [ letter_e::c ] // 0.0
@@ -1599,6 +1764,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_e_start
+// void alphabet_e.__alphabet_e_start()
+__alphabet_e_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __alphabet_e_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_e
 // __zp(3) char alphabet_e.letter_e(__zp(5) char c)
 letter_e: {
@@ -1607,21 +1786,21 @@ letter_e: {
     // variables-zero-page
     .label c = 5
     .label return = 3
-    // [0] letter_d::c = letter_e::c -- vbuz1=vbuz2 
+    // [2] letter_d::c = letter_e::c -- vbuz1=vbuz2 
     lda.z c
     sta.z alphabet_d.letter_d.c
-    // [1] callexecute letter_d  -- call_var_near 
+    // [3] callexecute letter_d  -- call_var_near 
     jsr alphabet_d.letter_d
-    // [2] letter_e::$0 = letter_d::return -- vbuxx=vbuz1 
+    // [4] letter_e::$0 = letter_d::return -- vbuxx=vbuz1 
     ldx.z alphabet_d.letter_d.return
-    // [3] letter_e::$1 = letter_e::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_e::$1 = letter_e::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
-    // [4] letter_e::return = letter_e::$1 -- vbuz1=vbuxx 
+    // [6] letter_e::return = letter_e::$1 -- vbuz1=vbuxx 
     stx.z return
     jmp __breturn
     // letter_e::@return
   __breturn:
-    // [5] return 
+    // [7] return 
     rts
 }
   // Exported Global Data
@@ -1639,7 +1818,9 @@ letter_d: {
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
@@ -1655,7 +1836,7 @@ __loadstore char letter_e::return // zp[1]:003 (0x03)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 26
+Score: 32
 
   // Library
 .namespace alphabet_e {
@@ -1672,6 +1853,18 @@ Score: 26
   // variables-zero-page
   // code segment
 .segment Code
+  // __alphabet_e_start
+// void alphabet_e.__alphabet_e_start()
+__alphabet_e_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __alphabet_e_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // letter_e
 // __zp(3) char alphabet_e.letter_e(__zp(5) char c)
 letter_e: {
@@ -1681,22 +1874,22 @@ letter_e: {
     .label c = 5
     .label return = 3
     // letter_d(c)
-    // [0] letter_d::c = letter_e::c -- vbuz1=vbuz2 
+    // [2] letter_d::c = letter_e::c -- vbuz1=vbuz2 
     lda.z c
     sta.z alphabet_d.letter_d.c
-    // [1] callexecute letter_d  -- call_var_near 
+    // [3] callexecute letter_d  -- call_var_near 
     jsr alphabet_d.letter_d
-    // [2] letter_e::$0 = letter_d::return -- vbuxx=vbuz1 
+    // [4] letter_e::$0 = letter_d::return -- vbuxx=vbuz1 
     ldx.z alphabet_d.letter_d.return
     // letter_d(c)+1
-    // [3] letter_e::$1 = letter_e::$0 + 1 -- vbuxx=vbuxx_plus_1 
+    // [5] letter_e::$1 = letter_e::$0 + 1 -- vbuxx=vbuxx_plus_1 
     inx
     // return letter_d(c)+1;
-    // [4] letter_e::return = letter_e::$1 -- vbuz1=vbuxx 
+    // [6] letter_e::return = letter_e::$1 -- vbuz1=vbuxx 
     stx.z return
     // letter_e::@return
     // }
-    // [5] return 
+    // [7] return 
     rts
 }
   // Exported Global Data
@@ -1729,14 +1922,24 @@ zp[1]:005 (0x05) [ letter_e::c ]
 Maximum zeropage register consumed: 5 (0x5)
 Procedure letter_a imported from library alphabet-a
 Procedure letter_a imported from library alphabet-a
+Procedure __alphabet_a_start imported from library alphabet-a
+Procedure __alphabet_a_start imported from library alphabet-a
 Procedure letter_b imported from library alphabet-b
 Procedure letter_b imported from library alphabet-b
+Procedure __alphabet_b_start imported from library alphabet-b
+Procedure __alphabet_b_start imported from library alphabet-b
 Procedure letter_c imported from library alphabet-c
 Procedure letter_c imported from library alphabet-c
+Procedure __alphabet_c_start imported from library alphabet-c
+Procedure __alphabet_c_start imported from library alphabet-c
 Procedure letter_d imported from library alphabet-d
 Procedure letter_d imported from library alphabet-d
+Procedure __alphabet_d_start imported from library alphabet-d
+Procedure __alphabet_d_start imported from library alphabet-d
 Procedure letter_e imported from library alphabet-e
 Procedure letter_e imported from library alphabet-e
+Procedure __alphabet_e_start imported from library alphabet-e
+Procedure __alphabet_e_start imported from library alphabet-e
 Converting variable modified inside __varcall procedure main() to load/store screen
 Converting parameter in __varcall procedure to load/store letter_a::c
 Converting return in __varcall procedure to load/store letter_a::return
@@ -1774,10 +1977,24 @@ letter_a::@return: scope:[letter_a]  from letter_a
   return 
   to:@return
 
+void __alphabet_a_start()
+__alphabet_a_start: scope:[__alphabet_a_start]  from __start::@1
+  to:__alphabet_a_start::@return
+__alphabet_a_start::@return: scope:[__alphabet_a_start]  from __alphabet_a_start
+  return 
+  to:@return
+
 __varcall char letter_b(char c)
 letter_b: scope:[letter_b]  from
   to:letter_b::@return
 letter_b::@return: scope:[letter_b]  from letter_b
+  return 
+  to:@return
+
+void __alphabet_b_start()
+__alphabet_b_start: scope:[__alphabet_b_start]  from __start::@2
+  to:__alphabet_b_start::@return
+__alphabet_b_start::@return: scope:[__alphabet_b_start]  from __alphabet_b_start
   return 
   to:@return
 
@@ -1788,6 +2005,13 @@ letter_c::@return: scope:[letter_c]  from letter_c
   return 
   to:@return
 
+void __alphabet_c_start()
+__alphabet_c_start: scope:[__alphabet_c_start]  from __start::@3
+  to:__alphabet_c_start::@return
+__alphabet_c_start::@return: scope:[__alphabet_c_start]  from __alphabet_c_start
+  return 
+  to:@return
+
 __varcall char letter_d(char c)
 letter_d: scope:[letter_d]  from
   to:letter_d::@return
@@ -1795,10 +2019,24 @@ letter_d::@return: scope:[letter_d]  from letter_d
   return 
   to:@return
 
+void __alphabet_d_start()
+__alphabet_d_start: scope:[__alphabet_d_start]  from __start::@4
+  to:__alphabet_d_start::@return
+__alphabet_d_start::@return: scope:[__alphabet_d_start]  from __alphabet_d_start
+  return 
+  to:@return
+
 __varcall char letter_e(char c)
 letter_e: scope:[letter_e]  from
   to:letter_e::@return
 letter_e::@return: scope:[letter_e]  from letter_e
+  return 
+  to:@return
+
+void __alphabet_e_start()
+__alphabet_e_start: scope:[__alphabet_e_start]  from __start::@5
+  to:__alphabet_e_start::@return
+__alphabet_e_start::@return: scope:[__alphabet_e_start]  from __alphabet_e_start
   return 
   to:@return
 
@@ -1850,9 +2088,24 @@ __start::__init1: scope:[__start]  from __start
   screen = (char *)$400
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
+  call __alphabet_a_start
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
+  call __alphabet_b_start
+  to:__start::@3
+__start::@3: scope:[__start]  from __start::@2
+  call __alphabet_c_start
+  to:__start::@4
+__start::@4: scope:[__start]  from __start::@3
+  call __alphabet_d_start
+  to:__start::@5
+__start::@5: scope:[__start]  from __start::@4
+  call __alphabet_e_start
+  to:__start::@6
+__start::@6: scope:[__start]  from __start::@5
   callexecute main 
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@1
+__start::@return: scope:[__start]  from __start::@6
   return 
   to:@return
 
@@ -1884,29 +2137,54 @@ Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
+Adding NOP phi() at start of __start::@3
+Adding NOP phi() at start of __start::@4
+Adding NOP phi() at start of __start::@5
+Adding NOP phi() at start of __start::@6
 Adding NOP phi() at start of letter_e
 Adding NOP phi() at start of letter_d
 Adding NOP phi() at start of letter_c
 Adding NOP phi() at start of letter_b
 Adding NOP phi() at start of letter_a
+Adding NOP phi() at start of __alphabet_a_start
+Adding NOP phi() at start of __alphabet_b_start
+Adding NOP phi() at start of __alphabet_c_start
+Adding NOP phi() at start of __alphabet_d_start
+Adding NOP phi() at start of __alphabet_e_start
 CALL GRAPH
-Calls in [__start] to main:3 
-Calls in [main] to letter_e:6 letter_d:11 letter_c:16 letter_b:21 letter_a:26 letter_a:31 letter_b:34 
+Calls in [__start] to __alphabet_a_start:3 __alphabet_b_start:5 __alphabet_c_start:7 __alphabet_d_start:9 __alphabet_e_start:11 main:13 
+Calls in [main] to letter_e:16 letter_d:21 letter_c:26 letter_b:31 letter_a:36 letter_a:41 letter_b:44 
 Calls in [letter_e] to 
 Calls in [letter_d] to 
 Calls in [letter_c] to 
 Calls in [letter_b] to 
 Calls in [letter_a] to 
+Calls in [__alphabet_a_start] to 
+Calls in [__alphabet_b_start] to 
+Calls in [__alphabet_c_start] to 
+Calls in [__alphabet_d_start] to 
+Calls in [__alphabet_e_start] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
+Adding NOP phi() at start of __start::@3
+Adding NOP phi() at start of __start::@4
+Adding NOP phi() at start of __start::@5
+Adding NOP phi() at start of __start::@6
 Adding NOP phi() at start of letter_e
 Adding NOP phi() at start of letter_d
 Adding NOP phi() at start of letter_c
 Adding NOP phi() at start of letter_b
 Adding NOP phi() at start of letter_a
+Adding NOP phi() at start of __alphabet_a_start
+Adding NOP phi() at start of __alphabet_b_start
+Adding NOP phi() at start of __alphabet_c_start
+Adding NOP phi() at start of __alphabet_d_start
+Adding NOP phi() at start of __alphabet_e_start
 
 FINAL CONTROL FLOW GRAPH
 
@@ -1919,91 +2197,151 @@ __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   [2] phi()
-  [3] callexecute main 
+  [3] call __alphabet_a_start
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
+  [4] phi()
+  [5] call __alphabet_b_start
+  to:__start::@3
+__start::@3: scope:[__start]  from __start::@2
+  [6] phi()
+  [7] call __alphabet_c_start
+  to:__start::@4
+__start::@4: scope:[__start]  from __start::@3
+  [8] phi()
+  [9] call __alphabet_d_start
+  to:__start::@5
+__start::@5: scope:[__start]  from __start::@4
+  [10] phi()
+  [11] call __alphabet_e_start
+  to:__start::@6
+__start::@6: scope:[__start]  from __start::@5
+  [12] phi()
+  [13] callexecute main 
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@1
-  [4] return 
+__start::@return: scope:[__start]  from __start::@6
+  [14] return 
   to:@return
 
 __varcall void main()
 main: scope:[main]  from
-  [5] letter_e::c = main::letter
-  [6] callexecute letter_e 
-  [7] main::$0 = letter_e::return
-  [8] *screen = main::$0
-  [9] screen = ++ screen
-  [10] letter_d::c = main::letter
-  [11] callexecute letter_d 
-  [12] main::$1 = letter_d::return
-  [13] *screen = main::$1
-  [14] screen = ++ screen
-  [15] letter_c::c = main::letter
-  [16] callexecute letter_c 
-  [17] main::$2 = letter_c::return
-  [18] *screen = main::$2
+  [15] letter_e::c = main::letter
+  [16] callexecute letter_e 
+  [17] main::$0 = letter_e::return
+  [18] *screen = main::$0
   [19] screen = ++ screen
-  [20] letter_b::c = main::letter
-  [21] callexecute letter_b 
-  [22] main::$3 = letter_b::return
-  [23] *screen = main::$3
+  [20] letter_d::c = main::letter
+  [21] callexecute letter_d 
+  [22] main::$1 = letter_d::return
+  [23] *screen = main::$1
   [24] screen = ++ screen
-  [25] letter_a::c = main::letter
-  [26] callexecute letter_a 
-  [27] main::$4 = letter_a::return
-  [28] *screen = main::$4
+  [25] letter_c::c = main::letter
+  [26] callexecute letter_c 
+  [27] main::$2 = letter_c::return
+  [28] *screen = main::$2
   [29] screen = ++ screen
-  [30] letter_a::c = main::letter
-  [31] callexecute letter_a 
-  [32] main::$5 = letter_a::return
-  [33] letter_b::c = main::letter
-  [34] callexecute letter_b 
-  [35] main::$6 = letter_b::return
-  [36] main::$7 = main::$5 + main::$6
-  [37] *screen = main::$7
-  [38] screen = ++ screen
+  [30] letter_b::c = main::letter
+  [31] callexecute letter_b 
+  [32] main::$3 = letter_b::return
+  [33] *screen = main::$3
+  [34] screen = ++ screen
+  [35] letter_a::c = main::letter
+  [36] callexecute letter_a 
+  [37] main::$4 = letter_a::return
+  [38] *screen = main::$4
+  [39] screen = ++ screen
+  [40] letter_a::c = main::letter
+  [41] callexecute letter_a 
+  [42] main::$5 = letter_a::return
+  [43] letter_b::c = main::letter
+  [44] callexecute letter_b 
+  [45] main::$6 = letter_b::return
+  [46] main::$7 = main::$5 + main::$6
+  [47] *screen = main::$7
+  [48] screen = ++ screen
   to:main::@return
 main::@return: scope:[main]  from main
-  [39] return 
+  [49] return 
   to:@return
 
 __varcall char letter_e(char c)
 letter_e: scope:[letter_e]  from
-  [40] phi()
+  [50] phi()
   to:letter_e::@return
 letter_e::@return: scope:[letter_e]  from letter_e
-  [41] return 
+  [51] return 
   to:@return
 
 __varcall char letter_d(char c)
 letter_d: scope:[letter_d]  from
-  [42] phi()
+  [52] phi()
   to:letter_d::@return
 letter_d::@return: scope:[letter_d]  from letter_d
-  [43] return 
+  [53] return 
   to:@return
 
 __varcall char letter_c(char c)
 letter_c: scope:[letter_c]  from
-  [44] phi()
+  [54] phi()
   to:letter_c::@return
 letter_c::@return: scope:[letter_c]  from letter_c
-  [45] return 
+  [55] return 
   to:@return
 
 __varcall char letter_b(char c)
 letter_b: scope:[letter_b]  from
-  [46] phi()
+  [56] phi()
   to:letter_b::@return
 letter_b::@return: scope:[letter_b]  from letter_b
-  [47] return 
+  [57] return 
   to:@return
 
 __varcall char letter_a(char c)
 letter_a: scope:[letter_a]  from
-  [48] phi()
+  [58] phi()
   to:letter_a::@return
 letter_a::@return: scope:[letter_a]  from letter_a
-  [49] return 
+  [59] return 
+  to:@return
+
+void __alphabet_a_start()
+__alphabet_a_start: scope:[__alphabet_a_start]  from __start::@1
+  [60] phi()
+  to:__alphabet_a_start::@return
+__alphabet_a_start::@return: scope:[__alphabet_a_start]  from __alphabet_a_start
+  [61] return 
+  to:@return
+
+void __alphabet_b_start()
+__alphabet_b_start: scope:[__alphabet_b_start]  from __start::@2
+  [62] phi()
+  to:__alphabet_b_start::@return
+__alphabet_b_start::@return: scope:[__alphabet_b_start]  from __alphabet_b_start
+  [63] return 
+  to:@return
+
+void __alphabet_c_start()
+__alphabet_c_start: scope:[__alphabet_c_start]  from __start::@3
+  [64] phi()
+  to:__alphabet_c_start::@return
+__alphabet_c_start::@return: scope:[__alphabet_c_start]  from __alphabet_c_start
+  [65] return 
+  to:@return
+
+void __alphabet_d_start()
+__alphabet_d_start: scope:[__alphabet_d_start]  from __start::@4
+  [66] phi()
+  to:__alphabet_d_start::@return
+__alphabet_d_start::@return: scope:[__alphabet_d_start]  from __alphabet_d_start
+  [67] return 
+  to:@return
+
+void __alphabet_e_start()
+__alphabet_e_start: scope:[__alphabet_e_start]  from __start::@5
+  [68] phi()
+  to:__alphabet_e_start::@return
+__alphabet_e_start::@return: scope:[__alphabet_e_start]  from __alphabet_e_start
+  [69] return 
   to:@return
 
 
@@ -2091,55 +2429,55 @@ Allocated to zp[1]:020 (0x14) [ letter_d::return ] // 0.0
 Allocated to zp[1]:021 (0x15) [ letter_e::return ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
-Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [5] letter_e::c = main::letter [ screen letter_e::c ] ( main:3 [ screen letter_e::c ] { }  ) always clobbers reg byte a 
-Statement [6] callexecute letter_e  [ screen letter_e::return ] ( main:3 [ screen letter_e::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [8] *screen = main::$0 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [10] letter_d::c = main::letter [ screen letter_d::c ] ( main:3 [ screen letter_d::c ] { }  ) always clobbers reg byte a 
-Statement [11] callexecute letter_d  [ screen letter_d::return ] ( main:3 [ screen letter_d::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [13] *screen = main::$1 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [15] letter_c::c = main::letter [ screen letter_c::c ] ( main:3 [ screen letter_c::c ] { }  ) always clobbers reg byte a 
-Statement [16] callexecute letter_c  [ screen letter_c::return ] ( main:3 [ screen letter_c::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [18] *screen = main::$2 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [20] letter_b::c = main::letter [ screen letter_b::c ] ( main:3 [ screen letter_b::c ] { }  ) always clobbers reg byte a 
-Statement [21] callexecute letter_b  [ screen letter_b::return ] ( main:3 [ screen letter_b::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [23] *screen = main::$3 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [25] letter_a::c = main::letter [ screen letter_a::c ] ( main:3 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
-Statement [26] callexecute letter_a  [ screen letter_a::return ] ( main:3 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [28] *screen = main::$4 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [30] letter_a::c = main::letter [ screen letter_a::c ] ( main:3 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
-Statement [31] callexecute letter_a  [ screen letter_a::return ] ( main:3 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [33] letter_b::c = main::letter [ screen letter_b::c main::$5 ] ( main:3 [ screen letter_b::c main::$5 ] { }  ) always clobbers reg byte a 
+Statement [13] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [15] letter_e::c = main::letter [ screen letter_e::c ] ( main:13 [ screen letter_e::c ] { }  ) always clobbers reg byte a 
+Statement [16] callexecute letter_e  [ screen letter_e::return ] ( main:13 [ screen letter_e::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [18] *screen = main::$0 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [20] letter_d::c = main::letter [ screen letter_d::c ] ( main:13 [ screen letter_d::c ] { }  ) always clobbers reg byte a 
+Statement [21] callexecute letter_d  [ screen letter_d::return ] ( main:13 [ screen letter_d::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [23] *screen = main::$1 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [25] letter_c::c = main::letter [ screen letter_c::c ] ( main:13 [ screen letter_c::c ] { }  ) always clobbers reg byte a 
+Statement [26] callexecute letter_c  [ screen letter_c::return ] ( main:13 [ screen letter_c::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [28] *screen = main::$2 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [30] letter_b::c = main::letter [ screen letter_b::c ] ( main:13 [ screen letter_b::c ] { }  ) always clobbers reg byte a 
+Statement [31] callexecute letter_b  [ screen letter_b::return ] ( main:13 [ screen letter_b::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [33] *screen = main::$3 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [35] letter_a::c = main::letter [ screen letter_a::c ] ( main:13 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
+Statement [36] callexecute letter_a  [ screen letter_a::return ] ( main:13 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [38] *screen = main::$4 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [40] letter_a::c = main::letter [ screen letter_a::c ] ( main:13 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
+Statement [41] callexecute letter_a  [ screen letter_a::return ] ( main:13 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [43] letter_b::c = main::letter [ screen letter_b::c main::$5 ] ( main:13 [ screen letter_b::c main::$5 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ main::$5 ]
-Statement [34] callexecute letter_b  [ screen letter_b::return main::$5 ] ( main:3 [ screen letter_b::return main::$5 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [44] callexecute letter_b  [ screen letter_b::return main::$5 ] ( main:13 [ screen letter_b::return main::$5 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Removing always clobbered register reg byte x as potential for zp[1]:015 (0x0f) [ main::$5 ]
 Removing always clobbered register reg byte y as potential for zp[1]:015 (0x0f) [ main::$5 ]
-Statement [36] main::$7 = main::$5 + main::$6 [ screen main::$7 ] ( main:3 [ screen main::$7 ] { }  ) always clobbers reg byte a 
-Statement [37] *screen = main::$7 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
+Statement [46] main::$7 = main::$5 + main::$6 [ screen main::$7 ] ( main:13 [ screen main::$7 ] { }  ) always clobbers reg byte a 
+Statement [47] *screen = main::$7 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
-Statement [3] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [5] letter_e::c = main::letter [ screen letter_e::c ] ( main:3 [ screen letter_e::c ] { }  ) always clobbers reg byte a 
-Statement [6] callexecute letter_e  [ screen letter_e::return ] ( main:3 [ screen letter_e::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [8] *screen = main::$0 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [10] letter_d::c = main::letter [ screen letter_d::c ] ( main:3 [ screen letter_d::c ] { }  ) always clobbers reg byte a 
-Statement [11] callexecute letter_d  [ screen letter_d::return ] ( main:3 [ screen letter_d::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [13] *screen = main::$1 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [15] letter_c::c = main::letter [ screen letter_c::c ] ( main:3 [ screen letter_c::c ] { }  ) always clobbers reg byte a 
-Statement [16] callexecute letter_c  [ screen letter_c::return ] ( main:3 [ screen letter_c::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [18] *screen = main::$2 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [20] letter_b::c = main::letter [ screen letter_b::c ] ( main:3 [ screen letter_b::c ] { }  ) always clobbers reg byte a 
-Statement [21] callexecute letter_b  [ screen letter_b::return ] ( main:3 [ screen letter_b::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [23] *screen = main::$3 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [25] letter_a::c = main::letter [ screen letter_a::c ] ( main:3 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
-Statement [26] callexecute letter_a  [ screen letter_a::return ] ( main:3 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [28] *screen = main::$4 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
-Statement [30] letter_a::c = main::letter [ screen letter_a::c ] ( main:3 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
-Statement [31] callexecute letter_a  [ screen letter_a::return ] ( main:3 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [32] main::$5 = letter_a::return [ screen main::$5 ] ( main:3 [ screen main::$5 ] { }  ) always clobbers reg byte a 
-Statement [33] letter_b::c = main::letter [ screen letter_b::c main::$5 ] ( main:3 [ screen letter_b::c main::$5 ] { }  ) always clobbers reg byte a 
-Statement [34] callexecute letter_b  [ screen letter_b::return main::$5 ] ( main:3 [ screen letter_b::return main::$5 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [36] main::$7 = main::$5 + main::$6 [ screen main::$7 ] ( main:3 [ screen main::$7 ] { }  ) always clobbers reg byte a 
-Statement [37] *screen = main::$7 [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte y 
+Statement [13] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [15] letter_e::c = main::letter [ screen letter_e::c ] ( main:13 [ screen letter_e::c ] { }  ) always clobbers reg byte a 
+Statement [16] callexecute letter_e  [ screen letter_e::return ] ( main:13 [ screen letter_e::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [18] *screen = main::$0 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [20] letter_d::c = main::letter [ screen letter_d::c ] ( main:13 [ screen letter_d::c ] { }  ) always clobbers reg byte a 
+Statement [21] callexecute letter_d  [ screen letter_d::return ] ( main:13 [ screen letter_d::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [23] *screen = main::$1 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [25] letter_c::c = main::letter [ screen letter_c::c ] ( main:13 [ screen letter_c::c ] { }  ) always clobbers reg byte a 
+Statement [26] callexecute letter_c  [ screen letter_c::return ] ( main:13 [ screen letter_c::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [28] *screen = main::$2 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [30] letter_b::c = main::letter [ screen letter_b::c ] ( main:13 [ screen letter_b::c ] { }  ) always clobbers reg byte a 
+Statement [31] callexecute letter_b  [ screen letter_b::return ] ( main:13 [ screen letter_b::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [33] *screen = main::$3 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [35] letter_a::c = main::letter [ screen letter_a::c ] ( main:13 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
+Statement [36] callexecute letter_a  [ screen letter_a::return ] ( main:13 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [38] *screen = main::$4 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
+Statement [40] letter_a::c = main::letter [ screen letter_a::c ] ( main:13 [ screen letter_a::c ] { }  ) always clobbers reg byte a 
+Statement [41] callexecute letter_a  [ screen letter_a::return ] ( main:13 [ screen letter_a::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [42] main::$5 = letter_a::return [ screen main::$5 ] ( main:13 [ screen main::$5 ] { }  ) always clobbers reg byte a 
+Statement [43] letter_b::c = main::letter [ screen letter_b::c main::$5 ] ( main:13 [ screen letter_b::c main::$5 ] { }  ) always clobbers reg byte a 
+Statement [44] callexecute letter_b  [ screen letter_b::return main::$5 ] ( main:13 [ screen letter_b::return main::$5 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [46] main::$7 = main::$5 + main::$6 [ screen main::$7 ] ( main:13 [ screen main::$7 ] { }  ) always clobbers reg byte a 
+Statement [47] *screen = main::$7 [ screen ] ( main:13 [ screen ] { }  ) always clobbers reg byte y 
 Potential registers zp[2]:004 (0x04) [ screen ] : zp[2]:004 (0x04) , 
 Potential registers zp[1]:006 (0x06) [ letter_e::c ] : zp[1]:006 (0x06) , 
 Potential registers zp[1]:007 (0x07) [ main::$0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
@@ -2162,51 +2500,61 @@ Potential registers zp[1]:021 (0x15) [ letter_e::return ] : zp[1]:021 (0x15) ,
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [letter_a] 20: zp[1]:002 (0x02) [ letter_a::return ] 2: zp[1]:003 (0x03) [ letter_a::c ] 
+Uplift Scope [__alphabet_a_start] 
 Uplift Scope [letter_b] 0: zp[1]:012 (0x0c) [ letter_b::c ] 0: zp[1]:018 (0x12) [ letter_b::return ] 
+Uplift Scope [__alphabet_b_start] 
 Uplift Scope [letter_c] 0: zp[1]:010 (0x0a) [ letter_c::c ] 0: zp[1]:019 (0x13) [ letter_c::return ] 
+Uplift Scope [__alphabet_c_start] 
 Uplift Scope [letter_d] 0: zp[1]:008 (0x08) [ letter_d::c ] 0: zp[1]:020 (0x14) [ letter_d::return ] 
+Uplift Scope [__alphabet_d_start] 
 Uplift Scope [letter_e] 0: zp[1]:006 (0x06) [ letter_e::c ] 0: zp[1]:021 (0x15) [ letter_e::return ] 
+Uplift Scope [__alphabet_e_start] 
 Uplift Scope [main] 0: zp[1]:007 (0x07) [ main::$0 ] 0: zp[1]:009 (0x09) [ main::$1 ] 0: zp[1]:011 (0x0b) [ main::$2 ] 0: zp[1]:013 (0x0d) [ main::$3 ] 0: zp[1]:014 (0x0e) [ main::$4 ] 0: zp[1]:015 (0x0f) [ main::$5 ] 0: zp[1]:016 (0x10) [ main::$6 ] 0: zp[1]:017 (0x11) [ main::$7 ] 
 Uplift Scope [__start] 
 Uplift Scope [] 0: zp[2]:004 (0x04) [ screen ] 
 
-Uplifting [letter_a] best 335 combination zp[1]:002 (0x02) [ letter_a::return ] zp[1]:003 (0x03) [ letter_a::c ] 
-Uplifting [letter_b] best 335 combination zp[1]:012 (0x0c) [ letter_b::c ] zp[1]:018 (0x12) [ letter_b::return ] 
-Uplifting [letter_c] best 335 combination zp[1]:010 (0x0a) [ letter_c::c ] zp[1]:019 (0x13) [ letter_c::return ] 
-Uplifting [letter_d] best 335 combination zp[1]:008 (0x08) [ letter_d::c ] zp[1]:020 (0x14) [ letter_d::return ] 
-Uplifting [letter_e] best 335 combination zp[1]:006 (0x06) [ letter_e::c ] zp[1]:021 (0x15) [ letter_e::return ] 
-Uplifting [main] best 311 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] zp[1]:014 (0x0e) [ main::$4 ] zp[1]:015 (0x0f) [ main::$5 ] zp[1]:016 (0x10) [ main::$6 ] zp[1]:017 (0x11) [ main::$7 ] 
+Uplifting [letter_a] best 380 combination zp[1]:002 (0x02) [ letter_a::return ] zp[1]:003 (0x03) [ letter_a::c ] 
+Uplifting [__alphabet_a_start] best 380 combination 
+Uplifting [letter_b] best 380 combination zp[1]:012 (0x0c) [ letter_b::c ] zp[1]:018 (0x12) [ letter_b::return ] 
+Uplifting [__alphabet_b_start] best 380 combination 
+Uplifting [letter_c] best 380 combination zp[1]:010 (0x0a) [ letter_c::c ] zp[1]:019 (0x13) [ letter_c::return ] 
+Uplifting [__alphabet_c_start] best 380 combination 
+Uplifting [letter_d] best 380 combination zp[1]:008 (0x08) [ letter_d::c ] zp[1]:020 (0x14) [ letter_d::return ] 
+Uplifting [__alphabet_d_start] best 380 combination 
+Uplifting [letter_e] best 380 combination zp[1]:006 (0x06) [ letter_e::c ] zp[1]:021 (0x15) [ letter_e::return ] 
+Uplifting [__alphabet_e_start] best 380 combination 
+Uplifting [main] best 356 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] zp[1]:014 (0x0e) [ main::$4 ] zp[1]:015 (0x0f) [ main::$5 ] zp[1]:016 (0x10) [ main::$6 ] zp[1]:017 (0x11) [ main::$7 ] 
 Limited combination testing to 100 combinations of 16384 possible.
-Uplifting [__start] best 311 combination 
-Uplifting [] best 311 combination zp[2]:004 (0x04) [ screen ] 
+Uplifting [__start] best 356 combination 
+Uplifting [] best 356 combination zp[2]:004 (0x04) [ screen ] 
 Attempting to uplift remaining variables inzp[1]:002 (0x02) [ letter_a::return ]
-Uplifting [letter_a] best 311 combination zp[1]:002 (0x02) [ letter_a::return ] 
+Uplifting [letter_a] best 356 combination zp[1]:002 (0x02) [ letter_a::return ] 
 Attempting to uplift remaining variables inzp[1]:003 (0x03) [ letter_a::c ]
-Uplifting [letter_a] best 311 combination zp[1]:003 (0x03) [ letter_a::c ] 
+Uplifting [letter_a] best 356 combination zp[1]:003 (0x03) [ letter_a::c ] 
 Attempting to uplift remaining variables inzp[1]:006 (0x06) [ letter_e::c ]
-Uplifting [letter_e] best 311 combination zp[1]:006 (0x06) [ letter_e::c ] 
+Uplifting [letter_e] best 356 combination zp[1]:006 (0x06) [ letter_e::c ] 
 Attempting to uplift remaining variables inzp[1]:008 (0x08) [ letter_d::c ]
-Uplifting [letter_d] best 311 combination zp[1]:008 (0x08) [ letter_d::c ] 
+Uplifting [letter_d] best 356 combination zp[1]:008 (0x08) [ letter_d::c ] 
 Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ letter_c::c ]
-Uplifting [letter_c] best 311 combination zp[1]:010 (0x0a) [ letter_c::c ] 
+Uplifting [letter_c] best 356 combination zp[1]:010 (0x0a) [ letter_c::c ] 
 Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ letter_b::c ]
-Uplifting [letter_b] best 311 combination zp[1]:012 (0x0c) [ letter_b::c ] 
+Uplifting [letter_b] best 356 combination zp[1]:012 (0x0c) [ letter_b::c ] 
 Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ main::$4 ]
-Uplifting [main] best 305 combination reg byte a [ main::$4 ] 
+Uplifting [main] best 350 combination reg byte a [ main::$4 ] 
 Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ main::$5 ]
-Uplifting [main] best 305 combination zp[1]:015 (0x0f) [ main::$5 ] 
+Uplifting [main] best 350 combination zp[1]:015 (0x0f) [ main::$5 ] 
 Attempting to uplift remaining variables inzp[1]:016 (0x10) [ main::$6 ]
-Uplifting [main] best 299 combination reg byte a [ main::$6 ] 
+Uplifting [main] best 344 combination reg byte a [ main::$6 ] 
 Attempting to uplift remaining variables inzp[1]:017 (0x11) [ main::$7 ]
-Uplifting [main] best 293 combination reg byte a [ main::$7 ] 
+Uplifting [main] best 338 combination reg byte a [ main::$7 ] 
 Attempting to uplift remaining variables inzp[1]:018 (0x12) [ letter_b::return ]
-Uplifting [letter_b] best 293 combination zp[1]:018 (0x12) [ letter_b::return ] 
+Uplifting [letter_b] best 338 combination zp[1]:018 (0x12) [ letter_b::return ] 
 Attempting to uplift remaining variables inzp[1]:019 (0x13) [ letter_c::return ]
-Uplifting [letter_c] best 293 combination zp[1]:019 (0x13) [ letter_c::return ] 
+Uplifting [letter_c] best 338 combination zp[1]:019 (0x13) [ letter_c::return ] 
 Attempting to uplift remaining variables inzp[1]:020 (0x14) [ letter_d::return ]
-Uplifting [letter_d] best 293 combination zp[1]:020 (0x14) [ letter_d::return ] 
+Uplifting [letter_d] best 338 combination zp[1]:020 (0x14) [ letter_d::return ] 
 Attempting to uplift remaining variables inzp[1]:021 (0x15) [ letter_e::return ]
-Uplifting [letter_e] best 293 combination zp[1]:021 (0x15) [ letter_e::return ] 
+Uplifting [letter_e] best 338 combination zp[1]:021 (0x15) [ letter_e::return ] 
 Re-allocated zp[1]:008 (0x08) to zp[1]:007 (0x07) [ letter_d::c ] // 0.0
 Re-allocated zp[1]:010 (0x0a) to zp[1]:008 (0x08) [ letter_c::c ] // 0.0
 Re-allocated zp[1]:012 (0x0c) to zp[1]:009 (0x09) [ letter_b::c ] // 0.0
@@ -2254,12 +2602,57 @@ __start: {
     jmp __b1
     // __start::@1
   __b1:
-    // [3] callexecute main  -- call_vprc1 
+    // [3] call __alphabet_a_start
+    // [60] phi from __start::@1 to __alphabet_a_start [phi:__start::@1->__alphabet_a_start]
+  __alphabet_a_start_from___b1:
+    jsr alphabet_a.__alphabet_a_start
+    // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+  __b2_from___b1:
+    jmp __b2
+    // __start::@2
+  __b2:
+    // [5] call __alphabet_b_start
+    // [62] phi from __start::@2 to __alphabet_b_start [phi:__start::@2->__alphabet_b_start]
+  __alphabet_b_start_from___b2:
+    jsr alphabet_b.__alphabet_b_start
+    // [6] phi from __start::@2 to __start::@3 [phi:__start::@2->__start::@3]
+  __b3_from___b2:
+    jmp __b3
+    // __start::@3
+  __b3:
+    // [7] call __alphabet_c_start
+    // [64] phi from __start::@3 to __alphabet_c_start [phi:__start::@3->__alphabet_c_start]
+  __alphabet_c_start_from___b3:
+    jsr alphabet_c.__alphabet_c_start
+    // [8] phi from __start::@3 to __start::@4 [phi:__start::@3->__start::@4]
+  __b4_from___b3:
+    jmp __b4
+    // __start::@4
+  __b4:
+    // [9] call __alphabet_d_start
+    // [66] phi from __start::@4 to __alphabet_d_start [phi:__start::@4->__alphabet_d_start]
+  __alphabet_d_start_from___b4:
+    jsr alphabet_d.__alphabet_d_start
+    // [10] phi from __start::@4 to __start::@5 [phi:__start::@4->__start::@5]
+  __b5_from___b4:
+    jmp __b5
+    // __start::@5
+  __b5:
+    // [11] call __alphabet_e_start
+    // [68] phi from __start::@5 to __alphabet_e_start [phi:__start::@5->__alphabet_e_start]
+  __alphabet_e_start_from___b5:
+    jsr alphabet_e.__alphabet_e_start
+    // [12] phi from __start::@5 to __start::@6 [phi:__start::@5->__start::@6]
+  __b6_from___b5:
+    jmp __b6
+    // __start::@6
+  __b6:
+    // [13] callexecute main  -- call_vprc1 
     jsr main
     jmp __breturn
     // __start::@return
   __breturn:
-    // [4] return 
+    // [14] return 
     rts
 }
   // code segment
@@ -2272,44 +2665,14 @@ main: {
     // variables
     // variables-zero-page
     .label main__5 = $a
-    // [5] letter_e::c = main::letter -- vbuz1=vbuc1 
+    // [15] letter_e::c = main::letter -- vbuz1=vbuc1 
     lda #letter
     sta.z alphabet_e.letter_e.c
-    // [6] callexecute letter_e  -- call_var_near 
+    // [16] callexecute letter_e  -- call_var_near 
     jsr alphabet_e.letter_e
-    // [7] main::$0 = letter_e::return -- vbuaa=vbuz1 
+    // [17] main::$0 = letter_e::return -- vbuaa=vbuz1 
     lda.z alphabet_e.letter_e.return
-    // [8] *screen = main::$0 -- _deref_pbuz1=vbuaa 
-    ldy #0
-    sta (screen),y
-    // [9] screen = ++ screen -- pbuz1=_inc_pbuz1 
-    inc.z screen
-    bne !+
-    inc.z screen+1
-  !:
-    // [10] letter_d::c = main::letter -- vbuz1=vbuc1 
-    lda #letter
-    sta.z alphabet_d.letter_d.c
-    // [11] callexecute letter_d  -- call_var_near 
-    jsr alphabet_d.letter_d
-    // [12] main::$1 = letter_d::return -- vbuaa=vbuz1 
-    lda.z alphabet_d.letter_d.return
-    // [13] *screen = main::$1 -- _deref_pbuz1=vbuaa 
-    ldy #0
-    sta (screen),y
-    // [14] screen = ++ screen -- pbuz1=_inc_pbuz1 
-    inc.z screen
-    bne !+
-    inc.z screen+1
-  !:
-    // [15] letter_c::c = main::letter -- vbuz1=vbuc1 
-    lda #letter
-    sta.z alphabet_c.letter_c.c
-    // [16] callexecute letter_c  -- call_var_near 
-    jsr alphabet_c.letter_c
-    // [17] main::$2 = letter_c::return -- vbuaa=vbuz1 
-    lda.z alphabet_c.letter_c.return
-    // [18] *screen = main::$2 -- _deref_pbuz1=vbuaa 
+    // [18] *screen = main::$0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // [19] screen = ++ screen -- pbuz1=_inc_pbuz1 
@@ -2317,14 +2680,14 @@ main: {
     bne !+
     inc.z screen+1
   !:
-    // [20] letter_b::c = main::letter -- vbuz1=vbuc1 
+    // [20] letter_d::c = main::letter -- vbuz1=vbuc1 
     lda #letter
-    sta.z alphabet_b.letter_b.c
-    // [21] callexecute letter_b  -- call_var_near 
-    jsr alphabet_b.letter_b
-    // [22] main::$3 = letter_b::return -- vbuaa=vbuz1 
-    lda.z alphabet_b.letter_b.return
-    // [23] *screen = main::$3 -- _deref_pbuz1=vbuaa 
+    sta.z alphabet_d.letter_d.c
+    // [21] callexecute letter_d  -- call_var_near 
+    jsr alphabet_d.letter_d
+    // [22] main::$1 = letter_d::return -- vbuaa=vbuz1 
+    lda.z alphabet_d.letter_d.return
+    // [23] *screen = main::$1 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // [24] screen = ++ screen -- pbuz1=_inc_pbuz1 
@@ -2332,14 +2695,14 @@ main: {
     bne !+
     inc.z screen+1
   !:
-    // [25] letter_a::c = main::letter -- vbuz1=vbuc1 
+    // [25] letter_c::c = main::letter -- vbuz1=vbuc1 
     lda #letter
-    sta.z alphabet_a.letter_a.c
-    // [26] callexecute letter_a  -- call_var_near 
-    jsr alphabet_a.letter_a
-    // [27] main::$4 = letter_a::return -- vbuaa=vbuz1 
-    lda.z alphabet_a.letter_a.return
-    // [28] *screen = main::$4 -- _deref_pbuz1=vbuaa 
+    sta.z alphabet_c.letter_c.c
+    // [26] callexecute letter_c  -- call_var_near 
+    jsr alphabet_c.letter_c
+    // [27] main::$2 = letter_c::return -- vbuaa=vbuz1 
+    lda.z alphabet_c.letter_c.return
+    // [28] *screen = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // [29] screen = ++ screen -- pbuz1=_inc_pbuz1 
@@ -2347,28 +2710,58 @@ main: {
     bne !+
     inc.z screen+1
   !:
-    // [30] letter_a::c = main::letter -- vbuz1=vbuc1 
-    lda #letter
-    sta.z alphabet_a.letter_a.c
-    // [31] callexecute letter_a  -- call_var_near 
-    jsr alphabet_a.letter_a
-    // [32] main::$5 = letter_a::return -- vbuz1=vbuz2 
-    lda.z alphabet_a.letter_a.return
-    sta.z main__5
-    // [33] letter_b::c = main::letter -- vbuz1=vbuc1 
+    // [30] letter_b::c = main::letter -- vbuz1=vbuc1 
     lda #letter
     sta.z alphabet_b.letter_b.c
-    // [34] callexecute letter_b  -- call_var_near 
+    // [31] callexecute letter_b  -- call_var_near 
     jsr alphabet_b.letter_b
-    // [35] main::$6 = letter_b::return -- vbuaa=vbuz1 
+    // [32] main::$3 = letter_b::return -- vbuaa=vbuz1 
     lda.z alphabet_b.letter_b.return
-    // [36] main::$7 = main::$5 + main::$6 -- vbuaa=vbuz1_plus_vbuaa 
-    clc
-    adc.z main__5
-    // [37] *screen = main::$7 -- _deref_pbuz1=vbuaa 
+    // [33] *screen = main::$3 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
-    // [38] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [34] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // [35] letter_a::c = main::letter -- vbuz1=vbuc1 
+    lda #letter
+    sta.z alphabet_a.letter_a.c
+    // [36] callexecute letter_a  -- call_var_near 
+    jsr alphabet_a.letter_a
+    // [37] main::$4 = letter_a::return -- vbuaa=vbuz1 
+    lda.z alphabet_a.letter_a.return
+    // [38] *screen = main::$4 -- _deref_pbuz1=vbuaa 
+    ldy #0
+    sta (screen),y
+    // [39] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // [40] letter_a::c = main::letter -- vbuz1=vbuc1 
+    lda #letter
+    sta.z alphabet_a.letter_a.c
+    // [41] callexecute letter_a  -- call_var_near 
+    jsr alphabet_a.letter_a
+    // [42] main::$5 = letter_a::return -- vbuz1=vbuz2 
+    lda.z alphabet_a.letter_a.return
+    sta.z main__5
+    // [43] letter_b::c = main::letter -- vbuz1=vbuc1 
+    lda #letter
+    sta.z alphabet_b.letter_b.c
+    // [44] callexecute letter_b  -- call_var_near 
+    jsr alphabet_b.letter_b
+    // [45] main::$6 = letter_b::return -- vbuaa=vbuz1 
+    lda.z alphabet_b.letter_b.return
+    // [46] main::$7 = main::$5 + main::$6 -- vbuaa=vbuz1_plus_vbuaa 
+    clc
+    adc.z main__5
+    // [47] *screen = main::$7 -- _deref_pbuz1=vbuaa 
+    ldy #0
+    sta (screen),y
+    // [48] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
@@ -2376,7 +2769,7 @@ main: {
     jmp __breturn
     // main::@return
   __breturn:
-    // [39] return 
+    // [49] return 
     rts
 }
   // File Data Internal or Ignore
@@ -2387,12 +2780,18 @@ letter_a: {
   .label c = 0
   .label return = 0
 }
+__alphabet_a_start: {
+  .label return = 0
+}
 } // namespacealphabet_a
 
  // Asm import library alphabet-b:
 .namespace alphabet_b {
 letter_b: {
   .label c = 0
+  .label return = 0
+}
+__alphabet_b_start: {
   .label return = 0
 }
 } // namespacealphabet_b
@@ -2403,12 +2802,18 @@ letter_c: {
   .label c = 0
   .label return = 0
 }
+__alphabet_c_start: {
+  .label return = 0
+}
 } // namespacealphabet_c
 
  // Asm import library alphabet-d:
 .namespace alphabet_d {
 letter_d: {
   .label c = 0
+  .label return = 0
+}
+__alphabet_d_start: {
   .label return = 0
 }
 } // namespacealphabet_d
@@ -2419,19 +2824,42 @@ letter_e: {
   .label c = 0
   .label return = 0
 }
+__alphabet_e_start: {
+  .label return = 0
+}
 } // namespacealphabet_e
 
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
 Removing instruction jmp __b1
+Removing instruction jmp __b2
+Removing instruction jmp __b3
+Removing instruction jmp __b4
+Removing instruction jmp __b5
+Removing instruction jmp __b6
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction __b1_from___init1:
+Removing instruction __alphabet_a_start_from___b1:
+Removing instruction __b2_from___b1:
+Removing instruction __alphabet_b_start_from___b2:
+Removing instruction __b3_from___b2:
+Removing instruction __alphabet_c_start_from___b3:
+Removing instruction __b4_from___b3:
+Removing instruction __alphabet_d_start_from___b4:
+Removing instruction __b5_from___b4:
+Removing instruction __alphabet_e_start_from___b5:
+Removing instruction __b6_from___b5:
 Succesful ASM optimization Pass5RedundantLabelElimination
 Removing instruction __init1:
 Removing instruction __b1:
+Removing instruction __b2:
+Removing instruction __b3:
+Removing instruction __b4:
+Removing instruction __b5:
+Removing instruction __b6:
 Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
@@ -2462,7 +2890,7 @@ __loadstore char *screen // zp[2]:004 (0x04)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 254
+Score: 284
 
   // Upstart
   // Commodore 64 PRG executable file
@@ -2497,10 +2925,35 @@ __start: {
     sta.z screen+1
     // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [3] callexecute main  -- call_vprc1 
+    // [3] call __alphabet_a_start
+    // [60] phi from __start::@1 to __alphabet_a_start [phi:__start::@1->__alphabet_a_start]
+    jsr alphabet_a.__alphabet_a_start
+    // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+    // __start::@2
+    // [5] call __alphabet_b_start
+    // [62] phi from __start::@2 to __alphabet_b_start [phi:__start::@2->__alphabet_b_start]
+    jsr alphabet_b.__alphabet_b_start
+    // [6] phi from __start::@2 to __start::@3 [phi:__start::@2->__start::@3]
+    // __start::@3
+    // [7] call __alphabet_c_start
+    // [64] phi from __start::@3 to __alphabet_c_start [phi:__start::@3->__alphabet_c_start]
+    jsr alphabet_c.__alphabet_c_start
+    // [8] phi from __start::@3 to __start::@4 [phi:__start::@3->__start::@4]
+    // __start::@4
+    // [9] call __alphabet_d_start
+    // [66] phi from __start::@4 to __alphabet_d_start [phi:__start::@4->__alphabet_d_start]
+    jsr alphabet_d.__alphabet_d_start
+    // [10] phi from __start::@4 to __start::@5 [phi:__start::@4->__start::@5]
+    // __start::@5
+    // [11] call __alphabet_e_start
+    // [68] phi from __start::@5 to __alphabet_e_start [phi:__start::@5->__alphabet_e_start]
+    jsr alphabet_e.__alphabet_e_start
+    // [12] phi from __start::@5 to __start::@6 [phi:__start::@5->__start::@6]
+    // __start::@6
+    // [13] callexecute main  -- call_vprc1 
     jsr main
     // __start::@return
-    // [4] return 
+    // [14] return 
     rts
 }
   // code segment
@@ -2514,129 +2967,129 @@ main: {
     // variables-zero-page
     .label main__5 = $a
     // letter_e(letter)
-    // [5] letter_e::c = main::letter -- vbuz1=vbuc1 
+    // [15] letter_e::c = main::letter -- vbuz1=vbuc1 
     lda #letter
     sta.z alphabet_e.letter_e.c
-    // [6] callexecute letter_e  -- call_var_near 
+    // [16] callexecute letter_e  -- call_var_near 
     jsr alphabet_e.letter_e
-    // [7] main::$0 = letter_e::return -- vbuaa=vbuz1 
+    // [17] main::$0 = letter_e::return -- vbuaa=vbuz1 
     lda.z alphabet_e.letter_e.return
     // *screen++ = letter_e(letter)
-    // [8] *screen = main::$0 -- _deref_pbuz1=vbuaa 
+    // [18] *screen = main::$0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // *screen++ = letter_e(letter);
-    // [9] screen = ++ screen -- pbuz1=_inc_pbuz1 
-    inc.z screen
-    bne !+
-    inc.z screen+1
-  !:
-    // letter_d(letter)
-    // [10] letter_d::c = main::letter -- vbuz1=vbuc1 
-    lda #letter
-    sta.z alphabet_d.letter_d.c
-    // [11] callexecute letter_d  -- call_var_near 
-    jsr alphabet_d.letter_d
-    // [12] main::$1 = letter_d::return -- vbuaa=vbuz1 
-    lda.z alphabet_d.letter_d.return
-    // *screen++ = letter_d(letter)
-    // [13] *screen = main::$1 -- _deref_pbuz1=vbuaa 
-    ldy #0
-    sta (screen),y
-    // *screen++ = letter_d(letter);
-    // [14] screen = ++ screen -- pbuz1=_inc_pbuz1 
-    inc.z screen
-    bne !+
-    inc.z screen+1
-  !:
-    // letter_c(letter)
-    // [15] letter_c::c = main::letter -- vbuz1=vbuc1 
-    lda #letter
-    sta.z alphabet_c.letter_c.c
-    // [16] callexecute letter_c  -- call_var_near 
-    jsr alphabet_c.letter_c
-    // [17] main::$2 = letter_c::return -- vbuaa=vbuz1 
-    lda.z alphabet_c.letter_c.return
-    // *screen++ = letter_c(letter)
-    // [18] *screen = main::$2 -- _deref_pbuz1=vbuaa 
-    ldy #0
-    sta (screen),y
-    // *screen++ = letter_c(letter);
     // [19] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // letter_b(letter)
-    // [20] letter_b::c = main::letter -- vbuz1=vbuc1 
+    // letter_d(letter)
+    // [20] letter_d::c = main::letter -- vbuz1=vbuc1 
     lda #letter
-    sta.z alphabet_b.letter_b.c
-    // [21] callexecute letter_b  -- call_var_near 
-    jsr alphabet_b.letter_b
-    // [22] main::$3 = letter_b::return -- vbuaa=vbuz1 
-    lda.z alphabet_b.letter_b.return
-    // *screen++ = letter_b(letter)
-    // [23] *screen = main::$3 -- _deref_pbuz1=vbuaa 
+    sta.z alphabet_d.letter_d.c
+    // [21] callexecute letter_d  -- call_var_near 
+    jsr alphabet_d.letter_d
+    // [22] main::$1 = letter_d::return -- vbuaa=vbuz1 
+    lda.z alphabet_d.letter_d.return
+    // *screen++ = letter_d(letter)
+    // [23] *screen = main::$1 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
-    // *screen++ = letter_b(letter);
+    // *screen++ = letter_d(letter);
     // [24] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // letter_a(letter)
-    // [25] letter_a::c = main::letter -- vbuz1=vbuc1 
+    // letter_c(letter)
+    // [25] letter_c::c = main::letter -- vbuz1=vbuc1 
     lda #letter
-    sta.z alphabet_a.letter_a.c
-    // [26] callexecute letter_a  -- call_var_near 
-    jsr alphabet_a.letter_a
-    // [27] main::$4 = letter_a::return -- vbuaa=vbuz1 
-    lda.z alphabet_a.letter_a.return
-    // *screen++ = letter_a(letter)
-    // [28] *screen = main::$4 -- _deref_pbuz1=vbuaa 
+    sta.z alphabet_c.letter_c.c
+    // [26] callexecute letter_c  -- call_var_near 
+    jsr alphabet_c.letter_c
+    // [27] main::$2 = letter_c::return -- vbuaa=vbuz1 
+    lda.z alphabet_c.letter_c.return
+    // *screen++ = letter_c(letter)
+    // [28] *screen = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
-    // *screen++ = letter_a(letter);
+    // *screen++ = letter_c(letter);
     // [29] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
+    // letter_b(letter)
+    // [30] letter_b::c = main::letter -- vbuz1=vbuc1 
+    lda #letter
+    sta.z alphabet_b.letter_b.c
+    // [31] callexecute letter_b  -- call_var_near 
+    jsr alphabet_b.letter_b
+    // [32] main::$3 = letter_b::return -- vbuaa=vbuz1 
+    lda.z alphabet_b.letter_b.return
+    // *screen++ = letter_b(letter)
+    // [33] *screen = main::$3 -- _deref_pbuz1=vbuaa 
+    ldy #0
+    sta (screen),y
+    // *screen++ = letter_b(letter);
+    // [34] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
     // letter_a(letter)
-    // [30] letter_a::c = main::letter -- vbuz1=vbuc1 
+    // [35] letter_a::c = main::letter -- vbuz1=vbuc1 
     lda #letter
     sta.z alphabet_a.letter_a.c
-    // [31] callexecute letter_a  -- call_var_near 
+    // [36] callexecute letter_a  -- call_var_near 
     jsr alphabet_a.letter_a
-    // [32] main::$5 = letter_a::return -- vbuz1=vbuz2 
+    // [37] main::$4 = letter_a::return -- vbuaa=vbuz1 
+    lda.z alphabet_a.letter_a.return
+    // *screen++ = letter_a(letter)
+    // [38] *screen = main::$4 -- _deref_pbuz1=vbuaa 
+    ldy #0
+    sta (screen),y
+    // *screen++ = letter_a(letter);
+    // [39] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    inc.z screen
+    bne !+
+    inc.z screen+1
+  !:
+    // letter_a(letter)
+    // [40] letter_a::c = main::letter -- vbuz1=vbuc1 
+    lda #letter
+    sta.z alphabet_a.letter_a.c
+    // [41] callexecute letter_a  -- call_var_near 
+    jsr alphabet_a.letter_a
+    // [42] main::$5 = letter_a::return -- vbuz1=vbuz2 
     lda.z alphabet_a.letter_a.return
     sta.z main__5
     // letter_b(letter)
-    // [33] letter_b::c = main::letter -- vbuz1=vbuc1 
+    // [43] letter_b::c = main::letter -- vbuz1=vbuc1 
     lda #letter
     sta.z alphabet_b.letter_b.c
-    // [34] callexecute letter_b  -- call_var_near 
+    // [44] callexecute letter_b  -- call_var_near 
     jsr alphabet_b.letter_b
-    // [35] main::$6 = letter_b::return -- vbuaa=vbuz1 
+    // [45] main::$6 = letter_b::return -- vbuaa=vbuz1 
     lda.z alphabet_b.letter_b.return
     // letter_a(letter)+letter_b(letter)
-    // [36] main::$7 = main::$5 + main::$6 -- vbuaa=vbuz1_plus_vbuaa 
+    // [46] main::$7 = main::$5 + main::$6 -- vbuaa=vbuz1_plus_vbuaa 
     clc
     adc.z main__5
     // *screen++ = letter_a(letter)+letter_b(letter)
-    // [37] *screen = main::$7 -- _deref_pbuz1=vbuaa 
+    // [47] *screen = main::$7 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
     // *screen++ = letter_a(letter)+letter_b(letter);
-    // [38] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [48] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // main::@return
     // }
-    // [39] return 
+    // [49] return 
     rts
 }
   // File Data Internal or Ignore
@@ -2647,12 +3100,18 @@ letter_a: {
   .label c = 0
   .label return = 0
 }
+__alphabet_a_start: {
+  .label return = 0
+}
 } // namespacealphabet_a
 
  // Asm import library alphabet-b:
 .namespace alphabet_b {
 letter_b: {
   .label c = 0
+  .label return = 0
+}
+__alphabet_b_start: {
   .label return = 0
 }
 } // namespacealphabet_b
@@ -2663,6 +3122,9 @@ letter_c: {
   .label c = 0
   .label return = 0
 }
+__alphabet_c_start: {
+  .label return = 0
+}
 } // namespacealphabet_c
 
  // Asm import library alphabet-d:
@@ -2671,12 +3133,18 @@ letter_d: {
   .label c = 0
   .label return = 0
 }
+__alphabet_d_start: {
+  .label return = 0
+}
 } // namespacealphabet_d
 
  // Asm import library alphabet-e:
 .namespace alphabet_e {
 letter_e: {
   .label c = 0
+  .label return = 0
+}
+__alphabet_e_start: {
   .label return = 0
 }
 } // namespacealphabet_e

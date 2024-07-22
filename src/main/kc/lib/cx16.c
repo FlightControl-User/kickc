@@ -19,7 +19,7 @@
 
 #include <cx16.h>
 #include <kernal.h>
-#include <stdlib.h>
+// #include <stdlib.h>
 #include <cx16-vera.h>
 
 __export volatile __address(0x00) unsigned char BRAM = 0;

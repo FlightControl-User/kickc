@@ -799,6 +799,7 @@ public class Pass4CodeGeneration {
                             final String mainAsmName = AsmFormat.getAsmConstant(program, new ConstantSymbolPointer(mainVar.getRef()), 99, scopeRef);
                             final String asmSymbolName = AsmFormat.getAsmSymbolName(program, variable, scopeRef);
                             if (!mainAsmName.equals(asmSymbolName)) {
+                                // TODO: Sven - This label assignment for coalesced variables accross procedures must be resolved.
                                 asm.addLabelDecl(asmSymbolName, mainAsmName);
                             } else {
                                 // Add any alignment

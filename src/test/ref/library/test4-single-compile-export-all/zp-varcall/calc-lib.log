@@ -116,62 +116,69 @@ Alias multiply::return#1 = multiply::return#5
 Alias min::return#0 = min::$1 min::return#2 min::return#1 
 Alias multiply::return#2 = multiply::$0 multiply::return#6 multiply::return#3 
 Successful SSA optimization Pass2AliasElimination
-Removing unused procedure __calc_lib_start
-Removing unused procedure block __calc_lib_start
-Removing unused procedure block __calc_lib_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
 Rewriting multiplication to use shift [14] multiply::return#2 = multiply::d#2 * 2
 Successful SSA optimization Pass2MultiplyToShiftRewriting
+Adding NOP phi() at start of __calc_lib_start
 CALL GRAPH
+Calls in [__calc_lib_start] to 
 Calls in [multiply] to 
-Calls in [min] to multiply:6 
-Calls in [plus] to multiply:14 
+Calls in [min] to multiply:8 
+Calls in [plus] to multiply:16 
 
 Created 5 initial phi equivalence classes
-Coalesced [5] multiply::d#3 = multiply::d#1
-Coalesced [13] multiply::d#4 = multiply::d#0
+Coalesced [7] multiply::d#3 = multiply::d#1
+Coalesced [15] multiply::d#4 = multiply::d#0
 Coalesced down to 5 phi equivalence classes
+Adding NOP phi() at start of __calc_lib_start
 
 FINAL CONTROL FLOW GRAPH
 
+void __calc_lib_start()
+__calc_lib_start: scope:[__calc_lib_start]  from
+  [0] phi()
+  to:__calc_lib_start::@return
+__calc_lib_start::@return: scope:[__calc_lib_start]  from __calc_lib_start
+  [1] return 
+  to:@return
+
 char multiply(char d)
 multiply: scope:[multiply]  from min plus
-  [0] multiply::d#2 = phi( min/multiply::d#1, plus/multiply::d#0 )
-  [1] multiply::return#2 = multiply::d#2 << 1
+  [2] multiply::d#2 = phi( min/multiply::d#1, plus/multiply::d#0 )
+  [3] multiply::return#2 = multiply::d#2 << 1
   to:multiply::@return
 multiply::@return: scope:[multiply]  from multiply
-  [2] return 
+  [4] return 
   to:@return
 
 char min(char a , char b)
 min: scope:[min]  from
-  [3] min::b#0 = phi( )
-  [3] min::a#0 = phi( )
-  [4] multiply::d#1 = min::a#0 - min::b#0
-  [5] call multiply
-  [6] multiply::return#1 = multiply::return#2
+  [5] min::b#0 = phi( )
+  [5] min::a#0 = phi( )
+  [6] multiply::d#1 = min::a#0 - min::b#0
+  [7] call multiply
+  [8] multiply::return#1 = multiply::return#2
   to:min::@1
 min::@1: scope:[min]  from min
-  [7] min::return#0 = multiply::return#1
+  [9] min::return#0 = multiply::return#1
   to:min::@return
 min::@return: scope:[min]  from min::@1
-  [8] return 
+  [10] return 
   to:@return
 
 char plus(char a , char b)
 plus: scope:[plus]  from
-  [9] plus::b#0 = phi( )
-  [9] plus::a#0 = phi( )
-  [10] plus::r#0 = plus::a#0 + plus::b#0
-  [11] multiply::d#0 = plus::r#0
-  [12] call multiply
-  [13] multiply::return#0 = multiply::return#2
+  [11] plus::b#0 = phi( )
+  [11] plus::a#0 = phi( )
+  [12] plus::r#0 = plus::a#0 + plus::b#0
+  [13] multiply::d#0 = plus::r#0
+  [14] call multiply
+  [15] multiply::return#0 = multiply::return#2
   to:plus::@1
 plus::@1: scope:[plus]  from plus
-  [14] plus::return#0 = multiply::return#0
+  [16] plus::return#0 = multiply::return#0
   to:plus::@return
 plus::@return: scope:[plus]  from plus::@1
-  [15] return 
+  [17] return 
   to:@return
 
 
@@ -250,9 +257,9 @@ Allocated to zp[1]:036 (0x24) [ min::a ] // 0.0
 Allocated to zp[1]:037 (0x25) [ min::b ] // 0.0
 Allocated to zp[1]:038 (0x26) [ multiply::d ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [1] multiply::return#2 = multiply::d#2 << 1 [ multiply::return#2 ] (  [ multiply::return#2 ] { }  multiply:5 [ multiply::return#2 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  multiply:12 [ multiply::return#2 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
-Statement [4] multiply::d#1 = min::a#0 - min::b#0 [ multiply::d#1 ] (  [ multiply::d#1 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  ) always clobbers reg byte a 
-Statement [10] plus::r#0 = plus::a#0 + plus::b#0 [ plus::r#0 ] (  [ plus::r#0 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [3] multiply::return#2 = multiply::d#2 << 1 [ multiply::return#2 ] (  [ multiply::return#2 ] { }  multiply:7 [ multiply::return#2 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  multiply:14 [ multiply::return#2 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [6] multiply::d#1 = min::a#0 - min::b#0 [ multiply::d#1 ] (  [ multiply::d#1 ] { { multiply::d#1 = multiply::d#2 } { multiply::return#1 = multiply::return#2 } }  ) always clobbers reg byte a 
+Statement [12] plus::r#0 = plus::a#0 + plus::b#0 [ plus::r#0 ] (  [ plus::r#0 ] { { multiply::d#0 = multiply::d#2 plus::r#0 } { multiply::return#0 = multiply::return#2 } }  ) always clobbers reg byte a 
 Potential registers zp[1]:023 (0x17) [ multiply::d#2 multiply::d#1 multiply::d#0 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:030 (0x1e) [ min::a#0 ] : zp[1]:030 (0x1e) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:031 (0x1f) [ min::b#0 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
@@ -274,29 +281,31 @@ REGISTER UPLIFT SCOPES
 Uplift Scope [multiply] 23: zp[1]:023 (0x17) [ multiply::d#2 multiply::d#1 multiply::d#0 ] 4: zp[1]:026 (0x1a) [ multiply::return#1 ] 4: zp[1]:028 (0x1c) [ multiply::return#0 ] 3.75: zp[1]:029 (0x1d) [ multiply::return#2 ] 0: zp[1]:038 (0x26) [ multiply::d ] 
 Uplift Scope [plus] 20: zp[1]:025 (0x19) [ plus::return#0 ] 4: zp[1]:027 (0x1b) [ plus::r#0 ] 2: zp[1]:032 (0x20) [ plus::a#0 ] 2: zp[1]:033 (0x21) [ plus::b#0 ] 0: zp[1]:034 (0x22) [ plus::a ] 0: zp[1]:035 (0x23) [ plus::b ] 
 Uplift Scope [min] 20: zp[1]:024 (0x18) [ min::return#0 ] 2: zp[1]:030 (0x1e) [ min::a#0 ] 2: zp[1]:031 (0x1f) [ min::b#0 ] 0: zp[1]:036 (0x24) [ min::a ] 0: zp[1]:037 (0x25) [ min::b ] 
+Uplift Scope [__calc_lib_start] 
 Uplift Scope [] 
 
-Uplifting [multiply] best 75 combination reg byte a [ multiply::d#2 multiply::d#1 multiply::d#0 ] reg byte a [ multiply::return#1 ] reg byte a [ multiply::return#0 ] reg byte a [ multiply::return#2 ] zp[1]:038 (0x26) [ multiply::d ] 
+Uplifting [multiply] best 111 combination reg byte a [ multiply::d#2 multiply::d#1 multiply::d#0 ] reg byte a [ multiply::return#1 ] reg byte a [ multiply::return#0 ] reg byte a [ multiply::return#2 ] zp[1]:038 (0x26) [ multiply::d ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [plus] best 63 combination reg byte a [ plus::return#0 ] reg byte a [ plus::r#0 ] reg byte a [ plus::a#0 ] zp[1]:033 (0x21) [ plus::b#0 ] zp[1]:034 (0x22) [ plus::a ] zp[1]:035 (0x23) [ plus::b ] 
+Uplifting [plus] best 99 combination reg byte a [ plus::return#0 ] reg byte a [ plus::r#0 ] reg byte a [ plus::a#0 ] zp[1]:033 (0x21) [ plus::b#0 ] zp[1]:034 (0x22) [ plus::a ] zp[1]:035 (0x23) [ plus::b ] 
 Limited combination testing to 100 combinations of 4096 possible.
-Uplifting [min] best 57 combination reg byte a [ min::return#0 ] reg byte a [ min::a#0 ] zp[1]:031 (0x1f) [ min::b#0 ] zp[1]:036 (0x24) [ min::a ] zp[1]:037 (0x25) [ min::b ] 
+Uplifting [min] best 93 combination reg byte a [ min::return#0 ] reg byte a [ min::a#0 ] zp[1]:031 (0x1f) [ min::b#0 ] zp[1]:036 (0x24) [ min::a ] zp[1]:037 (0x25) [ min::b ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [] best 57 combination 
+Uplifting [__calc_lib_start] best 93 combination 
+Uplifting [] best 93 combination 
 Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ min::b#0 ]
-Uplifting [min] best 57 combination zp[1]:031 (0x1f) [ min::b#0 ] 
+Uplifting [min] best 93 combination zp[1]:031 (0x1f) [ min::b#0 ] 
 Attempting to uplift remaining variables inzp[1]:033 (0x21) [ plus::b#0 ]
-Uplifting [plus] best 57 combination zp[1]:033 (0x21) [ plus::b#0 ] 
+Uplifting [plus] best 93 combination zp[1]:033 (0x21) [ plus::b#0 ] 
 Attempting to uplift remaining variables inzp[1]:034 (0x22) [ plus::a ]
-Uplifting [plus] best 57 combination zp[1]:034 (0x22) [ plus::a ] 
+Uplifting [plus] best 93 combination zp[1]:034 (0x22) [ plus::a ] 
 Attempting to uplift remaining variables inzp[1]:035 (0x23) [ plus::b ]
-Uplifting [plus] best 57 combination zp[1]:035 (0x23) [ plus::b ] 
+Uplifting [plus] best 93 combination zp[1]:035 (0x23) [ plus::b ] 
 Attempting to uplift remaining variables inzp[1]:036 (0x24) [ min::a ]
-Uplifting [min] best 57 combination zp[1]:036 (0x24) [ min::a ] 
+Uplifting [min] best 93 combination zp[1]:036 (0x24) [ min::a ] 
 Attempting to uplift remaining variables inzp[1]:037 (0x25) [ min::b ]
-Uplifting [min] best 57 combination zp[1]:037 (0x25) [ min::b ] 
+Uplifting [min] best 93 combination zp[1]:037 (0x25) [ min::b ] 
 Attempting to uplift remaining variables inzp[1]:038 (0x26) [ multiply::d ]
-Uplifting [multiply] best 57 combination zp[1]:038 (0x26) [ multiply::d ] 
+Uplifting [multiply] best 93 combination zp[1]:038 (0x26) [ multiply::d ] 
 Coalescing zero page register [ zp[1]:033 (0x21) [ plus::b#0 ] ] with [ zp[1]:031 (0x1f) [ min::b#0 ] ]
 Coalescing zero page register [ zp[1]:036 (0x24) [ min::a ] ] with [ zp[1]:034 (0x22) [ plus::a ] ]
 Coalescing zero page register [ zp[1]:037 (0x25) [ min::b ] ] with [ zp[1]:035 (0x23) [ plus::b ] ]
@@ -321,6 +330,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __calc_lib_start
+// void calc_lib.__calc_lib_start()
+__calc_lib_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __calc_lib_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // multiply
 // __register(A) char calc_lib.multiply(__register(A) char d)
 multiply: {
@@ -328,12 +351,12 @@ multiply: {
     // variables
     // variables-zero-page
     .label d = $1a
-    // [1] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    // [3] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     jmp __breturn
     // multiply::@return
   __breturn:
-    // [2] return 
+    // [4] return 
     rts
 }
   // code segment
@@ -347,23 +370,23 @@ min: {
     .label a = $18
     .label b = $19
     .label b_1 = $17
-    // [4] multiply::d#1 = min::a#0 - min::b#0 -- vbuaa=vbuaa_minus_vbuz1 
+    // [6] multiply::d#1 = min::a#0 - min::b#0 -- vbuaa=vbuaa_minus_vbuz1 
     sec
     sbc.z b_1
-    // [5] call multiply
-    // [0] phi from min to multiply [phi:min->multiply]
+    // [7] call multiply
+    // [2] phi from min to multiply [phi:min->multiply]
   multiply_from_min:
-    // [0] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+    // [2] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
     jsr calc_lib.multiply
-    // [6] multiply::return#1 = multiply::return#2
+    // [8] multiply::return#1 = multiply::return#2
     jmp __b1
     // min::@1
   __b1:
-    // [7] min::return#0 = multiply::return#1
+    // [9] min::return#0 = multiply::return#1
     jmp __breturn
     // min::@return
   __breturn:
-    // [8] return 
+    // [10] return 
     rts
 }
   // code segment
@@ -377,24 +400,24 @@ plus: {
     .label a = $18
     .label b = $19
     .label b_1 = $17
-    // [10] plus::r#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuaa_plus_vbuz1 
+    // [12] plus::r#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuaa_plus_vbuz1 
     clc
     adc.z b_1
-    // [11] multiply::d#0 = plus::r#0
-    // [12] call multiply
-    // [0] phi from plus to multiply [phi:plus->multiply]
+    // [13] multiply::d#0 = plus::r#0
+    // [14] call multiply
+    // [2] phi from plus to multiply [phi:plus->multiply]
   multiply_from_plus:
-    // [0] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+    // [2] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
     jsr calc_lib.multiply
-    // [13] multiply::return#0 = multiply::return#2
+    // [15] multiply::return#0 = multiply::return#2
     jmp __b1
     // plus::@1
   __b1:
-    // [14] plus::return#0 = multiply::return#0
+    // [16] plus::return#0 = multiply::return#0
     jmp __breturn
     // plus::@return
   __breturn:
-    // [15] return 
+    // [17] return 
     rts
 }
   // Exported Global Data
@@ -404,6 +427,7 @@ plus: {
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __b1
@@ -412,6 +436,7 @@ Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Removing instruction multiply_from_min:
 Removing instruction __b1:
@@ -447,7 +472,7 @@ char plus::return#0 // reg byte a 20.0
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 42
+Score: 48
 
   // Library
 .namespace calc_lib {
@@ -464,6 +489,18 @@ Score: 42
   // variables-zero-page
   // code segment
 .segment Code
+  // __calc_lib_start
+// void calc_lib.__calc_lib_start()
+__calc_lib_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __calc_lib_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // multiply
 // __register(A) char calc_lib.multiply(__register(A) char d)
 multiply: {
@@ -472,11 +509,11 @@ multiply: {
     // variables-zero-page
     .label d = $1a
     // d * 2
-    // [1] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    // [3] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     // multiply::@return
     // }
-    // [2] return 
+    // [4] return 
     rts
 }
   // code segment
@@ -491,20 +528,20 @@ min: {
     .label b = $19
     .label b_1 = $17
     // multiply(a - b)
-    // [4] multiply::d#1 = min::a#0 - min::b#0 -- vbuaa=vbuaa_minus_vbuz1 
+    // [6] multiply::d#1 = min::a#0 - min::b#0 -- vbuaa=vbuaa_minus_vbuz1 
     sec
     sbc.z b_1
-    // [5] call multiply
-    // [0] phi from min to multiply [phi:min->multiply]
-    // [0] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+    // [7] call multiply
+    // [2] phi from min to multiply [phi:min->multiply]
+    // [2] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
     jsr calc_lib.multiply
     // multiply(a - b)
-    // [6] multiply::return#1 = multiply::return#2
+    // [8] multiply::return#1 = multiply::return#2
     // min::@1
-    // [7] min::return#0 = multiply::return#1
+    // [9] min::return#0 = multiply::return#1
     // min::@return
     // }
-    // [8] return 
+    // [10] return 
     rts
 }
   // code segment
@@ -519,22 +556,22 @@ plus: {
     .label b = $19
     .label b_1 = $17
     // char r = a + b
-    // [10] plus::r#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuaa_plus_vbuz1 
+    // [12] plus::r#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuaa_plus_vbuz1 
     clc
     adc.z b_1
     // multiply(r)
-    // [11] multiply::d#0 = plus::r#0
-    // [12] call multiply
-    // [0] phi from plus to multiply [phi:plus->multiply]
-    // [0] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+    // [13] multiply::d#0 = plus::r#0
+    // [14] call multiply
+    // [2] phi from plus to multiply [phi:plus->multiply]
+    // [2] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
     jsr calc_lib.multiply
     // multiply(r)
-    // [13] multiply::return#0 = multiply::return#2
+    // [15] multiply::return#0 = multiply::return#2
     // plus::@1
-    // [14] plus::return#0 = multiply::return#0
+    // [16] plus::return#0 = multiply::return#0
     // plus::@return
     // }
-    // [15] return 
+    // [17] return 
     rts
 }
   // Exported Global Data

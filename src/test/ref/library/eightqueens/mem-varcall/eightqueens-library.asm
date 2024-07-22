@@ -1082,54 +1082,54 @@ clrscr: {
 
   .label line_cols = $1f
   .label line_text = $1b
-    // [103] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
-  // [103] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
+    // [107] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
+  // [107] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
   lda #<COLORRAM
   sta.z line_cols
   lda #>COLORRAM
   sta.z line_cols+1
-  // [103] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
+  // [107] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
   lda #<DEFAULT_SCREEN
   sta.z line_text
   lda #>DEFAULT_SCREEN
   sta.z line_text+1
-  // [103] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
+  // [107] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
   ldx #0
   // clrscr::@1
 __b1:
-  // [104] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
+  // [108] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19
   bcc __b2
   // clrscr::@2
-  // [105] conio_cursor_x = 0 -- vbum1=vbuc1 
+  // [109] conio_cursor_x = 0 -- vbum1=vbuc1 
   lda #0
   sta conio_cursor_x
-  // [106] conio_cursor_y = 0 -- vbum1=vbuc1 
+  // [110] conio_cursor_y = 0 -- vbum1=vbuc1 
   sta conio_cursor_y
-  // [107] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+  // [111] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
   lda #<DEFAULT_SCREEN
   sta.z conio_line_text
   lda #>DEFAULT_SCREEN
   sta.z conio_line_text+1
-  // [108] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+  // [112] conio_line_color = COLORRAM -- pbuz1=pbuc1 
   lda #<COLORRAM
   sta.z conio_line_color
   lda #>COLORRAM
   sta.z conio_line_color+1
   // clrscr::@return
-  // [109] return 
+  // [113] return 
   rts
-  // [110] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
+  // [114] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
 __b2:
-  // [110] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
+  // [114] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
   ldy #0
   // clrscr::@3
 __b3:
-  // [111] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
+  // [115] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
   cpy #$28
   bcc __b4
   // clrscr::@5
-  // [112] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+  // [116] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
   lda #$28
   clc
   adc.z line_text
@@ -1137,7 +1137,7 @@ __b3:
   bcc !+
   inc.z line_text+1
 !:
-  // [113] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+  // [117] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
   lda #$28
   clc
   adc.z line_cols
@@ -1145,25 +1145,25 @@ __b3:
   bcc !+
   inc.z line_cols+1
 !:
-  // [114] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
+  // [118] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
   inx
-  // [103] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
-  // [103] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
-  // [103] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
-  // [103] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
+  // [107] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
+  // [107] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
+  // [107] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
+  // [107] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
   jmp __b1
   // clrscr::@4
 __b4:
-  // [115] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
+  // [119] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
   lda #' '
   sta (line_text),y
-  // [116] clrscr::line_cols#5[clrscr::c#2] = conio_textcolor -- pbuz1_derefidx_vbuyy=vbum2 
+  // [120] clrscr::line_cols#5[clrscr::c#2] = conio_textcolor -- pbuz1_derefidx_vbuyy=vbum2 
   lda conio_textcolor
   sta (line_cols),y
-  // [117] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
+  // [121] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
   iny
-  // [110] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
-  // [110] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
+  // [114] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
+  // [114] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
   jmp __b3
 }
 
@@ -1180,38 +1180,38 @@ gotoxy: {
 
   .label gotoxy__5 = $1b
   .label gotoxy__6 = $1d
-    // [87] if(gotoxy::y<$19+1) goto gotoxy::@1 -- vbum1_lt_vbuc1_then_la1 
+    // [91] if(gotoxy::y<$19+1) goto gotoxy::@1 -- vbum1_lt_vbuc1_then_la1 
   lda y
   cmp #$19+1
   bcc __b1
   // gotoxy::@3
-  // [88] gotoxy::y = 0 -- vbum1=vbuc1 
+  // [92] gotoxy::y = 0 -- vbum1=vbuc1 
   lda #0
   sta y
   // gotoxy::@1
 __b1:
-  // [89] if(gotoxy::x<$28) goto gotoxy::@2 -- vbum1_lt_vbuc1_then_la1 
+  // [93] if(gotoxy::x<$28) goto gotoxy::@2 -- vbum1_lt_vbuc1_then_la1 
   lda x
   cmp #$28
   bcc __b2
   // gotoxy::@4
-  // [90] gotoxy::x = 0 -- vbum1=vbuc1 
+  // [94] gotoxy::x = 0 -- vbum1=vbuc1 
   lda #0
   sta x
   // gotoxy::@2
 __b2:
-  // [91] conio_cursor_x = gotoxy::x -- vbum1=vbum2 
+  // [95] conio_cursor_x = gotoxy::x -- vbum1=vbum2 
   lda x
   sta conio_cursor_x
-  // [92] conio_cursor_y = gotoxy::y -- vbum1=vbum2 
+  // [96] conio_cursor_y = gotoxy::y -- vbum1=vbum2 
   lda y
   sta conio_cursor_y
-  // [93] gotoxy::$7 = (unsigned int)gotoxy::y -- vwum1=_word_vbum2 
+  // [97] gotoxy::$7 = (unsigned int)gotoxy::y -- vwum1=_word_vbum2 
   lda y
   sta gotoxy__7
   lda #0
   sta gotoxy__7+1
-  // [94] gotoxy::$8 = gotoxy::$7 << 2 -- vwum1=vwum2_rol_2 
+  // [98] gotoxy::$8 = gotoxy::$7 << 2 -- vwum1=vwum2_rol_2 
   lda gotoxy__7
   asl
   sta gotoxy__8
@@ -1220,7 +1220,7 @@ __b2:
   sta gotoxy__8+1
   asl gotoxy__8
   rol gotoxy__8+1
-  // [95] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwum1=vwum2_plus_vwum1 
+  // [99] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwum1=vwum2_plus_vwum1 
   clc
   lda gotoxy__9
   adc gotoxy__8
@@ -1228,14 +1228,14 @@ __b2:
   lda gotoxy__9+1
   adc gotoxy__8+1
   sta gotoxy__9+1
-  // [96] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwum1=vwum1_rol_3 
+  // [100] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwum1=vwum1_rol_3 
   asl line_offset
   rol line_offset+1
   asl line_offset
   rol line_offset+1
   asl line_offset
   rol line_offset+1
-  // [97] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwum2 
+  // [101] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwum2 
   lda line_offset
   clc
   adc #<DEFAULT_SCREEN
@@ -1243,12 +1243,12 @@ __b2:
   lda line_offset+1
   adc #>DEFAULT_SCREEN
   sta.z gotoxy__5+1
-  // [98] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
+  // [102] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
   lda.z gotoxy__5
   sta.z conio_line_text
   lda.z gotoxy__5+1
   sta.z conio_line_text+1
-  // [99] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwum2 
+  // [103] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwum2 
   lda line_offset
   clc
   adc #<COLORRAM
@@ -1256,13 +1256,13 @@ __b2:
   lda line_offset+1
   adc #>COLORRAM
   sta.z gotoxy__6+1
-  // [100] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
+  // [104] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
   lda.z gotoxy__6
   sta.z conio_line_color
   lda.z gotoxy__6+1
   sta.z conio_line_color+1
   // gotoxy::@return
-  // [101] return 
+  // [105] return 
   rts
 .segment Data
   x: .byte 0
@@ -1412,7 +1412,7 @@ memcpy: {
   .label source = $1b
   .label src = $1b
   .label src_end = $1d
-    // [136] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
+    // [140] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
   adc #<$19*$28-$28
@@ -1420,14 +1420,14 @@ memcpy: {
   lda.z source+1
   adc #>$19*$28-$28
   sta.z src_end+1
-  // [137] memcpy::src#4 = (char *)memcpy::source#2
-  // [138] memcpy::dst#4 = (char *)memcpy::destination#2
-  // [139] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
-  // [139] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
-  // [139] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
+  // [141] memcpy::src#4 = (char *)memcpy::source#2
+  // [142] memcpy::dst#4 = (char *)memcpy::destination#2
+  // [143] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
+  // [143] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
+  // [143] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
   // memcpy::@1
 __b1:
-  // [140] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
+  // [144] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
   lda.z src+1
   cmp.z src_end+1
   bne __b2
@@ -1435,20 +1435,20 @@ __b1:
   cmp.z src_end
   bne __b2
   // memcpy::@return
-  // [141] return 
+  // [145] return 
   rts
   // memcpy::@2
 __b2:
-  // [142] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
+  // [146] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
   ldy #0
   lda (src),y
   sta (dst),y
-  // [143] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
+  // [147] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
   inc.z dst
   bne !+
   inc.z dst+1
 !:
-  // [144] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
+  // [148] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
   inc.z src
   bne !+
   inc.z src+1
@@ -1471,7 +1471,7 @@ memset: {
   .label end = $1f
   .label str = $1b
     // memset::@1
-  // [146] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
+  // [150] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
   clc
   adc.z str
@@ -1479,12 +1479,12 @@ memset: {
   lda #0
   adc.z str+1
   sta.z end+1
-  // [147] memset::dst#4 = (char *)memset::str#3
-  // [148] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
-  // [148] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
+  // [151] memset::dst#4 = (char *)memset::str#3
+  // [152] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
+  // [152] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
   // memset::@2
 __b2:
-  // [149] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
+  // [153] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
   lda.z dst+1
   cmp.z end+1
   bne __b3
@@ -1492,15 +1492,15 @@ __b2:
   cmp.z end
   bne __b3
   // memset::@return
-  // [150] return 
+  // [154] return 
   rts
   // memset::@3
 __b3:
-  // [151] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
+  // [155] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
   txa
   ldy #0
   sta (dst),y
-  // [152] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+  // [156] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
   inc.z dst
   bne !+
   inc.z dst+1
@@ -1519,83 +1519,83 @@ cscroll: {
 
     // variables
 
-    // [118] if(conio_cursor_y!=$19) goto cscroll::@return -- vbum1_neq_vbuc1_then_la1 
+    // [122] if(conio_cursor_y!=$19) goto cscroll::@return -- vbum1_neq_vbuc1_then_la1 
   lda #$19
   cmp conio_cursor_y
   bne __breturn
   // cscroll::@1
-  // [119] if(0!=conio_scroll_enable) goto cscroll::@3 -- 0_neq_vbum1_then_la1 
+  // [123] if(0!=conio_scroll_enable) goto cscroll::@3 -- 0_neq_vbum1_then_la1 
   lda conio_scroll_enable
   bne __b3
   // cscroll::@2
-  // [120] gotoxy::x = 0 -- vbum1=vbuc1 
+  // [124] gotoxy::x = 0 -- vbum1=vbuc1 
   lda #0
   sta conio_lib.gotoxy.x
-  // [121] gotoxy::y = 0 -- vbum1=vbuc1 
+  // [125] gotoxy::y = 0 -- vbum1=vbuc1 
   sta conio_lib.gotoxy.y
-  // [122] callexecute gotoxy  -- call_var_near 
+  // [126] callexecute gotoxy  -- call_var_near 
   jsr conio_lib.gotoxy
   // cscroll::@return
 __breturn:
-  // [123] return 
+  // [127] return 
   rts
-  // [124] phi from cscroll::@1 to cscroll::@3 [phi:cscroll::@1->cscroll::@3]
+  // [128] phi from cscroll::@1 to cscroll::@3 [phi:cscroll::@1->cscroll::@3]
   // cscroll::@3
 __b3:
-  // [125] call memcpy
-  // [135] phi from cscroll::@3 to memcpy [phi:cscroll::@3->memcpy]
-  // [135] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@3->memcpy#0] -- pvoz1=pvoc1 
+  // [129] call memcpy
+  // [139] phi from cscroll::@3 to memcpy [phi:cscroll::@3->memcpy]
+  // [139] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@3->memcpy#0] -- pvoz1=pvoc1 
   lda #<DEFAULT_SCREEN
   sta.z memcpy.destination
   lda #>DEFAULT_SCREEN
   sta.z memcpy.destination+1
-  // [135] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@3->memcpy#1] -- pvoz1=pvoc1 
+  // [139] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@3->memcpy#1] -- pvoz1=pvoc1 
   lda #<DEFAULT_SCREEN+$28
   sta.z memcpy.source
   lda #>DEFAULT_SCREEN+$28
   sta.z memcpy.source+1
   jsr memcpy
-  // [126] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
+  // [130] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
   // cscroll::@4
-  // [127] call memcpy
-  // [135] phi from cscroll::@4 to memcpy [phi:cscroll::@4->memcpy]
-  // [135] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@4->memcpy#0] -- pvoz1=pvoc1 
+  // [131] call memcpy
+  // [139] phi from cscroll::@4 to memcpy [phi:cscroll::@4->memcpy]
+  // [139] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@4->memcpy#0] -- pvoz1=pvoc1 
   lda #<COLORRAM
   sta.z memcpy.destination
   lda #>COLORRAM
   sta.z memcpy.destination+1
-  // [135] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@4->memcpy#1] -- pvoz1=pvoc1 
+  // [139] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@4->memcpy#1] -- pvoz1=pvoc1 
   lda #<COLORRAM+$28
   sta.z memcpy.source
   lda #>COLORRAM+$28
   sta.z memcpy.source+1
   jsr memcpy
-  // [128] phi from cscroll::@4 to cscroll::@5 [phi:cscroll::@4->cscroll::@5]
+  // [132] phi from cscroll::@4 to cscroll::@5 [phi:cscroll::@4->cscroll::@5]
   // cscroll::@5
-  // [129] call memset
-  // [145] phi from cscroll::@5 to memset [phi:cscroll::@5->memset]
-  // [145] phi memset::c#4 = ' ' [phi:cscroll::@5->memset#0] -- vbuxx=vbuc1 
+  // [133] call memset
+  // [149] phi from cscroll::@5 to memset [phi:cscroll::@5->memset]
+  // [149] phi memset::c#4 = ' ' [phi:cscroll::@5->memset#0] -- vbuxx=vbuc1 
   ldx #' '
-  // [145] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@5->memset#1] -- pvoz1=pvoc1 
+  // [149] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@5->memset#1] -- pvoz1=pvoc1 
   lda #<DEFAULT_SCREEN+$19*$28-$28
   sta.z memset.str
   lda #>DEFAULT_SCREEN+$19*$28-$28
   sta.z memset.str+1
   jsr memset
   // cscroll::@6
-  // [130] memset::c#1 = conio_textcolor -- vbuxx=vbum1 
+  // [134] memset::c#1 = conio_textcolor -- vbuxx=vbum1 
   ldx conio_textcolor
-  // [131] call memset
-  // [145] phi from cscroll::@6 to memset [phi:cscroll::@6->memset]
-  // [145] phi memset::c#4 = memset::c#1 [phi:cscroll::@6->memset#0] -- register_copy 
-  // [145] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@6->memset#1] -- pvoz1=pvoc1 
+  // [135] call memset
+  // [149] phi from cscroll::@6 to memset [phi:cscroll::@6->memset]
+  // [149] phi memset::c#4 = memset::c#1 [phi:cscroll::@6->memset#0] -- register_copy 
+  // [149] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@6->memset#1] -- pvoz1=pvoc1 
   lda #<COLORRAM+$19*$28-$28
   sta.z memset.str
   lda #>COLORRAM+$19*$28-$28
   sta.z memset.str+1
   jsr memset
   // cscroll::@7
-  // [132] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
+  // [136] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
   sec
   lda.z conio_line_text
   sbc #$28
@@ -1603,7 +1603,7 @@ __b3:
   lda.z conio_line_text+1
   sbc #0
   sta.z conio_line_text+1
-  // [133] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
+  // [137] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
   sec
   lda.z conio_line_color
   sbc #$28
@@ -1611,7 +1611,7 @@ __b3:
   lda.z conio_line_color+1
   sbc #0
   sta.z conio_line_color+1
-  // [134] conio_cursor_y = -- conio_cursor_y -- vbum1=_dec_vbum1 
+  // [138] conio_cursor_y = -- conio_cursor_y -- vbum1=_dec_vbum1 
   dec conio_cursor_y
   rts
 }

@@ -31,14 +31,14 @@ initialize_grid: {
   .label initialize_grid__6 = $44
   .label initialize_grid__7 = $16
   .label r = 4
-    // [25] phi from initialize_grid to initialize_grid::@1 [phi:initialize_grid->initialize_grid::@1]
-  // [25] phi initialize_grid::i#2 = 0 [phi:initialize_grid->initialize_grid::@1#0] -- vwuz1=vwuc1 
+    // [41] phi from initialize_grid to initialize_grid::@1 [phi:initialize_grid->initialize_grid::@1]
+  // [41] phi initialize_grid::i#2 = 0 [phi:initialize_grid->initialize_grid::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i
   sta.z i+1
   // initialize_grid::@1
 __b1:
-  // [26] if(initialize_grid::i#2<(unsigned int)$20*$18) goto initialize_grid::@2 -- vwuz1_lt_vwuc1_then_la1 
+  // [42] if(initialize_grid::i#2<(unsigned int)$20*$18) goto initialize_grid::@2 -- vwuz1_lt_vwuc1_then_la1 
   lda.z i+1
   cmp #>$20*$18
   bcc __b2
@@ -48,30 +48,30 @@ __b1:
   bcc __b2
 !:
   // initialize_grid::@return
-  // [27] return 
+  // [43] return 
   rts
-  // [28] phi from initialize_grid::@1 to initialize_grid::@2 [phi:initialize_grid::@1->initialize_grid::@2]
+  // [44] phi from initialize_grid::@1 to initialize_grid::@2 [phi:initialize_grid::@1->initialize_grid::@2]
   // initialize_grid::@2
 __b2:
-  // [29] callexecute rand  -- call_var_near 
+  // [45] callexecute rand  -- call_var_near 
   jsr bacteria_rand.rand
-  // [30] initialize_grid::$1 = rand::return -- vwuz1=vwuz2 
+  // [46] initialize_grid::$1 = rand::return -- vwuz1=vwuz2 
   lda.z bacteria_rand.rand.return
   sta.z initialize_grid__1
   lda.z bacteria_rand.rand.return+1
   sta.z initialize_grid__1+1
-  // [31] initialize_grid::r#0 = initialize_grid::$1 & 3 -- vwuz1=vwuz1_band_vbuc1 
+  // [47] initialize_grid::r#0 = initialize_grid::$1 & 3 -- vwuz1=vwuz1_band_vbuc1 
   lda #3
   and.z r
   sta.z r
   lda #0
   sta.z r+1
-  // [32] if(initialize_grid::r#0==0) goto initialize_grid::@3 -- vwuz1_eq_0_then_la1 
+  // [48] if(initialize_grid::r#0==0) goto initialize_grid::@3 -- vwuz1_eq_0_then_la1 
   lda.z r
   ora.z r+1
   beq __b3
   // initialize_grid::@6
-  // [33] if(initialize_grid::r#0==1) goto initialize_grid::@4 -- vwuz1_eq_vbuc1_then_la1 
+  // [49] if(initialize_grid::r#0==1) goto initialize_grid::@4 -- vwuz1_eq_vbuc1_then_la1 
   lda.z r+1
   bne !+
   lda.z r
@@ -79,7 +79,7 @@ __b2:
   beq __b4
 !:
   // initialize_grid::@7
-  // [34] initialize_grid::$7 = grid + initialize_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [50] initialize_grid::$7 = grid + initialize_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<grid
@@ -87,23 +87,23 @@ __b2:
   lda.z i+1
   adc #>grid
   sta.z initialize_grid__7+1
-  // [35] *initialize_grid::$7 = 0 -- _deref_pbuz1=vbuc1 
+  // [51] *initialize_grid::$7 = 0 -- _deref_pbuz1=vbuc1 
   lda #0
   tay
   sta (initialize_grid__7),y
   // initialize_grid::@5
 __b5:
-  // [36] initialize_grid::i#1 = ++ initialize_grid::i#2 -- vwuz1=_inc_vwuz1 
+  // [52] initialize_grid::i#1 = ++ initialize_grid::i#2 -- vwuz1=_inc_vwuz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [25] phi from initialize_grid::@5 to initialize_grid::@1 [phi:initialize_grid::@5->initialize_grid::@1]
-  // [25] phi initialize_grid::i#2 = initialize_grid::i#1 [phi:initialize_grid::@5->initialize_grid::@1#0] -- register_copy 
+  // [41] phi from initialize_grid::@5 to initialize_grid::@1 [phi:initialize_grid::@5->initialize_grid::@1]
+  // [41] phi initialize_grid::i#2 = initialize_grid::i#1 [phi:initialize_grid::@5->initialize_grid::@1#0] -- register_copy 
   jmp __b1
   // initialize_grid::@4
 __b4:
-  // [37] initialize_grid::$6 = grid + initialize_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [53] initialize_grid::$6 = grid + initialize_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<grid
@@ -111,14 +111,14 @@ __b4:
   lda.z i+1
   adc #>grid
   sta.z initialize_grid__6+1
-  // [38] *initialize_grid::$6 = 2 -- _deref_pbuz1=vbuc1 
+  // [54] *initialize_grid::$6 = 2 -- _deref_pbuz1=vbuc1 
   lda #2
   ldy #0
   sta (initialize_grid__6),y
   jmp __b5
   // initialize_grid::@3
 __b3:
-  // [39] initialize_grid::$5 = grid + initialize_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [55] initialize_grid::$5 = grid + initialize_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<grid
@@ -126,7 +126,7 @@ __b3:
   lda.z i+1
   adc #>grid
   sta.z initialize_grid__5+1
-  // [40] *initialize_grid::$5 = 1 -- _deref_pbuz1=vbuc1 
+  // [56] *initialize_grid::$5 = 1 -- _deref_pbuz1=vbuc1 
   lda #1
   ldy #0
   sta (initialize_grid__5),y
@@ -156,32 +156,32 @@ debug_print_grid: {
   .label x = $14
   .label x1 = 4
   .label y = $12
-    // [42] phi from debug_print_grid to debug_print_grid::@1 [phi:debug_print_grid->debug_print_grid::@1]
-  // [42] phi debug_print_grid::screen_index#17 = 0 [phi:debug_print_grid->debug_print_grid::@1#0] -- vwuz1=vwuc1 
+    // [58] phi from debug_print_grid to debug_print_grid::@1 [phi:debug_print_grid->debug_print_grid::@1]
+  // [58] phi debug_print_grid::screen_index#17 = 0 [phi:debug_print_grid->debug_print_grid::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z screen_index
   sta.z screen_index+1
-  // [42] phi debug_print_grid::y#2 = 0 [phi:debug_print_grid->debug_print_grid::@1#1] -- vwuz1=vwuc1 
+  // [58] phi debug_print_grid::y#2 = 0 [phi:debug_print_grid->debug_print_grid::@1#1] -- vwuz1=vwuc1 
   sta.z y
   sta.z y+1
   // debug_print_grid::@1
 __b1:
-  // [43] if(debug_print_grid::y#2<$18) goto debug_print_grid::@2 -- vwuz1_lt_vbuc1_then_la1 
+  // [59] if(debug_print_grid::y#2<$18) goto debug_print_grid::@2 -- vwuz1_lt_vbuc1_then_la1 
   lda.z y+1
   bne !+
   lda.z y
   cmp #$18
   bcc __b7
 !:
-  // [44] phi from debug_print_grid::@1 to debug_print_grid::@14 [phi:debug_print_grid::@1->debug_print_grid::@14]
-  // [44] phi debug_print_grid::i#2 = 0 [phi:debug_print_grid::@1->debug_print_grid::@14#0] -- vwuz1=vwuc1 
+  // [60] phi from debug_print_grid::@1 to debug_print_grid::@14 [phi:debug_print_grid::@1->debug_print_grid::@14]
+  // [60] phi debug_print_grid::i#2 = 0 [phi:debug_print_grid::@1->debug_print_grid::@14#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i
   sta.z i+1
 // Copy the screen buffer to the simulated memory starting at 0x8000
   // debug_print_grid::@14
 __b14:
-  // [45] if(debug_print_grid::i#2<(unsigned int)$28*$18) goto debug_print_grid::@15 -- vwuz1_lt_vwuc1_then_la1 
+  // [61] if(debug_print_grid::i#2<(unsigned int)$28*$18) goto debug_print_grid::@15 -- vwuz1_lt_vwuc1_then_la1 
   lda.z i+1
   cmp #>$28*$18
   bcc __b15
@@ -191,11 +191,11 @@ __b14:
   bcc __b15
 !:
   // debug_print_grid::@return
-  // [46] return 
+  // [62] return 
   rts
   // debug_print_grid::@15
 __b15:
-  // [47] debug_print_grid::$16 = screen + debug_print_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [63] debug_print_grid::$16 = screen + debug_print_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<screen
@@ -203,7 +203,7 @@ __b15:
   lda.z i+1
   adc #>screen
   sta.z debug_print_grid__16+1
-  // [48] debug_print_grid::$17 = memory + debug_print_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [64] debug_print_grid::$17 = memory + debug_print_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<memory
@@ -211,37 +211,37 @@ __b15:
   lda.z i+1
   adc #>memory
   sta.z debug_print_grid__17+1
-  // [49] *debug_print_grid::$17 = *debug_print_grid::$16 -- _deref_pbuz1=_deref_pbuz2 
+  // [65] *debug_print_grid::$17 = *debug_print_grid::$16 -- _deref_pbuz1=_deref_pbuz2 
   ldy #0
   lda (debug_print_grid__16),y
   sta (debug_print_grid__17),y
-  // [50] debug_print_grid::i#1 = ++ debug_print_grid::i#2 -- vwuz1=_inc_vwuz1 
+  // [66] debug_print_grid::i#1 = ++ debug_print_grid::i#2 -- vwuz1=_inc_vwuz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [44] phi from debug_print_grid::@15 to debug_print_grid::@14 [phi:debug_print_grid::@15->debug_print_grid::@14]
-  // [44] phi debug_print_grid::i#2 = debug_print_grid::i#1 [phi:debug_print_grid::@15->debug_print_grid::@14#0] -- register_copy 
+  // [60] phi from debug_print_grid::@15 to debug_print_grid::@14 [phi:debug_print_grid::@15->debug_print_grid::@14]
+  // [60] phi debug_print_grid::i#2 = debug_print_grid::i#1 [phi:debug_print_grid::@15->debug_print_grid::@14#0] -- register_copy 
   jmp __b14
-  // [51] phi from debug_print_grid::@1 to debug_print_grid::@2 [phi:debug_print_grid::@1->debug_print_grid::@2]
+  // [67] phi from debug_print_grid::@1 to debug_print_grid::@2 [phi:debug_print_grid::@1->debug_print_grid::@2]
 __b7:
-  // [51] phi debug_print_grid::screen_index#11 = debug_print_grid::screen_index#17 [phi:debug_print_grid::@1->debug_print_grid::@2#0] -- register_copy 
-  // [51] phi debug_print_grid::x#10 = 0 [phi:debug_print_grid::@1->debug_print_grid::@2#1] -- vwuz1=vwuc1 
+  // [67] phi debug_print_grid::screen_index#11 = debug_print_grid::screen_index#17 [phi:debug_print_grid::@1->debug_print_grid::@2#0] -- register_copy 
+  // [67] phi debug_print_grid::x#10 = 0 [phi:debug_print_grid::@1->debug_print_grid::@2#1] -- vwuz1=vwuc1 
   lda #<0
   sta.z x
   sta.z x+1
   // debug_print_grid::@2
 __b2:
-  // [52] if(debug_print_grid::x#10<$20) goto debug_print_grid::@3 -- vwuz1_lt_vbuc1_then_la1 
+  // [68] if(debug_print_grid::x#10<$20) goto debug_print_grid::@3 -- vwuz1_lt_vbuc1_then_la1 
   lda.z x+1
   bne !+
   lda.z x
   cmp #$20
   bcc __b3
 !:
-  // [53] phi from debug_print_grid::@2 to debug_print_grid::@9 [phi:debug_print_grid::@2->debug_print_grid::@9]
-  // [53] phi debug_print_grid::screen_index#10 = debug_print_grid::screen_index#11 [phi:debug_print_grid::@2->debug_print_grid::@9#0] -- register_copy 
-  // [53] phi debug_print_grid::x1#2 = $20 [phi:debug_print_grid::@2->debug_print_grid::@9#1] -- vwuz1=vwuc1 
+  // [69] phi from debug_print_grid::@2 to debug_print_grid::@9 [phi:debug_print_grid::@2->debug_print_grid::@9]
+  // [69] phi debug_print_grid::screen_index#10 = debug_print_grid::screen_index#11 [phi:debug_print_grid::@2->debug_print_grid::@9#0] -- register_copy 
+  // [69] phi debug_print_grid::x1#2 = $20 [phi:debug_print_grid::@2->debug_print_grid::@9#1] -- vwuz1=vwuc1 
   lda #<$20
   sta.z x1
   lda #>$20
@@ -249,7 +249,7 @@ __b2:
 // Fill the remaining part of the screen row with spaces for alignment
   // debug_print_grid::@9
 __b9:
-  // [54] if(debug_print_grid::x1#2<$28) goto debug_print_grid::@10 -- vwuz1_lt_vbuc1_then_la1 
+  // [70] if(debug_print_grid::x1#2<$28) goto debug_print_grid::@10 -- vwuz1_lt_vbuc1_then_la1 
   lda.z x1+1
   bne !+
   lda.z x1
@@ -257,18 +257,18 @@ __b9:
   bcc __b10
 !:
   // debug_print_grid::@11
-  // [55] debug_print_grid::y#1 = ++ debug_print_grid::y#2 -- vwuz1=_inc_vwuz1 
+  // [71] debug_print_grid::y#1 = ++ debug_print_grid::y#2 -- vwuz1=_inc_vwuz1 
   inc.z y
   bne !+
   inc.z y+1
 !:
-  // [42] phi from debug_print_grid::@11 to debug_print_grid::@1 [phi:debug_print_grid::@11->debug_print_grid::@1]
-  // [42] phi debug_print_grid::screen_index#17 = debug_print_grid::screen_index#10 [phi:debug_print_grid::@11->debug_print_grid::@1#0] -- register_copy 
-  // [42] phi debug_print_grid::y#2 = debug_print_grid::y#1 [phi:debug_print_grid::@11->debug_print_grid::@1#1] -- register_copy 
+  // [58] phi from debug_print_grid::@11 to debug_print_grid::@1 [phi:debug_print_grid::@11->debug_print_grid::@1]
+  // [58] phi debug_print_grid::screen_index#17 = debug_print_grid::screen_index#10 [phi:debug_print_grid::@11->debug_print_grid::@1#0] -- register_copy 
+  // [58] phi debug_print_grid::y#2 = debug_print_grid::y#1 [phi:debug_print_grid::@11->debug_print_grid::@1#1] -- register_copy 
   jmp __b1
   // debug_print_grid::@10
 __b10:
-  // [56] if(debug_print_grid::screen_index#10>=(unsigned int)$28*$18) goto debug_print_grid::@12 -- vwuz1_ge_vwuc1_then_la1 
+  // [72] if(debug_print_grid::screen_index#10>=(unsigned int)$28*$18) goto debug_print_grid::@12 -- vwuz1_ge_vwuc1_then_la1 
   lda.z screen_index+1
   cmp #>$28*$18
   bcc !+
@@ -278,7 +278,7 @@ __b10:
   bcs __b12
 !:
   // debug_print_grid::@13
-  // [57] debug_print_grid::$15 = screen + debug_print_grid::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
+  // [73] debug_print_grid::$15 = screen + debug_print_grid::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z screen_index
   clc
   adc #<screen
@@ -286,31 +286,31 @@ __b10:
   lda.z screen_index+1
   adc #>screen
   sta.z debug_print_grid__15+1
-  // [58] *debug_print_grid::$15 = ' ' -- _deref_pbuz1=vbuc1 
+  // [74] *debug_print_grid::$15 = ' ' -- _deref_pbuz1=vbuc1 
   lda #' '
   ldy #0
   sta (debug_print_grid__15),y
-  // [59] debug_print_grid::screen_index#2 = ++ debug_print_grid::screen_index#10 -- vwuz1=_inc_vwuz1 
+  // [75] debug_print_grid::screen_index#2 = ++ debug_print_grid::screen_index#10 -- vwuz1=_inc_vwuz1 
   inc.z screen_index
   bne !+
   inc.z screen_index+1
 !:
-  // [60] phi from debug_print_grid::@10 debug_print_grid::@13 to debug_print_grid::@12 [phi:debug_print_grid::@10/debug_print_grid::@13->debug_print_grid::@12]
-  // [60] phi debug_print_grid::screen_index#13 = debug_print_grid::screen_index#10 [phi:debug_print_grid::@10/debug_print_grid::@13->debug_print_grid::@12#0] -- register_copy 
+  // [76] phi from debug_print_grid::@10 debug_print_grid::@13 to debug_print_grid::@12 [phi:debug_print_grid::@10/debug_print_grid::@13->debug_print_grid::@12]
+  // [76] phi debug_print_grid::screen_index#13 = debug_print_grid::screen_index#10 [phi:debug_print_grid::@10/debug_print_grid::@13->debug_print_grid::@12#0] -- register_copy 
   // debug_print_grid::@12
 __b12:
-  // [61] debug_print_grid::x1#1 = ++ debug_print_grid::x1#2 -- vwuz1=_inc_vwuz1 
+  // [77] debug_print_grid::x1#1 = ++ debug_print_grid::x1#2 -- vwuz1=_inc_vwuz1 
   inc.z x1
   bne !+
   inc.z x1+1
 !:
-  // [53] phi from debug_print_grid::@12 to debug_print_grid::@9 [phi:debug_print_grid::@12->debug_print_grid::@9]
-  // [53] phi debug_print_grid::screen_index#10 = debug_print_grid::screen_index#13 [phi:debug_print_grid::@12->debug_print_grid::@9#0] -- register_copy 
-  // [53] phi debug_print_grid::x1#2 = debug_print_grid::x1#1 [phi:debug_print_grid::@12->debug_print_grid::@9#1] -- register_copy 
+  // [69] phi from debug_print_grid::@12 to debug_print_grid::@9 [phi:debug_print_grid::@12->debug_print_grid::@9]
+  // [69] phi debug_print_grid::screen_index#10 = debug_print_grid::screen_index#13 [phi:debug_print_grid::@12->debug_print_grid::@9#0] -- register_copy 
+  // [69] phi debug_print_grid::x1#2 = debug_print_grid::x1#1 [phi:debug_print_grid::@12->debug_print_grid::@9#1] -- register_copy 
   jmp __b9
   // debug_print_grid::@3
 __b3:
-  // [62] debug_print_grid::$2 = debug_print_grid::y#2 << 5 -- vwuz1=vwuz2_rol_5 
+  // [78] debug_print_grid::$2 = debug_print_grid::y#2 << 5 -- vwuz1=vwuz2_rol_5 
   lda.z y
   asl
   sta.z debug_print_grid__2
@@ -325,7 +325,7 @@ __b3:
   rol.z debug_print_grid__2+1
   asl.z debug_print_grid__2
   rol.z debug_print_grid__2+1
-  // [63] debug_print_grid::index#0 = debug_print_grid::$2 + debug_print_grid::x#10 -- vwuz1=vwuz1_plus_vwuz2 
+  // [79] debug_print_grid::index#0 = debug_print_grid::$2 + debug_print_grid::x#10 -- vwuz1=vwuz1_plus_vwuz2 
   clc
   lda.z index
   adc.z x
@@ -333,7 +333,7 @@ __b3:
   lda.z index+1
   adc.z x+1
   sta.z index+1
-  // [64] debug_print_grid::$12 = grid + debug_print_grid::index#0 -- pbuz1=pbuc1_plus_vwuz2 
+  // [80] debug_print_grid::$12 = grid + debug_print_grid::index#0 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z index
   clc
   adc #<grid
@@ -341,13 +341,13 @@ __b3:
   lda.z index+1
   adc #>grid
   sta.z debug_print_grid__12+1
-  // [65] if(*debug_print_grid::$12==1) goto debug_print_grid::@5 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [81] if(*debug_print_grid::$12==1) goto debug_print_grid::@5 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #1
   ldy #0
   cmp (debug_print_grid__12),y
   beq __b8
   // debug_print_grid::@7
-  // [66] debug_print_grid::$13 = grid + debug_print_grid::index#0 -- pbuz1=pbuc1_plus_vwuz1 
+  // [82] debug_print_grid::$13 = grid + debug_print_grid::index#0 -- pbuz1=pbuc1_plus_vwuz1 
   lda.z debug_print_grid__13
   clc
   adc #<grid
@@ -355,28 +355,28 @@ __b3:
   lda.z debug_print_grid__13+1
   adc #>grid
   sta.z debug_print_grid__13+1
-  // [67] if(*debug_print_grid::$13==2) goto debug_print_grid::@4 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [83] if(*debug_print_grid::$13==2) goto debug_print_grid::@4 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #2
   cmp (debug_print_grid__13),y
   beq __b4
-  // [69] phi from debug_print_grid::@7 to debug_print_grid::@5 [phi:debug_print_grid::@7->debug_print_grid::@5]
-  // [69] phi debug_print_grid::c#4 = '.' [phi:debug_print_grid::@7->debug_print_grid::@5#0] -- vbuxx=vbuc1 
+  // [85] phi from debug_print_grid::@7 to debug_print_grid::@5 [phi:debug_print_grid::@7->debug_print_grid::@5]
+  // [85] phi debug_print_grid::c#4 = '.' [phi:debug_print_grid::@7->debug_print_grid::@5#0] -- vbuxx=vbuc1 
   ldx #'.'
   jmp __b5
-  // [68] phi from debug_print_grid::@7 to debug_print_grid::@4 [phi:debug_print_grid::@7->debug_print_grid::@4]
+  // [84] phi from debug_print_grid::@7 to debug_print_grid::@4 [phi:debug_print_grid::@7->debug_print_grid::@4]
   // debug_print_grid::@4
 __b4:
-  // [69] phi from debug_print_grid::@4 to debug_print_grid::@5 [phi:debug_print_grid::@4->debug_print_grid::@5]
-  // [69] phi debug_print_grid::c#4 = 'x' [phi:debug_print_grid::@4->debug_print_grid::@5#0] -- vbuxx=vbuc1 
+  // [85] phi from debug_print_grid::@4 to debug_print_grid::@5 [phi:debug_print_grid::@4->debug_print_grid::@5]
+  // [85] phi debug_print_grid::c#4 = 'x' [phi:debug_print_grid::@4->debug_print_grid::@5#0] -- vbuxx=vbuc1 
   ldx #'x'
   jmp __b5
-  // [69] phi from debug_print_grid::@3 to debug_print_grid::@5 [phi:debug_print_grid::@3->debug_print_grid::@5]
+  // [85] phi from debug_print_grid::@3 to debug_print_grid::@5 [phi:debug_print_grid::@3->debug_print_grid::@5]
 __b8:
-  // [69] phi debug_print_grid::c#4 = 'o' [phi:debug_print_grid::@3->debug_print_grid::@5#0] -- vbuxx=vbuc1 
+  // [85] phi debug_print_grid::c#4 = 'o' [phi:debug_print_grid::@3->debug_print_grid::@5#0] -- vbuxx=vbuc1 
   ldx #'o'
   // debug_print_grid::@5
 __b5:
-  // [70] if(debug_print_grid::screen_index#11>=(unsigned int)$28*$18) goto debug_print_grid::@6 -- vwuz1_ge_vwuc1_then_la1 
+  // [86] if(debug_print_grid::screen_index#11>=(unsigned int)$28*$18) goto debug_print_grid::@6 -- vwuz1_ge_vwuc1_then_la1 
   lda.z screen_index+1
   cmp #>$28*$18
   bcc !+
@@ -386,7 +386,7 @@ __b5:
   bcs __b6
 !:
   // debug_print_grid::@8
-  // [71] debug_print_grid::$14 = screen + debug_print_grid::screen_index#11 -- pbuz1=pbuc1_plus_vwuz2 
+  // [87] debug_print_grid::$14 = screen + debug_print_grid::screen_index#11 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z screen_index
   clc
   adc #<screen
@@ -394,27 +394,27 @@ __b5:
   lda.z screen_index+1
   adc #>screen
   sta.z debug_print_grid__14+1
-  // [72] *debug_print_grid::$14 = debug_print_grid::c#4 -- _deref_pbuz1=vbuxx 
+  // [88] *debug_print_grid::$14 = debug_print_grid::c#4 -- _deref_pbuz1=vbuxx 
   txa
   ldy #0
   sta (debug_print_grid__14),y
-  // [73] debug_print_grid::screen_index#1 = ++ debug_print_grid::screen_index#11 -- vwuz1=_inc_vwuz1 
+  // [89] debug_print_grid::screen_index#1 = ++ debug_print_grid::screen_index#11 -- vwuz1=_inc_vwuz1 
   inc.z screen_index
   bne !+
   inc.z screen_index+1
 !:
-  // [74] phi from debug_print_grid::@5 debug_print_grid::@8 to debug_print_grid::@6 [phi:debug_print_grid::@5/debug_print_grid::@8->debug_print_grid::@6]
-  // [74] phi debug_print_grid::screen_index#16 = debug_print_grid::screen_index#11 [phi:debug_print_grid::@5/debug_print_grid::@8->debug_print_grid::@6#0] -- register_copy 
+  // [90] phi from debug_print_grid::@5 debug_print_grid::@8 to debug_print_grid::@6 [phi:debug_print_grid::@5/debug_print_grid::@8->debug_print_grid::@6]
+  // [90] phi debug_print_grid::screen_index#16 = debug_print_grid::screen_index#11 [phi:debug_print_grid::@5/debug_print_grid::@8->debug_print_grid::@6#0] -- register_copy 
   // debug_print_grid::@6
 __b6:
-  // [75] debug_print_grid::x#1 = ++ debug_print_grid::x#10 -- vwuz1=_inc_vwuz1 
+  // [91] debug_print_grid::x#1 = ++ debug_print_grid::x#10 -- vwuz1=_inc_vwuz1 
   inc.z x
   bne !+
   inc.z x+1
 !:
-  // [51] phi from debug_print_grid::@6 to debug_print_grid::@2 [phi:debug_print_grid::@6->debug_print_grid::@2]
-  // [51] phi debug_print_grid::screen_index#11 = debug_print_grid::screen_index#16 [phi:debug_print_grid::@6->debug_print_grid::@2#0] -- register_copy 
-  // [51] phi debug_print_grid::x#10 = debug_print_grid::x#1 [phi:debug_print_grid::@6->debug_print_grid::@2#1] -- register_copy 
+  // [67] phi from debug_print_grid::@6 to debug_print_grid::@2 [phi:debug_print_grid::@6->debug_print_grid::@2]
+  // [67] phi debug_print_grid::screen_index#11 = debug_print_grid::screen_index#16 [phi:debug_print_grid::@6->debug_print_grid::@2#0] -- register_copy 
+  // [67] phi debug_print_grid::x#10 = debug_print_grid::x#1 [phi:debug_print_grid::@6->debug_print_grid::@2#1] -- register_copy 
   jmp __b2
 }
 
@@ -430,7 +430,7 @@ wrap_y: {
 
   .label return = 4
   .label y = 4
-    // [183] if(wrap_y::y#0<$18) goto wrap_y::@return -- vwuz1_lt_vbuc1_then_la1 
+    // [199] if(wrap_y::y#0<$18) goto wrap_y::@return -- vwuz1_lt_vbuc1_then_la1 
   lda.z y+1
   bne !+
   lda.z y
@@ -438,7 +438,7 @@ wrap_y: {
   bcc __breturn
 !:
   // wrap_y::@1
-  // [184] wrap_y::return#1 = wrap_y::y#0 - $18 -- vwuz1=vwuz1_minus_vbuc1 
+  // [200] wrap_y::return#1 = wrap_y::y#0 - $18 -- vwuz1=vwuz1_minus_vbuc1 
   sec
   lda.z return
   sbc #$18
@@ -446,11 +446,11 @@ wrap_y: {
   lda.z return+1
   sbc #0
   sta.z return+1
-  // [185] phi from wrap_y wrap_y::@1 to wrap_y::@return [phi:wrap_y/wrap_y::@1->wrap_y::@return]
-  // [185] phi wrap_y::return#2 = wrap_y::y#0 [phi:wrap_y/wrap_y::@1->wrap_y::@return#0] -- register_copy 
+  // [201] phi from wrap_y wrap_y::@1 to wrap_y::@return [phi:wrap_y/wrap_y::@1->wrap_y::@return]
+  // [201] phi wrap_y::return#2 = wrap_y::y#0 [phi:wrap_y/wrap_y::@1->wrap_y::@return#0] -- register_copy 
   // wrap_y::@return
 __breturn:
-  // [186] return 
+  // [202] return 
   rts
 }
 
@@ -479,13 +479,13 @@ count_neighbors: {
   .label return = $e
   .label x = $18
   .label y = $1a
-    // [155] count_neighbors::x#0 = count_neighbors::index#0 & $20-1 -- vwuz1=vwuz2_band_vbuc1 
+    // [171] count_neighbors::x#0 = count_neighbors::index#0 & $20-1 -- vwuz1=vwuz2_band_vbuc1 
   lda #$20-1
   and.z index
   sta.z x
   lda #0
   sta.z x+1
-  // [156] count_neighbors::y#0 = count_neighbors::index#0 >> 5 -- vwuz1=vwuz2_ror_5 
+  // [172] count_neighbors::y#0 = count_neighbors::index#0 >> 5 -- vwuz1=vwuz2_ror_5 
   lda.z index+1
   lsr
   sta.z y+1
@@ -500,17 +500,17 @@ count_neighbors: {
   ror.z y
   lsr.z y+1
   ror.z y
-  // [157] phi from count_neighbors to count_neighbors::@1 [phi:count_neighbors->count_neighbors::@1]
-  // [157] phi count_neighbors::count#10 = 0 [phi:count_neighbors->count_neighbors::@1#0] -- vwuz1=vwuc1 
+  // [173] phi from count_neighbors to count_neighbors::@1 [phi:count_neighbors->count_neighbors::@1]
+  // [173] phi count_neighbors::count#10 = 0 [phi:count_neighbors->count_neighbors::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z count
   sta.z count+1
-  // [157] phi count_neighbors::i#2 = 0 [phi:count_neighbors->count_neighbors::@1#1] -- vwsz1=vwsc1 
+  // [173] phi count_neighbors::i#2 = 0 [phi:count_neighbors->count_neighbors::@1#1] -- vwsz1=vwsc1 
   sta.z i
   sta.z i+1
   // count_neighbors::@1
 __b1:
-  // [158] if(count_neighbors::i#2<3) goto count_neighbors::@2 -- vwsz1_lt_vwuc1_then_la1 
+  // [174] if(count_neighbors::i#2<3) goto count_neighbors::@2 -- vwsz1_lt_vwuc1_then_la1 
   lda.z i+1
   bmi __b4
   cmp #>3
@@ -521,18 +521,18 @@ __b1:
   bcc __b4
 !:
   // count_neighbors::@return
-  // [159] return 
+  // [175] return 
   rts
-  // [160] phi from count_neighbors::@1 to count_neighbors::@2 [phi:count_neighbors::@1->count_neighbors::@2]
+  // [176] phi from count_neighbors::@1 to count_neighbors::@2 [phi:count_neighbors::@1->count_neighbors::@2]
 __b4:
-  // [160] phi count_neighbors::count#3 = count_neighbors::count#10 [phi:count_neighbors::@1->count_neighbors::@2#0] -- register_copy 
-  // [160] phi count_neighbors::j#2 = 0 [phi:count_neighbors::@1->count_neighbors::@2#1] -- vwsz1=vwsc1 
+  // [176] phi count_neighbors::count#3 = count_neighbors::count#10 [phi:count_neighbors::@1->count_neighbors::@2#0] -- register_copy 
+  // [176] phi count_neighbors::j#2 = 0 [phi:count_neighbors::@1->count_neighbors::@2#1] -- vwsz1=vwsc1 
   lda #<0
   sta.z j
   sta.z j+1
   // count_neighbors::@2
 __b2:
-  // [161] if(count_neighbors::j#2<3) goto count_neighbors::@3 -- vwsz1_lt_vwuc1_then_la1 
+  // [177] if(count_neighbors::j#2<3) goto count_neighbors::@3 -- vwsz1_lt_vwuc1_then_la1 
   lda.z j+1
   bmi __b3
   cmp #>3
@@ -543,18 +543,18 @@ __b2:
   bcc __b3
 !:
   // count_neighbors::@4
-  // [162] count_neighbors::i#1 = ++ count_neighbors::i#2 -- vwsz1=_inc_vwsz1 
+  // [178] count_neighbors::i#1 = ++ count_neighbors::i#2 -- vwsz1=_inc_vwsz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [157] phi from count_neighbors::@4 to count_neighbors::@1 [phi:count_neighbors::@4->count_neighbors::@1]
-  // [157] phi count_neighbors::count#10 = count_neighbors::count#3 [phi:count_neighbors::@4->count_neighbors::@1#0] -- register_copy 
-  // [157] phi count_neighbors::i#2 = count_neighbors::i#1 [phi:count_neighbors::@4->count_neighbors::@1#1] -- register_copy 
+  // [173] phi from count_neighbors::@4 to count_neighbors::@1 [phi:count_neighbors::@4->count_neighbors::@1]
+  // [173] phi count_neighbors::count#10 = count_neighbors::count#3 [phi:count_neighbors::@4->count_neighbors::@1#0] -- register_copy 
+  // [173] phi count_neighbors::i#2 = count_neighbors::i#1 [phi:count_neighbors::@4->count_neighbors::@1#1] -- register_copy 
   jmp __b1
   // count_neighbors::@3
 __b3:
-  // [163] if(count_neighbors::i#2!=1) goto count_neighbors::@5 -- vwsz1_neq_vwuc1_then_la1 
+  // [179] if(count_neighbors::i#2!=1) goto count_neighbors::@5 -- vwsz1_neq_vwuc1_then_la1 
   lda.z i+1
   cmp #>1
   bne __b5
@@ -562,7 +562,7 @@ __b3:
   cmp #<1
   bne __b5
   // count_neighbors::@9
-  // [164] if(count_neighbors::j#2==1) goto count_neighbors::@6 -- vwsz1_eq_vwsc1_then_la1 
+  // [180] if(count_neighbors::j#2==1) goto count_neighbors::@6 -- vwsz1_eq_vwsc1_then_la1 
   lda.z j
   cmp #<1
   bne !+
@@ -572,7 +572,7 @@ __b3:
 !:
   // count_neighbors::@5
 __b5:
-  // [165] count_neighbors::$9 = count_neighbors::x#0 + count_neighbors::i#2 -- vwuz1=vwuz2_plus_vwsz3 
+  // [181] count_neighbors::$9 = count_neighbors::x#0 + count_neighbors::i#2 -- vwuz1=vwuz2_plus_vwsz3 
   lda.z x
   clc
   adc.z i
@@ -580,7 +580,7 @@ __b5:
   lda.z x+1
   adc.z i+1
   sta.z count_neighbors__9+1
-  // [166] count_neighbors::$10 = count_neighbors::$9 + -1+$20 -- vwuz1=vwuz1_plus_vbuc1 
+  // [182] count_neighbors::$10 = count_neighbors::$9 + -1+$20 -- vwuz1=vwuz1_plus_vbuc1 
   lda #-1+$20
   clc
   adc.z count_neighbors__10
@@ -588,13 +588,13 @@ __b5:
   bcc !+
   inc.z count_neighbors__10+1
 !:
-  // [167] count_neighbors::nx#0 = count_neighbors::$10 & $20-1 -- vwuz1=vwuz1_band_vbuc1 
+  // [183] count_neighbors::nx#0 = count_neighbors::$10 & $20-1 -- vwuz1=vwuz1_band_vbuc1 
   lda #$20-1
   and.z nx
   sta.z nx
   lda #0
   sta.z nx+1
-  // [168] count_neighbors::$13 = count_neighbors::y#0 + count_neighbors::j#2 -- vwuz1=vwuz2_plus_vwsz3 
+  // [184] count_neighbors::$13 = count_neighbors::y#0 + count_neighbors::j#2 -- vwuz1=vwuz2_plus_vwsz3 
   lda.z y
   clc
   adc.z j
@@ -602,7 +602,7 @@ __b5:
   lda.z y+1
   adc.z j+1
   sta.z count_neighbors__13+1
-  // [169] wrap_y::y#0 = count_neighbors::$13 + -1+$18 -- vwuz1=vwuz1_plus_vbuc1 
+  // [185] wrap_y::y#0 = count_neighbors::$13 + -1+$18 -- vwuz1=vwuz1_plus_vbuc1 
   lda #-1+$18
   clc
   adc.z wrap_y.y
@@ -610,12 +610,12 @@ __b5:
   bcc !+
   inc.z wrap_y.y+1
 !:
-  // [170] call wrap_y
+  // [186] call wrap_y
   jsr wrap_y
-  // [171] wrap_y::return#3 = wrap_y::return#2
+  // [187] wrap_y::return#3 = wrap_y::return#2
   // count_neighbors::@8
-  // [172] count_neighbors::ny#0 = wrap_y::return#3
-  // [173] count_neighbors::$16 = count_neighbors::ny#0 << 5 -- vwuz1=vwuz1_rol_5 
+  // [188] count_neighbors::ny#0 = wrap_y::return#3
+  // [189] count_neighbors::$16 = count_neighbors::ny#0 << 5 -- vwuz1=vwuz1_rol_5 
   asl.z count_neighbors__16
   rol.z count_neighbors__16+1
   asl.z count_neighbors__16
@@ -626,7 +626,7 @@ __b5:
   rol.z count_neighbors__16+1
   asl.z count_neighbors__16
   rol.z count_neighbors__16+1
-  // [174] count_neighbors::neighbor_index#0 = count_neighbors::$16 + count_neighbors::nx#0 -- vwuz1=vwuz2_plus_vwuz1 
+  // [190] count_neighbors::neighbor_index#0 = count_neighbors::$16 + count_neighbors::nx#0 -- vwuz1=vwuz2_plus_vwuz1 
   clc
   lda.z neighbor_index
   adc.z count_neighbors__16
@@ -634,7 +634,7 @@ __b5:
   lda.z neighbor_index+1
   adc.z count_neighbors__16+1
   sta.z neighbor_index+1
-  // [175] count_neighbors::$23 = grid + count_neighbors::neighbor_index#0 -- pbuz1=pbuc1_plus_vwuz1 
+  // [191] count_neighbors::$23 = grid + count_neighbors::neighbor_index#0 -- pbuz1=pbuc1_plus_vwuz1 
   lda.z count_neighbors__23
   clc
   adc #<grid
@@ -642,35 +642,35 @@ __b5:
   lda.z count_neighbors__23+1
   adc #>grid
   sta.z count_neighbors__23+1
-  // [176] if(*count_neighbors::$23==1) goto count_neighbors::@7 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [192] if(*count_neighbors::$23==1) goto count_neighbors::@7 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #1
   ldy #0
   cmp (count_neighbors__23),y
   beq __b7
   // count_neighbors::@10
-  // [177] if(*count_neighbors::$23!=2) goto count_neighbors::@6 -- _deref_pbuz1_neq_vbuc1_then_la1 
+  // [193] if(*count_neighbors::$23!=2) goto count_neighbors::@6 -- _deref_pbuz1_neq_vbuc1_then_la1 
   lda (count_neighbors__23),y
   cmp #2
   bne __b6
   // count_neighbors::@7
 __b7:
-  // [178] count_neighbors::count#1 = ++ count_neighbors::count#3 -- vwuz1=_inc_vwuz1 
+  // [194] count_neighbors::count#1 = ++ count_neighbors::count#3 -- vwuz1=_inc_vwuz1 
   inc.z count
   bne !+
   inc.z count+1
 !:
-  // [179] phi from count_neighbors::@10 count_neighbors::@7 count_neighbors::@9 to count_neighbors::@6 [phi:count_neighbors::@10/count_neighbors::@7/count_neighbors::@9->count_neighbors::@6]
-  // [179] phi count_neighbors::count#11 = count_neighbors::count#3 [phi:count_neighbors::@10/count_neighbors::@7/count_neighbors::@9->count_neighbors::@6#0] -- register_copy 
+  // [195] phi from count_neighbors::@10 count_neighbors::@7 count_neighbors::@9 to count_neighbors::@6 [phi:count_neighbors::@10/count_neighbors::@7/count_neighbors::@9->count_neighbors::@6]
+  // [195] phi count_neighbors::count#11 = count_neighbors::count#3 [phi:count_neighbors::@10/count_neighbors::@7/count_neighbors::@9->count_neighbors::@6#0] -- register_copy 
   // count_neighbors::@6
 __b6:
-  // [180] count_neighbors::j#1 = ++ count_neighbors::j#2 -- vwsz1=_inc_vwsz1 
+  // [196] count_neighbors::j#1 = ++ count_neighbors::j#2 -- vwsz1=_inc_vwsz1 
   inc.z j
   bne !+
   inc.z j+1
 !:
-  // [160] phi from count_neighbors::@6 to count_neighbors::@2 [phi:count_neighbors::@6->count_neighbors::@2]
-  // [160] phi count_neighbors::count#3 = count_neighbors::count#11 [phi:count_neighbors::@6->count_neighbors::@2#0] -- register_copy 
-  // [160] phi count_neighbors::j#2 = count_neighbors::j#1 [phi:count_neighbors::@6->count_neighbors::@2#1] -- register_copy 
+  // [176] phi from count_neighbors::@6 to count_neighbors::@2 [phi:count_neighbors::@6->count_neighbors::@2]
+  // [176] phi count_neighbors::count#3 = count_neighbors::count#11 [phi:count_neighbors::@6->count_neighbors::@2#0] -- register_copy 
+  // [176] phi count_neighbors::j#2 = count_neighbors::j#1 [phi:count_neighbors::@6->count_neighbors::@2#1] -- register_copy 
   jmp __b2
 }
 
@@ -688,14 +688,14 @@ apply_rules: {
   .label apply_rules__11 = $40
   .label i = $14
   .label live_neighbors = $e
-    // [88] phi from apply_rules to apply_rules::@1 [phi:apply_rules->apply_rules::@1]
-  // [88] phi apply_rules::i#2 = 0 [phi:apply_rules->apply_rules::@1#0] -- vwuz1=vwuc1 
+    // [104] phi from apply_rules to apply_rules::@1 [phi:apply_rules->apply_rules::@1]
+  // [104] phi apply_rules::i#2 = 0 [phi:apply_rules->apply_rules::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i
   sta.z i+1
   // apply_rules::@1
 __b1:
-  // [89] if(apply_rules::i#2<(unsigned int)$20*$18) goto apply_rules::@2 -- vwuz1_lt_vwuc1_then_la1 
+  // [105] if(apply_rules::i#2<(unsigned int)$20*$18) goto apply_rules::@2 -- vwuz1_lt_vwuc1_then_la1 
   lda.z i+1
   cmp #>$20*$18
   bcc __b2
@@ -705,17 +705,17 @@ __b1:
   bcc __b2
 !:
   // apply_rules::@return
-  // [90] return 
+  // [106] return 
   rts
   // apply_rules::@2
 __b2:
-  // [91] count_neighbors::index#0 = apply_rules::i#2
-  // [92] call count_neighbors
+  // [107] count_neighbors::index#0 = apply_rules::i#2
+  // [108] call count_neighbors
   jsr count_neighbors
-  // [93] count_neighbors::return#2 = count_neighbors::count#10
+  // [109] count_neighbors::return#2 = count_neighbors::count#10
   // apply_rules::@6
-  // [94] apply_rules::live_neighbors#0 = count_neighbors::return#2
-  // [95] apply_rules::$10 = grid + apply_rules::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [110] apply_rules::live_neighbors#0 = count_neighbors::return#2
+  // [111] apply_rules::$10 = grid + apply_rules::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<grid
@@ -723,18 +723,18 @@ __b2:
   lda.z i+1
   adc #>grid
   sta.z apply_rules__10+1
-  // [96] if(*apply_rules::$10==1) goto apply_rules::@3 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [112] if(*apply_rules::$10==1) goto apply_rules::@3 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #1
   ldy #0
   cmp (apply_rules__10),y
   beq __b3
   // apply_rules::@8
-  // [97] if(*apply_rules::$10==2) goto apply_rules::@3 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [113] if(*apply_rules::$10==2) goto apply_rules::@3 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #2
   cmp (apply_rules__10),y
   beq __b3
   // apply_rules::@5
-  // [98] apply_rules::$11 = new_grid + apply_rules::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [114] apply_rules::$11 = new_grid + apply_rules::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<new_grid
@@ -742,81 +742,81 @@ __b2:
   lda.z i+1
   adc #>new_grid
   sta.z apply_rules__11+1
-  // [99] *apply_rules::$11 = 0 -- _deref_pbuz1=vbuc1 
+  // [115] *apply_rules::$11 = 0 -- _deref_pbuz1=vbuc1 
   tya
   tay
   sta (apply_rules__11),y
-  // [100] reproduction::grid = grid -- pbuz1=pbuc1 
+  // [116] reproduction::grid = grid -- pbuz1=pbuc1 
   lda #<grid
   sta.z bacteria_reproduction.reproduction.grid
   lda #>grid
   sta.z bacteria_reproduction.reproduction.grid+1
-  // [101] reproduction::new_grid = new_grid -- pbuz1=pbuc1 
+  // [117] reproduction::new_grid = new_grid -- pbuz1=pbuc1 
   lda #<new_grid
   sta.z bacteria_reproduction.reproduction.new_grid
   lda #>new_grid
   sta.z bacteria_reproduction.reproduction.new_grid+1
-  // [102] reproduction::index = apply_rules::i#2 -- vwuz1=vwuz2 
+  // [118] reproduction::index = apply_rules::i#2 -- vwuz1=vwuz2 
   lda.z i
   sta.z bacteria_reproduction.reproduction.index
   lda.z i+1
   sta.z bacteria_reproduction.reproduction.index+1
-  // [103] reproduction::live_neighbors = apply_rules::live_neighbors#0 -- vwuz1=vwuz2 
+  // [119] reproduction::live_neighbors = apply_rules::live_neighbors#0 -- vwuz1=vwuz2 
   lda.z live_neighbors
   sta.z bacteria_reproduction.reproduction.live_neighbors
   lda.z live_neighbors+1
   sta.z bacteria_reproduction.reproduction.live_neighbors+1
-  // [104] callexecute reproduction  -- call_var_near 
+  // [120] callexecute reproduction  -- call_var_near 
   jsr bacteria_reproduction.reproduction
   // apply_rules::@4
 __b4:
-  // [105] apply_rules::i#1 = ++ apply_rules::i#2 -- vwuz1=_inc_vwuz1 
+  // [121] apply_rules::i#1 = ++ apply_rules::i#2 -- vwuz1=_inc_vwuz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [88] phi from apply_rules::@4 to apply_rules::@1 [phi:apply_rules::@4->apply_rules::@1]
-  // [88] phi apply_rules::i#2 = apply_rules::i#1 [phi:apply_rules::@4->apply_rules::@1#0] -- register_copy 
+  // [104] phi from apply_rules::@4 to apply_rules::@1 [phi:apply_rules::@4->apply_rules::@1]
+  // [104] phi apply_rules::i#2 = apply_rules::i#1 [phi:apply_rules::@4->apply_rules::@1#0] -- register_copy 
   jmp __b1
   // apply_rules::@3
 __b3:
-  // [106] basic_survival::grid = grid -- pbuz1=pbuc1 
+  // [122] basic_survival::grid = grid -- pbuz1=pbuc1 
   lda #<grid
   sta.z bacteria_survival.basic_survival.grid
   lda #>grid
   sta.z bacteria_survival.basic_survival.grid+1
-  // [107] basic_survival::new_grid = new_grid -- pbuz1=pbuc1 
+  // [123] basic_survival::new_grid = new_grid -- pbuz1=pbuc1 
   lda #<new_grid
   sta.z bacteria_survival.basic_survival.new_grid
   lda #>new_grid
   sta.z bacteria_survival.basic_survival.new_grid+1
-  // [108] basic_survival::index = apply_rules::i#2 -- vwuz1=vwuz2 
+  // [124] basic_survival::index = apply_rules::i#2 -- vwuz1=vwuz2 
   lda.z i
   sta.z bacteria_survival.basic_survival.index
   lda.z i+1
   sta.z bacteria_survival.basic_survival.index+1
-  // [109] basic_survival::live_neighbors = apply_rules::live_neighbors#0 -- vwuz1=vwuz2 
+  // [125] basic_survival::live_neighbors = apply_rules::live_neighbors#0 -- vwuz1=vwuz2 
   lda.z live_neighbors
   sta.z bacteria_survival.basic_survival.live_neighbors
   lda.z live_neighbors+1
   sta.z bacteria_survival.basic_survival.live_neighbors+1
-  // [110] callexecute basic_survival  -- call_var_near 
+  // [126] callexecute basic_survival  -- call_var_near 
   jsr bacteria_survival.basic_survival
-  // [111] call environmental_influence
-  // [181] phi from apply_rules::@3 to environmental_influence [phi:apply_rules::@3->environmental_influence]
+  // [127] call environmental_influence
+  // [197] phi from apply_rules::@3 to environmental_influence [phi:apply_rules::@3->environmental_influence]
   jsr bacteria_environmental.environmental_influence
   // apply_rules::@7
-  // [112] mutation::new_grid = new_grid -- pbuz1=pbuc1 
+  // [128] mutation::new_grid = new_grid -- pbuz1=pbuc1 
   lda #<new_grid
   sta.z bacteria_mutation.mutation.new_grid
   lda #>new_grid
   sta.z bacteria_mutation.mutation.new_grid+1
-  // [113] mutation::index = apply_rules::i#2 -- vwuz1=vwuz2 
+  // [129] mutation::index = apply_rules::i#2 -- vwuz1=vwuz2 
   lda.z i
   sta.z bacteria_mutation.mutation.index
   lda.z i+1
   sta.z bacteria_mutation.mutation.index+1
-  // [114] callexecute mutation  -- call_var_near 
+  // [130] callexecute mutation  -- call_var_near 
   jsr bacteria_mutation.mutation
   jmp __b4
 }
@@ -834,14 +834,14 @@ update_grid: {
   .label i = $e
   .label update_grid__1 = $18
   .label update_grid__2 = $14
-    // [116] phi from update_grid to update_grid::@1 [phi:update_grid->update_grid::@1]
-  // [116] phi update_grid::i#2 = 0 [phi:update_grid->update_grid::@1#0] -- vwuz1=vwuc1 
+    // [132] phi from update_grid to update_grid::@1 [phi:update_grid->update_grid::@1]
+  // [132] phi update_grid::i#2 = 0 [phi:update_grid->update_grid::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i
   sta.z i+1
   // update_grid::@1
 __b1:
-  // [117] if(update_grid::i#2<(unsigned int)$20*$18) goto update_grid::@2 -- vwuz1_lt_vwuc1_then_la1 
+  // [133] if(update_grid::i#2<(unsigned int)$20*$18) goto update_grid::@2 -- vwuz1_lt_vwuc1_then_la1 
   lda.z i+1
   cmp #>$20*$18
   bcc __b2
@@ -851,11 +851,11 @@ __b1:
   bcc __b2
 !:
   // update_grid::@return
-  // [118] return 
+  // [134] return 
   rts
   // update_grid::@2
 __b2:
-  // [119] update_grid::$1 = new_grid + update_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [135] update_grid::$1 = new_grid + update_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<new_grid
@@ -863,7 +863,7 @@ __b2:
   lda.z i+1
   adc #>new_grid
   sta.z update_grid__1+1
-  // [120] update_grid::$2 = grid + update_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [136] update_grid::$2 = grid + update_grid::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<grid
@@ -871,17 +871,17 @@ __b2:
   lda.z i+1
   adc #>grid
   sta.z update_grid__2+1
-  // [121] *update_grid::$2 = *update_grid::$1 -- _deref_pbuz1=_deref_pbuz2 
+  // [137] *update_grid::$2 = *update_grid::$1 -- _deref_pbuz1=_deref_pbuz2 
   ldy #0
   lda (update_grid__1),y
   sta (update_grid__2),y
-  // [122] update_grid::i#1 = ++ update_grid::i#2 -- vwuz1=_inc_vwuz1 
+  // [138] update_grid::i#1 = ++ update_grid::i#2 -- vwuz1=_inc_vwuz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [116] phi from update_grid::@2 to update_grid::@1 [phi:update_grid::@2->update_grid::@1]
-  // [116] phi update_grid::i#2 = update_grid::i#1 [phi:update_grid::@2->update_grid::@1#0] -- register_copy 
+  // [132] phi from update_grid::@2 to update_grid::@1 [phi:update_grid::@2->update_grid::@1]
+  // [132] phi update_grid::i#2 = update_grid::i#1 [phi:update_grid::@2->update_grid::@1#0] -- register_copy 
   jmp __b1
 }
 
@@ -908,15 +908,15 @@ render_screen: {
   .label render_screen__9 = $10
   .label screen_index = $16
   .label y = $46
-    // [124] phi from render_screen to render_screen::@1 [phi:render_screen->render_screen::@1]
-  // [124] phi render_screen::i#2 = 0 [phi:render_screen->render_screen::@1#0] -- vwuz1=vwuc1 
+    // [140] phi from render_screen to render_screen::@1 [phi:render_screen->render_screen::@1]
+  // [140] phi render_screen::i#2 = 0 [phi:render_screen->render_screen::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i
   sta.z i+1
 // Clear the screen buffer
   // render_screen::@1
 __b1:
-  // [125] if(render_screen::i#2<(unsigned int)$28*$18) goto render_screen::@2 -- vwuz1_lt_vwuc1_then_la1 
+  // [141] if(render_screen::i#2<(unsigned int)$28*$18) goto render_screen::@2 -- vwuz1_lt_vwuc1_then_la1 
   lda.z i+1
   cmp #>$28*$18
   bcs !__b2+
@@ -929,31 +929,31 @@ __b1:
   jmp __b2
 !__b2:
 !:
-  // [126] phi from render_screen::@1 to render_screen::@3 [phi:render_screen::@1->render_screen::@3]
-  // [126] phi render_screen::screen_index#11 = 0 [phi:render_screen::@1->render_screen::@3#0] -- vwuz1=vwuc1 
+  // [142] phi from render_screen::@1 to render_screen::@3 [phi:render_screen::@1->render_screen::@3]
+  // [142] phi render_screen::screen_index#11 = 0 [phi:render_screen::@1->render_screen::@3#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z screen_index
   sta.z screen_index+1
-  // [126] phi render_screen::grid_index#10 = 0 [phi:render_screen::@1->render_screen::@3#1] -- vwuz1=vwuc1 
+  // [142] phi render_screen::grid_index#10 = 0 [phi:render_screen::@1->render_screen::@3#1] -- vwuz1=vwuc1 
   sta.z grid_index
   sta.z grid_index+1
-  // [126] phi render_screen::y#2 = 0 [phi:render_screen::@1->render_screen::@3#2] -- vbuz1=vbuc1 
+  // [142] phi render_screen::y#2 = 0 [phi:render_screen::@1->render_screen::@3#2] -- vbuz1=vbuc1 
   sta.z y
   // render_screen::@3
 __b3:
-  // [127] if(render_screen::y#2<$18) goto render_screen::@4 -- vbuz1_lt_vbuc1_then_la1 
+  // [143] if(render_screen::y#2<$18) goto render_screen::@4 -- vbuz1_lt_vbuc1_then_la1 
   lda.z y
   cmp #$18
   bcc __b6
-  // [128] phi from render_screen::@3 to render_screen::@12 [phi:render_screen::@3->render_screen::@12]
-  // [128] phi render_screen::i1#2 = 0 [phi:render_screen::@3->render_screen::@12#0] -- vwuz1=vwuc1 
+  // [144] phi from render_screen::@3 to render_screen::@12 [phi:render_screen::@3->render_screen::@12]
+  // [144] phi render_screen::i1#2 = 0 [phi:render_screen::@3->render_screen::@12#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i1
   sta.z i1+1
 // Copy the screen buffer to the simulated memory starting at 0x8000
   // render_screen::@12
 __b12:
-  // [129] if(render_screen::i1#2<(unsigned int)$28*$18) goto render_screen::@13 -- vwuz1_lt_vwuc1_then_la1 
+  // [145] if(render_screen::i1#2<(unsigned int)$28*$18) goto render_screen::@13 -- vwuz1_lt_vwuc1_then_la1 
   lda.z i1+1
   cmp #>$28*$18
   bcc __b13
@@ -963,11 +963,11 @@ __b12:
   bcc __b13
 !:
   // render_screen::@return
-  // [130] return 
+  // [146] return 
   rts
   // render_screen::@13
 __b13:
-  // [131] render_screen::$12 = screen + render_screen::i1#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [147] render_screen::$12 = screen + render_screen::i1#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i1
   clc
   adc #<screen
@@ -975,7 +975,7 @@ __b13:
   lda.z i1+1
   adc #>screen
   sta.z render_screen__12+1
-  // [132] render_screen::$13 = memory + render_screen::i1#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [148] render_screen::$13 = memory + render_screen::i1#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i1
   clc
   adc #<memory
@@ -983,31 +983,31 @@ __b13:
   lda.z i1+1
   adc #>memory
   sta.z render_screen__13+1
-  // [133] *render_screen::$13 = *render_screen::$12 -- _deref_pbuz1=_deref_pbuz2 
+  // [149] *render_screen::$13 = *render_screen::$12 -- _deref_pbuz1=_deref_pbuz2 
   ldy #0
   lda (render_screen__12),y
   sta (render_screen__13),y
-  // [134] render_screen::i1#1 = ++ render_screen::i1#2 -- vwuz1=_inc_vwuz1 
+  // [150] render_screen::i1#1 = ++ render_screen::i1#2 -- vwuz1=_inc_vwuz1 
   inc.z i1
   bne !+
   inc.z i1+1
 !:
-  // [128] phi from render_screen::@13 to render_screen::@12 [phi:render_screen::@13->render_screen::@12]
-  // [128] phi render_screen::i1#2 = render_screen::i1#1 [phi:render_screen::@13->render_screen::@12#0] -- register_copy 
+  // [144] phi from render_screen::@13 to render_screen::@12 [phi:render_screen::@13->render_screen::@12]
+  // [144] phi render_screen::i1#2 = render_screen::i1#1 [phi:render_screen::@13->render_screen::@12#0] -- register_copy 
   jmp __b12
-  // [135] phi from render_screen::@3 to render_screen::@4 [phi:render_screen::@3->render_screen::@4]
+  // [151] phi from render_screen::@3 to render_screen::@4 [phi:render_screen::@3->render_screen::@4]
 __b6:
-  // [135] phi render_screen::screen_index#10 = render_screen::screen_index#11 [phi:render_screen::@3->render_screen::@4#0] -- register_copy 
-  // [135] phi render_screen::grid_index#11 = render_screen::grid_index#10 [phi:render_screen::@3->render_screen::@4#1] -- register_copy 
-  // [135] phi render_screen::x#2 = 0 [phi:render_screen::@3->render_screen::@4#2] -- vbuxx=vbuc1 
+  // [151] phi render_screen::screen_index#10 = render_screen::screen_index#11 [phi:render_screen::@3->render_screen::@4#0] -- register_copy 
+  // [151] phi render_screen::grid_index#11 = render_screen::grid_index#10 [phi:render_screen::@3->render_screen::@4#1] -- register_copy 
+  // [151] phi render_screen::x#2 = 0 [phi:render_screen::@3->render_screen::@4#2] -- vbuxx=vbuc1 
   ldx #0
   // render_screen::@4
 __b4:
-  // [136] if(render_screen::x#2<$20) goto render_screen::@5 -- vbuxx_lt_vbuc1_then_la1 
+  // [152] if(render_screen::x#2<$20) goto render_screen::@5 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$20
   bcc __b5
   // render_screen::@6
-  // [137] render_screen::screen_index#1 = render_screen::screen_index#10 + $28-$20 -- vwuz1=vwuz1_plus_vbuc1 
+  // [153] render_screen::screen_index#1 = render_screen::screen_index#10 + $28-$20 -- vwuz1=vwuz1_plus_vbuc1 
   lda #$28-$20
   clc
   adc.z screen_index
@@ -1015,16 +1015,16 @@ __b4:
   bcc !+
   inc.z screen_index+1
 !:
-  // [138] render_screen::y#1 = ++ render_screen::y#2 -- vbuz1=_inc_vbuz1 
+  // [154] render_screen::y#1 = ++ render_screen::y#2 -- vbuz1=_inc_vbuz1 
   inc.z y
-  // [126] phi from render_screen::@6 to render_screen::@3 [phi:render_screen::@6->render_screen::@3]
-  // [126] phi render_screen::screen_index#11 = render_screen::screen_index#1 [phi:render_screen::@6->render_screen::@3#0] -- register_copy 
-  // [126] phi render_screen::grid_index#10 = render_screen::grid_index#11 [phi:render_screen::@6->render_screen::@3#1] -- register_copy 
-  // [126] phi render_screen::y#2 = render_screen::y#1 [phi:render_screen::@6->render_screen::@3#2] -- register_copy 
+  // [142] phi from render_screen::@6 to render_screen::@3 [phi:render_screen::@6->render_screen::@3]
+  // [142] phi render_screen::screen_index#11 = render_screen::screen_index#1 [phi:render_screen::@6->render_screen::@3#0] -- register_copy 
+  // [142] phi render_screen::grid_index#10 = render_screen::grid_index#11 [phi:render_screen::@6->render_screen::@3#1] -- register_copy 
+  // [142] phi render_screen::y#2 = render_screen::y#1 [phi:render_screen::@6->render_screen::@3#2] -- register_copy 
   jmp __b3
   // render_screen::@5
 __b5:
-  // [139] render_screen::$7 = grid + render_screen::grid_index#11 -- pbuz1=pbuc1_plus_vwuz2 
+  // [155] render_screen::$7 = grid + render_screen::grid_index#11 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z grid_index
   clc
   adc #<grid
@@ -1032,13 +1032,13 @@ __b5:
   lda.z grid_index+1
   adc #>grid
   sta.z render_screen__7+1
-  // [140] if(*render_screen::$7==1) goto render_screen::@7 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [156] if(*render_screen::$7==1) goto render_screen::@7 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #1
   ldy #0
   cmp (render_screen__7),y
   beq __b7
   // render_screen::@10
-  // [141] render_screen::$9 = grid + render_screen::grid_index#11 -- pbuz1=pbuc1_plus_vwuz2 
+  // [157] render_screen::$9 = grid + render_screen::grid_index#11 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z grid_index
   clc
   adc #<grid
@@ -1046,12 +1046,12 @@ __b5:
   lda.z grid_index+1
   adc #>grid
   sta.z render_screen__9+1
-  // [142] if(*render_screen::$9==2) goto render_screen::@8 -- _deref_pbuz1_eq_vbuc1_then_la1 
+  // [158] if(*render_screen::$9==2) goto render_screen::@8 -- _deref_pbuz1_eq_vbuc1_then_la1 
   lda #2
   cmp (render_screen__9),y
   beq __b8
   // render_screen::@11
-  // [143] render_screen::$11 = screen + render_screen::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
+  // [159] render_screen::$11 = screen + render_screen::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z screen_index
   clc
   adc #<screen
@@ -1059,31 +1059,31 @@ __b5:
   lda.z screen_index+1
   adc #>screen
   sta.z render_screen__11+1
-  // [144] *render_screen::$11 = '.' -- _deref_pbuz1=vbuc1 
+  // [160] *render_screen::$11 = '.' -- _deref_pbuz1=vbuc1 
   lda #'.'
   sta (render_screen__11),y
   // render_screen::@9
 __b9:
-  // [145] render_screen::grid_index#1 = ++ render_screen::grid_index#11 -- vwuz1=_inc_vwuz1 
+  // [161] render_screen::grid_index#1 = ++ render_screen::grid_index#11 -- vwuz1=_inc_vwuz1 
   inc.z grid_index
   bne !+
   inc.z grid_index+1
 !:
-  // [146] render_screen::screen_index#2 = ++ render_screen::screen_index#10 -- vwuz1=_inc_vwuz1 
+  // [162] render_screen::screen_index#2 = ++ render_screen::screen_index#10 -- vwuz1=_inc_vwuz1 
   inc.z screen_index
   bne !+
   inc.z screen_index+1
 !:
-  // [147] render_screen::x#1 = ++ render_screen::x#2 -- vbuxx=_inc_vbuxx 
+  // [163] render_screen::x#1 = ++ render_screen::x#2 -- vbuxx=_inc_vbuxx 
   inx
-  // [135] phi from render_screen::@9 to render_screen::@4 [phi:render_screen::@9->render_screen::@4]
-  // [135] phi render_screen::screen_index#10 = render_screen::screen_index#2 [phi:render_screen::@9->render_screen::@4#0] -- register_copy 
-  // [135] phi render_screen::grid_index#11 = render_screen::grid_index#1 [phi:render_screen::@9->render_screen::@4#1] -- register_copy 
-  // [135] phi render_screen::x#2 = render_screen::x#1 [phi:render_screen::@9->render_screen::@4#2] -- register_copy 
+  // [151] phi from render_screen::@9 to render_screen::@4 [phi:render_screen::@9->render_screen::@4]
+  // [151] phi render_screen::screen_index#10 = render_screen::screen_index#2 [phi:render_screen::@9->render_screen::@4#0] -- register_copy 
+  // [151] phi render_screen::grid_index#11 = render_screen::grid_index#1 [phi:render_screen::@9->render_screen::@4#1] -- register_copy 
+  // [151] phi render_screen::x#2 = render_screen::x#1 [phi:render_screen::@9->render_screen::@4#2] -- register_copy 
   jmp __b4
   // render_screen::@8
 __b8:
-  // [148] render_screen::$10 = screen + render_screen::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
+  // [164] render_screen::$10 = screen + render_screen::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z screen_index
   clc
   adc #<screen
@@ -1091,14 +1091,14 @@ __b8:
   lda.z screen_index+1
   adc #>screen
   sta.z render_screen__10+1
-  // [149] *render_screen::$10 = 'x' -- _deref_pbuz1=vbuc1 
+  // [165] *render_screen::$10 = 'x' -- _deref_pbuz1=vbuc1 
   lda #'x'
   ldy #0
   sta (render_screen__10),y
   jmp __b9
   // render_screen::@7
 __b7:
-  // [150] render_screen::$8 = screen + render_screen::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
+  // [166] render_screen::$8 = screen + render_screen::screen_index#10 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z screen_index
   clc
   adc #<screen
@@ -1106,14 +1106,14 @@ __b7:
   lda.z screen_index+1
   adc #>screen
   sta.z render_screen__8+1
-  // [151] *render_screen::$8 = 'o' -- _deref_pbuz1=vbuc1 
+  // [167] *render_screen::$8 = 'o' -- _deref_pbuz1=vbuc1 
   lda #'o'
   ldy #0
   sta (render_screen__8),y
   jmp __b9
   // render_screen::@2
 __b2:
-  // [152] render_screen::$6 = screen + render_screen::i#2 -- pbuz1=pbuc1_plus_vwuz2 
+  // [168] render_screen::$6 = screen + render_screen::i#2 -- pbuz1=pbuc1_plus_vwuz2 
   lda.z i
   clc
   adc #<screen
@@ -1121,17 +1121,17 @@ __b2:
   lda.z i+1
   adc #>screen
   sta.z render_screen__6+1
-  // [153] *render_screen::$6 = ' ' -- _deref_pbuz1=vbuc1 
+  // [169] *render_screen::$6 = ' ' -- _deref_pbuz1=vbuc1 
   lda #' '
   ldy #0
   sta (render_screen__6),y
-  // [154] render_screen::i#1 = ++ render_screen::i#2 -- vwuz1=_inc_vwuz1 
+  // [170] render_screen::i#1 = ++ render_screen::i#2 -- vwuz1=_inc_vwuz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [124] phi from render_screen::@2 to render_screen::@1 [phi:render_screen::@2->render_screen::@1]
-  // [124] phi render_screen::i#2 = render_screen::i#1 [phi:render_screen::@2->render_screen::@1#0] -- register_copy 
+  // [140] phi from render_screen::@2 to render_screen::@1 [phi:render_screen::@2->render_screen::@1]
+  // [140] phi render_screen::i#2 = render_screen::i#1 [phi:render_screen::@2->render_screen::@1#0] -- register_copy 
   jmp __b1
 }
 
@@ -1146,14 +1146,14 @@ main_loop: {
     // variables
 
   .label i = $47
-    // [77] phi from main_loop to main_loop::@1 [phi:main_loop->main_loop::@1]
-  // [77] phi main_loop::i#2 = 0 [phi:main_loop->main_loop::@1#0] -- vwuz1=vwuc1 
+    // [93] phi from main_loop to main_loop::@1 [phi:main_loop->main_loop::@1]
+  // [93] phi main_loop::i#2 = 0 [phi:main_loop->main_loop::@1#0] -- vwuz1=vwuc1 
   lda #<0
   sta.z i
   sta.z i+1
   // main_loop::@1
 __b1:
-  // [78] if(main_loop::i#2<$64) goto main_loop::@2 -- vwuz1_lt_vbuc1_then_la1 
+  // [94] if(main_loop::i#2<$64) goto main_loop::@2 -- vwuz1_lt_vbuc1_then_la1 
   lda.z i+1
   bne !+
   lda.z i
@@ -1161,33 +1161,33 @@ __b1:
   bcc __b2
 !:
   // main_loop::@return
-  // [79] return 
+  // [95] return 
   rts
-  // [80] phi from main_loop::@1 to main_loop::@2 [phi:main_loop::@1->main_loop::@2]
+  // [96] phi from main_loop::@1 to main_loop::@2 [phi:main_loop::@1->main_loop::@2]
   // main_loop::@2
 __b2:
-  // [81] call apply_rules
+  // [97] call apply_rules
 // Run for 100 iterations
-  // [87] phi from main_loop::@2 to apply_rules [phi:main_loop::@2->apply_rules]
+  // [103] phi from main_loop::@2 to apply_rules [phi:main_loop::@2->apply_rules]
   jsr apply_rules
-  // [82] phi from main_loop::@2 to main_loop::@3 [phi:main_loop::@2->main_loop::@3]
+  // [98] phi from main_loop::@2 to main_loop::@3 [phi:main_loop::@2->main_loop::@3]
   // main_loop::@3
-  // [83] call update_grid
-  // [115] phi from main_loop::@3 to update_grid [phi:main_loop::@3->update_grid]
+  // [99] call update_grid
+  // [131] phi from main_loop::@3 to update_grid [phi:main_loop::@3->update_grid]
   jsr update_grid
-  // [84] phi from main_loop::@3 to main_loop::@4 [phi:main_loop::@3->main_loop::@4]
+  // [100] phi from main_loop::@3 to main_loop::@4 [phi:main_loop::@3->main_loop::@4]
   // main_loop::@4
-  // [85] call render_screen
-  // [123] phi from main_loop::@4 to render_screen [phi:main_loop::@4->render_screen]
+  // [101] call render_screen
+  // [139] phi from main_loop::@4 to render_screen [phi:main_loop::@4->render_screen]
   jsr render_screen
   // main_loop::@5
-  // [86] main_loop::i#1 = ++ main_loop::i#2 -- vwuz1=_inc_vwuz1 
+  // [102] main_loop::i#1 = ++ main_loop::i#2 -- vwuz1=_inc_vwuz1 
   inc.z i
   bne !+
   inc.z i+1
 !:
-  // [77] phi from main_loop::@5 to main_loop::@1 [phi:main_loop::@5->main_loop::@1]
-  // [77] phi main_loop::i#2 = main_loop::i#1 [phi:main_loop::@5->main_loop::@1#0] -- register_copy 
+  // [93] phi from main_loop::@5 to main_loop::@1 [phi:main_loop::@5->main_loop::@1]
+  // [93] phi main_loop::i#2 = main_loop::i#1 [phi:main_loop::@5->main_loop::@1#0] -- register_copy 
   jmp __b1
 }
 
@@ -1201,22 +1201,22 @@ main: {
 
     // variables
 
-    // [18] call initialize_grid
-  // [24] phi from main to initialize_grid [phi:main->initialize_grid]
+    // [34] call initialize_grid
+  // [40] phi from main to initialize_grid [phi:main->initialize_grid]
   jsr initialize_grid
-  // [19] phi from main to main::@1 [phi:main->main::@1]
+  // [35] phi from main to main::@1 [phi:main->main::@1]
   // main::@1
-  // [20] call debug_print_grid
-  // [41] phi from main::@1 to debug_print_grid [phi:main::@1->debug_print_grid]
+  // [36] call debug_print_grid
+  // [57] phi from main::@1 to debug_print_grid [phi:main::@1->debug_print_grid]
   jsr debug_print_grid
-  // [21] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+  // [37] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
   // main::@2
-  // [22] call main_loop
+  // [38] call main_loop
 // Print initial grid state for debugging
-  // [76] phi from main::@2 to main_loop [phi:main::@2->main_loop]
+  // [92] phi from main::@2 to main_loop [phi:main::@2->main_loop]
   jsr main_loop
   // main::@return
-  // [23] return 
+  // [39] return 
   rts
 }
 
@@ -1234,16 +1234,36 @@ __start: {
   // __start::__init1
   // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   // __start::@1
-  // [3] call __bacteria_rand_start
-  // [15] phi from __start::@1 to __bacteria_rand_start [phi:__start::@1->__bacteria_rand_start]
-  jsr bacteria_rand.__bacteria_rand_start
+  // [3] call __bacteria_survival_start
+  // [23] phi from __start::@1 to __bacteria_survival_start [phi:__start::@1->__bacteria_survival_start]
+  jsr bacteria_survival.__bacteria_survival_start
   // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
   // __start::@2
-  // [5] call main
-  // [17] phi from __start::@2 to main [phi:__start::@2->main]
+  // [5] call __bacteria_environmental_start
+  // [25] phi from __start::@2 to __bacteria_environmental_start [phi:__start::@2->__bacteria_environmental_start]
+  jsr bacteria_environmental.__bacteria_environmental_start
+  // [6] phi from __start::@2 to __start::@3 [phi:__start::@2->__start::@3]
+  // __start::@3
+  // [7] call __bacteria_mutation_start
+  // [27] phi from __start::@3 to __bacteria_mutation_start [phi:__start::@3->__bacteria_mutation_start]
+  jsr bacteria_mutation.__bacteria_mutation_start
+  // [8] phi from __start::@3 to __start::@4 [phi:__start::@3->__start::@4]
+  // __start::@4
+  // [9] call __bacteria_reproduction_start
+  // [29] phi from __start::@4 to __bacteria_reproduction_start [phi:__start::@4->__bacteria_reproduction_start]
+  jsr bacteria_reproduction.__bacteria_reproduction_start
+  // [10] phi from __start::@4 to __start::@5 [phi:__start::@4->__start::@5]
+  // __start::@5
+  // [11] call __bacteria_rand_start
+  // [31] phi from __start::@5 to __bacteria_rand_start [phi:__start::@5->__bacteria_rand_start]
+  jsr bacteria_rand.__bacteria_rand_start
+  // [12] phi from __start::@5 to __start::@6 [phi:__start::@5->__start::@6]
+  // __start::@6
+  // [13] call main
+  // [33] phi from __start::@6 to main [phi:__start::@6->main]
   jsr main
   // __start::@return
-  // [6] return 
+  // [14] return 
   rts
 }
 
@@ -1279,21 +1299,21 @@ environmental_influence: {
   .label index_1 = $22
   .label new_grid = $24
   .label new_grid_1 = $1e
-    // [1] callexecute rand  -- call_var_near 
+    // [4] callexecute rand  -- call_var_near 
   jsr bacteria_rand.rand
-  // [2] environmental_influence::$0 = rand::return -- vwuz1=vwuz2 
+  // [5] environmental_influence::$0 = rand::return -- vwuz1=vwuz2 
   lda.z bacteria_rand.rand.return
   sta.z environmental_influence__0
   lda.z bacteria_rand.rand.return+1
   sta.z environmental_influence__0+1
-  // [3] environmental_influence::$1 = environmental_influence::$0 & 3 -- vbuaa=vwuz1_band_vbuc1 
+  // [6] environmental_influence::$1 = environmental_influence::$0 & 3 -- vbuaa=vwuz1_band_vbuc1 
   lda #3
   and.z environmental_influence__0
-  // [4] if(environmental_influence::$1!=0) goto environmental_influence::@return -- vbuaa_neq_0_then_la1 
+  // [7] if(environmental_influence::$1!=0) goto environmental_influence::@return -- vbuaa_neq_0_then_la1 
   cmp #0
   bne __breturn
   // environmental_influence::@1
-  // [5] environmental_influence::$4 = environmental_influence::new_grid#0 + environmental_influence::index#0 -- pbuz1=pbuz1_plus_vwuz2 
+  // [8] environmental_influence::$4 = environmental_influence::new_grid#0 + environmental_influence::index#0 -- pbuz1=pbuz1_plus_vwuz2 
   clc
   lda.z environmental_influence__4
   adc.z index_1
@@ -1301,14 +1321,31 @@ environmental_influence: {
   lda.z environmental_influence__4+1
   adc.z index_1+1
   sta.z environmental_influence__4+1
-  // [6] *environmental_influence::$4 = 0 -- _deref_pbuz1=vbuc1 
+  // [9] *environmental_influence::$4 = 0 -- _deref_pbuz1=vbuc1 
   // 1/4 chance, increasing environmental death probability
   lda #0
   tay
   sta (environmental_influence__4),y
   // environmental_influence::@return
 __breturn:
-  // [7] return 
+  // [10] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // __bacteria_environmental_start
+// void bacteria_environmental.__bacteria_environmental_start()
+__bacteria_environmental_start: {
+
+    // constants
+
+    // variables
+
+    // [1] phi from __bacteria_environmental_start to __bacteria_environmental_start::__init1 [phi:__bacteria_environmental_start->__bacteria_environmental_start::__init1]
+  // __bacteria_environmental_start::__init1
+  // __bacteria_environmental_start::@return
+  // [2] return 
   rts
 }
 
@@ -1337,21 +1374,21 @@ mutation: {
   .label mutation__0 = $28
   .label mutation__4 = $2a
   .label new_grid = $2a
-    // [1] callexecute rand  -- call_var_near 
+    // [4] callexecute rand  -- call_var_near 
   jsr bacteria_rand.rand
-  // [2] mutation::$0 = rand::return -- vwuz1=vwuz2 
+  // [5] mutation::$0 = rand::return -- vwuz1=vwuz2 
   lda.z bacteria_rand.rand.return
   sta.z mutation__0
   lda.z bacteria_rand.rand.return+1
   sta.z mutation__0+1
-  // [3] mutation::$1 = mutation::$0 & 7 -- vbuaa=vwuz1_band_vbuc1 
+  // [6] mutation::$1 = mutation::$0 & 7 -- vbuaa=vwuz1_band_vbuc1 
   lda #7
   and.z mutation__0
-  // [4] if(mutation::$1!=0) goto mutation::@return -- vbuaa_neq_0_then_la1 
+  // [7] if(mutation::$1!=0) goto mutation::@return -- vbuaa_neq_0_then_la1 
   cmp #0
   bne __breturn
   // mutation::@1
-  // [5] mutation::$4 = mutation::new_grid + mutation::index -- pbuz1=pbuz1_plus_vwuz2 
+  // [8] mutation::$4 = mutation::new_grid + mutation::index -- pbuz1=pbuz1_plus_vwuz2 
   clc
   lda.z mutation__4
   adc.z index
@@ -1359,14 +1396,31 @@ mutation: {
   lda.z mutation__4+1
   adc.z index+1
   sta.z mutation__4+1
-  // [6] *mutation::$4 = 2 -- _deref_pbuz1=vbuc1 
+  // [9] *mutation::$4 = 2 -- _deref_pbuz1=vbuc1 
   // 1/8 chance for higher mutation rate
   lda #2
   ldy #0
   sta (mutation__4),y
   // mutation::@return
 __breturn:
-  // [7] return 
+  // [10] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // __bacteria_mutation_start
+// void bacteria_mutation.__bacteria_mutation_start()
+__bacteria_mutation_start: {
+
+    // constants
+
+    // variables
+
+    // [1] phi from __bacteria_mutation_start to __bacteria_mutation_start::__init1 [phi:__bacteria_mutation_start->__bacteria_mutation_start::__init1]
+  // __bacteria_mutation_start::__init1
+  // __bacteria_mutation_start::@return
+  // [2] return 
   rts
 }
 
@@ -1397,7 +1451,7 @@ reproduction: {
   .label new_grid = $32
   .label reproduction__4 = $34
   .label reproduction__5 = $32
-    // [0] reproduction::$4 = reproduction::grid + reproduction::index -- pbuz1=pbuz2_plus_vwuz3 
+    // [2] reproduction::$4 = reproduction::grid + reproduction::index -- pbuz1=pbuz2_plus_vwuz3 
   lda.z grid
   clc
   adc.z index
@@ -1405,20 +1459,20 @@ reproduction: {
   lda.z grid+1
   adc.z index+1
   sta.z reproduction__4+1
-  // [1] if(*reproduction::$4!=0) goto reproduction::@return -- _deref_pbuz1_neq_0_then_la1 
+  // [3] if(*reproduction::$4!=0) goto reproduction::@return -- _deref_pbuz1_neq_0_then_la1 
   ldy #0
   lda (reproduction__4),y
   cmp #0
   bne __breturn
   // reproduction::@2
-  // [2] if(reproduction::live_neighbors!=3) goto reproduction::@return -- vwuz1_neq_vbuc1_then_la1 
+  // [4] if(reproduction::live_neighbors!=3) goto reproduction::@return -- vwuz1_neq_vbuc1_then_la1 
   lda.z live_neighbors+1
   bne __breturn
   lda.z live_neighbors
   cmp #3
   bne __breturn
   // reproduction::@1
-  // [3] reproduction::$5 = reproduction::new_grid + reproduction::index -- pbuz1=pbuz1_plus_vwuz2 
+  // [5] reproduction::$5 = reproduction::new_grid + reproduction::index -- pbuz1=pbuz1_plus_vwuz2 
   clc
   lda.z reproduction__5
   adc.z index
@@ -1426,12 +1480,27 @@ reproduction: {
   lda.z reproduction__5+1
   adc.z index+1
   sta.z reproduction__5+1
-  // [4] *reproduction::$5 = 1 -- _deref_pbuz1=vbuc1 
+  // [6] *reproduction::$5 = 1 -- _deref_pbuz1=vbuc1 
   lda #1
   sta (reproduction__5),y
   // reproduction::@return
 __breturn:
-  // [5] return 
+  // [7] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // __bacteria_reproduction_start
+// void bacteria_reproduction.__bacteria_reproduction_start()
+__bacteria_reproduction_start: {
+
+    // constants
+
+    // variables
+
+    // __bacteria_reproduction_start::@return
+  // [1] return 
   rts
 }
 
@@ -1597,7 +1666,7 @@ basic_survival: {
   .label index = $36
   .label live_neighbors = $3c
   .label new_grid = $3a
-    // [0] if(basic_survival::live_neighbors<2) goto basic_survival::@1 -- vwuz1_lt_vbuc1_then_la1 
+    // [2] if(basic_survival::live_neighbors<2) goto basic_survival::@1 -- vwuz1_lt_vbuc1_then_la1 
   lda.z live_neighbors+1
   bne !+
   lda.z live_neighbors
@@ -1605,7 +1674,7 @@ basic_survival: {
   bcc __b1
 !:
   // basic_survival::@3
-  // [1] if(basic_survival::live_neighbors>=3+1) goto basic_survival::@1 -- vwuz1_ge_vbuc1_then_la1 
+  // [3] if(basic_survival::live_neighbors>=3+1) goto basic_survival::@1 -- vwuz1_ge_vbuc1_then_la1 
   lda.z live_neighbors+1
   bne __b1
   lda.z live_neighbors
@@ -1613,7 +1682,7 @@ basic_survival: {
   bcs __b1
 !:
   // basic_survival::@2
-  // [2] basic_survival::$4 = basic_survival::grid + basic_survival::index -- pbuz1=pbuz1_plus_vwuz2 
+  // [4] basic_survival::$4 = basic_survival::grid + basic_survival::index -- pbuz1=pbuz1_plus_vwuz2 
   clc
   lda.z basic_survival__4
   adc.z index
@@ -1621,7 +1690,7 @@ basic_survival: {
   lda.z basic_survival__4+1
   adc.z index+1
   sta.z basic_survival__4+1
-  // [3] basic_survival::$5 = basic_survival::new_grid + basic_survival::index -- pbuz1=pbuz1_plus_vwuz2 
+  // [5] basic_survival::$5 = basic_survival::new_grid + basic_survival::index -- pbuz1=pbuz1_plus_vwuz2 
   clc
   lda.z basic_survival__5
   adc.z index
@@ -1629,16 +1698,16 @@ basic_survival: {
   lda.z basic_survival__5+1
   adc.z index+1
   sta.z basic_survival__5+1
-  // [4] *basic_survival::$5 = *basic_survival::$4 -- _deref_pbuz1=_deref_pbuz2 
+  // [6] *basic_survival::$5 = *basic_survival::$4 -- _deref_pbuz1=_deref_pbuz2 
   ldy #0
   lda (basic_survival__4),y
   sta (basic_survival__5),y
   // basic_survival::@return
-  // [5] return 
+  // [7] return 
   rts
   // basic_survival::@1
 __b1:
-  // [6] basic_survival::$3 = basic_survival::new_grid + basic_survival::index -- pbuz1=pbuz2_plus_vwuz1 
+  // [8] basic_survival::$3 = basic_survival::new_grid + basic_survival::index -- pbuz1=pbuz2_plus_vwuz1 
   clc
   lda.z basic_survival__3
   adc.z new_grid
@@ -1646,11 +1715,26 @@ __b1:
   lda.z basic_survival__3+1
   adc.z new_grid+1
   sta.z basic_survival__3+1
-  // [7] *basic_survival::$3 = 0 -- _deref_pbuz1=vbuc1 
+  // [9] *basic_survival::$3 = 0 -- _deref_pbuz1=vbuc1 
   // Standard Conway's Game of Life rules
   lda #0
   tay
   sta (basic_survival__3),y
+  rts
+}
+
+    // code segment
+.segment Code
+  // __bacteria_survival_start
+// void bacteria_survival.__bacteria_survival_start()
+__bacteria_survival_start: {
+
+    // constants
+
+    // variables
+
+    // __bacteria_survival_start::@return
+  // [1] return 
   rts
 }
 

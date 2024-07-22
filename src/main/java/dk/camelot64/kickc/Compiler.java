@@ -136,17 +136,18 @@ public class Compiler {
          }
       }
 
-      // Search for the related object file of the first file in the compile list (this is the output file).
-      // If the timestamp is smaller than any c file that is modified, then a compilation is required!
-      Instant lastModifiedTimeStamp = Instant.MIN;
-      Path objectPath = FileNameUtils.replaceExtension(cFiles.get(0), ".o");
-      File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getLibraryPaths());
-      if(objectFile != null) {
-         lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(objectFile.toPath());
-         cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);
-      }
-
       for(Path cFile : cFiles) {
+
+         // Search for the .o file of the .c file in the compile list, and hold a timestamp of that .o file.
+         // If the timestamp is smaller than any dpendent .c or .h file that is modified, then a compilation is required!
+         Instant lastModifiedTimeStamp = Instant.MIN;
+         Path objectPath = FileNameUtils.replaceExtension(cFile, ".o");
+         File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getLibraryPaths());
+         if(objectFile != null) {
+            lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(objectFile.toPath());
+         }
+         cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);
+
          final TokenSource cFileTokens = cParser.loadCFile(cFile.toString(), currentPath, program.getIncludePaths(), false);
          cParser.addSourceLast(cFileTokens);
       }

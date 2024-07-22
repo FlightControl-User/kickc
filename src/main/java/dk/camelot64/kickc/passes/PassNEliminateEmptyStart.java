@@ -6,6 +6,7 @@ import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementCall;
 import dk.camelot64.kickc.model.statements.StatementReturn;
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.values.ProcedureRef;
 import dk.camelot64.kickc.model.values.SymbolRef;
 
@@ -22,6 +23,8 @@ public class PassNEliminateEmptyStart extends Pass2SsaOptimization {
    @Override
    public boolean step() {
       final ProcedureRef startProcRef = new ProcedureRef(this.getProgram().getStartProcedureName());
+      Procedure proc = getProgram().getScope().getProcedure(startProcRef);
+      if(proc.isAsmExportLibraryProcedure()) return false;
       StatementCall singleCall = getSingleCall(startProcRef);
       if(singleCall != null) {
          // Are there any constants in the scope that are used elsewhere?

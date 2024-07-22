@@ -1,8 +1,16 @@
 
-#include <conio.h>
+//#define __STDIO_ERROR
+
 #include <stdio.h>
 
+
 #if defined(__CX16__) // For the moment only supported for the CX16 ...
+
+#include <stdlib.h>
+
+#ifdef __DEBUG_FILE
+    #include <conio.h>
+#endif
 
 #include <kernal.h>
 
@@ -329,12 +337,14 @@ int ferror(FILE *stream) {
  * Then, it will print the result of strerror to standard error, followed by a newline character.
  */
 void perror(char *prefix) {
+#ifdef __STDIO_ERROR
     if (prefix) {
         cputs(prefix);
         cputs(": ");
     }
     cputs(__errno_error);
     cputc('\n');
+#endif
 }
 
 #endif
