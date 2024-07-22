@@ -77,39 +77,46 @@ char plus::return#1
 Alias plus::return#0 = plus::$0 plus::return#1 
 Alias min::return#0 = min::r#0 min::return#1 
 Successful SSA optimization Pass2AliasElimination
-Removing unused procedure __calc_start
-Removing unused procedure block __calc_start
-Removing unused procedure block __calc_start::@return
-Successful SSA optimization PassNEliminateEmptyProcedure
+Adding NOP phi() at start of __calc_start
 CALL GRAPH
+Calls in [__calc_start] to 
 Calls in [min] to 
 Calls in [plus] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of __calc_start
 
 FINAL CONTROL FLOW GRAPH
 
+void __calc_start()
+__calc_start: scope:[__calc_start]  from
+  [0] phi()
+  to:__calc_start::@return
+__calc_start::@return: scope:[__calc_start]  from __calc_start
+  [1] return 
+  to:@return
+
 __stackcall char min(char a , char b)
 min: scope:[min]  from
-  [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A)
-  [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B)
-  [2] min::return#0 = min::a#0 - min::b#0
+  [2] min::a#0 = stackidx(char,min::OFFSET_STACK_A)
+  [3] min::b#0 = stackidx(char,min::OFFSET_STACK_B)
+  [4] min::return#0 = min::a#0 - min::b#0
   to:min::@return
 min::@return: scope:[min]  from min
-  [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
-  [4] return 
+  [5] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
+  [6] return 
   to:@return
 
 __stackcall char plus(char a , char b)
 plus: scope:[plus]  from
-  [5] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A)
-  [6] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B)
-  [7] plus::return#0 = plus::a#0 + plus::b#0
+  [7] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A)
+  [8] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B)
+  [9] plus::return#0 = plus::a#0 + plus::b#0
   to:plus::@return
 plus::@return: scope:[plus]  from plus
-  [8] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0
-  [9] return 
+  [10] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0
+  [11] return 
   to:@return
 
 
@@ -161,34 +168,34 @@ Allocated to zp[1]:030 (0x1e) [ plus::b ] // 0.0
 Allocated to zp[1]:031 (0x1f) [ min::a ] // 0.0
 Allocated to zp[1]:032 (0x20) [ min::b ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) [ min::a#0 min::a min::b ] (  [ min::a#0 min::a min::b ] { }  ) always clobbers reg byte a reg byte x 
+Statement [2] min::a#0 = stackidx(char,min::OFFSET_STACK_A) [ min::a#0 min::a min::b ] (  [ min::a#0 min::a min::b ] { }  ) always clobbers reg byte a reg byte x 
 Removing always clobbered register reg byte a as potential for zp[1]:031 (0x1f) [ min::a ]
 Removing always clobbered register reg byte x as potential for zp[1]:031 (0x1f) [ min::a ]
 Removing always clobbered register reg byte a as potential for zp[1]:032 (0x20) [ min::b ]
 Removing always clobbered register reg byte x as potential for zp[1]:032 (0x20) [ min::b ]
-Statement [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] (  [ min::a#0 min::b#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [3] min::b#0 = stackidx(char,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] (  [ min::a#0 min::b#0 ] { }  ) always clobbers reg byte a reg byte x 
 Removing always clobbered register reg byte a as potential for zp[1]:027 (0x1b) [ min::a#0 ]
 Removing always clobbered register reg byte x as potential for zp[1]:027 (0x1b) [ min::a#0 ]
-Statement [2] min::return#0 = min::a#0 - min::b#0 [ min::return#0 ] (  [ min::return#0 ] { }  ) always clobbers reg byte a 
-Statement [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
-Statement [5] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) [ plus::a#0 plus::a plus::b ] (  [ plus::a#0 plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
+Statement [4] min::return#0 = min::a#0 - min::b#0 [ min::return#0 ] (  [ min::return#0 ] { }  ) always clobbers reg byte a 
+Statement [5] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
+Statement [7] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) [ plus::a#0 plus::a plus::b ] (  [ plus::a#0 plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
 Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) [ plus::a ]
 Removing always clobbered register reg byte x as potential for zp[1]:029 (0x1d) [ plus::a ]
 Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ plus::b ]
 Removing always clobbered register reg byte x as potential for zp[1]:030 (0x1e) [ plus::b ]
-Statement [6] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) [ plus::a#0 plus::b#0 ] (  [ plus::a#0 plus::b#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [8] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) [ plus::a#0 plus::b#0 ] (  [ plus::a#0 plus::b#0 ] { }  ) always clobbers reg byte a reg byte x 
 Removing always clobbered register reg byte a as potential for zp[1]:028 (0x1c) [ plus::a#0 ]
 Removing always clobbered register reg byte x as potential for zp[1]:028 (0x1c) [ plus::a#0 ]
-Statement [7] plus::return#0 = plus::a#0 + plus::b#0 [ plus::return#0 ] (  [ plus::return#0 ] { }  ) always clobbers reg byte a 
-Statement [8] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
-Statement [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) [ min::a#0 min::a min::b ] (  [ min::a#0 min::a min::b ] { }  ) always clobbers reg byte a reg byte x 
-Statement [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] (  [ min::a#0 min::b#0 ] { }  ) always clobbers reg byte a reg byte x 
-Statement [2] min::return#0 = min::a#0 - min::b#0 [ min::return#0 ] (  [ min::return#0 ] { }  ) always clobbers reg byte a 
-Statement [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
-Statement [5] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) [ plus::a#0 plus::a plus::b ] (  [ plus::a#0 plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
-Statement [6] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) [ plus::a#0 plus::b#0 ] (  [ plus::a#0 plus::b#0 ] { }  ) always clobbers reg byte a reg byte x 
-Statement [7] plus::return#0 = plus::a#0 + plus::b#0 [ plus::return#0 ] (  [ plus::return#0 ] { }  ) always clobbers reg byte a 
-Statement [8] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
+Statement [9] plus::return#0 = plus::a#0 + plus::b#0 [ plus::return#0 ] (  [ plus::return#0 ] { }  ) always clobbers reg byte a 
+Statement [10] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
+Statement [2] min::a#0 = stackidx(char,min::OFFSET_STACK_A) [ min::a#0 min::a min::b ] (  [ min::a#0 min::a min::b ] { }  ) always clobbers reg byte a reg byte x 
+Statement [3] min::b#0 = stackidx(char,min::OFFSET_STACK_B) [ min::a#0 min::b#0 ] (  [ min::a#0 min::b#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [4] min::return#0 = min::a#0 - min::b#0 [ min::return#0 ] (  [ min::return#0 ] { }  ) always clobbers reg byte a 
+Statement [5] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
+Statement [7] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) [ plus::a#0 plus::a plus::b ] (  [ plus::a#0 plus::a plus::b ] { }  ) always clobbers reg byte a reg byte x 
+Statement [8] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) [ plus::a#0 plus::b#0 ] (  [ plus::a#0 plus::b#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [9] plus::return#0 = plus::a#0 + plus::b#0 [ plus::return#0 ] (  [ plus::return#0 ] { }  ) always clobbers reg byte a 
+Statement [10] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] (  [ ] { }  ) always clobbers reg byte x 
 Potential registers zp[1]:027 (0x1b) [ min::a#0 ] : zp[1]:027 (0x1b) , reg byte y , 
 Potential registers zp[1]:023 (0x17) [ min::b#0 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:024 (0x18) [ min::return#0 ] : zp[1]:024 (0x18) , reg byte a , reg byte x , reg byte y , 
@@ -203,25 +210,27 @@ Potential registers zp[1]:032 (0x20) [ min::b ] : zp[1]:032 (0x20) , reg byte y 
 REGISTER UPLIFT SCOPES
 Uplift Scope [plus] 4: zp[1]:025 (0x19) [ plus::b#0 ] 4: zp[1]:026 (0x1a) [ plus::return#0 ] 2: zp[1]:028 (0x1c) [ plus::a#0 ] 0: zp[1]:029 (0x1d) [ plus::a ] 0: zp[1]:030 (0x1e) [ plus::b ] 
 Uplift Scope [min] 4: zp[1]:023 (0x17) [ min::b#0 ] 4: zp[1]:024 (0x18) [ min::return#0 ] 2: zp[1]:027 (0x1b) [ min::a#0 ] 0: zp[1]:031 (0x1f) [ min::a ] 0: zp[1]:032 (0x20) [ min::b ] 
+Uplift Scope [__calc_start] 
 Uplift Scope [] 
 
-Uplifting [plus] best 84 combination reg byte a [ plus::b#0 ] reg byte a [ plus::return#0 ] zp[1]:028 (0x1c) [ plus::a#0 ] zp[1]:029 (0x1d) [ plus::a ] zp[1]:030 (0x1e) [ plus::b ] 
+Uplifting [plus] best 120 combination reg byte a [ plus::b#0 ] reg byte a [ plus::return#0 ] zp[1]:028 (0x1c) [ plus::a#0 ] zp[1]:029 (0x1d) [ plus::a ] zp[1]:030 (0x1e) [ plus::b ] 
 Limited combination testing to 100 combinations of 128 possible.
-Uplifting [min] best 74 combination reg byte a [ min::b#0 ] reg byte a [ min::return#0 ] zp[1]:027 (0x1b) [ min::a#0 ] zp[1]:031 (0x1f) [ min::a ] zp[1]:032 (0x20) [ min::b ] 
+Uplifting [min] best 110 combination reg byte a [ min::b#0 ] reg byte a [ min::return#0 ] zp[1]:027 (0x1b) [ min::a#0 ] zp[1]:031 (0x1f) [ min::a ] zp[1]:032 (0x20) [ min::b ] 
 Limited combination testing to 100 combinations of 128 possible.
-Uplifting [] best 74 combination 
+Uplifting [__calc_start] best 110 combination 
+Uplifting [] best 110 combination 
 Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ min::a#0 ]
-Uplifting [min] best 74 combination zp[1]:027 (0x1b) [ min::a#0 ] 
+Uplifting [min] best 110 combination zp[1]:027 (0x1b) [ min::a#0 ] 
 Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ plus::a#0 ]
-Uplifting [plus] best 74 combination zp[1]:028 (0x1c) [ plus::a#0 ] 
+Uplifting [plus] best 110 combination zp[1]:028 (0x1c) [ plus::a#0 ] 
 Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ plus::a ]
-Uplifting [plus] best 74 combination zp[1]:029 (0x1d) [ plus::a ] 
+Uplifting [plus] best 110 combination zp[1]:029 (0x1d) [ plus::a ] 
 Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ plus::b ]
-Uplifting [plus] best 74 combination zp[1]:030 (0x1e) [ plus::b ] 
+Uplifting [plus] best 110 combination zp[1]:030 (0x1e) [ plus::b ] 
 Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ min::a ]
-Uplifting [min] best 74 combination zp[1]:031 (0x1f) [ min::a ] 
+Uplifting [min] best 110 combination zp[1]:031 (0x1f) [ min::a ] 
 Attempting to uplift remaining variables inzp[1]:032 (0x20) [ min::b ]
-Uplifting [min] best 74 combination zp[1]:032 (0x20) [ min::b ] 
+Uplifting [min] best 110 combination zp[1]:032 (0x20) [ min::b ] 
 Coalescing zero page register [ zp[1]:028 (0x1c) [ plus::a#0 ] ] with [ zp[1]:027 (0x1b) [ min::a#0 ] ]
 Coalescing zero page register [ zp[1]:031 (0x1f) [ min::a ] ] with [ zp[1]:029 (0x1d) [ plus::a ] ]
 Coalescing zero page register [ zp[1]:032 (0x20) [ min::b ] ] with [ zp[1]:030 (0x1e) [ plus::b ] ]
@@ -246,6 +255,20 @@ ASSEMBLER BEFORE OPTIMIZATION
   // variables-zero-page
   // code segment
 .segment Code
+  // __calc_start
+// void calc.__calc_start()
+__calc_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    jmp __breturn
+    // __calc_start::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // min
 // __register(A) char calc.min(__zp($17) char a, __register(A) char b)
 min: {
@@ -258,24 +281,24 @@ min: {
     .label a = $18
     .label b = $19
     .label a_1 = $17
-    // [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    // [2] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a_1
-    // [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+    // [3] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_B,x
-    // [2] min::return#0 = min::a#0 - min::b#0 -- vbuaa=vbuz1_minus_vbuaa 
+    // [4] min::return#0 = min::a#0 - min::b#0 -- vbuaa=vbuz1_minus_vbuaa 
     eor #$ff
     sec
     adc.z a_1
     jmp __breturn
     // min::@return
   __breturn:
-    // [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+    // [5] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
     tsx
     sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-    // [4] return 
+    // [6] return 
     rts
 }
   // code segment
@@ -292,23 +315,23 @@ plus: {
     .label a = $18
     .label b = $19
     .label a_1 = $17
-    // [5] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    // [7] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a_1
-    // [6] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+    // [8] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_B,x
-    // [7] plus::return#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuz1_plus_vbuaa 
+    // [9] plus::return#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuz1_plus_vbuaa 
     clc
     adc.z a_1
     jmp __breturn
     // plus::@return
   __breturn:
-    // [8] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+    // [10] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 -- _stackidxbyte_vbuc1=vbuaa 
     tsx
     sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-    // [9] return 
+    // [11] return 
     rts
 }
   // Exported Global Data
@@ -319,7 +342,9 @@ plus: {
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
+Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
 Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
@@ -350,7 +375,7 @@ char plus::return#0 // reg byte a 4.0
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 68
+Score: 74
 
   // Library
 .namespace calc {
@@ -368,6 +393,18 @@ Score: 68
   // variables-zero-page
   // code segment
 .segment Code
+  // __calc_start
+// void calc.__calc_start()
+__calc_start: {
+    // constants
+    // variables
+    // variables-zero-page
+    // __calc_start::@return
+    // [1] return 
+    rts
+}
+  // code segment
+.segment Code
   // min
 // __register(A) char calc.min(__zp($17) char a, __register(A) char b)
 min: {
@@ -380,24 +417,24 @@ min: {
     .label a = $18
     .label b = $19
     .label a_1 = $17
-    // [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    // [2] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a_1
-    // [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+    // [3] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_B,x
     // unsigned char r = a-b
-    // [2] min::return#0 = min::a#0 - min::b#0 -- vbuaa=vbuz1_minus_vbuaa 
+    // [4] min::return#0 = min::a#0 - min::b#0 -- vbuaa=vbuz1_minus_vbuaa 
     eor #$ff
     sec
     adc.z a_1
     // min::@return
     // }
-    // [3] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+    // [5] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
     tsx
     sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-    // [4] return 
+    // [6] return 
     rts
 }
   // code segment
@@ -414,23 +451,23 @@ plus: {
     .label a = $18
     .label b = $19
     .label a_1 = $17
-    // [5] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    // [7] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a_1
-    // [6] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+    // [8] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_B,x
     // return a+b;
-    // [7] plus::return#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuz1_plus_vbuaa 
+    // [9] plus::return#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuz1_plus_vbuaa 
     clc
     adc.z a_1
     // plus::@return
     // }
-    // [8] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+    // [10] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 -- _stackidxbyte_vbuc1=vbuaa 
     tsx
     sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-    // [9] return 
+    // [11] return 
     rts
 }
   // Exported Global Data
@@ -460,6 +497,8 @@ Procedure plus imported from library calc
 Procedure plus imported from library calc
 Procedure min imported from library calc
 Procedure min imported from library calc
+Procedure __calc_start imported from library calc
+Procedure __calc_start imported from library calc
 Converting variable modified inside __stackcall procedure main() to load/store screen
 Converting variable modified inside __stackcall procedure main() to load/store r
 Adding parameter assignment in __stackcall procedure plus::b = param(plus::b)
@@ -506,6 +545,13 @@ min: scope:[min]  from
 min::@return: scope:[min]  from min
   min::return#0 = phi( min/min::return#1 )
   stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
+  return 
+  to:@return
+
+void __calc_start()
+__calc_start: scope:[__calc_start]  from __start::@1
+  to:__calc_start::@return
+__calc_start::@return: scope:[__calc_start]  from __calc_start
   return 
   to:@return
 
@@ -573,9 +619,12 @@ __start::__init1: scope:[__start]  from __start
   screen = (char *)$400
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
+  call __calc_start
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
   callexecute main 
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@1
+__start::@return: scope:[__start]  from __start::@2
   return 
   to:@return
 
@@ -669,8 +718,8 @@ Successful SSA optimization Pass2AliasElimination
 Alias candidate removed (volatile)r = main::$0 main::$1 
 Identical Phi Values main::x#3 main::x#2
 Successful SSA optimization Pass2IdenticalPhiElimination
-Simple Condition main::$2 [13] if(main::x#2<$28) goto main::@2
-Simple Condition main::$3 [37] if(main::y#2<$19) goto main::@5
+Simple Condition main::$2 [14] if(main::x#2<$28) goto main::@2
+Simple Condition main::$3 [38] if(main::y#2<$19) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Constant main::x#0 = 0
 Constant main::y#0 = 0
@@ -700,17 +749,20 @@ Alias candidate removed (volatile)r = main::$0 main::$1
 Alias candidate removed (volatile)r = main::$0 main::$1 
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
+Adding NOP phi() at start of __calc_start
 CALL GRAPH
-Calls in [__start] to main:4 
-Calls in [main] to plus:15 min:23 
+Calls in [__start] to __calc_start:4 main:6 
+Calls in [main] to plus:17 min:25 
 Calls in [min] to 
 Calls in [plus] to 
+Calls in [__calc_start] to 
 
 Created 4 initial phi equivalence classes
-Coalesced [34] main::x#7 = main::x#1
-Coalesced [38] main::y#4 = main::y#1
+Coalesced [36] main::x#7 = main::x#1
+Coalesced [40] main::y#4 = main::y#1
 Coalesced down to 4 phi equivalence classes
 Culled Empty Block label main::@2
 Renumbering block main::@3 to main::@2
@@ -719,7 +771,9 @@ Renumbering block main::@5 to main::@4
 Renumbering block main::@6 to main::@5
 Adding NOP phi() at start of __start
 Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
+Adding NOP phi() at start of __calc_start
 
 FINAL CONTROL FLOW GRAPH
 
@@ -733,74 +787,86 @@ __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   [3] phi()
-  [4] callexecute main 
+  [4] call __calc_start
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
+  [5] phi()
+  [6] callexecute main 
   to:__start::@return
-__start::@return: scope:[__start]  from __start::@1
-  [5] return 
+__start::@return: scope:[__start]  from __start::@2
+  [7] return 
   to:@return
 
 __stackcall void main()
 main: scope:[main]  from
-  [6] phi()
+  [8] phi()
   to:main::@1
 main::@1: scope:[main]  from main main::@5
-  [7] main::x#2 = phi( main/0, main::@5/main::x#1 )
-  [8] if(main::x#2<$28) goto main::@3
+  [9] main::x#2 = phi( main/0, main::@5/main::x#1 )
+  [10] if(main::x#2<$28) goto main::@3
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [9] screen = (char *) 1024
-  [10] r = $f
-  [11] *screen = r
-  [12] screen = ++ screen
-  [13] stackpush(char) = 5
-  [14] stackpush(char) = 6
-  [15] callexecute plus 
+  [11] screen = (char *) 1024
+  [12] r = $f
+  [13] *screen = r
+  [14] screen = ++ screen
+  [15] stackpush(char) = 5
+  [16] stackpush(char) = 6
+  [17] callexecute plus 
   sideeffect stackpullpadding(1)
-  [17] main::$0 = stackpull(char)
-  [18] r = main::$0
-  [19] *screen = r
-  [20] screen = ++ screen
-  [21] stackpush(char) = $35
-  [22] stackpush(char) = $14
-  [23] callexecute min 
+  [19] main::$0 = stackpull(char)
+  [20] r = main::$0
+  [21] *screen = r
+  [22] screen = ++ screen
+  [23] stackpush(char) = $35
+  [24] stackpush(char) = $14
+  [25] callexecute min 
   sideeffect stackpullpadding(1)
-  [25] main::$1 = stackpull(char)
-  [26] r = main::$1
-  [27] *screen = r
-  [28] screen = ++ screen
+  [27] main::$1 = stackpull(char)
+  [28] r = main::$1
+  [29] *screen = r
+  [30] screen = ++ screen
   to:main::@return
 main::@return: scope:[main]  from main::@2
-  [29] return 
+  [31] return 
   to:@return
 main::@3: scope:[main]  from main::@1 main::@4
-  [30] main::y#2 = phi( main::@1/0, main::@4/main::y#1 )
-  [31] if(main::y#2<$19) goto main::@4
+  [32] main::y#2 = phi( main::@1/0, main::@4/main::y#1 )
+  [33] if(main::y#2<$19) goto main::@4
   to:main::@5
 main::@5: scope:[main]  from main::@3
-  [32] main::x#1 = ++ main::x#2
+  [34] main::x#1 = ++ main::x#2
   to:main::@1
 main::@4: scope:[main]  from main::@3
-  [33] *screen = $20
-  [34] screen = ++ screen
-  [35] main::y#1 = ++ main::y#2
+  [35] *screen = $20
+  [36] screen = ++ screen
+  [37] main::y#1 = ++ main::y#2
   to:main::@3
 
 __stackcall char min(char a , char b)
 min: scope:[min]  from
-  [36] min::return#0 = phi( )
+  [38] min::return#0 = phi( )
   to:min::@return
 min::@return: scope:[min]  from min
-  [37] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
-  [38] return 
+  [39] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0
+  [40] return 
   to:@return
 
 __stackcall char plus(char a , char b)
 plus: scope:[plus]  from
-  [39] plus::return#0 = phi( )
+  [41] plus::return#0 = phi( )
   to:plus::@return
 plus::@return: scope:[plus]  from plus
-  [40] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0
-  [41] return 
+  [42] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0
+  [43] return 
+  to:@return
+
+void __calc_start()
+__calc_start: scope:[__calc_start]  from __start::@1
+  [44] phi()
+  to:__calc_start::@return
+__calc_start::@return: scope:[__calc_start]  from __calc_start
+  [45] return 
   to:@return
 
 
@@ -867,57 +933,57 @@ Allocated to zp[1]:031 (0x1f) [ min::a ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] r = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
-Statement [4] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [9] screen = (char *) 1024 [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [6] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [11] screen = (char *) 1024 [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:031 (0x1f) [ min::a ]
 Removing always clobbered register reg byte a as potential for reg byte a [ min::b ]
 Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ plus::a ]
 Removing always clobbered register reg byte a as potential for reg byte a [ plus::b ]
-Statement [10] r = $f [ r screen min::a min::b plus::a plus::b ] ( main:4 [ r screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [11] *screen = r [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [12] r = $f [ r screen min::a min::b plus::a plus::b ] ( main:6 [ r screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [13] *screen = r [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:031 (0x1f) [ min::a ]
 Removing always clobbered register reg byte y as potential for zp[1]:030 (0x1e) [ plus::a ]
-Statement [13] stackpush(char) = 5 [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [14] stackpush(char) = 6 [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [15] callexecute plus  [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [15] stackpush(char) = 5 [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [16] stackpush(char) = 6 [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [17] callexecute plus  [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Removing always clobbered register reg byte x as potential for zp[1]:031 (0x1f) [ min::a ]
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Statement [17] main::$0 = stackpull(char) [ screen main::$0 min::a min::b ] ( main:4 [ screen main::$0 min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [19] *screen = r [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte y 
-Statement [21] stackpush(char) = $35 [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [22] stackpush(char) = $14 [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [23] callexecute min  [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [19] main::$0 = stackpull(char) [ screen main::$0 min::a min::b ] ( main:6 [ screen main::$0 min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [21] *screen = r [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [23] stackpush(char) = $35 [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [24] stackpush(char) = $14 [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [25] callexecute min  [ screen ] ( main:6 [ screen ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Statement [25] main::$1 = stackpull(char) [ screen main::$1 ] ( main:4 [ screen main::$1 ] { }  ) always clobbers reg byte a 
-Statement [27] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
-Statement [33] *screen = $20 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] ( main:4 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [27] main::$1 = stackpull(char) [ screen main::$1 ] ( main:6 [ screen main::$1 ] { }  ) always clobbers reg byte a 
+Statement [29] *screen = r [ screen ] ( main:6 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [35] *screen = $20 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] ( main:6 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte a as potential for zp[1]:023 (0x17) [ main::x#2 main::x#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:023 (0x17) [ main::x#2 main::x#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:024 (0x18) [ main::y#2 main::y#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:024 (0x18) [ main::y#2 main::y#1 ]
-Statement [37] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:4::min:23 [ screen ] { }  ) always clobbers reg byte x 
-Statement [40] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:4::plus:15 [ screen min::a min::b ] { }  ) always clobbers reg byte x 
+Statement [39] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:6::min:25 [ screen ] { }  ) always clobbers reg byte x 
+Statement [42] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:6::plus:17 [ screen min::a min::b ] { }  ) always clobbers reg byte x 
 Statement [1] r = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
-Statement [4] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [9] screen = (char *) 1024 [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [10] r = $f [ r screen min::a min::b plus::a plus::b ] ( main:4 [ r screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [11] *screen = r [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
-Statement [13] stackpush(char) = 5 [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [14] stackpush(char) = 6 [ screen min::a min::b plus::a plus::b ] ( main:4 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
-Statement [15] callexecute plus  [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [6] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [11] screen = (char *) 1024 [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [12] r = $f [ r screen min::a min::b plus::a plus::b ] ( main:6 [ r screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [13] *screen = r [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [15] stackpush(char) = 5 [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [16] stackpush(char) = 6 [ screen min::a min::b plus::a plus::b ] ( main:6 [ screen min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [17] callexecute plus  [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Statement [17] main::$0 = stackpull(char) [ screen main::$0 min::a min::b ] ( main:4 [ screen main::$0 min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [19] *screen = r [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte y 
-Statement [21] stackpush(char) = $35 [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [22] stackpush(char) = $14 [ screen min::a min::b ] ( main:4 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
-Statement [23] callexecute min  [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [19] main::$0 = stackpull(char) [ screen main::$0 min::a min::b ] ( main:6 [ screen main::$0 min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [21] *screen = r [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [23] stackpush(char) = $35 [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [24] stackpush(char) = $14 [ screen min::a min::b ] ( main:6 [ screen min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [25] callexecute min  [ screen ] ( main:6 [ screen ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Statement [25] main::$1 = stackpull(char) [ screen main::$1 ] ( main:4 [ screen main::$1 ] { }  ) always clobbers reg byte a 
-Statement [27] *screen = r [ screen ] ( main:4 [ screen ] { }  ) always clobbers reg byte a reg byte y 
-Statement [33] *screen = $20 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] ( main:4 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
-Statement [37] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:4::min:23 [ screen ] { }  ) always clobbers reg byte x 
-Statement [40] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:4::plus:15 [ screen min::a min::b ] { }  ) always clobbers reg byte x 
+Statement [27] main::$1 = stackpull(char) [ screen main::$1 ] ( main:6 [ screen main::$1 ] { }  ) always clobbers reg byte a 
+Statement [29] *screen = r [ screen ] ( main:6 [ screen ] { }  ) always clobbers reg byte a reg byte y 
+Statement [35] *screen = $20 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] ( main:6 [ screen main::x#2 main::y#2 min::a min::b plus::a plus::b ] { }  ) always clobbers reg byte a reg byte y 
+Statement [39] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 [ ] ( main:6::min:25 [ screen ] { }  ) always clobbers reg byte x 
+Statement [42] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( main:6::plus:17 [ screen min::a min::b ] { }  ) always clobbers reg byte x 
 Potential registers zp[1]:023 (0x17) [ main::x#2 main::x#1 ] : zp[1]:023 (0x17) , reg byte x , 
 Potential registers zp[1]:024 (0x18) [ main::y#2 main::y#1 ] : zp[1]:024 (0x18) , reg byte x , 
 Potential registers reg byte a [ min::return#0 ] : reg byte a , 
@@ -936,6 +1002,7 @@ Potential registers reg byte a [ min::return ] : reg byte a ,
 REGISTER UPLIFT SCOPES
 Uplift Scope [plus] 4: reg byte a [ plus::return#0 ] 0: zp[1]:030 (0x1e) [ plus::a ] 0: reg byte a [ plus::b ] 0: reg byte a [ plus::return ] 
 Uplift Scope [min] 4: reg byte a [ min::return#0 ] 0: zp[1]:031 (0x1f) [ min::a ] 0: reg byte a [ min::b ] 0: reg byte a [ min::return ] 
+Uplift Scope [__calc_start] 
 Uplift Scope [main] 0: zp[1]:023 (0x17) [ main::x#2 main::x#1 ] 0: zp[1]:024 (0x18) [ main::y#2 main::y#1 ] 0: zp[1]:028 (0x1c) [ main::$0 ] 0: zp[1]:029 (0x1d) [ main::$1 ] 
 Uplift Scope [__start] 
 Uplift Scope [] 0: zp[1]:025 (0x19) [ r ] 0: zp[2]:026 (0x1a) [ screen ] 
@@ -991,12 +1058,21 @@ __start: {
     jmp __b1
     // __start::@1
   __b1:
-    // [4] callexecute main  -- call_vprc1 
+    // [4] call __calc_start
+    // [44] phi from __start::@1 to __calc_start [phi:__start::@1->__calc_start]
+  __calc_start_from___b1:
+    jsr calc.__calc_start
+    // [5] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+  __b2_from___b1:
+    jmp __b2
+    // __start::@2
+  __b2:
+    // [6] callexecute main  -- call_vprc1 
     jsr main
     jmp __breturn
     // __start::@return
   __breturn:
-    // [5] return 
+    // [7] return 
     rts
 }
   // code segment
@@ -1011,84 +1087,84 @@ main: {
     .label main__1 = $1d
     .label y = $18
     .label x = $17
-    // [7] phi from main to main::@1 [phi:main->main::@1]
+    // [9] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
-    // [7] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [9] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
     sta.z x
     jmp __b1
     // main::@1
   __b1:
-    // [8] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
+    // [10] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
     lda.z x
     cmp #$28
     bcc __b3_from___b1
     jmp __b2
     // main::@2
   __b2:
-    // [9] screen = (char *) 1024 -- pbuz1=pbuc1 
+    // [11] screen = (char *) 1024 -- pbuz1=pbuc1 
     lda #<$400
     sta.z screen
     lda #>$400
     sta.z screen+1
-    // [10] r = $f -- vbuz1=vbuc1 
+    // [12] r = $f -- vbuz1=vbuc1 
     lda #$f
     sta.z r
-    // [11] *screen = r -- _deref_pbuz1=vbuz2 
+    // [13] *screen = r -- _deref_pbuz1=vbuz2 
     lda.z r
     ldy #0
     sta (screen),y
-    // [12] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [14] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // [13] stackpush(char) = 5 -- _stackpushbyte_=vbuc1 
+    // [15] stackpush(char) = 5 -- _stackpushbyte_=vbuc1 
     lda #5
     pha
-    // [14] stackpush(char) = 6 -- _stackpushbyte_=vbuc1 
+    // [16] stackpush(char) = 6 -- _stackpushbyte_=vbuc1 
     lda #6
     pha
-    // [15] callexecute plus  -- call_stack_near 
+    // [17] callexecute plus  -- call_stack_near 
     jsr calc.plus
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
-    // [17] main::$0 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+    // [19] main::$0 = stackpull(char) -- vbuz1=_stackpullbyte_ 
     pla
     sta.z main__0
-    // [18] r = main::$0 -- vbuz1=vbuz2 
+    // [20] r = main::$0 -- vbuz1=vbuz2 
     lda.z main__0
     sta.z r
-    // [19] *screen = r -- _deref_pbuz1=vbuz2 
+    // [21] *screen = r -- _deref_pbuz1=vbuz2 
     lda.z r
     ldy #0
     sta (screen),y
-    // [20] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [22] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // [21] stackpush(char) = $35 -- _stackpushbyte_=vbuc1 
+    // [23] stackpush(char) = $35 -- _stackpushbyte_=vbuc1 
     lda #$35
     pha
-    // [22] stackpush(char) = $14 -- _stackpushbyte_=vbuc1 
+    // [24] stackpush(char) = $14 -- _stackpushbyte_=vbuc1 
     lda #$14
     pha
-    // [23] callexecute min  -- call_stack_near 
+    // [25] callexecute min  -- call_stack_near 
     jsr calc.min
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
-    // [25] main::$1 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+    // [27] main::$1 = stackpull(char) -- vbuz1=_stackpullbyte_ 
     pla
     sta.z main__1
-    // [26] r = main::$1 -- vbuz1=vbuz2 
+    // [28] r = main::$1 -- vbuz1=vbuz2 
     lda.z main__1
     sta.z r
-    // [27] *screen = r -- _deref_pbuz1=vbuz2 
+    // [29] *screen = r -- _deref_pbuz1=vbuz2 
     lda.z r
     ldy #0
     sta (screen),y
-    // [28] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [30] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
@@ -1096,45 +1172,45 @@ main: {
     jmp __breturn
     // main::@return
   __breturn:
-    // [29] return 
+    // [31] return 
     rts
-    // [30] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+    // [32] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
   __b3_from___b1:
-    // [30] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
+    // [32] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
     lda #0
     sta.z y
     jmp __b3
     // main::@3
   __b3:
-    // [31] if(main::y#2<$19) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
+    // [33] if(main::y#2<$19) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
     lda.z y
     cmp #$19
     bcc __b4
     jmp __b5
     // main::@5
   __b5:
-    // [32] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
+    // [34] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
     inc.z x
-    // [7] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [9] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
   __b1_from___b5:
-    // [7] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
+    // [9] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
     jmp __b1
     // main::@4
   __b4:
-    // [33] *screen = $20 -- _deref_pbuz1=vbuc1 
+    // [35] *screen = $20 -- _deref_pbuz1=vbuc1 
     lda #$20
     ldy #0
     sta (screen),y
-    // [34] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [36] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
-    // [35] main::y#1 = ++ main::y#2 -- vbuz1=_inc_vbuz1 
+    // [37] main::y#1 = ++ main::y#2 -- vbuz1=_inc_vbuz1 
     inc.z y
-    // [30] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+    // [32] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
   __b3_from___b4:
-    // [30] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
+    // [32] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
   // File Data Internal or Ignore
@@ -1151,12 +1227,16 @@ min: {
   .label b = 0
   .label return = 0
 }
+__calc_start: {
+  .label return = 0
+}
 } // namespacecalc
 
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
 Removing instruction jmp __b1
+Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b2
@@ -1171,9 +1251,12 @@ Removing instruction lda.z main__1
 Removing instruction lda.z r
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Removing instruction __b1_from___init1:
+Removing instruction __calc_start_from___b1:
+Removing instruction __b2_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
 Removing instruction __init1:
 Removing instruction __b1:
+Removing instruction __b2:
 Removing instruction __breturn:
 Removing instruction __b1_from_main:
 Removing instruction __b2:
@@ -1212,7 +1295,7 @@ __loadstore char *screen // zp[2]:026 (0x1a)
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 4673
+Score: 4679
 
   // Upstart
   // Commodore 64 PRG executable file
@@ -1253,10 +1336,15 @@ __start: {
     sta.z screen+1
     // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [4] callexecute main  -- call_vprc1 
+    // [4] call __calc_start
+    // [44] phi from __start::@1 to __calc_start [phi:__start::@1->__calc_start]
+    jsr calc.__calc_start
+    // [5] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+    // __start::@2
+    // [6] callexecute main  -- call_vprc1 
     jsr main
     // __start::@return
-    // [5] return 
+    // [7] return 
     rts
 }
   // code segment
@@ -1271,133 +1359,133 @@ main: {
     .label main__1 = $1d
     .label y = $18
     .label x = $17
-    // [7] phi from main to main::@1 [phi:main->main::@1]
-    // [7] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [9] phi from main to main::@1 [phi:main->main::@1]
+    // [9] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
     sta.z x
     // main::@1
   __b1:
     // for(char x = 0; x < 40; x++)
-    // [8] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
+    // [10] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
     lda.z x
     cmp #$28
     bcc __b2
     // main::@2
     // screen = (char*)0x0400
-    // [9] screen = (char *) 1024 -- pbuz1=pbuc1 
+    // [11] screen = (char *) 1024 -- pbuz1=pbuc1 
     lda #<$400
     sta.z screen
     lda #>$400
     sta.z screen+1
     // r = 15
-    // [10] r = $f -- vbuz1=vbuc1 
+    // [12] r = $f -- vbuz1=vbuc1 
     lda #$f
     sta.z r
     // *screen++ = r
-    // [11] *screen = r -- _deref_pbuz1=vbuz2 
+    // [13] *screen = r -- _deref_pbuz1=vbuz2 
     ldy #0
     sta (screen),y
     // *screen++ = r;
-    // [12] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [14] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // plus(5, 6)
-    // [13] stackpush(char) = 5 -- _stackpushbyte_=vbuc1 
+    // [15] stackpush(char) = 5 -- _stackpushbyte_=vbuc1 
     lda #5
     pha
-    // [14] stackpush(char) = 6 -- _stackpushbyte_=vbuc1 
+    // [16] stackpush(char) = 6 -- _stackpushbyte_=vbuc1 
     lda #6
     pha
-    // [15] callexecute plus  -- call_stack_near 
+    // [17] callexecute plus  -- call_stack_near 
     jsr calc.plus
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
-    // [17] main::$0 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+    // [19] main::$0 = stackpull(char) -- vbuz1=_stackpullbyte_ 
     pla
     sta.z main__0
     // r = plus(5, 6)
-    // [18] r = main::$0 -- vbuz1=vbuz2 
+    // [20] r = main::$0 -- vbuz1=vbuz2 
     sta.z r
     // *screen++ = r
-    // [19] *screen = r -- _deref_pbuz1=vbuz2 
+    // [21] *screen = r -- _deref_pbuz1=vbuz2 
     ldy #0
     sta (screen),y
     // *screen++ = r;
-    // [20] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [22] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // min(53, 20)
-    // [21] stackpush(char) = $35 -- _stackpushbyte_=vbuc1 
+    // [23] stackpush(char) = $35 -- _stackpushbyte_=vbuc1 
     lda #$35
     pha
-    // [22] stackpush(char) = $14 -- _stackpushbyte_=vbuc1 
+    // [24] stackpush(char) = $14 -- _stackpushbyte_=vbuc1 
     lda #$14
     pha
-    // [23] callexecute min  -- call_stack_near 
+    // [25] callexecute min  -- call_stack_near 
     jsr calc.min
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
-    // [25] main::$1 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+    // [27] main::$1 = stackpull(char) -- vbuz1=_stackpullbyte_ 
     pla
     sta.z main__1
     // r = min(53, 20)
-    // [26] r = main::$1 -- vbuz1=vbuz2 
+    // [28] r = main::$1 -- vbuz1=vbuz2 
     sta.z r
     // *screen++ = r
-    // [27] *screen = r -- _deref_pbuz1=vbuz2 
+    // [29] *screen = r -- _deref_pbuz1=vbuz2 
     ldy #0
     sta (screen),y
     // *screen++ = r;
-    // [28] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [30] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // main::@return
     // }
-    // [29] return 
+    // [31] return 
     rts
-    // [30] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+    // [32] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
   __b2:
-    // [30] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
+    // [32] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
     lda #0
     sta.z y
     // main::@3
   __b3:
     // for(char y = 0; y < 25; y++)
-    // [31] if(main::y#2<$19) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
+    // [33] if(main::y#2<$19) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
     lda.z y
     cmp #$19
     bcc __b4
     // main::@5
     // for(char x = 0; x < 40; x++)
-    // [32] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
+    // [34] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
     inc.z x
-    // [7] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
-    // [7] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
+    // [9] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [9] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
     jmp __b1
     // main::@4
   __b4:
     // *screen++ = 32
-    // [33] *screen = $20 -- _deref_pbuz1=vbuc1 
+    // [35] *screen = $20 -- _deref_pbuz1=vbuc1 
     lda #$20
     ldy #0
     sta (screen),y
     // *screen++ = 32;
-    // [34] screen = ++ screen -- pbuz1=_inc_pbuz1 
+    // [36] screen = ++ screen -- pbuz1=_inc_pbuz1 
     inc.z screen
     bne !+
     inc.z screen+1
   !:
     // for(char y = 0; y < 25; y++)
-    // [35] main::y#1 = ++ main::y#2 -- vbuz1=_inc_vbuz1 
+    // [37] main::y#1 = ++ main::y#2 -- vbuz1=_inc_vbuz1 
     inc.z y
-    // [30] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
-    // [30] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
+    // [32] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+    // [32] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
   // File Data Internal or Ignore
@@ -1412,6 +1500,9 @@ plus: {
 min: {
   .label a = 0
   .label b = 0
+  .label return = 0
+}
+__calc_start: {
   .label return = 0
 }
 } // namespacecalc

@@ -33,178 +33,178 @@ main: {
   .label r_4 = $21
   .label x = $22
   .label y = $23
-    // [6] phi from main to main::@1 [phi:main->main::@1]
-  // [6] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [8] phi from main to main::@1 [phi:main->main::@1]
+  // [8] phi main::x#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0
   sta.z x
   // main::@1
 __b1:
-  // [7] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
+  // [9] if(main::x#2<$28) goto main::@3 -- vbuz1_lt_vbuc1_then_la1 
   lda.z x
   cmp #$28
   bcs !__b2+
   jmp __b2
 !__b2:
   // main::@2
-  // [8] screen = (char *) 1024 -- pbuz1=pbuc1 
+  // [10] screen = (char *) 1024 -- pbuz1=pbuc1 
   lda #<$400
   sta.z screen
   lda #>$400
   sta.z screen+1
-  // [9] *screen = $f -- _deref_pbuz1=vbuc1 
+  // [11] *screen = $f -- _deref_pbuz1=vbuc1 
   lda #$f
   ldy #0
   sta (screen),y
-  // [10] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [12] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [11] stackpush(char) = 2 -- _stackpushbyte_=vbuc1 
+  // [13] stackpush(char) = 2 -- _stackpushbyte_=vbuc1 
   lda #2
   pha
-  // [12] stackpush(char) = 4 -- _stackpushbyte_=vbuc1 
+  // [14] stackpush(char) = 4 -- _stackpushbyte_=vbuc1 
   lda #4
   pha
-  // [13] callexecute plus  -- call_stack_near 
+  // [15] callexecute plus  -- call_stack_near 
   jsr calc_lib.plus
   // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
   pla
-  // [15] main::r#2 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+  // [17] main::r#2 = stackpull(char) -- vbuz1=_stackpullbyte_ 
   pla
   sta.z r
-  // [16] main::$1 = main::r#2 - 1 -- vbuz1=vbuz2_minus_1 
+  // [18] main::$1 = main::r#2 - 1 -- vbuz1=vbuz2_minus_1 
   tax
   dex
   stx.z main__1
-  // [17] *screen = main::$1 -- _deref_pbuz1=vbuz2 
+  // [19] *screen = main::$1 -- _deref_pbuz1=vbuz2 
   txa
   ldy #0
   sta (screen),y
-  // [18] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [20] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [19] stackpush(char) = 9 -- _stackpushbyte_=vbuc1 
+  // [21] stackpush(char) = 9 -- _stackpushbyte_=vbuc1 
   lda #9
   pha
-  // [20] stackpush(char) = 7 -- _stackpushbyte_=vbuc1 
+  // [22] stackpush(char) = 7 -- _stackpushbyte_=vbuc1 
   lda #7
   pha
-  // [21] callexecute plus  -- call_stack_near 
+  // [23] callexecute plus  -- call_stack_near 
   jsr calc_lib.plus
   // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
   pla
-  // [23] main::r#3 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+  // [25] main::r#3 = stackpull(char) -- vbuz1=_stackpullbyte_ 
   pla
   sta.z r_1
-  // [24] *screen = main::r#3 -- _deref_pbuz1=vbuz2 
+  // [26] *screen = main::r#3 -- _deref_pbuz1=vbuz2 
   ldy #0
   sta (screen),y
-  // [25] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [27] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [26] stackpush(char) = $1f -- _stackpushbyte_=vbuc1 
+  // [28] stackpush(char) = $1f -- _stackpushbyte_=vbuc1 
   lda #$1f
   pha
-  // [27] stackpush(char) = 8 -- _stackpushbyte_=vbuc1 
+  // [29] stackpush(char) = 8 -- _stackpushbyte_=vbuc1 
   lda #8
   pha
-  // [28] callexecute min  -- call_stack_near 
+  // [30] callexecute min  -- call_stack_near 
   jsr calc_lib.min
   // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
   pla
-  // [30] main::r#4 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+  // [32] main::r#4 = stackpull(char) -- vbuz1=_stackpullbyte_ 
   pla
   sta.z r_2
-  // [31] *screen = main::r#4 -- _deref_pbuz1=vbuz2 
+  // [33] *screen = main::r#4 -- _deref_pbuz1=vbuz2 
   ldy #0
   sta (screen),y
-  // [32] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [34] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [33] stackpush(char) = $26 -- _stackpushbyte_=vbuc1 
+  // [35] stackpush(char) = $26 -- _stackpushbyte_=vbuc1 
   lda #$26
   pha
-  // [34] stackpush(char) = $f -- _stackpushbyte_=vbuc1 
+  // [36] stackpush(char) = $f -- _stackpushbyte_=vbuc1 
   lda #$f
   pha
-  // [35] callexecute min  -- call_stack_near 
+  // [37] callexecute min  -- call_stack_near 
   jsr calc_lib.min
   // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
   pla
-  // [37] main::r#5 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+  // [39] main::r#5 = stackpull(char) -- vbuz1=_stackpullbyte_ 
   pla
   sta.z r_3
-  // [38] *screen = main::r#5 -- _deref_pbuz1=vbuz2 
+  // [40] *screen = main::r#5 -- _deref_pbuz1=vbuz2 
   ldy #0
   sta (screen),y
-  // [39] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [41] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [40] stackpush(char) = $b -- _stackpushbyte_=vbuc1 
+  // [42] stackpush(char) = $b -- _stackpushbyte_=vbuc1 
   lda #$b
   pha
-  // [41] stackpush(char) = $c -- _stackpushbyte_=vbuc1 
+  // [43] stackpush(char) = $c -- _stackpushbyte_=vbuc1 
   lda #$c
   pha
-  // [42] callexecute plus  -- call_stack_near 
+  // [44] callexecute plus  -- call_stack_near 
   jsr calc_lib.plus
   // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
   pla
-  // [44] main::r#6 = stackpull(char) -- vbuz1=_stackpullbyte_ 
+  // [46] main::r#6 = stackpull(char) -- vbuz1=_stackpullbyte_ 
   pla
   sta.z r_4
-  // [45] *screen = main::r#6 -- _deref_pbuz1=vbuz2 
+  // [47] *screen = main::r#6 -- _deref_pbuz1=vbuz2 
   ldy #0
   sta (screen),y
-  // [46] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [48] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
   // main::@return
-  // [47] return 
+  // [49] return 
   rts
-  // [48] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  // [50] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
 __b2:
-  // [48] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
+  // [50] phi main::y#2 = 0 [phi:main::@1->main::@3#0] -- vbuz1=vbuc1 
   lda #0
   sta.z y
   // main::@3
 __b3:
-  // [49] if(main::y#2<$19) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
+  // [51] if(main::y#2<$19) goto main::@4 -- vbuz1_lt_vbuc1_then_la1 
   lda.z y
   cmp #$19
   bcc __b4
   // main::@5
-  // [50] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
+  // [52] main::x#1 = ++ main::x#2 -- vbuz1=_inc_vbuz1 
   inc.z x
-  // [6] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
-  // [6] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
+  // [8] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+  // [8] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#0] -- register_copy 
   jmp __b1
   // main::@4
 __b4:
-  // [51] *screen = $20 -- _deref_pbuz1=vbuc1 
+  // [53] *screen = $20 -- _deref_pbuz1=vbuc1 
   lda #$20
   ldy #0
   sta (screen),y
-  // [52] screen = ++ screen -- pbuz1=_inc_pbuz1 
+  // [54] screen = ++ screen -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [53] main::y#1 = ++ main::y#2 -- vbuz1=_inc_vbuz1 
+  // [55] main::y#1 = ++ main::y#2 -- vbuz1=_inc_vbuz1 
   inc.z y
-  // [48] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
-  // [48] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
+  // [50] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+  // [50] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#0] -- register_copy 
   jmp __b3
 }
 
@@ -226,10 +226,15 @@ __start: {
   sta.z screen+1
   // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   // __start::@1
-  // [3] callexecute main  -- call_vprc1 
+  // [3] call __calc_lib_start
+  // [62] phi from __start::@1 to __calc_lib_start [phi:__start::@1->__calc_lib_start]
+  jsr calc_lib.__calc_lib_start
+  // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+  // __start::@2
+  // [5] callexecute main  -- call_vprc1 
   jsr main
   // __start::@return
-  // [4] return 
+  // [6] return 
   rts
 }
 
@@ -260,29 +265,29 @@ plus: {
   .label a = $19
   .label a_1 = $1a
   .label b = $1b
-    // [8] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    // [10] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
   tsx
   lda STACK_BASE+OFFSET_STACK_A,x
   sta.z a_1
-  // [9] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+  // [11] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
   tsx
   lda STACK_BASE+OFFSET_STACK_B,x
-  // [10] plus::r#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuz1_plus_vbuaa 
+  // [12] plus::r#0 = plus::a#0 + plus::b#0 -- vbuaa=vbuz1_plus_vbuaa 
   clc
   adc.z a_1
-  // [11] multiply::d#0 = plus::r#0
-  // [12] call multiply
-  // [17] phi from plus to multiply [phi:plus->multiply]
-  // [17] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
+  // [13] multiply::d#0 = plus::r#0
+  // [14] call multiply
+  // [19] phi from plus to multiply [phi:plus->multiply]
+  // [19] phi multiply::d#2 = multiply::d#0 [phi:plus->multiply#0] -- register_copy 
   jsr multiply
-  // [13] multiply::return#0 = multiply::return#2
+  // [15] multiply::return#0 = multiply::return#2
   // plus::@1
-  // [14] plus::return#0 = multiply::return#0
+  // [16] plus::return#0 = multiply::return#0
   // plus::@return
-  // [15] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+  // [17] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 -- _stackidxbyte_vbuc1=vbuaa 
   tsx
   sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-  // [16] return 
+  // [18] return 
   rts
 }
 
@@ -302,29 +307,29 @@ min: {
   .label a = $19
   .label a_1 = $1a
   .label b = $1b
-    // [0] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
+    // [2] min::a#0 = stackidx(char,min::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
   tsx
   lda STACK_BASE+OFFSET_STACK_A,x
   sta.z a_1
-  // [1] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
+  // [3] min::b#0 = stackidx(char,min::OFFSET_STACK_B) -- vbuaa=_stackidxbyte_vbuc1 
   tsx
   lda STACK_BASE+OFFSET_STACK_B,x
-  // [2] multiply::d#1 = min::a#0 - min::b#0 -- vbuaa=vbuz1_minus_vbuaa 
+  // [4] multiply::d#1 = min::a#0 - min::b#0 -- vbuaa=vbuz1_minus_vbuaa 
   eor #$ff
   sec
   adc.z a_1
-  // [3] call multiply
-  // [17] phi from min to multiply [phi:min->multiply]
-  // [17] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
+  // [5] call multiply
+  // [19] phi from min to multiply [phi:min->multiply]
+  // [19] phi multiply::d#2 = multiply::d#1 [phi:min->multiply#0] -- register_copy 
   jsr multiply
-  // [4] multiply::return#1 = multiply::return#2
+  // [6] multiply::return#1 = multiply::return#2
   // min::@1
-  // [5] min::return#0 = multiply::return#1
+  // [7] min::return#0 = multiply::return#1
   // min::@return
-  // [6] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
+  // [8] stackidx(char,min::OFFSET_STACK_RETURN_1) = min::return#0 -- _stackidxbyte_vbuc1=vbuaa 
   tsx
   sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-  // [7] return 
+  // [9] return 
   rts
 }
 
@@ -338,10 +343,25 @@ multiply: {
 
     // variables
 
-    // [18] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
+    // [20] multiply::return#2 = multiply::d#2 << 1 -- vbuaa=vbuaa_rol_1 
   asl
   // multiply::@return
-  // [19] return 
+  // [21] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // __calc_lib_start
+// void calc_lib.__calc_lib_start()
+__calc_lib_start: {
+
+    // constants
+
+    // variables
+
+    // __calc_lib_start::@return
+  // [1] return 
   rts
 }
 

@@ -593,6 +593,7 @@ __b2:
     // code segment
 .segment Code
   // main
+//#define __STDIO_ERROR
 // void main()
 main: {
 

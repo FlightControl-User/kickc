@@ -27,106 +27,106 @@ main: {
 
     // variables
 
-    // [28] callexecute clrscr  -- call_stack_near 
+    // [8] callexecute clrscr  -- call_stack_near 
   jsr printf_lib.clrscr
-  // [29] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [9] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [30] stackpush(const char *) = main::s -- _stackpushptr_=pbuc1 
+  // [10] stackpush(const char *) = main::s -- _stackpushptr_=pbuc1 
   lda #>s
   pha
   lda #<s
   pha
-  // [31] callexecute printf_str  -- call_stack_near 
+  // [11] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [33] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [13] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [34] stackpush(const char *) = main::s1 -- _stackpushptr_=pbuc1 
+  // [14] stackpush(const char *) = main::s1 -- _stackpushptr_=pbuc1 
   lda #>s1
   pha
   lda #<s1
   pha
-  // [35] callexecute printf_str  -- call_stack_near 
+  // [15] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [37] stackpush(char) = 'a' -- _stackpushbyte_=vbuc1 
+  // [17] stackpush(char) = 'a' -- _stackpushbyte_=vbuc1 
   lda #'a'
   pha
-  // [38] callexecute cputc  -- call_stack_near 
+  // [18] callexecute cputc  -- call_stack_near 
   jsr printf_lib.cputc
   // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
   pla
-  // [40] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [20] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [41] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  // [21] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
   lda #>s2
   pha
   lda #<s2
   pha
-  // [42] callexecute printf_str  -- call_stack_near 
+  // [22] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [44] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [24] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [45] stackpush(const char *) = main::s3 -- _stackpushptr_=pbuc1 
+  // [25] stackpush(const char *) = main::s3 -- _stackpushptr_=pbuc1 
   lda #>s3
   pha
   lda #<s3
   pha
-  // [46] callexecute printf_str  -- call_stack_near 
+  // [26] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [48] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [28] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [49] stackpush(unsigned int) = 0 -- _stackpushword_=vwuc1 
+  // [29] stackpush(unsigned int) = 0 -- _stackpushword_=vwuc1 
   lda #>0
   pha
   pha
-  // [50] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [30] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [51] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [31] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [52] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [32] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [53] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [33] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [54] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [34] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [55] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [35] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [56] callexecute printf_uint  -- call_stack_near 
+  // [36] callexecute printf_uint  -- call_stack_near 
   jsr printf_lib.printf_uint
   // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
   pla
@@ -139,119 +139,119 @@ main: {
   pla
   pla
   pla
-  // [58] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [38] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [59] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [39] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [60] callexecute printf_str  -- call_stack_near 
+  // [40] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [62] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [42] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [63] stackpush(unsigned int) = (unsigned int)1<<$10-1 -- _stackpushword_=vwuc1 
+  // [43] stackpush(unsigned int) = (unsigned int)1<<$10-1 -- _stackpushword_=vwuc1 
   lda #>(1<<$10)-1
   pha
   lda #<(1<<$10)-1
   pha
-  // [64] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [44] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
+  pha
+  // [45] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [46] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [47] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [48] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [49] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  lda #DECIMAL
+  pha
+  // [50] callexecute printf_uint  -- call_stack_near 
+  jsr printf_lib.printf_uint
+  // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  // [52] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [53] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  lda #>s2
+  pha
+  lda #<s2
+  pha
+  // [54] callexecute printf_str  -- call_stack_near 
+  jsr printf_lib.printf_str
+  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+  tsx
+  txa
+  axs #-4
+  txs
+  // [56] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [57] stackpush(const char *) = main::s6 -- _stackpushptr_=pbuc1 
+  lda #>s6
+  pha
+  lda #<s6
+  pha
+  // [58] callexecute printf_str  -- call_stack_near 
+  jsr printf_lib.printf_str
+  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+  tsx
+  txa
+  axs #-4
+  txs
+  // [60] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [61] stackpush(int) = (int)-1<<$f -- _stackpushsword_=vwsc1 
+  lda #>-(1<<$f)
+  pha
+  lda #<-(1<<$f)
+  pha
+  // [62] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  lda #0
+  pha
+  // [63] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [64] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
   // [65] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
   // [66] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [67] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [68] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [69] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [67] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [70] callexecute printf_uint  -- call_stack_near 
-  jsr printf_lib.printf_uint
-  // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  // [72] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [73] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
-  lda #>s2
-  pha
-  lda #<s2
-  pha
-  // [74] callexecute printf_str  -- call_stack_near 
-  jsr printf_lib.printf_str
-  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
-  tsx
-  txa
-  axs #-4
-  txs
-  // [76] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [77] stackpush(const char *) = main::s6 -- _stackpushptr_=pbuc1 
-  lda #>s6
-  pha
-  lda #<s6
-  pha
-  // [78] callexecute printf_str  -- call_stack_near 
-  jsr printf_lib.printf_str
-  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
-  tsx
-  txa
-  axs #-4
-  txs
-  // [80] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [81] stackpush(int) = (int)-1<<$f -- _stackpushsword_=vwsc1 
-  lda #>-(1<<$f)
-  pha
-  lda #<-(1<<$f)
-  pha
-  // [82] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  lda #0
-  pha
-  // [83] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [84] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [85] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [86] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [87] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
-  lda #DECIMAL
-  pha
-  // [88] callexecute printf_sint  -- call_stack_near 
+  // [68] callexecute printf_sint  -- call_stack_near 
   jsr printf_lib.printf_sint
   // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
   pla
@@ -264,48 +264,48 @@ main: {
   pla
   pla
   pla
-  // [90] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [70] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [91] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [71] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [92] callexecute printf_str  -- call_stack_near 
+  // [72] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [94] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [74] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [95] stackpush(int) = (int)1<<$f-1 -- _stackpushsword_=vwsc1 
+  // [75] stackpush(int) = (int)1<<$f-1 -- _stackpushsword_=vwsc1 
   lda #>(1<<$f)-1
   pha
   lda #<(1<<$f)-1
   pha
-  // [96] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [76] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [97] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [77] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [98] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [78] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [99] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [79] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [100] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [80] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [101] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [81] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [102] callexecute printf_sint  -- call_stack_near 
+  // [82] callexecute printf_sint  -- call_stack_near 
   jsr printf_lib.printf_sint
   // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
   pla
@@ -318,46 +318,46 @@ main: {
   pla
   pla
   pla
-  // [104] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [84] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [105] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  // [85] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
   lda #>s2
   pha
   lda #<s2
   pha
-  // [106] callexecute printf_str  -- call_stack_near 
+  // [86] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [108] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [88] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [109] stackpush(const char *) = main::s9 -- _stackpushptr_=pbuc1 
+  // [89] stackpush(const char *) = main::s9 -- _stackpushptr_=pbuc1 
   lda #>s9
   pha
   lda #<s9
   pha
-  // [110] callexecute printf_str  -- call_stack_near 
+  // [90] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [112] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [92] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [113] stackpush(unsigned long) = 0 -- _stackpushdword_=vduc1 
+  // [93] stackpush(unsigned long) = 0 -- _stackpushdword_=vduc1 
   lda #>0>>$10
   pha
   lda #<0>>$10
@@ -365,20 +365,20 @@ main: {
   lda #>0
   pha
   pha
-  // [114] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [94] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [115] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [95] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [116] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [96] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [117] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [97] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [118] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [98] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [119] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [99] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [120] callexecute printf_ulong  -- call_stack_near 
+  // [100] callexecute printf_ulong  -- call_stack_near 
   jsr printf_lib.printf_ulong
   // sideeffect stackpullpadding($c) -- _stackpullpadding_$c 
   pla
@@ -393,29 +393,29 @@ main: {
   pla
   pla
   pla
-  // [122] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [102] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [123] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [103] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [124] callexecute printf_str  -- call_stack_near 
+  // [104] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [126] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [106] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [127] stackpush(unsigned long) = 1<<$20-1 -- _stackpushdword_=vduc1 
+  // [107] stackpush(unsigned long) = 1<<$20-1 -- _stackpushdword_=vduc1 
   lda #>(1<<$20)-1>>$10
   pha
   lda #<(1<<$20)-1>>$10
@@ -424,21 +424,21 @@ main: {
   pha
   lda #<(1<<$20)-1
   pha
-  // [128] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [108] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [129] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [109] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [130] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [110] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [131] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [111] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [132] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [112] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [133] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [113] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [134] callexecute printf_ulong  -- call_stack_near 
+  // [114] callexecute printf_ulong  -- call_stack_near 
   jsr printf_lib.printf_ulong
   // sideeffect stackpullpadding($c) -- _stackpullpadding_$c 
   pla
@@ -453,46 +453,46 @@ main: {
   pla
   pla
   pla
-  // [136] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [116] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [137] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  // [117] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
   lda #>s2
   pha
   lda #<s2
   pha
-  // [138] callexecute printf_str  -- call_stack_near 
+  // [118] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [140] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [120] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [141] stackpush(const char *) = main::s12 -- _stackpushptr_=pbuc1 
+  // [121] stackpush(const char *) = main::s12 -- _stackpushptr_=pbuc1 
   lda #>s12
   pha
   lda #<s12
   pha
-  // [142] callexecute printf_str  -- call_stack_near 
+  // [122] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [144] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [124] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [145] stackpush(long) = (long)-1<<$1f -- _stackpushsdword_=vdsc1 
+  // [125] stackpush(long) = (long)-1<<$1f -- _stackpushsdword_=vdsc1 
   lda #>-(1<<$1f)>>$10
   pha
   lda #<-(1<<$1f)>>$10
@@ -501,21 +501,21 @@ main: {
   pha
   lda #<-(1<<$1f)
   pha
-  // [146] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [126] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [147] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [127] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [148] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [128] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [149] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [129] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [150] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [130] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [151] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [131] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [152] callexecute printf_slong  -- call_stack_near 
+  // [132] callexecute printf_slong  -- call_stack_near 
   jsr printf_lib.printf_slong
   // sideeffect stackpullpadding($c) -- _stackpullpadding_$c 
   pla
@@ -530,29 +530,29 @@ main: {
   pla
   pla
   pla
-  // [154] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [134] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [155] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [135] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [156] callexecute printf_str  -- call_stack_near 
+  // [136] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [158] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [138] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [159] stackpush(long) = (long)1<<$1f-1 -- _stackpushsdword_=vdsc1 
+  // [139] stackpush(long) = (long)1<<$1f-1 -- _stackpushsdword_=vdsc1 
   lda #>(1<<$1f)-1>>$10
   pha
   lda #<(1<<$1f)-1>>$10
@@ -561,21 +561,21 @@ main: {
   pha
   lda #<(1<<$1f)-1
   pha
-  // [160] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [140] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [161] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [141] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [162] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [142] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [163] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [143] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [164] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [144] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [165] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [145] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [166] callexecute printf_slong  -- call_stack_near 
+  // [146] callexecute printf_slong  -- call_stack_near 
   jsr printf_lib.printf_slong
   // sideeffect stackpullpadding($c) -- _stackpullpadding_$c 
   pla
@@ -590,62 +590,62 @@ main: {
   pla
   pla
   pla
-  // [168] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [148] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [169] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  // [149] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
   lda #>s2
   pha
   lda #<s2
   pha
-  // [170] callexecute printf_str  -- call_stack_near 
+  // [150] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [172] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [152] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [173] stackpush(const char *) = main::s15 -- _stackpushptr_=pbuc1 
+  // [153] stackpush(const char *) = main::s15 -- _stackpushptr_=pbuc1 
   lda #>s15
   pha
   lda #<s15
   pha
-  // [174] callexecute printf_str  -- call_stack_near 
+  // [154] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [176] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [156] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [177] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [157] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [178] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [158] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [179] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [159] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [180] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [160] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [181] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [161] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [182] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [162] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [183] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [163] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [184] callexecute printf_uchar  -- call_stack_near 
+  // [164] callexecute printf_uchar  -- call_stack_near 
   jsr printf_lib.printf_uchar
   // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
   pla
@@ -657,114 +657,114 @@ main: {
   pla
   pla
   pla
-  // [186] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [166] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [187] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [167] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [188] callexecute printf_str  -- call_stack_near 
+  // [168] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [190] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [170] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [191] stackpush(char) = 1<<8-1 -- _stackpushbyte_=vbuc1 
+  // [171] stackpush(char) = 1<<8-1 -- _stackpushbyte_=vbuc1 
   lda #(1<<8)-1
   pha
-  // [192] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [172] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
+  pha
+  // [173] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [174] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [175] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [176] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [177] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  lda #DECIMAL
+  pha
+  // [178] callexecute printf_uchar  -- call_stack_near 
+  jsr printf_lib.printf_uchar
+  // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  // [180] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [181] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  lda #>s2
+  pha
+  lda #<s2
+  pha
+  // [182] callexecute printf_str  -- call_stack_near 
+  jsr printf_lib.printf_str
+  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+  tsx
+  txa
+  axs #-4
+  txs
+  // [184] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [185] stackpush(const char *) = main::s18 -- _stackpushptr_=pbuc1 
+  lda #>s18
+  pha
+  lda #<s18
+  pha
+  // [186] callexecute printf_str  -- call_stack_near 
+  jsr printf_lib.printf_str
+  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+  tsx
+  txa
+  axs #-4
+  txs
+  // [188] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [189] stackpush(signed char) = (signed char)-1<<7 -- _stackpushsbyte_=vbsc1 
+  lda #-(1<<7)
+  pha
+  // [190] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  lda #0
+  pha
+  // [191] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [192] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
   // [193] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
   // [194] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [195] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [196] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [197] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  // [195] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
   lda #DECIMAL
   pha
-  // [198] callexecute printf_uchar  -- call_stack_near 
-  jsr printf_lib.printf_uchar
-  // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  // [200] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [201] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
-  lda #>s2
-  pha
-  lda #<s2
-  pha
-  // [202] callexecute printf_str  -- call_stack_near 
-  jsr printf_lib.printf_str
-  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
-  tsx
-  txa
-  axs #-4
-  txs
-  // [204] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [205] stackpush(const char *) = main::s18 -- _stackpushptr_=pbuc1 
-  lda #>s18
-  pha
-  lda #<s18
-  pha
-  // [206] callexecute printf_str  -- call_stack_near 
-  jsr printf_lib.printf_str
-  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
-  tsx
-  txa
-  axs #-4
-  txs
-  // [208] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [209] stackpush(signed char) = (signed char)-1<<7 -- _stackpushsbyte_=vbsc1 
-  lda #-(1<<7)
-  pha
-  // [210] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  lda #0
-  pha
-  // [211] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [212] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [213] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [214] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [215] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
-  lda #DECIMAL
-  pha
-  // [216] callexecute printf_schar  -- call_stack_near 
+  // [196] callexecute printf_schar  -- call_stack_near 
   jsr printf_lib.printf_schar
   // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
   pla
@@ -776,114 +776,114 @@ main: {
   pla
   pla
   pla
-  // [218] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [198] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [219] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [199] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [220] callexecute printf_str  -- call_stack_near 
+  // [200] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [222] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [202] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [223] stackpush(signed char) = (signed char)1<<7-1 -- _stackpushsbyte_=vbsc1 
+  // [203] stackpush(signed char) = (signed char)1<<7-1 -- _stackpushsbyte_=vbsc1 
   lda #(1<<7)-1
   pha
-  // [224] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [204] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
+  pha
+  // [205] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [206] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [207] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [208] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [209] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
+  lda #DECIMAL
+  pha
+  // [210] callexecute printf_schar  -- call_stack_near 
+  jsr printf_lib.printf_schar
+  // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  pla
+  // [212] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [213] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  lda #>s2
+  pha
+  lda #<s2
+  pha
+  // [214] callexecute printf_str  -- call_stack_near 
+  jsr printf_lib.printf_str
+  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+  tsx
+  txa
+  axs #-4
+  txs
+  // [216] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [217] stackpush(const char *) = main::s21 -- _stackpushptr_=pbuc1 
+  lda #>s21
+  pha
+  lda #<s21
+  pha
+  // [218] callexecute printf_str  -- call_stack_near 
+  jsr printf_lib.printf_str
+  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
+  tsx
+  txa
+  axs #-4
+  txs
+  // [220] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  lda #>printf_lib.cputc
+  pha
+  lda #<printf_lib.cputc
+  pha
+  // [221] stackpush(unsigned int) = 0 -- _stackpushword_=vwuc1 
+  lda #>0
+  pha
+  pha
+  // [222] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [223] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  pha
+  // [224] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
   // [225] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
   // [226] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [227] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [228] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [229] stackpush(char) = DECIMAL -- _stackpushbyte_=vbuc1 
-  lda #DECIMAL
-  pha
-  // [230] callexecute printf_schar  -- call_stack_near 
-  jsr printf_lib.printf_schar
-  // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  pla
-  // [232] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [233] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
-  lda #>s2
-  pha
-  lda #<s2
-  pha
-  // [234] callexecute printf_str  -- call_stack_near 
-  jsr printf_lib.printf_str
-  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
-  tsx
-  txa
-  axs #-4
-  txs
-  // [236] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [237] stackpush(const char *) = main::s21 -- _stackpushptr_=pbuc1 
-  lda #>s21
-  pha
-  lda #<s21
-  pha
-  // [238] callexecute printf_str  -- call_stack_near 
-  jsr printf_lib.printf_str
-  // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
-  tsx
-  txa
-  axs #-4
-  txs
-  // [240] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
-  lda #>printf_lib.cputc
-  pha
-  lda #<printf_lib.cputc
-  pha
-  // [241] stackpush(unsigned int) = 0 -- _stackpushword_=vwuc1 
-  lda #>0
-  pha
-  pha
-  // [242] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [243] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [244] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [245] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [246] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-  pha
-  // [247] stackpush(char) = HEXADECIMAL -- _stackpushbyte_=vbuc1 
+  // [227] stackpush(char) = HEXADECIMAL -- _stackpushbyte_=vbuc1 
   lda #HEXADECIMAL
   pha
-  // [248] callexecute printf_uint  -- call_stack_near 
+  // [228] callexecute printf_uint  -- call_stack_near 
   jsr printf_lib.printf_uint
   // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
   pla
@@ -896,48 +896,48 @@ main: {
   pla
   pla
   pla
-  // [250] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [230] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [251] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
+  // [231] stackpush(const char *) = main::s4 -- _stackpushptr_=pbuc1 
   lda #>s4
   pha
   lda #<s4
   pha
-  // [252] callexecute printf_str  -- call_stack_near 
+  // [232] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [254] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [234] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [255] stackpush(unsigned int) = (unsigned int)(char *) 65535 -- _stackpushword_=vwuc1 
+  // [235] stackpush(unsigned int) = (unsigned int)(char *) 65535 -- _stackpushword_=vwuc1 
   lda #>$ffff
   pha
   lda #<$ffff
   pha
-  // [256] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [236] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [257] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [237] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [258] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [238] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [259] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [239] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [260] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [240] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [261] stackpush(char) = HEXADECIMAL -- _stackpushbyte_=vbuc1 
+  // [241] stackpush(char) = HEXADECIMAL -- _stackpushbyte_=vbuc1 
   lda #HEXADECIMAL
   pha
-  // [262] callexecute printf_uint  -- call_stack_near 
+  // [242] callexecute printf_uint  -- call_stack_near 
   jsr printf_lib.printf_uint
   // sideeffect stackpullpadding($a) -- _stackpullpadding_$a 
   pla
@@ -950,66 +950,66 @@ main: {
   pla
   pla
   pla
-  // [264] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [244] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [265] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  // [245] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
   lda #>s2
   pha
   lda #<s2
   pha
-  // [266] callexecute printf_str  -- call_stack_near 
+  // [246] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [268] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [248] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [269] stackpush(const char *) = main::s24 -- _stackpushptr_=pbuc1 
+  // [249] stackpush(const char *) = main::s24 -- _stackpushptr_=pbuc1 
   lda #>s24
   pha
   lda #<s24
   pha
-  // [270] callexecute printf_str  -- call_stack_near 
+  // [250] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
   txa
   axs #-4
   txs
-  // [272] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [252] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [273] stackpush(char) = char_test -- _stackpushbyte_=vbuc1 
+  // [253] stackpush(char) = char_test -- _stackpushbyte_=vbuc1 
   lda #char_test
   pha
-  // [274] stackpush(char) = 3 -- _stackpushbyte_=vbuc1 
+  // [254] stackpush(char) = 3 -- _stackpushbyte_=vbuc1 
   lda #3
   pha
-  // [275] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [255] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [276] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [256] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   pha
-  // [277] stackpush(char) = 1 -- _stackpushbyte_=vbuc1 
+  // [257] stackpush(char) = 1 -- _stackpushbyte_=vbuc1 
   lda #1
   pha
-  // [278] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+  // [258] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
   lda #0
   pha
-  // [279] stackpush(char) = HEXADECIMAL -- _stackpushbyte_=vbuc1 
+  // [259] stackpush(char) = HEXADECIMAL -- _stackpushbyte_=vbuc1 
   lda #HEXADECIMAL
   pha
-  // [280] callexecute printf_uchar  -- call_stack_near 
+  // [260] callexecute printf_uchar  -- call_stack_near 
   jsr printf_lib.printf_uchar
   // sideeffect stackpullpadding(9) -- _stackpullpadding_9 
   pla
@@ -1021,17 +1021,17 @@ main: {
   pla
   pla
   pla
-  // [282] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
+  // [262] stackpush(void (*)(char)) = &cputc -- _stackpushptr_=pprc1 
   lda #>printf_lib.cputc
   pha
   lda #<printf_lib.cputc
   pha
-  // [283] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
+  // [263] stackpush(const char *) = main::s2 -- _stackpushptr_=pbuc1 
   lda #>s2
   pha
   lda #<s2
   pha
-  // [284] callexecute printf_str  -- call_stack_near 
+  // [264] callexecute printf_str  -- call_stack_near 
   jsr printf_lib.printf_str
   // sideeffect stackpullpadding(4) -- _stackpullpadding_4 
   tsx
@@ -1039,7 +1039,7 @@ main: {
   axs #-4
   txs
   // main::@return
-  // [286] return 
+  // [266] return 
   rts
 .segment Data
   s: .text @"demonstration of printf library\n\n"
@@ -1094,12 +1094,11 @@ __start: {
   // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   // __start::@1
   // [3] call __printf_lib_start
-  // [25] phi from __start::@1 to __printf_lib_start [phi:__start::@1->__printf_lib_start]
+  // [285] phi from __start::@1 to __printf_lib_start [phi:__start::@1->__printf_lib_start]
   jsr printf_lib.__printf_lib_start
   // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
   // __start::@2
-  // [5] call main
-  // [27] phi from __start::@2 to main [phi:__start::@2->main]
+  // [5] callexecute main  -- call_vprc1 
   jsr main
   // __start::@return
   // [6] return 

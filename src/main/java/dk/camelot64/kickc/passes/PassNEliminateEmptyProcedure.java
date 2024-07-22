@@ -29,6 +29,7 @@ public class PassNEliminateEmptyProcedure extends Pass2SsaOptimization {
       boolean optimized = false;
       for(Procedure procedure : allProcedures) {
          if(procedure.isDeclaredIntrinsic()) continue;
+         if(procedure.isAsmExportLibraryProcedure()) continue;
          if(hasEmptyBody(procedure.getRef()) && !procedure.isDeclaredExtern()) {
             if(!hasExternalUsages(procedure.getRef(), getProgram()) && !SymbolRef.MAIN_PROC_NAME.equals(procedure.getLabel().getLocalName())) {
                // TODO: Entry point procedures include isAddressOfUsed!

@@ -19,7 +19,7 @@
 
 #include <cx16.h>
 #include <kernal.h>
-#include <stdlib.h>
+// #include <stdlib.h>
 #include <cx16-vera.h>
 
 // Initializer for X16 Commander interrupt vector

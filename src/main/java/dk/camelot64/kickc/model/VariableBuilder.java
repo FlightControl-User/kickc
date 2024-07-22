@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model;
 
+import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeConversion;
@@ -470,14 +471,14 @@ public class VariableBuilder {
       if(scope instanceof Procedure proc && proc.isAsmExportLibraryProcedure()) {
          return proc.getAsmLibraryName();
       } else {
-         Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
-         if (asmLibraryDirective != null) {
-            return asmLibraryDirective.getAsmLibraryName();
+         if (program.getAsmExportLibrary() != null && program.getAsmExportLibrary().hasSymbol(this.varName)) {
+            return program.getAsmExportLibrary().getAsmLibraryName();
+         } else {
+            Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
+            if (asmLibraryDirective != null) {
+               return asmLibraryDirective.getAsmLibraryName();
+            }
          }
-//         AsmExportLibrary asmExportLibrary = this.program.getAsmExportLibraryFromSymbol(variable);
-//         if (asmExportLibrary != null) {
-//            return asmExportLibrary.getAsmLibraryName();
-//         }
       }
       return null;
    }

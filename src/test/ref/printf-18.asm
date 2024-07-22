@@ -865,6 +865,7 @@ __start: {
 
     // File Data Internal or Ignore
 .segment Data
+  //#define __STDIO_ERROR
   BUF1: .fill $14, 0
 .segment Data
   BUF2: .fill $14, 0

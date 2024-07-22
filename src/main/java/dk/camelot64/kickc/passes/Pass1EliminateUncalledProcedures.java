@@ -25,13 +25,13 @@ public class Pass1EliminateUncalledProcedures extends Pass1Base {
 
       Set<ProcedureRef> unusedProcedures = new LinkedHashSet<>();
       Collection<Procedure> allProcedures = getProgram().getScope().getAllProcedures(true);
-      for(Procedure procedure : allProcedures)
-         if(!ProcedureUtils.isEntrypoint(procedure.getRef(), getProgram()))
-            if(!this.getProgram().isProcedureAsmExport(procedure.getFullName()))
-               if(!calledProcedures.contains(procedure.getRef()))
-                  // The procedure is not used - mark for removal!
-                  unusedProcedures.add(procedure.getRef());
-
+      for(Procedure procedure : allProcedures) {
+         if (procedure.isAsmExportLibraryProcedure()) continue;
+         if (!ProcedureUtils.isEntrypoint(procedure.getRef(), getProgram()))
+            if (!calledProcedures.contains(procedure.getRef()))
+               // The procedure is not used - mark for removal!
+               unusedProcedures.add(procedure.getRef());
+      }
       for(ProcedureRef unusedProcedure : unusedProcedures) {
          if(!this.getProgram().isProcedureAsmExport(unusedProcedure.getFullName()))
             removeProcedure(getProgram(), unusedProcedure);

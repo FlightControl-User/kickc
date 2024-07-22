@@ -893,6 +893,7 @@ __b2:
     // code segment
 .segment Code
   // test_casting
+//#define __STDIO_ERROR
 // void test_casting(__zp(4) int signed_short_value)
 test_casting: {
 

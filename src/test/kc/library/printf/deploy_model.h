@@ -1,5 +1,5 @@
 #pragma encoding(screencode_mixed)
-#pragma zp_reserve(0x00..0x16)
+//#pragma zp_reserve(0x00..0x16)
 
 #ifdef __MEM_STACKCALL__
     #pragma var_model(mem)

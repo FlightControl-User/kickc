@@ -508,6 +508,7 @@ __b2:
     // code segment
 .segment Code
   // f1
+//#define __STDIO_ERROR
 // void f1(__zp($18) void (*fn)())
 f1: {
 

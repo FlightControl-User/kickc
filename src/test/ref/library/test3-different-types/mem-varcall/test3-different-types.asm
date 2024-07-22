@@ -5,7 +5,7 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
     // File Comments
   // Global constants and variables
 
@@ -24,28 +24,28 @@ main: {
 
     // variables
 
-    // [1] phi from main to main::@1 [phi:main->main::@1]
-  // [1] phi screen#18 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
+    // [14] phi from main to main::@1 [phi:main->main::@1]
+  // [14] phi screen#18 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<$400
   sta.z screen
   lda #>$400
   sta.z screen+1
-  // [1] phi main::x#2 = 0 [phi:main->main::@1#1] -- vbum1=vbuc1 
+  // [14] phi main::x#2 = 0 [phi:main->main::@1#1] -- vbum1=vbuc1 
   lda #0
   sta x
   // main::@1
 __b1:
-  // [2] if(main::x#2<$28) goto main::@3 -- vbum1_lt_vbuc1_then_la1 
+  // [15] if(main::x#2<$28) goto main::@3 -- vbum1_lt_vbuc1_then_la1 
   lda x
   cmp #$28
   bcs !__b2+
   jmp __b2
 !__b2:
   // main::@2
-  // [3] *((char *) 1024) = $f -- _deref_pbuc1=vbuc2 
+  // [16] *((char *) 1024) = $f -- _deref_pbuc1=vbuc2 
   lda #$f
   sta $400
-  // [4] min::a = $10116 -- vdum1=vduc1 
+  // [17] min::a = $10116 -- vdum1=vduc1 
   lda #<$10116
   sta calc_lib.min.a
   lda #>$10116
@@ -54,7 +54,7 @@ __b1:
   sta calc_lib.min.a+2
   lda #>$10116>>$10
   sta calc_lib.min.a+3
-  // [5] min::b = $10100 -- vdum1=vduc1 
+  // [18] min::b = $10100 -- vdum1=vduc1 
   lda #<$10100
   sta calc_lib.min.b
   lda #>$10100
@@ -63,9 +63,9 @@ __b1:
   sta calc_lib.min.b+2
   lda #>$10100>>$10
   sta calc_lib.min.b+3
-  // [6] callexecute min  -- call_var_near 
+  // [19] callexecute min  -- call_var_near 
   jsr calc_lib.min
-  // [7] main::r#2 = min::return -- vdum1=vdum2 
+  // [20] main::r#2 = min::return -- vdum1=vdum2 
   lda calc_lib.min.return
   sta r
   lda calc_lib.min.return+1
@@ -74,22 +74,22 @@ __b1:
   sta r+2
   lda calc_lib.min.return+3
   sta r+3
-  // [8] *(++(char *) 1024) = main::r#2 -- _deref_pbuc1=vdum1 
+  // [21] *(++(char *) 1024) = main::r#2 -- _deref_pbuc1=vdum1 
   lda r
   sta $400+1
-  // [9] plus::a = $205 -- vwum1=vwuc1 
+  // [22] plus::a = $205 -- vwum1=vwuc1 
   lda #<$205
   sta calc_lib.plus.a
   lda #>$205
   sta calc_lib.plus.a+1
-  // [10] plus::b = $20b -- vwum1=vwuc1 
+  // [23] plus::b = $20b -- vwum1=vwuc1 
   lda #<$20b
   sta calc_lib.plus.b
   lda #>$20b
   sta calc_lib.plus.b+1
-  // [11] callexecute plus  -- call_var_near 
+  // [24] callexecute plus  -- call_var_near 
   jsr calc_lib.plus
-  // [12] main::r#3 = plus::return -- vdum1=vwum2 
+  // [25] main::r#3 = plus::return -- vdum1=vwum2 
   lda calc_lib.plus.return
   sta r_1
   lda calc_lib.plus.return+1
@@ -97,26 +97,26 @@ __b1:
   lda #0
   sta r_1+2
   sta r_1+3
-  // [13] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vdum1 
+  // [26] *(++++(char *) 1024) = main::r#3 -- _deref_pbuc1=vdum1 
   lda r_1
   sta $400+1+1
-  // [14] min::a = $a0 -- vdum1=vbuc1 
+  // [27] min::a = $a0 -- vdum1=vbuc1 
   lda #$a0
   sta calc_lib.min.a
   lda #0
   sta calc_lib.min.a+1
   sta calc_lib.min.a+2
   sta calc_lib.min.a+3
-  // [15] min::b = $44 -- vdum1=vbuc1 
+  // [28] min::b = $44 -- vdum1=vbuc1 
   lda #$44
   sta calc_lib.min.b
   lda #0
   sta calc_lib.min.b+1
   sta calc_lib.min.b+2
   sta calc_lib.min.b+3
-  // [16] callexecute min  -- call_var_near 
+  // [29] callexecute min  -- call_var_near 
   jsr calc_lib.min
-  // [17] main::r#4 = min::return -- vdum1=vdum2 
+  // [30] main::r#4 = min::return -- vdum1=vdum2 
   lda calc_lib.min.return
   sta r_2
   lda calc_lib.min.return+1
@@ -125,10 +125,10 @@ __b1:
   sta r_2+2
   lda calc_lib.min.return+3
   sta r_2+3
-  // [18] *(++++++(char *) 1024) = main::r#4 -- _deref_pbuc1=vdum1 
+  // [31] *(++++++(char *) 1024) = main::r#4 -- _deref_pbuc1=vdum1 
   lda r_2
   sta $400+1+1+1
-  // [19] min::a = $34716c -- vdum1=vduc1 
+  // [32] min::a = $34716c -- vdum1=vduc1 
   lda #<$34716c
   sta calc_lib.min.a
   lda #>$34716c
@@ -137,7 +137,7 @@ __b1:
   sta calc_lib.min.a+2
   lda #>$34716c>>$10
   sta calc_lib.min.a+3
-  // [20] min::b = $347110 -- vdum1=vduc1 
+  // [33] min::b = $347110 -- vdum1=vduc1 
   lda #<$347110
   sta calc_lib.min.b
   lda #>$347110
@@ -146,9 +146,9 @@ __b1:
   sta calc_lib.min.b+2
   lda #>$347110>>$10
   sta calc_lib.min.b+3
-  // [21] callexecute min  -- call_var_near 
+  // [34] callexecute min  -- call_var_near 
   jsr calc_lib.min
-  // [22] main::r#5 = min::return -- vdum1=vdum2 
+  // [35] main::r#5 = min::return -- vdum1=vdum2 
   lda calc_lib.min.return
   sta r_3
   lda calc_lib.min.return+1
@@ -157,22 +157,22 @@ __b1:
   sta r_3+2
   lda calc_lib.min.return+3
   sta r_3+3
-  // [23] *(++++++++(char *) 1024) = main::r#5 -- _deref_pbuc1=vdum1 
+  // [36] *(++++++++(char *) 1024) = main::r#5 -- _deref_pbuc1=vdum1 
   lda r_3
   sta $400+1+1+1+1
-  // [24] plus::a = $b -- vwum1=vbuc1 
+  // [37] plus::a = $b -- vwum1=vbuc1 
   lda #<$b
   sta calc_lib.plus.a
   lda #>$b
   sta calc_lib.plus.a+1
-  // [25] plus::b = $c -- vwum1=vbuc1 
+  // [38] plus::b = $c -- vwum1=vbuc1 
   lda #<$c
   sta calc_lib.plus.b
   lda #>$c
   sta calc_lib.plus.b+1
-  // [26] callexecute plus  -- call_var_near 
+  // [39] callexecute plus  -- call_var_near 
   jsr calc_lib.plus
-  // [27] main::r#6 = plus::return -- vdum1=vwum2 
+  // [40] main::r#6 = plus::return -- vdum1=vwum2 
   lda calc_lib.plus.return
   sta r_4
   lda calc_lib.plus.return+1
@@ -180,45 +180,45 @@ __b1:
   lda #0
   sta r_4+2
   sta r_4+3
-  // [28] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vdum1 
+  // [41] *(++++++++++(char *) 1024) = main::r#6 -- _deref_pbuc1=vdum1 
   lda r_4
   sta $400+1+1+1+1+1
   // main::@return
-  // [29] return 
+  // [42] return 
   rts
-  // [30] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
+  // [43] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
 __b2:
-  // [30] phi screen#12 = screen#18 [phi:main::@1->main::@3#0] -- register_copy 
-  // [30] phi main::y#2 = 0 [phi:main::@1->main::@3#1] -- vbuxx=vbuc1 
+  // [43] phi screen#12 = screen#18 [phi:main::@1->main::@3#0] -- register_copy 
+  // [43] phi main::y#2 = 0 [phi:main::@1->main::@3#1] -- vbuxx=vbuc1 
   ldx #0
   // main::@3
 __b3:
-  // [31] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
+  // [44] if(main::y#2<$19) goto main::@4 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19
   bcc __b4
   // main::@5
-  // [32] main::x#1 = ++ main::x#2 -- vbum1=_inc_vbum1 
+  // [45] main::x#1 = ++ main::x#2 -- vbum1=_inc_vbum1 
   inc x
-  // [1] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
-  // [1] phi screen#18 = screen#12 [phi:main::@5->main::@1#0] -- register_copy 
-  // [1] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#1] -- register_copy 
+  // [14] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+  // [14] phi screen#18 = screen#12 [phi:main::@5->main::@1#0] -- register_copy 
+  // [14] phi main::x#2 = main::x#1 [phi:main::@5->main::@1#1] -- register_copy 
   jmp __b1
   // main::@4
 __b4:
-  // [33] *screen#12 = $20 -- _deref_pbuz1=vbuc1 
+  // [46] *screen#12 = $20 -- _deref_pbuz1=vbuc1 
   lda #$20
   ldy #0
   sta (screen),y
-  // [34] screen#7 = ++ screen#12 -- pbuz1=_inc_pbuz1 
+  // [47] screen#7 = ++ screen#12 -- pbuz1=_inc_pbuz1 
   inc.z screen
   bne !+
   inc.z screen+1
 !:
-  // [35] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
+  // [48] main::y#1 = ++ main::y#2 -- vbuxx=_inc_vbuxx 
   inx
-  // [30] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
-  // [30] phi screen#12 = screen#7 [phi:main::@4->main::@3#0] -- register_copy 
-  // [30] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#1] -- register_copy 
+  // [43] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
+  // [43] phi screen#12 = screen#7 [phi:main::@4->main::@3#0] -- register_copy 
+  // [43] phi main::y#2 = main::y#1 [phi:main::@4->main::@3#1] -- register_copy 
   jmp __b3
 .segment Data
   r: .dword 0
@@ -232,6 +232,33 @@ __b4:
   r_4: .dword 0
 .segment Data
   x: .byte 0
+}
+
+    // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+
+    // constants
+
+    // variables
+
+    // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
+  // __start::__init1
+  // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  // __start::@1
+  // [3] call __calc_lib_start
+  // [11] phi from __start::@1 to __calc_lib_start [phi:__start::@1->__calc_lib_start]
+  jsr calc_lib.__calc_lib_start
+  // [4] phi from __start::@1 to __start::@2 [phi:__start::@1->__start::@2]
+  // __start::@2
+  // [5] call main
+  // [13] phi from __start::@2 to main [phi:__start::@2->main]
+  jsr main
+  // __start::@return
+  // [6] return 
+  rts
 }
 
     // File Data Internal or Ignore
@@ -254,7 +281,7 @@ plus: {
 
     // variables
 
-    // [6] plus::r#0 = plus::a + plus::b -- vwum1=vwum2_plus_vwum3 
+    // [8] plus::r#0 = plus::a + plus::b -- vwum1=vwum2_plus_vwum3 
   lda a
   clc
   adc b
@@ -262,7 +289,7 @@ plus: {
   lda a+1
   adc b+1
   sta r+1
-  // [7] multiply::m#0 = plus::r#0 -- vdum1=vwum2 
+  // [9] multiply::m#0 = plus::r#0 -- vdum1=vwum2 
   lda r
   sta multiply.m
   lda r+1
@@ -270,11 +297,11 @@ plus: {
   lda #0
   sta multiply.m+2
   sta multiply.m+3
-  // [8] call multiply
+  // [10] call multiply
   jsr multiply
-  // [9] multiply::return#0 = multiply::return#1
+  // [11] multiply::return#0 = multiply::return#1
   // plus::@1
-  // [10] plus::$1 = multiply::return#0 -- vdum1=vdum2 
+  // [12] plus::$1 = multiply::return#0 -- vdum1=vdum2 
   lda multiply.return
   sta plus__1
   lda multiply.return+1
@@ -283,13 +310,13 @@ plus: {
   sta plus__1+2
   lda multiply.return+3
   sta plus__1+3
-  // [11] plus::return = (unsigned int)plus::$1 -- vwum1=_word_vdum2 
+  // [13] plus::return = (unsigned int)plus::$1 -- vwum1=_word_vdum2 
   lda plus__1
   sta return
   lda plus__1+1
   sta return+1
   // plus::@return
-  // [12] return 
+  // [14] return 
   rts
 .segment Data
   a: .word 0
@@ -313,7 +340,7 @@ min: {
 
     // variables
 
-    // [0] divide::d#0 = min::a - min::b -- vdum1=vdum2_minus_vdum3 
+    // [2] divide::d#0 = min::a - min::b -- vdum1=vdum2_minus_vdum3 
   lda a
   sec
   sbc b
@@ -327,11 +354,11 @@ min: {
   lda a+3
   sbc b+3
   sta divide.d+3
-  // [1] call divide
+  // [3] call divide
   jsr divide
-  // [2] divide::return#0 = divide::return#1
+  // [4] divide::return#0 = divide::return#1
   // min::@1
-  // [3] min::$1 = divide::return#0 -- vdum1=vdum2 
+  // [5] min::$1 = divide::return#0 -- vdum1=vdum2 
   lda divide.return
   sta min__1
   lda divide.return+1
@@ -340,9 +367,9 @@ min: {
   sta min__1+2
   lda divide.return+3
   sta min__1+3
-  // [4] min::return = min::$1
+  // [6] min::return = min::$1
   // min::@return
-  // [5] return 
+  // [7] return 
   rts
 .segment Data
   a: .dword 0
@@ -364,13 +391,13 @@ multiply: {
 
     // variables
 
-    // [15] multiply::return#1 = multiply::m#0 << 1 -- vdum1=vdum1_rol_1 
+    // [17] multiply::return#1 = multiply::m#0 << 1 -- vdum1=vdum1_rol_1 
   asl return
   rol return+1
   rol return+2
   rol return+3
   // multiply::@return
-  // [16] return 
+  // [18] return 
   rts
 .segment Data
   m: .dword 0
@@ -388,18 +415,33 @@ divide: {
 
     // variables
 
-    // [13] divide::return#1 = divide::d#0 >> 1 -- vdum1=vdum1_ror_1 
+    // [15] divide::return#1 = divide::d#0 >> 1 -- vdum1=vdum1_ror_1 
   lsr return+3
   ror return+2
   ror return+1
   ror return
   // divide::@return
-  // [14] return 
+  // [16] return 
   rts
 .segment Data
   d: .dword 0
 .segment Data
   .label return = d
+}
+
+    // code segment
+.segment Code
+  // __calc_lib_start
+// void calc_lib.__calc_lib_start()
+__calc_lib_start: {
+
+    // constants
+
+    // variables
+
+    // __calc_lib_start::@return
+  // [1] return 
+  rts
 }
 
     // Exported Global Data
