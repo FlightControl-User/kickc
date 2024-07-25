@@ -69,7 +69,7 @@
     - [3.3.2. Calling Conventions](#332-calling-conventions)
     - [3.3.3. Example Configurations](#333-example-configurations)
     - [3.3.4. 6502 CPU Cycle Times for Instructions](#334-6502-cpu-cycle-times-for-instructions)
-  - [3.4. Memory Coalescing](#34-memory-coalescing)
+  - [3.4. Memory Coalesce](#34-memory-coalesce)
   - [3.5. Register Uplift](#35-register-uplift)
   - [3.6. Target Platform](#36-target-platform)
   - [3.7. Linker Specification](#37-linker-specification)
@@ -373,7 +373,7 @@ KickC supports the standard C integer data types such as `char`, `short`, `int`,
 some fixed-size integer types that are more familiar on the 6502 platform: `byte`, `word`, `dword`.
 
 | Type Name                                                             | Description                                                                                     |
-|-----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `char`, `unsigned char`, `byte`, `unsigned byte`                      | An unsigned 8 bit (1 byte) integer. Range is [0;255].                                           |
 | `signed char`, `signed byte`                                          | A signed 8 bit (1 byte) integer in two’s complement. Range is [-128;127].                       |
 | `unsigned short`, `unsigned int`, `unsigned`, `word`, `unsigned word` | An unsigned 16 bit (2 byte) integer. Range is [0;65,535].                                       |
@@ -392,7 +392,7 @@ some fixed-size integer types that are more familiar on the 6502 platform: `byte
   supports both prefixing with `0b` and `%`.
 
 | Prefix      | Format      | Examples                     |
-|-------------|-------------|------------------------------|
+| ----------- | ----------- | ---------------------------- |
 | Decimal     | No prefix   | `12`, `53280`                |
 | Hexadecimal | `0x` or `$` | `0x40`, `$dc01`              |
 | Binary      | `0b` or `%` | `0b101`, `%1100110011001100` |
@@ -636,17 +636,17 @@ A word or dword can be composed from bytes or words using the MAKEWORD and MAKEL
 
 The following table shows the low/high operators in KickC:
 
-| Operator | Description |
-|----------|-------------|
-| `BYTE0(word)`, `BYTE0(dword)` | Low byte of a word or byte 0, also the low byte, of a dword |
-| `BYTE1(word)`, `BYTE0(dword)` | High byte of a word or byte 1 of a dword |
-| `BYTE2(dword)` | Byte 2 of a dword |
-| `BYTE3(dword)` | Byte 3, also the high byte, of a dword |
-| `WORD0(dword)` | Low word of a dword |
-| `WORD1(dword)` | High word of a dword |
-| `MAKEWORD(byte1, byte0)` | Compose a word from two bytes |
-| `MAKELONG(word1, word0)` | Compose a dword from two words |
-| `MAKELONG(byte3, byte2, byte1, byte0)` | Compose a dword from four bytes |
+| Operator                               | Description                                                 |
+| -------------------------------------- | ----------------------------------------------------------- |
+| `BYTE0(word)`, `BYTE0(dword)`          | Low byte of a word or byte 0, also the low byte, of a dword |
+| `BYTE1(word)`, `BYTE0(dword)`          | High byte of a word or byte 1 of a dword                    |
+| `BYTE2(dword)`                         | Byte 2 of a dword                                           |
+| `BYTE3(dword)`                         | Byte 3, also the high byte, of a dword                      |
+| `WORD0(dword)`                         | Low word of a dword                                         |
+| `WORD1(dword)`                         | High word of a dword                                        |
+| `MAKEWORD(byte1, byte0)`               | Compose a word from two bytes                               |
+| `MAKELONG(word1, word0)`               | Compose a dword from two words                              |
+| `MAKELONG(byte3, byte2, byte1, byte0)` | Compose a dword from four bytes                             |
 
 Example:
   
@@ -692,7 +692,7 @@ char since a signed char cannot hold all possible unsigned char values.
 The automatic conversions that KickC can perform for each type are described in following sections.
 
 | Type            | Can be automatically converted to                            |
-|-----------------|--------------------------------------------------------------|
+| --------------- | ------------------------------------------------------------ |
 | `unsigned char` | `unsigned int`, `signed int`, `unsigned long`, `signed long` |
 | `signed char`   | `signed long`, `signed long`                                 |
 | `unsigned int`  | `unsigned long`, `signed long`                               |
@@ -727,7 +727,7 @@ multiplication `(a+b)*c`.
 The following table shows KickC operator precedences. Operators at the top of the table binds most tightly.
 
 | Precedence | Operators                                                                      | Associativity |
-|------------|--------------------------------------------------------------------------------|---------------|
+| ---------- | ------------------------------------------------------------------------------ | ------------- |
 | 1          | `a++` `a--` `f( )` `a[b]`                                                      | Left-to-right |
 | 2          | `++a` `--a` `+a` `~a` `!a` `(t)a` `*a` `&a`                                    | Right-to-left |
 | 3          | `a*b` `a/b` `a%b`                                                              | Left-to-right |
@@ -742,7 +742,7 @@ The following table shows KickC operator precedences. Operators at the top of th
 | 12         | `a&&b`                                                                         | Left-to-right |
 | 13         | `a\|\|b`                                                                       | Left-to-right |
 | 14         | `a?b:c`                                                                        | Right-to-left |
-| 15         | `a=b` `a+=b` `a-=b` `a*=b` `a/=b` `a%=b` `a<<=b` `a>>=b` `a&=b` `a^=b` `a\|=b` | Right-to-left 
+| 15         | `a=b` `a+=b` `a-=b` `a*=b` `a/=b` `a%=b` `a<<=b` `a>>=b` `a&=b` `a^=b` `a\|=b` | Right-to-left |
 | 16         | `a,b`                                                                          | Left-to-right |
 
 ## 2.3. Statements
@@ -2066,28 +2066,39 @@ Understanding the CPU cycle times for various instructions on the 6502 is critic
 - **JSR (Jump to Subroutine):** 6 cycles
 - **RTS (Return from Subroutine):** 6 cycles
 
-## 3.4. Memory Coalescing
+## 3.4. Memory Coalesce
 
 The compiler minimizes memory access by reusing memory locations efficiently. KickC employs this technique to optimize
 the use of variables in function calls, parameter passing, calculations, and return values. This approach reduces the
-number of memory accesses, enhancing performance and reducing execution time.
+number of memory accesses, enhancing performance and reducing execution time. The technique used for this is called PhiMemCoalesce.
 
 - **Zero-Page Memory:** Using zero-page memory for variable storage and parameter passing is the fastest method on the
   6502 CPU, with `LDA` and `STA` instructions taking only 2 to 4 CPU cycles.
 - **Main Memory:** While main memory provides more space, it is slower, with access times of about 4 to 6 CPU cycles.
   KickC uses main memory for less performance-critical variables.
 
+There are basically 3 levels on which memory is coalesced as part of a compilation run:
+
+1. Assignments, which attempts to coalesce memory used for variables that are assigned to each other, coalescing its respect lvalues and rvalues. This coalesce level is performed by default.
+2. Call graph, which attempts to coalesce memory used for variables passed accross different function calls. This coalesce level is performed by default, but can be disabled using the compiler option `-Onocoalesce`.
+3. Full, which performs a full coalesce comparison of all variables, coalescing each variable based on the live range information within the compiler. This coalesce level is not performed by default, but can be enabled using the compiler option `-Ocoalesce`. Note that using this option can take a lot of compile time.
+
 ## 3.5. Register Uplift
 
 The 6502 CPU has three registers: the accumulator (A), and the X and Y index registers. KickC uses these registers as
 much as possible for passing function parameters, executing function logic, and returning values. This is known as
 register uplift. Since registers provide the fastest access, this optimization significantly enhances performance.
-However, due to the limited number of registers, KickC resorts to memory (load/store operations) when necessary.
+KickC scans for the most optimal combinations of fragments of code to uplift the code to use as much as possible the registers, 
+ensuring that critical operations are executed with minimal cycles. The technique used for this is called PhiLifting. 
+
+Depending on the amount of (register) code fragment combinations possible, the compiler cannot test call combinations, as sometimes the amount of combinations is too large and would take too much compile time. Therefore, to limit the compiler trying the different combinations, the compiler can be instructed to limit the amount of combinations tried. This can be controlled by the compiler option `-Ouplift=nnnn`.
+
+Register uplift can be completely disabled using the `-Onouplift` compiler option.
 
 ## 3.6. Target Platform
 
 You can specify which target platform the compiler should compile for by using #pragma target(name) or the command line
-options -t name or -p name.
+options `-t name` or `-p name`.
 
 The target platform collects a linker file and a number of other compilation options into a single convenient choice
 that makes it easy to create binary files for a specific platform. The target platform also specifies the default
@@ -2120,14 +2131,14 @@ KickAssembler manual. See [KickAssembler Manual](http://www.theweb.dk/KickAssemb
 
 KickC expands the following strings in the linker script before passing it on to KickAssembler:
 
-- %E: Expands to the name of the entry point in the KickC program (i.e., the label of the code that starts the program,
+- `%E`: Expands to the name of the entry point in the KickC program (i.e., the label of the code that starts the program,
   typically main or __start)
-- %P: Expands to the start address, where the generated code should be located in memory. See #pragma start_address()
-- %O: Expands to the name of the output file that the resulting binary should be saved to. The output filename is the
+- `%P`: Expands to the start address, where the generated code should be located in memory. See #pragma start_address()
+- `%O`: Expands to the name of the output file that the resulting binary should be saved to. The output filename is the
   same as the primary input file with the extension of a binary program. The binary file extension depends on the target
   platform or can be specified using #pragma extension.
-- %_O: Expands to a lowercase version of the output file name from %O.
-- %^O: Expands to an uppercase version of the output file name from %O.
+- `%_O`: Expands to a lowercase version of the output file name from `%O`.
+- `%^O`: Expands to an uppercase version of the output file name from `%O`.
 
 KickC includes linker specifications for all supported target platforms. These are the files with the extension ld in
 the target folder. These can be used as a starting point for your own linker specification files.
@@ -2137,8 +2148,7 @@ kernalload.c uses a custom linker file for generating a binary D64 disk image.
 
 ## 3.8. Code and Data Segments
 
-By default, your code is compiled into the segment named "Code," and your data is compiled into the segment named "
-Data."
+By default, your code is compiled into the segment named "Code," and your data is compiled into the segment named "Data."
 
 If you create your own linker specification file, you can also declare new named segments that the linker file then
 outputs into the binary file.
@@ -2155,13 +2165,13 @@ option -cpu name.
 
 The following CPUs are supported:
 
-- rom6502: Vanilla MOS 6502 CPU running in ROM (no illegal opcodes, no self-modifying code).
-- rom6502x: MOS 6502 CPU running in ROM (allows illegal instructions, no self-modifying code).
-- mos6502: Vanilla MOS 6502 CPU (no illegal opcodes, allows self-modifying code).
-- mos6502x: MOS 6502 CPU (allows illegal instructions, allows self-modifying code).
-- wdc65c02: WDC 65C02 CPU (More addressing modes and instructions, no self-modifying code).
-- csg65ce02: CSG 65CE02 CPU (Even more addressing modes and instructions, no self-modifying code).
-- mega45gs02: MEGA65 45GS02 CPU (Even more addressing modes and instructions, no self-modifying code).
+- `rom6502`: Vanilla MOS 6502 CPU running in ROM (no illegal opcodes, no self-modifying code).
+- `rom6502x`: MOS 6502 CPU running in ROM (allows illegal instructions, no self-modifying code).
+- `mos6502`: Vanilla MOS 6502 CPU (no illegal opcodes, allows self-modifying code).
+- `mos6502x`: MOS 6502 CPU (allows illegal instructions, allows self-modifying code).
+- `wdc65c02`: WDC 65C02 CPU (More addressing modes and instructions, no self-modifying code).
+- `csg65ce02`: CSG 65CE02 CPU (Even more addressing modes and instructions, no self-modifying code).
+- `mega45gs02`: MEGA65 45GS02 CPU (Even more addressing modes and instructions, no self-modifying code).
 
 Support for the 65CE02 and 45GS02 CPUs is achieved by using a modified version of KickAssembler. The modified
 KickAssembler will be retired when the KickAssembler officially adds support for these CPUs. It is
@@ -2174,19 +2184,23 @@ You can specify which character encoding the compiler uses to find the numerical
 
 The following character encodings are supported:
 
-- petscii_mixed: Commodore PET Standard Code of Information Interchange mixed case.
-- petscii_upper: Commodore PET Standard Code of Information Interchange uppercase.
-- screencode_mixed: Commodore screen codes mixed case (Default for VIC20, C64, Plus4, MEGA65).
-- screencode_upper: Commodore screen codes uppercase.
-- atascii: ATARI Standard Code for Information Interchange (Default for Atari 2600).
-- screencode_atari: ATARI screen codes (Default for Atari XL).
-- ascii: American Standard Code for Information Interchange.
+- `petscii_mixed`: Commodore PET Standard Code of Information Interchange mixed case.
+- `petscii_upper`: Commodore PET Standard Code of Information Interchange uppercase.
+- `screencode_mixed`: Commodore screen codes mixed case (Default for VIC20, C64, Plus4, MEGA65).
+- `screencode_upper`: Commodore screen codes uppercase.
+- `atascii`: ATARI Standard Code for Information Interchange (Default for Atari 2600).
+- `screencode_atari`: ATARI screen codes (Default for Atari XL).
+- `ascii`: American Standard Code for Information Interchange.
+
+Using these character encodings can be important, to create programs that work correctly on the target platform.
+Also, depending on the characters to be used within your program, you may want to configure text to be displayed in lower and upper case
+characters without graphics characters, or you may want to use the full range of screen codes or characters.
 
 ## 3.11. Interrupt Type
 
-You can specify the interrupt type that is used for functions with the __interrupt directive by using #pragma interrupt(
-type). This instructs the compiler what interrupt type to use for a function with an __interrupt directive without a
-parenthesis. You can see the available interrupt types in the section "Interrupt" above.
+You can specify the interrupt type that is used for functions with the `__interrupt` directive by using `#pragma interrupt(
+type)`. This instructs the compiler what interrupt type to use for a function with an `__interrupt` directive without a
+parenthesis. You can see the available interrupt types in the [interrupt](#282-interrupt) section.
 
 ## 3.12. Program Start Address
 
