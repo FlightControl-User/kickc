@@ -1409,6 +1409,67 @@ compiler knows that the inline KickAssembler uses a constant, you should add a `
 will ensure that KickC knows that the symbol is used and, for instance, prevent the compiler from removing the symbol
 entirely if it is not used anywhere else.
 
+Below an other example, but now with a much larger usage of C host variables withiin a larger chunk of kick assembler:
+
+```c
+__zp char* const xf = (char*)&flight.xf;
+__zp char* const yf = (char*)&flight.yf;
+__zp char* const xi = (char*)&flight.xi;
+__zp char* const yi = (char*)&flight.yi;
+__zp char* const xd = (char*)&flight.xd;
+__zp char* const yd = (char*)&flight.yd;
+
+kickasm(uses e, uses xf, uses yf, uses xi, uses yi, uses xd, uses yd) {{
+lda e
+asl
+tay
+ldx e
+lda xf,x        // Load the fractional part of the coordinate.
+clc             // For addition, clear the carry.
+adc xd,y        // Add the low byte (=fractional part) of the delta.
+sta xf,x        // Store the low byte of the delta in the fractional part of the coordinate.
+lda xi,y        // Load the low byte of the integer part of the coordinate.
+adc xd+1,y      // Add the high byte (=integer part) of the delta.
+sta xi,y        // Store the result in the low byte of the integer part of the coordinate.
+lda xd+1,y      // Load back the high byte of the axis delta, it may be negative.
+ora #$7f        // We check the sign bit.
+bmi !+          // If it was minus, the result in A will be $FF.
+lda #0          // The result was not minus, so just add carry.
+!:
+adc xi+1,y      // Now do the signed final addition.
+sta xi+1,y      // And store the result, we're done.
+
+lda yf,x        // Load the fractional part of the coordinate.
+clc             // For addition, clear the carry.
+adc yd,y        // Add the low byte (=fractional part) of the delta.
+sta yf,x        // Store the low byte of the delta in the fractional part of the coordinate.
+lda yi,y        // Load the low byte of the integer part of the coordinate.
+adc yd+1,y      // Add the high byte (=integer part) of the delta.
+sta yi,y        // Store the result in the low byte of the integer part of the coordinate.
+lda yd+1,y      // Load back the high byte of the delta, it may be negative.
+ora #$7f        // We check the sign bit.
+bmi !+          // If it was minus, the result in A will be $FF.
+lda #0          // The result was not minus, so just add carry.
+!:
+adc yi+1,y      // Now do the signed final addition.
+sta yi+1,y      // And store the result, we're done.
+}};
+```
+
+The code begins by declaring pointers to character data (`char*`) with the `__zp` qualifier, indicating these variables are stored in the zero page. These pointers reference various properties (`xf`, `yf`, `xi`, `yi`, `xd`, `yd`) of an object named `flight`, representing an entity's position and delta (change in position) on both the X and Y axes. The fractional (`f`) and integer (`i`) parts of the coordinates are handled separately, allowing for sub-pixel movement precision, which is important for smooth animations.
+
+The `kickasm` block contains the assembly code, which is executed to update the entity's position based on its delta. The `uses` directive indicates the external variables that the assembly code will access. This setup allows for a mix of high-level language features with the precision and control of assembly language.
+
+**Note the multiple uses statements, for each variable used in the assembly code!**
+
+The assembly code performs the following operations for both the X and Y coordinates:
+
+1. **Load and Shift:** It loads the entity's current position and applies a shift operation, preparing for the addition of the delta value.
+2. **Add Fractional Part of Delta:** It adds the fractional part of the delta to the fractional part of the position. This is done using the `adc` (add with carry) instruction, which considers the carry bit as part of the addition, allowing for handling numbers larger than 8 bits.
+3. **Add Integer Part of Delta:** It then adds the integer part of the delta to the integer part of the position. This involves a similar process, but also includes a check for negative results using the `ora #$7f` and `bmi` instructions to conditionally branch if the result is negative.
+4. **Final Addition and Storage:** The final result of the addition is stored back in the position variables.
+
+
 #### Inline KickAssembler data array initialization
 
 Inline KickAssembler can also be used to initialize data arrays. Here it allows utilizing KickAssembler's powerful macro
