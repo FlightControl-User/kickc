@@ -1,162 +1,72 @@
-# KickC, an optimizing compiler for the 6502 CPU family.
+# 1. KickC, an optimizing compiler for the 6502 CPU family.
 
-<!-- TOC -->
-* [BETA](#beta)
-* [1 What is KickC?](#1-what-is-kickc)
-  * [1.1 The KickC Language](#11-the-kickc-language)
-  * [1.2 Supported 6502-based platforms](#12-supported-6502-based-platforms)
-  * [1.3 Optimized and Readable Assembler Code](#13-optimized-and-readable-assembler-code)
-* [1.4 Getting Started](#14-getting-started)
-* [2 KickC Language Reference](#2-kickc-language-reference)
-  * [2.1 Variables](#21-variables)
-  * [2.2 Data Types](#22-data-types)
-    * [2.2.1 Integers](#221-integers)
-    * [2.2.1 Booleans](#221-booleans)
-    * [2.2.2 Pointers](#222-pointers)
-    * [2.2.3 Arrays](#223-arrays)
-    * [2.2.4 Constants](#224-constants)
-    * [2.2.5 No Floating Point Types](#225-no-floating-point-types)
-    * [2.3 Expressions](#23-expressions)
-    * [2.3.1 Arithmetic Operators](#231-arithmetic-operators)
-    * [2.3.2 Bitwise Operators](#232-bitwise-operators)
-    * [2.3.3 Relational Operators](#233-relational-operators)
-    * [2.3.4 Logical Operators](#234-logical-operators)
-    * [2.3.5 Conditional Operator](#235-conditional-operator)
-    * [2.3.6 Comma Operator](#236-comma-operator)
-    * [2.3.7 Assignment Operators](#237-assignment-operators)
-    * [2.3.8 Increment/decrement Operators](#238-incrementdecrement-operators)
-    * [2.3.9 Pointer and Array Operators](#239-pointer-and-array-operators)
-    * [2.3.10 Low/High Operators](#2310-lowhigh-operators)
-    * [2.3.11 Function Calls](#2311-function-calls)
-    * [2.3.12 Automatic Type Conversion and Type Casting](#2312-automatic-type-conversion-and-type-casting)
-    * [2.3.13 Operator Precedence and Parenthesis](#2313-operator-precedence-and-parenthesis)
-  * [2.4 Statements](#24-statements)
-    * [2.4.1 Expressions and Assignments](#241-expressions-and-assignments)
-    * [2.4.2 If](#242-if)
-    * [2.4.3 Switch](#243-switch)
-    * [2.4.4 While](#244-while)
-    * [2.4.5 Do-While](#245-do-while)
-    * [2.4.6 For](#246-for)
-    * [2.4.7 Break and Continue](#247-break-and-continue)
-  * [2.5 Functions](#25-functions)
-    * [2.5.1 Calling functions](#251-calling-functions)
-    * [2.5.2 Creating functions](#252-creating-functions)
-    * [2.5.3 The main() function](#253-the-main-function)
-  * [2.6 Comments](#26-comments)
-  * [2.7 Splitting code into multiple files](#27-splitting-code-into-multiple-files)
-  * [2.8 Variables Directives](#28-variables-directives)
-    * [2.8.1 Const](#281-const)
-    * [2.8.2 Register](#282-register)
-    * [2.8.3 Align](#283-align)
-    * [2.8.4 Address](#284-address)
-    * [2.8.5 Volatile](#285-volatile)
-    * [2.8.6 Extern](#286-extern)
-    * [2.8.7 Export](#287-export)
-    * [2.8.8 Libraries](#288-libraries)
-  * [2.9 Function Directives](#29-function-directives)
-    * [2.9.1 Inline](#291-inline)
-    * [2.9.2 Interrupt](#292-interrupt)
-    * [2.9.3 Inline Assembler Code](#293-inline-assembler-code)
-    * [2.9.4 Inline KickAssembler Code](#294-inline-kickassembler-code)
-    * [2.9.5 Inline KickAssembler data array initialization](#295-inline-kickassembler-data-array-initialization)
-    * [2.9.6 Libraries](#296-libraries)
-* [3 Controlling the Compilation](#3-controlling-the-compilation)
-  * [3.1 Memory optimization](#31-memory-optimization)
-    * [3.1.1 Key Concepts](#311-key-concepts)
-    * [3.1.2 Configuring Memory Optimization](#312-configuring-memory-optimization)
-      * [3.1.2.1 Program-Level Memory Optimization](#3121-program-level-memory-optimization)
-        * [Program-Level Directive Parameters](#program-level-directive-parameters)
-        * [Default Settings](#default-settings)
-        * [Examples](#examples)
-      * [3.1.2.1 Variable-Level Memory Optimization](#3121-variable-level-memory-optimization)
-        * [Variable-Level Directives](#variable-level-directives)
-        * [Default Settings](#default-settings-1)
-        * [Examples](#examples-1)
-  * [3.2 Calling Convention](#32-calling-convention)
-    * [3.2.1 Calling Convention Types](#321-calling-convention-types)
-      * [3.2.1.1 Phi call](#3211-phi-call)
-      * [3.2.1.2 Var call](#3212-var-call)
-      * [3.2.1.3 Stack call](#3213-stack-call)
-    * [3.2.2 Program-Level Directives](#322-program-level-directives)
-      * [Program-Level Directive Parameters](#program-level-directive-parameters-1)
-      * [Examples](#examples-2)
-    * [3.2.3 Function-Level Directives](#323-function-level-directives)
-      * [Examples](#examples-3)
-  * [3.3 Using Memory Optimization combined with Calling Convention](#33-using-memory-optimization-combined-with-calling-convention)
-    * [3.3.1 Memory Models](#331-memory-models)
-    * [3.3.2 Calling Conventions](#332-calling-conventions)
-    * [3.3.3 Example Configurations](#333-example-configurations)
-    * [3.3.4 6502 CPU Cycle Times for Instructions](#334-6502-cpu-cycle-times-for-instructions)
-      * [3.3.5.1 Zero-Page Instructions](#3351-zero-page-instructions)
-      * [3.3.5.2 Main Memory Instructions](#3352-main-memory-instructions)
-      * [3.3.5.3 Stack Instructions](#3353-stack-instructions)
-  * [3.4 Memory Coalescing](#34-memory-coalescing)
-  * [3.5 Register Uplift](#35-register-uplift)
-  * [3.6 Target Platform](#36-target-platform)
-  * [3.7 Linker Specification](#37-linker-specification)
-  * [3.8 Code and Data Segments](#38-code-and-data-segments)
-  * [3.9 Target CPU](#39-target-cpu)
-  * [3.10 Character Encoding](#310-character-encoding)
-  * [3.11 Interrupt Type](#311-interrupt-type)
-  * [3.12 Program Start Address](#312-program-start-address)
-  * [3.13 Zeropage Address Reservations](#313-zeropage-address-reservations)
-  * [3.14 Emulator](#314-emulator)
-  * [3.15 Binary Output File Extension](#315-binary-output-file-extension)
-  * [3.16 Library Init Code](#316-library-init-code)
-* [4 Working with KickC](#4-working-with-kickc)
-  * [4.1 Comparison with Standard C99](#41-comparison-with-standard-c99)
-    * [4.1.1 Not Supported/Implemented](#411-not-supportedimplemented)
-    * [4.1.2 Limitations/Modifications](#412-limitationsmodifications)
-    * [4.1.3 Extensions](#413-extensions)
-    * [4.1.4 Tips for Optimizing KickC Code](#414-tips-for-optimizing-kickc-code)
-  * [4.2 Controlling Output Files](#42-controlling-output-files)
-  * [4.3 KickC Command Line Reference](#43-kickc-command-line-reference)
-    * [4.3.1 Description:](#431-description)
-    * [4.3.2 Parameters:](#432-parameters)
-    * [4.3.3 Options:](#433-options)
-* [5 The Compiler Architecture](#5-the-compiler-architecture)
-  * [5.1 Loading and Parsing](#51-loading-and-parsing)
-  * [5.2 Creating Control Flow Graph and Symbol Table](#52-creating-control-flow-graph-and-symbol-table)
-  * [5.3 Optimizing the SSA Control Flow Graph](#53-optimizing-the-ssa-control-flow-graph)
-  * [5.4 Control Flow Graph Analysis](#54-control-flow-graph-analysis)
-  * [5.5 Register Allocation](#55-register-allocation)
-  * [5.6 Assembler Code Generation using Assembler Fragments](#56-assembler-code-generation-using-assembler-fragments)
-  * [5.7 Assembler Code Optimization](#57-assembler-code-optimization)
-* [6 Assembler Fragment Sub System](#6-assembler-fragment-sub-system)
-  * [6.1 Fragment File Name](#61-fragment-file-name)
-  * [6.2 Adding Missing Fragments](#62-adding-missing-fragments)
-    * [6.3 Handling Clobbered Registers](#63-handling-clobbered-registers)
-* [7 Build and use object libraries in KickC](#7-build-and-use-object-libraries-in-kickc)
-  * [7.1 Introduction](#71-introduction)
-    * [7.1.1 Benefits of Using Code Libraries](#711-benefits-of-using-code-libraries)
-    * [7.1.2 Object library examples](#712-object-library-examples)
-  * [7.2 Object library compiler directives](#72-object-library-compiler-directives)
-    * [7.2.1 Create libraries and export functions](#721-create-libraries-and-export-functions)
-    * [7.3.2 Import (use) libraries in your programs](#732-import-use-libraries-in-your-programs)
-  * [7.3. Compile libraries](#73-compile-libraries)
-* [9 Appendix](#9-appendix)
-  * [9.1 KickC Memory Optimization Techniques](#91-kickc-memory-optimization-techniques)
-    * [9.1.1 Single Static Assignment (SSA) Optimization](#911-single-static-assignment-ssa-optimization)
-    * [9.1.2 Multiple-Assignment (MA) Optimization](#912-multiple-assignment-ma-optimization)
-  * [9.2 Memory Locations](#92-memory-locations)
-    * [9.2.1 Zero-Page Memory](#921-zero-page-memory)
-    * [9.2.2 Main Memory](#922-main-memory)
-<!-- TOC -->
+- [1. KickC, an optimizing compiler for the 6502 CPU family.](#1-kickc-an-optimizing-compiler-for-the-6502-cpu-family)
+  - [1.1. BETA](#11-beta)
+  - [1.2. What is KickC?](#12-what-is-kickc)
+  - [1.3. Getting Started](#13-getting-started)
+- [2. KickC Language Reference](#2-kickc-language-reference)
+  - [2.1. Variables](#21-variables)
+  - [2.2. Data Types](#22-data-types)
+  - [2.3. Statements](#23-statements)
+  - [2.4. Functions](#24-functions)
+  - [2.5. Comments](#25-comments)
+  - [2.6. Splitting code into multiple files](#26-splitting-code-into-multiple-files)
+  - [2.7. Variables Directives](#27-variables-directives)
+  - [2.8. Function Directives](#28-function-directives)
+- [3. Controlling the Compilation](#3-controlling-the-compilation)
+  - [3.1. Memory optimization](#31-memory-optimization)
+  - [3.2. Calling Convention](#32-calling-convention)
+  - [3.3. Using Memory Optimization combined with Calling Convention](#33-using-memory-optimization-combined-with-calling-convention)
+  - [3.4. Memory Coalescing](#34-memory-coalescing)
+  - [3.5. Register Uplift](#35-register-uplift)
+  - [3.6. Target Platform](#36-target-platform)
+  - [3.7. Linker Specification](#37-linker-specification)
+  - [3.8. Code and Data Segments](#38-code-and-data-segments)
+  - [3.9. Target CPU](#39-target-cpu)
+  - [3.10. Character Encoding](#310-character-encoding)
+  - [3.11. Interrupt Type](#311-interrupt-type)
+  - [3.12. Program Start Address](#312-program-start-address)
+  - [3.13. Zeropage Address Reservations](#313-zeropage-address-reservations)
+  - [3.14. Emulator](#314-emulator)
+  - [3.15. Binary Output File Extension](#315-binary-output-file-extension)
+  - [3.16. Library Init Code](#316-library-init-code)
+- [4. Working with KickC](#4-working-with-kickc)
+  - [4.1. Comparison with Standard C99](#41-comparison-with-standard-c99)
+  - [4.2. Controlling Output Files](#42-controlling-output-files)
+  - [4.3. KickC Command Line Reference](#43-kickc-command-line-reference)
+- [5. The Compiler Architecture](#5-the-compiler-architecture)
+  - [5.1. Loading and Parsing](#51-loading-and-parsing)
+  - [5.2. Creating Control Flow Graph and Symbol Table](#52-creating-control-flow-graph-and-symbol-table)
+  - [5.3. Optimizing the SSA Control Flow Graph](#53-optimizing-the-ssa-control-flow-graph)
+  - [5.4. Control Flow Graph Analysis](#54-control-flow-graph-analysis)
+  - [5.5. Register Allocation](#55-register-allocation)
+  - [5.6. Assembler Code Generation using Assembler Fragments](#56-assembler-code-generation-using-assembler-fragments)
+  - [5.7. Assembler Code Optimization](#57-assembler-code-optimization)
+- [6. Assembler Fragment Sub System](#6-assembler-fragment-sub-system)
+  - [6.1. Fragment File Name](#61-fragment-file-name)
+  - [6.2. Adding Missing Fragments](#62-adding-missing-fragments)
+- [7. Build and use object libraries in KickC](#7-build-and-use-object-libraries-in-kickc)
+  - [7.1. Introduction](#71-introduction)
+  - [7.2. Object library compiler directives](#72-object-library-compiler-directives)
+  - [7.3. Compile libraries](#73-compile-libraries)
+- [8. Appendix](#8-appendix)
+  - [8.1. KickC Memory Optimization Techniques](#81-kickc-memory-optimization-techniques)
+  - [8.2. Memory Locations](#82-memory-locations)
 
-# BETA
+## 1.1. BETA
 
 KickC is currently in beta, and occasionally crash with a cryptic error or create ASM code that does not work properly.
 Feel free to test it and report any problems or errors you encounter. Also, be prepared that breaking changes (to
 syntax, to semantics, etc.) may be implemented in the next versions.
 
-# 1 What is KickC?
+## 1.2. What is KickC?
 
 KickC is a C-compiler for 6502-based platforms creating optimized and readable assembler code.
 
 The KickC language is classic C with a few limitations, and a few extensions to ensure an optimal fit for creating 6502
 assembler code.
 
-## 1.1 The KickC Language
+### 1.2.1. The KickC Language
 
 The language is 95% standard C and supports most of the basic features of C, so it should be quite easy to get started
 with if you have programmed in C or any similar language.
@@ -179,7 +89,7 @@ creation of better 6502 assembler code or for convenience.
 
 All limitations, modifications and extensions are described in the following sections.
 
-## 1.2 Supported 6502-based platforms
+### 1.2.2. Supported 6502-based platforms
 
 The KickC-compiler includes all necessary linker and header files to makes it easy to create and test binaries for the
 following 6502-based platforms out-of-the-box:
@@ -202,7 +112,7 @@ KickC uses the very versatile [Kick Assembler](http://theweb.dk/KickAssembler). 
 code for the MOS Technology 6502 processor family. Specifically the compiler supports 6502, 65C02, 65CE02 and 45GS02
 CPUs.
 
-## 1.3 Optimized and Readable Assembler Code
+### 1.2.3. Optimized and Readable Assembler Code
 
 The compiler uses a number of modern optimization methods to create 6502-family assembler code that executes as fast as
 possible and does not contain unnecessary boilerplate. The optimization techniques include:
@@ -306,7 +216,7 @@ The KickC Compiler creates readable 6502 assembler code for the helloworld2 prog
 - Placing method-local data and labels inside the method scope.This allows other assembler code to access the local
   data/labels using dot-syntax eg. `main.hello` or `print2.at`.
 
-# 1.4 Getting Started
+## 1.3. Getting Started
 
 The KickC development is hosted on gitlab (https://gitlab.com/camelot/kickc). Here it is possible to follow the
 development and to download the latest binary release.
@@ -378,12 +288,12 @@ To create your own KickC-programs use any text-editor to create a source file co
 it to the file system (using the `.c` extension is recommended) and compile it by passing it to `kickc.sh` (on MacOs)
 or `kickc.bat` (on Windows).
 
-# 2 KickC Language Reference
+# 2. KickC Language Reference
 
 KickC is a C-family language, and 95% of the syntax and semantics is the same as C99. In the following the different
 parts of the language are explained. Finally the differences between KickC and standard C are listed.
 
-## 2.1 Variables
+## 2.1. Variables
 
 The selected text discusses variable declaration in C programming language. Here are the key points:
 
@@ -395,9 +305,9 @@ The selected text discusses variable declaration in C programming language. Here
   while 'b' is initialized to the default value (zero).
 - In KickC, variables can be declared at any point in the program, outside functions or inside function declarations.
 
-## 2.2 Data Types
+## 2.2. Data Types
 
-### 2.2.1 Integers
+### 2.2.1. Integers
 
 KickC supports the standard C integer data types such as `char`, `short`, `int`, `long`. Additionally, it introduces
 some fixed-size integer types that are more familiar on the 6502 platform: `byte`, `word`, `dword`.
@@ -444,7 +354,7 @@ character escape sequences are supported:
 character encoding. The default encoding depends on the platform you are compiling for. You can change the encoding by
 changing the target platform or by using `#pragma encoding()`.
 
-### 2.2.1 Booleans
+### 2.2.2. Booleans
 
 KickC also has a boolean type called `bool`. The boolean literals are `true` and `false`. Underlying the boolean type is
 a byte containing either 0 (if false) or 1 (if true). The following is an example of a boolean variable called enabled.
@@ -453,7 +363,7 @@ a byte containing either 0 (if false) or 1 (if true). The following is an exampl
 bool enabled = true;
 ```
 
-### 2.2.2 Pointers
+### 2.2.3. Pointers
 
 Pointers to all integer types and booleans are supported and declared using the syntax `type*`. The following is an
 example, where `screen` is a pointer to a `char` and `pos` is a pointer to a signed integer.
@@ -471,7 +381,7 @@ unsigned char** screenptr = &screen;
 
 For functions it is only possible to use pointers to functions that has no return value and take no parameters.
 
-### 2.2.3 Arrays
+### 2.2.4. Arrays
 
 Arrays are supported using the syntax `type a[]` or `type a[size]`. For most practical purposes array variables are
 treated exactly like pointers.
@@ -501,7 +411,7 @@ bool bs[];
 
 Arrays of arrays are not supported.
 
-### 2.2.4 Constants
+### 2.2.5. Constants
 
 Constants can be declared by using the const keyword.
 
@@ -516,17 +426,17 @@ tries to modify the value.
 When an array is declared constant only the pointer to the array is constant. The contents of the array can still be
 modified.
 
-### 2.2.5 No Floating Point Types
+### 2.2.6. No Floating Point Types
 
 KickC has no floating point types, as the 6502 processor has no instructions for handling these.
 
-### 2.3 Expressions
+### 2.2.7. Expressions
 
 Expressions in KickC consist of operands and operators. Operands are either data type literals or names of variables or
 constants. All well-known expression operators from C and similar languages also exist in KickC. An example of an
 expression is `(bits & $80) != 0`.
 
-### 2.3.1 Arithmetic Operators
+### 2.2.8. Arithmetic Operators
 
 The arithmetic operators support performing simple numeric calculations:
 
@@ -542,7 +452,7 @@ Multiplication, division, and remainder are allowed, however, there is limited r
 the 6502 has no instructions supporting them. Any multiplication/division/remainder that is a part of a calculation of a
 constant value is allowed. There is also runtime-support for unsigned multiplication of a variable by a constant.
 
-### 2.3.2 Bitwise Operators
+### 2.2.9. Bitwise Operators
 
 The bitwise operators operate on the individual bits of the numeric operands:
 
@@ -553,7 +463,7 @@ The bitwise operators operate on the individual bits of the numeric operands:
 - `a << n`: Bitwise shift left n bits
 - `a >> n`: Bitwise shift right n bits
 
-### 2.3.3 Relational Operators
+### 2.2.10. Relational Operators
 
 The relational operators compare values and have a boolean value result:
 
@@ -564,7 +474,7 @@ The relational operators compare values and have a boolean value result:
 - `a > b`: Greater than
 - `a >= b`: Greater than or equal to
 
-### 2.3.4 Logical Operators
+### 2.2.11. Logical Operators
 
 The logical operators operate on boolean operands and have a boolean result:
 
@@ -576,7 +486,7 @@ When `&&` and `||` are used in if, while, do-while or similar statements they ar
 if a evaluates to true in if(a || b) { … } then b is never evaluated. Similarly if a evaluates to false in if(a &&
 b) { … } then b is never evaluated.
 
-### 2.3.5 Conditional Operator
+### 2.2.12. Conditional Operator
 
 The conditional operator is also called ternary operator because it is the only operator using three operands. It is
 used to choose between two different values.
@@ -594,7 +504,7 @@ In this example d will be set to the value of c if c is positive and to -c if c 
 char d = c>0 ? c : -c; 
 ```
 
-### 2.3.6 Comma Operator
+### 2.2.13. Comma Operator
 
 The comma operator can be used to evaluate multiple values in place of an expression. It evaluates the first operand and
 discards the results. Then it evaluates the second operand and returns the results.
@@ -608,7 +518,7 @@ multiple variables. Here an example of a for()-loop with two loop variables i an
 for(unsigned char i=0, j=0; i<32; i++, j+=2) { … }
 ```
 
-### 2.3.7 Assignment Operators
+### 2.2.14. Assignment Operators
 
 Assigning a value to a variable is also an expression operator that returns the value assigned. This means that
 assignments can be nested inside expressions, and that they can be chained if multiple variables should be assigned the
@@ -631,7 +541,7 @@ a |= b	Bitwise or assignment
 a ^= b	Bitwise exclusive or assignment
 ```
 
-### 2.3.8 Increment/decrement Operators
+### 2.2.15. Increment/decrement Operators
 
 The pre-increment/decrement and post-increment/decrement operators is a convenient way of incrementing/decrementing the
 value of a numeric variable just before or just after the value is used in an expression.
@@ -645,7 +555,7 @@ Pre-incrementing works just like incrementing the value of c before the statemen
 same as `c += 1; a = b + c;` Similarly post-incrementing works just like incrementing the value after the statement,
 meaning that `a = b + c--;` is the same as `a = b + c; c -= 1;`.
 
-### 2.3.9 Pointer and Array Operators
+### 2.2.16. Pointer and Array Operators
 
 The two basic pointer operators are the `&a` address-of operator, which creates a pointer to a variable and the `*a`
 pointer dereference operator, which supports reading and writing the value pointed to by the pointer.
@@ -658,7 +568,7 @@ operator `a[b]`, which is actually shorthand for `*(a+b)`.
 - `*a`: Pointer dereference
 - `a[b]`: Array indexing
 
-### 2.3.10 Low/High Operators
+### 2.2.17. Low/High Operators
 
 An extension in KickC is the inclusion of operators that allow addressing the low/high byte of a word, and the low/high
 words of a dword. These are well known from 6502 assemblers.
@@ -679,7 +589,7 @@ afterwards.
 <a = 0; 
 ```
 
-### 2.3.11 Function Calls
+### 2.2.18. Function Calls
 
 Function that returns a value can be called as part of an expression. Functions are called by the normal
 parenthesis-syntax with parameter values separated by commas. How to create a function is described in the section
@@ -687,7 +597,7 @@ Functions.
 
 `f(a,b)`: Function Call
 
-### 2.3.12 Automatic Type Conversion and Type Casting
+### 2.2.19. Automatic Type Conversion and Type Casting
 
 KickC handles automatic type conversions differently than standard C. Where standard C converts all small integers to
 int before evaluating expressions, KickC supports evaluating operators for all types and only performs conversions if
@@ -725,7 +635,7 @@ done by performing the calculation and then checking which types can hold the ca
 calculation `$4000/$80` is inferred to match any integer type except signed char (since a signed char cannot hold 128).
 This also differs from standard C, where all constant integer numbers are ints unless specified otherwise.
 
-### 2.3.13 Operator Precedence and Parenthesis
+### 2.2.20. Operator Precedence and Parenthesis
 
 Operators precedence decides which operators are applied first when multiple operators are combined in an expression.
 For instance multiplication is performed before addition in `a*b+c`. In KickC operators generally have the same
@@ -757,14 +667,14 @@ The following table shows KickC operator precedences. Operators at the top of th
 | 15         | `a=b` `a+=b` `a-=b` `a*=b` `a/=b` `a%=b` `a<<=b` `a>>=b` `a&=b` `a^=b` `a\|=b` | Right-to-left 
 | 16         | `a,b`                                                                          | Left-to-right |
 
-## 2.4 Statements
+## 2.3. Statements
 
 The statements of a KickC program control the flow of execution. KickC supports most statements supported by standard C.
 
 Statements are separated by semicolons stmt; stmt; and can be grouped together in blocks using curly braces { stmt;
 stmt; }.
 
-### 2.4.1 Expressions and Assignments
+### 2.3.1. Expressions and Assignments
 
 All expressions are valid statements.There are two typical ways of using expressions as statements. The first is an
 assignment, which is an expression, modifying the value of a variable.
@@ -779,7 +689,7 @@ The second is calling a function that has a side effect.
 print(“hello”);
 ```
 
-### 2.4.2 If
+### 2.3.2. If
 
 The body of an if-statement is only executed if the condition is true. The if-statement can have an else-body, that is
 executed if the condition is not true.
@@ -792,7 +702,7 @@ if((a&1)==0) { print(“even”); }
 
 The following if-statement increases b if a is less than 10 and decreases.
 
-### 2.4.3 Switch
+### 2.3.3. Switch
 
 The switch-statement is used to choose between a number of cases. It is usable when you would otherwise use several
 consecutive if-statements. Switch works by examining a single expression and comparing the value to a number of cases
@@ -836,7 +746,7 @@ default:
 Where `expr` is an expression giving the value to examine and `const1`, `const2`, … are expressions that must evaluate
 to constants. Finally, `body1`, `body2`, … are sequences of statements.
 
-### 2.4.4 While
+### 2.3.4. While
 
 The body of a while-loop is executed repeatedly as long as the condition is still true. The while-loop is executed by
 first evaluating the condition. If the condition is true, the body is executed, and the loop starts over. If the
@@ -849,7 +759,7 @@ The following while-loop prints `i` dots on the screen, while counting `i` down 
 while(i!=0) { print(“.”); i--; }
 ```
 
-### 2.4.5 Do-While
+### 2.3.5. Do-While
 
 The do-while-loop is very similar to the while-loop. The body of a do-while-loop is executed repeatedly as long as the
 condition is true. In the do-while-loop, the body is executed first, and then the condition is evaluated. If the
@@ -864,7 +774,7 @@ do {
 } while (keyboard_event_get()!=KEY_SPACE)
 ```
 
-### 2.4.6 For
+### 2.3.6. For
 
 The for-loop is a convenient way of creating a loop, where a loop variable is initialized, the body is executed, the
 loop variable is incremented, and finally the condition is evaluated to determine whether to repeat the loop again.
@@ -904,7 +814,7 @@ for(char i=0; i!=127+1; i++) { body }
 This convenience syntax only accepts constants or expressions evaluating to constants as the ends of the integer
 interval. It can loop both backward and forwards.
 
-### 2.4.7 Break and Continue
+### 2.3.7. Break and Continue
 
 The break statement terminates a loop or a switch, whereas a continue statement forces the next iteration of a loop.
 These statements are very useful when creating complex loop logic.
@@ -922,11 +832,11 @@ for( char i: 0..255) {
 }
 ```
 
-## 2.5 Functions
+## 2.4. Functions
 
 Functions are named pieces of code that can be reused by calling them and passing different parameters.
 
-### 2.5.1 Calling functions
+### 2.4.1. Calling functions
 
 In the following code a function called `max` is called 3 times. The `max`-function takes 2 `char` parameters and
 returns the maximal value of the two. After this code `m` will have the value 31 and `n` will have the value 47.
@@ -938,7 +848,7 @@ char n = max(m, max(47, 7));
 
 In general, a function is called using the syntax: `name(param1, param2, …)`
 
-### 2.5.2 Creating functions
+### 2.4.2. Creating functions
 
 Functions are created by adding function declarations to your program. The following is a declaration of the `max`
 -function used above. It expects two `char` value parameters, finds the largest one and returns it.
@@ -974,7 +884,7 @@ The following statement exits the function and returns the sum of values `a` and
 return a+b;
 ```
 
-### 2.5.3 The main() function
+### 2.4.3. The main() function
 
 All KickC programs must have exactly one function called main. The main function is the starting point of the program.
 In KickC the main() function takes no parameters and returns no value.
@@ -1009,7 +919,7 @@ main: {
 }
 ```
 
-## 2.6 Comments
+## 2.5. Comments
 
 Two types of comments are supported in KickC. Anything inside a comment has no effect on the generated code.
 
@@ -1027,7 +937,7 @@ Single line comments are started with double-slash `//` and ends at the next new
 // a single-line comment
 ```
 
-## 2.7 Splitting code into multiple files
+## 2.6. Splitting code into multiple files
 
 Like in C you can split code into multiple files by creating header-files (extension `.h`) and code-files (
 extension `.c`). The header-files typically contain only the interface of the module, ie. function declarations without
@@ -1084,12 +994,12 @@ if you do not plan to port your code to other C-compilers.
 I provided two variations for the code block, one with inline code and one with a separate code block. You can choose
 the one that suits your formatting preferences.
 
-## 2.8 Variables Directives
+## 2.7. Variables Directives
 
 KickC has a number of directives that can be used for controlling how a variable works. Variable directives can be added
 before or after the type of the variable.
 
-### 2.8.1 Const
+### 2.7.1. Const
 
 The `const` directive is used to declare that a variable cannot be modified by the program. The declaration must also
 contain an assignment, and the compiler will issue an error if the variable is assigned anywhere else.
@@ -1115,7 +1025,7 @@ constant value. The choice is determined by the location of the `const` keyword 
   const char * ROM = 0xA000;
   ```
 
-### 2.8.2 Register
+### 2.7.2. Register
 
 The `register` directive is used to instruct the compiler to optimize a variable, putting it into a CPU-register if
 possible. The compiler is quite good at optimizing register usage, so using this directive should not be needed.
@@ -1132,7 +1042,7 @@ the register.
 char register(X) i;
 ```
 
-### 2.8.3 Align
+### 2.7.3. Align
 
 The `__align` directive is used to control the placement of arrays and strings in memory. For instance, `__align(0x40)`
 will ensure that the memory address where the data is placed is a multiple of 0x40 bytes. This can be useful when trying
@@ -1142,7 +1052,7 @@ to optimize the performance of your program.
 char __align(0x100) sine[0x100];
 ```
 
-### 2.8.4 Address
+### 2.7.4. Address
 
 The `__address()` directive is used to place a variable at a specific address in memory. For instance, the following
 will place the integer variable at address 250 (on zeropage).
@@ -1165,7 +1075,7 @@ graphics file in a modern file format. See the section "Inline KickAssembler dat
 Please note that only global variable arrays can be placed at specific memory locations. `__address()` is not supported
 for local array variables.
 
-### 2.8.5 Volatile
+### 2.7.5. Volatile
 
 The `volatile` directive tells the compiler that the value of the variable might change at any time. The `volatile`
 keyword must be used for variables that are shared between code running "simultaneously." An example is when coding with
@@ -1182,7 +1092,7 @@ volatile char sprite_ypos;
 For pointers, the location of the `volatile` keyword relative to the `*` is used to distinguish between a volatile
 pointer and a pointer to volatile data. See `const` for a more thorough explanation.
 
-### 2.8.6 Extern
+### 2.7.6. Extern
 
 The `extern` keyword on a variable specifies that this variable is defined somewhere else. The `extern` keyword is
 typically used in header-files when a variable defined in the C-file should be usable by other C-files.
@@ -1191,7 +1101,7 @@ typically used in header-files when a variable defined in the C-file should be u
 extern char cursor_onoff;
 ```
 
-### 2.8.7 Export
+### 2.7.7. Export
 
 The `export` directive tells the compiler that the value of a data-variable must be included in the resulting ASM even
 if it is never used anywhere and would normally be deleted by the optimizer. The export keyword is only usable for
@@ -1203,16 +1113,16 @@ The directive prevents the compiler from deleting the variable during optimizati
 export char MESSAGE[] = "Hello World!";
 ```
 
-### 2.8.8 Libraries
+### 2.7.8. Libraries
 
 See the [libraries](#7-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
 and `__lib_export` variable directives.
 
-## 2.9 Function Directives
+## 2.8. Function Directives
 
 KickC also has a few directives that instruct the compiler to treat functions in a specific way.
 
-### 2.9.1 Inline
+### 2.8.1. Inline
 
 The `inline` function directive instructs the compiler to inline the whole function body everywhere the function is
 called. This can be used for optimizing your code since it allows the compiler to optimize the code of each function
@@ -1225,7 +1135,7 @@ inline char sum(char a, char b) {
 }
 ```
 
-### 2.9.2 Interrupt
+### 2.8.2. Interrupt
 
 The `__interrupt` function directive is used for creating interrupt handler functions.
 
@@ -1289,7 +1199,7 @@ void main() {
 If your interrupt code needs to utilize global variables to communicate with other parts of the program or to store
 state between interrupt calls, these variables should be declared as `volatile`.
 
-### 2.9.3 Inline Assembler Code
+### 2.8.3. Inline Assembler Code
 
 Programs can include inline assembler code inside a function body. This can, for instance, be useful for interfacing
 with machine code such as the BASIC/KERNAL or for modifying processor flags (such as the interrupt flag or decimal
@@ -1391,7 +1301,7 @@ Since the compiler understands the inline assembler, it will also modify the ass
 execution, for instance removing an immediate load-instruction that loads a value that the register is already
 guaranteed to contain.
 
-### 2.9.4 Inline KickAssembler Code
+### 2.8.4. Inline KickAssembler Code
 
 The inline assembler code described above can be very useful, but only supports rudimentary assembler features. The
 limitations allow the compiler to understand the assembler code and include it in optimizations.
@@ -1421,7 +1331,7 @@ compiler knows that the inline KickAssembler uses a constant, you should add a `
 will ensure that KickC knows that the symbol is used and, for instance, prevent the compiler from removing the symbol
 entirely if it is not used anywhere else.
 
-### 2.9.5 Inline KickAssembler data array initialization
+### 2.8.5. Inline KickAssembler data array initialization
 
 Inline KickAssembler can also be used to initialize data arrays. Here it allows utilizing KickAssembler's powerful macro
 language. The following is an example of a sine table:
@@ -1458,12 +1368,12 @@ __address(0xc00) char SPRITE[] = kickasm(resource "balloon.png") {{
 }};
 ```
 
-### 2.9.6 Libraries
+### 2.8.6. Libraries
 
 See the [libraries](#7-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
 and `__lib_export` function directives.
 
-# 3 Controlling the Compilation
+# 3. Controlling the Compilation
 
 KickC is a C language compiler designed for the 6502 family of CPUs, focusing on efficient memory usage and performance
 optimization. Unlike other compilers, KickC does not implement a heap; instead, it relies on memory (either zero-page or
@@ -1477,7 +1387,7 @@ that your compilation options are defined globally covering your complete progra
 Additionally, KickC provides the programmer with **variable-level or function-level directives** to specify compilation
 options for specific variables or functions, overriding the program-level directives.
 
-## 3.1 Memory optimization
+## 3.1. Memory optimization
 
 KickC is a C language compiler designed for the 6502 family of CPUs, focusing on efficient memory usage and performance
 optimization. Unlike other compilers, KickC does not implement a heap; for example: it relies on memory (either
@@ -1487,7 +1397,7 @@ Memory is optimized using the `#pragma var_model` directive. Before we get into 
 it is essential to first understand some key concepts on memory optimization techniques used by KickC. Understanding how
 KickC optimizes memory usage, is crucial for writing efficient programs using KickC.
 
-### 3.1.1 Key Concepts
+### 3.1.1. Key Concepts
 
 Memory optimization is all about how KickC manages variables defined within your program or within libraries, and how
 KickC optimizes how these variables are allocated, where they are stored, how they are accessed and so on.
@@ -1511,7 +1421,7 @@ As your program grows, or you develop libraries and other complex code, trade-of
 To ensure KickC generates the most efficient code, a choice has to be made, evaluating the trade-offs between the two
 optimzation techniques, for the various variable types and scopes that KickC supports.
 
-### 3.1.2 Configuring Memory Optimization
+### 3.1.2. Configuring Memory Optimization
 
 Memory optimization can be specified globally using the `#pragma var_model` directive for larger categories of variable
 scopes or types, or by specifying variable directives `__ma`, `__ssa`, `__zp`, `__mem` for specific variable
@@ -1520,7 +1430,7 @@ declarations.
 This flexibility enables developers to fine-tune performance by defining how variables are optimized and where they are
 stored.
 
-#### 3.1.2.1 Program-Level Memory Optimization
+#### 3.1.2.1. Program-Level Memory Optimization
 
 ```c
 #pragma var_model(scope_type_optimization_area)
@@ -1530,7 +1440,7 @@ The `#pragma var_model(scope_type_optimization_area)` directive has specific par
 combined using an underscore character, allowing for multiple configurations or combinations to optimize memory usage
 **globally, for the whole program**.
 
-##### Program-Level Directive Parameters
+##### 3.1.2.1.1. Program-Level Directive Parameters
 
 1. **`scope`**
 
@@ -1565,7 +1475,7 @@ combined using an underscore character, allowing for multiple configurations or 
     - `zp`: Zero-page memory, stored at the first 256 bytes of memory.
     - `mem`: Main memory stored over the large main memory area.
 
-##### Default Settings
+##### 3.1.2.1.2. Default Settings
 
 If the first parameter is `full`, no default settings are applied, and parameters must configure all scopes/types. If
 the first parameter is not `full`, default settings are automatically added before and after the specified parameters.
@@ -1584,7 +1494,7 @@ not specify every possible configuration. The system starts with a baseline conf
 configurations, and then ensures that any remaining variables are properly optimized with additional default settings.
 This layered approach guarantees comprehensive coverage and efficient memory usage.
 
-##### Examples
+##### 3.1.2.1.3. Examples
 
 1. **Single Parameter Configurations:**
 
@@ -1602,14 +1512,14 @@ This layered approach guarantees comprehensive coverage and efficient memory usa
       SSA-optimized
       and placed on zero-page.
 
-#### 3.1.2.1 Variable-Level Memory Optimization
+#### 3.1.2.2. Variable-Level Memory Optimization
 
 By specifying variable directives `__ma`, `__ssa`, `__zp`, `__mem` at specific variable
 declarations, it is possible to define memory optimization to be applied at specific variables only.
 Because a declaration or usage of a variable has already the scope of the variable and the type of the variable implied,
 memory optimization can be further specified for the memory optimization and the memory area.
 
-##### Variable-Level Directives
+##### 3.1.2.2.1. Variable-Level Directives
 
 1. **`optimization`**
 
@@ -1627,13 +1537,13 @@ memory optimization can be further specified for the memory optimization and the
     - `__zp`: Zero-page memory, stored at the first 256 bytes of memory.
     - `__mem`: Main memory, stored over the large main memory area.
 
-##### Default Settings
+##### 3.1.2.2.2. Default Settings
 
 If no variable-level memory optimization directives are specified,
 then the program-level memory optimization directives are applied for
 the specfic variable scope and types.
 
-##### Examples
+##### 3.1.2.2.3. Examples
 
 1. **At Global or Local Variables:**
 
@@ -1669,16 +1579,16 @@ the specfic variable scope and types.
     - `foo(__ma __zp char count) {}`: Apply multiple-assignment memory optimization to variable parameter
       `count` globally and store in zero-page memory.
 
-## 3.2 Calling Convention
+## 3.2. Calling Convention
 
 KickC implements phi, var or stack calling conventions. Each of these calling conventions has advantages and
 disadvantages. The default in KickC is the phi calling convention.
 Calling conventions can be specified using the `#pragma calling` program-level directive or through function-level
 directives using literals `__phicall`,  `__varcall`,  `__stackcall`.
 
-### 3.2.1 Calling Convention Types
+### 3.2.1. Calling Convention Types
 
-#### 3.2.1.1 Phi call
+#### 3.2.1.1. Phi call
 
 The `__phicall` calling convention implements function calls as follows:
 
@@ -1691,7 +1601,7 @@ The `__phicall` calling convention implements function calls as follows:
 - **Usage**: This convention is highly efficient for small functions that can operate entirely within optimized memory,
   minimizing memory access times and maximizing speed.
 
-#### 3.2.1.2 Var call
+#### 3.2.1.2. Var call
 
 The `__varcall` calling convention implements function calls as follows:
 
@@ -1704,7 +1614,7 @@ The `__varcall` calling convention implements function calls as follows:
 - **Usage**: Suitable for functions that require parameters to be explicitly managed in memory, allowing for flexible
   memory usage but with less optimization compared to phi call.
 
-#### 3.2.1.3 Stack call
+#### 3.2.1.3. Stack call
 
 The `__stackcall` calling convention implements function calls as follows:
 
@@ -1722,13 +1632,13 @@ The `__stackcall` calling convention implements function calls as follows:
 Choosing the appropriate calling convention depends on the function's complexity, the number of parameters, the need for
 recursion, and the performance requirements of the application.
 
-### 3.2.2 Program-Level Directives
+### 3.2.2. Program-Level Directives
 
 The calliing convention directives in KickC are used to specify the calling convention for functions at the program
 level. This allows you to set a default calling convention for all functions within a file or a section of code,
 ensuring consistency and making it easier to manage your codebase.
 
-#### Program-Level Directive Parameters
+#### 3.2.2.1. Program-Level Directive Parameters
 
 ```c
 #pragma calling(convention)
@@ -1742,7 +1652,7 @@ When during compilation is meets with a `#pragma calling` directive, KickC chang
 the new convention is applied for the rest of the compilation process. The current calling convention is applied across
 files, meaning it affects all subsequent files being compiled after the directive is encountered.
 
-#### Examples
+#### 3.2.2.2. Examples
 
 1. **Setting a Default Calling Convention**
 
@@ -1796,7 +1706,7 @@ files, meaning it affects all subsequent files being compiled after the directiv
 
    These conventions will be applied to all subsequent files unless changed again.
 
-### 3.2.3 Function-Level Directives
+### 3.2.3. Function-Level Directives
 
 KickC supports specifying calling conventions for individual functions directly in the function declaration. The calling
 convention can be one of the following: `__phicall`, `__varcall`, or `__stackcall`.
@@ -1810,7 +1720,7 @@ __stackcall foo();
 This directive applies to the specific function only and does not influence the current calling convention at the
 program level.
 
-#### Examples
+#### 3.2.3.1. Examples
 
 1. **Setting a Calling Convention for a Specific Function**
 
@@ -1836,7 +1746,7 @@ program level.
     - `functionB` uses the `__varcall` calling convention.
     - `functionC` uses the `__stackcall` calling convention.
 
-## 3.3 Using Memory Optimization combined with Calling Convention
+## 3.3. Using Memory Optimization combined with Calling Convention
 
 Programmers can fine-tune performance and memory usage by using the [memory optimization](#31-memory-optimization) and
 the [calling convention](#32-calling-convention) directives.
@@ -1862,7 +1772,7 @@ By leveraging these tools in KickC, programmers can create highly optimized, eff
 to the specific needs of their projects. This level of control is especially important in environments with limited
 resources, ensuring that the application performs optimally while maintaining efficient memory usage.
 
-### 3.3.1 Memory Models
+### 3.3.1. Memory Models
 
 **Access Speed:**
 
@@ -1890,7 +1800,7 @@ By understanding and utilizing the strengths of both Zero Page and Main Memory, 
 variables to optimize both performance and memory usage in KickC. This balanced approach ensures that critical
 operations are executed swiftly while maximizing available memory resources.
 
-### 3.3.2 Calling Conventions
+### 3.3.2. Calling Conventions
 
 - **Parameter Passing Mechanism**: `phi call` uses pre-designated memory addresses with full memory optimization,
   while `var call` uses explicit load/store operations in memory. `stack call` uses the stack.
@@ -1905,7 +1815,7 @@ operations are executed swiftly while maximizing available memory resources.
   unique stack frame. `phi call` and `var call` do not support recursion because they use fixed memory locations for
   parameters and local variables.
 
-### 3.3.3 Example Configurations
+### 3.3.3. Example Configurations
 
 1. **Memory Model: `mem`, Calling Convention: `__stackcall`**
    ```c
@@ -1931,11 +1841,11 @@ operations are executed swiftly while maximizing available memory resources.
    #pragma calling(__varcall)
    ```
 
-### 3.3.4 6502 CPU Cycle Times for Instructions
+### 3.3.4. 6502 CPU Cycle Times for Instructions
 
 Understanding the CPU cycle times for various instructions on the 6502 is critical for optimizing performance.
 
-#### 3.3.5.1 Zero-Page Instructions
+#### 3.3.4.1. Zero-Page Instructions
 
 - **LDA (Load Accumulator):**
     - Immediate: 2 cycles
@@ -1948,7 +1858,7 @@ Understanding the CPU cycle times for various instructions on the 6502 is critic
     - Zero Page, X: 4 cycles
     - Absolute: 4 cycles
 
-#### 3.3.5.2 Main Memory Instructions
+#### 3.3.4.2. Main Memory Instructions
 
 - **LDA (Load Accumulator):**
     - Absolute: 4 cycles
@@ -1964,14 +1874,14 @@ Understanding the CPU cycle times for various instructions on the 6502 is critic
     - Indirect, X: 6 cycles
     - Indirect, Y: 6 cycles
 
-#### 3.3.5.3 Stack Instructions
+#### 3.3.4.3. Stack Instructions
 
 - **PHA (Push Accumulator to Stack):** 3 cycles
 - **PLA (Pull Accumulator from Stack):** 4 cycles
 - **JSR (Jump to Subroutine):** 6 cycles
 - **RTS (Return from Subroutine):** 6 cycles
 
-## 3.4 Memory Coalescing
+## 3.4. Memory Coalescing
 
 The compiler minimizes memory access by reusing memory locations efficiently. KickC employs this technique to optimize
 the use of variables in function calls, parameter passing, calculations, and return values. This approach reduces the
@@ -1982,14 +1892,14 @@ number of memory accesses, enhancing performance and reducing execution time.
 - **Main Memory:** While main memory provides more space, it is slower, with access times of about 4 to 6 CPU cycles.
   KickC uses main memory for less performance-critical variables.
 
-## 3.5 Register Uplift
+## 3.5. Register Uplift
 
 The 6502 CPU has three registers: the accumulator (A), and the X and Y index registers. KickC uses these registers as
 much as possible for passing function parameters, executing function logic, and returning values. This is known as
 register uplift. Since registers provide the fastest access, this optimization significantly enhances performance.
 However, due to the limited number of registers, KickC resorts to memory (load/store operations) when necessary.
 
-## 3.6 Target Platform
+## 3.6. Target Platform
 
 You can specify which target platform the compiler should compile for by using #pragma target(name) or the command line
 options -t name or -p name.
@@ -2012,7 +1922,7 @@ The KickC-compiler includes the following target platforms out-of-the-box:
 - MEGA65
 - Commander X16
 
-## 3.7 Linker Specification
+## 3.7. Linker Specification
 
 You can create your own linker specification describing exactly how to generate a binary file from the code and data of
 your program.
@@ -2040,7 +1950,7 @@ the target folder. These can be used as a starting point for your own linker spe
 Some of the included example programs demonstrate how to use custom linker files. For instance, the example program
 kernalload.c uses a custom linker file for generating a binary D64 disk image.
 
-## 3.8 Code and Data Segments
+## 3.8. Code and Data Segments
 
 By default, your code is compiled into the segment named "Code," and your data is compiled into the segment named "
 Data."
@@ -2053,7 +1963,7 @@ Similarly, you can specify which named segment the data should be compiled into 
 #pragmas can be used multiple times in your source code. They take effect when encountered and are used for all
 following code and data until you instruct the compiler to use another named segment using the #pragma once more.
 
-## 3.9 Target CPU
+## 3.9. Target CPU
 
 You can specify which CPU the compiler should create assembler code for by using #pragma cpu(name) or the command line
 option -cpu name.
@@ -2072,7 +1982,7 @@ Support for the 65CE02 and 45GS02 CPUs is achieved by using a modified version o
 KickAssembler will be retired when the KickAssembler officially adds support for these CPUs. It is
 available [here](https://gitlab.com/jespergravgaard/kickassembler65ce02).
 
-## 3.10 Character Encoding
+## 3.10. Character Encoding
 
 You can specify which character encoding the compiler uses to find the numerical value of a character or string by using
 #pragma encoding(name).
@@ -2087,19 +1997,19 @@ The following character encodings are supported:
 - screencode_atari: ATARI screen codes (Default for Atari XL).
 - ascii: American Standard Code for Information Interchange.
 
-## 3.11 Interrupt Type
+## 3.11. Interrupt Type
 
 You can specify the interrupt type that is used for functions with the __interrupt directive by using #pragma interrupt(
 type). This instructs the compiler what interrupt type to use for a function with an __interrupt directive without a
 parenthesis. You can see the available interrupt types in the section "Interrupt" above.
 
-## 3.12 Program Start Address
+## 3.12. Program Start Address
 
 You can specify the program start address in memory by using #pragma start_address(number). The program start address is
 passed on to the linker script, which uses it to place the program in memory. The default start address for each target
 platform is specified in the tgt-file.
 
-## 3.13 Zeropage Address Reservations
+## 3.13. Zeropage Address Reservations
 
 If you want the compiler to avoid using some parts of the zeropage because you plan to use them for other purposes, then
 you can specify this using #pragma zp_reserve(number, number, ...). If you want to avoid a whole range of zeropage
@@ -2110,7 +2020,7 @@ instructs the compiler to not use zeropage addresses 2, 7, and 0x10-0x1f.
 #pragma zp_reserve(2, 7, 0x10..0x1f)
 ```
 
-## 3.14 Emulator
+## 3.14. Emulator
 
 You can specify which emulator to use for running the compiled binary program by using #pragma emulator("command"). When
 the program is compiled with the -e command line option, KickC will run the emulator command and pass it
@@ -2118,12 +2028,12 @@ the program is compiled with the -e command line option, KickC will run the emul
 the generated binary program. The target platform tgt-files define the default emulator command for each platform, so
 you only need to use the pragma if you want to override the default.
 
-## 3.15 Binary Output File Extension
+## 3.15. Binary Output File Extension
 
 You can override the filename extension used for binary output files by using #pragma extension("ext"). The default
 extension for the binary output files is specified in the target platform tgt-file.
 
-## 3.16 Library Init Code
+## 3.16. Library Init Code
 
 If you are coding a compile-time embedded library, you can specify that a function is init-code that needs to run before
 the main() program is started. If you specify the following, then the compiler will automatically add a call to the
@@ -2136,11 +2046,11 @@ function init() before calling main() to any program that uses the functions pro
 If proc1, proc2, or proc3 are never used, then the init function is not called, and the KickC optimizer will delete it
 unless it is explicitly called elsewhere.
 
-# 4 Working with KickC
+# 4. Working with KickC
 
-## 4.1 Comparison with Standard C99
+## 4.1. Comparison with Standard C99
 
-### 4.1.1 Not Supported/Implemented
+### 4.1.1. Not Supported/Implemented
 
 - Floating point types: `float`, `double`
 - Runtime multiplication: `a * b` (except constants)
@@ -2154,7 +2064,7 @@ unless it is explicitly called elsewhere.
 - Alignof operator: `char s = alignof(word);`
 - Variadic functions: `sum(int i1, ...)` (except `printf`)
 
-### 4.1.2 Limitations/Modifications
+### 4.1.2. Limitations/Modifications
 
 - Multiplication, division, and modulo have limited support.
     - Multiplication is supported for constant values.
@@ -2168,14 +2078,14 @@ unless it is explicitly called elsewhere.
 - Inline assembler: `asm { SEI CLD };`
 - Main function: `void main() { ... }`
 
-### 4.1.3 Extensions
+### 4.1.3. Extensions
 
 - Forward referencing variables in the outer scope
 - Ranged for-loops: `for( char i: 0.. 10) { }`
 - Word operator: `unsigned int w = { hi, lo };`
 - Lo/hi-byte operator: `char lo = <w; <w = 12;`
 
-### 4.1.4 Tips for Optimizing KickC Code
+### 4.1.4. Tips for Optimizing KickC Code
 
 - Use `char`/`byte` anywhere possible. They are faster than `int`/`word`.
 - Use unsigned types whenever possible; they are faster than signed types.
@@ -2189,7 +2099,7 @@ unless it is explicitly called elsewhere.
 - Create arrays for lookup instead of repeating a calculation many times.
 - Unroll loops (manually).
 
-## 4.2 Controlling Output Files
+## 4.2. Controlling Output Files
 
 Running the compiler will generate a number of output files. The directory and name of the output files all have
 sensible defaults and can be controlled through configuration or command-line options.
@@ -2239,7 +2149,7 @@ finds the output extension:
   -e, or -d), then the extension of the passed file name is used.
 - Otherwise, the extension "asm" is used.
 
-## 4.3 KickC Command Line Reference
+## 4.3. KickC Command Line Reference
 
 ```
 kickc [-adeEhSvV] [-Ocoalesce] [-Oliverangecallpath] [-Oloophead] [-Onocache]
@@ -2255,18 +2165,18 @@ kickc [-adeEhSvV] [-Ocoalesce] [-Oliverangecallpath] [-Oloophead] [-Onocache]
         [-Xassembler=<assemblerOptions>]... [<cFiles>...]
 ```
 
-### 4.3.1 Description:
+### 4.3.1. Description:
 
 Compiles C source files. KickC is a C-compiler creating optimized and readable
 6502 assembler code.
 
 See [KickC Repository](https://gitlab.com/camelot/kickc) for detailed information about KickC.
 
-### 4.3.2 Parameters:
+### 4.3.2. Parameters:
 
 - `<cFiles>...`: The C source files to compile.
 
-### 4.3.3 Options:
+### 4.3.3. Options:
 
 - `-a`: Assemble the output file using KickAssembler. Produces a binary file.
 - `-calling=<calling>`: Configure calling convention. Default is __phicall. See #pragma calling.
@@ -2334,16 +2244,16 @@ See [KickC Repository](https://gitlab.com/camelot/kickc) for detailed informatio
 - `-Xassembler=<assemblerOptions>`: Passes the next option to the assembler. The option should generally be quoted. This
   option can be repeated to pass multiple options.
 
-# 5 The Compiler Architecture
+# 5. The Compiler Architecture
 
 The KickC compiler utilizes the following phases during compilation:
 
-## 5.1 Loading and Parsing
+## 5.1. Loading and Parsing
 
 Loads the main source file and recursively loads all imported source files. Parses the files creating a parse tree
 representation.
 
-## 5.2 Creating Control Flow Graph and Symbol Table
+## 5.2. Creating Control Flow Graph and Symbol Table
 
 Converts the parse tree to a symbol table containing all variables and functions and a control flow graph in static
 single assignment form (SSA form). SSA form consists of a control flow graph which models all possible execution paths.
@@ -2354,20 +2264,20 @@ the entire program. Finally transitions between blocks are handled through so ca
 variable versions are mapped when execution flows from one block to another. SSA form has huge advantages in making a
 lot of optimizations easier to program.
 
-## 5.3 Optimizing the SSA Control Flow Graph
+## 5.3. Optimizing the SSA Control Flow Graph
 
 Optimizes the control flow graph by repeatedly calling 20+ micro-passes. Each micro-pass examines the control flow graph
 and can perform a specific type of optimization by modifying the graph. The optimizer keeps cycling through the
 micro-passes until none of them can perform any more optimizations.
 
-## 5.4 Control Flow Graph Analysis
+## 5.4. Control Flow Graph Analysis
 
 Performs several analyses of the program in preparation of register allocation. This includes call graph analysis (which
 functions call each other), variable live range analysis (where is a variable defined, where is it used and where is it
 alive, meaning that it will be used at a later point) and loop analysis (which loops exist in the code, which loops nest
 each other, how deep is each loop).
 
-## 5.5 Register Allocation
+## 5.5. Register Allocation
 
 Allocates registers and memory locations to all variables. Initially in this phase the SSA variables are grouped
 together into groups that will benefit from having the same register allocation. The technique used for this is called
@@ -2375,7 +2285,7 @@ PhiLifting and PhiMemCoalesce. The allocation is then essentially done by trying
 combinations and choosing the one that generates the best assembler code (uses fewest cycles). The number of different
 combinations tested can be controlled by the compiler option -Ouplift=nnnn
 
-## 5.6 Assembler Code Generation using Assembler Fragments
+## 5.6. Assembler Code Generation using Assembler Fragments
 
 6502 Assembler code is generated by converting each SSA statement to assembler code using the chosen register
 allocation. Because SSA statements can only express pretty simple operations ASM generation is essentially done by
@@ -2387,7 +2297,7 @@ compiler still occasionally runs into SSA statements it does not know how to cre
 problem you can fix it yourself by adding the right fragment-file in the fragments-folder. The fragment sub-system is
 described in more detail below to help you do this in case you need to.
 
-## 5.7 Assembler Code Optimization
+## 5.7. Assembler Code Optimization
 
 Finally, the compiler performs optimization of the generated assembler code. This is also done by repeatedly calling a
 bunch of micro-passes that each knows how to perform a simple Assembler Code Optimization. The optimizer keeps cycling
@@ -2395,9 +2305,9 @@ through the micro-passes until none of them can perform any more optimizations. 
 eliminating redundant register loads (eg.LDA #0 when A is already zero), replacing double jumps with jumps straight to
 the destination, removing unused labels, eliminating etc.
 
-# 6 Assembler Fragment Sub System
+# 6. Assembler Fragment Sub System
 
-## 6.1 Fragment File Name
+## 6.1. Fragment File Name
 
 The format for values in a fragment name is always 5 letters, which describe the type and the value and where it is
 stored. An example is vbuz1, which is an unsigned byte value stored in zero-page memory.
@@ -2445,7 +2355,7 @@ variable on zeropage {z2}.
 kickc.sh -vfragment -fragment vbuz1=pbuc1_derefidx_vbuz2 
 ```
 
-## 6.2 Adding Missing Fragments
+## 6.2. Adding Missing Fragments
 
 The following is my recipe for adding a fragment. Say, for instance, that the
 fragment `vbuz1=pbuz2_derefidx_vbuc1_minus_vbuxx` is missing. I start by calling the following command to see what
@@ -2517,7 +2427,7 @@ actual ASM.
   adc ({z2}),y
   sta {z1}
 
-### 6.3 Handling Clobbered Registers
+### 6.2.1. Handling Clobbered Registers
 
 You do not need to restore any register values in fragments. In fact, part of the optimizer's strength is that it keeps
 track of which registers are modified by which fragments.
@@ -2596,9 +2506,9 @@ sta {z1}
 
 Finally, the resulting ASM is optimized using peephole optimization.
 
-# 7 Build and use object libraries in KickC
+# 7. Build and use object libraries in KickC
 
-## 7.1 Introduction
+## 7.1. Introduction
 
 KickC now supports building multiple pre-compiled object files, containing the compiled assembler and meta-data,
 that can combined into a functional program, very similar to the functionality of the GCC compiler.
@@ -2623,7 +2533,7 @@ result in compiles with acceptable fast assembler code after linkage! For exampl
 export the function ´memcpy(char* dst, char* src)´ in your library, as you want this function
 to be fully optimized when used within your library assembler code!
 
-### 7.1.1 Benefits of Using Code Libraries
+### 7.1.1. Benefits of Using Code Libraries
 
 - **Faster Compilation**: Reusing pre-compiled code significantly reduces the time needed to compile large programs.
 - **Code Reuse**: libraries encourage code reuse across multiple projects, promoting modularity and reducing
@@ -2635,7 +2545,7 @@ to be fully optimized when used within your library assembler code!
 - **Linker Usage**: Utilize the linker to link multiple object (.o) files without re-compilation, streamlining the
   development process.
 
-### 7.1.2 Object library examples
+### 7.1.2. Object library examples
 
 The test folder structure of KickC provides some good examples how libraries are defined and used.
 Learn by example and doing, it is the fastest way to learn how libraries work and its use cases.
@@ -2647,11 +2557,11 @@ I've tried to keep the target platforms generic, like the Commodore 64 or the PE
 
 Over time, I have a strategy to create more .o files from the standard KickC library repository.
 
-## 7.2 Object library compiler directives
+## 7.2. Object library compiler directives
 
 KickC provides several powerful pre-compiler level features for building and using libraries:
 
-### 7.2.1 Create libraries and export functions
+### 7.2.1. Create libraries and export functions
 
 1. **Create assembler libraries using `#pragma lib_configure [("library_name")]`**:
 
@@ -2724,7 +2634,7 @@ KickC provides several powerful pre-compiler level features for building and usi
   void update_list(list* node, char value) { ... }
   ```
 
-### 7.3.2 Import (use) libraries in your programs
+### 7.2.2. Import (use) libraries in your programs
 
 1. **Import Functions and Variables Using `#pragma lib_import` or `__lib_import`**:
     - **Purpose**: Specifies which functions and variables should be imported from an external assembly library,
@@ -2857,11 +2767,11 @@ Note that KICKC will skip the compilation of the `helloworld_lib.c` and will use
 The compilation will result in helloworld_main.prg being created, because `helloworld_main.c` is not a library and
 contains a main() function.
 
-# 9 Appendix
+# 8. Appendix
 
-## 9.1 KickC Memory Optimization Techniques
+## 8.1. KickC Memory Optimization Techniques
 
-### 9.1.1 Single Static Assignment (SSA) Optimization
+### 8.1.1. Single Static Assignment (SSA) Optimization
 
 Single Static Assignment (SSA) is a property of an intermediate representation (IR), which requires that each variable
 is assigned exactly once and is defined before it is used. In SSA form, each variable is assigned a value only once, and
@@ -2880,7 +2790,7 @@ the key benefits of using SSA:
 In the context of KickC, using SSA optimization means that variables will be managed in a way that leverages these
 advantages, particularly important given the 6502 CPU's limited resources.
 
-### 9.1.2 Multiple-Assignment (MA) Optimization
+### 8.1.2. Multiple-Assignment (MA) Optimization
 
 Multiple-Assignment (MA) optimization allows variables to be assigned multiple times throughout their lifetime. This
 approach is suitable for scenarios where variable values change frequently, such as in loops or iterative calculations.
@@ -2897,9 +2807,9 @@ restrictive. By allowing multiple assignments, the compiler can generate code th
 patterns of C programming, such as updating counters, accumulators, and other variables that change over the course of
 the program.
 
-## 9.2 Memory Locations
+## 8.2. Memory Locations
 
-### 9.2.1 Zero-Page Memory
+### 8.2.1. Zero-Page Memory
 
 Zero-page memory refers to the first 256 bytes of memory in the 6502 CPU's address space. It has special significance
 because instructions that use zero-page addressing modes are faster and require fewer cycles than those accessing other
@@ -2914,7 +2824,7 @@ memory locations.
     - **High Contention:** Many parts of the program might compete for this limited space, making it crucial to allocate
       wisely.
 
-### 9.2.2 Main Memory
+### 8.2.2. Main Memory
 
 Main memory refers to the larger memory space available in the system, beyond the zero-page.
 
