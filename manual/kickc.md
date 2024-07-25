@@ -1181,14 +1181,13 @@ extern char cursor_onoff;
 
 ### 2.7.7. Export
 
-The `export` directive tells the compiler that the value of a data-variable must be included in the resulting ASM even
-if it is never used anywhere and would normally be deleted by the optimizer. The export keyword is only usable for
-global variables containing data, typically arrays.
+The `__export` directive tells the compiler that the value of a data-variable must be included in the resulting ASM even if it is never used anywhere and would normally be deleted by the optimizer. The `__export` keyword is only usable for global variables containing data, typically arrays.
+It is also very useful to test compiler behaviour with variables that are not used in the program but are needed for testing purposes.
 
 The directive prevents the compiler from deleting the variable during optimization.
 
 ```c
-export char MESSAGE[] = "Hello World!";
+__export char MESSAGE[] = "Hello World!";
 ```
 
 ## 2.8. Function Directives
