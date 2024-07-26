@@ -54,17 +54,17 @@
   .label BRAM = 0
   .label BROM = 1
   // The horizontal start
-  .label hstart = $a
+  .label hstart = 6
   // The horizontal stop
-  .label hstop = $b
+  .label hstop = 7
   // The vertical start
-  .label vstart = $c
+  .label vstart = 8
   // The vertical stop
-  .label vstop = $d
+  .label vstop = 9
   // The countdown
-  .label cnt = 9
+  .label cnt = 5
   // The sin idx
-  .label sin_idx = $e
+  .label sin_idx = $a
 .segment Code
 __start: {
     // __export volatile __address(0x00) unsigned char BRAM = 0
@@ -93,12 +93,8 @@ __start: {
 }
 // LINE Interrupt Routine
 irq_line: {
-    .label i = 5
-    .label i1 = 6
-    .label l = 8
-    .label bar = 3
-    .label i2 = 2
-    .label b = 7
+    .label idx = 4
+    .label bar = 2
     // *VERA_CTRL |= VERA_DCSEL
     // Update the border
     lda #VERA_DCSEL
@@ -121,11 +117,10 @@ irq_line: {
     lda #VERA_DCSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    stz.z l
+    ldy #0
   __b2:
     // for(char l=0;l!=230;l++)
-    lda #$e6
-    cmp.z l
+    cpy #$e6
     bne __b3
     // if(--cnt==0)
     dec.z cnt
@@ -151,13 +146,13 @@ irq_line: {
   // Animate the bars
     jsr memset
     // char idx = sin_idx--
-    ldx.z sin_idx
+    lda.z sin_idx
+    sta.z idx
     dec.z sin_idx
-    stz.z b
+    ldx #0
   __b13:
     // for(char b=0;b<8;b++)
-    lda.z b
-    cmp #8
+    cpx #8
     bcc __b14
     // *VERA_ISR = VERA_LINE
     // Reset the LINE interrupt
@@ -167,69 +162,65 @@ irq_line: {
     jmp $e049
   __b14:
     // char * bar = BARS + SIN[idx]
-    lda SIN,x
+    ldy.z idx
+    lda SIN,y
     clc
     adc #<BARS
     sta.z bar
     lda #>BARS
     adc #0
     sta.z bar+1
-    stz.z i2
+    ldy #0
   __b16:
     // for(char i=0;i<sizeof(BAR);i++)
-    lda.z i2
-    cmp #$20*SIZEOF_CHAR
+    cpy #$20*SIZEOF_CHAR
     bcc __b17
     // idx += 13
-    txa
+    lda #$d
     clc
-    adc #$d
-    tax
+    adc.z idx
+    sta.z idx
     // for(char b=0;b<8;b++)
-    inc.z b
+    inx
     jmp __b13
   __b17:
     // bar[i] = BAR[i]
-    ldy.z i2
     lda BAR,y
     sta (bar),y
     // for(char i=0;i<sizeof(BAR);i++)
-    inc.z i2
+    iny
     jmp __b16
   __b3:
     // *VERA_DC_BORDER = BARS[l]
-    ldy.z l
     lda BARS,y
     sta VERA_DC_BORDER
-    stz.z i
+    ldx #0
   __b5:
     // for(char i=0;i<24;i++)
-    lda.z i
-    cmp #$18
+    cpx #$18
     bcc __b6
     // *VERA_DC_BORDER = 0
     // Wait exactly long enough to go to the next raster line
     stz VERA_DC_BORDER
-    stz.z i1
+    ldx #0
   __b8:
     // for(char i=0;i<23;i++)
-    lda.z i1
-    cmp #$17
+    cpx #$17
     bcc __b9
     // asm
     // Wait exactly long enough to go to the next raster line
     nop
     nop
     // for(char l=0;l!=230;l++)
-    inc.z l
+    iny
     jmp __b2
   __b9:
     // for(char i=0;i<23;i++)
-    inc.z i1
+    inx
     jmp __b8
   __b6:
     // for(char i=0;i<24;i++)
-    inc.z i
+    inx
     jmp __b5
 }
 main: {
@@ -258,7 +249,7 @@ memset: {
     .const c = 0
     .label str = BARS
     .label end = str+num
-    .label dst = 3
+    .label dst = 2
     lda #<str
     sta.z dst
     lda #>str
