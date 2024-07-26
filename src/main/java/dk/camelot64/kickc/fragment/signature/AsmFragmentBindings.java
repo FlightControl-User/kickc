@@ -1,9 +1,6 @@
 package dk.camelot64.kickc.fragment.signature;
 
-import dk.camelot64.kickc.model.CompileError;
-import dk.camelot64.kickc.model.ConstantNotLiteral;
-import dk.camelot64.kickc.model.Program;
-import dk.camelot64.kickc.model.Registers;
+import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.operators.Operators;
 import dk.camelot64.kickc.model.symbols.Label;
@@ -12,6 +9,7 @@ import dk.camelot64.kickc.model.types.*;
 import dk.camelot64.kickc.model.values.*;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
 
+import java.lang.InternalError;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -192,6 +190,10 @@ public class AsmFragmentBindings {
     }
 
     private String getConstName(Value constant) {
+        if(constant instanceof ConstantInteger constantValue)
+            if(constantValue.getValue()==0)
+                if(program.getTargetCpu().equals(TargetCpu.WDC65C02) || program.getTargetCpu().equals(TargetCpu.CSG65CE02))
+                    return("c0"); // this expresses the 0 value as a constant, to keep the syntax.
         // If the constant is already bound - reuse the index
         for (String boundName : variables.keySet()) {
             Value boundValue = variables.get(boundName);

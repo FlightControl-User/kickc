@@ -827,6 +827,10 @@ public class AsmFragmentTemplateSynthesisRuleRegexManager {
        synths.add(new AsmFragmentTemplateSynthesisRuleRegex("pb(.)c1_derefidx_vbuxx_(lt|gt|le|ge|eq|neq)_(.*)", rvalAa + "|" + twoC1, "lda {c1},x", "vb$1aa_$2_$3", null, mapC1));
        synths.add(new AsmFragmentTemplateSynthesisRuleRegex("pb(.)c1_derefidx_vbuxx_(lt|gt|le|ge|eq|neq)_(.*c1.*)", rvalAa, "lda {c1},x", "vb$1aa_$2_$3", null, null));
 
+       // Implement the STZ instruction for the wdc65c02
+       if(targetCpu.equals(TargetCpu.WDC65C02) || targetCpu.equals(TargetCpu.CSG65CE02))
+          synths.add(new AsmFragmentTemplateSynthesisRuleRegex("(v[bwd].[zm]1)=(v[bwd].c0)", null, null, "$1=$2", null, null));
+
        // Use unsigned ASM to synthesize signed ASM ( ...vbs... -> ...vbu... )
        synths.add(new AsmFragmentTemplateSynthesisRuleRegex("(vbs..)=(vbs..)", null, null, "$1=$2", null, mapSToU));
        synths.add(new AsmFragmentTemplateSynthesisRuleRegex("(vws..)=(vws..)", null, null, "$1=$2", null, mapSToU));
