@@ -20,6 +20,8 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// $00 = End of options
@@ -171,3 +173,24 @@ memset_dma256: {
   // DMA list entry with options for setting data in the 256MB memory space
   // Contains DMA options options for setting MB followed by DMA_LIST_F018B struct.
   memset_dma_command256: .byte DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_FILL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0

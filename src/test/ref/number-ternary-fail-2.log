@@ -132,6 +132,7 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   heap_head#4 = HEAP_TOP
+  rand_state = 1
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   heap_head#15 = phi( __start::__init1/heap_head#4 )
@@ -246,6 +247,7 @@ void *malloc::return#4
 unsigned int malloc::size
 unsigned int malloc::size#0
 unsigned int malloc::size#1
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 2 in SolveMaze::$0 = SolveMaze::width#1 - 2
 Adding number conversion cast (unumber) SolveMaze::$0 in SolveMaze::$0 = SolveMaze::width#1 - (unumber)2
@@ -343,13 +345,6 @@ Removing unused procedure free
 Removing unused procedure block free
 Removing unused procedure block free::@return
 Successful SSA optimization PassNEliminateEmptyProcedure
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
 Simple Condition SolveMaze::$1 [8] if(SolveMaze::x!=SolveMaze::$0) goto SolveMaze::@2
 Simple Condition SolveMaze::$3 [16] if(SolveMaze::y!=SolveMaze::$2) goto SolveMaze::@2
 Successful SSA optimization Pass2ConditionalJumpSimplification
@@ -426,6 +421,9 @@ Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast SolveMaze::$9
 Successful SSA optimization PassNCastSimplification
 Inferred type updated to char for SolveMaze::$9
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
@@ -435,15 +433,19 @@ Adding NOP phi() at start of SolveMaze::@4
 Adding NOP phi() at start of SolveMaze::@6
 Adding NOP phi() at start of SolveMaze::@3
 CALL GRAPH
-Calls in [main] to malloc:1 SolveMaze:3 
+Calls in [__start] to main:3 
+Calls in [main] to malloc:7 SolveMaze:9 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@2
 Culled Empty Block label SolveMaze::@4
 Culled Empty Block label SolveMaze::@6
 Renumbering block SolveMaze::@5 to SolveMaze::@4
 Renumbering block main::@3 to main::@2
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of malloc
@@ -452,57 +454,73 @@ Adding NOP phi() at start of SolveMaze::@3
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call malloc
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call malloc
   to:main::@1
 main::@1: scope:[main]  from main
-  [2] phi()
-  [3] call SolveMaze
+  [7] phi()
+  [8] call SolveMaze
   to:main::@2
 main::@2: scope:[main]  from main::@1
   asm { loop: jmploop  }
   to:main::@return
 main::@return: scope:[main]  from main::@2
-  [5] return 
+  [10] return 
   to:@return
 
 void * malloc(unsigned int size)
 malloc: scope:[malloc]  from main
-  [6] phi()
+  [11] phi()
   to:malloc::@return
 malloc::@return: scope:[malloc]  from malloc
-  [7] return 
+  [12] return 
   to:@return
 
 void SolveMaze(char *maze , unsigned int width , unsigned int height)
 SolveMaze: scope:[SolveMaze]  from main::@1
-  [8] phi()
+  [13] phi()
   to:SolveMaze::@1
 SolveMaze::@1: scope:[SolveMaze]  from SolveMaze SolveMaze::@4
-  [9] SolveMaze::forward#3 = phi( SolveMaze/0, SolveMaze::@4/1 )
+  [14] SolveMaze::forward#3 = phi( SolveMaze/0, SolveMaze::@4/1 )
   to:SolveMaze::@2
 SolveMaze::@2: scope:[SolveMaze]  from SolveMaze::@1
-  [10] if(0!=SolveMaze::forward#3) goto SolveMaze::@3
+  [15] if(0!=SolveMaze::forward#3) goto SolveMaze::@3
   to:SolveMaze::@4
 SolveMaze::@3: scope:[SolveMaze]  from SolveMaze::@2
-  [11] phi()
+  [16] phi()
   to:SolveMaze::@4
 SolveMaze::@4: scope:[SolveMaze]  from SolveMaze::@2 SolveMaze::@3
-  [12] SolveMaze::$9 = phi( SolveMaze::@3/2, SolveMaze::@2/3 )
-  [13] *(main::maze#1+SolveMaze::y*main::width+SolveMaze::x) = SolveMaze::$9
+  [17] SolveMaze::$9 = phi( SolveMaze::@3/2, SolveMaze::@2/3 )
+  [18] *(main::maze#1+SolveMaze::y*main::width+SolveMaze::x) = SolveMaze::$9
   to:SolveMaze::@1
 
 
 VARIABLE REGISTER WEIGHTS
 void SolveMaze(char *maze , unsigned int width , unsigned int height)
-char SolveMaze::$9 // 101.0
+char SolveMaze::$9 // 1001.0
 unsigned int SolveMaze::forward
-unsigned int SolveMaze::forward#3 // 101.0
+unsigned int SolveMaze::forward#3 // 1001.0
 unsigned int SolveMaze::height
 char *SolveMaze::maze
 unsigned int SolveMaze::width
+void __start()
 char *heap_head
 void main()
 char *main::maze
@@ -510,32 +528,41 @@ void * malloc(unsigned int size)
 char *malloc::mem
 void *malloc::return
 unsigned int malloc::size
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ SolveMaze::forward#3 ]
 [ SolveMaze::$9 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Complete equivalence classes
 [ SolveMaze::forward#3 ]
 [ SolveMaze::$9 ]
+[ rand_state ]
 Allocated zp[2]:2 [ SolveMaze::forward#3 ]
 Allocated zp[1]:4 [ SolveMaze::$9 ]
+Allocated zp[2]:5 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [10] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 [ ] ( SolveMaze:3 [ ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [15] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 [ ] ( main:3::SolveMaze:8 [ ] { }  ) always clobbers reg byte a 
 Potential registers zp[2]:2 [ SolveMaze::forward#3 ] : zp[2]:2 , 
 Potential registers zp[1]:4 [ SolveMaze::$9 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:5 [ rand_state ] : zp[2]:5 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [SolveMaze] 101: zp[2]:2 [ SolveMaze::forward#3 ] 101: zp[1]:4 [ SolveMaze::$9 ] 
+Uplift Scope [SolveMaze] 1,001: zp[2]:2 [ SolveMaze::forward#3 ] 1,001: zp[1]:4 [ SolveMaze::$9 ] 
+Uplift Scope [] 20: zp[2]:5 [ rand_state ] 
 Uplift Scope [malloc] 
 Uplift Scope [RADIX] 
 Uplift Scope [main] 
-Uplift Scope [] 
+Uplift Scope [__start] 
 
-Uplifting [SolveMaze] best 611 combination zp[2]:2 [ SolveMaze::forward#3 ] reg byte a [ SolveMaze::$9 ] 
-Uplifting [malloc] best 611 combination 
-Uplifting [RADIX] best 611 combination 
-Uplifting [main] best 611 combination 
-Uplifting [] best 611 combination 
+Uplifting [SolveMaze] best 669 combination zp[2]:2 [ SolveMaze::forward#3 ] reg byte a [ SolveMaze::$9 ] 
+Uplifting [] best 669 combination zp[2]:5 [ rand_state ] 
+Uplifting [malloc] best 669 combination 
+Uplifting [RADIX] best 669 combination 
+Uplifting [main] best 669 combination 
+Uplifting [__start] best 669 combination 
+Allocated (was zp[2]:5) zp[2]:4 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -549,27 +576,54 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // The random state variable
+  .label rand_state = 4
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label width = $12*2+3
     .label height = 6*2+3
     .label maze = malloc.return
-    // [1] call malloc
-    // [6] phi from main to malloc [phi:main->malloc]
+    // [6] call malloc
+    // [11] phi from main to malloc [phi:main->malloc]
   malloc_from_main:
     jsr malloc
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     jmp __b1
     // main::@1
   __b1:
-    // [3] call SolveMaze
-    // [8] phi from main::@1 to SolveMaze [phi:main::@1->SolveMaze]
+    // [8] call SolveMaze
+    // [13] phi from main::@1 to SolveMaze [phi:main::@1->SolveMaze]
   SolveMaze_from___b1:
     jsr SolveMaze
     jmp __b2
@@ -581,7 +635,7 @@ main: {
     jmp __breturn
     // main::@return
   __breturn:
-    // [5] return 
+    // [10] return 
     rts
 }
   // malloc
@@ -595,7 +649,7 @@ malloc: {
     jmp __breturn
     // malloc::@return
   __breturn:
-    // [7] return 
+    // [12] return 
     rts
 }
   // SolveMaze
@@ -604,9 +658,9 @@ SolveMaze: {
     .const x = 3
     .const y = 2
     .label forward = 2
-    // [9] phi from SolveMaze to SolveMaze::@1 [phi:SolveMaze->SolveMaze::@1]
+    // [14] phi from SolveMaze to SolveMaze::@1 [phi:SolveMaze->SolveMaze::@1]
   __b1_from_SolveMaze:
-    // [9] phi SolveMaze::forward#3 = 0 [phi:SolveMaze->SolveMaze::@1#0] -- vwuz1=vwuc1 
+    // [14] phi SolveMaze::forward#3 = 0 [phi:SolveMaze->SolveMaze::@1#0] -- vwuz1=vwuc1 
     lda #<0
     sta.z forward
     lda #>0
@@ -617,32 +671,32 @@ SolveMaze: {
     jmp __b2
     // SolveMaze::@2
   __b2:
-    // [10] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 -- 0_neq_vwuz1_then_la1 
+    // [15] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 -- 0_neq_vwuz1_then_la1 
     lda.z forward
     ora.z forward+1
     bne __b3_from___b2
-    // [12] phi from SolveMaze::@2 to SolveMaze::@4 [phi:SolveMaze::@2->SolveMaze::@4]
+    // [17] phi from SolveMaze::@2 to SolveMaze::@4 [phi:SolveMaze::@2->SolveMaze::@4]
   __b4_from___b2:
-    // [12] phi SolveMaze::$9 = 3 [phi:SolveMaze::@2->SolveMaze::@4#0] -- vbuaa=vbuc1 
+    // [17] phi SolveMaze::$9 = 3 [phi:SolveMaze::@2->SolveMaze::@4#0] -- vbuaa=vbuc1 
     lda #3
     jmp __b4
-    // [11] phi from SolveMaze::@2 to SolveMaze::@3 [phi:SolveMaze::@2->SolveMaze::@3]
+    // [16] phi from SolveMaze::@2 to SolveMaze::@3 [phi:SolveMaze::@2->SolveMaze::@3]
   __b3_from___b2:
     jmp __b3
     // SolveMaze::@3
   __b3:
-    // [12] phi from SolveMaze::@3 to SolveMaze::@4 [phi:SolveMaze::@3->SolveMaze::@4]
+    // [17] phi from SolveMaze::@3 to SolveMaze::@4 [phi:SolveMaze::@3->SolveMaze::@4]
   __b4_from___b3:
-    // [12] phi SolveMaze::$9 = 2 [phi:SolveMaze::@3->SolveMaze::@4#0] -- vbuaa=vbuc1 
+    // [17] phi SolveMaze::$9 = 2 [phi:SolveMaze::@3->SolveMaze::@4#0] -- vbuaa=vbuc1 
     lda #2
     jmp __b4
     // SolveMaze::@4
   __b4:
-    // [13] *(main::maze#1+SolveMaze::y*main::width+SolveMaze::x) = SolveMaze::$9 -- _deref_pbuc1=vbuaa 
+    // [18] *(main::maze#1+SolveMaze::y*main::width+SolveMaze::x) = SolveMaze::$9 -- _deref_pbuc1=vbuaa 
     sta main.maze+y*main.width+x
-    // [9] phi from SolveMaze::@4 to SolveMaze::@1 [phi:SolveMaze::@4->SolveMaze::@1]
+    // [14] phi from SolveMaze::@4 to SolveMaze::@1 [phi:SolveMaze::@4->SolveMaze::@1]
   __b1_from___b4:
-    // [9] phi SolveMaze::forward#3 = 1 [phi:SolveMaze::@4->SolveMaze::@1#0] -- vwuz1=vbuc1 
+    // [14] phi SolveMaze::forward#3 = 1 [phi:SolveMaze::@4->SolveMaze::@1#0] -- vwuz1=vbuc1 
     lda #<1
     sta.z forward
     lda #>1
@@ -652,6 +706,9 @@ SolveMaze: {
   // File Data
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __breturn
@@ -665,6 +722,8 @@ Removing instruction lda #>0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b3_from___b2 with __b3
 Replacing label __b1 with __b2
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b1_from_main:
 Removing instruction SolveMaze_from___b1:
 Removing instruction __b2:
@@ -672,6 +731,9 @@ Removing instruction __b1:
 Removing instruction __b3_from___b2:
 Removing instruction __b4_from___b3:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction malloc_from_main:
 Removing instruction __b1:
 Removing instruction __breturn:
@@ -690,14 +752,15 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 void SolveMaze(char *maze , unsigned int width , unsigned int height)
-char SolveMaze::$9 // reg byte a 101.0
+char SolveMaze::$9 // reg byte a 1001.0
 unsigned int SolveMaze::forward
-unsigned int SolveMaze::forward#3 // forward zp[2]:2 101.0
+unsigned int SolveMaze::forward#3 // forward zp[2]:2 1001.0
 unsigned int SolveMaze::height
 char *SolveMaze::maze
 unsigned int SolveMaze::width
 __constant unsigned int SolveMaze::x = 3
 __constant unsigned int SolveMaze::y = 2
+void __start()
 char *heap_head
 void main()
 __constant unsigned int main::height = (unsigned int)6*2+3
@@ -711,13 +774,15 @@ void *malloc::return
 __constant void *malloc::return#0 = (void *)malloc::mem#0 // return
 unsigned int malloc::size
 __constant unsigned int malloc::size#0 = main::width*main::height // size
+__loadstore volatile unsigned int rand_state // zp[2]:4 20.0
 
 zp[2]:2 [ SolveMaze::forward#3 ]
 reg byte a [ SolveMaze::$9 ]
+zp[2]:4 [ rand_state ]
 
 
 FINAL ASSEMBLER
-Score: 426
+Score: 448
 
   // File Comments
 // Failing number type resolving in ternary operator
@@ -730,25 +795,45 @@ Score: 426
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // The random state variable
+  .label rand_state = 4
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label width = $12*2+3
     .label height = 6*2+3
     .label maze = malloc.return
     // malloc(width * height)
-    // [1] call malloc
-    // [6] phi from main to malloc [phi:main->malloc]
+    // [6] call malloc
+    // [11] phi from main to malloc [phi:main->malloc]
     jsr malloc
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
     // SolveMaze(maze, width, height)
-    // [3] call SolveMaze
-    // [8] phi from main::@1 to SolveMaze [phi:main::@1->SolveMaze]
+    // [8] call SolveMaze
+    // [13] phi from main::@1 to SolveMaze [phi:main::@1->SolveMaze]
     jsr SolveMaze
     // main::@2
     // asm
@@ -757,7 +842,7 @@ main: {
     jmp loop
     // main::@return
     // }
-    // [5] return 
+    // [10] return 
 }
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
@@ -768,7 +853,7 @@ malloc: {
     .label mem = HEAP_TOP-size
     .label return = mem
     // malloc::@return
-    // [7] return 
+    // [12] return 
     rts
 }
   // SolveMaze
@@ -777,8 +862,8 @@ SolveMaze: {
     .const x = 3
     .const y = 2
     .label forward = 2
-    // [9] phi from SolveMaze to SolveMaze::@1 [phi:SolveMaze->SolveMaze::@1]
-    // [9] phi SolveMaze::forward#3 = 0 [phi:SolveMaze->SolveMaze::@1#0] -- vwuz1=vwuc1 
+    // [14] phi from SolveMaze to SolveMaze::@1 [phi:SolveMaze->SolveMaze::@1]
+    // [14] phi SolveMaze::forward#3 = 0 [phi:SolveMaze->SolveMaze::@1#0] -- vwuz1=vwuc1 
     lda #<0
     sta.z forward
     sta.z forward+1
@@ -786,28 +871,28 @@ SolveMaze: {
     // SolveMaze::@2
   __b2:
     // forward ? 2 : 3
-    // [10] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 -- 0_neq_vwuz1_then_la1 
+    // [15] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 -- 0_neq_vwuz1_then_la1 
     lda.z forward
     ora.z forward+1
     bne __b3
-    // [12] phi from SolveMaze::@2 to SolveMaze::@4 [phi:SolveMaze::@2->SolveMaze::@4]
-    // [12] phi SolveMaze::$9 = 3 [phi:SolveMaze::@2->SolveMaze::@4#0] -- vbuaa=vbuc1 
+    // [17] phi from SolveMaze::@2 to SolveMaze::@4 [phi:SolveMaze::@2->SolveMaze::@4]
+    // [17] phi SolveMaze::$9 = 3 [phi:SolveMaze::@2->SolveMaze::@4#0] -- vbuaa=vbuc1 
     lda #3
     jmp __b4
-    // [11] phi from SolveMaze::@2 to SolveMaze::@3 [phi:SolveMaze::@2->SolveMaze::@3]
+    // [16] phi from SolveMaze::@2 to SolveMaze::@3 [phi:SolveMaze::@2->SolveMaze::@3]
     // SolveMaze::@3
   __b3:
     // forward ? 2 : 3
-    // [12] phi from SolveMaze::@3 to SolveMaze::@4 [phi:SolveMaze::@3->SolveMaze::@4]
-    // [12] phi SolveMaze::$9 = 2 [phi:SolveMaze::@3->SolveMaze::@4#0] -- vbuaa=vbuc1 
+    // [17] phi from SolveMaze::@3 to SolveMaze::@4 [phi:SolveMaze::@3->SolveMaze::@4]
+    // [17] phi SolveMaze::$9 = 2 [phi:SolveMaze::@3->SolveMaze::@4#0] -- vbuaa=vbuc1 
     lda #2
     // SolveMaze::@4
   __b4:
     // maze[y * width + x] = forward ? 2 : 3
-    // [13] *(main::maze#1+SolveMaze::y*main::width+SolveMaze::x) = SolveMaze::$9 -- _deref_pbuc1=vbuaa 
+    // [18] *(main::maze#1+SolveMaze::y*main::width+SolveMaze::x) = SolveMaze::$9 -- _deref_pbuc1=vbuaa 
     sta main.maze+y*main.width+x
-    // [9] phi from SolveMaze::@4 to SolveMaze::@1 [phi:SolveMaze::@4->SolveMaze::@1]
-    // [9] phi SolveMaze::forward#3 = 1 [phi:SolveMaze::@4->SolveMaze::@1#0] -- vwuz1=vbuc1 
+    // [14] phi from SolveMaze::@4 to SolveMaze::@1 [phi:SolveMaze::@4->SolveMaze::@1]
+    // [14] phi SolveMaze::forward#3 = 1 [phi:SolveMaze::@4->SolveMaze::@1#0] -- vwuz1=vbuc1 
     lda #<1
     sta.z forward
     lda #>1

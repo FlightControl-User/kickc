@@ -172,8 +172,8 @@ public class PassNEliminateUnusedVars extends Pass2SsaOptimization {
       if(!unused)
          // Do not eliminate is not unused
          return false;
-      if(!variable.isExport())
-         // Eliminate if unused and not exported
+      if(!variable.isExport() && !variable.isVolatile())
+         // Eliminate if unused and not exported and not volatile
          return true;
       if(variable.isStruct() && statement instanceof StatementAssignment) {
          StatementAssignment assignment = (StatementAssignment) statement;

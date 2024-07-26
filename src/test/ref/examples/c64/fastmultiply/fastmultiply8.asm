@@ -12,17 +12,28 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $13
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label at = $11
     .label k = $10
-    .label at_1 = $d
+    .label at_1 = $e
     .label at_2 = 8
     .label j = $a
-    .label i = $f
-    .label at_line = $d
+    .label i = $d
+    .label at_line = $e
     // init_screen()
     jsr init_screen
     lda #<$400+4

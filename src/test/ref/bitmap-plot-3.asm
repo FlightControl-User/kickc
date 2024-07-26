@@ -13,7 +13,7 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
@@ -34,7 +34,18 @@
   .label BITMAP = $2000
   .label SCREEN = $400
   .label COSTAB = SINTAB+$40
+  // The random state variable
+  .label rand_state = $1d
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>BITMAP)/4&$f
     .label __13 = 6

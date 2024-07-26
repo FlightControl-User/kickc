@@ -4,5 +4,9 @@ __constant char SIZEOF_NUMBER = -1
 __constant char SIZEOF_POINTER = 2
 __constant char SIZEOF_UNSIGNED_INT = 2
 void main()
+__loadstore volatile char main::b // zp[1]:2 20.0
 char main::idx
+__loadstore volatile unsigned int main::w // zp[2]:3 20.0
 
+zp[1]:2 [ main::b ]
+zp[2]:3 [ main::w ]

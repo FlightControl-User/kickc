@@ -7,11 +7,22 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 8
   .label print_char_cursor = 4
   .label print_line_cursor = 6
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label __13 = 6
     // file->bufEdit = (char*)0x4000

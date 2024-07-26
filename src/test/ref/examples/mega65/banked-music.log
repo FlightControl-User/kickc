@@ -60,8 +60,6 @@ Eliminating unused variable with no statement memoryRemap::$9
 Eliminating unused variable with no statement memoryRemapBlock::$0
 Eliminating unused variable with no statement memoryRemapBlock::$1
 Eliminating unused variable with no statement memoryRemapBlock::$2
-Eliminating unused variable with no statement memcpy_dma_command
-Eliminating unused variable with no statement memset_dma_command
 Calling convention STACK_CALL adding prepare/execute/finalize for call *musicInit 
 Calling convention STACK_CALL adding prepare/execute/finalize for call *musicPlay 
 
@@ -252,6 +250,7 @@ __constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const DEFAULT_SCREEN = (char *)$800
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
 __constant const char DMA_COMMAND_COPY = 0
+__constant const char DMA_COMMAND_FILL = 3
 __constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
 __constant const char IRQ_RASTER = 1
 __constant char MUSIC[] = kickasm {{ .const music = LoadSid("Cybernoid_II_4000.sid")
@@ -323,6 +322,7 @@ void *memcpy_dma4::src#1
 char memcpy_dma4::src_bank
 char memcpy_dma4::src_bank#0
 char memcpy_dma4::src_bank#1
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 __loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 char memoryRemap::$1
@@ -368,6 +368,7 @@ unsigned int memoryRemapBlock::memoryPage#1
 unsigned int memoryRemapBlock::memoryPage#2
 unsigned int memoryRemapBlock::pageOffset
 unsigned int memoryRemapBlock::pageOffset#0
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 __constant void (*musicInit)() = (void (*)())MUSIC
 __constant void (*musicPlay)() = (void (*)())MUSIC+3
 __constant char upperCodeData[] = kickasm {{ .segmentout [segments="Banked"]
@@ -634,6 +635,10 @@ Finalized unsigned number type (char) 8
 Finalized unsigned number type (char) 8
 Finalized unsigned number type (char) 0
 Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
 Finalized unsigned number type (unsigned int) $4000
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@9(between main::@3 and main::@2)
@@ -807,6 +812,7 @@ char memcpy_dma4::dmaMode#0 // 2.0
 unsigned int memcpy_dma4::num
 void *memcpy_dma4::src
 char memcpy_dma4::src_bank
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 __loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 char memoryRemap::$1 // 67.33333333333333
@@ -831,6 +837,7 @@ char memoryRemapBlock::blockBits
 char memoryRemapBlock::blockPage
 unsigned int memoryRemapBlock::memoryPage
 unsigned int memoryRemapBlock::pageOffset
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 
 Initial phi equivalence classes
 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ]
@@ -850,7 +857,9 @@ Added variable memoryRemap::$7 to live range equivalence class [ memoryRemap::$7
 Added variable memoryRemap::$8 to live range equivalence class [ memoryRemap::$8 ]
 Added variable memoryRemap::zVal to live range equivalence class [ memoryRemap::zVal ]
 Added variable memcpy_dma4::dmaMode#0 to live range equivalence class [ memcpy_dma4::dmaMode#0 ]
+Added variable memcpy_dma_command to live range equivalence class [ memcpy_dma_command ]
 Added variable memcpy_dma_command4 to live range equivalence class [ memcpy_dma_command4 ]
+Added variable memset_dma_command to live range equivalence class [ memset_dma_command ]
 Complete equivalence classes
 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ]
 [ main::i#2 main::i#1 ]
@@ -869,7 +878,9 @@ Complete equivalence classes
 [ memoryRemap::$8 ]
 [ memoryRemap::zVal ]
 [ memcpy_dma4::dmaMode#0 ]
+[ memcpy_dma_command ]
 [ memcpy_dma_command4 ]
+[ memset_dma_command ]
 Allocated zp[1]:2 [ main::i#2 main::i#1 ]
 Allocated zp[1]:3 [ memoryRemap::$2 ]
 Allocated zp[1]:4 [ memoryRemap::$3 ]
@@ -887,7 +898,9 @@ Allocated zp[1]:17 [ memoryRemap::xVal ]
 Allocated zp[1]:18 [ memoryRemap::aVal ]
 Allocated zp[1]:19 [ irq::raster#0 ]
 Allocated zp[1]:20 [ memcpy_dma4::dmaMode#0 ]
+Allocated mem[12] [ memcpy_dma_command ]
 Allocated mem[12] [ memcpy_dma_command4 ]
+Allocated mem[12] [ memset_dma_command ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS) = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [4] callexecute *musicPlay  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
@@ -983,7 +996,9 @@ Potential registers zp[1]:5 [ memoryRemap::$7 ] : zp[1]:5 , reg byte a , reg byt
 Potential registers zp[1]:6 [ memoryRemap::$8 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , reg byte z , 
 Potential registers zp[1]:7 [ memoryRemap::zVal ] : zp[1]:7 , 
 Potential registers zp[1]:20 [ memcpy_dma4::dmaMode#0 ] : zp[1]:20 , reg byte x , reg byte y , 
+Potential registers mem[12] [ memcpy_dma_command ] : mem[12] , 
 Potential registers mem[12] [ memcpy_dma_command4 ] : mem[12] , 
+Potential registers mem[12] [ memset_dma_command ] : mem[12] , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [memoryRemap] 202: zp[1]:3 [ memoryRemap::$2 ] 202: zp[1]:4 [ memoryRemap::$3 ] 202: zp[1]:5 [ memoryRemap::$7 ] 202: zp[1]:6 [ memoryRemap::$8 ] 101: zp[1]:7 [ memoryRemap::zVal ] 67.33: zp[2]:9 [ memoryRemap::lowerPageOffset#4 ] 67.33: zp[1]:11 [ memoryRemap::$1 ] 67.33: zp[1]:12 [ memoryRemap::$6 ] 28.86: zp[1]:13 [ memoryRemap::remapBlocks#4 ] 25.25: zp[2]:14 [ memoryRemap::upperPageOffset#4 ] 20.2: zp[1]:16 [ memoryRemap::yVal ] 16.83: zp[1]:17 [ memoryRemap::xVal ] 10.1: zp[1]:18 [ memoryRemap::aVal ] 
@@ -999,7 +1014,7 @@ Uplift Scope [memoryRemapBlock]
 Uplift Scope [F018_DMAGIC] 
 Uplift Scope [DMA_LIST_F018A] 
 Uplift Scope [DMA_LIST_F018B] 
-Uplift Scope [] 0: mem[12] [ memcpy_dma_command4 ] 
+Uplift Scope [] 0: mem[12] [ memcpy_dma_command ] 0: mem[12] [ memcpy_dma_command4 ] 0: mem[12] [ memset_dma_command ] 
 
 Uplifting [memoryRemap] best 4818 combination reg byte a [ memoryRemap::$2 ] reg byte a [ memoryRemap::$3 ] reg byte a [ memoryRemap::$7 ] zp[1]:6 [ memoryRemap::$8 ] zp[1]:7 [ memoryRemap::zVal ] zp[2]:9 [ memoryRemap::lowerPageOffset#4 ] zp[1]:11 [ memoryRemap::$1 ] zp[1]:12 [ memoryRemap::$6 ] zp[1]:13 [ memoryRemap::remapBlocks#4 ] zp[2]:14 [ memoryRemap::upperPageOffset#4 ] zp[1]:16 [ memoryRemap::yVal ] zp[1]:17 [ memoryRemap::xVal ] zp[1]:18 [ memoryRemap::aVal ] 
 Limited combination testing to 100 combinations of 40000 possible.
@@ -1015,7 +1030,7 @@ Uplifting [memoryRemapBlock] best 3489 combination
 Uplifting [F018_DMAGIC] best 3489 combination 
 Uplifting [DMA_LIST_F018A] best 3489 combination 
 Uplifting [DMA_LIST_F018B] best 3489 combination 
-Uplifting [] best 3489 combination mem[12] [ memcpy_dma_command4 ] 
+Uplifting [] best 3489 combination mem[12] [ memcpy_dma_command ] mem[12] [ memcpy_dma_command4 ] mem[12] [ memset_dma_command ] 
 Attempting to uplift remaining variables inzp[1]:6 [ memoryRemap::$8 ]
 Uplifting [memoryRemap] best 3483 combination reg byte a [ memoryRemap::$8 ] 
 Attempting to uplift remaining variables inzp[1]:7 [ memoryRemap::zVal ]
@@ -1076,6 +1091,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .const IRQ_RASTER = 1
   /// DMA command copy
   .const DMA_COMMAND_COPY = 0
+  /// DMA command fill
+  .const DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
@@ -1554,8 +1571,22 @@ memcpy_dma4: {
 upperCodeData:
 .segmentout [segments="Banked"]
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
   .byte 0
   .word 0
@@ -1637,6 +1668,7 @@ __constant const char CIA_INTERRUPT_CLEAR_ALL = $7f
 __constant char * const DEFAULT_SCREEN = (char *) 2048
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
 __constant const char DMA_COMMAND_COPY = 0
+__constant const char DMA_COMMAND_FILL = 3
 __constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
 __constant const char IRQ_RASTER = 1
 __constant char MUSIC[] = kickasm {{ .const music = LoadSid("Cybernoid_II_4000.sid")
@@ -1692,6 +1724,7 @@ void *memcpy_dma4::src
 __constant void *memcpy_dma4::src#0 = (void *)upperCodeData // src
 char memcpy_dma4::src_bank
 __constant char memcpy_dma4::src_bank#0 = 0 // src_bank
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 __loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 char memoryRemap::$1 // zp[1]:5 67.33333333333333
@@ -1719,6 +1752,7 @@ char memoryRemapBlock::blockPage
 unsigned int memoryRemapBlock::memoryPage
 unsigned int memoryRemapBlock::pageOffset
 __constant unsigned int memoryRemapBlock::pageOffset#0 = $100-$40 // pageOffset
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 __constant void (*musicInit)() = (void (*)())MUSIC
 __constant void (*musicPlay)() = (void (*)())MUSIC+3
 __constant char upperCodeData[] = kickasm {{ .segmentout [segments="Banked"]
@@ -1741,7 +1775,9 @@ reg byte a [ memoryRemap::$7 ]
 reg byte a [ memoryRemap::$8 ]
 zp[1]:2 [ memoryRemap::zVal ]
 reg byte x [ memcpy_dma4::dmaMode#0 ]
+mem[12] [ memcpy_dma_command ]
 mem[12] [ memcpy_dma_command4 ]
+mem[12] [ memset_dma_command ]
 
 
 FINAL ASSEMBLER
@@ -1780,6 +1816,8 @@ Score: 3045
   .const IRQ_RASTER = 1
   /// DMA command copy
   .const DMA_COMMAND_COPY = 0
+  /// DMA command fill
+  .const DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
@@ -2265,8 +2303,22 @@ memcpy_dma4: {
 upperCodeData:
 .segmentout [segments="Banked"]
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
   .byte 0
   .word 0

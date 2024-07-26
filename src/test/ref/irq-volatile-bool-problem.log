@@ -23,6 +23,7 @@ main::@2: scope:[main]  from main::@1
   if(main::$1) goto main::@1
   to:main::@3
 main::@3: scope:[main]  from main::@2
+  framedone = true
   to:main::@1
 main::@return: scope:[main]  from main::@1
   return 
@@ -40,6 +41,7 @@ irq::@1: scope:[irq]  from irq irq::@2
   *BG_COLOR = -- *BG_COLOR
   to:irq::@return
 irq::@2: scope:[irq]  from irq
+  framedone = false
   to:irq::@1
 irq::@return: scope:[irq]  from irq::@1
   return 
@@ -49,6 +51,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  framedone = false
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   call main
@@ -70,6 +73,7 @@ __constant void (** const KERNEL_IRQ)() = (void (**)())$314
 __constant char * const RASTER = (char *)$d012
 __constant char * const VICII_CONTROL1 = (char *)$d011
 void __start()
+__loadstore volatile bool framedone
 __interrupt(rom_min_c64) void irq()
 bool irq::$1
 bool irq::$2
@@ -102,104 +106,128 @@ Finalized unsigned number type (char) $14
 Finalized unsigned number type (char) $32
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inversing boolean not [9] main::$1 = *RASTER >= $14 from [8] main::$0 = *RASTER < $14
-Inversing boolean not [15] irq::$2 = *RASTER <= $32 from [14] irq::$1 = *RASTER > $32
+Inversing boolean not [16] irq::$2 = *RASTER <= $32 from [15] irq::$1 = *RASTER > $32
 Successful SSA optimization Pass2UnaryNotSimplification
 Simple Condition main::$1 [9] if(*RASTER>=$14) goto main::@1
-Simple Condition irq::$2 [14] if(*RASTER<=$32) goto irq::@1
+Simple Condition irq::$2 [15] if(*RASTER<=$32) goto irq::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
 if() condition always true - replacing block destination [7] if(true) goto main::@2
 Successful SSA optimization Pass2ConstantIfs
-Rewriting conditional comparison [14] if(*RASTER<=$32) goto irq::@1
+Rewriting conditional comparison [15] if(*RASTER<=$32) goto irq::@1
 Removing unused block main::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
-Adding number conversion cast (unumber) $32+1 in [10] if(*RASTER<$32+1) goto irq::@1
-Adding number conversion cast (unumber) 1 in [10] if(*RASTER<(unumber)$32+1) goto irq::@1
+Adding number conversion cast (unumber) $32+1 in if(*RASTER<$32+1) goto irq::@1
+Adding number conversion cast (unumber) 1 in if(*RASTER<(unumber)$32+1) goto irq::@1
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast $32+(unumber)1
 Simplifying constant integer cast 1
 Successful SSA optimization PassNCastSimplification
 Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Adding NOP phi() at start of irq::@2
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main::@1
-Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [__start] to main:3 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@1
 Renumbering block main::@2 to main::@1
 Renumbering block main::@3 to main::@2
-Adding NOP phi() at start of irq::@2
-Adding NOP phi() at start of main::@2
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 
 FINAL CONTROL FLOW GRAPH
 
+void __start()
+__start: scope:[__start]  from
+  [0] phi()
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] framedone = false
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
 __interrupt(rom_min_c64) void irq()
 irq: scope:[irq]  from
-  [0] *BG_COLOR = ++ *BG_COLOR
-  [1] *IRQ_STATUS = IRQ_RASTER
-  [2] if(*RASTER<$32+1) goto irq::@1
+  [5] *BG_COLOR = ++ *BG_COLOR
+  [6] *IRQ_STATUS = IRQ_RASTER
+  [7] if(*RASTER<$32+1) goto irq::@1
   to:irq::@2
 irq::@2: scope:[irq]  from irq
-  [3] phi()
+  [8] framedone = false
   to:irq::@1
 irq::@1: scope:[irq]  from irq irq::@2
-  [4] *BG_COLOR = -- *BG_COLOR
+  [9] *BG_COLOR = -- *BG_COLOR
   to:irq::@return
 irq::@return: scope:[irq]  from irq::@1
-  [5] return 
+  [10] return 
   to:@return
 
 void main()
-main: scope:[main]  from
+main: scope:[main]  from __start::@1
   asm { sei  }
-  [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
-  [8] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f
-  [9] *RASTER = $fd
-  [10] *IRQ_ENABLE = IRQ_RASTER
-  [11] *KERNEL_IRQ = &irq
+  [12] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
+  [13] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f
+  [14] *RASTER = $fd
+  [15] *IRQ_ENABLE = IRQ_RASTER
+  [16] *KERNEL_IRQ = &irq
   asm { cli  }
   to:main::@1
 main::@1: scope:[main]  from main main::@1 main::@2
-  [13] if(*RASTER>=$14) goto main::@1
+  [18] if(*RASTER>=$14) goto main::@1
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [14] phi()
+  [19] framedone = true
   to:main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
+__loadstore volatile bool framedone // 1050.0
 __interrupt(rom_min_c64) void irq()
 void main()
 
 Initial phi equivalence classes
+Added variable framedone to live range equivalence class [ framedone ]
 Complete equivalence classes
+[ framedone ]
+Allocated zp[1]:2 [ framedone ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [1] *IRQ_STATUS = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] if(*RASTER<$32+1) goto irq::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [8] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [9] *RASTER = $fd [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [10] *IRQ_ENABLE = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [11] *KERNEL_IRQ = &irq [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [13] if(*RASTER>=$14) goto main::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] framedone = false [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *IRQ_STATUS = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] if(*RASTER<$32+1) goto irq::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [8] framedone = false [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [12] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [13] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [14] *RASTER = $fd [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [15] *IRQ_ENABLE = IRQ_RASTER [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [16] *KERNEL_IRQ = &irq [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [18] if(*RASTER>=$14) goto main::@1 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [19] framedone = true [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Potential registers zp[1]:2 [ framedone ] : zp[1]:2 , 
 
 REGISTER UPLIFT SCOPES
+Uplift Scope [] 1,050: zp[1]:2 [ framedone ] 
 Uplift Scope [main] 
 Uplift Scope [irq] 
-Uplift Scope [] 
+Uplift Scope [__start] 
 
-Uplifting [main] best 1049 combination 
-Uplifting [irq] best 1049 combination 
-Uplifting [] best 1049 combination 
+Uplifting [] best 1400 combination zp[1]:2 [ framedone ] 
+Uplifting [main] best 1400 combination 
+Uplifting [irq] best 1400 combination 
+Uplifting [__start] best 1400 combination 
+Attempting to uplift remaining variables inzp[1]:2 [ framedone ]
+Uplifting [] best 1400 combination zp[1]:2 [ framedone ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -213,7 +241,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .const IRQ_RASTER = 1
   .const CIA_INTERRUPT_CLEAR_ALL = $7f
@@ -224,33 +252,56 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
   .label CIA1_INTERRUPT = $dc0d
+  .label framedone = 2
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] framedone = false -- vboz1=vboc1 
+    lda #0
+    sta.z framedone
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // irq
 irq: {
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
-    // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
+    // [5] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
-    // [1] *IRQ_STATUS = IRQ_RASTER -- _deref_pbuc1=vbuc2 
+    // [6] *IRQ_STATUS = IRQ_RASTER -- _deref_pbuc1=vbuc2 
     lda #IRQ_RASTER
     sta IRQ_STATUS
-    // [2] if(*RASTER<$32+1) goto irq::@1 -- _deref_pbuc1_lt_vbuc2_then_la1 
+    // [7] if(*RASTER<$32+1) goto irq::@1 -- _deref_pbuc1_lt_vbuc2_then_la1 
     lda RASTER
     cmp #$32+1
     bcc __b1
-    // [3] phi from irq to irq::@2 [phi:irq->irq::@2]
-  __b2_from_irq:
     jmp __b2
     // irq::@2
   __b2:
+    // [8] framedone = false -- vboz1=vboc1 
+    lda #0
+    sta.z framedone
     jmp __b1
     // irq::@1
   __b1:
-    // [4] *BG_COLOR = -- *BG_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
+    // [9] *BG_COLOR = -- *BG_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
     dec BG_COLOR
     jmp __breturn
     // irq::@return
   __breturn:
-    // [5] return 
+    // [10] return 
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
@@ -258,23 +309,23 @@ irq: {
 main: {
     // asm { sei  }
     sei
-    // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
+    // [12] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1_INTERRUPT
-    // [8] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
+    // [13] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
     // Set raster line to $0fd
     lda #$7f
     and VICII_CONTROL1
     sta VICII_CONTROL1
-    // [9] *RASTER = $fd -- _deref_pbuc1=vbuc2 
+    // [14] *RASTER = $fd -- _deref_pbuc1=vbuc2 
     lda #$fd
     sta RASTER
-    // [10] *IRQ_ENABLE = IRQ_RASTER -- _deref_pbuc1=vbuc2 
+    // [15] *IRQ_ENABLE = IRQ_RASTER -- _deref_pbuc1=vbuc2 
     // Enable Raster Interrupt
     lda #IRQ_RASTER
     sta IRQ_ENABLE
-    // [11] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
+    // [16] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     // Set the IRQ routine
     lda #<irq
     sta KERNEL_IRQ
@@ -285,36 +336,38 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [13] if(*RASTER>=$14) goto main::@1 -- _deref_pbuc1_ge_vbuc2_then_la1 
+    // [18] if(*RASTER>=$14) goto main::@1 -- _deref_pbuc1_ge_vbuc2_then_la1 
     lda RASTER
     cmp #$14
     bcs __b1
-    // [14] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
-  __b2_from___b1:
     jmp __b2
     // main::@2
   __b2:
+    // [19] framedone = true -- vboz1=vboc1 
+    lda #1
+    sta.z framedone
     jmp __b1
 }
   // File Data
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b2
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __b2_from_irq:
-Removing instruction __b2:
-Removing instruction __b2_from___b1:
+Removing instruction __b1_from___init1:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
 Removing instruction __breturn:
 Removing instruction __b2:
-Succesful ASM optimization Pass5UnusedLabelElimination
-Removing instruction bcc __b1
-Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction __b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
@@ -327,13 +380,16 @@ __constant char * const IRQ_STATUS = (char *) 53273
 __constant void (** const KERNEL_IRQ)() = (void (**)()) 788
 __constant char * const RASTER = (char *) 53266
 __constant char * const VICII_CONTROL1 = (char *) 53265
+void __start()
+__loadstore volatile bool framedone // zp[1]:2 1050.0
 __interrupt(rom_min_c64) void irq()
 void main()
 
+zp[1]:2 [ framedone ]
 
 
 FINAL ASSEMBLER
-Score: 978
+Score: 1052
 
   // File Comments
 // Illustrates a problem where a volatile bool modified at the end of an IRQ is not stored properly
@@ -346,7 +402,7 @@ Score: 978
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .const IRQ_RASTER = 1
   .const CIA_INTERRUPT_CLEAR_ALL = $7f
@@ -357,30 +413,51 @@ Score: 978
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
   .label CIA1_INTERRUPT = $dc0d
+  .label framedone = 2
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile bool framedone = false
+    // [1] framedone = false -- vboz1=vboc1 
+    lda #0
+    sta.z framedone
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // irq
 irq: {
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // (*BG_COLOR)++;
-    // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
+    // [5] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     // *IRQ_STATUS = IRQ_RASTER
-    // [1] *IRQ_STATUS = IRQ_RASTER -- _deref_pbuc1=vbuc2 
+    // [6] *IRQ_STATUS = IRQ_RASTER -- _deref_pbuc1=vbuc2 
     lda #IRQ_RASTER
     sta IRQ_STATUS
     // if (*RASTER>50)
-    // [2] if(*RASTER<$32+1) goto irq::@1 -- _deref_pbuc1_lt_vbuc2_then_la1 
+    // [7] if(*RASTER<$32+1) goto irq::@1 -- _deref_pbuc1_lt_vbuc2_then_la1 
     lda RASTER
     cmp #$32+1
-    // [3] phi from irq to irq::@2 [phi:irq->irq::@2]
+    bcc __b1
     // irq::@2
+    // framedone = false
+    // [8] framedone = false -- vboz1=vboc1 
+    lda #0
+    sta.z framedone
     // irq::@1
+  __b1:
     // (*BG_COLOR)--;
-    // [4] *BG_COLOR = -- *BG_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
+    // [9] *BG_COLOR = -- *BG_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
     dec BG_COLOR
     // irq::@return
     // }
-    // [5] return 
+    // [10] return 
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
@@ -390,27 +467,27 @@ main: {
     // asm { sei  }
     sei
     // *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL
-    // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
+    // [12] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR_ALL
     sta CIA1_INTERRUPT
     // *VICII_CONTROL1 &=$7f
-    // [8] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
+    // [13] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
     // Set raster line to $0fd
     lda #$7f
     and VICII_CONTROL1
     sta VICII_CONTROL1
     // *RASTER = $fd
-    // [9] *RASTER = $fd -- _deref_pbuc1=vbuc2 
+    // [14] *RASTER = $fd -- _deref_pbuc1=vbuc2 
     lda #$fd
     sta RASTER
     // *IRQ_ENABLE = IRQ_RASTER
-    // [10] *IRQ_ENABLE = IRQ_RASTER -- _deref_pbuc1=vbuc2 
+    // [15] *IRQ_ENABLE = IRQ_RASTER -- _deref_pbuc1=vbuc2 
     // Enable Raster Interrupt
     lda #IRQ_RASTER
     sta IRQ_ENABLE
     // *KERNEL_IRQ = &irq
-    // [11] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
+    // [16] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     // Set the IRQ routine
     lda #<irq
     sta KERNEL_IRQ
@@ -422,12 +499,15 @@ main: {
     // main::@1
   __b1:
     // if(*RASTER<20)
-    // [13] if(*RASTER>=$14) goto main::@1 -- _deref_pbuc1_ge_vbuc2_then_la1 
+    // [18] if(*RASTER>=$14) goto main::@1 -- _deref_pbuc1_ge_vbuc2_then_la1 
     lda RASTER
     cmp #$14
     bcs __b1
-    // [14] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
     // main::@2
+    // framedone = true
+    // [19] framedone = true -- vboz1=vboc1 
+    lda #1
+    sta.z framedone
     jmp __b1
 }
   // File Data

@@ -7,7 +7,7 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .const IRQ_RASTER = 1
   .const CIA_INTERRUPT_CLEAR_ALL = $7f
   .label KERNEL_IRQ = $314
@@ -17,7 +17,15 @@
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
   .label CIA1_INTERRUPT = $dc0d
+  .label framedone = 2
 .segment Code
+__start: {
+    // volatile bool framedone = false
+    lda #0
+    sta.z framedone
+    jsr main
+    rts
+}
 irq: {
     // (*BG_COLOR)++;
     inc BG_COLOR
@@ -27,6 +35,11 @@ irq: {
     // if (*RASTER>50)
     lda RASTER
     cmp #$32+1
+    bcc __b1
+    // framedone = false
+    lda #0
+    sta.z framedone
+  __b1:
     // (*BG_COLOR)--;
     dec BG_COLOR
     // }
@@ -64,5 +77,8 @@ main: {
     lda RASTER
     cmp #$14
     bcs __b1
+    // framedone = true
+    lda #1
+    sta.z framedone
     jmp __b1
 }

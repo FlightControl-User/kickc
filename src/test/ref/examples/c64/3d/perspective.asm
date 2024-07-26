@@ -17,19 +17,25 @@
 .segment Basic
 :BasicUpstart(__start)
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $c
   // The rotated point - updated by calling rotate()
   .label xr = $a
   .label yr = $b
   .label zr = 8
   // Pointers used to multiply perspective (d/z0-z) onto x- & y-coordinates. Points into mulf_sqr1 / mulf_sqr2.  
-  .label psp1 = $e
-  .label psp2 = $c
+  .label psp1 = $10
+  .label psp2 = $e
   .label print_char_cursor = 2
   .label print_line_cursor = 4
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // signed char xr
-    lda #0
     sta.z xr
     // signed char yr
     sta.z yr

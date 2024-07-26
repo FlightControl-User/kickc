@@ -7,9 +7,17 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .label SCREEN = $400
+  .label my_value = 2
 .segment Code
+__start: {
+    // volatile char my_value
+    lda #0
+    sta.z my_value
+    jsr main
+    rts
+}
 main: {
     // SCREEN[2] = '*'
     lda #'*'

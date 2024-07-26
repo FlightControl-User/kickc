@@ -23,6 +23,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  my_value = 0
   call my_init
   to:__start::@2
 __start::@2: scope:[__start]  from __start::__init1
@@ -41,6 +42,7 @@ __constant char * const SCREEN = (char *)$400
 void __start()
 void main()
 void my_init()
+__loadstore volatile char my_value
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = '*'
 Adding number conversion cast (unumber) 2 in SCREEN[2] = '*'
@@ -54,52 +56,79 @@ Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying expression containing zero SCREEN in [0] SCREEN[0] = '*'
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Removing call to empty/unused procedure [4] call my_init
+Removing call to empty/unused procedure [5] call my_init
 Successful SSA optimization PassNEliminateUnusedConstructors
 Removing unused procedure my_init
 Removing unused procedure block my_init
 Removing unused procedure block my_init::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@3
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+2)
 Successful SSA optimization Pass2ConstantAdditionElimination
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@2
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@3
 CALL GRAPH
+Calls in [__start] to main:4 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Culled Empty Block label __start::@2
+Culled Empty Block label __start::@3
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 
 FINAL CONTROL FLOW GRAPH
 
+void __start()
+__start: scope:[__start]  from
+  [0] phi()
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] my_value = 0
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
 void main()
-main: scope:[main]  from
-  [0] *(SCREEN+2) = '*'
+main: scope:[main]  from __start::@1
+  [5] *(SCREEN+2) = '*'
   to:main::@return
 main::@return: scope:[main]  from main
-  [1] return 
+  [6] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 void main()
+__loadstore volatile char my_value // 20.0
 
 Initial phi equivalence classes
+Added variable my_value to live range equivalence class [ my_value ]
 Complete equivalence classes
+[ my_value ]
+Allocated zp[1]:2 [ my_value ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] *(SCREEN+2) = '*' [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] my_value = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] *(SCREEN+2) = '*' [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Potential registers zp[1]:2 [ my_value ] : zp[1]:2 , 
 
 REGISTER UPLIFT SCOPES
+Uplift Scope [] 20: zp[1]:2 [ my_value ] 
 Uplift Scope [main] 
-Uplift Scope [] 
+Uplift Scope [__start] 
 
-Uplifting [main] best 15 combination 
-Uplifting [] best 15 combination 
+Uplifting [] best 68 combination zp[1]:2 [ my_value ] 
+Uplifting [main] best 68 combination 
+Uplifting [__start] best 68 combination 
+Attempting to uplift remaining variables inzp[1]:2 [ my_value ]
+Uplifting [] best 68 combination zp[1]:2 [ my_value ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -113,37 +142,70 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label SCREEN = $400
+  .label my_value = 2
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] my_value = 0 -- vbuz1=vbuc1 
+    lda #0
+    sta.z my_value
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
-    // [0] *(SCREEN+2) = '*' -- _deref_pbuc1=vbuc2 
+    // [5] *(SCREEN+2) = '*' -- _deref_pbuc1=vbuc2 
     lda #'*'
     sta SCREEN+2
     jmp __breturn
     // main::@return
   __breturn:
-    // [1] return 
+    // [6] return 
     rts
 }
   // File Data
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __b1_from___init1:
+Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
+void __start()
 void main()
+__loadstore volatile char my_value // zp[1]:2 20.0
 
+zp[1]:2 [ my_value ]
 
 
 FINAL ASSEMBLER
-Score: 12
+Score: 29
 
   // File Comments
 // Demonstrates Library Constructor Functionality
@@ -156,19 +218,35 @@ Score: 12
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label SCREEN = $400
+  .label my_value = 2
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile char my_value
+    // [1] my_value = 0 -- vbuz1=vbuc1 
+    lda #0
+    sta.z my_value
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     // SCREEN[2] = '*'
-    // [0] *(SCREEN+2) = '*' -- _deref_pbuc1=vbuc2 
+    // [5] *(SCREEN+2) = '*' -- _deref_pbuc1=vbuc2 
     lda #'*'
     sta SCREEN+2
     // main::@return
     // }
-    // [1] return 
+    // [6] return 
     rts
 }
   // File Data

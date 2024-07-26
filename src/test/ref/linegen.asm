@@ -12,14 +12,25 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .const SIZEOF_UNSIGNED_INT = 2
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $1a
   // Remainder after unsigned 16-bit division
   .label rem16u = 8
   .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label __28 = $17
     .label i = $12

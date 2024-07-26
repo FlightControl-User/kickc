@@ -10,6 +10,8 @@ __constant char RADIX::OCTAL = 8
 __constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
 __constant char SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
 __constant unsigned int STACK_BASE = $103
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
 void __start()
 void clrscr()
 char clrscr::c
@@ -127,6 +129,7 @@ const char *printf_str::s
 const char *printf_str::s#0 // s zp[2]:12 1.00000001E8
 const char *printf_str::s#3 // s zp[2]:12 1.50500002E8
 const char *printf_str::s#4 // s zp[2]:12 1000001.0
+__loadstore volatile unsigned int rand_state // zp[2]:28 20.0
 void test_casting(int signed_short_value)
 __constant char test_casting::s[2] = "
 "
@@ -188,6 +191,7 @@ zp[1]:20 [ conio_cursor_x ]
 zp[1]:15 [ conio_cursor_y ]
 zp[2]:18 [ conio_line_text ]
 zp[2]:16 [ conio_line_color ]
+zp[2]:28 [ rand_state ]
 reg byte a [ cputc::c#0 ]
 zp[2]:21 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
 zp[2]:24 [ gotoxy::$8 ]
@@ -200,3 +204,5 @@ reg byte x [ utoa::$11 ]
 reg byte a [ utoa::$10 ]
 zp[2]:8 [ utoa::digit_value#0 utoa_append::sub#0 printf_str::putc#4 clrscr::line_cols#5 clrscr::line_cols#1 ]
 mem[12] [ printf_buffer ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]

@@ -207,6 +207,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#0 = (char *)$400
   print_line_cursor#9 = print_screen#0
   print_char_cursor#14 = print_line_cursor#9
@@ -404,6 +405,7 @@ char *print_str_ln::str
 char *print_str_ln::str#0
 char *print_str_ln::str#1
 char *print_str_ln::str#2
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#2
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#14 + $28
@@ -507,14 +509,7 @@ Constant action_count#18 = 0
 Successful SSA optimization Pass2ConstantIdentification
 Resolved ranged next value [36] main::i#1 = ++ main::i#2 to ++
 Resolved ranged comparison value [38] if(main::i#1!=rangelast(0,5)) goto main::@1 to 6
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
-Adding number conversion cast (unumber) 6 in [24] if(main::i#1!=6) goto main::@1
+Adding number conversion cast (unumber) 6 in if(main::i#1!=6) goto main::@1
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast 6
 Successful SSA optimization PassNCastSimplification
@@ -539,6 +534,9 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting print_ln::@3(between print_ln::@1 and print_ln::@1)
 Added new block during phi lifting main::@6(between main::@2 and main::@1)
 Added new block during phi lifting game_ready::@4(between game_ready and game_ready::@1)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@5
 Adding NOP phi() at start of game_ready::@2
@@ -546,28 +544,30 @@ Adding NOP phi() at start of print_str_ln::@1
 Adding NOP phi() at start of print_str_ln::@2
 Adding NOP phi() at start of print_ln::@2
 CALL GRAPH
-Calls in [main] to game_ready:2 print_str_ln:15 
-Calls in [game_ready] to print_str_ln:22 
-Calls in [print_str_ln] to print_str:29 print_ln:31 
-Calls in [print_str] to print_char:40 
+Calls in [__start] to main:3 
+Calls in [main] to game_ready:8 print_str_ln:21 
+Calls in [game_ready] to print_str_ln:28 
+Calls in [print_str_ln] to print_str:35 print_ln:37 
+Calls in [print_str] to print_char:46 
 
 Created 11 initial phi equivalence classes
-Not coalescing [9] print_char_cursor#50 = print_line_cursor#15
-Coalesced [10] print_line_cursor#39 = print_line_cursor#15
-Coalesced [11] action_count#22 = action_count#12
-Coalesced [12] main::i#7 = main::i#1
-Not coalescing [13] print_char_cursor#47 = print_line_cursor#15
-Coalesced [14] print_line_cursor#36 = print_line_cursor#15
-Coalesced [20] print_char_cursor#46 = print_char_cursor#37
-Coalesced (already) [21] print_line_cursor#35 = print_line_cursor#26
-Coalesced [26] action_count#23 = action_count#15
-Coalesced [34] print_str::str#6 = print_str::str#0
-Coalesced [35] print_char_cursor#48 = print_char_cursor#33
-Coalesced [42] print_str::str#7 = print_str::str#1
-Coalesced [43] print_char_cursor#49 = print_char_cursor#25
-Coalesced [44] print_line_cursor#37 = print_line_cursor#24
-Coalesced (already) [50] print_line_cursor#38 = print_line_cursor#15
+Not coalescing [15] print_char_cursor#50 = print_line_cursor#15
+Coalesced [16] print_line_cursor#39 = print_line_cursor#15
+Coalesced [17] action_count#22 = action_count#12
+Coalesced [18] main::i#7 = main::i#1
+Not coalescing [19] print_char_cursor#47 = print_line_cursor#15
+Coalesced [20] print_line_cursor#36 = print_line_cursor#15
+Coalesced [26] print_char_cursor#46 = print_char_cursor#37
+Coalesced (already) [27] print_line_cursor#35 = print_line_cursor#26
+Coalesced [32] action_count#23 = action_count#15
+Coalesced [40] print_str::str#6 = print_str::str#0
+Coalesced [41] print_char_cursor#48 = print_char_cursor#33
+Coalesced [48] print_str::str#7 = print_str::str#1
+Coalesced [49] print_char_cursor#49 = print_char_cursor#25
+Coalesced [50] print_line_cursor#37 = print_line_cursor#24
+Coalesced (already) [56] print_line_cursor#38 = print_line_cursor#15
 Coalesced down to 6 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@5
 Culled Empty Block label game_ready::@2
 Culled Empty Block label print_str_ln::@2
@@ -576,6 +576,8 @@ Culled Empty Block label print_ln::@3
 Renumbering block main::@6 to main::@5
 Renumbering block game_ready::@3 to game_ready::@2
 Renumbering block game_ready::@4 to game_ready::@3
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of game_ready::@3
 Adding NOP phi() at start of print_str_ln::@1
@@ -584,154 +586,171 @@ Adding NOP phi() at start of print_ln
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
   to:main::@1
 main::@1: scope:[main]  from main main::@5
-  [1] main::i#2 = phi( main/0, main::@5/main::i#1 )
-  [1] action_count#15 = phi( main/0, main::@5/action_count#12 )
-  [1] print_line_cursor#26 = phi( main/print_screen#0, main::@5/print_line_cursor#15 )
-  [1] print_char_cursor#37 = phi( main/print_screen#0, main::@5/print_char_cursor#50 )
-  [2] call game_ready
-  [3] game_ready::return#0 = game_ready::return#1
+  [6] main::i#2 = phi( main/0, main::@5/main::i#1 )
+  [6] action_count#15 = phi( main/0, main::@5/action_count#12 )
+  [6] print_line_cursor#26 = phi( main/print_screen#0, main::@5/print_line_cursor#15 )
+  [6] print_char_cursor#37 = phi( main/print_screen#0, main::@5/print_char_cursor#50 )
+  [7] call game_ready
+  [8] game_ready::return#0 = game_ready::return#1
   to:main::@4
 main::@4: scope:[main]  from main::@1
-  [4] main::$0 = game_ready::return#0
-  [5] if(main::$0) goto main::@3
+  [9] main::$0 = game_ready::return#0
+  [10] if(main::$0) goto main::@3
   to:main::@2
 main::@3: scope:[main]  from main::@4
-  [6] print_char_cursor#47 = print_line_cursor#15
-  [7] call print_str_ln
+  [11] print_char_cursor#47 = print_line_cursor#15
+  [12] call print_str_ln
   to:main::@2
 main::@2: scope:[main]  from main::@3 main::@4
-  [8] main::i#1 = ++ main::i#2
-  [9] if(main::i#1!=6) goto main::@5
+  [13] main::i#1 = ++ main::i#2
+  [14] if(main::i#1!=6) goto main::@5
   to:main::@return
 main::@return: scope:[main]  from main::@2
-  [10] return 
+  [15] return 
   to:@return
 main::@5: scope:[main]  from main::@2
-  [11] print_char_cursor#50 = print_line_cursor#15
+  [16] print_char_cursor#50 = print_line_cursor#15
   to:main::@1
 
 bool game_ready()
 game_ready: scope:[game_ready]  from main::@1
-  [12] if(action_count#15!=0) goto game_ready::@3
+  [17] if(action_count#15!=0) goto game_ready::@3
   to:game_ready::@1
 game_ready::@3: scope:[game_ready]  from game_ready
-  [13] phi()
+  [18] phi()
   to:game_ready::@1
 game_ready::@1: scope:[game_ready]  from game_ready game_ready::@3
-  [14] action_count#11 = phi( game_ready::@3/action_count#15, game_ready/READY_FRAMES )
-  [15] call print_str_ln
+  [19] action_count#11 = phi( game_ready::@3/action_count#15, game_ready/READY_FRAMES )
+  [20] call print_str_ln
   to:game_ready::@2
 game_ready::@2: scope:[game_ready]  from game_ready::@1
-  [16] action_count#12 = -- action_count#11
-  [17] game_ready::return#1 = action_count#12 == 0
+  [21] action_count#12 = -- action_count#11
+  [22] game_ready::return#1 = action_count#12 == 0
   to:game_ready::@return
 game_ready::@return: scope:[game_ready]  from game_ready::@2
-  [18] return 
+  [23] return 
   to:@return
 
 void print_str_ln(char *str)
 print_str_ln: scope:[print_str_ln]  from game_ready::@1 main::@3
-  [19] print_line_cursor#24 = phi( game_ready::@1/print_line_cursor#26, main::@3/print_line_cursor#15 )
-  [19] print_char_cursor#33 = phi( game_ready::@1/print_char_cursor#37, main::@3/print_char_cursor#47 )
-  [19] print_str_ln::str#2 = phi( game_ready::@1/game_ready::str, main::@3/main::str )
-  [20] print_str::str#0 = print_str_ln::str#2
-  [21] call print_str
+  [24] print_line_cursor#24 = phi( game_ready::@1/print_line_cursor#26, main::@3/print_line_cursor#15 )
+  [24] print_char_cursor#33 = phi( game_ready::@1/print_char_cursor#37, main::@3/print_char_cursor#47 )
+  [24] print_str_ln::str#2 = phi( game_ready::@1/game_ready::str, main::@3/main::str )
+  [25] print_str::str#0 = print_str_ln::str#2
+  [26] call print_str
   to:print_str_ln::@1
 print_str_ln::@1: scope:[print_str_ln]  from print_str_ln
-  [22] phi()
-  [23] call print_ln
+  [27] phi()
+  [28] call print_ln
   to:print_str_ln::@return
 print_str_ln::@return: scope:[print_str_ln]  from print_str_ln::@1
-  [24] return 
+  [29] return 
   to:@return
 
 void print_str(char *str)
 print_str: scope:[print_str]  from print_str_ln
-  [25] phi()
+  [30] phi()
   to:print_str::@1
 print_str::@1: scope:[print_str]  from print_str print_str::@3
-  [26] print_char_cursor#21 = phi( print_str/print_char_cursor#33, print_str::@3/print_char_cursor#25 )
-  [26] print_str::str#2 = phi( print_str/print_str::str#0, print_str::@3/print_str::str#1 )
-  [27] if(0!=*print_str::str#2) goto print_str::@2
+  [31] print_char_cursor#21 = phi( print_str/print_char_cursor#33, print_str::@3/print_char_cursor#25 )
+  [31] print_str::str#2 = phi( print_str/print_str::str#0, print_str::@3/print_str::str#1 )
+  [32] if(0!=*print_str::str#2) goto print_str::@2
   to:print_str::@return
 print_str::@return: scope:[print_str]  from print_str::@1
-  [28] return 
+  [33] return 
   to:@return
 print_str::@2: scope:[print_str]  from print_str::@1
-  [29] print_char::ch#0 = *print_str::str#2
-  [30] call print_char
+  [34] print_char::ch#0 = *print_str::str#2
+  [35] call print_char
   to:print_str::@3
 print_str::@3: scope:[print_str]  from print_str::@2
-  [31] print_str::str#1 = ++ print_str::str#2
+  [36] print_str::str#1 = ++ print_str::str#2
   to:print_str::@1
 
 void print_ln()
 print_ln: scope:[print_ln]  from print_str_ln::@1
-  [32] phi()
+  [37] phi()
   to:print_ln::@1
 print_ln::@1: scope:[print_ln]  from print_ln print_ln::@1
-  [33] print_line_cursor#14 = phi( print_ln/print_line_cursor#24, print_ln::@1/print_line_cursor#15 )
-  [34] print_line_cursor#15 = print_line_cursor#14 + $28
-  [35] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1
+  [38] print_line_cursor#14 = phi( print_ln/print_line_cursor#24, print_ln::@1/print_line_cursor#15 )
+  [39] print_line_cursor#15 = print_line_cursor#14 + $28
+  [40] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1
   to:print_ln::@return
 print_ln::@return: scope:[print_ln]  from print_ln::@1
-  [36] return 
+  [41] return 
   to:@return
 
 void print_char(char ch)
 print_char: scope:[print_char]  from print_str::@2
-  [37] *print_char_cursor#21 = print_char::ch#0
-  [38] print_char_cursor#25 = ++ print_char_cursor#21
+  [42] *print_char_cursor#21 = print_char::ch#0
+  [43] print_char_cursor#25 = ++ print_char_cursor#21
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [39] return 
+  [44] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 char action_count
-char action_count#11 // 101.0
-char action_count#12 // 17.75
-char action_count#15 // 71.0
+char action_count#11 // 1001.0
+char action_count#12 // 175.25
+char action_count#15 // 701.0
 bool game_ready()
 bool game_ready::return
-bool game_ready::return#0 // 22.0
-bool game_ready::return#1 // 37.33333333333333
+bool game_ready::return#0 // 202.0
+bool game_ready::return#1 // 367.33333333333337
 void main()
-bool main::$0 // 22.0
+bool main::$0 // 202.0
 char main::i
-char main::i#1 // 11.0
-char main::i#2 // 3.142857142857143
+char main::i#1 // 101.0
+char main::i#2 // 28.857142857142858
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // 1.1000002E7
+char print_char::ch#0 // 1.10000002E8
 char *print_char_cursor
-char *print_char_cursor#21 // 2000909.5454545454
-char *print_char_cursor#25 // 2750000.5
-char *print_char_cursor#33 // 3371.0
-char *print_char_cursor#37 // 28.0
-char *print_char_cursor#47 // 22.0
-char *print_char_cursor#50 // 22.0
+char *print_char_cursor#21 // 2.0009091363636363E7
+char *print_char_cursor#25 // 2.75000005E7
+char *print_char_cursor#33 // 33701.0
+char *print_char_cursor#37 // 275.5
+char *print_char_cursor#47 // 202.0
+char *print_char_cursor#50 // 202.0
 char *print_line_cursor
-char *print_line_cursor#14 // 2010003.0
-char *print_line_cursor#15 // 166669.27777777775
-char *print_line_cursor#24 // 2022.6000000000001
-char *print_line_cursor#26 // 28.0
+char *print_line_cursor#14 // 2.0100003E7
+char *print_line_cursor#15 // 1666689.277777778
+char *print_line_cursor#24 // 20220.600000000002
+char *print_line_cursor#26 // 275.5
 void print_ln()
 char *print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // 5501.0
-char *print_str::str#1 // 2000002.0
-char *print_str::str#2 // 1002501.25
+char *print_str::str#0 // 55001.0
+char *print_str::str#1 // 2.0000002E7
+char *print_str::str#2 // 1.002500125E7
 void print_str_ln(char *str)
 char *print_str_ln::str
-char *print_str_ln::str#2 // 1001.0
+char *print_str_ln::str#2 // 10001.0
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -740,6 +759,7 @@ Initial phi equivalence classes
 [ print_str::str#2 print_str::str#0 print_str::str#1 ]
 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ]
 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable game_ready::return#0 to live range equivalence class [ game_ready::return#0 ]
 Added variable main::$0 to live range equivalence class [ main::$0 ]
 Added variable game_ready::return#1 to live range equivalence class [ game_ready::return#1 ]
@@ -751,6 +771,7 @@ Complete equivalence classes
 [ print_str::str#2 print_str::str#0 print_str::str#1 ]
 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ]
 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ]
+[ rand_state ]
 [ game_ready::return#0 ]
 [ main::$0 ]
 [ game_ready::return#1 ]
@@ -765,65 +786,72 @@ Allocated zp[1]:12 [ game_ready::return#1 ]
 Allocated zp[1]:13 [ game_ready::return#0 ]
 Allocated zp[1]:14 [ main::$0 ]
 Allocated zp[1]:15 [ main::i#2 main::i#1 ]
+Allocated zp[2]:16 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [6] print_char_cursor#47 = print_line_cursor#15 [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] (  [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [11] print_char_cursor#47 = print_line_cursor#15 [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] ( main:3 [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:15 [ main::i#2 main::i#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:11 [ action_count#11 action_count#15 action_count#12 ]
-Statement [11] print_char_cursor#50 = print_line_cursor#15 [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] (  [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] { }  ) always clobbers reg byte a 
-Statement [17] game_ready::return#1 = action_count#12 == 0 [ print_line_cursor#15 action_count#12 game_ready::return#1 ] ( game_ready:2 [ main::i#2 print_line_cursor#15 action_count#12 game_ready::return#1 ] { { game_ready::return#0 = game_ready::return#1 } }  ) always clobbers reg byte a 
-Statement [20] print_str::str#0 = print_str_ln::str#2 [ print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] ( print_str_ln:7 [ main::i#2 action_count#12 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15 [ main::i#2 action_count#11 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a 
-Statement [27] if(0!=*print_str::str#2) goto print_str::@2 [ print_str::str#2 print_char_cursor#21 ] ( print_str_ln:7::print_str:21 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15::print_str:21 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
+Statement [16] print_char_cursor#50 = print_line_cursor#15 [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] ( main:3 [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] { }  ) always clobbers reg byte a 
+Statement [22] game_ready::return#1 = action_count#12 == 0 [ print_line_cursor#15 action_count#12 game_ready::return#1 ] ( main:3::game_ready:7 [ main::i#2 print_line_cursor#15 action_count#12 game_ready::return#1 ] { { game_ready::return#0 = game_ready::return#1 } }  ) always clobbers reg byte a 
+Statement [25] print_str::str#0 = print_str_ln::str#2 [ print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] ( main:3::print_str_ln:12 [ main::i#2 action_count#12 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20 [ main::i#2 action_count#11 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a 
+Statement [32] if(0!=*print_str::str#2) goto print_str::@2 [ print_str::str#2 print_char_cursor#21 ] ( main:3::print_str_ln:12::print_str:26 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20::print_str:26 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:15 [ main::i#2 main::i#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:11 [ action_count#11 action_count#15 action_count#12 ]
-Statement [29] print_char::ch#0 = *print_str::str#2 [ print_str::str#2 print_char_cursor#21 print_char::ch#0 ] ( print_str_ln:7::print_str:21 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15::print_str:21 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
-Statement [34] print_line_cursor#15 = print_line_cursor#14 + $28 [ print_line_cursor#15 print_char_cursor#21 ] ( print_str_ln:7::print_ln:23 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  game_ready:2::print_str_ln:15::print_ln:23 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
-Statement [35] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 [ print_line_cursor#15 print_char_cursor#21 ] ( print_str_ln:7::print_ln:23 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  game_ready:2::print_str_ln:15::print_ln:23 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
-Statement [37] *print_char_cursor#21 = print_char::ch#0 [ print_char_cursor#21 ] ( print_str_ln:7::print_str:21::print_char:30 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15::print_str:21::print_char:30 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte y 
-Statement [6] print_char_cursor#47 = print_line_cursor#15 [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] (  [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  ) always clobbers reg byte a 
-Statement [11] print_char_cursor#50 = print_line_cursor#15 [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] (  [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] { }  ) always clobbers reg byte a 
-Statement [17] game_ready::return#1 = action_count#12 == 0 [ print_line_cursor#15 action_count#12 game_ready::return#1 ] ( game_ready:2 [ main::i#2 print_line_cursor#15 action_count#12 game_ready::return#1 ] { { game_ready::return#0 = game_ready::return#1 } }  ) always clobbers reg byte a 
-Statement [20] print_str::str#0 = print_str_ln::str#2 [ print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] ( print_str_ln:7 [ main::i#2 action_count#12 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15 [ main::i#2 action_count#11 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a 
-Statement [27] if(0!=*print_str::str#2) goto print_str::@2 [ print_str::str#2 print_char_cursor#21 ] ( print_str_ln:7::print_str:21 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15::print_str:21 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
-Statement [29] print_char::ch#0 = *print_str::str#2 [ print_str::str#2 print_char_cursor#21 print_char::ch#0 ] ( print_str_ln:7::print_str:21 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15::print_str:21 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
-Statement [34] print_line_cursor#15 = print_line_cursor#14 + $28 [ print_line_cursor#15 print_char_cursor#21 ] ( print_str_ln:7::print_ln:23 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  game_ready:2::print_str_ln:15::print_ln:23 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
-Statement [35] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 [ print_line_cursor#15 print_char_cursor#21 ] ( print_str_ln:7::print_ln:23 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  game_ready:2::print_str_ln:15::print_ln:23 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
-Statement [37] *print_char_cursor#21 = print_char::ch#0 [ print_char_cursor#21 ] ( print_str_ln:7::print_str:21::print_char:30 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  game_ready:2::print_str_ln:15::print_str:21::print_char:30 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte y 
+Statement [34] print_char::ch#0 = *print_str::str#2 [ print_str::str#2 print_char_cursor#21 print_char::ch#0 ] ( main:3::print_str_ln:12::print_str:26 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20::print_str:26 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
+Statement [39] print_line_cursor#15 = print_line_cursor#14 + $28 [ print_line_cursor#15 print_char_cursor#21 ] ( main:3::print_str_ln:12::print_ln:28 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  main:3::game_ready:7::print_str_ln:20::print_ln:28 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
+Statement [40] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 [ print_line_cursor#15 print_char_cursor#21 ] ( main:3::print_str_ln:12::print_ln:28 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  main:3::game_ready:7::print_str_ln:20::print_ln:28 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
+Statement [42] *print_char_cursor#21 = print_char::ch#0 [ print_char_cursor#21 ] ( main:3::print_str_ln:12::print_str:26::print_char:35 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20::print_str:26::print_char:35 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte y 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [11] print_char_cursor#47 = print_line_cursor#15 [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] ( main:3 [ main::i#2 print_line_cursor#15 action_count#12 print_char_cursor#47 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  ) always clobbers reg byte a 
+Statement [16] print_char_cursor#50 = print_line_cursor#15 [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] ( main:3 [ print_char_cursor#50 print_line_cursor#15 action_count#12 main::i#1 ] { }  ) always clobbers reg byte a 
+Statement [22] game_ready::return#1 = action_count#12 == 0 [ print_line_cursor#15 action_count#12 game_ready::return#1 ] ( main:3::game_ready:7 [ main::i#2 print_line_cursor#15 action_count#12 game_ready::return#1 ] { { game_ready::return#0 = game_ready::return#1 } }  ) always clobbers reg byte a 
+Statement [25] print_str::str#0 = print_str_ln::str#2 [ print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] ( main:3::print_str_ln:12 [ main::i#2 action_count#12 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20 [ main::i#2 action_count#11 print_char_cursor#33 print_line_cursor#24 print_str::str#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a 
+Statement [32] if(0!=*print_str::str#2) goto print_str::@2 [ print_str::str#2 print_char_cursor#21 ] ( main:3::print_str_ln:12::print_str:26 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20::print_str:26 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
+Statement [34] print_char::ch#0 = *print_str::str#2 [ print_str::str#2 print_char_cursor#21 print_char::ch#0 ] ( main:3::print_str_ln:12::print_str:26 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20::print_str:26 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 print_char::ch#0 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte a reg byte y 
+Statement [39] print_line_cursor#15 = print_line_cursor#14 + $28 [ print_line_cursor#15 print_char_cursor#21 ] ( main:3::print_str_ln:12::print_ln:28 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  main:3::game_ready:7::print_str_ln:20::print_ln:28 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
+Statement [40] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 [ print_line_cursor#15 print_char_cursor#21 ] ( main:3::print_str_ln:12::print_ln:28 [ main::i#2 action_count#12 print_line_cursor#15 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } }  main:3::game_ready:7::print_str_ln:20::print_ln:28 [ main::i#2 action_count#11 print_line_cursor#15 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } }  ) always clobbers reg byte a 
+Statement [42] *print_char_cursor#21 = print_char::ch#0 [ print_char_cursor#21 ] ( main:3::print_str_ln:12::print_str:26::print_char:35 [ main::i#2 action_count#12 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { print_char_cursor#33 = print_char_cursor#47 } { print_line_cursor#15 = print_line_cursor#24 } { print_str::str#0 = print_str_ln::str#2 } }  main:3::game_ready:7::print_str_ln:20::print_str:26::print_char:35 [ main::i#2 action_count#11 print_line_cursor#24 print_str::str#2 print_char_cursor#21 ] { { game_ready::return#0 = game_ready::return#1 } { print_char_cursor#33 = print_char_cursor#37 } { print_line_cursor#24 = print_line_cursor#26 } { print_str::str#0 = print_str_ln::str#2 } }  ) always clobbers reg byte y 
 Potential registers zp[1]:15 [ main::i#2 main::i#1 ] : zp[1]:15 , reg byte x , 
 Potential registers zp[1]:11 [ action_count#11 action_count#15 action_count#12 ] : zp[1]:11 , reg byte x , 
 Potential registers zp[2]:9 [ print_str_ln::str#2 ] : zp[2]:9 , 
 Potential registers zp[2]:5 [ print_str::str#2 print_str::str#0 print_str::str#1 ] : zp[2]:5 , 
 Potential registers zp[2]:3 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ] : zp[2]:3 , 
 Potential registers zp[2]:7 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ] : zp[2]:7 , 
+Potential registers zp[2]:16 [ rand_state ] : zp[2]:16 , 
 Potential registers zp[1]:13 [ game_ready::return#0 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:14 [ main::$0 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:12 [ game_ready::return#1 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:2 [ print_char::ch#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 11,000,002: zp[1]:2 [ print_char::ch#0 ] 
-Uplift Scope [] 4,754,353.05: zp[2]:3 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ] 2,178,722.88: zp[2]:7 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ] 189.75: zp[1]:11 [ action_count#11 action_count#15 action_count#12 ] 
-Uplift Scope [print_str] 3,008,004.25: zp[2]:5 [ print_str::str#2 print_str::str#0 print_str::str#1 ] 
-Uplift Scope [print_str_ln] 1,001: zp[2]:9 [ print_str_ln::str#2 ] 
-Uplift Scope [game_ready] 37.33: zp[1]:12 [ game_ready::return#1 ] 22: zp[1]:13 [ game_ready::return#0 ] 
-Uplift Scope [main] 22: zp[1]:14 [ main::$0 ] 14.14: zp[1]:15 [ main::i#2 main::i#1 ] 
+Uplift Scope [print_char] 110,000,002: zp[1]:2 [ print_char::ch#0 ] 
+Uplift Scope [] 47,543,472.36: zp[2]:3 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ] 21,787,188.38: zp[2]:7 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ] 1,877.25: zp[1]:11 [ action_count#11 action_count#15 action_count#12 ] 20: zp[2]:16 [ rand_state ] 
+Uplift Scope [print_str] 30,080,004.25: zp[2]:5 [ print_str::str#2 print_str::str#0 print_str::str#1 ] 
+Uplift Scope [print_str_ln] 10,001: zp[2]:9 [ print_str_ln::str#2 ] 
+Uplift Scope [game_ready] 367.33: zp[1]:12 [ game_ready::return#1 ] 202: zp[1]:13 [ game_ready::return#0 ] 
+Uplift Scope [main] 202: zp[1]:14 [ main::$0 ] 129.86: zp[1]:15 [ main::i#2 main::i#1 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
+Uplift Scope [__start] 
 
-Uplifting [print_char] best 10538 combination reg byte a [ print_char::ch#0 ] 
-Uplifting [] best 10498 combination zp[2]:3 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ] zp[2]:7 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ] reg byte x [ action_count#11 action_count#15 action_count#12 ] 
-Uplifting [print_str] best 10498 combination zp[2]:5 [ print_str::str#2 print_str::str#0 print_str::str#1 ] 
-Uplifting [print_str_ln] best 10498 combination zp[2]:9 [ print_str_ln::str#2 ] 
-Uplifting [game_ready] best 10405 combination reg byte a [ game_ready::return#1 ] reg byte a [ game_ready::return#0 ] 
-Uplifting [main] best 10345 combination reg byte a [ main::$0 ] zp[1]:15 [ main::i#2 main::i#1 ] 
-Uplifting [print_ln] best 10345 combination 
-Uplifting [RADIX] best 10345 combination 
+Uplifting [print_char] best 10596 combination reg byte a [ print_char::ch#0 ] 
+Uplifting [] best 10556 combination zp[2]:3 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ] zp[2]:7 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ] reg byte x [ action_count#11 action_count#15 action_count#12 ] zp[2]:16 [ rand_state ] 
+Uplifting [print_str] best 10556 combination zp[2]:5 [ print_str::str#2 print_str::str#0 print_str::str#1 ] 
+Uplifting [print_str_ln] best 10556 combination zp[2]:9 [ print_str_ln::str#2 ] 
+Uplifting [game_ready] best 10463 combination reg byte a [ game_ready::return#1 ] reg byte a [ game_ready::return#0 ] 
+Uplifting [main] best 10403 combination reg byte a [ main::$0 ] zp[1]:15 [ main::i#2 main::i#1 ] 
+Uplifting [print_ln] best 10403 combination 
+Uplifting [RADIX] best 10403 combination 
+Uplifting [__start] best 10403 combination 
 Attempting to uplift remaining variables inzp[1]:15 [ main::i#2 main::i#1 ]
-Uplifting [main] best 10345 combination zp[1]:15 [ main::i#2 main::i#1 ] 
+Uplifting [main] best 10403 combination zp[1]:15 [ main::i#2 main::i#1 ] 
 Coalescing zero page register [ zp[2]:9 [ print_str_ln::str#2 ] ] with [ zp[2]:5 [ print_str::str#2 print_str::str#0 print_str::str#1 ] ] - score: 1
 Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ]
 Allocated (was zp[2]:9) zp[2]:4 [ print_str_ln::str#2 print_str::str#2 print_str::str#0 print_str::str#1 ]
 Allocated (was zp[2]:7) zp[2]:6 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ]
 Allocated (was zp[1]:15) zp[1]:8 [ main::i#2 main::i#1 ]
+Allocated (was zp[2]:16) zp[2]:9 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -836,29 +864,56 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .const READY_FRAMES = 5
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 9
   .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label i = 8
-    // [1] phi from main to main::@1 [phi:main->main::@1]
+    // [6] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
-    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [6] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
     sta.z i
-    // [1] phi action_count#15 = 0 [phi:main->main::@1#1] -- vbuxx=vbuc1 
+    // [6] phi action_count#15 = 0 [phi:main->main::@1#1] -- vbuxx=vbuc1 
     ldx #0
-    // [1] phi print_line_cursor#26 = print_screen#0 [phi:main->main::@1#2] -- pbuz1=pbuc1 
+    // [6] phi print_line_cursor#26 = print_screen#0 [phi:main->main::@1#2] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [1] phi print_char_cursor#37 = print_screen#0 [phi:main->main::@1#3] -- pbuz1=pbuc1 
+    // [6] phi print_char_cursor#37 = print_screen#0 [phi:main->main::@1#3] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
@@ -866,30 +921,30 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [2] call game_ready
+    // [7] call game_ready
     jsr game_ready
-    // [3] game_ready::return#0 = game_ready::return#1
+    // [8] game_ready::return#0 = game_ready::return#1
     jmp __b4
     // main::@4
   __b4:
-    // [4] main::$0 = game_ready::return#0
-    // [5] if(main::$0) goto main::@3 -- vboaa_then_la1 
+    // [9] main::$0 = game_ready::return#0
+    // [10] if(main::$0) goto main::@3 -- vboaa_then_la1 
     cmp #0
     bne __b3
     jmp __b2
     // main::@3
   __b3:
-    // [6] print_char_cursor#47 = print_line_cursor#15 -- pbuz1=pbuz2 
+    // [11] print_char_cursor#47 = print_line_cursor#15 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [7] call print_str_ln
-    // [19] phi from main::@3 to print_str_ln [phi:main::@3->print_str_ln]
+    // [12] call print_str_ln
+    // [24] phi from main::@3 to print_str_ln [phi:main::@3->print_str_ln]
   print_str_ln_from___b3:
-    // [19] phi print_line_cursor#24 = print_line_cursor#15 [phi:main::@3->print_str_ln#0] -- register_copy 
-    // [19] phi print_char_cursor#33 = print_char_cursor#47 [phi:main::@3->print_str_ln#1] -- register_copy 
-    // [19] phi print_str_ln::str#2 = main::str [phi:main::@3->print_str_ln#2] -- pbuz1=pbuc1 
+    // [24] phi print_line_cursor#24 = print_line_cursor#15 [phi:main::@3->print_str_ln#0] -- register_copy 
+    // [24] phi print_char_cursor#33 = print_char_cursor#47 [phi:main::@3->print_str_ln#1] -- register_copy 
+    // [24] phi print_str_ln::str#2 = main::str [phi:main::@3->print_str_ln#2] -- pbuz1=pbuc1 
     lda #<str
     sta.z print_str_ln.str
     lda #>str
@@ -898,30 +953,30 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [8] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
+    // [13] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [9] if(main::i#1!=6) goto main::@5 -- vbuz1_neq_vbuc1_then_la1 
+    // [14] if(main::i#1!=6) goto main::@5 -- vbuz1_neq_vbuc1_then_la1 
     lda #6
     cmp.z i
     bne __b5
     jmp __breturn
     // main::@return
   __breturn:
-    // [10] return 
+    // [15] return 
     rts
     // main::@5
   __b5:
-    // [11] print_char_cursor#50 = print_line_cursor#15 -- pbuz1=pbuz2 
+    // [16] print_char_cursor#50 = print_line_cursor#15 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [1] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [6] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
   __b1_from___b5:
-    // [1] phi main::i#2 = main::i#1 [phi:main::@5->main::@1#0] -- register_copy 
-    // [1] phi action_count#15 = action_count#12 [phi:main::@5->main::@1#1] -- register_copy 
-    // [1] phi print_line_cursor#26 = print_line_cursor#15 [phi:main::@5->main::@1#2] -- register_copy 
-    // [1] phi print_char_cursor#37 = print_char_cursor#50 [phi:main::@5->main::@1#3] -- register_copy 
+    // [6] phi main::i#2 = main::i#1 [phi:main::@5->main::@1#0] -- register_copy 
+    // [6] phi action_count#15 = action_count#12 [phi:main::@5->main::@1#1] -- register_copy 
+    // [6] phi print_line_cursor#26 = print_line_cursor#15 [phi:main::@5->main::@1#2] -- register_copy 
+    // [6] phi print_char_cursor#37 = print_char_cursor#50 [phi:main::@5->main::@1#3] -- register_copy 
     jmp __b1
   .segment Data
     str: .text "ready!"
@@ -930,31 +985,31 @@ main: {
 .segment Code
   // game_ready
 game_ready: {
-    // [12] if(action_count#15!=0) goto game_ready::@3 -- vbuxx_neq_0_then_la1 
+    // [17] if(action_count#15!=0) goto game_ready::@3 -- vbuxx_neq_0_then_la1 
     cpx #0
     bne __b3_from_game_ready
-    // [14] phi from game_ready to game_ready::@1 [phi:game_ready->game_ready::@1]
+    // [19] phi from game_ready to game_ready::@1 [phi:game_ready->game_ready::@1]
   __b1_from_game_ready:
-    // [14] phi action_count#11 = READY_FRAMES [phi:game_ready->game_ready::@1#0] -- vbuxx=vbuc1 
+    // [19] phi action_count#11 = READY_FRAMES [phi:game_ready->game_ready::@1#0] -- vbuxx=vbuc1 
     ldx #READY_FRAMES
     jmp __b1
-    // [13] phi from game_ready to game_ready::@3 [phi:game_ready->game_ready::@3]
+    // [18] phi from game_ready to game_ready::@3 [phi:game_ready->game_ready::@3]
   __b3_from_game_ready:
     jmp __b3
     // game_ready::@3
   __b3:
-    // [14] phi from game_ready::@3 to game_ready::@1 [phi:game_ready::@3->game_ready::@1]
+    // [19] phi from game_ready::@3 to game_ready::@1 [phi:game_ready::@3->game_ready::@1]
   __b1_from___b3:
-    // [14] phi action_count#11 = action_count#15 [phi:game_ready::@3->game_ready::@1#0] -- register_copy 
+    // [19] phi action_count#11 = action_count#15 [phi:game_ready::@3->game_ready::@1#0] -- register_copy 
     jmp __b1
     // game_ready::@1
   __b1:
-    // [15] call print_str_ln
-    // [19] phi from game_ready::@1 to print_str_ln [phi:game_ready::@1->print_str_ln]
+    // [20] call print_str_ln
+    // [24] phi from game_ready::@1 to print_str_ln [phi:game_ready::@1->print_str_ln]
   print_str_ln_from___b1:
-    // [19] phi print_line_cursor#24 = print_line_cursor#26 [phi:game_ready::@1->print_str_ln#0] -- register_copy 
-    // [19] phi print_char_cursor#33 = print_char_cursor#37 [phi:game_ready::@1->print_str_ln#1] -- register_copy 
-    // [19] phi print_str_ln::str#2 = game_ready::str [phi:game_ready::@1->print_str_ln#2] -- pbuz1=pbuc1 
+    // [24] phi print_line_cursor#24 = print_line_cursor#26 [phi:game_ready::@1->print_str_ln#0] -- register_copy 
+    // [24] phi print_char_cursor#33 = print_char_cursor#37 [phi:game_ready::@1->print_str_ln#1] -- register_copy 
+    // [24] phi print_str_ln::str#2 = game_ready::str [phi:game_ready::@1->print_str_ln#2] -- pbuz1=pbuc1 
     lda #<str
     sta.z print_str_ln.str
     lda #>str
@@ -963,9 +1018,9 @@ game_ready: {
     jmp __b2
     // game_ready::@2
   __b2:
-    // [16] action_count#12 = -- action_count#11 -- vbuxx=_dec_vbuxx 
+    // [21] action_count#12 = -- action_count#11 -- vbuxx=_dec_vbuxx 
     dex
-    // [17] game_ready::return#1 = action_count#12 == 0 -- vboaa=vbuxx_eq_vbuc1 
+    // [22] game_ready::return#1 = action_count#12 == 0 -- vboaa=vbuxx_eq_vbuc1 
     lda #1
     cpx #0
     beq !+
@@ -974,7 +1029,7 @@ game_ready: {
     jmp __breturn
     // game_ready::@return
   __breturn:
-    // [18] return 
+    // [23] return 
     rts
   .segment Data
     str: .text "ready"
@@ -986,24 +1041,24 @@ game_ready: {
 // void print_str_ln(__zp(4) char *str)
 print_str_ln: {
     .label str = 4
-    // [20] print_str::str#0 = print_str_ln::str#2
-    // [21] call print_str
-    // [25] phi from print_str_ln to print_str [phi:print_str_ln->print_str]
+    // [25] print_str::str#0 = print_str_ln::str#2
+    // [26] call print_str
+    // [30] phi from print_str_ln to print_str [phi:print_str_ln->print_str]
   print_str_from_print_str_ln:
     jsr print_str
-    // [22] phi from print_str_ln to print_str_ln::@1 [phi:print_str_ln->print_str_ln::@1]
+    // [27] phi from print_str_ln to print_str_ln::@1 [phi:print_str_ln->print_str_ln::@1]
   __b1_from_print_str_ln:
     jmp __b1
     // print_str_ln::@1
   __b1:
-    // [23] call print_ln
-    // [32] phi from print_str_ln::@1 to print_ln [phi:print_str_ln::@1->print_ln]
+    // [28] call print_ln
+    // [37] phi from print_str_ln::@1 to print_ln [phi:print_str_ln::@1->print_ln]
   print_ln_from___b1:
     jsr print_ln
     jmp __breturn
     // print_str_ln::@return
   __breturn:
-    // [24] return 
+    // [29] return 
     rts
 }
   // print_str
@@ -1011,15 +1066,15 @@ print_str_ln: {
 // void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
-    // [26] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
+    // [31] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   __b1_from_print_str:
   __b1_from___b3:
-    // [26] phi print_char_cursor#21 = print_char_cursor#33 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
-    // [26] phi print_str::str#2 = print_str::str#0 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
+    // [31] phi print_char_cursor#21 = print_char_cursor#33 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
+    // [31] phi print_str::str#2 = print_str::str#0 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
     jmp __b1
     // print_str::@1
   __b1:
-    // [27] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
+    // [32] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
     lda (str),y
     cmp #0
@@ -1027,19 +1082,19 @@ print_str: {
     jmp __breturn
     // print_str::@return
   __breturn:
-    // [28] return 
+    // [33] return 
     rts
     // print_str::@2
   __b2:
-    // [29] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
+    // [34] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (str),y
-    // [30] call print_char
+    // [35] call print_char
     jsr print_char
     jmp __b3
     // print_str::@3
   __b3:
-    // [31] print_str::str#1 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
+    // [36] print_str::str#1 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
     inc.z str
     bne !+
     inc.z str+1
@@ -1049,14 +1104,14 @@ print_str: {
   // print_ln
 // Print a newline
 print_ln: {
-    // [33] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [38] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
-    // [33] phi print_line_cursor#14 = print_line_cursor#24 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [38] phi print_line_cursor#14 = print_line_cursor#24 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     jmp __b1
     // print_ln::@1
   __b1:
-    // [34] print_line_cursor#15 = print_line_cursor#14 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [39] print_line_cursor#15 = print_line_cursor#14 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -1064,7 +1119,7 @@ print_ln: {
     bcc !+
     inc.z print_line_cursor+1
   !:
-    // [35] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [40] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1_from___b1
@@ -1076,17 +1131,17 @@ print_ln: {
     jmp __breturn
     // print_ln::@return
   __breturn:
-    // [36] return 
+    // [41] return 
     rts
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [37] *print_char_cursor#21 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
+    // [42] *print_char_cursor#21 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [38] print_char_cursor#25 = ++ print_char_cursor#21 -- pbuz1=_inc_pbuz1 
+    // [43] print_char_cursor#25 = ++ print_char_cursor#21 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -1094,12 +1149,15 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [39] return 
+    // [44] return 
     rts
 }
   // File Data
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b4
 Removing instruction jmp __b2
@@ -1122,6 +1180,8 @@ Replacing label __b3_from_game_ready with __b1
 Replacing label __b1_from___b3 with __b1
 Replacing label __b1_from___b1 with __b1
 Replacing label __b1_from___b1 with __b1
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b3_from_game_ready:
 Removing instruction __b3:
 Removing instruction __b1_from___b3:
@@ -1133,6 +1193,9 @@ Removing instruction __b1_from___b3:
 Removing instruction __b1_from_print_ln:
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction __b1_from_main:
 Removing instruction __b4:
 Removing instruction print_str_ln_from___b3:
@@ -1158,53 +1221,56 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant const char READY_FRAMES = 5
+void __start()
 char action_count
-char action_count#11 // reg byte x 101.0
-char action_count#12 // reg byte x 17.75
-char action_count#15 // reg byte x 71.0
+char action_count#11 // reg byte x 1001.0
+char action_count#12 // reg byte x 175.25
+char action_count#15 // reg byte x 701.0
 bool game_ready()
 bool game_ready::return
-bool game_ready::return#0 // reg byte a 22.0
-bool game_ready::return#1 // reg byte a 37.33333333333333
+bool game_ready::return#0 // reg byte a 202.0
+bool game_ready::return#1 // reg byte a 367.33333333333337
 __constant char game_ready::str[6] = "ready"
 void main()
-bool main::$0 // reg byte a 22.0
+bool main::$0 // reg byte a 202.0
 char main::i
-char main::i#1 // i zp[1]:8 11.0
-char main::i#2 // i zp[1]:8 3.142857142857143
+char main::i#1 // i zp[1]:8 101.0
+char main::i#2 // i zp[1]:8 28.857142857142858
 __constant char main::str[7] = "ready!"
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 1.1000002E7
+char print_char::ch#0 // reg byte a 1.10000002E8
 char *print_char_cursor
-char *print_char_cursor#21 // print_char_cursor zp[2]:2 2000909.5454545454
-char *print_char_cursor#25 // print_char_cursor zp[2]:2 2750000.5
-char *print_char_cursor#33 // print_char_cursor zp[2]:2 3371.0
-char *print_char_cursor#37 // print_char_cursor zp[2]:2 28.0
-char *print_char_cursor#47 // print_char_cursor zp[2]:2 22.0
-char *print_char_cursor#50 // print_char_cursor zp[2]:2 22.0
+char *print_char_cursor#21 // print_char_cursor zp[2]:2 2.0009091363636363E7
+char *print_char_cursor#25 // print_char_cursor zp[2]:2 2.75000005E7
+char *print_char_cursor#33 // print_char_cursor zp[2]:2 33701.0
+char *print_char_cursor#37 // print_char_cursor zp[2]:2 275.5
+char *print_char_cursor#47 // print_char_cursor zp[2]:2 202.0
+char *print_char_cursor#50 // print_char_cursor zp[2]:2 202.0
 char *print_line_cursor
-char *print_line_cursor#14 // print_line_cursor zp[2]:6 2010003.0
-char *print_line_cursor#15 // print_line_cursor zp[2]:6 166669.27777777775
-char *print_line_cursor#24 // print_line_cursor zp[2]:6 2022.6000000000001
-char *print_line_cursor#26 // print_line_cursor zp[2]:6 28.0
+char *print_line_cursor#14 // print_line_cursor zp[2]:6 2.0100003E7
+char *print_line_cursor#15 // print_line_cursor zp[2]:6 1666689.277777778
+char *print_line_cursor#24 // print_line_cursor zp[2]:6 20220.600000000002
+char *print_line_cursor#26 // print_line_cursor zp[2]:6 275.5
 void print_ln()
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // str zp[2]:4 5501.0
-char *print_str::str#1 // str zp[2]:4 2000002.0
-char *print_str::str#2 // str zp[2]:4 1002501.25
+char *print_str::str#0 // str zp[2]:4 55001.0
+char *print_str::str#1 // str zp[2]:4 2.0000002E7
+char *print_str::str#2 // str zp[2]:4 1.002500125E7
 void print_str_ln(char *str)
 char *print_str_ln::str
-char *print_str_ln::str#2 // str zp[2]:4 1001.0
+char *print_str_ln::str#2 // str zp[2]:4 10001.0
+__loadstore volatile unsigned int rand_state // zp[2]:9 20.0
 
 zp[1]:8 [ main::i#2 main::i#1 ]
 reg byte x [ action_count#11 action_count#15 action_count#12 ]
 zp[2]:4 [ print_str_ln::str#2 print_str::str#2 print_str::str#0 print_str::str#1 ]
 zp[2]:2 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ]
 zp[2]:6 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ]
+zp[2]:9 [ rand_state ]
 reg byte a [ game_ready::return#0 ]
 reg byte a [ main::$0 ]
 reg byte a [ game_ready::return#1 ]
@@ -1212,7 +1278,7 @@ reg byte a [ print_char::ch#0 ]
 
 
 FINAL ASSEMBLER
-Score: 8716
+Score: 8738
 
   // File Comments
 // Adding a missing word-fragment for Travis Fisher
@@ -1224,28 +1290,48 @@ Score: 8716
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .const READY_FRAMES = 5
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 9
   .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label i = 8
-    // [1] phi from main to main::@1 [phi:main->main::@1]
-    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
+    // [6] phi from main to main::@1 [phi:main->main::@1]
+    // [6] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #0
     sta.z i
-    // [1] phi action_count#15 = 0 [phi:main->main::@1#1] -- vbuxx=vbuc1 
+    // [6] phi action_count#15 = 0 [phi:main->main::@1#1] -- vbuxx=vbuc1 
     tax
-    // [1] phi print_line_cursor#26 = print_screen#0 [phi:main->main::@1#2] -- pbuz1=pbuc1 
+    // [6] phi print_line_cursor#26 = print_screen#0 [phi:main->main::@1#2] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [1] phi print_char_cursor#37 = print_screen#0 [phi:main->main::@1#3] -- pbuz1=pbuc1 
+    // [6] phi print_char_cursor#37 = print_screen#0 [phi:main->main::@1#3] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
@@ -1253,29 +1339,29 @@ main: {
     // main::@1
   __b1:
     // game_ready()
-    // [2] call game_ready
+    // [7] call game_ready
     jsr game_ready
-    // [3] game_ready::return#0 = game_ready::return#1
+    // [8] game_ready::return#0 = game_ready::return#1
     // main::@4
-    // [4] main::$0 = game_ready::return#0
+    // [9] main::$0 = game_ready::return#0
     // if(game_ready())
-    // [5] if(main::$0) goto main::@3 -- vboaa_then_la1 
+    // [10] if(main::$0) goto main::@3 -- vboaa_then_la1 
     cmp #0
     bne __b3
     jmp __b2
     // main::@3
   __b3:
-    // [6] print_char_cursor#47 = print_line_cursor#15 -- pbuz1=pbuz2 
+    // [11] print_char_cursor#47 = print_line_cursor#15 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
     // print_str_ln("ready!")
-    // [7] call print_str_ln
-    // [19] phi from main::@3 to print_str_ln [phi:main::@3->print_str_ln]
-    // [19] phi print_line_cursor#24 = print_line_cursor#15 [phi:main::@3->print_str_ln#0] -- register_copy 
-    // [19] phi print_char_cursor#33 = print_char_cursor#47 [phi:main::@3->print_str_ln#1] -- register_copy 
-    // [19] phi print_str_ln::str#2 = main::str [phi:main::@3->print_str_ln#2] -- pbuz1=pbuc1 
+    // [12] call print_str_ln
+    // [24] phi from main::@3 to print_str_ln [phi:main::@3->print_str_ln]
+    // [24] phi print_line_cursor#24 = print_line_cursor#15 [phi:main::@3->print_str_ln#0] -- register_copy 
+    // [24] phi print_char_cursor#33 = print_char_cursor#47 [phi:main::@3->print_str_ln#1] -- register_copy 
+    // [24] phi print_str_ln::str#2 = main::str [phi:main::@3->print_str_ln#2] -- pbuz1=pbuc1 
     lda #<str
     sta.z print_str_ln.str
     lda #>str
@@ -1284,28 +1370,28 @@ main: {
     // main::@2
   __b2:
     // for(byte i:0..5)
-    // [8] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
+    // [13] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [9] if(main::i#1!=6) goto main::@5 -- vbuz1_neq_vbuc1_then_la1 
+    // [14] if(main::i#1!=6) goto main::@5 -- vbuz1_neq_vbuc1_then_la1 
     lda #6
     cmp.z i
     bne __b5
     // main::@return
     // }
-    // [10] return 
+    // [15] return 
     rts
     // main::@5
   __b5:
-    // [11] print_char_cursor#50 = print_line_cursor#15 -- pbuz1=pbuz2 
+    // [16] print_char_cursor#50 = print_line_cursor#15 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [1] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
-    // [1] phi main::i#2 = main::i#1 [phi:main::@5->main::@1#0] -- register_copy 
-    // [1] phi action_count#15 = action_count#12 [phi:main::@5->main::@1#1] -- register_copy 
-    // [1] phi print_line_cursor#26 = print_line_cursor#15 [phi:main::@5->main::@1#2] -- register_copy 
-    // [1] phi print_char_cursor#37 = print_char_cursor#50 [phi:main::@5->main::@1#3] -- register_copy 
+    // [6] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [6] phi main::i#2 = main::i#1 [phi:main::@5->main::@1#0] -- register_copy 
+    // [6] phi action_count#15 = action_count#12 [phi:main::@5->main::@1#1] -- register_copy 
+    // [6] phi print_line_cursor#26 = print_line_cursor#15 [phi:main::@5->main::@1#2] -- register_copy 
+    // [6] phi print_char_cursor#37 = print_char_cursor#50 [phi:main::@5->main::@1#3] -- register_copy 
     jmp __b1
   .segment Data
     str: .text "ready!"
@@ -1315,24 +1401,24 @@ main: {
   // game_ready
 game_ready: {
     // if (action_count == 0)
-    // [12] if(action_count#15!=0) goto game_ready::@3 -- vbuxx_neq_0_then_la1 
+    // [17] if(action_count#15!=0) goto game_ready::@3 -- vbuxx_neq_0_then_la1 
     cpx #0
     bne __b1
-    // [14] phi from game_ready to game_ready::@1 [phi:game_ready->game_ready::@1]
-    // [14] phi action_count#11 = READY_FRAMES [phi:game_ready->game_ready::@1#0] -- vbuxx=vbuc1 
+    // [19] phi from game_ready to game_ready::@1 [phi:game_ready->game_ready::@1]
+    // [19] phi action_count#11 = READY_FRAMES [phi:game_ready->game_ready::@1#0] -- vbuxx=vbuc1 
     ldx #READY_FRAMES
-    // [13] phi from game_ready to game_ready::@3 [phi:game_ready->game_ready::@3]
+    // [18] phi from game_ready to game_ready::@3 [phi:game_ready->game_ready::@3]
     // game_ready::@3
-    // [14] phi from game_ready::@3 to game_ready::@1 [phi:game_ready::@3->game_ready::@1]
-    // [14] phi action_count#11 = action_count#15 [phi:game_ready::@3->game_ready::@1#0] -- register_copy 
+    // [19] phi from game_ready::@3 to game_ready::@1 [phi:game_ready::@3->game_ready::@1]
+    // [19] phi action_count#11 = action_count#15 [phi:game_ready::@3->game_ready::@1#0] -- register_copy 
     // game_ready::@1
   __b1:
     // print_str_ln("ready")
-    // [15] call print_str_ln
-    // [19] phi from game_ready::@1 to print_str_ln [phi:game_ready::@1->print_str_ln]
-    // [19] phi print_line_cursor#24 = print_line_cursor#26 [phi:game_ready::@1->print_str_ln#0] -- register_copy 
-    // [19] phi print_char_cursor#33 = print_char_cursor#37 [phi:game_ready::@1->print_str_ln#1] -- register_copy 
-    // [19] phi print_str_ln::str#2 = game_ready::str [phi:game_ready::@1->print_str_ln#2] -- pbuz1=pbuc1 
+    // [20] call print_str_ln
+    // [24] phi from game_ready::@1 to print_str_ln [phi:game_ready::@1->print_str_ln]
+    // [24] phi print_line_cursor#24 = print_line_cursor#26 [phi:game_ready::@1->print_str_ln#0] -- register_copy 
+    // [24] phi print_char_cursor#33 = print_char_cursor#37 [phi:game_ready::@1->print_str_ln#1] -- register_copy 
+    // [24] phi print_str_ln::str#2 = game_ready::str [phi:game_ready::@1->print_str_ln#2] -- pbuz1=pbuc1 
     lda #<str
     sta.z print_str_ln.str
     lda #>str
@@ -1340,10 +1426,10 @@ game_ready: {
     jsr print_str_ln
     // game_ready::@2
     // action_count--;
-    // [16] action_count#12 = -- action_count#11 -- vbuxx=_dec_vbuxx 
+    // [21] action_count#12 = -- action_count#11 -- vbuxx=_dec_vbuxx 
     dex
     // action_count==0
-    // [17] game_ready::return#1 = action_count#12 == 0 -- vboaa=vbuxx_eq_vbuc1 
+    // [22] game_ready::return#1 = action_count#12 == 0 -- vboaa=vbuxx_eq_vbuc1 
     lda #1
     cpx #0
     beq !+
@@ -1351,7 +1437,7 @@ game_ready: {
   !:
     // game_ready::@return
     // }
-    // [18] return 
+    // [23] return 
     rts
   .segment Data
     str: .text "ready"
@@ -1364,19 +1450,19 @@ game_ready: {
 print_str_ln: {
     .label str = 4
     // print_str(str)
-    // [20] print_str::str#0 = print_str_ln::str#2
-    // [21] call print_str
-    // [25] phi from print_str_ln to print_str [phi:print_str_ln->print_str]
+    // [25] print_str::str#0 = print_str_ln::str#2
+    // [26] call print_str
+    // [30] phi from print_str_ln to print_str [phi:print_str_ln->print_str]
     jsr print_str
-    // [22] phi from print_str_ln to print_str_ln::@1 [phi:print_str_ln->print_str_ln::@1]
+    // [27] phi from print_str_ln to print_str_ln::@1 [phi:print_str_ln->print_str_ln::@1]
     // print_str_ln::@1
     // print_ln()
-    // [23] call print_ln
-    // [32] phi from print_str_ln::@1 to print_ln [phi:print_str_ln::@1->print_ln]
+    // [28] call print_ln
+    // [37] phi from print_str_ln::@1 to print_ln [phi:print_str_ln::@1->print_ln]
     jsr print_ln
     // print_str_ln::@return
     // }
-    // [24] return 
+    // [29] return 
     rts
 }
   // print_str
@@ -1384,32 +1470,32 @@ print_str_ln: {
 // void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
-    // [26] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
-    // [26] phi print_char_cursor#21 = print_char_cursor#33 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
-    // [26] phi print_str::str#2 = print_str::str#0 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
+    // [31] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
+    // [31] phi print_char_cursor#21 = print_char_cursor#33 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
+    // [31] phi print_str::str#2 = print_str::str#0 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
     // print_str::@1
   __b1:
     // while(*str)
-    // [27] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
+    // [32] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
     lda (str),y
     cmp #0
     bne __b2
     // print_str::@return
     // }
-    // [28] return 
+    // [33] return 
     rts
     // print_str::@2
   __b2:
     // print_char(*(str++))
-    // [29] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
+    // [34] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (str),y
-    // [30] call print_char
+    // [35] call print_char
     jsr print_char
     // print_str::@3
     // print_char(*(str++));
-    // [31] print_str::str#1 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
+    // [36] print_str::str#1 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
     inc.z str
     bne !+
     inc.z str+1
@@ -1419,12 +1505,12 @@ print_str: {
   // print_ln
 // Print a newline
 print_ln: {
-    // [33] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
-    // [33] phi print_line_cursor#14 = print_line_cursor#24 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [38] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [38] phi print_line_cursor#14 = print_line_cursor#24 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
     // print_line_cursor + 0x28
-    // [34] print_line_cursor#15 = print_line_cursor#14 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [39] print_line_cursor#15 = print_line_cursor#14 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -1433,7 +1519,7 @@ print_ln: {
     inc.z print_line_cursor+1
   !:
     // while (print_line_cursor<print_char_cursor)
-    // [35] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [40] if(print_line_cursor#15<print_char_cursor#21) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1
@@ -1444,7 +1530,7 @@ print_ln: {
   !:
     // print_ln::@return
     // }
-    // [36] return 
+    // [41] return 
     rts
 }
   // print_char
@@ -1452,18 +1538,18 @@ print_ln: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [37] *print_char_cursor#21 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
+    // [42] *print_char_cursor#21 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [38] print_char_cursor#25 = ++ print_char_cursor#21 -- pbuz1=_inc_pbuz1 
+    // [43] print_char_cursor#25 = ++ print_char_cursor#21 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [39] return 
+    // [44] return 
     rts
 }
   // File Data

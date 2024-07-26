@@ -14,22 +14,28 @@
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // The random state variable
+  .label rand_state = $13
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $12
   // The current cursor y-position
-  .label conio_cursor_y = $13
+  .label conio_cursor_y = $15
   // The current text cursor line start
-  .label conio_line_text = $16
+  .label conio_line_text = $18
   // The current color cursor line start
-  .label conio_line_color = $18
+  .label conio_line_color = $1a
   /// Current position in the buffer being filled ( initially *s passed to snprintf()
   /// Used to hold state while printing
-  .label __snprintf_buffer = $14
+  .label __snprintf_buffer = $16
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // __ma char conio_cursor_x = 0
-    lda #0
     sta.z conio_cursor_x
     // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y

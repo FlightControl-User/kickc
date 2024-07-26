@@ -15,14 +15,20 @@
   .const OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
   .const STACK_BASE = $103
   .const SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
+  // The random state variable
+  .label rand_state = $14
   /// Current position in the buffer being filled ( initially *s passed to snprintf()
   /// Used to hold state while printing
-  .label __snprintf_buffer = $14
+  .label __snprintf_buffer = $16
   .label screen = $e
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // char * __snprintf_buffer
-    lda #<0
     sta.z __snprintf_buffer
     sta.z __snprintf_buffer+1
     jsr main

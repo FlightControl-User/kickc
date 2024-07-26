@@ -25,6 +25,8 @@
   .label conio_line_text = $12
   // The current color cursor line start
   .label conio_line_color = $10
+  // The random state variable
+  .label rand_state = $1c
 .segment Code
 __start: {
     // __ma char conio_cursor_x = 0
@@ -42,6 +44,11 @@ __start: {
     sta.z conio_line_color
     lda #>COLORRAM
     sta.z conio_line_color+1
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
     jsr conio_c64_init
     jsr main
@@ -671,3 +678,9 @@ utoa_append: {
   RADIX_DECIMAL_VALUES: .word $2710, $3e8, $64, $a
   // Buffer used for stringified number being printed
   printf_buffer: .fill SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER, 0
+  /// The capacity of the buffer (n passed to snprintf())
+  /// Used to hold state while printing
+  __snprintf_capacity: .word 0
+  // The number of chars that would have been filled when printing without capacity. Grows even after size>capacity.
+  /// Used to hold state while printing
+  __snprintf_size: .word 0

@@ -366,6 +366,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   conio_cursor_x = 0
   conio_cursor_y = 0
   conio_line_text = DEFAULT_SCREEN
@@ -583,6 +584,7 @@ const char *printf_str::s#2
 const char *printf_str::s#3
 const char *printf_str::s#4
 const char *printf_str::s#5
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) $19 in clrscr::$0 = clrscr::l#2 < $19
@@ -972,26 +974,26 @@ Adding NOP phi() at start of cscroll::@6
 Adding NOP phi() at start of memcpy::@3
 Adding NOP phi() at start of memset::@1
 CALL GRAPH
-Calls in [__start] to conio_c64_init:5 main:8 
-Calls in [conio_c64_init] to gotoxy:16 
-Calls in [cputc] to cputln:27 cputln:31 
-Calls in [main] to clrscr:34 printf_str:36 printf_str:38 
-Calls in [cputln] to cscroll:60 
-Calls in [printf_str] to cputc:92 
-Calls in [cscroll] to memcpy:98 memcpy:100 memset:102 memset:104 
+Calls in [__start] to conio_c64_init:6 main:9 
+Calls in [conio_c64_init] to gotoxy:17 
+Calls in [cputc] to cputln:28 cputln:32 
+Calls in [main] to clrscr:35 printf_str:37 printf_str:39 
+Calls in [cputln] to cscroll:61 
+Calls in [printf_str] to cputc:93 
+Calls in [cscroll] to memcpy:99 memcpy:101 memset:103 memset:105 
 
 Created 15 initial phi equivalence classes
-Coalesced [19] conio_c64_init::line#3 = conio_c64_init::line#0
-Coalesced [55] gotoxy::y#7 = gotoxy::y#2
-Coalesced [77] clrscr::l#7 = clrscr::l#1
-Coalesced [78] clrscr::line_text#7 = clrscr::line_text#1
-Coalesced [79] clrscr::line_cols#7 = clrscr::line_cols#1
-Coalesced [83] clrscr::c#4 = clrscr::c#1
-Coalesced [85] printf_str::s#6 = printf_str::s#4
-Coalesced [94] printf_str::s#7 = printf_str::s#0
-Coalesced [120] memcpy::src#5 = memcpy::src#1
-Coalesced [121] memcpy::dst#5 = memcpy::dst#1
-Coalesced [131] memset::dst#5 = memset::dst#1
+Coalesced [20] conio_c64_init::line#3 = conio_c64_init::line#0
+Coalesced [56] gotoxy::y#7 = gotoxy::y#2
+Coalesced [78] clrscr::l#7 = clrscr::l#1
+Coalesced [79] clrscr::line_text#7 = clrscr::line_text#1
+Coalesced [80] clrscr::line_cols#7 = clrscr::line_cols#1
+Coalesced [84] clrscr::c#4 = clrscr::c#1
+Coalesced [86] printf_str::s#6 = printf_str::s#4
+Coalesced [95] printf_str::s#7 = printf_str::s#0
+Coalesced [121] memcpy::src#5 = memcpy::src#1
+Coalesced [122] memcpy::dst#5 = memcpy::dst#1
+Coalesced [132] memset::dst#5 = memset::dst#1
 Coalesced down to 14 phi equivalence classes
 Culled Empty Block label __start::@2
 Culled Empty Block label __start::@3
@@ -1042,239 +1044,240 @@ __start: scope:[__start]  from
   [0] phi()
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
-  [1] conio_cursor_x = 0
-  [2] conio_cursor_y = 0
-  [3] conio_line_text = DEFAULT_SCREEN
-  [4] conio_line_color = COLORRAM
-  [5] call conio_c64_init
+  [1] rand_state = 1
+  [2] conio_cursor_x = 0
+  [3] conio_cursor_y = 0
+  [4] conio_line_text = DEFAULT_SCREEN
+  [5] conio_line_color = COLORRAM
+  [6] call conio_c64_init
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  [6] phi()
-  [7] call main
+  [7] phi()
+  [8] call main
   to:__start::@return
 __start::@return: scope:[__start]  from __start::@1
-  [8] return 
+  [9] return 
   to:@return
 
 void conio_c64_init()
 conio_c64_init: scope:[conio_c64_init]  from __start::__init1
-  [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
-  [10] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2
+  [10] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE
+  [11] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2
   to:conio_c64_init::@1
 conio_c64_init::@2: scope:[conio_c64_init]  from conio_c64_init
-  [11] phi()
+  [12] phi()
   to:conio_c64_init::@1
 conio_c64_init::@1: scope:[conio_c64_init]  from conio_c64_init conio_c64_init::@2
-  [12] conio_c64_init::line#2 = phi( conio_c64_init::@2/conio_c64_init::line#0, conio_c64_init/$19-1 )
-  [13] gotoxy::y#2 = conio_c64_init::line#2
-  [14] call gotoxy
+  [13] conio_c64_init::line#2 = phi( conio_c64_init::@2/conio_c64_init::line#0, conio_c64_init/$19-1 )
+  [14] gotoxy::y#2 = conio_c64_init::line#2
+  [15] call gotoxy
   to:conio_c64_init::@return
 conio_c64_init::@return: scope:[conio_c64_init]  from conio_c64_init::@1
-  [15] return 
+  [16] return 
   to:@return
 
 __stackcall void cputc(char c)
 cputc: scope:[cputc]  from printf_str::@2
-  [16] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C)
-  [17] if(cputc::c#0=='
+  [17] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C)
+  [18] if(cputc::c#0=='
 ') goto cputc::@1
   to:cputc::@2
 cputc::@2: scope:[cputc]  from cputc
-  [18] conio_line_text[conio_cursor_x] = cputc::c#0
-  [19] conio_line_color[conio_cursor_x] = LIGHT_BLUE
-  [20] conio_cursor_x = ++ conio_cursor_x
-  [21] if(conio_cursor_x!=$28) goto cputc::@return
+  [19] conio_line_text[conio_cursor_x] = cputc::c#0
+  [20] conio_line_color[conio_cursor_x] = LIGHT_BLUE
+  [21] conio_cursor_x = ++ conio_cursor_x
+  [22] if(conio_cursor_x!=$28) goto cputc::@return
   to:cputc::@3
 cputc::@3: scope:[cputc]  from cputc::@2
-  [22] phi()
-  [23] call cputln
+  [23] phi()
+  [24] call cputln
   to:cputc::@return
 cputc::@return: scope:[cputc]  from cputc::@1 cputc::@2 cputc::@3
-  [24] return 
+  [25] return 
   to:@return
 cputc::@1: scope:[cputc]  from cputc
-  [25] phi()
-  [26] call cputln
+  [26] phi()
+  [27] call cputln
   to:cputc::@return
 
 void main()
 main: scope:[main]  from __start::@1
-  [27] phi()
-  [28] call clrscr
+  [28] phi()
+  [29] call clrscr
   to:main::@1
 main::@1: scope:[main]  from main
-  [29] phi()
-  [30] call printf_str
+  [30] phi()
+  [31] call printf_str
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [31] phi()
-  [32] call printf_str
+  [32] phi()
+  [33] call printf_str
   to:main::@return
 main::@return: scope:[main]  from main::@2
-  [33] return 
+  [34] return 
   to:@return
 
 void gotoxy(char x , char y)
 gotoxy: scope:[gotoxy]  from conio_c64_init::@1
-  [34] if(gotoxy::y#2<$19+1) goto gotoxy::@3
+  [35] if(gotoxy::y#2<$19+1) goto gotoxy::@3
   to:gotoxy::@1
 gotoxy::@3: scope:[gotoxy]  from gotoxy
-  [35] phi()
+  [36] phi()
   to:gotoxy::@1
 gotoxy::@1: scope:[gotoxy]  from gotoxy gotoxy::@3
-  [36] gotoxy::y#4 = phi( gotoxy::@3/gotoxy::y#2, gotoxy/0 )
+  [37] gotoxy::y#4 = phi( gotoxy::@3/gotoxy::y#2, gotoxy/0 )
   to:gotoxy::@2
 gotoxy::@2: scope:[gotoxy]  from gotoxy::@1
-  [37] conio_cursor_x = gotoxy::x#2
-  [38] conio_cursor_y = gotoxy::y#4
-  [39] gotoxy::$7 = (unsigned int)gotoxy::y#4
-  [40] gotoxy::$8 = gotoxy::$7 << 2
-  [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7
-  [42] gotoxy::line_offset#0 = gotoxy::$9 << 3
-  [43] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0
-  [44] conio_line_text = gotoxy::$5
-  [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0
-  [46] conio_line_color = gotoxy::$6
+  [38] conio_cursor_x = gotoxy::x#2
+  [39] conio_cursor_y = gotoxy::y#4
+  [40] gotoxy::$7 = (unsigned int)gotoxy::y#4
+  [41] gotoxy::$8 = gotoxy::$7 << 2
+  [42] gotoxy::$9 = gotoxy::$8 + gotoxy::$7
+  [43] gotoxy::line_offset#0 = gotoxy::$9 << 3
+  [44] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0
+  [45] conio_line_text = gotoxy::$5
+  [46] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0
+  [47] conio_line_color = gotoxy::$6
   to:gotoxy::@return
 gotoxy::@return: scope:[gotoxy]  from gotoxy::@2
-  [47] return 
+  [48] return 
   to:@return
 
 void cputln()
 cputln: scope:[cputln]  from cputc::@1 cputc::@3
-  [48] conio_line_text = conio_line_text + $28
-  [49] conio_line_color = conio_line_color + $28
-  [50] conio_cursor_x = 0
-  [51] conio_cursor_y = ++ conio_cursor_y
-  [52] call cscroll
+  [49] conio_line_text = conio_line_text + $28
+  [50] conio_line_color = conio_line_color + $28
+  [51] conio_cursor_x = 0
+  [52] conio_cursor_y = ++ conio_cursor_y
+  [53] call cscroll
   to:cputln::@return
 cputln::@return: scope:[cputln]  from cputln
-  [53] return 
+  [54] return 
   to:@return
 
 void clrscr()
 clrscr: scope:[clrscr]  from main
-  [54] phi()
+  [55] phi()
   to:clrscr::@1
 clrscr::@1: scope:[clrscr]  from clrscr clrscr::@5
-  [55] clrscr::line_cols#5 = phi( clrscr/COLORRAM, clrscr::@5/clrscr::line_cols#1 )
-  [55] clrscr::line_text#5 = phi( clrscr/DEFAULT_SCREEN, clrscr::@5/clrscr::line_text#1 )
-  [55] clrscr::l#2 = phi( clrscr/0, clrscr::@5/clrscr::l#1 )
-  [56] if(clrscr::l#2<$19) goto clrscr::@3
+  [56] clrscr::line_cols#5 = phi( clrscr/COLORRAM, clrscr::@5/clrscr::line_cols#1 )
+  [56] clrscr::line_text#5 = phi( clrscr/DEFAULT_SCREEN, clrscr::@5/clrscr::line_text#1 )
+  [56] clrscr::l#2 = phi( clrscr/0, clrscr::@5/clrscr::l#1 )
+  [57] if(clrscr::l#2<$19) goto clrscr::@3
   to:clrscr::@2
 clrscr::@2: scope:[clrscr]  from clrscr::@1
-  [57] conio_cursor_x = 0
-  [58] conio_cursor_y = 0
-  [59] conio_line_text = DEFAULT_SCREEN
-  [60] conio_line_color = COLORRAM
+  [58] conio_cursor_x = 0
+  [59] conio_cursor_y = 0
+  [60] conio_line_text = DEFAULT_SCREEN
+  [61] conio_line_color = COLORRAM
   to:clrscr::@return
 clrscr::@return: scope:[clrscr]  from clrscr::@2
-  [61] return 
+  [62] return 
   to:@return
 clrscr::@3: scope:[clrscr]  from clrscr::@1 clrscr::@4
-  [62] clrscr::c#2 = phi( clrscr::@1/0, clrscr::@4/clrscr::c#1 )
-  [63] if(clrscr::c#2<$28) goto clrscr::@4
+  [63] clrscr::c#2 = phi( clrscr::@1/0, clrscr::@4/clrscr::c#1 )
+  [64] if(clrscr::c#2<$28) goto clrscr::@4
   to:clrscr::@5
 clrscr::@5: scope:[clrscr]  from clrscr::@3
-  [64] clrscr::line_text#1 = clrscr::line_text#5 + $28
-  [65] clrscr::line_cols#1 = clrscr::line_cols#5 + $28
-  [66] clrscr::l#1 = ++ clrscr::l#2
+  [65] clrscr::line_text#1 = clrscr::line_text#5 + $28
+  [66] clrscr::line_cols#1 = clrscr::line_cols#5 + $28
+  [67] clrscr::l#1 = ++ clrscr::l#2
   to:clrscr::@1
 clrscr::@4: scope:[clrscr]  from clrscr::@3
-  [67] clrscr::line_text#5[clrscr::c#2] = ' '
-  [68] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE
-  [69] clrscr::c#1 = ++ clrscr::c#2
+  [68] clrscr::line_text#5[clrscr::c#2] = ' '
+  [69] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE
+  [70] clrscr::c#1 = ++ clrscr::c#2
   to:clrscr::@3
 
 void printf_str(void (*putc)(char) , const char *s)
 printf_str: scope:[printf_str]  from main::@1 main::@2
-  [70] printf_str::s#4 = phi( main::@1/main::s, main::@2/main::s1 )
+  [71] printf_str::s#4 = phi( main::@1/main::s, main::@2/main::s1 )
   to:printf_str::@1
 printf_str::@1: scope:[printf_str]  from printf_str printf_str::@2
-  [71] printf_str::s#3 = phi( printf_str/printf_str::s#4, printf_str::@2/printf_str::s#0 )
-  [72] printf_str::c#1 = *printf_str::s#3
-  [73] printf_str::s#0 = ++ printf_str::s#3
-  [74] if(0!=printf_str::c#1) goto printf_str::@2
+  [72] printf_str::s#3 = phi( printf_str/printf_str::s#4, printf_str::@2/printf_str::s#0 )
+  [73] printf_str::c#1 = *printf_str::s#3
+  [74] printf_str::s#0 = ++ printf_str::s#3
+  [75] if(0!=printf_str::c#1) goto printf_str::@2
   to:printf_str::@return
 printf_str::@return: scope:[printf_str]  from printf_str::@1
-  [75] return 
+  [76] return 
   to:@return
 printf_str::@2: scope:[printf_str]  from printf_str::@1
-  [76] stackpush(char) = printf_str::c#1
-  [77] callexecute cputc 
+  [77] stackpush(char) = printf_str::c#1
+  [78] callexecute cputc 
   sideeffect stackpullpadding(1)
   to:printf_str::@1
 
 void cscroll()
 cscroll: scope:[cscroll]  from cputln
-  [79] if(conio_cursor_y!=$19) goto cscroll::@return
+  [80] if(conio_cursor_y!=$19) goto cscroll::@return
   to:cscroll::@1
 cscroll::@1: scope:[cscroll]  from cscroll
-  [80] phi()
-  [81] call memcpy
+  [81] phi()
+  [82] call memcpy
   to:cscroll::@2
 cscroll::@2: scope:[cscroll]  from cscroll::@1
-  [82] phi()
-  [83] call memcpy
+  [83] phi()
+  [84] call memcpy
   to:cscroll::@3
 cscroll::@3: scope:[cscroll]  from cscroll::@2
-  [84] phi()
-  [85] call memset
+  [85] phi()
+  [86] call memset
   to:cscroll::@4
 cscroll::@4: scope:[cscroll]  from cscroll::@3
-  [86] phi()
-  [87] call memset
+  [87] phi()
+  [88] call memset
   to:cscroll::@5
 cscroll::@5: scope:[cscroll]  from cscroll::@4
-  [88] conio_line_text = conio_line_text - $28
-  [89] conio_line_color = conio_line_color - $28
-  [90] conio_cursor_y = -- conio_cursor_y
+  [89] conio_line_text = conio_line_text - $28
+  [90] conio_line_color = conio_line_color - $28
+  [91] conio_cursor_y = -- conio_cursor_y
   to:cscroll::@return
 cscroll::@return: scope:[cscroll]  from cscroll cscroll::@5
-  [91] return 
+  [92] return 
   to:@return
 
 void * memcpy(void *destination , void *source , unsigned int num)
 memcpy: scope:[memcpy]  from cscroll::@1 cscroll::@2
-  [92] memcpy::destination#2 = phi( cscroll::@1/(void *)DEFAULT_SCREEN, cscroll::@2/(void *)COLORRAM )
-  [92] memcpy::source#2 = phi( cscroll::@1/(void *)DEFAULT_SCREEN+$28, cscroll::@2/(void *)COLORRAM+$28 )
-  [93] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28
-  [94] memcpy::src#4 = (char *)memcpy::source#2
-  [95] memcpy::dst#4 = (char *)memcpy::destination#2
+  [93] memcpy::destination#2 = phi( cscroll::@1/(void *)DEFAULT_SCREEN, cscroll::@2/(void *)COLORRAM )
+  [93] memcpy::source#2 = phi( cscroll::@1/(void *)DEFAULT_SCREEN+$28, cscroll::@2/(void *)COLORRAM+$28 )
+  [94] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28
+  [95] memcpy::src#4 = (char *)memcpy::source#2
+  [96] memcpy::dst#4 = (char *)memcpy::destination#2
   to:memcpy::@1
 memcpy::@1: scope:[memcpy]  from memcpy memcpy::@2
-  [96] memcpy::dst#2 = phi( memcpy/memcpy::dst#4, memcpy::@2/memcpy::dst#1 )
-  [96] memcpy::src#2 = phi( memcpy/memcpy::src#4, memcpy::@2/memcpy::src#1 )
-  [97] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
+  [97] memcpy::dst#2 = phi( memcpy/memcpy::dst#4, memcpy::@2/memcpy::dst#1 )
+  [97] memcpy::src#2 = phi( memcpy/memcpy::src#4, memcpy::@2/memcpy::src#1 )
+  [98] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
   to:memcpy::@return
 memcpy::@return: scope:[memcpy]  from memcpy::@1
-  [98] return 
+  [99] return 
   to:@return
 memcpy::@2: scope:[memcpy]  from memcpy::@1
-  [99] *memcpy::dst#2 = *memcpy::src#2
-  [100] memcpy::dst#1 = ++ memcpy::dst#2
-  [101] memcpy::src#1 = ++ memcpy::src#2
+  [100] *memcpy::dst#2 = *memcpy::src#2
+  [101] memcpy::dst#1 = ++ memcpy::dst#2
+  [102] memcpy::src#1 = ++ memcpy::src#2
   to:memcpy::@1
 
 void * memset(void *str , char c , unsigned int num)
 memset: scope:[memset]  from cscroll::@3 cscroll::@4
-  [102] memset::c#4 = phi( cscroll::@3/' ', cscroll::@4/LIGHT_BLUE )
-  [102] memset::str#3 = phi( cscroll::@3/(void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28, cscroll::@4/(void *)COLORRAM+(unsigned int)$19*$28-$28 )
+  [103] memset::c#4 = phi( cscroll::@3/' ', cscroll::@4/LIGHT_BLUE )
+  [103] memset::str#3 = phi( cscroll::@3/(void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28, cscroll::@4/(void *)COLORRAM+(unsigned int)$19*$28-$28 )
   to:memset::@1
 memset::@1: scope:[memset]  from memset
-  [103] memset::end#0 = (char *)memset::str#3 + $28
-  [104] memset::dst#4 = (char *)memset::str#3
+  [104] memset::end#0 = (char *)memset::str#3 + $28
+  [105] memset::dst#4 = (char *)memset::str#3
   to:memset::@2
 memset::@2: scope:[memset]  from memset::@1 memset::@3
-  [105] memset::dst#2 = phi( memset::@1/memset::dst#4, memset::@3/memset::dst#1 )
-  [106] if(memset::dst#2!=memset::end#0) goto memset::@3
+  [106] memset::dst#2 = phi( memset::@1/memset::dst#4, memset::@3/memset::dst#1 )
+  [107] if(memset::dst#2!=memset::end#0) goto memset::@3
   to:memset::@return
 memset::@return: scope:[memset]  from memset::@2
-  [107] return 
+  [108] return 
   to:@return
 memset::@3: scope:[memset]  from memset::@2
-  [108] *memset::dst#2 = memset::c#4
-  [109] memset::dst#1 = ++ memset::dst#2
+  [109] *memset::dst#2 = memset::c#4
+  [110] memset::dst#1 = ++ memset::dst#2
   to:memset::@2
 
 null depth in calling loop Loop head: printf_str::@1 tails: printf_str::@2 blocks: printf_str::@2 printf_str::@1  in scope cputc
@@ -1360,6 +1363,7 @@ const char *printf_str::s
 const char *printf_str::s#0 // 400.4
 const char *printf_str::s#3 // 1552.0
 const char *printf_str::s#4 // 101.0
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ conio_c64_init::line#2 conio_c64_init::line#0 ]
@@ -1376,6 +1380,7 @@ Initial phi equivalence classes
 [ memset::str#3 ]
 [ memset::c#4 ]
 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable conio_cursor_x to live range equivalence class [ conio_cursor_x ]
 Added variable conio_cursor_y to live range equivalence class [ conio_cursor_y ]
 Added variable conio_line_text to live range equivalence class [ conio_line_text ]
@@ -1405,6 +1410,7 @@ Complete equivalence classes
 [ memset::str#3 ]
 [ memset::c#4 ]
 [ memset::dst#2 memset::dst#4 memset::dst#1 ]
+[ rand_state ]
 [ conio_cursor_x ]
 [ conio_cursor_y ]
 [ conio_line_text ]
@@ -1444,99 +1450,102 @@ Allocated zp[2]:37 [ gotoxy::$7 ]
 Allocated zp[1]:39 [ gotoxy::y#4 gotoxy::y#2 ]
 Allocated zp[2]:40 [ gotoxy::line_offset#0 ]
 Allocated zp[1]:42 [ conio_c64_init::line#2 conio_c64_init::line#0 ]
-Allocated zp[2]:43 [ memcpy::source#2 ]
-Allocated zp[2]:45 [ memcpy::destination#2 ]
-Allocated zp[2]:47 [ memset::str#3 ]
+Allocated zp[2]:43 [ rand_state ]
+Allocated zp[2]:45 [ memcpy::source#2 ]
+Allocated zp[2]:47 [ memcpy::destination#2 ]
+Allocated zp[2]:49 [ memset::str#3 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [1] conio_cursor_x = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] conio_cursor_y = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] conio_line_text = DEFAULT_SCREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [4] conio_line_color = COLORRAM [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [16] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  ) always clobbers reg byte a reg byte x 
-Statement [18] conio_line_text[conio_cursor_x] = cputc::c#0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte y 
-Statement [19] conio_line_color[conio_cursor_x] = LIGHT_BLUE [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a reg byte y 
-Statement [21] if(conio_cursor_x!=$28) goto cputc::@return [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [37] conio_cursor_x = gotoxy::x#2 [ gotoxy::y#4 ] ( gotoxy:14 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] conio_cursor_x = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [3] conio_cursor_y = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [4] conio_line_text = DEFAULT_SCREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] conio_line_color = COLORRAM [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [17] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [19] conio_line_text[conio_cursor_x] = cputc::c#0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte y 
+Statement [20] conio_line_color[conio_cursor_x] = LIGHT_BLUE [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a reg byte y 
+Statement [22] if(conio_cursor_x!=$28) goto cputc::@return [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [38] conio_cursor_x = gotoxy::x#2 [ gotoxy::y#4 ] ( gotoxy:15 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:39 [ gotoxy::y#4 gotoxy::y#2 ]
-Statement [39] gotoxy::$7 = (unsigned int)gotoxy::y#4 [ gotoxy::$7 ] ( gotoxy:14 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [40] gotoxy::$8 = gotoxy::$7 << 2 [ gotoxy::$7 gotoxy::$8 ] ( gotoxy:14 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 [ gotoxy::$9 ] ( gotoxy:14 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [42] gotoxy::line_offset#0 = gotoxy::$9 << 3 [ gotoxy::line_offset#0 ] ( gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [43] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 [ gotoxy::line_offset#0 gotoxy::$5 ] ( gotoxy:14 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [44] conio_line_text = gotoxy::$5 [ gotoxy::line_offset#0 ] ( gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 [ gotoxy::$6 ] ( gotoxy:14 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [46] conio_line_color = gotoxy::$6 [ ] ( gotoxy:14 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [48] conio_line_text = conio_line_text + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [49] conio_line_color = conio_line_color + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [50] conio_cursor_x = 0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [57] conio_cursor_x = 0 [ conio_cursor_x ] ( main:7::clrscr:28 [ conio_cursor_x ] { }  ) always clobbers reg byte a 
-Statement [58] conio_cursor_y = 0 [ conio_cursor_x conio_cursor_y ] ( main:7::clrscr:28 [ conio_cursor_x conio_cursor_y ] { }  ) always clobbers reg byte a 
-Statement [59] conio_line_text = DEFAULT_SCREEN [ conio_cursor_x conio_cursor_y conio_line_text ] ( main:7::clrscr:28 [ conio_cursor_x conio_cursor_y conio_line_text ] { }  ) always clobbers reg byte a 
-Statement [60] conio_line_color = COLORRAM [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::clrscr:28 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [64] clrscr::line_text#1 = clrscr::line_text#5 + $28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] { }  ) always clobbers reg byte a 
+Statement [40] gotoxy::$7 = (unsigned int)gotoxy::y#4 [ gotoxy::$7 ] ( gotoxy:15 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [41] gotoxy::$8 = gotoxy::$7 << 2 [ gotoxy::$7 gotoxy::$8 ] ( gotoxy:15 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [42] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 [ gotoxy::$9 ] ( gotoxy:15 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [43] gotoxy::line_offset#0 = gotoxy::$9 << 3 [ gotoxy::line_offset#0 ] ( gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [44] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 [ gotoxy::line_offset#0 gotoxy::$5 ] ( gotoxy:15 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [45] conio_line_text = gotoxy::$5 [ gotoxy::line_offset#0 ] ( gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [46] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 [ gotoxy::$6 ] ( gotoxy:15 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [47] conio_line_color = gotoxy::$6 [ ] ( gotoxy:15 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [49] conio_line_text = conio_line_text + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [50] conio_line_color = conio_line_color + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [51] conio_cursor_x = 0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [58] conio_cursor_x = 0 [ conio_cursor_x ] ( main:8::clrscr:29 [ conio_cursor_x ] { }  ) always clobbers reg byte a 
+Statement [59] conio_cursor_y = 0 [ conio_cursor_x conio_cursor_y ] ( main:8::clrscr:29 [ conio_cursor_x conio_cursor_y ] { }  ) always clobbers reg byte a 
+Statement [60] conio_line_text = DEFAULT_SCREEN [ conio_cursor_x conio_cursor_y conio_line_text ] ( main:8::clrscr:29 [ conio_cursor_x conio_cursor_y conio_line_text ] { }  ) always clobbers reg byte a 
+Statement [61] conio_line_color = COLORRAM [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::clrscr:29 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [65] clrscr::line_text#1 = clrscr::line_text#5 + $28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:25 [ clrscr::l#2 clrscr::l#1 ]
-Statement [65] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] { }  ) always clobbers reg byte a 
-Statement [67] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
+Statement [66] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] { }  ) always clobbers reg byte a 
+Statement [68] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:18 [ clrscr::c#2 clrscr::c#1 ]
-Statement [68] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
-Statement [72] printf_str::c#1 = *printf_str::s#3 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] ( main:7::printf_str:30 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  main:7::printf_str:32 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [69] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
+Statement [73] printf_str::c#1 = *printf_str::s#3 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] ( main:8::printf_str:31 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  main:8::printf_str:33 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Statement [79] if(conio_cursor_y!=$19) goto cscroll::@return [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [88] conio_line_text = conio_line_text - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [89] conio_line_color = conio_line_color - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [93] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 [ memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  ) always clobbers reg byte a 
-Statement [94] memcpy::src#4 = (char *)memcpy::source#2 [ memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  ) always clobbers reg byte a 
-Statement [95] memcpy::dst#4 = (char *)memcpy::destination#2 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  ) always clobbers reg byte a 
-Statement [97] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [99] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [103] memset::end#0 = (char *)memset::str#3 + $28 [ memset::str#3 memset::c#4 memset::end#0 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
+Statement [80] if(conio_cursor_y!=$19) goto cscroll::@return [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [89] conio_line_text = conio_line_text - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [90] conio_line_color = conio_line_color - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [94] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 [ memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  ) always clobbers reg byte a 
+Statement [95] memcpy::src#4 = (char *)memcpy::source#2 [ memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  ) always clobbers reg byte a 
+Statement [96] memcpy::dst#4 = (char *)memcpy::destination#2 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  ) always clobbers reg byte a 
+Statement [98] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [100] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [104] memset::end#0 = (char *)memset::str#3 + $28 [ memset::str#3 memset::c#4 memset::end#0 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:10 [ memset::c#4 ]
-Statement [104] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
-Statement [106] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [108] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [105] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
+Statement [107] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [109] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:10 [ memset::c#4 ]
-Statement [1] conio_cursor_x = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] conio_cursor_y = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] conio_line_text = DEFAULT_SCREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [4] conio_line_color = COLORRAM [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [16] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  ) always clobbers reg byte a reg byte x 
-Statement [18] conio_line_text[conio_cursor_x] = cputc::c#0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte y 
-Statement [19] conio_line_color[conio_cursor_x] = LIGHT_BLUE [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a reg byte y 
-Statement [21] if(conio_cursor_x!=$28) goto cputc::@return [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [37] conio_cursor_x = gotoxy::x#2 [ gotoxy::y#4 ] ( gotoxy:14 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [39] gotoxy::$7 = (unsigned int)gotoxy::y#4 [ gotoxy::$7 ] ( gotoxy:14 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [40] gotoxy::$8 = gotoxy::$7 << 2 [ gotoxy::$7 gotoxy::$8 ] ( gotoxy:14 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 [ gotoxy::$9 ] ( gotoxy:14 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [42] gotoxy::line_offset#0 = gotoxy::$9 << 3 [ gotoxy::line_offset#0 ] ( gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [43] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 [ gotoxy::line_offset#0 gotoxy::$5 ] ( gotoxy:14 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [44] conio_line_text = gotoxy::$5 [ gotoxy::line_offset#0 ] ( gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 [ gotoxy::$6 ] ( gotoxy:14 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [46] conio_line_color = gotoxy::$6 [ ] ( gotoxy:14 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:5::gotoxy:14 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
-Statement [48] conio_line_text = conio_line_text + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [49] conio_line_color = conio_line_color + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [50] conio_cursor_x = 0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [57] conio_cursor_x = 0 [ conio_cursor_x ] ( main:7::clrscr:28 [ conio_cursor_x ] { }  ) always clobbers reg byte a 
-Statement [58] conio_cursor_y = 0 [ conio_cursor_x conio_cursor_y ] ( main:7::clrscr:28 [ conio_cursor_x conio_cursor_y ] { }  ) always clobbers reg byte a 
-Statement [59] conio_line_text = DEFAULT_SCREEN [ conio_cursor_x conio_cursor_y conio_line_text ] ( main:7::clrscr:28 [ conio_cursor_x conio_cursor_y conio_line_text ] { }  ) always clobbers reg byte a 
-Statement [60] conio_line_color = COLORRAM [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:7::clrscr:28 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [64] clrscr::line_text#1 = clrscr::line_text#5 + $28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] { }  ) always clobbers reg byte a 
-Statement [65] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] { }  ) always clobbers reg byte a 
-Statement [67] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
-Statement [68] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:7::clrscr:28 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
-Statement [72] printf_str::c#1 = *printf_str::s#3 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] ( main:7::printf_str:30 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  main:7::printf_str:32 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] conio_cursor_x = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [3] conio_cursor_y = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [4] conio_line_text = DEFAULT_SCREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] conio_line_color = COLORRAM [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [17] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color cputc::c#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [19] conio_line_text[conio_cursor_x] = cputc::c#0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte y 
+Statement [20] conio_line_color[conio_cursor_x] = LIGHT_BLUE [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a reg byte y 
+Statement [22] if(conio_cursor_x!=$28) goto cputc::@return [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [38] conio_cursor_x = gotoxy::x#2 [ gotoxy::y#4 ] ( gotoxy:15 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::y#4 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [40] gotoxy::$7 = (unsigned int)gotoxy::y#4 [ gotoxy::$7 ] ( gotoxy:15 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$7 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [41] gotoxy::$8 = gotoxy::$7 << 2 [ gotoxy::$7 gotoxy::$8 ] ( gotoxy:15 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$7 gotoxy::$8 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [42] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 [ gotoxy::$9 ] ( gotoxy:15 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$9 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [43] gotoxy::line_offset#0 = gotoxy::$9 << 3 [ gotoxy::line_offset#0 ] ( gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [44] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 [ gotoxy::line_offset#0 gotoxy::$5 ] ( gotoxy:15 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::line_offset#0 gotoxy::$5 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [45] conio_line_text = gotoxy::$5 [ gotoxy::line_offset#0 ] ( gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::line_offset#0 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [46] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 [ gotoxy::$6 ] ( gotoxy:15 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ gotoxy::$6 ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [47] conio_line_color = gotoxy::$6 [ ] ( gotoxy:15 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  conio_c64_init:6::gotoxy:15 [ ] { { gotoxy::y#2 = conio_c64_init::line#2 } }  ) always clobbers reg byte a 
+Statement [49] conio_line_text = conio_line_text + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [50] conio_line_color = conio_line_color + $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [51] conio_cursor_x = 0 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [58] conio_cursor_x = 0 [ conio_cursor_x ] ( main:8::clrscr:29 [ conio_cursor_x ] { }  ) always clobbers reg byte a 
+Statement [59] conio_cursor_y = 0 [ conio_cursor_x conio_cursor_y ] ( main:8::clrscr:29 [ conio_cursor_x conio_cursor_y ] { }  ) always clobbers reg byte a 
+Statement [60] conio_line_text = DEFAULT_SCREEN [ conio_cursor_x conio_cursor_y conio_line_text ] ( main:8::clrscr:29 [ conio_cursor_x conio_cursor_y conio_line_text ] { }  ) always clobbers reg byte a 
+Statement [61] conio_line_color = COLORRAM [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] ( main:8::clrscr:29 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [65] clrscr::line_text#1 = clrscr::line_text#5 + $28 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_cols#5 clrscr::line_text#1 ] { }  ) always clobbers reg byte a 
+Statement [66] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_text#1 clrscr::line_cols#1 ] { }  ) always clobbers reg byte a 
+Statement [68] clrscr::line_text#5[clrscr::c#2] = ' ' [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
+Statement [69] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] ( main:8::clrscr:29 [ clrscr::l#2 clrscr::line_text#5 clrscr::line_cols#5 clrscr::c#2 ] { }  ) always clobbers reg byte a 
+Statement [73] printf_str::c#1 = *printf_str::s#3 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] ( main:8::printf_str:31 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  main:8::printf_str:33 [ conio_cursor_x conio_cursor_y conio_line_text conio_line_color printf_str::s#3 printf_str::c#1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Statement [79] if(conio_cursor_y!=$19) goto cscroll::@return [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [88] conio_line_text = conio_line_text - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [89] conio_line_color = conio_line_color - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
-Statement [93] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 [ memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  ) always clobbers reg byte a 
-Statement [94] memcpy::src#4 = (char *)memcpy::source#2 [ memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  ) always clobbers reg byte a 
-Statement [95] memcpy::dst#4 = (char *)memcpy::destination#2 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  ) always clobbers reg byte a 
-Statement [97] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [99] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:81 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memcpy:83 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [103] memset::end#0 = (char *)memset::str#3 + $28 [ memset::str#3 memset::c#4 memset::end#0 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
-Statement [104] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
-Statement [106] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [108] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:85 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:23::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:30::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:7::printf_str:32::cputc:77::cputln:26::cscroll:52::memset:87 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [80] if(conio_cursor_y!=$19) goto cscroll::@return [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [89] conio_line_text = conio_line_text - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [90] conio_line_color = conio_line_color - $28 [ conio_cursor_y conio_line_text conio_line_color ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color ] { }  ) always clobbers reg byte a 
+Statement [94] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 [ memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::source#2 memcpy::destination#2 memcpy::src_end#0 ] { }  ) always clobbers reg byte a 
+Statement [95] memcpy::src#4 = (char *)memcpy::source#2 [ memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::destination#2 memcpy::src_end#0 memcpy::src#4 ] { }  ) always clobbers reg byte a 
+Statement [96] memcpy::dst#4 = (char *)memcpy::destination#2 [ memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#4 memcpy::dst#4 ] { }  ) always clobbers reg byte a 
+Statement [98] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [100] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:82 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memcpy:84 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memcpy::src_end#0 memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [104] memset::end#0 = (char *)memset::str#3 + $28 [ memset::str#3 memset::c#4 memset::end#0 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::str#3 memset::c#4 memset::end#0 ] { }  ) always clobbers reg byte a 
+Statement [105] memset::dst#4 = (char *)memset::str#3 [ memset::c#4 memset::end#0 memset::dst#4 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#4 ] { }  ) always clobbers reg byte a 
+Statement [107] if(memset::dst#2!=memset::end#0) goto memset::@3 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [109] *memset::dst#2 = memset::c#4 [ memset::c#4 memset::end#0 memset::dst#2 ] ( main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:86 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:24::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:31::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  main:8::printf_str:33::cputc:78::cputln:27::cscroll:53::memset:88 [ printf_str::s#0 conio_cursor_x conio_cursor_y conio_line_text conio_line_color memset::c#4 memset::end#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Potential registers zp[1]:42 [ conio_c64_init::line#2 conio_c64_init::line#0 ] : zp[1]:42 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:39 [ gotoxy::y#4 gotoxy::y#2 ] : zp[1]:39 , reg byte x , reg byte y , 
 Potential registers zp[1]:25 [ clrscr::l#2 clrscr::l#1 ] : zp[1]:25 , reg byte x , reg byte y , 
@@ -1544,13 +1553,14 @@ Potential registers zp[2]:23 [ clrscr::line_text#5 clrscr::line_text#1 ] : zp[2]
 Potential registers zp[2]:21 [ clrscr::line_cols#5 clrscr::line_cols#1 ] : zp[2]:21 , 
 Potential registers zp[1]:18 [ clrscr::c#2 clrscr::c#1 ] : zp[1]:18 , reg byte x , reg byte y , 
 Potential registers zp[2]:26 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 ] : zp[2]:26 , 
-Potential registers zp[2]:43 [ memcpy::source#2 ] : zp[2]:43 , 
-Potential registers zp[2]:45 [ memcpy::destination#2 ] : zp[2]:45 , 
+Potential registers zp[2]:45 [ memcpy::source#2 ] : zp[2]:45 , 
+Potential registers zp[2]:47 [ memcpy::destination#2 ] : zp[2]:47 , 
 Potential registers zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] : zp[2]:4 , 
 Potential registers zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] : zp[2]:6 , 
-Potential registers zp[2]:47 [ memset::str#3 ] : zp[2]:47 , 
+Potential registers zp[2]:49 [ memset::str#3 ] : zp[2]:49 , 
 Potential registers zp[1]:10 [ memset::c#4 ] : zp[1]:10 , reg byte x , 
 Potential registers zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] : zp[2]:2 , 
+Potential registers zp[2]:43 [ rand_state ] : zp[2]:43 , 
 Potential registers zp[1]:20 [ conio_cursor_x ] : zp[1]:20 , 
 Potential registers zp[1]:13 [ conio_cursor_y ] : zp[1]:13 , 
 Potential registers zp[2]:16 [ conio_line_text ] : zp[2]:16 , 
@@ -1567,9 +1577,9 @@ Potential registers zp[2]:11 [ memcpy::src_end#0 ] : zp[2]:11 ,
 Potential registers zp[2]:8 [ memset::end#0 ] : zp[2]:8 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memcpy] 3,012,500,004.25: zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] 2,023,333,337.67: zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] 126,250,000.25: zp[2]:11 [ memcpy::src_end#0 ] 0: zp[2]:43 [ memcpy::source#2 ] 0: zp[2]:45 [ memcpy::destination#2 ] 
-Uplift Scope [memset] 3,356,666,672.33: zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] 168,333,333.67: zp[2]:8 [ memset::end#0 ] 142,857,143: zp[1]:10 [ memset::c#4 ] 0: zp[2]:47 [ memset::str#3 ] 
-Uplift Scope [] 68,089.55: zp[1]:13 [ conio_cursor_y ] 49,115.76: zp[2]:14 [ conio_line_color ] 48,048.02: zp[2]:16 [ conio_line_text ] 4,845.48: zp[1]:20 [ conio_cursor_x ] 
+Uplift Scope [memcpy] 3,012,500,004.25: zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] 2,023,333,337.67: zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] 126,250,000.25: zp[2]:11 [ memcpy::src_end#0 ] 0: zp[2]:45 [ memcpy::source#2 ] 0: zp[2]:47 [ memcpy::destination#2 ] 
+Uplift Scope [memset] 3,356,666,672.33: zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] 168,333,333.67: zp[2]:8 [ memset::end#0 ] 142,857,143: zp[1]:10 [ memset::c#4 ] 0: zp[2]:49 [ memset::str#3 ] 
+Uplift Scope [] 68,089.55: zp[1]:13 [ conio_cursor_y ] 49,115.76: zp[2]:14 [ conio_line_color ] 48,048.02: zp[2]:16 [ conio_line_text ] 4,845.48: zp[1]:20 [ conio_cursor_x ] 20: zp[2]:43 [ rand_state ] 
 Uplift Scope [clrscr] 32,503.25: zp[1]:18 [ clrscr::c#2 clrscr::c#1 ] 2,501.38: zp[2]:21 [ clrscr::line_cols#5 clrscr::line_cols#1 ] 2,382.05: zp[2]:23 [ clrscr::line_text#5 clrscr::line_text#1 ] 2,335.67: zp[1]:25 [ clrscr::l#2 clrscr::l#1 ] 
 Uplift Scope [cputc] 15,001.5: zp[1]:19 [ cputc::c#0 ] 
 Uplift Scope [printf_str] 2,053.4: zp[2]:26 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 ] 1,001: zp[1]:28 [ printf_str::c#1 ] 
@@ -1587,41 +1597,41 @@ Uplift Scope [printf_format_string]
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [memcpy] best 18677 combination zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] zp[2]:11 [ memcpy::src_end#0 ] zp[2]:43 [ memcpy::source#2 ] zp[2]:45 [ memcpy::destination#2 ] 
-Uplifting [memset] best 18571 combination zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:8 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:47 [ memset::str#3 ] 
-Uplifting [] best 18571 combination zp[1]:13 [ conio_cursor_y ] zp[2]:14 [ conio_line_color ] zp[2]:16 [ conio_line_text ] zp[1]:20 [ conio_cursor_x ] 
-Uplifting [clrscr] best 16981 combination reg byte y [ clrscr::c#2 clrscr::c#1 ] zp[2]:21 [ clrscr::line_cols#5 clrscr::line_cols#1 ] zp[2]:23 [ clrscr::line_text#5 clrscr::line_text#1 ] reg byte x [ clrscr::l#2 clrscr::l#1 ] 
-Uplifting [cputc] best 16972 combination reg byte a [ cputc::c#0 ] 
-Uplifting [printf_str] best 16902 combination zp[2]:26 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 ] reg byte a [ printf_str::c#1 ] 
-Uplifting [gotoxy] best 16889 combination zp[2]:29 [ gotoxy::$8 ] zp[2]:31 [ gotoxy::$9 ] zp[2]:33 [ gotoxy::$5 ] zp[2]:35 [ gotoxy::$6 ] zp[2]:37 [ gotoxy::$7 ] reg byte x [ gotoxy::y#4 gotoxy::y#2 ] zp[2]:40 [ gotoxy::line_offset#0 ] 
-Uplifting [conio_c64_init] best 16877 combination reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
-Uplifting [RADIX] best 16877 combination 
-Uplifting [cputln] best 16877 combination 
-Uplifting [MOS6526_CIA] best 16877 combination 
-Uplifting [MOS6569_VICII] best 16877 combination 
-Uplifting [MOS6581_SID] best 16877 combination 
-Uplifting [cscroll] best 16877 combination 
-Uplifting [printf_format_number] best 16877 combination 
-Uplifting [printf_buffer_number] best 16877 combination 
-Uplifting [printf_format_string] best 16877 combination 
-Uplifting [main] best 16877 combination 
-Uplifting [__start] best 16877 combination 
+Uplifting [memcpy] best 18687 combination zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] zp[2]:11 [ memcpy::src_end#0 ] zp[2]:45 [ memcpy::source#2 ] zp[2]:47 [ memcpy::destination#2 ] 
+Uplifting [memset] best 18581 combination zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:8 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:49 [ memset::str#3 ] 
+Uplifting [] best 18581 combination zp[1]:13 [ conio_cursor_y ] zp[2]:14 [ conio_line_color ] zp[2]:16 [ conio_line_text ] zp[1]:20 [ conio_cursor_x ] zp[2]:43 [ rand_state ] 
+Uplifting [clrscr] best 16991 combination reg byte y [ clrscr::c#2 clrscr::c#1 ] zp[2]:21 [ clrscr::line_cols#5 clrscr::line_cols#1 ] zp[2]:23 [ clrscr::line_text#5 clrscr::line_text#1 ] reg byte x [ clrscr::l#2 clrscr::l#1 ] 
+Uplifting [cputc] best 16982 combination reg byte a [ cputc::c#0 ] 
+Uplifting [printf_str] best 16912 combination zp[2]:26 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 ] reg byte a [ printf_str::c#1 ] 
+Uplifting [gotoxy] best 16899 combination zp[2]:29 [ gotoxy::$8 ] zp[2]:31 [ gotoxy::$9 ] zp[2]:33 [ gotoxy::$5 ] zp[2]:35 [ gotoxy::$6 ] zp[2]:37 [ gotoxy::$7 ] reg byte x [ gotoxy::y#4 gotoxy::y#2 ] zp[2]:40 [ gotoxy::line_offset#0 ] 
+Uplifting [conio_c64_init] best 16887 combination reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
+Uplifting [RADIX] best 16887 combination 
+Uplifting [cputln] best 16887 combination 
+Uplifting [MOS6526_CIA] best 16887 combination 
+Uplifting [MOS6569_VICII] best 16887 combination 
+Uplifting [MOS6581_SID] best 16887 combination 
+Uplifting [cscroll] best 16887 combination 
+Uplifting [printf_format_number] best 16887 combination 
+Uplifting [printf_buffer_number] best 16887 combination 
+Uplifting [printf_format_string] best 16887 combination 
+Uplifting [main] best 16887 combination 
+Uplifting [__start] best 16887 combination 
 Attempting to uplift remaining variables inzp[1]:13 [ conio_cursor_y ]
-Uplifting [] best 16877 combination zp[1]:13 [ conio_cursor_y ] 
+Uplifting [] best 16887 combination zp[1]:13 [ conio_cursor_y ] 
 Attempting to uplift remaining variables inzp[1]:20 [ conio_cursor_x ]
-Uplifting [] best 16877 combination zp[1]:20 [ conio_cursor_x ] 
-Coalescing zero page register [ zp[2]:43 [ memcpy::source#2 ] ] with [ zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:45 [ memcpy::destination#2 ] ] with [ zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:47 [ memset::str#3 ] ] with [ zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
+Uplifting [] best 16887 combination zp[1]:20 [ conio_cursor_x ] 
+Coalescing zero page register [ zp[2]:45 [ memcpy::source#2 ] ] with [ zp[2]:4 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:47 [ memcpy::destination#2 ] ] with [ zp[2]:6 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:49 [ memset::str#3 ] ] with [ zp[2]:2 [ memset::dst#2 memset::dst#4 memset::dst#1 ] ] - score: 1
 Coalescing zero page register [ zp[2]:37 [ gotoxy::$7 ] ] with [ zp[2]:31 [ gotoxy::$9 ] ] - score: 1
 Coalescing zero page register [ zp[2]:40 [ gotoxy::line_offset#0 ] ] with [ zp[2]:35 [ gotoxy::$6 ] ] - score: 1
 Coalescing zero page register [ zp[2]:37 [ gotoxy::$7 gotoxy::$9 ] ] with [ zp[2]:40 [ gotoxy::line_offset#0 gotoxy::$6 ] ] - score: 1
 Coalescing zero page register [ zp[2]:26 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 ] ] with [ zp[2]:23 [ clrscr::line_text#5 clrscr::line_text#1 ] ]
-Coalescing zero page register [ zp[2]:43 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ] ] with [ zp[2]:21 [ clrscr::line_cols#5 clrscr::line_cols#1 ] ]
-Coalescing zero page register [ zp[2]:47 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] ] with [ zp[2]:45 [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] ]
+Coalescing zero page register [ zp[2]:45 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ] ] with [ zp[2]:21 [ clrscr::line_cols#5 clrscr::line_cols#1 ] ]
+Coalescing zero page register [ zp[2]:49 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ] ] with [ zp[2]:47 [ memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] ]
 Coalescing zero page register [ zp[2]:8 [ memset::end#0 ] ] with [ zp[2]:11 [ memcpy::src_end#0 ] ]
-Allocated (was zp[2]:47) zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
-Allocated (was zp[2]:43) zp[2]:4 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 clrscr::line_cols#5 clrscr::line_cols#1 ]
+Allocated (was zp[2]:49) zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
+Allocated (was zp[2]:45) zp[2]:4 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 clrscr::line_cols#5 clrscr::line_cols#1 ]
 Allocated (was zp[2]:8) zp[2]:6 [ memset::end#0 memcpy::src_end#0 ]
 Allocated (was zp[1]:13) zp[1]:8 [ conio_cursor_y ]
 Allocated (was zp[2]:14) zp[2]:9 [ conio_line_color ]
@@ -1631,6 +1641,7 @@ Allocated (was zp[2]:26) zp[2]:14 [ printf_str::s#3 printf_str::s#4 printf_str::
 Allocated (was zp[2]:37) zp[2]:16 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
 Allocated (was zp[2]:29) zp[2]:18 [ gotoxy::$8 ]
 Allocated (was zp[2]:33) zp[2]:20 [ gotoxy::$5 ]
+Allocated (was zp[2]:43) zp[2]:22 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1652,6 +1663,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // The random state variable
+  .label rand_state = $16
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $d
@@ -1667,37 +1680,42 @@ __start: {
     jmp __init1
     // __start::__init1
   __init1:
-    // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
+    // [3] conio_cursor_y = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_y
-    // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+    // [4] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+    // [5] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
     lda #>COLORRAM
     sta.z conio_line_color+1
-    // [5] call conio_c64_init
+    // [6] call conio_c64_init
     jsr conio_c64_init
-    // [6] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // [7] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   __b1_from___init1:
     jmp __b1
     // __start::@1
   __b1:
-    // [7] call main
-    // [27] phi from __start::@1 to main [phi:__start::@1->main]
+    // [8] call main
+    // [28] phi from __start::@1 to main [phi:__start::@1->main]
   main_from___b1:
     jsr main
     jmp __breturn
     // __start::@return
   __breturn:
-    // [8] return 
+    // [9] return 
     rts
 }
   // conio_c64_init
@@ -1705,34 +1723,34 @@ __start: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
+    // [10] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
     ldx.z BASIC_CURSOR_LINE
-    // [10] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuxx_lt_vbuc1_then_la1 
+    // [11] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19
     bcc __b2_from_conio_c64_init
-    // [12] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
+    // [13] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
   __b1_from_conio_c64_init:
-    // [12] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuxx=vbuc1 
+    // [13] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuxx=vbuc1 
     ldx #$19-1
     jmp __b1
-    // [11] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
+    // [12] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
   __b2_from_conio_c64_init:
     jmp __b2
     // conio_c64_init::@2
   __b2:
-    // [12] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
+    // [13] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
   __b1_from___b2:
-    // [12] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
+    // [13] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
     jmp __b1
     // conio_c64_init::@1
   __b1:
-    // [13] gotoxy::y#2 = conio_c64_init::line#2
-    // [14] call gotoxy
+    // [14] gotoxy::y#2 = conio_c64_init::line#2
+    // [15] call gotoxy
     jsr gotoxy
     jmp __breturn
     // conio_c64_init::@return
   __breturn:
-    // [15] return 
+    // [16] return 
     rts
 }
   // cputc
@@ -1741,78 +1759,78 @@ conio_c64_init: {
 // void cputc(__register(A) char c)
 cputc: {
     .const OFFSET_STACK_C = 0
-    // [16] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
+    // [17] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_C,x
-    // [17] if(cputc::c#0==' ') goto cputc::@1 -- vbuaa_eq_vbuc1_then_la1 
+    // [18] if(cputc::c#0==' ') goto cputc::@1 -- vbuaa_eq_vbuc1_then_la1 
     cmp #'\n'
     beq __b1_from_cputc
     jmp __b2
     // cputc::@2
   __b2:
-    // [18] conio_line_text[conio_cursor_x] = cputc::c#0 -- pbuz1_derefidx_vbuz2=vbuaa 
+    // [19] conio_line_text[conio_cursor_x] = cputc::c#0 -- pbuz1_derefidx_vbuz2=vbuaa 
     ldy.z conio_cursor_x
     sta (conio_line_text),y
-    // [19] conio_line_color[conio_cursor_x] = LIGHT_BLUE -- pbuz1_derefidx_vbuz2=vbuc1 
+    // [20] conio_line_color[conio_cursor_x] = LIGHT_BLUE -- pbuz1_derefidx_vbuz2=vbuc1 
     lda #LIGHT_BLUE
     ldy.z conio_cursor_x
     sta (conio_line_color),y
-    // [20] conio_cursor_x = ++ conio_cursor_x -- vbuz1=_inc_vbuz1 
+    // [21] conio_cursor_x = ++ conio_cursor_x -- vbuz1=_inc_vbuz1 
     inc.z conio_cursor_x
-    // [21] if(conio_cursor_x!=$28) goto cputc::@return -- vbuz1_neq_vbuc1_then_la1 
+    // [22] if(conio_cursor_x!=$28) goto cputc::@return -- vbuz1_neq_vbuc1_then_la1 
     lda #$28
     cmp.z conio_cursor_x
     bne __breturn
-    // [22] phi from cputc::@2 to cputc::@3 [phi:cputc::@2->cputc::@3]
+    // [23] phi from cputc::@2 to cputc::@3 [phi:cputc::@2->cputc::@3]
   __b3_from___b2:
     jmp __b3
     // cputc::@3
   __b3:
-    // [23] call cputln
+    // [24] call cputln
     jsr cputln
     jmp __breturn
     // cputc::@return
   __breturn:
-    // [24] return 
+    // [25] return 
     rts
-    // [25] phi from cputc to cputc::@1 [phi:cputc->cputc::@1]
+    // [26] phi from cputc to cputc::@1 [phi:cputc->cputc::@1]
   __b1_from_cputc:
     jmp __b1
     // cputc::@1
   __b1:
-    // [26] call cputln
+    // [27] call cputln
     jsr cputln
     jmp __breturn
 }
   // main
 main: {
-    // [28] call clrscr
-    // [54] phi from main to clrscr [phi:main->clrscr]
+    // [29] call clrscr
+    // [55] phi from main to clrscr [phi:main->clrscr]
   clrscr_from_main:
     jsr clrscr
-    // [29] phi from main to main::@1 [phi:main->main::@1]
+    // [30] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     jmp __b1
     // main::@1
   __b1:
-    // [30] call printf_str
-    // [70] phi from main::@1 to printf_str [phi:main::@1->printf_str]
+    // [31] call printf_str
+    // [71] phi from main::@1 to printf_str [phi:main::@1->printf_str]
   printf_str_from___b1:
-    // [70] phi printf_str::s#4 = main::s [phi:main::@1->printf_str#0] -- pbuz1=pbuc1 
+    // [71] phi printf_str::s#4 = main::s [phi:main::@1->printf_str#0] -- pbuz1=pbuc1 
     lda #<s
     sta.z printf_str.s
     lda #>s
     sta.z printf_str.s+1
     jsr printf_str
-    // [31] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+    // [32] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
   __b2_from___b1:
     jmp __b2
     // main::@2
   __b2:
-    // [32] call printf_str
-    // [70] phi from main::@2 to printf_str [phi:main::@2->printf_str]
+    // [33] call printf_str
+    // [71] phi from main::@2 to printf_str [phi:main::@2->printf_str]
   printf_str_from___b2:
-    // [70] phi printf_str::s#4 = main::s1 [phi:main::@2->printf_str#0] -- pbuz1=pbuc1 
+    // [71] phi printf_str::s#4 = main::s1 [phi:main::@2->printf_str#0] -- pbuz1=pbuc1 
     lda #<s1
     sta.z printf_str.s
     lda #>s1
@@ -1821,7 +1839,7 @@ main: {
     jmp __breturn
     // main::@return
   __breturn:
-    // [33] return 
+    // [34] return 
     rts
   .segment Data
     s: .text @"Lone 1\n"
@@ -1841,39 +1859,39 @@ gotoxy: {
     .label line_offset = $10
     .label __8 = $12
     .label __9 = $10
-    // [34] if(gotoxy::y#2<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
+    // [35] if(gotoxy::y#2<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19+1
     bcc __b3_from_gotoxy
-    // [36] phi from gotoxy to gotoxy::@1 [phi:gotoxy->gotoxy::@1]
+    // [37] phi from gotoxy to gotoxy::@1 [phi:gotoxy->gotoxy::@1]
   __b1_from_gotoxy:
-    // [36] phi gotoxy::y#4 = 0 [phi:gotoxy->gotoxy::@1#0] -- vbuxx=vbuc1 
+    // [37] phi gotoxy::y#4 = 0 [phi:gotoxy->gotoxy::@1#0] -- vbuxx=vbuc1 
     ldx #0
     jmp __b1
-    // [35] phi from gotoxy to gotoxy::@3 [phi:gotoxy->gotoxy::@3]
+    // [36] phi from gotoxy to gotoxy::@3 [phi:gotoxy->gotoxy::@3]
   __b3_from_gotoxy:
     jmp __b3
     // gotoxy::@3
   __b3:
-    // [36] phi from gotoxy::@3 to gotoxy::@1 [phi:gotoxy::@3->gotoxy::@1]
+    // [37] phi from gotoxy::@3 to gotoxy::@1 [phi:gotoxy::@3->gotoxy::@1]
   __b1_from___b3:
-    // [36] phi gotoxy::y#4 = gotoxy::y#2 [phi:gotoxy::@3->gotoxy::@1#0] -- register_copy 
+    // [37] phi gotoxy::y#4 = gotoxy::y#2 [phi:gotoxy::@3->gotoxy::@1#0] -- register_copy 
     jmp __b1
     // gotoxy::@1
   __b1:
     jmp __b2
     // gotoxy::@2
   __b2:
-    // [37] conio_cursor_x = gotoxy::x#2 -- vbuz1=vbuc1 
+    // [38] conio_cursor_x = gotoxy::x#2 -- vbuz1=vbuc1 
     lda #x
     sta.z conio_cursor_x
-    // [38] conio_cursor_y = gotoxy::y#4 -- vbuz1=vbuxx 
+    // [39] conio_cursor_y = gotoxy::y#4 -- vbuz1=vbuxx 
     stx.z conio_cursor_y
-    // [39] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
+    // [40] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
     txa
     sta.z __7
     lda #0
     sta.z __7+1
-    // [40] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
+    // [41] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __7
     asl
     sta.z __8
@@ -1882,7 +1900,7 @@ gotoxy: {
     sta.z __8+1
     asl.z __8
     rol.z __8+1
-    // [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
+    // [42] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
     lda.z __9
     adc.z __8
@@ -1890,14 +1908,14 @@ gotoxy: {
     lda.z __9+1
     adc.z __8+1
     sta.z __9+1
-    // [42] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
+    // [43] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
     rol.z line_offset+1
-    // [43] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz2 
+    // [44] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
@@ -1905,12 +1923,12 @@ gotoxy: {
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
     sta.z __5+1
-    // [44] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
+    // [45] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
     lda.z __5
     sta.z conio_line_text
     lda.z __5+1
     sta.z conio_line_text+1
-    // [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
+    // [46] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z __6
     clc
     adc #<COLORRAM
@@ -1918,7 +1936,7 @@ gotoxy: {
     lda.z __6+1
     adc #>COLORRAM
     sta.z __6+1
-    // [46] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
+    // [47] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
     lda.z __6
     sta.z conio_line_color
     lda.z __6+1
@@ -1926,13 +1944,13 @@ gotoxy: {
     jmp __breturn
     // gotoxy::@return
   __breturn:
-    // [47] return 
+    // [48] return 
     rts
 }
   // cputln
 // Print a newline
 cputln: {
-    // [48] conio_line_text = conio_line_text + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [49] conio_line_text = conio_line_text + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z conio_line_text
@@ -1940,7 +1958,7 @@ cputln: {
     bcc !+
     inc.z conio_line_text+1
   !:
-    // [49] conio_line_color = conio_line_color + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [50] conio_line_color = conio_line_color + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z conio_line_color
@@ -1948,17 +1966,17 @@ cputln: {
     bcc !+
     inc.z conio_line_color+1
   !:
-    // [50] conio_cursor_x = 0 -- vbuz1=vbuc1 
+    // [51] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // [51] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
+    // [52] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
     inc.z conio_cursor_y
-    // [52] call cscroll
+    // [53] call cscroll
     jsr cscroll
     jmp __breturn
     // cputln::@return
   __breturn:
-    // [53] return 
+    // [54] return 
     rts
 }
   // clrscr
@@ -1966,41 +1984,41 @@ cputln: {
 clrscr: {
     .label line_text = $e
     .label line_cols = 4
-    // [55] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
+    // [56] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
   __b1_from_clrscr:
-    // [55] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
+    // [56] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z line_cols
     lda #>COLORRAM
     sta.z line_cols+1
-    // [55] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
+    // [56] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z line_text
     lda #>DEFAULT_SCREEN
     sta.z line_text+1
-    // [55] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
+    // [56] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
     ldx #0
     jmp __b1
     // clrscr::@1
   __b1:
-    // [56] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
+    // [57] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19
     bcc __b3_from___b1
     jmp __b2
     // clrscr::@2
   __b2:
-    // [57] conio_cursor_x = 0 -- vbuz1=vbuc1 
+    // [58] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // [58] conio_cursor_y = 0 -- vbuz1=vbuc1 
+    // [59] conio_cursor_y = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_y
-    // [59] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+    // [60] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // [60] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+    // [61] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
     lda #>COLORRAM
@@ -2008,22 +2026,22 @@ clrscr: {
     jmp __breturn
     // clrscr::@return
   __breturn:
-    // [61] return 
+    // [62] return 
     rts
-    // [62] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
+    // [63] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
   __b3_from___b1:
-    // [62] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
+    // [63] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
     ldy #0
     jmp __b3
     // clrscr::@3
   __b3:
-    // [63] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
+    // [64] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
     cpy #$28
     bcc __b4
     jmp __b5
     // clrscr::@5
   __b5:
-    // [64] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [65] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z line_text
@@ -2031,7 +2049,7 @@ clrscr: {
     bcc !+
     inc.z line_text+1
   !:
-    // [65] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [66] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z line_cols
@@ -2039,27 +2057,27 @@ clrscr: {
     bcc !+
     inc.z line_cols+1
   !:
-    // [66] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
+    // [67] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
     inx
-    // [55] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
+    // [56] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
   __b1_from___b5:
-    // [55] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
-    // [55] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
-    // [55] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
+    // [56] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
+    // [56] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
+    // [56] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
     jmp __b1
     // clrscr::@4
   __b4:
-    // [67] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
+    // [68] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
     lda #' '
     sta (line_text),y
-    // [68] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE -- pbuz1_derefidx_vbuyy=vbuc1 
+    // [69] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE -- pbuz1_derefidx_vbuyy=vbuc1 
     lda #LIGHT_BLUE
     sta (line_cols),y
-    // [69] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
+    // [70] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
     iny
-    // [62] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
+    // [63] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
   __b3_from___b4:
-    // [62] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
+    // [63] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
     jmp __b3
 }
   // printf_str
@@ -2067,34 +2085,34 @@ clrscr: {
 // void printf_str(void (*putc)(char), __zp($e) const char *s)
 printf_str: {
     .label s = $e
-    // [71] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
+    // [72] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   __b1_from_printf_str:
   __b1_from___b2:
-    // [71] phi printf_str::s#3 = printf_str::s#4 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
+    // [72] phi printf_str::s#3 = printf_str::s#4 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
     jmp __b1
     // printf_str::@1
   __b1:
-    // [72] printf_str::c#1 = *printf_str::s#3 -- vbuaa=_deref_pbuz1 
+    // [73] printf_str::c#1 = *printf_str::s#3 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (s),y
-    // [73] printf_str::s#0 = ++ printf_str::s#3 -- pbuz1=_inc_pbuz1 
+    // [74] printf_str::s#0 = ++ printf_str::s#3 -- pbuz1=_inc_pbuz1 
     inc.z s
     bne !+
     inc.z s+1
   !:
-    // [74] if(0!=printf_str::c#1) goto printf_str::@2 -- 0_neq_vbuaa_then_la1 
+    // [75] if(0!=printf_str::c#1) goto printf_str::@2 -- 0_neq_vbuaa_then_la1 
     cmp #0
     bne __b2
     jmp __breturn
     // printf_str::@return
   __breturn:
-    // [75] return 
+    // [76] return 
     rts
     // printf_str::@2
   __b2:
-    // [76] stackpush(char) = printf_str::c#1 -- _stackpushbyte_=vbuaa 
+    // [77] stackpush(char) = printf_str::c#1 -- _stackpushbyte_=vbuaa 
     pha
-    // [77] callexecute cputc  -- call_vprc1 
+    // [78] callexecute cputc  -- call_vprc1 
     jsr cputc
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
@@ -2103,75 +2121,75 @@ printf_str: {
   // cscroll
 // Scroll the entire screen if the cursor is beyond the last line
 cscroll: {
-    // [79] if(conio_cursor_y!=$19) goto cscroll::@return -- vbuz1_neq_vbuc1_then_la1 
+    // [80] if(conio_cursor_y!=$19) goto cscroll::@return -- vbuz1_neq_vbuc1_then_la1 
     lda #$19
     cmp.z conio_cursor_y
     bne __breturn
-    // [80] phi from cscroll to cscroll::@1 [phi:cscroll->cscroll::@1]
+    // [81] phi from cscroll to cscroll::@1 [phi:cscroll->cscroll::@1]
   __b1_from_cscroll:
     jmp __b1
     // cscroll::@1
   __b1:
-    // [81] call memcpy
-    // [92] phi from cscroll::@1 to memcpy [phi:cscroll::@1->memcpy]
+    // [82] call memcpy
+    // [93] phi from cscroll::@1 to memcpy [phi:cscroll::@1->memcpy]
   memcpy_from___b1:
-    // [92] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@1->memcpy#0] -- pvoz1=pvoc1 
+    // [93] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@1->memcpy#0] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN
     sta.z memcpy.destination
     lda #>DEFAULT_SCREEN
     sta.z memcpy.destination+1
-    // [92] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- pvoz1=pvoc1 
+    // [93] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$28
     sta.z memcpy.source
     lda #>DEFAULT_SCREEN+$28
     sta.z memcpy.source+1
     jsr memcpy
-    // [82] phi from cscroll::@1 to cscroll::@2 [phi:cscroll::@1->cscroll::@2]
+    // [83] phi from cscroll::@1 to cscroll::@2 [phi:cscroll::@1->cscroll::@2]
   __b2_from___b1:
     jmp __b2
     // cscroll::@2
   __b2:
-    // [83] call memcpy
-    // [92] phi from cscroll::@2 to memcpy [phi:cscroll::@2->memcpy]
+    // [84] call memcpy
+    // [93] phi from cscroll::@2 to memcpy [phi:cscroll::@2->memcpy]
   memcpy_from___b2:
-    // [92] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@2->memcpy#0] -- pvoz1=pvoc1 
+    // [93] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@2->memcpy#0] -- pvoz1=pvoc1 
     lda #<COLORRAM
     sta.z memcpy.destination
     lda #>COLORRAM
     sta.z memcpy.destination+1
-    // [92] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- pvoz1=pvoc1 
+    // [93] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$28
     sta.z memcpy.source
     lda #>COLORRAM+$28
     sta.z memcpy.source+1
     jsr memcpy
-    // [84] phi from cscroll::@2 to cscroll::@3 [phi:cscroll::@2->cscroll::@3]
+    // [85] phi from cscroll::@2 to cscroll::@3 [phi:cscroll::@2->cscroll::@3]
   __b3_from___b2:
     jmp __b3
     // cscroll::@3
   __b3:
-    // [85] call memset
-    // [102] phi from cscroll::@3 to memset [phi:cscroll::@3->memset]
+    // [86] call memset
+    // [103] phi from cscroll::@3 to memset [phi:cscroll::@3->memset]
   memset_from___b3:
-    // [102] phi memset::c#4 = ' ' [phi:cscroll::@3->memset#0] -- vbuxx=vbuc1 
+    // [103] phi memset::c#4 = ' ' [phi:cscroll::@3->memset#0] -- vbuxx=vbuc1 
     ldx #' '
-    // [102] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- pvoz1=pvoc1 
+    // [103] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$19*$28-$28
     sta.z memset.str
     lda #>DEFAULT_SCREEN+$19*$28-$28
     sta.z memset.str+1
     jsr memset
-    // [86] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
+    // [87] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
   __b4_from___b3:
     jmp __b4
     // cscroll::@4
   __b4:
-    // [87] call memset
-    // [102] phi from cscroll::@4 to memset [phi:cscroll::@4->memset]
+    // [88] call memset
+    // [103] phi from cscroll::@4 to memset [phi:cscroll::@4->memset]
   memset_from___b4:
-    // [102] phi memset::c#4 = LIGHT_BLUE [phi:cscroll::@4->memset#0] -- vbuxx=vbuc1 
+    // [103] phi memset::c#4 = LIGHT_BLUE [phi:cscroll::@4->memset#0] -- vbuxx=vbuc1 
     ldx #LIGHT_BLUE
-    // [102] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- pvoz1=pvoc1 
+    // [103] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$19*$28-$28
     sta.z memset.str
     lda #>COLORRAM+$19*$28-$28
@@ -2180,7 +2198,7 @@ cscroll: {
     jmp __b5
     // cscroll::@5
   __b5:
-    // [88] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
+    // [89] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
     sec
     lda.z conio_line_text
     sbc #$28
@@ -2188,7 +2206,7 @@ cscroll: {
     lda.z conio_line_text+1
     sbc #0
     sta.z conio_line_text+1
-    // [89] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
+    // [90] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
     sec
     lda.z conio_line_color
     sbc #$28
@@ -2196,12 +2214,12 @@ cscroll: {
     lda.z conio_line_color+1
     sbc #0
     sta.z conio_line_color+1
-    // [90] conio_cursor_y = -- conio_cursor_y -- vbuz1=_dec_vbuz1 
+    // [91] conio_cursor_y = -- conio_cursor_y -- vbuz1=_dec_vbuz1 
     dec.z conio_cursor_y
     jmp __breturn
     // cscroll::@return
   __breturn:
-    // [91] return 
+    // [92] return 
     rts
 }
   // memcpy
@@ -2214,7 +2232,7 @@ memcpy: {
     .label src = 4
     .label source = 4
     .label destination = 2
-    // [93] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
+    // [94] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
     lda.z source
     clc
     adc #<$19*$28-$28
@@ -2222,17 +2240,17 @@ memcpy: {
     lda.z source+1
     adc #>$19*$28-$28
     sta.z src_end+1
-    // [94] memcpy::src#4 = (char *)memcpy::source#2
-    // [95] memcpy::dst#4 = (char *)memcpy::destination#2
-    // [96] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
+    // [95] memcpy::src#4 = (char *)memcpy::source#2
+    // [96] memcpy::dst#4 = (char *)memcpy::destination#2
+    // [97] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
   __b1_from_memcpy:
   __b1_from___b2:
-    // [96] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
-    // [96] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
+    // [97] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
+    // [97] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
     jmp __b1
     // memcpy::@1
   __b1:
-    // [97] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
+    // [98] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
     lda.z src+1
     cmp.z src_end+1
     bne __b2
@@ -2242,21 +2260,21 @@ memcpy: {
     jmp __breturn
     // memcpy::@return
   __breturn:
-    // [98] return 
+    // [99] return 
     rts
     // memcpy::@2
   __b2:
-    // [99] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
+    // [100] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
     lda (src),y
     ldy #0
     sta (dst),y
-    // [100] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
+    // [101] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [101] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
+    // [102] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
     inc.z src
     bne !+
     inc.z src+1
@@ -2273,7 +2291,7 @@ memset: {
     jmp __b1
     // memset::@1
   __b1:
-    // [103] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
+    // [104] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z str
@@ -2281,15 +2299,15 @@ memset: {
     lda #0
     adc.z str+1
     sta.z end+1
-    // [104] memset::dst#4 = (char *)memset::str#3
-    // [105] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
+    // [105] memset::dst#4 = (char *)memset::str#3
+    // [106] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
   __b2_from___b1:
   __b2_from___b3:
-    // [105] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
+    // [106] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
     jmp __b2
     // memset::@2
   __b2:
-    // [106] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
+    // [107] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
     lda.z dst+1
     cmp.z end+1
     bne __b3
@@ -2299,15 +2317,15 @@ memset: {
     jmp __breturn
     // memset::@return
   __breturn:
-    // [107] return 
+    // [108] return 
     rts
     // memset::@3
   __b3:
-    // [108] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
+    // [109] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
     sta (dst),y
-    // [109] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+    // [110] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
@@ -2354,6 +2372,7 @@ Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction lda #0
 Removing instruction lda #0
 Removing instruction ldy.z conio_cursor_x
 Removing instruction lda #0
@@ -2528,6 +2547,7 @@ const char *printf_str::s
 const char *printf_str::s#0 // s zp[2]:14 400.4
 const char *printf_str::s#3 // s zp[2]:14 1552.0
 const char *printf_str::s#4 // s zp[2]:14 101.0
+__loadstore volatile unsigned int rand_state // zp[2]:22 20.0
 
 reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ]
 reg byte x [ gotoxy::y#4 gotoxy::y#2 ]
@@ -2537,6 +2557,7 @@ zp[2]:14 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 clrscr::line_text#5 c
 zp[2]:4 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 clrscr::line_cols#5 clrscr::line_cols#1 ]
 zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
 reg byte x [ memset::c#4 ]
+zp[2]:22 [ rand_state ]
 zp[1]:13 [ conio_cursor_x ]
 zp[1]:8 [ conio_cursor_y ]
 zp[2]:11 [ conio_line_text ]
@@ -2550,7 +2571,7 @@ zp[2]:6 [ memset::end#0 memcpy::src_end#0 ]
 
 
 FINAL ASSEMBLER
-Score: 14546
+Score: 14554
 
   // File Comments
 // Tests printf function call rewriting
@@ -2571,6 +2592,8 @@ Score: 14546
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // The random state variable
+  .label rand_state = $16
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $d
@@ -2584,35 +2607,40 @@ Score: 14546
   // __start
 __start: {
     // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // __ma char conio_cursor_x = 0
-    // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
-    lda #0
+    // [2] conio_cursor_x = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_x
     // __ma char conio_cursor_y = 0
-    // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
+    // [3] conio_cursor_y = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_y
     // __ma char *conio_line_text = CONIO_SCREEN_TEXT
-    // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+    // [4] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
     // __ma char *conio_line_color = CONIO_SCREEN_COLORS
-    // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+    // [5] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
     lda #>COLORRAM
     sta.z conio_line_color+1
     // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
-    // [5] call conio_c64_init
+    // [6] call conio_c64_init
     jsr conio_c64_init
-    // [6] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // [7] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [7] call main
-    // [27] phi from __start::@1 to main [phi:__start::@1->main]
+    // [8] call main
+    // [28] phi from __start::@1 to main [phi:__start::@1->main]
     jsr main
     // __start::@return
-    // [8] return 
+    // [9] return 
     rts
 }
   // conio_c64_init
@@ -2621,28 +2649,28 @@ conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
     // char line = *BASIC_CURSOR_LINE
-    // [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
+    // [10] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
     ldx.z BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
-    // [10] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuxx_lt_vbuc1_then_la1 
+    // [11] if(conio_c64_init::line#0<$19) goto conio_c64_init::@2 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19
     bcc __b1
-    // [12] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
-    // [12] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuxx=vbuc1 
+    // [13] phi from conio_c64_init to conio_c64_init::@1 [phi:conio_c64_init->conio_c64_init::@1]
+    // [13] phi conio_c64_init::line#2 = $19-1 [phi:conio_c64_init->conio_c64_init::@1#0] -- vbuxx=vbuc1 
     ldx #$19-1
-    // [11] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
+    // [12] phi from conio_c64_init to conio_c64_init::@2 [phi:conio_c64_init->conio_c64_init::@2]
     // conio_c64_init::@2
-    // [12] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
-    // [12] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
+    // [13] phi from conio_c64_init::@2 to conio_c64_init::@1 [phi:conio_c64_init::@2->conio_c64_init::@1]
+    // [13] phi conio_c64_init::line#2 = conio_c64_init::line#0 [phi:conio_c64_init::@2->conio_c64_init::@1#0] -- register_copy 
     // conio_c64_init::@1
   __b1:
     // gotoxy(0, line)
-    // [13] gotoxy::y#2 = conio_c64_init::line#2
-    // [14] call gotoxy
+    // [14] gotoxy::y#2 = conio_c64_init::line#2
+    // [15] call gotoxy
     jsr gotoxy
     // conio_c64_init::@return
     // }
-    // [15] return 
+    // [16] return 
     rts
 }
   // cputc
@@ -2651,70 +2679,70 @@ conio_c64_init: {
 // void cputc(__register(A) char c)
 cputc: {
     .const OFFSET_STACK_C = 0
-    // [16] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
+    // [17] cputc::c#0 = stackidx(char,cputc::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_C,x
     // if(c=='\n')
-    // [17] if(cputc::c#0==' ') goto cputc::@1 -- vbuaa_eq_vbuc1_then_la1 
+    // [18] if(cputc::c#0==' ') goto cputc::@1 -- vbuaa_eq_vbuc1_then_la1 
     cmp #'\n'
     beq __b1
     // cputc::@2
     // conio_line_text[conio_cursor_x] = c
-    // [18] conio_line_text[conio_cursor_x] = cputc::c#0 -- pbuz1_derefidx_vbuz2=vbuaa 
+    // [19] conio_line_text[conio_cursor_x] = cputc::c#0 -- pbuz1_derefidx_vbuz2=vbuaa 
     ldy.z conio_cursor_x
     sta (conio_line_text),y
     // conio_line_color[conio_cursor_x] = conio_textcolor
-    // [19] conio_line_color[conio_cursor_x] = LIGHT_BLUE -- pbuz1_derefidx_vbuz2=vbuc1 
+    // [20] conio_line_color[conio_cursor_x] = LIGHT_BLUE -- pbuz1_derefidx_vbuz2=vbuc1 
     lda #LIGHT_BLUE
     sta (conio_line_color),y
     // if(++conio_cursor_x==CONIO_WIDTH)
-    // [20] conio_cursor_x = ++ conio_cursor_x -- vbuz1=_inc_vbuz1 
+    // [21] conio_cursor_x = ++ conio_cursor_x -- vbuz1=_inc_vbuz1 
     inc.z conio_cursor_x
-    // [21] if(conio_cursor_x!=$28) goto cputc::@return -- vbuz1_neq_vbuc1_then_la1 
+    // [22] if(conio_cursor_x!=$28) goto cputc::@return -- vbuz1_neq_vbuc1_then_la1 
     lda #$28
     cmp.z conio_cursor_x
     bne __breturn
-    // [22] phi from cputc::@2 to cputc::@3 [phi:cputc::@2->cputc::@3]
+    // [23] phi from cputc::@2 to cputc::@3 [phi:cputc::@2->cputc::@3]
     // cputc::@3
     // cputln()
-    // [23] call cputln
+    // [24] call cputln
     jsr cputln
     // cputc::@return
   __breturn:
     // }
-    // [24] return 
+    // [25] return 
     rts
-    // [25] phi from cputc to cputc::@1 [phi:cputc->cputc::@1]
+    // [26] phi from cputc to cputc::@1 [phi:cputc->cputc::@1]
     // cputc::@1
   __b1:
     // cputln()
-    // [26] call cputln
+    // [27] call cputln
     jsr cputln
     rts
 }
   // main
 main: {
     // clrscr()
-    // [28] call clrscr
-    // [54] phi from main to clrscr [phi:main->clrscr]
+    // [29] call clrscr
+    // [55] phi from main to clrscr [phi:main->clrscr]
     jsr clrscr
-    // [29] phi from main to main::@1 [phi:main->main::@1]
+    // [30] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
     // printf("Lone 1\n")
-    // [30] call printf_str
-    // [70] phi from main::@1 to printf_str [phi:main::@1->printf_str]
-    // [70] phi printf_str::s#4 = main::s [phi:main::@1->printf_str#0] -- pbuz1=pbuc1 
+    // [31] call printf_str
+    // [71] phi from main::@1 to printf_str [phi:main::@1->printf_str]
+    // [71] phi printf_str::s#4 = main::s [phi:main::@1->printf_str#0] -- pbuz1=pbuc1 
     lda #<s
     sta.z printf_str.s
     lda #>s
     sta.z printf_str.s+1
     jsr printf_str
-    // [31] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+    // [32] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
     // main::@2
     // printf("Lone 2\n")
-    // [32] call printf_str
-    // [70] phi from main::@2 to printf_str [phi:main::@2->printf_str]
-    // [70] phi printf_str::s#4 = main::s1 [phi:main::@2->printf_str#0] -- pbuz1=pbuc1 
+    // [33] call printf_str
+    // [71] phi from main::@2 to printf_str [phi:main::@2->printf_str]
+    // [71] phi printf_str::s#4 = main::s1 [phi:main::@2->printf_str#0] -- pbuz1=pbuc1 
     lda #<s1
     sta.z printf_str.s
     lda #>s1
@@ -2722,7 +2750,7 @@ main: {
     jsr printf_str
     // main::@return
     // }
-    // [33] return 
+    // [34] return 
     rts
   .segment Data
     s: .text @"Lone 1\n"
@@ -2743,33 +2771,33 @@ gotoxy: {
     .label __8 = $12
     .label __9 = $10
     // if(y>CONIO_HEIGHT)
-    // [34] if(gotoxy::y#2<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
+    // [35] if(gotoxy::y#2<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19+1
     bcc __b2
-    // [36] phi from gotoxy to gotoxy::@1 [phi:gotoxy->gotoxy::@1]
-    // [36] phi gotoxy::y#4 = 0 [phi:gotoxy->gotoxy::@1#0] -- vbuxx=vbuc1 
+    // [37] phi from gotoxy to gotoxy::@1 [phi:gotoxy->gotoxy::@1]
+    // [37] phi gotoxy::y#4 = 0 [phi:gotoxy->gotoxy::@1#0] -- vbuxx=vbuc1 
     ldx #0
-    // [35] phi from gotoxy to gotoxy::@3 [phi:gotoxy->gotoxy::@3]
+    // [36] phi from gotoxy to gotoxy::@3 [phi:gotoxy->gotoxy::@3]
     // gotoxy::@3
-    // [36] phi from gotoxy::@3 to gotoxy::@1 [phi:gotoxy::@3->gotoxy::@1]
-    // [36] phi gotoxy::y#4 = gotoxy::y#2 [phi:gotoxy::@3->gotoxy::@1#0] -- register_copy 
+    // [37] phi from gotoxy::@3 to gotoxy::@1 [phi:gotoxy::@3->gotoxy::@1]
+    // [37] phi gotoxy::y#4 = gotoxy::y#2 [phi:gotoxy::@3->gotoxy::@1#0] -- register_copy 
     // gotoxy::@1
     // gotoxy::@2
   __b2:
     // conio_cursor_x = x
-    // [37] conio_cursor_x = gotoxy::x#2 -- vbuz1=vbuc1 
+    // [38] conio_cursor_x = gotoxy::x#2 -- vbuz1=vbuc1 
     lda #x
     sta.z conio_cursor_x
     // conio_cursor_y = y
-    // [38] conio_cursor_y = gotoxy::y#4 -- vbuz1=vbuxx 
+    // [39] conio_cursor_y = gotoxy::y#4 -- vbuz1=vbuxx 
     stx.z conio_cursor_y
     // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
-    // [39] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
+    // [40] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
     txa
     sta.z __7
     lda #0
     sta.z __7+1
-    // [40] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
+    // [41] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __7
     asl
     sta.z __8
@@ -2778,7 +2806,7 @@ gotoxy: {
     sta.z __8+1
     asl.z __8
     rol.z __8+1
-    // [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
+    // [42] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
     lda.z __9
     adc.z __8
@@ -2786,7 +2814,7 @@ gotoxy: {
     lda.z __9+1
     adc.z __8+1
     sta.z __9+1
-    // [42] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
+    // [43] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
@@ -2794,7 +2822,7 @@ gotoxy: {
     asl.z line_offset
     rol.z line_offset+1
     // CONIO_SCREEN_TEXT + line_offset
-    // [43] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz2 
+    // [44] gotoxy::$5 = DEFAULT_SCREEN + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
@@ -2803,13 +2831,13 @@ gotoxy: {
     adc #>DEFAULT_SCREEN
     sta.z __5+1
     // conio_line_text = CONIO_SCREEN_TEXT + line_offset
-    // [44] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
+    // [45] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
     lda.z __5
     sta.z conio_line_text
     lda.z __5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    // [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
+    // [46] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z __6
     clc
     adc #<COLORRAM
@@ -2818,21 +2846,21 @@ gotoxy: {
     adc #>COLORRAM
     sta.z __6+1
     // conio_line_color = CONIO_SCREEN_COLORS + line_offset
-    // [46] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
+    // [47] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
     lda.z __6
     sta.z conio_line_color
     lda.z __6+1
     sta.z conio_line_color+1
     // gotoxy::@return
     // }
-    // [47] return 
+    // [48] return 
     rts
 }
   // cputln
 // Print a newline
 cputln: {
     // conio_line_text +=  CONIO_WIDTH
-    // [48] conio_line_text = conio_line_text + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [49] conio_line_text = conio_line_text + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z conio_line_text
@@ -2841,7 +2869,7 @@ cputln: {
     inc.z conio_line_text+1
   !:
     // conio_line_color += CONIO_WIDTH
-    // [49] conio_line_color = conio_line_color + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [50] conio_line_color = conio_line_color + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z conio_line_color
@@ -2850,18 +2878,18 @@ cputln: {
     inc.z conio_line_color+1
   !:
     // conio_cursor_x = 0
-    // [50] conio_cursor_x = 0 -- vbuz1=vbuc1 
+    // [51] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
     // conio_cursor_y++;
-    // [51] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
+    // [52] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
     inc.z conio_cursor_y
     // cscroll()
-    // [52] call cscroll
+    // [53] call cscroll
     jsr cscroll
     // cputln::@return
     // }
-    // [53] return 
+    // [54] return 
     rts
 }
   // clrscr
@@ -2869,62 +2897,62 @@ cputln: {
 clrscr: {
     .label line_text = $e
     .label line_cols = 4
-    // [55] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
-    // [55] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
+    // [56] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
+    // [56] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z line_cols
     lda #>COLORRAM
     sta.z line_cols+1
-    // [55] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
+    // [56] phi clrscr::line_text#5 = DEFAULT_SCREEN [phi:clrscr->clrscr::@1#1] -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z line_text
     lda #>DEFAULT_SCREEN
     sta.z line_text+1
-    // [55] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
+    // [56] phi clrscr::l#2 = 0 [phi:clrscr->clrscr::@1#2] -- vbuxx=vbuc1 
     ldx #0
     // clrscr::@1
   __b1:
     // for( char l=0;l<CONIO_HEIGHT; l++ )
-    // [56] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
+    // [57] if(clrscr::l#2<$19) goto clrscr::@3 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19
     bcc __b2
     // clrscr::@2
     // conio_cursor_x = 0
-    // [57] conio_cursor_x = 0 -- vbuz1=vbuc1 
+    // [58] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
     // conio_cursor_y = 0
-    // [58] conio_cursor_y = 0 -- vbuz1=vbuc1 
+    // [59] conio_cursor_y = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_y
     // conio_line_text = CONIO_SCREEN_TEXT
-    // [59] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
+    // [60] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
     // conio_line_color = CONIO_SCREEN_COLORS
-    // [60] conio_line_color = COLORRAM -- pbuz1=pbuc1 
+    // [61] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
     lda #>COLORRAM
     sta.z conio_line_color+1
     // clrscr::@return
     // }
-    // [61] return 
+    // [62] return 
     rts
-    // [62] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
+    // [63] phi from clrscr::@1 to clrscr::@3 [phi:clrscr::@1->clrscr::@3]
   __b2:
-    // [62] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
+    // [63] phi clrscr::c#2 = 0 [phi:clrscr::@1->clrscr::@3#0] -- vbuyy=vbuc1 
     ldy #0
     // clrscr::@3
   __b3:
     // for( char c=0;c<CONIO_WIDTH; c++ )
-    // [63] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
+    // [64] if(clrscr::c#2<$28) goto clrscr::@4 -- vbuyy_lt_vbuc1_then_la1 
     cpy #$28
     bcc __b4
     // clrscr::@5
     // line_text += CONIO_WIDTH
-    // [64] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [65] clrscr::line_text#1 = clrscr::line_text#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z line_text
@@ -2933,7 +2961,7 @@ clrscr: {
     inc.z line_text+1
   !:
     // line_cols += CONIO_WIDTH
-    // [65] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [66] clrscr::line_cols#1 = clrscr::line_cols#5 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z line_cols
@@ -2942,28 +2970,28 @@ clrscr: {
     inc.z line_cols+1
   !:
     // for( char l=0;l<CONIO_HEIGHT; l++ )
-    // [66] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
+    // [67] clrscr::l#1 = ++ clrscr::l#2 -- vbuxx=_inc_vbuxx 
     inx
-    // [55] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
-    // [55] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
-    // [55] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
-    // [55] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
+    // [56] phi from clrscr::@5 to clrscr::@1 [phi:clrscr::@5->clrscr::@1]
+    // [56] phi clrscr::line_cols#5 = clrscr::line_cols#1 [phi:clrscr::@5->clrscr::@1#0] -- register_copy 
+    // [56] phi clrscr::line_text#5 = clrscr::line_text#1 [phi:clrscr::@5->clrscr::@1#1] -- register_copy 
+    // [56] phi clrscr::l#2 = clrscr::l#1 [phi:clrscr::@5->clrscr::@1#2] -- register_copy 
     jmp __b1
     // clrscr::@4
   __b4:
     // line_text[c] = ' '
-    // [67] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
+    // [68] clrscr::line_text#5[clrscr::c#2] = ' ' -- pbuz1_derefidx_vbuyy=vbuc1 
     lda #' '
     sta (line_text),y
     // line_cols[c] = conio_textcolor
-    // [68] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE -- pbuz1_derefidx_vbuyy=vbuc1 
+    // [69] clrscr::line_cols#5[clrscr::c#2] = LIGHT_BLUE -- pbuz1_derefidx_vbuyy=vbuc1 
     lda #LIGHT_BLUE
     sta (line_cols),y
     // for( char c=0;c<CONIO_WIDTH; c++ )
-    // [69] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
+    // [70] clrscr::c#1 = ++ clrscr::c#2 -- vbuyy=_inc_vbuyy 
     iny
-    // [62] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
-    // [62] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
+    // [63] phi from clrscr::@4 to clrscr::@3 [phi:clrscr::@4->clrscr::@3]
+    // [63] phi clrscr::c#2 = clrscr::c#1 [phi:clrscr::@4->clrscr::@3#0] -- register_copy 
     jmp __b3
 }
   // printf_str
@@ -2971,32 +2999,32 @@ clrscr: {
 // void printf_str(void (*putc)(char), __zp($e) const char *s)
 printf_str: {
     .label s = $e
-    // [71] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
-    // [71] phi printf_str::s#3 = printf_str::s#4 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
+    // [72] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
+    // [72] phi printf_str::s#3 = printf_str::s#4 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
     // printf_str::@1
   __b1:
     // while(c=*s++)
-    // [72] printf_str::c#1 = *printf_str::s#3 -- vbuaa=_deref_pbuz1 
+    // [73] printf_str::c#1 = *printf_str::s#3 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (s),y
-    // [73] printf_str::s#0 = ++ printf_str::s#3 -- pbuz1=_inc_pbuz1 
+    // [74] printf_str::s#0 = ++ printf_str::s#3 -- pbuz1=_inc_pbuz1 
     inc.z s
     bne !+
     inc.z s+1
   !:
-    // [74] if(0!=printf_str::c#1) goto printf_str::@2 -- 0_neq_vbuaa_then_la1 
+    // [75] if(0!=printf_str::c#1) goto printf_str::@2 -- 0_neq_vbuaa_then_la1 
     cmp #0
     bne __b2
     // printf_str::@return
     // }
-    // [75] return 
+    // [76] return 
     rts
     // printf_str::@2
   __b2:
     // putc(c)
-    // [76] stackpush(char) = printf_str::c#1 -- _stackpushbyte_=vbuaa 
+    // [77] stackpush(char) = printf_str::c#1 -- _stackpushbyte_=vbuaa 
     pha
-    // [77] callexecute cputc  -- call_vprc1 
+    // [78] callexecute cputc  -- call_vprc1 
     jsr cputc
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
@@ -3006,63 +3034,63 @@ printf_str: {
 // Scroll the entire screen if the cursor is beyond the last line
 cscroll: {
     // if(conio_cursor_y==CONIO_HEIGHT)
-    // [79] if(conio_cursor_y!=$19) goto cscroll::@return -- vbuz1_neq_vbuc1_then_la1 
+    // [80] if(conio_cursor_y!=$19) goto cscroll::@return -- vbuz1_neq_vbuc1_then_la1 
     lda #$19
     cmp.z conio_cursor_y
     bne __breturn
-    // [80] phi from cscroll to cscroll::@1 [phi:cscroll->cscroll::@1]
+    // [81] phi from cscroll to cscroll::@1 [phi:cscroll->cscroll::@1]
     // cscroll::@1
     // memcpy(CONIO_SCREEN_TEXT, CONIO_SCREEN_TEXT+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
-    // [81] call memcpy
-    // [92] phi from cscroll::@1 to memcpy [phi:cscroll::@1->memcpy]
-    // [92] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@1->memcpy#0] -- pvoz1=pvoc1 
+    // [82] call memcpy
+    // [93] phi from cscroll::@1 to memcpy [phi:cscroll::@1->memcpy]
+    // [93] phi memcpy::destination#2 = (void *)DEFAULT_SCREEN [phi:cscroll::@1->memcpy#0] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN
     sta.z memcpy.destination
     lda #>DEFAULT_SCREEN
     sta.z memcpy.destination+1
-    // [92] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- pvoz1=pvoc1 
+    // [93] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$28
     sta.z memcpy.source
     lda #>DEFAULT_SCREEN+$28
     sta.z memcpy.source+1
     jsr memcpy
-    // [82] phi from cscroll::@1 to cscroll::@2 [phi:cscroll::@1->cscroll::@2]
+    // [83] phi from cscroll::@1 to cscroll::@2 [phi:cscroll::@1->cscroll::@2]
     // cscroll::@2
     // memcpy(CONIO_SCREEN_COLORS, CONIO_SCREEN_COLORS+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
-    // [83] call memcpy
-    // [92] phi from cscroll::@2 to memcpy [phi:cscroll::@2->memcpy]
-    // [92] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@2->memcpy#0] -- pvoz1=pvoc1 
+    // [84] call memcpy
+    // [93] phi from cscroll::@2 to memcpy [phi:cscroll::@2->memcpy]
+    // [93] phi memcpy::destination#2 = (void *)COLORRAM [phi:cscroll::@2->memcpy#0] -- pvoz1=pvoc1 
     lda #<COLORRAM
     sta.z memcpy.destination
     lda #>COLORRAM
     sta.z memcpy.destination+1
-    // [92] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- pvoz1=pvoc1 
+    // [93] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$28
     sta.z memcpy.source
     lda #>COLORRAM+$28
     sta.z memcpy.source+1
     jsr memcpy
-    // [84] phi from cscroll::@2 to cscroll::@3 [phi:cscroll::@2->cscroll::@3]
+    // [85] phi from cscroll::@2 to cscroll::@3 [phi:cscroll::@2->cscroll::@3]
     // cscroll::@3
     // memset(CONIO_SCREEN_TEXT+CONIO_BYTES-CONIO_WIDTH, ' ', CONIO_WIDTH)
-    // [85] call memset
-    // [102] phi from cscroll::@3 to memset [phi:cscroll::@3->memset]
-    // [102] phi memset::c#4 = ' ' [phi:cscroll::@3->memset#0] -- vbuxx=vbuc1 
+    // [86] call memset
+    // [103] phi from cscroll::@3 to memset [phi:cscroll::@3->memset]
+    // [103] phi memset::c#4 = ' ' [phi:cscroll::@3->memset#0] -- vbuxx=vbuc1 
     ldx #' '
-    // [102] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- pvoz1=pvoc1 
+    // [103] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$19*$28-$28
     sta.z memset.str
     lda #>DEFAULT_SCREEN+$19*$28-$28
     sta.z memset.str+1
     jsr memset
-    // [86] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
+    // [87] phi from cscroll::@3 to cscroll::@4 [phi:cscroll::@3->cscroll::@4]
     // cscroll::@4
     // memset(CONIO_SCREEN_COLORS+CONIO_BYTES-CONIO_WIDTH, conio_textcolor, CONIO_WIDTH)
-    // [87] call memset
-    // [102] phi from cscroll::@4 to memset [phi:cscroll::@4->memset]
-    // [102] phi memset::c#4 = LIGHT_BLUE [phi:cscroll::@4->memset#0] -- vbuxx=vbuc1 
+    // [88] call memset
+    // [103] phi from cscroll::@4 to memset [phi:cscroll::@4->memset]
+    // [103] phi memset::c#4 = LIGHT_BLUE [phi:cscroll::@4->memset#0] -- vbuxx=vbuc1 
     ldx #LIGHT_BLUE
-    // [102] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- pvoz1=pvoc1 
+    // [103] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$19*$28-$28
     sta.z memset.str
     lda #>COLORRAM+$19*$28-$28
@@ -3070,7 +3098,7 @@ cscroll: {
     jsr memset
     // cscroll::@5
     // conio_line_text -= CONIO_WIDTH
-    // [88] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
+    // [89] conio_line_text = conio_line_text - $28 -- pbuz1=pbuz1_minus_vbuc1 
     sec
     lda.z conio_line_text
     sbc #$28
@@ -3079,7 +3107,7 @@ cscroll: {
     sbc #0
     sta.z conio_line_text+1
     // conio_line_color -= CONIO_WIDTH
-    // [89] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
+    // [90] conio_line_color = conio_line_color - $28 -- pbuz1=pbuz1_minus_vbuc1 
     sec
     lda.z conio_line_color
     sbc #$28
@@ -3088,12 +3116,12 @@ cscroll: {
     sbc #0
     sta.z conio_line_color+1
     // conio_cursor_y--;
-    // [90] conio_cursor_y = -- conio_cursor_y -- vbuz1=_dec_vbuz1 
+    // [91] conio_cursor_y = -- conio_cursor_y -- vbuz1=_dec_vbuz1 
     dec.z conio_cursor_y
     // cscroll::@return
   __breturn:
     // }
-    // [91] return 
+    // [92] return 
     rts
 }
   // memcpy
@@ -3107,7 +3135,7 @@ memcpy: {
     .label source = 4
     .label destination = 2
     // char* src_end = (char*)source+num
-    // [93] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
+    // [94] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
     lda.z source
     clc
     adc #<$19*$28-$28
@@ -3115,15 +3143,15 @@ memcpy: {
     lda.z source+1
     adc #>$19*$28-$28
     sta.z src_end+1
-    // [94] memcpy::src#4 = (char *)memcpy::source#2
-    // [95] memcpy::dst#4 = (char *)memcpy::destination#2
-    // [96] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
-    // [96] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
-    // [96] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
+    // [95] memcpy::src#4 = (char *)memcpy::source#2
+    // [96] memcpy::dst#4 = (char *)memcpy::destination#2
+    // [97] phi from memcpy memcpy::@2 to memcpy::@1 [phi:memcpy/memcpy::@2->memcpy::@1]
+    // [97] phi memcpy::dst#2 = memcpy::dst#4 [phi:memcpy/memcpy::@2->memcpy::@1#0] -- register_copy 
+    // [97] phi memcpy::src#2 = memcpy::src#4 [phi:memcpy/memcpy::@2->memcpy::@1#1] -- register_copy 
     // memcpy::@1
   __b1:
     // while(src!=src_end)
-    // [97] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
+    // [98] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuz2_then_la1 
     lda.z src+1
     cmp.z src_end+1
     bne __b2
@@ -3132,22 +3160,22 @@ memcpy: {
     bne __b2
     // memcpy::@return
     // }
-    // [98] return 
+    // [99] return 
     rts
     // memcpy::@2
   __b2:
     // *dst++ = *src++
-    // [99] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
+    // [100] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
     lda (src),y
     sta (dst),y
     // *dst++ = *src++;
-    // [100] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
+    // [101] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [101] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
+    // [102] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
     inc.z src
     bne !+
     inc.z src+1
@@ -3163,7 +3191,7 @@ memset: {
     .label str = 2
     // memset::@1
     // char* end = (char*)str + num
-    // [103] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
+    // [104] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z str
@@ -3171,13 +3199,13 @@ memset: {
     lda #0
     adc.z str+1
     sta.z end+1
-    // [104] memset::dst#4 = (char *)memset::str#3
-    // [105] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
-    // [105] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
+    // [105] memset::dst#4 = (char *)memset::str#3
+    // [106] phi from memset::@1 memset::@3 to memset::@2 [phi:memset::@1/memset::@3->memset::@2]
+    // [106] phi memset::dst#2 = memset::dst#4 [phi:memset::@1/memset::@3->memset::@2#0] -- register_copy 
     // memset::@2
   __b2:
     // for(char* dst = str; dst!=end; dst++)
-    // [106] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
+    // [107] if(memset::dst#2!=memset::end#0) goto memset::@3 -- pbuz1_neq_pbuz2_then_la1 
     lda.z dst+1
     cmp.z end+1
     bne __b3
@@ -3186,17 +3214,17 @@ memset: {
     bne __b3
     // memset::@return
     // }
-    // [107] return 
+    // [108] return 
     rts
     // memset::@3
   __b3:
     // *dst = c
-    // [108] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
+    // [109] *memset::dst#2 = memset::c#4 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
     sta (dst),y
     // for(char* dst = str; dst!=end; dst++)
-    // [109] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+    // [110] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1

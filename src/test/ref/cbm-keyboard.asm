@@ -19,6 +19,8 @@
   .label DEFAULT_SCREEN = $400
   /// Default address of the chargen font (mixed case)
   .label DEFAULT_FONT_MIXED = $1800
+  // The random state variable
+  .label rand_state = $1e
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $13
@@ -30,8 +32,12 @@
   .label conio_line_color = $a
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // __ma char conio_cursor_x = 0
-    lda #0
     sta.z conio_cursor_x
     // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
@@ -820,3 +826,9 @@ printf_padding: {
   RADIX_HEXADECIMAL_VALUES_CHAR: .byte $10
   // Buffer used for stringified number being printed
   printf_buffer: .fill SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER, 0
+  /// The capacity of the buffer (n passed to snprintf())
+  /// Used to hold state while printing
+  __snprintf_capacity: .word 0
+  // The number of chars that would have been filled when printing without capacity. Grows even after size>capacity.
+  /// Used to hold state while printing
+  __snprintf_size: .word 0

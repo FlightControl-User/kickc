@@ -10,8 +10,28 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label du = 2
-    .label ds = 6
+    .label bu = 2
+    .label bs = 3
+    .label wu = 4
+    .label ws = 6
+    .label du = $a
+    .label ds = $e
+    .label ptr = 8
+    // volatile unsigned char bu = 7
+    lda #7
+    sta.z bu
+    // volatile signed char bs = 7
+    sta.z bs
+    // volatile unsigned int wu = 20000
+    lda #<$4e20
+    sta.z wu
+    lda #>$4e20
+    sta.z wu+1
+    // volatile signed int ws = -177
+    lda #<-$b1
+    sta.z ws
+    lda #>-$b1
+    sta.z ws+1
     // volatile unsigned long du = 2000000
     lda #<$1e8480
     sta.z du
@@ -30,8 +50,11 @@ main: {
     sta.z ds+2
     lda #>-$39a4f1>>$10
     sta.z ds+3
+    // char * volatile ptr = (char*)0x0000
+    lda #<0
+    sta.z ptr
+    sta.z ptr+1
     // SCREEN[i++] = BYTE3(17)
-    lda #0
     sta SCREEN
     // SCREEN[i++] = BYTE3(377)
     sta SCREEN+1

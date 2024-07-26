@@ -10,6 +10,8 @@ CONTROL FLOW GRAPH SSA
 void main()
 main: scope:[main]  from __start
   main::idx#0 = 0
+  main::b = 0
+  main::w = 0
   main::$0 = sizeof  0
   main::$17 = (char)main::$0
   main::$1 = '0' + main::$17
@@ -99,6 +101,7 @@ char main::$5
 unsigned int main::$7
 char main::$8
 unsigned int main::$9
+__loadstore volatile char main::b
 char main::idx
 char main::idx#0
 char main::idx#1
@@ -111,11 +114,12 @@ char main::idx#6
 char main::idx#7
 char main::idx#8
 char main::idx#9
+__loadstore volatile unsigned int main::w
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
-Constant right-side identified [1] main::$0 = sizeof  0
-Constant right-side identified [22] main::$9 = sizeof  $43ff
+Constant right-side identified [3] main::$0 = sizeof  0
+Constant right-side identified [24] main::$9 = sizeof  $43ff
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#0 = 0
 Constant main::$0 = sizeof 0
@@ -136,9 +140,9 @@ Constant main::$22 = (char)main::$11
 Constant main::$23 = (char)main::$13
 Constant main::$24 = (char)main::$15
 Successful SSA optimization Pass2ConstantIdentification
-Simplifying expression containing zero SCREEN in [4] SCREEN[main::idx#0] = main::$1
+Simplifying expression containing zero SCREEN in [6] SCREEN[main::idx#0] = main::$1
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused variable main::idx#10 and assignment [25] main::idx#10 = ++ main::idx#9
+Eliminating unused variable main::idx#10 and assignment [27] main::idx#10 = ++ main::idx#9
 Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -148,15 +152,15 @@ Successful SSA optimization PassNEliminateEmptyStart
 Resolving sizeof() sizeof 0
 Resolving sizeof() sizeof $43ff
 Successful SSA optimization PassNSizeOfSimplification
-Constant right-side identified [0] main::$1 = '0' + main::$17
-Constant right-side identified [2] main::idx#1 = ++ main::idx#0
-Constant right-side identified [3] main::$3 = '0' + main::$18
-Constant right-side identified [6] main::$5 = '0' + main::$19
-Constant right-side identified [9] main::$8 = '0' + main::$20
-Constant right-side identified [13] main::$10 = '0' + main::$21
-Constant right-side identified [16] main::$12 = '0' + main::$22
-Constant right-side identified [20] main::$14 = '0' + main::$23
-Constant right-side identified [23] main::$16 = '0' + main::$24
+Constant right-side identified [2] main::$1 = '0' + main::$17
+Constant right-side identified [4] main::idx#1 = ++ main::idx#0
+Constant right-side identified [5] main::$3 = '0' + main::$18
+Constant right-side identified [8] main::$5 = '0' + main::$19
+Constant right-side identified [11] main::$8 = '0' + main::$20
+Constant right-side identified [15] main::$10 = '0' + main::$21
+Constant right-side identified [18] main::$12 = '0' + main::$22
+Constant right-side identified [22] main::$14 = '0' + main::$23
+Constant right-side identified [25] main::$16 = '0' + main::$24
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::$1 = '0'+main::$17
 Constant main::idx#1 = ++main::idx#0
@@ -168,35 +172,35 @@ Constant main::$12 = '0'+main::$22
 Constant main::$14 = '0'+main::$23
 Constant main::$16 = '0'+main::$24
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [2] main::idx#2 = ++ main::idx#1
+Constant right-side identified [4] main::idx#2 = ++ main::idx#1
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#2 = ++main::idx#1
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [3] main::idx#3 = ++ main::idx#2
+Constant right-side identified [5] main::idx#3 = ++ main::idx#2
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#3 = ++main::idx#2
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [4] main::idx#4 = ++ main::idx#3
+Constant right-side identified [6] main::idx#4 = ++ main::idx#3
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#4 = ++main::idx#3
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [4] main::idx#5 = ++ main::idx#4
+Constant right-side identified [6] main::idx#5 = ++ main::idx#4
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#5 = ++main::idx#4
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [5] main::idx#6 = ++ main::idx#5
+Constant right-side identified [7] main::idx#6 = ++ main::idx#5
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#6 = ++main::idx#5
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [6] main::idx#7 = ++ main::idx#6
+Constant right-side identified [8] main::idx#7 = ++ main::idx#6
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#7 = ++main::idx#6
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [6] main::idx#8 = ++ main::idx#7
+Constant right-side identified [8] main::idx#8 = ++ main::idx#7
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#8 = ++main::idx#7
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [7] main::idx#9 = ++ main::idx#8
+Constant right-side identified [9] main::idx#9 = ++ main::idx#8
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::idx#9 = ++main::idx#8
 Successful SSA optimization Pass2ConstantIdentification
@@ -289,42 +293,58 @@ FINAL CONTROL FLOW GRAPH
 
 void main()
 main: scope:[main]  from
-  [0] *SCREEN = '0'+SIZEOF_NUMBER
-  [1] *(SCREEN+1) = '0'+SIZEOF_CHAR
-  [2] *(SCREEN+2) = '0'+SIZEOF_CHAR
-  [3] *(SCREEN+3) = '0'+SIZEOF_NUMBER
-  [4] *(SCREEN+5) = '0'+SIZEOF_NUMBER
-  [5] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT
-  [6] *(SCREEN+8) = '0'+SIZEOF_POINTER
-  [7] *(SCREEN+9) = '0'+SIZEOF_POINTER
+  [0] main::b = 0
+  [1] main::w = 0
+  [2] *SCREEN = '0'+SIZEOF_NUMBER
+  [3] *(SCREEN+1) = '0'+SIZEOF_CHAR
+  [4] *(SCREEN+2) = '0'+SIZEOF_CHAR
+  [5] *(SCREEN+3) = '0'+SIZEOF_NUMBER
+  [6] *(SCREEN+5) = '0'+SIZEOF_NUMBER
+  [7] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT
+  [8] *(SCREEN+8) = '0'+SIZEOF_POINTER
+  [9] *(SCREEN+9) = '0'+SIZEOF_POINTER
   to:main::@return
 main::@return: scope:[main]  from main
-  [8] return 
+  [10] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
 void main()
+__loadstore volatile char main::b // 20.0
 char main::idx
+__loadstore volatile unsigned int main::w // 20.0
 
 Initial phi equivalence classes
+Added variable main::b to live range equivalence class [ main::b ]
+Added variable main::w to live range equivalence class [ main::w ]
 Complete equivalence classes
+[ main::b ]
+[ main::w ]
+Allocated zp[1]:2 [ main::b ]
+Allocated zp[2]:3 [ main::w ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] *SCREEN = '0'+SIZEOF_NUMBER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [1] *(SCREEN+1) = '0'+SIZEOF_CHAR [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] *(SCREEN+2) = '0'+SIZEOF_CHAR [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] *(SCREEN+3) = '0'+SIZEOF_NUMBER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [4] *(SCREEN+5) = '0'+SIZEOF_NUMBER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [5] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *(SCREEN+8) = '0'+SIZEOF_POINTER [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [7] *(SCREEN+9) = '0'+SIZEOF_POINTER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [0] main::b = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] main::w = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] *SCREEN = '0'+SIZEOF_NUMBER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [3] *(SCREEN+1) = '0'+SIZEOF_CHAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [4] *(SCREEN+2) = '0'+SIZEOF_CHAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] *(SCREEN+3) = '0'+SIZEOF_NUMBER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *(SCREEN+5) = '0'+SIZEOF_NUMBER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [8] *(SCREEN+8) = '0'+SIZEOF_POINTER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [9] *(SCREEN+9) = '0'+SIZEOF_POINTER [ ] (  [ ] { }  ) always clobbers reg byte a 
+Potential registers zp[1]:2 [ main::b ] : zp[1]:2 , 
+Potential registers zp[2]:3 [ main::w ] : zp[2]:3 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 
+Uplift Scope [main] 20: zp[1]:2 [ main::b ] 20: zp[2]:3 [ main::w ] 
 Uplift Scope [] 
 
-Uplifting [main] best 57 combination 
-Uplifting [] best 57 combination 
+Uplifting [main] best 72 combination zp[1]:2 [ main::b ] zp[2]:3 [ main::w ] 
+Uplifting [] best 72 combination 
+Attempting to uplift remaining variables inzp[1]:2 [ main::b ]
+Uplifting [main] best 72 combination zp[1]:2 [ main::b ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -347,34 +367,45 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    // [0] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+    .label b = 2
+    .label w = 3
+    // [0] main::b = 0 -- vbuz1=vbuc1 
+    // Simple types
+    lda #0
+    sta.z b
+    // [1] main::w = 0 -- vwuz1=vwuc1 
+    lda #<0
+    sta.z w
+    lda #>0
+    sta.z w+1
+    // [2] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN
-    // [1] *(SCREEN+1) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+    // [3] *(SCREEN+1) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_CHAR
     sta SCREEN+1
-    // [2] *(SCREEN+2) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+    // [4] *(SCREEN+2) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_CHAR
     sta SCREEN+2
-    // [3] *(SCREEN+3) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+    // [5] *(SCREEN+3) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN+3
-    // [4] *(SCREEN+5) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+    // [6] *(SCREEN+5) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN+5
-    // [5] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
+    // [7] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_UNSIGNED_INT
     sta SCREEN+6
-    // [6] *(SCREEN+8) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+    // [8] *(SCREEN+8) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_POINTER
     sta SCREEN+8
-    // [7] *(SCREEN+9) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+    // [9] *(SCREEN+9) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_POINTER
     sta SCREEN+9
     jmp __breturn
     // main::@return
   __breturn:
-    // [8] return 
+    // [10] return 
     rts
 }
   // File Data
@@ -382,6 +413,8 @@ main: {
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction lda #<0
+Removing instruction lda #>0
 Removing instruction lda #'0'+SIZEOF_CHAR
 Removing instruction lda #'0'+SIZEOF_NUMBER
 Removing instruction lda #'0'+SIZEOF_POINTER
@@ -396,12 +429,16 @@ __constant char SIZEOF_NUMBER = -1
 __constant char SIZEOF_POINTER = 2
 __constant char SIZEOF_UNSIGNED_INT = 2
 void main()
+__loadstore volatile char main::b // zp[1]:2 20.0
 char main::idx
+__loadstore volatile unsigned int main::w // zp[2]:3 20.0
 
+zp[1]:2 [ main::b ]
+zp[2]:3 [ main::w ]
 
 
 FINAL ASSEMBLER
-Score: 48
+Score: 59
 
   // File Comments
 // Tests the sizeof() operator on values/expressions
@@ -423,38 +460,49 @@ Score: 48
 .segment Code
   // main
 main: {
+    .label b = 2
+    .label w = 3
+    // volatile byte b = 0
+    // [0] main::b = 0 -- vbuz1=vbuc1 
+    // Simple types
+    lda #0
+    sta.z b
+    // volatile word w = 0
+    // [1] main::w = 0 -- vwuz1=vwuc1 
+    sta.z w
+    sta.z w+1
     // SCREEN[idx++] = '0'+(char)sizeof(0)
-    // [0] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+    // [2] *SCREEN = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN
     // SCREEN[idx++] = '0'+(char)sizeof(idx)
-    // [1] *(SCREEN+1) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+    // [3] *(SCREEN+1) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_CHAR
     sta SCREEN+1
     // SCREEN[idx++] = '0'+(char)sizeof(b)
-    // [2] *(SCREEN+2) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+    // [4] *(SCREEN+2) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+2
     // SCREEN[idx++] = '0'+(char)sizeof(b*2)
-    // [3] *(SCREEN+3) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+    // [5] *(SCREEN+3) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN+3
     // SCREEN[idx++] = '0'+(char)sizeof($43ff)
-    // [4] *(SCREEN+5) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
+    // [6] *(SCREEN+5) = '0'+SIZEOF_NUMBER -- _deref_pbuc1=vbuc2 
     sta SCREEN+5
     // SCREEN[idx++] = '0'+(char)sizeof(w)
-    // [5] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
+    // [7] *(SCREEN+6) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_UNSIGNED_INT
     sta SCREEN+6
     // SCREEN[idx++] = '0'+(char)sizeof(bp)
-    // [6] *(SCREEN+8) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+    // [8] *(SCREEN+8) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
     lda #'0'+SIZEOF_POINTER
     sta SCREEN+8
     // SCREEN[idx++] = '0'+(char)sizeof(wp)
-    // [7] *(SCREEN+9) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+    // [9] *(SCREEN+9) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
     sta SCREEN+9
     // main::@return
     // }
-    // [8] return 
+    // [10] return 
     rts
 }
   // File Data

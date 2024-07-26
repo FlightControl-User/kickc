@@ -98,8 +98,9 @@ char print_uchar::b#0 // reg byte x 2002.0
 char print_uchar::b#1 // reg byte x 202.0
 char print_uchar::b#2 // reg byte x 202.0
 char print_uchar::b#3 // reg byte x 5301.25
-__loadstore volatile unsigned int psp1 // zp[2]:14 0.5909090909090909
-__loadstore volatile unsigned int psp2 // zp[2]:12 0.6190476190476191
+__loadstore volatile unsigned int psp1 // zp[2]:16 0.5909090909090909
+__loadstore volatile unsigned int psp2 // zp[2]:14 0.6190476190476191
+__loadstore volatile unsigned int rand_state // zp[2]:12 20.0
 __loadstore volatile signed char xr // zp[1]:10 167.16666666666669
 __loadstore volatile signed char yr // zp[1]:11 111.44444444444446
 __loadstore volatile signed char zr // zp[1]:8 1003.0
@@ -111,11 +112,12 @@ reg byte x [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0
 zp[2]:4 [ print_line_cursor#12 print_line_cursor#0 memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ]
 reg byte a [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ]
 zp[2]:2 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ]
+zp[2]:12 [ rand_state ]
 zp[1]:10 [ xr ]
 zp[1]:11 [ yr ]
 zp[1]:8 [ zr ]
-zp[2]:14 [ psp1 ]
-zp[2]:12 [ psp2 ]
+zp[2]:16 [ psp1 ]
+zp[2]:14 [ psp2 ]
 zp[1]:9 [ mulf_init::val#0 ]
 reg byte x [ mulf_init::$2 ]
 reg byte x [ mulf_init::$6 ]

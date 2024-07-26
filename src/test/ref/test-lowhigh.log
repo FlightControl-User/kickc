@@ -362,6 +362,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#0 = (char *)$400
   print_line_cursor#7 = print_screen#0
   print_char_cursor#31 = print_line_cursor#7
@@ -647,6 +648,7 @@ unsigned long print_ulong::dw
 unsigned long print_ulong::dw#0
 unsigned long print_ulong::dw#1
 unsigned long print_ulong::dw#2
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#10 + $28
 Adding number conversion cast (unumber) 4 in print_uchar::$0 = print_uchar::b#6 >> 4
@@ -813,13 +815,6 @@ if() condition always false - eliminating [45] if(memset::num#0<=0) goto memset:
 Successful SSA optimization Pass2ConstantIfs
 Eliminating unused constant memset::return#0
 Successful SSA optimization PassNEliminateUnusedVars
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
 Constant right-side identified [29] memset::end#0 = memset::$4 + memset::num#0
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant memset::end#0 = memset::$4+memset::num#0
@@ -848,6 +843,9 @@ Finalized unsigned number type (char) $a
 Finalized unsigned number type (char) $10
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting print_ln::@3(between print_ln::@1 and print_ln::@1)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@16
@@ -861,50 +859,52 @@ Adding NOP phi() at start of memset
 Adding NOP phi() at start of memset::@2
 Adding NOP phi() at start of memset::@1
 CALL GRAPH
-Calls in [main] to print_cls:1 print_ulong:13 print_char:15 print_uint:19 print_char:21 print_uint:25 print_char:27 print_uchar:31 print_char:33 print_uchar:37 print_char:39 print_uchar:43 print_char:45 print_uchar:49 print_ln:51 
-Calls in [print_cls] to memset:57 
-Calls in [print_ulong] to print_uint:63 print_uint:67 
-Calls in [print_uint] to print_uchar:78 print_uchar:82 
-Calls in [print_uchar] to print_char:90 print_char:95 
+Calls in [__start] to main:3 
+Calls in [main] to print_cls:7 print_ulong:19 print_char:21 print_uint:25 print_char:27 print_uint:31 print_char:33 print_uchar:37 print_char:39 print_uchar:43 print_char:45 print_uchar:49 print_char:51 print_uchar:55 print_ln:57 
+Calls in [print_cls] to memset:63 
+Calls in [print_ulong] to print_uint:69 print_uint:73 
+Calls in [print_uint] to print_uchar:84 print_uchar:88 
+Calls in [print_uchar] to print_char:96 print_char:101 
 
 Created 11 initial phi equivalence classes
-Coalesced [14] print_char_cursor#87 = print_char_cursor#11
-Coalesced [17] print_uint::w#6 = print_uint::w#2
-Coalesced [18] print_char_cursor#74 = print_char_cursor#11
-Coalesced (already) [20] print_char_cursor#88 = print_char_cursor#11
-Coalesced [23] print_uint::w#7 = print_uint::w#3
-Coalesced (already) [24] print_char_cursor#75 = print_char_cursor#11
-Coalesced (already) [26] print_char_cursor#89 = print_char_cursor#11
-Coalesced [29] print_uchar::b#11 = print_uchar::b#2
-Coalesced [30] print_char_cursor#81 = print_char_cursor#11
-Coalesced (already) [32] print_char_cursor#84 = print_char_cursor#11
-Coalesced [35] print_uchar::b#8 = print_uchar::b#3
-Coalesced (already) [36] print_char_cursor#78 = print_char_cursor#11
-Coalesced (already) [38] print_char_cursor#85 = print_char_cursor#11
-Coalesced [41] print_uchar::b#9 = print_uchar::b#4
-Coalesced (already) [42] print_char_cursor#79 = print_char_cursor#11
-Coalesced (already) [44] print_char_cursor#86 = print_char_cursor#11
-Coalesced [47] print_uchar::b#10 = print_uchar::b#5
-Coalesced (already) [48] print_char_cursor#80 = print_char_cursor#11
-Coalesced [53] main::dw#18 = main::dw#1
-Not coalescing [54] print_line_cursor#39 = print_line_cursor#0
-Coalesced [55] print_char_cursor#92 = print_line_cursor#0
-Coalesced [61] print_uint::w#8 = print_uint::w#0
-Not coalescing [62] print_char_cursor#76 = print_char_cursor#30
-Coalesced [65] print_uint::w#9 = print_uint::w#1
-Coalesced (already) [66] print_char_cursor#77 = print_char_cursor#11
-Coalesced [76] print_uchar::b#12 = print_uchar::b#0
-Coalesced (already) [77] print_char_cursor#82 = print_char_cursor#67
-Coalesced [80] print_uchar::b#13 = print_uchar::b#1
-Coalesced (already) [81] print_char_cursor#83 = print_char_cursor#11
-Coalesced [88] print_char::ch#9 = print_char::ch#0
-Coalesced (already) [89] print_char_cursor#90 = print_char_cursor#69
-Coalesced [93] print_char::ch#10 = print_char::ch#1
-Coalesced (already) [94] print_char_cursor#91 = print_char_cursor#11
-Coalesced [98] print_line_cursor#37 = print_line_cursor#16
-Not coalescing [104] print_line_cursor#38 = print_line_cursor#0
-Coalesced [113] memset::dst#4 = memset::dst#1
+Coalesced [20] print_char_cursor#87 = print_char_cursor#11
+Coalesced [23] print_uint::w#6 = print_uint::w#2
+Coalesced [24] print_char_cursor#74 = print_char_cursor#11
+Coalesced (already) [26] print_char_cursor#88 = print_char_cursor#11
+Coalesced [29] print_uint::w#7 = print_uint::w#3
+Coalesced (already) [30] print_char_cursor#75 = print_char_cursor#11
+Coalesced (already) [32] print_char_cursor#89 = print_char_cursor#11
+Coalesced [35] print_uchar::b#11 = print_uchar::b#2
+Coalesced [36] print_char_cursor#81 = print_char_cursor#11
+Coalesced (already) [38] print_char_cursor#84 = print_char_cursor#11
+Coalesced [41] print_uchar::b#8 = print_uchar::b#3
+Coalesced (already) [42] print_char_cursor#78 = print_char_cursor#11
+Coalesced (already) [44] print_char_cursor#85 = print_char_cursor#11
+Coalesced [47] print_uchar::b#9 = print_uchar::b#4
+Coalesced (already) [48] print_char_cursor#79 = print_char_cursor#11
+Coalesced (already) [50] print_char_cursor#86 = print_char_cursor#11
+Coalesced [53] print_uchar::b#10 = print_uchar::b#5
+Coalesced (already) [54] print_char_cursor#80 = print_char_cursor#11
+Coalesced [59] main::dw#18 = main::dw#1
+Not coalescing [60] print_line_cursor#39 = print_line_cursor#0
+Coalesced [61] print_char_cursor#92 = print_line_cursor#0
+Coalesced [67] print_uint::w#8 = print_uint::w#0
+Not coalescing [68] print_char_cursor#76 = print_char_cursor#30
+Coalesced [71] print_uint::w#9 = print_uint::w#1
+Coalesced (already) [72] print_char_cursor#77 = print_char_cursor#11
+Coalesced [82] print_uchar::b#12 = print_uchar::b#0
+Coalesced (already) [83] print_char_cursor#82 = print_char_cursor#67
+Coalesced [86] print_uchar::b#13 = print_uchar::b#1
+Coalesced (already) [87] print_char_cursor#83 = print_char_cursor#11
+Coalesced [94] print_char::ch#9 = print_char::ch#0
+Coalesced (already) [95] print_char_cursor#90 = print_char_cursor#69
+Coalesced [99] print_char::ch#10 = print_char::ch#1
+Coalesced (already) [100] print_char_cursor#91 = print_char_cursor#11
+Coalesced [104] print_line_cursor#37 = print_line_cursor#16
+Not coalescing [110] print_line_cursor#38 = print_line_cursor#0
+Coalesced [119] memset::dst#4 = memset::dst#1
 Coalesced down to 8 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@3
 Culled Empty Block label print_cls::@1
 Culled Empty Block label print_ulong::@2
@@ -930,6 +930,8 @@ Renumbering block main::@14 to main::@13
 Renumbering block main::@15 to main::@14
 Renumbering block main::@16 to main::@15
 Renumbering block main::@17 to main::@16
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@5
@@ -944,249 +946,266 @@ Adding NOP phi() at start of memset
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call print_cls
-  to:main::@1
-main::@1: scope:[main]  from main main::@16
-  [2] print_char_cursor#30 = phi( main::@16/print_line_cursor#0, main/print_screen#0 )
-  [2] print_line_cursor#16 = phi( main::@16/print_line_cursor#39, main/print_screen#0 )
-  [2] main::dw#10 = phi( main::@16/main::dw#1, main/$12345678 )
-  [3] if(main::dw#10!=$12345690) goto main::@2
-  to:main::@return
-main::@return: scope:[main]  from main::@1
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
   [4] return 
   to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call print_cls
+  to:main::@1
+main::@1: scope:[main]  from main main::@16
+  [7] print_char_cursor#30 = phi( main::@16/print_line_cursor#0, main/print_screen#0 )
+  [7] print_line_cursor#16 = phi( main::@16/print_line_cursor#39, main/print_screen#0 )
+  [7] main::dw#10 = phi( main::@16/main::dw#1, main/$12345678 )
+  [8] if(main::dw#10!=$12345690) goto main::@2
+  to:main::@return
+main::@return: scope:[main]  from main::@1
+  [9] return 
+  to:@return
 main::@2: scope:[main]  from main::@1
-  [5] main::$3 = word1  main::dw#10
-  [6] main::$28 = main::$3 + $1111
-  [7] main::dw2#1 = main::dw#10 word1= main::$28
-  [8] main::$6 = word0  main::dw#10
-  [9] main::$29 = main::$6 + $1111
-  [10] main::dw2#10 = main::dw2#1 word0= main::$29
-  [11] print_ulong::dw#0 = main::dw2#10
-  [12] call print_ulong
+  [10] main::$3 = word1  main::dw#10
+  [11] main::$28 = main::$3 + $1111
+  [12] main::dw2#1 = main::dw#10 word1= main::$28
+  [13] main::$6 = word0  main::dw#10
+  [14] main::$29 = main::$6 + $1111
+  [15] main::dw2#10 = main::dw2#1 word0= main::$29
+  [16] print_ulong::dw#0 = main::dw2#10
+  [17] call print_ulong
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [13] phi()
-  [14] call print_char
+  [18] phi()
+  [19] call print_char
   to:main::@4
 main::@4: scope:[main]  from main::@3
-  [15] print_uint::w#2 = word1  main::dw2#10
-  [16] call print_uint
+  [20] print_uint::w#2 = word1  main::dw2#10
+  [21] call print_uint
   to:main::@5
 main::@5: scope:[main]  from main::@4
-  [17] phi()
-  [18] call print_char
+  [22] phi()
+  [23] call print_char
   to:main::@6
 main::@6: scope:[main]  from main::@5
-  [19] print_uint::w#3 = word0  main::dw2#10
-  [20] call print_uint
+  [24] print_uint::w#3 = word0  main::dw2#10
+  [25] call print_uint
   to:main::@7
 main::@7: scope:[main]  from main::@6
-  [21] phi()
-  [22] call print_char
+  [26] phi()
+  [27] call print_char
   to:main::@8
 main::@8: scope:[main]  from main::@7
-  [23] print_uchar::b#2 = byte3  main::dw2#10
-  [24] call print_uchar
+  [28] print_uchar::b#2 = byte3  main::dw2#10
+  [29] call print_uchar
   to:main::@9
 main::@9: scope:[main]  from main::@8
-  [25] phi()
-  [26] call print_char
+  [30] phi()
+  [31] call print_char
   to:main::@10
 main::@10: scope:[main]  from main::@9
-  [27] print_uchar::b#3 = byte2  main::dw2#10
-  [28] call print_uchar
+  [32] print_uchar::b#3 = byte2  main::dw2#10
+  [33] call print_uchar
   to:main::@11
 main::@11: scope:[main]  from main::@10
-  [29] phi()
-  [30] call print_char
+  [34] phi()
+  [35] call print_char
   to:main::@12
 main::@12: scope:[main]  from main::@11
-  [31] print_uchar::b#4 = byte1  main::dw2#10
-  [32] call print_uchar
+  [36] print_uchar::b#4 = byte1  main::dw2#10
+  [37] call print_uchar
   to:main::@13
 main::@13: scope:[main]  from main::@12
-  [33] phi()
-  [34] call print_char
+  [38] phi()
+  [39] call print_char
   to:main::@14
 main::@14: scope:[main]  from main::@13
-  [35] print_uchar::b#5 = byte0  main::dw2#10
-  [36] call print_uchar
+  [40] print_uchar::b#5 = byte0  main::dw2#10
+  [41] call print_uchar
   to:main::@15
 main::@15: scope:[main]  from main::@14
-  [37] phi()
-  [38] call print_ln
+  [42] phi()
+  [43] call print_ln
   to:main::@16
 main::@16: scope:[main]  from main::@15
-  [39] main::dw#1 = ++ main::dw#10
-  [40] print_line_cursor#39 = print_line_cursor#0
+  [44] main::dw#1 = ++ main::dw#10
+  [45] print_line_cursor#39 = print_line_cursor#0
   to:main::@1
 
 void print_cls()
 print_cls: scope:[print_cls]  from main
-  [41] phi()
-  [42] call memset
+  [46] phi()
+  [47] call memset
   to:print_cls::@return
 print_cls::@return: scope:[print_cls]  from print_cls
-  [43] return 
+  [48] return 
   to:@return
 
 void print_ulong(unsigned long dw)
 print_ulong: scope:[print_ulong]  from main::@2
-  [44] print_uint::w#0 = word1  print_ulong::dw#0
-  [45] print_char_cursor#76 = print_char_cursor#30
-  [46] call print_uint
+  [49] print_uint::w#0 = word1  print_ulong::dw#0
+  [50] print_char_cursor#76 = print_char_cursor#30
+  [51] call print_uint
   to:print_ulong::@1
 print_ulong::@1: scope:[print_ulong]  from print_ulong
-  [47] print_uint::w#1 = word0  print_ulong::dw#0
-  [48] call print_uint
+  [52] print_uint::w#1 = word0  print_ulong::dw#0
+  [53] call print_uint
   to:print_ulong::@return
 print_ulong::@return: scope:[print_ulong]  from print_ulong::@1
-  [49] return 
+  [54] return 
   to:@return
 
 void print_char(char ch)
 print_char: scope:[print_char]  from main::@11 main::@13 main::@3 main::@5 main::@7 main::@9 print_uchar print_uchar::@1
-  [50] print_char_cursor#45 = phi( main::@9/print_char_cursor#11, main::@11/print_char_cursor#11, main::@13/print_char_cursor#11, main::@3/print_char_cursor#11, main::@5/print_char_cursor#11, main::@7/print_char_cursor#11, print_uchar/print_char_cursor#69, print_uchar::@1/print_char_cursor#11 )
-  [50] print_char::ch#8 = phi( main::@9/' ', main::@11/' ', main::@13/' ', main::@3/' ', main::@5/' ', main::@7/' ', print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
-  [51] *print_char_cursor#45 = print_char::ch#8
-  [52] print_char_cursor#11 = ++ print_char_cursor#45
+  [55] print_char_cursor#45 = phi( main::@9/print_char_cursor#11, main::@11/print_char_cursor#11, main::@13/print_char_cursor#11, main::@3/print_char_cursor#11, main::@5/print_char_cursor#11, main::@7/print_char_cursor#11, print_uchar/print_char_cursor#69, print_uchar::@1/print_char_cursor#11 )
+  [55] print_char::ch#8 = phi( main::@9/' ', main::@11/' ', main::@13/' ', main::@3/' ', main::@5/' ', main::@7/' ', print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
+  [56] *print_char_cursor#45 = print_char::ch#8
+  [57] print_char_cursor#11 = ++ print_char_cursor#45
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [53] return 
+  [58] return 
   to:@return
 
 void print_uint(unsigned int w)
 print_uint: scope:[print_uint]  from main::@4 main::@6 print_ulong print_ulong::@1
-  [54] print_char_cursor#67 = phi( main::@4/print_char_cursor#11, main::@6/print_char_cursor#11, print_ulong/print_char_cursor#76, print_ulong::@1/print_char_cursor#11 )
-  [54] print_uint::w#4 = phi( main::@4/print_uint::w#2, main::@6/print_uint::w#3, print_ulong/print_uint::w#0, print_ulong::@1/print_uint::w#1 )
-  [55] print_uchar::b#0 = byte1  print_uint::w#4
-  [56] call print_uchar
+  [59] print_char_cursor#67 = phi( main::@4/print_char_cursor#11, main::@6/print_char_cursor#11, print_ulong/print_char_cursor#76, print_ulong::@1/print_char_cursor#11 )
+  [59] print_uint::w#4 = phi( main::@4/print_uint::w#2, main::@6/print_uint::w#3, print_ulong/print_uint::w#0, print_ulong::@1/print_uint::w#1 )
+  [60] print_uchar::b#0 = byte1  print_uint::w#4
+  [61] call print_uchar
   to:print_uint::@1
 print_uint::@1: scope:[print_uint]  from print_uint
-  [57] print_uchar::b#1 = byte0  print_uint::w#4
-  [58] call print_uchar
+  [62] print_uchar::b#1 = byte0  print_uint::w#4
+  [63] call print_uchar
   to:print_uint::@return
 print_uint::@return: scope:[print_uint]  from print_uint::@1
-  [59] return 
+  [64] return 
   to:@return
 
 void print_uchar(char b)
 print_uchar: scope:[print_uchar]  from main::@10 main::@12 main::@14 main::@8 print_uint print_uint::@1
-  [60] print_char_cursor#69 = phi( main::@10/print_char_cursor#11, main::@12/print_char_cursor#11, main::@14/print_char_cursor#11, main::@8/print_char_cursor#11, print_uint/print_char_cursor#67, print_uint::@1/print_char_cursor#11 )
-  [60] print_uchar::b#6 = phi( main::@10/print_uchar::b#3, main::@12/print_uchar::b#4, main::@14/print_uchar::b#5, main::@8/print_uchar::b#2, print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
-  [61] print_uchar::$0 = print_uchar::b#6 >> 4
-  [62] print_char::ch#0 = print_hextab[print_uchar::$0]
-  [63] call print_char
+  [65] print_char_cursor#69 = phi( main::@10/print_char_cursor#11, main::@12/print_char_cursor#11, main::@14/print_char_cursor#11, main::@8/print_char_cursor#11, print_uint/print_char_cursor#67, print_uint::@1/print_char_cursor#11 )
+  [65] print_uchar::b#6 = phi( main::@10/print_uchar::b#3, main::@12/print_uchar::b#4, main::@14/print_uchar::b#5, main::@8/print_uchar::b#2, print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
+  [66] print_uchar::$0 = print_uchar::b#6 >> 4
+  [67] print_char::ch#0 = print_hextab[print_uchar::$0]
+  [68] call print_char
   to:print_uchar::@1
 print_uchar::@1: scope:[print_uchar]  from print_uchar
-  [64] print_uchar::$2 = print_uchar::b#6 & $f
-  [65] print_char::ch#1 = print_hextab[print_uchar::$2]
-  [66] call print_char
+  [69] print_uchar::$2 = print_uchar::b#6 & $f
+  [70] print_char::ch#1 = print_hextab[print_uchar::$2]
+  [71] call print_char
   to:print_uchar::@return
 print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
-  [67] return 
+  [72] return 
   to:@return
 
 void print_ln()
 print_ln: scope:[print_ln]  from main::@15
-  [68] phi()
+  [73] phi()
   to:print_ln::@1
 print_ln::@1: scope:[print_ln]  from print_ln print_ln::@2
-  [69] print_line_cursor#10 = phi( print_ln/print_line_cursor#16, print_ln::@2/print_line_cursor#38 )
-  [70] print_line_cursor#0 = print_line_cursor#10 + $28
-  [71] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2
+  [74] print_line_cursor#10 = phi( print_ln/print_line_cursor#16, print_ln::@2/print_line_cursor#38 )
+  [75] print_line_cursor#0 = print_line_cursor#10 + $28
+  [76] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2
   to:print_ln::@return
 print_ln::@return: scope:[print_ln]  from print_ln::@1
-  [72] return 
+  [77] return 
   to:@return
 print_ln::@2: scope:[print_ln]  from print_ln::@1
-  [73] print_line_cursor#38 = print_line_cursor#0
+  [78] print_line_cursor#38 = print_line_cursor#0
   to:print_ln::@1
 
 void * memset(void *str , char c , unsigned int num)
 memset: scope:[memset]  from print_cls
-  [74] phi()
+  [79] phi()
   to:memset::@1
 memset::@1: scope:[memset]  from memset memset::@2
-  [75] memset::dst#2 = phi( memset/(char *)memset::str#0, memset::@2/memset::dst#1 )
-  [76] if(memset::dst#2!=memset::end#0) goto memset::@2
+  [80] memset::dst#2 = phi( memset/(char *)memset::str#0, memset::@2/memset::dst#1 )
+  [81] if(memset::dst#2!=memset::end#0) goto memset::@2
   to:memset::@return
 memset::@return: scope:[memset]  from memset::@1
-  [77] return 
+  [82] return 
   to:@return
 memset::@2: scope:[memset]  from memset::@1
-  [78] *memset::dst#2 = memset::c#0
-  [79] memset::dst#1 = ++ memset::dst#2
+  [83] *memset::dst#2 = memset::c#0
+  [84] memset::dst#1 = ++ memset::dst#2
   to:memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 void main()
-unsigned int main::$28 // 22.0
-unsigned int main::$29 // 22.0
-unsigned int main::$3 // 22.0
-unsigned int main::$6 // 22.0
+unsigned int main::$28 // 202.0
+unsigned int main::$29 // 202.0
+unsigned int main::$3 // 202.0
+unsigned int main::$6 // 202.0
 unsigned long main::dw
-unsigned long main::dw#1 // 11.0
-unsigned long main::dw#10 // 1.8333333333333335
+unsigned long main::dw#1 // 101.0
+unsigned long main::dw#10 // 16.833333333333332
 unsigned long main::dw2
-unsigned long main::dw2#1 // 7.333333333333333
-unsigned long main::dw2#10 // 3.52
+unsigned long main::dw2#1 // 67.33333333333333
+unsigned long main::dw2#10 // 32.32
 void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
-char *memset::dst#1 // 2002.0
-char *memset::dst#2 // 1334.6666666666667
+char *memset::dst#1 // 20002.0
+char *memset::dst#2 // 13334.666666666666
 char *memset::end
 unsigned int memset::num
 void *memset::return
 void *memset::str
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // 20002.0
-char print_char::ch#1 // 20002.0
-char print_char::ch#8 // 120003.0
+char print_char::ch#0 // 200002.0
+char print_char::ch#1 // 200002.0
+char print_char::ch#8 // 1200003.0
 char *print_char_cursor
-char *print_char_cursor#11 // 2635.5869565217386
-char *print_char_cursor#30 // 11.2
-char *print_char_cursor#45 // 110035.0
-char *print_char_cursor#67 // 612.5
-char *print_char_cursor#69 // 4015.6666666666656
-char *print_char_cursor#76 // 202.0
+char *print_char_cursor#11 // 26352.54347826086
+char *print_char_cursor#30 // 110.19999999999999
+char *print_char_cursor#45 // 1100305.0
+char *print_char_cursor#67 // 6102.5
+char *print_char_cursor#69 // 40135.66666666665
+char *print_char_cursor#76 // 2002.0
 void print_cls()
 char *print_line_cursor
-char *print_line_cursor#0 // 5004.166666666666
-char *print_line_cursor#10 // 20103.0
-char *print_line_cursor#16 // 3.1111111111111107
-char *print_line_cursor#38 // 20002.0
-char *print_line_cursor#39 // 22.0
+char *print_line_cursor#0 // 50034.16666666666
+char *print_line_cursor#10 // 201003.0
+char *print_line_cursor#16 // 30.611111111111114
+char *print_line_cursor#38 // 200002.0
+char *print_line_cursor#39 // 202.0
 void print_ln()
 char *print_screen
 void print_uchar(char b)
-char print_uchar::$0 // 20002.0
-char print_uchar::$2 // 20002.0
+char print_uchar::$0 // 200002.0
+char print_uchar::$2 // 200002.0
 char print_uchar::b
-char print_uchar::b#0 // 2002.0
-char print_uchar::b#1 // 2002.0
-char print_uchar::b#2 // 22.0
-char print_uchar::b#3 // 22.0
-char print_uchar::b#4 // 22.0
-char print_uchar::b#5 // 22.0
-char print_uchar::b#6 // 5512.0
+char print_uchar::b#0 // 20002.0
+char print_uchar::b#1 // 20002.0
+char print_uchar::b#2 // 202.0
+char print_uchar::b#3 // 202.0
+char print_uchar::b#4 // 202.0
+char print_uchar::b#5 // 202.0
+char print_uchar::b#6 // 55102.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // 101.0
-unsigned int print_uint::w#1 // 202.0
-unsigned int print_uint::w#2 // 22.0
-unsigned int print_uint::w#3 // 22.0
-unsigned int print_uint::w#4 // 742.0
+unsigned int print_uint::w#0 // 1001.0
+unsigned int print_uint::w#1 // 2002.0
+unsigned int print_uint::w#2 // 202.0
+unsigned int print_uint::w#3 // 202.0
+unsigned int print_uint::w#4 // 7402.0
 void print_ulong(unsigned long dw)
 unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // 53.25
+unsigned long print_ulong::dw#0 // 525.75
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ main::dw#10 main::dw#1 ]
@@ -1197,6 +1216,7 @@ Initial phi equivalence classes
 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ]
 [ memset::dst#2 memset::dst#1 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable main::$3 to live range equivalence class [ main::$3 ]
 Added variable main::$28 to live range equivalence class [ main::$28 ]
 Added variable main::dw2#1 to live range equivalence class [ main::dw2#1 ]
@@ -1215,6 +1235,7 @@ Complete equivalence classes
 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ]
 [ memset::dst#2 memset::dst#1 ]
+[ rand_state ]
 [ main::$3 ]
 [ main::$28 ]
 [ main::dw2#1 ]
@@ -1241,53 +1262,56 @@ Allocated zp[2]:26 [ main::$29 ]
 Allocated zp[4]:28 [ main::dw#10 main::dw#1 ]
 Allocated zp[4]:32 [ main::dw2#1 ]
 Allocated zp[4]:36 [ main::dw2#10 ]
+Allocated zp[2]:40 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [3] if(main::dw#10!=$12345690) goto main::@2 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
-Statement [5] main::$3 = word1  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [6] main::$28 = main::$3 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [7] main::dw2#1 = main::dw#10 word1= main::$28 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [8] main::$6 = word0  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [9] main::$29 = main::$6 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [10] main::dw2#10 = main::dw2#1 word0= main::$29 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [11] print_ulong::dw#0 = main::dw2#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [15] print_uint::w#2 = word1  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] (  [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
-Statement [19] print_uint::w#3 = word0  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] (  [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
-Statement [40] print_line_cursor#39 = print_line_cursor#0 [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] (  [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
-Statement [44] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] ( print_ulong:12 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
-Statement [45] print_char_cursor#76 = print_char_cursor#30 [ print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] ( print_ulong:12 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
-Statement [47] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#11 ] ( print_ulong:12 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#1 print_char_cursor#11 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
-Statement [51] *print_char_cursor#45 = print_char::ch#8 [ print_char_cursor#45 ] ( print_char:14 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:18 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:22 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:26 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:30 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:34 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_uchar:24::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:28::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:32::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:36::print_char:63 [ main::dw#10 print_line_cursor#16 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:24::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:28::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:32::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:36::print_char:66 [ main::dw#10 print_line_cursor#16 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  print_ulong:12::print_uint:48::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte y 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [8] if(main::dw#10!=$12345690) goto main::@2 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
+Statement [10] main::$3 = word1  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [11] main::$28 = main::$3 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [12] main::dw2#1 = main::dw#10 word1= main::$28 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [13] main::$6 = word0  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [14] main::$29 = main::$6 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [15] main::dw2#10 = main::dw2#1 word0= main::$29 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [16] print_ulong::dw#0 = main::dw2#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [20] print_uint::w#2 = word1  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] ( main:3 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
+Statement [24] print_uint::w#3 = word0  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] ( main:3 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
+Statement [45] print_line_cursor#39 = print_line_cursor#0 [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] ( main:3 [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [49] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] ( main:3::print_ulong:17 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
+Statement [50] print_char_cursor#76 = print_char_cursor#30 [ print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] ( main:3::print_ulong:17 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
+Statement [52] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#11 ] ( main:3::print_ulong:17 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#1 print_char_cursor#11 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
+Statement [56] *print_char_cursor#45 = print_char::ch#8 [ print_char_cursor#45 ] ( main:3::print_char:19 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:23 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:27 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:31 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:35 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:39 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_uchar:29::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:33::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:37::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:41::print_char:68 [ main::dw#10 print_line_cursor#16 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:29::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:33::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:37::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:41::print_char:71 [ main::dw#10 print_line_cursor#16 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:9 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [61] print_uchar::$0 = print_uchar::b#6 >> 4 [ print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] ( print_uchar:24 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:28 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:32 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:36 [ main::dw#10 print_line_cursor#16 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  ) always clobbers reg byte a 
+Statement [66] print_uchar::$0 = print_uchar::b#6 >> 4 [ print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] ( main:3::print_uchar:29 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:33 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:37 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:41 [ main::dw#10 print_line_cursor#16 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:9 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [64] print_uchar::$2 = print_uchar::b#6 & $f [ print_char_cursor#11 print_uchar::$2 ] ( print_uchar:24 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:28 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:32 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:36 [ main::dw#10 print_line_cursor#16 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  print_ulong:12::print_uint:48::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte a 
-Statement [70] print_line_cursor#0 = print_line_cursor#10 + $28 [ print_line_cursor#0 print_char_cursor#11 ] ( print_ln:38 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
-Statement [71] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 [ print_line_cursor#0 print_char_cursor#11 ] ( print_ln:38 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
-Statement [73] print_line_cursor#38 = print_line_cursor#0 [ print_char_cursor#11 print_line_cursor#38 ] ( print_ln:38 [ main::dw#10 print_char_cursor#11 print_line_cursor#38 ] { }  ) always clobbers reg byte a 
-Statement [76] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( print_cls:1::memset:42 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [78] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( print_cls:1::memset:42 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [3] if(main::dw#10!=$12345690) goto main::@2 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
-Statement [5] main::$3 = word1  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [6] main::$28 = main::$3 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [7] main::dw2#1 = main::dw#10 word1= main::$28 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [8] main::$6 = word0  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [9] main::$29 = main::$6 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [10] main::dw2#10 = main::dw2#1 word0= main::$29 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [11] print_ulong::dw#0 = main::dw2#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] (  [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
-Statement [15] print_uint::w#2 = word1  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] (  [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
-Statement [19] print_uint::w#3 = word0  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] (  [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
-Statement [40] print_line_cursor#39 = print_line_cursor#0 [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] (  [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
-Statement [44] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] ( print_ulong:12 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
-Statement [45] print_char_cursor#76 = print_char_cursor#30 [ print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] ( print_ulong:12 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
-Statement [47] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#11 ] ( print_ulong:12 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#1 print_char_cursor#11 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
-Statement [51] *print_char_cursor#45 = print_char::ch#8 [ print_char_cursor#45 ] ( print_char:14 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:18 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:22 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:26 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:30 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_char:34 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  print_uchar:24::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:28::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:32::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:36::print_char:63 [ main::dw#10 print_line_cursor#16 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:56::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58::print_char:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:24::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:28::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:32::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:36::print_char:66 [ main::dw#10 print_line_cursor#16 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  print_ulong:12::print_uint:48::print_uchar:56::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58::print_char:66 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte y 
-Statement [61] print_uchar::$0 = print_uchar::b#6 >> 4 [ print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] ( print_uchar:24 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:28 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:32 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uchar:36 [ main::dw#10 print_line_cursor#16 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:16::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_uint:20::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  ) always clobbers reg byte a 
-Statement [64] print_uchar::$2 = print_uchar::b#6 & $f [ print_char_cursor#11 print_uchar::$2 ] ( print_uchar:24 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:28 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:32 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uchar:36 [ main::dw#10 print_line_cursor#16 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  print_ulong:12::print_uint:48::print_uchar:56 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:16::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_uint:20::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:46::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  print_ulong:12::print_uint:48::print_uchar:58 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte a 
-Statement [70] print_line_cursor#0 = print_line_cursor#10 + $28 [ print_line_cursor#0 print_char_cursor#11 ] ( print_ln:38 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
-Statement [71] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 [ print_line_cursor#0 print_char_cursor#11 ] ( print_ln:38 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
-Statement [73] print_line_cursor#38 = print_line_cursor#0 [ print_char_cursor#11 print_line_cursor#38 ] ( print_ln:38 [ main::dw#10 print_char_cursor#11 print_line_cursor#38 ] { }  ) always clobbers reg byte a 
-Statement [76] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( print_cls:1::memset:42 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [78] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( print_cls:1::memset:42 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [69] print_uchar::$2 = print_uchar::b#6 & $f [ print_char_cursor#11 print_uchar::$2 ] ( main:3::print_uchar:29 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:33 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:37 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:41 [ main::dw#10 print_line_cursor#16 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte a 
+Statement [75] print_line_cursor#0 = print_line_cursor#10 + $28 [ print_line_cursor#0 print_char_cursor#11 ] ( main:3::print_ln:43 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
+Statement [76] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 [ print_line_cursor#0 print_char_cursor#11 ] ( main:3::print_ln:43 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
+Statement [78] print_line_cursor#38 = print_line_cursor#0 [ print_char_cursor#11 print_line_cursor#38 ] ( main:3::print_ln:43 [ main::dw#10 print_char_cursor#11 print_line_cursor#38 ] { }  ) always clobbers reg byte a 
+Statement [81] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( main:3::print_cls:6::memset:47 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [83] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( main:3::print_cls:6::memset:47 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [8] if(main::dw#10!=$12345690) goto main::@2 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
+Statement [10] main::$3 = word1  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$3 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [11] main::$28 = main::$3 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::$28 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [12] main::dw2#1 = main::dw#10 word1= main::$28 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [13] main::$6 = word0  main::dw#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$6 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [14] main::$29 = main::$6 + $1111 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#1 main::$29 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [15] main::dw2#10 = main::dw2#1 word0= main::$29 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [16] print_ulong::dw#0 = main::dw2#10 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] ( main:3 [ main::dw#10 print_line_cursor#16 print_char_cursor#30 main::dw2#10 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::dw2#10 } }  ) always clobbers reg byte a 
+Statement [20] print_uint::w#2 = word1  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] ( main:3 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#2 print_char_cursor#11 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
+Statement [24] print_uint::w#3 = word0  main::dw2#10 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] ( main:3 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#3 print_char_cursor#11 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
+Statement [45] print_line_cursor#39 = print_line_cursor#0 [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] ( main:3 [ main::dw#1 print_line_cursor#39 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [49] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] ( main:3::print_ulong:17 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#30 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
+Statement [50] print_char_cursor#76 = print_char_cursor#30 [ print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] ( main:3::print_ulong:17 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#0 print_char_cursor#76 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } }  ) always clobbers reg byte a 
+Statement [52] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#11 ] ( main:3::print_ulong:17 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#1 print_char_cursor#11 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 } }  ) always clobbers reg byte a 
+Statement [56] *print_char_cursor#45 = print_char::ch#8 [ print_char_cursor#45 ] ( main:3::print_char:19 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:23 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:27 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:31 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:35 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_char:39 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_uchar:29::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:33::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:37::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:41::print_char:68 [ main::dw#10 print_line_cursor#16 print_uchar::b#6 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63::print_char:68 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uchar::b#6 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:29::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:33::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:37::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:41::print_char:71 [ main::dw#10 print_line_cursor#16 print_char_cursor#45 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63::print_char:71 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#45 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte y 
+Statement [66] print_uchar::$0 = print_uchar::b#6 >> 4 [ print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] ( main:3::print_uchar:29 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:33 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:37 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uchar:41 [ main::dw#10 print_line_cursor#16 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#45 = print_char_cursor#67 print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#0 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#69 print_uchar::b#6 print_uchar::$0 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#0 = print_char::ch#8 } }  ) always clobbers reg byte a 
+Statement [69] print_uchar::$2 = print_uchar::b#6 & $f [ print_char_cursor#11 print_uchar::$2 ] ( main:3::print_uchar:29 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#2 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:33 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#3 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:37 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#4 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uchar:41 [ main::dw#10 print_line_cursor#16 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#5 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 print_char_cursor#69 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } { print_char_cursor#11 = print_char_cursor#45 } }  main:3::print_ulong:17::print_uint:53::print_uchar:61 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_uint::w#4 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#0 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:21::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#2 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_uint:25::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_uint::w#3 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:51::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_ulong::dw#0 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#0 = print_uint::w#4 } { print_char_cursor#67 = print_char_cursor#76 } { print_uchar::b#1 = print_uchar::b#6 } { print_char_cursor#11 = print_char_cursor#69 print_char_cursor#45 } { print_char::ch#1 = print_char::ch#8 } }  main:3::print_ulong:17::print_uint:53::print_uchar:63 [ main::dw#10 print_line_cursor#16 main::dw2#10 print_char_cursor#11 print_uchar::$2 ] { { print_ulong::dw#0 = main::dw2#10 } { print_uint::w#1 = print_uint::w#4 } { print_char_cursor#11 = print_char_cursor#67 print_char_cursor#69 print_char_cursor#45 } { print_uchar::b#1 = print_uchar::b#6 } { print_char::ch#1 = print_char::ch#8 } }  ) always clobbers reg byte a 
+Statement [75] print_line_cursor#0 = print_line_cursor#10 + $28 [ print_line_cursor#0 print_char_cursor#11 ] ( main:3::print_ln:43 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
+Statement [76] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 [ print_line_cursor#0 print_char_cursor#11 ] ( main:3::print_ln:43 [ main::dw#10 print_line_cursor#0 print_char_cursor#11 ] { }  ) always clobbers reg byte a 
+Statement [78] print_line_cursor#38 = print_line_cursor#0 [ print_char_cursor#11 print_line_cursor#38 ] ( main:3::print_ln:43 [ main::dw#10 print_char_cursor#11 print_line_cursor#38 ] { }  ) always clobbers reg byte a 
+Statement [81] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( main:3::print_cls:6::memset:47 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [83] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( main:3::print_cls:6::memset:47 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Potential registers zp[4]:28 [ main::dw#10 main::dw#1 ] : zp[4]:28 , 
 Potential registers zp[2]:10 [ print_char_cursor#30 print_line_cursor#0 ] : zp[2]:10 , 
 Potential registers zp[1]:2 [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
@@ -1296,6 +1320,7 @@ Potential registers zp[2]:3 [ print_char_cursor#67 print_char_cursor#45 print_ch
 Potential registers zp[1]:9 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:9 , reg byte x , 
 Potential registers zp[2]:5 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ] : zp[2]:5 , 
 Potential registers zp[2]:12 [ memset::dst#2 memset::dst#1 ] : zp[2]:12 , 
+Potential registers zp[2]:40 [ rand_state ] : zp[2]:40 , 
 Potential registers zp[2]:20 [ main::$3 ] : zp[2]:20 , 
 Potential registers zp[2]:22 [ main::$28 ] : zp[2]:22 , 
 Potential registers zp[4]:32 [ main::dw2#1 ] : zp[4]:32 , 
@@ -1307,27 +1332,29 @@ Potential registers zp[1]:7 [ print_uchar::$0 ] : zp[1]:7 , reg byte a , reg byt
 Potential registers zp[1]:8 [ print_uchar::$2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 117,500.75: zp[2]:3 [ print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ] 40,130.11: zp[2]:5 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ] 5,015.37: zp[2]:10 [ print_char_cursor#30 print_line_cursor#0 ] 
-Uplift Scope [print_char] 160,007: zp[1]:2 [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:7 [ print_uchar::$0 ] 20,002: zp[1]:8 [ print_uchar::$2 ] 9,604: zp[1]:9 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [memset] 3,336.67: zp[2]:12 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [print_uint] 1,089: zp[2]:14 [ print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ] 
-Uplift Scope [main] 22: zp[2]:20 [ main::$3 ] 22: zp[2]:22 [ main::$28 ] 22: zp[2]:24 [ main::$6 ] 22: zp[2]:26 [ main::$29 ] 12.83: zp[4]:28 [ main::dw#10 main::dw#1 ] 7.33: zp[4]:32 [ main::dw2#1 ] 3.52: zp[4]:36 [ main::dw2#10 ] 
-Uplift Scope [print_ulong] 53.25: zp[4]:16 [ print_ulong::dw#0 ] 
+Uplift Scope [] 1,174,897.71: zp[2]:3 [ print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ] 401,237.61: zp[2]:5 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ] 50,144.37: zp[2]:10 [ print_char_cursor#30 print_line_cursor#0 ] 20: zp[2]:40 [ rand_state ] 
+Uplift Scope [print_char] 1,600,007: zp[1]:2 [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [print_uchar] 200,002: zp[1]:7 [ print_uchar::$0 ] 200,002: zp[1]:8 [ print_uchar::$2 ] 95,914: zp[1]:9 [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [memset] 33,336.67: zp[2]:12 [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [print_uint] 10,809: zp[2]:14 [ print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ] 
+Uplift Scope [main] 202: zp[2]:20 [ main::$3 ] 202: zp[2]:22 [ main::$28 ] 202: zp[2]:24 [ main::$6 ] 202: zp[2]:26 [ main::$29 ] 117.83: zp[4]:28 [ main::dw#10 main::dw#1 ] 67.33: zp[4]:32 [ main::dw2#1 ] 32.32: zp[4]:36 [ main::dw2#10 ] 
+Uplift Scope [print_ulong] 525.75: zp[4]:16 [ print_ulong::dw#0 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [print_cls] 
 Uplift Scope [RADIX] 
+Uplift Scope [__start] 
 
-Uplifting [] best 10032 combination zp[2]:3 [ print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ] zp[2]:5 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ] zp[2]:10 [ print_char_cursor#30 print_line_cursor#0 ] 
-Uplifting [print_char] best 10005 combination reg byte a [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [print_uchar] best 9867 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [memset] best 9867 combination zp[2]:12 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [print_uint] best 9867 combination zp[2]:14 [ print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ] 
-Uplifting [main] best 9867 combination zp[2]:20 [ main::$3 ] zp[2]:22 [ main::$28 ] zp[2]:24 [ main::$6 ] zp[2]:26 [ main::$29 ] zp[4]:28 [ main::dw#10 main::dw#1 ] zp[4]:32 [ main::dw2#1 ] zp[4]:36 [ main::dw2#10 ] 
-Uplifting [print_ulong] best 9867 combination zp[4]:16 [ print_ulong::dw#0 ] 
-Uplifting [print_ln] best 9867 combination 
-Uplifting [print_cls] best 9867 combination 
-Uplifting [RADIX] best 9867 combination 
+Uplifting [] best 10090 combination zp[2]:3 [ print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ] zp[2]:5 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ] zp[2]:10 [ print_char_cursor#30 print_line_cursor#0 ] zp[2]:40 [ rand_state ] 
+Uplifting [print_char] best 10063 combination reg byte a [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ] 
+Uplifting [print_uchar] best 9925 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplifting [memset] best 9925 combination zp[2]:12 [ memset::dst#2 memset::dst#1 ] 
+Uplifting [print_uint] best 9925 combination zp[2]:14 [ print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ] 
+Uplifting [main] best 9925 combination zp[2]:20 [ main::$3 ] zp[2]:22 [ main::$28 ] zp[2]:24 [ main::$6 ] zp[2]:26 [ main::$29 ] zp[4]:28 [ main::dw#10 main::dw#1 ] zp[4]:32 [ main::dw2#1 ] zp[4]:36 [ main::dw2#10 ] 
+Uplifting [print_ulong] best 9925 combination zp[4]:16 [ print_ulong::dw#0 ] 
+Uplifting [print_ln] best 9925 combination 
+Uplifting [print_cls] best 9925 combination 
+Uplifting [RADIX] best 9925 combination 
+Uplifting [__start] best 9925 combination 
 Coalescing zero page register [ zp[2]:20 [ main::$3 ] ] with [ zp[2]:22 [ main::$28 ] ] - score: 1
 Coalescing zero page register [ zp[4]:32 [ main::dw2#1 ] ] with [ zp[4]:36 [ main::dw2#10 ] ] - score: 1
 Coalescing zero page register [ zp[2]:24 [ main::$6 ] ] with [ zp[2]:26 [ main::$29 ] ] - score: 1
@@ -1341,6 +1368,7 @@ Allocated (was zp[2]:12) zp[2]:6 [ memset::dst#2 memset::dst#1 print_char_cursor
 Allocated (was zp[2]:20) zp[2]:8 [ main::$3 main::$28 print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ]
 Allocated (was zp[4]:32) zp[4]:10 [ main::dw2#1 main::dw2#10 print_ulong::dw#0 ]
 Allocated (was zp[4]:28) zp[4]:14 [ main::dw#10 main::dw#1 ]
+Allocated (was zp[2]:40) zp[2]:18 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1356,14 +1384,41 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $12
   .label print_line_cursor = 6
   .label print_char_cursor = 2
   .label print_char_cursor_1 = 6
   .label print_line_cursor_1 = 4
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label __3 = 8
@@ -1372,23 +1427,23 @@ main: {
     .label __29 = 2
     .label dw2 = $a
     .label dw = $e
-    // [1] call print_cls
-    // [41] phi from main to print_cls [phi:main->print_cls]
+    // [6] call print_cls
+    // [46] phi from main to print_cls [phi:main->print_cls]
   print_cls_from_main:
     jsr print_cls
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
-    // [2] phi print_char_cursor#30 = print_screen#0 [phi:main->main::@1#0] -- pbuz1=pbuc1 
+    // [7] phi print_char_cursor#30 = print_screen#0 [phi:main->main::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor_1
     lda #>print_screen
     sta.z print_char_cursor_1+1
-    // [2] phi print_line_cursor#16 = print_screen#0 [phi:main->main::@1#1] -- pbuz1=pbuc1 
+    // [7] phi print_line_cursor#16 = print_screen#0 [phi:main->main::@1#1] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor_1
     lda #>print_screen
     sta.z print_line_cursor_1+1
-    // [2] phi main::dw#10 = $12345678 [phi:main->main::@1#2] -- vduz1=vduc1 
+    // [7] phi main::dw#10 = $12345678 [phi:main->main::@1#2] -- vduz1=vduc1 
     lda #<$12345678
     sta.z dw
     lda #>$12345678
@@ -1400,7 +1455,7 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [3] if(main::dw#10!=$12345690) goto main::@2 -- vduz1_neq_vduc1_then_la1 
+    // [8] if(main::dw#10!=$12345690) goto main::@2 -- vduz1_neq_vduc1_then_la1 
     lda.z dw+3
     cmp #>$12345690>>$10
     bne __b2
@@ -1416,16 +1471,16 @@ main: {
     jmp __breturn
     // main::@return
   __breturn:
-    // [4] return 
+    // [9] return 
     rts
     // main::@2
   __b2:
-    // [5] main::$3 = word1  main::dw#10 -- vwuz1=_word1_vduz2 
+    // [10] main::$3 = word1  main::dw#10 -- vwuz1=_word1_vduz2 
     lda.z dw+2
     sta.z __3
     lda.z dw+3
     sta.z __3+1
-    // [6] main::$28 = main::$3 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
+    // [11] main::$28 = main::$3 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
     lda.z __28
     clc
     adc #<$1111
@@ -1433,7 +1488,7 @@ main: {
     lda.z __28+1
     adc #>$1111
     sta.z __28+1
-    // [7] main::dw2#1 = main::dw#10 word1= main::$28 -- vduz1=vduz2_setword1_vwuz3 
+    // [12] main::dw2#1 = main::dw#10 word1= main::$28 -- vduz1=vduz2_setword1_vwuz3 
     lda.z dw
     sta.z dw2
     lda.z dw+1
@@ -1442,12 +1497,12 @@ main: {
     sta.z dw2+2
     lda.z __28+1
     sta.z dw2+3
-    // [8] main::$6 = word0  main::dw#10 -- vwuz1=_word0_vduz2 
+    // [13] main::$6 = word0  main::dw#10 -- vwuz1=_word0_vduz2 
     lda.z dw
     sta.z __6
     lda.z dw+1
     sta.z __6+1
-    // [9] main::$29 = main::$6 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
+    // [14] main::$29 = main::$6 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
     lda.z __29
     clc
     adc #<$1111
@@ -1455,178 +1510,178 @@ main: {
     lda.z __29+1
     adc #>$1111
     sta.z __29+1
-    // [10] main::dw2#10 = main::dw2#1 word0= main::$29 -- vduz1=vduz1_setword0_vwuz2 
+    // [15] main::dw2#10 = main::dw2#1 word0= main::$29 -- vduz1=vduz1_setword0_vwuz2 
     lda.z __29
     sta.z dw2
     lda.z __29+1
     sta.z dw2+1
-    // [11] print_ulong::dw#0 = main::dw2#10
-    // [12] call print_ulong
+    // [16] print_ulong::dw#0 = main::dw2#10
+    // [17] call print_ulong
     // Test set/get low word of dword
     jsr print_ulong
-    // [13] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [18] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
   __b3_from___b2:
     jmp __b3
     // main::@3
   __b3:
-    // [14] call print_char
-    // [50] phi from main::@3 to print_char [phi:main::@3->print_char]
+    // [19] call print_char
+    // [55] phi from main::@3 to print_char [phi:main::@3->print_char]
   print_char_from___b3:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@3->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@3->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@3->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@3->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     jmp __b4
     // main::@4
   __b4:
-    // [15] print_uint::w#2 = word1  main::dw2#10 -- vwuz1=_word1_vduz2 
+    // [20] print_uint::w#2 = word1  main::dw2#10 -- vwuz1=_word1_vduz2 
     lda.z dw2+2
     sta.z print_uint.w
     lda.z dw2+3
     sta.z print_uint.w+1
-    // [16] call print_uint
-    // [54] phi from main::@4 to print_uint [phi:main::@4->print_uint]
+    // [21] call print_uint
+    // [59] phi from main::@4 to print_uint [phi:main::@4->print_uint]
   print_uint_from___b4:
-    // [54] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@4->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#2 [phi:main::@4->print_uint#1] -- register_copy 
+    // [59] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@4->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#2 [phi:main::@4->print_uint#1] -- register_copy 
     jsr print_uint
-    // [17] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [22] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
   __b5_from___b4:
     jmp __b5
     // main::@5
   __b5:
-    // [18] call print_char
+    // [23] call print_char
   // Test get high word of dword
-    // [50] phi from main::@5 to print_char [phi:main::@5->print_char]
+    // [55] phi from main::@5 to print_char [phi:main::@5->print_char]
   print_char_from___b5:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@5->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@5->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@5->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@5->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     jmp __b6
     // main::@6
   __b6:
-    // [19] print_uint::w#3 = word0  main::dw2#10 -- vwuz1=_word0_vduz2 
+    // [24] print_uint::w#3 = word0  main::dw2#10 -- vwuz1=_word0_vduz2 
     lda.z dw2
     sta.z print_uint.w
     lda.z dw2+1
     sta.z print_uint.w+1
-    // [20] call print_uint
-    // [54] phi from main::@6 to print_uint [phi:main::@6->print_uint]
+    // [25] call print_uint
+    // [59] phi from main::@6 to print_uint [phi:main::@6->print_uint]
   print_uint_from___b6:
-    // [54] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@6->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#3 [phi:main::@6->print_uint#1] -- register_copy 
+    // [59] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@6->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#3 [phi:main::@6->print_uint#1] -- register_copy 
     jsr print_uint
-    // [21] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
+    // [26] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
   __b7_from___b6:
     jmp __b7
     // main::@7
   __b7:
-    // [22] call print_char
+    // [27] call print_char
   // Test get low word of dword
-    // [50] phi from main::@7 to print_char [phi:main::@7->print_char]
+    // [55] phi from main::@7 to print_char [phi:main::@7->print_char]
   print_char_from___b7:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@7->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@7->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@7->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@7->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     jmp __b8
     // main::@8
   __b8:
-    // [23] print_uchar::b#2 = byte3  main::dw2#10 -- vbuxx=_byte3_vduz1 
+    // [28] print_uchar::b#2 = byte3  main::dw2#10 -- vbuxx=_byte3_vduz1 
     ldx.z dw2+3
-    // [24] call print_uchar
-    // [60] phi from main::@8 to print_uchar [phi:main::@8->print_uchar]
+    // [29] call print_uchar
+    // [65] phi from main::@8 to print_uchar [phi:main::@8->print_uchar]
   print_uchar_from___b8:
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@8->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#2 [phi:main::@8->print_uchar#1] -- register_copy 
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@8->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#2 [phi:main::@8->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [25] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
+    // [30] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
   __b9_from___b8:
     jmp __b9
     // main::@9
   __b9:
-    // [26] call print_char
+    // [31] call print_char
   // Test get high high byte of dword
-    // [50] phi from main::@9 to print_char [phi:main::@9->print_char]
+    // [55] phi from main::@9 to print_char [phi:main::@9->print_char]
   print_char_from___b9:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@9->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@9->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@9->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@9->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     jmp __b10
     // main::@10
   __b10:
-    // [27] print_uchar::b#3 = byte2  main::dw2#10 -- vbuxx=_byte2_vduz1 
+    // [32] print_uchar::b#3 = byte2  main::dw2#10 -- vbuxx=_byte2_vduz1 
     ldx.z dw2+2
-    // [28] call print_uchar
-    // [60] phi from main::@10 to print_uchar [phi:main::@10->print_uchar]
+    // [33] call print_uchar
+    // [65] phi from main::@10 to print_uchar [phi:main::@10->print_uchar]
   print_uchar_from___b10:
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@10->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#3 [phi:main::@10->print_uchar#1] -- register_copy 
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@10->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#3 [phi:main::@10->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [29] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
+    // [34] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
   __b11_from___b10:
     jmp __b11
     // main::@11
   __b11:
-    // [30] call print_char
+    // [35] call print_char
   // Test get low high byte of dword
-    // [50] phi from main::@11 to print_char [phi:main::@11->print_char]
+    // [55] phi from main::@11 to print_char [phi:main::@11->print_char]
   print_char_from___b11:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@11->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@11->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@11->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@11->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     jmp __b12
     // main::@12
   __b12:
-    // [31] print_uchar::b#4 = byte1  main::dw2#10 -- vbuxx=_byte1_vduz1 
+    // [36] print_uchar::b#4 = byte1  main::dw2#10 -- vbuxx=_byte1_vduz1 
     ldx.z dw2+1
-    // [32] call print_uchar
-    // [60] phi from main::@12 to print_uchar [phi:main::@12->print_uchar]
+    // [37] call print_uchar
+    // [65] phi from main::@12 to print_uchar [phi:main::@12->print_uchar]
   print_uchar_from___b12:
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@12->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#4 [phi:main::@12->print_uchar#1] -- register_copy 
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@12->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#4 [phi:main::@12->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [33] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
+    // [38] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
   __b13_from___b12:
     jmp __b13
     // main::@13
   __b13:
-    // [34] call print_char
+    // [39] call print_char
   // Test get high low byte of dword
-    // [50] phi from main::@13 to print_char [phi:main::@13->print_char]
+    // [55] phi from main::@13 to print_char [phi:main::@13->print_char]
   print_char_from___b13:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@13->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@13->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@13->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@13->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     jmp __b14
     // main::@14
   __b14:
-    // [35] print_uchar::b#5 = byte0  main::dw2#10 -- vbuxx=_byte0_vduz1 
+    // [40] print_uchar::b#5 = byte0  main::dw2#10 -- vbuxx=_byte0_vduz1 
     ldx.z dw2
-    // [36] call print_uchar
-    // [60] phi from main::@14 to print_uchar [phi:main::@14->print_uchar]
+    // [41] call print_uchar
+    // [65] phi from main::@14 to print_uchar [phi:main::@14->print_uchar]
   print_uchar_from___b14:
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@14->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#5 [phi:main::@14->print_uchar#1] -- register_copy 
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@14->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#5 [phi:main::@14->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [37] phi from main::@14 to main::@15 [phi:main::@14->main::@15]
+    // [42] phi from main::@14 to main::@15 [phi:main::@14->main::@15]
   __b15_from___b14:
     jmp __b15
     // main::@15
   __b15:
-    // [38] call print_ln
+    // [43] call print_ln
   // Test get low low byte of dword
-    // [68] phi from main::@15 to print_ln [phi:main::@15->print_ln]
+    // [73] phi from main::@15 to print_ln [phi:main::@15->print_ln]
   print_ln_from___b15:
     jsr print_ln
     jmp __b16
     // main::@16
   __b16:
-    // [39] main::dw#1 = ++ main::dw#10 -- vduz1=_inc_vduz1 
+    // [44] main::dw#1 = ++ main::dw#10 -- vduz1=_inc_vduz1 
     inc.z dw
     bne !+
     inc.z dw+1
@@ -1635,29 +1690,29 @@ main: {
     bne !+
     inc.z dw+3
   !:
-    // [40] print_line_cursor#39 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [45] print_line_cursor#39 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_line_cursor_1
     lda.z print_line_cursor+1
     sta.z print_line_cursor_1+1
-    // [2] phi from main::@16 to main::@1 [phi:main::@16->main::@1]
+    // [7] phi from main::@16 to main::@1 [phi:main::@16->main::@1]
   __b1_from___b16:
-    // [2] phi print_char_cursor#30 = print_line_cursor#0 [phi:main::@16->main::@1#0] -- register_copy 
-    // [2] phi print_line_cursor#16 = print_line_cursor#39 [phi:main::@16->main::@1#1] -- register_copy 
-    // [2] phi main::dw#10 = main::dw#1 [phi:main::@16->main::@1#2] -- register_copy 
+    // [7] phi print_char_cursor#30 = print_line_cursor#0 [phi:main::@16->main::@1#0] -- register_copy 
+    // [7] phi print_line_cursor#16 = print_line_cursor#39 [phi:main::@16->main::@1#1] -- register_copy 
+    // [7] phi main::dw#10 = main::dw#1 [phi:main::@16->main::@1#2] -- register_copy 
     jmp __b1
 }
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
 print_cls: {
-    // [42] call memset
-    // [74] phi from print_cls to memset [phi:print_cls->memset]
+    // [47] call memset
+    // [79] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
     jsr memset
     jmp __breturn
     // print_cls::@return
   __breturn:
-    // [43] return 
+    // [48] return 
     rts
 }
   // print_ulong
@@ -1665,50 +1720,50 @@ print_cls: {
 // void print_ulong(__zp($a) unsigned long dw)
 print_ulong: {
     .label dw = $a
-    // [44] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
+    // [49] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
-    // [45] print_char_cursor#76 = print_char_cursor#30 -- pbuz1=pbuz2 
+    // [50] print_char_cursor#76 = print_char_cursor#30 -- pbuz1=pbuz2 
     lda.z print_char_cursor_1
     sta.z print_char_cursor
     lda.z print_char_cursor_1+1
     sta.z print_char_cursor+1
-    // [46] call print_uint
-    // [54] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
+    // [51] call print_uint
+    // [59] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
   print_uint_from_print_ulong:
-    // [54] phi print_char_cursor#67 = print_char_cursor#76 [phi:print_ulong->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
+    // [59] phi print_char_cursor#67 = print_char_cursor#76 [phi:print_ulong->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
     jsr print_uint
     jmp __b1
     // print_ulong::@1
   __b1:
-    // [47] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
+    // [52] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
     sta.z print_uint.w+1
-    // [48] call print_uint
-    // [54] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
+    // [53] call print_uint
+    // [59] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
   print_uint_from___b1:
-    // [54] phi print_char_cursor#67 = print_char_cursor#11 [phi:print_ulong::@1->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
+    // [59] phi print_char_cursor#67 = print_char_cursor#11 [phi:print_ulong::@1->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
     jsr print_uint
     jmp __breturn
     // print_ulong::@return
   __breturn:
-    // [49] return 
+    // [54] return 
     rts
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [51] *print_char_cursor#45 = print_char::ch#8 -- _deref_pbuz1=vbuaa 
+    // [56] *print_char_cursor#45 = print_char::ch#8 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [52] print_char_cursor#11 = ++ print_char_cursor#45 -- pbuz1=_inc_pbuz1 
+    // [57] print_char_cursor#11 = ++ print_char_cursor#45 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -1716,7 +1771,7 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [53] return 
+    // [58] return 
     rts
 }
   // print_uint
@@ -1724,82 +1779,82 @@ print_char: {
 // void print_uint(__zp(8) unsigned int w)
 print_uint: {
     .label w = 8
-    // [55] print_uchar::b#0 = byte1  print_uint::w#4 -- vbuxx=_byte1_vwuz1 
+    // [60] print_uchar::b#0 = byte1  print_uint::w#4 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [56] call print_uchar
-    // [60] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [61] call print_uchar
+    // [65] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
   print_uchar_from_print_uint:
-    // [60] phi print_char_cursor#69 = print_char_cursor#67 [phi:print_uint->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [65] phi print_char_cursor#69 = print_char_cursor#67 [phi:print_uint->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __b1
     // print_uint::@1
   __b1:
-    // [57] print_uchar::b#1 = byte0  print_uint::w#4 -- vbuxx=_byte0_vwuz1 
+    // [62] print_uchar::b#1 = byte0  print_uint::w#4 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [58] call print_uchar
-    // [60] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [63] call print_uchar
+    // [65] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
   print_uchar_from___b1:
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __breturn
     // print_uint::@return
   __breturn:
-    // [59] return 
+    // [64] return 
     rts
 }
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
-    // [61] print_uchar::$0 = print_uchar::b#6 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [66] print_uchar::$0 = print_uchar::b#6 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
-    // [62] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [67] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [63] call print_char
+    // [68] call print_char
   // Table of hexadecimal digits
-    // [50] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [55] phi from print_uchar to print_char [phi:print_uchar->print_char]
   print_char_from_print_uchar:
-    // [50] phi print_char_cursor#45 = print_char_cursor#69 [phi:print_uchar->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [55] phi print_char_cursor#45 = print_char_cursor#69 [phi:print_uchar->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     jmp __b1
     // print_uchar::@1
   __b1:
-    // [64] print_uchar::$2 = print_uchar::b#6 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [69] print_uchar::$2 = print_uchar::b#6 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // [65] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [70] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [66] call print_char
-    // [50] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [71] call print_char
+    // [55] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
   print_char_from___b1:
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     jmp __breturn
     // print_uchar::@return
   __breturn:
-    // [67] return 
+    // [72] return 
     rts
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [69] phi from print_ln print_ln::@2 to print_ln::@1 [phi:print_ln/print_ln::@2->print_ln::@1]
+    // [74] phi from print_ln print_ln::@2 to print_ln::@1 [phi:print_ln/print_ln::@2->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b2:
-    // [69] phi print_line_cursor#10 = print_line_cursor#16 [phi:print_ln/print_ln::@2->print_ln::@1#0] -- register_copy 
+    // [74] phi print_line_cursor#10 = print_line_cursor#16 [phi:print_ln/print_ln::@2->print_ln::@1#0] -- register_copy 
     jmp __b1
     // print_ln::@1
   __b1:
-    // [70] print_line_cursor#0 = print_line_cursor#10 + $28 -- pbuz1=pbuz2_plus_vbuc1 
+    // [75] print_line_cursor#0 = print_line_cursor#10 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor_1
@@ -1807,7 +1862,7 @@ print_ln: {
     lda #0
     adc.z print_line_cursor_1+1
     sta.z print_line_cursor+1
-    // [71] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 -- pbuz1_lt_pbuz2_then_la1 
+    // [76] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b2
@@ -1819,11 +1874,11 @@ print_ln: {
     jmp __breturn
     // print_ln::@return
   __breturn:
-    // [72] return 
+    // [77] return 
     rts
     // print_ln::@2
   __b2:
-    // [73] print_line_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [78] print_line_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_line_cursor_1
     lda.z print_line_cursor+1
@@ -1839,9 +1894,9 @@ memset: {
     .label str = print_screen
     .label end = str+num
     .label dst = 6
-    // [75] phi from memset to memset::@1 [phi:memset->memset::@1]
+    // [80] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
-    // [75] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
+    // [80] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
     lda #<str
     sta.z dst
     lda #>str
@@ -1849,7 +1904,7 @@ memset: {
     jmp __b1
     // memset::@1
   __b1:
-    // [76] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [81] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z dst+1
     cmp #>end
     bne __b2
@@ -1859,22 +1914,22 @@ memset: {
     jmp __breturn
     // memset::@return
   __breturn:
-    // [77] return 
+    // [82] return 
     rts
     // memset::@2
   __b2:
-    // [78] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
+    // [83] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
     lda #c
     ldy #0
     sta (dst),y
-    // [79] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+    // [84] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [75] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
+    // [80] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
   __b1_from___b2:
-    // [75] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
+    // [80] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
   // File Data
@@ -1882,6 +1937,9 @@ memset: {
   print_hextab: .text "0123456789abcdef"
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __b3
@@ -1914,6 +1972,8 @@ Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction lda.z print_line_cursor+1
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b1_from___b2 with __b1
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b3_from___b2:
 Removing instruction print_char_from___b3:
 Removing instruction __b5_from___b4:
@@ -1925,6 +1985,9 @@ Removing instruction __b15_from___b14:
 Removing instruction __b1_from_print_ln:
 Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction print_cls_from_main:
 Removing instruction __b1_from_main:
 Removing instruction __breturn:
@@ -1981,23 +2044,24 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+void __start()
 void main()
-unsigned int main::$28 // zp[2]:8 22.0
-unsigned int main::$29 // zp[2]:2 22.0
-unsigned int main::$3 // zp[2]:8 22.0
-unsigned int main::$6 // zp[2]:2 22.0
+unsigned int main::$28 // zp[2]:8 202.0
+unsigned int main::$29 // zp[2]:2 202.0
+unsigned int main::$3 // zp[2]:8 202.0
+unsigned int main::$6 // zp[2]:2 202.0
 unsigned long main::dw
-unsigned long main::dw#1 // dw zp[4]:14 11.0
-unsigned long main::dw#10 // dw zp[4]:14 1.8333333333333335
+unsigned long main::dw#1 // dw zp[4]:14 101.0
+unsigned long main::dw#10 // dw zp[4]:14 16.833333333333332
 unsigned long main::dw2
-unsigned long main::dw2#1 // dw2 zp[4]:10 7.333333333333333
-unsigned long main::dw2#10 // dw2 zp[4]:10 3.52
+unsigned long main::dw2#1 // dw2 zp[4]:10 67.33333333333333
+unsigned long main::dw2#10 // dw2 zp[4]:10 32.32
 void * memset(void *str , char c , unsigned int num)
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:6 2002.0
-char *memset::dst#2 // dst zp[2]:6 1334.6666666666667
+char *memset::dst#1 // dst zp[2]:6 20002.0
+char *memset::dst#2 // dst zp[2]:6 13334.666666666666
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -2007,54 +2071,56 @@ void *memset::str
 __constant void *memset::str#0 = (void *)print_screen#0 // str
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 20002.0
-char print_char::ch#1 // reg byte a 20002.0
-char print_char::ch#8 // reg byte a 120003.0
+char print_char::ch#0 // reg byte a 200002.0
+char print_char::ch#1 // reg byte a 200002.0
+char print_char::ch#8 // reg byte a 1200003.0
 char *print_char_cursor
-char *print_char_cursor#11 // print_char_cursor zp[2]:2 2635.5869565217386
-char *print_char_cursor#30 // print_char_cursor_1 zp[2]:6 11.2
-char *print_char_cursor#45 // print_char_cursor zp[2]:2 110035.0
-char *print_char_cursor#67 // print_char_cursor zp[2]:2 612.5
-char *print_char_cursor#69 // print_char_cursor zp[2]:2 4015.6666666666656
-char *print_char_cursor#76 // print_char_cursor zp[2]:2 202.0
+char *print_char_cursor#11 // print_char_cursor zp[2]:2 26352.54347826086
+char *print_char_cursor#30 // print_char_cursor_1 zp[2]:6 110.19999999999999
+char *print_char_cursor#45 // print_char_cursor zp[2]:2 1100305.0
+char *print_char_cursor#67 // print_char_cursor zp[2]:2 6102.5
+char *print_char_cursor#69 // print_char_cursor zp[2]:2 40135.66666666665
+char *print_char_cursor#76 // print_char_cursor zp[2]:2 2002.0
 void print_cls()
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:6 5004.166666666666
-char *print_line_cursor#10 // print_line_cursor_1 zp[2]:4 20103.0
-char *print_line_cursor#16 // print_line_cursor_1 zp[2]:4 3.1111111111111107
-char *print_line_cursor#38 // print_line_cursor_1 zp[2]:4 20002.0
-char *print_line_cursor#39 // print_line_cursor_1 zp[2]:4 22.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:6 50034.16666666666
+char *print_line_cursor#10 // print_line_cursor_1 zp[2]:4 201003.0
+char *print_line_cursor#16 // print_line_cursor_1 zp[2]:4 30.611111111111114
+char *print_line_cursor#38 // print_line_cursor_1 zp[2]:4 200002.0
+char *print_line_cursor#39 // print_line_cursor_1 zp[2]:4 202.0
 void print_ln()
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
 void print_uchar(char b)
-char print_uchar::$0 // reg byte a 20002.0
-char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::$0 // reg byte a 200002.0
+char print_uchar::$2 // reg byte x 200002.0
 char print_uchar::b
-char print_uchar::b#0 // reg byte x 2002.0
-char print_uchar::b#1 // reg byte x 2002.0
-char print_uchar::b#2 // reg byte x 22.0
-char print_uchar::b#3 // reg byte x 22.0
-char print_uchar::b#4 // reg byte x 22.0
-char print_uchar::b#5 // reg byte x 22.0
-char print_uchar::b#6 // reg byte x 5512.0
+char print_uchar::b#0 // reg byte x 20002.0
+char print_uchar::b#1 // reg byte x 20002.0
+char print_uchar::b#2 // reg byte x 202.0
+char print_uchar::b#3 // reg byte x 202.0
+char print_uchar::b#4 // reg byte x 202.0
+char print_uchar::b#5 // reg byte x 202.0
+char print_uchar::b#6 // reg byte x 55102.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:8 101.0
-unsigned int print_uint::w#1 // w zp[2]:8 202.0
-unsigned int print_uint::w#2 // w zp[2]:8 22.0
-unsigned int print_uint::w#3 // w zp[2]:8 22.0
-unsigned int print_uint::w#4 // w zp[2]:8 742.0
+unsigned int print_uint::w#0 // w zp[2]:8 1001.0
+unsigned int print_uint::w#1 // w zp[2]:8 2002.0
+unsigned int print_uint::w#2 // w zp[2]:8 202.0
+unsigned int print_uint::w#3 // w zp[2]:8 202.0
+unsigned int print_uint::w#4 // w zp[2]:8 7402.0
 void print_ulong(unsigned long dw)
 unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // dw zp[4]:10 53.25
+unsigned long print_ulong::dw#0 // dw zp[4]:10 525.75
+__loadstore volatile unsigned int rand_state // zp[2]:18 20.0
 
 zp[4]:14 [ main::dw#10 main::dw#1 ]
 reg byte a [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ]
 reg byte x [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 zp[2]:4 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ]
 zp[2]:6 [ memset::dst#2 memset::dst#1 print_char_cursor#30 print_line_cursor#0 ]
+zp[2]:18 [ rand_state ]
 zp[2]:8 [ main::$3 main::$28 print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ]
 zp[4]:10 [ main::dw2#1 main::dw2#10 print_ulong::dw#0 ]
 zp[2]:2 [ main::$6 main::$29 print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ]
@@ -2063,7 +2129,7 @@ reg byte x [ print_uchar::$2 ]
 
 
 FINAL ASSEMBLER
-Score: 8232
+Score: 8254
 
   // File Comments
 /// @file
@@ -2078,14 +2144,34 @@ Score: 8232
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $12
   .label print_line_cursor = 6
   .label print_char_cursor = 2
   .label print_char_cursor_1 = 6
   .label print_line_cursor_1 = 4
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label __3 = 8
@@ -2095,21 +2181,21 @@ main: {
     .label dw2 = $a
     .label dw = $e
     // print_cls()
-    // [1] call print_cls
-    // [41] phi from main to print_cls [phi:main->print_cls]
+    // [6] call print_cls
+    // [46] phi from main to print_cls [phi:main->print_cls]
     jsr print_cls
-    // [2] phi from main to main::@1 [phi:main->main::@1]
-    // [2] phi print_char_cursor#30 = print_screen#0 [phi:main->main::@1#0] -- pbuz1=pbuc1 
+    // [7] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi print_char_cursor#30 = print_screen#0 [phi:main->main::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor_1
     lda #>print_screen
     sta.z print_char_cursor_1+1
-    // [2] phi print_line_cursor#16 = print_screen#0 [phi:main->main::@1#1] -- pbuz1=pbuc1 
+    // [7] phi print_line_cursor#16 = print_screen#0 [phi:main->main::@1#1] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor_1
     lda #>print_screen
     sta.z print_line_cursor_1+1
-    // [2] phi main::dw#10 = $12345678 [phi:main->main::@1#2] -- vduz1=vduc1 
+    // [7] phi main::dw#10 = $12345678 [phi:main->main::@1#2] -- vduz1=vduc1 
     lda #<$12345678
     sta.z dw
     lda #>$12345678
@@ -2121,7 +2207,7 @@ main: {
     // main::@1
   __b1:
     // for( dword dw = $12345678; dw != $12345690; dw++ )
-    // [3] if(main::dw#10!=$12345690) goto main::@2 -- vduz1_neq_vduc1_then_la1 
+    // [8] if(main::dw#10!=$12345690) goto main::@2 -- vduz1_neq_vduc1_then_la1 
     lda.z dw+3
     cmp #>$12345690>>$10
     bne __b2
@@ -2136,18 +2222,18 @@ main: {
     bne __b2
     // main::@return
     // }
-    // [4] return 
+    // [9] return 
     rts
     // main::@2
   __b2:
     // WORD1(dw)
-    // [5] main::$3 = word1  main::dw#10 -- vwuz1=_word1_vduz2 
+    // [10] main::$3 = word1  main::dw#10 -- vwuz1=_word1_vduz2 
     lda.z dw+2
     sta.z __3
     lda.z dw+3
     sta.z __3+1
     // WORD1(dw2) = WORD1(dw) + $1111
-    // [6] main::$28 = main::$3 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
+    // [11] main::$28 = main::$3 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
     lda.z __28
     clc
     adc #<$1111
@@ -2155,7 +2241,7 @@ main: {
     lda.z __28+1
     adc #>$1111
     sta.z __28+1
-    // [7] main::dw2#1 = main::dw#10 word1= main::$28 -- vduz1=vduz2_setword1_vwuz3 
+    // [12] main::dw2#1 = main::dw#10 word1= main::$28 -- vduz1=vduz2_setword1_vwuz3 
     lda.z dw
     sta.z dw2
     lda.z dw+1
@@ -2165,13 +2251,13 @@ main: {
     lda.z __28+1
     sta.z dw2+3
     // WORD0(dw)
-    // [8] main::$6 = word0  main::dw#10 -- vwuz1=_word0_vduz2 
+    // [13] main::$6 = word0  main::dw#10 -- vwuz1=_word0_vduz2 
     lda.z dw
     sta.z __6
     lda.z dw+1
     sta.z __6+1
     // WORD0(dw2) = WORD0(dw) + $1111
-    // [9] main::$29 = main::$6 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
+    // [14] main::$29 = main::$6 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
     lda.z __29
     clc
     adc #<$1111
@@ -2179,145 +2265,145 @@ main: {
     lda.z __29+1
     adc #>$1111
     sta.z __29+1
-    // [10] main::dw2#10 = main::dw2#1 word0= main::$29 -- vduz1=vduz1_setword0_vwuz2 
+    // [15] main::dw2#10 = main::dw2#1 word0= main::$29 -- vduz1=vduz1_setword0_vwuz2 
     lda.z __29
     sta.z dw2
     lda.z __29+1
     sta.z dw2+1
     // print_ulong(dw2)
-    // [11] print_ulong::dw#0 = main::dw2#10
-    // [12] call print_ulong
+    // [16] print_ulong::dw#0 = main::dw2#10
+    // [17] call print_ulong
     // Test set/get low word of dword
     jsr print_ulong
-    // [13] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [18] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
     // main::@3
     // print_char(' ')
-    // [14] call print_char
-    // [50] phi from main::@3 to print_char [phi:main::@3->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@3->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@3->print_char#1] -- vbuaa=vbuc1 
+    // [19] call print_char
+    // [55] phi from main::@3 to print_char [phi:main::@3->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@3->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@3->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     // main::@4
     // print_uint(WORD1(dw2))
-    // [15] print_uint::w#2 = word1  main::dw2#10 -- vwuz1=_word1_vduz2 
+    // [20] print_uint::w#2 = word1  main::dw2#10 -- vwuz1=_word1_vduz2 
     lda.z dw2+2
     sta.z print_uint.w
     lda.z dw2+3
     sta.z print_uint.w+1
-    // [16] call print_uint
-    // [54] phi from main::@4 to print_uint [phi:main::@4->print_uint]
-    // [54] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@4->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#2 [phi:main::@4->print_uint#1] -- register_copy 
+    // [21] call print_uint
+    // [59] phi from main::@4 to print_uint [phi:main::@4->print_uint]
+    // [59] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@4->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#2 [phi:main::@4->print_uint#1] -- register_copy 
     jsr print_uint
-    // [17] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [22] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
     // main::@5
     // print_char(' ')
-    // [18] call print_char
+    // [23] call print_char
   // Test get high word of dword
-    // [50] phi from main::@5 to print_char [phi:main::@5->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@5->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@5->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi from main::@5 to print_char [phi:main::@5->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@5->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@5->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     // main::@6
     // print_uint(WORD0(dw2))
-    // [19] print_uint::w#3 = word0  main::dw2#10 -- vwuz1=_word0_vduz2 
+    // [24] print_uint::w#3 = word0  main::dw2#10 -- vwuz1=_word0_vduz2 
     lda.z dw2
     sta.z print_uint.w
     lda.z dw2+1
     sta.z print_uint.w+1
-    // [20] call print_uint
-    // [54] phi from main::@6 to print_uint [phi:main::@6->print_uint]
-    // [54] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@6->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#3 [phi:main::@6->print_uint#1] -- register_copy 
+    // [25] call print_uint
+    // [59] phi from main::@6 to print_uint [phi:main::@6->print_uint]
+    // [59] phi print_char_cursor#67 = print_char_cursor#11 [phi:main::@6->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#3 [phi:main::@6->print_uint#1] -- register_copy 
     jsr print_uint
-    // [21] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
+    // [26] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
     // main::@7
     // print_char(' ')
-    // [22] call print_char
+    // [27] call print_char
   // Test get low word of dword
-    // [50] phi from main::@7 to print_char [phi:main::@7->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@7->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@7->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi from main::@7 to print_char [phi:main::@7->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@7->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@7->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     // main::@8
     // print_uchar(BYTE3(dw2))
-    // [23] print_uchar::b#2 = byte3  main::dw2#10 -- vbuxx=_byte3_vduz1 
+    // [28] print_uchar::b#2 = byte3  main::dw2#10 -- vbuxx=_byte3_vduz1 
     ldx.z dw2+3
-    // [24] call print_uchar
-    // [60] phi from main::@8 to print_uchar [phi:main::@8->print_uchar]
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@8->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#2 [phi:main::@8->print_uchar#1] -- register_copy 
+    // [29] call print_uchar
+    // [65] phi from main::@8 to print_uchar [phi:main::@8->print_uchar]
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@8->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#2 [phi:main::@8->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [25] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
+    // [30] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
     // main::@9
     // print_char(' ')
-    // [26] call print_char
+    // [31] call print_char
   // Test get high high byte of dword
-    // [50] phi from main::@9 to print_char [phi:main::@9->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@9->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@9->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi from main::@9 to print_char [phi:main::@9->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@9->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@9->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     // main::@10
     // print_uchar(BYTE2(dw2))
-    // [27] print_uchar::b#3 = byte2  main::dw2#10 -- vbuxx=_byte2_vduz1 
+    // [32] print_uchar::b#3 = byte2  main::dw2#10 -- vbuxx=_byte2_vduz1 
     ldx.z dw2+2
-    // [28] call print_uchar
-    // [60] phi from main::@10 to print_uchar [phi:main::@10->print_uchar]
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@10->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#3 [phi:main::@10->print_uchar#1] -- register_copy 
+    // [33] call print_uchar
+    // [65] phi from main::@10 to print_uchar [phi:main::@10->print_uchar]
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@10->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#3 [phi:main::@10->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [29] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
+    // [34] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
     // main::@11
     // print_char(' ')
-    // [30] call print_char
+    // [35] call print_char
   // Test get low high byte of dword
-    // [50] phi from main::@11 to print_char [phi:main::@11->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@11->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@11->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi from main::@11 to print_char [phi:main::@11->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@11->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@11->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     // main::@12
     // print_uchar(BYTE1(dw2))
-    // [31] print_uchar::b#4 = byte1  main::dw2#10 -- vbuxx=_byte1_vduz1 
+    // [36] print_uchar::b#4 = byte1  main::dw2#10 -- vbuxx=_byte1_vduz1 
     ldx.z dw2+1
-    // [32] call print_uchar
-    // [60] phi from main::@12 to print_uchar [phi:main::@12->print_uchar]
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@12->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#4 [phi:main::@12->print_uchar#1] -- register_copy 
+    // [37] call print_uchar
+    // [65] phi from main::@12 to print_uchar [phi:main::@12->print_uchar]
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@12->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#4 [phi:main::@12->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [33] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
+    // [38] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
     // main::@13
     // print_char(' ')
-    // [34] call print_char
+    // [39] call print_char
   // Test get high low byte of dword
-    // [50] phi from main::@13 to print_char [phi:main::@13->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@13->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = ' ' [phi:main::@13->print_char#1] -- vbuaa=vbuc1 
+    // [55] phi from main::@13 to print_char [phi:main::@13->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:main::@13->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = ' ' [phi:main::@13->print_char#1] -- vbuaa=vbuc1 
     lda #' '
     jsr print_char
     // main::@14
     // print_uchar(BYTE0(dw2))
-    // [35] print_uchar::b#5 = byte0  main::dw2#10 -- vbuxx=_byte0_vduz1 
+    // [40] print_uchar::b#5 = byte0  main::dw2#10 -- vbuxx=_byte0_vduz1 
     ldx.z dw2
-    // [36] call print_uchar
-    // [60] phi from main::@14 to print_uchar [phi:main::@14->print_uchar]
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@14->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#5 [phi:main::@14->print_uchar#1] -- register_copy 
+    // [41] call print_uchar
+    // [65] phi from main::@14 to print_uchar [phi:main::@14->print_uchar]
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:main::@14->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#5 [phi:main::@14->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [37] phi from main::@14 to main::@15 [phi:main::@14->main::@15]
+    // [42] phi from main::@14 to main::@15 [phi:main::@14->main::@15]
     // main::@15
     // print_ln()
-    // [38] call print_ln
+    // [43] call print_ln
   // Test get low low byte of dword
-    // [68] phi from main::@15 to print_ln [phi:main::@15->print_ln]
+    // [73] phi from main::@15 to print_ln [phi:main::@15->print_ln]
     jsr print_ln
     // main::@16
     // for( dword dw = $12345678; dw != $12345690; dw++ )
-    // [39] main::dw#1 = ++ main::dw#10 -- vduz1=_inc_vduz1 
+    // [44] main::dw#1 = ++ main::dw#10 -- vduz1=_inc_vduz1 
     inc.z dw
     bne !+
     inc.z dw+1
@@ -2326,27 +2412,27 @@ main: {
     bne !+
     inc.z dw+3
   !:
-    // [40] print_line_cursor#39 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [45] print_line_cursor#39 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_line_cursor_1
     lda.z print_line_cursor+1
     sta.z print_line_cursor_1+1
-    // [2] phi from main::@16 to main::@1 [phi:main::@16->main::@1]
-    // [2] phi print_char_cursor#30 = print_line_cursor#0 [phi:main::@16->main::@1#0] -- register_copy 
-    // [2] phi print_line_cursor#16 = print_line_cursor#39 [phi:main::@16->main::@1#1] -- register_copy 
-    // [2] phi main::dw#10 = main::dw#1 [phi:main::@16->main::@1#2] -- register_copy 
+    // [7] phi from main::@16 to main::@1 [phi:main::@16->main::@1]
+    // [7] phi print_char_cursor#30 = print_line_cursor#0 [phi:main::@16->main::@1#0] -- register_copy 
+    // [7] phi print_line_cursor#16 = print_line_cursor#39 [phi:main::@16->main::@1#1] -- register_copy 
+    // [7] phi main::dw#10 = main::dw#1 [phi:main::@16->main::@1#2] -- register_copy 
     jmp __b1
 }
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
 print_cls: {
     // memset(print_screen, ' ', 1000)
-    // [42] call memset
-    // [74] phi from print_cls to memset [phi:print_cls->memset]
+    // [47] call memset
+    // [79] phi from print_cls to memset [phi:print_cls->memset]
     jsr memset
     // print_cls::@return
     // }
-    // [43] return 
+    // [48] return 
     rts
 }
   // print_ulong
@@ -2355,37 +2441,37 @@ print_cls: {
 print_ulong: {
     .label dw = $a
     // print_uint(WORD1(dw))
-    // [44] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
+    // [49] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
-    // [45] print_char_cursor#76 = print_char_cursor#30 -- pbuz1=pbuz2 
+    // [50] print_char_cursor#76 = print_char_cursor#30 -- pbuz1=pbuz2 
     lda.z print_char_cursor_1
     sta.z print_char_cursor
     lda.z print_char_cursor_1+1
     sta.z print_char_cursor+1
     // print_uint(WORD1(dw))
-    // [46] call print_uint
-    // [54] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
-    // [54] phi print_char_cursor#67 = print_char_cursor#76 [phi:print_ulong->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
+    // [51] call print_uint
+    // [59] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
+    // [59] phi print_char_cursor#67 = print_char_cursor#76 [phi:print_ulong->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
     jsr print_uint
     // print_ulong::@1
     // print_uint(WORD0(dw))
-    // [47] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
+    // [52] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
     sta.z print_uint.w+1
-    // [48] call print_uint
-    // [54] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
-    // [54] phi print_char_cursor#67 = print_char_cursor#11 [phi:print_ulong::@1->print_uint#0] -- register_copy 
-    // [54] phi print_uint::w#4 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
+    // [53] call print_uint
+    // [59] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
+    // [59] phi print_char_cursor#67 = print_char_cursor#11 [phi:print_ulong::@1->print_uint#0] -- register_copy 
+    // [59] phi print_uint::w#4 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
     jsr print_uint
     // print_ulong::@return
     // }
-    // [49] return 
+    // [54] return 
     rts
 }
   // print_char
@@ -2393,18 +2479,18 @@ print_ulong: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [51] *print_char_cursor#45 = print_char::ch#8 -- _deref_pbuz1=vbuaa 
+    // [56] *print_char_cursor#45 = print_char::ch#8 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [52] print_char_cursor#11 = ++ print_char_cursor#45 -- pbuz1=_inc_pbuz1 
+    // [57] print_char_cursor#11 = ++ print_char_cursor#45 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [53] return 
+    // [58] return 
     rts
 }
   // print_uint
@@ -2413,25 +2499,25 @@ print_char: {
 print_uint: {
     .label w = 8
     // print_uchar(BYTE1(w))
-    // [55] print_uchar::b#0 = byte1  print_uint::w#4 -- vbuxx=_byte1_vwuz1 
+    // [60] print_uchar::b#0 = byte1  print_uint::w#4 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [56] call print_uchar
-    // [60] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
-    // [60] phi print_char_cursor#69 = print_char_cursor#67 [phi:print_uint->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [61] call print_uchar
+    // [65] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [65] phi print_char_cursor#69 = print_char_cursor#67 [phi:print_uint->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@1
     // print_uchar(BYTE0(w))
-    // [57] print_uchar::b#1 = byte0  print_uint::w#4 -- vbuxx=_byte0_vwuz1 
+    // [62] print_uchar::b#1 = byte0  print_uint::w#4 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [58] call print_uchar
-    // [60] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
-    // [60] phi print_char_cursor#69 = print_char_cursor#11 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [60] phi print_uchar::b#6 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [63] call print_uchar
+    // [65] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [65] phi print_char_cursor#69 = print_char_cursor#11 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [65] phi print_uchar::b#6 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@return
     // }
-    // [59] return 
+    // [64] return 
     rts
 }
   // print_uchar
@@ -2439,49 +2525,49 @@ print_uint: {
 // void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
-    // [61] print_uchar::$0 = print_uchar::b#6 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [66] print_uchar::$0 = print_uchar::b#6 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
     // print_char(print_hextab[b>>4])
-    // [62] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [67] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [63] call print_char
+    // [68] call print_char
   // Table of hexadecimal digits
-    // [50] phi from print_uchar to print_char [phi:print_uchar->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#69 [phi:print_uchar->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [55] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#69 [phi:print_uchar->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
     // b&0xf
-    // [64] print_uchar::$2 = print_uchar::b#6 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [69] print_uchar::$2 = print_uchar::b#6 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
     // print_char(print_hextab[b&0xf])
-    // [65] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [70] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [66] call print_char
-    // [50] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
-    // [50] phi print_char_cursor#45 = print_char_cursor#11 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [50] phi print_char::ch#8 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [71] call print_char
+    // [55] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [55] phi print_char_cursor#45 = print_char_cursor#11 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [55] phi print_char::ch#8 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@return
     // }
-    // [67] return 
+    // [72] return 
     rts
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [69] phi from print_ln print_ln::@2 to print_ln::@1 [phi:print_ln/print_ln::@2->print_ln::@1]
-    // [69] phi print_line_cursor#10 = print_line_cursor#16 [phi:print_ln/print_ln::@2->print_ln::@1#0] -- register_copy 
+    // [74] phi from print_ln print_ln::@2 to print_ln::@1 [phi:print_ln/print_ln::@2->print_ln::@1]
+    // [74] phi print_line_cursor#10 = print_line_cursor#16 [phi:print_ln/print_ln::@2->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
     // print_line_cursor + 0x28
-    // [70] print_line_cursor#0 = print_line_cursor#10 + $28 -- pbuz1=pbuz2_plus_vbuc1 
+    // [75] print_line_cursor#0 = print_line_cursor#10 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor_1
@@ -2490,7 +2576,7 @@ print_ln: {
     adc.z print_line_cursor_1+1
     sta.z print_line_cursor+1
     // while (print_line_cursor<print_char_cursor)
-    // [71] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 -- pbuz1_lt_pbuz2_then_la1 
+    // [76] if(print_line_cursor#0<print_char_cursor#11) goto print_ln::@2 -- pbuz1_lt_pbuz2_then_la1 
     cmp.z print_char_cursor+1
     bcc __b2
     bne !+
@@ -2500,11 +2586,11 @@ print_ln: {
   !:
     // print_ln::@return
     // }
-    // [72] return 
+    // [77] return 
     rts
     // print_ln::@2
   __b2:
-    // [73] print_line_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [78] print_line_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_line_cursor_1
     lda.z print_line_cursor+1
@@ -2520,8 +2606,8 @@ memset: {
     .label str = print_screen
     .label end = str+num
     .label dst = 6
-    // [75] phi from memset to memset::@1 [phi:memset->memset::@1]
-    // [75] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
+    // [80] phi from memset to memset::@1 [phi:memset->memset::@1]
+    // [80] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
     lda #<str
     sta.z dst
     lda #>str
@@ -2529,7 +2615,7 @@ memset: {
     // memset::@1
   __b1:
     // for(char* dst = str; dst!=end; dst++)
-    // [76] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [81] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z dst+1
     cmp #>end
     bne __b2
@@ -2538,23 +2624,23 @@ memset: {
     bne __b2
     // memset::@return
     // }
-    // [77] return 
+    // [82] return 
     rts
     // memset::@2
   __b2:
     // *dst = c
-    // [78] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
+    // [83] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
     lda #c
     ldy #0
     sta (dst),y
     // for(char* dst = str; dst!=end; dst++)
-    // [79] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+    // [84] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [75] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
-    // [75] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
+    // [80] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
+    // [80] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
   // File Data

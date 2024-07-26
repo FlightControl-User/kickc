@@ -18,7 +18,7 @@ unsigned int free_
 unsigned int free_#14 // free_ zp[2]:6 8416.833333333332
 unsigned int free_#24 // free_ zp[2]:6 40200.600000000006
 __constant struct node heap[$fa0] = { fill( $fa0, 0) }
-__loadstore volatile unsigned int last_time // zp[2]:14 18.454545454545453
+__loadstore volatile unsigned int last_time // zp[2]:16 18.454545454545453
 void main()
 unsigned int main::$5 // zp[2]:6 101.0
 char main::c
@@ -59,6 +59,7 @@ char print_uchar::b#2 // reg byte x 5501.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // w zp[2]:12 701.0
+__loadstore volatile unsigned int rand_state // zp[2]:14 20.0
 struct node *root
 struct node *root#12 // root zp[2]:2 2000.4999999999998
 struct node *root#22 // root zp[2]:2 1833.6666666666665
@@ -82,7 +83,8 @@ reg byte a [ print_char::ch#3 print_char::ch#2 print_char::ch#0 print_char::ch#1
 zp[2]:8 [ print_char_cursor#27 print_char_cursor#48 print_char_cursor#28 ]
 zp[2]:10 [ print_line_cursor#9 print_line_cursor#0 main::i#2 main::i#1 prepend::x#0 ]
 reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-zp[2]:14 [ last_time ]
+zp[2]:14 [ rand_state ]
+zp[2]:16 [ last_time ]
 zp[2]:4 [ Ticks#0 alloc::return#2 prepend::new#1 alloc::return#0 alloc::$1 ]
 zp[2]:12 [ Ticks#1 print_uint::w#0 ]
 reg byte a [ print_uchar::$0 ]

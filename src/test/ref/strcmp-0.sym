@@ -12,6 +12,8 @@ __constant char RADIX_DECIMAL_VALUES_CHAR[] = { $64, $a }
 __constant const char RED = 2
 __constant char SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
 __constant unsigned int STACK_BASE = $103
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
 void __start()
 void assert_cmp(signed char expect , signed char actual , char *message)
 bool assert_cmp::$0 // reg byte a 101.0
@@ -232,6 +234,7 @@ char *printf_string::str
 char *printf_string::str#0 // str zp[2]:22 202.0
 char *printf_string::str#1 // str zp[2]:22 202.0
 char *printf_string::str#2 // str zp[2]:22 1203.0
+__loadstore volatile unsigned int rand_state // zp[2]:34 20.0
 int strcmp(const char *str1 , const char *str2)
 char strcmp::$0 // reg byte a 101.0
 int strcmp::return
@@ -339,6 +342,7 @@ zp[1]:16 [ uctoa::started#2 uctoa::started#4 ]
 zp[2]:11 [ uctoa::buffer#11 uctoa::buffer#14 uctoa::buffer#4 uctoa::buffer#3 uctoa_append::buffer#0 memcmp::str2#4 memcmp::s2#2 memcmp::s2#6 memcmp::s2#1 strncmp::return#2 strncmp::return#0 strncmp::return#3 strncmp::return#10 strncmp::return#11 strncmp::return#12 strncmp::return#13 ]
 reg byte x [ uctoa_append::value#2 uctoa_append::value#0 uctoa_append::value#1 ]
 reg byte y [ uctoa_append::digit#2 uctoa_append::digit#1 ]
+zp[2]:34 [ rand_state ]
 zp[1]:21 [ conio_cursor_x ]
 zp[1]:14 [ conio_cursor_y ]
 zp[2]:19 [ conio_line_text ]
@@ -361,3 +365,5 @@ zp[2]:4 [ memset::end#0 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy
 zp[1]:8 [ uctoa::digit_value#0 uctoa_append::sub#0 ]
 reg byte x [ uctoa_append::return#0 ]
 mem[12] [ printf_buffer ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]

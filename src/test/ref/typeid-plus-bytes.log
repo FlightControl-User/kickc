@@ -596,8 +596,6 @@ Eliminating unused constant testSigned::$4
 Eliminating unused constant testSigned::$6
 Eliminating unused constant idx#57
 Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused variable testUnsigned::ubv1 and assignment [5] testUnsigned::ubv1 = $fa
-Eliminating unused variable testSigned::sbv1 and assignment [56] testSigned::sbv1 = -$78
 Eliminating unused constant testUnsigned::ubc1
 Eliminating unused constant testSigned::sbc1
 Successful SSA optimization PassNEliminateUnusedVars
@@ -608,100 +606,100 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Constant right-side identified [6] idx#9 = ++ idx#0
-Constant right-side identified [29] idx#21 = ++ idx#2
-Constant right-side identified [56] idx#33 = ++ idx#4
-Constant right-side identified [79] idx#45 = ++ idx#6
+Constant right-side identified [7] idx#9 = ++ idx#0
+Constant right-side identified [30] idx#21 = ++ idx#2
+Constant right-side identified [58] idx#33 = ++ idx#4
+Constant right-side identified [81] idx#45 = ++ idx#6
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#9 = ++idx#0
 Constant idx#21 = ++idx#2
 Constant idx#33 = ++idx#4
 Constant idx#45 = ++idx#6
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [7] idx#10 = ++ idx#9
-Constant right-side identified [29] idx#22 = ++ idx#21
-Constant right-side identified [55] idx#34 = ++ idx#33
-Constant right-side identified [77] idx#46 = ++ idx#45
+Constant right-side identified [8] idx#10 = ++ idx#9
+Constant right-side identified [30] idx#22 = ++ idx#21
+Constant right-side identified [57] idx#34 = ++ idx#33
+Constant right-side identified [79] idx#46 = ++ idx#45
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#10 = ++idx#9
 Constant idx#22 = ++idx#21
 Constant idx#34 = ++idx#33
 Constant idx#46 = ++idx#45
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [8] idx#11 = ++ idx#10
-Constant right-side identified [29] idx#23 = ++ idx#22
-Constant right-side identified [54] idx#35 = ++ idx#34
-Constant right-side identified [75] idx#47 = ++ idx#46
+Constant right-side identified [9] idx#11 = ++ idx#10
+Constant right-side identified [30] idx#23 = ++ idx#22
+Constant right-side identified [56] idx#35 = ++ idx#34
+Constant right-side identified [77] idx#47 = ++ idx#46
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#11 = ++idx#10
 Constant idx#23 = ++idx#22
 Constant idx#35 = ++idx#34
 Constant idx#47 = ++idx#46
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [9] idx#12 = ++ idx#11
-Constant right-side identified [29] idx#24 = ++ idx#23
-Constant right-side identified [53] idx#36 = ++ idx#35
-Constant right-side identified [73] idx#48 = ++ idx#47
+Constant right-side identified [10] idx#12 = ++ idx#11
+Constant right-side identified [30] idx#24 = ++ idx#23
+Constant right-side identified [55] idx#36 = ++ idx#35
+Constant right-side identified [75] idx#48 = ++ idx#47
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#12 = ++idx#11
 Constant idx#24 = ++idx#23
 Constant idx#36 = ++idx#35
 Constant idx#48 = ++idx#47
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [10] idx#13 = ++ idx#12
-Constant right-side identified [29] idx#25 = ++ idx#24
-Constant right-side identified [52] idx#37 = ++ idx#36
-Constant right-side identified [71] idx#49 = ++ idx#48
+Constant right-side identified [11] idx#13 = ++ idx#12
+Constant right-side identified [30] idx#25 = ++ idx#24
+Constant right-side identified [54] idx#37 = ++ idx#36
+Constant right-side identified [73] idx#49 = ++ idx#48
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#13 = ++idx#12
 Constant idx#25 = ++idx#24
 Constant idx#37 = ++idx#36
 Constant idx#49 = ++idx#48
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [11] idx#14 = ++ idx#13
-Constant right-side identified [29] idx#26 = ++ idx#25
-Constant right-side identified [51] idx#38 = ++ idx#37
-Constant right-side identified [69] idx#50 = ++ idx#49
+Constant right-side identified [12] idx#14 = ++ idx#13
+Constant right-side identified [30] idx#26 = ++ idx#25
+Constant right-side identified [53] idx#38 = ++ idx#37
+Constant right-side identified [71] idx#50 = ++ idx#49
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#14 = ++idx#13
 Constant idx#26 = ++idx#25
 Constant idx#38 = ++idx#37
 Constant idx#50 = ++idx#49
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [12] idx#15 = ++ idx#14
-Constant right-side identified [30] idx#27 = ++ idx#26
-Constant right-side identified [50] idx#39 = ++ idx#38
-Constant right-side identified [68] idx#51 = ++ idx#50
+Constant right-side identified [13] idx#15 = ++ idx#14
+Constant right-side identified [31] idx#27 = ++ idx#26
+Constant right-side identified [52] idx#39 = ++ idx#38
+Constant right-side identified [70] idx#51 = ++ idx#50
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#15 = ++idx#14
 Constant idx#27 = ++idx#26
 Constant idx#39 = ++idx#38
 Constant idx#51 = ++idx#50
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [13] idx#16 = ++ idx#15
-Constant right-side identified [31] idx#28 = ++ idx#27
-Constant right-side identified [49] idx#40 = ++ idx#39
-Constant right-side identified [67] idx#52 = ++ idx#51
+Constant right-side identified [14] idx#16 = ++ idx#15
+Constant right-side identified [32] idx#28 = ++ idx#27
+Constant right-side identified [51] idx#40 = ++ idx#39
+Constant right-side identified [69] idx#52 = ++ idx#51
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#16 = ++idx#15
 Constant idx#28 = ++idx#27
 Constant idx#40 = ++idx#39
 Constant idx#52 = ++idx#51
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [14] idx#17 = ++ idx#16
-Constant right-side identified [32] idx#29 = ++ idx#28
-Constant right-side identified [48] idx#41 = ++ idx#40
-Constant right-side identified [66] idx#53 = ++ idx#52
+Constant right-side identified [15] idx#17 = ++ idx#16
+Constant right-side identified [33] idx#29 = ++ idx#28
+Constant right-side identified [50] idx#41 = ++ idx#40
+Constant right-side identified [68] idx#53 = ++ idx#52
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#17 = ++idx#16
 Constant idx#29 = ++idx#28
 Constant idx#41 = ++idx#40
 Constant idx#53 = ++idx#52
 Successful SSA optimization Pass2ConstantIdentification
-Constant right-side identified [15] idx#18 = ++ idx#17
-Constant right-side identified [33] idx#30 = ++ idx#29
-Constant right-side identified [47] idx#42 = ++ idx#41
-Constant right-side identified [65] idx#54 = ++ idx#53
+Constant right-side identified [16] idx#18 = ++ idx#17
+Constant right-side identified [34] idx#30 = ++ idx#29
+Constant right-side identified [49] idx#42 = ++ idx#41
+Constant right-side identified [67] idx#54 = ++ idx#53
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant idx#18 = ++idx#17
 Constant idx#30 = ++idx#29
@@ -966,86 +964,88 @@ main::@return: scope:[main]  from main::@3
 
 void testUnsigned()
 testUnsigned: scope:[testUnsigned]  from main
-  [9] *SCREEN = 0
-  [10] *(SCREEN+1) = TYPEID_CHAR
-  [11] *(SCREEN+2) = TYPEID_CHAR
-  [12] *(SCREEN+3) = 0
-  [13] *(SCREEN+4) = TYPEID_CHAR
-  [14] *(SCREEN+5) = TYPEID_CHAR
-  [15] *(SCREEN+6) = TYPEID_CHAR
-  [16] *(SCREEN+7) = TYPEID_CHAR
-  [17] *(SCREEN+8) = TYPEID_CHAR
-  [18] *(SCREEN+9) = TYPEID_CHAR
-  [19] *(SCREEN+$a) = TYPEID_CHAR
+  [9] testUnsigned::ubv1 = $fa
+  [10] *SCREEN = 0
+  [11] *(SCREEN+1) = TYPEID_CHAR
+  [12] *(SCREEN+2) = TYPEID_CHAR
+  [13] *(SCREEN+3) = 0
+  [14] *(SCREEN+4) = TYPEID_CHAR
+  [15] *(SCREEN+5) = TYPEID_CHAR
+  [16] *(SCREEN+6) = TYPEID_CHAR
+  [17] *(SCREEN+7) = TYPEID_CHAR
+  [18] *(SCREEN+8) = TYPEID_CHAR
+  [19] *(SCREEN+9) = TYPEID_CHAR
+  [20] *(SCREEN+$a) = TYPEID_CHAR
   to:testUnsigned::@return
 testUnsigned::@return: scope:[testUnsigned]  from testUnsigned
-  [20] return 
+  [21] return 
   to:@return
 
 void testUnsignedVals()
 testUnsignedVals: scope:[testUnsignedVals]  from main::@1
-  [21] testUnsignedVals::ubv1 = $fa
-  [22] *(SCREEN+$28) = $fa
-  [23] *(SCREEN+$29) = testUnsignedVals::ubc1
-  [24] *(SCREEN+$2a) = testUnsignedVals::ubv1
-  [25] *(SCREEN+$2b) = $78+$82
-  [26] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa
-  [27] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1
-  [28] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa
-  [29] *(SCREEN+$2e) = testUnsignedVals::$2
-  [30] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1
-  [31] *(SCREEN+$2f) = testUnsignedVals::$3
-  [32] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1
-  [33] *(SCREEN+$30) = testUnsignedVals::$4
-  [34] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1
-  [35] *(SCREEN+$31) = testUnsignedVals::$5
-  [36] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1
-  [37] *(SCREEN+$32) = testUnsignedVals::$6
+  [22] testUnsignedVals::ubv1 = $fa
+  [23] *(SCREEN+$28) = $fa
+  [24] *(SCREEN+$29) = testUnsignedVals::ubc1
+  [25] *(SCREEN+$2a) = testUnsignedVals::ubv1
+  [26] *(SCREEN+$2b) = $78+$82
+  [27] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa
+  [28] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1
+  [29] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa
+  [30] *(SCREEN+$2e) = testUnsignedVals::$2
+  [31] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1
+  [32] *(SCREEN+$2f) = testUnsignedVals::$3
+  [33] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1
+  [34] *(SCREEN+$30) = testUnsignedVals::$4
+  [35] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1
+  [36] *(SCREEN+$31) = testUnsignedVals::$5
+  [37] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1
+  [38] *(SCREEN+$32) = testUnsignedVals::$6
   to:testUnsignedVals::@return
 testUnsignedVals::@return: scope:[testUnsignedVals]  from testUnsignedVals
-  [38] return 
+  [39] return 
   to:@return
 
 void testSigned()
 testSigned: scope:[testSigned]  from main::@2
-  [39] *(SCREEN+$28*2) = 0
-  [40] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR
-  [41] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR
-  [42] *(SCREEN+++++++$28*2) = 0
-  [43] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR
-  [44] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR
-  [45] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR
-  [46] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
-  [47] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
-  [48] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
-  [49] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [40] testSigned::sbv1 = -$78
+  [41] *(SCREEN+$28*2) = 0
+  [42] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR
+  [43] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR
+  [44] *(SCREEN+++++++$28*2) = 0
+  [45] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [46] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [47] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [48] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [49] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [50] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
+  [51] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR
   to:testSigned::@return
 testSigned::@return: scope:[testSigned]  from testSigned
-  [50] return 
+  [52] return 
   to:@return
 
 void testSignedVals()
 testSignedVals: scope:[testSignedVals]  from main::@3
-  [51] testSignedVals::sbv1 = -$78
-  [52] *(SSCREEN+$28*3) = -$78
-  [53] *(SSCREEN+++$28*3) = testSignedVals::sbc1
-  [54] *(SSCREEN+++++$28*3) = testSignedVals::sbv1
-  [55] *(SSCREEN+++++++$28*3) = -$46+-$32
-  [56] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78
-  [57] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1
-  [58] testSignedVals::$2 = testSignedVals::sbv1 + -$78
-  [59] *(SSCREEN+++++++++++++$28*3) = testSignedVals::$2
-  [60] testSignedVals::$3 = -$78 + testSignedVals::sbv1
-  [61] *(SSCREEN+++++++++++++++$28*3) = testSignedVals::$3
-  [62] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1
-  [63] *(SSCREEN+++++++++++++++++$28*3) = testSignedVals::$4
-  [64] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1
-  [65] *(SSCREEN+++++++++++++++++++$28*3) = testSignedVals::$5
-  [66] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1
-  [67] *(SSCREEN+++++++++++++++++++++$28*3) = testSignedVals::$6
+  [53] testSignedVals::sbv1 = -$78
+  [54] *(SSCREEN+$28*3) = -$78
+  [55] *(SSCREEN+++$28*3) = testSignedVals::sbc1
+  [56] *(SSCREEN+++++$28*3) = testSignedVals::sbv1
+  [57] *(SSCREEN+++++++$28*3) = -$46+-$32
+  [58] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78
+  [59] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1
+  [60] testSignedVals::$2 = testSignedVals::sbv1 + -$78
+  [61] *(SSCREEN+++++++++++++$28*3) = testSignedVals::$2
+  [62] testSignedVals::$3 = -$78 + testSignedVals::sbv1
+  [63] *(SSCREEN+++++++++++++++$28*3) = testSignedVals::$3
+  [64] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1
+  [65] *(SSCREEN+++++++++++++++++$28*3) = testSignedVals::$4
+  [66] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1
+  [67] *(SSCREEN+++++++++++++++++++$28*3) = testSignedVals::$5
+  [68] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1
+  [69] *(SSCREEN+++++++++++++++++++++$28*3) = testSignedVals::$6
   to:testSignedVals::@return
 testSignedVals::@return: scope:[testSignedVals]  from testSignedVals
-  [68] return 
+  [70] return 
   to:@return
 
 
@@ -1053,6 +1053,7 @@ VARIABLE REGISTER WEIGHTS
 char idx
 void main()
 void testSigned()
+__loadstore volatile signed char testSigned::sbv1 // 110.0
 void testSignedVals()
 signed char testSignedVals::$2 // 22.0
 signed char testSignedVals::$3 // 22.0
@@ -1061,6 +1062,7 @@ signed char testSignedVals::$5 // 22.0
 signed char testSignedVals::$6 // 22.0
 __loadstore volatile signed char testSignedVals::sbv1 // 5.866666666666666
 void testUnsigned()
+__loadstore volatile char testUnsigned::ubv1 // 110.0
 void testUnsignedVals()
 char testUnsignedVals::$2 // 22.0
 char testUnsignedVals::$3 // 22.0
@@ -1070,12 +1072,14 @@ char testUnsignedVals::$6 // 22.0
 __loadstore volatile char testUnsignedVals::ubv1 // 5.866666666666666
 
 Initial phi equivalence classes
+Added variable testUnsigned::ubv1 to live range equivalence class [ testUnsigned::ubv1 ]
 Added variable testUnsignedVals::ubv1 to live range equivalence class [ testUnsignedVals::ubv1 ]
 Added variable testUnsignedVals::$2 to live range equivalence class [ testUnsignedVals::$2 ]
 Added variable testUnsignedVals::$3 to live range equivalence class [ testUnsignedVals::$3 ]
 Added variable testUnsignedVals::$4 to live range equivalence class [ testUnsignedVals::$4 ]
 Added variable testUnsignedVals::$5 to live range equivalence class [ testUnsignedVals::$5 ]
 Added variable testUnsignedVals::$6 to live range equivalence class [ testUnsignedVals::$6 ]
+Added variable testSigned::sbv1 to live range equivalence class [ testSigned::sbv1 ]
 Added variable testSignedVals::sbv1 to live range equivalence class [ testSignedVals::sbv1 ]
 Added variable testSignedVals::$2 to live range equivalence class [ testSignedVals::$2 ]
 Added variable testSignedVals::$3 to live range equivalence class [ testSignedVals::$3 ]
@@ -1083,116 +1087,128 @@ Added variable testSignedVals::$4 to live range equivalence class [ testSignedVa
 Added variable testSignedVals::$5 to live range equivalence class [ testSignedVals::$5 ]
 Added variable testSignedVals::$6 to live range equivalence class [ testSignedVals::$6 ]
 Complete equivalence classes
+[ testUnsigned::ubv1 ]
 [ testUnsignedVals::ubv1 ]
 [ testUnsignedVals::$2 ]
 [ testUnsignedVals::$3 ]
 [ testUnsignedVals::$4 ]
 [ testUnsignedVals::$5 ]
 [ testUnsignedVals::$6 ]
+[ testSigned::sbv1 ]
 [ testSignedVals::sbv1 ]
 [ testSignedVals::$2 ]
 [ testSignedVals::$3 ]
 [ testSignedVals::$4 ]
 [ testSignedVals::$5 ]
 [ testSignedVals::$6 ]
-Allocated zp[1]:2 [ testUnsignedVals::$2 ]
-Allocated zp[1]:3 [ testUnsignedVals::$3 ]
-Allocated zp[1]:4 [ testUnsignedVals::$4 ]
-Allocated zp[1]:5 [ testUnsignedVals::$5 ]
-Allocated zp[1]:6 [ testUnsignedVals::$6 ]
-Allocated zp[1]:7 [ testSignedVals::$2 ]
-Allocated zp[1]:8 [ testSignedVals::$3 ]
-Allocated zp[1]:9 [ testSignedVals::$4 ]
-Allocated zp[1]:10 [ testSignedVals::$5 ]
-Allocated zp[1]:11 [ testSignedVals::$6 ]
-Allocated zp[1]:12 [ testUnsignedVals::ubv1 ]
-Allocated zp[1]:13 [ testSignedVals::sbv1 ]
+Allocated zp[1]:2 [ testUnsigned::ubv1 ]
+Allocated zp[1]:3 [ testSigned::sbv1 ]
+Allocated zp[1]:4 [ testUnsignedVals::$2 ]
+Allocated zp[1]:5 [ testUnsignedVals::$3 ]
+Allocated zp[1]:6 [ testUnsignedVals::$4 ]
+Allocated zp[1]:7 [ testUnsignedVals::$5 ]
+Allocated zp[1]:8 [ testUnsignedVals::$6 ]
+Allocated zp[1]:9 [ testSignedVals::$2 ]
+Allocated zp[1]:10 [ testSignedVals::$3 ]
+Allocated zp[1]:11 [ testSignedVals::$4 ]
+Allocated zp[1]:12 [ testSignedVals::$5 ]
+Allocated zp[1]:13 [ testSignedVals::$6 ]
+Allocated zp[1]:14 [ testUnsignedVals::ubv1 ]
+Allocated zp[1]:15 [ testSignedVals::sbv1 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [9] *SCREEN = 0 [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [10] *(SCREEN+1) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [11] *(SCREEN+2) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [12] *(SCREEN+3) = 0 [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [13] *(SCREEN+4) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [14] *(SCREEN+5) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [15] *(SCREEN+6) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [16] *(SCREEN+7) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [17] *(SCREEN+8) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [18] *(SCREEN+9) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [19] *(SCREEN+$a) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
-Statement [21] testUnsignedVals::ubv1 = $fa [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [22] *(SCREEN+$28) = $fa [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [23] *(SCREEN+$29) = testUnsignedVals::ubc1 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [24] *(SCREEN+$2a) = testUnsignedVals::ubv1 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [25] *(SCREEN+$2b) = $78+$82 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [26] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [27] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
-Statement [28] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa [ testUnsignedVals::ubv1 testUnsignedVals::$2 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$2 ] { }  ) always clobbers reg byte a 
-Statement [30] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1 [ testUnsignedVals::ubv1 testUnsignedVals::$3 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$3 ] { }  ) always clobbers reg byte a 
-Statement [32] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1 [ testUnsignedVals::ubv1 testUnsignedVals::$4 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$4 ] { }  ) always clobbers reg byte a 
-Statement [34] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1 [ testUnsignedVals::ubv1 testUnsignedVals::$5 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$5 ] { }  ) always clobbers reg byte a 
-Statement [36] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1 [ testUnsignedVals::$6 ] ( testUnsignedVals:3 [ testUnsignedVals::$6 ] { }  ) always clobbers reg byte a 
-Statement [39] *(SCREEN+$28*2) = 0 [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [40] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [41] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [42] *(SCREEN+++++++$28*2) = 0 [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [43] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [44] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [45] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [46] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [47] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [48] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [49] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
-Statement [51] testSignedVals::sbv1 = -$78 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [52] *(SSCREEN+$28*3) = -$78 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [53] *(SSCREEN+++$28*3) = testSignedVals::sbc1 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [54] *(SSCREEN+++++$28*3) = testSignedVals::sbv1 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [55] *(SSCREEN+++++++$28*3) = -$46+-$32 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [56] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [57] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
-Statement [58] testSignedVals::$2 = testSignedVals::sbv1 + -$78 [ testSignedVals::sbv1 testSignedVals::$2 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$2 ] { }  ) always clobbers reg byte a 
-Statement [60] testSignedVals::$3 = -$78 + testSignedVals::sbv1 [ testSignedVals::sbv1 testSignedVals::$3 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$3 ] { }  ) always clobbers reg byte a 
-Statement [62] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 [ testSignedVals::sbv1 testSignedVals::$4 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$4 ] { }  ) always clobbers reg byte a 
-Statement [64] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 [ testSignedVals::sbv1 testSignedVals::$5 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$5 ] { }  ) always clobbers reg byte a 
-Statement [66] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 [ testSignedVals::$6 ] ( testSignedVals:7 [ testSignedVals::$6 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:12 [ testUnsignedVals::ubv1 ] : zp[1]:12 , 
-Potential registers zp[1]:2 [ testUnsignedVals::$2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ testUnsignedVals::$3 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ testUnsignedVals::$4 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ testUnsignedVals::$5 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ testUnsignedVals::$6 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ testSignedVals::sbv1 ] : zp[1]:13 , 
-Potential registers zp[1]:7 [ testSignedVals::$2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ testSignedVals::$3 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ testSignedVals::$4 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ testSignedVals::$5 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ testSignedVals::$6 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Statement [9] testUnsigned::ubv1 = $fa [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [10] *SCREEN = 0 [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [11] *(SCREEN+1) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [12] *(SCREEN+2) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [13] *(SCREEN+3) = 0 [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [14] *(SCREEN+4) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [15] *(SCREEN+5) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [16] *(SCREEN+6) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [17] *(SCREEN+7) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [18] *(SCREEN+8) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [19] *(SCREEN+9) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [20] *(SCREEN+$a) = TYPEID_CHAR [ ] ( testUnsigned:1 [ ] { }  ) always clobbers reg byte a 
+Statement [22] testUnsignedVals::ubv1 = $fa [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [23] *(SCREEN+$28) = $fa [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [24] *(SCREEN+$29) = testUnsignedVals::ubc1 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [25] *(SCREEN+$2a) = testUnsignedVals::ubv1 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [26] *(SCREEN+$2b) = $78+$82 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [27] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [28] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1 [ testUnsignedVals::ubv1 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 ] { }  ) always clobbers reg byte a 
+Statement [29] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa [ testUnsignedVals::ubv1 testUnsignedVals::$2 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$2 ] { }  ) always clobbers reg byte a 
+Statement [31] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1 [ testUnsignedVals::ubv1 testUnsignedVals::$3 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$3 ] { }  ) always clobbers reg byte a 
+Statement [33] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1 [ testUnsignedVals::ubv1 testUnsignedVals::$4 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$4 ] { }  ) always clobbers reg byte a 
+Statement [35] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1 [ testUnsignedVals::ubv1 testUnsignedVals::$5 ] ( testUnsignedVals:3 [ testUnsignedVals::ubv1 testUnsignedVals::$5 ] { }  ) always clobbers reg byte a 
+Statement [37] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1 [ testUnsignedVals::$6 ] ( testUnsignedVals:3 [ testUnsignedVals::$6 ] { }  ) always clobbers reg byte a 
+Statement [40] testSigned::sbv1 = -$78 [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [41] *(SCREEN+$28*2) = 0 [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [42] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [43] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [44] *(SCREEN+++++++$28*2) = 0 [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [45] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [46] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [47] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [48] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [49] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [50] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [51] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR [ ] ( testSigned:5 [ ] { }  ) always clobbers reg byte a 
+Statement [53] testSignedVals::sbv1 = -$78 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [54] *(SSCREEN+$28*3) = -$78 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [55] *(SSCREEN+++$28*3) = testSignedVals::sbc1 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [56] *(SSCREEN+++++$28*3) = testSignedVals::sbv1 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [57] *(SSCREEN+++++++$28*3) = -$46+-$32 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [58] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [59] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1 [ testSignedVals::sbv1 ] ( testSignedVals:7 [ testSignedVals::sbv1 ] { }  ) always clobbers reg byte a 
+Statement [60] testSignedVals::$2 = testSignedVals::sbv1 + -$78 [ testSignedVals::sbv1 testSignedVals::$2 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$2 ] { }  ) always clobbers reg byte a 
+Statement [62] testSignedVals::$3 = -$78 + testSignedVals::sbv1 [ testSignedVals::sbv1 testSignedVals::$3 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$3 ] { }  ) always clobbers reg byte a 
+Statement [64] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 [ testSignedVals::sbv1 testSignedVals::$4 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$4 ] { }  ) always clobbers reg byte a 
+Statement [66] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 [ testSignedVals::sbv1 testSignedVals::$5 ] ( testSignedVals:7 [ testSignedVals::sbv1 testSignedVals::$5 ] { }  ) always clobbers reg byte a 
+Statement [68] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 [ testSignedVals::$6 ] ( testSignedVals:7 [ testSignedVals::$6 ] { }  ) always clobbers reg byte a 
+Potential registers zp[1]:2 [ testUnsigned::ubv1 ] : zp[1]:2 , 
+Potential registers zp[1]:14 [ testUnsignedVals::ubv1 ] : zp[1]:14 , 
+Potential registers zp[1]:4 [ testUnsignedVals::$2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:5 [ testUnsignedVals::$3 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:6 [ testUnsignedVals::$4 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:7 [ testUnsignedVals::$5 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:8 [ testUnsignedVals::$6 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:3 [ testSigned::sbv1 ] : zp[1]:3 , 
+Potential registers zp[1]:15 [ testSignedVals::sbv1 ] : zp[1]:15 , 
+Potential registers zp[1]:9 [ testSignedVals::$2 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:10 [ testSignedVals::$3 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:11 [ testSignedVals::$4 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:12 [ testSignedVals::$5 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:13 [ testSignedVals::$6 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [testUnsignedVals] 22: zp[1]:2 [ testUnsignedVals::$2 ] 22: zp[1]:3 [ testUnsignedVals::$3 ] 22: zp[1]:4 [ testUnsignedVals::$4 ] 22: zp[1]:5 [ testUnsignedVals::$5 ] 22: zp[1]:6 [ testUnsignedVals::$6 ] 5.87: zp[1]:12 [ testUnsignedVals::ubv1 ] 
-Uplift Scope [testSignedVals] 22: zp[1]:7 [ testSignedVals::$2 ] 22: zp[1]:8 [ testSignedVals::$3 ] 22: zp[1]:9 [ testSignedVals::$4 ] 22: zp[1]:10 [ testSignedVals::$5 ] 22: zp[1]:11 [ testSignedVals::$6 ] 5.87: zp[1]:13 [ testSignedVals::sbv1 ] 
+Uplift Scope [testUnsignedVals] 22: zp[1]:4 [ testUnsignedVals::$2 ] 22: zp[1]:5 [ testUnsignedVals::$3 ] 22: zp[1]:6 [ testUnsignedVals::$4 ] 22: zp[1]:7 [ testUnsignedVals::$5 ] 22: zp[1]:8 [ testUnsignedVals::$6 ] 5.87: zp[1]:14 [ testUnsignedVals::ubv1 ] 
+Uplift Scope [testSignedVals] 22: zp[1]:9 [ testSignedVals::$2 ] 22: zp[1]:10 [ testSignedVals::$3 ] 22: zp[1]:11 [ testSignedVals::$4 ] 22: zp[1]:12 [ testSignedVals::$5 ] 22: zp[1]:13 [ testSignedVals::$6 ] 5.87: zp[1]:15 [ testSignedVals::sbv1 ] 
+Uplift Scope [testUnsigned] 110: zp[1]:2 [ testUnsigned::ubv1 ] 
+Uplift Scope [testSigned] 110: zp[1]:3 [ testSigned::sbv1 ] 
 Uplift Scope [main] 
-Uplift Scope [testUnsigned] 
-Uplift Scope [testSigned] 
 Uplift Scope [] 
 
-Uplifting [testUnsignedVals] best 424 combination reg byte x [ testUnsignedVals::$2 ] reg byte x [ testUnsignedVals::$3 ] reg byte a [ testUnsignedVals::$4 ] reg byte a [ testUnsignedVals::$5 ] zp[1]:6 [ testUnsignedVals::$6 ] zp[1]:12 [ testUnsignedVals::ubv1 ] 
+Uplifting [testUnsignedVals] best 434 combination reg byte x [ testUnsignedVals::$2 ] reg byte x [ testUnsignedVals::$3 ] reg byte a [ testUnsignedVals::$4 ] reg byte a [ testUnsignedVals::$5 ] zp[1]:8 [ testUnsignedVals::$6 ] zp[1]:14 [ testUnsignedVals::ubv1 ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [testSignedVals] best 404 combination reg byte x [ testSignedVals::$2 ] reg byte x [ testSignedVals::$3 ] reg byte a [ testSignedVals::$4 ] reg byte a [ testSignedVals::$5 ] zp[1]:11 [ testSignedVals::$6 ] zp[1]:13 [ testSignedVals::sbv1 ] 
+Uplifting [testSignedVals] best 414 combination reg byte x [ testSignedVals::$2 ] reg byte x [ testSignedVals::$3 ] reg byte a [ testSignedVals::$4 ] reg byte a [ testSignedVals::$5 ] zp[1]:13 [ testSignedVals::$6 ] zp[1]:15 [ testSignedVals::sbv1 ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [main] best 404 combination 
-Uplifting [testUnsigned] best 404 combination 
-Uplifting [testSigned] best 404 combination 
-Uplifting [] best 404 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ testUnsignedVals::$6 ]
-Uplifting [testUnsignedVals] best 398 combination reg byte a [ testUnsignedVals::$6 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ testSignedVals::$6 ]
-Uplifting [testSignedVals] best 392 combination reg byte a [ testSignedVals::$6 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ testUnsignedVals::ubv1 ]
-Uplifting [testUnsignedVals] best 392 combination zp[1]:12 [ testUnsignedVals::ubv1 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ testSignedVals::sbv1 ]
-Uplifting [testSignedVals] best 392 combination zp[1]:13 [ testSignedVals::sbv1 ] 
-Allocated (was zp[1]:12) zp[1]:2 [ testUnsignedVals::ubv1 ]
-Allocated (was zp[1]:13) zp[1]:3 [ testSignedVals::sbv1 ]
+Uplifting [testUnsigned] best 414 combination zp[1]:2 [ testUnsigned::ubv1 ] 
+Uplifting [testSigned] best 414 combination zp[1]:3 [ testSigned::sbv1 ] 
+Uplifting [main] best 414 combination 
+Uplifting [] best 414 combination 
+Attempting to uplift remaining variables inzp[1]:2 [ testUnsigned::ubv1 ]
+Uplifting [testUnsigned] best 414 combination zp[1]:2 [ testUnsigned::ubv1 ] 
+Attempting to uplift remaining variables inzp[1]:3 [ testSigned::sbv1 ]
+Uplifting [testSigned] best 414 combination zp[1]:3 [ testSigned::sbv1 ] 
+Attempting to uplift remaining variables inzp[1]:8 [ testUnsignedVals::$6 ]
+Uplifting [testUnsignedVals] best 408 combination reg byte a [ testUnsignedVals::$6 ] 
+Attempting to uplift remaining variables inzp[1]:13 [ testSignedVals::$6 ]
+Uplifting [testSignedVals] best 402 combination reg byte a [ testSignedVals::$6 ] 
+Attempting to uplift remaining variables inzp[1]:14 [ testUnsignedVals::ubv1 ]
+Uplifting [testUnsignedVals] best 402 combination zp[1]:14 [ testUnsignedVals::ubv1 ] 
+Attempting to uplift remaining variables inzp[1]:15 [ testSignedVals::sbv1 ]
+Uplifting [testSignedVals] best 402 combination zp[1]:15 [ testSignedVals::sbv1 ] 
+Allocated (was zp[1]:14) zp[1]:4 [ testUnsignedVals::ubv1 ]
+Allocated (was zp[1]:15) zp[1]:5 [ testSignedVals::sbv1 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1245,200 +1261,208 @@ main: {
 }
   // testUnsigned
 testUnsigned: {
-    // [9] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
+    .label ubv1 = 2
+    // [9] testUnsigned::ubv1 = $fa -- vbuz1=vbuc1 
+    lda #$fa
+    sta.z ubv1
+    // [10] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN
-    // [10] *(SCREEN+1) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [11] *(SCREEN+1) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+1
-    // [11] *(SCREEN+2) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [12] *(SCREEN+2) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+2
-    // [12] *(SCREEN+3) = 0 -- _deref_pbuc1=vbuc2 
+    // [13] *(SCREEN+3) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+3
-    // [13] *(SCREEN+4) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [14] *(SCREEN+4) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+4
-    // [14] *(SCREEN+5) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [15] *(SCREEN+5) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+5
-    // [15] *(SCREEN+6) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [16] *(SCREEN+6) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+6
-    // [16] *(SCREEN+7) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [17] *(SCREEN+7) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+7
-    // [17] *(SCREEN+8) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [18] *(SCREEN+8) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+8
-    // [18] *(SCREEN+9) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [19] *(SCREEN+9) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+9
-    // [19] *(SCREEN+$a) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [20] *(SCREEN+$a) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+$a
     jmp __breturn
     // testUnsigned::@return
   __breturn:
-    // [20] return 
+    // [21] return 
     rts
 }
   // testUnsignedVals
 testUnsignedVals: {
     .const ubc1 = $fa
-    .label ubv1 = 2
-    // [21] testUnsignedVals::ubv1 = $fa -- vbuz1=vbuc1 
+    .label ubv1 = 4
+    // [22] testUnsignedVals::ubv1 = $fa -- vbuz1=vbuc1 
     lda #$fa
     sta.z ubv1
-    // [22] *(SCREEN+$28) = $fa -- _deref_pbuc1=vbuc2 
+    // [23] *(SCREEN+$28) = $fa -- _deref_pbuc1=vbuc2 
     lda #$fa
     sta SCREEN+$28
-    // [23] *(SCREEN+$29) = testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
+    // [24] *(SCREEN+$29) = testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
     lda #ubc1
     sta SCREEN+$29
-    // [24] *(SCREEN+$2a) = testUnsignedVals::ubv1 -- _deref_pbuc1=vbuz1 
+    // [25] *(SCREEN+$2a) = testUnsignedVals::ubv1 -- _deref_pbuc1=vbuz1 
     lda.z ubv1
     sta SCREEN+$2a
-    // [25] *(SCREEN+$2b) = $78+$82 -- _deref_pbuc1=vbuc2 
+    // [26] *(SCREEN+$2b) = $78+$82 -- _deref_pbuc1=vbuc2 
     lda #$78+$82
     sta SCREEN+$2b
-    // [26] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa -- _deref_pbuc1=vbuc2 
+    // [27] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa -- _deref_pbuc1=vbuc2 
     lda #ubc1+$fa
     sta SCREEN+$2c
-    // [27] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
+    // [28] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
     lda #$fa+ubc1
     sta SCREEN+$2d
-    // [28] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa -- vbuxx=vbuz1_plus_vbuc1 
+    // [29] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa -- vbuxx=vbuz1_plus_vbuc1 
     lax.z ubv1
     axs #-[$fa]
-    // [29] *(SCREEN+$2e) = testUnsignedVals::$2 -- _deref_pbuc1=vbuxx 
+    // [30] *(SCREEN+$2e) = testUnsignedVals::$2 -- _deref_pbuc1=vbuxx 
     stx SCREEN+$2e
-    // [30] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1 -- vbuxx=vbuc1_plus_vbuz1 
+    // [31] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1 -- vbuxx=vbuc1_plus_vbuz1 
     lax.z ubv1
     axs #-[$fa]
-    // [31] *(SCREEN+$2f) = testUnsignedVals::$3 -- _deref_pbuc1=vbuxx 
+    // [32] *(SCREEN+$2f) = testUnsignedVals::$3 -- _deref_pbuc1=vbuxx 
     stx SCREEN+$2f
-    // [32] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1 -- vbuaa=vbuz1_plus_vbuc1 
+    // [33] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1 -- vbuaa=vbuz1_plus_vbuc1 
     lda #ubc1
     clc
     adc.z ubv1
-    // [33] *(SCREEN+$30) = testUnsignedVals::$4 -- _deref_pbuc1=vbuaa 
+    // [34] *(SCREEN+$30) = testUnsignedVals::$4 -- _deref_pbuc1=vbuaa 
     sta SCREEN+$30
-    // [34] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1 -- vbuaa=vbuc1_plus_vbuz1 
+    // [35] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1 -- vbuaa=vbuc1_plus_vbuz1 
     lda #ubc1
     clc
     adc.z ubv1
-    // [35] *(SCREEN+$31) = testUnsignedVals::$5 -- _deref_pbuc1=vbuaa 
+    // [36] *(SCREEN+$31) = testUnsignedVals::$5 -- _deref_pbuc1=vbuaa 
     sta SCREEN+$31
-    // [36] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1 -- vbuaa=vbuz1_plus_vbuz1 
+    // [37] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1 -- vbuaa=vbuz1_plus_vbuz1 
     lda.z ubv1
     asl
-    // [37] *(SCREEN+$32) = testUnsignedVals::$6 -- _deref_pbuc1=vbuaa 
+    // [38] *(SCREEN+$32) = testUnsignedVals::$6 -- _deref_pbuc1=vbuaa 
     sta SCREEN+$32
     jmp __breturn
     // testUnsignedVals::@return
   __breturn:
-    // [38] return 
+    // [39] return 
     rts
 }
   // testSigned
 testSigned: {
-    // [39] *(SCREEN+$28*2) = 0 -- _deref_pbuc1=vbuc2 
+    .label sbv1 = 3
+    // [40] testSigned::sbv1 = -$78 -- vbsz1=vbsc1 
+    lda #-$78
+    sta.z sbv1
+    // [41] *(SCREEN+$28*2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+$28*2
-    // [40] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [42] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1
-    // [41] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [43] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1
-    // [42] *(SCREEN+++++++$28*2) = 0 -- _deref_pbuc1=vbuc2 
+    // [44] *(SCREEN+++++++$28*2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+$28*2+1+1+1
-    // [43] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [45] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1
-    // [44] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [46] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1+1
-    // [45] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [47] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1+1+1
-    // [46] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [48] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1+1+1+1
-    // [47] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [49] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1+1+1+1+1
-    // [48] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [50] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1+1+1+1+1+1
-    // [49] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [51] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1+1+1+1+1+1+1
     jmp __breturn
     // testSigned::@return
   __breturn:
-    // [50] return 
+    // [52] return 
     rts
 }
   // testSignedVals
 testSignedVals: {
     .const sbc1 = -$78
-    .label sbv1 = 3
-    // [51] testSignedVals::sbv1 = -$78 -- vbsz1=vbsc1 
+    .label sbv1 = 5
+    // [53] testSignedVals::sbv1 = -$78 -- vbsz1=vbsc1 
     lda #-$78
     sta.z sbv1
-    // [52] *(SSCREEN+$28*3) = -$78 -- _deref_pbsc1=vbsc2 
+    // [54] *(SSCREEN+$28*3) = -$78 -- _deref_pbsc1=vbsc2 
     lda #-$78
     sta SSCREEN+$28*3
-    // [53] *(SSCREEN+++$28*3) = testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
+    // [55] *(SSCREEN+++$28*3) = testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
     lda #sbc1
     sta SSCREEN+$28*3+1
-    // [54] *(SSCREEN+++++$28*3) = testSignedVals::sbv1 -- _deref_pbsc1=vbsz1 
+    // [56] *(SSCREEN+++++$28*3) = testSignedVals::sbv1 -- _deref_pbsc1=vbsz1 
     lda.z sbv1
     sta SSCREEN+$28*3+1+1
-    // [55] *(SSCREEN+++++++$28*3) = -$46+-$32 -- _deref_pbsc1=vbsc2 
+    // [57] *(SSCREEN+++++++$28*3) = -$46+-$32 -- _deref_pbsc1=vbsc2 
     lda #-$46+-$32
     sta SSCREEN+$28*3+1+1+1
-    // [56] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78 -- _deref_pbsc1=vbsc2 
+    // [58] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78 -- _deref_pbsc1=vbsc2 
     lda #sbc1+-$78
     sta SSCREEN+$28*3+1+1+1+1
-    // [57] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
+    // [59] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
     lda #-$78+sbc1
     sta SSCREEN+$28*3+1+1+1+1+1
-    // [58] testSignedVals::$2 = testSignedVals::sbv1 + -$78 -- vbsxx=vbsz1_plus_vbsc1 
+    // [60] testSignedVals::$2 = testSignedVals::sbv1 + -$78 -- vbsxx=vbsz1_plus_vbsc1 
     lax.z sbv1
     axs #-[-$78]
-    // [59] *(SSCREEN+++++++++++++$28*3) = testSignedVals::$2 -- _deref_pbsc1=vbsxx 
+    // [61] *(SSCREEN+++++++++++++$28*3) = testSignedVals::$2 -- _deref_pbsc1=vbsxx 
     stx SSCREEN+$28*3+1+1+1+1+1+1
-    // [60] testSignedVals::$3 = -$78 + testSignedVals::sbv1 -- vbsxx=vbsc1_plus_vbsz1 
+    // [62] testSignedVals::$3 = -$78 + testSignedVals::sbv1 -- vbsxx=vbsc1_plus_vbsz1 
     lax.z sbv1
     axs #-[-$78]
-    // [61] *(SSCREEN+++++++++++++++$28*3) = testSignedVals::$3 -- _deref_pbsc1=vbsxx 
+    // [63] *(SSCREEN+++++++++++++++$28*3) = testSignedVals::$3 -- _deref_pbsc1=vbsxx 
     stx SSCREEN+$28*3+1+1+1+1+1+1+1
-    // [62] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 -- vbsaa=vbsz1_plus_vbsc1 
+    // [64] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 -- vbsaa=vbsz1_plus_vbsc1 
     lda #sbc1
     clc
     adc.z sbv1
-    // [63] *(SSCREEN+++++++++++++++++$28*3) = testSignedVals::$4 -- _deref_pbsc1=vbsaa 
+    // [65] *(SSCREEN+++++++++++++++++$28*3) = testSignedVals::$4 -- _deref_pbsc1=vbsaa 
     sta SSCREEN+$28*3+1+1+1+1+1+1+1+1
-    // [64] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 -- vbsaa=vbsc1_plus_vbsz1 
+    // [66] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 -- vbsaa=vbsc1_plus_vbsz1 
     lda #sbc1
     clc
     adc.z sbv1
-    // [65] *(SSCREEN+++++++++++++++++++$28*3) = testSignedVals::$5 -- _deref_pbsc1=vbsaa 
+    // [67] *(SSCREEN+++++++++++++++++++$28*3) = testSignedVals::$5 -- _deref_pbsc1=vbsaa 
     sta SSCREEN+$28*3+1+1+1+1+1+1+1+1+1
-    // [66] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 -- vbsaa=vbsz1_plus_vbsz1 
+    // [68] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 -- vbsaa=vbsz1_plus_vbsz1 
     lda.z sbv1
     asl
-    // [67] *(SSCREEN+++++++++++++++++++++$28*3) = testSignedVals::$6 -- _deref_pbsc1=vbsaa 
+    // [69] *(SSCREEN+++++++++++++++++++++$28*3) = testSignedVals::$6 -- _deref_pbsc1=vbsaa 
     sta SSCREEN+$28*3+1+1+1+1+1+1+1+1+1+1
     jmp __breturn
     // testSignedVals::@return
   __breturn:
-    // [68] return 
+    // [70] return 
     rts
 }
   // File Data
@@ -1492,6 +1516,7 @@ __constant char TYPEID_SIGNED_CHAR = 2
 char idx
 void main()
 void testSigned()
+__loadstore volatile signed char testSigned::sbv1 // zp[1]:3 110.0
 void testSignedVals()
 signed char testSignedVals::$2 // reg byte x 22.0
 signed char testSignedVals::$3 // reg byte x 22.0
@@ -1499,8 +1524,9 @@ signed char testSignedVals::$4 // reg byte a 22.0
 signed char testSignedVals::$5 // reg byte a 22.0
 signed char testSignedVals::$6 // reg byte a 22.0
 __constant signed char testSignedVals::sbc1 = -$78
-__loadstore volatile signed char testSignedVals::sbv1 // zp[1]:3 5.866666666666666
+__loadstore volatile signed char testSignedVals::sbv1 // zp[1]:5 5.866666666666666
 void testUnsigned()
+__loadstore volatile char testUnsigned::ubv1 // zp[1]:2 110.0
 void testUnsignedVals()
 char testUnsignedVals::$2 // reg byte x 22.0
 char testUnsignedVals::$3 // reg byte x 22.0
@@ -1508,15 +1534,17 @@ char testUnsignedVals::$4 // reg byte a 22.0
 char testUnsignedVals::$5 // reg byte a 22.0
 char testUnsignedVals::$6 // reg byte a 22.0
 __constant char testUnsignedVals::ubc1 = $fa
-__loadstore volatile char testUnsignedVals::ubv1 // zp[1]:2 5.866666666666666
+__loadstore volatile char testUnsignedVals::ubv1 // zp[1]:4 5.866666666666666
 
-zp[1]:2 [ testUnsignedVals::ubv1 ]
+zp[1]:2 [ testUnsigned::ubv1 ]
+zp[1]:4 [ testUnsignedVals::ubv1 ]
 reg byte x [ testUnsignedVals::$2 ]
 reg byte x [ testUnsignedVals::$3 ]
 reg byte a [ testUnsignedVals::$4 ]
 reg byte a [ testUnsignedVals::$5 ]
 reg byte a [ testUnsignedVals::$6 ]
-zp[1]:3 [ testSignedVals::sbv1 ]
+zp[1]:3 [ testSigned::sbv1 ]
+zp[1]:5 [ testSignedVals::sbv1 ]
 reg byte x [ testSignedVals::$2 ]
 reg byte x [ testSignedVals::$3 ]
 reg byte a [ testSignedVals::$4 ]
@@ -1525,7 +1553,7 @@ reg byte a [ testSignedVals::$6 ]
 
 
 FINAL ASSEMBLER
-Score: 336
+Score: 346
 
   // File Comments
 // Test that plus creates the expected type for all legal combinations of bytes (signed/unsigned - constant/variable)
@@ -1571,236 +1599,246 @@ main: {
 }
   // testUnsigned
 testUnsigned: {
+    .label ubv1 = 2
+    // volatile unsigned byte ubv1 = 250
+    // [9] testUnsigned::ubv1 = $fa -- vbuz1=vbuc1 
+    lda #$fa
+    sta.z ubv1
     // SCREEN[idx++] = typeid(250)
-    // [9] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
+    // [10] *SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN
     // SCREEN[idx++] = typeid(ubc1)
-    // [10] *(SCREEN+1) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [11] *(SCREEN+1) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+1
     // SCREEN[idx++] = typeid(ubv1)
-    // [11] *(SCREEN+2) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [12] *(SCREEN+2) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+2
     // SCREEN[idx++] = typeid(120+130)
-    // [12] *(SCREEN+3) = 0 -- _deref_pbuc1=vbuc2 
+    // [13] *(SCREEN+3) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+3
     // SCREEN[idx++] = typeid(ubc1+250)
-    // [13] *(SCREEN+4) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [14] *(SCREEN+4) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_CHAR
     sta SCREEN+4
     // SCREEN[idx++] = typeid(250+ubc1)
-    // [14] *(SCREEN+5) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [15] *(SCREEN+5) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+5
     // SCREEN[idx++] = typeid(ubv1+250)
-    // [15] *(SCREEN+6) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [16] *(SCREEN+6) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+6
     // SCREEN[idx++] = typeid(250+ubv1)
-    // [16] *(SCREEN+7) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [17] *(SCREEN+7) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+7
     // SCREEN[idx++] = typeid(ubv1+ubc1)
-    // [17] *(SCREEN+8) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [18] *(SCREEN+8) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+8
     // SCREEN[idx++] = typeid(ubc1+ubv1)
-    // [18] *(SCREEN+9) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [19] *(SCREEN+9) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+9
     // SCREEN[idx++] = typeid(ubv1+ubv1)
-    // [19] *(SCREEN+$a) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
+    // [20] *(SCREEN+$a) = TYPEID_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$a
     // testUnsigned::@return
     // }
-    // [20] return 
+    // [21] return 
     rts
 }
   // testUnsignedVals
 testUnsignedVals: {
     .const ubc1 = $fa
-    .label ubv1 = 2
+    .label ubv1 = 4
     // volatile unsigned byte ubv1 = 250
-    // [21] testUnsignedVals::ubv1 = $fa -- vbuz1=vbuc1 
+    // [22] testUnsignedVals::ubv1 = $fa -- vbuz1=vbuc1 
     lda #$fa
     sta.z ubv1
     // SCREEN[idx++] = 250
-    // [22] *(SCREEN+$28) = $fa -- _deref_pbuc1=vbuc2 
+    // [23] *(SCREEN+$28) = $fa -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28
     // SCREEN[idx++] = ubc1
-    // [23] *(SCREEN+$29) = testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
+    // [24] *(SCREEN+$29) = testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
     lda #ubc1
     sta SCREEN+$29
     // SCREEN[idx++] = ubv1
-    // [24] *(SCREEN+$2a) = testUnsignedVals::ubv1 -- _deref_pbuc1=vbuz1 
+    // [25] *(SCREEN+$2a) = testUnsignedVals::ubv1 -- _deref_pbuc1=vbuz1 
     lda.z ubv1
     sta SCREEN+$2a
     // SCREEN[idx++] = 120+130
-    // [25] *(SCREEN+$2b) = $78+$82 -- _deref_pbuc1=vbuc2 
+    // [26] *(SCREEN+$2b) = $78+$82 -- _deref_pbuc1=vbuc2 
     lda #$78+$82
     sta SCREEN+$2b
     // SCREEN[idx++] = ubc1+250
-    // [26] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa -- _deref_pbuc1=vbuc2 
+    // [27] *(SCREEN+$2c) = testUnsignedVals::ubc1+$fa -- _deref_pbuc1=vbuc2 
     lda #ubc1+$fa
     sta SCREEN+$2c
     // SCREEN[idx++] = 250+ubc1
-    // [27] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
+    // [28] *(SCREEN+$2d) = $fa+testUnsignedVals::ubc1 -- _deref_pbuc1=vbuc2 
     lda #$fa+ubc1
     sta SCREEN+$2d
     // ubv1+250
-    // [28] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa -- vbuxx=vbuz1_plus_vbuc1 
+    // [29] testUnsignedVals::$2 = testUnsignedVals::ubv1 + $fa -- vbuxx=vbuz1_plus_vbuc1 
     lax.z ubv1
     axs #-[$fa]
     // SCREEN[idx++] = ubv1+250
-    // [29] *(SCREEN+$2e) = testUnsignedVals::$2 -- _deref_pbuc1=vbuxx 
+    // [30] *(SCREEN+$2e) = testUnsignedVals::$2 -- _deref_pbuc1=vbuxx 
     stx SCREEN+$2e
     // 250+ubv1
-    // [30] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1 -- vbuxx=vbuc1_plus_vbuz1 
+    // [31] testUnsignedVals::$3 = $fa + testUnsignedVals::ubv1 -- vbuxx=vbuc1_plus_vbuz1 
     lax.z ubv1
     axs #-[$fa]
     // SCREEN[idx++] = 250+ubv1
-    // [31] *(SCREEN+$2f) = testUnsignedVals::$3 -- _deref_pbuc1=vbuxx 
+    // [32] *(SCREEN+$2f) = testUnsignedVals::$3 -- _deref_pbuc1=vbuxx 
     stx SCREEN+$2f
     // ubv1+ubc1
-    // [32] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1 -- vbuaa=vbuz1_plus_vbuc1 
+    // [33] testUnsignedVals::$4 = testUnsignedVals::ubv1 + testUnsignedVals::ubc1 -- vbuaa=vbuz1_plus_vbuc1 
     lda #ubc1
     clc
     adc.z ubv1
     // SCREEN[idx++] = ubv1+ubc1
-    // [33] *(SCREEN+$30) = testUnsignedVals::$4 -- _deref_pbuc1=vbuaa 
+    // [34] *(SCREEN+$30) = testUnsignedVals::$4 -- _deref_pbuc1=vbuaa 
     sta SCREEN+$30
     // ubc1+ubv1
-    // [34] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1 -- vbuaa=vbuc1_plus_vbuz1 
+    // [35] testUnsignedVals::$5 = testUnsignedVals::ubc1 + testUnsignedVals::ubv1 -- vbuaa=vbuc1_plus_vbuz1 
     lda #ubc1
     clc
     adc.z ubv1
     // SCREEN[idx++] = ubc1+ubv1
-    // [35] *(SCREEN+$31) = testUnsignedVals::$5 -- _deref_pbuc1=vbuaa 
+    // [36] *(SCREEN+$31) = testUnsignedVals::$5 -- _deref_pbuc1=vbuaa 
     sta SCREEN+$31
     // ubv1+ubv1
-    // [36] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1 -- vbuaa=vbuz1_plus_vbuz1 
+    // [37] testUnsignedVals::$6 = testUnsignedVals::ubv1 + testUnsignedVals::ubv1 -- vbuaa=vbuz1_plus_vbuz1 
     lda.z ubv1
     asl
     // SCREEN[idx++] = ubv1+ubv1
-    // [37] *(SCREEN+$32) = testUnsignedVals::$6 -- _deref_pbuc1=vbuaa 
+    // [38] *(SCREEN+$32) = testUnsignedVals::$6 -- _deref_pbuc1=vbuaa 
     sta SCREEN+$32
     // testUnsignedVals::@return
     // }
-    // [38] return 
+    // [39] return 
     rts
 }
   // testSigned
 testSigned: {
+    .label sbv1 = 3
+    // volatile signed byte sbv1 = -120
+    // [40] testSigned::sbv1 = -$78 -- vbsz1=vbsc1 
+    lda #-$78
+    sta.z sbv1
     // SCREEN[idx++] = typeid(-120)
-    // [39] *(SCREEN+$28*2) = 0 -- _deref_pbuc1=vbuc2 
+    // [41] *(SCREEN+$28*2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+$28*2
     // SCREEN[idx++] = typeid(sbc1)
-    // [40] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [42] *(SCREEN+++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1
     // SCREEN[idx++] = typeid(sbv1)
-    // [41] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [43] *(SCREEN+++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1
     // SCREEN[idx++] = typeid(-120+-130)
-    // [42] *(SCREEN+++++++$28*2) = 0 -- _deref_pbuc1=vbuc2 
+    // [44] *(SCREEN+++++++$28*2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN+$28*2+1+1+1
     // SCREEN[idx++] = typeid(sbc1+-120)
-    // [43] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [45] *(SCREEN+++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     lda #TYPEID_SIGNED_CHAR
     sta SCREEN+$28*2+1+1+1+1
     // SCREEN[idx++] = typeid(-120+sbc1)
-    // [44] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [46] *(SCREEN+++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1+1+1+1
     // SCREEN[idx++] = typeid(sbv1+-120)
-    // [45] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [47] *(SCREEN+++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1+1+1+1+1
     // SCREEN[idx++] = typeid(-120+sbv1)
-    // [46] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [48] *(SCREEN+++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1+1+1+1+1+1
     // SCREEN[idx++] = typeid(sbv1+sbc1)
-    // [47] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [49] *(SCREEN+++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1+1+1+1+1+1+1
     // SCREEN[idx++] = typeid(sbc1+sbv1)
-    // [48] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [50] *(SCREEN+++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1+1+1+1+1+1+1+1
     // SCREEN[idx++] = typeid(sbv1+sbv1)
-    // [49] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+    // [51] *(SCREEN+++++++++++++++++++++$28*2) = TYPEID_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
     sta SCREEN+$28*2+1+1+1+1+1+1+1+1+1+1
     // testSigned::@return
     // }
-    // [50] return 
+    // [52] return 
     rts
 }
   // testSignedVals
 testSignedVals: {
     .const sbc1 = -$78
-    .label sbv1 = 3
+    .label sbv1 = 5
     // volatile signed byte sbv1 = -120
-    // [51] testSignedVals::sbv1 = -$78 -- vbsz1=vbsc1 
+    // [53] testSignedVals::sbv1 = -$78 -- vbsz1=vbsc1 
     lda #-$78
     sta.z sbv1
     // SSCREEN[idx++] = (-120)
-    // [52] *(SSCREEN+$28*3) = -$78 -- _deref_pbsc1=vbsc2 
+    // [54] *(SSCREEN+$28*3) = -$78 -- _deref_pbsc1=vbsc2 
     sta SSCREEN+$28*3
     // SSCREEN[idx++] = (sbc1)
-    // [53] *(SSCREEN+++$28*3) = testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
+    // [55] *(SSCREEN+++$28*3) = testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
     lda #sbc1
     sta SSCREEN+$28*3+1
     // SSCREEN[idx++] = (sbv1)
-    // [54] *(SSCREEN+++++$28*3) = testSignedVals::sbv1 -- _deref_pbsc1=vbsz1 
+    // [56] *(SSCREEN+++++$28*3) = testSignedVals::sbv1 -- _deref_pbsc1=vbsz1 
     lda.z sbv1
     sta SSCREEN+$28*3+1+1
     // SSCREEN[idx++] = (-70+-50)
-    // [55] *(SSCREEN+++++++$28*3) = -$46+-$32 -- _deref_pbsc1=vbsc2 
+    // [57] *(SSCREEN+++++++$28*3) = -$46+-$32 -- _deref_pbsc1=vbsc2 
     lda #-$46+-$32
     sta SSCREEN+$28*3+1+1+1
     // SSCREEN[idx++] = (sbc1+-120)
-    // [56] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78 -- _deref_pbsc1=vbsc2 
+    // [58] *(SSCREEN+++++++++$28*3) = testSignedVals::sbc1+-$78 -- _deref_pbsc1=vbsc2 
     lda #sbc1+-$78
     sta SSCREEN+$28*3+1+1+1+1
     // SSCREEN[idx++] = (-120+sbc1)
-    // [57] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
+    // [59] *(SSCREEN+++++++++++$28*3) = -$78+testSignedVals::sbc1 -- _deref_pbsc1=vbsc2 
     lda #-$78+sbc1
     sta SSCREEN+$28*3+1+1+1+1+1
     // sbv1+-120
-    // [58] testSignedVals::$2 = testSignedVals::sbv1 + -$78 -- vbsxx=vbsz1_plus_vbsc1 
+    // [60] testSignedVals::$2 = testSignedVals::sbv1 + -$78 -- vbsxx=vbsz1_plus_vbsc1 
     lax.z sbv1
     axs #-[-$78]
     // SSCREEN[idx++] = (sbv1+-120)
-    // [59] *(SSCREEN+++++++++++++$28*3) = testSignedVals::$2 -- _deref_pbsc1=vbsxx 
+    // [61] *(SSCREEN+++++++++++++$28*3) = testSignedVals::$2 -- _deref_pbsc1=vbsxx 
     stx SSCREEN+$28*3+1+1+1+1+1+1
     // -120+sbv1
-    // [60] testSignedVals::$3 = -$78 + testSignedVals::sbv1 -- vbsxx=vbsc1_plus_vbsz1 
+    // [62] testSignedVals::$3 = -$78 + testSignedVals::sbv1 -- vbsxx=vbsc1_plus_vbsz1 
     lax.z sbv1
     axs #-[-$78]
     // SSCREEN[idx++] = (-120+sbv1)
-    // [61] *(SSCREEN+++++++++++++++$28*3) = testSignedVals::$3 -- _deref_pbsc1=vbsxx 
+    // [63] *(SSCREEN+++++++++++++++$28*3) = testSignedVals::$3 -- _deref_pbsc1=vbsxx 
     stx SSCREEN+$28*3+1+1+1+1+1+1+1
     // sbv1+sbc1
-    // [62] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 -- vbsaa=vbsz1_plus_vbsc1 
+    // [64] testSignedVals::$4 = testSignedVals::sbv1 + testSignedVals::sbc1 -- vbsaa=vbsz1_plus_vbsc1 
     lda #sbc1
     clc
     adc.z sbv1
     // SSCREEN[idx++] = (sbv1+sbc1)
-    // [63] *(SSCREEN+++++++++++++++++$28*3) = testSignedVals::$4 -- _deref_pbsc1=vbsaa 
+    // [65] *(SSCREEN+++++++++++++++++$28*3) = testSignedVals::$4 -- _deref_pbsc1=vbsaa 
     sta SSCREEN+$28*3+1+1+1+1+1+1+1+1
     // sbc1+sbv1
-    // [64] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 -- vbsaa=vbsc1_plus_vbsz1 
+    // [66] testSignedVals::$5 = testSignedVals::sbc1 + testSignedVals::sbv1 -- vbsaa=vbsc1_plus_vbsz1 
     lda #sbc1
     clc
     adc.z sbv1
     // SSCREEN[idx++] = (sbc1+sbv1)
-    // [65] *(SSCREEN+++++++++++++++++++$28*3) = testSignedVals::$5 -- _deref_pbsc1=vbsaa 
+    // [67] *(SSCREEN+++++++++++++++++++$28*3) = testSignedVals::$5 -- _deref_pbsc1=vbsaa 
     sta SSCREEN+$28*3+1+1+1+1+1+1+1+1+1
     // sbv1+sbv1
-    // [66] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 -- vbsaa=vbsz1_plus_vbsz1 
+    // [68] testSignedVals::$6 = testSignedVals::sbv1 + testSignedVals::sbv1 -- vbsaa=vbsz1_plus_vbsz1 
     lda.z sbv1
     asl
     // SSCREEN[idx++] = (sbv1+sbv1)
-    // [67] *(SSCREEN+++++++++++++++++++++$28*3) = testSignedVals::$6 -- _deref_pbsc1=vbsaa 
+    // [69] *(SSCREEN+++++++++++++++++++++$28*3) = testSignedVals::$6 -- _deref_pbsc1=vbsaa 
     sta SSCREEN+$28*3+1+1+1+1+1+1+1+1+1+1
     // testSignedVals::@return
     // }
-    // [68] return 
+    // [70] return 
     rts
 }
   // File Data

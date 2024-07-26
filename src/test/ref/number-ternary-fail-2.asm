@@ -7,10 +7,21 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // The random state variable
+  .label rand_state = 4
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label width = $12*2+3
     .label height = 6*2+3

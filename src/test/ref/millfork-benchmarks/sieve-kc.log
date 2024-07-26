@@ -296,6 +296,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#0 = (char *)$400
   print_line_cursor#6 = print_screen#0
   print_char_cursor#15 = print_line_cursor#6
@@ -498,6 +499,7 @@ unsigned int print_uint::w
 unsigned int print_uint::w#0
 unsigned int print_uint::w#1
 unsigned int print_uint::w#2
+__loadstore volatile unsigned int rand_state
 void round()
 bool round::$0
 bool round::$1
@@ -691,25 +693,25 @@ Adding NOP phi() at start of print_ln
 Adding NOP phi() at start of print_ln::@2
 Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
-Calls in [__start] to main:3 
-Calls in [main] to start:7 round:9 round:11 round:13 round:15 round:17 round:19 round:21 round:23 round:25 round:27 end:29 
-Calls in [end] to start:56 print_uint:60 print_ln:62 
-Calls in [print_uint] to print_uchar:67 print_uchar:71 
-Calls in [print_uchar] to print_char:86 print_char:91 
+Calls in [__start] to main:4 
+Calls in [main] to start:8 round:10 round:12 round:14 round:16 round:18 round:20 round:22 round:24 round:26 round:28 end:30 
+Calls in [end] to start:57 print_uint:61 print_ln:63 
+Calls in [print_uint] to print_uchar:68 print_uchar:72 
+Calls in [print_uchar] to print_char:87 print_char:92 
 
 Created 8 initial phi equivalence classes
-Coalesced [44] round::S#6 = round::S#1
-Coalesced [48] round::I#9 = round::I#2
-Coalesced [51] round::S#5 = round::S#2
-Coalesced [54] round::p#4 = round::p#1
-Coalesced [66] print_uchar::b#4 = print_uchar::b#0
-Coalesced [69] print_uchar::b#5 = print_uchar::b#1
-Coalesced [70] print_char_cursor#53 = print_char_cursor#27
-Coalesced [80] print_line_cursor#35 = print_line_cursor#0
-Coalesced [84] print_char::ch#3 = print_char::ch#0
-Coalesced [85] print_char_cursor#54 = print_char_cursor#37
-Coalesced [89] print_char::ch#4 = print_char::ch#1
-Coalesced (already) [90] print_char_cursor#55 = print_char_cursor#27
+Coalesced [45] round::S#6 = round::S#1
+Coalesced [49] round::I#9 = round::I#2
+Coalesced [52] round::S#5 = round::S#2
+Coalesced [55] round::p#4 = round::p#1
+Coalesced [67] print_uchar::b#4 = print_uchar::b#0
+Coalesced [70] print_uchar::b#5 = print_uchar::b#1
+Coalesced [71] print_char_cursor#53 = print_char_cursor#27
+Coalesced [81] print_line_cursor#35 = print_line_cursor#0
+Coalesced [85] print_char::ch#3 = print_char::ch#0
+Coalesced [86] print_char_cursor#54 = print_char_cursor#37
+Coalesced [90] print_char::ch#4 = print_char::ch#1
+Coalesced (already) [91] print_char_cursor#55 = print_char_cursor#27
 Coalesced down to 7 phi equivalence classes
 Culled Empty Block label __start::@2
 Culled Empty Block label main::@12
@@ -750,67 +752,68 @@ __start: scope:[__start]  from
   [0] phi()
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
-  [1] last_time = 0
+  [1] rand_state = 1
+  [2] last_time = 0
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  [2] phi()
-  [3] call main
+  [3] phi()
+  [4] call main
   to:__start::@return
 __start::@return: scope:[__start]  from __start::@1
-  [4] return 
+  [5] return 
   to:@return
 
 int main()
 main: scope:[main]  from __start::@1
-  [5] phi()
-  [6] call start
+  [6] phi()
+  [7] call start
   to:main::@1
 main::@1: scope:[main]  from main
-  [7] phi()
-  [8] call round
+  [8] phi()
+  [9] call round
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [9] phi()
-  [10] call round
+  [10] phi()
+  [11] call round
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [11] phi()
-  [12] call round
+  [12] phi()
+  [13] call round
   to:main::@4
 main::@4: scope:[main]  from main::@3
-  [13] phi()
-  [14] call round
+  [14] phi()
+  [15] call round
   to:main::@5
 main::@5: scope:[main]  from main::@4
-  [15] phi()
-  [16] call round
+  [16] phi()
+  [17] call round
   to:main::@6
 main::@6: scope:[main]  from main::@5
-  [17] phi()
-  [18] call round
+  [18] phi()
+  [19] call round
   to:main::@7
 main::@7: scope:[main]  from main::@6
-  [19] phi()
-  [20] call round
+  [20] phi()
+  [21] call round
   to:main::@8
 main::@8: scope:[main]  from main::@7
-  [21] phi()
-  [22] call round
+  [22] phi()
+  [23] call round
   to:main::@9
 main::@9: scope:[main]  from main::@8
-  [23] phi()
-  [24] call round
+  [24] phi()
+  [25] call round
   to:main::@10
 main::@10: scope:[main]  from main::@9
-  [25] phi()
-  [26] call round
+  [26] phi()
+  [27] call round
   to:main::@11
 main::@11: scope:[main]  from main::@10
-  [27] phi()
-  [28] call end
+  [28] phi()
+  [29] call end
   to:main::@return
 main::@return: scope:[main]  from main::@11
-  [29] return 
+  [30] return 
   to:@return
 
 void start()
@@ -818,118 +821,118 @@ start: scope:[start]  from end main
   asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  }
   to:start::@return
 start::@return: scope:[start]  from start
-  [31] return 
+  [32] return 
   to:@return
 
 void round()
 round: scope:[round]  from main::@1 main::@10 main::@2 main::@3 main::@4 main::@5 main::@6 main::@7 main::@8 main::@9
-  [32] phi()
+  [33] phi()
   to:round::@1
 round::@1: scope:[round]  from round round::@2
-  [33] round::p#2 = phi( round/Sieve, round::@2/round::p#1 )
-  [34] if(round::p#2<Sieve+COUNT) goto round::@2
+  [34] round::p#2 = phi( round/Sieve, round::@2/round::p#1 )
+  [35] if(round::p#2<Sieve+COUNT) goto round::@2
   to:round::@3
 round::@3: scope:[round]  from round::@1 round::@5
-  [35] round::I#3 = phi( round::@1/2, round::@5/round::I#2 )
-  [36] if(round::I#3<SQRT_COUNT) goto round::@4
+  [36] round::I#3 = phi( round::@1/2, round::@5/round::I#2 )
+  [37] if(round::I#3<SQRT_COUNT) goto round::@4
   to:round::@return
 round::@return: scope:[round]  from round::@3
-  [37] return 
+  [38] return 
   to:@return
 round::@4: scope:[round]  from round::@3
-  [38] if(Sieve[round::I#3]!=0) goto round::@5
+  [39] if(Sieve[round::I#3]!=0) goto round::@5
   to:round::@8
 round::@8: scope:[round]  from round::@4
-  [39] round::$4 = round::I#3 << 1
-  [40] round::S#1 = Sieve + round::$4
+  [40] round::$4 = round::I#3 << 1
+  [41] round::S#1 = Sieve + round::$4
   to:round::@6
 round::@6: scope:[round]  from round::@7 round::@8
-  [41] round::S#3 = phi( round::@7/round::S#2, round::@8/round::S#1 )
-  [42] if(round::S#3<Sieve+COUNT) goto round::@7
+  [42] round::S#3 = phi( round::@7/round::S#2, round::@8/round::S#1 )
+  [43] if(round::S#3<Sieve+COUNT) goto round::@7
   to:round::@5
 round::@5: scope:[round]  from round::@4 round::@6
-  [43] round::I#2 = ++ round::I#3
+  [44] round::I#2 = ++ round::I#3
   to:round::@3
 round::@7: scope:[round]  from round::@6
-  [44] *round::S#3 = 1
-  [45] round::S#2 = round::S#3 + round::I#3
+  [45] *round::S#3 = 1
+  [46] round::S#2 = round::S#3 + round::I#3
   to:round::@6
 round::@2: scope:[round]  from round::@1
-  [46] *round::p#2 = 0
-  [47] round::p#1 = ++ round::p#2
+  [47] *round::p#2 = 0
+  [48] round::p#1 = ++ round::p#2
   to:round::@1
 
 void end()
 end: scope:[end]  from main::@11
-  [48] Ticks#0 = last_time
-  [49] call start
+  [49] Ticks#0 = last_time
+  [50] call start
   to:end::@1
 end::@1: scope:[end]  from end
-  [50] last_time = last_time - Ticks#0
-  [51] Ticks#1 = last_time
-  [52] print_uint::w#0 = Ticks#1
-  [53] call print_uint
+  [51] last_time = last_time - Ticks#0
+  [52] Ticks#1 = last_time
+  [53] print_uint::w#0 = Ticks#1
+  [54] call print_uint
   to:end::@2
 end::@2: scope:[end]  from end::@1
-  [54] phi()
-  [55] call print_ln
+  [55] phi()
+  [56] call print_ln
   to:end::@return
 end::@return: scope:[end]  from end::@2
-  [56] return 
+  [57] return 
   to:@return
 
 void print_uint(unsigned int w)
 print_uint: scope:[print_uint]  from end::@1
-  [57] print_uchar::b#0 = byte1  print_uint::w#0
-  [58] call print_uchar
+  [58] print_uchar::b#0 = byte1  print_uint::w#0
+  [59] call print_uchar
   to:print_uint::@1
 print_uint::@1: scope:[print_uint]  from print_uint
-  [59] print_uchar::b#1 = byte0  print_uint::w#0
-  [60] call print_uchar
+  [60] print_uchar::b#1 = byte0  print_uint::w#0
+  [61] call print_uchar
   to:print_uint::@return
 print_uint::@return: scope:[print_uint]  from print_uint::@1
-  [61] return 
+  [62] return 
   to:@return
 
 void print_ln()
 print_ln: scope:[print_ln]  from end::@2
-  [62] phi()
+  [63] phi()
   to:print_ln::@1
 print_ln::@1: scope:[print_ln]  from print_ln print_ln::@1
-  [63] print_line_cursor#9 = phi( print_ln/print_screen#0, print_ln::@1/print_line_cursor#0 )
-  [64] print_line_cursor#0 = print_line_cursor#9 + $28
-  [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1
+  [64] print_line_cursor#9 = phi( print_ln/print_screen#0, print_ln::@1/print_line_cursor#0 )
+  [65] print_line_cursor#0 = print_line_cursor#9 + $28
+  [66] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1
   to:print_ln::@return
 print_ln::@return: scope:[print_ln]  from print_ln::@1
-  [66] return 
+  [67] return 
   to:@return
 
 void print_uchar(char b)
 print_uchar: scope:[print_uchar]  from print_uint print_uint::@1
-  [67] print_char_cursor#37 = phi( print_uint/print_screen#0, print_uint::@1/print_char_cursor#27 )
-  [67] print_uchar::b#2 = phi( print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
-  [68] print_uchar::$0 = print_uchar::b#2 >> 4
-  [69] print_char::ch#0 = print_hextab[print_uchar::$0]
-  [70] call print_char
+  [68] print_char_cursor#37 = phi( print_uint/print_screen#0, print_uint::@1/print_char_cursor#27 )
+  [68] print_uchar::b#2 = phi( print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
+  [69] print_uchar::$0 = print_uchar::b#2 >> 4
+  [70] print_char::ch#0 = print_hextab[print_uchar::$0]
+  [71] call print_char
   to:print_uchar::@1
 print_uchar::@1: scope:[print_uchar]  from print_uchar
-  [71] print_uchar::$2 = print_uchar::b#2 & $f
-  [72] print_char::ch#1 = print_hextab[print_uchar::$2]
-  [73] call print_char
+  [72] print_uchar::$2 = print_uchar::b#2 & $f
+  [73] print_char::ch#1 = print_hextab[print_uchar::$2]
+  [74] call print_char
   to:print_uchar::@return
 print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
-  [74] return 
+  [75] return 
   to:@return
 
 void print_char(char ch)
 print_char: scope:[print_char]  from print_uchar print_uchar::@1
-  [75] print_char_cursor#26 = phi( print_uchar/print_char_cursor#37, print_uchar::@1/print_char_cursor#27 )
-  [75] print_char::ch#2 = phi( print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
-  [76] *print_char_cursor#26 = print_char::ch#2
-  [77] print_char_cursor#27 = ++ print_char_cursor#26
+  [76] print_char_cursor#26 = phi( print_uchar/print_char_cursor#37, print_uchar::@1/print_char_cursor#27 )
+  [76] print_char::ch#2 = phi( print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
+  [77] *print_char_cursor#26 = print_char::ch#2
+  [78] print_char_cursor#27 = ++ print_char_cursor#26
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [78] return 
+  [79] return 
   to:@return
 
 
@@ -966,6 +969,7 @@ char print_uchar::b#2 // 5501.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // 701.0
+__loadstore volatile unsigned int rand_state // 20.0
 void round()
 char round::$4 // 2002.0
 char round::I
@@ -988,6 +992,7 @@ Initial phi equivalence classes
 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable last_time to live range equivalence class [ last_time ]
 Added variable round::$4 to live range equivalence class [ round::$4 ]
 Added variable Ticks#0 to live range equivalence class [ Ticks#0 ]
@@ -1003,6 +1008,7 @@ Complete equivalence classes
 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
+[ rand_state ]
 [ last_time ]
 [ round::$4 ]
 [ Ticks#0 ]
@@ -1023,50 +1029,53 @@ Allocated zp[1]:15 [ round::$4 ]
 Allocated zp[2]:16 [ print_uint::w#0 ]
 Allocated zp[2]:18 [ Ticks#1 ]
 Allocated zp[2]:20 [ Ticks#0 ]
-Allocated zp[2]:22 [ last_time ]
+Allocated zp[2]:22 [ rand_state ]
+Allocated zp[2]:24 [ last_time ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [1] last_time = 0 [ last_time ] (  [ last_time ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] last_time = 0 [ last_time ] (  [ last_time ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  } always clobbers reg byte a reg byte x reg byte y 
-Statement [34] if(round::p#2<Sieve+COUNT) goto round::@2 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a 
-Statement [38] if(Sieve[round::I#3]!=0) goto round::@5 [ round::I#3 ] ( main:3::round:8 [ last_time round::I#3 ] { }  main:3::round:10 [ last_time round::I#3 ] { }  main:3::round:12 [ last_time round::I#3 ] { }  main:3::round:14 [ last_time round::I#3 ] { }  main:3::round:16 [ last_time round::I#3 ] { }  main:3::round:18 [ last_time round::I#3 ] { }  main:3::round:20 [ last_time round::I#3 ] { }  main:3::round:22 [ last_time round::I#3 ] { }  main:3::round:24 [ last_time round::I#3 ] { }  main:3::round:26 [ last_time round::I#3 ] { }  ) always clobbers reg byte a 
+Statement [35] if(round::p#2<Sieve+COUNT) goto round::@2 [ round::p#2 ] ( main:4::round:9 [ last_time round::p#2 ] { }  main:4::round:11 [ last_time round::p#2 ] { }  main:4::round:13 [ last_time round::p#2 ] { }  main:4::round:15 [ last_time round::p#2 ] { }  main:4::round:17 [ last_time round::p#2 ] { }  main:4::round:19 [ last_time round::p#2 ] { }  main:4::round:21 [ last_time round::p#2 ] { }  main:4::round:23 [ last_time round::p#2 ] { }  main:4::round:25 [ last_time round::p#2 ] { }  main:4::round:27 [ last_time round::p#2 ] { }  ) always clobbers reg byte a 
+Statement [39] if(Sieve[round::I#3]!=0) goto round::@5 [ round::I#3 ] ( main:4::round:9 [ last_time round::I#3 ] { }  main:4::round:11 [ last_time round::I#3 ] { }  main:4::round:13 [ last_time round::I#3 ] { }  main:4::round:15 [ last_time round::I#3 ] { }  main:4::round:17 [ last_time round::I#3 ] { }  main:4::round:19 [ last_time round::I#3 ] { }  main:4::round:21 [ last_time round::I#3 ] { }  main:4::round:23 [ last_time round::I#3 ] { }  main:4::round:25 [ last_time round::I#3 ] { }  main:4::round:27 [ last_time round::I#3 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:12 [ round::I#3 round::I#2 ]
-Statement [39] round::$4 = round::I#3 << 1 [ round::I#3 round::$4 ] ( main:3::round:8 [ last_time round::I#3 round::$4 ] { }  main:3::round:10 [ last_time round::I#3 round::$4 ] { }  main:3::round:12 [ last_time round::I#3 round::$4 ] { }  main:3::round:14 [ last_time round::I#3 round::$4 ] { }  main:3::round:16 [ last_time round::I#3 round::$4 ] { }  main:3::round:18 [ last_time round::I#3 round::$4 ] { }  main:3::round:20 [ last_time round::I#3 round::$4 ] { }  main:3::round:22 [ last_time round::I#3 round::$4 ] { }  main:3::round:24 [ last_time round::I#3 round::$4 ] { }  main:3::round:26 [ last_time round::I#3 round::$4 ] { }  ) always clobbers reg byte a 
-Statement [40] round::S#1 = Sieve + round::$4 [ round::I#3 round::S#1 ] ( main:3::round:8 [ last_time round::I#3 round::S#1 ] { }  main:3::round:10 [ last_time round::I#3 round::S#1 ] { }  main:3::round:12 [ last_time round::I#3 round::S#1 ] { }  main:3::round:14 [ last_time round::I#3 round::S#1 ] { }  main:3::round:16 [ last_time round::I#3 round::S#1 ] { }  main:3::round:18 [ last_time round::I#3 round::S#1 ] { }  main:3::round:20 [ last_time round::I#3 round::S#1 ] { }  main:3::round:22 [ last_time round::I#3 round::S#1 ] { }  main:3::round:24 [ last_time round::I#3 round::S#1 ] { }  main:3::round:26 [ last_time round::I#3 round::S#1 ] { }  ) always clobbers reg byte a 
-Statement [42] if(round::S#3<Sieve+COUNT) goto round::@7 [ round::I#3 round::S#3 ] ( main:3::round:8 [ last_time round::I#3 round::S#3 ] { }  main:3::round:10 [ last_time round::I#3 round::S#3 ] { }  main:3::round:12 [ last_time round::I#3 round::S#3 ] { }  main:3::round:14 [ last_time round::I#3 round::S#3 ] { }  main:3::round:16 [ last_time round::I#3 round::S#3 ] { }  main:3::round:18 [ last_time round::I#3 round::S#3 ] { }  main:3::round:20 [ last_time round::I#3 round::S#3 ] { }  main:3::round:22 [ last_time round::I#3 round::S#3 ] { }  main:3::round:24 [ last_time round::I#3 round::S#3 ] { }  main:3::round:26 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a 
-Statement [44] *round::S#3 = 1 [ round::I#3 round::S#3 ] ( main:3::round:8 [ last_time round::I#3 round::S#3 ] { }  main:3::round:10 [ last_time round::I#3 round::S#3 ] { }  main:3::round:12 [ last_time round::I#3 round::S#3 ] { }  main:3::round:14 [ last_time round::I#3 round::S#3 ] { }  main:3::round:16 [ last_time round::I#3 round::S#3 ] { }  main:3::round:18 [ last_time round::I#3 round::S#3 ] { }  main:3::round:20 [ last_time round::I#3 round::S#3 ] { }  main:3::round:22 [ last_time round::I#3 round::S#3 ] { }  main:3::round:24 [ last_time round::I#3 round::S#3 ] { }  main:3::round:26 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [40] round::$4 = round::I#3 << 1 [ round::I#3 round::$4 ] ( main:4::round:9 [ last_time round::I#3 round::$4 ] { }  main:4::round:11 [ last_time round::I#3 round::$4 ] { }  main:4::round:13 [ last_time round::I#3 round::$4 ] { }  main:4::round:15 [ last_time round::I#3 round::$4 ] { }  main:4::round:17 [ last_time round::I#3 round::$4 ] { }  main:4::round:19 [ last_time round::I#3 round::$4 ] { }  main:4::round:21 [ last_time round::I#3 round::$4 ] { }  main:4::round:23 [ last_time round::I#3 round::$4 ] { }  main:4::round:25 [ last_time round::I#3 round::$4 ] { }  main:4::round:27 [ last_time round::I#3 round::$4 ] { }  ) always clobbers reg byte a 
+Statement [41] round::S#1 = Sieve + round::$4 [ round::I#3 round::S#1 ] ( main:4::round:9 [ last_time round::I#3 round::S#1 ] { }  main:4::round:11 [ last_time round::I#3 round::S#1 ] { }  main:4::round:13 [ last_time round::I#3 round::S#1 ] { }  main:4::round:15 [ last_time round::I#3 round::S#1 ] { }  main:4::round:17 [ last_time round::I#3 round::S#1 ] { }  main:4::round:19 [ last_time round::I#3 round::S#1 ] { }  main:4::round:21 [ last_time round::I#3 round::S#1 ] { }  main:4::round:23 [ last_time round::I#3 round::S#1 ] { }  main:4::round:25 [ last_time round::I#3 round::S#1 ] { }  main:4::round:27 [ last_time round::I#3 round::S#1 ] { }  ) always clobbers reg byte a 
+Statement [43] if(round::S#3<Sieve+COUNT) goto round::@7 [ round::I#3 round::S#3 ] ( main:4::round:9 [ last_time round::I#3 round::S#3 ] { }  main:4::round:11 [ last_time round::I#3 round::S#3 ] { }  main:4::round:13 [ last_time round::I#3 round::S#3 ] { }  main:4::round:15 [ last_time round::I#3 round::S#3 ] { }  main:4::round:17 [ last_time round::I#3 round::S#3 ] { }  main:4::round:19 [ last_time round::I#3 round::S#3 ] { }  main:4::round:21 [ last_time round::I#3 round::S#3 ] { }  main:4::round:23 [ last_time round::I#3 round::S#3 ] { }  main:4::round:25 [ last_time round::I#3 round::S#3 ] { }  main:4::round:27 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a 
+Statement [45] *round::S#3 = 1 [ round::I#3 round::S#3 ] ( main:4::round:9 [ last_time round::I#3 round::S#3 ] { }  main:4::round:11 [ last_time round::I#3 round::S#3 ] { }  main:4::round:13 [ last_time round::I#3 round::S#3 ] { }  main:4::round:15 [ last_time round::I#3 round::S#3 ] { }  main:4::round:17 [ last_time round::I#3 round::S#3 ] { }  main:4::round:19 [ last_time round::I#3 round::S#3 ] { }  main:4::round:21 [ last_time round::I#3 round::S#3 ] { }  main:4::round:23 [ last_time round::I#3 round::S#3 ] { }  main:4::round:25 [ last_time round::I#3 round::S#3 ] { }  main:4::round:27 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:12 [ round::I#3 round::I#2 ]
-Statement [45] round::S#2 = round::S#3 + round::I#3 [ round::I#3 round::S#2 ] ( main:3::round:8 [ last_time round::I#3 round::S#2 ] { }  main:3::round:10 [ last_time round::I#3 round::S#2 ] { }  main:3::round:12 [ last_time round::I#3 round::S#2 ] { }  main:3::round:14 [ last_time round::I#3 round::S#2 ] { }  main:3::round:16 [ last_time round::I#3 round::S#2 ] { }  main:3::round:18 [ last_time round::I#3 round::S#2 ] { }  main:3::round:20 [ last_time round::I#3 round::S#2 ] { }  main:3::round:22 [ last_time round::I#3 round::S#2 ] { }  main:3::round:24 [ last_time round::I#3 round::S#2 ] { }  main:3::round:26 [ last_time round::I#3 round::S#2 ] { }  ) always clobbers reg byte a 
-Statement [46] *round::p#2 = 0 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [48] Ticks#0 = last_time [ last_time Ticks#0 ] ( main:3::end:28 [ last_time Ticks#0 ] { }  ) always clobbers reg byte a 
-Statement [50] last_time = last_time - Ticks#0 [ last_time ] ( main:3::end:28 [ last_time ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
-Statement [51] Ticks#1 = last_time [ Ticks#1 ] ( main:3::end:28 [ Ticks#1 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
-Statement [52] print_uint::w#0 = Ticks#1 [ print_uint::w#0 ] ( main:3::end:28 [ print_uint::w#0 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
-Statement [64] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#27 ] ( main:3::end:28::print_ln:55 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
-Statement [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#27 ] ( main:3::end:28::print_ln:55 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
-Statement [68] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [46] round::S#2 = round::S#3 + round::I#3 [ round::I#3 round::S#2 ] ( main:4::round:9 [ last_time round::I#3 round::S#2 ] { }  main:4::round:11 [ last_time round::I#3 round::S#2 ] { }  main:4::round:13 [ last_time round::I#3 round::S#2 ] { }  main:4::round:15 [ last_time round::I#3 round::S#2 ] { }  main:4::round:17 [ last_time round::I#3 round::S#2 ] { }  main:4::round:19 [ last_time round::I#3 round::S#2 ] { }  main:4::round:21 [ last_time round::I#3 round::S#2 ] { }  main:4::round:23 [ last_time round::I#3 round::S#2 ] { }  main:4::round:25 [ last_time round::I#3 round::S#2 ] { }  main:4::round:27 [ last_time round::I#3 round::S#2 ] { }  ) always clobbers reg byte a 
+Statement [47] *round::p#2 = 0 [ round::p#2 ] ( main:4::round:9 [ last_time round::p#2 ] { }  main:4::round:11 [ last_time round::p#2 ] { }  main:4::round:13 [ last_time round::p#2 ] { }  main:4::round:15 [ last_time round::p#2 ] { }  main:4::round:17 [ last_time round::p#2 ] { }  main:4::round:19 [ last_time round::p#2 ] { }  main:4::round:21 [ last_time round::p#2 ] { }  main:4::round:23 [ last_time round::p#2 ] { }  main:4::round:25 [ last_time round::p#2 ] { }  main:4::round:27 [ last_time round::p#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [49] Ticks#0 = last_time [ last_time Ticks#0 ] ( main:4::end:29 [ last_time Ticks#0 ] { }  ) always clobbers reg byte a 
+Statement [51] last_time = last_time - Ticks#0 [ last_time ] ( main:4::end:29 [ last_time ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
+Statement [52] Ticks#1 = last_time [ Ticks#1 ] ( main:4::end:29 [ Ticks#1 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
+Statement [53] print_uint::w#0 = Ticks#1 [ print_uint::w#0 ] ( main:4::end:29 [ print_uint::w#0 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
+Statement [65] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#27 ] ( main:4::end:29::print_ln:56 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
+Statement [66] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#27 ] ( main:4::end:29::print_ln:56 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
+Statement [69] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:4::end:29::print_uint:54::print_uchar:59 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:29::print_uint:54::print_uchar:61 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [71] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [76] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:3::end:28::print_uint:53::print_uchar:58::print_char:70 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:70 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:3::end:28::print_uint:53::print_uchar:58::print_char:73 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:73 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
+Statement [72] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:4::end:29::print_uint:54::print_uchar:59 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:29::print_uint:54::print_uchar:61 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [77] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:4::end:29::print_uint:54::print_uchar:59::print_char:71 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:29::print_uint:54::print_uchar:61::print_char:71 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:4::end:29::print_uint:54::print_uchar:59::print_char:74 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:29::print_uint:54::print_uchar:61::print_char:74 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [1] last_time = 0 [ last_time ] (  [ last_time ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] last_time = 0 [ last_time ] (  [ last_time ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  } always clobbers reg byte a reg byte x reg byte y 
-Statement [34] if(round::p#2<Sieve+COUNT) goto round::@2 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a 
-Statement [38] if(Sieve[round::I#3]!=0) goto round::@5 [ round::I#3 ] ( main:3::round:8 [ last_time round::I#3 ] { }  main:3::round:10 [ last_time round::I#3 ] { }  main:3::round:12 [ last_time round::I#3 ] { }  main:3::round:14 [ last_time round::I#3 ] { }  main:3::round:16 [ last_time round::I#3 ] { }  main:3::round:18 [ last_time round::I#3 ] { }  main:3::round:20 [ last_time round::I#3 ] { }  main:3::round:22 [ last_time round::I#3 ] { }  main:3::round:24 [ last_time round::I#3 ] { }  main:3::round:26 [ last_time round::I#3 ] { }  ) always clobbers reg byte a 
-Statement [39] round::$4 = round::I#3 << 1 [ round::I#3 round::$4 ] ( main:3::round:8 [ last_time round::I#3 round::$4 ] { }  main:3::round:10 [ last_time round::I#3 round::$4 ] { }  main:3::round:12 [ last_time round::I#3 round::$4 ] { }  main:3::round:14 [ last_time round::I#3 round::$4 ] { }  main:3::round:16 [ last_time round::I#3 round::$4 ] { }  main:3::round:18 [ last_time round::I#3 round::$4 ] { }  main:3::round:20 [ last_time round::I#3 round::$4 ] { }  main:3::round:22 [ last_time round::I#3 round::$4 ] { }  main:3::round:24 [ last_time round::I#3 round::$4 ] { }  main:3::round:26 [ last_time round::I#3 round::$4 ] { }  ) always clobbers reg byte a 
-Statement [40] round::S#1 = Sieve + round::$4 [ round::I#3 round::S#1 ] ( main:3::round:8 [ last_time round::I#3 round::S#1 ] { }  main:3::round:10 [ last_time round::I#3 round::S#1 ] { }  main:3::round:12 [ last_time round::I#3 round::S#1 ] { }  main:3::round:14 [ last_time round::I#3 round::S#1 ] { }  main:3::round:16 [ last_time round::I#3 round::S#1 ] { }  main:3::round:18 [ last_time round::I#3 round::S#1 ] { }  main:3::round:20 [ last_time round::I#3 round::S#1 ] { }  main:3::round:22 [ last_time round::I#3 round::S#1 ] { }  main:3::round:24 [ last_time round::I#3 round::S#1 ] { }  main:3::round:26 [ last_time round::I#3 round::S#1 ] { }  ) always clobbers reg byte a 
-Statement [42] if(round::S#3<Sieve+COUNT) goto round::@7 [ round::I#3 round::S#3 ] ( main:3::round:8 [ last_time round::I#3 round::S#3 ] { }  main:3::round:10 [ last_time round::I#3 round::S#3 ] { }  main:3::round:12 [ last_time round::I#3 round::S#3 ] { }  main:3::round:14 [ last_time round::I#3 round::S#3 ] { }  main:3::round:16 [ last_time round::I#3 round::S#3 ] { }  main:3::round:18 [ last_time round::I#3 round::S#3 ] { }  main:3::round:20 [ last_time round::I#3 round::S#3 ] { }  main:3::round:22 [ last_time round::I#3 round::S#3 ] { }  main:3::round:24 [ last_time round::I#3 round::S#3 ] { }  main:3::round:26 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a 
-Statement [44] *round::S#3 = 1 [ round::I#3 round::S#3 ] ( main:3::round:8 [ last_time round::I#3 round::S#3 ] { }  main:3::round:10 [ last_time round::I#3 round::S#3 ] { }  main:3::round:12 [ last_time round::I#3 round::S#3 ] { }  main:3::round:14 [ last_time round::I#3 round::S#3 ] { }  main:3::round:16 [ last_time round::I#3 round::S#3 ] { }  main:3::round:18 [ last_time round::I#3 round::S#3 ] { }  main:3::round:20 [ last_time round::I#3 round::S#3 ] { }  main:3::round:22 [ last_time round::I#3 round::S#3 ] { }  main:3::round:24 [ last_time round::I#3 round::S#3 ] { }  main:3::round:26 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [45] round::S#2 = round::S#3 + round::I#3 [ round::I#3 round::S#2 ] ( main:3::round:8 [ last_time round::I#3 round::S#2 ] { }  main:3::round:10 [ last_time round::I#3 round::S#2 ] { }  main:3::round:12 [ last_time round::I#3 round::S#2 ] { }  main:3::round:14 [ last_time round::I#3 round::S#2 ] { }  main:3::round:16 [ last_time round::I#3 round::S#2 ] { }  main:3::round:18 [ last_time round::I#3 round::S#2 ] { }  main:3::round:20 [ last_time round::I#3 round::S#2 ] { }  main:3::round:22 [ last_time round::I#3 round::S#2 ] { }  main:3::round:24 [ last_time round::I#3 round::S#2 ] { }  main:3::round:26 [ last_time round::I#3 round::S#2 ] { }  ) always clobbers reg byte a 
-Statement [46] *round::p#2 = 0 [ round::p#2 ] ( main:3::round:8 [ last_time round::p#2 ] { }  main:3::round:10 [ last_time round::p#2 ] { }  main:3::round:12 [ last_time round::p#2 ] { }  main:3::round:14 [ last_time round::p#2 ] { }  main:3::round:16 [ last_time round::p#2 ] { }  main:3::round:18 [ last_time round::p#2 ] { }  main:3::round:20 [ last_time round::p#2 ] { }  main:3::round:22 [ last_time round::p#2 ] { }  main:3::round:24 [ last_time round::p#2 ] { }  main:3::round:26 [ last_time round::p#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [48] Ticks#0 = last_time [ last_time Ticks#0 ] ( main:3::end:28 [ last_time Ticks#0 ] { }  ) always clobbers reg byte a 
-Statement [50] last_time = last_time - Ticks#0 [ last_time ] ( main:3::end:28 [ last_time ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
-Statement [51] Ticks#1 = last_time [ Ticks#1 ] ( main:3::end:28 [ Ticks#1 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
-Statement [52] print_uint::w#0 = Ticks#1 [ print_uint::w#0 ] ( main:3::end:28 [ print_uint::w#0 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
-Statement [64] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#27 ] ( main:3::end:28::print_ln:55 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
-Statement [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#27 ] ( main:3::end:28::print_ln:55 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
-Statement [68] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [71] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:3::end:28::print_uint:53::print_uchar:58 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [76] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:3::end:28::print_uint:53::print_uchar:58::print_char:70 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:70 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:3::end:28::print_uint:53::print_uchar:58::print_char:73 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:3::end:28::print_uint:53::print_uchar:60::print_char:73 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
+Statement [35] if(round::p#2<Sieve+COUNT) goto round::@2 [ round::p#2 ] ( main:4::round:9 [ last_time round::p#2 ] { }  main:4::round:11 [ last_time round::p#2 ] { }  main:4::round:13 [ last_time round::p#2 ] { }  main:4::round:15 [ last_time round::p#2 ] { }  main:4::round:17 [ last_time round::p#2 ] { }  main:4::round:19 [ last_time round::p#2 ] { }  main:4::round:21 [ last_time round::p#2 ] { }  main:4::round:23 [ last_time round::p#2 ] { }  main:4::round:25 [ last_time round::p#2 ] { }  main:4::round:27 [ last_time round::p#2 ] { }  ) always clobbers reg byte a 
+Statement [39] if(Sieve[round::I#3]!=0) goto round::@5 [ round::I#3 ] ( main:4::round:9 [ last_time round::I#3 ] { }  main:4::round:11 [ last_time round::I#3 ] { }  main:4::round:13 [ last_time round::I#3 ] { }  main:4::round:15 [ last_time round::I#3 ] { }  main:4::round:17 [ last_time round::I#3 ] { }  main:4::round:19 [ last_time round::I#3 ] { }  main:4::round:21 [ last_time round::I#3 ] { }  main:4::round:23 [ last_time round::I#3 ] { }  main:4::round:25 [ last_time round::I#3 ] { }  main:4::round:27 [ last_time round::I#3 ] { }  ) always clobbers reg byte a 
+Statement [40] round::$4 = round::I#3 << 1 [ round::I#3 round::$4 ] ( main:4::round:9 [ last_time round::I#3 round::$4 ] { }  main:4::round:11 [ last_time round::I#3 round::$4 ] { }  main:4::round:13 [ last_time round::I#3 round::$4 ] { }  main:4::round:15 [ last_time round::I#3 round::$4 ] { }  main:4::round:17 [ last_time round::I#3 round::$4 ] { }  main:4::round:19 [ last_time round::I#3 round::$4 ] { }  main:4::round:21 [ last_time round::I#3 round::$4 ] { }  main:4::round:23 [ last_time round::I#3 round::$4 ] { }  main:4::round:25 [ last_time round::I#3 round::$4 ] { }  main:4::round:27 [ last_time round::I#3 round::$4 ] { }  ) always clobbers reg byte a 
+Statement [41] round::S#1 = Sieve + round::$4 [ round::I#3 round::S#1 ] ( main:4::round:9 [ last_time round::I#3 round::S#1 ] { }  main:4::round:11 [ last_time round::I#3 round::S#1 ] { }  main:4::round:13 [ last_time round::I#3 round::S#1 ] { }  main:4::round:15 [ last_time round::I#3 round::S#1 ] { }  main:4::round:17 [ last_time round::I#3 round::S#1 ] { }  main:4::round:19 [ last_time round::I#3 round::S#1 ] { }  main:4::round:21 [ last_time round::I#3 round::S#1 ] { }  main:4::round:23 [ last_time round::I#3 round::S#1 ] { }  main:4::round:25 [ last_time round::I#3 round::S#1 ] { }  main:4::round:27 [ last_time round::I#3 round::S#1 ] { }  ) always clobbers reg byte a 
+Statement [43] if(round::S#3<Sieve+COUNT) goto round::@7 [ round::I#3 round::S#3 ] ( main:4::round:9 [ last_time round::I#3 round::S#3 ] { }  main:4::round:11 [ last_time round::I#3 round::S#3 ] { }  main:4::round:13 [ last_time round::I#3 round::S#3 ] { }  main:4::round:15 [ last_time round::I#3 round::S#3 ] { }  main:4::round:17 [ last_time round::I#3 round::S#3 ] { }  main:4::round:19 [ last_time round::I#3 round::S#3 ] { }  main:4::round:21 [ last_time round::I#3 round::S#3 ] { }  main:4::round:23 [ last_time round::I#3 round::S#3 ] { }  main:4::round:25 [ last_time round::I#3 round::S#3 ] { }  main:4::round:27 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a 
+Statement [45] *round::S#3 = 1 [ round::I#3 round::S#3 ] ( main:4::round:9 [ last_time round::I#3 round::S#3 ] { }  main:4::round:11 [ last_time round::I#3 round::S#3 ] { }  main:4::round:13 [ last_time round::I#3 round::S#3 ] { }  main:4::round:15 [ last_time round::I#3 round::S#3 ] { }  main:4::round:17 [ last_time round::I#3 round::S#3 ] { }  main:4::round:19 [ last_time round::I#3 round::S#3 ] { }  main:4::round:21 [ last_time round::I#3 round::S#3 ] { }  main:4::round:23 [ last_time round::I#3 round::S#3 ] { }  main:4::round:25 [ last_time round::I#3 round::S#3 ] { }  main:4::round:27 [ last_time round::I#3 round::S#3 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [46] round::S#2 = round::S#3 + round::I#3 [ round::I#3 round::S#2 ] ( main:4::round:9 [ last_time round::I#3 round::S#2 ] { }  main:4::round:11 [ last_time round::I#3 round::S#2 ] { }  main:4::round:13 [ last_time round::I#3 round::S#2 ] { }  main:4::round:15 [ last_time round::I#3 round::S#2 ] { }  main:4::round:17 [ last_time round::I#3 round::S#2 ] { }  main:4::round:19 [ last_time round::I#3 round::S#2 ] { }  main:4::round:21 [ last_time round::I#3 round::S#2 ] { }  main:4::round:23 [ last_time round::I#3 round::S#2 ] { }  main:4::round:25 [ last_time round::I#3 round::S#2 ] { }  main:4::round:27 [ last_time round::I#3 round::S#2 ] { }  ) always clobbers reg byte a 
+Statement [47] *round::p#2 = 0 [ round::p#2 ] ( main:4::round:9 [ last_time round::p#2 ] { }  main:4::round:11 [ last_time round::p#2 ] { }  main:4::round:13 [ last_time round::p#2 ] { }  main:4::round:15 [ last_time round::p#2 ] { }  main:4::round:17 [ last_time round::p#2 ] { }  main:4::round:19 [ last_time round::p#2 ] { }  main:4::round:21 [ last_time round::p#2 ] { }  main:4::round:23 [ last_time round::p#2 ] { }  main:4::round:25 [ last_time round::p#2 ] { }  main:4::round:27 [ last_time round::p#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [49] Ticks#0 = last_time [ last_time Ticks#0 ] ( main:4::end:29 [ last_time Ticks#0 ] { }  ) always clobbers reg byte a 
+Statement [51] last_time = last_time - Ticks#0 [ last_time ] ( main:4::end:29 [ last_time ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
+Statement [52] Ticks#1 = last_time [ Ticks#1 ] ( main:4::end:29 [ Ticks#1 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
+Statement [53] print_uint::w#0 = Ticks#1 [ print_uint::w#0 ] ( main:4::end:29 [ print_uint::w#0 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
+Statement [65] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#27 ] ( main:4::end:29::print_ln:56 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
+Statement [66] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#27 ] ( main:4::end:29::print_ln:56 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
+Statement [69] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:4::end:29::print_uint:54::print_uchar:59 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:29::print_uint:54::print_uchar:61 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [72] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:4::end:29::print_uint:54::print_uchar:59 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:29::print_uint:54::print_uchar:61 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [77] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:4::end:29::print_uint:54::print_uchar:59::print_char:71 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:29::print_uint:54::print_uchar:61::print_char:71 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:4::end:29::print_uint:54::print_uchar:59::print_char:74 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:29::print_uint:54::print_uchar:61::print_char:74 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Potential registers zp[2]:13 [ round::p#2 round::p#1 ] : zp[2]:13 , 
 Potential registers zp[1]:12 [ round::I#3 round::I#2 ] : zp[1]:12 , reg byte x , 
 Potential registers zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] : zp[2]:5 , 
@@ -1074,7 +1083,8 @@ Potential registers zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] : zp[2]:
 Potential registers zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:11 , reg byte x , 
 Potential registers zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] : zp[2]:3 , 
-Potential registers zp[2]:22 [ last_time ] : zp[2]:22 , 
+Potential registers zp[2]:22 [ rand_state ] : zp[2]:22 , 
+Potential registers zp[2]:24 [ last_time ] : zp[2]:24 , 
 Potential registers zp[1]:15 [ round::$4 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[2]:20 [ Ticks#0 ] : zp[2]:20 , 
 Potential registers zp[2]:18 [ Ticks#1 ] : zp[2]:18 , 
@@ -1084,7 +1094,7 @@ Potential registers zp[1]:10 [ print_uchar::$2 ] : zp[1]:10 , reg byte a , reg b
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [print_char] 160,007: zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [] 120,787.22: zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] 35,003.5: zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] 202: zp[2]:18 [ Ticks#1 ] 101: zp[2]:20 [ Ticks#0 ] 14.5: zp[2]:22 [ last_time ] 
+Uplift Scope [] 120,787.22: zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] 35,003.5: zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] 202: zp[2]:18 [ Ticks#1 ] 101: zp[2]:20 [ Ticks#0 ] 20: zp[2]:22 [ rand_state ] 14.5: zp[2]:24 [ last_time ] 
 Uplift Scope [print_uchar] 20,002: zp[1]:9 [ print_uchar::$0 ] 20,002: zp[1]:10 [ print_uchar::$2 ] 9,505: zp[1]:11 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
 Uplift Scope [round] 35,672.33: zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] 3,669.33: zp[1]:12 [ round::I#3 round::I#2 ] 3,336.67: zp[2]:13 [ round::p#2 round::p#1 ] 2,002: zp[1]:15 [ round::$4 ] 
 Uplift Scope [print_uint] 701: zp[2]:16 [ print_uint::w#0 ] 
@@ -1098,20 +1108,20 @@ Uplift Scope [end]
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [print_char] best 7716 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [] best 7716 combination zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] zp[2]:18 [ Ticks#1 ] zp[2]:20 [ Ticks#0 ] zp[2]:22 [ last_time ] 
-Uplifting [print_uchar] best 7698 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [round] best 7408 combination zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] reg byte x [ round::I#3 round::I#2 ] zp[2]:13 [ round::p#2 round::p#1 ] reg byte a [ round::$4 ] 
-Uplifting [print_uint] best 7408 combination zp[2]:16 [ print_uint::w#0 ] 
-Uplifting [print_ln] best 7408 combination 
-Uplifting [RADIX] best 7408 combination 
-Uplifting [MOS6526_CIA] best 7408 combination 
-Uplifting [MOS6569_VICII] best 7408 combination 
-Uplifting [MOS6581_SID] best 7408 combination 
-Uplifting [start] best 7408 combination 
-Uplifting [end] best 7408 combination 
-Uplifting [main] best 7408 combination 
-Uplifting [__start] best 7408 combination 
+Uplifting [print_char] best 7726 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplifting [] best 7726 combination zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] zp[2]:18 [ Ticks#1 ] zp[2]:20 [ Ticks#0 ] zp[2]:22 [ rand_state ] zp[2]:24 [ last_time ] 
+Uplifting [print_uchar] best 7708 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplifting [round] best 7418 combination zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] reg byte x [ round::I#3 round::I#2 ] zp[2]:13 [ round::p#2 round::p#1 ] reg byte a [ round::$4 ] 
+Uplifting [print_uint] best 7418 combination zp[2]:16 [ print_uint::w#0 ] 
+Uplifting [print_ln] best 7418 combination 
+Uplifting [RADIX] best 7418 combination 
+Uplifting [MOS6526_CIA] best 7418 combination 
+Uplifting [MOS6569_VICII] best 7418 combination 
+Uplifting [MOS6581_SID] best 7418 combination 
+Uplifting [start] best 7418 combination 
+Uplifting [end] best 7418 combination 
+Uplifting [main] best 7418 combination 
+Uplifting [__start] best 7418 combination 
 Coalescing zero page register [ zp[2]:18 [ Ticks#1 ] ] with [ zp[2]:16 [ print_uint::w#0 ] ] - score: 1
 Coalescing zero page register [ zp[2]:7 [ print_line_cursor#9 print_line_cursor#0 ] ] with [ zp[2]:13 [ round::p#2 round::p#1 ] ]
 Coalescing zero page register [ zp[2]:3 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] ] with [ zp[2]:5 [ round::S#3 round::S#2 round::S#1 ] ]
@@ -1119,7 +1129,8 @@ Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 prin
 Allocated (was zp[2]:7) zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
 Allocated (was zp[2]:18) zp[2]:6 [ Ticks#1 print_uint::w#0 ]
 Allocated (was zp[2]:20) zp[2]:8 [ Ticks#0 ]
-Allocated (was zp[2]:22) zp[2]:10 [ last_time ]
+Allocated (was zp[2]:22) zp[2]:10 [ rand_state ]
+Allocated (was zp[2]:24) zp[2]:12 [ last_time ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1140,7 +1151,9 @@ ASSEMBLER BEFORE OPTIMIZATION
   .const COUNT = $4000
   .const SQRT_COUNT = $80
   .label print_screen = $400
-  .label last_time = $a
+  // The random state variable
+  .label rand_state = $a
+  .label last_time = $c
   .label print_line_cursor = 4
   .label Ticks = 8
   .label Ticks_1 = 6
@@ -1151,131 +1164,136 @@ __start: {
     jmp __init1
     // __start::__init1
   __init1:
-    // [1] last_time = 0 -- vwuz1=vwuc1 
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] last_time = 0 -- vwuz1=vwuc1 
     lda #<0
     sta.z last_time
     lda #>0
     sta.z last_time+1
-    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   __b1_from___init1:
     jmp __b1
     // __start::@1
   __b1:
-    // [3] call main
-    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    // [4] call main
+    // [6] phi from __start::@1 to main [phi:__start::@1->main]
   main_from___b1:
     jsr main
     jmp __breturn
     // __start::@return
   __breturn:
-    // [4] return 
+    // [5] return 
     rts
 }
   // main
 main: {
-    // [6] call start
+    // [7] call start
     jsr start
-    // [7] phi from main to main::@1 [phi:main->main::@1]
+    // [8] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     jmp __b1
     // main::@1
   __b1:
-    // [8] call round
-    // [32] phi from main::@1 to round [phi:main::@1->round]
+    // [9] call round
+    // [33] phi from main::@1 to round [phi:main::@1->round]
   round_from___b1:
     jsr round
-    // [9] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+    // [10] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
   __b2_from___b1:
     jmp __b2
     // main::@2
   __b2:
-    // [10] call round
-    // [32] phi from main::@2 to round [phi:main::@2->round]
+    // [11] call round
+    // [33] phi from main::@2 to round [phi:main::@2->round]
   round_from___b2:
     jsr round
-    // [11] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [12] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
   __b3_from___b2:
     jmp __b3
     // main::@3
   __b3:
-    // [12] call round
-    // [32] phi from main::@3 to round [phi:main::@3->round]
+    // [13] call round
+    // [33] phi from main::@3 to round [phi:main::@3->round]
   round_from___b3:
     jsr round
-    // [13] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
+    // [14] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
   __b4_from___b3:
     jmp __b4
     // main::@4
   __b4:
-    // [14] call round
-    // [32] phi from main::@4 to round [phi:main::@4->round]
+    // [15] call round
+    // [33] phi from main::@4 to round [phi:main::@4->round]
   round_from___b4:
     jsr round
-    // [15] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [16] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
   __b5_from___b4:
     jmp __b5
     // main::@5
   __b5:
-    // [16] call round
-    // [32] phi from main::@5 to round [phi:main::@5->round]
+    // [17] call round
+    // [33] phi from main::@5 to round [phi:main::@5->round]
   round_from___b5:
     jsr round
-    // [17] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
+    // [18] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
   __b6_from___b5:
     jmp __b6
     // main::@6
   __b6:
-    // [18] call round
-    // [32] phi from main::@6 to round [phi:main::@6->round]
+    // [19] call round
+    // [33] phi from main::@6 to round [phi:main::@6->round]
   round_from___b6:
     jsr round
-    // [19] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
+    // [20] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
   __b7_from___b6:
     jmp __b7
     // main::@7
   __b7:
-    // [20] call round
-    // [32] phi from main::@7 to round [phi:main::@7->round]
+    // [21] call round
+    // [33] phi from main::@7 to round [phi:main::@7->round]
   round_from___b7:
     jsr round
-    // [21] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
+    // [22] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
   __b8_from___b7:
     jmp __b8
     // main::@8
   __b8:
-    // [22] call round
-    // [32] phi from main::@8 to round [phi:main::@8->round]
+    // [23] call round
+    // [33] phi from main::@8 to round [phi:main::@8->round]
   round_from___b8:
     jsr round
-    // [23] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
+    // [24] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
   __b9_from___b8:
     jmp __b9
     // main::@9
   __b9:
-    // [24] call round
-    // [32] phi from main::@9 to round [phi:main::@9->round]
+    // [25] call round
+    // [33] phi from main::@9 to round [phi:main::@9->round]
   round_from___b9:
     jsr round
-    // [25] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
+    // [26] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
   __b10_from___b9:
     jmp __b10
     // main::@10
   __b10:
-    // [26] call round
-    // [32] phi from main::@10 to round [phi:main::@10->round]
+    // [27] call round
+    // [33] phi from main::@10 to round [phi:main::@10->round]
   round_from___b10:
     jsr round
-    // [27] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
+    // [28] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
   __b11_from___b10:
     jmp __b11
     // main::@11
   __b11:
-    // [28] call end
+    // [29] call end
     jsr end
     jmp __breturn
     // main::@return
   __breturn:
-    // [29] return 
+    // [30] return 
     rts
 }
   // start
@@ -1288,16 +1306,16 @@ start: {
     jmp __breturn
     // start::@return
   __breturn:
-    // [31] return 
+    // [32] return 
     rts
 }
   // round
 round: {
     .label p = 4
     .label S = 2
-    // [33] phi from round to round::@1 [phi:round->round::@1]
+    // [34] phi from round to round::@1 [phi:round->round::@1]
   __b1_from_round:
-    // [33] phi round::p#2 = Sieve [phi:round->round::@1#0] -- pbuz1=pbuc1 
+    // [34] phi round::p#2 = Sieve [phi:round->round::@1#0] -- pbuz1=pbuc1 
     lda #<Sieve
     sta.z p
     lda #>Sieve
@@ -1305,7 +1323,7 @@ round: {
     jmp __b1
     // round::@1
   __b1:
-    // [34] if(round::p#2<Sieve+COUNT) goto round::@2 -- pbuz1_lt_pbuc1_then_la1 
+    // [35] if(round::p#2<Sieve+COUNT) goto round::@2 -- pbuz1_lt_pbuc1_then_la1 
     lda.z p+1
     cmp #>Sieve+COUNT
     bcc __b2
@@ -1314,48 +1332,48 @@ round: {
     cmp #<Sieve+COUNT
     bcc __b2
   !:
-    // [35] phi from round::@1 to round::@3 [phi:round::@1->round::@3]
+    // [36] phi from round::@1 to round::@3 [phi:round::@1->round::@3]
   __b3_from___b1:
-    // [35] phi round::I#3 = 2 [phi:round::@1->round::@3#0] -- vbuxx=vbuc1 
+    // [36] phi round::I#3 = 2 [phi:round::@1->round::@3#0] -- vbuxx=vbuc1 
     ldx #2
     jmp __b3
     // round::@3
   __b3:
-    // [36] if(round::I#3<SQRT_COUNT) goto round::@4 -- vbuxx_lt_vbuc1_then_la1 
+    // [37] if(round::I#3<SQRT_COUNT) goto round::@4 -- vbuxx_lt_vbuc1_then_la1 
     cpx #SQRT_COUNT
     bcc __b4
     jmp __breturn
     // round::@return
   __breturn:
-    // [37] return 
+    // [38] return 
     rts
     // round::@4
   __b4:
-    // [38] if(Sieve[round::I#3]!=0) goto round::@5 -- pbuc1_derefidx_vbuxx_neq_0_then_la1 
+    // [39] if(Sieve[round::I#3]!=0) goto round::@5 -- pbuc1_derefidx_vbuxx_neq_0_then_la1 
     lda Sieve,x
     cmp #0
     bne __b5
     jmp __b8
     // round::@8
   __b8:
-    // [39] round::$4 = round::I#3 << 1 -- vbuaa=vbuxx_rol_1 
+    // [40] round::$4 = round::I#3 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
-    // [40] round::S#1 = Sieve + round::$4 -- pbuz1=pbuc1_plus_vbuaa 
+    // [41] round::S#1 = Sieve + round::$4 -- pbuz1=pbuc1_plus_vbuaa 
     clc
     adc #<Sieve
     sta.z S
     lda #>Sieve
     adc #0
     sta.z S+1
-    // [41] phi from round::@7 round::@8 to round::@6 [phi:round::@7/round::@8->round::@6]
+    // [42] phi from round::@7 round::@8 to round::@6 [phi:round::@7/round::@8->round::@6]
   __b6_from___b7:
   __b6_from___b8:
-    // [41] phi round::S#3 = round::S#2 [phi:round::@7/round::@8->round::@6#0] -- register_copy 
+    // [42] phi round::S#3 = round::S#2 [phi:round::@7/round::@8->round::@6#0] -- register_copy 
     jmp __b6
     // round::@6
   __b6:
-    // [42] if(round::S#3<Sieve+COUNT) goto round::@7 -- pbuz1_lt_pbuc1_then_la1 
+    // [43] if(round::S#3<Sieve+COUNT) goto round::@7 -- pbuz1_lt_pbuc1_then_la1 
     lda.z S+1
     cmp #>Sieve+COUNT
     bcc __b7
@@ -1367,19 +1385,19 @@ round: {
     jmp __b5
     // round::@5
   __b5:
-    // [43] round::I#2 = ++ round::I#3 -- vbuxx=_inc_vbuxx 
+    // [44] round::I#2 = ++ round::I#3 -- vbuxx=_inc_vbuxx 
     inx
-    // [35] phi from round::@5 to round::@3 [phi:round::@5->round::@3]
+    // [36] phi from round::@5 to round::@3 [phi:round::@5->round::@3]
   __b3_from___b5:
-    // [35] phi round::I#3 = round::I#2 [phi:round::@5->round::@3#0] -- register_copy 
+    // [36] phi round::I#3 = round::I#2 [phi:round::@5->round::@3#0] -- register_copy 
     jmp __b3
     // round::@7
   __b7:
-    // [44] *round::S#3 = 1 -- _deref_pbuz1=vbuc1 
+    // [45] *round::S#3 = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
     sta (S),y
-    // [45] round::S#2 = round::S#3 + round::I#3 -- pbuz1=pbuz1_plus_vbuxx 
+    // [46] round::S#2 = round::S#3 + round::I#3 -- pbuz1=pbuz1_plus_vbuxx 
     txa
     clc
     adc.z S
@@ -1390,33 +1408,33 @@ round: {
     jmp __b6_from___b7
     // round::@2
   __b2:
-    // [46] *round::p#2 = 0 -- _deref_pbuz1=vbuc1 
+    // [47] *round::p#2 = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
     sta (p),y
-    // [47] round::p#1 = ++ round::p#2 -- pbuz1=_inc_pbuz1 
+    // [48] round::p#1 = ++ round::p#2 -- pbuz1=_inc_pbuz1 
     inc.z p
     bne !+
     inc.z p+1
   !:
-    // [33] phi from round::@2 to round::@1 [phi:round::@2->round::@1]
+    // [34] phi from round::@2 to round::@1 [phi:round::@2->round::@1]
   __b1_from___b2:
-    // [33] phi round::p#2 = round::p#1 [phi:round::@2->round::@1#0] -- register_copy 
+    // [34] phi round::p#2 = round::p#1 [phi:round::@2->round::@1#0] -- register_copy 
     jmp __b1
 }
   // end
 end: {
-    // [48] Ticks#0 = last_time -- vwuz1=vwuz2 
+    // [49] Ticks#0 = last_time -- vwuz1=vwuz2 
     lda.z last_time
     sta.z Ticks
     lda.z last_time+1
     sta.z Ticks+1
-    // [49] call start
+    // [50] call start
     jsr start
     jmp __b1
     // end::@1
   __b1:
-    // [50] last_time = last_time - Ticks#0 -- vwuz1=vwuz1_minus_vwuz2 
+    // [51] last_time = last_time - Ticks#0 -- vwuz1=vwuz1_minus_vwuz2 
     lda.z last_time
     sec
     sbc.z Ticks
@@ -1424,27 +1442,27 @@ end: {
     lda.z last_time+1
     sbc.z Ticks+1
     sta.z last_time+1
-    // [51] Ticks#1 = last_time -- vwuz1=vwuz2 
+    // [52] Ticks#1 = last_time -- vwuz1=vwuz2 
     lda.z last_time
     sta.z Ticks_1
     lda.z last_time+1
     sta.z Ticks_1+1
-    // [52] print_uint::w#0 = Ticks#1
-    // [53] call print_uint
+    // [53] print_uint::w#0 = Ticks#1
+    // [54] call print_uint
     jsr print_uint
-    // [54] phi from end::@1 to end::@2 [phi:end::@1->end::@2]
+    // [55] phi from end::@1 to end::@2 [phi:end::@1->end::@2]
   __b2_from___b1:
     jmp __b2
     // end::@2
   __b2:
-    // [55] call print_ln
-    // [62] phi from end::@2 to print_ln [phi:end::@2->print_ln]
+    // [56] call print_ln
+    // [63] phi from end::@2 to print_ln [phi:end::@2->print_ln]
   print_ln_from___b2:
     jsr print_ln
     jmp __breturn
     // end::@return
   __breturn:
-    // [56] return 
+    // [57] return 
     rts
 }
   // print_uint
@@ -1452,53 +1470,53 @@ end: {
 // void print_uint(__zp(6) unsigned int w)
 print_uint: {
     .label w = 6
-    // [57] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
+    // [58] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [58] call print_uchar
-    // [67] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [59] call print_uchar
+    // [68] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
   print_uchar_from_print_uint:
-    // [67] phi print_char_cursor#37 = print_screen#0 [phi:print_uint->print_uchar#0] -- pbuz1=pbuc1 
+    // [68] phi print_char_cursor#37 = print_screen#0 [phi:print_uint->print_uchar#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [67] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [68] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __b1
     // print_uint::@1
   __b1:
-    // [59] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
+    // [60] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [60] call print_uchar
-    // [67] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [61] call print_uchar
+    // [68] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
   print_uchar_from___b1:
-    // [67] phi print_char_cursor#37 = print_char_cursor#27 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [67] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [68] phi print_char_cursor#37 = print_char_cursor#27 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [68] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __breturn
     // print_uint::@return
   __breturn:
-    // [61] return 
+    // [62] return 
     rts
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [63] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
+    // [64] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
   __b1_from_print_ln:
-    // [63] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
+    // [64] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
     jmp __b1
-    // [63] phi from print_ln::@1 to print_ln::@1 [phi:print_ln::@1->print_ln::@1]
+    // [64] phi from print_ln::@1 to print_ln::@1 [phi:print_ln::@1->print_ln::@1]
   __b1_from___b1:
-    // [63] phi print_line_cursor#9 = print_line_cursor#0 [phi:print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [64] phi print_line_cursor#9 = print_line_cursor#0 [phi:print_ln::@1->print_ln::@1#0] -- register_copy 
     jmp __b1
     // print_ln::@1
   __b1:
-    // [64] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [65] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -1506,7 +1524,7 @@ print_ln: {
     bcc !+
     inc.z print_line_cursor+1
   !:
-    // [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [66] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1_from___b1
@@ -1518,57 +1536,57 @@ print_ln: {
     jmp __breturn
     // print_ln::@return
   __breturn:
-    // [66] return 
+    // [67] return 
     rts
 }
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
-    // [68] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [69] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
-    // [69] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [70] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [70] call print_char
+    // [71] call print_char
   // Table of hexadecimal digits
-    // [75] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [76] phi from print_uchar to print_char [phi:print_uchar->print_char]
   print_char_from_print_uchar:
-    // [75] phi print_char_cursor#26 = print_char_cursor#37 [phi:print_uchar->print_char#0] -- register_copy 
-    // [75] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [76] phi print_char_cursor#26 = print_char_cursor#37 [phi:print_uchar->print_char#0] -- register_copy 
+    // [76] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     jmp __b1
     // print_uchar::@1
   __b1:
-    // [71] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [72] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // [72] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [73] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [73] call print_char
-    // [75] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [74] call print_char
+    // [76] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
   print_char_from___b1:
-    // [75] phi print_char_cursor#26 = print_char_cursor#27 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [75] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [76] phi print_char_cursor#26 = print_char_cursor#27 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [76] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     jmp __breturn
     // print_uchar::@return
   __breturn:
-    // [74] return 
+    // [75] return 
     rts
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [76] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
+    // [77] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [77] print_char_cursor#27 = ++ print_char_cursor#26 -- pbuz1=_inc_pbuz1 
+    // [78] print_char_cursor#27 = ++ print_char_cursor#26 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -1576,7 +1594,7 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [78] return 
+    // [79] return 
     rts
 }
   // File Data
@@ -1619,6 +1637,7 @@ Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction lda #<0
 Removing instruction lda #>0
 Replacing instruction ldy #0 with TAY
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
@@ -1707,7 +1726,7 @@ unsigned int Ticks#0 // Ticks zp[2]:8 101.0
 unsigned int Ticks#1 // Ticks_1 zp[2]:6 202.0
 void __start()
 void end()
-__loadstore volatile unsigned int last_time // zp[2]:10 14.500000000000002
+__loadstore volatile unsigned int last_time // zp[2]:12 14.500000000000002
 int main()
 int main::return
 void print_char(char ch)
@@ -1736,6 +1755,7 @@ char print_uchar::b#2 // reg byte x 5501.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // w zp[2]:6 701.0
+__loadstore volatile unsigned int rand_state // zp[2]:10 20.0
 void round()
 char round::$4 // reg byte a 2002.0
 char round::I
@@ -1756,7 +1776,8 @@ zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
 reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
-zp[2]:10 [ last_time ]
+zp[2]:10 [ rand_state ]
+zp[2]:12 [ last_time ]
 reg byte a [ round::$4 ]
 zp[2]:8 [ Ticks#0 ]
 zp[2]:6 [ Ticks#1 print_uint::w#0 ]
@@ -1765,7 +1786,7 @@ reg byte x [ print_uchar::$2 ]
 
 
 FINAL ASSEMBLER
-Score: 6485
+Score: 6493
 
   // File Comments
 /// @file
@@ -1785,7 +1806,9 @@ Score: 6485
   .const COUNT = $4000
   .const SQRT_COUNT = $80
   .label print_screen = $400
-  .label last_time = $a
+  // The random state variable
+  .label rand_state = $a
+  .label last_time = $c
   .label print_line_cursor = 4
   .label Ticks = 8
   .label Ticks_1 = 6
@@ -1794,93 +1817,98 @@ Score: 6485
   // __start
 __start: {
     // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // unsigned int last_time
-    // [1] last_time = 0 -- vwuz1=vwuc1 
-    lda #<0
+    // [2] last_time = 0 -- vwuz1=vwuc1 
     sta.z last_time
     sta.z last_time+1
-    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [3] call main
-    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    // [4] call main
+    // [6] phi from __start::@1 to main [phi:__start::@1->main]
     jsr main
     // __start::@return
-    // [4] return 
+    // [5] return 
     rts
 }
   // main
 main: {
     // start()
-    // [6] call start
+    // [7] call start
     jsr start
-    // [7] phi from main to main::@1 [phi:main->main::@1]
+    // [8] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
     // round()
-    // [8] call round
-    // [32] phi from main::@1 to round [phi:main::@1->round]
+    // [9] call round
+    // [33] phi from main::@1 to round [phi:main::@1->round]
     jsr round
-    // [9] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+    // [10] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
     // main::@2
     // round()
-    // [10] call round
-    // [32] phi from main::@2 to round [phi:main::@2->round]
+    // [11] call round
+    // [33] phi from main::@2 to round [phi:main::@2->round]
     jsr round
-    // [11] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [12] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
     // main::@3
     // round()
-    // [12] call round
-    // [32] phi from main::@3 to round [phi:main::@3->round]
+    // [13] call round
+    // [33] phi from main::@3 to round [phi:main::@3->round]
     jsr round
-    // [13] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
+    // [14] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
     // main::@4
     // round()
-    // [14] call round
-    // [32] phi from main::@4 to round [phi:main::@4->round]
+    // [15] call round
+    // [33] phi from main::@4 to round [phi:main::@4->round]
     jsr round
-    // [15] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [16] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
     // main::@5
     // round()
-    // [16] call round
-    // [32] phi from main::@5 to round [phi:main::@5->round]
+    // [17] call round
+    // [33] phi from main::@5 to round [phi:main::@5->round]
     jsr round
-    // [17] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
+    // [18] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
     // main::@6
     // round()
-    // [18] call round
-    // [32] phi from main::@6 to round [phi:main::@6->round]
+    // [19] call round
+    // [33] phi from main::@6 to round [phi:main::@6->round]
     jsr round
-    // [19] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
+    // [20] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
     // main::@7
     // round()
-    // [20] call round
-    // [32] phi from main::@7 to round [phi:main::@7->round]
+    // [21] call round
+    // [33] phi from main::@7 to round [phi:main::@7->round]
     jsr round
-    // [21] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
+    // [22] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
     // main::@8
     // round()
-    // [22] call round
-    // [32] phi from main::@8 to round [phi:main::@8->round]
+    // [23] call round
+    // [33] phi from main::@8 to round [phi:main::@8->round]
     jsr round
-    // [23] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
+    // [24] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
     // main::@9
     // round()
-    // [24] call round
-    // [32] phi from main::@9 to round [phi:main::@9->round]
+    // [25] call round
+    // [33] phi from main::@9 to round [phi:main::@9->round]
     jsr round
-    // [25] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
+    // [26] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
     // main::@10
     // round()
-    // [26] call round
-    // [32] phi from main::@10 to round [phi:main::@10->round]
+    // [27] call round
+    // [33] phi from main::@10 to round [phi:main::@10->round]
     jsr round
-    // [27] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
+    // [28] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
     // main::@11
     // end()
-    // [28] call end
+    // [29] call end
     jsr end
     // main::@return
     // }
-    // [29] return 
+    // [30] return 
     rts
 }
   // start
@@ -1893,15 +1921,15 @@ start: {
     stx LAST_TIME+1
     // start::@return
     // }
-    // [31] return 
+    // [32] return 
     rts
 }
   // round
 round: {
     .label p = 4
     .label S = 2
-    // [33] phi from round to round::@1 [phi:round->round::@1]
-    // [33] phi round::p#2 = Sieve [phi:round->round::@1#0] -- pbuz1=pbuc1 
+    // [34] phi from round to round::@1 [phi:round->round::@1]
+    // [34] phi round::p#2 = Sieve [phi:round->round::@1#0] -- pbuz1=pbuc1 
     lda #<Sieve
     sta.z p
     lda #>Sieve
@@ -1909,7 +1937,7 @@ round: {
     // round::@1
   __b1:
     // for(char* p=Sieve;p<Sieve+COUNT;++p)
-    // [34] if(round::p#2<Sieve+COUNT) goto round::@2 -- pbuz1_lt_pbuc1_then_la1 
+    // [35] if(round::p#2<Sieve+COUNT) goto round::@2 -- pbuz1_lt_pbuc1_then_la1 
     lda.z p+1
     cmp #>Sieve+COUNT
     bcc __b2
@@ -1918,45 +1946,45 @@ round: {
     cmp #<Sieve+COUNT
     bcc __b2
   !:
-    // [35] phi from round::@1 to round::@3 [phi:round::@1->round::@3]
-    // [35] phi round::I#3 = 2 [phi:round::@1->round::@3#0] -- vbuxx=vbuc1 
+    // [36] phi from round::@1 to round::@3 [phi:round::@1->round::@3]
+    // [36] phi round::I#3 = 2 [phi:round::@1->round::@3#0] -- vbuxx=vbuc1 
     ldx #2
     // round::@3
   __b3:
     // while (I < SQRT_COUNT)
-    // [36] if(round::I#3<SQRT_COUNT) goto round::@4 -- vbuxx_lt_vbuc1_then_la1 
+    // [37] if(round::I#3<SQRT_COUNT) goto round::@4 -- vbuxx_lt_vbuc1_then_la1 
     cpx #SQRT_COUNT
     bcc __b4
     // round::@return
     // }
-    // [37] return 
+    // [38] return 
     rts
     // round::@4
   __b4:
     // if (Sieve[I] == 0)
-    // [38] if(Sieve[round::I#3]!=0) goto round::@5 -- pbuc1_derefidx_vbuxx_neq_0_then_la1 
+    // [39] if(Sieve[round::I#3]!=0) goto round::@5 -- pbuc1_derefidx_vbuxx_neq_0_then_la1 
     lda Sieve,x
     cmp #0
     bne __b5
     // round::@8
     // I<<1
-    // [39] round::$4 = round::I#3 << 1 -- vbuaa=vbuxx_rol_1 
+    // [40] round::$4 = round::I#3 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
     // S = Sieve + I<<1
-    // [40] round::S#1 = Sieve + round::$4 -- pbuz1=pbuc1_plus_vbuaa 
+    // [41] round::S#1 = Sieve + round::$4 -- pbuz1=pbuc1_plus_vbuaa 
     clc
     adc #<Sieve
     sta.z S
     lda #>Sieve
     adc #0
     sta.z S+1
-    // [41] phi from round::@7 round::@8 to round::@6 [phi:round::@7/round::@8->round::@6]
-    // [41] phi round::S#3 = round::S#2 [phi:round::@7/round::@8->round::@6#0] -- register_copy 
+    // [42] phi from round::@7 round::@8 to round::@6 [phi:round::@7/round::@8->round::@6]
+    // [42] phi round::S#3 = round::S#2 [phi:round::@7/round::@8->round::@6#0] -- register_copy 
     // round::@6
   __b6:
     // while (S < Sieve + COUNT)
-    // [42] if(round::S#3<Sieve+COUNT) goto round::@7 -- pbuz1_lt_pbuc1_then_la1 
+    // [43] if(round::S#3<Sieve+COUNT) goto round::@7 -- pbuz1_lt_pbuc1_then_la1 
     lda.z S+1
     cmp #>Sieve+COUNT
     bcc __b7
@@ -1968,20 +1996,20 @@ round: {
     // round::@5
   __b5:
     // ++I;
-    // [43] round::I#2 = ++ round::I#3 -- vbuxx=_inc_vbuxx 
+    // [44] round::I#2 = ++ round::I#3 -- vbuxx=_inc_vbuxx 
     inx
-    // [35] phi from round::@5 to round::@3 [phi:round::@5->round::@3]
-    // [35] phi round::I#3 = round::I#2 [phi:round::@5->round::@3#0] -- register_copy 
+    // [36] phi from round::@5 to round::@3 [phi:round::@5->round::@3]
+    // [36] phi round::I#3 = round::I#2 [phi:round::@5->round::@3#0] -- register_copy 
     jmp __b3
     // round::@7
   __b7:
     // *S = 1
-    // [44] *round::S#3 = 1 -- _deref_pbuz1=vbuc1 
+    // [45] *round::S#3 = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
     sta (S),y
     // S += I
-    // [45] round::S#2 = round::S#3 + round::I#3 -- pbuz1=pbuz1_plus_vbuxx 
+    // [46] round::S#2 = round::S#3 + round::I#3 -- pbuz1=pbuz1_plus_vbuxx 
     txa
     clc
     adc.z S
@@ -1993,34 +2021,34 @@ round: {
     // round::@2
   __b2:
     // *p = 0
-    // [46] *round::p#2 = 0 -- _deref_pbuz1=vbuc1 
+    // [47] *round::p#2 = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     tay
     sta (p),y
     // for(char* p=Sieve;p<Sieve+COUNT;++p)
-    // [47] round::p#1 = ++ round::p#2 -- pbuz1=_inc_pbuz1 
+    // [48] round::p#1 = ++ round::p#2 -- pbuz1=_inc_pbuz1 
     inc.z p
     bne !+
     inc.z p+1
   !:
-    // [33] phi from round::@2 to round::@1 [phi:round::@2->round::@1]
-    // [33] phi round::p#2 = round::p#1 [phi:round::@2->round::@1#0] -- register_copy 
+    // [34] phi from round::@2 to round::@1 [phi:round::@2->round::@1]
+    // [34] phi round::p#2 = round::p#1 [phi:round::@2->round::@1#0] -- register_copy 
     jmp __b1
 }
   // end
 end: {
     // Ticks = last_time
-    // [48] Ticks#0 = last_time -- vwuz1=vwuz2 
+    // [49] Ticks#0 = last_time -- vwuz1=vwuz2 
     lda.z last_time
     sta.z Ticks
     lda.z last_time+1
     sta.z Ticks+1
     // start()
-    // [49] call start
+    // [50] call start
     jsr start
     // end::@1
     // last_time -= Ticks
-    // [50] last_time = last_time - Ticks#0 -- vwuz1=vwuz1_minus_vwuz2 
+    // [51] last_time = last_time - Ticks#0 -- vwuz1=vwuz1_minus_vwuz2 
     lda.z last_time
     sec
     sbc.z Ticks
@@ -2029,24 +2057,24 @@ end: {
     sbc.z Ticks+1
     sta.z last_time+1
     // Ticks = last_time
-    // [51] Ticks#1 = last_time -- vwuz1=vwuz2 
+    // [52] Ticks#1 = last_time -- vwuz1=vwuz2 
     lda.z last_time
     sta.z Ticks_1
     lda.z last_time+1
     sta.z Ticks_1+1
     // print_uint(Ticks)
-    // [52] print_uint::w#0 = Ticks#1
-    // [53] call print_uint
+    // [53] print_uint::w#0 = Ticks#1
+    // [54] call print_uint
     jsr print_uint
-    // [54] phi from end::@1 to end::@2 [phi:end::@1->end::@2]
+    // [55] phi from end::@1 to end::@2 [phi:end::@1->end::@2]
     // end::@2
     // print_ln()
-    // [55] call print_ln
-    // [62] phi from end::@2 to print_ln [phi:end::@2->print_ln]
+    // [56] call print_ln
+    // [63] phi from end::@2 to print_ln [phi:end::@2->print_ln]
     jsr print_ln
     // end::@return
     // }
-    // [56] return 
+    // [57] return 
     rts
 }
   // print_uint
@@ -2055,46 +2083,46 @@ end: {
 print_uint: {
     .label w = 6
     // print_uchar(BYTE1(w))
-    // [57] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
+    // [58] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [58] call print_uchar
-    // [67] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
-    // [67] phi print_char_cursor#37 = print_screen#0 [phi:print_uint->print_uchar#0] -- pbuz1=pbuc1 
+    // [59] call print_uchar
+    // [68] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [68] phi print_char_cursor#37 = print_screen#0 [phi:print_uint->print_uchar#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [67] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [68] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@1
     // print_uchar(BYTE0(w))
-    // [59] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
+    // [60] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [60] call print_uchar
-    // [67] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
-    // [67] phi print_char_cursor#37 = print_char_cursor#27 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [67] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [61] call print_uchar
+    // [68] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [68] phi print_char_cursor#37 = print_char_cursor#27 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [68] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@return
     // }
-    // [61] return 
+    // [62] return 
     rts
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [63] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
-    // [63] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
+    // [64] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
+    // [64] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [63] phi from print_ln::@1 to print_ln::@1 [phi:print_ln::@1->print_ln::@1]
-    // [63] phi print_line_cursor#9 = print_line_cursor#0 [phi:print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [64] phi from print_ln::@1 to print_ln::@1 [phi:print_ln::@1->print_ln::@1]
+    // [64] phi print_line_cursor#9 = print_line_cursor#0 [phi:print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
     // print_line_cursor + 0x28
-    // [64] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [65] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -2103,7 +2131,7 @@ print_ln: {
     inc.z print_line_cursor+1
   !:
     // while (print_line_cursor<print_char_cursor)
-    // [65] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [66] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1
@@ -2114,7 +2142,7 @@ print_ln: {
   !:
     // print_ln::@return
     // }
-    // [66] return 
+    // [67] return 
     rts
 }
   // print_uchar
@@ -2122,38 +2150,38 @@ print_ln: {
 // void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
-    // [68] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [69] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
     // print_char(print_hextab[b>>4])
-    // [69] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [70] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [70] call print_char
+    // [71] call print_char
   // Table of hexadecimal digits
-    // [75] phi from print_uchar to print_char [phi:print_uchar->print_char]
-    // [75] phi print_char_cursor#26 = print_char_cursor#37 [phi:print_uchar->print_char#0] -- register_copy 
-    // [75] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [76] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [76] phi print_char_cursor#26 = print_char_cursor#37 [phi:print_uchar->print_char#0] -- register_copy 
+    // [76] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
     // b&0xf
-    // [71] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [72] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
     // print_char(print_hextab[b&0xf])
-    // [72] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [73] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [73] call print_char
-    // [75] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
-    // [75] phi print_char_cursor#26 = print_char_cursor#27 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [75] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [74] call print_char
+    // [76] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [76] phi print_char_cursor#26 = print_char_cursor#27 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [76] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@return
     // }
-    // [74] return 
+    // [75] return 
     rts
 }
   // print_char
@@ -2161,18 +2189,18 @@ print_uchar: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [76] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
+    // [77] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [77] print_char_cursor#27 = ++ print_char_cursor#26 -- pbuz1=_inc_pbuz1 
+    // [78] print_char_cursor#27 = ++ print_char_cursor#26 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [78] return 
+    // [79] return 
     rts
 }
   // File Data

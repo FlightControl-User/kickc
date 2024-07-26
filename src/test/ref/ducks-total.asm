@@ -24,6 +24,8 @@
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // The random state variable
+  .label rand_state = $72
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $27
@@ -60,8 +62,12 @@
   .label hiscore_1 = $6c
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // __ma char conio_cursor_x = 0
-    lda #0
     sta.z conio_cursor_x
     // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
@@ -2124,3 +2130,9 @@ memset: {
   .byte 0
   high_score: .text @"\n\nHi-Score: "
   .byte 0
+  /// The capacity of the buffer (n passed to snprintf())
+  /// Used to hold state while printing
+  __snprintf_capacity: .word 0
+  // The number of chars that would have been filled when printing without capacity. Grows even after size>capacity.
+  /// Used to hold state while printing
+  __snprintf_size: .word 0

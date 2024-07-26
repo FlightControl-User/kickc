@@ -7,8 +7,6 @@ Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
 Eliminating unused variable with no statement gotoxy::$4
 Eliminating unused variable with no statement printf_buffer
-Eliminating unused variable with no statement __snprintf_capacity
-Eliminating unused variable with no statement __snprintf_size
 
 CONTROL FLOW GRAPH SSA
 
@@ -98,6 +96,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   call conio_c64_init
   to:__start::@2
 __start::@2: scope:[__start]  from __start::__init1
@@ -116,6 +115,8 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+__loadstore volatile unsigned int __snprintf_capacity = 0
+__loadstore volatile unsigned int __snprintf_size = 0
 void __start()
 void chrout(volatile char petscii)
 __loadstore volatile char chrout::petscii
@@ -144,6 +145,7 @@ char gotoxy::y#1
 char gotoxy::y#2
 void main()
 __constant char points[] = { 1, 2, 3, 4 }
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#2 > $19
 Adding number conversion cast (unumber) $28 in gotoxy::$2 = gotoxy::x#2 >= $28
@@ -216,7 +218,7 @@ Successful SSA optimization Pass2ConstantIfs
 Rewriting conditional comparison [2] if(gotoxy::y#1<=$19) goto gotoxy::@1
 Simplifying expression containing zero points in [21] chrout::petscii = points[0]
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Removing call to empty/unused procedure [30] call conio_c64_init
+Removing call to empty/unused procedure [31] call conio_c64_init
 Successful SSA optimization PassNEliminateUnusedConstructors
 Eliminating variable conio_c64_init::line#0 from unused block conio_c64_init
 Eliminating variable conio_c64_init::line#2 from unused block conio_c64_init::@1
@@ -235,14 +237,6 @@ Removing unused procedure block conio_c64_init::@3
 Removing unused procedure block conio_c64_init::@2
 Removing unused procedure block conio_c64_init::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@3
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(points+1)
 Consolidated array index constant in *(points+2)
 Consolidated array index constant in *(points+3)
@@ -254,39 +248,63 @@ Finalized unsigned number type (char) $10
 Finalized unsigned number type (char) $b
 Finalized unsigned number type (char) $b
 Successful SSA optimization PassNFinalizeNumberTypeConversions
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@2
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@3
 Adding NOP phi() at start of main::@5
 CALL GRAPH
-Calls in [main] to chrout:1 chrout:3 chrout:5 chrout:7 chrout:9 
+Calls in [__start] to main:4 
+Calls in [main] to chrout:8 chrout:10 chrout:12 chrout:14 chrout:16 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Culled Empty Block label __start::@2
+Culled Empty Block label __start::@3
 Culled Empty Block label main::@5
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 
 FINAL CONTROL FLOW GRAPH
 
+void __start()
+__start: scope:[__start]  from
+  [0] phi()
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
 void main()
-main: scope:[main]  from
-  [0] chrout::petscii = $95
-  [1] call chrout
+main: scope:[main]  from __start::@1
+  [5] chrout::petscii = $95
+  [6] call chrout
   to:main::@1
 main::@1: scope:[main]  from main
-  [2] chrout::petscii = *points
-  [3] call chrout
+  [7] chrout::petscii = *points
+  [8] call chrout
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [4] chrout::petscii = *(points+1)
-  [5] call chrout
+  [9] chrout::petscii = *(points+1)
+  [10] call chrout
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [6] chrout::petscii = *(points+2)
-  [7] call chrout
+  [11] chrout::petscii = *(points+2)
+  [12] call chrout
   to:main::@4
 main::@4: scope:[main]  from main::@3
-  [8] chrout::petscii = *(points+3)
-  [9] call chrout
+  [13] chrout::petscii = *(points+3)
+  [14] call chrout
   to:main::@return
 main::@return: scope:[main]  from main::@4
-  [10] return 
+  [15] return 
   to:@return
 
 void chrout(volatile char petscii)
@@ -294,31 +312,49 @@ chrout: scope:[chrout]  from main main::@1 main::@2 main::@3 main::@4
   asm { jsr$ffd2  }
   to:chrout::@return
 chrout::@return: scope:[chrout]  from chrout
-  [12] return 
+  [17] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile unsigned int __snprintf_capacity = 0
+__loadstore volatile unsigned int __snprintf_size = 0
+void __start()
 void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // 100.0
+__loadstore volatile char chrout::petscii // 550.0
 void main()
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable chrout::petscii to live range equivalence class [ chrout::petscii ]
+Added variable __snprintf_capacity to live range equivalence class [ __snprintf_capacity ]
+Added variable __snprintf_size to live range equivalence class [ __snprintf_size ]
 Complete equivalence classes
+[ rand_state ]
 [ chrout::petscii ]
+[ __snprintf_capacity ]
+[ __snprintf_size ]
 Allocated zp[1]:2 [ chrout::petscii ]
+Allocated zp[2]:3 [ rand_state ]
+Allocated mem[2] [ __snprintf_capacity ]
+Allocated mem[2] [ __snprintf_size ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] chrout::petscii = $95 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] chrout::petscii = *points [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [4] chrout::petscii = *(points+1) [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] chrout::petscii = *(points+2) [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [8] chrout::petscii = *(points+3) [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] chrout::petscii = $95 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [7] chrout::petscii = *points [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [9] chrout::petscii = *(points+1) [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [11] chrout::petscii = *(points+2) [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
+Statement [13] chrout::petscii = *(points+3) [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$ffd2  } always clobbers reg byte a reg byte x reg byte y 
+Potential registers zp[2]:3 [ rand_state ] : zp[2]:3 , 
 Potential registers zp[1]:2 [ chrout::petscii ] : zp[1]:2 , 
+Potential registers mem[2] [ __snprintf_capacity ] : mem[2] , 
+Potential registers mem[2] [ __snprintf_size ] : mem[2] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [chrout] 100: zp[1]:2 [ chrout::petscii ] 
+Uplift Scope [chrout] 550: zp[1]:2 [ chrout::petscii ] 
+Uplift Scope [] 20: zp[2]:3 [ rand_state ] 0: mem[2] [ __snprintf_capacity ] 0: mem[2] [ __snprintf_size ] 
 Uplift Scope [RADIX] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
@@ -327,20 +363,21 @@ Uplift Scope [printf_format_number]
 Uplift Scope [printf_buffer_number] 
 Uplift Scope [printf_format_string] 
 Uplift Scope [main] 
-Uplift Scope [] 
+Uplift Scope [__start] 
 
-Uplifting [chrout] best 99 combination zp[1]:2 [ chrout::petscii ] 
-Uplifting [RADIX] best 99 combination 
-Uplifting [MOS6526_CIA] best 99 combination 
-Uplifting [MOS6569_VICII] best 99 combination 
-Uplifting [MOS6581_SID] best 99 combination 
-Uplifting [printf_format_number] best 99 combination 
-Uplifting [printf_buffer_number] best 99 combination 
-Uplifting [printf_format_string] best 99 combination 
-Uplifting [main] best 99 combination 
-Uplifting [] best 99 combination 
+Uplifting [chrout] best 157 combination zp[1]:2 [ chrout::petscii ] 
+Uplifting [] best 157 combination zp[2]:3 [ rand_state ] mem[2] [ __snprintf_capacity ] mem[2] [ __snprintf_size ] 
+Uplifting [RADIX] best 157 combination 
+Uplifting [MOS6526_CIA] best 157 combination 
+Uplifting [MOS6569_VICII] best 157 combination 
+Uplifting [MOS6581_SID] best 157 combination 
+Uplifting [printf_format_number] best 157 combination 
+Uplifting [printf_buffer_number] best 157 combination 
+Uplifting [printf_format_string] best 157 combination 
+Uplifting [main] best 157 combination 
+Uplifting [__start] best 157 combination 
 Attempting to uplift remaining variables inzp[1]:2 [ chrout::petscii ]
-Uplifting [chrout] best 99 combination zp[1]:2 [ chrout::petscii ] 
+Uplifting [chrout] best 157 combination zp[1]:2 [ chrout::petscii ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -354,52 +391,77 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
+  // The random state variable
+  .label rand_state = 3
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
-    // [0] chrout::petscii = $95 -- vbuz1=vbuc1 
+    // [5] chrout::petscii = $95 -- vbuz1=vbuc1 
     lda #$95
     sta.z chrout.petscii
-    // [1] call chrout
+    // [6] call chrout
     jsr chrout
     jmp __b1
     // main::@1
   __b1:
-    // [2] chrout::petscii = *points -- vbuz1=_deref_pbuc1 
+    // [7] chrout::petscii = *points -- vbuz1=_deref_pbuc1 
     lda points
     sta.z chrout.petscii
-    // [3] call chrout
+    // [8] call chrout
     jsr chrout
     jmp __b2
     // main::@2
   __b2:
-    // [4] chrout::petscii = *(points+1) -- vbuz1=_deref_pbuc1 
+    // [9] chrout::petscii = *(points+1) -- vbuz1=_deref_pbuc1 
     lda points+1
     sta.z chrout.petscii
-    // [5] call chrout
+    // [10] call chrout
     jsr chrout
     jmp __b3
     // main::@3
   __b3:
-    // [6] chrout::petscii = *(points+2) -- vbuz1=_deref_pbuc1 
+    // [11] chrout::petscii = *(points+2) -- vbuz1=_deref_pbuc1 
     lda points+2
     sta.z chrout.petscii
-    // [7] call chrout
+    // [12] call chrout
     jsr chrout
     jmp __b4
     // main::@4
   __b4:
-    // [8] chrout::petscii = *(points+3) -- vbuz1=_deref_pbuc1 
+    // [13] chrout::petscii = *(points+3) -- vbuz1=_deref_pbuc1 
     lda points+3
     sta.z chrout.petscii
-    // [9] call chrout
+    // [14] call chrout
     jsr chrout
     jmp __breturn
     // main::@return
   __breturn:
-    // [10] return 
+    // [15] return 
     rts
 }
   // chrout
@@ -411,14 +473,23 @@ chrout: {
     jmp __breturn
     // chrout::@return
   __breturn:
-    // [12] return 
+    // [17] return 
     rts
 }
   // File Data
 .segment Data
   points: .byte 1, 2, 3, 4
+  /// The capacity of the buffer (n passed to snprintf())
+  /// Used to hold state while printing
+  __snprintf_capacity: .word 0
+  // The number of chars that would have been filled when printing without capacity. Grows even after size>capacity.
+  /// Used to hold state while printing
+  __snprintf_size: .word 0
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __b3
@@ -426,6 +497,11 @@ Removing instruction jmp __b4
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __b1_from___init1:
+Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction __b1:
 Removing instruction __b2:
 Removing instruction __b3:
@@ -439,16 +515,23 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
+void __start()
 void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // zp[1]:2 100.0
+__loadstore volatile char chrout::petscii // zp[1]:2 550.0
 void main()
 __constant char points[] = { 1, 2, 3, 4 }
+__loadstore volatile unsigned int rand_state // zp[2]:3 20.0
 
+zp[2]:3 [ rand_state ]
 zp[1]:2 [ chrout::petscii ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]
 
 
 FINAL ASSEMBLER
-Score: 81
+Score: 103
 
   // File Comments
 /// @file
@@ -461,48 +544,67 @@ Score: 81
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
+  // The random state variable
+  .label rand_state = 3
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     // chrout(149)
-    // [0] chrout::petscii = $95 -- vbuz1=vbuc1 
+    // [5] chrout::petscii = $95 -- vbuz1=vbuc1 
     lda #$95
     sta.z chrout.petscii
-    // [1] call chrout
+    // [6] call chrout
     jsr chrout
     // main::@1
     // chrout(points[0])
-    // [2] chrout::petscii = *points -- vbuz1=_deref_pbuc1 
+    // [7] chrout::petscii = *points -- vbuz1=_deref_pbuc1 
     lda points
     sta.z chrout.petscii
-    // [3] call chrout
+    // [8] call chrout
     jsr chrout
     // main::@2
     // chrout(points[1])
-    // [4] chrout::petscii = *(points+1) -- vbuz1=_deref_pbuc1 
+    // [9] chrout::petscii = *(points+1) -- vbuz1=_deref_pbuc1 
     lda points+1
     sta.z chrout.petscii
-    // [5] call chrout
+    // [10] call chrout
     jsr chrout
     // main::@3
     // chrout(points[2])
-    // [6] chrout::petscii = *(points+2) -- vbuz1=_deref_pbuc1 
+    // [11] chrout::petscii = *(points+2) -- vbuz1=_deref_pbuc1 
     lda points+2
     sta.z chrout.petscii
-    // [7] call chrout
+    // [12] call chrout
     jsr chrout
     // main::@4
     // chrout(points[3])
-    // [8] chrout::petscii = *(points+3) -- vbuz1=_deref_pbuc1 
+    // [13] chrout::petscii = *(points+3) -- vbuz1=_deref_pbuc1 
     lda points+3
     sta.z chrout.petscii
-    // [9] call chrout
+    // [14] call chrout
     jsr chrout
     // main::@return
     // }
-    // [10] return 
+    // [15] return 
     rts
 }
   // chrout
@@ -514,10 +616,16 @@ chrout: {
     jsr $ffd2
     // chrout::@return
     // }
-    // [12] return 
+    // [17] return 
     rts
 }
   // File Data
 .segment Data
   points: .byte 1, 2, 3, 4
+  /// The capacity of the buffer (n passed to snprintf())
+  /// Used to hold state while printing
+  __snprintf_capacity: .word 0
+  // The number of chars that would have been filled when printing without capacity. Grows even after size>capacity.
+  /// Used to hold state while printing
+  __snprintf_size: .word 0
 

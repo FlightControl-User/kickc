@@ -24,6 +24,8 @@
   /// $D06E.0-6 SPRPTRADR sprite pointer address (bits 22 - 16)
   ///   7 SPRPTR16 16-bit sprite pointer mode (allows sprites to be located on any 64 byte boundary in chip RAM)
   .const VICIV_SPRPTR16 = $80
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
@@ -1037,6 +1039,20 @@ SINX1:
 SINX2:
 .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for filling data
   memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0

@@ -304,6 +304,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#4 = (char *)$400
   print_line_cursor#4 = print_screen#4
   print_char_cursor#16 = print_line_cursor#4
@@ -564,6 +565,7 @@ unsigned long print_ulong::dw
 unsigned long print_ulong::dw#0
 unsigned long print_ulong::dw#1
 unsigned long print_ulong::dw#2
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 4 in print_uchar::$0 = print_uchar::b#2 >> 4
 Adding number conversion cast (unumber) $f in print_uchar::$2 = print_uchar::b#3 & $f
@@ -740,13 +742,6 @@ Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused variable - keeping the phi block print_screen#13
 Eliminating unused variable - keeping the phi block print_line_cursor#13
 Successful SSA optimization PassNEliminateUnusedVars
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
 Inlining constant with var siblings mulf_init::sqr#0
 Inlining constant with var siblings mulf_init::x_2#0
 Inlining constant with var siblings mulf_init::c#0
@@ -794,6 +789,9 @@ Finalized unsigned number type (unsigned int) $200
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting mulf_init::@11(between mulf_init::@2 and mulf_init::@4)
 Added new block during phi lifting mulf_init::@12(between mulf_init::@7 and mulf_init::@9)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@6
 Adding NOP phi() at start of main::@7
@@ -804,39 +802,41 @@ Adding NOP phi() at start of print_ulong::@2
 Adding NOP phi() at start of print_uint::@2
 Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
-Calls in [main] to mulf_init:1 mulf16u:6 print_ulong:11 
-Calls in [print_ulong] to print_uint:66 print_uint:70 
-Calls in [print_uint] to print_uchar:77 print_uchar:81 
-Calls in [print_uchar] to print_char:89 print_char:94 
+Calls in [__start] to main:3 
+Calls in [main] to mulf_init:7 mulf16u:12 print_ulong:17 
+Calls in [print_ulong] to print_uint:72 print_uint:76 
+Calls in [print_uint] to print_uchar:83 print_uchar:87 
+Calls in [print_uchar] to print_char:95 print_char:100 
 
 Created 19 initial phi equivalence classes
-Coalesced [31] mulf_init::sqr2_lo#6 = mulf_init::sqr2_lo#1
-Coalesced [32] mulf_init::x_255#6 = mulf_init::x_255#1
-Coalesced [33] mulf_init::sqr2_hi#6 = mulf_init::sqr2_hi#1
-Coalesced [34] mulf_init::dir#5 = mulf_init::dir#4
-Coalesced (already) [35] mulf_init::dir#6 = mulf_init::dir#2
-Coalesced [41] mulf_init::sqr#9 = mulf_init::sqr#2
-Coalesced [42] mulf_init::x_2#8 = mulf_init::x_2#1
-Coalesced [51] mulf_init::sqr1_lo#6 = mulf_init::sqr1_lo#1
-Coalesced [52] mulf_init::c#6 = mulf_init::c#1
-Coalesced [53] mulf_init::sqr#7 = mulf_init::sqr#1
-Coalesced [54] mulf_init::sqr1_hi#6 = mulf_init::sqr1_hi#1
-Coalesced [55] mulf_init::x_2#6 = mulf_init::x_2#2
-Coalesced [56] mulf_init::sqr#8 = mulf_init::sqr#4
-Coalesced (already) [57] mulf_init::x_2#7 = mulf_init::x_2#3
-Coalesced [64] print_uint::w#4 = print_uint::w#0
-Coalesced [65] print_char_cursor#46 = print_char_cursor#15
-Coalesced [68] print_uint::w#5 = print_uint::w#1
-Coalesced [69] print_char_cursor#47 = print_char_cursor#10
-Coalesced [75] print_uchar::b#4 = print_uchar::b#0
-Coalesced [76] print_char_cursor#48 = print_char_cursor#36
-Coalesced [79] print_uchar::b#5 = print_uchar::b#1
-Coalesced (already) [80] print_char_cursor#49 = print_char_cursor#10
-Coalesced [87] print_char::ch#3 = print_char::ch#0
-Coalesced [88] print_char_cursor#50 = print_char_cursor#38
-Coalesced [92] print_char::ch#4 = print_char::ch#1
-Coalesced (already) [93] print_char_cursor#51 = print_char_cursor#10
+Coalesced [37] mulf_init::sqr2_lo#6 = mulf_init::sqr2_lo#1
+Coalesced [38] mulf_init::x_255#6 = mulf_init::x_255#1
+Coalesced [39] mulf_init::sqr2_hi#6 = mulf_init::sqr2_hi#1
+Coalesced [40] mulf_init::dir#5 = mulf_init::dir#4
+Coalesced (already) [41] mulf_init::dir#6 = mulf_init::dir#2
+Coalesced [47] mulf_init::sqr#9 = mulf_init::sqr#2
+Coalesced [48] mulf_init::x_2#8 = mulf_init::x_2#1
+Coalesced [57] mulf_init::sqr1_lo#6 = mulf_init::sqr1_lo#1
+Coalesced [58] mulf_init::c#6 = mulf_init::c#1
+Coalesced [59] mulf_init::sqr#7 = mulf_init::sqr#1
+Coalesced [60] mulf_init::sqr1_hi#6 = mulf_init::sqr1_hi#1
+Coalesced [61] mulf_init::x_2#6 = mulf_init::x_2#2
+Coalesced [62] mulf_init::sqr#8 = mulf_init::sqr#4
+Coalesced (already) [63] mulf_init::x_2#7 = mulf_init::x_2#3
+Coalesced [70] print_uint::w#4 = print_uint::w#0
+Coalesced [71] print_char_cursor#46 = print_char_cursor#15
+Coalesced [74] print_uint::w#5 = print_uint::w#1
+Coalesced [75] print_char_cursor#47 = print_char_cursor#10
+Coalesced [81] print_uchar::b#4 = print_uchar::b#0
+Coalesced [82] print_char_cursor#48 = print_char_cursor#36
+Coalesced [85] print_uchar::b#5 = print_uchar::b#1
+Coalesced (already) [86] print_char_cursor#49 = print_char_cursor#10
+Coalesced [93] print_char::ch#3 = print_char::ch#0
+Coalesced [94] print_char_cursor#50 = print_char_cursor#38
+Coalesced [98] print_char::ch#4 = print_char::ch#1
+Coalesced (already) [99] print_char_cursor#51 = print_char_cursor#10
 Coalesced down to 13 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@6
 Culled Empty Block label main::@7
 Culled Empty Block label mulf_init::@3
@@ -852,239 +852,258 @@ Renumbering block mulf_init::@7 to mulf_init::@6
 Renumbering block mulf_init::@8 to mulf_init::@7
 Renumbering block mulf_init::@9 to mulf_init::@8
 Renumbering block mulf_init::@12 to mulf_init::@9
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of mulf_init
 Adding NOP phi() at start of mulf_init::@9
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call mulf_init
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call mulf_init
   to:main::@4
 main::@4: scope:[main]  from main
   asm { sei  }
   to:main::@1
 main::@1: scope:[main]  from main::@4 main::@5
-  [3] print_char_cursor#15 = phi( main::@4/(char *) 1024, main::@5/SCREEN )
+  [8] print_char_cursor#15 = phi( main::@4/(char *) 1024, main::@5/SCREEN )
   to:main::@2
 main::@2: scope:[main]  from main::@1 main::@2
-  [4] if(*RASTER!=$ff) goto main::@2
+  [9] if(*RASTER!=$ff) goto main::@2
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [5] *BORDER_COLOR = ++ *BORDER_COLOR
-  [6] call mulf16u
-  [7] mulf16u::return#0 = mulf16u::return#1
+  [10] *BORDER_COLOR = ++ *BORDER_COLOR
+  [11] call mulf16u
+  [12] mulf16u::return#0 = mulf16u::return#1
   to:main::@5
 main::@5: scope:[main]  from main::@3
-  [8] main::r#0 = mulf16u::return#0
-  [9] *BORDER_COLOR = -- *BORDER_COLOR
-  [10] print_ulong::dw#0 = main::r#0
-  [11] call print_ulong
+  [13] main::r#0 = mulf16u::return#0
+  [14] *BORDER_COLOR = -- *BORDER_COLOR
+  [15] print_ulong::dw#0 = main::r#0
+  [16] call print_ulong
   to:main::@1
 
 void mulf_init()
 mulf_init: scope:[mulf_init]  from main
-  [12] phi()
+  [17] phi()
   to:mulf_init::@1
 mulf_init::@1: scope:[mulf_init]  from mulf_init mulf_init::@3
-  [13] mulf_init::x_2#3 = phi( mulf_init/0, mulf_init::@3/mulf_init::x_2#2 )
-  [13] mulf_init::sqr1_hi#2 = phi( mulf_init/mulf_sqr1_hi+1, mulf_init::@3/mulf_init::sqr1_hi#1 )
-  [13] mulf_init::sqr#4 = phi( mulf_init/0, mulf_init::@3/mulf_init::sqr#1 )
-  [13] mulf_init::c#2 = phi( mulf_init/0, mulf_init::@3/mulf_init::c#1 )
-  [13] mulf_init::sqr1_lo#2 = phi( mulf_init/mulf_sqr1_lo+1, mulf_init::@3/mulf_init::sqr1_lo#1 )
-  [14] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2
+  [18] mulf_init::x_2#3 = phi( mulf_init/0, mulf_init::@3/mulf_init::x_2#2 )
+  [18] mulf_init::sqr1_hi#2 = phi( mulf_init/mulf_sqr1_hi+1, mulf_init::@3/mulf_init::sqr1_hi#1 )
+  [18] mulf_init::sqr#4 = phi( mulf_init/0, mulf_init::@3/mulf_init::sqr#1 )
+  [18] mulf_init::c#2 = phi( mulf_init/0, mulf_init::@3/mulf_init::c#1 )
+  [18] mulf_init::sqr1_lo#2 = phi( mulf_init/mulf_sqr1_lo+1, mulf_init::@3/mulf_init::sqr1_lo#1 )
+  [19] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2
   to:mulf_init::@5
 mulf_init::@5: scope:[mulf_init]  from mulf_init::@1 mulf_init::@8
-  [15] mulf_init::dir#2 = phi( mulf_init::@1/$ff, mulf_init::@8/mulf_init::dir#4 )
-  [15] mulf_init::sqr2_hi#2 = phi( mulf_init::@1/mulf_sqr2_hi, mulf_init::@8/mulf_init::sqr2_hi#1 )
-  [15] mulf_init::x_255#2 = phi( mulf_init::@1/-1, mulf_init::@8/mulf_init::x_255#1 )
-  [15] mulf_init::sqr2_lo#2 = phi( mulf_init::@1/mulf_sqr2_lo, mulf_init::@8/mulf_init::sqr2_lo#1 )
-  [16] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6
+  [20] mulf_init::dir#2 = phi( mulf_init::@1/$ff, mulf_init::@8/mulf_init::dir#4 )
+  [20] mulf_init::sqr2_hi#2 = phi( mulf_init::@1/mulf_sqr2_hi, mulf_init::@8/mulf_init::sqr2_hi#1 )
+  [20] mulf_init::x_255#2 = phi( mulf_init::@1/-1, mulf_init::@8/mulf_init::x_255#1 )
+  [20] mulf_init::sqr2_lo#2 = phi( mulf_init::@1/mulf_sqr2_lo, mulf_init::@8/mulf_init::sqr2_lo#1 )
+  [21] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6
   to:mulf_init::@7
 mulf_init::@7: scope:[mulf_init]  from mulf_init::@5
-  [17] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100)
-  [18] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100)
+  [22] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100)
+  [23] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100)
   to:mulf_init::@return
 mulf_init::@return: scope:[mulf_init]  from mulf_init::@7
-  [19] return 
+  [24] return 
   to:@return
 mulf_init::@6: scope:[mulf_init]  from mulf_init::@5
-  [20] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2]
-  [21] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2]
-  [22] mulf_init::sqr2_hi#1 = ++ mulf_init::sqr2_hi#2
-  [23] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2
-  [24] if(mulf_init::x_255#1!=0) goto mulf_init::@9
+  [25] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2]
+  [26] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2]
+  [27] mulf_init::sqr2_hi#1 = ++ mulf_init::sqr2_hi#2
+  [28] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2
+  [29] if(mulf_init::x_255#1!=0) goto mulf_init::@9
   to:mulf_init::@8
 mulf_init::@9: scope:[mulf_init]  from mulf_init::@6
-  [25] phi()
+  [30] phi()
   to:mulf_init::@8
 mulf_init::@8: scope:[mulf_init]  from mulf_init::@6 mulf_init::@9
-  [26] mulf_init::dir#4 = phi( mulf_init::@6/1, mulf_init::@9/mulf_init::dir#2 )
-  [27] mulf_init::sqr2_lo#1 = ++ mulf_init::sqr2_lo#2
+  [31] mulf_init::dir#4 = phi( mulf_init::@6/1, mulf_init::@9/mulf_init::dir#2 )
+  [32] mulf_init::sqr2_lo#1 = ++ mulf_init::sqr2_lo#2
   to:mulf_init::@5
 mulf_init::@2: scope:[mulf_init]  from mulf_init::@1
-  [28] mulf_init::c#1 = ++ mulf_init::c#2
-  [29] mulf_init::$1 = mulf_init::c#1 & 1
-  [30] if(mulf_init::$1!=0) goto mulf_init::@3
+  [33] mulf_init::c#1 = ++ mulf_init::c#2
+  [34] mulf_init::$1 = mulf_init::c#1 & 1
+  [35] if(mulf_init::$1!=0) goto mulf_init::@3
   to:mulf_init::@4
 mulf_init::@4: scope:[mulf_init]  from mulf_init::@2
-  [31] mulf_init::x_2#1 = ++ mulf_init::x_2#3
-  [32] mulf_init::sqr#2 = ++ mulf_init::sqr#4
+  [36] mulf_init::x_2#1 = ++ mulf_init::x_2#3
+  [37] mulf_init::sqr#2 = ++ mulf_init::sqr#4
   to:mulf_init::@3
 mulf_init::@3: scope:[mulf_init]  from mulf_init::@2 mulf_init::@4
-  [33] mulf_init::x_2#2 = phi( mulf_init::@2/mulf_init::x_2#3, mulf_init::@4/mulf_init::x_2#1 )
-  [33] mulf_init::sqr#3 = phi( mulf_init::@2/mulf_init::sqr#4, mulf_init::@4/mulf_init::sqr#2 )
-  [34] mulf_init::$4 = byte0  mulf_init::sqr#3
-  [35] *mulf_init::sqr1_lo#2 = mulf_init::$4
-  [36] mulf_init::$5 = byte1  mulf_init::sqr#3
-  [37] *mulf_init::sqr1_hi#2 = mulf_init::$5
-  [38] mulf_init::sqr1_hi#1 = ++ mulf_init::sqr1_hi#2
-  [39] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2
-  [40] mulf_init::sqr1_lo#1 = ++ mulf_init::sqr1_lo#2
+  [38] mulf_init::x_2#2 = phi( mulf_init::@2/mulf_init::x_2#3, mulf_init::@4/mulf_init::x_2#1 )
+  [38] mulf_init::sqr#3 = phi( mulf_init::@2/mulf_init::sqr#4, mulf_init::@4/mulf_init::sqr#2 )
+  [39] mulf_init::$4 = byte0  mulf_init::sqr#3
+  [40] *mulf_init::sqr1_lo#2 = mulf_init::$4
+  [41] mulf_init::$5 = byte1  mulf_init::sqr#3
+  [42] *mulf_init::sqr1_hi#2 = mulf_init::$5
+  [43] mulf_init::sqr1_hi#1 = ++ mulf_init::sqr1_hi#2
+  [44] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2
+  [45] mulf_init::sqr1_lo#1 = ++ mulf_init::sqr1_lo#2
   to:mulf_init::@1
 
 unsigned long mulf16u(unsigned int a , unsigned int b)
 mulf16u: scope:[mulf16u]  from main::@3
-  [41] *mulf16u::memA = main::a
-  [42] *mulf16u::memB = main::b
+  [46] *mulf16u::memA = main::a
+  [47] *mulf16u::memB = main::b
   asm { ldamemA stasm1a+1 stasm3a+1 stasm5a+1 stasm7a+1 eor#$ff stasm2a+1 stasm4a+1 stasm6a+1 stasm8a+1 ldamemA+1 stasm1b+1 stasm3b+1 stasm5b+1 stasm7b+1 eor#$ff stasm2b+1 stasm4b+1 stasm6b+1 stasm8b+1 ldxmemB sec sm1a: ldamulf_sqr1_lo,x sm2a: sbcmulf_sqr2_lo,x stamemR+0 sm3a: ldamulf_sqr1_hi,x sm4a: sbcmulf_sqr2_hi,x sta_AA+1 sec sm1b: ldamulf_sqr1_lo,x sm2b: sbcmulf_sqr2_lo,x sta_cc+1 sm3b: ldamulf_sqr1_hi,x sm4b: sbcmulf_sqr2_hi,x sta_CC+1 ldxmemB+1 sec sm5a: ldamulf_sqr1_lo,x sm6a: sbcmulf_sqr2_lo,x sta_bb+1 sm7a: ldamulf_sqr1_hi,x sm8a: sbcmulf_sqr2_hi,x sta_BB+1 sec sm5b: ldamulf_sqr1_lo,x sm6b: sbcmulf_sqr2_lo,x sta_dd+1 sm7b: ldamulf_sqr1_hi,x sm8b: sbcmulf_sqr2_hi,x stamemR+3 clc _AA: lda#0 _bb: adc#0 stamemR+1 _BB: lda#0 _CC: adc#0 stamemR+2 bcc!+ incmemR+3 clc !: _cc: lda#0 adcmemR+1 stamemR+1 _dd: lda#0 adcmemR+2 stamemR+2 bcc!+ incmemR+3 !:  }
-  [44] mulf16u::return#1 = *mulf16u::memR
+  [49] mulf16u::return#1 = *mulf16u::memR
   to:mulf16u::@return
 mulf16u::@return: scope:[mulf16u]  from mulf16u
-  [45] return 
+  [50] return 
   to:@return
 
 void print_ulong(unsigned long dw)
 print_ulong: scope:[print_ulong]  from main::@5
-  [46] print_uint::w#0 = word1  print_ulong::dw#0
-  [47] call print_uint
+  [51] print_uint::w#0 = word1  print_ulong::dw#0
+  [52] call print_uint
   to:print_ulong::@1
 print_ulong::@1: scope:[print_ulong]  from print_ulong
-  [48] print_uint::w#1 = word0  print_ulong::dw#0
-  [49] call print_uint
+  [53] print_uint::w#1 = word0  print_ulong::dw#0
+  [54] call print_uint
   to:print_ulong::@return
 print_ulong::@return: scope:[print_ulong]  from print_ulong::@1
-  [50] return 
+  [55] return 
   to:@return
 
 void print_uint(unsigned int w)
 print_uint: scope:[print_uint]  from print_ulong print_ulong::@1
-  [51] print_char_cursor#36 = phi( print_ulong/print_char_cursor#15, print_ulong::@1/print_char_cursor#10 )
-  [51] print_uint::w#2 = phi( print_ulong/print_uint::w#0, print_ulong::@1/print_uint::w#1 )
-  [52] print_uchar::b#0 = byte1  print_uint::w#2
-  [53] call print_uchar
+  [56] print_char_cursor#36 = phi( print_ulong/print_char_cursor#15, print_ulong::@1/print_char_cursor#10 )
+  [56] print_uint::w#2 = phi( print_ulong/print_uint::w#0, print_ulong::@1/print_uint::w#1 )
+  [57] print_uchar::b#0 = byte1  print_uint::w#2
+  [58] call print_uchar
   to:print_uint::@1
 print_uint::@1: scope:[print_uint]  from print_uint
-  [54] print_uchar::b#1 = byte0  print_uint::w#2
-  [55] call print_uchar
+  [59] print_uchar::b#1 = byte0  print_uint::w#2
+  [60] call print_uchar
   to:print_uint::@return
 print_uint::@return: scope:[print_uint]  from print_uint::@1
-  [56] return 
+  [61] return 
   to:@return
 
 void print_uchar(char b)
 print_uchar: scope:[print_uchar]  from print_uint print_uint::@1
-  [57] print_char_cursor#38 = phi( print_uint/print_char_cursor#36, print_uint::@1/print_char_cursor#10 )
-  [57] print_uchar::b#2 = phi( print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
-  [58] print_uchar::$0 = print_uchar::b#2 >> 4
-  [59] print_char::ch#0 = print_hextab[print_uchar::$0]
-  [60] call print_char
+  [62] print_char_cursor#38 = phi( print_uint/print_char_cursor#36, print_uint::@1/print_char_cursor#10 )
+  [62] print_uchar::b#2 = phi( print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
+  [63] print_uchar::$0 = print_uchar::b#2 >> 4
+  [64] print_char::ch#0 = print_hextab[print_uchar::$0]
+  [65] call print_char
   to:print_uchar::@1
 print_uchar::@1: scope:[print_uchar]  from print_uchar
-  [61] print_uchar::$2 = print_uchar::b#2 & $f
-  [62] print_char::ch#1 = print_hextab[print_uchar::$2]
-  [63] call print_char
+  [66] print_uchar::$2 = print_uchar::b#2 & $f
+  [67] print_char::ch#1 = print_hextab[print_uchar::$2]
+  [68] call print_char
   to:print_uchar::@return
 print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
-  [64] return 
+  [69] return 
   to:@return
 
 void print_char(char ch)
 print_char: scope:[print_char]  from print_uchar print_uchar::@1
-  [65] print_char_cursor#28 = phi( print_uchar/print_char_cursor#38, print_uchar::@1/print_char_cursor#10 )
-  [65] print_char::ch#2 = phi( print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
-  [66] *print_char_cursor#28 = print_char::ch#2
-  [67] print_char_cursor#10 = ++ print_char_cursor#28
+  [70] print_char_cursor#28 = phi( print_uchar/print_char_cursor#38, print_uchar::@1/print_char_cursor#10 )
+  [70] print_char::ch#2 = phi( print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
+  [71] *print_char_cursor#28 = print_char::ch#2
+  [72] print_char_cursor#10 = ++ print_char_cursor#28
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [68] return 
+  [73] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 void main()
 unsigned long main::r
-unsigned long main::r#0 // 11.0
+unsigned long main::r#0 // 101.0
 unsigned long mulf16u(unsigned int a , unsigned int b)
 unsigned int mulf16u::a
 unsigned int mulf16u::b
 unsigned long mulf16u::return
-unsigned long mulf16u::return#0 // 22.0
-unsigned long mulf16u::return#1 // 37.33333333333333
+unsigned long mulf16u::return#0 // 202.0
+unsigned long mulf16u::return#1 // 367.33333333333337
 void mulf_init()
-char mulf_init::$1 // 202.0
-char mulf_init::$4 // 202.0
-char mulf_init::$5 // 202.0
+char mulf_init::$1 // 2002.0
+char mulf_init::$4 // 2002.0
+char mulf_init::$5 // 2002.0
 char mulf_init::c
-char mulf_init::c#1 // 23.307692307692307
-char mulf_init::c#2 // 101.0
+char mulf_init::c#1 // 231.0
+char mulf_init::c#2 // 1001.0
 char mulf_init::dir
-char mulf_init::dir#2 // 37.875
-char mulf_init::dir#4 // 101.0
+char mulf_init::dir#2 // 375.375
+char mulf_init::dir#4 // 1001.0
 unsigned int mulf_init::sqr
-unsigned int mulf_init::sqr#1 // 101.0
-unsigned int mulf_init::sqr#2 // 202.0
-unsigned int mulf_init::sqr#3 // 84.16666666666666
-unsigned int mulf_init::sqr#4 // 50.5
+unsigned int mulf_init::sqr#1 // 1001.0
+unsigned int mulf_init::sqr#2 // 2002.0
+unsigned int mulf_init::sqr#3 // 834.1666666666667
+unsigned int mulf_init::sqr#4 // 500.5
 char *mulf_init::sqr1_hi
-char *mulf_init::sqr1_hi#1 // 67.33333333333333
-char *mulf_init::sqr1_hi#2 // 25.25
+char *mulf_init::sqr1_hi#1 // 667.3333333333334
+char *mulf_init::sqr1_hi#2 // 250.25
 char *mulf_init::sqr1_lo
-char *mulf_init::sqr1_lo#1 // 202.0
-char *mulf_init::sqr1_lo#2 // 28.857142857142858
+char *mulf_init::sqr1_lo#1 // 2002.0
+char *mulf_init::sqr1_lo#2 // 286.0
 char *mulf_init::sqr2_hi
-char *mulf_init::sqr2_hi#1 // 33.666666666666664
-char *mulf_init::sqr2_hi#2 // 75.75
+char *mulf_init::sqr2_hi#1 // 333.6666666666667
+char *mulf_init::sqr2_hi#2 // 750.75
 char *mulf_init::sqr2_lo
-char *mulf_init::sqr2_lo#1 // 202.0
-char *mulf_init::sqr2_lo#2 // 44.888888888888886
+char *mulf_init::sqr2_lo#1 // 2002.0
+char *mulf_init::sqr2_lo#2 // 444.8888888888889
 char mulf_init::x_2
-char mulf_init::x_2#1 // 101.0
-char mulf_init::x_2#2 // 50.5
-char mulf_init::x_2#3 // 60.599999999999994
+char mulf_init::x_2#1 // 1001.0
+char mulf_init::x_2#2 // 500.5
+char mulf_init::x_2#3 // 600.5999999999999
 char mulf_init::x_255
-char mulf_init::x_255#1 // 60.599999999999994
-char mulf_init::x_255#2 // 80.8
+char mulf_init::x_255#1 // 600.5999999999999
+char mulf_init::x_255#2 // 800.8
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // 20002.0
-char print_char::ch#1 // 20002.0
-char print_char::ch#2 // 120003.0
+char print_char::ch#0 // 200002.0
+char print_char::ch#1 // 200002.0
+char print_char::ch#2 // 1200003.0
 char *print_char_cursor
-char *print_char_cursor#10 // 8546.461538461539
-char *print_char_cursor#15 // 11.222222222222221
-char *print_char_cursor#28 // 110002.0
-char *print_char_cursor#36 // 601.5
-char *print_char_cursor#38 // 4001.0
+char *print_char_cursor#10 // 85461.84615384616
+char *print_char_cursor#15 // 111.22222222222223
+char *print_char_cursor#28 // 1100002.0
+char *print_char_cursor#36 // 6001.5
+char *print_char_cursor#38 // 40001.0
 char *print_line_cursor
 char *print_screen
 void print_uchar(char b)
-char print_uchar::$0 // 20002.0
-char print_uchar::$2 // 20002.0
+char print_uchar::$0 // 200002.0
+char print_uchar::$2 // 200002.0
 char print_uchar::b
-char print_uchar::b#0 // 2002.0
-char print_uchar::b#1 // 2002.0
-char print_uchar::b#2 // 5501.0
+char print_uchar::b#0 // 20002.0
+char print_uchar::b#1 // 20002.0
+char print_uchar::b#2 // 55001.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // 202.0
-unsigned int print_uint::w#1 // 202.0
-unsigned int print_uint::w#2 // 734.6666666666667
+unsigned int print_uint::w#0 // 2002.0
+unsigned int print_uint::w#1 // 2002.0
+unsigned int print_uint::w#2 // 7334.666666666666
 void print_ulong(unsigned long dw)
 unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // 71.0
+unsigned long print_ulong::dw#0 // 701.0
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
@@ -1100,6 +1119,7 @@ Initial phi equivalence classes
 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable mulf16u::return#0 to live range equivalence class [ mulf16u::return#0 ]
 Added variable main::r#0 to live range equivalence class [ main::r#0 ]
 Added variable print_ulong::dw#0 to live range equivalence class [ print_ulong::dw#0 ]
@@ -1123,6 +1143,7 @@ Complete equivalence classes
 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ]
+[ rand_state ]
 [ mulf16u::return#0 ]
 [ main::r#0 ]
 [ print_ulong::dw#0 ]
@@ -1154,65 +1175,68 @@ Allocated zp[4]:27 [ print_ulong::dw#0 ]
 Allocated zp[4]:31 [ mulf16u::return#1 ]
 Allocated zp[4]:35 [ mulf16u::return#0 ]
 Allocated zp[4]:39 [ main::r#0 ]
+Allocated zp[2]:43 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [4] if(*RASTER!=$ff) goto main::@2 [ print_char_cursor#15 ] (  [ print_char_cursor#15 ] { }  ) always clobbers reg byte a 
-Statement [7] mulf16u::return#0 = mulf16u::return#1 [ print_char_cursor#15 mulf16u::return#0 ] (  [ print_char_cursor#15 mulf16u::return#0 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
-Statement [8] main::r#0 = mulf16u::return#0 [ print_char_cursor#15 main::r#0 ] (  [ print_char_cursor#15 main::r#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
-Statement [10] print_ulong::dw#0 = main::r#0 [ print_char_cursor#15 print_ulong::dw#0 ] (  [ print_char_cursor#15 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
-Statement [14] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [9] if(*RASTER!=$ff) goto main::@2 [ print_char_cursor#15 ] ( main:3 [ print_char_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [12] mulf16u::return#0 = mulf16u::return#1 [ print_char_cursor#15 mulf16u::return#0 ] ( main:3 [ print_char_cursor#15 mulf16u::return#0 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [13] main::r#0 = mulf16u::return#0 [ print_char_cursor#15 main::r#0 ] ( main:3 [ print_char_cursor#15 main::r#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
+Statement [15] print_ulong::dw#0 = main::r#0 [ print_char_cursor#15 print_ulong::dw#0 ] ( main:3 [ print_char_cursor#15 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
+Statement [19] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
-Statement [16] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a 
+Statement [21] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
-Statement [17] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) [ ] ( mulf_init:1 [ ] { }  ) always clobbers reg byte a 
-Statement [18] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) [ ] ( mulf_init:1 [ ] { }  ) always clobbers reg byte a 
-Statement [20] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [22] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) [ ] ( main:3::mulf_init:6 [ ] { }  ) always clobbers reg byte a 
+Statement [23] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) [ ] ( main:3::mulf_init:6 [ ] { }  ) always clobbers reg byte a 
+Statement [25] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
-Statement [21] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [23] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] { }  ) always clobbers reg byte a 
-Statement [29] mulf_init::$1 = mulf_init::c#1 & 1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] { }  ) always clobbers reg byte a 
-Statement [35] *mulf_init::sqr1_lo#2 = mulf_init::$4 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
+Statement [26] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [28] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] { }  ) always clobbers reg byte a 
+Statement [34] mulf_init::$1 = mulf_init::c#1 & 1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] { }  ) always clobbers reg byte a 
+Statement [40] *mulf_init::sqr1_lo#2 = mulf_init::$4 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
-Statement [37] *mulf_init::sqr1_hi#2 = mulf_init::$5 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
-Statement [39] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] { }  ) always clobbers reg byte a 
-Statement [41] *mulf16u::memA = main::a [ ] ( mulf16u:6 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
-Statement [42] *mulf16u::memB = main::b [ ] ( mulf16u:6 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [42] *mulf_init::sqr1_hi#2 = mulf_init::$5 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
+Statement [44] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] { }  ) always clobbers reg byte a 
+Statement [46] *mulf16u::memA = main::a [ ] ( main:3::mulf16u:11 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [47] *mulf16u::memB = main::b [ ] ( main:3::mulf16u:11 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
 Statement asm { ldamemA stasm1a+1 stasm3a+1 stasm5a+1 stasm7a+1 eor#$ff stasm2a+1 stasm4a+1 stasm6a+1 stasm8a+1 ldamemA+1 stasm1b+1 stasm3b+1 stasm5b+1 stasm7b+1 eor#$ff stasm2b+1 stasm4b+1 stasm6b+1 stasm8b+1 ldxmemB sec sm1a: ldamulf_sqr1_lo,x sm2a: sbcmulf_sqr2_lo,x stamemR+0 sm3a: ldamulf_sqr1_hi,x sm4a: sbcmulf_sqr2_hi,x sta_AA+1 sec sm1b: ldamulf_sqr1_lo,x sm2b: sbcmulf_sqr2_lo,x sta_cc+1 sm3b: ldamulf_sqr1_hi,x sm4b: sbcmulf_sqr2_hi,x sta_CC+1 ldxmemB+1 sec sm5a: ldamulf_sqr1_lo,x sm6a: sbcmulf_sqr2_lo,x sta_bb+1 sm7a: ldamulf_sqr1_hi,x sm8a: sbcmulf_sqr2_hi,x sta_BB+1 sec sm5b: ldamulf_sqr1_lo,x sm6b: sbcmulf_sqr2_lo,x sta_dd+1 sm7b: ldamulf_sqr1_hi,x sm8b: sbcmulf_sqr2_hi,x stamemR+3 clc _AA: lda#0 _bb: adc#0 stamemR+1 _BB: lda#0 _CC: adc#0 stamemR+2 bcc!+ incmemR+3 clc !: _cc: lda#0 adcmemR+1 stamemR+1 _dd: lda#0 adcmemR+2 stamemR+2 bcc!+ incmemR+3 !:  } always clobbers reg byte a reg byte x 
-Statement [44] mulf16u::return#1 = *mulf16u::memR [ mulf16u::return#1 ] ( mulf16u:6 [ print_char_cursor#15 mulf16u::return#1 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
-Statement [46] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] ( print_ulong:11 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } }  ) always clobbers reg byte a 
-Statement [48] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#10 ] ( print_ulong:11 [ print_uint::w#1 print_char_cursor#10 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 } }  ) always clobbers reg byte a 
-Statement [58] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [49] mulf16u::return#1 = *mulf16u::memR [ mulf16u::return#1 ] ( main:3::mulf16u:11 [ print_char_cursor#15 mulf16u::return#1 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [51] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] ( main:3::print_ulong:16 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } }  ) always clobbers reg byte a 
+Statement [53] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#10 ] ( main:3::print_ulong:16 [ print_uint::w#1 print_char_cursor#10 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 } }  ) always clobbers reg byte a 
+Statement [63] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] ( main:3::print_ulong:16::print_uint:52::print_uchar:58 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [61] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#10 print_uchar::$2 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [66] *print_char_cursor#28 = print_char::ch#2 [ print_char_cursor#28 ] ( print_ulong:11::print_uint:47::print_uchar:53::print_char:60 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:60 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:60 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:60 [ print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:53::print_char:63 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:63 [ print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:63 [ print_ulong::dw#0 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:63 [ print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
+Statement [66] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#10 print_uchar::$2 ] ( main:3::print_ulong:16::print_uint:52::print_uchar:58 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58 [ print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60 [ print_ulong::dw#0 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60 [ print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [71] *print_char_cursor#28 = print_char::ch#2 [ print_char_cursor#28 ] ( main:3::print_ulong:16::print_uint:52::print_uchar:58::print_char:65 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58::print_char:65 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60::print_char:65 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60::print_char:65 [ print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:58::print_char:68 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58::print_char:68 [ print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60::print_char:68 [ print_ulong::dw#0 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60::print_char:68 [ print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [4] if(*RASTER!=$ff) goto main::@2 [ print_char_cursor#15 ] (  [ print_char_cursor#15 ] { }  ) always clobbers reg byte a 
-Statement [7] mulf16u::return#0 = mulf16u::return#1 [ print_char_cursor#15 mulf16u::return#0 ] (  [ print_char_cursor#15 mulf16u::return#0 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
-Statement [8] main::r#0 = mulf16u::return#0 [ print_char_cursor#15 main::r#0 ] (  [ print_char_cursor#15 main::r#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
-Statement [10] print_ulong::dw#0 = main::r#0 [ print_char_cursor#15 print_ulong::dw#0 ] (  [ print_char_cursor#15 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
-Statement [14] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] { }  ) always clobbers reg byte a 
-Statement [16] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a 
-Statement [17] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) [ ] ( mulf_init:1 [ ] { }  ) always clobbers reg byte a 
-Statement [18] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) [ ] ( mulf_init:1 [ ] { }  ) always clobbers reg byte a 
-Statement [20] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [21] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [23] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] ( mulf_init:1 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] { }  ) always clobbers reg byte a 
-Statement [29] mulf_init::$1 = mulf_init::c#1 & 1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] { }  ) always clobbers reg byte a 
-Statement [35] *mulf_init::sqr1_lo#2 = mulf_init::$4 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
-Statement [37] *mulf_init::sqr1_hi#2 = mulf_init::$5 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
-Statement [39] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] ( mulf_init:1 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] { }  ) always clobbers reg byte a 
-Statement [41] *mulf16u::memA = main::a [ ] ( mulf16u:6 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
-Statement [42] *mulf16u::memB = main::b [ ] ( mulf16u:6 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [9] if(*RASTER!=$ff) goto main::@2 [ print_char_cursor#15 ] ( main:3 [ print_char_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [12] mulf16u::return#0 = mulf16u::return#1 [ print_char_cursor#15 mulf16u::return#0 ] ( main:3 [ print_char_cursor#15 mulf16u::return#0 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [13] main::r#0 = mulf16u::return#0 [ print_char_cursor#15 main::r#0 ] ( main:3 [ print_char_cursor#15 main::r#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
+Statement [15] print_ulong::dw#0 = main::r#0 [ print_char_cursor#15 print_ulong::dw#0 ] ( main:3 [ print_char_cursor#15 print_ulong::dw#0 ] { { print_ulong::dw#0 = main::r#0 } }  ) always clobbers reg byte a 
+Statement [19] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::c#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 ] { }  ) always clobbers reg byte a 
+Statement [21] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a 
+Statement [22] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) [ ] ( main:3::mulf_init:6 [ ] { }  ) always clobbers reg byte a 
+Statement [23] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) [ ] ( main:3::mulf_init:6 [ ] { }  ) always clobbers reg byte a 
+Statement [25] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [26] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::x_255#2 mulf_init::sqr2_hi#2 mulf_init::dir#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [28] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] ( main:3::mulf_init:6 [ mulf_init::sqr2_lo#2 mulf_init::dir#2 mulf_init::x_255#1 mulf_init::sqr2_hi#1 ] { }  ) always clobbers reg byte a 
+Statement [34] mulf_init::$1 = mulf_init::c#1 & 1 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::sqr#4 mulf_init::sqr1_hi#2 mulf_init::x_2#3 mulf_init::c#1 mulf_init::$1 ] { }  ) always clobbers reg byte a 
+Statement [40] *mulf_init::sqr1_lo#2 = mulf_init::$4 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
+Statement [42] *mulf_init::sqr1_hi#2 = mulf_init::$5 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_hi#2 mulf_init::c#1 mulf_init::x_2#2 mulf_init::sqr#3 ] { }  ) always clobbers reg byte y 
+Statement [44] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] ( main:3::mulf_init:6 [ mulf_init::sqr1_lo#2 mulf_init::c#1 mulf_init::sqr#1 mulf_init::sqr1_hi#1 mulf_init::x_2#2 ] { }  ) always clobbers reg byte a 
+Statement [46] *mulf16u::memA = main::a [ ] ( main:3::mulf16u:11 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [47] *mulf16u::memB = main::b [ ] ( main:3::mulf16u:11 [ print_char_cursor#15 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
 Statement asm { ldamemA stasm1a+1 stasm3a+1 stasm5a+1 stasm7a+1 eor#$ff stasm2a+1 stasm4a+1 stasm6a+1 stasm8a+1 ldamemA+1 stasm1b+1 stasm3b+1 stasm5b+1 stasm7b+1 eor#$ff stasm2b+1 stasm4b+1 stasm6b+1 stasm8b+1 ldxmemB sec sm1a: ldamulf_sqr1_lo,x sm2a: sbcmulf_sqr2_lo,x stamemR+0 sm3a: ldamulf_sqr1_hi,x sm4a: sbcmulf_sqr2_hi,x sta_AA+1 sec sm1b: ldamulf_sqr1_lo,x sm2b: sbcmulf_sqr2_lo,x sta_cc+1 sm3b: ldamulf_sqr1_hi,x sm4b: sbcmulf_sqr2_hi,x sta_CC+1 ldxmemB+1 sec sm5a: ldamulf_sqr1_lo,x sm6a: sbcmulf_sqr2_lo,x sta_bb+1 sm7a: ldamulf_sqr1_hi,x sm8a: sbcmulf_sqr2_hi,x sta_BB+1 sec sm5b: ldamulf_sqr1_lo,x sm6b: sbcmulf_sqr2_lo,x sta_dd+1 sm7b: ldamulf_sqr1_hi,x sm8b: sbcmulf_sqr2_hi,x stamemR+3 clc _AA: lda#0 _bb: adc#0 stamemR+1 _BB: lda#0 _CC: adc#0 stamemR+2 bcc!+ incmemR+3 clc !: _cc: lda#0 adcmemR+1 stamemR+1 _dd: lda#0 adcmemR+2 stamemR+2 bcc!+ incmemR+3 !:  } always clobbers reg byte a reg byte x 
-Statement [44] mulf16u::return#1 = *mulf16u::memR [ mulf16u::return#1 ] ( mulf16u:6 [ print_char_cursor#15 mulf16u::return#1 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
-Statement [46] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] ( print_ulong:11 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } }  ) always clobbers reg byte a 
-Statement [48] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#10 ] ( print_ulong:11 [ print_uint::w#1 print_char_cursor#10 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 } }  ) always clobbers reg byte a 
-Statement [58] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [61] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#10 print_uchar::$2 ] ( print_ulong:11::print_uint:47::print_uchar:53 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53 [ print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55 [ print_ulong::dw#0 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55 [ print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [66] *print_char_cursor#28 = print_char::ch#2 [ print_char_cursor#28 ] ( print_ulong:11::print_uint:47::print_uchar:53::print_char:60 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:60 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:60 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:60 [ print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:53::print_char:63 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  print_ulong:11::print_uint:49::print_uchar:53::print_char:63 [ print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:47::print_uchar:55::print_char:63 [ print_ulong::dw#0 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  print_ulong:11::print_uint:49::print_uchar:55::print_char:63 [ print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
+Statement [49] mulf16u::return#1 = *mulf16u::memR [ mulf16u::return#1 ] ( main:3::mulf16u:11 [ print_char_cursor#15 mulf16u::return#1 ] { { mulf16u::return#0 = mulf16u::return#1 } }  ) always clobbers reg byte a 
+Statement [51] print_uint::w#0 = word1  print_ulong::dw#0 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] ( main:3::print_ulong:16 [ print_char_cursor#15 print_ulong::dw#0 print_uint::w#0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } }  ) always clobbers reg byte a 
+Statement [53] print_uint::w#1 = word0  print_ulong::dw#0 [ print_uint::w#1 print_char_cursor#10 ] ( main:3::print_ulong:16 [ print_uint::w#1 print_char_cursor#10 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 } }  ) always clobbers reg byte a 
+Statement [63] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] ( main:3::print_ulong:16::print_uint:52::print_uchar:58 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60 [ print_uchar::b#2 print_char_cursor#38 print_uchar::$0 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [66] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#10 print_uchar::$2 ] ( main:3::print_ulong:16::print_uint:52::print_uchar:58 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58 [ print_uint::w#2 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60 [ print_ulong::dw#0 print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60 [ print_char_cursor#10 print_uchar::$2 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [71] *print_char_cursor#28 = print_char::ch#2 [ print_char_cursor#28 ] ( main:3::print_ulong:16::print_uint:52::print_uchar:58::print_char:65 [ print_ulong::dw#0 print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58::print_char:65 [ print_uint::w#2 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60::print_char:65 [ print_ulong::dw#0 print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60::print_char:65 [ print_uchar::b#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:58::print_char:68 [ print_ulong::dw#0 print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 print_char_cursor#38 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#10 = print_char_cursor#28 } }  main:3::print_ulong:16::print_uint:54::print_uchar:58::print_char:68 [ print_uint::w#2 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:52::print_uchar:60::print_char:68 [ print_ulong::dw#0 print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#0 = print_uint::w#2 } { print_char_cursor#15 = print_char_cursor#36 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#10 = print_char_cursor#38 print_char_cursor#28 } { print_char::ch#1 = print_char::ch#2 } }  main:3::print_ulong:16::print_uint:54::print_uchar:60::print_char:68 [ print_char_cursor#28 ] { { print_ulong::dw#0 = main::r#0 } { print_uint::w#1 = print_uint::w#2 } { print_char_cursor#10 = print_char_cursor#36 print_char_cursor#38 print_char_cursor#28 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Potential registers zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] : zp[2]:14 , 
 Potential registers zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] : zp[1]:22 , reg byte x , 
 Potential registers zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] : zp[2]:25 , 
@@ -1226,6 +1250,7 @@ Potential registers zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
 Potential registers zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:7 , reg byte x , 
 Potential registers zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] : zp[2]:3 , 
+Potential registers zp[2]:43 [ rand_state ] : zp[2]:43 , 
 Potential registers zp[4]:35 [ mulf16u::return#0 ] : zp[4]:35 , 
 Potential registers zp[4]:39 [ main::r#0 ] : zp[4]:39 , 
 Potential registers zp[4]:27 [ print_ulong::dw#0 ] : zp[4]:27 , 
@@ -1237,32 +1262,34 @@ Potential registers zp[1]:5 [ print_uchar::$0 ] : zp[1]:5 , reg byte a , reg byt
 Potential registers zp[1]:6 [ print_uchar::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 160,007: zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [] 123,162.18: zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:5 [ print_uchar::$0 ] 20,002: zp[1]:6 [ print_uchar::$2 ] 9,505: zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [mulf_init] 437.67: zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] 246.89: zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] 230.86: zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] 212.1: zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] 202: zp[1]:17 [ mulf_init::$1 ] 202: zp[1]:18 [ mulf_init::$4 ] 202: zp[1]:19 [ mulf_init::$5 ] 141.4: zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] 138.88: zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] 124.31: zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] 109.42: zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] 92.58: zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
-Uplift Scope [print_uint] 1,138.67: zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
-Uplift Scope [print_ulong] 71: zp[4]:27 [ print_ulong::dw#0 ] 
-Uplift Scope [mulf16u] 37.33: zp[4]:31 [ mulf16u::return#1 ] 22: zp[4]:35 [ mulf16u::return#0 ] 
-Uplift Scope [main] 11: zp[4]:39 [ main::r#0 ] 
+Uplift Scope [print_char] 1,600,007: zp[1]:2 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [] 1,231,577.57: zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 20: zp[2]:43 [ rand_state ] 
+Uplift Scope [print_uchar] 200,002: zp[1]:5 [ print_uchar::$0 ] 200,002: zp[1]:6 [ print_uchar::$2 ] 95,005: zp[1]:7 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [mulf_init] 4,337.67: zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] 2,446.89: zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] 2,288: zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] 2,102.1: zp[1]:16 [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] 2,002: zp[1]:17 [ mulf_init::$1 ] 2,002: zp[1]:18 [ mulf_init::$4 ] 2,002: zp[1]:19 [ mulf_init::$5 ] 1,401.4: zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] 1,376.38: zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] 1,232: zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] 1,084.42: zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] 917.58: zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
+Uplift Scope [print_uint] 11,338.67: zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
+Uplift Scope [print_ulong] 701: zp[4]:27 [ print_ulong::dw#0 ] 
+Uplift Scope [mulf16u] 367.33: zp[4]:31 [ mulf16u::return#1 ] 202: zp[4]:35 [ mulf16u::return#0 ] 
+Uplift Scope [main] 101: zp[4]:39 [ main::r#0 ] 
 Uplift Scope [RADIX] 
+Uplift Scope [__start] 
 
-Uplifting [print_char] best 6155 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [] best 6155 combination zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] 
-Uplifting [print_uchar] best 6137 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [mulf_init] best 5907 combination zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] reg byte x [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] reg byte a [ mulf_init::$1 ] reg byte a [ mulf_init::$4 ] reg byte a [ mulf_init::$5 ] zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
+Uplifting [print_char] best 6213 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplifting [] best 6213 combination zp[2]:3 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 ] zp[2]:43 [ rand_state ] 
+Uplifting [print_uchar] best 6195 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplifting [mulf_init] best 5965 combination zp[2]:10 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ] zp[2]:12 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ] zp[2]:14 [ mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ] reg byte x [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ] reg byte a [ mulf_init::$1 ] reg byte a [ mulf_init::$4 ] reg byte a [ mulf_init::$5 ] zp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ] zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] zp[2]:23 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ] zp[2]:25 [ mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ] 
 Limited combination testing to 100 combinations of 1024 possible.
-Uplifting [print_uint] best 5907 combination zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
-Uplifting [print_ulong] best 5907 combination zp[4]:27 [ print_ulong::dw#0 ] 
-Uplifting [mulf16u] best 5907 combination zp[4]:31 [ mulf16u::return#1 ] zp[4]:35 [ mulf16u::return#0 ] 
-Uplifting [main] best 5907 combination zp[4]:39 [ main::r#0 ] 
-Uplifting [RADIX] best 5907 combination 
+Uplifting [print_uint] best 5965 combination zp[2]:8 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 ] 
+Uplifting [print_ulong] best 5965 combination zp[4]:27 [ print_ulong::dw#0 ] 
+Uplifting [mulf16u] best 5965 combination zp[4]:31 [ mulf16u::return#1 ] zp[4]:35 [ mulf16u::return#0 ] 
+Uplifting [main] best 5965 combination zp[4]:39 [ main::r#0 ] 
+Uplifting [RADIX] best 5965 combination 
+Uplifting [__start] best 5965 combination 
 Attempting to uplift remaining variables inzp[1]:20 [ mulf_init::x_255#2 mulf_init::x_255#1 ]
-Uplifting [mulf_init] best 5787 combination reg byte x [ mulf_init::x_255#2 mulf_init::x_255#1 ] 
+Uplifting [mulf_init] best 5845 combination reg byte x [ mulf_init::x_255#2 mulf_init::x_255#1 ] 
 Attempting to uplift remaining variables inzp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ]
-Uplifting [mulf_init] best 5787 combination zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] 
+Uplifting [mulf_init] best 5845 combination zp[1]:21 [ mulf_init::dir#2 mulf_init::dir#4 ] 
 Attempting to uplift remaining variables inzp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ]
-Uplifting [mulf_init] best 5787 combination zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] 
+Uplifting [mulf_init] best 5845 combination zp[1]:22 [ mulf_init::c#2 mulf_init::c#1 ] 
 Coalescing zero page register [ zp[4]:35 [ mulf16u::return#0 ] ] with [ zp[4]:39 [ main::r#0 ] ] - score: 1
 Coalescing zero page register [ zp[4]:35 [ mulf16u::return#0 main::r#0 ] ] with [ zp[4]:31 [ mulf16u::return#1 ] ] - score: 1
 Coalescing zero page register [ zp[4]:35 [ mulf16u::return#0 main::r#0 mulf16u::return#1 ] ] with [ zp[4]:27 [ print_ulong::dw#0 ] ] - score: 1
@@ -1272,10 +1299,11 @@ Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#28 print_char_cursor#38 prin
 Allocated (was zp[2]:8) zp[2]:4 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
 Allocated (was zp[2]:10) zp[2]:6 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ]
 Allocated (was zp[2]:12) zp[2]:8 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ]
-Allocated (was zp[4]:35) zp[4]:10 [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
-Allocated (was zp[1]:21) zp[1]:14 [ mulf_init::dir#2 mulf_init::dir#4 ]
+Allocated (was zp[1]:21) zp[1]:10 [ mulf_init::dir#2 mulf_init::dir#4 ]
+Allocated (was zp[4]:35) zp[4]:11 [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
 Allocated (was zp[1]:22) zp[1]:15 [ mulf_init::c#2 mulf_init::c#1 ]
 Allocated (was zp[2]:23) zp[2]:16 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ]
+Allocated (was zp[2]:43) zp[2]:18 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1291,20 +1319,47 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label RASTER = $d012
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // The random state variable
+  .label rand_state = $12
   .label print_char_cursor = 2
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label a = $4d2
     .label b = $929
-    .label r = $a
-    // [1] call mulf_init
-    // [12] phi from main to mulf_init [phi:main->mulf_init]
+    .label r = $b
+    // [6] call mulf_init
+    // [17] phi from main to mulf_init [phi:main->mulf_init]
   mulf_init_from_main:
     jsr mulf_init
     jmp __b4
@@ -1312,9 +1367,9 @@ main: {
   __b4:
     // asm { sei  }
     sei
-    // [3] phi from main::@4 to main::@1 [phi:main::@4->main::@1]
+    // [8] phi from main::@4 to main::@1 [phi:main::@4->main::@1]
   __b1_from___b4:
-    // [3] phi print_char_cursor#15 = (char *) 1024 [phi:main::@4->main::@1#0] -- pbuz1=pbuc1 
+    // [8] phi print_char_cursor#15 = (char *) 1024 [phi:main::@4->main::@1#0] -- pbuz1=pbuc1 
     lda #<$400
     sta.z print_char_cursor
     lda #>$400
@@ -1325,30 +1380,30 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [4] if(*RASTER!=$ff) goto main::@2 -- _deref_pbuc1_neq_vbuc2_then_la1 
+    // [9] if(*RASTER!=$ff) goto main::@2 -- _deref_pbuc1_neq_vbuc2_then_la1 
     lda #$ff
     cmp RASTER
     bne __b2
     jmp __b3
     // main::@3
   __b3:
-    // [5] *BORDER_COLOR = ++ *BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
+    // [10] *BORDER_COLOR = ++ *BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
-    // [6] call mulf16u
+    // [11] call mulf16u
     jsr mulf16u
-    // [7] mulf16u::return#0 = mulf16u::return#1
+    // [12] mulf16u::return#0 = mulf16u::return#1
     jmp __b5
     // main::@5
   __b5:
-    // [8] main::r#0 = mulf16u::return#0
-    // [9] *BORDER_COLOR = -- *BORDER_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
+    // [13] main::r#0 = mulf16u::return#0
+    // [14] *BORDER_COLOR = -- *BORDER_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
     dec BORDER_COLOR
-    // [10] print_ulong::dw#0 = main::r#0
-    // [11] call print_ulong
+    // [15] print_ulong::dw#0 = main::r#0
+    // [16] call print_ulong
     jsr print_ulong
-    // [3] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [8] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
   __b1_from___b5:
-    // [3] phi print_char_cursor#15 = SCREEN [phi:main::@5->main::@1#0] -- pbuz1=pbuc1 
+    // [8] phi print_char_cursor#15 = SCREEN [phi:main::@5->main::@1#0] -- pbuz1=pbuc1 
     lda #<SCREEN
     sta.z print_char_cursor
     lda #>SCREEN
@@ -1369,25 +1424,25 @@ mulf_init: {
     .label sqr2_hi = $10
     .label sqr2_lo = 8
     //Start with g(0)=f(255)
-    .label dir = $e
-    // [13] phi from mulf_init to mulf_init::@1 [phi:mulf_init->mulf_init::@1]
+    .label dir = $a
+    // [18] phi from mulf_init to mulf_init::@1 [phi:mulf_init->mulf_init::@1]
   __b1_from_mulf_init:
-    // [13] phi mulf_init::x_2#3 = 0 [phi:mulf_init->mulf_init::@1#0] -- vbuxx=vbuc1 
+    // [18] phi mulf_init::x_2#3 = 0 [phi:mulf_init->mulf_init::@1#0] -- vbuxx=vbuc1 
     ldx #0
-    // [13] phi mulf_init::sqr1_hi#2 = mulf_sqr1_hi+1 [phi:mulf_init->mulf_init::@1#1] -- pbuz1=pbuc1 
+    // [18] phi mulf_init::sqr1_hi#2 = mulf_sqr1_hi+1 [phi:mulf_init->mulf_init::@1#1] -- pbuz1=pbuc1 
     lda #<mulf_sqr1_hi+1
     sta.z sqr1_hi
     lda #>mulf_sqr1_hi+1
     sta.z sqr1_hi+1
-    // [13] phi mulf_init::sqr#4 = 0 [phi:mulf_init->mulf_init::@1#2] -- vwuz1=vwuc1 
+    // [18] phi mulf_init::sqr#4 = 0 [phi:mulf_init->mulf_init::@1#2] -- vwuz1=vwuc1 
     lda #<0
     sta.z sqr
     lda #>0
     sta.z sqr+1
-    // [13] phi mulf_init::c#2 = 0 [phi:mulf_init->mulf_init::@1#3] -- vbuz1=vbuc1 
+    // [18] phi mulf_init::c#2 = 0 [phi:mulf_init->mulf_init::@1#3] -- vbuz1=vbuc1 
     lda #0
     sta.z c
-    // [13] phi mulf_init::sqr1_lo#2 = mulf_sqr1_lo+1 [phi:mulf_init->mulf_init::@1#4] -- pbuz1=pbuc1 
+    // [18] phi mulf_init::sqr1_lo#2 = mulf_sqr1_lo+1 [phi:mulf_init->mulf_init::@1#4] -- pbuz1=pbuc1 
     lda #<mulf_sqr1_lo+1
     sta.z sqr1_lo
     lda #>mulf_sqr1_lo+1
@@ -1395,26 +1450,26 @@ mulf_init: {
     jmp __b1
     // mulf_init::@1
   __b1:
-    // [14] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [19] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z sqr1_lo+1
     cmp #>mulf_sqr1_lo+$200
     bne __b2
     lda.z sqr1_lo
     cmp #<mulf_sqr1_lo+$200
     bne __b2
-    // [15] phi from mulf_init::@1 to mulf_init::@5 [phi:mulf_init::@1->mulf_init::@5]
+    // [20] phi from mulf_init::@1 to mulf_init::@5 [phi:mulf_init::@1->mulf_init::@5]
   __b5_from___b1:
-    // [15] phi mulf_init::dir#2 = $ff [phi:mulf_init::@1->mulf_init::@5#0] -- vbuz1=vbuc1 
+    // [20] phi mulf_init::dir#2 = $ff [phi:mulf_init::@1->mulf_init::@5#0] -- vbuz1=vbuc1 
     lda #$ff
     sta.z dir
-    // [15] phi mulf_init::sqr2_hi#2 = mulf_sqr2_hi [phi:mulf_init::@1->mulf_init::@5#1] -- pbuz1=pbuc1 
+    // [20] phi mulf_init::sqr2_hi#2 = mulf_sqr2_hi [phi:mulf_init::@1->mulf_init::@5#1] -- pbuz1=pbuc1 
     lda #<mulf_sqr2_hi
     sta.z sqr2_hi
     lda #>mulf_sqr2_hi
     sta.z sqr2_hi+1
-    // [15] phi mulf_init::x_255#2 = -1 [phi:mulf_init::@1->mulf_init::@5#2] -- vbuxx=vbuc1 
+    // [20] phi mulf_init::x_255#2 = -1 [phi:mulf_init::@1->mulf_init::@5#2] -- vbuxx=vbuc1 
     ldx #-1
-    // [15] phi mulf_init::sqr2_lo#2 = mulf_sqr2_lo [phi:mulf_init::@1->mulf_init::@5#3] -- pbuz1=pbuc1 
+    // [20] phi mulf_init::sqr2_lo#2 = mulf_sqr2_lo [phi:mulf_init::@1->mulf_init::@5#3] -- pbuz1=pbuc1 
     lda #<mulf_sqr2_lo
     sta.z sqr2_lo
     lda #>mulf_sqr2_lo
@@ -1422,7 +1477,7 @@ mulf_init: {
     jmp __b5
     // mulf_init::@5
   __b5:
-    // [16] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 -- pbuz1_neq_pbuc1_then_la1 
+    // [21] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 -- pbuz1_neq_pbuc1_then_la1 
     lda.z sqr2_lo+1
     cmp #>mulf_sqr2_lo+$1ff
     bne __b6
@@ -1432,114 +1487,114 @@ mulf_init: {
     jmp __b7
     // mulf_init::@7
   __b7:
-    // [17] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) -- _deref_pbuc1=_deref_pbuc2 
+    // [22] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) -- _deref_pbuc1=_deref_pbuc2 
     // Set the very last value g(511) = f(256)
     lda mulf_sqr1_lo+$100
     sta mulf_sqr2_lo+$1ff
-    // [18] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) -- _deref_pbuc1=_deref_pbuc2 
+    // [23] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) -- _deref_pbuc1=_deref_pbuc2 
     lda mulf_sqr1_hi+$100
     sta mulf_sqr2_hi+$1ff
     jmp __breturn
     // mulf_init::@return
   __breturn:
-    // [19] return 
+    // [24] return 
     rts
     // mulf_init::@6
   __b6:
-    // [20] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
+    // [25] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
     lda mulf_sqr1_lo,x
     ldy #0
     sta (sqr2_lo),y
-    // [21] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
+    // [26] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
     lda mulf_sqr1_hi,x
     ldy #0
     sta (sqr2_hi),y
-    // [22] mulf_init::sqr2_hi#1 = ++ mulf_init::sqr2_hi#2 -- pbuz1=_inc_pbuz1 
+    // [27] mulf_init::sqr2_hi#1 = ++ mulf_init::sqr2_hi#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr2_hi
     bne !+
     inc.z sqr2_hi+1
   !:
-    // [23] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 -- vbuxx=vbuxx_plus_vbuz1 
+    // [28] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 -- vbuxx=vbuxx_plus_vbuz1 
     txa
     clc
     adc.z dir
     tax
-    // [24] if(mulf_init::x_255#1!=0) goto mulf_init::@9 -- vbuxx_neq_0_then_la1 
+    // [29] if(mulf_init::x_255#1!=0) goto mulf_init::@9 -- vbuxx_neq_0_then_la1 
     cpx #0
     bne __b9_from___b6
-    // [26] phi from mulf_init::@6 to mulf_init::@8 [phi:mulf_init::@6->mulf_init::@8]
+    // [31] phi from mulf_init::@6 to mulf_init::@8 [phi:mulf_init::@6->mulf_init::@8]
   __b8_from___b6:
-    // [26] phi mulf_init::dir#4 = 1 [phi:mulf_init::@6->mulf_init::@8#0] -- vbuz1=vbuc1 
+    // [31] phi mulf_init::dir#4 = 1 [phi:mulf_init::@6->mulf_init::@8#0] -- vbuz1=vbuc1 
     lda #1
     sta.z dir
     jmp __b8
-    // [25] phi from mulf_init::@6 to mulf_init::@9 [phi:mulf_init::@6->mulf_init::@9]
+    // [30] phi from mulf_init::@6 to mulf_init::@9 [phi:mulf_init::@6->mulf_init::@9]
   __b9_from___b6:
     jmp __b9
     // mulf_init::@9
   __b9:
-    // [26] phi from mulf_init::@9 to mulf_init::@8 [phi:mulf_init::@9->mulf_init::@8]
+    // [31] phi from mulf_init::@9 to mulf_init::@8 [phi:mulf_init::@9->mulf_init::@8]
   __b8_from___b9:
-    // [26] phi mulf_init::dir#4 = mulf_init::dir#2 [phi:mulf_init::@9->mulf_init::@8#0] -- register_copy 
+    // [31] phi mulf_init::dir#4 = mulf_init::dir#2 [phi:mulf_init::@9->mulf_init::@8#0] -- register_copy 
     jmp __b8
     // mulf_init::@8
   __b8:
-    // [27] mulf_init::sqr2_lo#1 = ++ mulf_init::sqr2_lo#2 -- pbuz1=_inc_pbuz1 
+    // [32] mulf_init::sqr2_lo#1 = ++ mulf_init::sqr2_lo#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr2_lo
     bne !+
     inc.z sqr2_lo+1
   !:
-    // [15] phi from mulf_init::@8 to mulf_init::@5 [phi:mulf_init::@8->mulf_init::@5]
+    // [20] phi from mulf_init::@8 to mulf_init::@5 [phi:mulf_init::@8->mulf_init::@5]
   __b5_from___b8:
-    // [15] phi mulf_init::dir#2 = mulf_init::dir#4 [phi:mulf_init::@8->mulf_init::@5#0] -- register_copy 
-    // [15] phi mulf_init::sqr2_hi#2 = mulf_init::sqr2_hi#1 [phi:mulf_init::@8->mulf_init::@5#1] -- register_copy 
-    // [15] phi mulf_init::x_255#2 = mulf_init::x_255#1 [phi:mulf_init::@8->mulf_init::@5#2] -- register_copy 
-    // [15] phi mulf_init::sqr2_lo#2 = mulf_init::sqr2_lo#1 [phi:mulf_init::@8->mulf_init::@5#3] -- register_copy 
+    // [20] phi mulf_init::dir#2 = mulf_init::dir#4 [phi:mulf_init::@8->mulf_init::@5#0] -- register_copy 
+    // [20] phi mulf_init::sqr2_hi#2 = mulf_init::sqr2_hi#1 [phi:mulf_init::@8->mulf_init::@5#1] -- register_copy 
+    // [20] phi mulf_init::x_255#2 = mulf_init::x_255#1 [phi:mulf_init::@8->mulf_init::@5#2] -- register_copy 
+    // [20] phi mulf_init::sqr2_lo#2 = mulf_init::sqr2_lo#1 [phi:mulf_init::@8->mulf_init::@5#3] -- register_copy 
     jmp __b5
     // mulf_init::@2
   __b2:
-    // [28] mulf_init::c#1 = ++ mulf_init::c#2 -- vbuz1=_inc_vbuz1 
+    // [33] mulf_init::c#1 = ++ mulf_init::c#2 -- vbuz1=_inc_vbuz1 
     inc.z c
-    // [29] mulf_init::$1 = mulf_init::c#1 & 1 -- vbuaa=vbuz1_band_vbuc1 
+    // [34] mulf_init::$1 = mulf_init::c#1 & 1 -- vbuaa=vbuz1_band_vbuc1 
     lda #1
     and.z c
-    // [30] if(mulf_init::$1!=0) goto mulf_init::@3 -- vbuaa_neq_0_then_la1 
+    // [35] if(mulf_init::$1!=0) goto mulf_init::@3 -- vbuaa_neq_0_then_la1 
     cmp #0
     bne __b3_from___b2
     jmp __b4
     // mulf_init::@4
   __b4:
-    // [31] mulf_init::x_2#1 = ++ mulf_init::x_2#3 -- vbuxx=_inc_vbuxx 
+    // [36] mulf_init::x_2#1 = ++ mulf_init::x_2#3 -- vbuxx=_inc_vbuxx 
     inx
-    // [32] mulf_init::sqr#2 = ++ mulf_init::sqr#4 -- vwuz1=_inc_vwuz1 
+    // [37] mulf_init::sqr#2 = ++ mulf_init::sqr#4 -- vwuz1=_inc_vwuz1 
     inc.z sqr
     bne !+
     inc.z sqr+1
   !:
-    // [33] phi from mulf_init::@2 mulf_init::@4 to mulf_init::@3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3]
+    // [38] phi from mulf_init::@2 mulf_init::@4 to mulf_init::@3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3]
   __b3_from___b2:
   __b3_from___b4:
-    // [33] phi mulf_init::x_2#2 = mulf_init::x_2#3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#0] -- register_copy 
-    // [33] phi mulf_init::sqr#3 = mulf_init::sqr#4 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#1] -- register_copy 
+    // [38] phi mulf_init::x_2#2 = mulf_init::x_2#3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#0] -- register_copy 
+    // [38] phi mulf_init::sqr#3 = mulf_init::sqr#4 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#1] -- register_copy 
     jmp __b3
     // mulf_init::@3
   __b3:
-    // [34] mulf_init::$4 = byte0  mulf_init::sqr#3 -- vbuaa=_byte0_vwuz1 
+    // [39] mulf_init::$4 = byte0  mulf_init::sqr#3 -- vbuaa=_byte0_vwuz1 
     lda.z sqr
-    // [35] *mulf_init::sqr1_lo#2 = mulf_init::$4 -- _deref_pbuz1=vbuaa 
+    // [40] *mulf_init::sqr1_lo#2 = mulf_init::$4 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (sqr1_lo),y
-    // [36] mulf_init::$5 = byte1  mulf_init::sqr#3 -- vbuaa=_byte1_vwuz1 
+    // [41] mulf_init::$5 = byte1  mulf_init::sqr#3 -- vbuaa=_byte1_vwuz1 
     lda.z sqr+1
-    // [37] *mulf_init::sqr1_hi#2 = mulf_init::$5 -- _deref_pbuz1=vbuaa 
+    // [42] *mulf_init::sqr1_hi#2 = mulf_init::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (sqr1_hi),y
-    // [38] mulf_init::sqr1_hi#1 = ++ mulf_init::sqr1_hi#2 -- pbuz1=_inc_pbuz1 
+    // [43] mulf_init::sqr1_hi#1 = ++ mulf_init::sqr1_hi#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr1_hi
     bne !+
     inc.z sqr1_hi+1
   !:
-    // [39] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 -- vwuz1=vwuz1_plus_vbuxx 
+    // [44] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
     adc.z sqr
@@ -1547,35 +1602,35 @@ mulf_init: {
     bcc !+
     inc.z sqr+1
   !:
-    // [40] mulf_init::sqr1_lo#1 = ++ mulf_init::sqr1_lo#2 -- pbuz1=_inc_pbuz1 
+    // [45] mulf_init::sqr1_lo#1 = ++ mulf_init::sqr1_lo#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr1_lo
     bne !+
     inc.z sqr1_lo+1
   !:
-    // [13] phi from mulf_init::@3 to mulf_init::@1 [phi:mulf_init::@3->mulf_init::@1]
+    // [18] phi from mulf_init::@3 to mulf_init::@1 [phi:mulf_init::@3->mulf_init::@1]
   __b1_from___b3:
-    // [13] phi mulf_init::x_2#3 = mulf_init::x_2#2 [phi:mulf_init::@3->mulf_init::@1#0] -- register_copy 
-    // [13] phi mulf_init::sqr1_hi#2 = mulf_init::sqr1_hi#1 [phi:mulf_init::@3->mulf_init::@1#1] -- register_copy 
-    // [13] phi mulf_init::sqr#4 = mulf_init::sqr#1 [phi:mulf_init::@3->mulf_init::@1#2] -- register_copy 
-    // [13] phi mulf_init::c#2 = mulf_init::c#1 [phi:mulf_init::@3->mulf_init::@1#3] -- register_copy 
-    // [13] phi mulf_init::sqr1_lo#2 = mulf_init::sqr1_lo#1 [phi:mulf_init::@3->mulf_init::@1#4] -- register_copy 
+    // [18] phi mulf_init::x_2#3 = mulf_init::x_2#2 [phi:mulf_init::@3->mulf_init::@1#0] -- register_copy 
+    // [18] phi mulf_init::sqr1_hi#2 = mulf_init::sqr1_hi#1 [phi:mulf_init::@3->mulf_init::@1#1] -- register_copy 
+    // [18] phi mulf_init::sqr#4 = mulf_init::sqr#1 [phi:mulf_init::@3->mulf_init::@1#2] -- register_copy 
+    // [18] phi mulf_init::c#2 = mulf_init::c#1 [phi:mulf_init::@3->mulf_init::@1#3] -- register_copy 
+    // [18] phi mulf_init::sqr1_lo#2 = mulf_init::sqr1_lo#1 [phi:mulf_init::@3->mulf_init::@1#4] -- register_copy 
     jmp __b1
 }
   // mulf16u
 // Fast multiply two unsigned words to a double word result
 // Done in assembler to utilize fast addition A+X
-// __zp($a) unsigned long mulf16u(unsigned int a, unsigned int b)
+// __zp($b) unsigned long mulf16u(unsigned int a, unsigned int b)
 mulf16u: {
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
-    .label return = $a
-    // [41] *mulf16u::memA = main::a -- _deref_pwuc1=vwuc2 
+    .label return = $b
+    // [46] *mulf16u::memA = main::a -- _deref_pwuc1=vwuc2 
     lda #<main.a
     sta.z memA
     lda #>main.a
     sta.z memA+1
-    // [42] *mulf16u::memB = main::b -- _deref_pwuc1=vwuc2 
+    // [47] *mulf16u::memB = main::b -- _deref_pwuc1=vwuc2 
     lda #<main.b
     sta.z memB
     lda #>main.b
@@ -1673,7 +1728,7 @@ mulf16u: {
     bcc !+
     inc memR+3
   !:
-    // [44] mulf16u::return#1 = *mulf16u::memR -- vduz1=_deref_pduc1 
+    // [49] mulf16u::return#1 = *mulf16u::memR -- vduz1=_deref_pduc1 
     lda.z memR
     sta.z return
     lda.z memR+1
@@ -1685,43 +1740,43 @@ mulf16u: {
     jmp __breturn
     // mulf16u::@return
   __breturn:
-    // [45] return 
+    // [50] return 
     rts
 }
   // print_ulong
 // Print a unsigned long as HEX
-// void print_ulong(__zp($a) unsigned long dw)
+// void print_ulong(__zp($b) unsigned long dw)
 print_ulong: {
-    .label dw = $a
-    // [46] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
+    .label dw = $b
+    // [51] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
-    // [47] call print_uint
-    // [51] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
+    // [52] call print_uint
+    // [56] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
   print_uint_from_print_ulong:
-    // [51] phi print_char_cursor#36 = print_char_cursor#15 [phi:print_ulong->print_uint#0] -- register_copy 
-    // [51] phi print_uint::w#2 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
+    // [56] phi print_char_cursor#36 = print_char_cursor#15 [phi:print_ulong->print_uint#0] -- register_copy 
+    // [56] phi print_uint::w#2 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
     jsr print_uint
     jmp __b1
     // print_ulong::@1
   __b1:
-    // [48] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
+    // [53] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
     sta.z print_uint.w+1
-    // [49] call print_uint
-    // [51] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
+    // [54] call print_uint
+    // [56] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
   print_uint_from___b1:
-    // [51] phi print_char_cursor#36 = print_char_cursor#10 [phi:print_ulong::@1->print_uint#0] -- register_copy 
-    // [51] phi print_uint::w#2 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
+    // [56] phi print_char_cursor#36 = print_char_cursor#10 [phi:print_ulong::@1->print_uint#0] -- register_copy 
+    // [56] phi print_uint::w#2 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
     jsr print_uint
     jmp __breturn
     // print_ulong::@return
   __breturn:
-    // [50] return 
+    // [55] return 
     rts
 }
   // print_uint
@@ -1729,79 +1784,79 @@ print_ulong: {
 // void print_uint(__zp(4) unsigned int w)
 print_uint: {
     .label w = 4
-    // [52] print_uchar::b#0 = byte1  print_uint::w#2 -- vbuxx=_byte1_vwuz1 
+    // [57] print_uchar::b#0 = byte1  print_uint::w#2 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [53] call print_uchar
-    // [57] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [58] call print_uchar
+    // [62] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
   print_uchar_from_print_uint:
-    // [57] phi print_char_cursor#38 = print_char_cursor#36 [phi:print_uint->print_uchar#0] -- register_copy 
-    // [57] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [62] phi print_char_cursor#38 = print_char_cursor#36 [phi:print_uint->print_uchar#0] -- register_copy 
+    // [62] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __b1
     // print_uint::@1
   __b1:
-    // [54] print_uchar::b#1 = byte0  print_uint::w#2 -- vbuxx=_byte0_vwuz1 
+    // [59] print_uchar::b#1 = byte0  print_uint::w#2 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [55] call print_uchar
-    // [57] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [60] call print_uchar
+    // [62] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
   print_uchar_from___b1:
-    // [57] phi print_char_cursor#38 = print_char_cursor#10 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [57] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [62] phi print_char_cursor#38 = print_char_cursor#10 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [62] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __breturn
     // print_uint::@return
   __breturn:
-    // [56] return 
+    // [61] return 
     rts
 }
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
-    // [58] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [63] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
-    // [59] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [64] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [60] call print_char
+    // [65] call print_char
   // Table of hexadecimal digits
-    // [65] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [70] phi from print_uchar to print_char [phi:print_uchar->print_char]
   print_char_from_print_uchar:
-    // [65] phi print_char_cursor#28 = print_char_cursor#38 [phi:print_uchar->print_char#0] -- register_copy 
-    // [65] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [70] phi print_char_cursor#28 = print_char_cursor#38 [phi:print_uchar->print_char#0] -- register_copy 
+    // [70] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     jmp __b1
     // print_uchar::@1
   __b1:
-    // [61] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [66] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // [62] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [67] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [63] call print_char
-    // [65] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [68] call print_char
+    // [70] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
   print_char_from___b1:
-    // [65] phi print_char_cursor#28 = print_char_cursor#10 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [65] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [70] phi print_char_cursor#28 = print_char_cursor#10 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [70] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     jmp __breturn
     // print_uchar::@return
   __breturn:
-    // [64] return 
+    // [69] return 
     rts
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [66] *print_char_cursor#28 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
+    // [71] *print_char_cursor#28 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [67] print_char_cursor#10 = ++ print_char_cursor#28 -- pbuz1=_inc_pbuz1 
+    // [72] print_char_cursor#10 = ++ print_char_cursor#28 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -1809,7 +1864,7 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [68] return 
+    // [73] return 
     rts
 }
   // File Data
@@ -1830,6 +1885,9 @@ print_char: {
   mulf_sqr2_hi: .fill $200, 0
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b4
 Removing instruction jmp __b1
 Removing instruction jmp __b2
@@ -1861,6 +1919,8 @@ Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b1 with __b2
 Replacing label __b9_from___b6 with __b8
 Replacing label __b3_from___b2 with __b3
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b1:
 Removing instruction __b9_from___b6:
 Removing instruction __b9:
@@ -1868,6 +1928,9 @@ Removing instruction __b8_from___b9:
 Removing instruction __b3_from___b2:
 Removing instruction __b3_from___b4:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction mulf_init_from_main:
 Removing instruction __b4:
 Removing instruction __b1_from___b4:
@@ -1908,11 +1971,12 @@ __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char *RASTER = (char *) 53266
 __constant char *SCREEN = (char *) 1024
+void __start()
 void main()
 __constant unsigned int main::a = $4d2
 __constant unsigned int main::b = $929
 unsigned long main::r
-unsigned long main::r#0 // r zp[4]:10 11.0
+unsigned long main::r#0 // r zp[4]:11 101.0
 unsigned long mulf16u(unsigned int a , unsigned int b)
 unsigned int mulf16u::a
 unsigned int mulf16u::b
@@ -1920,88 +1984,90 @@ __constant unsigned int * const mulf16u::memA = (unsigned int *) 248
 __constant unsigned int * const mulf16u::memB = (unsigned int *) 250
 __constant unsigned long * const mulf16u::memR = (unsigned long *) 252
 unsigned long mulf16u::return
-unsigned long mulf16u::return#0 // return zp[4]:10 22.0
-unsigned long mulf16u::return#1 // return zp[4]:10 37.33333333333333
+unsigned long mulf16u::return#0 // return zp[4]:11 202.0
+unsigned long mulf16u::return#1 // return zp[4]:11 367.33333333333337
 void mulf_init()
-char mulf_init::$1 // reg byte a 202.0
-char mulf_init::$4 // reg byte a 202.0
-char mulf_init::$5 // reg byte a 202.0
+char mulf_init::$1 // reg byte a 2002.0
+char mulf_init::$4 // reg byte a 2002.0
+char mulf_init::$5 // reg byte a 2002.0
 char mulf_init::c
-char mulf_init::c#1 // c zp[1]:15 23.307692307692307
-char mulf_init::c#2 // c zp[1]:15 101.0
+char mulf_init::c#1 // c zp[1]:15 231.0
+char mulf_init::c#2 // c zp[1]:15 1001.0
 char mulf_init::dir
-char mulf_init::dir#2 // dir zp[1]:14 37.875
-char mulf_init::dir#4 // dir zp[1]:14 101.0
+char mulf_init::dir#2 // dir zp[1]:10 375.375
+char mulf_init::dir#4 // dir zp[1]:10 1001.0
 unsigned int mulf_init::sqr
-unsigned int mulf_init::sqr#1 // sqr zp[2]:6 101.0
-unsigned int mulf_init::sqr#2 // sqr zp[2]:6 202.0
-unsigned int mulf_init::sqr#3 // sqr zp[2]:6 84.16666666666666
-unsigned int mulf_init::sqr#4 // sqr zp[2]:6 50.5
+unsigned int mulf_init::sqr#1 // sqr zp[2]:6 1001.0
+unsigned int mulf_init::sqr#2 // sqr zp[2]:6 2002.0
+unsigned int mulf_init::sqr#3 // sqr zp[2]:6 834.1666666666667
+unsigned int mulf_init::sqr#4 // sqr zp[2]:6 500.5
 char *mulf_init::sqr1_hi
-char *mulf_init::sqr1_hi#1 // sqr1_hi zp[2]:2 67.33333333333333
-char *mulf_init::sqr1_hi#2 // sqr1_hi zp[2]:2 25.25
+char *mulf_init::sqr1_hi#1 // sqr1_hi zp[2]:2 667.3333333333334
+char *mulf_init::sqr1_hi#2 // sqr1_hi zp[2]:2 250.25
 char *mulf_init::sqr1_lo
-char *mulf_init::sqr1_lo#1 // sqr1_lo zp[2]:4 202.0
-char *mulf_init::sqr1_lo#2 // sqr1_lo zp[2]:4 28.857142857142858
+char *mulf_init::sqr1_lo#1 // sqr1_lo zp[2]:4 2002.0
+char *mulf_init::sqr1_lo#2 // sqr1_lo zp[2]:4 286.0
 char *mulf_init::sqr2_hi
-char *mulf_init::sqr2_hi#1 // sqr2_hi zp[2]:16 33.666666666666664
-char *mulf_init::sqr2_hi#2 // sqr2_hi zp[2]:16 75.75
+char *mulf_init::sqr2_hi#1 // sqr2_hi zp[2]:16 333.6666666666667
+char *mulf_init::sqr2_hi#2 // sqr2_hi zp[2]:16 750.75
 char *mulf_init::sqr2_lo
-char *mulf_init::sqr2_lo#1 // sqr2_lo zp[2]:8 202.0
-char *mulf_init::sqr2_lo#2 // sqr2_lo zp[2]:8 44.888888888888886
+char *mulf_init::sqr2_lo#1 // sqr2_lo zp[2]:8 2002.0
+char *mulf_init::sqr2_lo#2 // sqr2_lo zp[2]:8 444.8888888888889
 char mulf_init::x_2
-char mulf_init::x_2#1 // reg byte x 101.0
-char mulf_init::x_2#2 // reg byte x 50.5
-char mulf_init::x_2#3 // reg byte x 60.599999999999994
+char mulf_init::x_2#1 // reg byte x 1001.0
+char mulf_init::x_2#2 // reg byte x 500.5
+char mulf_init::x_2#3 // reg byte x 600.5999999999999
 char mulf_init::x_255
-char mulf_init::x_255#1 // reg byte x 60.599999999999994
-char mulf_init::x_255#2 // reg byte x 80.8
+char mulf_init::x_255#1 // reg byte x 600.5999999999999
+char mulf_init::x_255#2 // reg byte x 800.8
 __constant char mulf_sqr1_hi[$200] = { fill( $200, 0) }
 __constant char mulf_sqr1_lo[$200] = { fill( $200, 0) }
 __constant char mulf_sqr2_hi[$200] = { fill( $200, 0) }
 __constant char mulf_sqr2_lo[$200] = { fill( $200, 0) }
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 20002.0
-char print_char::ch#1 // reg byte a 20002.0
-char print_char::ch#2 // reg byte a 120003.0
+char print_char::ch#0 // reg byte a 200002.0
+char print_char::ch#1 // reg byte a 200002.0
+char print_char::ch#2 // reg byte a 1200003.0
 char *print_char_cursor
-char *print_char_cursor#10 // print_char_cursor zp[2]:2 8546.461538461539
-char *print_char_cursor#15 // print_char_cursor zp[2]:2 11.222222222222221
-char *print_char_cursor#28 // print_char_cursor zp[2]:2 110002.0
-char *print_char_cursor#36 // print_char_cursor zp[2]:2 601.5
-char *print_char_cursor#38 // print_char_cursor zp[2]:2 4001.0
+char *print_char_cursor#10 // print_char_cursor zp[2]:2 85461.84615384616
+char *print_char_cursor#15 // print_char_cursor zp[2]:2 111.22222222222223
+char *print_char_cursor#28 // print_char_cursor zp[2]:2 1100002.0
+char *print_char_cursor#36 // print_char_cursor zp[2]:2 6001.5
+char *print_char_cursor#38 // print_char_cursor zp[2]:2 40001.0
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
 char *print_screen
 void print_uchar(char b)
-char print_uchar::$0 // reg byte a 20002.0
-char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::$0 // reg byte a 200002.0
+char print_uchar::$2 // reg byte x 200002.0
 char print_uchar::b
-char print_uchar::b#0 // reg byte x 2002.0
-char print_uchar::b#1 // reg byte x 2002.0
-char print_uchar::b#2 // reg byte x 5501.0
+char print_uchar::b#0 // reg byte x 20002.0
+char print_uchar::b#1 // reg byte x 20002.0
+char print_uchar::b#2 // reg byte x 55001.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:4 202.0
-unsigned int print_uint::w#1 // w zp[2]:4 202.0
-unsigned int print_uint::w#2 // w zp[2]:4 734.6666666666667
+unsigned int print_uint::w#0 // w zp[2]:4 2002.0
+unsigned int print_uint::w#1 // w zp[2]:4 2002.0
+unsigned int print_uint::w#2 // w zp[2]:4 7334.666666666666
 void print_ulong(unsigned long dw)
 unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // dw zp[4]:10 71.0
+unsigned long print_ulong::dw#0 // dw zp[4]:11 701.0
+__loadstore volatile unsigned int rand_state // zp[2]:18 20.0
 
 zp[1]:15 [ mulf_init::c#2 mulf_init::c#1 ]
 reg byte x [ mulf_init::x_2#3 mulf_init::x_2#2 mulf_init::x_2#1 ]
 zp[2]:8 [ mulf_init::sqr2_lo#2 mulf_init::sqr2_lo#1 ]
 reg byte x [ mulf_init::x_255#2 mulf_init::x_255#1 ]
 zp[2]:16 [ mulf_init::sqr2_hi#2 mulf_init::sqr2_hi#1 ]
-zp[1]:14 [ mulf_init::dir#2 mulf_init::dir#4 ]
+zp[1]:10 [ mulf_init::dir#2 mulf_init::dir#4 ]
 zp[2]:6 [ mulf_init::sqr#3 mulf_init::sqr#4 mulf_init::sqr#1 mulf_init::sqr#2 ]
 zp[2]:4 [ print_uint::w#2 print_uint::w#0 print_uint::w#1 mulf_init::sqr1_lo#2 mulf_init::sqr1_lo#1 ]
 reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 zp[2]:2 [ print_char_cursor#28 print_char_cursor#38 print_char_cursor#36 print_char_cursor#15 print_char_cursor#10 mulf_init::sqr1_hi#2 mulf_init::sqr1_hi#1 ]
-zp[4]:10 [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
+zp[2]:18 [ rand_state ]
+zp[4]:11 [ mulf16u::return#0 main::r#0 mulf16u::return#1 print_ulong::dw#0 ]
 reg byte a [ mulf_init::$1 ]
 reg byte a [ mulf_init::$4 ]
 reg byte a [ mulf_init::$5 ]
@@ -2010,7 +2076,7 @@ reg byte x [ print_uchar::$2 ]
 
 
 FINAL ASSEMBLER
-Score: 4327
+Score: 4349
 
   // File Comments
 /// @file
@@ -2025,28 +2091,48 @@ Score: 4327
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label RASTER = $d012
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // The random state variable
+  .label rand_state = $12
   .label print_char_cursor = 2
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label a = $4d2
     .label b = $929
-    .label r = $a
+    .label r = $b
     // mulf_init()
-    // [1] call mulf_init
-    // [12] phi from main to mulf_init [phi:main->mulf_init]
+    // [6] call mulf_init
+    // [17] phi from main to mulf_init [phi:main->mulf_init]
     jsr mulf_init
     // main::@4
     // asm
     // asm { sei  }
     sei
-    // [3] phi from main::@4 to main::@1 [phi:main::@4->main::@1]
-    // [3] phi print_char_cursor#15 = (char *) 1024 [phi:main::@4->main::@1#0] -- pbuz1=pbuc1 
+    // [8] phi from main::@4 to main::@1 [phi:main::@4->main::@1]
+    // [8] phi print_char_cursor#15 = (char *) 1024 [phi:main::@4->main::@1#0] -- pbuz1=pbuc1 
     lda #<$400
     sta.z print_char_cursor
     lda #>$400
@@ -2055,29 +2141,29 @@ main: {
     // main::@2
   __b2:
     // while(*RASTER!=$ff)
-    // [4] if(*RASTER!=$ff) goto main::@2 -- _deref_pbuc1_neq_vbuc2_then_la1 
+    // [9] if(*RASTER!=$ff) goto main::@2 -- _deref_pbuc1_neq_vbuc2_then_la1 
     lda #$ff
     cmp RASTER
     bne __b2
     // main::@3
     // (*BORDER_COLOR)++;
-    // [5] *BORDER_COLOR = ++ *BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
+    // [10] *BORDER_COLOR = ++ *BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
     // dword r = mulf16u(a, b)
-    // [6] call mulf16u
+    // [11] call mulf16u
     jsr mulf16u
-    // [7] mulf16u::return#0 = mulf16u::return#1
+    // [12] mulf16u::return#0 = mulf16u::return#1
     // main::@5
-    // [8] main::r#0 = mulf16u::return#0
+    // [13] main::r#0 = mulf16u::return#0
     // (*BORDER_COLOR)--;
-    // [9] *BORDER_COLOR = -- *BORDER_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
+    // [14] *BORDER_COLOR = -- *BORDER_COLOR -- _deref_pbuc1=_dec__deref_pbuc1 
     dec BORDER_COLOR
     // print_ulong(r)
-    // [10] print_ulong::dw#0 = main::r#0
-    // [11] call print_ulong
+    // [15] print_ulong::dw#0 = main::r#0
+    // [16] call print_ulong
     jsr print_ulong
-    // [3] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
-    // [3] phi print_char_cursor#15 = SCREEN [phi:main::@5->main::@1#0] -- pbuz1=pbuc1 
+    // [8] phi from main::@5 to main::@1 [phi:main::@5->main::@1]
+    // [8] phi print_char_cursor#15 = SCREEN [phi:main::@5->main::@1#0] -- pbuz1=pbuc1 
     lda #<SCREEN
     sta.z print_char_cursor
     lda #>SCREEN
@@ -2098,22 +2184,22 @@ mulf_init: {
     .label sqr2_hi = $10
     .label sqr2_lo = 8
     //Start with g(0)=f(255)
-    .label dir = $e
-    // [13] phi from mulf_init to mulf_init::@1 [phi:mulf_init->mulf_init::@1]
-    // [13] phi mulf_init::x_2#3 = 0 [phi:mulf_init->mulf_init::@1#0] -- vbuxx=vbuc1 
+    .label dir = $a
+    // [18] phi from mulf_init to mulf_init::@1 [phi:mulf_init->mulf_init::@1]
+    // [18] phi mulf_init::x_2#3 = 0 [phi:mulf_init->mulf_init::@1#0] -- vbuxx=vbuc1 
     ldx #0
-    // [13] phi mulf_init::sqr1_hi#2 = mulf_sqr1_hi+1 [phi:mulf_init->mulf_init::@1#1] -- pbuz1=pbuc1 
+    // [18] phi mulf_init::sqr1_hi#2 = mulf_sqr1_hi+1 [phi:mulf_init->mulf_init::@1#1] -- pbuz1=pbuc1 
     lda #<mulf_sqr1_hi+1
     sta.z sqr1_hi
     lda #>mulf_sqr1_hi+1
     sta.z sqr1_hi+1
-    // [13] phi mulf_init::sqr#4 = 0 [phi:mulf_init->mulf_init::@1#2] -- vwuz1=vwuc1 
+    // [18] phi mulf_init::sqr#4 = 0 [phi:mulf_init->mulf_init::@1#2] -- vwuz1=vwuc1 
     txa
     sta.z sqr
     sta.z sqr+1
-    // [13] phi mulf_init::c#2 = 0 [phi:mulf_init->mulf_init::@1#3] -- vbuz1=vbuc1 
+    // [18] phi mulf_init::c#2 = 0 [phi:mulf_init->mulf_init::@1#3] -- vbuz1=vbuc1 
     sta.z c
-    // [13] phi mulf_init::sqr1_lo#2 = mulf_sqr1_lo+1 [phi:mulf_init->mulf_init::@1#4] -- pbuz1=pbuc1 
+    // [18] phi mulf_init::sqr1_lo#2 = mulf_sqr1_lo+1 [phi:mulf_init->mulf_init::@1#4] -- pbuz1=pbuc1 
     lda #<mulf_sqr1_lo+1
     sta.z sqr1_lo
     lda #>mulf_sqr1_lo+1
@@ -2121,25 +2207,25 @@ mulf_init: {
     // mulf_init::@1
   __b1:
     // for(byte* sqr1_lo = mulf_sqr1_lo+1; sqr1_lo!=mulf_sqr1_lo+512; sqr1_lo++)
-    // [14] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [19] if(mulf_init::sqr1_lo#2!=mulf_sqr1_lo+$200) goto mulf_init::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z sqr1_lo+1
     cmp #>mulf_sqr1_lo+$200
     bne __b2
     lda.z sqr1_lo
     cmp #<mulf_sqr1_lo+$200
     bne __b2
-    // [15] phi from mulf_init::@1 to mulf_init::@5 [phi:mulf_init::@1->mulf_init::@5]
-    // [15] phi mulf_init::dir#2 = $ff [phi:mulf_init::@1->mulf_init::@5#0] -- vbuz1=vbuc1 
+    // [20] phi from mulf_init::@1 to mulf_init::@5 [phi:mulf_init::@1->mulf_init::@5]
+    // [20] phi mulf_init::dir#2 = $ff [phi:mulf_init::@1->mulf_init::@5#0] -- vbuz1=vbuc1 
     lda #$ff
     sta.z dir
-    // [15] phi mulf_init::sqr2_hi#2 = mulf_sqr2_hi [phi:mulf_init::@1->mulf_init::@5#1] -- pbuz1=pbuc1 
+    // [20] phi mulf_init::sqr2_hi#2 = mulf_sqr2_hi [phi:mulf_init::@1->mulf_init::@5#1] -- pbuz1=pbuc1 
     lda #<mulf_sqr2_hi
     sta.z sqr2_hi
     lda #>mulf_sqr2_hi
     sta.z sqr2_hi+1
-    // [15] phi mulf_init::x_255#2 = -1 [phi:mulf_init::@1->mulf_init::@5#2] -- vbuxx=vbuc1 
+    // [20] phi mulf_init::x_255#2 = -1 [phi:mulf_init::@1->mulf_init::@5#2] -- vbuxx=vbuc1 
     ldx #-1
-    // [15] phi mulf_init::sqr2_lo#2 = mulf_sqr2_lo [phi:mulf_init::@1->mulf_init::@5#3] -- pbuz1=pbuc1 
+    // [20] phi mulf_init::sqr2_lo#2 = mulf_sqr2_lo [phi:mulf_init::@1->mulf_init::@5#3] -- pbuz1=pbuc1 
     lda #<mulf_sqr2_lo
     sta.z sqr2_lo
     lda #>mulf_sqr2_lo
@@ -2147,7 +2233,7 @@ mulf_init: {
     // mulf_init::@5
   __b5:
     // for(byte* sqr2_lo = mulf_sqr2_lo; sqr2_lo!=mulf_sqr2_lo+511; sqr2_lo++)
-    // [16] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 -- pbuz1_neq_pbuc1_then_la1 
+    // [21] if(mulf_init::sqr2_lo#2!=mulf_sqr2_lo+$1ff) goto mulf_init::@6 -- pbuz1_neq_pbuc1_then_la1 
     lda.z sqr2_lo+1
     cmp #>mulf_sqr2_lo+$1ff
     bne __b6
@@ -2156,116 +2242,116 @@ mulf_init: {
     bne __b6
     // mulf_init::@7
     // *(mulf_sqr2_lo+511) = *(mulf_sqr1_lo+256)
-    // [17] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) -- _deref_pbuc1=_deref_pbuc2 
+    // [22] *(mulf_sqr2_lo+$1ff) = *(mulf_sqr1_lo+$100) -- _deref_pbuc1=_deref_pbuc2 
     // Set the very last value g(511) = f(256)
     lda mulf_sqr1_lo+$100
     sta mulf_sqr2_lo+$1ff
     // *(mulf_sqr2_hi+511) = *(mulf_sqr1_hi+256)
-    // [18] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) -- _deref_pbuc1=_deref_pbuc2 
+    // [23] *(mulf_sqr2_hi+$1ff) = *(mulf_sqr1_hi+$100) -- _deref_pbuc1=_deref_pbuc2 
     lda mulf_sqr1_hi+$100
     sta mulf_sqr2_hi+$1ff
     // mulf_init::@return
     // }
-    // [19] return 
+    // [24] return 
     rts
     // mulf_init::@6
   __b6:
     // *sqr2_lo = mulf_sqr1_lo[x_255]
-    // [20] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
+    // [25] *mulf_init::sqr2_lo#2 = mulf_sqr1_lo[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
     lda mulf_sqr1_lo,x
     ldy #0
     sta (sqr2_lo),y
     // *sqr2_hi++ = mulf_sqr1_hi[x_255]
-    // [21] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
+    // [26] *mulf_init::sqr2_hi#2 = mulf_sqr1_hi[mulf_init::x_255#2] -- _deref_pbuz1=pbuc1_derefidx_vbuxx 
     lda mulf_sqr1_hi,x
     sta (sqr2_hi),y
     // *sqr2_hi++ = mulf_sqr1_hi[x_255];
-    // [22] mulf_init::sqr2_hi#1 = ++ mulf_init::sqr2_hi#2 -- pbuz1=_inc_pbuz1 
+    // [27] mulf_init::sqr2_hi#1 = ++ mulf_init::sqr2_hi#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr2_hi
     bne !+
     inc.z sqr2_hi+1
   !:
     // x_255 = x_255 + dir
-    // [23] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 -- vbuxx=vbuxx_plus_vbuz1 
+    // [28] mulf_init::x_255#1 = mulf_init::x_255#2 + mulf_init::dir#2 -- vbuxx=vbuxx_plus_vbuz1 
     txa
     clc
     adc.z dir
     tax
     // if(x_255==0)
-    // [24] if(mulf_init::x_255#1!=0) goto mulf_init::@9 -- vbuxx_neq_0_then_la1 
+    // [29] if(mulf_init::x_255#1!=0) goto mulf_init::@9 -- vbuxx_neq_0_then_la1 
     cpx #0
     bne __b8
-    // [26] phi from mulf_init::@6 to mulf_init::@8 [phi:mulf_init::@6->mulf_init::@8]
-    // [26] phi mulf_init::dir#4 = 1 [phi:mulf_init::@6->mulf_init::@8#0] -- vbuz1=vbuc1 
+    // [31] phi from mulf_init::@6 to mulf_init::@8 [phi:mulf_init::@6->mulf_init::@8]
+    // [31] phi mulf_init::dir#4 = 1 [phi:mulf_init::@6->mulf_init::@8#0] -- vbuz1=vbuc1 
     lda #1
     sta.z dir
-    // [25] phi from mulf_init::@6 to mulf_init::@9 [phi:mulf_init::@6->mulf_init::@9]
+    // [30] phi from mulf_init::@6 to mulf_init::@9 [phi:mulf_init::@6->mulf_init::@9]
     // mulf_init::@9
-    // [26] phi from mulf_init::@9 to mulf_init::@8 [phi:mulf_init::@9->mulf_init::@8]
-    // [26] phi mulf_init::dir#4 = mulf_init::dir#2 [phi:mulf_init::@9->mulf_init::@8#0] -- register_copy 
+    // [31] phi from mulf_init::@9 to mulf_init::@8 [phi:mulf_init::@9->mulf_init::@8]
+    // [31] phi mulf_init::dir#4 = mulf_init::dir#2 [phi:mulf_init::@9->mulf_init::@8#0] -- register_copy 
     // mulf_init::@8
   __b8:
     // for(byte* sqr2_lo = mulf_sqr2_lo; sqr2_lo!=mulf_sqr2_lo+511; sqr2_lo++)
-    // [27] mulf_init::sqr2_lo#1 = ++ mulf_init::sqr2_lo#2 -- pbuz1=_inc_pbuz1 
+    // [32] mulf_init::sqr2_lo#1 = ++ mulf_init::sqr2_lo#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr2_lo
     bne !+
     inc.z sqr2_lo+1
   !:
-    // [15] phi from mulf_init::@8 to mulf_init::@5 [phi:mulf_init::@8->mulf_init::@5]
-    // [15] phi mulf_init::dir#2 = mulf_init::dir#4 [phi:mulf_init::@8->mulf_init::@5#0] -- register_copy 
-    // [15] phi mulf_init::sqr2_hi#2 = mulf_init::sqr2_hi#1 [phi:mulf_init::@8->mulf_init::@5#1] -- register_copy 
-    // [15] phi mulf_init::x_255#2 = mulf_init::x_255#1 [phi:mulf_init::@8->mulf_init::@5#2] -- register_copy 
-    // [15] phi mulf_init::sqr2_lo#2 = mulf_init::sqr2_lo#1 [phi:mulf_init::@8->mulf_init::@5#3] -- register_copy 
+    // [20] phi from mulf_init::@8 to mulf_init::@5 [phi:mulf_init::@8->mulf_init::@5]
+    // [20] phi mulf_init::dir#2 = mulf_init::dir#4 [phi:mulf_init::@8->mulf_init::@5#0] -- register_copy 
+    // [20] phi mulf_init::sqr2_hi#2 = mulf_init::sqr2_hi#1 [phi:mulf_init::@8->mulf_init::@5#1] -- register_copy 
+    // [20] phi mulf_init::x_255#2 = mulf_init::x_255#1 [phi:mulf_init::@8->mulf_init::@5#2] -- register_copy 
+    // [20] phi mulf_init::sqr2_lo#2 = mulf_init::sqr2_lo#1 [phi:mulf_init::@8->mulf_init::@5#3] -- register_copy 
     jmp __b5
     // mulf_init::@2
   __b2:
     // if((++c&1)==0)
-    // [28] mulf_init::c#1 = ++ mulf_init::c#2 -- vbuz1=_inc_vbuz1 
+    // [33] mulf_init::c#1 = ++ mulf_init::c#2 -- vbuz1=_inc_vbuz1 
     inc.z c
     // ++c&1
-    // [29] mulf_init::$1 = mulf_init::c#1 & 1 -- vbuaa=vbuz1_band_vbuc1 
+    // [34] mulf_init::$1 = mulf_init::c#1 & 1 -- vbuaa=vbuz1_band_vbuc1 
     lda #1
     and.z c
     // if((++c&1)==0)
-    // [30] if(mulf_init::$1!=0) goto mulf_init::@3 -- vbuaa_neq_0_then_la1 
+    // [35] if(mulf_init::$1!=0) goto mulf_init::@3 -- vbuaa_neq_0_then_la1 
     cmp #0
     bne __b3
     // mulf_init::@4
     // x_2++;
-    // [31] mulf_init::x_2#1 = ++ mulf_init::x_2#3 -- vbuxx=_inc_vbuxx 
+    // [36] mulf_init::x_2#1 = ++ mulf_init::x_2#3 -- vbuxx=_inc_vbuxx 
     inx
     // sqr++;
-    // [32] mulf_init::sqr#2 = ++ mulf_init::sqr#4 -- vwuz1=_inc_vwuz1 
+    // [37] mulf_init::sqr#2 = ++ mulf_init::sqr#4 -- vwuz1=_inc_vwuz1 
     inc.z sqr
     bne !+
     inc.z sqr+1
   !:
-    // [33] phi from mulf_init::@2 mulf_init::@4 to mulf_init::@3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3]
-    // [33] phi mulf_init::x_2#2 = mulf_init::x_2#3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#0] -- register_copy 
-    // [33] phi mulf_init::sqr#3 = mulf_init::sqr#4 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#1] -- register_copy 
+    // [38] phi from mulf_init::@2 mulf_init::@4 to mulf_init::@3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3]
+    // [38] phi mulf_init::x_2#2 = mulf_init::x_2#3 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#0] -- register_copy 
+    // [38] phi mulf_init::sqr#3 = mulf_init::sqr#4 [phi:mulf_init::@2/mulf_init::@4->mulf_init::@3#1] -- register_copy 
     // mulf_init::@3
   __b3:
     // BYTE0(sqr)
-    // [34] mulf_init::$4 = byte0  mulf_init::sqr#3 -- vbuaa=_byte0_vwuz1 
+    // [39] mulf_init::$4 = byte0  mulf_init::sqr#3 -- vbuaa=_byte0_vwuz1 
     lda.z sqr
     // *sqr1_lo = BYTE0(sqr)
-    // [35] *mulf_init::sqr1_lo#2 = mulf_init::$4 -- _deref_pbuz1=vbuaa 
+    // [40] *mulf_init::sqr1_lo#2 = mulf_init::$4 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (sqr1_lo),y
     // BYTE1(sqr)
-    // [36] mulf_init::$5 = byte1  mulf_init::sqr#3 -- vbuaa=_byte1_vwuz1 
+    // [41] mulf_init::$5 = byte1  mulf_init::sqr#3 -- vbuaa=_byte1_vwuz1 
     lda.z sqr+1
     // *sqr1_hi++ = BYTE1(sqr)
-    // [37] *mulf_init::sqr1_hi#2 = mulf_init::$5 -- _deref_pbuz1=vbuaa 
+    // [42] *mulf_init::sqr1_hi#2 = mulf_init::$5 -- _deref_pbuz1=vbuaa 
     sta (sqr1_hi),y
     // *sqr1_hi++ = BYTE1(sqr);
-    // [38] mulf_init::sqr1_hi#1 = ++ mulf_init::sqr1_hi#2 -- pbuz1=_inc_pbuz1 
+    // [43] mulf_init::sqr1_hi#1 = ++ mulf_init::sqr1_hi#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr1_hi
     bne !+
     inc.z sqr1_hi+1
   !:
     // sqr = sqr + x_2
-    // [39] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 -- vwuz1=vwuz1_plus_vbuxx 
+    // [44] mulf_init::sqr#1 = mulf_init::sqr#3 + mulf_init::x_2#2 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
     adc.z sqr
@@ -2274,36 +2360,36 @@ mulf_init: {
     inc.z sqr+1
   !:
     // for(byte* sqr1_lo = mulf_sqr1_lo+1; sqr1_lo!=mulf_sqr1_lo+512; sqr1_lo++)
-    // [40] mulf_init::sqr1_lo#1 = ++ mulf_init::sqr1_lo#2 -- pbuz1=_inc_pbuz1 
+    // [45] mulf_init::sqr1_lo#1 = ++ mulf_init::sqr1_lo#2 -- pbuz1=_inc_pbuz1 
     inc.z sqr1_lo
     bne !+
     inc.z sqr1_lo+1
   !:
-    // [13] phi from mulf_init::@3 to mulf_init::@1 [phi:mulf_init::@3->mulf_init::@1]
-    // [13] phi mulf_init::x_2#3 = mulf_init::x_2#2 [phi:mulf_init::@3->mulf_init::@1#0] -- register_copy 
-    // [13] phi mulf_init::sqr1_hi#2 = mulf_init::sqr1_hi#1 [phi:mulf_init::@3->mulf_init::@1#1] -- register_copy 
-    // [13] phi mulf_init::sqr#4 = mulf_init::sqr#1 [phi:mulf_init::@3->mulf_init::@1#2] -- register_copy 
-    // [13] phi mulf_init::c#2 = mulf_init::c#1 [phi:mulf_init::@3->mulf_init::@1#3] -- register_copy 
-    // [13] phi mulf_init::sqr1_lo#2 = mulf_init::sqr1_lo#1 [phi:mulf_init::@3->mulf_init::@1#4] -- register_copy 
+    // [18] phi from mulf_init::@3 to mulf_init::@1 [phi:mulf_init::@3->mulf_init::@1]
+    // [18] phi mulf_init::x_2#3 = mulf_init::x_2#2 [phi:mulf_init::@3->mulf_init::@1#0] -- register_copy 
+    // [18] phi mulf_init::sqr1_hi#2 = mulf_init::sqr1_hi#1 [phi:mulf_init::@3->mulf_init::@1#1] -- register_copy 
+    // [18] phi mulf_init::sqr#4 = mulf_init::sqr#1 [phi:mulf_init::@3->mulf_init::@1#2] -- register_copy 
+    // [18] phi mulf_init::c#2 = mulf_init::c#1 [phi:mulf_init::@3->mulf_init::@1#3] -- register_copy 
+    // [18] phi mulf_init::sqr1_lo#2 = mulf_init::sqr1_lo#1 [phi:mulf_init::@3->mulf_init::@1#4] -- register_copy 
     jmp __b1
 }
   // mulf16u
 // Fast multiply two unsigned words to a double word result
 // Done in assembler to utilize fast addition A+X
-// __zp($a) unsigned long mulf16u(unsigned int a, unsigned int b)
+// __zp($b) unsigned long mulf16u(unsigned int a, unsigned int b)
 mulf16u: {
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
-    .label return = $a
+    .label return = $b
     // *memA = a
-    // [41] *mulf16u::memA = main::a -- _deref_pwuc1=vwuc2 
+    // [46] *mulf16u::memA = main::a -- _deref_pwuc1=vwuc2 
     lda #<main.a
     sta.z memA
     lda #>main.a
     sta.z memA+1
     // *memB = b
-    // [42] *mulf16u::memB = main::b -- _deref_pwuc1=vwuc2 
+    // [47] *mulf16u::memB = main::b -- _deref_pwuc1=vwuc2 
     lda #<main.b
     sta.z memB
     lda #>main.b
@@ -2403,7 +2489,7 @@ mulf16u: {
     inc memR+3
   !:
     // return *memR;
-    // [44] mulf16u::return#1 = *mulf16u::memR -- vduz1=_deref_pduc1 
+    // [49] mulf16u::return#1 = *mulf16u::memR -- vduz1=_deref_pduc1 
     lda.z memR
     sta.z return
     lda.z memR+1
@@ -2414,40 +2500,40 @@ mulf16u: {
     sta.z return+3
     // mulf16u::@return
     // }
-    // [45] return 
+    // [50] return 
     rts
 }
   // print_ulong
 // Print a unsigned long as HEX
-// void print_ulong(__zp($a) unsigned long dw)
+// void print_ulong(__zp($b) unsigned long dw)
 print_ulong: {
-    .label dw = $a
+    .label dw = $b
     // print_uint(WORD1(dw))
-    // [46] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
+    // [51] print_uint::w#0 = word1  print_ulong::dw#0 -- vwuz1=_word1_vduz2 
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
-    // [47] call print_uint
-    // [51] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
-    // [51] phi print_char_cursor#36 = print_char_cursor#15 [phi:print_ulong->print_uint#0] -- register_copy 
-    // [51] phi print_uint::w#2 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
+    // [52] call print_uint
+    // [56] phi from print_ulong to print_uint [phi:print_ulong->print_uint]
+    // [56] phi print_char_cursor#36 = print_char_cursor#15 [phi:print_ulong->print_uint#0] -- register_copy 
+    // [56] phi print_uint::w#2 = print_uint::w#0 [phi:print_ulong->print_uint#1] -- register_copy 
     jsr print_uint
     // print_ulong::@1
     // print_uint(WORD0(dw))
-    // [48] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
+    // [53] print_uint::w#1 = word0  print_ulong::dw#0 -- vwuz1=_word0_vduz2 
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
     sta.z print_uint.w+1
-    // [49] call print_uint
-    // [51] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
-    // [51] phi print_char_cursor#36 = print_char_cursor#10 [phi:print_ulong::@1->print_uint#0] -- register_copy 
-    // [51] phi print_uint::w#2 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
+    // [54] call print_uint
+    // [56] phi from print_ulong::@1 to print_uint [phi:print_ulong::@1->print_uint]
+    // [56] phi print_char_cursor#36 = print_char_cursor#10 [phi:print_ulong::@1->print_uint#0] -- register_copy 
+    // [56] phi print_uint::w#2 = print_uint::w#1 [phi:print_ulong::@1->print_uint#1] -- register_copy 
     jsr print_uint
     // print_ulong::@return
     // }
-    // [50] return 
+    // [55] return 
     rts
 }
   // print_uint
@@ -2456,25 +2542,25 @@ print_ulong: {
 print_uint: {
     .label w = 4
     // print_uchar(BYTE1(w))
-    // [52] print_uchar::b#0 = byte1  print_uint::w#2 -- vbuxx=_byte1_vwuz1 
+    // [57] print_uchar::b#0 = byte1  print_uint::w#2 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [53] call print_uchar
-    // [57] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
-    // [57] phi print_char_cursor#38 = print_char_cursor#36 [phi:print_uint->print_uchar#0] -- register_copy 
-    // [57] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [58] call print_uchar
+    // [62] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [62] phi print_char_cursor#38 = print_char_cursor#36 [phi:print_uint->print_uchar#0] -- register_copy 
+    // [62] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@1
     // print_uchar(BYTE0(w))
-    // [54] print_uchar::b#1 = byte0  print_uint::w#2 -- vbuxx=_byte0_vwuz1 
+    // [59] print_uchar::b#1 = byte0  print_uint::w#2 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [55] call print_uchar
-    // [57] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
-    // [57] phi print_char_cursor#38 = print_char_cursor#10 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [57] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [60] call print_uchar
+    // [62] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [62] phi print_char_cursor#38 = print_char_cursor#10 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [62] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@return
     // }
-    // [56] return 
+    // [61] return 
     rts
 }
   // print_uchar
@@ -2482,38 +2568,38 @@ print_uint: {
 // void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
-    // [58] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [63] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
     // print_char(print_hextab[b>>4])
-    // [59] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [64] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [60] call print_char
+    // [65] call print_char
   // Table of hexadecimal digits
-    // [65] phi from print_uchar to print_char [phi:print_uchar->print_char]
-    // [65] phi print_char_cursor#28 = print_char_cursor#38 [phi:print_uchar->print_char#0] -- register_copy 
-    // [65] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [70] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [70] phi print_char_cursor#28 = print_char_cursor#38 [phi:print_uchar->print_char#0] -- register_copy 
+    // [70] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
     // b&0xf
-    // [61] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [66] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
     // print_char(print_hextab[b&0xf])
-    // [62] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [67] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [63] call print_char
-    // [65] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
-    // [65] phi print_char_cursor#28 = print_char_cursor#10 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [65] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [68] call print_char
+    // [70] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [70] phi print_char_cursor#28 = print_char_cursor#10 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [70] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@return
     // }
-    // [64] return 
+    // [69] return 
     rts
 }
   // print_char
@@ -2521,18 +2607,18 @@ print_uchar: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [66] *print_char_cursor#28 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
+    // [71] *print_char_cursor#28 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [67] print_char_cursor#10 = ++ print_char_cursor#28 -- pbuz1=_inc_pbuz1 
+    // [72] print_char_cursor#10 = ++ print_char_cursor#28 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [68] return 
+    // [73] return 
     rts
 }
   // File Data

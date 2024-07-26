@@ -22,6 +22,8 @@
 .byte $00, $00, $00                                     // 
   /// DMA command copy
   .const DMA_COMMAND_COPY = 0
+  /// DMA command fill
+  .const DMA_COMMAND_FILL = 3
   .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
   .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
   .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
@@ -161,8 +163,22 @@ memcpy_dma4: {
     rts
 }
 .segment Data
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
   .byte 0
   .word 0

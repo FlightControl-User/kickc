@@ -54,6 +54,7 @@ unsigned int print_uint::w#0 // w zp[2]:2 701.0
 void print_uint_decimal(unsigned int w)
 unsigned int print_uint_decimal::w
 unsigned int print_uint_decimal::w#0 // w zp[2]:2 1102.0
+__loadstore volatile unsigned int rand_state // zp[2]:17 20.0
 __constant char * const rom = (char *) 57344
 void start()
 __constant unsigned int * const start::LAST_TIME = &last_time
@@ -125,6 +126,7 @@ reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ]
 reg byte a [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ]
 zp[2]:6 [ print_char_cursor#36 print_char_cursor#52 print_char_cursor#49 print_char_cursor#12 print_char_cursor#1 print_char_cursor#54 print_char_cursor#73 ]
+zp[2]:17 [ rand_state ]
 zp[2]:15 [ last_time ]
 zp[2]:13 [ Ticks#0 main::i#3 main::i#2 ]
 zp[2]:2 [ Ticks#1 print_uint::w#0 sum::s#4 sum::s#3 sum::s#2 sum::return#2 utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 print_uint_decimal::w#0 utoa_append::return#0 ]

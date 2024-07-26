@@ -2,9 +2,16 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
+void __start()
 void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // zp[1]:2 100.0
+__loadstore volatile char chrout::petscii // zp[1]:2 550.0
 void main()
 __constant char points[] = { 1, 2, 3, 4 }
+__loadstore volatile unsigned int rand_state // zp[2]:3 20.0
 
+zp[2]:3 [ rand_state ]
 zp[1]:2 [ chrout::petscii ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]

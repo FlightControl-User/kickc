@@ -96,6 +96,7 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   heap_head#5 = HEAP_TOP
+  rand_state = 1
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
   heap_head#17 = phi( __start::__init1/heap_head#5 )
@@ -180,6 +181,7 @@ unsigned int malloc::size
 unsigned int malloc::size#0
 unsigned int malloc::size#1
 unsigned int malloc::size#2
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) $64 in malloc::size#0 = $64
 Adding number conversion cast (unumber) $64 in malloc::size#1 = $64
@@ -250,14 +252,7 @@ Removing unused procedure free
 Removing unused procedure block free
 Removing unused procedure block free::@return
 Successful SSA optimization PassNEliminateEmptyProcedure
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
-Adding number conversion cast (unumber) $64 in [16] if(main::i#1!=$64) goto main::@1
+Adding number conversion cast (unumber) $64 in [17] if(main::i#1!=$64) goto main::@1
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast $64
 Successful SSA optimization PassNCastSimplification
@@ -287,88 +282,113 @@ Finalized unsigned number type (char) $a
 Finalized unsigned number type (char) $10
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@7(between main::@1 and main::@1)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of main::@5
 CALL GRAPH
-Calls in [main] to malloc:1 malloc:4 
+Calls in [__start] to main:3 
+Calls in [main] to malloc:7 malloc:10 
 
 Created 2 initial phi equivalence classes
-Coalesced [3] heap_head#21 = heap_head#0
-Coalesced [17] main::i#3 = main::i#1
-Not coalescing [20] heap_head#0 = malloc::mem#0
+Coalesced [9] heap_head#21 = heap_head#0
+Coalesced [23] main::i#3 = main::i#1
+Not coalescing [26] heap_head#0 = malloc::mem#0
 Coalesced down to 3 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@2
 Culled Empty Block label main::@5
 Culled Empty Block label main::@7
 Renumbering block main::@3 to main::@2
 Renumbering block main::@4 to main::@3
 Renumbering block main::@6 to main::@4
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call malloc
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call malloc
   to:main::@2
 main::@2: scope:[main]  from main
-  [2] main::buf1#0 = (char *)(void *)malloc::mem#0
-  [3] call malloc
+  [7] main::buf1#0 = (char *)(void *)malloc::mem#0
+  [8] call malloc
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [4] main::buf2#0 = (char *)(void *)malloc::mem#0
+  [9] main::buf2#0 = (char *)(void *)malloc::mem#0
   to:main::@1
 main::@1: scope:[main]  from main::@1 main::@3
-  [5] main::i#2 = phi( main::@1/main::i#1, main::@3/0 )
-  [6] main::buf1#0[main::i#2] = main::i#2
-  [7] main::$4 = $ff - main::i#2
-  [8] main::buf2#0[main::i#2] = main::$4
-  [9] main::i#1 = ++ main::i#2
-  [10] if(main::i#1!=$64) goto main::@1
+  [10] main::i#2 = phi( main::@1/main::i#1, main::@3/0 )
+  [11] main::buf1#0[main::i#2] = main::i#2
+  [12] main::$4 = $ff - main::i#2
+  [13] main::buf2#0[main::i#2] = main::$4
+  [14] main::i#1 = ++ main::i#2
+  [15] if(main::i#1!=$64) goto main::@1
   to:main::@4
 main::@4: scope:[main]  from main::@1
-  [11] *main::screen = *main::buf1#0
-  [12] *(main::screen+1) = *main::buf2#0
+  [16] *main::screen = *main::buf1#0
+  [17] *(main::screen+1) = *main::buf2#0
   to:main::@return
 main::@return: scope:[main]  from main::@4
-  [13] return 
+  [18] return 
   to:@return
 
 void * malloc(unsigned int size)
 malloc: scope:[malloc]  from main main::@2
-  [14] heap_head#8 = phi( main/HEAP_TOP, main::@2/heap_head#0 )
-  [15] malloc::mem#0 = heap_head#8 - $64
-  [16] heap_head#0 = malloc::mem#0
+  [19] heap_head#8 = phi( main/HEAP_TOP, main::@2/heap_head#0 )
+  [20] malloc::mem#0 = heap_head#8 - $64
+  [21] heap_head#0 = malloc::mem#0
   to:malloc::@return
 malloc::@return: scope:[malloc]  from malloc
-  [17] return 
+  [22] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 char *heap_head
-char *heap_head#0 // 3.25
-char *heap_head#8 // 13.0
+char *heap_head#0 // 28.0
+char *heap_head#8 // 112.0
 void main()
-char main::$4 // 22.0
+char main::$4 // 202.0
 char *main::buf1
-char *main::buf1#0 // 1.666666666666667
+char *main::buf1#0 // 13.666666666666664
 char *main::buf2
-char *main::buf2#0 // 1.875
+char *main::buf2#0 // 15.375
 char main::i
-char main::i#1 // 16.5
-char main::i#2 // 16.5
+char main::i#1 // 151.5
+char main::i#2 // 151.5
 void * malloc(unsigned int size)
 char *malloc::mem
-char *malloc::mem#0 // 4.4
+char *malloc::mem#0 // 40.4
 void *malloc::return
 unsigned int malloc::size
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 [ heap_head#8 heap_head#0 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable main::buf1#0 to live range equivalence class [ main::buf1#0 ]
 Added variable main::buf2#0 to live range equivalence class [ main::buf2#0 ]
 Added variable main::$4 to live range equivalence class [ main::$4 ]
@@ -376,6 +396,7 @@ Added variable malloc::mem#0 to live range equivalence class [ malloc::mem#0 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ heap_head#8 heap_head#0 ]
+[ rand_state ]
 [ main::buf1#0 ]
 [ main::buf2#0 ]
 [ main::$4 ]
@@ -384,46 +405,53 @@ Allocated zp[1]:2 [ main::i#2 main::i#1 ]
 Allocated zp[1]:3 [ main::$4 ]
 Allocated zp[2]:4 [ heap_head#8 heap_head#0 ]
 Allocated zp[2]:6 [ malloc::mem#0 ]
-Allocated zp[2]:8 [ main::buf2#0 ]
-Allocated zp[2]:10 [ main::buf1#0 ]
+Allocated zp[2]:8 [ rand_state ]
+Allocated zp[2]:10 [ main::buf2#0 ]
+Allocated zp[2]:12 [ main::buf1#0 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [2] main::buf1#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 heap_head#0 ] (  [ main::buf1#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
-Statement [4] main::buf2#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 main::buf2#0 ] (  [ main::buf1#0 main::buf2#0 ] { }  ) always clobbers reg byte a 
-Statement [7] main::$4 = $ff - main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] (  [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] main::buf1#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 heap_head#0 ] ( main:3 [ main::buf1#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
+Statement [9] main::buf2#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 main::buf2#0 ] ( main:3 [ main::buf1#0 main::buf2#0 ] { }  ) always clobbers reg byte a 
+Statement [12] main::$4 = $ff - main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] ( main:3 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Statement [11] *main::screen = *main::buf1#0 [ main::buf2#0 ] (  [ main::buf2#0 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [12] *(main::screen+1) = *main::buf2#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
-Statement [15] malloc::mem#0 = heap_head#8 - $64 [ malloc::mem#0 ] ( malloc:1 [ malloc::mem#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
-Statement [16] heap_head#0 = malloc::mem#0 [ malloc::mem#0 heap_head#0 ] ( malloc:1 [ malloc::mem#0 heap_head#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
-Statement [2] main::buf1#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 heap_head#0 ] (  [ main::buf1#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
-Statement [4] main::buf2#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 main::buf2#0 ] (  [ main::buf1#0 main::buf2#0 ] { }  ) always clobbers reg byte a 
-Statement [6] main::buf1#0[main::i#2] = main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 ] (  [ main::buf1#0 main::buf2#0 main::i#2 ] { }  ) always clobbers reg byte a 
-Statement [7] main::$4 = $ff - main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] (  [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] { }  ) always clobbers reg byte a 
-Statement [11] *main::screen = *main::buf1#0 [ main::buf2#0 ] (  [ main::buf2#0 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [12] *(main::screen+1) = *main::buf2#0 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
-Statement [15] malloc::mem#0 = heap_head#8 - $64 [ malloc::mem#0 ] ( malloc:1 [ malloc::mem#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
-Statement [16] heap_head#0 = malloc::mem#0 [ malloc::mem#0 heap_head#0 ] ( malloc:1 [ malloc::mem#0 heap_head#0 ] { }  malloc:3 [ main::buf1#0 malloc::mem#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
+Statement [16] *main::screen = *main::buf1#0 [ main::buf2#0 ] ( main:3 [ main::buf2#0 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [17] *(main::screen+1) = *main::buf2#0 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a reg byte y 
+Statement [20] malloc::mem#0 = heap_head#8 - $64 [ malloc::mem#0 ] ( main:3::malloc:6 [ malloc::mem#0 ] { }  main:3::malloc:8 [ main::buf1#0 malloc::mem#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
+Statement [21] heap_head#0 = malloc::mem#0 [ malloc::mem#0 heap_head#0 ] ( main:3::malloc:6 [ malloc::mem#0 heap_head#0 ] { }  main:3::malloc:8 [ main::buf1#0 malloc::mem#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] main::buf1#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 heap_head#0 ] ( main:3 [ main::buf1#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
+Statement [9] main::buf2#0 = (char *)(void *)malloc::mem#0 [ main::buf1#0 main::buf2#0 ] ( main:3 [ main::buf1#0 main::buf2#0 ] { }  ) always clobbers reg byte a 
+Statement [11] main::buf1#0[main::i#2] = main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 ] ( main:3 [ main::buf1#0 main::buf2#0 main::i#2 ] { }  ) always clobbers reg byte a 
+Statement [12] main::$4 = $ff - main::i#2 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] ( main:3 [ main::buf1#0 main::buf2#0 main::i#2 main::$4 ] { }  ) always clobbers reg byte a 
+Statement [16] *main::screen = *main::buf1#0 [ main::buf2#0 ] ( main:3 [ main::buf2#0 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [17] *(main::screen+1) = *main::buf2#0 [ ] ( main:3 [ ] { }  ) always clobbers reg byte a reg byte y 
+Statement [20] malloc::mem#0 = heap_head#8 - $64 [ malloc::mem#0 ] ( main:3::malloc:6 [ malloc::mem#0 ] { }  main:3::malloc:8 [ main::buf1#0 malloc::mem#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
+Statement [21] heap_head#0 = malloc::mem#0 [ malloc::mem#0 heap_head#0 ] ( main:3::malloc:6 [ malloc::mem#0 heap_head#0 ] { }  main:3::malloc:8 [ main::buf1#0 malloc::mem#0 heap_head#0 ] { { heap_head#0 = heap_head#8 } }  ) always clobbers reg byte a 
 Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
 Potential registers zp[2]:4 [ heap_head#8 heap_head#0 ] : zp[2]:4 , 
-Potential registers zp[2]:10 [ main::buf1#0 ] : zp[2]:10 , 
-Potential registers zp[2]:8 [ main::buf2#0 ] : zp[2]:8 , 
+Potential registers zp[2]:8 [ rand_state ] : zp[2]:8 , 
+Potential registers zp[2]:12 [ main::buf1#0 ] : zp[2]:12 , 
+Potential registers zp[2]:10 [ main::buf2#0 ] : zp[2]:10 , 
 Potential registers zp[1]:3 [ main::$4 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[2]:6 [ malloc::mem#0 ] : zp[2]:6 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$4 ] 1.88: zp[2]:8 [ main::buf2#0 ] 1.67: zp[2]:10 [ main::buf1#0 ] 
-Uplift Scope [] 16.25: zp[2]:4 [ heap_head#8 heap_head#0 ] 
-Uplift Scope [malloc] 4.4: zp[2]:6 [ malloc::mem#0 ] 
+Uplift Scope [main] 303: zp[1]:2 [ main::i#2 main::i#1 ] 202: zp[1]:3 [ main::$4 ] 15.38: zp[2]:10 [ main::buf2#0 ] 13.67: zp[2]:12 [ main::buf1#0 ] 
+Uplift Scope [] 140: zp[2]:4 [ heap_head#8 heap_head#0 ] 20: zp[2]:8 [ rand_state ] 
+Uplift Scope [malloc] 40.4: zp[2]:6 [ malloc::mem#0 ] 
 Uplift Scope [RADIX] 
+Uplift Scope [__start] 
 
-Uplifting [main] best 517 combination reg byte y [ main::i#2 main::i#1 ] reg byte a [ main::$4 ] zp[2]:8 [ main::buf2#0 ] zp[2]:10 [ main::buf1#0 ] 
-Uplifting [] best 517 combination zp[2]:4 [ heap_head#8 heap_head#0 ] 
-Uplifting [malloc] best 517 combination zp[2]:6 [ malloc::mem#0 ] 
-Uplifting [RADIX] best 517 combination 
-Coalescing zero page register [ zp[2]:8 [ main::buf2#0 ] ] with [ zp[2]:6 [ malloc::mem#0 ] ] - score: 1
+Uplifting [main] best 575 combination reg byte y [ main::i#2 main::i#1 ] reg byte a [ main::$4 ] zp[2]:10 [ main::buf2#0 ] zp[2]:12 [ main::buf1#0 ] 
+Uplifting [] best 575 combination zp[2]:4 [ heap_head#8 heap_head#0 ] zp[2]:8 [ rand_state ] 
+Uplifting [malloc] best 575 combination zp[2]:6 [ malloc::mem#0 ] 
+Uplifting [RADIX] best 575 combination 
+Uplifting [__start] best 575 combination 
+Coalescing zero page register [ zp[2]:10 [ main::buf2#0 ] ] with [ zp[2]:6 [ malloc::mem#0 ] ] - score: 1
 Allocated (was zp[2]:4) zp[2]:2 [ heap_head#8 heap_head#0 ]
-Allocated (was zp[2]:8) zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
-Allocated (was zp[2]:10) zp[2]:6 [ main::buf1#0 ]
+Allocated (was zp[2]:10) zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
+Allocated (was zp[2]:8) zp[2]:6 [ rand_state ]
+Allocated (was zp[2]:12) zp[2]:8 [ main::buf1#0 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -436,22 +464,49 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // The random state variable
+  .label rand_state = 6
   // Head of the heap. Moved backward each malloc()
   .label heap_head = 2
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label screen = $400
-    .label buf1 = 6
+    .label buf1 = 8
     .label buf2 = 4
-    // [1] call malloc
-    // [14] phi from main to malloc [phi:main->malloc]
+    // [6] call malloc
+    // [19] phi from main to malloc [phi:main->malloc]
   malloc_from_main:
-    // [14] phi heap_head#8 = HEAP_TOP [phi:main->malloc#0] -- pbuz1=pbuc1 
+    // [19] phi heap_head#8 = HEAP_TOP [phi:main->malloc#0] -- pbuz1=pbuc1 
     lda #<HEAP_TOP
     sta.z heap_head
     lda #>HEAP_TOP
@@ -460,61 +515,61 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [2] main::buf1#0 = (char *)(void *)malloc::mem#0 -- pbuz1=pbuz2 
+    // [7] main::buf1#0 = (char *)(void *)malloc::mem#0 -- pbuz1=pbuz2 
     lda.z malloc.mem
     sta.z buf1
     lda.z malloc.mem+1
     sta.z buf1+1
-    // [3] call malloc
-    // [14] phi from main::@2 to malloc [phi:main::@2->malloc]
+    // [8] call malloc
+    // [19] phi from main::@2 to malloc [phi:main::@2->malloc]
   malloc_from___b2:
-    // [14] phi heap_head#8 = heap_head#0 [phi:main::@2->malloc#0] -- register_copy 
+    // [19] phi heap_head#8 = heap_head#0 [phi:main::@2->malloc#0] -- register_copy 
     jsr malloc
     jmp __b3
     // main::@3
   __b3:
-    // [4] main::buf2#0 = (char *)(void *)malloc::mem#0
-    // [5] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
+    // [9] main::buf2#0 = (char *)(void *)malloc::mem#0
+    // [10] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
   __b1_from___b3:
-    // [5] phi main::i#2 = 0 [phi:main::@3->main::@1#0] -- vbuyy=vbuc1 
+    // [10] phi main::i#2 = 0 [phi:main::@3->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
     jmp __b1
-    // [5] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
+    // [10] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
   __b1_from___b1:
-    // [5] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
+    // [10] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
     jmp __b1
     // main::@1
   __b1:
-    // [6] main::buf1#0[main::i#2] = main::i#2 -- pbuz1_derefidx_vbuyy=vbuyy 
+    // [11] main::buf1#0[main::i#2] = main::i#2 -- pbuz1_derefidx_vbuyy=vbuyy 
     tya
     sta (buf1),y
-    // [7] main::$4 = $ff - main::i#2 -- vbuaa=vbuc1_minus_vbuyy 
+    // [12] main::$4 = $ff - main::i#2 -- vbuaa=vbuc1_minus_vbuyy 
     tya
     eor #$ff
     sec
     adc #$ff
-    // [8] main::buf2#0[main::i#2] = main::$4 -- pbuz1_derefidx_vbuyy=vbuaa 
+    // [13] main::buf2#0[main::i#2] = main::$4 -- pbuz1_derefidx_vbuyy=vbuaa 
     sta (buf2),y
-    // [9] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
+    // [14] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
     iny
-    // [10] if(main::i#1!=$64) goto main::@1 -- vbuyy_neq_vbuc1_then_la1 
+    // [15] if(main::i#1!=$64) goto main::@1 -- vbuyy_neq_vbuc1_then_la1 
     cpy #$64
     bne __b1_from___b1
     jmp __b4
     // main::@4
   __b4:
-    // [11] *main::screen = *main::buf1#0 -- _deref_pbuc1=_deref_pbuz1 
+    // [16] *main::screen = *main::buf1#0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
     lda (buf1),y
     sta screen
-    // [12] *(main::screen+1) = *main::buf2#0 -- _deref_pbuc1=_deref_pbuz1 
+    // [17] *(main::screen+1) = *main::buf2#0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
     lda (buf2),y
     sta screen+1
     jmp __breturn
     // main::@return
   __breturn:
-    // [13] return 
+    // [18] return 
     rts
 }
   // malloc
@@ -523,7 +578,7 @@ main: {
 // void * malloc(unsigned int size)
 malloc: {
     .label mem = 4
-    // [15] malloc::mem#0 = heap_head#8 - $64 -- pbuz1=pbuz2_minus_vbuc1 
+    // [20] malloc::mem#0 = heap_head#8 - $64 -- pbuz1=pbuz2_minus_vbuc1 
     sec
     lda.z heap_head
     sbc #$64
@@ -531,7 +586,7 @@ malloc: {
     lda.z heap_head+1
     sbc #0
     sta.z mem+1
-    // [16] heap_head#0 = malloc::mem#0 -- pbuz1=pbuz2 
+    // [21] heap_head#0 = malloc::mem#0 -- pbuz1=pbuz2 
     lda.z mem
     sta.z heap_head
     lda.z mem+1
@@ -539,12 +594,15 @@ malloc: {
     jmp __breturn
     // malloc::@return
   __breturn:
-    // [17] return 
+    // [22] return 
     rts
 }
   // File Data
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b2
 Removing instruction jmp __b3
 Removing instruction jmp __b1
@@ -555,9 +613,14 @@ Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b1_from___b1 with __b1
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b1_from___b3:
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction malloc_from_main:
 Removing instruction __b2:
 Removing instruction malloc_from___b2:
@@ -575,34 +638,37 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+void __start()
 char *heap_head
-char *heap_head#0 // heap_head zp[2]:2 3.25
-char *heap_head#8 // heap_head zp[2]:2 13.0
+char *heap_head#0 // heap_head zp[2]:2 28.0
+char *heap_head#8 // heap_head zp[2]:2 112.0
 void main()
-char main::$4 // reg byte a 22.0
+char main::$4 // reg byte a 202.0
 char *main::buf1
-char *main::buf1#0 // buf1 zp[2]:6 1.666666666666667
+char *main::buf1#0 // buf1 zp[2]:8 13.666666666666664
 char *main::buf2
-char *main::buf2#0 // buf2 zp[2]:4 1.875
+char *main::buf2#0 // buf2 zp[2]:4 15.375
 char main::i
-char main::i#1 // reg byte y 16.5
-char main::i#2 // reg byte y 16.5
+char main::i#1 // reg byte y 151.5
+char main::i#2 // reg byte y 151.5
 __constant char *main::screen = (char *) 1024
 void * malloc(unsigned int size)
 char *malloc::mem
-char *malloc::mem#0 // mem zp[2]:4 4.4
+char *malloc::mem#0 // mem zp[2]:4 40.4
 void *malloc::return
 unsigned int malloc::size
+__loadstore volatile unsigned int rand_state // zp[2]:6 20.0
 
 reg byte y [ main::i#2 main::i#1 ]
 zp[2]:2 [ heap_head#8 heap_head#0 ]
-zp[2]:6 [ main::buf1#0 ]
+zp[2]:6 [ rand_state ]
+zp[2]:8 [ main::buf1#0 ]
 zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
 reg byte a [ main::$4 ]
 
 
 FINAL ASSEMBLER
-Score: 401
+Score: 423
 
   // File Comments
 // Experiments with malloc()
@@ -614,22 +680,42 @@ Score: 401
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // The random state variable
+  .label rand_state = 6
   // Head of the heap. Moved backward each malloc()
   .label heap_head = 2
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label screen = $400
-    .label buf1 = 6
+    .label buf1 = 8
     .label buf2 = 4
     // unsigned char* buf1 = malloc(100)
-    // [1] call malloc
-    // [14] phi from main to malloc [phi:main->malloc]
-    // [14] phi heap_head#8 = HEAP_TOP [phi:main->malloc#0] -- pbuz1=pbuc1 
+    // [6] call malloc
+    // [19] phi from main to malloc [phi:main->malloc]
+    // [19] phi heap_head#8 = HEAP_TOP [phi:main->malloc#0] -- pbuz1=pbuc1 
     lda #<HEAP_TOP
     sta.z heap_head
     lda #>HEAP_TOP
@@ -637,58 +723,58 @@ main: {
     jsr malloc
     // main::@2
     // unsigned char* buf1 = malloc(100)
-    // [2] main::buf1#0 = (char *)(void *)malloc::mem#0 -- pbuz1=pbuz2 
+    // [7] main::buf1#0 = (char *)(void *)malloc::mem#0 -- pbuz1=pbuz2 
     lda.z malloc.mem
     sta.z buf1
     lda.z malloc.mem+1
     sta.z buf1+1
     // unsigned char* buf2 = malloc(100)
-    // [3] call malloc
-    // [14] phi from main::@2 to malloc [phi:main::@2->malloc]
-    // [14] phi heap_head#8 = heap_head#0 [phi:main::@2->malloc#0] -- register_copy 
+    // [8] call malloc
+    // [19] phi from main::@2 to malloc [phi:main::@2->malloc]
+    // [19] phi heap_head#8 = heap_head#0 [phi:main::@2->malloc#0] -- register_copy 
     jsr malloc
     // main::@3
     // unsigned char* buf2 = malloc(100)
-    // [4] main::buf2#0 = (char *)(void *)malloc::mem#0
-    // [5] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
-    // [5] phi main::i#2 = 0 [phi:main::@3->main::@1#0] -- vbuyy=vbuc1 
+    // [9] main::buf2#0 = (char *)(void *)malloc::mem#0
+    // [10] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
+    // [10] phi main::i#2 = 0 [phi:main::@3->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
-    // [5] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
-    // [5] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
+    // [10] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
+    // [10] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
     // main::@1
   __b1:
     // buf1[i] = i
-    // [6] main::buf1#0[main::i#2] = main::i#2 -- pbuz1_derefidx_vbuyy=vbuyy 
+    // [11] main::buf1#0[main::i#2] = main::i#2 -- pbuz1_derefidx_vbuyy=vbuyy 
     tya
     sta (buf1),y
     // 255-i
-    // [7] main::$4 = $ff - main::i#2 -- vbuaa=vbuc1_minus_vbuyy 
+    // [12] main::$4 = $ff - main::i#2 -- vbuaa=vbuc1_minus_vbuyy 
     tya
     eor #$ff
     sec
     adc #$ff
     // buf2[i] = 255-i
-    // [8] main::buf2#0[main::i#2] = main::$4 -- pbuz1_derefidx_vbuyy=vbuaa 
+    // [13] main::buf2#0[main::i#2] = main::$4 -- pbuz1_derefidx_vbuyy=vbuaa 
     sta (buf2),y
     // for(unsigned char i:0..99)
-    // [9] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
+    // [14] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
     iny
-    // [10] if(main::i#1!=$64) goto main::@1 -- vbuyy_neq_vbuc1_then_la1 
+    // [15] if(main::i#1!=$64) goto main::@1 -- vbuyy_neq_vbuc1_then_la1 
     cpy #$64
     bne __b1
     // main::@4
     // screen[0] = *buf1
-    // [11] *main::screen = *main::buf1#0 -- _deref_pbuc1=_deref_pbuz1 
+    // [16] *main::screen = *main::buf1#0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
     lda (buf1),y
     sta screen
     // screen[1] = *buf2
-    // [12] *(main::screen+1) = *main::buf2#0 -- _deref_pbuc1=_deref_pbuz1 
+    // [17] *(main::screen+1) = *main::buf2#0 -- _deref_pbuc1=_deref_pbuz1 
     lda (buf2),y
     sta screen+1
     // main::@return
     // }
-    // [13] return 
+    // [18] return 
     rts
 }
   // malloc
@@ -698,7 +784,7 @@ main: {
 malloc: {
     .label mem = 4
     // unsigned char* mem = heap_head-size
-    // [15] malloc::mem#0 = heap_head#8 - $64 -- pbuz1=pbuz2_minus_vbuc1 
+    // [20] malloc::mem#0 = heap_head#8 - $64 -- pbuz1=pbuz2_minus_vbuc1 
     sec
     lda.z heap_head
     sbc #$64
@@ -707,14 +793,14 @@ malloc: {
     sbc #0
     sta.z mem+1
     // heap_head = mem
-    // [16] heap_head#0 = malloc::mem#0 -- pbuz1=pbuz2 
+    // [21] heap_head#0 = malloc::mem#0 -- pbuz1=pbuz2 
     lda.z mem
     sta.z heap_head
     lda.z mem+1
     sta.z heap_head+1
     // malloc::@return
     // }
-    // [17] return 
+    // [22] return 
     rts
 }
   // File Data

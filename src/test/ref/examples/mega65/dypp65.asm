@@ -13,6 +13,8 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// $00 = End of options
@@ -463,6 +465,20 @@ LOGO:
     	.for (var y=0; y<25*8; y++)
             .byte pic.getSinglecolorByte(x,y)
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for filling data
   memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0

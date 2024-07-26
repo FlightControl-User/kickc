@@ -128,6 +128,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#0 = (char *)$400
   print_line_cursor#6 = print_screen#0
   print_char_cursor#13 = print_line_cursor#6
@@ -252,6 +253,7 @@ char *print_str::str#4
 char *print_str::str#5
 char *print_str::str#6
 char *print_str::str#7
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#4
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#9 + $28
@@ -310,13 +312,6 @@ Constant print_str::str#2 = msg2
 Constant print_str::str#3 = msg3
 Constant print_screen#0 = (char *) 1024
 Successful SSA optimization Pass2ConstantIdentification
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
 Inlining constant with var siblings print_str::str#1
 Inlining constant with var siblings print_str::str#2
 Inlining constant with var siblings print_str::str#3
@@ -330,29 +325,36 @@ Finalized unsigned number type (char) $a
 Finalized unsigned number type (char) $10
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting print_ln::@3(between print_ln::@1 and print_ln::@1)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@6
 Adding NOP phi() at start of print_ln::@2
 CALL GRAPH
-Calls in [main] to print_str:1 print_ln:3 print_str:5 print_ln:7 print_str:9 print_ln:11 
-Calls in [print_str] to print_char:21 
+Calls in [__start] to main:3 
+Calls in [main] to print_str:7 print_ln:9 print_str:11 print_ln:13 print_str:15 print_ln:17 
+Calls in [print_str] to print_char:27 
 
 Created 6 initial phi equivalence classes
-Not coalescing [4] print_char_cursor#37 = print_line_cursor#0
-Coalesced [6] print_line_cursor#24 = print_line_cursor#0
-Not coalescing [8] print_char_cursor#38 = print_line_cursor#0
-Coalesced (already) [10] print_line_cursor#25 = print_line_cursor#0
-Coalesced [15] print_str::str#8 = print_str::str#7
-Coalesced [16] print_char_cursor#39 = print_char_cursor#36
-Coalesced [23] print_str::str#9 = print_str::str#0
-Coalesced [24] print_char_cursor#40 = print_char_cursor#21
-Coalesced [26] print_line_cursor#26 = print_line_cursor#18
-Coalesced (already) [32] print_line_cursor#27 = print_line_cursor#0
+Not coalescing [10] print_char_cursor#37 = print_line_cursor#0
+Coalesced [12] print_line_cursor#24 = print_line_cursor#0
+Not coalescing [14] print_char_cursor#38 = print_line_cursor#0
+Coalesced (already) [16] print_line_cursor#25 = print_line_cursor#0
+Coalesced [21] print_str::str#8 = print_str::str#7
+Coalesced [22] print_char_cursor#39 = print_char_cursor#36
+Coalesced [29] print_str::str#9 = print_str::str#0
+Coalesced [30] print_char_cursor#40 = print_char_cursor#21
+Coalesced [32] print_line_cursor#26 = print_line_cursor#18
+Coalesced (already) [38] print_line_cursor#27 = print_line_cursor#0
 Coalesced down to 3 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@6
 Culled Empty Block label print_ln::@2
 Culled Empty Block label print_ln::@3
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@3
@@ -360,146 +362,171 @@ Adding NOP phi() at start of main::@5
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call print_str
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call print_str
   to:main::@1
 main::@1: scope:[main]  from main
-  [2] phi()
-  [3] call print_ln
+  [7] phi()
+  [8] call print_ln
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [4] print_char_cursor#37 = print_line_cursor#0
-  [5] call print_str
+  [9] print_char_cursor#37 = print_line_cursor#0
+  [10] call print_str
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [6] phi()
-  [7] call print_ln
+  [11] phi()
+  [12] call print_ln
   to:main::@4
 main::@4: scope:[main]  from main::@3
-  [8] print_char_cursor#38 = print_line_cursor#0
-  [9] call print_str
+  [13] print_char_cursor#38 = print_line_cursor#0
+  [14] call print_str
   to:main::@5
 main::@5: scope:[main]  from main::@4
-  [10] phi()
-  [11] call print_ln
+  [15] phi()
+  [16] call print_ln
   to:main::@return
 main::@return: scope:[main]  from main::@5
-  [12] return 
+  [17] return 
   to:@return
 
 void print_str(char *str)
 print_str: scope:[print_str]  from main main::@2 main::@4
-  [13] print_char_cursor#36 = phi( main/print_screen#0, main::@2/print_char_cursor#37, main::@4/print_char_cursor#38 )
-  [13] print_str::str#7 = phi( main/msg, main::@2/msg2, main::@4/msg3 )
+  [18] print_char_cursor#36 = phi( main/print_screen#0, main::@2/print_char_cursor#37, main::@4/print_char_cursor#38 )
+  [18] print_str::str#7 = phi( main/msg, main::@2/msg2, main::@4/msg3 )
   to:print_str::@1
 print_str::@1: scope:[print_str]  from print_str print_str::@3
-  [14] print_char_cursor#1 = phi( print_str/print_char_cursor#36, print_str::@3/print_char_cursor#21 )
-  [14] print_str::str#4 = phi( print_str/print_str::str#7, print_str::@3/print_str::str#0 )
-  [15] if(0!=*print_str::str#4) goto print_str::@2
+  [19] print_char_cursor#1 = phi( print_str/print_char_cursor#36, print_str::@3/print_char_cursor#21 )
+  [19] print_str::str#4 = phi( print_str/print_str::str#7, print_str::@3/print_str::str#0 )
+  [20] if(0!=*print_str::str#4) goto print_str::@2
   to:print_str::@return
 print_str::@return: scope:[print_str]  from print_str::@1
-  [16] return 
+  [21] return 
   to:@return
 print_str::@2: scope:[print_str]  from print_str::@1
-  [17] print_char::ch#0 = *print_str::str#4
-  [18] call print_char
+  [22] print_char::ch#0 = *print_str::str#4
+  [23] call print_char
   to:print_str::@3
 print_str::@3: scope:[print_str]  from print_str::@2
-  [19] print_str::str#0 = ++ print_str::str#4
+  [24] print_str::str#0 = ++ print_str::str#4
   to:print_str::@1
 
 void print_ln()
 print_ln: scope:[print_ln]  from main::@1 main::@3 main::@5
-  [20] print_line_cursor#18 = phi( main::@1/print_screen#0, main::@3/print_line_cursor#0, main::@5/print_line_cursor#0 )
+  [25] print_line_cursor#18 = phi( main::@1/print_screen#0, main::@3/print_line_cursor#0, main::@5/print_line_cursor#0 )
   to:print_ln::@1
 print_ln::@1: scope:[print_ln]  from print_ln print_ln::@1
-  [21] print_line_cursor#9 = phi( print_ln/print_line_cursor#18, print_ln::@1/print_line_cursor#0 )
-  [22] print_line_cursor#0 = print_line_cursor#9 + $28
-  [23] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1
+  [26] print_line_cursor#9 = phi( print_ln/print_line_cursor#18, print_ln::@1/print_line_cursor#0 )
+  [27] print_line_cursor#0 = print_line_cursor#9 + $28
+  [28] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1
   to:print_ln::@return
 print_ln::@return: scope:[print_ln]  from print_ln::@1
-  [24] return 
+  [29] return 
   to:@return
 
 void print_char(char ch)
 print_char: scope:[print_char]  from print_str::@2
-  [25] *print_char_cursor#1 = print_char::ch#0
-  [26] print_char_cursor#21 = ++ print_char_cursor#1
+  [30] *print_char_cursor#1 = print_char::ch#0
+  [31] print_char_cursor#21 = ++ print_char_cursor#1
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [27] return 
+  [32] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 void main()
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // 1102.0
+char print_char::ch#0 // 11002.0
 char *print_char_cursor
-char *print_char_cursor#1 // 147.66666666666669
-char *print_char_cursor#21 // 275.5
-char *print_char_cursor#36 // 15.0
-char *print_char_cursor#37 // 4.0
-char *print_char_cursor#38 // 4.0
+char *print_char_cursor#1 // 1473.6666666666667
+char *print_char_cursor#21 // 2750.5
+char *print_char_cursor#36 // 123.0
+char *print_char_cursor#37 // 22.0
+char *print_char_cursor#38 // 22.0
 char *print_line_cursor
-char *print_line_cursor#0 // 28.272727272727273
-char *print_line_cursor#18 // 15.0
-char *print_line_cursor#9 // 213.0
+char *print_line_cursor#0 // 277.0
+char *print_line_cursor#18 // 123.0
+char *print_line_cursor#9 // 2103.0
 void print_ln()
 char *print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // 202.0
-char *print_str::str#4 // 103.75
-char *print_str::str#7 // 11.0
+char *print_str::str#0 // 2002.0
+char *print_str::str#4 // 1026.25
+char *print_str::str#7 // 101.0
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable print_char::ch#0 to live range equivalence class [ print_char::ch#0 ]
 Complete equivalence classes
 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+[ rand_state ]
 [ print_char::ch#0 ]
 Allocated zp[1]:2 [ print_char::ch#0 ]
 Allocated zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 Allocated zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
 Allocated zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+Allocated zp[2]:9 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [4] print_char_cursor#37 = print_line_cursor#0 [ print_char_cursor#37 print_line_cursor#0 ] (  [ print_char_cursor#37 print_line_cursor#0 ] { { print_char_cursor#36 = print_char_cursor#37 } }  ) always clobbers reg byte a 
-Statement [8] print_char_cursor#38 = print_line_cursor#0 [ print_line_cursor#0 print_char_cursor#38 ] (  [ print_line_cursor#0 print_char_cursor#38 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a 
-Statement [15] if(0!=*print_str::str#4) goto print_str::@2 [ print_str::str#4 print_char_cursor#1 ] ( print_str:1 [ print_str::str#4 print_char_cursor#1 ] { }  print_str:5 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#37 } }  print_str:9 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a reg byte y 
-Statement [17] print_char::ch#0 = *print_str::str#4 [ print_str::str#4 print_char_cursor#1 print_char::ch#0 ] ( print_str:1 [ print_str::str#4 print_char_cursor#1 print_char::ch#0 ] { }  print_str:5 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 print_char::ch#0 ] { { print_char_cursor#36 = print_char_cursor#37 } }  print_str:9 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 print_char::ch#0 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a reg byte y 
-Statement [22] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#1 ] ( print_ln:3 [ print_line_cursor#0 print_char_cursor#1 ] { }  print_ln:7 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  print_ln:11 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  ) always clobbers reg byte a 
-Statement [23] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#1 ] ( print_ln:3 [ print_line_cursor#0 print_char_cursor#1 ] { }  print_ln:7 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  print_ln:11 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  ) always clobbers reg byte a 
-Statement [25] *print_char_cursor#1 = print_char::ch#0 [ print_char_cursor#1 ] ( print_str:1::print_char:18 [ print_str::str#4 print_char_cursor#1 ] { }  print_str:5::print_char:18 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#37 } }  print_str:9::print_char:18 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte y 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [9] print_char_cursor#37 = print_line_cursor#0 [ print_char_cursor#37 print_line_cursor#0 ] ( main:3 [ print_char_cursor#37 print_line_cursor#0 ] { { print_char_cursor#36 = print_char_cursor#37 } }  ) always clobbers reg byte a 
+Statement [13] print_char_cursor#38 = print_line_cursor#0 [ print_line_cursor#0 print_char_cursor#38 ] ( main:3 [ print_line_cursor#0 print_char_cursor#38 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a 
+Statement [20] if(0!=*print_str::str#4) goto print_str::@2 [ print_str::str#4 print_char_cursor#1 ] ( main:3::print_str:6 [ print_str::str#4 print_char_cursor#1 ] { }  main:3::print_str:10 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#37 } }  main:3::print_str:14 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a reg byte y 
+Statement [22] print_char::ch#0 = *print_str::str#4 [ print_str::str#4 print_char_cursor#1 print_char::ch#0 ] ( main:3::print_str:6 [ print_str::str#4 print_char_cursor#1 print_char::ch#0 ] { }  main:3::print_str:10 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 print_char::ch#0 ] { { print_char_cursor#36 = print_char_cursor#37 } }  main:3::print_str:14 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 print_char::ch#0 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a reg byte y 
+Statement [27] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#1 ] ( main:3::print_ln:8 [ print_line_cursor#0 print_char_cursor#1 ] { }  main:3::print_ln:12 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  main:3::print_ln:16 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  ) always clobbers reg byte a 
+Statement [28] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#1 ] ( main:3::print_ln:8 [ print_line_cursor#0 print_char_cursor#1 ] { }  main:3::print_ln:12 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  main:3::print_ln:16 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  ) always clobbers reg byte a 
+Statement [30] *print_char_cursor#1 = print_char::ch#0 [ print_char_cursor#1 ] ( main:3::print_str:6::print_char:23 [ print_str::str#4 print_char_cursor#1 ] { }  main:3::print_str:10::print_char:23 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#37 } }  main:3::print_str:14::print_char:23 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte y 
 Potential registers zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] : zp[2]:5 , 
 Potential registers zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] : zp[2]:3 , 
 Potential registers zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] : zp[2]:7 , 
+Potential registers zp[2]:9 [ rand_state ] : zp[2]:9 , 
 Potential registers zp[1]:2 [ print_char::ch#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 1,102: zp[1]:2 [ print_char::ch#0 ] 
-Uplift Scope [] 446.17: zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] 256.27: zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 
-Uplift Scope [print_str] 316.75: zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
+Uplift Scope [print_char] 11,002: zp[1]:2 [ print_char::ch#0 ] 
+Uplift Scope [] 4,391.17: zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] 2,503: zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 20: zp[2]:9 [ rand_state ] 
+Uplift Scope [print_str] 3,129.25: zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
 Uplift Scope [main] 
+Uplift Scope [__start] 
 
-Uplifting [print_char] best 1105 combination reg byte a [ print_char::ch#0 ] 
-Uplifting [] best 1105 combination zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 
-Uplifting [print_str] best 1105 combination zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
-Uplifting [print_ln] best 1105 combination 
-Uplifting [RADIX] best 1105 combination 
-Uplifting [main] best 1105 combination 
+Uplifting [print_char] best 1163 combination reg byte a [ print_char::ch#0 ] 
+Uplifting [] best 1163 combination zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] zp[2]:9 [ rand_state ] 
+Uplifting [print_str] best 1163 combination zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
+Uplifting [print_ln] best 1163 combination 
+Uplifting [RADIX] best 1163 combination 
+Uplifting [main] best 1163 combination 
+Uplifting [__start] best 1163 combination 
 Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 Allocated (was zp[2]:5) zp[2]:4 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
 Allocated (was zp[2]:7) zp[2]:6 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+Allocated (was zp[2]:9) zp[2]:8 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -515,37 +542,64 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 8
   .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
-    // [1] call print_str
-    // [13] phi from main to print_str [phi:main->print_str]
+    // [6] call print_str
+    // [18] phi from main to print_str [phi:main->print_str]
   print_str_from_main:
-    // [13] phi print_char_cursor#36 = print_screen#0 [phi:main->print_str#0] -- pbuz1=pbuc1 
+    // [18] phi print_char_cursor#36 = print_screen#0 [phi:main->print_str#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [13] phi print_str::str#7 = msg [phi:main->print_str#1] -- pbuz1=pbuc1 
+    // [18] phi print_str::str#7 = msg [phi:main->print_str#1] -- pbuz1=pbuc1 
     lda #<msg
     sta.z print_str.str
     lda #>msg
     sta.z print_str.str+1
     jsr print_str
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     jmp __b1
     // main::@1
   __b1:
-    // [3] call print_ln
-    // [20] phi from main::@1 to print_ln [phi:main::@1->print_ln]
+    // [8] call print_ln
+    // [25] phi from main::@1 to print_ln [phi:main::@1->print_ln]
   print_ln_from___b1:
-    // [20] phi print_line_cursor#18 = print_screen#0 [phi:main::@1->print_ln#0] -- pbuz1=pbuc1 
+    // [25] phi print_line_cursor#18 = print_screen#0 [phi:main::@1->print_ln#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
@@ -554,63 +608,63 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [4] print_char_cursor#37 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [9] print_char_cursor#37 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [5] call print_str
-    // [13] phi from main::@2 to print_str [phi:main::@2->print_str]
+    // [10] call print_str
+    // [18] phi from main::@2 to print_str [phi:main::@2->print_str]
   print_str_from___b2:
-    // [13] phi print_char_cursor#36 = print_char_cursor#37 [phi:main::@2->print_str#0] -- register_copy 
-    // [13] phi print_str::str#7 = msg2 [phi:main::@2->print_str#1] -- pbuz1=pbuc1 
+    // [18] phi print_char_cursor#36 = print_char_cursor#37 [phi:main::@2->print_str#0] -- register_copy 
+    // [18] phi print_str::str#7 = msg2 [phi:main::@2->print_str#1] -- pbuz1=pbuc1 
     lda #<msg2
     sta.z print_str.str
     lda #>msg2
     sta.z print_str.str+1
     jsr print_str
-    // [6] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [11] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
   __b3_from___b2:
     jmp __b3
     // main::@3
   __b3:
-    // [7] call print_ln
-    // [20] phi from main::@3 to print_ln [phi:main::@3->print_ln]
+    // [12] call print_ln
+    // [25] phi from main::@3 to print_ln [phi:main::@3->print_ln]
   print_ln_from___b3:
-    // [20] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@3->print_ln#0] -- register_copy 
+    // [25] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@3->print_ln#0] -- register_copy 
     jsr print_ln
     jmp __b4
     // main::@4
   __b4:
-    // [8] print_char_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [13] print_char_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [9] call print_str
-    // [13] phi from main::@4 to print_str [phi:main::@4->print_str]
+    // [14] call print_str
+    // [18] phi from main::@4 to print_str [phi:main::@4->print_str]
   print_str_from___b4:
-    // [13] phi print_char_cursor#36 = print_char_cursor#38 [phi:main::@4->print_str#0] -- register_copy 
-    // [13] phi print_str::str#7 = msg3 [phi:main::@4->print_str#1] -- pbuz1=pbuc1 
+    // [18] phi print_char_cursor#36 = print_char_cursor#38 [phi:main::@4->print_str#0] -- register_copy 
+    // [18] phi print_str::str#7 = msg3 [phi:main::@4->print_str#1] -- pbuz1=pbuc1 
     lda #<msg3
     sta.z print_str.str
     lda #>msg3
     sta.z print_str.str+1
     jsr print_str
-    // [10] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [15] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
   __b5_from___b4:
     jmp __b5
     // main::@5
   __b5:
-    // [11] call print_ln
-    // [20] phi from main::@5 to print_ln [phi:main::@5->print_ln]
+    // [16] call print_ln
+    // [25] phi from main::@5 to print_ln [phi:main::@5->print_ln]
   print_ln_from___b5:
-    // [20] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@5->print_ln#0] -- register_copy 
+    // [25] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@5->print_ln#0] -- register_copy 
     jsr print_ln
     jmp __breturn
     // main::@return
   __breturn:
-    // [12] return 
+    // [17] return 
     rts
 }
   // print_str
@@ -618,15 +672,15 @@ main: {
 // void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
-    // [14] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
+    // [19] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   __b1_from_print_str:
   __b1_from___b3:
-    // [14] phi print_char_cursor#1 = print_char_cursor#36 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
-    // [14] phi print_str::str#4 = print_str::str#7 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
+    // [19] phi print_char_cursor#1 = print_char_cursor#36 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
+    // [19] phi print_str::str#4 = print_str::str#7 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
     jmp __b1
     // print_str::@1
   __b1:
-    // [15] if(0!=*print_str::str#4) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
+    // [20] if(0!=*print_str::str#4) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
     lda (str),y
     cmp #0
@@ -634,19 +688,19 @@ print_str: {
     jmp __breturn
     // print_str::@return
   __breturn:
-    // [16] return 
+    // [21] return 
     rts
     // print_str::@2
   __b2:
-    // [17] print_char::ch#0 = *print_str::str#4 -- vbuaa=_deref_pbuz1 
+    // [22] print_char::ch#0 = *print_str::str#4 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (str),y
-    // [18] call print_char
+    // [23] call print_char
     jsr print_char
     jmp __b3
     // print_str::@3
   __b3:
-    // [19] print_str::str#0 = ++ print_str::str#4 -- pbuz1=_inc_pbuz1 
+    // [24] print_str::str#0 = ++ print_str::str#4 -- pbuz1=_inc_pbuz1 
     inc.z str
     bne !+
     inc.z str+1
@@ -656,14 +710,14 @@ print_str: {
   // print_ln
 // Print a newline
 print_ln: {
-    // [21] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [26] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
-    // [21] phi print_line_cursor#9 = print_line_cursor#18 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [26] phi print_line_cursor#9 = print_line_cursor#18 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     jmp __b1
     // print_ln::@1
   __b1:
-    // [22] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [27] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -671,7 +725,7 @@ print_ln: {
     bcc !+
     inc.z print_line_cursor+1
   !:
-    // [23] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [28] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1_from___b1
@@ -683,17 +737,17 @@ print_ln: {
     jmp __breturn
     // print_ln::@return
   __breturn:
-    // [24] return 
+    // [29] return 
     rts
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [25] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
+    // [30] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [26] print_char_cursor#21 = ++ print_char_cursor#1 -- pbuz1=_inc_pbuz1 
+    // [31] print_char_cursor#21 = ++ print_char_cursor#1 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -701,7 +755,7 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [27] return 
+    // [32] return 
     rts
 }
   // File Data
@@ -714,6 +768,9 @@ print_char: {
   .byte 0
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __b3
@@ -730,6 +787,8 @@ Succesful ASM optimization Pass5NextJumpElimination
 Replacing label __b1_from___b3 with __b1
 Replacing label __b1_from___b1 with __b1
 Replacing label __b1_from___b1 with __b1
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b1_from_main:
 Removing instruction print_ln_from___b1:
 Removing instruction __b3_from___b2:
@@ -741,6 +800,9 @@ Removing instruction __b1_from___b3:
 Removing instruction __b1_from_print_ln:
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction print_str_from_main:
 Removing instruction __b1:
 Removing instruction __b2:
@@ -761,40 +823,43 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+void __start()
 void main()
 __constant char msg[] = "hello world! "
 __constant char msg2[] = "hello c64! "
 __constant char msg3[] = "hello 2017! "
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 1102.0
+char print_char::ch#0 // reg byte a 11002.0
 char *print_char_cursor
-char *print_char_cursor#1 // print_char_cursor zp[2]:2 147.66666666666669
-char *print_char_cursor#21 // print_char_cursor zp[2]:2 275.5
-char *print_char_cursor#36 // print_char_cursor zp[2]:2 15.0
-char *print_char_cursor#37 // print_char_cursor zp[2]:2 4.0
-char *print_char_cursor#38 // print_char_cursor zp[2]:2 4.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:2 1473.6666666666667
+char *print_char_cursor#21 // print_char_cursor zp[2]:2 2750.5
+char *print_char_cursor#36 // print_char_cursor zp[2]:2 123.0
+char *print_char_cursor#37 // print_char_cursor zp[2]:2 22.0
+char *print_char_cursor#38 // print_char_cursor zp[2]:2 22.0
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:6 28.272727272727273
-char *print_line_cursor#18 // print_line_cursor zp[2]:6 15.0
-char *print_line_cursor#9 // print_line_cursor zp[2]:6 213.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:6 277.0
+char *print_line_cursor#18 // print_line_cursor zp[2]:6 123.0
+char *print_line_cursor#9 // print_line_cursor zp[2]:6 2103.0
 void print_ln()
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // str zp[2]:4 202.0
-char *print_str::str#4 // str zp[2]:4 103.75
-char *print_str::str#7 // str zp[2]:4 11.0
+char *print_str::str#0 // str zp[2]:4 2002.0
+char *print_str::str#4 // str zp[2]:4 1026.25
+char *print_str::str#7 // str zp[2]:4 101.0
+__loadstore volatile unsigned int rand_state // zp[2]:8 20.0
 
 zp[2]:4 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
 zp[2]:2 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 zp[2]:6 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+zp[2]:8 [ rand_state ]
 reg byte a [ print_char::ch#0 ]
 
 
 FINAL ASSEMBLER
-Score: 934
+Score: 956
 
   // File Comments
 /// @file
@@ -809,88 +874,108 @@ Score: 934
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 8
   .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     // print_str(msg)
-    // [1] call print_str
-    // [13] phi from main to print_str [phi:main->print_str]
-    // [13] phi print_char_cursor#36 = print_screen#0 [phi:main->print_str#0] -- pbuz1=pbuc1 
+    // [6] call print_str
+    // [18] phi from main to print_str [phi:main->print_str]
+    // [18] phi print_char_cursor#36 = print_screen#0 [phi:main->print_str#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [13] phi print_str::str#7 = msg [phi:main->print_str#1] -- pbuz1=pbuc1 
+    // [18] phi print_str::str#7 = msg [phi:main->print_str#1] -- pbuz1=pbuc1 
     lda #<msg
     sta.z print_str.str
     lda #>msg
     sta.z print_str.str+1
     jsr print_str
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
     // print_ln()
-    // [3] call print_ln
-    // [20] phi from main::@1 to print_ln [phi:main::@1->print_ln]
-    // [20] phi print_line_cursor#18 = print_screen#0 [phi:main::@1->print_ln#0] -- pbuz1=pbuc1 
+    // [8] call print_ln
+    // [25] phi from main::@1 to print_ln [phi:main::@1->print_ln]
+    // [25] phi print_line_cursor#18 = print_screen#0 [phi:main::@1->print_ln#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
     jsr print_ln
     // main::@2
-    // [4] print_char_cursor#37 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [9] print_char_cursor#37 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
     // print_str(msg2)
-    // [5] call print_str
-    // [13] phi from main::@2 to print_str [phi:main::@2->print_str]
-    // [13] phi print_char_cursor#36 = print_char_cursor#37 [phi:main::@2->print_str#0] -- register_copy 
-    // [13] phi print_str::str#7 = msg2 [phi:main::@2->print_str#1] -- pbuz1=pbuc1 
+    // [10] call print_str
+    // [18] phi from main::@2 to print_str [phi:main::@2->print_str]
+    // [18] phi print_char_cursor#36 = print_char_cursor#37 [phi:main::@2->print_str#0] -- register_copy 
+    // [18] phi print_str::str#7 = msg2 [phi:main::@2->print_str#1] -- pbuz1=pbuc1 
     lda #<msg2
     sta.z print_str.str
     lda #>msg2
     sta.z print_str.str+1
     jsr print_str
-    // [6] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [11] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
     // main::@3
     // print_ln()
-    // [7] call print_ln
-    // [20] phi from main::@3 to print_ln [phi:main::@3->print_ln]
-    // [20] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@3->print_ln#0] -- register_copy 
+    // [12] call print_ln
+    // [25] phi from main::@3 to print_ln [phi:main::@3->print_ln]
+    // [25] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@3->print_ln#0] -- register_copy 
     jsr print_ln
     // main::@4
-    // [8] print_char_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [13] print_char_cursor#38 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
     // print_str(msg3)
-    // [9] call print_str
-    // [13] phi from main::@4 to print_str [phi:main::@4->print_str]
-    // [13] phi print_char_cursor#36 = print_char_cursor#38 [phi:main::@4->print_str#0] -- register_copy 
-    // [13] phi print_str::str#7 = msg3 [phi:main::@4->print_str#1] -- pbuz1=pbuc1 
+    // [14] call print_str
+    // [18] phi from main::@4 to print_str [phi:main::@4->print_str]
+    // [18] phi print_char_cursor#36 = print_char_cursor#38 [phi:main::@4->print_str#0] -- register_copy 
+    // [18] phi print_str::str#7 = msg3 [phi:main::@4->print_str#1] -- pbuz1=pbuc1 
     lda #<msg3
     sta.z print_str.str
     lda #>msg3
     sta.z print_str.str+1
     jsr print_str
-    // [10] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [15] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
     // main::@5
     // print_ln()
-    // [11] call print_ln
-    // [20] phi from main::@5 to print_ln [phi:main::@5->print_ln]
-    // [20] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@5->print_ln#0] -- register_copy 
+    // [16] call print_ln
+    // [25] phi from main::@5 to print_ln [phi:main::@5->print_ln]
+    // [25] phi print_line_cursor#18 = print_line_cursor#0 [phi:main::@5->print_ln#0] -- register_copy 
     jsr print_ln
     // main::@return
     // }
-    // [12] return 
+    // [17] return 
     rts
 }
   // print_str
@@ -898,32 +983,32 @@ main: {
 // void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
-    // [14] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
-    // [14] phi print_char_cursor#1 = print_char_cursor#36 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
-    // [14] phi print_str::str#4 = print_str::str#7 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
+    // [19] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
+    // [19] phi print_char_cursor#1 = print_char_cursor#36 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
+    // [19] phi print_str::str#4 = print_str::str#7 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
     // print_str::@1
   __b1:
     // while(*str)
-    // [15] if(0!=*print_str::str#4) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
+    // [20] if(0!=*print_str::str#4) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
     lda (str),y
     cmp #0
     bne __b2
     // print_str::@return
     // }
-    // [16] return 
+    // [21] return 
     rts
     // print_str::@2
   __b2:
     // print_char(*(str++))
-    // [17] print_char::ch#0 = *print_str::str#4 -- vbuaa=_deref_pbuz1 
+    // [22] print_char::ch#0 = *print_str::str#4 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (str),y
-    // [18] call print_char
+    // [23] call print_char
     jsr print_char
     // print_str::@3
     // print_char(*(str++));
-    // [19] print_str::str#0 = ++ print_str::str#4 -- pbuz1=_inc_pbuz1 
+    // [24] print_str::str#0 = ++ print_str::str#4 -- pbuz1=_inc_pbuz1 
     inc.z str
     bne !+
     inc.z str+1
@@ -933,12 +1018,12 @@ print_str: {
   // print_ln
 // Print a newline
 print_ln: {
-    // [21] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
-    // [21] phi print_line_cursor#9 = print_line_cursor#18 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [26] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [26] phi print_line_cursor#9 = print_line_cursor#18 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
     // print_line_cursor + 0x28
-    // [22] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [27] print_line_cursor#0 = print_line_cursor#9 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -947,7 +1032,7 @@ print_ln: {
     inc.z print_line_cursor+1
   !:
     // while (print_line_cursor<print_char_cursor)
-    // [23] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [28] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1
@@ -958,7 +1043,7 @@ print_ln: {
   !:
     // print_ln::@return
     // }
-    // [24] return 
+    // [29] return 
     rts
 }
   // print_char
@@ -966,18 +1051,18 @@ print_ln: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [25] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
+    // [30] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [26] print_char_cursor#21 = ++ print_char_cursor#1 -- pbuz1=_inc_pbuz1 
+    // [31] print_char_cursor#21 = ++ print_char_cursor#1 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [27] return 
+    // [32] return 
     rts
 }
   // File Data

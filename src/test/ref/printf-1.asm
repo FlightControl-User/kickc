@@ -14,6 +14,8 @@
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // The random state variable
+  .label rand_state = $1c
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $e
@@ -25,8 +27,12 @@
   .label conio_line_color = 9
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // __ma char conio_cursor_x = 0
-    lda #0
     sta.z conio_cursor_x
     // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
@@ -317,12 +323,12 @@ clrscr: {
 }
 // Print a string value using a specific format
 // Handles justification and min length 
-// void printf_string(void (*putc)(char), __zp($f) char *str, char format_min_length, __zp($1c) char format_justify_left)
+// void printf_string(void (*putc)(char), __zp($f) char *str, char format_min_length, __zp($1e) char format_justify_left)
 printf_string: {
     .label __9 = $11
     .label padding = $1b
     .label str = $f
-    .label format_justify_left = $1c
+    .label format_justify_left = $1e
     // strlen(str)
     lda.z str
     sta.z strlen.str

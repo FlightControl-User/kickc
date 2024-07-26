@@ -421,6 +421,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#0 = (char *)$400
   print_line_cursor#9 = print_screen#0
   print_char_cursor#19 = print_line_cursor#9
@@ -758,6 +759,7 @@ char print_uchar::b#0
 char print_uchar::b#1
 char print_uchar::b#2
 char print_uchar::b#3
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#2
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#12 + $28
@@ -940,17 +942,10 @@ Eliminating unused variable print_points::pointXpos1_return#0 and assignment [49
 Eliminating unused variable print_points::pointYpos1_return#0 and assignment [53] print_points::pointYpos1_return#0 = print_points::point#0 + 1
 Eliminating unused constant memset::return#0
 Successful SSA optimization PassNEliminateUnusedVars
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
-Adding number conversion cast (unumber) NUM_POINTS-1+1 in [41] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1
-Adding number conversion cast (unumber) 1 in [41] if(init_points::i#1!=(unumber)NUM_POINTS-1+1) goto init_points::@1
-Adding number conversion cast (unumber) NUM_POINTS-1+1 in [54] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@1
-Adding number conversion cast (unumber) 1 in [54] if(print_points::i#1!=(unumber)NUM_POINTS-1+1) goto print_points::@1
+Adding number conversion cast (unumber) NUM_POINTS-1+1 in if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1
+Adding number conversion cast (unumber) 1 in if(init_points::i#1!=(unumber)NUM_POINTS-1+1) goto init_points::@1
+Adding number conversion cast (unumber) NUM_POINTS-1+1 in if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@1
+Adding number conversion cast (unumber) 1 in if(print_points::i#1!=(unumber)NUM_POINTS-1+1) goto print_points::@1
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast NUM_POINTS-1+(unumber)1
 Simplifying constant integer cast 1
@@ -990,6 +985,9 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting print_ln::@3(between print_ln::@1 and print_ln::@1)
 Added new block during phi lifting init_points::@5(between init_points::@4 and init_points::@1)
 Added new block during phi lifting print_points::@10(between print_points::@9 and print_points::@1)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
@@ -1020,33 +1018,35 @@ Adding NOP phi() at start of memset
 Adding NOP phi() at start of memset::@2
 Adding NOP phi() at start of memset::@1
 CALL GRAPH
-Calls in [main] to init_points:1 print_points:3 
-Calls in [print_points] to print_cls:26 print_uchar:38 print_str:40 print_uchar:47 print_ln:49 
-Calls in [print_cls] to memset:57 
-Calls in [print_uchar] to print_char:65 print_char:70 
-Calls in [print_str] to print_char:80 
+Calls in [__start] to main:3 
+Calls in [main] to init_points:7 print_points:9 
+Calls in [print_points] to print_cls:32 print_uchar:44 print_str:46 print_uchar:53 print_ln:55 
+Calls in [print_cls] to memset:63 
+Calls in [print_uchar] to print_char:71 print_char:76 
+Calls in [print_str] to print_char:86 
 
 Created 12 initial phi equivalence classes
-Coalesced [23] init_points::i#12 = init_points::i#1
-Coalesced [24] init_points::pos#13 = init_points::pos#2
-Coalesced [36] print_uchar::b#4 = print_uchar::b#0
-Coalesced [37] print_char_cursor#61 = print_char_cursor#48
-Coalesced [45] print_uchar::b#5 = print_uchar::b#1
-Coalesced [46] print_char_cursor#62 = print_char_cursor#30
-Coalesced [53] print_points::i#16 = print_points::i#1
-Not coalescing [54] print_char_cursor#66 = print_line_cursor#0
-Coalesced [55] print_line_cursor#43 = print_line_cursor#0
-Coalesced [63] print_char::ch#5 = print_char::ch#1
-Coalesced [64] print_char_cursor#64 = print_char_cursor#45
-Coalesced [68] print_char::ch#6 = print_char::ch#2
-Coalesced (already) [69] print_char_cursor#65 = print_char_cursor#30
-Coalesced [78] print_char::ch#4 = print_char::ch#0
-Coalesced (already) [79] print_char_cursor#63 = print_char_cursor#30
-Coalesced [82] print_str::str#6 = print_str::str#0
-Coalesced [83] print_line_cursor#41 = print_line_cursor#26
-Coalesced (already) [89] print_line_cursor#42 = print_line_cursor#0
-Coalesced [98] memset::dst#4 = memset::dst#1
+Coalesced [29] init_points::i#12 = init_points::i#1
+Coalesced [30] init_points::pos#13 = init_points::pos#2
+Coalesced [42] print_uchar::b#4 = print_uchar::b#0
+Coalesced [43] print_char_cursor#61 = print_char_cursor#48
+Coalesced [51] print_uchar::b#5 = print_uchar::b#1
+Coalesced [52] print_char_cursor#62 = print_char_cursor#30
+Coalesced [59] print_points::i#16 = print_points::i#1
+Not coalescing [60] print_char_cursor#66 = print_line_cursor#0
+Coalesced [61] print_line_cursor#43 = print_line_cursor#0
+Coalesced [69] print_char::ch#5 = print_char::ch#1
+Coalesced [70] print_char_cursor#64 = print_char_cursor#45
+Coalesced [74] print_char::ch#6 = print_char::ch#2
+Coalesced (already) [75] print_char_cursor#65 = print_char_cursor#30
+Coalesced [84] print_char::ch#4 = print_char::ch#0
+Coalesced (already) [85] print_char_cursor#63 = print_char_cursor#30
+Coalesced [88] print_str::str#6 = print_str::str#0
+Coalesced [89] print_line_cursor#41 = print_line_cursor#26
+Coalesced (already) [95] print_line_cursor#42 = print_line_cursor#0
+Coalesced [104] memset::dst#4 = memset::dst#1
 Coalesced down to 9 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@2
 Culled Empty Block label init_points::getPoint1_@return
 Culled Empty Block label init_points::@2
@@ -1075,6 +1075,8 @@ Renumbering block print_points::@6 to print_points::@4
 Renumbering block print_points::@8 to print_points::@5
 Renumbering block print_points::@9 to print_points::@6
 Renumbering block print_points::@10 to print_points::@7
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of init_points
@@ -1092,239 +1094,255 @@ Adding NOP phi() at start of memset
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call init_points
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call init_points
   to:main::@1
 main::@1: scope:[main]  from main
-  [2] phi()
-  [3] call print_points
+  [7] phi()
+  [8] call print_points
   to:main::@return
 main::@return: scope:[main]  from main::@1
-  [4] return 
+  [9] return 
   to:@return
 
 void init_points()
 init_points: scope:[init_points]  from main
-  [5] phi()
+  [10] phi()
   to:init_points::@1
 init_points::@1: scope:[init_points]  from init_points init_points::@3
-  [6] init_points::pos#10 = phi( init_points/$a, init_points::@3/init_points::pos#2 )
-  [6] init_points::i#10 = phi( init_points/0, init_points::@3/init_points::i#1 )
+  [11] init_points::pos#10 = phi( init_points/$a, init_points::@3/init_points::pos#2 )
+  [11] init_points::i#10 = phi( init_points/0, init_points::@3/init_points::i#1 )
   to:init_points::getPoint1
 init_points::getPoint1: scope:[init_points]  from init_points::@1
-  [7] init_points::getPoint1_$0 = init_points::i#10 << 1
-  [8] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0
+  [12] init_points::getPoint1_$0 = init_points::i#10 << 1
+  [13] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0
   to:init_points::pointXpos1
 init_points::pointXpos1: scope:[init_points]  from init_points::getPoint1
-  [9] phi()
+  [14] phi()
   to:init_points::@2
 init_points::@2: scope:[init_points]  from init_points::pointXpos1
-  [10] points[init_points::getPoint1_$0] = init_points::pos#10
-  [11] init_points::pos#1 = init_points::pos#10 + $a
+  [15] points[init_points::getPoint1_$0] = init_points::pos#10
+  [16] init_points::pos#1 = init_points::pos#10 + $a
   to:init_points::pointYpos1
 init_points::pointYpos1: scope:[init_points]  from init_points::@2
-  [12] phi()
+  [17] phi()
   to:init_points::@3
 init_points::@3: scope:[init_points]  from init_points::pointYpos1
-  [13] init_points::getPoint1_return#0[1] = init_points::pos#1
-  [14] init_points::pos#2 = init_points::pos#1 + $a
-  [15] init_points::i#1 = ++ init_points::i#10
-  [16] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1
+  [18] init_points::getPoint1_return#0[1] = init_points::pos#1
+  [19] init_points::pos#2 = init_points::pos#1 + $a
+  [20] init_points::i#1 = ++ init_points::i#10
+  [21] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1
   to:init_points::@return
 init_points::@return: scope:[init_points]  from init_points::@3
-  [17] return 
+  [22] return 
   to:@return
 
 void print_points()
 print_points: scope:[print_points]  from main::@1
-  [18] phi()
-  [19] call print_cls
+  [23] phi()
+  [24] call print_cls
   to:print_points::@1
 print_points::@1: scope:[print_points]  from print_points print_points::@7
-  [20] print_line_cursor#26 = phi( print_points/print_screen#0, print_points::@7/print_line_cursor#0 )
-  [20] print_char_cursor#48 = phi( print_points/print_screen#0, print_points::@7/print_char_cursor#66 )
-  [20] print_points::i#10 = phi( print_points/0, print_points::@7/print_points::i#1 )
+  [25] print_line_cursor#26 = phi( print_points/print_screen#0, print_points::@7/print_line_cursor#0 )
+  [25] print_char_cursor#48 = phi( print_points/print_screen#0, print_points::@7/print_char_cursor#66 )
+  [25] print_points::i#10 = phi( print_points/0, print_points::@7/print_points::i#1 )
   to:print_points::getPoint1
 print_points::getPoint1: scope:[print_points]  from print_points::@1
-  [21] print_points::getPoint1_$0 = print_points::i#10 << 1
-  [22] print_points::point#0 = points + print_points::getPoint1_$0
+  [26] print_points::getPoint1_$0 = print_points::i#10 << 1
+  [27] print_points::point#0 = points + print_points::getPoint1_$0
   to:print_points::pointXpos1
 print_points::pointXpos1: scope:[print_points]  from print_points::getPoint1
-  [23] phi()
+  [28] phi()
   to:print_points::@2
 print_points::@2: scope:[print_points]  from print_points::pointXpos1
-  [24] print_uchar::b#0 = points[print_points::getPoint1_$0]
-  [25] call print_uchar
+  [29] print_uchar::b#0 = points[print_points::getPoint1_$0]
+  [30] call print_uchar
   to:print_points::@4
 print_points::@4: scope:[print_points]  from print_points::@2
-  [26] phi()
-  [27] call print_str
+  [31] phi()
+  [32] call print_str
   to:print_points::pointYpos1
 print_points::pointYpos1: scope:[print_points]  from print_points::@4
-  [28] phi()
+  [33] phi()
   to:print_points::@3
 print_points::@3: scope:[print_points]  from print_points::pointYpos1
-  [29] print_uchar::b#1 = print_points::point#0[1]
-  [30] call print_uchar
+  [34] print_uchar::b#1 = print_points::point#0[1]
+  [35] call print_uchar
   to:print_points::@5
 print_points::@5: scope:[print_points]  from print_points::@3
-  [31] phi()
-  [32] call print_ln
+  [36] phi()
+  [37] call print_ln
   to:print_points::@6
 print_points::@6: scope:[print_points]  from print_points::@5
-  [33] print_points::i#1 = ++ print_points::i#10
-  [34] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@7
+  [38] print_points::i#1 = ++ print_points::i#10
+  [39] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@7
   to:print_points::@return
 print_points::@return: scope:[print_points]  from print_points::@6
-  [35] return 
+  [40] return 
   to:@return
 print_points::@7: scope:[print_points]  from print_points::@6
-  [36] print_char_cursor#66 = print_line_cursor#0
+  [41] print_char_cursor#66 = print_line_cursor#0
   to:print_points::@1
 
 void print_cls()
 print_cls: scope:[print_cls]  from print_points
-  [37] phi()
-  [38] call memset
+  [42] phi()
+  [43] call memset
   to:print_cls::@return
 print_cls::@return: scope:[print_cls]  from print_cls
-  [39] return 
+  [44] return 
   to:@return
 
 void print_uchar(char b)
 print_uchar: scope:[print_uchar]  from print_points::@2 print_points::@3
-  [40] print_char_cursor#45 = phi( print_points::@2/print_char_cursor#48, print_points::@3/print_char_cursor#30 )
-  [40] print_uchar::b#2 = phi( print_points::@2/print_uchar::b#0, print_points::@3/print_uchar::b#1 )
-  [41] print_uchar::$0 = print_uchar::b#2 >> 4
-  [42] print_char::ch#1 = print_hextab[print_uchar::$0]
-  [43] call print_char
+  [45] print_char_cursor#45 = phi( print_points::@2/print_char_cursor#48, print_points::@3/print_char_cursor#30 )
+  [45] print_uchar::b#2 = phi( print_points::@2/print_uchar::b#0, print_points::@3/print_uchar::b#1 )
+  [46] print_uchar::$0 = print_uchar::b#2 >> 4
+  [47] print_char::ch#1 = print_hextab[print_uchar::$0]
+  [48] call print_char
   to:print_uchar::@1
 print_uchar::@1: scope:[print_uchar]  from print_uchar
-  [44] print_uchar::$2 = print_uchar::b#2 & $f
-  [45] print_char::ch#2 = print_hextab[print_uchar::$2]
-  [46] call print_char
+  [49] print_uchar::$2 = print_uchar::b#2 & $f
+  [50] print_char::ch#2 = print_hextab[print_uchar::$2]
+  [51] call print_char
   to:print_uchar::@return
 print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
-  [47] return 
+  [52] return 
   to:@return
 
 void print_str(char *str)
 print_str: scope:[print_str]  from print_points::@4
-  [48] phi()
+  [53] phi()
   to:print_str::@1
 print_str::@1: scope:[print_str]  from print_str print_str::@3
-  [49] print_str::str#2 = phi( print_str/print_points::str, print_str::@3/print_str::str#0 )
-  [50] if(0!=*print_str::str#2) goto print_str::@2
+  [54] print_str::str#2 = phi( print_str/print_points::str, print_str::@3/print_str::str#0 )
+  [55] if(0!=*print_str::str#2) goto print_str::@2
   to:print_str::@return
 print_str::@return: scope:[print_str]  from print_str::@1
-  [51] return 
+  [56] return 
   to:@return
 print_str::@2: scope:[print_str]  from print_str::@1
-  [52] print_char::ch#0 = *print_str::str#2
-  [53] call print_char
+  [57] print_char::ch#0 = *print_str::str#2
+  [58] call print_char
   to:print_str::@3
 print_str::@3: scope:[print_str]  from print_str::@2
-  [54] print_str::str#0 = ++ print_str::str#2
+  [59] print_str::str#0 = ++ print_str::str#2
   to:print_str::@1
 
 void print_ln()
 print_ln: scope:[print_ln]  from print_points::@5
-  [55] phi()
+  [60] phi()
   to:print_ln::@1
 print_ln::@1: scope:[print_ln]  from print_ln print_ln::@1
-  [56] print_line_cursor#12 = phi( print_ln/print_line_cursor#26, print_ln::@1/print_line_cursor#0 )
-  [57] print_line_cursor#0 = print_line_cursor#12 + $28
-  [58] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1
+  [61] print_line_cursor#12 = phi( print_ln/print_line_cursor#26, print_ln::@1/print_line_cursor#0 )
+  [62] print_line_cursor#0 = print_line_cursor#12 + $28
+  [63] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1
   to:print_ln::@return
 print_ln::@return: scope:[print_ln]  from print_ln::@1
-  [59] return 
+  [64] return 
   to:@return
 
 void * memset(void *str , char c , unsigned int num)
 memset: scope:[memset]  from print_cls
-  [60] phi()
+  [65] phi()
   to:memset::@1
 memset::@1: scope:[memset]  from memset memset::@2
-  [61] memset::dst#2 = phi( memset/(char *)memset::str#0, memset::@2/memset::dst#1 )
-  [62] if(memset::dst#2!=memset::end#0) goto memset::@2
+  [66] memset::dst#2 = phi( memset/(char *)memset::str#0, memset::@2/memset::dst#1 )
+  [67] if(memset::dst#2!=memset::end#0) goto memset::@2
   to:memset::@return
 memset::@return: scope:[memset]  from memset::@1
-  [63] return 
+  [68] return 
   to:@return
 memset::@2: scope:[memset]  from memset::@1
-  [64] *memset::dst#2 = memset::c#0
-  [65] memset::dst#1 = ++ memset::dst#2
+  [69] *memset::dst#2 = memset::c#0
+  [70] memset::dst#1 = ++ memset::dst#2
   to:memset::@1
 
 void print_char(char ch)
 print_char: scope:[print_char]  from print_str::@2 print_uchar print_uchar::@1
-  [66] print_char_cursor#29 = phi( print_str::@2/print_char_cursor#30, print_uchar/print_char_cursor#45, print_uchar::@1/print_char_cursor#30 )
-  [66] print_char::ch#3 = phi( print_str::@2/print_char::ch#0, print_uchar/print_char::ch#1, print_uchar::@1/print_char::ch#2 )
-  [67] *print_char_cursor#29 = print_char::ch#3
-  [68] print_char_cursor#30 = ++ print_char_cursor#29
+  [71] print_char_cursor#29 = phi( print_str::@2/print_char_cursor#30, print_uchar/print_char_cursor#45, print_uchar::@1/print_char_cursor#30 )
+  [71] print_char::ch#3 = phi( print_str::@2/print_char::ch#0, print_uchar/print_char::ch#1, print_uchar::@1/print_char::ch#2 )
+  [72] *print_char_cursor#29 = print_char::ch#3
+  [73] print_char_cursor#30 = ++ print_char_cursor#29
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [69] return 
+  [74] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 void init_points()
-char init_points::getPoint1_$0 // 101.0
+char init_points::getPoint1_$0 // 1001.0
 char init_points::getPoint1_idx
 char *init_points::getPoint1_return
-char *init_points::getPoint1_return#0 // 40.4
+char *init_points::getPoint1_return#0 // 400.4
 char init_points::i
-char init_points::i#1 // 151.5
-char init_points::i#10 // 33.666666666666664
+char init_points::i#1 // 1501.5
+char init_points::i#10 // 333.6666666666667
 char *init_points::point
 char *init_points::pointXpos1_point
 char *init_points::pointXpos1_return
 char *init_points::pointYpos1_point
 char *init_points::pointYpos1_return
 char init_points::pos
-char init_points::pos#1 // 101.0
-char init_points::pos#10 // 60.599999999999994
-char init_points::pos#2 // 67.33333333333333
+char init_points::pos#1 // 1001.0
+char init_points::pos#10 // 600.5999999999999
+char init_points::pos#2 // 667.3333333333334
 void main()
 void * memset(void *str , char c , unsigned int num)
 char memset::c
 char *memset::dst
-char *memset::dst#1 // 20002.0
-char *memset::dst#2 // 13334.666666666666
+char *memset::dst#1 // 200002.0
+char *memset::dst#2 // 133334.66666666666
 char *memset::end
 unsigned int memset::num
 void *memset::return
 void *memset::str
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // 200002.0
-char print_char::ch#1 // 2002.0
-char print_char::ch#2 // 2002.0
-char print_char::ch#3 // 1102004.0
+char print_char::ch#0 // 2000002.0
+char print_char::ch#1 // 20002.0
+char print_char::ch#2 // 20002.0
+char print_char::ch#3 // 1.1020004E7
 char *print_char_cursor
-char *print_char_cursor#29 // 1051002.5
-char *print_char_cursor#30 // 48044.2
-char *print_char_cursor#45 // 401.0
-char *print_char_cursor#48 // 40.4
-char *print_char_cursor#66 // 202.0
+char *print_char_cursor#29 // 1.05100025E7
+char *print_char_cursor#30 // 480440.19999999995
+char *print_char_cursor#45 // 4001.0
+char *print_char_cursor#48 // 400.4
+char *print_char_cursor#66 // 2002.0
 void print_cls()
 char *print_line_cursor
-char *print_line_cursor#0 // 42886.42857142857
-char *print_line_cursor#12 // 201003.0
-char *print_line_cursor#26 // 84.76923076923077
+char *print_line_cursor#0 // 428857.85714285716
+char *print_line_cursor#12 // 2010003.0
+char *print_line_cursor#26 // 846.3076923076923
 void print_ln()
 void print_points()
-char print_points::getPoint1_$0 // 101.0
+char print_points::getPoint1_$0 // 1001.0
 char print_points::getPoint1_idx
 char *print_points::getPoint1_return
 char print_points::i
-char print_points::i#1 // 101.0
-char print_points::i#10 // 23.307692307692307
+char print_points::i#1 // 1001.0
+char print_points::i#10 // 231.0
 char *print_points::point
-char *print_points::point#0 // 28.857142857142858
+char *print_points::point#0 // 286.0
 char *print_points::pointXpos1_point
 char *print_points::pointXpos1_return
 char *print_points::pointYpos1_point
@@ -1332,15 +1350,16 @@ char *print_points::pointYpos1_return
 char *print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // 200002.0
-char *print_str::str#2 // 100001.0
+char *print_str::str#0 // 2000002.0
+char *print_str::str#2 // 1000001.0
 void print_uchar(char b)
-char print_uchar::$0 // 2002.0
-char print_uchar::$2 // 2002.0
+char print_uchar::$0 // 20002.0
+char print_uchar::$2 // 20002.0
 char print_uchar::b
-char print_uchar::b#0 // 202.0
-char print_uchar::b#1 // 202.0
-char print_uchar::b#2 // 551.0
+char print_uchar::b#0 // 2002.0
+char print_uchar::b#1 // 2002.0
+char print_uchar::b#2 // 5501.0
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ init_points::i#10 init_points::i#1 ]
@@ -1352,6 +1371,7 @@ Initial phi equivalence classes
 [ memset::dst#2 memset::dst#1 ]
 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ]
 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable init_points::getPoint1_$0 to live range equivalence class [ init_points::getPoint1_$0 ]
 Added variable init_points::getPoint1_return#0 to live range equivalence class [ init_points::getPoint1_return#0 ]
 Added variable init_points::pos#1 to live range equivalence class [ init_points::pos#1 ]
@@ -1369,6 +1389,7 @@ Complete equivalence classes
 [ memset::dst#2 memset::dst#1 ]
 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ]
 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ]
+[ rand_state ]
 [ init_points::getPoint1_$0 ]
 [ init_points::getPoint1_return#0 ]
 [ init_points::pos#1 ]
@@ -1392,53 +1413,56 @@ Allocated zp[1]:18 [ init_points::pos#1 ]
 Allocated zp[1]:19 [ print_points::getPoint1_$0 ]
 Allocated zp[2]:20 [ init_points::getPoint1_return#0 ]
 Allocated zp[2]:22 [ print_points::point#0 ]
+Allocated zp[2]:24 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [7] init_points::getPoint1_$0 = init_points::i#10 << 1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] ( init_points:1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [12] init_points::getPoint1_$0 = init_points::i#10 << 1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:14 [ init_points::i#10 init_points::i#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:15 [ init_points::pos#10 init_points::pos#2 ]
-Statement [8] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] ( init_points:1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
+Statement [13] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:17 [ init_points::getPoint1_$0 ]
-Statement [10] points[init_points::getPoint1_$0] = init_points::pos#10 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] ( init_points:1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
-Statement [11] init_points::pos#1 = init_points::pos#10 + $a [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] ( init_points:1 [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] { }  ) always clobbers reg byte a 
-Statement [13] init_points::getPoint1_return#0[1] = init_points::pos#1 [ init_points::i#10 init_points::pos#1 ] ( init_points:1 [ init_points::i#10 init_points::pos#1 ] { }  ) always clobbers reg byte y 
+Statement [15] points[init_points::getPoint1_$0] = init_points::pos#10 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
+Statement [16] init_points::pos#1 = init_points::pos#10 + $a [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] ( main:3::init_points:6 [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] { }  ) always clobbers reg byte a 
+Statement [18] init_points::getPoint1_return#0[1] = init_points::pos#1 [ init_points::i#10 init_points::pos#1 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#1 ] { }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:14 [ init_points::i#10 init_points::i#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:18 [ init_points::pos#1 ]
-Statement [21] print_points::getPoint1_$0 = print_points::i#10 << 1 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] ( print_points:3 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
+Statement [26] print_points::getPoint1_$0 = print_points::i#10 << 1 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] ( main:3::print_points:8 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:16 [ print_points::i#10 print_points::i#1 ]
-Statement [22] print_points::point#0 = points + print_points::getPoint1_$0 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] ( print_points:3 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] { }  ) always clobbers reg byte a 
+Statement [27] print_points::point#0 = points + print_points::getPoint1_$0 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] ( main:3::print_points:8 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:19 [ print_points::getPoint1_$0 ]
-Statement [29] print_uchar::b#1 = print_points::point#0[1] [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] ( print_points:3 [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#30 = print_char_cursor#45 } }  ) always clobbers reg byte a reg byte y 
+Statement [34] print_uchar::b#1 = print_points::point#0[1] [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] ( main:3::print_points:8 [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#30 = print_char_cursor#45 } }  ) always clobbers reg byte a reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:16 [ print_points::i#10 print_points::i#1 ]
-Statement [36] print_char_cursor#66 = print_line_cursor#0 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] ( print_points:3 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
-Statement [41] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] ( print_points:3::print_uchar:25 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  print_points:3::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte a 
+Statement [41] print_char_cursor#66 = print_line_cursor#0 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] ( main:3::print_points:8 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [46] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] ( main:3::print_points:8::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  main:3::print_points:8::print_uchar:35 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:13 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [44] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#30 print_uchar::$2 ] ( print_points:3::print_uchar:25 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  print_points:3::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  ) always clobbers reg byte a 
-Statement [50] if(0!=*print_str::str#2) goto print_str::@2 [ print_char_cursor#30 print_str::str#2 ] ( print_points:3::print_str:27 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [52] print_char::ch#0 = *print_str::str#2 [ print_char_cursor#30 print_str::str#2 print_char::ch#0 ] ( print_points:3::print_str:27 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 print_char::ch#0 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte a reg byte y 
-Statement [57] print_line_cursor#0 = print_line_cursor#12 + $28 [ print_line_cursor#0 print_char_cursor#30 ] ( print_points:3::print_ln:32 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
-Statement [58] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#30 ] ( print_points:3::print_ln:32 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
-Statement [62] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( print_points:3::print_cls:19::memset:38 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [64] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( print_points:3::print_cls:19::memset:38 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [67] *print_char_cursor#29 = print_char::ch#3 [ print_char_cursor#29 ] ( print_points:3::print_uchar:25::print_char:43 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  print_points:3::print_uchar:30::print_char:43 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  print_points:3::print_uchar:25::print_char:46 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  print_points:3::print_uchar:30::print_char:46 [ print_points::i#10 print_line_cursor#26 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  print_points:3::print_str:27::print_char:53 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_str::str#2 print_char_cursor#29 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte y 
+Statement [49] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#30 print_uchar::$2 ] ( main:3::print_points:8::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  main:3::print_points:8::print_uchar:35 [ print_points::i#10 print_line_cursor#26 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  ) always clobbers reg byte a 
+Statement [55] if(0!=*print_str::str#2) goto print_str::@2 [ print_char_cursor#30 print_str::str#2 ] ( main:3::print_points:8::print_str:32 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [57] print_char::ch#0 = *print_str::str#2 [ print_char_cursor#30 print_str::str#2 print_char::ch#0 ] ( main:3::print_points:8::print_str:32 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 print_char::ch#0 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte a reg byte y 
+Statement [62] print_line_cursor#0 = print_line_cursor#12 + $28 [ print_line_cursor#0 print_char_cursor#30 ] ( main:3::print_points:8::print_ln:37 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
+Statement [63] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#30 ] ( main:3::print_points:8::print_ln:37 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
+Statement [67] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( main:3::print_points:8::print_cls:24::memset:43 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [69] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( main:3::print_points:8::print_cls:24::memset:43 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [72] *print_char_cursor#29 = print_char::ch#3 [ print_char_cursor#29 ] ( main:3::print_points:8::print_uchar:30::print_char:48 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  main:3::print_points:8::print_uchar:35::print_char:48 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  main:3::print_points:8::print_uchar:30::print_char:51 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  main:3::print_points:8::print_uchar:35::print_char:51 [ print_points::i#10 print_line_cursor#26 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  main:3::print_points:8::print_str:32::print_char:58 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_str::str#2 print_char_cursor#29 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:13 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [7] init_points::getPoint1_$0 = init_points::i#10 << 1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] ( init_points:1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
-Statement [8] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] ( init_points:1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
-Statement [10] points[init_points::getPoint1_$0] = init_points::pos#10 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] ( init_points:1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
-Statement [11] init_points::pos#1 = init_points::pos#10 + $a [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] ( init_points:1 [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] { }  ) always clobbers reg byte a 
-Statement [13] init_points::getPoint1_return#0[1] = init_points::pos#1 [ init_points::i#10 init_points::pos#1 ] ( init_points:1 [ init_points::i#10 init_points::pos#1 ] { }  ) always clobbers reg byte y 
-Statement [21] print_points::getPoint1_$0 = print_points::i#10 << 1 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] ( print_points:3 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
-Statement [22] print_points::point#0 = points + print_points::getPoint1_$0 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] ( print_points:3 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] { }  ) always clobbers reg byte a 
-Statement [29] print_uchar::b#1 = print_points::point#0[1] [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] ( print_points:3 [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#30 = print_char_cursor#45 } }  ) always clobbers reg byte a reg byte y 
-Statement [36] print_char_cursor#66 = print_line_cursor#0 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] ( print_points:3 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
-Statement [41] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] ( print_points:3::print_uchar:25 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  print_points:3::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte a 
-Statement [44] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#30 print_uchar::$2 ] ( print_points:3::print_uchar:25 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  print_points:3::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  ) always clobbers reg byte a 
-Statement [50] if(0!=*print_str::str#2) goto print_str::@2 [ print_char_cursor#30 print_str::str#2 ] ( print_points:3::print_str:27 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [52] print_char::ch#0 = *print_str::str#2 [ print_char_cursor#30 print_str::str#2 print_char::ch#0 ] ( print_points:3::print_str:27 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 print_char::ch#0 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte a reg byte y 
-Statement [57] print_line_cursor#0 = print_line_cursor#12 + $28 [ print_line_cursor#0 print_char_cursor#30 ] ( print_points:3::print_ln:32 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
-Statement [58] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#30 ] ( print_points:3::print_ln:32 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
-Statement [62] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( print_points:3::print_cls:19::memset:38 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [64] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( print_points:3::print_cls:19::memset:38 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [67] *print_char_cursor#29 = print_char::ch#3 [ print_char_cursor#29 ] ( print_points:3::print_uchar:25::print_char:43 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  print_points:3::print_uchar:30::print_char:43 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  print_points:3::print_uchar:25::print_char:46 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  print_points:3::print_uchar:30::print_char:46 [ print_points::i#10 print_line_cursor#26 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  print_points:3::print_str:27::print_char:53 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_str::str#2 print_char_cursor#29 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte y 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [12] init_points::getPoint1_$0 = init_points::i#10 << 1 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
+Statement [13] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_$0 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
+Statement [15] points[init_points::getPoint1_$0] = init_points::pos#10 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#10 init_points::getPoint1_return#0 ] { }  ) always clobbers reg byte a 
+Statement [16] init_points::pos#1 = init_points::pos#10 + $a [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] ( main:3::init_points:6 [ init_points::i#10 init_points::getPoint1_return#0 init_points::pos#1 ] { }  ) always clobbers reg byte a 
+Statement [18] init_points::getPoint1_return#0[1] = init_points::pos#1 [ init_points::i#10 init_points::pos#1 ] ( main:3::init_points:6 [ init_points::i#10 init_points::pos#1 ] { }  ) always clobbers reg byte y 
+Statement [26] print_points::getPoint1_$0 = print_points::i#10 << 1 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] ( main:3::print_points:8 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 ] { }  ) always clobbers reg byte a 
+Statement [27] print_points::point#0 = points + print_points::getPoint1_$0 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] ( main:3::print_points:8 [ print_points::i#10 print_char_cursor#48 print_line_cursor#26 print_points::getPoint1_$0 print_points::point#0 ] { }  ) always clobbers reg byte a 
+Statement [34] print_uchar::b#1 = print_points::point#0[1] [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] ( main:3::print_points:8 [ print_points::i#10 print_line_cursor#26 print_uchar::b#1 print_char_cursor#30 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#30 = print_char_cursor#45 } }  ) always clobbers reg byte a reg byte y 
+Statement [41] print_char_cursor#66 = print_line_cursor#0 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] ( main:3::print_points:8 [ print_points::i#1 print_char_cursor#66 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [46] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] ( main:3::print_points:8::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  main:3::print_points:8::print_uchar:35 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#45 print_uchar::$0 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  ) always clobbers reg byte a 
+Statement [49] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#30 print_uchar::$2 ] ( main:3::print_points:8::print_uchar:30 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  main:3::print_points:8::print_uchar:35 [ print_points::i#10 print_line_cursor#26 print_char_cursor#30 print_uchar::$2 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  ) always clobbers reg byte a 
+Statement [55] if(0!=*print_str::str#2) goto print_str::@2 [ print_char_cursor#30 print_str::str#2 ] ( main:3::print_points:8::print_str:32 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [57] print_char::ch#0 = *print_str::str#2 [ print_char_cursor#30 print_str::str#2 print_char::ch#0 ] ( main:3::print_points:8::print_str:32 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#30 print_str::str#2 print_char::ch#0 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte a reg byte y 
+Statement [62] print_line_cursor#0 = print_line_cursor#12 + $28 [ print_line_cursor#0 print_char_cursor#30 ] ( main:3::print_points:8::print_ln:37 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
+Statement [63] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#30 ] ( main:3::print_points:8::print_ln:37 [ print_points::i#10 print_line_cursor#0 print_char_cursor#30 ] { }  ) always clobbers reg byte a 
+Statement [67] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( main:3::print_points:8::print_cls:24::memset:43 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [69] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( main:3::print_points:8::print_cls:24::memset:43 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [72] *print_char_cursor#29 = print_char::ch#3 [ print_char_cursor#29 ] ( main:3::print_points:8::print_uchar:30::print_char:48 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#48 } { print_char::ch#1 = print_char::ch#3 } }  main:3::print_points:8::print_uchar:35::print_char:48 [ print_points::i#10 print_line_cursor#26 print_uchar::b#2 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#1 = print_char::ch#3 } }  main:3::print_points:8::print_uchar:30::print_char:51 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_char_cursor#29 ] { { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#45 = print_char_cursor#48 } { print_char::ch#2 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  main:3::print_points:8::print_uchar:35::print_char:51 [ print_points::i#10 print_line_cursor#26 print_char_cursor#29 ] { { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#29 = print_char_cursor#45 print_char_cursor#30 } { print_char::ch#2 = print_char::ch#3 } }  main:3::print_points:8::print_str:32::print_char:58 [ print_points::i#10 print_line_cursor#26 print_points::point#0 print_str::str#2 print_char_cursor#29 ] { { print_char::ch#0 = print_char::ch#3 } { print_char_cursor#29 = print_char_cursor#30 } }  ) always clobbers reg byte y 
 Potential registers zp[1]:14 [ init_points::i#10 init_points::i#1 ] : zp[1]:14 , reg byte x , 
 Potential registers zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] : zp[1]:15 , reg byte x , reg byte y , 
 Potential registers zp[1]:16 [ print_points::i#10 print_points::i#1 ] : zp[1]:16 , reg byte x , 
@@ -1448,6 +1472,7 @@ Potential registers zp[2]:7 [ print_line_cursor#12 print_line_cursor#26 print_li
 Potential registers zp[2]:9 [ memset::dst#2 memset::dst#1 ] : zp[2]:9 , 
 Potential registers zp[1]:2 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[2]:3 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ] : zp[2]:3 , 
+Potential registers zp[2]:24 [ rand_state ] : zp[2]:24 , 
 Potential registers zp[1]:17 [ init_points::getPoint1_$0 ] : zp[1]:17 , reg byte x , reg byte y , 
 Potential registers zp[2]:20 [ init_points::getPoint1_return#0 ] : zp[2]:20 , 
 Potential registers zp[1]:18 [ init_points::pos#1 ] : zp[1]:18 , reg byte a , reg byte x , 
@@ -1457,33 +1482,35 @@ Potential registers zp[1]:11 [ print_uchar::$0 ] : zp[1]:11 , reg byte a , reg b
 Potential registers zp[1]:12 [ print_uchar::$2 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 1,099,690.1: zp[2]:3 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ] 243,974.2: zp[2]:7 [ print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ] 
-Uplift Scope [print_char] 1,306,010: zp[1]:2 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ] 
-Uplift Scope [print_str] 300,003: zp[2]:5 [ print_str::str#2 print_str::str#0 ] 
-Uplift Scope [memset] 33,336.67: zp[2]:9 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [print_uchar] 2,002: zp[1]:11 [ print_uchar::$0 ] 2,002: zp[1]:12 [ print_uchar::$2 ] 955: zp[1]:13 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [init_points] 185.17: zp[1]:14 [ init_points::i#10 init_points::i#1 ] 127.93: zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] 101: zp[1]:17 [ init_points::getPoint1_$0 ] 101: zp[1]:18 [ init_points::pos#1 ] 40.4: zp[2]:20 [ init_points::getPoint1_return#0 ] 
-Uplift Scope [print_points] 124.31: zp[1]:16 [ print_points::i#10 print_points::i#1 ] 101: zp[1]:19 [ print_points::getPoint1_$0 ] 28.86: zp[2]:22 [ print_points::point#0 ] 
+Uplift Scope [] 10,996,846.1: zp[2]:3 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ] 2,439,707.16: zp[2]:7 [ print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ] 20: zp[2]:24 [ rand_state ] 
+Uplift Scope [print_char] 13,060,010: zp[1]:2 [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ] 
+Uplift Scope [print_str] 3,000,003: zp[2]:5 [ print_str::str#2 print_str::str#0 ] 
+Uplift Scope [memset] 333,336.67: zp[2]:9 [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:11 [ print_uchar::$0 ] 20,002: zp[1]:12 [ print_uchar::$2 ] 9,505: zp[1]:13 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [init_points] 1,835.17: zp[1]:14 [ init_points::i#10 init_points::i#1 ] 1,267.93: zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] 1,001: zp[1]:17 [ init_points::getPoint1_$0 ] 1,001: zp[1]:18 [ init_points::pos#1 ] 400.4: zp[2]:20 [ init_points::getPoint1_return#0 ] 
+Uplift Scope [print_points] 1,232: zp[1]:16 [ print_points::i#10 print_points::i#1 ] 1,001: zp[1]:19 [ print_points::getPoint1_$0 ] 286: zp[2]:22 [ print_points::point#0 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [print_cls] 
 Uplift Scope [RADIX] 
 Uplift Scope [main] 
+Uplift Scope [__start] 
 
-Uplifting [] best 12824 combination zp[2]:3 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ] zp[2]:7 [ print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ] 
-Uplifting [print_char] best 12515 combination reg byte a [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ] 
-Uplifting [print_str] best 12515 combination zp[2]:5 [ print_str::str#2 print_str::str#0 ] 
-Uplifting [memset] best 12515 combination zp[2]:9 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [print_uchar] best 12463 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [init_points] best 12263 combination reg byte x [ init_points::i#10 init_points::i#1 ] zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] reg byte y [ init_points::getPoint1_$0 ] reg byte a [ init_points::pos#1 ] zp[2]:20 [ init_points::getPoint1_return#0 ] 
-Uplifting [print_points] best 12213 combination zp[1]:16 [ print_points::i#10 print_points::i#1 ] reg byte y [ print_points::getPoint1_$0 ] zp[2]:22 [ print_points::point#0 ] 
-Uplifting [print_ln] best 12213 combination 
-Uplifting [print_cls] best 12213 combination 
-Uplifting [RADIX] best 12213 combination 
-Uplifting [main] best 12213 combination 
+Uplifting [] best 12882 combination zp[2]:3 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ] zp[2]:7 [ print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ] zp[2]:24 [ rand_state ] 
+Uplifting [print_char] best 12573 combination reg byte a [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ] 
+Uplifting [print_str] best 12573 combination zp[2]:5 [ print_str::str#2 print_str::str#0 ] 
+Uplifting [memset] best 12573 combination zp[2]:9 [ memset::dst#2 memset::dst#1 ] 
+Uplifting [print_uchar] best 12521 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplifting [init_points] best 12321 combination reg byte x [ init_points::i#10 init_points::i#1 ] zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] reg byte y [ init_points::getPoint1_$0 ] reg byte a [ init_points::pos#1 ] zp[2]:20 [ init_points::getPoint1_return#0 ] 
+Uplifting [print_points] best 12271 combination zp[1]:16 [ print_points::i#10 print_points::i#1 ] reg byte y [ print_points::getPoint1_$0 ] zp[2]:22 [ print_points::point#0 ] 
+Uplifting [print_ln] best 12271 combination 
+Uplifting [print_cls] best 12271 combination 
+Uplifting [RADIX] best 12271 combination 
+Uplifting [main] best 12271 combination 
+Uplifting [__start] best 12271 combination 
 Attempting to uplift remaining variables inzp[1]:15 [ init_points::pos#10 init_points::pos#2 ]
-Uplifting [init_points] best 12213 combination zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] 
+Uplifting [init_points] best 12271 combination zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] 
 Attempting to uplift remaining variables inzp[1]:16 [ print_points::i#10 print_points::i#1 ]
-Uplifting [print_points] best 12213 combination zp[1]:16 [ print_points::i#10 print_points::i#1 ] 
+Uplifting [print_points] best 12271 combination zp[1]:16 [ print_points::i#10 print_points::i#1 ] 
 Coalescing zero page register [ zp[1]:16 [ print_points::i#10 print_points::i#1 ] ] with [ zp[1]:15 [ init_points::pos#10 init_points::pos#2 ] ]
 Coalescing zero page register [ zp[2]:9 [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:5 [ print_str::str#2 print_str::str#0 ] ]
 Coalescing zero page register [ zp[2]:20 [ init_points::getPoint1_return#0 ] ] with [ zp[2]:7 [ print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ] ]
@@ -1492,6 +1519,7 @@ Allocated (was zp[2]:9) zp[2]:4 [ memset::dst#2 memset::dst#1 print_str::str#2 p
 Allocated (was zp[2]:20) zp[2]:6 [ init_points::getPoint1_return#0 print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ]
 Allocated (was zp[1]:16) zp[1]:8 [ print_points::i#10 print_points::i#1 init_points::pos#10 init_points::pos#2 ]
 Allocated (was zp[2]:22) zp[2]:9 [ print_points::point#0 ]
+Allocated (was zp[2]:24) zp[2]:11 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1510,36 +1538,63 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // The size of a point
   .const SIZEOF_POINT = 2
   // The number of points
   .const NUM_POINTS = 4
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $b
   .label print_line_cursor = 6
   .label print_char_cursor = 2
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 // Initialize some points and print them
 main: {
-    // [1] call init_points
-    // [5] phi from main to init_points [phi:main->init_points]
+    // [6] call init_points
+    // [10] phi from main to init_points [phi:main->init_points]
   init_points_from_main:
     jsr init_points
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     jmp __b1
     // main::@1
   __b1:
-    // [3] call print_points
-    // [18] phi from main::@1 to print_points [phi:main::@1->print_points]
+    // [8] call print_points
+    // [23] phi from main::@1 to print_points [phi:main::@1->print_points]
   print_points_from___b1:
     jsr print_points
     jmp __breturn
     // main::@return
   __breturn:
-    // [4] return 
+    // [9] return 
     rts
 }
   // init_points
@@ -1547,29 +1602,29 @@ main: {
 init_points: {
     .label getPoint1_return = 6
     .label pos = 8
-    // [6] phi from init_points to init_points::@1 [phi:init_points->init_points::@1]
+    // [11] phi from init_points to init_points::@1 [phi:init_points->init_points::@1]
   __b1_from_init_points:
-    // [6] phi init_points::pos#10 = $a [phi:init_points->init_points::@1#0] -- vbuz1=vbuc1 
+    // [11] phi init_points::pos#10 = $a [phi:init_points->init_points::@1#0] -- vbuz1=vbuc1 
     lda #$a
     sta.z pos
-    // [6] phi init_points::i#10 = 0 [phi:init_points->init_points::@1#1] -- vbuxx=vbuc1 
+    // [11] phi init_points::i#10 = 0 [phi:init_points->init_points::@1#1] -- vbuxx=vbuc1 
     ldx #0
     jmp __b1
-    // [6] phi from init_points::@3 to init_points::@1 [phi:init_points::@3->init_points::@1]
+    // [11] phi from init_points::@3 to init_points::@1 [phi:init_points::@3->init_points::@1]
   __b1_from___b3:
-    // [6] phi init_points::pos#10 = init_points::pos#2 [phi:init_points::@3->init_points::@1#0] -- register_copy 
-    // [6] phi init_points::i#10 = init_points::i#1 [phi:init_points::@3->init_points::@1#1] -- register_copy 
+    // [11] phi init_points::pos#10 = init_points::pos#2 [phi:init_points::@3->init_points::@1#0] -- register_copy 
+    // [11] phi init_points::i#10 = init_points::i#1 [phi:init_points::@3->init_points::@1#1] -- register_copy 
     jmp __b1
     // init_points::@1
   __b1:
     jmp getPoint1
     // init_points::getPoint1
   getPoint1:
-    // [7] init_points::getPoint1_$0 = init_points::i#10 << 1 -- vbuyy=vbuxx_rol_1 
+    // [12] init_points::getPoint1_$0 = init_points::i#10 << 1 -- vbuyy=vbuxx_rol_1 
     txa
     asl
     tay
-    // [8] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
+    // [13] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
     tya
     clc
     adc #<points
@@ -1577,7 +1632,7 @@ init_points: {
     lda #>points
     adc #0
     sta.z getPoint1_return+1
-    // [9] phi from init_points::getPoint1 to init_points::pointXpos1 [phi:init_points::getPoint1->init_points::pointXpos1]
+    // [14] phi from init_points::getPoint1 to init_points::pointXpos1 [phi:init_points::getPoint1->init_points::pointXpos1]
   pointXpos1_from_getPoint1:
     jmp pointXpos1
     // init_points::pointXpos1
@@ -1585,14 +1640,14 @@ init_points: {
     jmp __b2
     // init_points::@2
   __b2:
-    // [10] points[init_points::getPoint1_$0] = init_points::pos#10 -- pbuc1_derefidx_vbuyy=vbuz1 
+    // [15] points[init_points::getPoint1_$0] = init_points::pos#10 -- pbuc1_derefidx_vbuyy=vbuz1 
     lda.z pos
     sta points,y
-    // [11] init_points::pos#1 = init_points::pos#10 + $a -- vbuaa=vbuz1_plus_vbuc1 
+    // [16] init_points::pos#1 = init_points::pos#10 + $a -- vbuaa=vbuz1_plus_vbuc1 
     lda #$a
     clc
     adc.z pos
-    // [12] phi from init_points::@2 to init_points::pointYpos1 [phi:init_points::@2->init_points::pointYpos1]
+    // [17] phi from init_points::@2 to init_points::pointYpos1 [phi:init_points::@2->init_points::pointYpos1]
   pointYpos1_from___b2:
     jmp pointYpos1
     // init_points::pointYpos1
@@ -1600,22 +1655,22 @@ init_points: {
     jmp __b3
     // init_points::@3
   __b3:
-    // [13] init_points::getPoint1_return#0[1] = init_points::pos#1 -- pbuz1_derefidx_vbuc1=vbuaa 
+    // [18] init_points::getPoint1_return#0[1] = init_points::pos#1 -- pbuz1_derefidx_vbuc1=vbuaa 
     ldy #1
     sta (getPoint1_return),y
-    // [14] init_points::pos#2 = init_points::pos#1 + $a -- vbuz1=vbuaa_plus_vbuc1 
+    // [19] init_points::pos#2 = init_points::pos#1 + $a -- vbuz1=vbuaa_plus_vbuc1 
     clc
     adc #$a
     sta.z pos
-    // [15] init_points::i#1 = ++ init_points::i#10 -- vbuxx=_inc_vbuxx 
+    // [20] init_points::i#1 = ++ init_points::i#10 -- vbuxx=_inc_vbuxx 
     inx
-    // [16] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1 -- vbuxx_neq_vbuc1_then_la1 
+    // [21] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1 -- vbuxx_neq_vbuc1_then_la1 
     cpx #NUM_POINTS-1+1
     bne __b1_from___b3
     jmp __breturn
     // init_points::@return
   __breturn:
-    // [17] return 
+    // [22] return 
     rts
 }
   // print_points
@@ -1623,23 +1678,23 @@ init_points: {
 print_points: {
     .label point = 9
     .label i = 8
-    // [19] call print_cls
-    // [37] phi from print_points to print_cls [phi:print_points->print_cls]
+    // [24] call print_cls
+    // [42] phi from print_points to print_cls [phi:print_points->print_cls]
   print_cls_from_print_points:
     jsr print_cls
-    // [20] phi from print_points to print_points::@1 [phi:print_points->print_points::@1]
+    // [25] phi from print_points to print_points::@1 [phi:print_points->print_points::@1]
   __b1_from_print_points:
-    // [20] phi print_line_cursor#26 = print_screen#0 [phi:print_points->print_points::@1#0] -- pbuz1=pbuc1 
+    // [25] phi print_line_cursor#26 = print_screen#0 [phi:print_points->print_points::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [20] phi print_char_cursor#48 = print_screen#0 [phi:print_points->print_points::@1#1] -- pbuz1=pbuc1 
+    // [25] phi print_char_cursor#48 = print_screen#0 [phi:print_points->print_points::@1#1] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [20] phi print_points::i#10 = 0 [phi:print_points->print_points::@1#2] -- vbuz1=vbuc1 
+    // [25] phi print_points::i#10 = 0 [phi:print_points->print_points::@1#2] -- vbuz1=vbuc1 
     lda #0
     sta.z i
     jmp __b1
@@ -1648,11 +1703,11 @@ print_points: {
     jmp getPoint1
     // print_points::getPoint1
   getPoint1:
-    // [21] print_points::getPoint1_$0 = print_points::i#10 << 1 -- vbuyy=vbuz1_rol_1 
+    // [26] print_points::getPoint1_$0 = print_points::i#10 << 1 -- vbuyy=vbuz1_rol_1 
     lda.z i
     asl
     tay
-    // [22] print_points::point#0 = points + print_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
+    // [27] print_points::point#0 = points + print_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
     tya
     clc
     adc #<points
@@ -1660,7 +1715,7 @@ print_points: {
     lda #>points
     adc #0
     sta.z point+1
-    // [23] phi from print_points::getPoint1 to print_points::pointXpos1 [phi:print_points::getPoint1->print_points::pointXpos1]
+    // [28] phi from print_points::getPoint1 to print_points::pointXpos1 [phi:print_points::getPoint1->print_points::pointXpos1]
   pointXpos1_from_getPoint1:
     jmp pointXpos1
     // print_points::pointXpos1
@@ -1668,24 +1723,24 @@ print_points: {
     jmp __b2
     // print_points::@2
   __b2:
-    // [24] print_uchar::b#0 = points[print_points::getPoint1_$0] -- vbuxx=pbuc1_derefidx_vbuyy 
+    // [29] print_uchar::b#0 = points[print_points::getPoint1_$0] -- vbuxx=pbuc1_derefidx_vbuyy 
     ldx points,y
-    // [25] call print_uchar
-    // [40] phi from print_points::@2 to print_uchar [phi:print_points::@2->print_uchar]
+    // [30] call print_uchar
+    // [45] phi from print_points::@2 to print_uchar [phi:print_points::@2->print_uchar]
   print_uchar_from___b2:
-    // [40] phi print_char_cursor#45 = print_char_cursor#48 [phi:print_points::@2->print_uchar#0] -- register_copy 
-    // [40] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_points::@2->print_uchar#1] -- register_copy 
+    // [45] phi print_char_cursor#45 = print_char_cursor#48 [phi:print_points::@2->print_uchar#0] -- register_copy 
+    // [45] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_points::@2->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [26] phi from print_points::@2 to print_points::@4 [phi:print_points::@2->print_points::@4]
+    // [31] phi from print_points::@2 to print_points::@4 [phi:print_points::@2->print_points::@4]
   __b4_from___b2:
     jmp __b4
     // print_points::@4
   __b4:
-    // [27] call print_str
-    // [48] phi from print_points::@4 to print_str [phi:print_points::@4->print_str]
+    // [32] call print_str
+    // [53] phi from print_points::@4 to print_str [phi:print_points::@4->print_str]
   print_str_from___b4:
     jsr print_str
-    // [28] phi from print_points::@4 to print_points::pointYpos1 [phi:print_points::@4->print_points::pointYpos1]
+    // [33] phi from print_points::@4 to print_points::pointYpos1 [phi:print_points::@4->print_points::pointYpos1]
   pointYpos1_from___b4:
     jmp pointYpos1
     // print_points::pointYpos1
@@ -1693,51 +1748,51 @@ print_points: {
     jmp __b3
     // print_points::@3
   __b3:
-    // [29] print_uchar::b#1 = print_points::point#0[1] -- vbuxx=pbuz1_derefidx_vbuc1 
+    // [34] print_uchar::b#1 = print_points::point#0[1] -- vbuxx=pbuz1_derefidx_vbuc1 
     ldy #1
     lda (point),y
     tax
-    // [30] call print_uchar
-    // [40] phi from print_points::@3 to print_uchar [phi:print_points::@3->print_uchar]
+    // [35] call print_uchar
+    // [45] phi from print_points::@3 to print_uchar [phi:print_points::@3->print_uchar]
   print_uchar_from___b3:
-    // [40] phi print_char_cursor#45 = print_char_cursor#30 [phi:print_points::@3->print_uchar#0] -- register_copy 
-    // [40] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_points::@3->print_uchar#1] -- register_copy 
+    // [45] phi print_char_cursor#45 = print_char_cursor#30 [phi:print_points::@3->print_uchar#0] -- register_copy 
+    // [45] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_points::@3->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [31] phi from print_points::@3 to print_points::@5 [phi:print_points::@3->print_points::@5]
+    // [36] phi from print_points::@3 to print_points::@5 [phi:print_points::@3->print_points::@5]
   __b5_from___b3:
     jmp __b5
     // print_points::@5
   __b5:
-    // [32] call print_ln
-    // [55] phi from print_points::@5 to print_ln [phi:print_points::@5->print_ln]
+    // [37] call print_ln
+    // [60] phi from print_points::@5 to print_ln [phi:print_points::@5->print_ln]
   print_ln_from___b5:
     jsr print_ln
     jmp __b6
     // print_points::@6
   __b6:
-    // [33] print_points::i#1 = ++ print_points::i#10 -- vbuz1=_inc_vbuz1 
+    // [38] print_points::i#1 = ++ print_points::i#10 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [34] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@7 -- vbuz1_neq_vbuc1_then_la1 
+    // [39] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@7 -- vbuz1_neq_vbuc1_then_la1 
     lda #NUM_POINTS-1+1
     cmp.z i
     bne __b7
     jmp __breturn
     // print_points::@return
   __breturn:
-    // [35] return 
+    // [40] return 
     rts
     // print_points::@7
   __b7:
-    // [36] print_char_cursor#66 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [41] print_char_cursor#66 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [20] phi from print_points::@7 to print_points::@1 [phi:print_points::@7->print_points::@1]
+    // [25] phi from print_points::@7 to print_points::@1 [phi:print_points::@7->print_points::@1]
   __b1_from___b7:
-    // [20] phi print_line_cursor#26 = print_line_cursor#0 [phi:print_points::@7->print_points::@1#0] -- register_copy 
-    // [20] phi print_char_cursor#48 = print_char_cursor#66 [phi:print_points::@7->print_points::@1#1] -- register_copy 
-    // [20] phi print_points::i#10 = print_points::i#1 [phi:print_points::@7->print_points::@1#2] -- register_copy 
+    // [25] phi print_line_cursor#26 = print_line_cursor#0 [phi:print_points::@7->print_points::@1#0] -- register_copy 
+    // [25] phi print_char_cursor#48 = print_char_cursor#66 [phi:print_points::@7->print_points::@1#1] -- register_copy 
+    // [25] phi print_points::i#10 = print_points::i#1 [phi:print_points::@7->print_points::@1#2] -- register_copy 
     jmp __b1
   .segment Data
     str: .text " "
@@ -1747,54 +1802,54 @@ print_points: {
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
 print_cls: {
-    // [38] call memset
-    // [60] phi from print_cls to memset [phi:print_cls->memset]
+    // [43] call memset
+    // [65] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
     jsr memset
     jmp __breturn
     // print_cls::@return
   __breturn:
-    // [39] return 
+    // [44] return 
     rts
 }
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
-    // [41] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [46] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
-    // [42] print_char::ch#1 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [47] print_char::ch#1 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [43] call print_char
+    // [48] call print_char
   // Table of hexadecimal digits
-    // [66] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [71] phi from print_uchar to print_char [phi:print_uchar->print_char]
   print_char_from_print_uchar:
-    // [66] phi print_char_cursor#29 = print_char_cursor#45 [phi:print_uchar->print_char#0] -- register_copy 
-    // [66] phi print_char::ch#3 = print_char::ch#1 [phi:print_uchar->print_char#1] -- register_copy 
+    // [71] phi print_char_cursor#29 = print_char_cursor#45 [phi:print_uchar->print_char#0] -- register_copy 
+    // [71] phi print_char::ch#3 = print_char::ch#1 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     jmp __b1
     // print_uchar::@1
   __b1:
-    // [44] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [49] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // [45] print_char::ch#2 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [50] print_char::ch#2 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [46] call print_char
-    // [66] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [51] call print_char
+    // [71] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
   print_char_from___b1:
-    // [66] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [66] phi print_char::ch#3 = print_char::ch#2 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [71] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [71] phi print_char::ch#3 = print_char::ch#2 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     jmp __breturn
     // print_uchar::@return
   __breturn:
-    // [47] return 
+    // [52] return 
     rts
 }
   // print_str
@@ -1802,9 +1857,9 @@ print_uchar: {
 // void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
-    // [49] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
+    // [54] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
   __b1_from_print_str:
-    // [49] phi print_str::str#2 = print_points::str [phi:print_str->print_str::@1#0] -- pbuz1=pbuc1 
+    // [54] phi print_str::str#2 = print_points::str [phi:print_str->print_str::@1#0] -- pbuz1=pbuc1 
     lda #<print_points.str
     sta.z str
     lda #>print_points.str
@@ -1812,7 +1867,7 @@ print_str: {
     jmp __b1
     // print_str::@1
   __b1:
-    // [50] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
+    // [55] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
     lda (str),y
     cmp #0
@@ -1820,43 +1875,43 @@ print_str: {
     jmp __breturn
     // print_str::@return
   __breturn:
-    // [51] return 
+    // [56] return 
     rts
     // print_str::@2
   __b2:
-    // [52] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
+    // [57] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (str),y
-    // [53] call print_char
-    // [66] phi from print_str::@2 to print_char [phi:print_str::@2->print_char]
+    // [58] call print_char
+    // [71] phi from print_str::@2 to print_char [phi:print_str::@2->print_char]
   print_char_from___b2:
-    // [66] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_str::@2->print_char#0] -- register_copy 
-    // [66] phi print_char::ch#3 = print_char::ch#0 [phi:print_str::@2->print_char#1] -- register_copy 
+    // [71] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_str::@2->print_char#0] -- register_copy 
+    // [71] phi print_char::ch#3 = print_char::ch#0 [phi:print_str::@2->print_char#1] -- register_copy 
     jsr print_char
     jmp __b3
     // print_str::@3
   __b3:
-    // [54] print_str::str#0 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
+    // [59] print_str::str#0 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
     inc.z str
     bne !+
     inc.z str+1
   !:
-    // [49] phi from print_str::@3 to print_str::@1 [phi:print_str::@3->print_str::@1]
+    // [54] phi from print_str::@3 to print_str::@1 [phi:print_str::@3->print_str::@1]
   __b1_from___b3:
-    // [49] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#0] -- register_copy 
+    // [54] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#0] -- register_copy 
     jmp __b1
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [56] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [61] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
-    // [56] phi print_line_cursor#12 = print_line_cursor#26 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [61] phi print_line_cursor#12 = print_line_cursor#26 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     jmp __b1
     // print_ln::@1
   __b1:
-    // [57] print_line_cursor#0 = print_line_cursor#12 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [62] print_line_cursor#0 = print_line_cursor#12 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -1864,7 +1919,7 @@ print_ln: {
     bcc !+
     inc.z print_line_cursor+1
   !:
-    // [58] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [63] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1_from___b1
@@ -1876,7 +1931,7 @@ print_ln: {
     jmp __breturn
     // print_ln::@return
   __breturn:
-    // [59] return 
+    // [64] return 
     rts
 }
   // memset
@@ -1888,9 +1943,9 @@ memset: {
     .label str = print_screen
     .label end = str+num
     .label dst = 4
-    // [61] phi from memset to memset::@1 [phi:memset->memset::@1]
+    // [66] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
-    // [61] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
+    // [66] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
     lda #<str
     sta.z dst
     lda #>str
@@ -1898,7 +1953,7 @@ memset: {
     jmp __b1
     // memset::@1
   __b1:
-    // [62] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [67] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z dst+1
     cmp #>end
     bne __b2
@@ -1908,32 +1963,32 @@ memset: {
     jmp __breturn
     // memset::@return
   __breturn:
-    // [63] return 
+    // [68] return 
     rts
     // memset::@2
   __b2:
-    // [64] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
+    // [69] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
     lda #c
     ldy #0
     sta (dst),y
-    // [65] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+    // [70] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [61] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
+    // [66] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
   __b1_from___b2:
-    // [61] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
+    // [66] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [67] *print_char_cursor#29 = print_char::ch#3 -- _deref_pbuz1=vbuaa 
+    // [72] *print_char_cursor#29 = print_char::ch#3 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [68] print_char_cursor#30 = ++ print_char_cursor#29 -- pbuz1=_inc_pbuz1 
+    // [73] print_char_cursor#30 = ++ print_char_cursor#29 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -1941,7 +1996,7 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [69] return 
+    // [74] return 
     rts
 }
   // File Data
@@ -1951,6 +2006,9 @@ print_char: {
   points: .fill NUM_POINTS*SIZEOF_POINT, 0
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __b1
@@ -1985,6 +2043,8 @@ Succesful ASM optimization Pass5NextJumpElimination
 Replacing label __b1_from___b3 with __b1
 Replacing label __b1_from___b1 with __b1
 Replacing label __b1_from___b1 with __b1
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b1_from_main:
 Removing instruction print_points_from___b1:
 Removing instruction __b1_from___b3:
@@ -2005,6 +2065,9 @@ Removing instruction print_ln_from___b5:
 Removing instruction __b1_from_print_ln:
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction init_points_from_main:
 Removing instruction __b1:
 Removing instruction __breturn:
@@ -2050,30 +2113,31 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant const char SIZEOF_POINT = 2
+void __start()
 void init_points()
-char init_points::getPoint1_$0 // reg byte y 101.0
+char init_points::getPoint1_$0 // reg byte y 1001.0
 char init_points::getPoint1_idx
 char *init_points::getPoint1_return
-char *init_points::getPoint1_return#0 // getPoint1_return zp[2]:6 40.4
+char *init_points::getPoint1_return#0 // getPoint1_return zp[2]:6 400.4
 char init_points::i
-char init_points::i#1 // reg byte x 151.5
-char init_points::i#10 // reg byte x 33.666666666666664
+char init_points::i#1 // reg byte x 1501.5
+char init_points::i#10 // reg byte x 333.6666666666667
 char *init_points::point
 char *init_points::pointXpos1_point
 char *init_points::pointXpos1_return
 char *init_points::pointYpos1_point
 char *init_points::pointYpos1_return
 char init_points::pos
-char init_points::pos#1 // reg byte a 101.0
-char init_points::pos#10 // pos zp[1]:8 60.599999999999994
-char init_points::pos#2 // pos zp[1]:8 67.33333333333333
+char init_points::pos#1 // reg byte a 1001.0
+char init_points::pos#10 // pos zp[1]:8 600.5999999999999
+char init_points::pos#2 // pos zp[1]:8 667.3333333333334
 void main()
 void * memset(void *str , char c , unsigned int num)
 char memset::c
 __constant char memset::c#0 = ' ' // c
 char *memset::dst
-char *memset::dst#1 // dst zp[2]:4 20002.0
-char *memset::dst#2 // dst zp[2]:4 13334.666666666666
+char *memset::dst#1 // dst zp[2]:4 200002.0
+char *memset::dst#2 // dst zp[2]:4 133334.66666666666
 char *memset::end
 __constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
 unsigned int memset::num
@@ -2084,32 +2148,32 @@ __constant void *memset::str#0 = (void *)print_screen#0 // str
 __constant char points[NUM_POINTS*SIZEOF_POINT] = { fill( NUM_POINTS*SIZEOF_POINT, 0) }
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 200002.0
-char print_char::ch#1 // reg byte a 2002.0
-char print_char::ch#2 // reg byte a 2002.0
-char print_char::ch#3 // reg byte a 1102004.0
+char print_char::ch#0 // reg byte a 2000002.0
+char print_char::ch#1 // reg byte a 20002.0
+char print_char::ch#2 // reg byte a 20002.0
+char print_char::ch#3 // reg byte a 1.1020004E7
 char *print_char_cursor
-char *print_char_cursor#29 // print_char_cursor zp[2]:2 1051002.5
-char *print_char_cursor#30 // print_char_cursor zp[2]:2 48044.2
-char *print_char_cursor#45 // print_char_cursor zp[2]:2 401.0
-char *print_char_cursor#48 // print_char_cursor zp[2]:2 40.4
-char *print_char_cursor#66 // print_char_cursor zp[2]:2 202.0
+char *print_char_cursor#29 // print_char_cursor zp[2]:2 1.05100025E7
+char *print_char_cursor#30 // print_char_cursor zp[2]:2 480440.19999999995
+char *print_char_cursor#45 // print_char_cursor zp[2]:2 4001.0
+char *print_char_cursor#48 // print_char_cursor zp[2]:2 400.4
+char *print_char_cursor#66 // print_char_cursor zp[2]:2 2002.0
 void print_cls()
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:6 42886.42857142857
-char *print_line_cursor#12 // print_line_cursor zp[2]:6 201003.0
-char *print_line_cursor#26 // print_line_cursor zp[2]:6 84.76923076923077
+char *print_line_cursor#0 // print_line_cursor zp[2]:6 428857.85714285716
+char *print_line_cursor#12 // print_line_cursor zp[2]:6 2010003.0
+char *print_line_cursor#26 // print_line_cursor zp[2]:6 846.3076923076923
 void print_ln()
 void print_points()
-char print_points::getPoint1_$0 // reg byte y 101.0
+char print_points::getPoint1_$0 // reg byte y 1001.0
 char print_points::getPoint1_idx
 char *print_points::getPoint1_return
 char print_points::i
-char print_points::i#1 // i zp[1]:8 101.0
-char print_points::i#10 // i zp[1]:8 23.307692307692307
+char print_points::i#1 // i zp[1]:8 1001.0
+char print_points::i#10 // i zp[1]:8 231.0
 char *print_points::point
-char *print_points::point#0 // point zp[2]:9 28.857142857142858
+char *print_points::point#0 // point zp[2]:9 286.0
 char *print_points::pointXpos1_point
 char *print_points::pointXpos1_return
 char *print_points::pointYpos1_point
@@ -2119,15 +2183,16 @@ char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // str zp[2]:4 200002.0
-char *print_str::str#2 // str zp[2]:4 100001.0
+char *print_str::str#0 // str zp[2]:4 2000002.0
+char *print_str::str#2 // str zp[2]:4 1000001.0
 void print_uchar(char b)
-char print_uchar::$0 // reg byte a 2002.0
-char print_uchar::$2 // reg byte x 2002.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
 char print_uchar::b
-char print_uchar::b#0 // reg byte x 202.0
-char print_uchar::b#1 // reg byte x 202.0
-char print_uchar::b#2 // reg byte x 551.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+__loadstore volatile unsigned int rand_state // zp[2]:11 20.0
 
 reg byte x [ init_points::i#10 init_points::i#1 ]
 zp[1]:8 [ print_points::i#10 print_points::i#1 init_points::pos#10 init_points::pos#2 ]
@@ -2135,6 +2200,7 @@ reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 zp[2]:4 [ memset::dst#2 memset::dst#1 print_str::str#2 print_str::str#0 ]
 reg byte a [ print_char::ch#3 print_char::ch#0 print_char::ch#1 print_char::ch#2 ]
 zp[2]:2 [ print_char_cursor#29 print_char_cursor#45 print_char_cursor#48 print_char_cursor#66 print_char_cursor#30 ]
+zp[2]:11 [ rand_state ]
 reg byte y [ init_points::getPoint1_$0 ]
 zp[2]:6 [ init_points::getPoint1_return#0 print_line_cursor#12 print_line_cursor#26 print_line_cursor#0 ]
 reg byte a [ init_points::pos#1 ]
@@ -2145,7 +2211,7 @@ reg byte x [ print_uchar::$2 ]
 
 
 FINAL ASSEMBLER
-Score: 10419
+Score: 10441
 
   // File Comments
 // Implementing a semi-struct without the struct keyword by using pointer math and inline functions
@@ -2163,32 +2229,52 @@ Score: 10419
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // The size of a point
   .const SIZEOF_POINT = 2
   // The number of points
   .const NUM_POINTS = 4
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $b
   .label print_line_cursor = 6
   .label print_char_cursor = 2
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 // Initialize some points and print them
 main: {
     // init_points()
-    // [1] call init_points
-    // [5] phi from main to init_points [phi:main->init_points]
+    // [6] call init_points
+    // [10] phi from main to init_points [phi:main->init_points]
     jsr init_points
-    // [2] phi from main to main::@1 [phi:main->main::@1]
+    // [7] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
     // print_points()
-    // [3] call print_points
-    // [18] phi from main::@1 to print_points [phi:main::@1->print_points]
+    // [8] call print_points
+    // [23] phi from main::@1 to print_points [phi:main::@1->print_points]
     jsr print_points
     // main::@return
     // }
-    // [4] return 
+    // [9] return 
     rts
 }
   // init_points
@@ -2196,25 +2282,25 @@ main: {
 init_points: {
     .label getPoint1_return = 6
     .label pos = 8
-    // [6] phi from init_points to init_points::@1 [phi:init_points->init_points::@1]
-    // [6] phi init_points::pos#10 = $a [phi:init_points->init_points::@1#0] -- vbuz1=vbuc1 
+    // [11] phi from init_points to init_points::@1 [phi:init_points->init_points::@1]
+    // [11] phi init_points::pos#10 = $a [phi:init_points->init_points::@1#0] -- vbuz1=vbuc1 
     lda #$a
     sta.z pos
-    // [6] phi init_points::i#10 = 0 [phi:init_points->init_points::@1#1] -- vbuxx=vbuc1 
+    // [11] phi init_points::i#10 = 0 [phi:init_points->init_points::@1#1] -- vbuxx=vbuc1 
     ldx #0
-    // [6] phi from init_points::@3 to init_points::@1 [phi:init_points::@3->init_points::@1]
-    // [6] phi init_points::pos#10 = init_points::pos#2 [phi:init_points::@3->init_points::@1#0] -- register_copy 
-    // [6] phi init_points::i#10 = init_points::i#1 [phi:init_points::@3->init_points::@1#1] -- register_copy 
+    // [11] phi from init_points::@3 to init_points::@1 [phi:init_points::@3->init_points::@1]
+    // [11] phi init_points::pos#10 = init_points::pos#2 [phi:init_points::@3->init_points::@1#0] -- register_copy 
+    // [11] phi init_points::i#10 = init_points::i#1 [phi:init_points::@3->init_points::@1#1] -- register_copy 
     // init_points::@1
   __b1:
     // init_points::getPoint1
     // idx*SIZEOF_POINT
-    // [7] init_points::getPoint1_$0 = init_points::i#10 << 1 -- vbuyy=vbuxx_rol_1 
+    // [12] init_points::getPoint1_$0 = init_points::i#10 << 1 -- vbuyy=vbuxx_rol_1 
     txa
     asl
     tay
     // points+idx*SIZEOF_POINT
-    // [8] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
+    // [13] init_points::getPoint1_return#0 = points + init_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
     tya
     clc
     adc #<points
@@ -2222,39 +2308,39 @@ init_points: {
     lda #>points
     adc #0
     sta.z getPoint1_return+1
-    // [9] phi from init_points::getPoint1 to init_points::pointXpos1 [phi:init_points::getPoint1->init_points::pointXpos1]
+    // [14] phi from init_points::getPoint1 to init_points::pointXpos1 [phi:init_points::getPoint1->init_points::pointXpos1]
     // init_points::pointXpos1
     // init_points::@2
     // *pointXpos(point) = pos
-    // [10] points[init_points::getPoint1_$0] = init_points::pos#10 -- pbuc1_derefidx_vbuyy=vbuz1 
+    // [15] points[init_points::getPoint1_$0] = init_points::pos#10 -- pbuc1_derefidx_vbuyy=vbuz1 
     lda.z pos
     sta points,y
     // pos +=10
-    // [11] init_points::pos#1 = init_points::pos#10 + $a -- vbuaa=vbuz1_plus_vbuc1 
+    // [16] init_points::pos#1 = init_points::pos#10 + $a -- vbuaa=vbuz1_plus_vbuc1 
     lda #$a
     clc
     adc.z pos
-    // [12] phi from init_points::@2 to init_points::pointYpos1 [phi:init_points::@2->init_points::pointYpos1]
+    // [17] phi from init_points::@2 to init_points::pointYpos1 [phi:init_points::@2->init_points::pointYpos1]
     // init_points::pointYpos1
     // init_points::@3
     // *pointYpos(point) = pos
-    // [13] init_points::getPoint1_return#0[1] = init_points::pos#1 -- pbuz1_derefidx_vbuc1=vbuaa 
+    // [18] init_points::getPoint1_return#0[1] = init_points::pos#1 -- pbuz1_derefidx_vbuc1=vbuaa 
     ldy #1
     sta (getPoint1_return),y
     // pos +=10
-    // [14] init_points::pos#2 = init_points::pos#1 + $a -- vbuz1=vbuaa_plus_vbuc1 
+    // [19] init_points::pos#2 = init_points::pos#1 + $a -- vbuz1=vbuaa_plus_vbuc1 
     clc
     adc #$a
     sta.z pos
     // for(byte i: 0..NUM_POINTS-1)
-    // [15] init_points::i#1 = ++ init_points::i#10 -- vbuxx=_inc_vbuxx 
+    // [20] init_points::i#1 = ++ init_points::i#10 -- vbuxx=_inc_vbuxx 
     inx
-    // [16] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1 -- vbuxx_neq_vbuc1_then_la1 
+    // [21] if(init_points::i#1!=NUM_POINTS-1+1) goto init_points::@1 -- vbuxx_neq_vbuc1_then_la1 
     cpx #NUM_POINTS-1+1
     bne __b1
     // init_points::@return
     // }
-    // [17] return 
+    // [22] return 
     rts
 }
   // print_points
@@ -2263,33 +2349,33 @@ print_points: {
     .label point = 9
     .label i = 8
     // print_cls()
-    // [19] call print_cls
-    // [37] phi from print_points to print_cls [phi:print_points->print_cls]
+    // [24] call print_cls
+    // [42] phi from print_points to print_cls [phi:print_points->print_cls]
     jsr print_cls
-    // [20] phi from print_points to print_points::@1 [phi:print_points->print_points::@1]
-    // [20] phi print_line_cursor#26 = print_screen#0 [phi:print_points->print_points::@1#0] -- pbuz1=pbuc1 
+    // [25] phi from print_points to print_points::@1 [phi:print_points->print_points::@1]
+    // [25] phi print_line_cursor#26 = print_screen#0 [phi:print_points->print_points::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [20] phi print_char_cursor#48 = print_screen#0 [phi:print_points->print_points::@1#1] -- pbuz1=pbuc1 
+    // [25] phi print_char_cursor#48 = print_screen#0 [phi:print_points->print_points::@1#1] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [20] phi print_points::i#10 = 0 [phi:print_points->print_points::@1#2] -- vbuz1=vbuc1 
+    // [25] phi print_points::i#10 = 0 [phi:print_points->print_points::@1#2] -- vbuz1=vbuc1 
     lda #0
     sta.z i
     // print_points::@1
   __b1:
     // print_points::getPoint1
     // idx*SIZEOF_POINT
-    // [21] print_points::getPoint1_$0 = print_points::i#10 << 1 -- vbuyy=vbuz1_rol_1 
+    // [26] print_points::getPoint1_$0 = print_points::i#10 << 1 -- vbuyy=vbuz1_rol_1 
     lda.z i
     asl
     tay
     // points+idx*SIZEOF_POINT
-    // [22] print_points::point#0 = points + print_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
+    // [27] print_points::point#0 = points + print_points::getPoint1_$0 -- pbuz1=pbuc1_plus_vbuyy 
     tya
     clc
     adc #<points
@@ -2297,65 +2383,65 @@ print_points: {
     lda #>points
     adc #0
     sta.z point+1
-    // [23] phi from print_points::getPoint1 to print_points::pointXpos1 [phi:print_points::getPoint1->print_points::pointXpos1]
+    // [28] phi from print_points::getPoint1 to print_points::pointXpos1 [phi:print_points::getPoint1->print_points::pointXpos1]
     // print_points::pointXpos1
     // print_points::@2
     // print_uchar(*pointXpos(point))
-    // [24] print_uchar::b#0 = points[print_points::getPoint1_$0] -- vbuxx=pbuc1_derefidx_vbuyy 
+    // [29] print_uchar::b#0 = points[print_points::getPoint1_$0] -- vbuxx=pbuc1_derefidx_vbuyy 
     ldx points,y
-    // [25] call print_uchar
-    // [40] phi from print_points::@2 to print_uchar [phi:print_points::@2->print_uchar]
-    // [40] phi print_char_cursor#45 = print_char_cursor#48 [phi:print_points::@2->print_uchar#0] -- register_copy 
-    // [40] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_points::@2->print_uchar#1] -- register_copy 
+    // [30] call print_uchar
+    // [45] phi from print_points::@2 to print_uchar [phi:print_points::@2->print_uchar]
+    // [45] phi print_char_cursor#45 = print_char_cursor#48 [phi:print_points::@2->print_uchar#0] -- register_copy 
+    // [45] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_points::@2->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [26] phi from print_points::@2 to print_points::@4 [phi:print_points::@2->print_points::@4]
+    // [31] phi from print_points::@2 to print_points::@4 [phi:print_points::@2->print_points::@4]
     // print_points::@4
     // print_str(" ")
-    // [27] call print_str
-    // [48] phi from print_points::@4 to print_str [phi:print_points::@4->print_str]
+    // [32] call print_str
+    // [53] phi from print_points::@4 to print_str [phi:print_points::@4->print_str]
     jsr print_str
-    // [28] phi from print_points::@4 to print_points::pointYpos1 [phi:print_points::@4->print_points::pointYpos1]
+    // [33] phi from print_points::@4 to print_points::pointYpos1 [phi:print_points::@4->print_points::pointYpos1]
     // print_points::pointYpos1
     // print_points::@3
     // print_uchar(*pointYpos(point))
-    // [29] print_uchar::b#1 = print_points::point#0[1] -- vbuxx=pbuz1_derefidx_vbuc1 
+    // [34] print_uchar::b#1 = print_points::point#0[1] -- vbuxx=pbuz1_derefidx_vbuc1 
     ldy #1
     lda (point),y
     tax
-    // [30] call print_uchar
-    // [40] phi from print_points::@3 to print_uchar [phi:print_points::@3->print_uchar]
-    // [40] phi print_char_cursor#45 = print_char_cursor#30 [phi:print_points::@3->print_uchar#0] -- register_copy 
-    // [40] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_points::@3->print_uchar#1] -- register_copy 
+    // [35] call print_uchar
+    // [45] phi from print_points::@3 to print_uchar [phi:print_points::@3->print_uchar]
+    // [45] phi print_char_cursor#45 = print_char_cursor#30 [phi:print_points::@3->print_uchar#0] -- register_copy 
+    // [45] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_points::@3->print_uchar#1] -- register_copy 
     jsr print_uchar
-    // [31] phi from print_points::@3 to print_points::@5 [phi:print_points::@3->print_points::@5]
+    // [36] phi from print_points::@3 to print_points::@5 [phi:print_points::@3->print_points::@5]
     // print_points::@5
     // print_ln()
-    // [32] call print_ln
-    // [55] phi from print_points::@5 to print_ln [phi:print_points::@5->print_ln]
+    // [37] call print_ln
+    // [60] phi from print_points::@5 to print_ln [phi:print_points::@5->print_ln]
     jsr print_ln
     // print_points::@6
     // for(byte i: 0..NUM_POINTS-1)
-    // [33] print_points::i#1 = ++ print_points::i#10 -- vbuz1=_inc_vbuz1 
+    // [38] print_points::i#1 = ++ print_points::i#10 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [34] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@7 -- vbuz1_neq_vbuc1_then_la1 
+    // [39] if(print_points::i#1!=NUM_POINTS-1+1) goto print_points::@7 -- vbuz1_neq_vbuc1_then_la1 
     lda #NUM_POINTS-1+1
     cmp.z i
     bne __b7
     // print_points::@return
     // }
-    // [35] return 
+    // [40] return 
     rts
     // print_points::@7
   __b7:
-    // [36] print_char_cursor#66 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [41] print_char_cursor#66 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [20] phi from print_points::@7 to print_points::@1 [phi:print_points::@7->print_points::@1]
-    // [20] phi print_line_cursor#26 = print_line_cursor#0 [phi:print_points::@7->print_points::@1#0] -- register_copy 
-    // [20] phi print_char_cursor#48 = print_char_cursor#66 [phi:print_points::@7->print_points::@1#1] -- register_copy 
-    // [20] phi print_points::i#10 = print_points::i#1 [phi:print_points::@7->print_points::@1#2] -- register_copy 
+    // [25] phi from print_points::@7 to print_points::@1 [phi:print_points::@7->print_points::@1]
+    // [25] phi print_line_cursor#26 = print_line_cursor#0 [phi:print_points::@7->print_points::@1#0] -- register_copy 
+    // [25] phi print_char_cursor#48 = print_char_cursor#66 [phi:print_points::@7->print_points::@1#1] -- register_copy 
+    // [25] phi print_points::i#10 = print_points::i#1 [phi:print_points::@7->print_points::@1#2] -- register_copy 
     jmp __b1
   .segment Data
     str: .text " "
@@ -2366,12 +2452,12 @@ print_points: {
 // Clear the screen. Also resets current line/char cursor.
 print_cls: {
     // memset(print_screen, ' ', 1000)
-    // [38] call memset
-    // [60] phi from print_cls to memset [phi:print_cls->memset]
+    // [43] call memset
+    // [65] phi from print_cls to memset [phi:print_cls->memset]
     jsr memset
     // print_cls::@return
     // }
-    // [39] return 
+    // [44] return 
     rts
 }
   // print_uchar
@@ -2379,38 +2465,38 @@ print_cls: {
 // void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
-    // [41] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [46] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
     // print_char(print_hextab[b>>4])
-    // [42] print_char::ch#1 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [47] print_char::ch#1 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [43] call print_char
+    // [48] call print_char
   // Table of hexadecimal digits
-    // [66] phi from print_uchar to print_char [phi:print_uchar->print_char]
-    // [66] phi print_char_cursor#29 = print_char_cursor#45 [phi:print_uchar->print_char#0] -- register_copy 
-    // [66] phi print_char::ch#3 = print_char::ch#1 [phi:print_uchar->print_char#1] -- register_copy 
+    // [71] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [71] phi print_char_cursor#29 = print_char_cursor#45 [phi:print_uchar->print_char#0] -- register_copy 
+    // [71] phi print_char::ch#3 = print_char::ch#1 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
     // b&0xf
-    // [44] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [49] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
     // print_char(print_hextab[b&0xf])
-    // [45] print_char::ch#2 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [50] print_char::ch#2 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [46] call print_char
-    // [66] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
-    // [66] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [66] phi print_char::ch#3 = print_char::ch#2 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [51] call print_char
+    // [71] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [71] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [71] phi print_char::ch#3 = print_char::ch#2 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@return
     // }
-    // [47] return 
+    // [52] return 
     rts
 }
   // print_str
@@ -2418,8 +2504,8 @@ print_uchar: {
 // void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
-    // [49] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
-    // [49] phi print_str::str#2 = print_points::str [phi:print_str->print_str::@1#0] -- pbuz1=pbuc1 
+    // [54] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
+    // [54] phi print_str::str#2 = print_points::str [phi:print_str->print_str::@1#0] -- pbuz1=pbuc1 
     lda #<print_points.str
     sta.z str
     lda #>print_points.str
@@ -2427,46 +2513,46 @@ print_str: {
     // print_str::@1
   __b1:
     // while(*str)
-    // [50] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
+    // [55] if(0!=*print_str::str#2) goto print_str::@2 -- 0_neq__deref_pbuz1_then_la1 
     ldy #0
     lda (str),y
     cmp #0
     bne __b2
     // print_str::@return
     // }
-    // [51] return 
+    // [56] return 
     rts
     // print_str::@2
   __b2:
     // print_char(*(str++))
-    // [52] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
+    // [57] print_char::ch#0 = *print_str::str#2 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (str),y
-    // [53] call print_char
-    // [66] phi from print_str::@2 to print_char [phi:print_str::@2->print_char]
-    // [66] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_str::@2->print_char#0] -- register_copy 
-    // [66] phi print_char::ch#3 = print_char::ch#0 [phi:print_str::@2->print_char#1] -- register_copy 
+    // [58] call print_char
+    // [71] phi from print_str::@2 to print_char [phi:print_str::@2->print_char]
+    // [71] phi print_char_cursor#29 = print_char_cursor#30 [phi:print_str::@2->print_char#0] -- register_copy 
+    // [71] phi print_char::ch#3 = print_char::ch#0 [phi:print_str::@2->print_char#1] -- register_copy 
     jsr print_char
     // print_str::@3
     // print_char(*(str++));
-    // [54] print_str::str#0 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
+    // [59] print_str::str#0 = ++ print_str::str#2 -- pbuz1=_inc_pbuz1 
     inc.z str
     bne !+
     inc.z str+1
   !:
-    // [49] phi from print_str::@3 to print_str::@1 [phi:print_str::@3->print_str::@1]
-    // [49] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#0] -- register_copy 
+    // [54] phi from print_str::@3 to print_str::@1 [phi:print_str::@3->print_str::@1]
+    // [54] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#0] -- register_copy 
     jmp __b1
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [56] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
-    // [56] phi print_line_cursor#12 = print_line_cursor#26 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [61] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [61] phi print_line_cursor#12 = print_line_cursor#26 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
     // print_line_cursor + 0x28
-    // [57] print_line_cursor#0 = print_line_cursor#12 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [62] print_line_cursor#0 = print_line_cursor#12 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -2475,7 +2561,7 @@ print_ln: {
     inc.z print_line_cursor+1
   !:
     // while (print_line_cursor<print_char_cursor)
-    // [58] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [63] if(print_line_cursor#0<print_char_cursor#30) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1
@@ -2486,7 +2572,7 @@ print_ln: {
   !:
     // print_ln::@return
     // }
-    // [59] return 
+    // [64] return 
     rts
 }
   // memset
@@ -2498,8 +2584,8 @@ memset: {
     .label str = print_screen
     .label end = str+num
     .label dst = 4
-    // [61] phi from memset to memset::@1 [phi:memset->memset::@1]
-    // [61] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
+    // [66] phi from memset to memset::@1 [phi:memset->memset::@1]
+    // [66] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
     lda #<str
     sta.z dst
     lda #>str
@@ -2507,7 +2593,7 @@ memset: {
     // memset::@1
   __b1:
     // for(char* dst = str; dst!=end; dst++)
-    // [62] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [67] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z dst+1
     cmp #>end
     bne __b2
@@ -2516,23 +2602,23 @@ memset: {
     bne __b2
     // memset::@return
     // }
-    // [63] return 
+    // [68] return 
     rts
     // memset::@2
   __b2:
     // *dst = c
-    // [64] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
+    // [69] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
     lda #c
     ldy #0
     sta (dst),y
     // for(char* dst = str; dst!=end; dst++)
-    // [65] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
+    // [70] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [61] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
-    // [61] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
+    // [66] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
+    // [66] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
   // print_char
@@ -2540,18 +2626,18 @@ memset: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [67] *print_char_cursor#29 = print_char::ch#3 -- _deref_pbuz1=vbuaa 
+    // [72] *print_char_cursor#29 = print_char::ch#3 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [68] print_char_cursor#30 = ++ print_char_cursor#29 -- pbuz1=_inc_pbuz1 
+    // [73] print_char_cursor#30 = ++ print_char_cursor#29 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [69] return 
+    // [74] return 
     rts
 }
   // File Data

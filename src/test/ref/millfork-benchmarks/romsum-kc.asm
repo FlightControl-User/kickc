@@ -12,6 +12,8 @@
 :BasicUpstart(__start)
   .label rom = $e000
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $11
   .label last_time = $f
   .label print_char_cursor = 6
   .label print_line_cursor = $b
@@ -19,8 +21,12 @@
   .label Ticks_1 = 2
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // unsigned int last_time
-    lda #<0
     sta.z last_time
     sta.z last_time+1
     jsr main

@@ -14,6 +14,15 @@
   .label SCREEN = $400
 .segment Code
 main: {
+    .label b = 2
+    .label w = 3
+    // volatile byte b = 0
+    // Simple types
+    lda #0
+    sta.z b
+    // volatile word w = 0
+    sta.z w
+    sta.z w+1
     // SCREEN[idx++] = '0'+(char)sizeof(0)
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN

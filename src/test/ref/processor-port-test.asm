@@ -7,7 +7,7 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in all three areas 0xA000, 0xD000, 0xE000
@@ -29,9 +29,20 @@
   .label IO_RAM = $d000
   .label SCREEN = $400
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 8
   .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     // asm
     // Avoid interrupts
@@ -305,10 +316,10 @@ print_ln: {
     // }
     rts
 }
-// void testProcport(__register(X) char ddr, __zp(8) char port, __zp(9) char ddr2)
+// void testProcport(__register(X) char ddr, __zp($a) char port, __zp($b) char ddr2)
 testProcport: {
-    .label port = 8
-    .label ddr2 = 9
+    .label port = $a
+    .label ddr2 = $b
     // *PROCPORT_DDR = $ff
     lda #$ff
     sta.z PROCPORT_DDR

@@ -12,15 +12,26 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // The size of a point
   .const SIZEOF_POINT = 2
   // The number of points
   .const NUM_POINTS = 4
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $b
   .label print_line_cursor = 6
   .label print_char_cursor = 2
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 // Initialize some points and print them
 main: {
     // init_points()

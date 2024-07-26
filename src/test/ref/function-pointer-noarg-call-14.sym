@@ -6,6 +6,8 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
 void __start()
 void conio_c64_init()
 __constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
@@ -24,7 +26,7 @@ void cputln()
 void cscroll()
 void f1(void (*fn)())
 void (*f1::fn)()
-void (*f1::fn#2)() // fn zp[2]:22
+void (*f1::fn#2)() // fn zp[2]:24
 void gotoxy(char x , char y)
 char *gotoxy::$5 // zp[2]:20 202.0
 char *gotoxy::$6 // zp[2]:14 202.0
@@ -79,15 +81,17 @@ const char *printf_str::s
 const char *printf_str::s#0 // s zp[2]:16 40.4
 const char *printf_str::s#3 // s zp[2]:16 157.0
 const char *printf_str::s#4 // s zp[2]:16 11.0
+__loadstore volatile unsigned int rand_state // zp[2]:22 20.0
 void world()
 __constant char world::s[7] = "world!"
 
 reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ]
 zp[2]:16 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 ]
 reg byte x [ gotoxy::y#4 gotoxy::y#2 ]
-zp[2]:22 [ f1::fn#2 ]
+zp[2]:24 [ f1::fn#2 ]
 zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
 reg byte x [ memset::c#4 ]
+zp[2]:22 [ rand_state ]
 zp[1]:13 [ conio_cursor_x ]
 zp[1]:8 [ conio_cursor_y ]
 zp[2]:9 [ conio_line_text ]
@@ -99,3 +103,5 @@ zp[2]:18 [ gotoxy::$8 ]
 zp[2]:20 [ gotoxy::$5 ]
 zp[2]:6 [ memcpy::src_end#0 ]
 zp[2]:4 [ memset::end#0 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]

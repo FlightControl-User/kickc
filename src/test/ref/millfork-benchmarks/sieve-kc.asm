@@ -13,15 +13,21 @@
   .const COUNT = $4000
   .const SQRT_COUNT = $80
   .label print_screen = $400
-  .label last_time = $a
+  // The random state variable
+  .label rand_state = $a
+  .label last_time = $c
   .label print_line_cursor = 4
   .label Ticks = 8
   .label Ticks_1 = 6
   .label print_char_cursor = 2
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // unsigned int last_time
-    lda #<0
     sta.z last_time
     sta.z last_time+1
     jsr main

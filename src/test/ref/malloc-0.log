@@ -42,6 +42,7 @@ __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
   heap_head#2 = HEAP_TOP
+  rand_state = 1
   malloc::size#0 = $100
   call malloc
   malloc::return#2 = malloc::return#1
@@ -114,6 +115,7 @@ void *malloc::return#4
 unsigned int malloc::size
 unsigned int malloc::size#0
 unsigned int malloc::size#1
+__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) $100 in malloc::size#0 = $100
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -177,7 +179,6 @@ Finalized unsigned number type (char) $10
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of __start
-Adding NOP phi() at start of __start::__init1
 Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@3
@@ -193,7 +194,6 @@ Culled Empty Block label __start::@2
 Culled Empty Block label __start::@3
 Culled Empty Block label main::@2
 Adding NOP phi() at start of __start
-Adding NOP phi() at start of __start::__init1
 Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of malloc
 Adding NOP phi() at start of main
@@ -205,7 +205,7 @@ __start: scope:[__start]  from
   [0] phi()
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
-  [1] phi()
+  [1] rand_state = 1
   [2] call malloc
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
@@ -251,27 +251,34 @@ void * malloc(unsigned int size)
 char *malloc::mem
 void *malloc::return
 unsigned int malloc::size
+__loadstore volatile unsigned int rand_state // 20.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
+[ rand_state ]
 Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated zp[2]:3 [ rand_state ]
 REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:3 [ rand_state ] : zp[2]:3 , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [main] 353.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [] 20: zp[2]:3 [ rand_state ] 
 Uplift Scope [malloc] 
 Uplift Scope [RADIX] 
 Uplift Scope [__start] 
-Uplift Scope [] 
 
-Uplifting [main] best 314 combination reg byte x [ main::i#2 main::i#1 ] 
-Uplifting [malloc] best 314 combination 
-Uplifting [RADIX] best 314 combination 
-Uplifting [__start] best 314 combination 
-Uplifting [] best 314 combination 
+Uplifting [main] best 351 combination reg byte x [ main::i#2 main::i#1 ] 
+Uplifting [] best 351 combination zp[2]:3 [ rand_state ] 
+Uplifting [malloc] best 351 combination 
+Uplifting [RADIX] best 351 combination 
+Uplifting [__start] best 351 combination 
+Allocated (was zp[2]:3) zp[2]:2 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -289,14 +296,19 @@ ASSEMBLER BEFORE OPTIMIZATION
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label BYTES = malloc.return
+  // The random state variable
+  .label rand_state = 2
 .segment Code
   // __start
 __start: {
-    // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
-  __init1_from___start:
     jmp __init1
     // __start::__init1
   __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // [2] call malloc
     // [6] phi from __start::__init1 to malloc [phi:__start::__init1->malloc]
   malloc_from___init1:
@@ -368,13 +380,12 @@ Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Replacing label __b1_from___b1 with __b1
-Removing instruction __init1_from___start:
-Removing instruction malloc_from___init1:
 Removing instruction __b1_from___init1:
 Removing instruction main_from___b1:
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
 Removing instruction __init1:
+Removing instruction malloc_from___init1:
 Removing instruction __b1:
 Removing instruction __breturn:
 Removing instruction __breturn:
@@ -405,12 +416,14 @@ void *malloc::return
 __constant void *malloc::return#0 = (void *)malloc::mem#0 // return
 unsigned int malloc::size
 __constant unsigned int malloc::size#0 = $100 // size
+__loadstore volatile unsigned int rand_state // zp[2]:2 20.0
 
 reg byte x [ main::i#2 main::i#1 ]
+zp[2]:2 [ rand_state ]
 
 
 FINAL ASSEMBLER
-Score: 185
+Score: 195
 
   // File Comments
 // Experiments with malloc() - a byte array
@@ -427,11 +440,18 @@ Score: 185
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label BYTES = malloc.return
+  // The random state variable
+  .label rand_state = 2
 .segment Code
   // __start
 __start: {
-    // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // byte* BYTES = malloc(0x100)
     // [2] call malloc
     // [6] phi from __start::__init1 to malloc [phi:__start::__init1->malloc]

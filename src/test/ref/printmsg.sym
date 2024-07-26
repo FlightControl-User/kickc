@@ -2,33 +2,36 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+void __start()
 void main()
 __constant char msg[] = "hello world! "
 __constant char msg2[] = "hello c64! "
 __constant char msg3[] = "hello 2017! "
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 1102.0
+char print_char::ch#0 // reg byte a 11002.0
 char *print_char_cursor
-char *print_char_cursor#1 // print_char_cursor zp[2]:2 147.66666666666669
-char *print_char_cursor#21 // print_char_cursor zp[2]:2 275.5
-char *print_char_cursor#36 // print_char_cursor zp[2]:2 15.0
-char *print_char_cursor#37 // print_char_cursor zp[2]:2 4.0
-char *print_char_cursor#38 // print_char_cursor zp[2]:2 4.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:2 1473.6666666666667
+char *print_char_cursor#21 // print_char_cursor zp[2]:2 2750.5
+char *print_char_cursor#36 // print_char_cursor zp[2]:2 123.0
+char *print_char_cursor#37 // print_char_cursor zp[2]:2 22.0
+char *print_char_cursor#38 // print_char_cursor zp[2]:2 22.0
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:6 28.272727272727273
-char *print_line_cursor#18 // print_line_cursor zp[2]:6 15.0
-char *print_line_cursor#9 // print_line_cursor zp[2]:6 213.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:6 277.0
+char *print_line_cursor#18 // print_line_cursor zp[2]:6 123.0
+char *print_line_cursor#9 // print_line_cursor zp[2]:6 2103.0
 void print_ln()
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
 void print_str(char *str)
 char *print_str::str
-char *print_str::str#0 // str zp[2]:4 202.0
-char *print_str::str#4 // str zp[2]:4 103.75
-char *print_str::str#7 // str zp[2]:4 11.0
+char *print_str::str#0 // str zp[2]:4 2002.0
+char *print_str::str#4 // str zp[2]:4 1026.25
+char *print_str::str#7 // str zp[2]:4 101.0
+__loadstore volatile unsigned int rand_state // zp[2]:8 20.0
 
 zp[2]:4 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
 zp[2]:2 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 zp[2]:6 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+zp[2]:8 [ rand_state ]
 reg byte a [ print_char::ch#0 ]

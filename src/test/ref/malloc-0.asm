@@ -10,8 +10,15 @@
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label BYTES = malloc.return
+  // The random state variable
+  .label rand_state = 2
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // byte* BYTES = malloc(0x100)
     jsr malloc
     jsr main

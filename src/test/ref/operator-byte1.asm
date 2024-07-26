@@ -10,11 +10,18 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label wu = 2
-    .label ws = 4
-    .label du = 6
-    .label ds = $a
-    .label ptr = $e
+    .label bu = 2
+    .label bs = 3
+    .label wu = 4
+    .label ws = 6
+    .label du = 8
+    .label ds = $c
+    .label ptr = $10
+    // volatile unsigned char bu = 7
+    lda #7
+    sta.z bu
+    // volatile signed char bs = 7
+    sta.z bs
     // volatile unsigned int wu = 20000
     lda #<$4e20
     sta.z wu

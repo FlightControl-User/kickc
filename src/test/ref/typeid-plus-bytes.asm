@@ -25,6 +25,10 @@ main: {
     rts
 }
 testUnsigned: {
+    .label ubv1 = 2
+    // volatile unsigned byte ubv1 = 250
+    lda #$fa
+    sta.z ubv1
     // SCREEN[idx++] = typeid(250)
     lda #0
     sta SCREEN
@@ -56,7 +60,7 @@ testUnsigned: {
 }
 testUnsignedVals: {
     .const ubc1 = $fa
-    .label ubv1 = 2
+    .label ubv1 = 4
     // volatile unsigned byte ubv1 = 250
     lda #$fa
     sta.z ubv1
@@ -108,6 +112,10 @@ testUnsignedVals: {
     rts
 }
 testSigned: {
+    .label sbv1 = 3
+    // volatile signed byte sbv1 = -120
+    lda #-$78
+    sta.z sbv1
     // SCREEN[idx++] = typeid(-120)
     lda #0
     sta SCREEN+$28*2
@@ -139,7 +147,7 @@ testSigned: {
 }
 testSignedVals: {
     .const sbc1 = -$78
-    .label sbv1 = 3
+    .label sbv1 = 5
     // volatile signed byte sbv1 = -120
     lda #-$78
     sta.z sbv1

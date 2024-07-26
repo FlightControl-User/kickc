@@ -53,18 +53,20 @@
   .label VERA_DC_VSTOP = $9f2c
   .label BRAM = 0
   .label BROM = 1
+  // The random state variable
+  .label rand_state = 4
   // The horizontal start
-  .label hstart = 6
+  .label hstart = 8
   // The horizontal stop
-  .label hstop = 7
+  .label hstop = 9
   // The vertical start
-  .label vstart = 8
+  .label vstart = $a
   // The vertical stop
-  .label vstop = 9
+  .label vstop = $b
   // The countdown
-  .label cnt = 5
+  .label cnt = 7
   // The sin idx
-  .label sin_idx = $a
+  .label sin_idx = $c
 .segment Code
 __start: {
     // __export volatile __address(0x00) unsigned char BRAM = 0
@@ -73,8 +75,12 @@ __start: {
     // __export volatile __address(0x01) unsigned char BROM = 4
     lda #4
     sta.z BROM
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // volatile char hstart = 0/4
-    lda #0
     sta.z hstart
     // volatile char hstop = 640/4
     lda #$280/4
@@ -96,7 +102,7 @@ __start: {
 }
 // LINE Interrupt Routine
 irq_line: {
-    .label idx = 4
+    .label idx = 6
     .label bar = 2
     // *VERA_CTRL |= VERA_DCSEL
     // Update the border

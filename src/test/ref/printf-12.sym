@@ -62,7 +62,7 @@ char gotoxy::y
 char gotoxy::y#2 // reg byte x 71.0
 char gotoxy::y#4 // reg byte x 67.33333333333333
 void main()
-__loadstore volatile char main::c // zp[1]:44 11.0
+__loadstore volatile char main::c // zp[1]:46 11.0
 __constant char main::s[9] = "A char: "
 __constant char main::s1[2] = "
 "
@@ -265,6 +265,7 @@ __constant char printf_ulong::format_zero_padding#0 = 0 // format_zero_padding
 void (*printf_ulong::putc)(char)
 __constant void (*printf_ulong::putc#0)(char) = &cputc // putc
 unsigned long printf_ulong::uvalue
+__loadstore volatile unsigned int rand_state // zp[2]:44 20.0
 unsigned int strlen(char *str)
 unsigned int strlen::len
 unsigned int strlen::len#1 // len zp[2]:10 100001.0
@@ -437,12 +438,13 @@ reg byte x [ uctoa_append::value#2 uctoa_append::value#0 uctoa_append::value#1 ]
 reg byte y [ uctoa_append::digit#2 uctoa_append::digit#1 ]
 reg byte x [ ultoa_append::digit#2 ultoa_append::digit#1 ]
 reg byte a [ toupper::return#2 toupper::return#0 toupper::ch#0 ]
+zp[2]:44 [ rand_state ]
 zp[1]:43 [ conio_cursor_x ]
 zp[1]:34 [ conio_cursor_y ]
 zp[2]:37 [ conio_line_text ]
 zp[2]:35 [ conio_line_color ]
 reg byte a [ cputc::c#0 ]
-zp[1]:44 [ main::c ]
+zp[1]:46 [ main::c ]
 zp[2]:31 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
 zp[2]:39 [ gotoxy::$8 ]
 zp[2]:41 [ gotoxy::$5 ]

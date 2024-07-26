@@ -10,54 +10,57 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant char * const SCREEN = (char *) 1024
+void __start()
 unsigned long clock()
 unsigned long clock::return
-unsigned long clock::return#0 // return zp[4]:9 28.0
-unsigned long clock::return#2 // return zp[4]:9 22.0
+unsigned long clock::return#0 // return zp[4]:9 275.5
+unsigned long clock::return#2 // return zp[4]:9 202.0
 unsigned long clock::ticks
 void clock_start()
 void main()
-unsigned long main::$1 // zp[4]:9 22.0
+unsigned long main::$1 // zp[4]:9 202.0
 unsigned long main::cyclecount
-unsigned long main::cyclecount#0 // cyclecount zp[4]:9 22.0
+unsigned long main::cyclecount#0 // cyclecount zp[4]:9 202.0
 void print_char_at(char ch , char *at)
 char *print_char_at::at
-char *print_char_at::at#0 // at zp[2]:2 20002.0
-char *print_char_at::at#1 // at zp[2]:2 10001.0
-char *print_char_at::at#2 // at zp[2]:2 120003.0
+char *print_char_at::at#0 // at zp[2]:2 200002.0
+char *print_char_at::at#1 // at zp[2]:2 100001.0
+char *print_char_at::at#2 // at zp[2]:2 1200003.0
 char print_char_at::ch
-char print_char_at::ch#0 // reg byte x 10001.0
-char print_char_at::ch#1 // reg byte x 20002.0
-char print_char_at::ch#2 // reg byte x 120003.0
+char print_char_at::ch#0 // reg byte x 100001.0
+char print_char_at::ch#1 // reg byte x 200002.0
+char print_char_at::ch#2 // reg byte x 1200003.0
 __constant const char print_hextab[] = "0123456789abcdef"z
 void print_uchar_at(char b , char *at)
-char print_uchar_at::$0 // reg byte a 20002.0
-char print_uchar_at::$2 // reg byte y 10001.0
+char print_uchar_at::$0 // reg byte a 200002.0
+char print_uchar_at::$2 // reg byte y 100001.0
 char *print_uchar_at::at
-char *print_uchar_at::at#0 // at zp[2]:4 2002.0
-char *print_uchar_at::at#1 // at zp[2]:4 2002.0
-char *print_uchar_at::at#2 // at zp[2]:4 3667.333333333333
+char *print_uchar_at::at#0 // at zp[2]:4 20002.0
+char *print_uchar_at::at#1 // at zp[2]:4 20002.0
+char *print_uchar_at::at#2 // at zp[2]:4 36667.33333333333
 char print_uchar_at::b
-char print_uchar_at::b#0 // b zp[1]:6 1001.0
-char print_uchar_at::b#1 // b zp[1]:6 1001.0
-char print_uchar_at::b#2 // b zp[1]:6 4400.8
+char print_uchar_at::b#0 // b zp[1]:6 10001.0
+char print_uchar_at::b#1 // b zp[1]:6 10001.0
+char print_uchar_at::b#2 // b zp[1]:6 44000.8
 void print_uint_at(unsigned int w , char *at)
 char *print_uint_at::at
-char *print_uint_at::at#2 // at zp[2]:4 400.4
+char *print_uint_at::at#2 // at zp[2]:4 4000.4
 unsigned int print_uint_at::w
-unsigned int print_uint_at::w#0 // w zp[2]:7 202.0
-unsigned int print_uint_at::w#1 // w zp[2]:7 202.0
-unsigned int print_uint_at::w#2 // w zp[2]:7 551.0
+unsigned int print_uint_at::w#0 // w zp[2]:7 2002.0
+unsigned int print_uint_at::w#1 // w zp[2]:7 2002.0
+unsigned int print_uint_at::w#2 // w zp[2]:7 5501.0
 void print_ulong_at(unsigned long dw , char *at)
 char *print_ulong_at::at
 unsigned long print_ulong_at::dw
-unsigned long print_ulong_at::dw#0 // dw zp[4]:9 71.0
+unsigned long print_ulong_at::dw#0 // dw zp[4]:9 701.0
+__loadstore volatile unsigned int rand_state // zp[2]:13 20.0
 
 zp[2]:7 [ print_uint_at::w#2 print_uint_at::w#0 print_uint_at::w#1 ]
 zp[2]:4 [ print_uint_at::at#2 print_uchar_at::at#2 print_uchar_at::at#0 print_uchar_at::at#1 ]
 zp[1]:6 [ print_uchar_at::b#2 print_uchar_at::b#0 print_uchar_at::b#1 ]
 reg byte x [ print_char_at::ch#2 print_char_at::ch#0 print_char_at::ch#1 ]
 zp[2]:2 [ print_char_at::at#2 print_char_at::at#0 print_char_at::at#1 ]
+zp[2]:13 [ rand_state ]
 zp[4]:9 [ clock::return#2 main::$1 clock::return#0 main::cyclecount#0 print_ulong_at::dw#0 ]
 reg byte a [ print_uchar_at::$0 ]
 reg byte y [ print_uchar_at::$2 ]

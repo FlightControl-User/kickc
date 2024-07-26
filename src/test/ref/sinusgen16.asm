@@ -13,7 +13,7 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // PI*2 in u[4.28] format
   .const PI2_u4f28 = $6487ed51
   // PI in u[4.28] format
@@ -22,10 +22,21 @@
   .const PI_HALF_u4f28 = $1921fb54
   .const SIZEOF_INT = 2
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = $26
   .label print_char_cursor = $c
   // Remainder after unsigned 16-bit division
   .label rem16u = $e
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label wavelength = $78
     .label sw = $1a

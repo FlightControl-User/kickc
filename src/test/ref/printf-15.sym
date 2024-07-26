@@ -91,6 +91,7 @@ const char *printf_str::s
 const char *printf_str::s#0 // s zp[2]:14 400.4
 const char *printf_str::s#3 // s zp[2]:14 1552.0
 const char *printf_str::s#4 // s zp[2]:14 101.0
+__loadstore volatile unsigned int rand_state // zp[2]:22 20.0
 
 reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ]
 reg byte x [ gotoxy::y#4 gotoxy::y#2 ]
@@ -100,6 +101,7 @@ zp[2]:14 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 clrscr::line_text#5 c
 zp[2]:4 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 clrscr::line_cols#5 clrscr::line_cols#1 ]
 zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
 reg byte x [ memset::c#4 ]
+zp[2]:22 [ rand_state ]
 zp[1]:13 [ conio_cursor_x ]
 zp[1]:8 [ conio_cursor_y ]
 zp[2]:11 [ conio_line_text ]

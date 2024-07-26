@@ -20,6 +20,8 @@
   .label COLORRAM = $d800
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
+  // The random state variable
+  .label rand_state = $2c
   // The number of bytes on the screen
   // The current cursor x-position
   .label conio_cursor_x = $2b
@@ -31,8 +33,12 @@
   .label conio_line_color = $23
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // __ma char conio_cursor_x = 0
-    lda #0
     sta.z conio_cursor_x
     // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
@@ -105,7 +111,7 @@ main: {
     .label si = -$4d2
     .label sl = -$1e240
     .label ul = $8aa52
-    .label c = $2c
+    .label c = $2e
     // clrscr()
     jsr clrscr
     // char c = 'x'

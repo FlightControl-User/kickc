@@ -8,7 +8,7 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
-__loadstore char *__snprintf_buffer // zp[2]:20 16.916666666666664
+__loadstore char *__snprintf_buffer // zp[2]:22 16.916666666666664
 __loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2] 11.653846153846153
 __loadstore volatile unsigned int __snprintf_size = 0 // mem[2] 20.2
 void __start()
@@ -18,9 +18,9 @@ char conio_c64_init::line
 char conio_c64_init::line#0 // reg byte x 11.0
 char conio_c64_init::line#2 // reg byte x 22.0
 __loadstore char conio_cursor_x // zp[1]:18 24.799999999999997
-__loadstore char conio_cursor_y // zp[1]:19 18.608695652173914
-__loadstore char *conio_line_color // zp[2]:24 14.954545454545453
-__loadstore char *conio_line_text // zp[2]:22 15.666666666666668
+__loadstore char conio_cursor_y // zp[1]:21 18.608695652173914
+__loadstore char *conio_line_color // zp[2]:26 14.954545454545453
+__loadstore char *conio_line_text // zp[2]:24 15.666666666666668
 __stackcall void cputc(char c)
 __constant char cputc::OFFSET_STACK_C = 0
 char cputc::c
@@ -97,6 +97,7 @@ void (*printf_string::putc)(char)
 void (*printf_string::putc#10)(char) // putc zp[2]:10 101.0
 char *printf_string::str
 char *printf_string::str#10 // str zp[2]:4 50.5
+__loadstore volatile unsigned int rand_state // zp[2]:19 20.0
 void snprintf_init(char *s , unsigned int n)
 unsigned int snprintf_init::n
 char *snprintf_init::s
@@ -114,11 +115,12 @@ zp[2]:10 [ printf_str::putc#8 printf_str::putc#0 printf_string::putc#10 snprintf
 zp[2]:4 [ printf_str::s#7 printf_str::s#8 printf_str::s#1 printf_str::s#0 printf_string::str#10 ]
 zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
 reg byte x [ memset::c#4 ]
+zp[2]:19 [ rand_state ]
 zp[1]:18 [ conio_cursor_x ]
-zp[1]:19 [ conio_cursor_y ]
-zp[2]:22 [ conio_line_text ]
-zp[2]:24 [ conio_line_color ]
-zp[2]:20 [ __snprintf_buffer ]
+zp[1]:21 [ conio_cursor_y ]
+zp[2]:24 [ conio_line_text ]
+zp[2]:26 [ conio_line_color ]
+zp[2]:22 [ __snprintf_buffer ]
 mem[2] [ __snprintf_size ]
 reg byte a [ cputc::c#0 ]
 zp[2]:12 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]

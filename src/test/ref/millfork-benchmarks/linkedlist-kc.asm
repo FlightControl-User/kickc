@@ -12,7 +12,9 @@
 :BasicUpstart(__start)
   .const OFFSET_STRUCT_NODE_VALUE = 2
   .label print_screen = $400
-  .label last_time = $e
+  // The random state variable
+  .label rand_state = $e
+  .label last_time = $10
   .label print_line_cursor = $a
   .label Ticks = 4
   .label Ticks_1 = $c
@@ -21,8 +23,12 @@
   .label root = 2
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // unsigned int last_time
-    lda #<0
     sta.z last_time
     sta.z last_time+1
     jsr main

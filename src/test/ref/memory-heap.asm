@@ -6,15 +6,26 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // The random state variable
+  .label rand_state = 6
   // Head of the heap. Moved backward each malloc()
   .label heap_head = 2
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label screen = $400
-    .label buf1 = 6
+    .label buf1 = 8
     .label buf2 = 4
     // unsigned char* buf1 = malloc(100)
     lda #<HEAP_TOP

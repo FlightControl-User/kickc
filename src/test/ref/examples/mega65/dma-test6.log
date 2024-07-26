@@ -45,9 +45,6 @@ Eliminating unused variable with no statement memoryRemap::$0
 Eliminating unused variable with no statement memoryRemap::$4
 Eliminating unused variable with no statement memoryRemap::$5
 Eliminating unused variable with no statement memoryRemap::$9
-Eliminating unused variable with no statement memcpy_dma_command
-Eliminating unused variable with no statement memcpy_dma_command4
-Eliminating unused variable with no statement memset_dma_command
 
 CONTROL FLOW GRAPH SSA
 
@@ -142,6 +139,7 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 __constant char * const DEFAULT_SCREEN = (char *)$800
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
+__constant const char DMA_COMMAND_COPY = 0
 __constant const char DMA_COMMAND_FILL = 3
 __constant const char DMA_OPTION_DEST_MB = $81
 __constant const char DMA_OPTION_END = 0
@@ -157,6 +155,8 @@ __constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
 __constant char OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
 void __start()
 void main()
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 char memoryRemap::$1
 char memoryRemap::$2
@@ -208,6 +208,7 @@ char memset_dma256::fill#1
 unsigned int memset_dma256::num
 unsigned int memset_dma256::num#0
 unsigned int memset_dma256::num#1
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 __constant char memset_dma_command256[] = { DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_FILL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 
 Adding number conversion cast (unumber) 4 in memoryRemap::$1 = memoryRemap::remapBlocks#1 << 4
@@ -390,6 +391,12 @@ Finalized unsigned number type (char) 8
 Finalized unsigned number type (char) 8
 Finalized unsigned number type (char) $50
 Finalized unsigned number type (char) $a
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
@@ -452,6 +459,8 @@ memset_dma256::@return: scope:[memset_dma256]  from memset_dma256
 
 VARIABLE REGISTER WEIGHTS
 void main()
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // 2.75
 unsigned int memoryRemap::lowerPageOffset
@@ -469,6 +478,7 @@ char memset_dma256::dmaMode#0 // 2.0
 struct DMA_LIST_F018B *memset_dma256::f018b
 char memset_dma256::fill
 unsigned int memset_dma256::num
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 
 Initial phi equivalence classes
 Added variable memoryRemap::aVal to live range equivalence class [ memoryRemap::aVal ]
@@ -476,17 +486,26 @@ Added variable memoryRemap::xVal to live range equivalence class [ memoryRemap::
 Added variable memoryRemap::yVal to live range equivalence class [ memoryRemap::yVal ]
 Added variable memoryRemap::zVal to live range equivalence class [ memoryRemap::zVal ]
 Added variable memset_dma256::dmaMode#0 to live range equivalence class [ memset_dma256::dmaMode#0 ]
+Added variable memcpy_dma_command to live range equivalence class [ memcpy_dma_command ]
+Added variable memcpy_dma_command4 to live range equivalence class [ memcpy_dma_command4 ]
+Added variable memset_dma_command to live range equivalence class [ memset_dma_command ]
 Complete equivalence classes
 [ memoryRemap::aVal ]
 [ memoryRemap::xVal ]
 [ memoryRemap::yVal ]
 [ memoryRemap::zVal ]
 [ memset_dma256::dmaMode#0 ]
+[ memcpy_dma_command ]
+[ memcpy_dma_command4 ]
+[ memset_dma_command ]
 Allocated zp[1]:2 [ memoryRemap::zVal ]
 Allocated zp[1]:3 [ memoryRemap::yVal ]
 Allocated zp[1]:4 [ memoryRemap::xVal ]
 Allocated zp[1]:5 [ memoryRemap::aVal ]
 Allocated zp[1]:6 [ memset_dma256::dmaMode#0 ]
+Allocated mem[12] [ memcpy_dma_command ]
+Allocated mem[12] [ memcpy_dma_command4 ]
+Allocated mem[12] [ memset_dma_command ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] memoryRemap::aVal = 0 [ memoryRemap::aVal ] ( memoryRemap:1 [ memoryRemap::aVal ] { }  ) always clobbers reg byte z 
 Statement [6] memoryRemap::xVal = 0 [ memoryRemap::aVal memoryRemap::xVal ] ( memoryRemap:1 [ memoryRemap::aVal memoryRemap::xVal ] { }  ) always clobbers reg byte z 
@@ -525,6 +544,9 @@ Potential registers zp[1]:4 [ memoryRemap::xVal ] : zp[1]:4 ,
 Potential registers zp[1]:3 [ memoryRemap::yVal ] : zp[1]:3 , 
 Potential registers zp[1]:2 [ memoryRemap::zVal ] : zp[1]:2 , 
 Potential registers zp[1]:6 [ memset_dma256::dmaMode#0 ] : zp[1]:6 , reg byte x , reg byte y , 
+Potential registers mem[12] [ memcpy_dma_command ] : mem[12] , 
+Potential registers mem[12] [ memcpy_dma_command4 ] : mem[12] , 
+Potential registers mem[12] [ memset_dma_command ] : mem[12] , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [memoryRemap] 11: zp[1]:2 [ memoryRemap::zVal ] 5.5: zp[1]:3 [ memoryRemap::yVal ] 3.67: zp[1]:4 [ memoryRemap::xVal ] 2.75: zp[1]:5 [ memoryRemap::aVal ] 
@@ -538,7 +560,7 @@ Uplift Scope [F018_DMAGIC]
 Uplift Scope [DMA_LIST_F018A] 
 Uplift Scope [DMA_LIST_F018B] 
 Uplift Scope [main] 
-Uplift Scope [] 
+Uplift Scope [] 0: mem[12] [ memcpy_dma_command ] 0: mem[12] [ memcpy_dma_command4 ] 0: mem[12] [ memset_dma_command ] 
 
 Uplifting [memoryRemap] best 173 combination zp[1]:2 [ memoryRemap::zVal ] zp[1]:3 [ memoryRemap::yVal ] zp[1]:4 [ memoryRemap::xVal ] zp[1]:5 [ memoryRemap::aVal ] 
 Uplifting [memset_dma256] best 167 combination reg byte x [ memset_dma256::dmaMode#0 ] 
@@ -551,7 +573,7 @@ Uplifting [F018_DMAGIC] best 167 combination
 Uplifting [DMA_LIST_F018A] best 167 combination 
 Uplifting [DMA_LIST_F018B] best 167 combination 
 Uplifting [main] best 167 combination 
-Uplifting [] best 167 combination 
+Uplifting [] best 167 combination mem[12] [ memcpy_dma_command ] mem[12] [ memcpy_dma_command4 ] mem[12] [ memset_dma_command ] 
 Attempting to uplift remaining variables inzp[1]:2 [ memoryRemap::zVal ]
 Uplifting [memoryRemap] best 167 combination zp[1]:2 [ memoryRemap::zVal ] 
 Attempting to uplift remaining variables inzp[1]:3 [ memoryRemap::yVal ]
@@ -587,6 +609,8 @@ ASSEMBLER BEFORE OPTIMIZATION
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
   // Global Constants & labels
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// $00 = End of options
@@ -761,6 +785,27 @@ memset_dma256: {
   // DMA list entry with options for setting data in the 256MB memory space
   // Contains DMA options options for setting MB followed by DMA_LIST_F018B struct.
   memset_dma_command256: .byte DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_FILL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -785,6 +830,7 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 FINAL SYMBOL TABLE
 __constant char * const DEFAULT_SCREEN = (char *) 2048
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
+__constant const char DMA_COMMAND_COPY = 0
 __constant const char DMA_COMMAND_FILL = 3
 __constant const char DMA_OPTION_DEST_MB = $81
 __constant const char DMA_OPTION_END = 0
@@ -799,6 +845,8 @@ __constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
 __constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
 __constant char OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
 void main()
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // zp[1]:5 2.75
 unsigned int memoryRemap::lowerPageOffset
@@ -822,6 +870,7 @@ char memset_dma256::fill
 __constant char memset_dma256::fill#0 = '*' // fill
 unsigned int memset_dma256::num
 __constant unsigned int memset_dma256::num#0 = (unsigned int)$50*$a // num
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 __constant char memset_dma_command256[] = { DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_FILL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 
 zp[1]:5 [ memoryRemap::aVal ]
@@ -829,6 +878,9 @@ zp[1]:4 [ memoryRemap::xVal ]
 zp[1]:3 [ memoryRemap::yVal ]
 zp[1]:2 [ memoryRemap::zVal ]
 reg byte x [ memset_dma256::dmaMode#0 ]
+mem[12] [ memcpy_dma_command ]
+mem[12] [ memcpy_dma_command4 ]
+mem[12] [ memset_dma_command ]
 
 
 FINAL ASSEMBLER
@@ -859,6 +911,8 @@ Score: 143
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
   // Global Constants & labels
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// $00 = End of options
@@ -1041,4 +1095,25 @@ memset_dma256: {
   // DMA list entry with options for setting data in the 256MB memory space
   // Contains DMA options options for setting MB followed by DMA_LIST_F018B struct.
   memset_dma_command256: .byte DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_FILL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
 

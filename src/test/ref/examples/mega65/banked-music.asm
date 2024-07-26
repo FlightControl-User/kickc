@@ -28,6 +28,8 @@
   .const IRQ_RASTER = 1
   /// DMA command copy
   .const DMA_COMMAND_COPY = 0
+  /// DMA command fill
+  .const DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
@@ -397,8 +399,22 @@ memcpy_dma4: {
 upperCodeData:
 .segmentout [segments="Banked"]
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for filling data
+  memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
   .byte 0
   .word 0

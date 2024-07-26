@@ -9,16 +9,27 @@
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .label RASTER = $d012
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // The random state variable
+  .label rand_state = $12
   .label print_char_cursor = 2
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label a = $4d2
     .label b = $929
-    .label r = $a
+    .label r = $b
     // mulf_init()
     jsr mulf_init
     // asm
@@ -59,7 +70,7 @@ mulf_init: {
     .label sqr2_hi = $10
     .label sqr2_lo = 8
     //Start with g(0)=f(255)
-    .label dir = $e
+    .label dir = $a
     ldx #0
     lda #<mulf_sqr1_hi+1
     sta.z sqr1_hi
@@ -187,12 +198,12 @@ mulf_init: {
 }
 // Fast multiply two unsigned words to a double word result
 // Done in assembler to utilize fast addition A+X
-// __zp($a) unsigned long mulf16u(unsigned int a, unsigned int b)
+// __zp($b) unsigned long mulf16u(unsigned int a, unsigned int b)
 mulf16u: {
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
-    .label return = $a
+    .label return = $b
     // *memA = a
     lda #<main.a
     sta.z memA
@@ -309,9 +320,9 @@ mulf16u: {
     rts
 }
 // Print a unsigned long as HEX
-// void print_ulong(__zp($a) unsigned long dw)
+// void print_ulong(__zp($b) unsigned long dw)
 print_ulong: {
-    .label dw = $a
+    .label dw = $b
     // print_uint(WORD1(dw))
     lda.z dw+2
     sta.z print_uint.w

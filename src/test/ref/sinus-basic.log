@@ -348,6 +348,7 @@ void __start()
 __start: scope:[__start]  from
   to:__start::__init1
 __start::__init1: scope:[__start]  from __start
+  rand_state = 1
   print_screen#0 = (char *)$400
   print_line_cursor#4 = print_screen#0
   print_char_cursor#13 = print_line_cursor#4
@@ -554,6 +555,7 @@ unsigned int print_uint::w
 unsigned int print_uint::w#0
 unsigned int print_uint::w#1
 unsigned int print_uint::w#2
+__loadstore volatile unsigned int rand_state
 void setFAC(unsigned int w)
 char setFAC::prepareMEM1_$0
 char setFAC::prepareMEM1_$1
@@ -672,14 +674,7 @@ Constant divMEMbyFAC::prepareMEM1_mem#0 = (unsigned int)divMEMbyFAC::mem#0
 Successful SSA optimization Pass2ConstantIdentification
 Resolved ranged next value [104] main::i#1 = ++ main::i#10 to ++
 Resolved ranged comparison value [106] if(main::i#1!=rangelast(1,$19)) goto main::@1 to $1a
-Removing unused procedure __start
-Removing unused procedure block __start
-Removing unused procedure block __start::__init1
-Removing unused procedure block __start::@1
-Removing unused procedure block __start::@2
-Removing unused procedure block __start::@return
-Successful SSA optimization PassNEliminateEmptyStart
-Adding number conversion cast (unumber) $1a in [82] if(main::i#1!=$1a) goto main::@1
+Adding number conversion cast (unumber) $1a in if(main::i#1!=$1a) goto main::@1
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast $1a
 Successful SSA optimization PassNCastSimplification
@@ -726,6 +721,9 @@ Finalized unsigned number type (char) $10
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting print_ln::@3(between print_ln::@1 and print_ln::@1)
 Added new block during phi lifting main::@16(between main::@15 and main::@1)
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of main::@3
@@ -745,26 +743,28 @@ Adding NOP phi() at start of print_uint::@2
 Adding NOP phi() at start of print_ln::@2
 Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
-Calls in [main] to setFAC:1 divFACby10:3 setMEMtoFAC:5 setFAC:10 mulFACbyMEM:12 setMEMtoFAC:14 setFAC:16 divMEMbyFAC:18 sinFAC:20 mulFACbyMEM:22 addMEMtoFAC:24 getFAC:26 print_uint:29 print_ln:31 
-Calls in [print_uint] to print_uchar:79 print_uchar:83 
-Calls in [print_uchar] to print_char:98 print_char:103 
+Calls in [__start] to main:3 
+Calls in [main] to setFAC:7 divFACby10:9 setMEMtoFAC:11 setFAC:16 mulFACbyMEM:18 setMEMtoFAC:20 setFAC:22 divMEMbyFAC:24 sinFAC:26 mulFACbyMEM:28 addMEMtoFAC:30 getFAC:32 print_uint:35 print_ln:37 
+Calls in [print_uint] to print_uchar:85 print_uchar:89 
+Calls in [print_uchar] to print_char:104 print_char:109 
 
 Created 11 initial phi equivalence classes
-Coalesced [9] setFAC::prepareMEM1_mem#2 = setFAC::w#1
-Coalesced [35] main::i#14 = main::i#1
-Not coalescing [36] print_char_cursor#53 = print_line_cursor#0
-Coalesced [37] print_line_cursor#33 = print_line_cursor#0
-Coalesced [77] print_uchar::b#4 = print_uchar::b#0
-Coalesced [78] print_char_cursor#49 = print_char_cursor#34
-Coalesced [81] print_uchar::b#5 = print_uchar::b#1
-Coalesced [82] print_char_cursor#50 = print_char_cursor#25
-Coalesced [86] print_line_cursor#31 = print_line_cursor#15
-Coalesced (already) [92] print_line_cursor#32 = print_line_cursor#0
-Coalesced [96] print_char::ch#3 = print_char::ch#0
-Coalesced [97] print_char_cursor#51 = print_char_cursor#33
-Coalesced [101] print_char::ch#4 = print_char::ch#1
-Coalesced (already) [102] print_char_cursor#52 = print_char_cursor#25
+Coalesced [15] setFAC::prepareMEM1_mem#2 = setFAC::w#1
+Coalesced [41] main::i#14 = main::i#1
+Not coalescing [42] print_char_cursor#53 = print_line_cursor#0
+Coalesced [43] print_line_cursor#33 = print_line_cursor#0
+Coalesced [83] print_uchar::b#4 = print_uchar::b#0
+Coalesced [84] print_char_cursor#49 = print_char_cursor#34
+Coalesced [87] print_uchar::b#5 = print_uchar::b#1
+Coalesced [88] print_char_cursor#50 = print_char_cursor#25
+Coalesced [92] print_line_cursor#31 = print_line_cursor#15
+Coalesced (already) [98] print_line_cursor#32 = print_line_cursor#0
+Coalesced [102] print_char::ch#3 = print_char::ch#0
+Coalesced [103] print_char_cursor#51 = print_char_cursor#33
+Coalesced [107] print_char::ch#4 = print_char::ch#1
+Coalesced (already) [108] print_char_cursor#52 = print_char_cursor#25
 Coalesced down to 8 phi equivalence classes
+Culled Empty Block label __start::@2
 Culled Empty Block label main::@4
 Culled Empty Block label print_uint::@2
 Culled Empty Block label print_ln::@2
@@ -782,6 +782,8 @@ Renumbering block main::@13 to main::@12
 Renumbering block main::@14 to main::@13
 Renumbering block main::@15 to main::@14
 Renumbering block main::@16 to main::@15
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of main::@3
@@ -800,93 +802,108 @@ Adding NOP phi() at start of print_ln
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
+void __start()
+__start: scope:[__start]  from
   [0] phi()
-  [1] call setFAC
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] rand_state = 1
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [2] phi()
+  [3] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [4] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [5] phi()
+  [6] call setFAC
   to:main::@2
 main::@2: scope:[main]  from main
-  [2] phi()
-  [3] call divFACby10
+  [7] phi()
+  [8] call divFACby10
   to:main::@3
 main::@3: scope:[main]  from main::@2
-  [4] phi()
-  [5] call setMEMtoFAC
+  [9] phi()
+  [10] call setMEMtoFAC
   to:main::@1
 main::@1: scope:[main]  from main::@15 main::@3
-  [6] print_line_cursor#15 = phi( main::@15/print_line_cursor#0, main::@3/print_screen#0 )
-  [6] print_char_cursor#34 = phi( main::@15/print_char_cursor#53, main::@3/print_screen#0 )
-  [6] main::i#10 = phi( main::@15/main::i#1, main::@3/1 )
-  [7] setFAC::w#1 = (unsigned int)main::i#10
-  [8] call setFAC
+  [11] print_line_cursor#15 = phi( main::@15/print_line_cursor#0, main::@3/print_screen#0 )
+  [11] print_char_cursor#34 = phi( main::@15/print_char_cursor#53, main::@3/print_screen#0 )
+  [11] main::i#10 = phi( main::@15/main::i#1, main::@3/1 )
+  [12] setFAC::w#1 = (unsigned int)main::i#10
+  [13] call setFAC
   to:main::@4
 main::@4: scope:[main]  from main::@1
-  [9] phi()
-  [10] call mulFACbyMEM
+  [14] phi()
+  [15] call mulFACbyMEM
   to:main::@5
 main::@5: scope:[main]  from main::@4
-  [11] phi()
-  [12] call setMEMtoFAC
+  [16] phi()
+  [17] call setMEMtoFAC
   to:main::@6
 main::@6: scope:[main]  from main::@5
-  [13] phi()
-  [14] call setFAC
+  [18] phi()
+  [19] call setFAC
   to:main::@7
 main::@7: scope:[main]  from main::@6
-  [15] phi()
-  [16] call divMEMbyFAC
+  [20] phi()
+  [21] call divMEMbyFAC
   to:main::@8
 main::@8: scope:[main]  from main::@7
-  [17] phi()
-  [18] call sinFAC
+  [22] phi()
+  [23] call sinFAC
   to:main::@9
 main::@9: scope:[main]  from main::@8
-  [19] phi()
-  [20] call mulFACbyMEM
+  [24] phi()
+  [25] call mulFACbyMEM
   to:main::@10
 main::@10: scope:[main]  from main::@9
-  [21] phi()
-  [22] call addMEMtoFAC
+  [26] phi()
+  [27] call addMEMtoFAC
   to:main::@11
 main::@11: scope:[main]  from main::@10
-  [23] phi()
-  [24] call getFAC
-  [25] getFAC::return#2 = getFAC::return#0
+  [28] phi()
+  [29] call getFAC
+  [30] getFAC::return#2 = getFAC::return#0
   to:main::@12
 main::@12: scope:[main]  from main::@11
-  [26] print_uint::w#0 = getFAC::return#2
-  [27] call print_uint
+  [31] print_uint::w#0 = getFAC::return#2
+  [32] call print_uint
   to:main::@13
 main::@13: scope:[main]  from main::@12
-  [28] phi()
-  [29] call print_ln
+  [33] phi()
+  [34] call print_ln
   to:main::@14
 main::@14: scope:[main]  from main::@13
-  [30] main::i#1 = ++ main::i#10
-  [31] if(main::i#1!=$1a) goto main::@15
+  [35] main::i#1 = ++ main::i#10
+  [36] if(main::i#1!=$1a) goto main::@15
   to:main::@return
 main::@return: scope:[main]  from main::@14
-  [32] return 
+  [37] return 
   to:@return
 main::@15: scope:[main]  from main::@14
-  [33] print_char_cursor#53 = print_line_cursor#0
+  [38] print_char_cursor#53 = print_line_cursor#0
   to:main::@1
 
 void setFAC(unsigned int w)
 setFAC: scope:[setFAC]  from main main::@1 main::@6
-  [34] setFAC::prepareMEM1_mem#0 = phi( main/$4fb, main::@1/setFAC::w#1, main::@6/$19 )
+  [39] setFAC::prepareMEM1_mem#0 = phi( main/$4fb, main::@1/setFAC::w#1, main::@6/$19 )
   to:setFAC::prepareMEM1
 setFAC::prepareMEM1: scope:[setFAC]  from setFAC
-  [35] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0
-  [36] *memLo = setFAC::prepareMEM1_$0
-  [37] setFAC::prepareMEM1_$1 = byte1  setFAC::prepareMEM1_mem#0
-  [38] *memHi = setFAC::prepareMEM1_$1
+  [40] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0
+  [41] *memLo = setFAC::prepareMEM1_$0
+  [42] setFAC::prepareMEM1_$1 = byte1  setFAC::prepareMEM1_mem#0
+  [43] *memHi = setFAC::prepareMEM1_$1
   to:setFAC::@1
 setFAC::@1: scope:[setFAC]  from setFAC::prepareMEM1
   asm { ldymemLo ldamemHi jsr$b391  }
   to:setFAC::@return
 setFAC::@return: scope:[setFAC]  from setFAC::@1
-  [40] return 
+  [45] return 
   to:@return
 
 void divFACby10()
@@ -894,56 +911,56 @@ divFACby10: scope:[divFACby10]  from main::@2
   asm { jsr$bafe  }
   to:divFACby10::@return
 divFACby10::@return: scope:[divFACby10]  from divFACby10
-  [42] return 
+  [47] return 
   to:@return
 
 void setMEMtoFAC(char *mem)
 setMEMtoFAC: scope:[setMEMtoFAC]  from main::@3 main::@5
-  [43] setMEMtoFAC::mem#2 = phi( main::@3/main::f_127, main::@5/main::f_i )
+  [48] setMEMtoFAC::mem#2 = phi( main::@3/main::f_127, main::@5/main::f_i )
   to:setMEMtoFAC::prepareMEM1
 setMEMtoFAC::prepareMEM1: scope:[setMEMtoFAC]  from setMEMtoFAC
-  [44] setMEMtoFAC::prepareMEM1_$0 = byte0  (unsigned int)setMEMtoFAC::mem#2
-  [45] *memLo = setMEMtoFAC::prepareMEM1_$0
-  [46] setMEMtoFAC::prepareMEM1_$1 = byte1  (unsigned int)setMEMtoFAC::mem#2
-  [47] *memHi = setMEMtoFAC::prepareMEM1_$1
+  [49] setMEMtoFAC::prepareMEM1_$0 = byte0  (unsigned int)setMEMtoFAC::mem#2
+  [50] *memLo = setMEMtoFAC::prepareMEM1_$0
+  [51] setMEMtoFAC::prepareMEM1_$1 = byte1  (unsigned int)setMEMtoFAC::mem#2
+  [52] *memHi = setMEMtoFAC::prepareMEM1_$1
   to:setMEMtoFAC::@1
 setMEMtoFAC::@1: scope:[setMEMtoFAC]  from setMEMtoFAC::prepareMEM1
   asm { ldxmemLo ldymemHi jsr$bbd4  }
   to:setMEMtoFAC::@return
 setMEMtoFAC::@return: scope:[setMEMtoFAC]  from setMEMtoFAC::@1
-  [49] return 
+  [54] return 
   to:@return
 
 void mulFACbyMEM(char *mem)
 mulFACbyMEM: scope:[mulFACbyMEM]  from main::@4 main::@9
-  [50] mulFACbyMEM::mem#2 = phi( main::@9/main::f_127, main::@4/main::f_2pi )
+  [55] mulFACbyMEM::mem#2 = phi( main::@9/main::f_127, main::@4/main::f_2pi )
   to:mulFACbyMEM::prepareMEM1
 mulFACbyMEM::prepareMEM1: scope:[mulFACbyMEM]  from mulFACbyMEM
-  [51] mulFACbyMEM::prepareMEM1_$0 = byte0  (unsigned int)mulFACbyMEM::mem#2
-  [52] *memLo = mulFACbyMEM::prepareMEM1_$0
-  [53] mulFACbyMEM::prepareMEM1_$1 = byte1  (unsigned int)mulFACbyMEM::mem#2
-  [54] *memHi = mulFACbyMEM::prepareMEM1_$1
+  [56] mulFACbyMEM::prepareMEM1_$0 = byte0  (unsigned int)mulFACbyMEM::mem#2
+  [57] *memLo = mulFACbyMEM::prepareMEM1_$0
+  [58] mulFACbyMEM::prepareMEM1_$1 = byte1  (unsigned int)mulFACbyMEM::mem#2
+  [59] *memHi = mulFACbyMEM::prepareMEM1_$1
   to:mulFACbyMEM::@1
 mulFACbyMEM::@1: scope:[mulFACbyMEM]  from mulFACbyMEM::prepareMEM1
   asm { ldamemLo ldymemHi jsr$ba28  }
   to:mulFACbyMEM::@return
 mulFACbyMEM::@return: scope:[mulFACbyMEM]  from mulFACbyMEM::@1
-  [56] return 
+  [61] return 
   to:@return
 
 void divMEMbyFAC(char *mem)
 divMEMbyFAC: scope:[divMEMbyFAC]  from main::@7
-  [57] phi()
+  [62] phi()
   to:divMEMbyFAC::prepareMEM1
 divMEMbyFAC::prepareMEM1: scope:[divMEMbyFAC]  from divMEMbyFAC
-  [58] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0
-  [59] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0
+  [63] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0
+  [64] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0
   to:divMEMbyFAC::@1
 divMEMbyFAC::@1: scope:[divMEMbyFAC]  from divMEMbyFAC::prepareMEM1
   asm { ldamemLo ldymemHi jsr$bb0f  }
   to:divMEMbyFAC::@return
 divMEMbyFAC::@return: scope:[divMEMbyFAC]  from divMEMbyFAC::@1
-  [61] return 
+  [66] return 
   to:@return
 
 void sinFAC()
@@ -951,89 +968,90 @@ sinFAC: scope:[sinFAC]  from main::@8
   asm { jsr$e26b  }
   to:sinFAC::@return
 sinFAC::@return: scope:[sinFAC]  from sinFAC
-  [63] return 
+  [68] return 
   to:@return
 
 void addMEMtoFAC(char *mem)
 addMEMtoFAC: scope:[addMEMtoFAC]  from main::@10
-  [64] phi()
+  [69] phi()
   to:addMEMtoFAC::prepareMEM1
 addMEMtoFAC::prepareMEM1: scope:[addMEMtoFAC]  from addMEMtoFAC
-  [65] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0
-  [66] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0
+  [70] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0
+  [71] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0
   to:addMEMtoFAC::@1
 addMEMtoFAC::@1: scope:[addMEMtoFAC]  from addMEMtoFAC::prepareMEM1
   asm { ldamemLo ldymemHi jsr$b867  }
   to:addMEMtoFAC::@return
 addMEMtoFAC::@return: scope:[addMEMtoFAC]  from addMEMtoFAC::@1
-  [68] return 
+  [73] return 
   to:@return
 
 unsigned int getFAC()
 getFAC: scope:[getFAC]  from main::@11
   asm { jsr$b1aa stymemLo stamemHi  }
-  [70] getFAC::return#0 = *memHi w= *memLo
+  [75] getFAC::return#0 = *memHi w= *memLo
   to:getFAC::@return
 getFAC::@return: scope:[getFAC]  from getFAC
-  [71] return 
+  [76] return 
   to:@return
 
 void print_uint(unsigned int w)
 print_uint: scope:[print_uint]  from main::@12
-  [72] print_uchar::b#0 = byte1  print_uint::w#0
-  [73] call print_uchar
+  [77] print_uchar::b#0 = byte1  print_uint::w#0
+  [78] call print_uchar
   to:print_uint::@1
 print_uint::@1: scope:[print_uint]  from print_uint
-  [74] print_uchar::b#1 = byte0  print_uint::w#0
-  [75] call print_uchar
+  [79] print_uchar::b#1 = byte0  print_uint::w#0
+  [80] call print_uchar
   to:print_uint::@return
 print_uint::@return: scope:[print_uint]  from print_uint::@1
-  [76] return 
+  [81] return 
   to:@return
 
 void print_ln()
 print_ln: scope:[print_ln]  from main::@13
-  [77] phi()
+  [82] phi()
   to:print_ln::@1
 print_ln::@1: scope:[print_ln]  from print_ln print_ln::@1
-  [78] print_line_cursor#7 = phi( print_ln/print_line_cursor#15, print_ln::@1/print_line_cursor#0 )
-  [79] print_line_cursor#0 = print_line_cursor#7 + $28
-  [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1
+  [83] print_line_cursor#7 = phi( print_ln/print_line_cursor#15, print_ln::@1/print_line_cursor#0 )
+  [84] print_line_cursor#0 = print_line_cursor#7 + $28
+  [85] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1
   to:print_ln::@return
 print_ln::@return: scope:[print_ln]  from print_ln::@1
-  [81] return 
+  [86] return 
   to:@return
 
 void print_uchar(char b)
 print_uchar: scope:[print_uchar]  from print_uint print_uint::@1
-  [82] print_char_cursor#33 = phi( print_uint/print_char_cursor#34, print_uint::@1/print_char_cursor#25 )
-  [82] print_uchar::b#2 = phi( print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
-  [83] print_uchar::$0 = print_uchar::b#2 >> 4
-  [84] print_char::ch#0 = print_hextab[print_uchar::$0]
-  [85] call print_char
+  [87] print_char_cursor#33 = phi( print_uint/print_char_cursor#34, print_uint::@1/print_char_cursor#25 )
+  [87] print_uchar::b#2 = phi( print_uint/print_uchar::b#0, print_uint::@1/print_uchar::b#1 )
+  [88] print_uchar::$0 = print_uchar::b#2 >> 4
+  [89] print_char::ch#0 = print_hextab[print_uchar::$0]
+  [90] call print_char
   to:print_uchar::@1
 print_uchar::@1: scope:[print_uchar]  from print_uchar
-  [86] print_uchar::$2 = print_uchar::b#2 & $f
-  [87] print_char::ch#1 = print_hextab[print_uchar::$2]
-  [88] call print_char
+  [91] print_uchar::$2 = print_uchar::b#2 & $f
+  [92] print_char::ch#1 = print_hextab[print_uchar::$2]
+  [93] call print_char
   to:print_uchar::@return
 print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
-  [89] return 
+  [94] return 
   to:@return
 
 void print_char(char ch)
 print_char: scope:[print_char]  from print_uchar print_uchar::@1
-  [90] print_char_cursor#24 = phi( print_uchar/print_char_cursor#33, print_uchar::@1/print_char_cursor#25 )
-  [90] print_char::ch#2 = phi( print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
-  [91] *print_char_cursor#24 = print_char::ch#2
-  [92] print_char_cursor#25 = ++ print_char_cursor#24
+  [95] print_char_cursor#24 = phi( print_uchar/print_char_cursor#33, print_uchar::@1/print_char_cursor#25 )
+  [95] print_char::ch#2 = phi( print_uchar/print_char::ch#0, print_uchar::@1/print_char::ch#1 )
+  [96] *print_char_cursor#24 = print_char::ch#2
+  [97] print_char_cursor#25 = ++ print_char_cursor#24
   to:print_char::@return
 print_char::@return: scope:[print_char]  from print_char
-  [93] return 
+  [98] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void __start()
 void addMEMtoFAC(char *mem)
 char *addMEMtoFAC::mem
 unsigned int addMEMtoFAC::prepareMEM1_mem
@@ -1043,58 +1061,59 @@ char *divMEMbyFAC::mem
 unsigned int divMEMbyFAC::prepareMEM1_mem
 unsigned int getFAC()
 unsigned int getFAC::return
-unsigned int getFAC::return#0 // 37.33333333333333
-unsigned int getFAC::return#2 // 22.0
+unsigned int getFAC::return#0 // 367.33333333333337
+unsigned int getFAC::return#2 // 202.0
 unsigned int getFAC::w
 void main()
 char main::i
-char main::i#1 // 11.0
-char main::i#10 // 0.9166666666666666
+char main::i#1 // 101.0
+char main::i#10 // 8.416666666666666
 void mulFACbyMEM(char *mem)
 char *mulFACbyMEM::mem
 char *mulFACbyMEM::mem#2
-char mulFACbyMEM::prepareMEM1_$0 // 202.0
-char mulFACbyMEM::prepareMEM1_$1 // 202.0
+char mulFACbyMEM::prepareMEM1_$0 // 2002.0
+char mulFACbyMEM::prepareMEM1_$1 // 2002.0
 unsigned int mulFACbyMEM::prepareMEM1_mem
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // 2002.0
-char print_char::ch#1 // 2002.0
-char print_char::ch#2 // 12003.0
+char print_char::ch#0 // 20002.0
+char print_char::ch#1 // 20002.0
+char print_char::ch#2 // 120003.0
 char *print_char_cursor
-char *print_char_cursor#24 // 11002.0
-char *print_char_cursor#25 // 1241.4117647058824
-char *print_char_cursor#33 // 401.0
-char *print_char_cursor#34 // 5.090909090909091
-char *print_char_cursor#53 // 22.0
+char *print_char_cursor#24 // 110002.0
+char *print_char_cursor#25 // 12412.0
+char *print_char_cursor#33 // 4001.0
+char *print_char_cursor#34 // 50.09090909090909
+char *print_char_cursor#53 // 202.0
 char *print_line_cursor
-char *print_line_cursor#0 // 4289.285714285714
-char *print_line_cursor#15 // 4.666666666666666
-char *print_line_cursor#7 // 20103.0
+char *print_line_cursor#0 // 42886.42857142857
+char *print_line_cursor#15 // 45.91666666666667
+char *print_line_cursor#7 // 201003.0
 void print_ln()
 char *print_screen
 void print_uchar(char b)
-char print_uchar::$0 // 2002.0
-char print_uchar::$2 // 2002.0
+char print_uchar::$0 // 20002.0
+char print_uchar::$2 // 20002.0
 char print_uchar::b
-char print_uchar::b#0 // 202.0
-char print_uchar::b#1 // 202.0
-char print_uchar::b#2 // 551.0
+char print_uchar::b#0 // 2002.0
+char print_uchar::b#1 // 2002.0
+char print_uchar::b#2 // 5501.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // 71.0
+unsigned int print_uint::w#0 // 701.0
+__loadstore volatile unsigned int rand_state // 20.0
 void setFAC(unsigned int w)
-char setFAC::prepareMEM1_$0 // 202.0
-char setFAC::prepareMEM1_$1 // 202.0
+char setFAC::prepareMEM1_$0 // 2002.0
+char setFAC::prepareMEM1_$1 // 2002.0
 unsigned int setFAC::prepareMEM1_mem
-unsigned int setFAC::prepareMEM1_mem#0 // 71.0
+unsigned int setFAC::prepareMEM1_mem#0 // 701.0
 unsigned int setFAC::w
-unsigned int setFAC::w#1 // 22.0
+unsigned int setFAC::w#1 // 202.0
 void setMEMtoFAC(char *mem)
 char *setMEMtoFAC::mem
 char *setMEMtoFAC::mem#2
-char setMEMtoFAC::prepareMEM1_$0 // 202.0
-char setMEMtoFAC::prepareMEM1_$1 // 202.0
+char setMEMtoFAC::prepareMEM1_$0 // 2002.0
+char setMEMtoFAC::prepareMEM1_$1 // 2002.0
 unsigned int setMEMtoFAC::prepareMEM1_mem
 void sinFAC()
 
@@ -1107,6 +1126,7 @@ Initial phi equivalence classes
 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
+Added variable rand_state to live range equivalence class [ rand_state ]
 Added variable getFAC::return#2 to live range equivalence class [ getFAC::return#2 ]
 Added variable print_uint::w#0 to live range equivalence class [ print_uint::w#0 ]
 Added variable setFAC::prepareMEM1_$0 to live range equivalence class [ setFAC::prepareMEM1_$0 ]
@@ -1127,6 +1147,7 @@ Complete equivalence classes
 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
+[ rand_state ]
 [ getFAC::return#2 ]
 [ print_uint::w#0 ]
 [ setFAC::prepareMEM1_$0 ]
@@ -1155,67 +1176,71 @@ Allocated zp[2]:18 [ print_uint::w#0 ]
 Allocated zp[2]:20 [ getFAC::return#0 ]
 Allocated zp[2]:22 [ getFAC::return#2 ]
 Allocated zp[1]:24 [ main::i#10 main::i#1 ]
-Allocated zp[2]:25 [ setMEMtoFAC::mem#2 ]
-Allocated zp[2]:27 [ mulFACbyMEM::mem#2 ]
+Allocated zp[2]:25 [ rand_state ]
+Allocated zp[2]:27 [ setMEMtoFAC::mem#2 ]
+Allocated zp[2]:29 [ mulFACbyMEM::mem#2 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [7] setFAC::w#1 = (unsigned int)main::i#10 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] { { setFAC::prepareMEM1_mem#0 = setFAC::w#1 } }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [12] setFAC::w#1 = (unsigned int)main::i#10 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] ( main:3 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] { { setFAC::prepareMEM1_mem#0 = setFAC::w#1 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:24 [ main::i#10 main::i#1 ]
-Statement [25] getFAC::return#2 = getFAC::return#0 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
-Statement [26] print_uint::w#0 = getFAC::return#2 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] { { print_uint::w#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
-Statement [33] print_char_cursor#53 = print_line_cursor#0 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] (  [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [30] getFAC::return#2 = getFAC::return#0 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] ( main:3 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
+Statement [31] print_uint::w#0 = getFAC::return#2 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] ( main:3 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] { { print_uint::w#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
+Statement [38] print_char_cursor#53 = print_line_cursor#0 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] ( main:3 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement asm { ldymemLo ldamemHi jsr$b391  } always clobbers reg byte a reg byte x reg byte y 
 Removing always clobbered register reg byte x as potential for zp[1]:24 [ main::i#10 main::i#1 ]
 Removing always clobbered register reg byte y as potential for zp[1]:24 [ main::i#10 main::i#1 ]
 Statement asm { jsr$bafe  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldxmemLo ldymemHi jsr$bbd4  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldamemLo ldymemHi jsr$ba28  } always clobbers reg byte a reg byte x reg byte y 
-Statement [58] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( divMEMbyFAC:16 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
-Statement [59] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( divMEMbyFAC:16 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [63] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( main:3::divMEMbyFAC:21 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [64] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( main:3::divMEMbyFAC:21 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
 Statement asm { ldamemLo ldymemHi jsr$bb0f  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { jsr$e26b  } always clobbers reg byte a reg byte x reg byte y 
-Statement [65] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( addMEMtoFAC:22 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
-Statement [66] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( addMEMtoFAC:22 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [70] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( main:3::addMEMtoFAC:27 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [71] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( main:3::addMEMtoFAC:27 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
 Statement asm { ldamemLo ldymemHi jsr$b867  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { jsr$b1aa stymemLo stamemHi  } always clobbers reg byte a reg byte x reg byte y 
-Statement [70] getFAC::return#0 = *memHi w= *memLo [ getFAC::return#0 ] ( getFAC:24 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#0 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
-Statement [79] print_line_cursor#0 = print_line_cursor#7 + $28 [ print_line_cursor#0 print_char_cursor#25 ] ( print_ln:29 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
-Statement [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#25 ] ( print_ln:29 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
-Statement [83] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [75] getFAC::return#0 = *memHi w= *memLo [ getFAC::return#0 ] ( main:3::getFAC:29 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#0 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
+Statement [84] print_line_cursor#0 = print_line_cursor#7 + $28 [ print_line_cursor#0 print_char_cursor#25 ] ( main:3::print_ln:34 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
+Statement [85] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#25 ] ( main:3::print_ln:34 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
+Statement [88] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] ( main:3::print_uint:32::print_uchar:78 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_uint:32::print_uchar:80 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [86] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#25 print_uchar::$2 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [91] *print_char_cursor#24 = print_char::ch#2 [ print_char_cursor#24 ] ( print_uint:27::print_uchar:73::print_char:85 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75::print_char:85 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:73::print_char:88 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75::print_char:88 [ main::i#10 print_line_cursor#15 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
+Statement [91] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#25 print_uchar::$2 ] ( main:3::print_uint:32::print_uchar:78 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  main:3::print_uint:32::print_uchar:80 [ main::i#10 print_line_cursor#15 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [96] *print_char_cursor#24 = print_char::ch#2 [ print_char_cursor#24 ] ( main:3::print_uint:32::print_uchar:78::print_char:90 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_uint:32::print_uchar:80::print_char:90 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_uint:32::print_uchar:78::print_char:93 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  main:3::print_uint:32::print_uchar:80::print_char:93 [ main::i#10 print_line_cursor#15 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Removing always clobbered register reg byte y as potential for zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Statement [7] setFAC::w#1 = (unsigned int)main::i#10 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] { { setFAC::prepareMEM1_mem#0 = setFAC::w#1 } }  ) always clobbers reg byte a 
-Statement [25] getFAC::return#2 = getFAC::return#0 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
-Statement [26] print_uint::w#0 = getFAC::return#2 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] { { print_uint::w#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
-Statement [31] if(main::i#1!=$1a) goto main::@15 [ main::i#1 print_line_cursor#0 ] (  [ main::i#1 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
-Statement [33] print_char_cursor#53 = print_line_cursor#0 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] (  [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [1] rand_state = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [12] setFAC::w#1 = (unsigned int)main::i#10 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] ( main:3 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] { { setFAC::prepareMEM1_mem#0 = setFAC::w#1 } }  ) always clobbers reg byte a 
+Statement [30] getFAC::return#2 = getFAC::return#0 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] ( main:3 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
+Statement [31] print_uint::w#0 = getFAC::return#2 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] ( main:3 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] { { print_uint::w#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
+Statement [36] if(main::i#1!=$1a) goto main::@15 [ main::i#1 print_line_cursor#0 ] ( main:3 [ main::i#1 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
+Statement [38] print_char_cursor#53 = print_line_cursor#0 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] ( main:3 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement asm { ldymemLo ldamemHi jsr$b391  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { jsr$bafe  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldxmemLo ldymemHi jsr$bbd4  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldamemLo ldymemHi jsr$ba28  } always clobbers reg byte a reg byte x reg byte y 
-Statement [58] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( divMEMbyFAC:16 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
-Statement [59] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( divMEMbyFAC:16 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [63] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( main:3::divMEMbyFAC:21 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [64] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 [ ] ( main:3::divMEMbyFAC:21 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
 Statement asm { ldamemLo ldymemHi jsr$bb0f  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { jsr$e26b  } always clobbers reg byte a reg byte x reg byte y 
-Statement [65] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( addMEMtoFAC:22 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
-Statement [66] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( addMEMtoFAC:22 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [70] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( main:3::addMEMtoFAC:27 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
+Statement [71] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 [ ] ( main:3::addMEMtoFAC:27 [ main::i#10 print_char_cursor#34 print_line_cursor#15 ] { }  ) always clobbers reg byte a 
 Statement asm { ldamemLo ldymemHi jsr$b867  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { jsr$b1aa stymemLo stamemHi  } always clobbers reg byte a reg byte x reg byte y 
-Statement [70] getFAC::return#0 = *memHi w= *memLo [ getFAC::return#0 ] ( getFAC:24 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#0 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
-Statement [79] print_line_cursor#0 = print_line_cursor#7 + $28 [ print_line_cursor#0 print_char_cursor#25 ] ( print_ln:29 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
-Statement [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#25 ] ( print_ln:29 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
-Statement [83] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [86] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#25 print_uchar::$2 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Statement [91] *print_char_cursor#24 = print_char::ch#2 [ print_char_cursor#24 ] ( print_uint:27::print_uchar:73::print_char:85 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75::print_char:85 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:73::print_char:88 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75::print_char:88 [ main::i#10 print_line_cursor#15 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
+Statement [75] getFAC::return#0 = *memHi w= *memLo [ getFAC::return#0 ] ( main:3::getFAC:29 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#0 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
+Statement [84] print_line_cursor#0 = print_line_cursor#7 + $28 [ print_line_cursor#0 print_char_cursor#25 ] ( main:3::print_ln:34 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
+Statement [85] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#25 ] ( main:3::print_ln:34 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
+Statement [88] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] ( main:3::print_uint:32::print_uchar:78 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_uint:32::print_uchar:80 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [91] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#25 print_uchar::$2 ] ( main:3::print_uint:32::print_uchar:78 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  main:3::print_uint:32::print_uchar:80 [ main::i#10 print_line_cursor#15 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
+Statement [96] *print_char_cursor#24 = print_char::ch#2 [ print_char_cursor#24 ] ( main:3::print_uint:32::print_uchar:78::print_char:90 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_uint:32::print_uchar:80::print_char:90 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  main:3::print_uint:32::print_uchar:78::print_char:93 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  main:3::print_uint:32::print_uchar:80::print_char:93 [ main::i#10 print_line_cursor#15 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Potential registers zp[1]:24 [ main::i#10 main::i#1 ] : zp[1]:24 , 
 Potential registers zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] : zp[2]:16 , 
-Potential registers zp[2]:25 [ setMEMtoFAC::mem#2 ] : zp[2]:25 , 
-Potential registers zp[2]:27 [ mulFACbyMEM::mem#2 ] : zp[2]:27 , 
+Potential registers zp[2]:27 [ setMEMtoFAC::mem#2 ] : zp[2]:27 , 
+Potential registers zp[2]:29 [ mulFACbyMEM::mem#2 ] : zp[2]:29 , 
 Potential registers zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] : zp[2]:2 , 
 Potential registers zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:9 , reg byte x , 
 Potential registers zp[1]:4 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] : zp[2]:5 , 
+Potential registers zp[2]:25 [ rand_state ] : zp[2]:25 , 
 Potential registers zp[2]:22 [ getFAC::return#2 ] : zp[2]:22 , 
 Potential registers zp[2]:18 [ print_uint::w#0 ] : zp[2]:18 , 
 Potential registers zp[1]:10 [ setFAC::prepareMEM1_$0 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
@@ -1229,47 +1254,50 @@ Potential registers zp[1]:7 [ print_uchar::$0 ] : zp[1]:7 , reg byte a , reg byt
 Potential registers zp[1]:8 [ print_uchar::$2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 24,396.95: zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] 12,671.5: zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 
-Uplift Scope [print_char] 16,007: zp[1]:4 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [print_uchar] 2,002: zp[1]:7 [ print_uchar::$0 ] 2,002: zp[1]:8 [ print_uchar::$2 ] 955: zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [setFAC] 202: zp[1]:10 [ setFAC::prepareMEM1_$0 ] 202: zp[1]:11 [ setFAC::prepareMEM1_$1 ] 93: zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
-Uplift Scope [setMEMtoFAC] 202: zp[1]:12 [ setMEMtoFAC::prepareMEM1_$0 ] 202: zp[1]:13 [ setMEMtoFAC::prepareMEM1_$1 ] 0: zp[2]:25 [ setMEMtoFAC::mem#2 ] 
-Uplift Scope [mulFACbyMEM] 202: zp[1]:14 [ mulFACbyMEM::prepareMEM1_$0 ] 202: zp[1]:15 [ mulFACbyMEM::prepareMEM1_$1 ] 0: zp[2]:27 [ mulFACbyMEM::mem#2 ] 
-Uplift Scope [print_uint] 71: zp[2]:18 [ print_uint::w#0 ] 
-Uplift Scope [getFAC] 37.33: zp[2]:20 [ getFAC::return#0 ] 22: zp[2]:22 [ getFAC::return#2 ] 
-Uplift Scope [main] 11.92: zp[1]:24 [ main::i#10 main::i#1 ] 
+Uplift Scope [] 243,935.35: zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] 126,667.09: zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 20: zp[2]:25 [ rand_state ] 
+Uplift Scope [print_char] 160,007: zp[1]:4 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:7 [ print_uchar::$0 ] 20,002: zp[1]:8 [ print_uchar::$2 ] 9,505: zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [setFAC] 2,002: zp[1]:10 [ setFAC::prepareMEM1_$0 ] 2,002: zp[1]:11 [ setFAC::prepareMEM1_$1 ] 903: zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
+Uplift Scope [setMEMtoFAC] 2,002: zp[1]:12 [ setMEMtoFAC::prepareMEM1_$0 ] 2,002: zp[1]:13 [ setMEMtoFAC::prepareMEM1_$1 ] 0: zp[2]:27 [ setMEMtoFAC::mem#2 ] 
+Uplift Scope [mulFACbyMEM] 2,002: zp[1]:14 [ mulFACbyMEM::prepareMEM1_$0 ] 2,002: zp[1]:15 [ mulFACbyMEM::prepareMEM1_$1 ] 0: zp[2]:29 [ mulFACbyMEM::mem#2 ] 
+Uplift Scope [print_uint] 701: zp[2]:18 [ print_uint::w#0 ] 
+Uplift Scope [getFAC] 367.33: zp[2]:20 [ getFAC::return#0 ] 202: zp[2]:22 [ getFAC::return#2 ] 
+Uplift Scope [main] 109.42: zp[1]:24 [ main::i#10 main::i#1 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
 Uplift Scope [addMEMtoFAC] 
 Uplift Scope [divMEMbyFAC] 
 Uplift Scope [sinFAC] 
 Uplift Scope [divFACby10] 
+Uplift Scope [__start] 
 
-Uplifting [] best 6433 combination zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 
-Uplifting [print_char] best 6424 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplifting [print_uchar] best 6406 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [setFAC] best 6394 combination reg byte a [ setFAC::prepareMEM1_$0 ] reg byte a [ setFAC::prepareMEM1_$1 ] zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
-Uplifting [setMEMtoFAC] best 6382 combination reg byte a [ setMEMtoFAC::prepareMEM1_$0 ] reg byte a [ setMEMtoFAC::prepareMEM1_$1 ] zp[2]:25 [ setMEMtoFAC::mem#2 ] 
-Uplifting [mulFACbyMEM] best 6370 combination reg byte a [ mulFACbyMEM::prepareMEM1_$0 ] reg byte a [ mulFACbyMEM::prepareMEM1_$1 ] zp[2]:27 [ mulFACbyMEM::mem#2 ] 
-Uplifting [print_uint] best 6370 combination zp[2]:18 [ print_uint::w#0 ] 
-Uplifting [getFAC] best 6370 combination zp[2]:20 [ getFAC::return#0 ] zp[2]:22 [ getFAC::return#2 ] 
-Uplifting [main] best 6370 combination zp[1]:24 [ main::i#10 main::i#1 ] 
-Uplifting [print_ln] best 6370 combination 
-Uplifting [RADIX] best 6370 combination 
-Uplifting [addMEMtoFAC] best 6370 combination 
-Uplifting [divMEMbyFAC] best 6370 combination 
-Uplifting [sinFAC] best 6370 combination 
-Uplifting [divFACby10] best 6370 combination 
+Uplifting [] best 6491 combination zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] zp[2]:25 [ rand_state ] 
+Uplifting [print_char] best 6482 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplifting [print_uchar] best 6464 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplifting [setFAC] best 6452 combination reg byte a [ setFAC::prepareMEM1_$0 ] reg byte a [ setFAC::prepareMEM1_$1 ] zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
+Uplifting [setMEMtoFAC] best 6440 combination reg byte a [ setMEMtoFAC::prepareMEM1_$0 ] reg byte a [ setMEMtoFAC::prepareMEM1_$1 ] zp[2]:27 [ setMEMtoFAC::mem#2 ] 
+Uplifting [mulFACbyMEM] best 6428 combination reg byte a [ mulFACbyMEM::prepareMEM1_$0 ] reg byte a [ mulFACbyMEM::prepareMEM1_$1 ] zp[2]:29 [ mulFACbyMEM::mem#2 ] 
+Uplifting [print_uint] best 6428 combination zp[2]:18 [ print_uint::w#0 ] 
+Uplifting [getFAC] best 6428 combination zp[2]:20 [ getFAC::return#0 ] zp[2]:22 [ getFAC::return#2 ] 
+Uplifting [main] best 6428 combination zp[1]:24 [ main::i#10 main::i#1 ] 
+Uplifting [print_ln] best 6428 combination 
+Uplifting [RADIX] best 6428 combination 
+Uplifting [addMEMtoFAC] best 6428 combination 
+Uplifting [divMEMbyFAC] best 6428 combination 
+Uplifting [sinFAC] best 6428 combination 
+Uplifting [divFACby10] best 6428 combination 
+Uplifting [__start] best 6428 combination 
 Attempting to uplift remaining variables inzp[1]:24 [ main::i#10 main::i#1 ]
-Uplifting [main] best 6370 combination zp[1]:24 [ main::i#10 main::i#1 ] 
+Uplifting [main] best 6428 combination zp[1]:24 [ main::i#10 main::i#1 ] 
 Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 ] ] with [ zp[2]:18 [ print_uint::w#0 ] ] - score: 1
 Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 ] ] with [ zp[2]:20 [ getFAC::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:25 [ setMEMtoFAC::mem#2 ] ] with [ zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
-Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 ] ] with [ zp[2]:27 [ mulFACbyMEM::mem#2 ] ]
-Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 ] ] with [ zp[2]:25 [ setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
+Coalescing zero page register [ zp[2]:27 [ setMEMtoFAC::mem#2 ] ] with [ zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
+Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 ] ] with [ zp[2]:29 [ mulFACbyMEM::mem#2 ] ]
+Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 ] ] with [ zp[2]:27 [ setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
 Allocated (was zp[2]:5) zp[2]:4 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
 Allocated (was zp[2]:22) zp[2]:6 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ]
 Allocated (was zp[1]:24) zp[1]:8 [ main::i#10 main::i#1 ]
+Allocated (was zp[2]:25) zp[2]:9 [ rand_state ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1285,207 +1313,234 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // Zeropage addresses used to hold lo/hi-bytes of addresses of float numbers in MEM
   .label memLo = $fe
   .label memHi = $ff
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 9
   .label print_line_cursor = 2
   .label print_char_cursor = 4
 .segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+  main_from___b1:
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label f_2pi = $e2e5
     .label i = 8
-    // [1] call setFAC
-    // [34] phi from main to setFAC [phi:main->setFAC]
+    // [6] call setFAC
+    // [39] phi from main to setFAC [phi:main->setFAC]
   setFAC_from_main:
-    // [34] phi setFAC::prepareMEM1_mem#0 = $4fb [phi:main->setFAC#0] -- vwuz1=vwuc1 
+    // [39] phi setFAC::prepareMEM1_mem#0 = $4fb [phi:main->setFAC#0] -- vwuz1=vwuc1 
     lda #<$4fb
     sta.z setFAC.prepareMEM1_mem
     lda #>$4fb
     sta.z setFAC.prepareMEM1_mem+1
     jsr setFAC
-    // [2] phi from main to main::@2 [phi:main->main::@2]
+    // [7] phi from main to main::@2 [phi:main->main::@2]
   __b2_from_main:
     jmp __b2
     // main::@2
   __b2:
-    // [3] call divFACby10
+    // [8] call divFACby10
     jsr divFACby10
-    // [4] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [9] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
   __b3_from___b2:
     jmp __b3
     // main::@3
   __b3:
-    // [5] call setMEMtoFAC
-    // [43] phi from main::@3 to setMEMtoFAC [phi:main::@3->setMEMtoFAC]
+    // [10] call setMEMtoFAC
+    // [48] phi from main::@3 to setMEMtoFAC [phi:main::@3->setMEMtoFAC]
   setMEMtoFAC_from___b3:
-    // [43] phi setMEMtoFAC::mem#2 = main::f_127 [phi:main::@3->setMEMtoFAC#0] -- pbuz1=pbuc1 
+    // [48] phi setMEMtoFAC::mem#2 = main::f_127 [phi:main::@3->setMEMtoFAC#0] -- pbuz1=pbuc1 
     lda #<f_127
     sta.z setMEMtoFAC.mem
     lda #>f_127
     sta.z setMEMtoFAC.mem+1
     jsr setMEMtoFAC
-    // [6] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
+    // [11] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
   __b1_from___b3:
-    // [6] phi print_line_cursor#15 = print_screen#0 [phi:main::@3->main::@1#0] -- pbuz1=pbuc1 
+    // [11] phi print_line_cursor#15 = print_screen#0 [phi:main::@3->main::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [6] phi print_char_cursor#34 = print_screen#0 [phi:main::@3->main::@1#1] -- pbuz1=pbuc1 
+    // [11] phi print_char_cursor#34 = print_screen#0 [phi:main::@3->main::@1#1] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [6] phi main::i#10 = 1 [phi:main::@3->main::@1#2] -- vbuz1=vbuc1 
+    // [11] phi main::i#10 = 1 [phi:main::@3->main::@1#2] -- vbuz1=vbuc1 
     lda #1
     sta.z i
     jmp __b1
     // main::@1
   __b1:
-    // [7] setFAC::w#1 = (unsigned int)main::i#10 -- vwuz1=_word_vbuz2 
+    // [12] setFAC::w#1 = (unsigned int)main::i#10 -- vwuz1=_word_vbuz2 
     lda.z i
     sta.z setFAC.w
     lda #0
     sta.z setFAC.w+1
-    // [8] call setFAC
-    // [34] phi from main::@1 to setFAC [phi:main::@1->setFAC]
+    // [13] call setFAC
+    // [39] phi from main::@1 to setFAC [phi:main::@1->setFAC]
   setFAC_from___b1:
-    // [34] phi setFAC::prepareMEM1_mem#0 = setFAC::w#1 [phi:main::@1->setFAC#0] -- register_copy 
+    // [39] phi setFAC::prepareMEM1_mem#0 = setFAC::w#1 [phi:main::@1->setFAC#0] -- register_copy 
     jsr setFAC
-    // [9] phi from main::@1 to main::@4 [phi:main::@1->main::@4]
+    // [14] phi from main::@1 to main::@4 [phi:main::@1->main::@4]
   __b4_from___b1:
     jmp __b4
     // main::@4
   __b4:
-    // [10] call mulFACbyMEM
-    // [50] phi from main::@4 to mulFACbyMEM [phi:main::@4->mulFACbyMEM]
+    // [15] call mulFACbyMEM
+    // [55] phi from main::@4 to mulFACbyMEM [phi:main::@4->mulFACbyMEM]
   mulFACbyMEM_from___b4:
-    // [50] phi mulFACbyMEM::mem#2 = main::f_2pi [phi:main::@4->mulFACbyMEM#0] -- pbuz1=pbuc1 
+    // [55] phi mulFACbyMEM::mem#2 = main::f_2pi [phi:main::@4->mulFACbyMEM#0] -- pbuz1=pbuc1 
     lda #<f_2pi
     sta.z mulFACbyMEM.mem
     lda #>f_2pi
     sta.z mulFACbyMEM.mem+1
     jsr mulFACbyMEM
-    // [11] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [16] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
   __b5_from___b4:
     jmp __b5
     // main::@5
   __b5:
-    // [12] call setMEMtoFAC
-    // [43] phi from main::@5 to setMEMtoFAC [phi:main::@5->setMEMtoFAC]
+    // [17] call setMEMtoFAC
+    // [48] phi from main::@5 to setMEMtoFAC [phi:main::@5->setMEMtoFAC]
   setMEMtoFAC_from___b5:
-    // [43] phi setMEMtoFAC::mem#2 = main::f_i [phi:main::@5->setMEMtoFAC#0] -- pbuz1=pbuc1 
+    // [48] phi setMEMtoFAC::mem#2 = main::f_i [phi:main::@5->setMEMtoFAC#0] -- pbuz1=pbuc1 
     lda #<f_i
     sta.z setMEMtoFAC.mem
     lda #>f_i
     sta.z setMEMtoFAC.mem+1
     jsr setMEMtoFAC
-    // [13] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
+    // [18] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
   __b6_from___b5:
     jmp __b6
     // main::@6
   __b6:
-    // [14] call setFAC
-    // [34] phi from main::@6 to setFAC [phi:main::@6->setFAC]
+    // [19] call setFAC
+    // [39] phi from main::@6 to setFAC [phi:main::@6->setFAC]
   setFAC_from___b6:
-    // [34] phi setFAC::prepareMEM1_mem#0 = $19 [phi:main::@6->setFAC#0] -- vwuz1=vbuc1 
+    // [39] phi setFAC::prepareMEM1_mem#0 = $19 [phi:main::@6->setFAC#0] -- vwuz1=vbuc1 
     lda #<$19
     sta.z setFAC.prepareMEM1_mem
     lda #>$19
     sta.z setFAC.prepareMEM1_mem+1
     jsr setFAC
-    // [15] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
+    // [20] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
   __b7_from___b6:
     jmp __b7
     // main::@7
   __b7:
-    // [16] call divMEMbyFAC
-    // [57] phi from main::@7 to divMEMbyFAC [phi:main::@7->divMEMbyFAC]
+    // [21] call divMEMbyFAC
+    // [62] phi from main::@7 to divMEMbyFAC [phi:main::@7->divMEMbyFAC]
   divMEMbyFAC_from___b7:
     jsr divMEMbyFAC
-    // [17] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
+    // [22] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
   __b8_from___b7:
     jmp __b8
     // main::@8
   __b8:
-    // [18] call sinFAC
+    // [23] call sinFAC
     jsr sinFAC
-    // [19] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
+    // [24] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
   __b9_from___b8:
     jmp __b9
     // main::@9
   __b9:
-    // [20] call mulFACbyMEM
-    // [50] phi from main::@9 to mulFACbyMEM [phi:main::@9->mulFACbyMEM]
+    // [25] call mulFACbyMEM
+    // [55] phi from main::@9 to mulFACbyMEM [phi:main::@9->mulFACbyMEM]
   mulFACbyMEM_from___b9:
-    // [50] phi mulFACbyMEM::mem#2 = main::f_127 [phi:main::@9->mulFACbyMEM#0] -- pbuz1=pbuc1 
+    // [55] phi mulFACbyMEM::mem#2 = main::f_127 [phi:main::@9->mulFACbyMEM#0] -- pbuz1=pbuc1 
     lda #<f_127
     sta.z mulFACbyMEM.mem
     lda #>f_127
     sta.z mulFACbyMEM.mem+1
     jsr mulFACbyMEM
-    // [21] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
+    // [26] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
   __b10_from___b9:
     jmp __b10
     // main::@10
   __b10:
-    // [22] call addMEMtoFAC
-    // [64] phi from main::@10 to addMEMtoFAC [phi:main::@10->addMEMtoFAC]
+    // [27] call addMEMtoFAC
+    // [69] phi from main::@10 to addMEMtoFAC [phi:main::@10->addMEMtoFAC]
   addMEMtoFAC_from___b10:
     jsr addMEMtoFAC
-    // [23] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
+    // [28] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
   __b11_from___b10:
     jmp __b11
     // main::@11
   __b11:
-    // [24] call getFAC
+    // [29] call getFAC
     jsr getFAC
-    // [25] getFAC::return#2 = getFAC::return#0
+    // [30] getFAC::return#2 = getFAC::return#0
     jmp __b12
     // main::@12
   __b12:
-    // [26] print_uint::w#0 = getFAC::return#2
-    // [27] call print_uint
+    // [31] print_uint::w#0 = getFAC::return#2
+    // [32] call print_uint
     jsr print_uint
-    // [28] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
+    // [33] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
   __b13_from___b12:
     jmp __b13
     // main::@13
   __b13:
-    // [29] call print_ln
-    // [77] phi from main::@13 to print_ln [phi:main::@13->print_ln]
+    // [34] call print_ln
+    // [82] phi from main::@13 to print_ln [phi:main::@13->print_ln]
   print_ln_from___b13:
     jsr print_ln
     jmp __b14
     // main::@14
   __b14:
-    // [30] main::i#1 = ++ main::i#10 -- vbuz1=_inc_vbuz1 
+    // [35] main::i#1 = ++ main::i#10 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [31] if(main::i#1!=$1a) goto main::@15 -- vbuz1_neq_vbuc1_then_la1 
+    // [36] if(main::i#1!=$1a) goto main::@15 -- vbuz1_neq_vbuc1_then_la1 
     lda #$1a
     cmp.z i
     bne __b15
     jmp __breturn
     // main::@return
   __breturn:
-    // [32] return 
+    // [37] return 
     rts
     // main::@15
   __b15:
-    // [33] print_char_cursor#53 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [38] print_char_cursor#53 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [6] phi from main::@15 to main::@1 [phi:main::@15->main::@1]
+    // [11] phi from main::@15 to main::@1 [phi:main::@15->main::@1]
   __b1_from___b15:
-    // [6] phi print_line_cursor#15 = print_line_cursor#0 [phi:main::@15->main::@1#0] -- register_copy 
-    // [6] phi print_char_cursor#34 = print_char_cursor#53 [phi:main::@15->main::@1#1] -- register_copy 
-    // [6] phi main::i#10 = main::i#1 [phi:main::@15->main::@1#2] -- register_copy 
+    // [11] phi print_line_cursor#15 = print_line_cursor#0 [phi:main::@15->main::@1#0] -- register_copy 
+    // [11] phi print_char_cursor#34 = print_char_cursor#53 [phi:main::@15->main::@1#1] -- register_copy 
+    // [11] phi main::i#10 = main::i#1 [phi:main::@15->main::@1#2] -- register_copy 
     jmp __b1
   .segment Data
     f_i: .byte 0, 0, 0, 0, 0
@@ -1502,13 +1557,13 @@ setFAC: {
     jmp prepareMEM1
     // setFAC::prepareMEM1
   prepareMEM1:
-    // [35] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte0_vwuz1 
+    // [40] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte0_vwuz1 
     lda.z prepareMEM1_mem
-    // [36] *memLo = setFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
+    // [41] *memLo = setFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
     sta.z memLo
-    // [37] setFAC::prepareMEM1_$1 = byte1  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte1_vwuz1 
+    // [42] setFAC::prepareMEM1_$1 = byte1  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte1_vwuz1 
     lda.z prepareMEM1_mem+1
-    // [38] *memHi = setFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
+    // [43] *memHi = setFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
     sta.z memHi
     jmp __b1
     // setFAC::@1
@@ -1521,7 +1576,7 @@ setFAC: {
     jmp __breturn
     // setFAC::@return
   __breturn:
-    // [40] return 
+    // [45] return 
     rts
 }
   // divFACby10
@@ -1533,7 +1588,7 @@ divFACby10: {
     jmp __breturn
     // divFACby10::@return
   __breturn:
-    // [42] return 
+    // [47] return 
     rts
 }
   // setMEMtoFAC
@@ -1546,13 +1601,13 @@ setMEMtoFAC: {
     jmp prepareMEM1
     // setMEMtoFAC::prepareMEM1
   prepareMEM1:
-    // [44] setMEMtoFAC::prepareMEM1_$0 = byte0  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte0_vwuz1 
+    // [49] setMEMtoFAC::prepareMEM1_$0 = byte0  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte0_vwuz1 
     lda.z mem
-    // [45] *memLo = setMEMtoFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
+    // [50] *memLo = setMEMtoFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
     sta.z memLo
-    // [46] setMEMtoFAC::prepareMEM1_$1 = byte1  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte1_vwuz1 
+    // [51] setMEMtoFAC::prepareMEM1_$1 = byte1  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte1_vwuz1 
     lda.z mem+1
-    // [47] *memHi = setMEMtoFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
+    // [52] *memHi = setMEMtoFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
     sta.z memHi
     jmp __b1
     // setMEMtoFAC::@1
@@ -1564,7 +1619,7 @@ setMEMtoFAC: {
     jmp __breturn
     // setMEMtoFAC::@return
   __breturn:
-    // [49] return 
+    // [54] return 
     rts
 }
   // mulFACbyMEM
@@ -1577,13 +1632,13 @@ mulFACbyMEM: {
     jmp prepareMEM1
     // mulFACbyMEM::prepareMEM1
   prepareMEM1:
-    // [51] mulFACbyMEM::prepareMEM1_$0 = byte0  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte0_vwuz1 
+    // [56] mulFACbyMEM::prepareMEM1_$0 = byte0  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte0_vwuz1 
     lda.z mem
-    // [52] *memLo = mulFACbyMEM::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
+    // [57] *memLo = mulFACbyMEM::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
     sta.z memLo
-    // [53] mulFACbyMEM::prepareMEM1_$1 = byte1  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte1_vwuz1 
+    // [58] mulFACbyMEM::prepareMEM1_$1 = byte1  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte1_vwuz1 
     lda.z mem+1
-    // [54] *memHi = mulFACbyMEM::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
+    // [59] *memHi = mulFACbyMEM::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
     sta.z memHi
     jmp __b1
     // mulFACbyMEM::@1
@@ -1595,7 +1650,7 @@ mulFACbyMEM: {
     jmp __breturn
     // mulFACbyMEM::@return
   __breturn:
-    // [56] return 
+    // [61] return 
     rts
 }
   // divMEMbyFAC
@@ -1608,10 +1663,10 @@ divMEMbyFAC: {
     jmp prepareMEM1
     // divMEMbyFAC::prepareMEM1
   prepareMEM1:
-    // [58] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [63] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #<prepareMEM1_mem
     sta.z memLo
-    // [59] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [64] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #>prepareMEM1_mem
     sta.z memHi
     jmp __b1
@@ -1624,7 +1679,7 @@ divMEMbyFAC: {
     jmp __breturn
     // divMEMbyFAC::@return
   __breturn:
-    // [61] return 
+    // [66] return 
     rts
 }
   // sinFAC
@@ -1637,7 +1692,7 @@ sinFAC: {
     jmp __breturn
     // sinFAC::@return
   __breturn:
-    // [63] return 
+    // [68] return 
     rts
 }
   // addMEMtoFAC
@@ -1650,10 +1705,10 @@ addMEMtoFAC: {
     jmp prepareMEM1
     // addMEMtoFAC::prepareMEM1
   prepareMEM1:
-    // [65] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [70] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #<prepareMEM1_mem
     sta.z memLo
-    // [66] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [71] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #>prepareMEM1_mem
     sta.z memHi
     jmp __b1
@@ -1666,7 +1721,7 @@ addMEMtoFAC: {
     jmp __breturn
     // addMEMtoFAC::@return
   __breturn:
-    // [68] return 
+    // [73] return 
     rts
 }
   // getFAC
@@ -1680,7 +1735,7 @@ getFAC: {
     jsr $b1aa
     sty memLo
     sta memHi
-    // [70] getFAC::return#0 = *memHi w= *memLo -- vwuz1=_deref_pbuc1_word__deref_pbuc2 
+    // [75] getFAC::return#0 = *memHi w= *memLo -- vwuz1=_deref_pbuc1_word__deref_pbuc2 
     lda.z memHi
     sta.z return+1
     lda.z memLo
@@ -1688,7 +1743,7 @@ getFAC: {
     jmp __breturn
     // getFAC::@return
   __breturn:
-    // [71] return 
+    // [76] return 
     rts
 }
   // print_uint
@@ -1696,42 +1751,42 @@ getFAC: {
 // void print_uint(__zp(6) unsigned int w)
 print_uint: {
     .label w = 6
-    // [72] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
+    // [77] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [73] call print_uchar
-    // [82] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [78] call print_uchar
+    // [87] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
   print_uchar_from_print_uint:
-    // [82] phi print_char_cursor#33 = print_char_cursor#34 [phi:print_uint->print_uchar#0] -- register_copy 
-    // [82] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [87] phi print_char_cursor#33 = print_char_cursor#34 [phi:print_uint->print_uchar#0] -- register_copy 
+    // [87] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __b1
     // print_uint::@1
   __b1:
-    // [74] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
+    // [79] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [75] call print_uchar
-    // [82] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [80] call print_uchar
+    // [87] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
   print_uchar_from___b1:
-    // [82] phi print_char_cursor#33 = print_char_cursor#25 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [82] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [87] phi print_char_cursor#33 = print_char_cursor#25 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [87] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     jmp __breturn
     // print_uint::@return
   __breturn:
-    // [76] return 
+    // [81] return 
     rts
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [78] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [83] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
-    // [78] phi print_line_cursor#7 = print_line_cursor#15 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [83] phi print_line_cursor#7 = print_line_cursor#15 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     jmp __b1
     // print_ln::@1
   __b1:
-    // [79] print_line_cursor#0 = print_line_cursor#7 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [84] print_line_cursor#0 = print_line_cursor#7 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -1739,7 +1794,7 @@ print_ln: {
     bcc !+
     inc.z print_line_cursor+1
   !:
-    // [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [85] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1_from___b1
@@ -1751,57 +1806,57 @@ print_ln: {
     jmp __breturn
     // print_ln::@return
   __breturn:
-    // [81] return 
+    // [86] return 
     rts
 }
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
-    // [83] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [88] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
-    // [84] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [89] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [85] call print_char
+    // [90] call print_char
   // Table of hexadecimal digits
-    // [90] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [95] phi from print_uchar to print_char [phi:print_uchar->print_char]
   print_char_from_print_uchar:
-    // [90] phi print_char_cursor#24 = print_char_cursor#33 [phi:print_uchar->print_char#0] -- register_copy 
-    // [90] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [95] phi print_char_cursor#24 = print_char_cursor#33 [phi:print_uchar->print_char#0] -- register_copy 
+    // [95] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     jmp __b1
     // print_uchar::@1
   __b1:
-    // [86] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [91] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
-    // [87] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [92] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [88] call print_char
-    // [90] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [93] call print_char
+    // [95] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
   print_char_from___b1:
-    // [90] phi print_char_cursor#24 = print_char_cursor#25 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [90] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [95] phi print_char_cursor#24 = print_char_cursor#25 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [95] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     jmp __breturn
     // print_uchar::@return
   __breturn:
-    // [89] return 
+    // [94] return 
     rts
 }
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
-    // [91] *print_char_cursor#24 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
+    // [96] *print_char_cursor#24 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
-    // [92] print_char_cursor#25 = ++ print_char_cursor#24 -- pbuz1=_inc_pbuz1 
+    // [97] print_char_cursor#25 = ++ print_char_cursor#24 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
@@ -1809,7 +1864,7 @@ print_char: {
     jmp __breturn
     // print_char::@return
   __breturn:
-    // [93] return 
+    // [98] return 
     rts
 }
   // File Data
@@ -1817,6 +1872,9 @@ print_char: {
   print_hextab: .text "0123456789abcdef"
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
 Removing instruction jmp __b2
 Removing instruction jmp __b3
 Removing instruction jmp __b1
@@ -1863,6 +1921,8 @@ Replacing instruction lda.z memLo with TYA
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b1_from___b1 with __b1
 Replacing label __b1_from___b1 with __b1
+Removing instruction __b1_from___init1:
+Removing instruction main_from___b1:
 Removing instruction __b2_from_main:
 Removing instruction __b3_from___b2:
 Removing instruction setMEMtoFAC_from___b3:
@@ -1885,6 +1945,9 @@ Removing instruction print_ln_from___b13:
 Removing instruction __b1_from_print_ln:
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
 Removing instruction setFAC_from_main:
 Removing instruction __b2:
 Removing instruction __b3:
@@ -1941,6 +2004,7 @@ __constant char RADIX::BINARY = 2
 __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
+void __start()
 void addMEMtoFAC(char *mem)
 char *addMEMtoFAC::mem
 unsigned int addMEMtoFAC::prepareMEM1_mem
@@ -1952,65 +2016,66 @@ unsigned int divMEMbyFAC::prepareMEM1_mem
 __constant unsigned int divMEMbyFAC::prepareMEM1_mem#0 = (unsigned int)main::f_i // prepareMEM1_mem
 unsigned int getFAC()
 unsigned int getFAC::return
-unsigned int getFAC::return#0 // return zp[2]:6 37.33333333333333
-unsigned int getFAC::return#2 // return zp[2]:6 22.0
+unsigned int getFAC::return#0 // return zp[2]:6 367.33333333333337
+unsigned int getFAC::return#2 // return zp[2]:6 202.0
 unsigned int getFAC::w
 void main()
 __constant char main::f_127[] = { 0, 0, 0, 0, 0 }
 __constant char * const main::f_2pi = (char *) 58085
 __constant char main::f_i[] = { 0, 0, 0, 0, 0 }
 char main::i
-char main::i#1 // i zp[1]:8 11.0
-char main::i#10 // i zp[1]:8 0.9166666666666666
+char main::i#1 // i zp[1]:8 101.0
+char main::i#10 // i zp[1]:8 8.416666666666666
 __constant char * const memHi = (char *) 255
 __constant char * const memLo = (char *) 254
 void mulFACbyMEM(char *mem)
 char *mulFACbyMEM::mem
 char *mulFACbyMEM::mem#2 // mem zp[2]:6
-char mulFACbyMEM::prepareMEM1_$0 // reg byte a 202.0
-char mulFACbyMEM::prepareMEM1_$1 // reg byte a 202.0
+char mulFACbyMEM::prepareMEM1_$0 // reg byte a 2002.0
+char mulFACbyMEM::prepareMEM1_$1 // reg byte a 2002.0
 unsigned int mulFACbyMEM::prepareMEM1_mem
 void print_char(char ch)
 char print_char::ch
-char print_char::ch#0 // reg byte a 2002.0
-char print_char::ch#1 // reg byte a 2002.0
-char print_char::ch#2 // reg byte a 12003.0
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#1 // reg byte a 20002.0
+char print_char::ch#2 // reg byte a 120003.0
 char *print_char_cursor
-char *print_char_cursor#24 // print_char_cursor zp[2]:4 11002.0
-char *print_char_cursor#25 // print_char_cursor zp[2]:4 1241.4117647058824
-char *print_char_cursor#33 // print_char_cursor zp[2]:4 401.0
-char *print_char_cursor#34 // print_char_cursor zp[2]:4 5.090909090909091
-char *print_char_cursor#53 // print_char_cursor zp[2]:4 22.0
+char *print_char_cursor#24 // print_char_cursor zp[2]:4 110002.0
+char *print_char_cursor#25 // print_char_cursor zp[2]:4 12412.0
+char *print_char_cursor#33 // print_char_cursor zp[2]:4 4001.0
+char *print_char_cursor#34 // print_char_cursor zp[2]:4 50.09090909090909
+char *print_char_cursor#53 // print_char_cursor zp[2]:4 202.0
 __constant const char print_hextab[] = "0123456789abcdef"z
 char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:2 4289.285714285714
-char *print_line_cursor#15 // print_line_cursor zp[2]:2 4.666666666666666
-char *print_line_cursor#7 // print_line_cursor zp[2]:2 20103.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:2 42886.42857142857
+char *print_line_cursor#15 // print_line_cursor zp[2]:2 45.91666666666667
+char *print_line_cursor#7 // print_line_cursor zp[2]:2 201003.0
 void print_ln()
 char *print_screen
 __constant char *print_screen#0 = (char *) 1024 // print_screen
 void print_uchar(char b)
-char print_uchar::$0 // reg byte a 2002.0
-char print_uchar::$2 // reg byte x 2002.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
 char print_uchar::b
-char print_uchar::b#0 // reg byte x 202.0
-char print_uchar::b#1 // reg byte x 202.0
-char print_uchar::b#2 // reg byte x 551.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:6 71.0
+unsigned int print_uint::w#0 // w zp[2]:6 701.0
+__loadstore volatile unsigned int rand_state // zp[2]:9 20.0
 void setFAC(unsigned int w)
-char setFAC::prepareMEM1_$0 // reg byte a 202.0
-char setFAC::prepareMEM1_$1 // reg byte a 202.0
+char setFAC::prepareMEM1_$0 // reg byte a 2002.0
+char setFAC::prepareMEM1_$1 // reg byte a 2002.0
 unsigned int setFAC::prepareMEM1_mem
-unsigned int setFAC::prepareMEM1_mem#0 // prepareMEM1_mem zp[2]:6 71.0
+unsigned int setFAC::prepareMEM1_mem#0 // prepareMEM1_mem zp[2]:6 701.0
 unsigned int setFAC::w
-unsigned int setFAC::w#1 // w zp[2]:6 22.0
+unsigned int setFAC::w#1 // w zp[2]:6 202.0
 void setMEMtoFAC(char *mem)
 char *setMEMtoFAC::mem
 char *setMEMtoFAC::mem#2 // mem zp[2]:6
-char setMEMtoFAC::prepareMEM1_$0 // reg byte a 202.0
-char setMEMtoFAC::prepareMEM1_$1 // reg byte a 202.0
+char setMEMtoFAC::prepareMEM1_$0 // reg byte a 2002.0
+char setMEMtoFAC::prepareMEM1_$1 // reg byte a 2002.0
 unsigned int setMEMtoFAC::prepareMEM1_mem
 void sinFAC()
 
@@ -2019,6 +2084,7 @@ zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ]
 reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 zp[2]:4 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
+zp[2]:9 [ rand_state ]
 zp[2]:6 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ]
 reg byte a [ setFAC::prepareMEM1_$0 ]
 reg byte a [ setFAC::prepareMEM1_$1 ]
@@ -2031,7 +2097,7 @@ reg byte x [ print_uchar::$2 ]
 
 
 FINAL ASSEMBLER
-Score: 4947
+Score: 4969
 
   // File Comments
 /// @file
@@ -2046,171 +2112,191 @@ Score: 4947
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   // Global Constants & labels
   // Zeropage addresses used to hold lo/hi-bytes of addresses of float numbers in MEM
   .label memLo = $fe
   .label memHi = $ff
   .label print_screen = $400
+  // The random state variable
+  .label rand_state = 9
   .label print_line_cursor = 2
   .label print_char_cursor = 4
 .segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // volatile unsigned int rand_state = 1
+    // [1] rand_state = 1 -- vwuz1=vwuc1 
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [3] call main
+    // [5] phi from __start::@1 to main [phi:__start::@1->main]
+    jsr main
+    // __start::@return
+    // [4] return 
+    rts
+}
   // main
 main: {
     .label f_2pi = $e2e5
     .label i = 8
     // setFAC(1275)
-    // [1] call setFAC
-    // [34] phi from main to setFAC [phi:main->setFAC]
-    // [34] phi setFAC::prepareMEM1_mem#0 = $4fb [phi:main->setFAC#0] -- vwuz1=vwuc1 
+    // [6] call setFAC
+    // [39] phi from main to setFAC [phi:main->setFAC]
+    // [39] phi setFAC::prepareMEM1_mem#0 = $4fb [phi:main->setFAC#0] -- vwuz1=vwuc1 
     lda #<$4fb
     sta.z setFAC.prepareMEM1_mem
     lda #>$4fb
     sta.z setFAC.prepareMEM1_mem+1
     jsr setFAC
-    // [2] phi from main to main::@2 [phi:main->main::@2]
+    // [7] phi from main to main::@2 [phi:main->main::@2]
     // main::@2
     // divFACby10()
-    // [3] call divFACby10
+    // [8] call divFACby10
     jsr divFACby10
-    // [4] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // [9] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
     // main::@3
     // setMEMtoFAC(f_127)
-    // [5] call setMEMtoFAC
-    // [43] phi from main::@3 to setMEMtoFAC [phi:main::@3->setMEMtoFAC]
-    // [43] phi setMEMtoFAC::mem#2 = main::f_127 [phi:main::@3->setMEMtoFAC#0] -- pbuz1=pbuc1 
+    // [10] call setMEMtoFAC
+    // [48] phi from main::@3 to setMEMtoFAC [phi:main::@3->setMEMtoFAC]
+    // [48] phi setMEMtoFAC::mem#2 = main::f_127 [phi:main::@3->setMEMtoFAC#0] -- pbuz1=pbuc1 
     lda #<f_127
     sta.z setMEMtoFAC.mem
     lda #>f_127
     sta.z setMEMtoFAC.mem+1
     jsr setMEMtoFAC
-    // [6] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
-    // [6] phi print_line_cursor#15 = print_screen#0 [phi:main::@3->main::@1#0] -- pbuz1=pbuc1 
+    // [11] phi from main::@3 to main::@1 [phi:main::@3->main::@1]
+    // [11] phi print_line_cursor#15 = print_screen#0 [phi:main::@3->main::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
     sta.z print_line_cursor+1
-    // [6] phi print_char_cursor#34 = print_screen#0 [phi:main::@3->main::@1#1] -- pbuz1=pbuc1 
+    // [11] phi print_char_cursor#34 = print_screen#0 [phi:main::@3->main::@1#1] -- pbuz1=pbuc1 
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [6] phi main::i#10 = 1 [phi:main::@3->main::@1#2] -- vbuz1=vbuc1 
+    // [11] phi main::i#10 = 1 [phi:main::@3->main::@1#2] -- vbuz1=vbuc1 
     lda #1
     sta.z i
     // main::@1
   __b1:
     // setFAC((word)i)
-    // [7] setFAC::w#1 = (unsigned int)main::i#10 -- vwuz1=_word_vbuz2 
+    // [12] setFAC::w#1 = (unsigned int)main::i#10 -- vwuz1=_word_vbuz2 
     lda.z i
     sta.z setFAC.w
     lda #0
     sta.z setFAC.w+1
-    // [8] call setFAC
-    // [34] phi from main::@1 to setFAC [phi:main::@1->setFAC]
-    // [34] phi setFAC::prepareMEM1_mem#0 = setFAC::w#1 [phi:main::@1->setFAC#0] -- register_copy 
+    // [13] call setFAC
+    // [39] phi from main::@1 to setFAC [phi:main::@1->setFAC]
+    // [39] phi setFAC::prepareMEM1_mem#0 = setFAC::w#1 [phi:main::@1->setFAC#0] -- register_copy 
     jsr setFAC
-    // [9] phi from main::@1 to main::@4 [phi:main::@1->main::@4]
+    // [14] phi from main::@1 to main::@4 [phi:main::@1->main::@4]
     // main::@4
     // mulFACbyMEM(f_2pi)
-    // [10] call mulFACbyMEM
-    // [50] phi from main::@4 to mulFACbyMEM [phi:main::@4->mulFACbyMEM]
-    // [50] phi mulFACbyMEM::mem#2 = main::f_2pi [phi:main::@4->mulFACbyMEM#0] -- pbuz1=pbuc1 
+    // [15] call mulFACbyMEM
+    // [55] phi from main::@4 to mulFACbyMEM [phi:main::@4->mulFACbyMEM]
+    // [55] phi mulFACbyMEM::mem#2 = main::f_2pi [phi:main::@4->mulFACbyMEM#0] -- pbuz1=pbuc1 
     lda #<f_2pi
     sta.z mulFACbyMEM.mem
     lda #>f_2pi
     sta.z mulFACbyMEM.mem+1
     jsr mulFACbyMEM
-    // [11] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
+    // [16] phi from main::@4 to main::@5 [phi:main::@4->main::@5]
     // main::@5
     // setMEMtoFAC(f_i)
-    // [12] call setMEMtoFAC
-    // [43] phi from main::@5 to setMEMtoFAC [phi:main::@5->setMEMtoFAC]
-    // [43] phi setMEMtoFAC::mem#2 = main::f_i [phi:main::@5->setMEMtoFAC#0] -- pbuz1=pbuc1 
+    // [17] call setMEMtoFAC
+    // [48] phi from main::@5 to setMEMtoFAC [phi:main::@5->setMEMtoFAC]
+    // [48] phi setMEMtoFAC::mem#2 = main::f_i [phi:main::@5->setMEMtoFAC#0] -- pbuz1=pbuc1 
     lda #<f_i
     sta.z setMEMtoFAC.mem
     lda #>f_i
     sta.z setMEMtoFAC.mem+1
     jsr setMEMtoFAC
-    // [13] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
+    // [18] phi from main::@5 to main::@6 [phi:main::@5->main::@6]
     // main::@6
     // setFAC(25)
-    // [14] call setFAC
-    // [34] phi from main::@6 to setFAC [phi:main::@6->setFAC]
-    // [34] phi setFAC::prepareMEM1_mem#0 = $19 [phi:main::@6->setFAC#0] -- vwuz1=vbuc1 
+    // [19] call setFAC
+    // [39] phi from main::@6 to setFAC [phi:main::@6->setFAC]
+    // [39] phi setFAC::prepareMEM1_mem#0 = $19 [phi:main::@6->setFAC#0] -- vwuz1=vbuc1 
     lda #<$19
     sta.z setFAC.prepareMEM1_mem
     lda #>$19
     sta.z setFAC.prepareMEM1_mem+1
     jsr setFAC
-    // [15] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
+    // [20] phi from main::@6 to main::@7 [phi:main::@6->main::@7]
     // main::@7
     // divMEMbyFAC(f_i)
-    // [16] call divMEMbyFAC
-    // [57] phi from main::@7 to divMEMbyFAC [phi:main::@7->divMEMbyFAC]
+    // [21] call divMEMbyFAC
+    // [62] phi from main::@7 to divMEMbyFAC [phi:main::@7->divMEMbyFAC]
     jsr divMEMbyFAC
-    // [17] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
+    // [22] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
     // main::@8
     // sinFAC()
-    // [18] call sinFAC
+    // [23] call sinFAC
     jsr sinFAC
-    // [19] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
+    // [24] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
     // main::@9
     // mulFACbyMEM(f_127)
-    // [20] call mulFACbyMEM
-    // [50] phi from main::@9 to mulFACbyMEM [phi:main::@9->mulFACbyMEM]
-    // [50] phi mulFACbyMEM::mem#2 = main::f_127 [phi:main::@9->mulFACbyMEM#0] -- pbuz1=pbuc1 
+    // [25] call mulFACbyMEM
+    // [55] phi from main::@9 to mulFACbyMEM [phi:main::@9->mulFACbyMEM]
+    // [55] phi mulFACbyMEM::mem#2 = main::f_127 [phi:main::@9->mulFACbyMEM#0] -- pbuz1=pbuc1 
     lda #<f_127
     sta.z mulFACbyMEM.mem
     lda #>f_127
     sta.z mulFACbyMEM.mem+1
     jsr mulFACbyMEM
-    // [21] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
+    // [26] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
     // main::@10
     // addMEMtoFAC(f_127)
-    // [22] call addMEMtoFAC
-    // [64] phi from main::@10 to addMEMtoFAC [phi:main::@10->addMEMtoFAC]
+    // [27] call addMEMtoFAC
+    // [69] phi from main::@10 to addMEMtoFAC [phi:main::@10->addMEMtoFAC]
     jsr addMEMtoFAC
-    // [23] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
+    // [28] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
     // main::@11
     // getFAC()
-    // [24] call getFAC
+    // [29] call getFAC
     jsr getFAC
-    // [25] getFAC::return#2 = getFAC::return#0
+    // [30] getFAC::return#2 = getFAC::return#0
     // main::@12
     // print_uint(getFAC())
-    // [26] print_uint::w#0 = getFAC::return#2
-    // [27] call print_uint
+    // [31] print_uint::w#0 = getFAC::return#2
+    // [32] call print_uint
     jsr print_uint
-    // [28] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
+    // [33] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
     // main::@13
     // print_ln()
-    // [29] call print_ln
-    // [77] phi from main::@13 to print_ln [phi:main::@13->print_ln]
+    // [34] call print_ln
+    // [82] phi from main::@13 to print_ln [phi:main::@13->print_ln]
     jsr print_ln
     // main::@14
     // for(byte i : 1..25)
-    // [30] main::i#1 = ++ main::i#10 -- vbuz1=_inc_vbuz1 
+    // [35] main::i#1 = ++ main::i#10 -- vbuz1=_inc_vbuz1 
     inc.z i
-    // [31] if(main::i#1!=$1a) goto main::@15 -- vbuz1_neq_vbuc1_then_la1 
+    // [36] if(main::i#1!=$1a) goto main::@15 -- vbuz1_neq_vbuc1_then_la1 
     lda #$1a
     cmp.z i
     bne __b15
     // main::@return
     // }
-    // [32] return 
+    // [37] return 
     rts
     // main::@15
   __b15:
-    // [33] print_char_cursor#53 = print_line_cursor#0 -- pbuz1=pbuz2 
+    // [38] print_char_cursor#53 = print_line_cursor#0 -- pbuz1=pbuz2 
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
     sta.z print_char_cursor+1
-    // [6] phi from main::@15 to main::@1 [phi:main::@15->main::@1]
-    // [6] phi print_line_cursor#15 = print_line_cursor#0 [phi:main::@15->main::@1#0] -- register_copy 
-    // [6] phi print_char_cursor#34 = print_char_cursor#53 [phi:main::@15->main::@1#1] -- register_copy 
-    // [6] phi main::i#10 = main::i#1 [phi:main::@15->main::@1#2] -- register_copy 
+    // [11] phi from main::@15 to main::@1 [phi:main::@15->main::@1]
+    // [11] phi print_line_cursor#15 = print_line_cursor#0 [phi:main::@15->main::@1#0] -- register_copy 
+    // [11] phi print_char_cursor#34 = print_char_cursor#53 [phi:main::@15->main::@1#1] -- register_copy 
+    // [11] phi main::i#10 = main::i#1 [phi:main::@15->main::@1#2] -- register_copy 
     jmp __b1
   .segment Data
     f_i: .byte 0, 0, 0, 0, 0
@@ -2226,16 +2312,16 @@ setFAC: {
     .label w = 6
     // setFAC::prepareMEM1
     // BYTE0(mem)
-    // [35] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte0_vwuz1 
+    // [40] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte0_vwuz1 
     lda.z prepareMEM1_mem
     // *memLo = BYTE0(mem)
-    // [36] *memLo = setFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
+    // [41] *memLo = setFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
     sta.z memLo
     // BYTE1(mem)
-    // [37] setFAC::prepareMEM1_$1 = byte1  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte1_vwuz1 
+    // [42] setFAC::prepareMEM1_$1 = byte1  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte1_vwuz1 
     lda.z prepareMEM1_mem+1
     // *memHi = BYTE1(mem)
-    // [38] *memHi = setFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
+    // [43] *memHi = setFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
     sta.z memHi
     // setFAC::@1
     // asm
@@ -2245,7 +2331,7 @@ setFAC: {
     jsr $b391
     // setFAC::@return
     // }
-    // [40] return 
+    // [45] return 
     rts
 }
   // divFACby10
@@ -2257,7 +2343,7 @@ divFACby10: {
     jsr $bafe
     // divFACby10::@return
     // }
-    // [42] return 
+    // [47] return 
     rts
 }
   // setMEMtoFAC
@@ -2269,16 +2355,16 @@ setMEMtoFAC: {
     .label mem = 6
     // setMEMtoFAC::prepareMEM1
     // BYTE0(mem)
-    // [44] setMEMtoFAC::prepareMEM1_$0 = byte0  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte0_vwuz1 
+    // [49] setMEMtoFAC::prepareMEM1_$0 = byte0  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte0_vwuz1 
     lda.z mem
     // *memLo = BYTE0(mem)
-    // [45] *memLo = setMEMtoFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
+    // [50] *memLo = setMEMtoFAC::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
     sta.z memLo
     // BYTE1(mem)
-    // [46] setMEMtoFAC::prepareMEM1_$1 = byte1  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte1_vwuz1 
+    // [51] setMEMtoFAC::prepareMEM1_$1 = byte1  (unsigned int)setMEMtoFAC::mem#2 -- vbuaa=_byte1_vwuz1 
     lda.z mem+1
     // *memHi = BYTE1(mem)
-    // [47] *memHi = setMEMtoFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
+    // [52] *memHi = setMEMtoFAC::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
     sta.z memHi
     // setMEMtoFAC::@1
     // asm
@@ -2288,7 +2374,7 @@ setMEMtoFAC: {
     jsr $bbd4
     // setMEMtoFAC::@return
     // }
-    // [49] return 
+    // [54] return 
     rts
 }
   // mulFACbyMEM
@@ -2300,16 +2386,16 @@ mulFACbyMEM: {
     .label mem = 6
     // mulFACbyMEM::prepareMEM1
     // BYTE0(mem)
-    // [51] mulFACbyMEM::prepareMEM1_$0 = byte0  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte0_vwuz1 
+    // [56] mulFACbyMEM::prepareMEM1_$0 = byte0  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte0_vwuz1 
     lda.z mem
     // *memLo = BYTE0(mem)
-    // [52] *memLo = mulFACbyMEM::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
+    // [57] *memLo = mulFACbyMEM::prepareMEM1_$0 -- _deref_pbuc1=vbuaa 
     sta.z memLo
     // BYTE1(mem)
-    // [53] mulFACbyMEM::prepareMEM1_$1 = byte1  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte1_vwuz1 
+    // [58] mulFACbyMEM::prepareMEM1_$1 = byte1  (unsigned int)mulFACbyMEM::mem#2 -- vbuaa=_byte1_vwuz1 
     lda.z mem+1
     // *memHi = BYTE1(mem)
-    // [54] *memHi = mulFACbyMEM::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
+    // [59] *memHi = mulFACbyMEM::prepareMEM1_$1 -- _deref_pbuc1=vbuaa 
     sta.z memHi
     // mulFACbyMEM::@1
     // asm
@@ -2319,7 +2405,7 @@ mulFACbyMEM: {
     jsr $ba28
     // mulFACbyMEM::@return
     // }
-    // [56] return 
+    // [61] return 
     rts
 }
   // divMEMbyFAC
@@ -2331,11 +2417,11 @@ divMEMbyFAC: {
     .const prepareMEM1_mem = main.f_i
     // divMEMbyFAC::prepareMEM1
     // *memLo = BYTE0(mem)
-    // [58] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [63] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #<prepareMEM1_mem
     sta.z memLo
     // *memHi = BYTE1(mem)
-    // [59] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [64] *memHi = byte1 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #>prepareMEM1_mem
     sta.z memHi
     // divMEMbyFAC::@1
@@ -2346,7 +2432,7 @@ divMEMbyFAC: {
     jsr $bb0f
     // divMEMbyFAC::@return
     // }
-    // [61] return 
+    // [66] return 
     rts
 }
   // sinFAC
@@ -2359,7 +2445,7 @@ sinFAC: {
     jsr $e26b
     // sinFAC::@return
     // }
-    // [63] return 
+    // [68] return 
     rts
 }
   // addMEMtoFAC
@@ -2371,11 +2457,11 @@ addMEMtoFAC: {
     .const prepareMEM1_mem = main.f_127
     // addMEMtoFAC::prepareMEM1
     // *memLo = BYTE0(mem)
-    // [65] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [70] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #<prepareMEM1_mem
     sta.z memLo
     // *memHi = BYTE1(mem)
-    // [66] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
+    // [71] *memHi = byte1 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
     lda #>prepareMEM1_mem
     sta.z memHi
     // addMEMtoFAC::@1
@@ -2386,7 +2472,7 @@ addMEMtoFAC: {
     jsr $b867
     // addMEMtoFAC::@return
     // }
-    // [68] return 
+    // [73] return 
     rts
 }
   // getFAC
@@ -2402,13 +2488,13 @@ getFAC: {
     sty memLo
     sta memHi
     // unsigned int w = MAKEWORD( *memHi, *memLo )
-    // [70] getFAC::return#0 = *memHi w= *memLo -- vwuz1=_deref_pbuc1_word__deref_pbuc2 
+    // [75] getFAC::return#0 = *memHi w= *memLo -- vwuz1=_deref_pbuc1_word__deref_pbuc2 
     sta.z return+1
     tya
     sta.z return
     // getFAC::@return
     // }
-    // [71] return 
+    // [76] return 
     rts
 }
   // print_uint
@@ -2417,36 +2503,36 @@ getFAC: {
 print_uint: {
     .label w = 6
     // print_uchar(BYTE1(w))
-    // [72] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
+    // [77] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
-    // [73] call print_uchar
-    // [82] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
-    // [82] phi print_char_cursor#33 = print_char_cursor#34 [phi:print_uint->print_uchar#0] -- register_copy 
-    // [82] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [78] call print_uchar
+    // [87] phi from print_uint to print_uchar [phi:print_uint->print_uchar]
+    // [87] phi print_char_cursor#33 = print_char_cursor#34 [phi:print_uint->print_uchar#0] -- register_copy 
+    // [87] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@1
     // print_uchar(BYTE0(w))
-    // [74] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
+    // [79] print_uchar::b#1 = byte0  print_uint::w#0 -- vbuxx=_byte0_vwuz1 
     ldx.z w
-    // [75] call print_uchar
-    // [82] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
-    // [82] phi print_char_cursor#33 = print_char_cursor#25 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [82] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [80] call print_uchar
+    // [87] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
+    // [87] phi print_char_cursor#33 = print_char_cursor#25 [phi:print_uint::@1->print_uchar#0] -- register_copy 
+    // [87] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
     jsr print_uchar
     // print_uint::@return
     // }
-    // [76] return 
+    // [81] return 
     rts
 }
   // print_ln
 // Print a newline
 print_ln: {
-    // [78] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
-    // [78] phi print_line_cursor#7 = print_line_cursor#15 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
+    // [83] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
+    // [83] phi print_line_cursor#7 = print_line_cursor#15 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
   __b1:
     // print_line_cursor + 0x28
-    // [79] print_line_cursor#0 = print_line_cursor#7 + $28 -- pbuz1=pbuz1_plus_vbuc1 
+    // [84] print_line_cursor#0 = print_line_cursor#7 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     lda #$28
     clc
     adc.z print_line_cursor
@@ -2455,7 +2541,7 @@ print_ln: {
     inc.z print_line_cursor+1
   !:
     // while (print_line_cursor<print_char_cursor)
-    // [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
+    // [85] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 -- pbuz1_lt_pbuz2_then_la1 
     lda.z print_line_cursor+1
     cmp.z print_char_cursor+1
     bcc __b1
@@ -2466,7 +2552,7 @@ print_ln: {
   !:
     // print_ln::@return
     // }
-    // [81] return 
+    // [86] return 
     rts
 }
   // print_uchar
@@ -2474,38 +2560,38 @@ print_ln: {
 // void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
-    // [83] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
+    // [88] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
     lsr
     lsr
     lsr
     // print_char(print_hextab[b>>4])
-    // [84] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
+    // [89] print_char::ch#0 = print_hextab[print_uchar::$0] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda print_hextab,y
-    // [85] call print_char
+    // [90] call print_char
   // Table of hexadecimal digits
-    // [90] phi from print_uchar to print_char [phi:print_uchar->print_char]
-    // [90] phi print_char_cursor#24 = print_char_cursor#33 [phi:print_uchar->print_char#0] -- register_copy 
-    // [90] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [95] phi from print_uchar to print_char [phi:print_uchar->print_char]
+    // [95] phi print_char_cursor#24 = print_char_cursor#33 [phi:print_uchar->print_char#0] -- register_copy 
+    // [95] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@1
     // b&0xf
-    // [86] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
+    // [91] print_uchar::$2 = print_uchar::b#2 & $f -- vbuxx=vbuxx_band_vbuc1 
     lda #$f
     axs #0
     // print_char(print_hextab[b&0xf])
-    // [87] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
+    // [92] print_char::ch#1 = print_hextab[print_uchar::$2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda print_hextab,x
-    // [88] call print_char
-    // [90] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
-    // [90] phi print_char_cursor#24 = print_char_cursor#25 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [90] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [93] call print_char
+    // [95] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
+    // [95] phi print_char_cursor#24 = print_char_cursor#25 [phi:print_uchar::@1->print_char#0] -- register_copy 
+    // [95] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
     jsr print_char
     // print_uchar::@return
     // }
-    // [89] return 
+    // [94] return 
     rts
 }
   // print_char
@@ -2513,18 +2599,18 @@ print_uchar: {
 // void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
-    // [91] *print_char_cursor#24 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
+    // [96] *print_char_cursor#24 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
     // *(print_char_cursor++) = ch;
-    // [92] print_char_cursor#25 = ++ print_char_cursor#24 -- pbuz1=_inc_pbuz1 
+    // [97] print_char_cursor#25 = ++ print_char_cursor#24 -- pbuz1=_inc_pbuz1 
     inc.z print_char_cursor
     bne !+
     inc.z print_char_cursor+1
   !:
     // print_char::@return
     // }
-    // [93] return 
+    // [98] return 
     rts
 }
   // File Data

@@ -6,6 +6,8 @@ __constant char RADIX::DECIMAL = $a
 __constant char RADIX::HEXADECIMAL = $10
 __constant char RADIX::OCTAL = 8
 __constant unsigned int STACK_BASE = $103
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
 void __start()
 void conio_c64_init()
 __constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
@@ -75,12 +77,14 @@ void (*printf_str::putc)(char)
 const char *printf_str::s
 const char *printf_str::s#0 // s zp[2]:14 400.4
 const char *printf_str::s#2 // s zp[2]:14 1501.5
+__loadstore volatile unsigned int rand_state // zp[2]:22 20.0
 
 reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ]
 reg byte x [ gotoxy::y#4 gotoxy::y#2 ]
 zp[2]:14 [ printf_str::s#2 printf_str::s#0 ]
 zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
 reg byte x [ memset::c#4 ]
+zp[2]:22 [ rand_state ]
 zp[1]:13 [ conio_cursor_x ]
 zp[1]:8 [ conio_cursor_y ]
 zp[2]:11 [ conio_line_text ]
@@ -92,3 +96,5 @@ zp[2]:20 [ gotoxy::$5 ]
 reg byte a [ printf_str::c#1 ]
 zp[2]:6 [ memcpy::src_end#0 ]
 zp[2]:4 [ memset::end#0 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]

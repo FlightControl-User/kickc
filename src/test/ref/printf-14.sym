@@ -118,6 +118,7 @@ char printf_uchar::format_upper_case
 char printf_uchar::format_zero_padding
 void (*printf_uchar::putc)(char)
 char printf_uchar::uvalue
+__loadstore volatile unsigned int rand_state // zp[2]:25 20.0
 void uctoa(char value , char *buffer , char radix)
 char *uctoa::buffer
 char *uctoa::buffer#11 // buffer zp[2]:2 3500.4999999999995
@@ -168,6 +169,7 @@ reg byte x [ memset::c#4 ]
 reg byte x [ uctoa_append::value#2 uctoa_append::value#0 uctoa_append::value#1 ]
 reg byte y [ uctoa_append::digit#2 uctoa_append::digit#1 ]
 zp[2]:15 [ printf_str::s#2 printf_str::s#0 ]
+zp[2]:25 [ rand_state ]
 zp[1]:14 [ conio_cursor_x ]
 zp[1]:8 [ conio_cursor_y ]
 zp[2]:11 [ conio_line_text ]

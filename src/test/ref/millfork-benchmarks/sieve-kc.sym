@@ -10,7 +10,7 @@ unsigned int Ticks#0 // Ticks zp[2]:8 101.0
 unsigned int Ticks#1 // Ticks_1 zp[2]:6 202.0
 void __start()
 void end()
-__loadstore volatile unsigned int last_time // zp[2]:10 14.500000000000002
+__loadstore volatile unsigned int last_time // zp[2]:12 14.500000000000002
 int main()
 int main::return
 void print_char(char ch)
@@ -39,6 +39,7 @@ char print_uchar::b#2 // reg byte x 5501.0
 void print_uint(unsigned int w)
 unsigned int print_uint::w
 unsigned int print_uint::w#0 // w zp[2]:6 701.0
+__loadstore volatile unsigned int rand_state // zp[2]:10 20.0
 void round()
 char round::$4 // reg byte a 2002.0
 char round::I
@@ -59,7 +60,8 @@ zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
 reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
 zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
-zp[2]:10 [ last_time ]
+zp[2]:10 [ rand_state ]
+zp[2]:12 [ last_time ]
 reg byte a [ round::$4 ]
 zp[2]:8 [ Ticks#0 ]
 zp[2]:6 [ Ticks#1 print_uint::w#0 ]

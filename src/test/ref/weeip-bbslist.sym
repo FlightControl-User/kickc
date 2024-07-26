@@ -15,6 +15,8 @@ __constant char SIZEOF_STRUCT_BBS = 6
 __constant char SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
 __constant unsigned int STACK_BASE = $103
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
 void __start()
 __constant char bbs_host_name[$f] = "byob.hopto.org"
 __constant char bbs_host_name1[$14] = "rapidfire.hopto.org"
@@ -182,6 +184,7 @@ void (*printf_uint::putc)(char)
 __constant void (*printf_uint::putc#0)(char) = &cputc // putc
 unsigned int printf_uint::uvalue
 unsigned int printf_uint::uvalue#0 // uvalue zp[2]:4 367.33333333333337
+__loadstore volatile unsigned int rand_state // zp[2]:29 20.0
 void utoa(unsigned int value , char *buffer , char radix)
 char utoa::$10 // reg byte a 2000002.0
 char utoa::$11 // reg byte x 20002.0
@@ -232,6 +235,7 @@ zp[2]:12 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#4 utoa::buffer#3 utoa_ap
 zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 ]
 reg byte x [ memset::c#4 ]
 reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ]
+zp[2]:29 [ rand_state ]
 zp[1]:20 [ conio_cursor_x ]
 zp[1]:15 [ conio_cursor_y ]
 zp[2]:18 [ conio_line_text ]
@@ -248,3 +252,5 @@ zp[2]:8 [ utoa::digit_value#0 utoa_append::sub#0 ]
 zp[2]:10 [ memcpy::src_end#0 ]
 zp[2]:6 [ memset::end#0 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
 mem[12] [ printf_buffer ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]

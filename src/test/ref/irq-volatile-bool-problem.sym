@@ -7,6 +7,9 @@ __constant char * const IRQ_STATUS = (char *) 53273
 __constant void (** const KERNEL_IRQ)() = (void (**)()) 788
 __constant char * const RASTER = (char *) 53266
 __constant char * const VICII_CONTROL1 = (char *) 53265
+void __start()
+__loadstore volatile bool framedone // zp[1]:2 1050.0
 __interrupt(rom_min_c64) void irq()
 void main()
 
+zp[1]:2 [ framedone ]

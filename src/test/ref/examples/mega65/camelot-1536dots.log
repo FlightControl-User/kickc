@@ -78,8 +78,6 @@ Eliminating unused variable with no statement memoryRemap::$0
 Eliminating unused variable with no statement memoryRemap::$4
 Eliminating unused variable with no statement memoryRemap::$5
 Eliminating unused variable with no statement memoryRemap::$9
-Eliminating unused variable with no statement memcpy_dma_command
-Eliminating unused variable with no statement memcpy_dma_command4
 Eliminating unused variable with no statement plot::$1
 Calling convention STACK_CALL adding prepare/execute/finalize for call *musicInit 
 Calling convention STACK_CALL adding prepare/execute/finalize for call *musicPlay 
@@ -630,6 +628,7 @@ __constant const char BLACK = 0
 __constant const char BLUE = 6
 __constant const char DARK_GREY = $b
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
+__constant const char DMA_COMMAND_COPY = 0
 __constant const char DMA_COMMAND_FILL = 3
 __constant char GFX_BIT[8] = { $80, $40, $20, $10, 8, 4, 2, 1 }
 __constant unsigned int GFX_OFFSET[$140] = { fill( $140, 0) }
@@ -829,6 +828,8 @@ char main::toSpritePtr3_return#3
 char *main::toSpritePtr3_sprite
 char *main::toSpritePtr3_sprite#0
 char *main::toSpritePtr3_sprite#1
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 char memoryRemap::$1
 char memoryRemap::$2
@@ -1605,6 +1606,10 @@ Finalized unsigned number type (char) 8
 Finalized unsigned number type (char) 8
 Finalized unsigned number type (char) 0
 Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
 Finalized unsigned number type (unsigned int) $5000
 Finalized unsigned number type (char) $c0
 Finalized unsigned number type (char) 8
@@ -2131,6 +2136,8 @@ char main::toSpritePtr2_return
 char *main::toSpritePtr2_sprite
 char main::toSpritePtr3_return
 char *main::toSpritePtr3_sprite
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // 25.25
 unsigned int memoryRemap::lowerPageOffset
@@ -2243,6 +2250,8 @@ Added variable plot::$3 to live range equivalence class [ plot::$3 ]
 Added variable plot::$4 to live range equivalence class [ plot::$4 ]
 Added variable plot::$0 to live range equivalence class [ plot::$0 ]
 Added variable plot::$2 to live range equivalence class [ plot::$2 ]
+Added variable memcpy_dma_command to live range equivalence class [ memcpy_dma_command ]
+Added variable memcpy_dma_command4 to live range equivalence class [ memcpy_dma_command4 ]
 Added variable memset_dma_command to live range equivalence class [ memset_dma_command ]
 Complete equivalence classes
 [ graphics_mode::y#2 graphics_mode::y#1 ]
@@ -2290,6 +2299,8 @@ Complete equivalence classes
 [ plot::$4 ]
 [ plot::$0 ]
 [ plot::$2 ]
+[ memcpy_dma_command ]
+[ memcpy_dma_command4 ]
 [ memset_dma_command ]
 Allocated zp[2]:2 [ plot::$3 ]
 Allocated zp[2]:4 [ plot::$4 ]
@@ -2336,6 +2347,8 @@ Allocated zp[1]:81 [ buffer ]
 Allocated zp[1]:82 [ memoryRemap::yVal ]
 Allocated zp[1]:83 [ memoryRemap::xVal ]
 Allocated zp[1]:84 [ memoryRemap::aVal ]
+Allocated mem[12] [ memcpy_dma_command ]
+Allocated mem[12] [ memcpy_dma_command4 ]
 Allocated mem[12] [ memset_dma_command ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] buffer = 0 [ memset_dma_command ] (  [ memset_dma_command ] { }  ) always clobbers reg byte z 
@@ -2659,13 +2672,15 @@ Potential registers zp[2]:2 [ plot::$3 ] : zp[2]:2 ,
 Potential registers zp[2]:4 [ plot::$4 ] : zp[2]:4 , 
 Potential registers zp[2]:7 [ plot::$0 ] : zp[2]:7 , 
 Potential registers zp[1]:6 [ plot::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers mem[12] [ memcpy_dma_command ] : mem[12] , 
+Potential registers mem[12] [ memcpy_dma_command4 ] : mem[12] , 
 Potential registers mem[12] [ memset_dma_command ] : mem[12] , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [plot] 2,000,002: zp[2]:2 [ plot::$3 ] 2,000,002: zp[2]:4 [ plot::$4 ] 2,000,002: zp[1]:6 [ plot::$2 ] 1,500,001.5: zp[2]:7 [ plot::$0 ] 420,000.6: zp[1]:17 [ plot::y#0 ] 300,000.43: zp[2]:18 [ plot::x#0 ] 
 Uplift Scope [render_dots] 563,886.9: zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] 466,274.88: zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] 450,388.22: zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] 449,075.47: zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] 211,113.22: zp[2]:20 [ render_dots::i#10 render_dots::i#1 ] 200,002: zp[2]:22 [ render_dots::$23 ] 200,002: zp[2]:24 [ render_dots::$25 ] 100,001: zp[2]:26 [ render_dots::$20 ] 100,001: zp[2]:28 [ render_dots::$21 ] 100,001: zp[2]:30 [ render_dots::$22 ] 100,001: zp[2]:32 [ render_dots::$24 ] 
 Uplift Scope [graphics_mode] 28,002.8: zp[1]:34 [ graphics_mode::x#2 graphics_mode::x#1 ] 20,002: zp[1]:35 [ graphics_mode::$8 ] 19,754: zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] 2,302.3: zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ] 2,275: zp[1]:46 [ graphics_mode::y#2 graphics_mode::y#1 ] 2,001: zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ] 1,601.6: zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ] 1,301.3: zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ] 750.75: zp[4]:61 [ graphics_mode::cols#1 ] 
-Uplift Scope [] 17,860.8: zp[2]:38 [ graphics_render ] 300.4: zp[2]:69 [ sin_x1_idx ] 250.33: zp[2]:71 [ sin_x2_idx ] 214.57: zp[2]:76 [ sin_y1_idx ] 187.75: zp[2]:78 [ sin_y2_idx ] 76.25: zp[1]:81 [ buffer ] 0: mem[12] [ memset_dma_command ] 
+Uplift Scope [] 17,860.8: zp[2]:38 [ graphics_render ] 300.4: zp[2]:69 [ sin_x1_idx ] 250.33: zp[2]:71 [ sin_x2_idx ] 214.57: zp[2]:76 [ sin_y1_idx ] 187.75: zp[2]:78 [ sin_y2_idx ] 76.25: zp[1]:81 [ buffer ] 0: mem[12] [ memcpy_dma_command ] 0: mem[12] [ memcpy_dma_command4 ] 0: mem[12] [ memset_dma_command ] 
 Uplift Scope [init_plot] 4,075.5: zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] 2,558.11: zp[2]:42 [ init_plot::i#2 init_plot::i#1 ] 2,002: zp[2]:47 [ init_plot::$4 ] 2,002: zp[2]:49 [ init_plot::$5 ] 2,002: zp[1]:51 [ init_plot::$1 ] 
 Uplift Scope [lpoke] 1,001: zp[1]:60 [ lpoke::val ] 500.5: zp[4]:65 [ lpoke::addr ] 
 Uplift Scope [memset_dma] 227.25: zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ] 222.44: zp[1]:75 [ memset_dma::dmaMode#0 ] 
@@ -2684,7 +2699,7 @@ Uplift Scope [__start]
 Uplifting [plot] best 59512 combination zp[2]:2 [ plot::$3 ] zp[2]:4 [ plot::$4 ] reg byte a [ plot::$2 ] zp[2]:7 [ plot::$0 ] reg byte z [ plot::y#0 ] zp[2]:18 [ plot::x#0 ] 
 Uplifting [render_dots] best 59512 combination zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] zp[2]:20 [ render_dots::i#10 render_dots::i#1 ] zp[2]:22 [ render_dots::$23 ] zp[2]:24 [ render_dots::$25 ] zp[2]:26 [ render_dots::$20 ] zp[2]:28 [ render_dots::$21 ] zp[2]:30 [ render_dots::$22 ] zp[2]:32 [ render_dots::$24 ] 
 Uplifting [graphics_mode] best 57822 combination reg byte z [ graphics_mode::x#2 graphics_mode::x#1 ] reg byte a [ graphics_mode::$8 ] zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ] reg byte x [ graphics_mode::y#2 graphics_mode::y#1 ] zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ] zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ] zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ] zp[4]:61 [ graphics_mode::cols#1 ] 
-Uplifting [] best 57822 combination zp[2]:38 [ graphics_render ] zp[2]:69 [ sin_x1_idx ] zp[2]:71 [ sin_x2_idx ] zp[2]:76 [ sin_y1_idx ] zp[2]:78 [ sin_y2_idx ] zp[1]:81 [ buffer ] mem[12] [ memset_dma_command ] 
+Uplifting [] best 57822 combination zp[2]:38 [ graphics_render ] zp[2]:69 [ sin_x1_idx ] zp[2]:71 [ sin_x2_idx ] zp[2]:76 [ sin_y1_idx ] zp[2]:78 [ sin_y2_idx ] zp[1]:81 [ buffer ] mem[12] [ memcpy_dma_command ] mem[12] [ memcpy_dma_command4 ] mem[12] [ memset_dma_command ] 
 Uplifting [init_plot] best 57762 combination zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] zp[2]:42 [ init_plot::i#2 init_plot::i#1 ] zp[2]:47 [ init_plot::$4 ] zp[2]:49 [ init_plot::$5 ] reg byte a [ init_plot::$1 ] 
 Uplifting [lpoke] best 57762 combination zp[1]:60 [ lpoke::val ] zp[4]:65 [ lpoke::addr ] 
 Uplifting [memset_dma] best 57756 combination zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ] reg byte x [ memset_dma::dmaMode#0 ] 
@@ -2779,6 +2794,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   /// $D06E.0-6 SPRPTRADR sprite pointer address (bits 22 - 16)
   ///   7 SPRPTR16 16-bit sprite pointer mode (allows sprites to be located on any 64 byte boundary in chip RAM)
   .const VICIV_SPRPTR16 = $80
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
@@ -4102,6 +4119,20 @@ SINX1:
 SINX2:
 .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for filling data
   memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
@@ -4300,6 +4331,7 @@ __constant const char BLACK = 0
 __constant const char BLUE = 6
 __constant const char DARK_GREY = $b
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
+__constant const char DMA_COMMAND_COPY = 0
 __constant const char DMA_COMMAND_FILL = 3
 __constant char GFX_BIT[8] = { $80, $40, $20, $10, 8, 4, 2, 1 }
 __constant unsigned int GFX_OFFSET[$140] = { fill( $140, 0) }
@@ -4432,6 +4464,8 @@ __constant char *main::toSpritePtr2_sprite#0 = SPRITES+$80 // toSpritePtr2_sprit
 char main::toSpritePtr3_return
 __constant char main::toSpritePtr3_return#0 = (char)(unsigned int)SPRITES/$40 // toSpritePtr3_return
 char *main::toSpritePtr3_sprite
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // zp[1]:45 25.25
 unsigned int memoryRemap::lowerPageOffset
@@ -4530,6 +4564,8 @@ zp[2]:18 [ render_dots::$25 ]
 reg byte z [ plot::y#0 ]
 zp[2]:2 [ plot::$3 plot::$4 plot::$0 ]
 reg byte a [ plot::$2 ]
+mem[12] [ memcpy_dma_command ]
+mem[12] [ memcpy_dma_command4 ]
 mem[12] [ memset_dma_command ]
 
 
@@ -4565,6 +4601,8 @@ Score: 52074
   /// $D06E.0-6 SPRPTRADR sprite pointer address (bits 22 - 16)
   ///   7 SPRPTR16 16-bit sprite pointer mode (allows sprites to be located on any 64 byte boundary in chip RAM)
   .const VICIV_SPRPTR16 = $80
+  /// DMA command copy
+  .const DMA_COMMAND_COPY = 0
   /// DMA command fill
   .const DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
@@ -5878,6 +5916,20 @@ SINX1:
 SINX2:
 .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
 
+  // DMA list entry for copying data
+  memcpy_dma_command: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
+  // DMA list entry for copying data in the 1MB memory space
+  memcpy_dma_command4: .byte DMA_COMMAND_COPY
+  .word 0, 0
+  .byte 0
+  .word 0
+  .byte 0, 0
+  .word 0
   // DMA list entry for filling data
   memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0

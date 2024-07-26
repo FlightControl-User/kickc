@@ -1,5 +1,6 @@
 __constant char * const CHARSET = (char *) 24576
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
+__constant const char DMA_COMMAND_COPY = 0
 __constant const char DMA_COMMAND_FILL = 3
 __constant const char DMA_OPTION_DEST_MB = $81
 __constant const char DMA_OPTION_END = 0
@@ -73,6 +74,8 @@ char main::r#2 // reg byte x 3.3000000000000003
 char main::y
 char main::y#1 // reg byte y 202.0
 char main::y#2 // reg byte y 168.33333333333331
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // zp[1]:15 2.75
 unsigned int memoryRemap::lowerPageOffset
@@ -125,4 +128,6 @@ zp[1]:13 [ memoryRemap::yVal ]
 zp[1]:10 [ memoryRemap::zVal ]
 reg byte x [ memset_dma::dmaMode#0 ]
 reg byte x [ memset_dma256::dmaMode#0 ]
+mem[12] [ memcpy_dma_command ]
+mem[12] [ memcpy_dma_command4 ]
 mem[12] [ memset_dma_command ]

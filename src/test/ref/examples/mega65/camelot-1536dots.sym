@@ -2,6 +2,7 @@ __constant const char BLACK = 0
 __constant const char BLUE = 6
 __constant const char DARK_GREY = $b
 __constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
+__constant const char DMA_COMMAND_COPY = 0
 __constant const char DMA_COMMAND_FILL = 3
 __constant char GFX_BIT[8] = { $80, $40, $20, $10, 8, 4, 2, 1 }
 __constant unsigned int GFX_OFFSET[$140] = { fill( $140, 0) }
@@ -134,6 +135,8 @@ __constant char *main::toSpritePtr2_sprite#0 = SPRITES+$80 // toSpritePtr2_sprit
 char main::toSpritePtr3_return
 __constant char main::toSpritePtr3_return#0 = (char)(unsigned int)SPRITES/$40 // toSpritePtr3_return
 char *main::toSpritePtr3_sprite
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
 void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 __loadstore volatile char memoryRemap::aVal // zp[1]:45 25.25
 unsigned int memoryRemap::lowerPageOffset
@@ -232,4 +235,6 @@ zp[2]:18 [ render_dots::$25 ]
 reg byte z [ plot::y#0 ]
 zp[2]:2 [ plot::$3 plot::$4 plot::$0 ]
 reg byte a [ plot::$2 ]
+mem[12] [ memcpy_dma_command ]
+mem[12] [ memcpy_dma_command4 ]
 mem[12] [ memset_dma_command ]

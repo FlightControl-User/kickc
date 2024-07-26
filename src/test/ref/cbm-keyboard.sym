@@ -18,6 +18,8 @@ __constant char RADIX_HEXADECIMAL_VALUES_CHAR[] = { $10 }
 __constant char SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
 __constant unsigned int STACK_BASE = $103
 __constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+__loadstore volatile unsigned int __snprintf_capacity = 0 // mem[2]
+__loadstore volatile unsigned int __snprintf_size = 0 // mem[2]
 void __start()
 void clrscr()
 char clrscr::c
@@ -170,6 +172,7 @@ void (*printf_uchar::putc)(char)
 __constant void (*printf_uchar::putc#0)(char) = &cputc // putc
 char printf_uchar::uvalue
 char printf_uchar::uvalue#0 // reg byte x 367.33333333333337
+__loadstore volatile unsigned int rand_state // zp[2]:30 20.0
 unsigned int strlen(char *str)
 unsigned int strlen::len
 unsigned int strlen::len#1 // len zp[2]:14 1.0000001E7
@@ -233,6 +236,7 @@ reg byte y [ uctoa_append::digit#2 uctoa_append::digit#1 ]
 zp[2]:16 [ strlen::str#2 strlen::str#0 uctoa::buffer#11 uctoa::buffer#14 uctoa::buffer#4 uctoa::buffer#3 uctoa_append::buffer#0 printf_str::putc#6 clrscr::line_text#5 clrscr::line_text#1 ]
 zp[2]:14 [ strlen::len#2 strlen::len#1 strlen::return#2 printf_number_buffer::$19 printf_str::s#5 printf_str::s#6 printf_str::s#0 clrscr::line_cols#5 clrscr::line_cols#1 ]
 zp[1]:18 [ printf_padding::i#2 printf_padding::i#1 uctoa::digit#2 uctoa::digit#1 ]
+zp[2]:30 [ rand_state ]
 zp[1]:19 [ conio_cursor_x ]
 zp[1]:9 [ conio_cursor_y ]
 zp[2]:12 [ conio_line_text ]
@@ -254,3 +258,5 @@ zp[1]:21 [ printf_padding::length#0 ]
 zp[2]:6 [ memcpy::src_end#0 ]
 zp[2]:4 [ memset::end#0 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
 mem[12] [ printf_buffer ]
+mem[2] [ __snprintf_capacity ]
+mem[2] [ __snprintf_size ]
