@@ -8,6 +8,11 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
+  .const SIZEOF_STRUCT_RECORD_S = 6
+  .const OFFSET_STRUCT_VECTORS_S_HI = 2
+  .const OFFSET_STRUCT_RECORD_S_LN = 2
+  .const SIZEOF_STRUCT_VECTORS_S = 4
+  .label p_record = 0
   .label vbuz1 = 2
   .label vbum1 = $d020
   .label vbsz1 = 3
@@ -66,5 +71,66 @@ __start: {
     rts
 }
 main: {
+    // vectors.lo[0] = 0
+    stz vectors
+    // vectors.hi[0] = 0
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI
+    // vectors.lo[1] = 0
+    stz vectors+1
+    // vectors.hi[1] = 0
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI+1
+    // setvector(0, 0, 0)
+    .assert "Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 ", 0, 1
+    // setvector(1, 0, 0)
+    lda #1
+    jsr setvector
+    // setrecord(p_record, 0, 0)
+    lda #<records
+    sta.z setrecord.p_record
+    lda #>records
+    sta.z setrecord.p_record+1
+    jsr setrecord
+    // setrecord(p_record+6, 0, 0)
+    lda #<records+6*SIZEOF_STRUCT_RECORD_S
+    sta.z setrecord.p_record
+    lda #>records+6*SIZEOF_STRUCT_RECORD_S
+    sta.z setrecord.p_record+1
+    jsr setrecord
+    // }
     rts
 }
+// void setvector(__register(A) char i, char lo, char hi)
+setvector: {
+    // vectors.lo[i] = lo
+    tax
+    stz vectors,x
+    // vectors.hi[i] = hi
+    tax
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI,x
+    // }
+    rts
+}
+// void setrecord(__zp($10) struct record_s *p_record, unsigned int n, unsigned long ln)
+setrecord: {
+    .label p_record = $10
+    // p_record->n = n
+    lda #0
+    tay
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    // p_record->ln = ln
+    ldy #OFFSET_STRUCT_RECORD_S_LN
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    // }
+    rts
+}
+.segment Data
+  records: .fill 6*$a, 0
+  vectors: .fill SIZEOF_STRUCT_VECTORS_S, 0

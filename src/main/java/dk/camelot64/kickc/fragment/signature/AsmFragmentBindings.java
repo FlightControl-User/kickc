@@ -190,10 +190,6 @@ public class AsmFragmentBindings {
     }
 
     private String getConstName(Value constant) {
-        if(constant instanceof ConstantInteger constantValue)
-            if(constantValue.getValue()==0)
-                if(program.getTargetCpu().equals(TargetCpu.WDC65C02) || program.getTargetCpu().equals(TargetCpu.CSG65CE02))
-                    return("c0"); // this expresses the 0 value as a constant, to keep the syntax.
         // If the constant is already bound - reuse the index
         for (String boundName : variables.keySet()) {
             Value boundValue = variables.get(boundName);
@@ -310,12 +306,24 @@ public class AsmFragmentBindings {
             String name = getTypePrefix(castType) + this.getRegisterName(register);
             bind(name, variable);
             return new AsmFragmentSignatureExpr.Variable(name, castType);
-        } else if (value instanceof ConstantValue) {
-            if (castType == null) {
-                castType = SymbolTypeInference.inferType(program.getScope(), (ConstantValue) value);
+        } else if (value instanceof ConstantValue constValue) {
+            String name = "";
+            if(constValue instanceof ConstantInteger constantValueInteger &&
+                    constantValueInteger.getValue() == 0 &&
+                    (program.getTargetCpu().equals(TargetCpu.WDC65C02) || program.getTargetCpu().equals(TargetCpu.CSG65CE02))
+            ) {
+                // A 0 constant value needs no type, it just represents 0 and adapts to the types used in the overall fragment.
+                // This greatly simplifies fragment construction.
+                name = "0";
+                // In case of a 0 constant value, no binding is needed with a variable.
+                // bind(name, value); // not needed.
+            } else {
+                if (castType == null) {
+                    castType = SymbolTypeInference.inferType(program.getScope(), constValue);
+                }
+                name = getTypePrefix(castType) + this.getConstName(value);
+                bind(name, value); // Only here to do the actual binding.
             }
-            String name = getTypePrefix(castType) + this.getConstName(value);
-            bind(name, value);
             return new AsmFragmentSignatureExpr.Variable(name, castType);
         } else if (value instanceof ProcedureRef) {
             if (castType == null) {
