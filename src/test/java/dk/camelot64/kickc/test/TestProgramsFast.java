@@ -5292,12 +5292,12 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
-   public void testWDC65C02_stz() throws IOException {
+   public void testWDC65C02Stz() throws IOException {
       compileAndCompare("cpu-wdc65c02-stz.c");
    }
 
    @Test
-   public void testCSG65CE02_stz() throws IOException {
+   public void testCSG65CE02Stz() throws IOException {
       compileAndCompare("cpu-csg65ce02-stz.c");
    }
 
