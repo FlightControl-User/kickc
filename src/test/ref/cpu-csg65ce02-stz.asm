@@ -28,6 +28,7 @@
 .segment Code
 __start: {
     // __export __zp volatile unsigned char vbuz1 = 0
+    ldz #0
     stz.z vbuz1
     // __export __mem __address(0xd020) volatile unsigned char vbum1 = 0
     stz vbum1
@@ -36,42 +37,55 @@ __start: {
     // __export __mem __address(0xd020) volatile signed char vbsm1 = 0
     stz vbsm1
     // __export __zp volatile unsigned int vwuz1 = 0
-    stz.z vwuz1
-    stz.z vwuz1+1
+    tza
+    sta.z vwuz1
+    sta.z vwuz1+1
     // __export __mem __address(0xd020) volatile unsigned int vwum1 = 0
-    stz vwum1
-    stz vwum1+1
+    sta vwum1
+    sta vwum1+1
     // __export __zp volatile signed int vwsz1 = 0
-    stz.z vwsz1
-    stz.z vwsz1+1
+    sta.z vwsz1
+    sta.z vwsz1+1
     // __export __mem __address(0xd020) volatile signed int vwsm1 = 0
-    stz vwsm1
-    stz vwsm1+1
+    sta vwsm1
+    sta vwsm1+1
     // __export __zp volatile unsigned long vduz1 = 0
-    stz.z vduz1
-    stz.z vduz1+1
-    stz.z vduz1+1
-    stz.z vduz1+1
+    sta.z vduz1
+    sta.z vduz1+1
+    lda #<0>>$10
+    sta.z vduz1+2
+    lda #>0>>$10
+    sta.z vduz1+3
     // __export __mem __address(0xd020) volatile unsigned long vdum1 = 0
-    stz vdum1
-    stz vdum1+1
-    stz vdum1+1
-    stz vdum1+1
+    tza
+    sta vdum1
+    sta vdum1+1
+    lda #<0>>$10
+    sta vdum1+2
+    lda #>0>>$10
+    sta vdum1+3
     // __export __zp volatile signed long vdsz1 = 0
-    stz.z vdsz1
-    stz.z vdsz1+1
-    stz.z vdsz1+2
-    stz.z vdsz1+3
+    tza
+    sta.z vdsz1
+    sta.z vdsz1+1
+    lda #<0>>$10
+    sta.z vdsz1+2
+    lda #>0>>$10
+    sta.z vdsz1+3
     // __export __mem __address(0xd020) volatile signed long vdsm1 = 0
-    stz vdsm1
-    stz vdsm1+1
-    stz vdsm1+2
-    stz vdsm1+3
+    tza
+    sta vdsm1
+    sta vdsm1+1
+    lda #<0>>$10
+    sta vdsm1+2
+    lda #>0>>$10
+    sta vdsm1+3
     jsr main
     rts
 }
 main: {
     // vectors.lo[0] = 0
+    ldz #0
     stz vectors
     // vectors.hi[0] = 0
     stz vectors+OFFSET_STRUCT_VECTORS_S_HI
@@ -80,9 +94,10 @@ main: {
     // vectors.hi[1] = 0
     stz vectors+OFFSET_STRUCT_VECTORS_S_HI+1
     // setvector(0, 0, 0)
-    .assert "Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 ", 0, 1
+    ldx #0
+    jsr setvector
     // setvector(1, 0, 0)
-    lda #1
+    ldx #1
     jsr setvector
     // setrecord(p_record, 0, 0)
     lda #<records
@@ -99,14 +114,13 @@ main: {
     // }
     rts
 }
-// void setvector(__register(A) char i, char lo, char hi)
+// void setvector(__register(X) char i, char lo, char hi)
 setvector: {
     // vectors.lo[i] = lo
-    tax
-    stz vectors,x
+    lda #0
+    sta vectors,x
     // vectors.hi[i] = hi
-    tax
-    stz vectors+OFFSET_STRUCT_VECTORS_S_HI,x
+    sta vectors+OFFSET_STRUCT_VECTORS_S_HI,x
     // }
     rts
 }
@@ -117,6 +131,7 @@ setrecord: {
     lda #0
     tay
     sta (p_record),y
+    tya
     iny
     sta (p_record),y
     // p_record->ln = ln
