@@ -1,9 +1,0 @@
-al C:80f .__b1
-al C:400 .SCREEN
-al C:82e .__b6
-al C:2 .i
-al C:80b .upstartEnd
-al C:80d .main
-al C:849 .__b2
-al C:840 .__b3
-al C:837 .__b4
