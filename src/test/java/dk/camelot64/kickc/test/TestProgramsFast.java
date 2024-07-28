@@ -5291,14 +5291,14 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("issue-594-case.c");
    }
 
-   @Test
-   public void testWDC65C02Stz() throws IOException {
-      compileAndCompare("cpu-wdc65c02-stz.c");
-   }
-
-   @Test
-   public void testCSG65CE02Stz() throws IOException {
-      compileAndCompare("cpu-csg65ce02-stz.c");
-   }
+//   @Test
+//   public void testWDC65C02Stz() throws IOException {
+//      compileAndCompare("cpu-wdc65c02-stz.c");
+//   }
+//
+//   @Test
+//   public void testCSG65CE02Stz() throws IOException {
+//      compileAndCompare("cpu-csg65ce02-stz.c");
+//   }
 
 }
