@@ -127,6 +127,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
+Fixing short jumps for WDC65C02
 
 FINAL SYMBOL TABLE
 __constant char far[] = { $60 }

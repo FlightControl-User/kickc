@@ -310,7 +310,7 @@ public class AsmFragmentBindings {
             String name = "";
             if(constValue instanceof ConstantInteger constantValueInteger &&
                     constantValueInteger.getValue() == 0 &&
-                    (program.getTargetCpu().equals(TargetCpu.WDC65C02) || program.getTargetCpu().equals(TargetCpu.CSG65CE02))
+                    program.getTargetCpu().equals(TargetCpu.WDC65C02)
             ) {
                 // A 0 constant value needs no type, it just represents 0 and adapts to the types used in the overall fragment.
                 // This greatly simplifies fragment construction.

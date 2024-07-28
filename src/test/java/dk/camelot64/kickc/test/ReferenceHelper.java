@@ -38,6 +38,7 @@ abstract class ReferenceHelper {
          refLines = loadReferenceLines(fileName, extension);
       } catch (Exception e) {
          writeOutputFile(fileName, extension, outputString);
+         System.out.println("Reference file not found "+fileName+extension);
          System.err.println("Reference file not found "+fileName+extension);
          return false;
       }
@@ -49,6 +50,11 @@ abstract class ReferenceHelper {
             String refLine = refLines.get(i);
             if(!trimTrailing(outLine).equals(trimTrailing(refLine))) {
                writeOutputFile(fileName, extension, outputString);
+               System.out.println(
+                     "Output does not match reference on line "+i+"\n"+
+                           "Reference: "+refLine+"\n"+
+                           "Output:    "+outLine
+               );
                System.err.println(
                      "Output does not match reference on line "+i+"\n"+
                            "Reference: "+refLine+"\n"+
@@ -58,6 +64,11 @@ abstract class ReferenceHelper {
             }
          } else {
             writeOutputFile(fileName, extension, outputString);
+            System.out.println(
+                  "Output does not match reference on line "+i+"\n"+
+                        "Reference: <EOF>\n"+
+                        "Output:    "+outLine
+            );
             System.err.println(
                   "Output does not match reference on line "+i+"\n"+
                         "Reference: <EOF>\n"+
@@ -100,11 +111,11 @@ abstract class ReferenceHelper {
 
    private List<String> loadReferenceLines(String fileName, String extension) throws URISyntaxException, IOException {
       URI refURI = loadReferenceFile(fileName, extension);
-//      System.out.println("Reference URI "+refURI.toString());
+      //System.out.println("Reference URI "+refURI.toString());
       Path path = Paths.get(refURI);
-//      System.out.println("Reference URI path "+path.toString());
+      //System.out.println("Reference URI path "+path.toString());
       List<String> allLines = Files.readAllLines(path);
-//      System.out.println("Read ref lines "+allLines.size());
+      //System.out.println("Read ref lines "+allLines.size());
       return allLines;
    }
 

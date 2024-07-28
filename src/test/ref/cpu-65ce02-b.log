@@ -138,7 +138,7 @@ main: {
     // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
-    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuzz=0 
+    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuzz=vbuc1 
     ldz #0
     jmp __b1
     // main::@1
@@ -175,6 +175,7 @@ Removing instruction __b1_from_main:
 Removing instruction __breturn:
 Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
+Fixing short jumps for WDC65C02
 
 FINAL SYMBOL TABLE
 __constant char * const SCREEN = (char *) 1024
@@ -216,7 +217,7 @@ main: {
     // variables
     // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
-    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuzz=0 
+    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuzz=vbuc1 
     ldz #0
     // main::@1
   __b1:
@@ -240,7 +241,7 @@ main: {
     inz
     // [1] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
-    jmp __b1
+    bra __b1
 }
   // File Data Internal or Ignore
   // end-assembler
