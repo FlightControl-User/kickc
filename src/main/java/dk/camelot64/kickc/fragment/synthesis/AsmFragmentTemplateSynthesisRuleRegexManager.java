@@ -860,6 +860,11 @@ public class AsmFragmentTemplateSynthesisRuleRegexManager {
        synths.add(new AsmFragmentTemplateSynthesisRuleRegex("vb(.)aa=_dec_(.*)", null, null, "vb$1aa=$2_minus_1", null, null));
        synths.add(new AsmFragmentTemplateSynthesisRuleRegex("(v..[zm][0-9])=_inc_(v..[zm][0-9])", null, null, "$1=$2_plus_1", null, null));
 
-       return synths;
+       // Handle the STZ instruction set for the WDC65C02 and CSG65CE02.
+       if (targetCpu.equals(TargetCpu.WDC65C02) || targetCpu.equals(TargetCpu.CSG65CE02)) {
+           synths.add(new AsmFragmentTemplateSynthesisRuleRegex("(pbs..)_derefidx_(vbu..)=0", null, null, "$1_derefidx_$2=0", null, mapSToU));
+       }
+
+        return synths;
     }
 }

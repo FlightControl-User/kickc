@@ -3,6 +3,7 @@ package dk.camelot64.kickc.asm;
 import dk.camelot64.cpufamily6502.CpuAddressingMode;
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.cpufamily6502.CpuOpcode;
+import dk.camelot64.kickc.model.TargetCpu;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -182,12 +183,22 @@ public class AsmProgramStaticRegisterValues {
          if(mnemnonic.equals("ldz") && (addressingMode.equals(CpuAddressingMode.ZP) || addressingMode.equals(CpuAddressingMode.ABS))) {
             current.setzMem(instruction.getOperand1());
          }
-         if(mnemnonic.equals("stz") && (addressingMode.equals(CpuAddressingMode.ZP) || addressingMode.equals(CpuAddressingMode.ABS))) {
-            current.setzMem(instruction.getOperand1());
-            if(instruction.getOperand1().equals(current.getaMem())) current.setaMem(null);
-            if(instruction.getOperand1().equals(current.getxMem())) current.setxMem(null);
-            if(instruction.getOperand1().equals(current.getyMem())) current.setyMem(null);
-         }
+
+         if(program.getTargetCpu().equals(TargetCpu.WDC65C02)) {
+            if(mnemnonic.equals("stz") && (addressingMode.equals(CpuAddressingMode.ZP) || addressingMode.equals(CpuAddressingMode.ABS))) {
+               if (instruction.getOperand1().equals(current.getaMem())) current.setaMem(null);
+               if (instruction.getOperand1().equals(current.getxMem())) current.setxMem(null);
+               if (instruction.getOperand1().equals(current.getyMem())) current.setyMem(null);
+               if (instruction.getOperand1().equals(current.getzMem())) current.setzMem(null);
+            }
+         } else {
+               if (mnemnonic.equals("stz") && (addressingMode.equals(CpuAddressingMode.ZP) || addressingMode.equals(CpuAddressingMode.ABS))) {
+                  current.setzMem(instruction.getOperand1());
+                  if (instruction.getOperand1().equals(current.getaMem())) current.setaMem(null);
+                  if (instruction.getOperand1().equals(current.getxMem())) current.setxMem(null);
+                  if (instruction.getOperand1().equals(current.getyMem())) current.setyMem(null);
+               }
+            }
          if(mnemnonic.equals("txa")) {
             current.setA(current.getX());
             current.setaMem(current.getxMem());

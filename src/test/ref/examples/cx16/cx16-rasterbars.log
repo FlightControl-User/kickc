@@ -986,7 +986,7 @@ Uplifting [VERA_SPRITE] best 8165 combination
 Uplifting [main] best 8165 combination 
 Uplifting [__start] best 8165 combination 
 MISSING FRAGMENTS
-  Fragment not found vbuaa=vbuc0. Attempted variations vbuaa=vbuc0 
+  Fragment not found vbuaa=0. Attempted variations vbuaa=0 
 Attempting to uplift remaining variables inzp[1]:8 [ irq_line::l#2 irq_line::l#1 ]
 Uplifting [irq_line] best 8065 combination reg byte y [ irq_line::l#2 irq_line::l#1 ] 
 Attempting to uplift remaining variables inzp[1]:0 [ BRAM ]
@@ -1094,17 +1094,17 @@ __start: {
     jmp __init1
     // __start::__init1
   __init1:
-    // [1] BRAM = 0 -- vbuz1=vbuc0 
+    // [1] BRAM = 0 -- vbuz1=0 
     stz.z BRAM
     // [2] BROM = 4 -- vbuz1=vbuc1 
     lda #4
     sta.z BROM
-    // [3] hstart = 0 -- vbuz1=vbuc0 
+    // [3] hstart = 0 -- vbuz1=0 
     stz.z hstart
     // [4] hstop = (char)$280/4 -- vbuz1=vbuc1 
     lda #$280/4
     sta.z hstop
-    // [5] vstart = 0 -- vbuz1=vbuc0 
+    // [5] vstart = 0 -- vbuz1=0 
     stz.z vstart
     // [6] vstop = (char)$1e0/2 -- vbuz1=vbuc1 
     lda #$1e0/2
@@ -1160,7 +1160,7 @@ irq_line: {
     sta VERA_CTRL
     // [18] phi from irq_line to irq_line::@2 [phi:irq_line->irq_line::@2]
   __b2_from_irq_line:
-    // [18] phi irq_line::l#2 = 0 [phi:irq_line->irq_line::@2#0] -- vbuyy=vbuc0 
+    // [18] phi irq_line::l#2 = 0 [phi:irq_line->irq_line::@2#0] -- vbuyy=0 
     ldy #0
     jmp __b2
     // irq_line::@2
@@ -1220,7 +1220,7 @@ irq_line: {
     // [32] phi from irq_line::@19 to irq_line::@13 [phi:irq_line::@19->irq_line::@13]
   __b13_from___b19:
     // [32] phi irq_line::idx#2 = irq_line::idx#0 [phi:irq_line::@19->irq_line::@13#0] -- register_copy 
-    // [32] phi irq_line::b#2 = 0 [phi:irq_line::@19->irq_line::@13#1] -- vbuxx=vbuc0 
+    // [32] phi irq_line::b#2 = 0 [phi:irq_line::@19->irq_line::@13#1] -- vbuxx=0 
     ldx #0
     jmp __b13
     // irq_line::@13
@@ -1254,7 +1254,7 @@ irq_line: {
     sta.z bar+1
     // [37] phi from irq_line::@14 to irq_line::@16 [phi:irq_line::@14->irq_line::@16]
   __b16_from___b14:
-    // [37] phi irq_line::i2#2 = 0 [phi:irq_line::@14->irq_line::@16#0] -- vbuyy=vbuc0 
+    // [37] phi irq_line::i2#2 = 0 [phi:irq_line::@14->irq_line::@16#0] -- vbuyy=0 
     ldy #0
     jmp __b16
     // irq_line::@16
@@ -1295,7 +1295,7 @@ irq_line: {
     sta VERA_DC_BORDER
     // [44] phi from irq_line::@3 to irq_line::@5 [phi:irq_line::@3->irq_line::@5]
   __b5_from___b3:
-    // [44] phi irq_line::i#2 = 0 [phi:irq_line::@3->irq_line::@5#0] -- vbuxx=vbuc0 
+    // [44] phi irq_line::i#2 = 0 [phi:irq_line::@3->irq_line::@5#0] -- vbuxx=0 
     ldx #0
     jmp __b5
     // irq_line::@5
@@ -1306,12 +1306,12 @@ irq_line: {
     jmp __b7
     // irq_line::@7
   __b7:
-    // [46] *VERA_DC_BORDER = 0 -- _deref_pbuc1=vbuc0 
+    // [46] *VERA_DC_BORDER = 0 -- _deref_pbuc1=0 
     // Wait exactly long enough to go to the next raster line
     stz VERA_DC_BORDER
     // [47] phi from irq_line::@7 to irq_line::@8 [phi:irq_line::@7->irq_line::@8]
   __b8_from___b7:
-    // [47] phi irq_line::i1#2 = 0 [phi:irq_line::@7->irq_line::@8#0] -- vbuxx=vbuc0 
+    // [47] phi irq_line::i1#2 = 0 [phi:irq_line::@7->irq_line::@8#0] -- vbuxx=0 
     ldx #0
     jmp __b8
     // irq_line::@8
@@ -1674,21 +1674,21 @@ Score: 5968
 __start: {
     // __start::__init1
     // __export volatile __address(0x00) unsigned char BRAM = 0
-    // [1] BRAM = 0 -- vbuz1=vbuc0 
+    // [1] BRAM = 0 -- vbuz1=0 
     stz.z BRAM
     // __export volatile __address(0x01) unsigned char BROM = 4
     // [2] BROM = 4 -- vbuz1=vbuc1 
     lda #4
     sta.z BROM
     // volatile char hstart = 0/4
-    // [3] hstart = 0 -- vbuz1=vbuc0 
+    // [3] hstart = 0 -- vbuz1=0 
     stz.z hstart
     // volatile char hstop = 640/4
     // [4] hstop = (char)$280/4 -- vbuz1=vbuc1 
     lda #$280/4
     sta.z hstop
     // volatile char vstart = 0/2
-    // [5] vstart = 0 -- vbuz1=vbuc0 
+    // [5] vstart = 0 -- vbuz1=0 
     stz.z vstart
     // volatile char vstop = 480/2
     // [6] vstop = (char)$1e0/2 -- vbuz1=vbuc1 
@@ -1746,7 +1746,7 @@ irq_line: {
     and VERA_CTRL
     sta VERA_CTRL
     // [18] phi from irq_line to irq_line::@2 [phi:irq_line->irq_line::@2]
-    // [18] phi irq_line::l#2 = 0 [phi:irq_line->irq_line::@2#0] -- vbuyy=vbuc0 
+    // [18] phi irq_line::l#2 = 0 [phi:irq_line->irq_line::@2#0] -- vbuyy=0 
     ldy #0
     // irq_line::@2
   __b2:
@@ -1801,7 +1801,7 @@ irq_line: {
     dec.z sin_idx
     // [32] phi from irq_line::@19 to irq_line::@13 [phi:irq_line::@19->irq_line::@13]
     // [32] phi irq_line::idx#2 = irq_line::idx#0 [phi:irq_line::@19->irq_line::@13#0] -- register_copy 
-    // [32] phi irq_line::b#2 = 0 [phi:irq_line::@19->irq_line::@13#1] -- vbuxx=vbuc0 
+    // [32] phi irq_line::b#2 = 0 [phi:irq_line::@19->irq_line::@13#1] -- vbuxx=0 
     ldx #0
     // irq_line::@13
   __b13:
@@ -1833,7 +1833,7 @@ irq_line: {
     adc #0
     sta.z bar+1
     // [37] phi from irq_line::@14 to irq_line::@16 [phi:irq_line::@14->irq_line::@16]
-    // [37] phi irq_line::i2#2 = 0 [phi:irq_line::@14->irq_line::@16#0] -- vbuyy=vbuc0 
+    // [37] phi irq_line::i2#2 = 0 [phi:irq_line::@14->irq_line::@16#0] -- vbuyy=0 
     ldy #0
     // irq_line::@16
   __b16:
@@ -1874,7 +1874,7 @@ irq_line: {
     lda BARS,y
     sta VERA_DC_BORDER
     // [44] phi from irq_line::@3 to irq_line::@5 [phi:irq_line::@3->irq_line::@5]
-    // [44] phi irq_line::i#2 = 0 [phi:irq_line::@3->irq_line::@5#0] -- vbuxx=vbuc0 
+    // [44] phi irq_line::i#2 = 0 [phi:irq_line::@3->irq_line::@5#0] -- vbuxx=0 
     ldx #0
     // irq_line::@5
   __b5:
@@ -1884,11 +1884,11 @@ irq_line: {
     bcc __b6
     // irq_line::@7
     // *VERA_DC_BORDER = 0
-    // [46] *VERA_DC_BORDER = 0 -- _deref_pbuc1=vbuc0 
+    // [46] *VERA_DC_BORDER = 0 -- _deref_pbuc1=0 
     // Wait exactly long enough to go to the next raster line
     stz VERA_DC_BORDER
     // [47] phi from irq_line::@7 to irq_line::@8 [phi:irq_line::@7->irq_line::@8]
-    // [47] phi irq_line::i1#2 = 0 [phi:irq_line::@7->irq_line::@8#0] -- vbuxx=vbuc0 
+    // [47] phi irq_line::i1#2 = 0 [phi:irq_line::@7->irq_line::@8#0] -- vbuxx=0 
     ldx #0
     // irq_line::@8
   __b8:
