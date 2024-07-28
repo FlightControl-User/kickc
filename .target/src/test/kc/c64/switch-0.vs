@@ -1,0 +1,9 @@
+al C:811 .__b1
+al C:400 .SCREEN
+al C:830 .__b6
+al C:2 .i
+al C:80b .upstartEnd
+al C:80d .main
+al C:84d .__b2
+al C:843 .__b3
+al C:839 .__b4

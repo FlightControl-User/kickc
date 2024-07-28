@@ -163,6 +163,7 @@ Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
+Fixing short jumps for WDC65C02
 
 FINAL SYMBOL TABLE
 __constant signed char * const SCREEN = (signed char *) 1024

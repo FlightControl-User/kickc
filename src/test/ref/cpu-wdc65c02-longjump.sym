@@ -1,0 +1,7 @@
+void main()
+__constant char *main::SCREEN = (char *) 1024
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 14.666666666666666
+
+reg byte x [ main::i#2 main::i#1 ]

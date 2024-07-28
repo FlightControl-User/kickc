@@ -1,0 +1,1111 @@
+Fixing struct type size volatile struct vectors_s to 4
+Fixing struct type size volatile struct vectors_s to 4
+Fixing struct type size struct vectors_s to 4
+Fixing struct type SIZE_OF struct vectors_s to 4
+Fixing struct type SIZE_OF struct vectors_s to 4
+Inlined call call __init
+
+CONTROL FLOW GRAPH SSA
+
+void setvector(char i , char lo , char hi)
+setvector: scope:[setvector]  from main main::@1
+  setvector::hi#2 = phi( main/setvector::hi#0, main::@1/setvector::hi#1 )
+  setvector::i#2 = phi( main/setvector::i#0, main::@1/setvector::i#1 )
+  setvector::lo#2 = phi( main/setvector::lo#0, main::@1/setvector::lo#1 )
+  ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[setvector::i#2] = setvector::lo#2
+  ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[setvector::i#2] = setvector::hi#2
+  to:setvector::@return
+setvector::@return: scope:[setvector]  from setvector
+  return 
+  to:@return
+
+void setrecord(struct record_s *p_record , unsigned int n , unsigned long ln)
+setrecord: scope:[setrecord]  from main::@2 main::@3
+  setrecord::ln#2 = phi( main::@2/setrecord::ln#0, main::@3/setrecord::ln#1 )
+  setrecord::n#2 = phi( main::@2/setrecord::n#0, main::@3/setrecord::n#1 )
+  setrecord::p_record#2 = phi( main::@2/setrecord::p_record#0, main::@3/setrecord::p_record#1 )
+  setrecord::$2 = (unsigned int *)setrecord::p_record#2
+  setrecord::$0 = setrecord::$2 + OFFSET_STRUCT_RECORD_S_N
+  *setrecord::$0 = setrecord::n#2
+  setrecord::$3 = (unsigned long *)setrecord::p_record#2
+  setrecord::$1 = setrecord::$3 + OFFSET_STRUCT_RECORD_S_LN
+  *setrecord::$1 = setrecord::ln#2
+  to:setrecord::@return
+setrecord::@return: scope:[setrecord]  from setrecord
+  return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[0] = 0
+  ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[0] = 0
+  ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[1] = 0
+  ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[1] = 0
+  p_vectors#0 = &vectors
+  setvector::i#0 = 0
+  setvector::lo#0 = 0
+  setvector::hi#0 = 0
+  call setvector
+  to:main::@1
+main::@1: scope:[main]  from main
+  p_vectors#12 = phi( main/p_vectors#0 )
+  setvector::i#1 = 1
+  setvector::lo#1 = 0
+  setvector::hi#1 = 0
+  call setvector
+  to:main::@2
+main::@2: scope:[main]  from main::@1
+  p_vectors#11 = phi( main::@1/p_vectors#12 )
+  p_record#0 = records
+  setrecord::p_record#0 = p_record#0
+  setrecord::n#0 = 0
+  setrecord::ln#0 = 0
+  call setrecord
+  to:main::@3
+main::@3: scope:[main]  from main::@2
+  p_vectors#10 = phi( main::@2/p_vectors#11 )
+  p_record#5 = phi( main::@2/p_record#0 )
+  main::$5 = 6 * SIZEOF_STRUCT_RECORD_S
+  main::$3 = p_record#5 + main::$5
+  setrecord::p_record#1 = main::$3
+  setrecord::n#1 = 0
+  setrecord::ln#1 = 0
+  call setrecord
+  to:main::@4
+main::@4: scope:[main]  from main::@3
+  p_record#9 = phi( main::@3/p_record#5 )
+  p_vectors#8 = phi( main::@3/p_vectors#10 )
+  to:main::@return
+main::@return: scope:[main]  from main::@4
+  p_record#6 = phi( main::@4/p_record#9 )
+  p_vectors#5 = phi( main::@4/p_vectors#8 )
+  p_vectors#1 = p_vectors#5
+  p_record#1 = p_record#6
+  return 
+  to:@return
+
+void __start()
+__start: scope:[__start]  from
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  vbuz1 = 0
+  vbum1 = 0
+  vbsz1 = 0
+  vbsm1 = 0
+  vwuz1 = 0
+  vwum1 = 0
+  vwsz1 = 0
+  vwsm1 = 0
+  vduz1 = 0
+  vdum1 = 0
+  vdsz1 = 0
+  vdsm1 = 0
+  p_vectors#2 = (volatile struct vectors_s *) 0
+  p_record#2 = (volatile struct record_s *) 0
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  p_record#10 = phi( __start::__init1/p_record#2 )
+  p_vectors#9 = phi( __start::__init1/p_vectors#2 )
+  call main
+  to:__start::@2
+__start::@2: scope:[__start]  from __start::@1
+  p_record#7 = phi( __start::@1/p_record#1 )
+  p_vectors#6 = phi( __start::@1/p_vectors#1 )
+  p_vectors#3 = p_vectors#6
+  p_record#3 = p_record#7
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@2
+  p_record#8 = phi( __start::@2/p_record#3 )
+  p_vectors#7 = phi( __start::@2/p_vectors#3 )
+  p_vectors#4 = p_vectors#7
+  p_record#4 = p_record#8
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_RECORD_S_LN = 2
+__constant char OFFSET_STRUCT_RECORD_S_N = 0
+__constant char OFFSET_STRUCT_VECTORS_S_HI = 2
+__constant char OFFSET_STRUCT_VECTORS_S_LO = 0
+__constant char SIZEOF_STRUCT_RECORD_S = 6
+void __start()
+void main()
+volatile struct record_s *main::$3
+number main::$5
+volatile struct record_s *p_record
+volatile struct record_s *p_record#0
+volatile struct record_s *p_record#1
+volatile struct record_s *p_record#10
+volatile struct record_s *p_record#2
+volatile struct record_s *p_record#3
+volatile struct record_s *p_record#4
+volatile struct record_s *p_record#5
+volatile struct record_s *p_record#6
+volatile struct record_s *p_record#7
+volatile struct record_s *p_record#8
+volatile struct record_s *p_record#9
+volatile struct vectors_s *p_vectors
+volatile struct vectors_s *p_vectors#0
+volatile struct vectors_s *p_vectors#1
+volatile struct vectors_s *p_vectors#10
+volatile struct vectors_s *p_vectors#11
+volatile struct vectors_s *p_vectors#12
+volatile struct vectors_s *p_vectors#2
+volatile struct vectors_s *p_vectors#3
+volatile struct vectors_s *p_vectors#4
+volatile struct vectors_s *p_vectors#5
+volatile struct vectors_s *p_vectors#6
+volatile struct vectors_s *p_vectors#7
+volatile struct vectors_s *p_vectors#8
+volatile struct vectors_s *p_vectors#9
+__constant volatile struct record_s records[$a] = { fill( $a, 0) }
+void setrecord(struct record_s *p_record , unsigned int n , unsigned long ln)
+unsigned int *setrecord::$0
+unsigned long *setrecord::$1
+unsigned int *setrecord::$2
+unsigned long *setrecord::$3
+unsigned long setrecord::ln
+unsigned long setrecord::ln#0
+unsigned long setrecord::ln#1
+unsigned long setrecord::ln#2
+unsigned int setrecord::n
+unsigned int setrecord::n#0
+unsigned int setrecord::n#1
+unsigned int setrecord::n#2
+struct record_s *setrecord::p_record
+struct record_s *setrecord::p_record#0
+struct record_s *setrecord::p_record#1
+struct record_s *setrecord::p_record#2
+void setvector(char i , char lo , char hi)
+char setvector::hi
+char setvector::hi#0
+char setvector::hi#1
+char setvector::hi#2
+char setvector::i
+char setvector::i#0
+char setvector::i#1
+char setvector::i#2
+char setvector::lo
+char setvector::lo#0
+char setvector::lo#1
+char setvector::lo#2
+__loadstore volatile signed char vbsm1 // !mem[-1]:53280
+__loadstore volatile signed char vbsz1
+__loadstore volatile char vbum1 // !mem[-1]:53280
+__loadstore volatile char vbuz1
+__loadstore volatile long vdsm1 // !mem[-1]:53280
+__loadstore volatile long vdsz1
+__loadstore volatile unsigned long vdum1 // !mem[-1]:53280
+__loadstore volatile unsigned long vduz1
+__loadstore volatile struct vectors_s vectors = {}
+__loadstore volatile int vwsm1 // !mem[-1]:53280
+__loadstore volatile int vwsz1
+__loadstore volatile unsigned int vwum1 // !mem[-1]:53280
+__loadstore volatile unsigned int vwuz1
+
+Adding number conversion cast (unumber) 0 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[0] = 0
+Adding number conversion cast (unumber) 0 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[0] = ((unumber)) 0
+Adding number conversion cast (unumber) 0 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[0] = 0
+Adding number conversion cast (unumber) 0 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[0] = ((unumber)) 0
+Adding number conversion cast (unumber) 0 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[1] = 0
+Adding number conversion cast (unumber) 1 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[1] = ((unumber)) 0
+Adding number conversion cast (unumber) 0 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[1] = 0
+Adding number conversion cast (unumber) 1 in ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[1] = ((unumber)) 0
+Adding number conversion cast (unumber) 0 in setvector::i#0 = 0
+Adding number conversion cast (unumber) 0 in setvector::lo#0 = 0
+Adding number conversion cast (unumber) 0 in setvector::hi#0 = 0
+Adding number conversion cast (unumber) 1 in setvector::i#1 = 1
+Adding number conversion cast (unumber) 0 in setvector::lo#1 = 0
+Adding number conversion cast (unumber) 0 in setvector::hi#1 = 0
+Adding number conversion cast (unumber) 0 in setrecord::n#0 = 0
+Adding number conversion cast (unumber) 0 in setrecord::ln#0 = 0
+Adding number conversion cast (unumber) 6 in main::$5 = 6 * SIZEOF_STRUCT_RECORD_S
+Adding number conversion cast (unumber) main::$5 in main::$5 = (unumber)6 * SIZEOF_STRUCT_RECORD_S
+Adding number conversion cast (unumber) 0 in setrecord::n#1 = 0
+Adding number conversion cast (unumber) 0 in setrecord::ln#1 = 0
+Successful SSA optimization PassNAddNumberTypeConversions
+Inlining cast ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[(unumber)0] = (unumber)0
+Inlining cast ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[(unumber)0] = (unumber)0
+Inlining cast ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[(unumber)1] = (unumber)0
+Inlining cast ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[(unumber)1] = (unumber)0
+Inlining cast setvector::i#0 = (unumber)0
+Inlining cast setvector::lo#0 = (unumber)0
+Inlining cast setvector::hi#0 = (unumber)0
+Inlining cast setvector::i#1 = (unumber)1
+Inlining cast setvector::lo#1 = (unumber)0
+Inlining cast setvector::hi#1 = (unumber)0
+Inlining cast setrecord::n#0 = (unumber)0
+Inlining cast setrecord::ln#0 = (unumber)0
+Inlining cast setrecord::n#1 = (unumber)0
+Inlining cast setrecord::ln#1 = (unumber)0
+Successful SSA optimization Pass2InlineCast
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 1
+Simplifying constant integer cast 0
+Simplifying constant integer cast 1
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 1
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Simplifying constant integer cast 6
+Simplifying constant integer cast 0
+Simplifying constant integer cast 0
+Successful SSA optimization PassNCastSimplification
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 6
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Inferred type updated to char in main::$5 = 6 * SIZEOF_STRUCT_RECORD_S
+Alias p_vectors#0 = p_vectors#12 p_vectors#11 p_vectors#10 p_vectors#8 p_vectors#5 p_vectors#1 
+Alias p_record#0 = p_record#5 p_record#9 p_record#6 p_record#1 
+Alias setrecord::p_record#1 = main::$3 
+Alias p_vectors#2 = p_vectors#9 
+Alias p_record#10 = p_record#2 
+Alias p_vectors#3 = p_vectors#6 p_vectors#7 p_vectors#4 
+Alias p_record#3 = p_record#7 p_record#8 p_record#4 
+Successful SSA optimization Pass2AliasElimination
+Identical Phi Values p_vectors#3 p_vectors#0
+Identical Phi Values p_record#3 p_record#0
+Successful SSA optimization Pass2IdenticalPhiElimination
+Constant right-side identified [30] main::$5 = 6 * SIZEOF_STRUCT_RECORD_S
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant p_vectors#0 = &vectors
+Constant setvector::i#0 = 0
+Constant setvector::lo#0 = 0
+Constant setvector::hi#0 = 0
+Constant setvector::i#1 = 1
+Constant setvector::lo#1 = 0
+Constant setvector::hi#1 = 0
+Constant p_record#0 = records
+Constant setrecord::n#0 = 0
+Constant setrecord::ln#0 = 0
+Constant main::$5 = 6*SIZEOF_STRUCT_RECORD_S
+Constant setrecord::n#1 = 0
+Constant setrecord::ln#1 = 0
+Constant p_vectors#2 = (volatile struct vectors_s *) 0
+Constant p_record#10 = (volatile struct record_s *) 0
+Successful SSA optimization Pass2ConstantIdentification
+Constant setrecord::p_record#0 = p_record#0
+Successful SSA optimization Pass2ConstantIdentification
+Converting *(pointer+n) to pointer[n] [7] *setrecord::$0 = setrecord::n#2  -- setrecord::$2[OFFSET_STRUCT_RECORD_S_N]
+Converting *(pointer+n) to pointer[n] [10] *setrecord::$1 = setrecord::ln#2  -- setrecord::$3[OFFSET_STRUCT_RECORD_S_LN]
+Successful SSA optimization Pass2InlineDerefIdx
+Simplifying expression containing zero (char *)&vectors in [1] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[setvector::i#2] = setvector::lo#2
+Simplifying expression containing zero setrecord::$2 in [6] setrecord::$0 = setrecord::$2 + OFFSET_STRUCT_RECORD_S_N
+Simplifying expression containing zero setrecord::$2 in [7] setrecord::$2[OFFSET_STRUCT_RECORD_S_N] = setrecord::n#2
+Simplifying expression containing zero (char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO in [12] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[0] = 0
+Simplifying expression containing zero (char *)&vectors in [12] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO) = 0
+Simplifying expression containing zero (char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI in [13] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[0] = 0
+Simplifying expression containing zero (char *)&vectors in [14] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_LO)[1] = 0
+Successful SSA optimization PassNSimplifyExpressionWithZero
+Eliminating unused variable setrecord::$0 and assignment [6] setrecord::$0 = setrecord::$2
+Eliminating unused variable setrecord::$1 and assignment [9] setrecord::$1 = setrecord::$3 + OFFSET_STRUCT_RECORD_S_LN
+Eliminating unused constant OFFSET_STRUCT_VECTORS_S_LO
+Eliminating unused constant OFFSET_STRUCT_RECORD_S_N
+Successful SSA optimization PassNEliminateUnusedVars
+Constant right-side identified [17] setrecord::p_record#1 = p_record#0 + main::$5
+Successful SSA optimization Pass2ConstantRValueConsolidation
+Constant setrecord::p_record#1 = p_record#0+main::$5
+Successful SSA optimization Pass2ConstantIdentification
+Inlining Noop Cast [5] setrecord::$2 = (unsigned int *)setrecord::p_record#2 keeping setrecord::p_record#2
+Inlining Noop Cast [7] setrecord::$3 = (unsigned long *)setrecord::p_record#2 keeping setrecord::p_record#2
+Successful SSA optimization Pass2NopCastInlining
+Inlining constant with var siblings setvector::i#0
+Inlining constant with var siblings setvector::lo#0
+Inlining constant with var siblings setvector::hi#0
+Inlining constant with var siblings setvector::i#1
+Inlining constant with var siblings setvector::lo#1
+Inlining constant with var siblings setvector::hi#1
+Inlining constant with var siblings setrecord::n#0
+Inlining constant with var siblings setrecord::ln#0
+Inlining constant with var siblings setrecord::n#1
+Inlining constant with var siblings setrecord::ln#1
+Inlining constant with var siblings setrecord::p_record#0
+Inlining constant with var siblings setrecord::p_record#1
+Inlining constant with different constant siblings p_vectors#0
+Inlining constant with different constant siblings p_record#0
+Inlining constant with different constant siblings p_vectors#2
+Constant inlined setrecord::ln#1 = 0
+Constant inlined setvector::lo#0 = 0
+Constant inlined setvector::hi#0 = 0
+Constant inlined setrecord::ln#0 = 0
+Constant inlined setvector::lo#1 = 0
+Constant inlined setvector::i#1 = 1
+Constant inlined p_vectors#2 = (volatile struct vectors_s *) 0
+Constant inlined p_record#0 = records
+Constant inlined setvector::hi#1 = 0
+Constant inlined setvector::i#0 = 0
+Constant inlined setrecord::p_record#0 = records
+Constant inlined setrecord::p_record#1 = records+6*SIZEOF_STRUCT_RECORD_S
+Constant inlined p_vectors#0 = &vectors
+Constant inlined main::$5 = 6*SIZEOF_STRUCT_RECORD_S
+Constant inlined setrecord::n#1 = 0
+Constant inlined setrecord::n#0 = 0
+Successful SSA optimization Pass2ConstantInlining
+Consolidated array index constant in *((char *)&vectors+1)
+Consolidated array index constant in *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI+1)
+Successful SSA optimization Pass2ConstantAdditionElimination
+Identical Phi Values setvector::lo#2 0
+Identical Phi Values setvector::hi#2 0
+Identical Phi Values setrecord::n#2 0
+Identical Phi Values setrecord::ln#2 0
+Successful SSA optimization Pass2IdenticalPhiElimination
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) $a
+Finalized unsigned number type (char) $a
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of __start::@2
+Adding NOP phi() at start of main::@1
+Adding NOP phi() at start of main::@2
+Adding NOP phi() at start of main::@3
+Adding NOP phi() at start of main::@4
+CALL GRAPH
+Calls in [__start] to main:14 
+Calls in [main] to setvector:21 setvector:23 setrecord:25 setrecord:27 
+
+Created 2 initial phi equivalence classes
+Coalesced down to 2 phi equivalence classes
+Culled Empty Block label __start::@2
+Culled Empty Block label main::@4
+Adding NOP phi() at start of __start
+Adding NOP phi() at start of __start::@1
+Adding NOP phi() at start of main::@1
+Adding NOP phi() at start of main::@2
+Adding NOP phi() at start of main::@3
+
+FINAL CONTROL FLOW GRAPH
+
+void __start()
+__start: scope:[__start]  from
+  [0] phi()
+  to:__start::__init1
+__start::__init1: scope:[__start]  from __start
+  [1] vbuz1 = 0
+  [2] vbum1 = 0
+  [3] vbsz1 = 0
+  [4] vbsm1 = 0
+  [5] vwuz1 = 0
+  [6] vwum1 = 0
+  [7] vwsz1 = 0
+  [8] vwsm1 = 0
+  [9] vduz1 = 0
+  [10] vdum1 = 0
+  [11] vdsz1 = 0
+  [12] vdsm1 = 0
+  to:__start::@1
+__start::@1: scope:[__start]  from __start::__init1
+  [13] phi()
+  [14] call main
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  [15] return 
+  to:@return
+
+void main()
+main: scope:[main]  from __start::@1
+  [16] *((char *)&vectors) = 0
+  [17] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI) = 0
+  [18] *((char *)&vectors+1) = 0
+  [19] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI+1) = 0
+  [20] call setvector
+  to:main::@1
+main::@1: scope:[main]  from main
+  [21] phi()
+  [22] call setvector
+  to:main::@2
+main::@2: scope:[main]  from main::@1
+  [23] phi()
+  [24] call setrecord
+  to:main::@3
+main::@3: scope:[main]  from main::@2
+  [25] phi()
+  [26] call setrecord
+  to:main::@return
+main::@return: scope:[main]  from main::@3
+  [27] return 
+  to:@return
+
+void setvector(char i , char lo , char hi)
+setvector: scope:[setvector]  from main main::@1
+  [28] setvector::i#2 = phi( main/0, main::@1/1 )
+  [29] ((char *)&vectors)[setvector::i#2] = 0
+  [30] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[setvector::i#2] = 0
+  to:setvector::@return
+setvector::@return: scope:[setvector]  from setvector
+  [31] return 
+  to:@return
+
+void setrecord(struct record_s *p_record , unsigned int n , unsigned long ln)
+setrecord: scope:[setrecord]  from main::@2 main::@3
+  [32] setrecord::p_record#2 = phi( main::@2/records, main::@3/records+6*SIZEOF_STRUCT_RECORD_S )
+  [33] *((unsigned int *)setrecord::p_record#2) = 0
+  [34] ((unsigned long *)setrecord::p_record#2)[OFFSET_STRUCT_RECORD_S_LN] = 0
+  to:setrecord::@return
+setrecord::@return: scope:[setrecord]  from setrecord
+  [35] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+void __start()
+void main()
+volatile struct record_s *p_record
+volatile struct vectors_s *p_vectors
+void setrecord(struct record_s *p_record , unsigned int n , unsigned long ln)
+unsigned long setrecord::ln
+unsigned int setrecord::n
+struct record_s *setrecord::p_record
+struct record_s *setrecord::p_record#2
+void setvector(char i , char lo , char hi)
+char setvector::hi
+char setvector::i
+char setvector::i#2 // 101.0
+char setvector::lo
+__loadstore volatile signed char vbsm1 // !mem[-1]:53280 20.0
+__loadstore volatile signed char vbsz1 // 20.0
+__loadstore volatile char vbum1 // !mem[-1]:53280 20.0
+__loadstore volatile char vbuz1 // 20.0
+__loadstore volatile long vdsm1 // !mem[-1]:53280 20.0
+__loadstore volatile long vdsz1 // 20.0
+__loadstore volatile unsigned long vdum1 // !mem[-1]:53280 20.0
+__loadstore volatile unsigned long vduz1 // 20.0
+__loadstore volatile struct vectors_s vectors = {}
+__loadstore volatile int vwsm1 // !mem[-1]:53280 20.0
+__loadstore volatile int vwsz1 // 20.0
+__loadstore volatile unsigned int vwum1 // !mem[-1]:53280 20.0
+__loadstore volatile unsigned int vwuz1 // 20.0
+
+Initial phi equivalence classes
+[ setvector::i#2 ]
+[ setrecord::p_record#2 ]
+Added variable vbuz1 to live range equivalence class [ vbuz1 ]
+Added variable vbum1 to live range equivalence class [ vbum1 ]
+Added variable vbsz1 to live range equivalence class [ vbsz1 ]
+Added variable vbsm1 to live range equivalence class [ vbsm1 ]
+Added variable vwuz1 to live range equivalence class [ vwuz1 ]
+Added variable vwum1 to live range equivalence class [ vwum1 ]
+Added variable vwsz1 to live range equivalence class [ vwsz1 ]
+Added variable vwsm1 to live range equivalence class [ vwsm1 ]
+Added variable vduz1 to live range equivalence class [ vduz1 ]
+Added variable vdum1 to live range equivalence class [ vdum1 ]
+Added variable vdsz1 to live range equivalence class [ vdsz1 ]
+Added variable vdsm1 to live range equivalence class [ vdsm1 ]
+Added variable vectors to live range equivalence class [ vectors ]
+Complete equivalence classes
+[ setvector::i#2 ]
+[ setrecord::p_record#2 ]
+[ vbuz1 ]
+[ vbum1 ]
+[ vbsz1 ]
+[ vbsm1 ]
+[ vwuz1 ]
+[ vwum1 ]
+[ vwsz1 ]
+[ vwsm1 ]
+[ vduz1 ]
+[ vdum1 ]
+[ vdsz1 ]
+[ vdsm1 ]
+[ vectors ]
+Allocated zp[1]:2 [ setvector::i#2 ]
+Allocated zp[1]:3 [ vbuz1 ]
+Allocated zp[1]:4 [ vbsz1 ]
+Allocated zp[2]:5 [ vwuz1 ]
+Allocated zp[2]:7 [ vwsz1 ]
+Allocated zp[4]:9 [ vduz1 ]
+Allocated zp[4]:13 [ vdsz1 ]
+Allocated zp[2]:17 [ setrecord::p_record#2 ]
+Allocated mem[4] [ vectors ]
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [33] *((unsigned int *)setrecord::p_record#2) = 0 [ setrecord::p_record#2 ] ( main:14::setrecord:24 [ setrecord::p_record#2 ] { }  main:14::setrecord:26 [ setrecord::p_record#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [34] ((unsigned long *)setrecord::p_record#2)[OFFSET_STRUCT_RECORD_S_LN] = 0 [ ] ( main:14::setrecord:24 [ ] { }  main:14::setrecord:26 [ ] { }  ) always clobbers reg byte a reg byte y 
+Potential registers zp[1]:2 [ setvector::i#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:17 [ setrecord::p_record#2 ] : zp[2]:17 , 
+Potential registers zp[1]:3 [ vbuz1 ] : zp[1]:3 , 
+Potential registers mem[1]:53280 [ vbum1 ] : mem[1]:53280 , 
+Potential registers zp[1]:4 [ vbsz1 ] : zp[1]:4 , 
+Potential registers mem[1]:53280 [ vbsm1 ] : mem[1]:53280 , 
+Potential registers zp[2]:5 [ vwuz1 ] : zp[2]:5 , 
+Potential registers mem[2]:53280 [ vwum1 ] : mem[2]:53280 , 
+Potential registers zp[2]:7 [ vwsz1 ] : zp[2]:7 , 
+Potential registers mem[2]:53280 [ vwsm1 ] : mem[2]:53280 , 
+Potential registers zp[4]:9 [ vduz1 ] : zp[4]:9 , 
+Potential registers mem[4]:53280 [ vdum1 ] : mem[4]:53280 , 
+Potential registers zp[4]:13 [ vdsz1 ] : zp[4]:13 , 
+Potential registers mem[4]:53280 [ vdsm1 ] : mem[4]:53280 , 
+Potential registers mem[4] [ vectors ] : mem[4] , 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [] 20: zp[1]:3 [ vbuz1 ] 20: mem[1]:53280 [ vbum1 ] 20: zp[1]:4 [ vbsz1 ] 20: mem[1]:53280 [ vbsm1 ] 20: zp[2]:5 [ vwuz1 ] 20: mem[2]:53280 [ vwum1 ] 20: zp[2]:7 [ vwsz1 ] 20: mem[2]:53280 [ vwsm1 ] 20: zp[4]:9 [ vduz1 ] 20: mem[4]:53280 [ vdum1 ] 20: zp[4]:13 [ vdsz1 ] 20: mem[4]:53280 [ vdsm1 ] 0: mem[4] [ vectors ] 
+Uplift Scope [setvector] 101: zp[1]:2 [ setvector::i#2 ] 
+Uplift Scope [vectors_s] 
+Uplift Scope [record_s] 
+Uplift Scope [setrecord] 0: zp[2]:17 [ setrecord::p_record#2 ] 
+Uplift Scope [main] 
+Uplift Scope [__start] 
+
+Uplifting [] best 318 combination zp[1]:3 [ vbuz1 ] mem[1]:53280 [ vbum1 ] zp[1]:4 [ vbsz1 ] mem[1]:53280 [ vbsm1 ] zp[2]:5 [ vwuz1 ] mem[2]:53280 [ vwum1 ] zp[2]:7 [ vwsz1 ] mem[2]:53280 [ vwsm1 ] zp[4]:9 [ vduz1 ] mem[4]:53280 [ vdum1 ] zp[4]:13 [ vdsz1 ] mem[4]:53280 [ vdsm1 ] mem[4] [ vectors ] 
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [setvector] best 304 combination reg byte a [ setvector::i#2 ] 
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [vectors_s] best 304 combination 
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [record_s] best 304 combination 
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [setrecord] best 304 combination zp[2]:17 [ setrecord::p_record#2 ] 
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [main] best 304 combination 
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [__start] best 304 combination 
+Attempting to uplift remaining variables inzp[1]:3 [ vbuz1 ]
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [] best 304 combination zp[1]:3 [ vbuz1 ] 
+Attempting to uplift remaining variables inmem[1]:53280 [ vbum1 ]
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [] best 304 combination mem[1]:53280 [ vbum1 ] 
+Attempting to uplift remaining variables inzp[1]:4 [ vbsz1 ]
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [] best 304 combination zp[1]:4 [ vbsz1 ] 
+Attempting to uplift remaining variables inmem[1]:53280 [ vbsm1 ]
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+Uplifting [] best 304 combination mem[1]:53280 [ vbsm1 ] 
+Allocated (was zp[1]:3) zp[1]:2 [ vbuz1 ]
+Allocated (was zp[1]:4) zp[1]:3 [ vbsz1 ]
+Allocated (was zp[2]:5) zp[2]:4 [ vwuz1 ]
+Allocated (was zp[2]:7) zp[2]:6 [ vwsz1 ]
+Allocated (was zp[4]:9) zp[4]:8 [ vduz1 ]
+Allocated (was zp[4]:13) zp[4]:12 [ vdsz1 ]
+Allocated (was zp[2]:17) zp[2]:16 [ setrecord::p_record#2 ]
+Warning! Unknown fragment for statement [20] call setvector
+Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 
+C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\kc\cpu-csg65ce02-stz.c:53:5:
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // File Comments
+// Test the stz instruction.
+  // Upstart
+.cpu _65ce02
+  // Commodore 64 PRG executable file
+.file [name="cpu-csg65ce02-stz.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // Global Constants & labels
+  .const SIZEOF_STRUCT_RECORD_S = 6
+  .const OFFSET_STRUCT_VECTORS_S_HI = 2
+  .const OFFSET_STRUCT_RECORD_S_LN = 2
+  .const SIZEOF_STRUCT_VECTORS_S = 4
+  .label p_record = 0
+  .label vbuz1 = 2
+  .label vbum1 = $d020
+  .label vbsz1 = 3
+  .label vbsm1 = $d020
+  .label vwuz1 = 4
+  .label vwum1 = $d020
+  .label vwsz1 = 6
+  .label vwsm1 = $d020
+  .label vduz1 = 8
+  .label vdum1 = $d020
+  .label vdsz1 = $c
+  .label vdsm1 = $d020
+.segment Code
+  // __start
+__start: {
+    jmp __init1
+    // __start::__init1
+  __init1:
+    // [1] vbuz1 = 0 -- vbuz1=0 
+    stz.z vbuz1
+    // [2] vbum1 = 0 -- vbum1=0 
+    stz vbum1
+    // [3] vbsz1 = 0 -- vbsz1=0 
+    stz.z vbsz1
+    // [4] vbsm1 = 0 -- vbsm1=0 
+    stz vbsm1
+    // [5] vwuz1 = 0 -- vwuz1=0 
+    stz.z vwuz1
+    stz.z vwuz1+1
+    // [6] vwum1 = 0 -- vwum1=0 
+    stz vwum1
+    stz vwum1+1
+    // [7] vwsz1 = 0 -- vwsz1=0 
+    stz.z vwsz1
+    stz.z vwsz1+1
+    // [8] vwsm1 = 0 -- vwsm1=0 
+    stz vwsm1
+    stz vwsm1+1
+    // [9] vduz1 = 0 -- vduz1=0 
+    stz.z vduz1
+    stz.z vduz1+1
+    stz.z vduz1+1
+    stz.z vduz1+1
+    // [10] vdum1 = 0 -- vdum1=0 
+    stz vdum1
+    stz vdum1+1
+    stz vdum1+1
+    stz vdum1+1
+    // [11] vdsz1 = 0 -- vdsz1=0 
+    stz.z vdsz1
+    stz.z vdsz1+1
+    stz.z vdsz1+2
+    stz.z vdsz1+3
+    // [12] vdsm1 = 0 -- vdsm1=0 
+    stz vdsm1
+    stz vdsm1+1
+    stz vdsm1+2
+    stz vdsm1+3
+    // [13] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  __b1_from___init1:
+    jmp __b1
+    // __start::@1
+  __b1:
+    // [14] call main
+    jsr main
+    jmp __breturn
+    // __start::@return
+  __breturn:
+    // [15] return 
+    rts
+}
+  // main
+main: {
+    // [16] *((char *)&vectors) = 0 -- _deref_pbuc1=0 
+    stz vectors
+    // [17] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI) = 0 -- _deref_pbuc1=0 
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI
+    // [18] *((char *)&vectors+1) = 0 -- _deref_pbuc1=0 
+    stz vectors+1
+    // [19] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI+1) = 0 -- _deref_pbuc1=0 
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI+1
+    // [20] call setvector
+    // [28] phi from main to setvector [phi:main->setvector]
+  setvector_from_main:
+    // [28] phi setvector::i#2 = 0 [phi:main->setvector#0]
+    .assert "Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 ", 0, 1
+    // [21] phi from main to main::@1 [phi:main->main::@1]
+  __b1_from_main:
+    jmp __b1
+    // main::@1
+  __b1:
+    // [22] call setvector
+    // [28] phi from main::@1 to setvector [phi:main::@1->setvector]
+  setvector_from___b1:
+    // [28] phi setvector::i#2 = 1 [phi:main::@1->setvector#0] -- vbuaa=vbuc1 
+    lda #1
+    jsr setvector
+    // [23] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+  __b2_from___b1:
+    jmp __b2
+    // main::@2
+  __b2:
+    // [24] call setrecord
+    // [32] phi from main::@2 to setrecord [phi:main::@2->setrecord]
+  setrecord_from___b2:
+    // [32] phi setrecord::p_record#2 = records [phi:main::@2->setrecord#0] -- pssz1=pssc1 
+    lda #<records
+    sta.z setrecord.p_record
+    lda #>records
+    sta.z setrecord.p_record+1
+    jsr setrecord
+    // [25] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+  __b3_from___b2:
+    jmp __b3
+    // main::@3
+  __b3:
+    // [26] call setrecord
+    // [32] phi from main::@3 to setrecord [phi:main::@3->setrecord]
+  setrecord_from___b3:
+    // [32] phi setrecord::p_record#2 = records+6*SIZEOF_STRUCT_RECORD_S [phi:main::@3->setrecord#0] -- pssz1=pssc1 
+    lda #<records+6*SIZEOF_STRUCT_RECORD_S
+    sta.z setrecord.p_record
+    lda #>records+6*SIZEOF_STRUCT_RECORD_S
+    sta.z setrecord.p_record+1
+    jsr setrecord
+    jmp __breturn
+    // main::@return
+  __breturn:
+    // [27] return 
+    rts
+}
+  // setvector
+// void setvector(__register(A) char i, char lo, char hi)
+setvector: {
+    // [29] ((char *)&vectors)[setvector::i#2] = 0 -- pbuc1_derefidx_vbuaa=0 
+    tax
+    stz vectors,x
+    // [30] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[setvector::i#2] = 0 -- pbuc1_derefidx_vbuaa=0 
+    tax
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI,x
+    jmp __breturn
+    // setvector::@return
+  __breturn:
+    // [31] return 
+    rts
+}
+  // setrecord
+// void setrecord(__zp($10) struct record_s *p_record, unsigned int n, unsigned long ln)
+setrecord: {
+    .label p_record = $10
+    // [33] *((unsigned int *)setrecord::p_record#2) = 0 -- _deref_pwuz1=0 
+    lda #0
+    tay
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    // [34] ((unsigned long *)setrecord::p_record#2)[OFFSET_STRUCT_RECORD_S_LN] = 0 -- pduz1_derefidx_vbuc1=0 
+    ldy #OFFSET_STRUCT_RECORD_S_LN
+    lda #0
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    jmp __breturn
+    // setrecord::@return
+  __breturn:
+    // [35] return 
+    rts
+}
+  // File Data
+.segment Data
+  records: .fill 6*$a, 0
+  vectors: .fill SIZEOF_STRUCT_VECTORS_S, 0
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __init1
+Removing instruction jmp __b1
+Removing instruction jmp __breturn
+Removing instruction jmp __b1
+Removing instruction jmp __b2
+Removing instruction jmp __b3
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction lda #0
+Succesful ASM optimization Pass5UnnecesaryLoadElimination
+Removing instruction __b1_from___init1:
+Removing instruction __b1_from_main:
+Removing instruction setvector_from___b1:
+Removing instruction __b2_from___b1:
+Removing instruction setrecord_from___b2:
+Removing instruction __b3_from___b2:
+Removing instruction setrecord_from___b3:
+Succesful ASM optimization Pass5RedundantLabelElimination
+Removing instruction __init1:
+Removing instruction __b1:
+Removing instruction __breturn:
+Removing instruction setvector_from_main:
+Removing instruction __b1:
+Removing instruction __b2:
+Removing instruction __b3:
+Removing instruction __breturn:
+Removing instruction __breturn:
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+Fixing short jumps for WDC65C02
+
+FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_RECORD_S_LN = 2
+__constant char OFFSET_STRUCT_VECTORS_S_HI = 2
+__constant char SIZEOF_STRUCT_RECORD_S = 6
+__constant char SIZEOF_STRUCT_VECTORS_S = 4
+void __start()
+void main()
+volatile struct record_s *p_record
+__constant volatile struct record_s *p_record#10 = (volatile struct record_s *) 0 // p_record
+volatile struct vectors_s *p_vectors
+__constant volatile struct record_s records[$a] = { fill( $a, 0) }
+void setrecord(struct record_s *p_record , unsigned int n , unsigned long ln)
+unsigned long setrecord::ln
+unsigned int setrecord::n
+struct record_s *setrecord::p_record
+struct record_s *setrecord::p_record#2 // p_record zp[2]:16
+void setvector(char i , char lo , char hi)
+char setvector::hi
+char setvector::i
+char setvector::i#2 // reg byte a 101.0
+char setvector::lo
+__loadstore volatile signed char vbsm1 // !mem[-1]:53280 mem[1]:53280 20.0
+__loadstore volatile signed char vbsz1 // zp[1]:3 20.0
+__loadstore volatile char vbum1 // !mem[-1]:53280 mem[1]:53280 20.0
+__loadstore volatile char vbuz1 // zp[1]:2 20.0
+__loadstore volatile long vdsm1 // !mem[-1]:53280 mem[4]:53280 20.0
+__loadstore volatile long vdsz1 // zp[4]:12 20.0
+__loadstore volatile unsigned long vdum1 // !mem[-1]:53280 mem[4]:53280 20.0
+__loadstore volatile unsigned long vduz1 // zp[4]:8 20.0
+__loadstore volatile struct vectors_s vectors = {} // mem[4]
+__loadstore volatile int vwsm1 // !mem[-1]:53280 mem[2]:53280 20.0
+__loadstore volatile int vwsz1 // zp[2]:6 20.0
+__loadstore volatile unsigned int vwum1 // !mem[-1]:53280 mem[2]:53280 20.0
+__loadstore volatile unsigned int vwuz1 // zp[2]:4 20.0
+
+reg byte a [ setvector::i#2 ]
+zp[2]:16 [ setrecord::p_record#2 ]
+zp[1]:2 [ vbuz1 ]
+mem[1]:53280 [ vbum1 ]
+zp[1]:3 [ vbsz1 ]
+mem[1]:53280 [ vbsm1 ]
+zp[2]:4 [ vwuz1 ]
+mem[2]:53280 [ vwum1 ]
+zp[2]:6 [ vwsz1 ]
+mem[2]:53280 [ vwsm1 ]
+zp[4]:8 [ vduz1 ]
+mem[4]:53280 [ vdum1 ]
+zp[4]:12 [ vdsz1 ]
+mem[4]:53280 [ vdsm1 ]
+mem[4] [ vectors ]
+
+
+FINAL ASSEMBLER
+Score: 248
+
+  // File Comments
+// Test the stz instruction.
+  // Upstart
+.cpu _65ce02
+  // Commodore 64 PRG executable file
+.file [name="cpu-csg65ce02-stz.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // Global Constants & labels
+  .const SIZEOF_STRUCT_RECORD_S = 6
+  .const OFFSET_STRUCT_VECTORS_S_HI = 2
+  .const OFFSET_STRUCT_RECORD_S_LN = 2
+  .const SIZEOF_STRUCT_VECTORS_S = 4
+  .label p_record = 0
+  .label vbuz1 = 2
+  .label vbum1 = $d020
+  .label vbsz1 = 3
+  .label vbsm1 = $d020
+  .label vwuz1 = 4
+  .label vwum1 = $d020
+  .label vwsz1 = 6
+  .label vwsm1 = $d020
+  .label vduz1 = 8
+  .label vdum1 = $d020
+  .label vdsz1 = $c
+  .label vdsm1 = $d020
+.segment Code
+  // __start
+__start: {
+    // __start::__init1
+    // __export __zp volatile unsigned char vbuz1 = 0
+    // [1] vbuz1 = 0 -- vbuz1=0 
+    stz.z vbuz1
+    // __export __mem __address(0xd020) volatile unsigned char vbum1 = 0
+    // [2] vbum1 = 0 -- vbum1=0 
+    stz vbum1
+    // __export __zp volatile signed char vbsz1 = 0
+    // [3] vbsz1 = 0 -- vbsz1=0 
+    stz.z vbsz1
+    // __export __mem __address(0xd020) volatile signed char vbsm1 = 0
+    // [4] vbsm1 = 0 -- vbsm1=0 
+    stz vbsm1
+    // __export __zp volatile unsigned int vwuz1 = 0
+    // [5] vwuz1 = 0 -- vwuz1=0 
+    stz.z vwuz1
+    stz.z vwuz1+1
+    // __export __mem __address(0xd020) volatile unsigned int vwum1 = 0
+    // [6] vwum1 = 0 -- vwum1=0 
+    stz vwum1
+    stz vwum1+1
+    // __export __zp volatile signed int vwsz1 = 0
+    // [7] vwsz1 = 0 -- vwsz1=0 
+    stz.z vwsz1
+    stz.z vwsz1+1
+    // __export __mem __address(0xd020) volatile signed int vwsm1 = 0
+    // [8] vwsm1 = 0 -- vwsm1=0 
+    stz vwsm1
+    stz vwsm1+1
+    // __export __zp volatile unsigned long vduz1 = 0
+    // [9] vduz1 = 0 -- vduz1=0 
+    stz.z vduz1
+    stz.z vduz1+1
+    stz.z vduz1+1
+    stz.z vduz1+1
+    // __export __mem __address(0xd020) volatile unsigned long vdum1 = 0
+    // [10] vdum1 = 0 -- vdum1=0 
+    stz vdum1
+    stz vdum1+1
+    stz vdum1+1
+    stz vdum1+1
+    // __export __zp volatile signed long vdsz1 = 0
+    // [11] vdsz1 = 0 -- vdsz1=0 
+    stz.z vdsz1
+    stz.z vdsz1+1
+    stz.z vdsz1+2
+    stz.z vdsz1+3
+    // __export __mem __address(0xd020) volatile signed long vdsm1 = 0
+    // [12] vdsm1 = 0 -- vdsm1=0 
+    stz vdsm1
+    stz vdsm1+1
+    stz vdsm1+2
+    stz vdsm1+3
+    // [13] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+    // __start::@1
+    // [14] call main
+    jsr main
+    // __start::@return
+    // [15] return 
+    rts
+}
+  // main
+main: {
+    // vectors.lo[0] = 0
+    // [16] *((char *)&vectors) = 0 -- _deref_pbuc1=0 
+    stz vectors
+    // vectors.hi[0] = 0
+    // [17] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI) = 0 -- _deref_pbuc1=0 
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI
+    // vectors.lo[1] = 0
+    // [18] *((char *)&vectors+1) = 0 -- _deref_pbuc1=0 
+    stz vectors+1
+    // vectors.hi[1] = 0
+    // [19] *((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI+1) = 0 -- _deref_pbuc1=0 
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI+1
+    // setvector(0, 0, 0)
+    // [20] call setvector
+    // [28] phi from main to setvector [phi:main->setvector]
+    // [28] phi setvector::i#2 = 0 [phi:main->setvector#0]
+    .assert "Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 ", 0, 1
+    // [21] phi from main to main::@1 [phi:main->main::@1]
+    // main::@1
+    // setvector(1, 0, 0)
+    // [22] call setvector
+    // [28] phi from main::@1 to setvector [phi:main::@1->setvector]
+    // [28] phi setvector::i#2 = 1 [phi:main::@1->setvector#0] -- vbuaa=vbuc1 
+    lda #1
+    jsr setvector
+    // [23] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+    // main::@2
+    // setrecord(p_record, 0, 0)
+    // [24] call setrecord
+    // [32] phi from main::@2 to setrecord [phi:main::@2->setrecord]
+    // [32] phi setrecord::p_record#2 = records [phi:main::@2->setrecord#0] -- pssz1=pssc1 
+    lda #<records
+    sta.z setrecord.p_record
+    lda #>records
+    sta.z setrecord.p_record+1
+    jsr setrecord
+    // [25] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
+    // main::@3
+    // setrecord(p_record+6, 0, 0)
+    // [26] call setrecord
+    // [32] phi from main::@3 to setrecord [phi:main::@3->setrecord]
+    // [32] phi setrecord::p_record#2 = records+6*SIZEOF_STRUCT_RECORD_S [phi:main::@3->setrecord#0] -- pssz1=pssc1 
+    lda #<records+6*SIZEOF_STRUCT_RECORD_S
+    sta.z setrecord.p_record
+    lda #>records+6*SIZEOF_STRUCT_RECORD_S
+    sta.z setrecord.p_record+1
+    jsr setrecord
+    // main::@return
+    // }
+    // [27] return 
+    rts
+}
+  // setvector
+// void setvector(__register(A) char i, char lo, char hi)
+setvector: {
+    // vectors.lo[i] = lo
+    // [29] ((char *)&vectors)[setvector::i#2] = 0 -- pbuc1_derefidx_vbuaa=0 
+    tax
+    stz vectors,x
+    // vectors.hi[i] = hi
+    // [30] ((char *)&vectors+OFFSET_STRUCT_VECTORS_S_HI)[setvector::i#2] = 0 -- pbuc1_derefidx_vbuaa=0 
+    tax
+    stz vectors+OFFSET_STRUCT_VECTORS_S_HI,x
+    // setvector::@return
+    // }
+    // [31] return 
+    rts
+}
+  // setrecord
+// void setrecord(__zp($10) struct record_s *p_record, unsigned int n, unsigned long ln)
+setrecord: {
+    .label p_record = $10
+    // p_record->n = n
+    // [33] *((unsigned int *)setrecord::p_record#2) = 0 -- _deref_pwuz1=0 
+    lda #0
+    tay
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    // p_record->ln = ln
+    // [34] ((unsigned long *)setrecord::p_record#2)[OFFSET_STRUCT_RECORD_S_LN] = 0 -- pduz1_derefidx_vbuc1=0 
+    ldy #OFFSET_STRUCT_RECORD_S_LN
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    iny
+    sta (p_record),y
+    // setrecord::@return
+    // }
+    // [35] return 
+    rts
+}
+  // File Data
+.segment Data
+  records: .fill 6*$a, 0
+  vectors: .fill SIZEOF_STRUCT_VECTORS_S, 0
+

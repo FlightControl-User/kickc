@@ -1,0 +1,9 @@
+.label main=$80d {
+  .label __b1=$80f
+  .label SCREEN=$400
+  .label __b6=$82e
+  .label i=$2
+  .label __b2=$849
+  .label __b3=$840
+  .label __b4=$837
+}
