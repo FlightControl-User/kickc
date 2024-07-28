@@ -6,6 +6,7 @@ import dk.camelot64.kickc.TmpDirManager;
 import dk.camelot64.kickc.asm.*;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.TargetCpu;
 import kickass.KickAssembler65CE02;
 import kickass.nonasm.c64.CharToPetsciiConverter;
 
@@ -17,9 +18,13 @@ import java.util.regex.Pattern;
 
 /**
  * Identify and fix long branches (over 128 bytes).
+ * For the wdc65c02, converts jmp instructions within 127 byte boundary branch distance to bra instructions.
  * Requires KickAssembler in CLASS path
  */
 public class Pass5FixLongBranches extends Pass5AsmOptimization {
+
+   CpuOpcode jmpOpcode = getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("jmp", CpuAddressingMode.ABS, false);
+   CpuOpcode braOpcode = getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("bra", CpuAddressingMode.REL, false);
 
    public Pass5FixLongBranches(Program program) {
       super(program);
@@ -30,14 +35,33 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       // Make sure KickAssembler is present
       try {
          Class.forName("kickass.KickAssembler", false, getClass().getClassLoader());
-      } catch(ClassNotFoundException e) {
+      } catch (ClassNotFoundException e) {
          getLog().append("Warning! KickAssembler not found in java CLASSPATH. Cannot eliminate long branches.");
+      }
+
+      // If the target cpu is the wsd65c02, we can use the bra instruction instead of a jmp instruction to save a byte.
+      if (getProgram().getTargetCpu().equals(TargetCpu.WDC65C02) || getProgram().getTargetCpu().equals(TargetCpu.CSG65CE02)) {
+         getLog().append("Fixing short jumps for WDC65C02");
+         AsmProgram asm = getProgram().getAsm();
+         for (AsmChunk chunk : asm.getChunks()) {
+            for (AsmLine line : chunk.getLines()) {
+               if (line instanceof AsmInstruction) {
+                  AsmInstruction instruction = (AsmInstruction) line;
+                  if (instruction.getCpuOpcode().equals(jmpOpcode)) {
+                     String target = instruction.getOperandJumpTarget();
+                     if (target != null) {
+                        instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("bra", CpuAddressingMode.REL, false));
+                     }
+                  }
+               }
+            }
+         }
       }
 
       // Perform repeated optimization until no more branches are too long
       boolean anyOptimized = false;
       boolean stepOptimized = true;
-      while(stepOptimized) {
+      while (stepOptimized) {
          stepOptimized = step();
          anyOptimized = true;
       }
@@ -45,7 +69,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
    }
 
    /**
-    * Detect if any branch distance is to long, and fix it by rewriting the branch if it is.
+    * Detect if any branch distance is too long, and fix it by rewriting the branch if it is.
     *
     * @return true if any branch was rewritten
     */
@@ -60,13 +84,14 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
          final Path asmFilePath = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension());
          writeOutputFile(asmFilePath, getProgram().getAsm().toString(new AsmProgram.AsmPrintState(false), null));
          // Copy Resource Files
-         for(Path asmResourceFile : getProgram().getAsmResourceFiles()) {
+         for (Path asmResourceFile : getProgram().getAsmResourceFiles()) {
             File binFile = getTmpFile(tmpDir, asmResourceFile.getFileName().toString());
             Files.copy(asmResourceFile, binFile.toPath());
          }
-      } catch(IOException e) {
+      } catch (IOException e) {
          throw new CompileError("Error writing ASM temp file.", e);
       }
+
 
       // Compile using KickAssembler - catch the output in a String
       File asmFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension()).toFile();
@@ -77,8 +102,8 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       try {
          CharToPetsciiConverter.setCurrentEncoding("screencode_mixed");
          asmRes = KickAssembler65CE02.main2(new String[]{asmFile.getAbsolutePath(), "-o", binaryFile.getAbsolutePath()});
-      } catch(Throwable e) {
-         if(e instanceof AssertionError && e.getMessage().contains("Invalid number of bytes in memblock!")) {
+      } catch (Throwable e) {
+         if (e instanceof AssertionError && e.getMessage().contains("Invalid number of bytes in memblock!")) {
             throw new CompileError("Error! KickAssembler failed due to assertion. Please run java without -ea / -enableassertions.", e);
          } else {
             throw new CompileError("Error! KickAssembler failed, while trying to fix long branch. " + e);
@@ -88,28 +113,28 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       }
       String output = kickAssOut.toString();
 
-      if(getLog().isVerboseFixLongBranch())
+      if (getLog().isVerboseFixLongBranch())
          getLog().append("Pass5FixLongBranches: ASM process result " + asmRes);
 
       // Look for a long branch distance error
-      if(asmRes != 0) {
+      if (asmRes != 0) {
          String outputLines[] = output.split("\\r?\\n");
-         for(int i = 0; i < outputLines.length; i++) {
+         for (int i = 0; i < outputLines.length; i++) {
             String outputLine = outputLines[i];
-            if(outputLine.contains("Error: relative address is illegal (jump distance is too far).")) {
+            if (outputLine.contains("Error: relative address is illegal (jump distance is too far).")) {
                // Found a long branch!
                String contextLine = outputLines[i + 1];
-               if(getLog().isVerboseFixLongBranch())
+               if (getLog().isVerboseFixLongBranch())
                   getLog().append("Pass5FixLongBranches: Found long branch " + contextLine);
                Pattern contextPattern = Pattern.compile("at line ([0-9]*),.*");
                Matcher matcher = contextPattern.matcher(contextLine);
-               if(matcher.matches()) {
+               if (matcher.matches()) {
                   String contextLineIdxStr = matcher.group(1);
                   int contextLineIdx = Integer.parseInt(contextLineIdxStr);
                   // Found line number
-                  if(getLog().isVerboseFixLongBranch())
+                  if (getLog().isVerboseFixLongBranch())
                      getLog().append("Pass5FixLongBranches: Found long branch line number " + contextLineIdx);
-                  if(fixLongBranch(contextLineIdx - 1)) {
+                  if (fixLongBranch(contextLineIdx - 1)) {
                      return true;
                   }
                }
@@ -131,26 +156,31 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
    private boolean fixLongBranch(int idx) {
       AsmProgram asm = getProgram().getAsm();
       AsmChunk asmChunk = asm.getAsmChunk(idx);
-      if(asmChunk != null) {
+      if (asmChunk != null) {
          //getLog().append("Found ASM chunk "+asmChunk);
          AsmLine asmLine = asmChunk.getAsmLine(idx);
-         if(asmLine instanceof AsmInstruction) {
+         if (asmLine instanceof AsmInstruction) {
             //getLog().append("Found ASM line "+asmLine);
             AsmInstruction asmInstruction = (AsmInstruction) asmLine;
             CpuOpcode cpuOpcode = asmInstruction.getCpuOpcode();
             CpuOpcode inverseCpuOpcode = invertBranch(cpuOpcode);
-            if(inverseCpuOpcode != null) {
-               //getLog().append("Inversed branch instruction "+asmInstructionType.getMnemnonic()+" -> "+inverseType.getMnemnonic());
-               getLog().append("Fixing long branch [" + idx + "] " + asmLine.toString() + " to " + inverseCpuOpcode.getMnemonic());
-               String branchDest = asmInstruction.getOperandJumpTarget();
-               asmInstruction.setCpuOpcode(inverseCpuOpcode);
-               String newLabel = AsmFormat.asmFix("!" + branchDest);
-               asmInstruction.setOperandJumpTarget(newLabel + "+");
-               CpuOpcode jmpOpcode = getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("jmp", CpuAddressingMode.ABS, false);
-               AsmInstruction jmpInstruction = new AsmInstruction(jmpOpcode, branchDest, null, null);
-               asmChunk.addLineAfter(asmInstruction, jmpInstruction);
-               asmChunk.addLineAfter(jmpInstruction, new AsmLabel(newLabel));
-               return true;
+            if (inverseCpuOpcode != null) {
+               if(inverseCpuOpcode.equals(jmpOpcode)) {
+                  getLog().append("Fixing wdc65c02 branch [" + idx + "] " + asmLine.toString() + " to " + inverseCpuOpcode.getMnemonic());
+                  asmInstruction.setCpuOpcode(inverseCpuOpcode);
+                  return true;
+               } else {
+                  //getLog().append("Inversed branch instruction "+asmInstructionType.getMnemnonic()+" -> "+inverseType.getMnemnonic());
+                  getLog().append("Fixing long branch [" + idx + "] " + asmLine.toString() + " to " + inverseCpuOpcode.getMnemonic());
+                  String branchDest = asmInstruction.getOperandJumpTarget();
+                  asmInstruction.setCpuOpcode(inverseCpuOpcode);
+                  String newLabel = AsmFormat.asmFix("!" + branchDest);
+                  asmInstruction.setOperandJumpTarget(newLabel + "+");
+                  AsmInstruction jmpInstruction = new AsmInstruction(jmpOpcode, branchDest, null, null);
+                  asmChunk.addLineAfter(asmInstruction, jmpInstruction);
+                  asmChunk.addLineAfter(jmpInstruction, new AsmLabel(newLabel));
+                  return true;
+               }
             }
          }
       }
@@ -158,7 +188,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
    }
 
    private CpuOpcode invertBranch(CpuOpcode cpuOpcode) {
-      switch(cpuOpcode.getMnemonic()) {
+      switch (cpuOpcode.getMnemonic()) {
          case "bcc":
             return getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("bcs", CpuAddressingMode.REL, false);
          case "bcs":
@@ -175,6 +205,8 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
             return getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("bvc", CpuAddressingMode.REL, false);
          case "bvc":
             return getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("bvs", CpuAddressingMode.REL, false);
+         case "bra":
+            return jmpOpcode;
          default:
             return null;
       }

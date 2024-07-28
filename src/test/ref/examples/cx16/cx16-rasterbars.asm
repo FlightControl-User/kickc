@@ -182,14 +182,14 @@ irq_line: {
     sta.z idx
     // for(char b=0;b<8;b++)
     inx
-    jmp __b13
+    bra __b13
   __b17:
     // bar[i] = BAR[i]
     lda BAR,y
     sta (bar),y
     // for(char i=0;i<sizeof(BAR);i++)
     iny
-    jmp __b16
+    bra __b16
   __b3:
     // *VERA_DC_BORDER = BARS[l]
     lda BARS,y
@@ -213,15 +213,15 @@ irq_line: {
     nop
     // for(char l=0;l!=230;l++)
     iny
-    jmp __b2
+    bra __b2
   __b9:
     // for(char i=0;i<23;i++)
     inx
-    jmp __b8
+    bra __b8
   __b6:
     // for(char i=0;i<24;i++)
     inx
-    jmp __b5
+    bra __b5
 }
 main: {
     // asm
@@ -240,7 +240,7 @@ main: {
     // asm
     cli
   __b1:
-    jmp __b1
+    bra __b1
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
@@ -274,7 +274,7 @@ memset: {
     bne !+
     inc.z dst+1
   !:
-    jmp __b1
+    bra __b1
 }
 .segment Data
   .align $100

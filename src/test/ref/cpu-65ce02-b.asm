@@ -26,5 +26,5 @@ main: {
     sta SCREEN,x
     // for(register(Z) char i=0;i<100;i++)
     inz
-    jmp __b1
+    bra __b1
 }
