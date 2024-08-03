@@ -70,4 +70,16 @@ public class FileNameUtils {
          throw new CompileError("Error reading attributes of file " + filePath.toFile().getName() + " " + e.getMessage());
       }
    }
+
+   /**
+    * Adjust path to linux standard.
+    *
+    * @param path The path.
+    * @return adjusted path.
+    */
+   public static String adjustPath(String path) {
+      return path.replace("\\", "/");
+   }
+
+
 }

@@ -451,7 +451,6 @@ public class KickC implements Callable<Integer> {
                   }
 
                   boolean compiled = false;
-                  System.out.println("Compiling " + CFileNames.toString().replace("\\", "/"));
                   try {
                      compiled = compiler.compile(compileFile, effectiveDefines);
                   } catch (CompileError e) {
@@ -464,12 +463,12 @@ public class KickC implements Callable<Integer> {
                      program.getOutputFileManager().setPrimaryCFile(compileFile.get(0));
 
                      Path objectFilePath = program.getOutputFileManager().getObjectFile("");
-                     System.out.println("Writing object library file " + objectFilePath.toString().replace("\\", "/"));
+                     System.out.println("Writing     " + FileNameUtils.adjustPath(objectFilePath.toString()) + " - (object library file)");
                      LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                      objectFile.generateObjectFile(program.getAsm());
 
                      asmPath = program.getOutputFileManager().getAsmObjectFile();
-                     System.out.println("Writing object library assembler file " + asmPath.toString().replace("\\", "/"));
+                     System.out.println("Writing     " + FileNameUtils.adjustPath(asmPath.toString()) + " - (intermediary assembler file)");
                      FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
                      OutputStreamWriter asmWriter = new OutputStreamWriter(asmOutputStream);
                      String asmCodeString = program.getAsm().toString(new AsmProgram.AsmPrintState(interleaveSourceFile, interleaveSourceCode, interleaveIclFile, false), program);
@@ -515,7 +514,7 @@ public class KickC implements Callable<Integer> {
             linker.link(objectFiles, program.getLibraryPaths());
 
             asmPath = program.getOutputFileManager().getAsmOutputFile();
-            System.out.println("Writing asm file " + asmPath);
+            System.out.println("Writing      " + FileNameUtils.adjustPath(asmPath.toString()) + " - (kickassembler file)");
             FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
             OutputStreamWriter asmWriter = new OutputStreamWriter(asmOutputStream);
             String asmCodeString = program.getAsm().toString(new AsmProgram.AsmPrintState(interleaveSourceFile, interleaveSourceCode, interleaveIclFile, false), program);
@@ -550,7 +549,7 @@ public class KickC implements Callable<Integer> {
                   assembleCommand.add("-o");
                   assembleCommand.add(outputBinaryFilePath.toString());
                }
-               System.out.println("Assembling to " + outputBinaryFilePath.toString());
+               System.out.println("Assembling   " + FileNameUtils.adjustPath(outputBinaryFilePath.toString()));
             } else {
                // #820/47 - Do not generate a .prg for asm libraries.
                System.out.println("Assembling to library, no executable artefact created.");

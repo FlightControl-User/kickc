@@ -432,7 +432,7 @@ public class Linker {
             }
             if (oFileFound != null) {
                 oLinkFiles.add(oFileFound.toPath().toAbsolutePath());
-                System.out.println("Linking " + oFileFound.toPath().toAbsolutePath().toString().replace("\\", "/"));
+                System.out.println("Linking     " + FileNameUtils.adjustPath(oFileFound.toPath().toAbsolutePath().toString()));
             } else {
                 throw new CompileError("Error object file not found: " + oFile.toFile().getName() + "\nSearch paths: " + searchPaths + "\n");
             }
@@ -529,7 +529,7 @@ public class Linker {
 
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             String libraryName = linkLibrary.getLibraryName();
-            getLog().append("Linking Library " + libraryName);
+            getLog().append("Linking      " + libraryName);
 
             if (libraryName != null) {
                 asm.addNamespaceBegin(program, libraryName);
