@@ -226,13 +226,13 @@ public class TestPrograms {
                 String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
                 if(objectFilePath.toFile().exists()) {
-                    System.out.println("Removing previous object file " + objectFilePath);
+                    System.out.println("Removing    " + FileNameUtils.adjustPath(objectFilePath.toString()));
                     objectFilePath.toFile().delete();
                 }
 
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
 
-                System.out.println("Writing object file " + objectFilePath);
+                System.out.println("Writing     " + FileNameUtils.adjustPath(objectFilePath.toString()) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());
 
@@ -241,7 +241,6 @@ public class TestPrograms {
                 AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
                 if (asmExportLibrary != null) {
                     Path prototypeHeaderPath = getBinFile(baseFileName, ".p").toPath();
-                    System.out.println("Writing prototype header file " + prototypeHeaderPath);
                     asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
                 }
                 program.clean();
@@ -341,7 +340,7 @@ public class TestPrograms {
         writer.write(outputString);
         writer.close();
         outputStream.close();
-        System.out.println("ASM written to " + file.getAbsolutePath());
+        System.out.println("Writing     " + FileNameUtils.adjustPath(file.getAbsolutePath()) + " - (kickassembler file)");
         return file;
     }
 

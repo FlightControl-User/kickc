@@ -29731,6 +29731,6 @@ Root procedure: __start
 
 
 Allocating zero page for root procedure : 12
-Linking Library null
-Linking Library conio_lib
-Linking Library lru_cache_lib
+Linking      null
+Linking      conio_lib
+Linking      lru_cache_lib

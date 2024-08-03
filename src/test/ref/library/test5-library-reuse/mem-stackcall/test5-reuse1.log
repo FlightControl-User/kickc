@@ -2028,5 +2028,5 @@ Root procedure: __start
 
 
 Allocating zero page for root procedure : 4
-Linking Library null
-Linking Library calc_lib
+Linking      null
+Linking      calc_lib

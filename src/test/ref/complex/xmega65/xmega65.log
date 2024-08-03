@@ -1090,4 +1090,4 @@ Root procedure: syscall2
 
 
 Allocating zero page for root procedure : 2
-Linking Library null
+Linking      null

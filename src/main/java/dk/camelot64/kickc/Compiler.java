@@ -124,11 +124,11 @@ public class Compiler {
     * Create a CParser and initialize it by adding any command-line defines and loading the files.
     *
     * @param defines The defined to add
-    * @param cFiles The files to load
+    * @param cFile The c file to load
     * @param currentPath The current path (used to search for files)
     * @return The initialized parser
     */
-   private CParser initializeParser(Map<String, String> defines, List<Path> cFiles, Path currentPath) {
+   private CParser initializeParser(Map<String, String> defines, Path cFile, Path currentPath) {
       CParser cParser = new CParser(program);
       if(defines != null) {
          for(String macroName : defines.keySet()) {
@@ -136,28 +136,29 @@ public class Compiler {
          }
       }
 
-      for(Path cFile : cFiles) {
-
-         // Search for the .o file of the .c file in the compile list, and hold a timestamp of that .o file.
-         // If the timestamp is smaller than any dpendent .c or .h file that is modified, then a compilation is required!
-         Instant lastModifiedTimeStamp = Instant.MIN;
-         Path objectPath = FileNameUtils.replaceExtension(cFile, ".o");
-         File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getLibraryPaths());
-         if(objectFile != null) {
-            lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(objectFile.toPath());
-         }
-         cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);
-
-         final TokenSource cFileTokens = cParser.loadCFile(cFile.toString(), currentPath, program.getIncludePaths(), false);
-         cParser.addSourceLast(cFileTokens);
+      // Search for the .o file of the .c file in the compile list, and hold a timestamp of that .o file.
+      // If the timestamp is smaller than any dpendent .c or .h file that is modified, then a compilation is required!
+      Instant lastModifiedTimeStamp = Instant.MIN;
+      Path cPath = FileNameUtils.replaceExtension(cFile, ".c");
+      Path oPath = FileNameUtils.replaceExtension(cFile, ".o");
+      File oFile = SourceLoader.loadFile(oPath.toFile().getName(), currentPath, program.getLibraryPaths());
+      if(oFile != null) {
+         lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(oFile.toPath());
       }
+      cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);
+
+      final TokenSource cFileTokens = cParser.loadCFile(cFile.toString(), currentPath, program.getIncludePaths(), false);
+      cParser.addSourceLast(cFileTokens);
+
       return cParser;
    }
 
 
    public void preprocess(List<Path> cFiles, Map<String, String> defines) {
       Path currentPath = new File(".").toPath();
-      CParser cParser = initializeParser(defines, cFiles, currentPath);
+      Path cPath = FileNameUtils.replaceExtension(cFiles.get(0), ".c");
+      File cFile = SourceLoader.loadFile(cPath.toFile().getName(), currentPath, program.getLibraryPaths());
+      CParser cParser = initializeParser(defines, cPath, currentPath);
       final CPreprocessor preprocessor = cParser.getPreprocessor();
       Token token = preprocessor.nextToken();
       while(token.getType() != Token.EOF) {
@@ -172,12 +173,20 @@ public class Compiler {
          throw new CompileError("Error! You must supply at least one file to compile!");
 
       Path currentPath = new File(".").toPath();
-      CParser cParser = initializeParser(defines, cFiles, currentPath);
+
+      Path cPath = FileNameUtils.replaceExtension(cFiles.get(0), ".c");
+      String cFileName = cPath.toFile().toString();
+      File cFile = SourceLoader.loadFile(cFileName, currentPath, program.getIncludePaths());
+
+      System.out.println("Parsing     " + FileNameUtils.adjustPath(cFile.toPath().toAbsolutePath().normalize().toString()));
+      CParser cParser = initializeParser(defines, cPath, currentPath);
 
       // Parse the files
       KickCParser.FileContext cFileContext = cParser.getParser().file();
 
       if(cParser.iscFilesModified()) {
+
+         System.out.println("Compiling   " + FileNameUtils.adjustPath(cFile.toPath().toAbsolutePath().normalize().toString()));
 
          if(callingConvention == null) {
             callingConvention = Procedure.CallingConvention.PHI_CALL;

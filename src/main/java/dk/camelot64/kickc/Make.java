@@ -35,7 +35,7 @@ public class Make {
                         String defineSymbol = line.substring(2); // Extract the define symbol after -D
                         defines.put(defineSymbol, "");
                     } else if (line.toLowerCase().endsWith(".c") || line.toLowerCase().endsWith(".o")) {
-                        Path path = Paths.get((sourceDir + "/" + line).replace("\\", "/"));
+                        Path path = Paths.get(FileNameUtils.adjustPath(sourceDir + "/" + line));
                         processFiles.add(path);
                     } else {
                         System.err.println("Unsupported make file " + makefile);

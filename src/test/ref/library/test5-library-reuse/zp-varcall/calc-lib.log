@@ -585,4 +585,4 @@ zp[1]:025 (0x19) [ min::b plus::b ]
 Maximum zeropage register consumed: 25 (0x19)
 
 
-Linking Library calc_lib
+Linking      calc_lib
