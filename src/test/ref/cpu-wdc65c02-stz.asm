@@ -80,9 +80,10 @@ main: {
     // vectors.hi[1] = 0
     stz vectors+OFFSET_STRUCT_VECTORS_S_HI+1
     // setvector(0, 0, 0)
-    .assert "Missing ASM fragment Fragment not found vbuaa=0. Attempted variations vbuaa=0 ", 0, 1
+    ldx #0
+    jsr setvector
     // setvector(1, 0, 0)
-    lda #1
+    ldx #1
     jsr setvector
     // setrecord(p_record, 0, 0)
     lda #<records
@@ -99,13 +100,11 @@ main: {
     // }
     rts
 }
-// void setvector(__register(A) char i, char lo, char hi)
+// void setvector(__register(X) char i, char lo, char hi)
 setvector: {
     // vectors.lo[i] = lo
-    tax
     stz vectors,x
     // vectors.hi[i] = hi
-    tax
     stz vectors+OFFSET_STRUCT_VECTORS_S_HI,x
     // }
     rts

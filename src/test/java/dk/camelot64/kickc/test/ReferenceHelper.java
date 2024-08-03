@@ -38,7 +38,6 @@ abstract class ReferenceHelper {
          refLines = loadReferenceLines(fileName, extension);
       } catch (Exception e) {
          writeOutputFile(fileName, extension, outputString);
-         System.out.println("Reference file not found "+fileName+extension);
          System.err.println("Reference file not found "+fileName+extension);
          return false;
       }
@@ -49,31 +48,21 @@ abstract class ReferenceHelper {
          if(refLines.size()>i) {
             String refLine = refLines.get(i);
             if(!trimTrailing(outLine).equals(trimTrailing(refLine))) {
-               writeOutputFile(fileName, extension, outputString);
-               System.out.println(
-                     "Output does not match reference on line "+i+"\n"+
-                           "Reference: "+refLine+"\n"+
-                           "Output:    "+outLine
-               );
                System.err.println(
                      "Output does not match reference on line "+i+"\n"+
                            "Reference: "+refLine+"\n"+
                            "Output:    "+outLine
                );
+               writeOutputFile(fileName, extension, outputString);
                return false;
             }
          } else {
-            writeOutputFile(fileName, extension, outputString);
-            System.out.println(
-                  "Output does not match reference on line "+i+"\n"+
-                        "Reference: <EOF>\n"+
-                        "Output:    "+outLine
-            );
             System.err.println(
                   "Output does not match reference on line "+i+"\n"+
                         "Reference: <EOF>\n"+
                         "Output:    "+outLine
             );
+            writeOutputFile(fileName, extension, outputString);
             return false;
          }
       }
@@ -130,7 +119,7 @@ abstract class ReferenceHelper {
          writer.write(outputString);
          writer.close();
          outputStream.close();
-         System.out.println("Output written to " + file.getAbsolutePath());
+         System.err.println("Output written to " + file.getAbsolutePath());
          return file;
       } catch (IOException e) {
          throw new RuntimeException("Error writing output file "+fileName, e);

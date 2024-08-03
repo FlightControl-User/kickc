@@ -105,10 +105,8 @@ REGISTER UPLIFT SCOPES
 Uplift Scope [main] 31.17: zp[1]:2 [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 5371 combination reg byte x [ main::i#2 main::i#1 ] 
+Uplifting [main] best 5371 combination reg byte a [ main::i#2 main::i#1 ] 
 Uplifting [] best 5371 combination 
-MISSING FRAGMENTS
-  Fragment not found vbuaa=0. Attempted variations vbuaa=0 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -130,8 +128,8 @@ main: {
     .label SCREEN = $400
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
-    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=0 
-    ldx #0
+    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuaa=0 
+    lda #0
     jmp __b1
     // [1] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
   __b1_from___b1:
@@ -396,13 +394,13 @@ main: {
     nop
     nop
     nop
-    // [3] main::SCREEN[main::i#2] = main::i#2 -- pbuc1_derefidx_vbuxx=vbuxx 
-    txa
+    // [3] main::SCREEN[main::i#2] = main::i#2 -- pbuc1_derefidx_vbuaa=vbuaa 
+    tax
     sta SCREEN,x
-    // [4] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
-    inx
-    // [5] if(main::i#1!=$b) goto main::@1 -- vbuxx_neq_vbuc1_then_la1 
-    cpx #$b
+    // [4] main::i#1 = ++ main::i#2 -- vbuaa=_inc_vbuaa 
+    inc
+    // [5] if(main::i#1!=$b) goto main::@1 -- vbuaa_neq_vbuc1_then_la1 
+    cmp #$b
     bne __b1_from___b1
     jmp __breturn
     // main::@return
@@ -431,10 +429,10 @@ FINAL SYMBOL TABLE
 void main()
 __constant char *main::SCREEN = (char *) 1024
 char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 14.666666666666666
+char main::i#1 // reg byte a 16.5
+char main::i#2 // reg byte a 14.666666666666666
 
-reg byte x [ main::i#2 main::i#1 ]
+reg byte a [ main::i#2 main::i#1 ]
 
 
 FINAL ASSEMBLER
@@ -458,8 +456,8 @@ Score: 5311
 main: {
     .label SCREEN = $400
     // [1] phi from main to main::@1 [phi:main->main::@1]
-    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=0 
-    ldx #0
+    // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuaa=0 
+    lda #0
     // [1] phi from main::@1 to main::@1 [phi:main::@1->main::@1]
     // [1] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
     // main::@1
@@ -723,14 +721,14 @@ main: {
     nop
     nop
     // SCREEN[i] = i
-    // [3] main::SCREEN[main::i#2] = main::i#2 -- pbuc1_derefidx_vbuxx=vbuxx 
-    txa
+    // [3] main::SCREEN[main::i#2] = main::i#2 -- pbuc1_derefidx_vbuaa=vbuaa 
+    tax
     sta SCREEN,x
     // for(byte i : 0..10)
-    // [4] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
-    inx
-    // [5] if(main::i#1!=$b) goto main::@1 -- vbuxx_neq_vbuc1_then_la1 
-    cpx #$b
+    // [4] main::i#1 = ++ main::i#2 -- vbuaa=_inc_vbuaa 
+    inc
+    // [5] if(main::i#1!=$b) goto main::@1 -- vbuaa_neq_vbuc1_then_la1 
+    cmp #$b
     beq !__b1+
     jmp __b1
   !__b1:

@@ -32,11 +32,11 @@ char irq_line::b#2 // reg byte x 4.125
 char *irq_line::bar
 char *irq_line::bar#0 // bar zp[2]:2 22.4
 char irq_line::i
-char irq_line::i#1 // reg byte x 202.0
-char irq_line::i#2 // reg byte x 151.5
+char irq_line::i#1 // reg byte a 202.0
+char irq_line::i#2 // reg byte a 151.5
 char irq_line::i1
-char irq_line::i1#1 // reg byte x 202.0
-char irq_line::i1#2 // reg byte x 151.5
+char irq_line::i1#1 // reg byte a 202.0
+char irq_line::i1#2 // reg byte a 151.5
 char irq_line::i2
 char irq_line::i2#1 // reg byte y 202.0
 char irq_line::i2#2 // reg byte y 168.33333333333331
@@ -45,8 +45,8 @@ char irq_line::idx#0 // idx zp[1]:4 2.0
 char irq_line::idx#1 // idx zp[1]:4 11.0
 char irq_line::idx#2 // idx zp[1]:4 5.0
 char irq_line::l
-char irq_line::l#1 // reg byte y 22.0
-char irq_line::l#2 // reg byte y 4.0
+char irq_line::l#1 // reg byte x 22.0
+char irq_line::l#2 // reg byte x 4.0
 unsigned int isr_vsync
 __constant unsigned int isr_vsync#2 = $314 // isr_vsync
 void main()
@@ -67,12 +67,12 @@ __loadstore volatile char sin_idx // zp[1]:10 0.27586206896551724
 __loadstore volatile char vstart // zp[1]:8 0.3333333333333333
 __loadstore volatile char vstop // zp[1]:9 0.32
 
-reg byte y [ irq_line::l#2 irq_line::l#1 ]
+reg byte x [ irq_line::l#2 irq_line::l#1 ]
 reg byte x [ irq_line::b#2 irq_line::b#1 ]
 zp[1]:4 [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ]
 reg byte y [ irq_line::i2#2 irq_line::i2#1 ]
-reg byte x [ irq_line::i#2 irq_line::i#1 ]
-reg byte x [ irq_line::i1#2 irq_line::i1#1 ]
+reg byte a [ irq_line::i#2 irq_line::i#1 ]
+reg byte a [ irq_line::i1#2 irq_line::i1#1 ]
 zp[1]:0 [ BRAM ]
 zp[1]:1 [ BROM ]
 zp[1]:6 [ hstart ]
