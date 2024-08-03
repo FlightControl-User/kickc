@@ -4643,4 +4643,4 @@ Root procedure: cputc
 
 
 Allocating zero page for root procedure : 4
-Linking Library null
+Linking      null

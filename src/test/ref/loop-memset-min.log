@@ -428,4 +428,4 @@ Maximum zeropage register consumed: 2 (0x2)
 Root procedure: memset
 
 
-Linking Library null
+Linking      null
