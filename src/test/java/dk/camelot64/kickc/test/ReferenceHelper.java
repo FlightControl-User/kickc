@@ -48,21 +48,21 @@ abstract class ReferenceHelper {
          if(refLines.size()>i) {
             String refLine = refLines.get(i);
             if(!trimTrailing(outLine).equals(trimTrailing(refLine))) {
-               writeOutputFile(fileName, extension, outputString);
                System.err.println(
                      "Output does not match reference on line "+i+"\n"+
                            "Reference: "+refLine+"\n"+
                            "Output:    "+outLine
                );
+               writeOutputFile(fileName, extension, outputString);
                return false;
             }
          } else {
-            writeOutputFile(fileName, extension, outputString);
             System.err.println(
                   "Output does not match reference on line "+i+"\n"+
                         "Reference: <EOF>\n"+
                         "Output:    "+outLine
             );
+            writeOutputFile(fileName, extension, outputString);
             return false;
          }
       }
