@@ -11,7 +11,7 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    ldx #0
+    lda #0
   __b1:
     // asm
     nop
@@ -271,11 +271,11 @@ main: {
     nop
     nop
     // SCREEN[i] = i
-    txa
+    tax
     sta SCREEN,x
     // for(byte i : 0..10)
-    inx
-    cpx #$b
+    inc
+    cmp #$b
     beq !__b1+
     jmp __b1
   !__b1:

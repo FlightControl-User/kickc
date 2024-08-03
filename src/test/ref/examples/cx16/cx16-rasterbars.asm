@@ -117,10 +117,10 @@ irq_line: {
     lda #VERA_DCSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    ldy #0
+    ldx #0
   __b2:
     // for(char l=0;l!=230;l++)
-    cpy #$e6
+    cpx #$e6
     bne __b3
     // if(--cnt==0)
     dec.z cnt
@@ -192,35 +192,35 @@ irq_line: {
     bra __b16
   __b3:
     // *VERA_DC_BORDER = BARS[l]
-    lda BARS,y
+    lda BARS,x
     sta VERA_DC_BORDER
-    ldx #0
+    lda #0
   __b5:
     // for(char i=0;i<24;i++)
-    cpx #$18
+    cmp #$18
     bcc __b6
     // *VERA_DC_BORDER = 0
     // Wait exactly long enough to go to the next raster line
     stz VERA_DC_BORDER
-    ldx #0
+    lda #0
   __b8:
     // for(char i=0;i<23;i++)
-    cpx #$17
+    cmp #$17
     bcc __b9
     // asm
     // Wait exactly long enough to go to the next raster line
     nop
     nop
     // for(char l=0;l!=230;l++)
-    iny
+    inx
     bra __b2
   __b9:
     // for(char i=0;i<23;i++)
-    inx
+    inc
     bra __b8
   __b6:
     // for(char i=0;i<24;i++)
-    inx
+    inc
     bra __b5
 }
 main: {

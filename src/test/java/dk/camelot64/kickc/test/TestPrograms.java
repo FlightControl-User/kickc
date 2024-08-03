@@ -193,22 +193,13 @@ public class TestPrograms {
       ReferenceHelper helper = new ReferenceHelperFolder(refPath);
       String baseFileName = FileNameUtils.removeExtension(fileName);
       success &= helper.testOutput(baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
-      if(!success) {
-         fail("Problem with assembler output, does not match reference!");
-      }
       success &= helper.testOutput(baseFileName, ".sym", program.getScope().toStringVars(program, false));
-      if(!success) {
-         fail("Problem with symbols output, does not match reference!");
-      }
       success &= helper.testOutput(baseFileName, ".cfg", program.prettyControlFlowGraph());
-      if(!success) {
-         fail("Problem with config output, does not match reference!");
-      }
       success &= helper.testOutput(baseFileName, ".log", program.getLog().toString());
       if(!success) {
          // System.out.println("\nCOMPILE LOG");
          // System.out.println(program.getLog().toString());
-         fail("Problem with log output, does not match reference!");
+         fail("Output does not match reference!");
       }
       // Save the ASM fragment caches (if there are any changes)
       compiler.getAsmFragmentMasterSynthesizer().finalize(program.getLog());
