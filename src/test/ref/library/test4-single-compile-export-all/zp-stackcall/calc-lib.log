@@ -608,4 +608,4 @@ zp[1]:026 (0x1a) [ multiply::d ]
 Maximum zeropage register consumed: 26 (0x1a)
 
 
-Linking Library calc_lib
+Linking      calc_lib

@@ -8451,9 +8451,9 @@ Root procedure: __start
 
 
 Allocating zero page for root procedure : 6
-Linking Library null
-Linking Library bacteria_environmental
-Linking Library bacteria_mutation
-Linking Library bacteria_reproduction
-Linking Library bacteria_rand
-Linking Library bacteria_survival
+Linking      null
+Linking      bacteria_environmental
+Linking      bacteria_mutation
+Linking      bacteria_reproduction
+Linking      bacteria_rand
+Linking      bacteria_survival

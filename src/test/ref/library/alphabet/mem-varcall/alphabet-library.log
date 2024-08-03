@@ -3190,9 +3190,9 @@ Root procedure: __start
 
 
 Allocating zero page for root procedure : 7
-Linking Library null
-Linking Library alphabet_e
-Linking Library alphabet_d
-Linking Library alphabet_a
-Linking Library alphabet_c
-Linking Library alphabet_b
+Linking      null
+Linking      alphabet_e
+Linking      alphabet_d
+Linking      alphabet_a
+Linking      alphabet_c
+Linking      alphabet_b
