@@ -4,4 +4,6 @@
 
 -D__ZP_VARCALL__
 
-../calc-lib.c
+main.c
+foo.c
+bar.c
