@@ -570,6 +570,7 @@ public class KickC implements Callable<Integer> {
                System.out.println();
             }
             ByteArrayOutputStream kasmLogOutputStream = new ByteArrayOutputStream();
+            PrintStream originalOut = System.out;
             if (!verboseAsmOut) {
                System.setOut(new PrintStream(kasmLogOutputStream));
             }
@@ -581,7 +582,7 @@ public class KickC implements Callable<Integer> {
                System.err.println("KickAssembling file failed! " + e.getMessage());
                return COMPILE_ERROR;
             } finally {
-               System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out)));
+               System.setOut(originalOut);
             }
             if (kasmResult != 0) {
                System.err.println("KickAssembling file failed! " + kasmLogOutputStream.toString());

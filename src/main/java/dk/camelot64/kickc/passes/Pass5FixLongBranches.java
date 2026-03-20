@@ -74,6 +74,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       File asmFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension()).toFile();
       File binaryFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getBinaryExtension()).toFile();
       ByteArrayOutputStream kickAssOut = new ByteArrayOutputStream();
+      PrintStream originalOut = System.out;
       System.setOut(new PrintStream(kickAssOut));
       int asmRes = -1;
       try {
@@ -86,7 +87,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
             throw new CompileError("Error! KickAssembler failed, while trying to fix long branch. " + e);
          }
       } finally {
-         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out)));
+         System.setOut(originalOut);
       }
       String output = kickAssOut.toString();
 

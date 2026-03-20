@@ -31,17 +31,18 @@ public class TestKickAssRun {
       File asmPrgFile = getTmpFile(tmpDir, "kickasstest", ".prg");
       Files.copy(asmPath, asmFile.toPath());
       ByteArrayOutputStream kickAssOut = new ByteArrayOutputStream();
+      PrintStream originalOut = System.out;
       System.setOut(new PrintStream(kickAssOut));
       try {
          CharToPetsciiConverter.setCurrentEncoding("screencode_mixed");
          KickAssembler65CE02.main2(new String[]{asmFile.getAbsolutePath(), "-o", asmPrgFile.getAbsolutePath()});
       } catch(AssertionError e) {
-         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out)));
+         System.setOut(originalOut);
          String output = kickAssOut.toString();
          System.out.println(output);
          throw e;
       } finally {
-         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out)));
+         System.setOut(originalOut);
       }
       String output = kickAssOut.toString();
       System.out.println(output);

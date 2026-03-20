@@ -62,6 +62,12 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <version>5.9.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>info.picocli</groupId>
             <artifactId>picocli</artifactId>
             <version>4.7.1</version>
@@ -167,7 +173,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.9</version>
+                 <version>0.8.11</version>
                 <executions>
                     <execution>
                         <id>pre-unit-test</id>
@@ -212,9 +218,59 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- ── Standalone 6502 runner fat-JAR ─────────────────────── -->
             <plugin>
-                <artifactId>maven-assembly-plugin</artifactId>
-                <version>3.5.0</version>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <execution>
+                        <id>mos6502runner-shade</id>
+                        <phase>package</phase>
+                        <goals><goal>shade</goal></goals>
+                        <configuration>
+                            <finalName>mos6502runner</finalName>
+                            <outputDirectory>${project.build.directory}</outputDirectory>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <filters>
+                                <!-- strip module-info and signature files that cause conflicts -->
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>module-info.class</exclude>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                                <!-- include only the runtime package and its deps; exclude the full KickC compiler -->
+                                <filter>
+                                    <artifact>dk.camelot64.kickc:kickc</artifact>
+                                    <includes>
+                                        <include>dk/camelot64/kickc/runtime/**</include>
+                                        <include>dk/camelot64/cpufamily6502/**</include>
+                                    </includes>
+                                </filter>
+                            </filters>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>dk.camelot64.kickc.runtime.Mos6502Runner</mainClass>
+                                </transformer>
+                            </transformers>
+                            <!-- only bundle the deps the runner actually needs -->
+                            <artifactSet>
+                                <includes>
+                                    <include>dk.camelot64.kickc:kickc</include>
+                                    <include>info.picocli:picocli</include>
+                                </includes>
+                            </artifactSet>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>                <version>3.5.0</version>
                 <configuration>
                     <finalName>kickc</finalName>
                     <tarLongFileMode>posix</tarLongFileMode>
