@@ -1,0 +1,1097 @@
+package dk.camelot64.kickc.runtime;
+
+import dk.camelot64.cpufamily6502.CpuAddressingMode;
+import dk.camelot64.cpufamily6502.CpuOpcode;
+import dk.camelot64.cpufamily6502.cpus.Cpu6502Illegal;
+import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
+import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
+
+/**
+ * In-process official NMOS 6502 emulator for compiler/runtime tests.
+ * <p>
+ * Goals:
+ * <ul>
+ *   <li>Support the full official 6502 instruction set</li>
+ *   <li>Model correct flags, stack behaviour, addressing modes and vectors</li>
+ *   <li>Support externally requested IRQ/NMI plus BRK/RTI/SEI/CLI semantics</li>
+ *   <li>Preserve the earlier test-friendly default where BRK stops execution unless explicitly disabled</li>
+ * </ul>
+ * This emulator is intentionally not cycle-accurate.
+ */
+public class InProcess6502Runtime {
+
+   private record ResolvedAddress(int address, boolean pageCrossed) {
+   }
+
+   private record Operand(int value, boolean pageCrossed) {
+   }
+
+   private static final int FLAG_CARRY = 0x01;
+   private static final int FLAG_ZERO = 0x02;
+   private static final int FLAG_INTERRUPT_DISABLE = 0x04;
+   private static final int FLAG_DECIMAL = 0x08;
+   private static final int FLAG_BREAK = 0x10;
+   private static final int FLAG_UNUSED = 0x20;
+   private static final int FLAG_OVERFLOW = 0x40;
+   private static final int FLAG_NEGATIVE = 0x80;
+
+   private static final CpuOpcode[] OFFICIAL_OPCODES = buildOpcodeTable();
+
+   private final byte[] memory;
+   private final EmulatorLogger logger = new EmulatorLogger();
+   /**
+    * Logger for instruction traces.
+    */
+   public static class EmulatorLogger {
+       private final java.util.List<String> log = new java.util.ArrayList<>();
+       public void logInstruction(int pc, int opcode, String mnemonic, CpuAddressingMode mode, String operandStr, int a, int x, int y, int sp, int p, long cycles) {
+           String flags = buildFlagsString(p);
+           String entry = String.format("%04X: %s %s %s ; A=%02X X=%02X Y=%02X SP=%02X FLAGS=%s CYC=%d", pc, mnemonic.toUpperCase(), operandStr, mode.getName(), a, x, y, sp, flags, cycles);
+           log.add(entry);
+       }
+       private String buildFlagsString(int p) {
+           StringBuilder sb = new StringBuilder();
+           if((p & FLAG_NEGATIVE) != 0) sb.append('N');
+           if((p & FLAG_OVERFLOW) != 0) sb.append('V');
+           if((p & FLAG_UNUSED) != 0) sb.append('U');
+           if((p & FLAG_BREAK) != 0) sb.append('B');
+           if((p & FLAG_DECIMAL) != 0) sb.append('D');
+           if((p & FLAG_INTERRUPT_DISABLE) != 0) sb.append('I');
+           if((p & FLAG_ZERO) != 0) sb.append('Z');
+           if((p & FLAG_CARRY) != 0) sb.append('C');
+           return sb.toString();
+       }
+       public java.util.List<String> getLog() {
+           return log;
+       }
+   }
+
+   private int pc;
+   private int sp;
+   private int a;
+   private int x;
+   private int y;
+   private int p;
+
+   private long cycles;
+
+   private boolean pendingIrq;
+   private boolean pendingNmi;
+
+   /**
+    * Compatibility mode for the original smoke tests: if enabled, encountering BRK in {@link #runUntilStop(int)}
+    * returns {@link StopReason#BRK} instead of executing the BRK interrupt sequence.
+    */
+   private boolean breakStopsExecution = true;
+
+   /**
+    * Target emulated clock speed in KHz.
+    * <ul>
+    *   <li>0 (default) — run as fast as possible, no throttling.</li>
+    *   <li>1000 — ~1 MHz (real NMOS 6502 / C64 speed).</li>
+    *   <li>500 — 0.5 MHz.</li>
+    * </ul>
+    * Throttling is cycle-exact: the emulator compares elapsed emulated cycles against
+    * wall-clock time ({@link System#nanoTime()}) and sleeps or busy-spins as needed to
+    * keep the two in sync.
+    */
+   private int clockSpeedKhz = 0;
+
+   public int getClockSpeedKhz() {
+      return clockSpeedKhz;
+   }
+
+   /**
+    * Sets the emulated clock speed.
+    *
+    * @param clockSpeedKhz target speed in KHz; 0 disables throttling (run as fast as possible).
+    */
+   public void setClockSpeedKhz(int clockSpeedKhz) {
+      if (clockSpeedKhz < 0)
+         throw new IllegalArgumentException("clockSpeedKhz must be >= 0, got " + clockSpeedKhz);
+      this.clockSpeedKhz = clockSpeedKhz;
+   }
+
+   public InProcess6502Runtime() {
+      this.memory = new byte[C64MemoryMap.MEMORY_SIZE];
+      this.sp = 0xff;
+      this.p = FLAG_UNUSED;
+      // Initialise C64 KERNAL power-on defaults so the screen renders with correct colors
+      // Border: $D020 = 14 (light blue), Background: $D021 = 6 (blue)
+      memory[C64MemoryMap.VIC_BORDER_COLOR & 0xffff]        = 14;
+      memory[C64MemoryMap.VIC_BACKGROUND_COLOR_0 & 0xffff]  = 6;
+      // Color RAM $D800–$DBE7: 14 (light blue foreground)
+      for(int i = 0; i < C64MemoryMap.COLOR_RAM_SIZE; i++) {
+         memory[(C64MemoryMap.COLOR_RAM_START + i) & 0xffff] = 14;
+      }
+   }
+
+   private static CpuOpcode[] buildOpcodeTable() {
+      CpuOpcode[] table = new CpuOpcode[256];
+      for(CpuOpcode opcode : Cpu6502Illegal.INSTANCE.getAllOpcodes()) {
+         int[] bytes = opcode.getOpcode();
+         if(bytes.length == 1) {
+            table[bytes[0] & 0xff] = opcode;
+         }
+      }
+      return table;
+   }
+
+   public byte[] getMemory() {
+      return memory;
+   }
+
+   public int getProgramCounter() {
+      return pc & 0xffff;
+   }
+
+   public int getStackPointer() {
+      return sp & 0xff;
+   }
+
+   public int getAccumulator() {
+      return a & 0xff;
+   }
+
+   public int getX() {
+      return x & 0xff;
+   }
+
+   public int getY() {
+      return y & 0xff;
+   }
+
+   public int getStatus() {
+      return normalizeStatus(p);
+   }
+
+   public long getCycles() {
+      return cycles;
+   }
+
+    public void setProgramCounter(int programCounter) {
+      this.pc = programCounter & 0xffff;
+   }
+
+   public void setStackPointer(int stackPointer) {
+      this.sp = stackPointer & 0xff;
+   }
+
+   public void setAccumulator(int accumulator) {
+      this.a = accumulator & 0xff;
+   }
+
+   public void setX(int x) {
+      this.x = x & 0xff;
+   }
+
+   public void setY(int y) {
+      this.y = y & 0xff;
+   }
+
+   public void setStatus(int status) {
+      this.p = normalizeStatus(status);
+   }
+
+   public boolean isBreakStopsExecution() {
+      return breakStopsExecution;
+   }
+
+   public void setBreakStopsExecution(boolean breakStopsExecution) {
+      this.breakStopsExecution = breakStopsExecution;
+   }
+
+   public void requestIrq() {
+      this.pendingIrq = true;
+   }
+
+   public void requestNmi() {
+      this.pendingNmi = true;
+   }
+
+   public void clearPendingInterrupts() {
+      this.pendingIrq = false;
+      this.pendingNmi = false;
+   }
+
+   public void resetTo(int startAddress) {
+      pc = startAddress & 0xffff;
+      sp = 0xff;
+      a = 0;
+      x = 0;
+      y = 0;
+      p = FLAG_UNUSED;
+      cycles = 0L;
+      clearPendingInterrupts();
+   }
+
+   public void resetFromVector() {
+      resetTo(read16(C64MemoryMap.VECTOR_RESET));
+   }
+
+   public ExecutionResult runUntilStop(int maxInstructions) {
+        int executed = 0;
+        final long cyclesAtStart = cycles;
+        final long runStartNanos = (clockSpeedKhz > 0) ? System.nanoTime() : 0L;
+
+        while(executed < maxInstructions) {
+            int opcode = read8(pc);
+            if(breakStopsExecution && opcode == 0x00) {
+                cycles += 7;
+                pc = (pc + 1) & 0xffff;
+                return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, null);
+            }
+            try {
+                // Resolve mnemonic before stepping (null = unrecognised opcode, step() will throw)
+                CpuOpcode opcodeEntry = OFFICIAL_OPCODES[opcode & 0xff];
+                String mnemonic = (opcodeEntry != null) ? opcodeEntry.getMnemonic() : null;
+                step();
+                // After step, check for RTS unwinding the stack to its initial position
+                if("rts".equalsIgnoreCase(mnemonic) && sp == 0xff) {
+                    return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, "RTS unwound stack to initial position");
+                }
+            } catch(UnsupportedOperationException e) {
+                return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, pc, sp, cycles, e.getMessage());
+            }
+            executed++;
+
+            // Cycle-exact wall-clock throttling (only when a speed limit is configured)
+            if (clockSpeedKhz > 0) {
+                throttle(cyclesAtStart, runStartNanos);
+            }
+        }
+        return new ExecutionResult(StopReason.TIMEOUT, executed, pc, sp, cycles, "Instruction budget exceeded");
+   }
+
+   /**
+    * Like {@link #runUntilStop(int)} but also returns early with {@link StopReason#CYCLE_BUDGET}
+    * once the accumulated cycle counter reaches {@code absoluteMaxCycles}.
+    * No per-instruction clock throttling is applied; the caller is responsible for pacing.
+    *
+    * <p>Used by the interactive runner for frame-based execution: execute one frame's worth
+    * of cycles, repaint, sleep to fill the frame period, repeat.
+    *
+    * @param maxInstructions  upper bound on the number of instructions to execute
+    * @param absoluteMaxCycles stop (with {@link StopReason#CYCLE_BUDGET}) when
+    *                          {@code cycles >= absoluteMaxCycles}
+    */
+   public ExecutionResult runUntilStopOrCycles(int maxInstructions, long absoluteMaxCycles) {
+      int executed = 0;
+      while(executed < maxInstructions) {
+         if(cycles >= absoluteMaxCycles) {
+            return new ExecutionResult(StopReason.CYCLE_BUDGET, executed, pc, sp, cycles, null);
+         }
+         int opcode = read8(pc);
+         if(breakStopsExecution && opcode == 0x00) {
+            cycles += 7;
+            pc = (pc + 1) & 0xffff;
+            return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, null);
+         }
+         try {
+            CpuOpcode opcodeEntry = OFFICIAL_OPCODES[opcode & 0xff];
+            String mnemonic = (opcodeEntry != null) ? opcodeEntry.getMnemonic() : null;
+            step();
+            if("rts".equalsIgnoreCase(mnemonic) && sp == 0xff) {
+               return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, "RTS unwound stack to initial position");
+            }
+         } catch(UnsupportedOperationException e) {
+            return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, pc, sp, cycles, e.getMessage());
+         }
+         executed++;
+         // No per-instruction throttle — the caller paces via Thread.sleep between frames.
+      }
+      return new ExecutionResult(StopReason.TIMEOUT, executed, pc, sp, cycles, "Instruction budget exceeded");
+   }
+
+   /**
+    * Blocks (sleep + busy-spin) until wall-clock time has caught up with the number of
+    * emulated cycles elapsed since {@code cyclesAtStart} / {@code runStartNanos}.
+    *
+    * <p>The expected wall time for {@code n} cycles at {@code clockSpeedKhz} KHz is:
+    * <pre>
+    *   expectedNanos = n * 1_000_000L / clockSpeedKhz
+    * </pre>
+    * (= n / (clockSpeedKhz × 1000) seconds, converted to nanoseconds.)
+    *
+    * <p>Waits of ≥ 1 ms use {@link Thread#sleep} to yield the CPU; shorter waits use a
+    * busy-spin on {@link System#nanoTime()} for sub-millisecond accuracy.
+    */
+   private void throttle(long cyclesAtStart, long runStartNanos) {
+      long cyclesSinceStart = cycles - cyclesAtStart;
+      // cyclesSinceStart / (clockSpeedKhz * 1_000 Hz) * 1_000_000_000 ns
+      // = cyclesSinceStart * 1_000_000L / clockSpeedKhz  (avoids overflow for reasonable values)
+      long expectedNanos = cyclesSinceStart * 1_000_000L / clockSpeedKhz;
+      long sleepNanos    = expectedNanos - (System.nanoTime() - runStartNanos);
+
+      if (sleepNanos >= 1_000_000L) {
+         // Coarse wait: yield the thread via sleep
+         try {
+            Thread.sleep(sleepNanos / 1_000_000L, (int)(sleepNanos % 1_000_000L));
+         } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+         }
+      } else if (sleepNanos > 0L) {
+         // Fine wait: busy-spin for sub-millisecond precision
+         long deadline = System.nanoTime() + sleepNanos;
+         //noinspection StatementWithEmptyBody
+         while (System.nanoTime() < deadline) { /* spin */ }
+      }
+   }
+
+   public void step() {
+       servicePendingInterrupts();
+
+       int opcodeByte = read8(pc);
+       CpuOpcode opcode = OFFICIAL_OPCODES[opcodeByte & 0xff];
+       if(opcode == null) {
+          throw new UnsupportedOperationException(String.format("Unsupported opcode $%02X at $%04X", opcodeByte, pc & 0xffff));
+       }
+
+       // Decode operand string for logging
+       String operandStr = decodeOperandString(opcode, pc);
+       logger.logInstruction(pc, opcodeByte, opcode.getMnemonic(), opcode.getAddressingMode(), operandStr, a, x, y, sp, p, cycles);
+
+       // Advance PC for fetch
+       pc = (pc + 1) & 0xffff;
+       cycles += baseCycles(opcode);
+
+       executeOpcode(opcode);
+   }
+
+    /**
+     * Decode operand string for logging, similar to KickAssembler.
+     */
+    private String decodeOperandString(CpuOpcode opcode, int pc) {
+        CpuAddressingMode mode = opcode.getAddressingMode();
+        int operandStart = (pc + 1) & 0xffff;
+        try {
+            if(CpuAddressingMode.IMM.equals(mode)) {
+                int value = read8(operandStart);
+                return String.format("#$%02X", value);
+            } else if(CpuAddressingMode.ABS.equals(mode) || CpuAddressingMode.IND.equals(mode)) {
+                int lo = read8(operandStart);
+                int hi = read8((operandStart + 1) & 0xffff);
+                int addr = lo | (hi << 8);
+                return String.format("$%04X", addr);
+            } else if(CpuAddressingMode.ZP.equals(mode)) {
+                int value = read8(operandStart);
+                return String.format("$%02X", value);
+            } else if(CpuAddressingMode.ABX.equals(mode)) {
+                int lo = read8(operandStart);
+                int hi = read8((operandStart + 1) & 0xffff);
+                int addr = lo | (hi << 8);
+                return String.format("$%04X,X", addr);
+            } else if(CpuAddressingMode.ABY.equals(mode)) {
+                int lo = read8(operandStart);
+                int hi = read8((operandStart + 1) & 0xffff);
+                int addr = lo | (hi << 8);
+                return String.format("$%04X,Y", addr);
+            } else if(CpuAddressingMode.ZPX.equals(mode)) {
+                int value = read8(operandStart);
+                return String.format("$%02X,X", value);
+            } else if(CpuAddressingMode.ZPY.equals(mode)) {
+                int value = read8(operandStart);
+                return String.format("$%02X,Y", value);
+            } else if(CpuAddressingMode.IZX.equals(mode)) {
+                int value = read8(operandStart);
+                return String.format("($%02X,X)", value);
+            } else if(CpuAddressingMode.IZY.equals(mode)) {
+                int value = read8(operandStart);
+                return String.format("($%02X),Y", value);
+            } else if(CpuAddressingMode.NON.equals(mode)) {
+                return "";
+            }
+        } catch(Exception e) {
+            return "?";
+        }
+        return "";
+    }
+
+   private void servicePendingInterrupts() {
+      if(pendingNmi) {
+         pendingNmi = false;
+         serviceInterrupt(C64MemoryMap.VECTOR_NMI, false, true);
+      } else if(pendingIrq && !getFlag(FLAG_INTERRUPT_DISABLE)) {
+         pendingIrq = false;
+         serviceInterrupt(C64MemoryMap.VECTOR_IRQ_BRK, false, true);
+      }
+   }
+
+   private void executeOpcode(CpuOpcode opcode) {
+      String mnemonic = opcode.getMnemonic();
+      CpuAddressingMode mode = opcode.getAddressingMode();
+
+      switch(mnemonic) {
+         case "adc":
+            adc(readOperandValue(mode, mnemonic));
+            return;
+         case "and":
+            a = a & readOperandValue(mode, mnemonic);
+            setZN(a);
+            return;
+         case "asl":
+            shiftLeft(mode);
+            return;
+         case "bcc":
+            branch(!getFlag(FLAG_CARRY));
+            return;
+         case "bcs":
+            branch(getFlag(FLAG_CARRY));
+            return;
+         case "beq":
+            branch(getFlag(FLAG_ZERO));
+            return;
+         case "bit": {
+            int value = readOperandValue(mode, mnemonic);
+            setFlag(FLAG_ZERO, ((a & value) & 0xff) == 0);
+            setFlag(FLAG_OVERFLOW, (value & 0x40) != 0);
+            setFlag(FLAG_NEGATIVE, (value & 0x80) != 0);
+            return;
+         }
+         case "bmi":
+            branch(getFlag(FLAG_NEGATIVE));
+            return;
+         case "bne":
+            branch(!getFlag(FLAG_ZERO));
+            return;
+         case "bpl":
+            branch(!getFlag(FLAG_NEGATIVE));
+            return;
+         case "brk":
+            pc = (pc + 1) & 0xffff;
+            serviceInterrupt(C64MemoryMap.VECTOR_IRQ_BRK, true, false);
+            return;
+         case "bvc":
+            branch(!getFlag(FLAG_OVERFLOW));
+            return;
+         case "bvs":
+            branch(getFlag(FLAG_OVERFLOW));
+            return;
+         case "clc":
+            setFlag(FLAG_CARRY, false);
+            return;
+         case "cld":
+            setFlag(FLAG_DECIMAL, false);
+            return;
+         case "cli":
+            setFlag(FLAG_INTERRUPT_DISABLE, false);
+            return;
+         case "clv":
+            setFlag(FLAG_OVERFLOW, false);
+            return;
+         case "cmp":
+            compare(a, readOperandValue(mode, mnemonic));
+            return;
+         case "cpx":
+            compare(x, readOperandValue(mode, mnemonic));
+            return;
+         case "cpy":
+            compare(y, readOperandValue(mode, mnemonic));
+            return;
+         case "dec":
+            decrement(mode);
+            return;
+         case "dex":
+            x = (x - 1) & 0xff;
+            setZN(x);
+            return;
+         case "dey":
+            y = (y - 1) & 0xff;
+            setZN(y);
+            return;
+         case "eor":
+            a = a ^ readOperandValue(mode, mnemonic);
+            setZN(a);
+            return;
+         case "inc":
+            increment(mode);
+            return;
+         case "inx":
+            x = (x + 1) & 0xff;
+            setZN(x);
+            return;
+         case "iny":
+            y = (y + 1) & 0xff;
+            setZN(y);
+            return;
+         case "jmp":
+            if(CpuAddressingMode.IND.equals(mode)) {
+               pc = read16JmpIndirectBug(fetch16());
+            } else {
+               pc = fetch16();
+            }
+            return;
+         case "jsr": {
+            int target = fetch16();
+            push16((pc - 1) & 0xffff);
+            pc = target;
+            return;
+         }
+         case "lda":
+            a = readOperandValue(mode, mnemonic);
+            setZN(a);
+            return;
+         case "ldx":
+            x = readOperandValue(mode, mnemonic);
+            setZN(x);
+            return;
+         case "ldy":
+            y = readOperandValue(mode, mnemonic);
+            setZN(y);
+            return;
+         case "lsr":
+            shiftRight(mode);
+            return;
+         case "nop":
+            return;
+         case "ora":
+            a = a | readOperandValue(mode, mnemonic);
+            setZN(a);
+            return;
+         case "pha":
+            push8(a);
+            return;
+         case "php":
+            push8(normalizeStatus(p) | FLAG_BREAK);
+            return;
+         case "pla":
+            a = pop8();
+            setZN(a);
+            return;
+         case "plp":
+            p = statusFromStack(pop8());
+            return;
+         case "rol":
+            rotateLeft(mode);
+            return;
+         case "ror":
+            rotateRight(mode);
+            return;
+         case "rti":
+            p = statusFromStack(pop8());
+            pc = pop16();
+            return;
+         case "rts":
+            pc = (pop16() + 1) & 0xffff;
+            return;
+         case "sbc":
+            sbc(readOperandValue(mode, mnemonic));
+            return;
+         case "sec":
+            setFlag(FLAG_CARRY, true);
+            return;
+         case "sed":
+            setFlag(FLAG_DECIMAL, true);
+            return;
+         case "sei":
+            setFlag(FLAG_INTERRUPT_DISABLE, true);
+            return;
+         case "sta":
+            write8(resolveWriteAddress(mode), a);
+            return;
+         case "stx":
+            write8(resolveWriteAddress(mode), x);
+            return;
+         case "sty":
+            write8(resolveWriteAddress(mode), y);
+            return;
+         case "tax":
+            x = a & 0xff;
+            setZN(x);
+            return;
+         case "tay":
+            y = a & 0xff;
+            setZN(y);
+            return;
+         case "tsx":
+            x = sp & 0xff;
+            setZN(x);
+            return;
+         case "txa":
+            a = x & 0xff;
+            setZN(a);
+            return;
+         case "tya":
+            a = y & 0xff;
+            setZN(a);
+            return;
+         case "txs":
+            sp = x & 0xff;
+            return;
+
+         // ── Undocumented / illegal NMOS 6502 opcodes ─────────────────────
+
+         // axs / SBX: X = (A & X) - imm  (like CMP but result in X)
+         case "axs": {
+            int imm = readOperandValue(mode, mnemonic);
+            int ax  = a & x;
+            int res = ax - imm;
+            setFlag(FLAG_CARRY, ax >= imm);
+            x = res & 0xff;
+            setZN(x);
+            return;
+         }
+         // lax: load A and X from memory
+         case "lax": {
+            int val = readOperandValue(mode, mnemonic);
+            a = val; x = val;
+            setZN(a);
+            return;
+         }
+         // sax: store A AND X
+         case "sax":
+            write8(resolveWriteAddress(mode), a & x);
+            return;
+         // dcp: DEC then CMP
+         case "dcp": {
+            int addr = resolveWriteAddress(mode);
+            int val  = (read8(addr) - 1) & 0xff;
+            write8(addr, val);
+            compare(a, val);
+            return;
+         }
+         // isc: INC then SBC
+         case "isc": {
+            int addr = resolveWriteAddress(mode);
+            int val  = (read8(addr) + 1) & 0xff;
+            write8(addr, val);
+            sbc(val);
+            return;
+         }
+         // slo: ASL then ORA
+         case "slo": {
+            int addr = resolveWriteAddress(mode);
+            int val  = read8(addr);
+            setFlag(FLAG_CARRY, (val & 0x80) != 0);
+            val = (val << 1) & 0xff;
+            write8(addr, val);
+            a = (a | val) & 0xff;
+            setZN(a);
+            return;
+         }
+         // rla: ROL then AND
+         case "rla": {
+            int addr    = resolveWriteAddress(mode);
+            int val     = read8(addr);
+            int newCarry = (val >> 7) & 1;
+            val = ((val << 1) | (getFlag(FLAG_CARRY) ? 1 : 0)) & 0xff;
+            setFlag(FLAG_CARRY, newCarry != 0);
+            write8(addr, val);
+            a = (a & val) & 0xff;
+            setZN(a);
+            return;
+         }
+         // sre: LSR then EOR
+         case "sre": {
+            int addr = resolveWriteAddress(mode);
+            int val  = read8(addr);
+            setFlag(FLAG_CARRY, (val & 0x01) != 0);
+            val = (val >> 1) & 0xff;
+            write8(addr, val);
+            a = (a ^ val) & 0xff;
+            setZN(a);
+            return;
+         }
+         // rra: ROR then ADC
+         case "rra": {
+            int addr     = resolveWriteAddress(mode);
+            int val      = read8(addr);
+            int newCarry = val & 1;
+            val = ((val >> 1) | (getFlag(FLAG_CARRY) ? 0x80 : 0)) & 0xff;
+            setFlag(FLAG_CARRY, newCarry != 0);
+            write8(addr, val);
+            adc(val);
+            return;
+         }
+         // anc / anc2: AND then copy N to C
+         case "anc": case "anc2":
+            a = (a & readOperandValue(mode, mnemonic)) & 0xff;
+            setZN(a);
+            setFlag(FLAG_CARRY, getFlag(FLAG_NEGATIVE));
+            return;
+         // alr: AND then LSR A
+         case "alr":
+            a = (a & readOperandValue(mode, mnemonic)) & 0xff;
+            setFlag(FLAG_CARRY, (a & 0x01) != 0);
+            a = (a >> 1) & 0xff;
+            setZN(a);
+            return;
+         // arr: AND then ROR A (with complex V/C flags)
+         case "arr": {
+            a = (a & readOperandValue(mode, mnemonic)) & 0xff;
+            int oldCarry = getFlag(FLAG_CARRY) ? 1 : 0;
+            a = ((a >> 1) | (oldCarry << 7)) & 0xff;
+            setZN(a);
+            setFlag(FLAG_CARRY,    (a & 0x40) != 0);
+            setFlag(FLAG_OVERFLOW, ((a & 0x40) ^ ((a & 0x20) << 1)) != 0);
+            return;
+         }
+         // xaa: unstable, approximate as TXA then AND
+         case "xaa":
+            a = (x & readOperandValue(mode, mnemonic)) & 0xff;
+            setZN(a);
+            return;
+         // las: SP = A = X = mem AND SP
+         case "las": {
+            int val = read8(resolveAddress(mode).address()) & sp;
+            sp = val; a = val; x = val;
+            setZN(a);
+            return;
+         }
+         // tas: SP = A & X; store (A & X & (addr_hi+1))
+         case "tas":
+            sp = (a & x) & 0xff;
+            return;
+         // shy/shx/ahx: unstable stores — skip
+         case "shy": case "shx": case "ahx":
+            return;
+
+         default:
+            throw new UnsupportedOperationException("Unsupported mnemonic " + mnemonic + " in 6502 runtime");
+      }
+   }
+
+   private Operand readOperand(CpuAddressingMode mode, String mnemonic) {
+      if(CpuAddressingMode.IMM.equals(mode)) {
+         return new Operand(fetch8(), false);
+      }
+      ResolvedAddress resolvedAddress = resolveAddress(mode);
+      if(resolvedAddress.pageCrossed() && hasReadPageCrossPenalty(mnemonic, mode)) {
+         cycles++;
+      }
+      return new Operand(read8(resolvedAddress.address()), resolvedAddress.pageCrossed());
+   }
+
+   private int readOperandValue(CpuAddressingMode mode, String mnemonic) {
+      return readOperand(mode, mnemonic).value();
+   }
+
+   private int resolveWriteAddress(CpuAddressingMode mode) {
+      return resolveAddress(mode).address();
+   }
+
+   private ResolvedAddress resolveAddress(CpuAddressingMode mode) {
+      if(CpuAddressingMode.ZP.equals(mode)) {
+         return new ResolvedAddress(fetch8(), false);
+      }
+      if(CpuAddressingMode.ZPX.equals(mode)) {
+         return new ResolvedAddress((fetch8() + x) & 0xff, false);
+      }
+      if(CpuAddressingMode.ZPY.equals(mode)) {
+         return new ResolvedAddress((fetch8() + y) & 0xff, false);
+      }
+      if(CpuAddressingMode.ABS.equals(mode)) {
+         return new ResolvedAddress(fetch16(), false);
+      }
+      if(CpuAddressingMode.ABX.equals(mode)) {
+         int base = fetch16();
+         int address = (base + x) & 0xffff;
+         return new ResolvedAddress(address, pageCrossed(base, address));
+      }
+      if(CpuAddressingMode.ABY.equals(mode)) {
+         int base = fetch16();
+         int address = (base + y) & 0xffff;
+         return new ResolvedAddress(address, pageCrossed(base, address));
+      }
+      if(CpuAddressingMode.IZX.equals(mode)) {
+         int zp = (fetch8() + x) & 0xff;
+         return new ResolvedAddress(read16Zp(zp), false);
+      }
+      if(CpuAddressingMode.IZY.equals(mode)) {
+         int zp = fetch8();
+         int base = read16Zp(zp);
+         int address = (base + y) & 0xffff;
+         return new ResolvedAddress(address, pageCrossed(base, address));
+      }
+      throw new IllegalArgumentException("Addressing mode not supported for operand address resolution: " + mode.getName());
+   }
+
+   private void branch(boolean condition) {
+      int offset = (byte) fetch8();
+      if(condition) {
+         int oldPc = pc;
+         pc = (pc + offset) & 0xffff;
+         cycles++;
+         if(pageCrossed(oldPc, pc)) {
+            cycles++;
+         }
+      }
+   }
+
+   private void shiftLeft(CpuAddressingMode mode) {
+      if(CpuAddressingMode.NON.equals(mode)) {
+         setFlag(FLAG_CARRY, (a & 0x80) != 0);
+         a = (a << 1) & 0xff;
+         setZN(a);
+      } else {
+         int address = resolveWriteAddress(mode);
+         int value = read8(address);
+         setFlag(FLAG_CARRY, (value & 0x80) != 0);
+         value = (value << 1) & 0xff;
+         write8(address, value);
+         setZN(value);
+      }
+   }
+
+   private void shiftRight(CpuAddressingMode mode) {
+      if(CpuAddressingMode.NON.equals(mode)) {
+         setFlag(FLAG_CARRY, (a & 0x01) != 0);
+         a = (a >> 1) & 0xff;
+         setZN(a);
+      } else {
+         int address = resolveWriteAddress(mode);
+         int value = read8(address);
+         setFlag(FLAG_CARRY, (value & 0x01) != 0);
+         value = (value >> 1) & 0xff;
+         write8(address, value);
+         setZN(value);
+      }
+   }
+
+   private void rotateLeft(CpuAddressingMode mode) {
+      int carryIn = getFlag(FLAG_CARRY) ? 1 : 0;
+      if(CpuAddressingMode.NON.equals(mode)) {
+         int value = a;
+         setFlag(FLAG_CARRY, (value & 0x80) != 0);
+         a = ((value << 1) | carryIn) & 0xff;
+         setZN(a);
+      } else {
+         int address = resolveWriteAddress(mode);
+         int value = read8(address);
+         setFlag(FLAG_CARRY, (value & 0x80) != 0);
+         value = ((value << 1) | carryIn) & 0xff;
+         write8(address, value);
+         setZN(value);
+      }
+   }
+
+   private void rotateRight(CpuAddressingMode mode) {
+      int carryIn = getFlag(FLAG_CARRY) ? 0x80 : 0x00;
+      if(CpuAddressingMode.NON.equals(mode)) {
+         int value = a;
+         setFlag(FLAG_CARRY, (value & 0x01) != 0);
+         a = ((value >> 1) | carryIn) & 0xff;
+         setZN(a);
+      } else {
+         int address = resolveWriteAddress(mode);
+         int value = read8(address);
+         setFlag(FLAG_CARRY, (value & 0x01) != 0);
+         value = ((value >> 1) | carryIn) & 0xff;
+         write8(address, value);
+         setZN(value);
+      }
+   }
+
+   private void increment(CpuAddressingMode mode) {
+      int address = resolveWriteAddress(mode);
+      int value = (read8(address) + 1) & 0xff;
+      write8(address, value);
+      setZN(value);
+   }
+
+   private void decrement(CpuAddressingMode mode) {
+      int address = resolveWriteAddress(mode);
+      int value = (read8(address) - 1) & 0xff;
+      write8(address, value);
+      setZN(value);
+   }
+
+   private void compare(int registerValue, int value) {
+      int diff = (registerValue - value) & 0x1ff;
+      setFlag(FLAG_CARRY, (registerValue & 0xff) >= (value & 0xff));
+      setFlag(FLAG_ZERO, ((registerValue - value) & 0xff) == 0);
+      setFlag(FLAG_NEGATIVE, (diff & 0x80) != 0);
+   }
+
+   private void adc(int value) {
+      int carryIn = getFlag(FLAG_CARRY) ? 1 : 0;
+      int sum = a + value + carryIn;
+      setFlag(FLAG_OVERFLOW, (~(a ^ value) & (a ^ sum) & 0x80) != 0);
+
+      if(getFlag(FLAG_DECIMAL)) {
+         int low = (a & 0x0f) + (value & 0x0f) + carryIn;
+         int high = (a & 0xf0) + (value & 0xf0);
+         if(low > 0x09) {
+            low += 0x06;
+            high += 0x10;
+         }
+         if((high & 0x1f0) > 0x90) {
+            high += 0x60;
+         }
+         setFlag(FLAG_CARRY, high > 0xff);
+         a = (low & 0x0f) | (high & 0xf0);
+      } else {
+         setFlag(FLAG_CARRY, sum > 0xff);
+         a = sum & 0xff;
+      }
+
+      setZN(a);
+   }
+
+   private void sbc(int value) {
+      int carryIn = getFlag(FLAG_CARRY) ? 1 : 0;
+      int diff = a - value - (1 - carryIn);
+      setFlag(FLAG_OVERFLOW, ((a ^ value) & (a ^ diff) & 0x80) != 0);
+      setFlag(FLAG_CARRY, diff >= 0);
+
+      if(getFlag(FLAG_DECIMAL)) {
+         int low = (a & 0x0f) - (value & 0x0f) - (1 - carryIn);
+         int high = (a & 0xf0) - (value & 0xf0);
+         if(low < 0) {
+            low -= 0x06;
+            high -= 0x10;
+         }
+         if(high < 0) {
+            high -= 0x60;
+         }
+         a = (low & 0x0f) | (high & 0xf0);
+      } else {
+         a = diff & 0xff;
+      }
+
+      setZN(a);
+   }
+
+   private void serviceInterrupt(int vectorAddress, boolean breakFlag, boolean addCycles) {
+      if(addCycles) {
+         cycles += 7;
+      }
+      push16(pc);
+      push8((normalizeStatus(p) & ~FLAG_BREAK) | (breakFlag ? FLAG_BREAK : 0));
+      setFlag(FLAG_INTERRUPT_DISABLE, true);
+      pc = read16(vectorAddress);
+   }
+
+   private int baseCycles(CpuOpcode opcode) {
+      return (int) Math.floor(opcode.getCycles());
+   }
+
+   private boolean hasReadPageCrossPenalty(String mnemonic, CpuAddressingMode mode) {
+      if(!(CpuAddressingMode.ABX.equals(mode) || CpuAddressingMode.ABY.equals(mode) || CpuAddressingMode.IZY.equals(mode))) {
+         return false;
+      }
+      return switch(mnemonic) {
+         case "adc", "and", "cmp", "eor", "lda", "ldx", "ldy", "ora", "sbc" -> true;
+         default -> false;
+      };
+   }
+
+   private boolean pageCrossed(int baseAddress, int effectiveAddress) {
+      return (baseAddress & 0xff00) != (effectiveAddress & 0xff00);
+   }
+
+   private int fetch8() {
+      int value = read8(pc);
+      pc = (pc + 1) & 0xffff;
+      return value;
+   }
+
+   private int fetch16() {
+      int lo = fetch8();
+      int hi = fetch8();
+      return lo | (hi << 8);
+   }
+
+   private int read8(int addr) {
+      return memory[addr & 0xffff] & 0xff;
+   }
+
+   private int read16(int addr) {
+      int lo = read8(addr);
+      int hi = read8((addr + 1) & 0xffff);
+      return lo | (hi << 8);
+   }
+
+   private int read16Zp(int addr) {
+      int zp = addr & 0xff;
+      int lo = read8(zp);
+      int hi = read8((zp + 1) & 0xff);
+      return lo | (hi << 8);
+   }
+
+   private int read16JmpIndirectBug(int addr) {
+      int lo = read8(addr);
+      int hi = read8((addr & 0xff00) | ((addr + 1) & 0x00ff));
+      return lo | (hi << 8);
+   }
+
+   private void write8(int addr, int value) {
+      memory[addr & 0xffff] = (byte) (value & 0xff);
+   }
+
+   private void push8(int value) {
+      memory[C64MemoryMap.STACK_START + (sp & 0xff)] = (byte) (value & 0xff);
+      sp = (sp - 1) & 0xff;
+   }
+
+   private void push16(int value) {
+      push8((value >> 8) & 0xff);
+      push8(value & 0xff);
+   }
+
+   private int pop8() {
+      sp = (sp + 1) & 0xff;
+      return memory[C64MemoryMap.STACK_START + (sp & 0xff)] & 0xff;
+   }
+
+   private int pop16() {
+      int lo = pop8();
+      int hi = pop8();
+      return lo | (hi << 8);
+   }
+
+   private boolean getFlag(int mask) {
+      return (p & mask) != 0;
+   }
+
+   private void setZN(int value) {
+      setFlag(FLAG_ZERO, (value & 0xff) == 0);
+      setFlag(FLAG_NEGATIVE, (value & 0x80) != 0);
+   }
+
+   private void setFlag(int mask, boolean enabled) {
+      if(enabled) {
+         p |= mask;
+      } else {
+         p &= ~mask;
+      }
+      p = normalizeStatus(p);
+   }
+
+   private int normalizeStatus(int status) {
+      return (status | FLAG_UNUSED) & 0xff;
+   }
+
+   private int statusFromStack(int status) {
+      return (status | FLAG_UNUSED) & ~FLAG_BREAK & 0xff;
+   }
+
+   /**
+    * Returns the instruction log for the current execution.
+    */
+   public java.util.List<String> getInstructionLog() {
+       return logger.getLog();
+   }
+
+    /**
+     * Returns the emulator log output.
+     */
+    public java.util.List<String> getLog() {
+        return logger.getLog();
+    }
+
+   public enum StopReason {
+      BRK,
+      TIMEOUT,
+      UNSUPPORTED_OPCODE,
+      /**
+       * The per-frame cycle budget was exhausted.
+       * Used internally by the interactive runner; never returned to end-user callers.
+       */
+      CYCLE_BUDGET
+   }
+
+   public record ExecutionResult(StopReason stopReason, int executedInstructions, int programCounter, int stackPointer, long cycles, String detail) {
+   }
+}
+
