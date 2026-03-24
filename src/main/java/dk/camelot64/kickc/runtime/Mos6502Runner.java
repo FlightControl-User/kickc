@@ -64,9 +64,17 @@ public class Mos6502Runner implements Callable<Integer> {
    private String startAddressSpec;
 
    @Option(names = {"-o", "--out"},
-         description = "Directory to write output files (.runtime.log, .runtime.state, .runtime.png). " +
+         description = "Directory to write output files (.runtime.state, .runtime.result, .runtime.png). " +
                        "Defaults to the directory of the PRG file.")
    private File outDir;
+
+   @Option(names = {"--vs"},
+         description = "Path to VICE symbol file (.vs). Defaults to <prg-basename>.vs next to PRG.")
+   private File vsFile;
+
+   @Option(names = {"--watch-file"},
+         description = "Path to runtime.watch file. If omitted, all non-internal symbols are dumped as type uchar.")
+   private File watchFile;
 
    @Option(names = {"--png"},
          description = "Also save a PNG screen-shot (requires AWT). Default: ${DEFAULT-VALUE}.",
@@ -186,6 +194,12 @@ public class Mos6502Runner implements Callable<Integer> {
          System.out.println("Speed   unlimited");
       }
 
+      // Enable the rich instruction trace when --log was requested.
+      // This captures PC, raw bytes, registers before/after, and all memory reads/writes.
+      if(printLog) {
+         runtime.setTraceEnabled(true);
+      }
+
       InProcess6502Runtime.ExecutionResult result;
       if(showScreen) {
          System.out.printf("Screen  live window  scale=%d (%s pixel)%n",
@@ -215,20 +229,17 @@ public class Mos6502Runner implements Callable<Integer> {
       }
       System.out.println();
 
-      // ── Screen text ───────────────────────────────────────────────────────
-      String screenText = buildScreenLog(runtime.getMemory());
+      // ── Optional stdout screen print (screen is always in .runtime.state) ──
       if(printScreen) {
+         String screenText = buildScreenLog(runtime.getMemory());
          System.out.println("=== SCREEN ===");
          System.out.print(screenText);
          System.out.println();
       }
-      Path logFile = outPath.resolve(baseName + ".runtime.log");
-      Files.writeString(logFile, screenText);
-      System.out.println("Wrote  " + logFile);
 
       // ── Memory state ──────────────────────────────────────────────────────
       List<RuntimeReport.NamedRegion> regions = buildRegionList(result);
-      String state = RuntimeReport.buildStateReport(result, runtime.getMemory(), regions);
+      String state = RuntimeReport.buildStateReport(result, runtime.getMemory(), regions, true);
       if(printState) {
          System.out.println(state);
       }
@@ -236,14 +247,54 @@ public class Mos6502Runner implements Callable<Integer> {
       Files.writeString(stateFile, state);
       System.out.println("Wrote  " + stateFile);
 
-      // ── Instruction log ───────────────────────────────────────────────────
-      if(printLog || !runtime.getInstructionLog().isEmpty()) {
+      // ── Symbol output (.runtime.result) ──────────────────────────────────
+      Path resolvedVsPath = (vsFile != null)
+            ? vsFile.toPath()
+            : prgFile.toPath().resolveSibling(baseName + ".vs");
+      VsSymbolTable symbolTable = VsSymbolTable.parse(resolvedVsPath);
+
+      List<RuntimeWatchFile.Entry> watchEntries;
+      if(watchFile != null) {
+         List<RuntimeWatchFile.Entry> parsed = RuntimeWatchFile.parseWatchFile(watchFile.toPath());
+         watchEntries = new ArrayList<>(parsed.size());
+         for(RuntimeWatchFile.Entry entry : parsed) {
+            watchEntries.add(entry.withAddress(symbolTable.address(entry.name())));
+         }
+      } else {
+         watchEntries = new ArrayList<>();
+         for(java.util.Map.Entry<String, Integer> sym : symbolTable.dataCandidates()) {
+            watchEntries.add(new RuntimeWatchFile.Entry(sym.getKey(), RuntimeWatchFile.WatchType.UCHAR, sym.getValue()));
+         }
+      }
+
+      List<RuntimeWatchFile.Entry> resolvedEntries =
+            RuntimeWatchFile.resolveStructRegions(watchEntries, runtime.getMemory());
+      String runtimeOutput = RuntimeWatchFile.buildOutput(resolvedEntries, runtime.getMemory());
+      Path outFile = outPath.resolve(baseName + ".runtime.result");
+      Files.writeString(outFile, runtimeOutput);
+      System.out.println("Wrote  " + outFile);
+
+      if(watchFile != null) {
+         String refWatch = Files.readString(watchFile.toPath());
+         String diff = compareWatchLines(watchFile.getPath(), outFile.toString(), refWatch, runtimeOutput);
+         if(!diff.isEmpty()) {
+            System.err.println("DIFF runtime.result vs runtime.watch:\n" + diff);
+            return 4;
+         }
+      }
+
+      // ── Instruction trace ─────────────────────────────────────────────────
+      java.util.List<String> traceLines = runtime.getTraceLog();
+      if(!traceLines.isEmpty()) {
          Path logTrace = outPath.resolve(baseName + ".runtime.trace");
-         Files.write(logTrace, runtime.getInstructionLog());
-         System.out.println("Wrote  " + logTrace + "  (" + runtime.getInstructionLog().size() + " instructions)");
+         Files.write(logTrace, traceLines);
+         System.out.println("Wrote  " + logTrace + "  (" + traceLines.size() + " instructions)");
          if(printLog) {
             System.out.println("=== INSTRUCTION TRACE ===");
-            runtime.getInstructionLog().forEach(System.out::println);
+            System.out.println("# PC     BYTES     MNEMONIC         "
+                             + " |A=xx X=xx Y=xx SP=xx P=$xx[NV-BDIZC] PC=$xxxx +ncyc"
+                             + " |memory accesses");
+            traceLines.forEach(System.out::println);
             System.out.println();
          }
       }
@@ -346,6 +397,57 @@ public class Mos6502Runner implements Callable<Integer> {
          sb.append(row).append('\n');
       }
       return sb.toString();
+   }
+
+   /**
+    * Compare runtime.result against runtime.watch.
+    * Address-only differences are warnings; any data difference returns a diff.
+    */
+   static String compareWatchLines(String refLabel, String actLabel,
+                                   String refText, String actText) {
+      String[] refLines = refText.split("\n", -1);
+      String[] actLines = actText.split("\n", -1);
+
+      StringBuilder failDiff = new StringBuilder();
+      boolean anyDataDiff = false;
+
+      int maxLines = Math.max(refLines.length, actLines.length);
+      for(int i = 0; i < maxLines; i++) {
+         String refLine = i < refLines.length ? refLines[i] : "";
+         String actLine = i < actLines.length ? actLines[i] : "";
+         if(refLine.equals(actLine)) continue;
+         if(refLine.isBlank() && actLine.isBlank()) continue;
+
+         String refNormalized = normalizeWatchTypeAliases(refLine);
+         String actNormalized = normalizeWatchTypeAliases(actLine);
+         if(refNormalized.equals(actNormalized)) continue;
+
+         int rc = refLine.indexOf(':');
+         int ac = actLine.indexOf(':');
+         if(rc > 0 && ac > 0
+               && normalizeWatchTypeAliases(refLine.substring(rc)).equals(normalizeWatchTypeAliases(actLine.substring(ac)))) {
+            String refAddr = refLine.substring(0, rc).trim();
+            String actAddr = actLine.substring(0, ac).trim();
+            String symName = actLine.substring(ac + 1).trim().split("\\s+")[0];
+            System.out.println("WARNING: address changed for '" + symName
+                  + "': ref=$" + refAddr + " act=$" + actAddr);
+            continue;
+         }
+
+         anyDataDiff = true;
+         failDiff.append('-').append(refLine).append('\n');
+         failDiff.append('+').append(actLine).append('\n');
+      }
+
+      if(!anyDataDiff) return "";
+      return "--- " + refLabel + "\n"
+            + "+++ " + actLabel + "\n"
+            + failDiff;
+   }
+
+   private static String normalizeWatchTypeAliases(String line) {
+      return line.replace("(byte)", "(uchar)")
+            .replace("(char)", "(uchar)");
    }
 
    private static String stripExtension(String fileName) {

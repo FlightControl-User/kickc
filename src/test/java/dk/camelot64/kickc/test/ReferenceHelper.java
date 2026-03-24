@@ -14,17 +14,45 @@ import java.util.List;
 /** Helper for handling reference files and output files in tests. */
 abstract class ReferenceHelper {
 
+   /**
+    * Root output directory for all test runs.
+    * Resolves to {@code <project-root>/src/test/.target/} — predictable, inspectable
+    * after a run, and excluded from version control via {@code .gitignore}.
+    */
+   private static final Path TEST_OUTPUT_ROOT = Paths.get("src/test/.target");
+
    private static Path tempDir;
 
-   static {
+   /**
+    * Initialises the per-run output directory.
+    * Creates a uniquely-named subdirectory under {@code src/test/.target/} with the form:
+    * <pre>
+    *   src/test/.target/&lt;testClassName&gt;-yyyyMMdd-HHmmss-output&lt;random&gt;/
+    * </pre>
+    * Example: {@code src/test/.target/testruntime-20260324-143022-output7923456789/}
+    * <p>
+    * Must be called from each test class's {@code @BeforeAll} method before any output
+    * is written.  If never called, {@link #getTempDir()} falls back to a directory
+    * named {@code kickc-&lt;timestamp&gt;-output&lt;random&gt;}.
+    *
+    * @param testClassName lower-case test class name used as the directory prefix
+    */
+   static void initTestOutput(String testClassName) {
       try {
-         tempDir = Files.createTempDirectory("kickc-output");
+         Files.createDirectories(TEST_OUTPUT_ROOT);
+         String timestamp = java.time.LocalDateTime.now()
+               .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+         String prefix = testClassName + "-" + timestamp + "-output";
+         tempDir = Files.createTempDirectory(TEST_OUTPUT_ROOT, prefix);
       } catch (IOException e) {
          e.printStackTrace();
       }
    }
 
    static Path getTempDir() {
+      if (tempDir == null) {
+         initTestOutput("kickc");  // fallback for tests that skip explicit init
+      }
       return tempDir;
    }
 

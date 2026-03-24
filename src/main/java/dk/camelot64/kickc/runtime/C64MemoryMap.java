@@ -40,11 +40,8 @@ public final class C64MemoryMap {
       StringBuilder line = new StringBuilder(SCREEN_WIDTH);
       for(int i = 0; i < SCREEN_WIDTH; i++) {
          int value = memory[(start + i) & 0xffff] & 0xff;
-         if(value >= 0x20 && value <= 0x7e) {
-            line.append((char) value);
-         } else {
-            line.append('.');
-         }
+         char c = decodePetsciiLowCaps(value);
+         line.append(c == 0 ? '.' : c);
       }
       return line.toString();
    }
@@ -106,6 +103,32 @@ public final class C64MemoryMap {
          sb.append('\n');
       }
       return sb.length() == 0 ? "(all zero)\n" : sb.toString();
+   }
+
+   /** Decode a byte as readable ASCII using PETSCII low-caps assumptions. */
+   private static char decodePetsciiLowCaps(int value) {
+      int v = value & 0xff;
+
+      // C64 screen-code letters often stored in screen RAM.
+      if(v >= 1 && v <= 26) {
+         return (char) ('a' + (v - 1));
+      }
+
+      // Normalize shifted PETSCII by clearing bit 7.
+      int base = (v >= 0x80) ? (v - 0x80) : v;
+
+      // PETSCII lowercase charset assumption: alphabetic ranges are swapped vs ASCII.
+      if(base >= 0x41 && base <= 0x5A) {
+         return (char) ('a' + (base - 0x41));
+      }
+      if(base >= 0x61 && base <= 0x7A) {
+         return (char) ('A' + (base - 0x61));
+      }
+
+      if(base >= 0x20 && base <= 0x7E) {
+         return (char) base;
+      }
+      return 0;
    }
 
    /** Hex dump of zero page ($0000–$00FF), non-zero lines only. */

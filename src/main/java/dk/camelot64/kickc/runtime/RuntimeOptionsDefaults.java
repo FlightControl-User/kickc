@@ -86,6 +86,13 @@ public final class RuntimeOptionsDefaults {
    /** Whether to print the full instruction trace log to stdout. */
    public static final boolean PRINT_LOG = false;
 
+   /**
+    * Whether to enable the rich per-instruction trace (PC, raw bytes, registers
+    * before/after, memory reads and writes).  Disabled by default because it adds
+    * overhead and produces large files for long-running programs.
+    */
+   public static final boolean TRACE_INSTRUCTIONS = false;
+
    /** Whether to suppress the automatic zero-page and stack sections from the state report. */
    public static final boolean NO_DEFAULT_REGIONS = false;
 

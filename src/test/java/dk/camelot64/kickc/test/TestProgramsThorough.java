@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.test;
 
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -8,6 +10,18 @@ import java.io.IOException;
  * Compile a number of source files and compare the resulting assembler with expected output
  */
 public class TestProgramsThorough extends TestPrograms {
+
+   @BeforeAll
+   public static void setUp() {
+      ReferenceHelper.initTestOutput("testprogramsthorough");
+      dk.camelot64.kickc.TmpDirManager.init(new java.io.File("").toPath());
+   }
+
+   @AfterAll
+   public static void tearDown() {
+      if (dk.camelot64.kickc.TmpDirManager.MANAGER != null)
+         dk.camelot64.kickc.TmpDirManager.MANAGER.cleanup();
+   }
 
 //   @Test
 //   public void testComplexCeleste() throws IOException {

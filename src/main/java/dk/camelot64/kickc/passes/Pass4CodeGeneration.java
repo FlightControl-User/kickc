@@ -42,6 +42,30 @@ public class Pass4CodeGeneration {
     private final Program program;
 
     /**
+     * OPT-6B: Optional scope filter for targeted fragment-availability checking.
+     * When non-null, only procedures whose {@link ScopeRef} is present in this set are
+     * generated; all other procedures are silently skipped.  Used by memory coalescing
+     * to avoid regenerating the entire program's ASM for every candidate pair — only
+     * the procedures that contain variables from the tested equivalence classes are
+     * checked.  Pass {@code null} (the default) to generate all procedures.
+     */
+    private Set<ScopeRef> scopeFilter = null;
+
+    /**
+     * OPT-6B: Set an optional scope filter.
+     * When the filter is set, {@link #generateProcedure(Procedure)} returns {@code false}
+     * for any procedure not present in the filter, causing the block-generation loop to
+     * skip those procedures entirely.
+     *
+     * @param scopeFilter The set of procedure scopes to generate, or {@code null} for all.
+     * @return {@code this} for fluent chaining.
+     */
+    public Pass4CodeGeneration setScopeFilter(Set<ScopeRef> scopeFilter) {
+        this.scopeFilter = scopeFilter;
+        return this;
+    }
+
+    /**
      * Keeps track of the phi transitions into blocks during code generation.
      * Used to ensure that duplicate transitions are only code generated once.
      * Maps to-blocks to the transition information for the block
@@ -83,16 +107,10 @@ public class Pass4CodeGeneration {
 
     public boolean generateProcedure(Procedure procedure) {
         if(!procedure.isDeclaredExtern()) {
-            /* In search for further source code library or object file filtering.
-            String primaryCFile = program.getOutputFileManager().getPrimaryCFile().getFileName().toString();
-            if(procedure.getDefinitionSource() != null) {
-                if(procedure.getDefinitionSource().getFileName().equals(primaryCFile) || procedure.isAsmExportLibrary()) {
-                    return true;
-                }
-            } else {
-                return true;
+            // OPT-6B: when a scope filter is active, skip procedures not in the filter.
+            if (scopeFilter != null && !scopeFilter.contains(procedure.getRef())) {
+                return false;
             }
-            */
             return true;
         }
         return false;

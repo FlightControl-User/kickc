@@ -549,6 +549,74 @@ public class TestInProcess6502Runtime {
       System.out.println("Saved runtime screen PNG: " + outputFile.toAbsolutePath());
    }
 
+   @Test
+   public void testInstructionTrace() throws IOException {
+      // LDX #$00 / loop: LDA message,x / STA $0400,x / INX / CPX #$05 / BNE loop / BRK / .byte HELLO
+      String asm = """
+            *=$1000
+            start:
+              ldx #$00
+            loop:
+              lda message,x
+              sta $0400,x
+              inx
+              cpx #$05
+              bne loop
+              brk
+            message:
+              .byte $48,$45,$4c,$4c,$4f
+            """;
+
+      Path tempDir = Files.createTempDirectory("kickc-runtime-trace-");
+      try {
+         Path prgFile = assembleToPrg(asm, tempDir, "runtime-trace");
+         byte[] prg = Files.readAllBytes(prgFile);
+
+         InProcess6502Runtime runtime = new InProcess6502Runtime();
+         PrgLoader.LoadedPrg loadedPrg = PrgLoader.loadToMemory(prg, runtime.getMemory());
+         runtime.resetTo(loadedPrg.startAddress());
+         runtime.setTraceEnabled(true);
+
+         InProcess6502Runtime.ExecutionResult result = runtime.runUntilStop(10_000);
+         assertEquals(InProcess6502Runtime.StopReason.BRK, result.stopReason(), result.detail());
+
+         java.util.List<String> trace = runtime.getTraceLog();
+         assertTrue(trace.size() > 0, "Trace must not be empty");
+
+         // Print the trace for manual inspection
+         System.out.println("=== INSTRUCTION TRACE ===");
+         System.out.println("# PC     BYTES     MNEMONIC          |A=xx X=xx Y=xx SP=xx P=$xx[NV-BDIZC] PC=$xxxx +ncyc  |memory");
+         trace.forEach(System.out::println);
+         System.out.println("=== END (" + trace.size() + " instructions) ===");
+
+         // Verify first instruction: LDX #$00  at $1000
+         String first = trace.get(0);
+         assertTrue(first.startsWith("$1000"), "First instruction must be at $1000, got: " + first);
+         assertTrue(first.contains("A2 00"), "LDX #$00 raw bytes must be A2 00, got: " + first);
+         assertTrue(first.contains("LDX #$00"), "Must contain LDX #$00, got: " + first);
+         // No PRE section, no POST label — just registers directly after the | separator
+         // LDX #$00 uses IMM addressing — the operand byte is an *instruction* byte,
+         // already shown in the raw-bytes column (A2 00), so it is NOT traced as a data read.
+         // Verify post-state: PC advanced to $1002 in 2 cycles.
+         assertTrue(first.contains("PC=$1002"), "Must show PC=$1002, got: " + first);
+         assertTrue(first.contains("+2cyc"),    "Must show +2cyc, got: " + first);
+         assertTrue(first.contains("|none"),    "No data-memory reads for LDX #imm, got: " + first);
+
+         // Verify a STA instruction (should show a WRITE)
+         boolean foundWrite = trace.stream().anyMatch(l -> l.contains("STA") && l.contains("W:$0400="));
+         assertTrue(foundWrite, "Should find a STA to screen RAM ($0400) in trace");
+
+         // Save trace to surefire-reports for inspection
+         Path outputDir = Path.of("target", "surefire-reports", "runtime-screens");
+         Files.createDirectories(outputDir);
+         Files.write(outputDir.resolve("testInstructionTrace.runtime.trace"), trace);
+         saveResultScreen("testInstructionTrace", runtime.getMemory());
+
+      } finally {
+         deleteRecursively(tempDir);
+      }
+   }
+
    private static void deleteRecursively(Path dir) throws IOException {
       if(dir == null || !Files.exists(dir)) {
          return;

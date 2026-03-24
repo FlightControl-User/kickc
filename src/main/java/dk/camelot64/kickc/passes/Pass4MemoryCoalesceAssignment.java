@@ -103,11 +103,18 @@ public class Pass4MemoryCoalesceAssignment extends Pass2Base {
       public CoalesceLiveRangeEquivalenceClassScores(Program program, CoalesceVarScores varScores) {
          this.scores = new LinkedHashMap<>();
          LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = program.getLiveRangeEquivalenceClassSet();
-         for(LiveRangeEquivalenceClass thisEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
-            for(LiveRangeEquivalenceClass otherEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
-               if(!thisEquivalenceClass.equals(otherEquivalenceClass)) {
-                  incScore(thisEquivalenceClass, otherEquivalenceClass, varScores);
-               }
+         List<LiveRangeEquivalenceClass> allECs = liveRangeEquivalenceClassSet.getEquivalenceClasses();
+         // OPT-9: upper-triangle loop — each unordered pair is scored exactly once (halves incScore calls).
+         // Three cheap O(1) guards are applied before incScore to skip pairs that can never coalesce,
+         // avoiding O(V²) variable-pair work for guaranteed-incompatible equivalence classes.
+         for(int i = 0; i < allECs.size(); i++) {
+            LiveRangeEquivalenceClass ec1 = allECs.get(i);
+            for(int j = i + 1; j < allECs.size(); j++) {
+               LiveRangeEquivalenceClass ec2 = allECs.get(j);
+               if(!Pass4MemoryCoalesce.canCoalesceCompatible(ec1, ec2, program)) continue;
+               if(!Pass4MemoryCoalesce.canCoalesceSegments(ec1, ec2, program)) continue;
+               if(!Pass4MemoryCoalesce.canCoalesceImport(ec1, ec2, program)) continue;
+               incScore(ec1, ec2, varScores);
             }
          }
       }
@@ -151,11 +158,8 @@ public class Pass4MemoryCoalesceAssignment extends Pass2Base {
             Map<LiveRangeEquivalenceClass, Integer> ec1Scores = scores.get(ec1);
             for(LiveRangeEquivalenceClass ec2 : ec1Scores.keySet()) {
                Integer score = ec1Scores.get(ec2);
-               Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate candidate =
-                     new Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate(ec1, ec2, score);
-               if(!candidates.contains(candidate)) {
-                  candidates.add(candidate);
-               }
+               // OPT-9: upper-triangle constructor guarantees each pair appears exactly once — no dedup needed.
+               candidates.add(new Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate(ec1, ec2, score));
             }
          }
          candidates.sort((o1, o2) -> (o2.getScore() - o1.getScore()));

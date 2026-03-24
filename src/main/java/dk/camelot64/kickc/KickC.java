@@ -12,6 +12,7 @@ import dk.camelot64.kickc.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.parser.CParser;
+import dk.camelot64.kickc.runtime.RuntimeMetaEmitter;
 import kickass.KickAssembler65CE02;
 import kickass.nonasm.c64.CharToPetsciiConverter;
 import picocli.CommandLine;
@@ -50,6 +51,10 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-oext"}, description = "Override the output file extension. The default is specified in the target platform / linker configuration.")
    private String outputExtension = null;
+
+   @CommandLine.Option(names = {"--runtime-meta"},
+         description = "Emit <output-basename>.runtime.meta containing inferred runtime data fields and watch types.")
+   private boolean emitRuntimeMeta = false;
 
    @CommandLine.Option(names = {"-a"}, description = "Assemble the output file using KickAssembler. Produces a binary file.")
    private boolean assemble = false;
@@ -587,6 +592,17 @@ public class KickC implements Callable<Integer> {
             if (kasmResult != 0) {
                System.err.println("KickAssembling file failed! " + kasmLogOutputStream.toString());
                return COMPILE_ERROR;
+            }
+         }
+
+         if(emitRuntimeMeta) {
+            Path vsPath = program.getOutputFileManager().getOutputFile("vs");
+            Path metaPath = program.getOutputFileManager().getOutputFile("runtime.meta");
+            try {
+               RuntimeMetaEmitter.emit(program, vsPath, metaPath);
+               System.out.println("Writing      " + FileNameUtils.adjustPath(metaPath.toString()) + " - (runtime meta)");
+            } catch(Exception e) {
+               System.err.println("Warning: cannot emit runtime meta file " + metaPath + " - " + e.getMessage());
             }
          }
 

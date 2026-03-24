@@ -1,0 +1,2 @@
+0400: SCREEN (uchar) = FF (255)
+0805: main (uchar) = A0 (160)

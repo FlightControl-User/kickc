@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.passes;
 
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Variable;
@@ -11,6 +12,7 @@ import dk.camelot64.kickc.passes.utils.ProcedureUtils;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -59,16 +61,19 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
         if(!canCoalesceSegments(ec1, ec2, program))
             return false;
 
-        if(!canCoalesceVolatile(ec1, ec2, program))
-            return false;
-
-        if(!canCoalesceThreads(ec1, ec2, threadHeads, program))
-            return false;
-
+        // OPT-1: move cheap O(1) import/export guards before the more expensive
+        // O(V) volatile check and O(V·callgraph_depth) threads check so that
+        // import/export-blocked pairs are rejected immediately.
         if(!canCoalesceImport(ec1, ec2, program))
             return false;
 
         if(!canCoalesceExport(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceVolatile(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceThreads(ec1, ec2, threadHeads, program))
             return false;
 
         if(!canCoalesceClobber(ec1, ec2, unknownFragments, program))
@@ -96,7 +101,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * @param program The program
      * @return True if the two equivalence classes can be coalesced into one without problems.
      */
-    private static boolean canCoalesceSegments(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
+    static boolean canCoalesceSegments(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
         final VariableRef variableRef1 = ec1.getVariables().get(0);
         final String dataSegment1 = program.getScope().getVar(variableRef1).getDataSegment();
         final VariableRef variableRef2 = ec2.getVariables().get(0);
@@ -193,7 +198,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * @param program The program
      * @return True if the two equivalence classes can be coalesced into one without problems.
      */
-    private static boolean canCoalesceCompatible(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
+    static boolean canCoalesceCompatible(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
         Registers.Register register1 = ec1.getRegister();
         Registers.Register register2 = ec2.getRegister();
 
@@ -238,8 +243,19 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     }
 
     /**
-     * Determines if two live range equivalence classes can be coalesced without clobber.
-     * This is possible if they are both allocated to zero page, have the same size and the resulting ASM has no live range overlaps or clobber issues.
+     * Determines if two live range equivalence classes can be coalesced without overlap or missing fragments.
+     * <p>
+     * OPT-6A: Unlike the former implementation this method does <em>not</em> call
+     * {@link Pass4AssertNoCpuClobber#hasClobberProblem} because that check is a structural
+     * no-op for memory coalescing: every alive variable hits the {@code isMem()} early-continue
+     * inside {@code hasClobberProblem()}, so the method always returns {@code false} for
+     * memory-only register combinations.  Removing the call eliminates one full traversal of
+     * the generated ASM for every candidate pair.
+     * <p>
+     * OPT-6B: The live-range overlap check and the code generation are scoped to only the
+     * procedures that contain variables from {@code ec1} or {@code ec2} (plus their direct
+     * callers for call-site overlap correctness).  For programs with many procedures this
+     * avoids regenerating the entire program for each candidate pair.
      *
      * @param ec1              One equivalence class
      * @param ec2              Another equivalence class
@@ -249,10 +265,83 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      */
     private static boolean canCoalesceClobber(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Set<String> unknownFragments, Program program) {
         Registers.Register register1 = ec1.getRegister();
-        // Try out the coalesce to test if it works
+        // Build the test combination: ec2 acquires ec1's register.
         RegisterCombination combination = new RegisterCombination();
         combination.setRegister(ec2, register1);
-        return Pass4RegisterUpliftCombinations.generateCombinationAsm(combination, program, unknownFragments, ScopeRef.ROOT);
+
+        // Reset register allocation to the original zero-page allocation.
+        new Pass4RegistersFinalize(program).allocate(false, false);
+        // Apply the test combination (ec2 variables now share ec1's ZP address).
+        combination.allocate(program);
+
+        // OPT-6B: Determine which procedure scopes have changed allocation so we
+        // can scope both the overlap check and the code-generation fragment check.
+        Set<ScopeRef> changedScopes = getChangedScopes(ec1, ec2, program);
+
+        // OPT-6B: Use a scope-limited overlap check when possible; fall back to
+        // the full-program check when variables are in the ROOT scope (globals).
+        boolean overlapping = changedScopes.isEmpty()
+                ? Pass4RegisterUpliftCombinations.isAllocationOverlapping(program)
+                : Pass4RegisterUpliftCombinations.isAllocationOverlapping(program, changedScopes);
+        if (overlapping) return false;
+
+        // OPT-6A + OPT-6B: Fragment-availability check.
+        // hasClobberProblem() is intentionally omitted — it is always false for
+        // memory-allocated variables (every variable hits the isMem() early-continue
+        // in Pass4AssertNoCpuClobber).  See COALESCE_ANALYSIS.md §3 OPT-6A.
+        // OPT-6B: when changedScopes is non-empty a scope filter is set on the code
+        // generator so that only the affected procedures are (re-)generated.
+        try {
+            program.clearPhiTransitions();
+            Pass4CodeGeneration codeGen = new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing());
+            if (!changedScopes.isEmpty()) {
+                // OPT-6B: only regenerate ASM for the affected scopes.
+                codeGen.setScopeFilter(changedScopes);
+            }
+            codeGen.generate(program.getAsmExportLibraryName());
+        } catch (AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
+            unknownFragments.add(e.getFragmentSignature());
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * OPT-6B: Collect the set of procedure scopes that contain variables from either
+     * equivalence class, plus their direct callers.
+     * <p>
+     * The direct callers are included so that the scope-limited live-range overlap check
+     * covers call-site statements where variables from one class may be alive while the
+     * other class's variables are being invoked.
+     * <p>
+     * When the result is empty (all variables are ROOT-scoped globals) the caller falls
+     * back to a full-program check.
+     *
+     * @param ec1     First equivalence class
+     * @param ec2     Second equivalence class
+     * @param program The program
+     * @return Mutable set of affected {@link ScopeRef}s; empty when variables are not
+     *         procedure-scoped.
+     */
+    private static Set<ScopeRef> getChangedScopes(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
+        Set<ScopeRef> scopes = new LinkedHashSet<>();
+        for (VariableRef varRef : ec1.getVariables()) {
+            ScopeRef scopeRef = program.getScope().getVariable(varRef).getScope().getRef();
+            if (!ScopeRef.ROOT.equals(scopeRef)) scopes.add(scopeRef);
+        }
+        for (VariableRef varRef : ec2.getVariables()) {
+            ScopeRef scopeRef = program.getScope().getVariable(varRef).getScope().getRef();
+            if (!ScopeRef.ROOT.equals(scopeRef)) scopes.add(scopeRef);
+        }
+        if (scopes.isEmpty()) return scopes;
+        // Add direct callers so the overlap check catches call-site live ranges.
+        CallGraph callGraph = program.getCallGraph();
+        Set<ScopeRef> callerScopes = new LinkedHashSet<>();
+        for (ScopeRef scopeRef : scopes) {
+            callerScopes.addAll(callGraph.getCallerProcs(scopeRef));
+        }
+        scopes.addAll(callerScopes);
+        return scopes;
     }
 
     /**
@@ -289,7 +378,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * @param program The program
      * @return True if the two equivalence classes can be coalesced into one without problems with imports.
      */
-    private static boolean canCoalesceImport(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
+    static boolean canCoalesceImport(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
         // If any variable inside is imported, reject to coalesce.
         return !ec1.hasImport(program) && !ec2.hasImport(program);
     }

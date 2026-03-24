@@ -1,0 +1,7 @@
+00AC: BOARD_BASE (uint) = 00 00 (0)
+0B2C: DX (mem,8) = 02 01 FF FE FE FF 01 02 (ba.~~.ab)
+0B34: DY (mem,8) = 01 02 02 01 FF FE FE FF (abba.~~.)
+0B3C: MOVE_COLORS (mem,16) = 02 08 07 05 0E 03 09 06  0D 04 0A 0B 0F 01 0C 00 (bhgencifmdjkoal.)
+0B8D: ONES (mem,65) = 00 01 02 03 04 05 06 07  08 09 00 01 02 03 04 05  06 07 08 09 00 01 02 03  04 05 06 07 08 09 00 01  02 03 04 05 06 07 08 09  00 01 02 03 04 05 06 07  08 09 00 01 02 03 04 05  06 07 08 09 00 01 02 03  04 (.abcdefghi.abcdefghi.abcdefghi.abcdefghi.abcdefghi.abcdefghi.abcd)
+0B4C: TENS (mem,65) = 00 00 00 00 00 00 00 00  00 00 01 01 01 01 01 01  01 01 01 01 02 02 02 02  02 02 02 02 02 02 03 03  03 03 03 03 03 03 03 03  04 04 04 04 04 04 04 04  04 04 05 05 05 05 05 05  05 05 05 05 06 06 06 06  06 (..........aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeefffff)
+0BCE: board (mem,64) = 01 04 39 14 29 06 2B 16  22 13 02 05 3A 15 28 07  03 38 23 3C 25 2A 17 2C  12 21 30 35 2E 3B 08 27  31 0E 37 24 3D 26 2D 18  20 11 34 2F 36 1B 3E 09  0D 32 0F 1E 0B 40 19 1C  10 1F 0C 33 1A 1D 0A 3F (ad9t)f+v"sbe:u(gc8#<%*w,r!05.;h'1n7$=&-x q4/6.>im2o.k@y.p.l3z.j?)

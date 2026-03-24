@@ -1,0 +1,4 @@
+0400: SCREEN (uchar) = 64 (100)
+0805: main (uchar) = A9 (169)
+0812: b (uchar) = 20 (32)
+0816: c (uchar) = A2 (162)

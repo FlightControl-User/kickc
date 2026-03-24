@@ -24,12 +24,17 @@ public class Pass4MemoryCoalesceCallGraph extends Pass2Base {
       LinkedHashSet<String> unknownFragments = new LinkedHashSet<>();
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = getProgram().getLiveRangeEquivalenceClassSet();
       Collection<ScopeRef> threads = Pass4MemoryCoalesce.getThreadHeads(getProgram());
+      CallGraph callGraph = getProgram().getCallGraph();
+      // OPT-10: the call graph is immutable during coalescing — pre-build a scope-level cache so that
+      // getRecursiveCallerProcs() (O(depth) recursive traversal) is computed at most once per scope
+      // across all do-while iterations instead of once per (EC × iteration).
+      Map<ScopeRef, Collection<ScopeRef>> callerProcsCache = new HashMap<>();
       boolean modified;
       do {
-         modified = coalesce(liveRangeEquivalenceClassSet, threads, unknownFragments);
+         modified = coalesce(liveRangeEquivalenceClassSet, threads, unknownFragments, callGraph, callerProcsCache);
       } while(modified);
 
-      if(unknownFragments.size() > 0) {
+      if(!unknownFragments.isEmpty()) {
          getLog().append("MISSING FRAGMENTS");
          for(String unknownFragment : unknownFragments) {
             getLog().append("  " + unknownFragment);
@@ -43,11 +48,12 @@ public class Pass4MemoryCoalesceCallGraph extends Pass2Base {
     *
     * @param liveRangeEquivalenceClassSet The set of live range equivalence classes
     * @param unknownFragments Receives information about any unknown fragments encountered during ASM generation
+    * @param callGraph The call graph (immutable, shared across iterations)
+    * @param callerProcsCache Cache of scope → recursive caller procs (populated lazily, persists across iterations)
     * @return true if any classes were coalesced. False otherwise.
     */
-   private boolean coalesce(LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet, Collection<ScopeRef> threadHeads, Set<String> unknownFragments) {
+   private boolean coalesce(LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, CallGraph callGraph, Map<ScopeRef, Collection<ScopeRef>> callerProcsCache) {
       boolean modified = false;
-      CallGraph callGraph = getProgram().getCallGraph();
       // All live range equivalence classes already handled - we handle each only once
       List<LiveRangeEquivalenceClass> handledECs = new ArrayList<>();
       List<LiveRangeEquivalenceClass> allECs = new ArrayList<>(liveRangeEquivalenceClassSet.getEquivalenceClasses());
@@ -56,9 +62,12 @@ public class Pass4MemoryCoalesceCallGraph extends Pass2Base {
          if(Registers.RegisterType.MAIN_MEM.equals(thisEC.getRegister().getType()))
             continue;
          // Find all calling scopes - since we want to avoid coalescing with variables in these
+         // OPT-10: callerProcsCache avoids re-traversing the call graph for the same scope
          Set<ScopeRef> allCallingScopes = new LinkedHashSet<>();
          for(ScopeRef ecScope : getEquivalenceClassScopes(thisEC)) {
-            allCallingScopes.addAll(callGraph.getRecursiveCallerProcs(ecScope));
+            allCallingScopes.addAll(
+               callerProcsCache.computeIfAbsent(ecScope, callGraph::getRecursiveCallerProcs)
+            );
          }
          // Go through the already handled equivalence classes - and try to coalesce with any that does not have variables from the calling scopes
          boolean coalesced = false;

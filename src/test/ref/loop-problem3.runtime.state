@@ -1,0 +1,40 @@
+=== EXECUTION ===
+instructions : 2000000
+cycles       : 6544150
+stop         : TIMEOUT
+pc           : $0811
+sp           : $FD (stack not empty!)
+detail       : Instruction budget exceeded
+
+=== Zero Page ($0000-$00FF) ===
+0000:  00 00 38 05 00 00 00 00  00 00 00 00 00 00 00 00  ..8.............
+
+=== Stack (sp=$FD) ($01FE-$01FF) ===
+01FE:  03 08  ..
+
+=== Screen ($0400-$07E7) ===
+ 0: =;5=5r5a?b;>7drdg@f;?7rf7efrb>3f8ad?rrrr
+ 1: EJJHFr4kf7er8d77rrrrrrrrrrrrrrrrrrrrrrrr
+ 2: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+ 3: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+ 4: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+ 5: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+ 6: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+ 7: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqq
+ 8: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+ 9: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+10: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+11: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+12: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+13: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+14: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+15: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+16: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+17: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+18: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+19: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+20: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+21: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+22: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+23: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+24: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq

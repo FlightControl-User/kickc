@@ -82,6 +82,19 @@ public final class RuntimeReport {
          InProcess6502Runtime.ExecutionResult result,
          byte[] memory,
          List<NamedRegion> regions) {
+      return buildStateReport(result, memory, regions, true);
+   }
+
+   /**
+    * Build the full state report string.
+    *
+    * @param includeScreen when true append a final decoded 25x40 screen section
+    */
+   public static String buildStateReport(
+         InProcess6502Runtime.ExecutionResult result,
+         byte[] memory,
+         List<NamedRegion> regions,
+         boolean includeScreen) {
 
       StringBuilder sb = new StringBuilder();
 
@@ -104,6 +117,16 @@ public final class RuntimeReport {
             sb.append("(empty)\n");
          } else {
             sb.append(C64MemoryMap.hexDump(memory, region.start(), region.end()));
+         }
+      }
+
+      if(includeScreen) {
+         sb.append(String.format("%n=== Screen ($%04X-$%04X) ===%n",
+               C64MemoryMap.SCREEN_RAM_START,
+               C64MemoryMap.SCREEN_RAM_END));
+         String[] rows = C64MemoryMap.screenRows(memory);
+         for(int i = 0; i < rows.length; i++) {
+            sb.append(String.format("%2d: %s%n", i, rows[i]));
          }
       }
 

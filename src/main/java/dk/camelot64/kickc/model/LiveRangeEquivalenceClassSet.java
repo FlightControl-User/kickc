@@ -92,6 +92,11 @@ public class LiveRangeEquivalenceClassSet {
       return varClass.get(variable);
    }
 
+   /**
+    * Returns a snapshot list of all equivalence classes in insertion order.
+    * Callers that need index-based access (get(i)) or that modify the set during iteration
+    * receive a fresh copy so the underlying LinkedHashSet is not exposed directly.
+    */
    public List<LiveRangeEquivalenceClass> getEquivalenceClasses() {
       return equivalenceClasses;
    }

@@ -37,6 +37,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       int bestScore = Integer.MAX_VALUE;
       RegisterCombination bestCombination = null;
       int countCombinations = 0;
+      // OPT-U10: pre-compute statement-index → loop-depth map once for all combination scoring in this scope
+      Map<Integer, Integer> loopDepthCache = buildStmtLoopDepthCache(program);
       while(combinationIterator.hasNext() && countCombinations < maxCombinations) {
          countCombinations++;
          if(countCombinations % 10000 == 0) {
@@ -47,7 +49,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             continue;
          }
          // If no clobber - Find value of the resulting allocation
-         int combinationScore = getAsmScore(program);
+         int combinationScore = getAsmScore(program, loopDepthCache);  // OPT-U10: use cached loop depths
          if(program.getLog().isVerboseUplift()) {
             StringBuilder msg = new StringBuilder();
             msg.append("Uplift attempt [" + scope + "] ");
@@ -58,6 +60,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          if(combinationScore < bestScore) {
             bestScore = combinationScore;
             bestCombination = combination;
+            if(bestScore == 0) break;  // OPT-U9: perfect score — cannot do better
          }
       }
       if(bestCombination != null) {
@@ -82,7 +85,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
     *
     * @param combination The register allocation combination
     * @param unknownFragments Will receive any AsmFragments that can not be found during the ASM code generation
-    * @param scope The scope where the combination is tested. (Only used for logging)
+    * @param scope The scope where the combination is tested. Used for logging and for OPT-U4 scope-limited overlap check.
     * @return true if the generation was successful
     */
    public static boolean generateCombinationAsm(
@@ -94,8 +97,18 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       new Pass4RegistersFinalize(program).allocate(false, false);
       // Apply the uplift combination
       combination.allocate(program);
-      // Check the register allocation for whether any register is being allocated to two variables with overlapping live ranges
-      if(isAllocationOverlapping(program)) {
+      // OPT-U4: scope-limited overlap check — when scope is a known procedure (not ROOT/null),
+      // only check blocks in that scope plus its direct callers, since only those ECs changed.
+      boolean overlapping;
+      if(scope != null && !ScopeRef.ROOT.equals(scope)) {
+         Set<ScopeRef> changedScopes = new LinkedHashSet<>();
+         changedScopes.add(scope);
+         changedScopes.addAll(program.getCallGraph().getCallerProcs(scope));
+         overlapping = isAllocationOverlapping(program, changedScopes);
+      } else {
+         overlapping = isAllocationOverlapping(program);
+      }
+      if(overlapping) {
          if(program.getLog().isVerboseUplift()) {
             StringBuilder msg = new StringBuilder();
             msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
@@ -103,7 +116,6 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             msg.append(" allocation: ").append(combination.toString());
             program.getLog().append(msg.toString());
          }
-
          return false;
       }
       // Generate ASM
@@ -164,7 +176,49 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
    }
 
    /**
-    * Check the register allocation for whether a is register being allocated to two variables with overlapping live ranges
+    * Get the score for the generated ASM program using a pre-computed loop-depth cache.
+    * OPT-U10: avoids repeated getBlock()/getMaxLoopDepth() map lookups in the hot combination loop.
+    *
+    * @param program The program containing the ASM to check
+    * @param loopDepthCache Pre-computed map from statement index to max loop depth (see {@link #buildStmtLoopDepthCache})
+    * @return The score of the ASM
+    */
+   static int getAsmScore(Program program, Map<Integer, Integer> loopDepthCache) {
+      int score = 0;
+      for(AsmChunk asmChunk : program.getAsm().getChunks()) {
+         double cycles = asmChunk.getCycles();
+         if(cycles > 0) {
+            Integer statementIdx = asmChunk.getStatementIdx();
+            int depth = (statementIdx != null) ? loopDepthCache.getOrDefault(statementIdx, 1) : 1;
+            score += cycles * Math.pow(10, depth);
+         }
+      }
+      return score;
+   }
+
+   /**
+    * Build a cache mapping each statement index to the max loop depth of its containing block.
+    * OPT-U10: built once per scope's combination search and reused for every getAsmScore call.
+    *
+    * @param program The program
+    * @return Map from statement index to max loop depth (default 1 for entries not in the map)
+    */
+   private static Map<Integer, Integer> buildStmtLoopDepthCache(Program program) {
+      Map<Integer, Integer> cache = new HashMap<>();
+      NaturalLoopSet loopSet = program.getLoopSet();
+      for(Graph.Block block : program.getGraph().getAllBlocks()) {
+         int depth = loopSet.getMaxLoopDepth(block.getLabel());
+         for(Statement stmt : block.getStatements()) {
+            if(stmt.getIndex() != null) {
+               cache.put(stmt.getIndex(), depth);
+            }
+         }
+      }
+      return cache;
+   }
+
+   /**
+    * Check the register allocation for whether a register is being allocated to two variables with overlapping live ranges
     *
     * @param program The program
     * @return true if the register allocation contains an overlapping allocation. false otherwise.
@@ -173,6 +227,25 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       for(var statement : program.getGraph().getAllStatements()) {
          if(isStatementAllocationOverlapping(program, statement)) {
             return true;
+         }
+      }
+      return false;
+   }
+
+   /**
+    * Check the register allocation for whether a register is being allocated to two variables with overlapping live ranges.
+    * OPT-U4: Only examines blocks whose scope is in the given filter set.
+    * Use this when only ECs within a known scope have changed, to avoid a full-program scan.
+    *
+    * @param program The program
+    * @param scopeFilter Set of scopes to check — typically the changed scope plus its direct callers
+    * @return true if the register allocation contains an overlapping allocation in the filtered scopes.
+    */
+   static boolean isAllocationOverlapping(Program program, Set<ScopeRef> scopeFilter) {
+      for(Graph.Block block : program.getGraph().getAllBlocks()) {
+         if(!scopeFilter.contains(block.getScope())) continue;
+         for(Statement statement : block.getStatements()) {
+            if(isStatementAllocationOverlapping(program, statement)) return true;
          }
       }
       return false;
@@ -256,3 +329,4 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
    }
 
 }
+

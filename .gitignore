@@ -16,6 +16,7 @@ kickc.iml
 **/.vscode/*.log
 **/target/*
 **/.target/*
+/src/test/.target/
 */workspace.xml
 /gen/*
 **/fragment/cache/*

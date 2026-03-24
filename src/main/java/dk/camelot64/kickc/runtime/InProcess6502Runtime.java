@@ -38,33 +38,37 @@ public class InProcess6502Runtime {
    private static final CpuOpcode[] OFFICIAL_OPCODES = buildOpcodeTable();
 
    private final byte[] memory;
-   private final EmulatorLogger logger = new EmulatorLogger();
+
+   // ── Instruction tracing ───────────────────────────────────────────────────
+
    /**
-    * Logger for instruction traces.
+    * When {@code true} every instruction is traced with post-execution register state,
+    * raw instruction bytes and all memory reads and writes.
+    * Disabled by default to avoid overhead.  Enable with {@link #setTraceEnabled(boolean)}.
     */
-   public static class EmulatorLogger {
-       private final java.util.List<String> log = new java.util.ArrayList<>();
-       public void logInstruction(int pc, int opcode, String mnemonic, CpuAddressingMode mode, String operandStr, int a, int x, int y, int sp, int p, long cycles) {
-           String flags = buildFlagsString(p);
-           String entry = String.format("%04X: %s %s %s ; A=%02X X=%02X Y=%02X SP=%02X FLAGS=%s CYC=%d", pc, mnemonic.toUpperCase(), operandStr, mode.getName(), a, x, y, sp, flags, cycles);
-           log.add(entry);
-       }
-       private String buildFlagsString(int p) {
-           StringBuilder sb = new StringBuilder();
-           if((p & FLAG_NEGATIVE) != 0) sb.append('N');
-           if((p & FLAG_OVERFLOW) != 0) sb.append('V');
-           if((p & FLAG_UNUSED) != 0) sb.append('U');
-           if((p & FLAG_BREAK) != 0) sb.append('B');
-           if((p & FLAG_DECIMAL) != 0) sb.append('D');
-           if((p & FLAG_INTERRUPT_DISABLE) != 0) sb.append('I');
-           if((p & FLAG_ZERO) != 0) sb.append('Z');
-           if((p & FLAG_CARRY) != 0) sb.append('C');
-           return sb.toString();
-       }
-       public java.util.List<String> getLog() {
-           return log;
-       }
-   }
+   private boolean traceEnabled = false;
+
+   /**
+    * Accumulated rich instruction trace lines.
+    * Populated only while {@link #traceEnabled} is {@code true}.
+    *
+    * <p>Format per line:
+    * <pre>
+    * $PC   HH [HH [HH]]    MNEMONIC operand   | A=xx X=xx Y=xx SP=xx P=$xx[NV-BDIZC] PC=$xxxx +n cyc   | R:$addr=$val … W:$addr=$before->$after …
+    * </pre>
+    */
+   private final java.util.ArrayList<String> traceLog = new java.util.ArrayList<>();
+
+   /**
+    * Per-instruction memory-access collector.
+    * {@code null} when tracing is inactive (between instructions or when disabled).
+    * Each {@code int[4]} entry: {@code [type, addr, before, after]}
+    * where {@code type} 0 = READ, 1 = WRITE.
+    */
+   private java.util.ArrayList<int[]> currentMemAccesses = null;
+
+   /** Cycle counter captured at the start of an instruction — used to compute the delta-cycles column. */
+   private long tracePreCycles;
 
    private int pc;
    private int sp;
@@ -235,7 +239,7 @@ public class InProcess6502Runtime {
         final long runStartNanos = (clockSpeedKhz > 0) ? System.nanoTime() : 0L;
 
         while(executed < maxInstructions) {
-            int opcode = read8(pc);
+            int opcode = memory[pc & 0xffff] & 0xff;  // direct — not through read8() / trace hook
             if(breakStopsExecution && opcode == 0x00) {
                 cycles += 7;
                 pc = (pc + 1) & 0xffff;
@@ -281,7 +285,7 @@ public class InProcess6502Runtime {
          if(cycles >= absoluteMaxCycles) {
             return new ExecutionResult(StopReason.CYCLE_BUDGET, executed, pc, sp, cycles, null);
          }
-         int opcode = read8(pc);
+         int opcode = memory[pc & 0xffff] & 0xff;  // direct — not through read8() / trace hook
          if(breakStopsExecution && opcode == 0x00) {
             cycles += 7;
             pc = (pc + 1) & 0xffff;
@@ -341,21 +345,36 @@ public class InProcess6502Runtime {
    public void step() {
        servicePendingInterrupts();
 
-       int opcodeByte = read8(pc);
+       // Read opcode byte directly — bypasses the trace hook so the fetch itself is
+       // not recorded as a data-memory access (it is shown as the raw instruction byte instead).
+       final int instrPc   = pc & 0xffff;
+       final int opcodeByte = memory[instrPc] & 0xff;
        CpuOpcode opcode = OFFICIAL_OPCODES[opcodeByte & 0xff];
        if(opcode == null) {
-          throw new UnsupportedOperationException(String.format("Unsupported opcode $%02X at $%04X", opcodeByte, pc & 0xffff));
+          throw new UnsupportedOperationException(String.format("Unsupported opcode $%02X at $%04X", opcodeByte, instrPc));
        }
 
-       // Decode operand string for logging
-       String operandStr = decodeOperandString(opcode, pc);
-       logger.logInstruction(pc, opcodeByte, opcode.getMnemonic(), opcode.getAddressingMode(), operandStr, a, x, y, sp, p, cycles);
+       // Decode the human-readable operand string BEFORE enabling the memory-access
+       // collector — those read8() peek calls are instruction-byte reads, not data reads.
+       String operandStr = decodeOperandString(opcode, instrPc);
 
-       // Advance PC for fetch
+       // ── Start per-instruction trace (only cycle counter needed for delta) ─
+       if(traceEnabled) {
+           tracePreCycles = cycles;
+           currentMemAccesses = new java.util.ArrayList<>();
+       }
+
+       // Advance PC past the opcode byte; operand bytes consumed by fetch8() inside executeOpcode().
        pc = (pc + 1) & 0xffff;
        cycles += baseCycles(opcode);
 
        executeOpcode(opcode);
+
+       // ── Emit trace entry (captures post-execution state) ─────────────────
+       if(traceEnabled && currentMemAccesses != null) {
+           traceLog.add(buildTraceEntry(instrPc, opcodeByte, opcode, operandStr));
+           currentMemAccesses = null;
+       }
    }
 
     /**
@@ -400,6 +419,10 @@ public class InProcess6502Runtime {
                 return String.format("($%02X),Y", value);
             } else if(CpuAddressingMode.NON.equals(mode)) {
                 return "";
+            } else if(CpuAddressingMode.REL.equals(mode)) {
+                int offset = (byte) read8(operandStart);
+                int target = (pc + 2 + offset) & 0xffff;   // pc here is still at the opcode byte
+                return String.format("$%04X", target);
             }
         } catch(Exception e) {
             return "?";
@@ -981,7 +1004,10 @@ public class InProcess6502Runtime {
    }
 
    private int fetch8() {
-      int value = read8(pc);
+      // Direct memory access — does NOT go through read8() so that instruction-byte
+      // fetches are not recorded as data-memory reads in the trace.
+      // The raw instruction bytes are captured separately in buildTraceEntry().
+      int value = memory[pc & 0xffff] & 0xff;
       pc = (pc + 1) & 0xffff;
       return value;
    }
@@ -993,7 +1019,11 @@ public class InProcess6502Runtime {
    }
 
    private int read8(int addr) {
-      return memory[addr & 0xffff] & 0xff;
+      int value = memory[addr & 0xffff] & 0xff;
+      if(currentMemAccesses != null) {
+         currentMemAccesses.add(new int[]{0, addr & 0xffff, value, -1});  // READ
+      }
+      return value;
    }
 
    private int read16(int addr) {
@@ -1016,11 +1046,19 @@ public class InProcess6502Runtime {
    }
 
    private void write8(int addr, int value) {
-      memory[addr & 0xffff] = (byte) (value & 0xff);
+      int effAddr = addr & 0xffff;
+      if(currentMemAccesses != null) {
+         int before = memory[effAddr] & 0xff;
+         memory[effAddr] = (byte)(value & 0xff);
+         currentMemAccesses.add(new int[]{1, effAddr, before, value & 0xff});  // WRITE
+      } else {
+         memory[effAddr] = (byte)(value & 0xff);
+      }
    }
 
    private void push8(int value) {
-      memory[C64MemoryMap.STACK_START + (sp & 0xff)] = (byte) (value & 0xff);
+      // Route through write8() so stack writes appear in the trace.
+      write8(C64MemoryMap.STACK_START + (sp & 0xff), value);
       sp = (sp - 1) & 0xff;
    }
 
@@ -1030,8 +1068,9 @@ public class InProcess6502Runtime {
    }
 
    private int pop8() {
+      // Route through read8() so stack reads appear in the trace.
       sp = (sp + 1) & 0xff;
-      return memory[C64MemoryMap.STACK_START + (sp & 0xff)] & 0xff;
+      return read8(C64MemoryMap.STACK_START + (sp & 0xff));
    }
 
    private int pop16() {
@@ -1066,19 +1105,141 @@ public class InProcess6502Runtime {
       return (status | FLAG_UNUSED) & ~FLAG_BREAK & 0xff;
    }
 
+   // ── Public trace API ──────────────────────────────────────────────────────
+
    /**
-    * Returns the instruction log for the current execution.
+    * Enables or disables the rich per-instruction trace.
+    * When enabled every call to {@link #step()} records a trace line containing:
+    * <ul>
+    *   <li>PC, raw instruction bytes (op, op1, op2 as applicable)</li>
+    *   <li>Decoded mnemonic + operand string</li>
+    *   <li>All registers <em>after</em> execution (A, X, Y, SP, P with named flags, new PC, delta cycles)</li>
+    *   <li>Every data-memory read: {@code R:$addr=$value}</li>
+    *   <li>Every data-memory write: {@code W:$addr=$before->$after}</li>
+    * </ul>
+    * Stack reads and writes (push/pop) are included in the memory-access list.
+    *
+    * <p>Tracing is disabled by default to avoid overhead on large programs.
+    *
+    * @param enabled {@code true} to start collecting trace lines; {@code false} to stop
     */
-   public java.util.List<String> getInstructionLog() {
-       return logger.getLog();
+   public void setTraceEnabled(boolean enabled) {
+       this.traceEnabled = enabled;
    }
 
-    /**
-     * Returns the emulator log output.
-     */
-    public java.util.List<String> getLog() {
-        return logger.getLog();
-    }
+   /** Returns {@code true} if instruction tracing is currently enabled. */
+   public boolean isTraceEnabled() {
+       return traceEnabled;
+   }
+
+   /**
+    * Returns the rich instruction trace collected so far.
+    * The list is empty unless {@link #setTraceEnabled(boolean) tracing has been enabled}.
+    *
+    * @return unmodifiable view of the trace line list
+    */
+   public java.util.List<String> getTraceLog() {
+       return java.util.Collections.unmodifiableList(traceLog);
+   }
+
+   /**
+    * @deprecated Use {@link #getTraceLog()} for the full rich trace with memory accesses.
+    *             Retained for source-level compatibility only; always returns an empty list
+    *             unless {@link #setTraceEnabled} is called.
+    */
+   @Deprecated
+   public java.util.List<String> getInstructionLog() {
+       return getTraceLog();
+   }
+
+   /**
+    * @deprecated Use {@link #getTraceLog()}.
+    */
+   @Deprecated
+   public java.util.List<String> getLog() {
+       return getTraceLog();
+   }
+
+   // ── Trace formatting ──────────────────────────────────────────────────────
+
+   /**
+    * Builds a single trace line for the instruction that just executed.
+    *
+    * <p>Format (one line):
+    * <pre>
+    * $1005  9D 00 04  STA $0400,X   | A=45 X=01 Y=00 SP=FF P=$20[nv-bdizc] PC=$1008 +5cyc  | W:$0401=$00->$45
+    * </pre>
+    * Columns: PC · raw bytes · mnemonic+operand · registers after (A X Y SP P flags) · new PC · delta cycles · memory accesses
+    *
+    * @param instrPc    program counter at the start of the instruction
+    * @param opcodeByte the raw opcode byte (first byte of the instruction)
+    * @param opcode     resolved {@link CpuOpcode} descriptor
+    * @param operandStr decoded human-readable operand (e.g. {@code "#$48"}, {@code "$0400,X"})
+    */
+   private String buildTraceEntry(int instrPc, int opcodeByte, CpuOpcode opcode, String operandStr) {
+       // ── Raw instruction bytes ──────────────────────────────────────────
+       int instrLen = opcode.getBytes();   // total length: 1 opcode byte + operand bytes
+       StringBuilder rawBytes = new StringBuilder();
+       for(int i = 0; i < instrLen; i++) {
+           if(i > 0) rawBytes.append(' ');
+           rawBytes.append(String.format("%02X", memory[(instrPc + i) & 0xffff] & 0xff));
+       }
+
+       // ── Decoded instruction text ───────────────────────────────────────
+       String instrText = opcode.getMnemonic().toUpperCase()
+               + (operandStr.isEmpty() ? "" : " " + operandStr);
+
+       // ── Post-execution register state ─────────────────────────────────
+       String flagsAfter  = flagsString(normalizeStatus(p));
+       long   cycleDelta  = cycles - tracePreCycles;
+
+       // ── Memory accesses ────────────────────────────────────────────────
+       StringBuilder memPart = new StringBuilder();
+       if(currentMemAccesses != null && !currentMemAccesses.isEmpty()) {
+           for(int[] acc : currentMemAccesses) {
+               if(memPart.length() > 0) memPart.append(' ');
+               if(acc[0] == 0) {
+                   // READ
+                   memPart.append(String.format("R:$%04X=$%02X", acc[1], acc[2]));
+               } else {
+                   // WRITE
+                   memPart.append(String.format("W:$%04X=$%02X->$%02X", acc[1], acc[2], acc[3]));
+               }
+           }
+       } else {
+           memPart.append("none");
+       }
+
+       return String.format(
+               "$%04X  %-8s  %-16s"
+             + "  |A=%02X X=%02X Y=%02X SP=%02X P=$%02X[%s] PC=$%04X +%dcyc"
+             + "  |%s",
+               instrPc,
+               rawBytes.toString(),
+               instrText,
+               a & 0xff, x & 0xff, y & 0xff, sp & 0xff, normalizeStatus(p), flagsAfter, pc & 0xffff, cycleDelta,
+               memPart.toString());
+   }
+
+   /**
+    * Renders the 8 status-register flags as a compact 8-character string.
+    * <p>Each flag is shown as its uppercase letter when set, lowercase when clear:
+    * {@code N V - B D I Z C}  (bit 7 … bit 0).
+    * Bit 5 (the "unused" bit) is always 1 on the NMOS 6502 and is shown as {@code -}.
+    *
+    * @param p status register value (will be masked to 8 bits)
+    */
+   private String flagsString(int p) {
+       char n = ((p & FLAG_NEGATIVE)          != 0) ? 'N' : 'n';
+       char v = ((p & FLAG_OVERFLOW)          != 0) ? 'V' : 'v';
+       char u = '-'; // bit 5 — "unused", always 1 on NMOS 6502
+       char b = ((p & FLAG_BREAK)             != 0) ? 'B' : 'b';
+       char d = ((p & FLAG_DECIMAL)           != 0) ? 'D' : 'd';
+       char i = ((p & FLAG_INTERRUPT_DISABLE) != 0) ? 'I' : 'i';
+       char z = ((p & FLAG_ZERO)              != 0) ? 'Z' : 'z';
+       char c = ((p & FLAG_CARRY)             != 0) ? 'C' : 'c';
+       return new String(new char[]{n, v, u, b, d, i, z, c});
+   }
 
    public enum StopReason {
       BRK,

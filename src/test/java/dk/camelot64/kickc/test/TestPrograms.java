@@ -40,6 +40,7 @@ public class TestPrograms {
 
     @BeforeAll
     public static void setUp() {
+        ReferenceHelper.initTestOutput("testprograms");
         TmpDirManager.init(new File("").toPath());
     }
 
@@ -228,6 +229,14 @@ public class TestPrograms {
                     objectFilePath.toFile().delete();
                 }
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
+                try {
+                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
+                    Path runtimeMetaPath = getBinFile(runtimeBaseName, ".runtime.meta").toPath();
+                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
+                    System.out.println("Writing     " + FileNameUtils.adjustPath(runtimeMetaPath.toString()) + " - (runtime meta)");
+                } catch (Exception e) {
+                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
+                }
                 System.out.println("Writing     " + FileNameUtils.adjustPath(objectFilePath.toString()) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());
@@ -334,6 +343,14 @@ public class TestPrograms {
                     objectFilePath.toFile().delete();
                 }
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
+                try {
+                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
+                    Path runtimeMetaPath = getBinFile(runtimeBaseName, ".runtime.meta").toPath();
+                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
+                    System.out.println("Writing     " + FileNameUtils.adjustPath(runtimeMetaPath.toString()) + " - (runtime meta)");
+                } catch (Exception e) {
+                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
+                }
                 System.out.println("Writing     " + FileNameUtils.adjustPath(objectFilePath.toString()) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());
@@ -386,7 +403,6 @@ public class TestPrograms {
 
     private void compileAsm(String fileName, Program program) throws IOException {
         String baseFileName = FileNameUtils.removeExtension(fileName);
-        System.out.println("Creating .asm file for " + baseFileName);
         writeBinFile(baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false), program));
         for (Path asmResourceFile : program.getAsmResourceFiles()) {
             File asmFile = getBinFile(baseFileName, ".asm");
@@ -411,7 +427,6 @@ public class TestPrograms {
             System.err.println("ERROR: .asm file is empty for " + baseFileName);
             return;
         }
-        System.out.println("Invoking assembler for " + asmFile.getAbsolutePath());
         ByteArrayOutputStream kickAssOut = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(kickAssOut));
@@ -429,7 +444,6 @@ public class TestPrograms {
         if (asmRes != 0) {
             System.err.println("KickAssembler failed for " + baseFileName + ": " + kickAssOut.toString());
         }
-        System.out.println("Assembler completed for " + baseFileName);
     }
 
     public File writeBinFile(String fileName, String extension, String outputString) throws IOException {
@@ -440,7 +454,7 @@ public class TestPrograms {
         writer.write(outputString);
         writer.close();
         outputStream.close();
-        System.out.println("Writing     " + FileNameUtils.adjustPath(file.getAbsolutePath()) + " - (kickassembler file)");
+        System.out.println("Writing     " + FileNameUtils.adjustPath(file.getAbsolutePath()));
         return file;
     }
 
