@@ -379,12 +379,12 @@ public class CParser {
             if(fileModifiedTimeStamp.isAfter(lastModifiedTimeStamp)) {
                 // Flag as modified, this requires a complete new compilation.
                 setcFilesModified(true);
-                System.out.println("Changes in  " + FileNameUtils.adjustPath(filePath.toString()));
+                System.out.println("Changes in  " + FileNameUtils.clickablePath(filePath));
             }
             final CharStream fileStream = CharStreams.fromPath(filePath);
             included.add(filePath.toString());
-            log.appendIf(log::isVerboseInclude, () -> "Including   " + FileNameUtils.adjustPath(filePath.toString()));
-            log.appendIf(log::isVerboseParse, () -> "Parsing     " + FileNameUtils.adjustPath(filePath.toString()));
+            log.appendIf(log::isVerboseInclude, () -> "Including   " + FileNameUtils.clickablePath(filePath));
+            log.appendIf(log::isVerboseParse, () -> "Parsing     " + FileNameUtils.clickablePath(filePath));
             log.appendIf(log::isVerboseParse, fileStream::toString);
             KickCLexer lexer = makeLexer(fileStream);
             CFile cFile = new CFile(file, lexer);

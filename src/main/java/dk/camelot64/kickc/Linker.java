@@ -432,7 +432,7 @@ public class Linker {
             }
             if (oFileFound != null) {
                 oLinkFiles.add(oFileFound.toPath().toAbsolutePath());
-                System.out.println("Linking     " + FileNameUtils.adjustPath(oFileFound.toPath().toAbsolutePath().toString()));
+                System.out.println("Linking     " + FileNameUtils.clickablePath(oFileFound.toPath()));
             } else {
                 throw new CompileError("Error object file not found: " + oFile.toFile().getName() + "\nSearch paths: " + searchPaths + "\n");
             }

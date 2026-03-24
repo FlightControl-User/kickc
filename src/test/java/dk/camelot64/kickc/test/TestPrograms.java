@@ -150,31 +150,27 @@ public class TestPrograms {
     }
 
     protected void compileAndCompare(String filename) {
-        TestPrograms tester = new TestPrograms();
         ArrayList<Path> makeFiles = new ArrayList<>();
         makeFiles.add(Paths.get(filename));
-        tester.testFile(null, makeFiles, null, null, null, false);
+        testFile(null, makeFiles, null, null, null, false);
     }
 
     protected void compileAndCompare(String filename, CompileLog compileLog) {
-        TestPrograms tester = new TestPrograms();
         ArrayList<Path> makeFiles = new ArrayList<>();
         makeFiles.add(Paths.get(filename));
-        tester.testFile(null, makeFiles, null, null, compileLog, false);
+        testFile(null, makeFiles, null, null, compileLog, false);
     }
 
     protected void compileAndCompare(String filename, int upliftCombinations) {
-        TestPrograms tester = new TestPrograms();
         ArrayList<Path> makeFiles = new ArrayList<>();
         makeFiles.add(Paths.get(filename));
-        tester.testFile(null, makeFiles, null, upliftCombinations, null, false);
+        testFile(null, makeFiles, null, upliftCombinations, null, false);
     }
 
     protected void compileAndCompare(String filename, int upliftCombinations, CompileLog log) {
-        TestPrograms tester = new TestPrograms();
         ArrayList<Path> makeFiles = new ArrayList<>();
         makeFiles.add(Paths.get(filename));
-        tester.testFile(null, makeFiles, null, upliftCombinations, log, false);
+        testFile(null, makeFiles, null, upliftCombinations, log, false);
     }
 
     /**
@@ -225,7 +221,7 @@ public class TestPrograms {
                 Path baseFilePath = Path.of(baseFileName+".c");
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
                 if(objectFilePath.toFile().exists()) {
-                    System.out.println("Removing    " + FileNameUtils.adjustPath(objectFilePath.toString()));
+                    System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
                     objectFilePath.toFile().delete();
                 }
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
@@ -233,11 +229,11 @@ public class TestPrograms {
                     String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
                     Path runtimeMetaPath = getBinFile(runtimeBaseName, ".runtime.meta").toPath();
                     dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
-                    System.out.println("Writing     " + FileNameUtils.adjustPath(runtimeMetaPath.toString()) + " - (runtime meta)");
+                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
                 } catch (Exception e) {
                     System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
                 }
-                System.out.println("Writing     " + FileNameUtils.adjustPath(objectFilePath.toString()) + " - (object file)");
+                System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());
                 AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
@@ -278,10 +274,17 @@ public class TestPrograms {
             } catch (IOException e) {
                 throw new RuntimeException("Error compiling file " + fileNames, e);
             }
-            success &= helper.testOutput(baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
-            success &= helper.testOutput(baseFileName, ".log", program.getLog().toString());
+            ReferenceHelper.OutputComparison asmComparison = helper.compareOutput(
+                    baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
+            ReferenceHelper.OutputComparison logComparison = helper.compareOutput(
+                    baseFileName, ".log", program.getLog().toString());
+            success &= asmComparison.matches();
+            success &= logComparison.matches();
             if (!success) {
-                fail("Output does not match reference!");
+                StringBuilder message = new StringBuilder("Output does not match reference!");
+                appendDiff(message, asmComparison.diff());
+                appendDiff(message, logComparison.diff());
+                failWithMessageOnly(message.toString());
             }
             compiler.getAsmFragmentMasterSynthesizer().finalize(program.getLog());
         }
@@ -339,7 +342,7 @@ public class TestPrograms {
                 Path baseFilePath = Path.of(baseFileName+".c");
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
                 if(objectFilePath.toFile().exists()) {
-                    System.out.println("Removing    " + FileNameUtils.adjustPath(objectFilePath.toString()));
+                    System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
                     objectFilePath.toFile().delete();
                 }
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
@@ -347,11 +350,11 @@ public class TestPrograms {
                     String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
                     Path runtimeMetaPath = getBinFile(runtimeBaseName, ".runtime.meta").toPath();
                     dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
-                    System.out.println("Writing     " + FileNameUtils.adjustPath(runtimeMetaPath.toString()) + " - (runtime meta)");
+                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
                 } catch (Exception e) {
                     System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
                 }
-                System.out.println("Writing     " + FileNameUtils.adjustPath(objectFilePath.toString()) + " - (object file)");
+                System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());
                 AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
@@ -392,13 +395,36 @@ public class TestPrograms {
             throw new RuntimeException("Error compiling file " + fileNames, e);
         }
         if (!skipAsmLogComparison) {
-            success &= helper.testOutput(baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
-            success &= helper.testOutput(baseFileName, ".log", program.getLog().toString());
+            ReferenceHelper.OutputComparison asmComparison = helper.compareOutput(
+                    baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
+            ReferenceHelper.OutputComparison logComparison = helper.compareOutput(
+                    baseFileName, ".log", program.getLog().toString());
+            success &= asmComparison.matches();
+            success &= logComparison.matches();
             if (!success) {
-                fail("Output does not match reference!");
+                StringBuilder message = new StringBuilder("Output does not match reference!");
+                appendDiff(message, asmComparison.diff());
+                appendDiff(message, logComparison.diff());
+                failWithMessageOnly(message.toString());
             }
             compiler.getAsmFragmentMasterSynthesizer().finalize(program.getLog());
         }
+    }
+
+    private static void appendDiff(StringBuilder message, String diff) {
+        if (diff != null && !diff.isEmpty()) {
+            message.append('\n').append(diff);
+        }
+    }
+
+    /**
+     * Fail a test with a concise message only.
+     * <p>Clears stack trace elements to keep diff output readable in test logs.
+     */
+    private static void failWithMessageOnly(String message) {
+        AssertionError error = new AssertionError(message);
+        error.setStackTrace(new StackTraceElement[0]);
+        throw error;
     }
 
     private void compileAsm(String fileName, Program program) throws IOException {
@@ -454,7 +480,7 @@ public class TestPrograms {
         writer.write(outputString);
         writer.close();
         outputStream.close();
-        System.out.println("Writing     " + FileNameUtils.adjustPath(file.getAbsolutePath()));
+        System.out.println("Writing     " + FileNameUtils.clickablePath(file));
         return file;
     }
 

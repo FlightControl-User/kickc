@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.test;
 
+import dk.camelot64.kickc.FileNameUtils;
+
 import java.io.*;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -13,6 +15,9 @@ import java.util.List;
 
 /** Helper for handling reference files and output files in tests. */
 abstract class ReferenceHelper {
+
+   record OutputComparison(boolean matches, String diff) {
+   }
 
    /**
     * Root output directory for all test runs.
@@ -60,41 +65,75 @@ abstract class ReferenceHelper {
          String fileName,
          String extension,
          String outputString)  {
+      OutputComparison comparison = compareOutput(fileName, extension, outputString);
+      if (!comparison.matches() && !comparison.diff().isEmpty()) {
+         System.err.println(comparison.diff());
+      }
+      return comparison.matches();
+   }
+
+   OutputComparison compareOutput(
+         String fileName,
+         String extension,
+         String outputString)  {
+      File outFile = getTmpFile(fileName, extension);
       // Read reference file
       List<String> refLines;
+      Path refPath;
       try {
-         refLines = loadReferenceLines(fileName, extension);
+         URI refURI = loadReferenceFile(fileName, extension);
+         refPath = Paths.get(refURI);
+         refLines = Files.readAllLines(refPath);
+         if (".log".equals(extension)) {
+            System.out.println(String.format("%-12s%s", "Comparing", FileNameUtils.clickablePath(outFile)));
+         }
       } catch (Exception e) {
          writeOutputFile(fileName, extension, outputString);
          System.err.println("Reference file not found "+fileName+extension);
-         return false;
+         return new OutputComparison(false, "");
       }
       // Split output into outLines
       List<String> outLines = getOutLines(outputString);
-      for (int i = 0; i < outLines.size(); i++) {
-         String outLine = outLines.get(i);
-         if(refLines.size()>i) {
-            String refLine = refLines.get(i);
-            if(!trimTrailing(outLine).equals(trimTrailing(refLine))) {
-               writeOutputFile(fileName, extension, outputString);
-               System.err.println(
-                     "Output does not match reference on line "+i+"\n"+
-                           "Reference: "+refLine+"\n"+
-                           "Output:    "+outLine
-               );
-               return false;
-            }
-         } else {
-            writeOutputFile(fileName, extension, outputString);
-            System.err.println(
-                  "Output does not match reference on line "+i+"\n"+
-                        "Reference: <EOF>\n"+
-                        "Output:    "+outLine
-            );
+      if (isEqualIgnoreTrailingWhitespace(refLines, outLines)) {
+         if (".log".equals(extension)) {
+            System.out.println(String.format("%-12s%s", "Equal", FileNameUtils.clickablePath(outFile)));
+         }
+         return new OutputComparison(true, "");
+      }
+
+      if (".log".equals(extension)) {
+         System.out.println(String.format("%-12s%s", "Different", FileNameUtils.clickablePath(outFile)));
+      }
+
+      outFile = writeOutputFile(fileName, extension, outputString);
+      String refText = String.join("\n", trimTrailingLines(refLines));
+      String outText = String.join("\n", trimTrailingLines(outLines));
+      String diff = TestRuntime.computeDiff(
+            FileNameUtils.clickablePath(refPath),
+            FileNameUtils.clickablePath(outFile),
+            refText,
+            outText);
+      return new OutputComparison(false, diff);
+   }
+
+   private boolean isEqualIgnoreTrailingWhitespace(List<String> refLines, List<String> outLines) {
+      if (refLines.size() != outLines.size()) {
+         return false;
+      }
+      for (int i = 0; i < refLines.size(); i++) {
+         if (!trimTrailing(refLines.get(i)).equals(trimTrailing(outLines.get(i)))) {
             return false;
          }
       }
       return true;
+   }
+
+   private List<String> trimTrailingLines(List<String> lines) {
+      ArrayList<String> normalized = new ArrayList<>(lines.size());
+      for (String line : lines) {
+         normalized.add(trimTrailing(line));
+      }
+      return normalized;
    }
 
    /**
@@ -126,15 +165,6 @@ abstract class ReferenceHelper {
       }
    }
 
-   private List<String> loadReferenceLines(String fileName, String extension) throws URISyntaxException, IOException {
-      URI refURI = loadReferenceFile(fileName, extension);
-//      System.out.println("Reference URI "+refURI.toString());
-      Path path = Paths.get(refURI);
-//      System.out.println("Reference URI path "+path.toString());
-      List<String> allLines = Files.readAllLines(path);
-//      System.out.println("Read ref lines "+allLines.size());
-      return allLines;
-   }
 
    abstract URI loadReferenceFile(String fileName, String extension) throws IOException, URISyntaxException ;
 
@@ -147,7 +177,6 @@ abstract class ReferenceHelper {
          writer.write(outputString);
          writer.close();
          outputStream.close();
-         System.out.println("Output written to " + file.getAbsolutePath());
          return file;
       } catch (IOException e) {
          throw new RuntimeException("Error writing output file "+fileName, e);

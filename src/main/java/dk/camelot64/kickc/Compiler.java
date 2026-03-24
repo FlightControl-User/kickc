@@ -178,7 +178,7 @@ public class Compiler {
       String cFileName = cPath.toFile().toString();
       File cFile = SourceLoader.loadFile(cFileName, currentPath, program.getIncludePaths());
 
-      System.out.println("Parsing     " + FileNameUtils.adjustPath(cFile.toPath().toAbsolutePath().normalize().toString()));
+      System.out.println("Parsing     " + FileNameUtils.clickablePath(cFile.toPath()));
       CParser cParser = initializeParser(defines, cPath, currentPath);
 
       // Parse the files
@@ -186,7 +186,7 @@ public class Compiler {
 
       if(cParser.iscFilesModified()) {
 
-         System.out.println("Compiling   " + FileNameUtils.adjustPath(cFile.toPath().toAbsolutePath().normalize().toString()));
+         System.out.println("Compiling   " + FileNameUtils.clickablePath(cFile.toPath()));
 
          if(callingConvention == null) {
             callingConvention = Procedure.CallingConvention.PHI_CALL;

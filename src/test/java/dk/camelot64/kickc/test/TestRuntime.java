@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.test;
 
+import dk.camelot64.kickc.FileNameUtils;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -30,18 +32,33 @@ public class TestRuntime extends TestPrograms {
     // ── File routing: state/result subfolders ─────────────────────────────────
 
     /**
-     * Routes {@code .runtime.state} files into a {@code state/} subfolder and
-     * {@code .runtime.result} files into a {@code result/} subfolder, placed
-     * inside the same directory that would normally contain the file.
-     * <p>
-     * Example: for {@code baseFileName = "examples/helloworld"} the paths become
-     * {@code …/bin/examples/state/helloworld.runtime.state} and
-     * {@code …/bin/examples/result/helloworld.runtime.result}.
+     * Routes runtime artifact files into dedicated subfolders inside the same
+     * directory that would normally contain the file:
+     * <ul>
+     *   <li>{@code .runtime.state}  → {@code state/}</li>
+     *   <li>{@code .runtime.result} → {@code result/}</li>
+     *   <li>{@code .asm}            → {@code asm/}</li>
+     *   <li>{@code .prg}            → {@code asm/}</li>
+     *   <li>{@code .vs}             → {@code asm/}</li>
+     *   <li>{@code .log}            → {@code log/}</li>
+     *   <li>{@code .runtime.png}    → {@code png/}</li>
+     *   <li>{@code .runtime.meta}   → {@code meta/}</li>
+     * </ul>
+     * Example: for {@code baseFileName = "examples/rt/eightqueens"} the ASM path becomes
+     * {@code …/bin/examples/rt/asm/eightqueens.asm}.
      */
     @Override
     public java.io.File getBinFile(String fileName, String extension) {
-        if (".runtime.state".equals(extension) || ".runtime.result".equals(extension)) {
-            String subDir = ".runtime.state".equals(extension) ? "state" : "result";
+        String subDir = null;
+        if (".runtime.state".equals(extension))  subDir = "state";
+        else if (".runtime.result".equals(extension)) subDir = "result";
+        else if (".asm".equals(extension))           subDir = "asm";
+        else if (".prg".equals(extension))           subDir = "asm";
+        else if (".vs".equals(extension))            subDir = "asm";
+        else if (".log".equals(extension))           subDir = "log";
+        else if (".runtime.png".equals(extension))   subDir = "png";
+        else if (".runtime.meta".equals(extension))  subDir = "meta";
+        if (subDir != null) {
             int lastSep = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
             String newName = (lastSep >= 0)
                     ? fileName.substring(0, lastSep + 1) + subDir + "/" + fileName.substring(lastSep + 1)
@@ -366,7 +383,7 @@ public class TestRuntime extends TestPrograms {
         java.io.File runtimePngFile = getBinFile(baseFileName, ".runtime.png");
         dk.camelot64.kickc.runtime.C64ScreenViewer.saveScreenPng(
                 runtime.getMemory(), runtimePngFile.toPath());
-        System.out.println("Writing     " + runtimePngFile.getAbsolutePath() + " - (runtime screen png)");
+        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimePngFile) + " - (runtime screen png)");
 
         // ── Build & write memory-state dump ──────────────────────────────────
         String runtimeState = buildRuntimeState(result, runtime.getMemory(), options.getExtraRegions());
@@ -374,7 +391,7 @@ public class TestRuntime extends TestPrograms {
         try (java.io.FileWriter w = new java.io.FileWriter(runtimeStateFile)) {
             w.write(runtimeState);
         }
-        System.out.println("Writing     " + runtimeStateFile.getAbsolutePath() + " - (runtime state)");
+        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeStateFile) + " - (runtime state)");
 
         // ── Build & write symbol watch output (.runtime.result) ─────────────
         java.io.File refResultFile = new java.io.File(REF_PATH + baseFileName + ".runtime.result");
@@ -440,7 +457,7 @@ public class TestRuntime extends TestPrograms {
         try (java.io.FileWriter w = new java.io.FileWriter(runtimeOutFile)) {
             w.write(runtimeOutput);
         }
-        System.out.println("Writing     " + runtimeOutFile.getAbsolutePath() + " - (runtime result)");
+        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeOutFile) + " - (runtime result)");
 
         // ── Write instruction trace (only when explicitly requested) ──────────
         if (options.isTraceInstructions()) {
@@ -449,7 +466,7 @@ public class TestRuntime extends TestPrograms {
             java.nio.file.Files.write(traceFile.toPath(), traceLines,
                     java.nio.file.StandardOpenOption.CREATE,
                     java.nio.file.StandardOpenOption.TRUNCATE_EXISTING);
-            System.out.println("Writing     " + traceFile.getAbsolutePath()
+            System.out.println("Writing     " + FileNameUtils.clickablePath(traceFile)
                     + " - (instruction trace, " + traceLines.size() + " instructions)");
         }
 
@@ -471,17 +488,17 @@ public class TestRuntime extends TestPrograms {
 
         // Compare state (ZP / stack / exec stats + screen) against reference in src/test/ref/
         java.io.File refStateFile = new java.io.File(REF_PATH + baseFileName + ".runtime.state");
-        System.out.println(String.format("%-12s%s", "Comparing", refStateFile.getAbsolutePath()));
+        System.out.println(String.format("%-12s%s", "Comparing", FileNameUtils.clickablePath(runtimeStateFile)));
         if (refStateFile.exists()) {
             String refState = new String(java.nio.file.Files.readAllBytes(refStateFile.toPath()));
             String diff = computeDiff(refStateFile.getPath(), runtimeStateFile.getPath(),
                     refState, runtimeState);
             if (!diff.isEmpty()) {
-                System.out.println(String.format("%-12s%s", "Different", refStateFile.getAbsolutePath()));
+                System.out.println(String.format("%-12s%s", "Different", FileNameUtils.clickablePath(runtimeStateFile)));
                 failWithMessageOnly(
                         "Runtime state does not match reference for " + cFile + "\n" + diff);
             } else {
-                System.out.println(String.format("%-12s%s", "Equal", refStateFile.getAbsolutePath()));
+                System.out.println(String.format("%-12s%s", "Equal", FileNameUtils.clickablePath(runtimeStateFile)));
             }
         } else {
             System.out.println("No reference state for " + baseFileName + " - skipping state comparison");

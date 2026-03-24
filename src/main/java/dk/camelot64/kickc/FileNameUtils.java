@@ -81,5 +81,19 @@ public class FileNameUtils {
       return path.replace("\\", "/");
    }
 
+   /**
+    * Format a path as an absolute file URI so IDE terminals can detect clickable hyperlinks.
+    */
+   public static String clickablePath(Path path) {
+      return path.toAbsolutePath().normalize().toUri().toString();
+   }
+
+   /**
+    * Format a file path relative to the current project root when possible.
+    */
+   public static String clickablePath(File file) {
+      return clickablePath(file.toPath());
+   }
+
 
 }

@@ -23,6 +23,32 @@ public class TestProgramsFast extends TestPrograms {
          dk.camelot64.kickc.TmpDirManager.MANAGER.cleanup();
    }
 
+   // ── File routing: asm/log subfolders ─────────────────────────────────────
+
+   /**
+    * Routes {@code .asm} files into an {@code asm/} subfolder and
+    * {@code .log} files into a {@code log/} subfolder, placed inside the same
+    * directory that would normally contain the file.
+    * <p>
+    * Example: for {@code baseFileName = "pointer-swap"} the paths become
+    * {@code …/bin/asm/pointer-swap.asm} and {@code …/bin/log/pointer-swap.log}.
+    */
+   @Override
+   public java.io.File getBinFile(String fileName, String extension) {
+      String subDir = null;
+      if (".asm".equals(extension)) subDir = "asm";
+      else if (".log".equals(extension)) subDir = "log";
+      if (subDir != null) {
+         int lastSep = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
+         String newName = (lastSep >= 0)
+                 ? fileName.substring(0, lastSep + 1) + subDir + "/" + fileName.substring(lastSep + 1)
+                 : subDir + "/" + fileName;
+         return super.getBinFile(newName, extension);
+      }
+      return super.getBinFile(fileName, extension);
+   }
+
+
    @Test
    public void testPointerSwap() throws IOException {
       compileAndCompare("pointer-swap.c");
