@@ -1,3 +1,11 @@
+                try {
+                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
+                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
+                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
+                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
+                } catch (Exception e) {
+                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
+                }
 package dk.camelot64.kickc.test;
 
 import dk.camelot64.kickc.Compiler;
@@ -31,11 +39,76 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class TestPrograms {
 
+    private static final int VERBOSE_VERB_WIDTH = 12;
+
     final String stdIncludePath = "src/main/kc/include";
     final String stdLibPath = "src/main/kc/lib";
     final String stdPlatformPath = "src/main/kc/target";
     final String testPath = "src/test/kc";
     final String refPath = "src/test/ref/";
+
+    /**
+     * Hook for subclasses that need to tweak compiler behavior for a specific test run.
+     * Declared {@code public} so it can satisfy the {@link RuntimeTestMode} interface.
+     */
+    public void configureCompiler(Compiler ignoredCompiler) {
+    }
+
+    /**
+     * Hook for subclasses to describe the compiler mode used by the current job.
+     * Printed immediately before compiler configuration starts.
+     * Declared {@code public} so it can satisfy the {@link RuntimeTestMode} interface.
+     */
+    public String compilerModeDescription() {
+        return null;
+    }
+
+    protected static String verboseLine(String verb, String text) {
+        String safeVerb = verb == null ? "" : verb;
+        String safeText = text == null ? "" : text;
+        StringBuilder sb = new StringBuilder(safeVerb.length() + safeText.length() + 4);
+        sb.append(safeVerb);
+        if (safeVerb.length() >= VERBOSE_VERB_WIDTH) {
+            sb.append(' ');
+        } else {
+            for (int i = safeVerb.length(); i < VERBOSE_VERB_WIDTH; i++) {
+                sb.append(' ');
+            }
+        }
+        sb.append(safeText);
+        return sb.toString();
+    }
+
+    protected static void verbose(String verb, String text) {
+        System.out.println(verboseLine(verb, text));
+    }
+
+    protected void logCompilerMode() {
+        String description = compilerModeDescription();
+        if (description != null && !description.isBlank()) {
+            verbose("Compiling", "mode " + description);
+        }
+    }
+
+    protected void logTestingFileWithCompileMode(ArrayList<Path> fileNames) {
+        String fileDisplay = (fileNames != null && !fileNames.isEmpty())
+                ? FileNameUtils.clickablePath(fileNames.get(0))
+                : "<no file>";
+        System.out.println();
+    /**
+     * Runtime metadata extension used when emitting compiler-generated runtime meta files.
+     */
+    protected String runtimeMetaExtension() {
+        return ".runtime.meta";
+    }
+
+
+    /**
+     * Runtime metadata extension used when emitting compiler-generated runtime meta files.
+     */
+    protected String runtimeMetaExtension() {
+        return ".runtime.meta";
+    }
 
 
     @BeforeAll
@@ -177,9 +250,10 @@ public class TestPrograms {
      * Compile and test a source file, with option to skip ASM and log file generation/comparison.
      */
     public void testFile(Path makeFile, ArrayList<Path> fileNames, Map<String, String> defines, Integer upliftCombinations, CompileLog compileLog, boolean skipAsmLogComparison) {
-        System.out.println("Testing output for " + fileNames);
+        logTestingFileWithCompileMode(fileNames);
         Program program = new Program();
         Compiler compiler = new Compiler(program);
+        configureCompiler(compiler);
 
         if (compileLog == null) {
             compileLog = new CompileLog();
@@ -209,14 +283,6 @@ public class TestPrograms {
         program.setTargetPlatform(targetPlatform);
         program.addReservedZps(program.getTargetPlatform().getReservedZps());
         program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
-        program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
-        program.getOutputFileManager().setPrimaryCFile(files.get(0));
-
-        if (defines == null) defines = new HashMap<>();
-        defines.put("__KICKC__", "1");
-        defines.putAll(program.getTargetPlatform().getDefines());
-        for (Path file : files) {
-            try {
                 String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
                 Path baseFilePath = Path.of(baseFileName+".c");
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
@@ -227,7 +293,7 @@ public class TestPrograms {
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
                 try {
                     String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
-                    Path runtimeMetaPath = getBinFile(runtimeBaseName, ".runtime.meta").toPath();
+                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
                     dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
                     System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
                 } catch (Exception e) {
@@ -295,9 +361,10 @@ public class TestPrograms {
      * Optionally override the target platform.
      */
     public void testFile(Path makeFile, ArrayList<Path> fileNames, Map<String, String> defines, Integer upliftCombinations, CompileLog compileLog, boolean skipAsmLogComparison, TargetPlatform overridePlatform) {
-        System.out.println("Testing output for " + fileNames);
+        logTestingFileWithCompileMode(fileNames);
         Program program = new Program();
         Compiler compiler = new Compiler(program);
+        configureCompiler(compiler);
         if (compileLog == null) {
             compileLog = new CompileLog();
         }
@@ -330,14 +397,6 @@ public class TestPrograms {
         }
         program.setTargetPlatform(targetPlatform);
         program.addReservedZps(program.getTargetPlatform().getReservedZps());
-        program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
-        program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
-        program.getOutputFileManager().setPrimaryCFile(files.get(0));
-        if (defines == null) defines = new HashMap<>();
-        defines.put("__KICKC__", "1");
-        defines.putAll(program.getTargetPlatform().getDefines());
-        for (Path file : files) {
-            try {
                 String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
                 Path baseFilePath = Path.of(baseFileName+".c");
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
@@ -348,7 +407,15 @@ public class TestPrograms {
                 compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
                 try {
                     String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
-                    Path runtimeMetaPath = getBinFile(runtimeBaseName, ".runtime.meta").toPath();
+                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
+                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
+                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
+                } catch (Exception e) {
+                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
+                }
+                try {
+                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
+                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
                     dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
                     System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
                 } catch (Exception e) {
@@ -460,7 +527,7 @@ public class TestPrograms {
         int asmRes = -1;
         try {
             CharToPetsciiConverter.setCurrentEncoding("screencode_mixed");
-            asmRes = KickAssembler65CE02.main2(new String[]{asmFile.getAbsolutePath(), "-log", asmLogFile.getAbsolutePath(), "-o", asmPrgFile.getAbsolutePath(), "-vicesymbols", "-showmem", "-bytedump"});
+            asmRes = KickAssembler65CE02.main2(new String[]{asmFile.getAbsolutePath(), "-log", asmLogFile.getAbsolutePath(), "-o", asmPrgFile.getAbsolutePath(), "-showmem", "-bytedump"});
         } catch (Throwable e) {
             System.err.println("KickAssembler exception: " + e.getMessage());
             e.printStackTrace(System.err);
@@ -505,12 +572,7 @@ public class TestPrograms {
     }
 
     public static File getBinDir() {
-        Path tempDir = ReferenceHelper.getTempDir();
-        File binDir = new File(tempDir.toFile(), "bin");
-        if (!binDir.exists()) {
-            binDir.mkdir();
-        }
-        return binDir;
+        return ReferenceHelper.getTempDir().toFile();
     }
 
     public static File getFragmentCacheDir() {

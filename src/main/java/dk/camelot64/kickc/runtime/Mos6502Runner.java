@@ -258,7 +258,7 @@ public class Mos6502Runner implements Callable<Integer> {
          List<RuntimeWatchFile.Entry> parsed = RuntimeWatchFile.parseWatchFile(watchFile.toPath());
          watchEntries = new ArrayList<>(parsed.size());
          for(RuntimeWatchFile.Entry entry : parsed) {
-            watchEntries.add(entry.withAddress(symbolTable.address(entry.name())));
+            watchEntries.add(entry.withAddress(symbolTable.addressRelaxed(entry.name())));
          }
       } else {
          watchEntries = new ArrayList<>();

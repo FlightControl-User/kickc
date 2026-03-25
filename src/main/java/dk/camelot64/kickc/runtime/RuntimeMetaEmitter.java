@@ -1,11 +1,13 @@
 package dk.camelot64.kickc.runtime;
 
+import dk.camelot64.kickc.asm.AsmFormat;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.values.ConstantInteger;
 import dk.camelot64.kickc.model.values.ConstantString;
+import dk.camelot64.kickc.model.values.ScopeRef;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -19,28 +21,28 @@ public final class RuntimeMetaEmitter {
    private RuntimeMetaEmitter() {
    }
 
-   /** Emit runtime.meta for top-level data fields (excluding procedures/labels). */
+   /** Emit runtime.meta for program data fields (global and local, excluding compiler internals). */
    public static void emit(Program program, Path vsPath, Path metaPath) throws IOException {
       VsSymbolTable symbolTable = VsSymbolTable.parse(vsPath);
       boolean filterByVs = vsPath != null && java.nio.file.Files.exists(vsPath);
       List<RuntimeMetaFile.Entry> entries = new ArrayList<>();
 
-      for(Variable var : program.getScope().getAllVars(false)) {
-         String name = var.getLocalName();
-         if(name == null || name.isBlank()) continue;
-         if(name.startsWith("__") || name.contains("__") || name.contains("#")) continue;
+      for(Variable var : program.getScope().getAllVars(true)) {
+         String localName = var.getLocalName();
+         if(localName == null || localName.isBlank()) continue;
+         if(localName.startsWith("__") || localName.contains("__") || localName.contains("#")) continue;
 
-         // Pointer constants are often fixed-address aliases (eg SCREEN=$0400), not pointer storage.
-         if(var.getType() instanceof SymbolTypePointer && var.getKind() == Variable.Kind.CONSTANT && !var.isArray())
-            continue;
+         String name = AsmFormat.getAsmSymbolName(program, var, ScopeRef.ROOT);
+         if(name == null || name.isBlank()) continue;
+
 
          // When .vs exists, keep only symbols that made it into assembler output.
-         if(filterByVs && symbolTable.address(name) < 0) continue;
+         if(filterByVs && symbolTable.addressRelaxed(name) < 0) continue;
 
          RuntimeWatchFile.WatchType watchType = inferWatchType(var);
          if(watchType == null) continue;
 
-         String cdecl = var.getType() != null ? var.getType().toCDecl(name) : "";
+         String cdecl = var.getType() != null ? var.getType().toCDecl(localName) : "";
          entries.add(new RuntimeMetaFile.Entry(name, watchType, var.getKind().name(), cdecl));
       }
 

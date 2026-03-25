@@ -36,7 +36,7 @@ public final class RuntimeOptionsDefaults {
     * Maximum number of instructions the emulator may execute before it raises a
     * {@link InProcess6502Runtime.StopReason#TIMEOUT} stop.
     */
-   public static final int MAX_INSTRUCTIONS = 2_000_000;
+   public static final int MAX_INSTRUCTIONS = 10_000_000;
 
    // ── Test-framework options ────────────────────────────────────────────────
 
@@ -91,7 +91,8 @@ public final class RuntimeOptionsDefaults {
     * before/after, memory reads and writes).  Disabled by default because it adds
     * overhead and produces large files for long-running programs.
     */
-   public static final boolean TRACE_INSTRUCTIONS = false;
+   public static final boolean TRACE_OFF = false;
+   public static final boolean TRACE_ON = true;
 
    /** Whether to suppress the automatic zero-page and stack sections from the state report. */
    public static final boolean NO_DEFAULT_REGIONS = false;

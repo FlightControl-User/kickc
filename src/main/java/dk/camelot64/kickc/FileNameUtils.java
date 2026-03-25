@@ -82,10 +82,20 @@ public class FileNameUtils {
    }
 
    /**
-    * Format a path as an absolute file URI so IDE terminals can detect clickable hyperlinks.
+    * Format a path for log output. Paths under src/test are printed relative
+    * from that segment (eg. src/test/.target/...), otherwise absolute file URI.
     */
    public static String clickablePath(Path path) {
-      return path.toAbsolutePath().normalize().toUri().toString();
+      Path normalized = path.toAbsolutePath().normalize();
+      String unixPath = adjustPath(normalized.toString());
+      int srcTestPos = unixPath.indexOf("/src/test/");
+      if (srcTestPos >= 0) {
+         return unixPath.substring(srcTestPos + 1);
+      }
+      if (unixPath.endsWith("/src/test")) {
+         return "src/test";
+      }
+      return normalized.toUri().toString();
    }
 
    /**
@@ -93,6 +103,20 @@ public class FileNameUtils {
     */
    public static String clickablePath(File file) {
       return clickablePath(file.toPath());
+   }
+
+   /**
+    * Format as absolute file URI regardless of project-relative display preferences.
+    */
+   public static String clickableAbsolutePath(Path path) {
+      return path.toAbsolutePath().normalize().toUri().toString();
+   }
+
+   /**
+    * Format as absolute file URI regardless of project-relative display preferences.
+    */
+   public static String clickableAbsolutePath(File file) {
+      return clickableAbsolutePath(file.toPath());
    }
 
 

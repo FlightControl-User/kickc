@@ -65,6 +65,31 @@ public final class VsSymbolTable {
    }
 
    /**
+    * Resolve symbol name to address using relaxed scope fallback.
+    *
+    * Tries exact lookup first, then repeatedly strips leading scope qualifiers
+    * separated by '.' (eg main.i -> i) until a match is found.
+    */
+   public int addressRelaxed(String name) {
+      int exact = address(name);
+      if(exact >= 0 || name == null || name.isBlank()) {
+         return exact;
+      }
+      String candidate = name;
+      while(true) {
+         int dot = candidate.indexOf('.');
+         if(dot < 0 || dot + 1 >= candidate.length()) {
+            return -1;
+         }
+         candidate = candidate.substring(dot + 1);
+         int addr = address(candidate);
+         if(addr >= 0) {
+            return addr;
+         }
+      }
+   }
+
+   /**
     * All non-internal data candidate symbols (name does not start with "__"),
     * sorted by address ascending and then name.
     */
