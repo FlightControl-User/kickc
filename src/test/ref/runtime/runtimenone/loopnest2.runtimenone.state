@@ -1,0 +1,40 @@
+=== EXECUTION ===
+instructions : 10000000
+cycles       : 35940948
+stop         : TIMEOUT
+pc           : $083F
+sp           : $F9 (stack not empty!)
+detail       : Instruction budget exceeded
+
+=== Zero Page ($0000-$00FF) ===
+0000:  00 00 01 4F 63 03 64 64  00 00 00 00 00 00 00 00  ...Oc.dd........
+
+=== Stack (sp=$F9) ($01FA-$01FF) ===
+01FA:  27 08 0F 08 03 08  '.....
+
+=== Screen ($0400-$07E7) ===
+ 0: pickc compiler runtime test platform    
+ 1: 38833 bytes free                        
+ 2:                                         
+ 3:                                         
+ 4:                                         
+ 5:                                         
+ 6:                                         
+ 7:                                         
+ 8:                                         
+ 9:                                         
+10:                                         
+11:                                         
+12:                                         
+13:                                         
+14:                                         
+15:                                         
+16:                                         
+17:                                         
+18:                                         
+19:                                         
+20:                                         
+21:                                         
+22:                                         
+23:                                         
+24:                                         

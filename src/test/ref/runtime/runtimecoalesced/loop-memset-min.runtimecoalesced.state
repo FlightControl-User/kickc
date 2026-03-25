@@ -1,0 +1,40 @@
+=== EXECUTION ===
+instructions : 9711
+cycles       : 30672
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+0000:  00 00 E8 07 00 00 00 00  00 00 00 00 00 00 00 00  ................
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+
+=== Screen ($0400-$07E7) ===
+ 0: cccccccccccccccccccccccccccccccccccccccc
+ 1: cccccccccccccccccccccccccccccccccccccccc
+ 2: cccccccccccccccccccccccccccccccccccccccc
+ 3: cccccccccccccccccccccccccccccccccccccccc
+ 4: cccccccccccccccccccccccccccccccccccccccc
+ 5: cccccccccccccccccccccccccccccccccccccccc
+ 6: cccccccccccccccccccccccccccccccccccccccc
+ 7: cccccccccccccccccccccccccccccccccccccccc
+ 8: cccccccccccccccccccccccccccccccccccccccc
+ 9: cccccccccccccccccccccccccccccccccccccccc
+10: cccccccccccccccccccccccccccccccccccccccc
+11: cccccccccccccccccccccccccccccccccccccccc
+12: cccccccccccccccccccccccccccccccccccccccc
+13: cccccccccccccccccccccccccccccccccccccccc
+14: cccccccccccccccccccccccccccccccccccccccc
+15: cccccccccccccccccccccccccccccccccccccccc
+16: cccccccccccccccccccccccccccccccccccccccc
+17: cccccccccccccccccccccccccccccccccccccccc
+18: cccccccccccccccccccccccccccccccccccccccc
+19: cccccccccccccccccccccccccccccccccccccccc
+20: cccccccccccccccccccccccccccccccccccccccc
+21: cccccccccccccccccccccccccccccccccccccccc
+22: cccccccccccccccccccccccccccccccccccccccc
+23: cccccccccccccccccccccccccccccccccccccccc
+24: cccccccccccccccccccccccccccccccccccccccc

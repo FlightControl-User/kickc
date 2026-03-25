@@ -1,11 +1,3 @@
-                try {
-                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
-                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
-                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
-                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
-                } catch (Exception e) {
-                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
-                }
 package dk.camelot64.kickc.test;
 
 import dk.camelot64.kickc.Compiler;
@@ -95,19 +87,11 @@ public class TestPrograms {
                 ? FileNameUtils.clickablePath(fileNames.get(0))
                 : "<no file>";
         System.out.println();
-    /**
-     * Runtime metadata extension used when emitting compiler-generated runtime meta files.
-     */
-    protected String runtimeMetaExtension() {
-        return ".runtime.meta";
-    }
-
-
-    /**
-     * Runtime metadata extension used when emitting compiler-generated runtime meta files.
-     */
-    protected String runtimeMetaExtension() {
-        return ".runtime.meta";
+        verbose("Testing", fileDisplay);
+        String description = compilerModeDescription();
+        if (description != null && !description.isBlank()) {
+            verbose("Testing", "mode " + description);
+        }
     }
 
 
@@ -254,6 +238,8 @@ public class TestPrograms {
         Program program = new Program();
         Compiler compiler = new Compiler(program);
         configureCompiler(compiler);
+        program.getOutputFileManager().setCurrentDir(getBinDir().toPath());
+        program.getOutputFileManager().setOutputDir(getBinDir().toPath());
 
         if (compileLog == null) {
             compileLog = new CompileLog();
@@ -283,22 +269,23 @@ public class TestPrograms {
         program.setTargetPlatform(targetPlatform);
         program.addReservedZps(program.getTargetPlatform().getReservedZps());
         program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
+        Map<String, String> effectiveDefines = new HashMap<>();
+        if (program.getTargetPlatform().getDefines() != null) {
+            effectiveDefines.putAll(program.getTargetPlatform().getDefines());
+        }
+        if (defines != null) {
+            effectiveDefines.putAll(defines);
+        }
+        for (Path file : files) {
+            try {
                 String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
-                Path baseFilePath = Path.of(baseFileName+".c");
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
-                if(objectFilePath.toFile().exists()) {
+                if (objectFilePath.toFile().exists()) {
                     System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
                     objectFilePath.toFile().delete();
                 }
-                compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
-                try {
-                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
-                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
-                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
-                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
-                } catch (Exception e) {
-                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
-                }
+                program.getOutputFileManager().setPrimaryCFile(file);
+                compiler.compile(new ArrayList<>(Collections.singletonList(file)), effectiveDefines);
                 System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());
@@ -365,6 +352,8 @@ public class TestPrograms {
         Program program = new Program();
         Compiler compiler = new Compiler(program);
         configureCompiler(compiler);
+        program.getOutputFileManager().setCurrentDir(getBinDir().toPath());
+        program.getOutputFileManager().setOutputDir(getBinDir().toPath());
         if (compileLog == null) {
             compileLog = new CompileLog();
         }
@@ -397,30 +386,24 @@ public class TestPrograms {
         }
         program.setTargetPlatform(targetPlatform);
         program.addReservedZps(program.getTargetPlatform().getReservedZps());
+        program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
+        Map<String, String> effectiveDefines = new HashMap<>();
+        if (program.getTargetPlatform().getDefines() != null) {
+            effectiveDefines.putAll(program.getTargetPlatform().getDefines());
+        }
+        if (defines != null) {
+            effectiveDefines.putAll(defines);
+        }
+        for (Path file : files) {
+            try {
                 String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
-                Path baseFilePath = Path.of(baseFileName+".c");
                 Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
-                if(objectFilePath.toFile().exists()) {
+                if (objectFilePath.toFile().exists()) {
                     System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
                     objectFilePath.toFile().delete();
                 }
-                compiler.compile(new ArrayList<>(Collections.singletonList(file)), defines);
-                try {
-                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
-                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
-                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
-                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
-                } catch (Exception e) {
-                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
-                }
-                try {
-                    String runtimeBaseName = FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
-                    Path runtimeMetaPath = getBinFile(runtimeBaseName, runtimeMetaExtension()).toPath();
-                    dk.camelot64.kickc.runtime.RuntimeMetaEmitter.emit(program, null, runtimeMetaPath);
-                    System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeMetaPath) + " - (runtime meta)");
-                } catch (Exception e) {
-                    System.err.println("Warning: cannot emit runtime meta for " + baseFileName + ": " + e.getMessage());
-                }
+                program.getOutputFileManager().setPrimaryCFile(file);
+                compiler.compile(new ArrayList<>(Collections.singletonList(file)), effectiveDefines);
                 System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
                 LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                 objectFile.generateObjectFile(program.getAsm());

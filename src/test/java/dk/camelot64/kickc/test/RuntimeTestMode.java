@@ -26,7 +26,7 @@ public interface RuntimeTestMode {
      */
     default String compilerModeDescription() { return null; }
 
-    /** File-name tag prefix used for runtime artifact extensions (state/png/trace). */
+    /** File-name tag prefix used for runtime artifact extensions (state/png/meta/trace). */
     default String runtimeArtifactTag() { return "runtimenone"; }
 }
 

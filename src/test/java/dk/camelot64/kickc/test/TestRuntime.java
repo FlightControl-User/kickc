@@ -1,19 +1,15 @@
-        else if (runtimeExt("meta").equals(extension))  subDir = runtimeModeDir;
-     *   <li>{@code .runtime.meta}   -> {@code runtime/<mode>/}</li>
-    @Override
-    protected String runtimeMetaExtension() {
-        return runtimeExt("meta");
 package dk.camelot64.kickc.test;
 
-
-import java.lang.management.ManagementFactory;
-import java.lang.management.ThreadMXBean;
 import dk.camelot64.kickc.FileNameUtils;
-
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
+import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  * Runtime emulator tests — each source file is its own @Test method.
@@ -40,20 +36,21 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
             java.io.File prgFile,
             java.io.File runtimePngFile,
             java.io.File runtimeStateFile,
-            long runtimeCpuNanos,
-            long runtimeInstructions,
             String runtimeState,
             String[] screenRows,
             long compileMillis,
+            long runtimeMillis,
+            long runtimeCpuNanos,
+            long runtimeInstructions,
+            long runtimeCycles) {
+    }
+
     protected record CompiledRuntimeProgram(
             String cFile,
             String baseFileName,
             java.io.File prgFile,
-            long compileMillis) {
-    }
-
-            long runtimeMillis,
-            long runtimeCycles) {
+            long compileMillis,
+            boolean runnable) {
     }
 
     /** Runtime artifact prefix used for file naming (default: "runtimenone"). */
@@ -66,12 +63,12 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         return "." + runtimeArtifactTag() + "." + kind;
     }
 
+    protected java.io.File runtimeRefFile(String baseFileName, String kind) {
+        return new java.io.File(REF_PATH + "runtime/" + runtimeArtifactTag() + "/" + baseFileName + runtimeExt(kind));
+    }
+
     protected java.io.File runtimeMetricsFile(String baseFileName) {
         return getBinFile(baseFileName, runtimeExt("metrics"));
-
-    @Override
-    protected String runtimeMetaExtension() {
-        return runtimeExt("meta");
     }
 
     @Override
@@ -103,7 +100,6 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
      *   <li>{@code .prg}            -> {@code asm/}</li>
      *   <li>{@code .log}            -> {@code log/}</li>
      *   <li>{@code .runtime.png}    -> {@code runtime/<mode>/}</li>
-     *   <li>{@code .runtime.meta}   -> {@code runtime/<mode>/}</li>
      *   <li>{@code .runtime.trace}  -> {@code runtime/<mode>/}</li>
      * </ul>
      * Example: for {@code baseFileName = "examples/rt/eightqueens"} and
@@ -119,7 +115,6 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         else if (".prg".equals(extension))           subDir = "asm";
         else if (".log".equals(extension))           subDir = "log";
         else if (runtimeExt("png").equals(extension))   subDir = runtimeModeDir;
-        else if (runtimeExt("meta").equals(extension))  subDir = runtimeModeDir;
         else if (runtimeExt("trace").equals(extension)) subDir = runtimeModeDir;
         if (subDir != null) {
             int lastSep = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
@@ -391,6 +386,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                         "PNG screen output does not match reference for " + cFile
                         + "\n  ref: " + FileNameUtils.clickablePath(refPngFile)
                         + "\n  act: " + FileNameUtils.clickablePath(runtimePngFile));
+            else
+                verbose("Equal", FileNameUtils.clickablePath(runtimePngFile));
         } else {
             verbose("Skipping", FileNameUtils.clickablePath(refPngFile) + " (missing reference)");
         }
@@ -406,7 +403,7 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 failWithMessageOnly(
                         "Runtime state does not match reference for " + cFile + "\n" + diff);
             } else {
-                verbose("Matching", FileNameUtils.clickablePath(runtimeStateFile));
+                verbose("Equal", FileNameUtils.clickablePath(runtimeStateFile));
             }
         } else {
             verbose("Skipping", FileNameUtils.clickablePath(refStateFile) + " (missing reference)");
@@ -418,6 +415,16 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         java.io.File targetRuntimeModeDir = new java.io.File(getBinDir(), "runtime/" + runtimeArtifactTag());
         java.io.File refRuntimeModeDir = new java.io.File(REF_PATH + "runtime/" + runtimeArtifactTag());
         verbose("Using", "target dir " + FileNameUtils.clickableAbsolutePath(targetRuntimeModeDir));
+        verbose("Using", "ref dir " + FileNameUtils.clickableAbsolutePath(refRuntimeModeDir));
+    }
+
+    @Override
+    protected void logTestingFileWithCompileMode(ArrayList<java.nio.file.Path> fileNames) {
+        super.logTestingFileWithCompileMode(fileNames);
+        logRuntimeModeFoldersVerbose();
+    }
+
+    protected RuntimeArtifacts compileAndRunArtifacts(String cFile, RuntimeOptions options) throws Exception {
         CompiledRuntimeProgram compiled = compileRuntimeProgram(cFile, options);
         if (compiled == null) {
             return null;
@@ -426,14 +433,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     }
 
     protected CompiledRuntimeProgram compileRuntimeProgram(String cFile, RuntimeOptions options) throws Exception {
-        verbose("Using", "ref dir " + FileNameUtils.clickableAbsolutePath(refRuntimeModeDir));
-    }
-
-    protected RuntimeArtifacts compileAndRunArtifacts(String cFile, RuntimeOptions options) throws Exception {
         String platformName = options.isIllegalOpcodes() ? "rtx" : "rt";
         String platformFile = platformName + ".tgt";
-
-        logRuntimeModeFoldersVerbose();
 
         // Compile with the chosen platform
         ArrayList<java.nio.file.Path> makeFiles = new ArrayList<>();
@@ -450,7 +451,13 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         String baseFileName = cFile.substring(0, cFile.lastIndexOf('.'));
         java.io.File prgFile = getBinFile(baseFileName, ".prg");
         if (!prgFile.exists() || prgFile.length() == 0) {
-        return new CompiledRuntimeProgram(cFile, baseFileName, prgFile, compileMillis);
+            java.io.File fallbackPrgFile = super.getBinFile(baseFileName, ".prg");
+            if (fallbackPrgFile.exists() && fallbackPrgFile.length() > 0) {
+                prgFile = fallbackPrgFile;
+            }
+        }
+        boolean runnable = prgFile.exists() && prgFile.length() > 0;
+        return new CompiledRuntimeProgram(cFile, baseFileName, prgFile, compileMillis, runnable);
     }
 
     protected RuntimeArtifacts runRuntimeProgram(CompiledRuntimeProgram compiled, RuntimeOptions options) throws Exception {
@@ -459,6 +466,7 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         java.io.File prgFile = compiled.prgFile();
         long compileMillis = compiled.compileMillis();
 
+        if (!compiled.runnable()) {
             System.err.println("Skipping runtime test for " + FileNameUtils.clickablePath(prgFile) + ": .prg not found or empty.");
             return null;
         }
@@ -474,6 +482,10 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         runtime.resetTo(loadedPrg.startAddress());
         writeBootScreen(runtime.getMemory(), prg);
         if (options.getClockSpeedKhz() > 0)
+            runtime.setClockSpeedKhz(options.getClockSpeedKhz());
+        if (options.isTraceInstructions())
+            runtime.setTraceEnabled(true);
+        dk.camelot64.kickc.runtime.InProcess6502Runtime.ExecutionResult result;
         ThreadMXBean threadMXBean = ManagementFactory.getThreadMXBean();
         long runtimeCpuStart = -1L;
         if (threadMXBean.isCurrentThreadCpuTimeSupported()) {
@@ -488,10 +500,6 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 runtimeCpuStart = threadMXBean.getCurrentThreadCpuTime();
             }
         }
-            runtime.setClockSpeedKhz(options.getClockSpeedKhz());
-        if (options.isTraceInstructions())
-            runtime.setTraceEnabled(true);
-        dk.camelot64.kickc.runtime.InProcess6502Runtime.ExecutionResult result;
         long runtimeStartNs = System.nanoTime();
         if (options.isShowScreen()) {
             result = dk.camelot64.kickc.runtime.C64ScreenViewer.runInteractive(
@@ -501,6 +509,10 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                     options.getScreenScale(),
                     options.getAutoCloseMs(),
                     "TestRuntime – " + cFile);
+        } else {
+            result = runtime.runUntilStop(options.getMaxInstructions());
+        }
+        long runtimeMillis = (System.nanoTime() - runtimeStartNs) / 1_000_000L;
         long runtimeCpuNanos = -1L;
         if (runtimeCpuStart >= 0L) {
             long runtimeCpuEnd = threadMXBean.getCurrentThreadCpuTime();
@@ -508,10 +520,6 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 runtimeCpuNanos = runtimeCpuEnd - runtimeCpuStart;
             }
         }
-        } else {
-            result = runtime.runUntilStop(options.getMaxInstructions());
-        }
-        long runtimeMillis = (System.nanoTime() - runtimeStartNs) / 1_000_000L;
 
         // Verify stop reason
         dk.camelot64.kickc.runtime.InProcess6502Runtime.StopReason stopReason = result.stopReason();
@@ -536,6 +544,10 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         String runtimeState = buildRuntimeState(result, runtime.getMemory(), options.getExtraRegions());
         java.io.File runtimeStateFile = getBinFile(baseFileName, runtimeExt("state"));
         try (java.io.FileWriter w = new java.io.FileWriter(runtimeStateFile)) {
+            w.write(runtimeState);
+        }
+        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeStateFile) + " - (runtime state)");
+
         // ── Write per-program runtime metrics snapshot ──────────────────────
         long runtimeInstructions = result.executedInstructions();
         java.io.File metricsFile = runtimeMetricsFile(baseFileName);
@@ -558,10 +570,6 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         }
         System.out.println("Writing     " + FileNameUtils.clickablePath(metricsFile) + " - (runtime metrics)");
 
-            w.write(runtimeState);
-        }
-        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeStateFile) + " - (runtime state)");
-
         // ── Write instruction trace (only when explicitly requested) ──────────
         if (options.isTraceInstructions()) {
             java.util.List<String> traceLines = runtime.getTraceLog();
@@ -580,12 +588,12 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 prgFile,
                 runtimePngFile,
                 runtimeStateFile,
-                runtimeCpuNanos,
-                runtimeInstructions,
                 runtimeState,
                 screenRows,
                 compileMillis,
                 runtimeMillis,
+                runtimeCpuNanos,
+                runtimeInstructions,
                 result.cycles());
     }
 
