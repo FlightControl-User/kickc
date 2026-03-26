@@ -233,6 +233,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       if(conflictSummary == null) {
          return false;
       }
+      RegisterUpliftStatementMemoization memoization = program.getRegisterUpliftStatementMemoization();
+      RegisterUpliftInstrumentation instrumentation = program.getRegisterUpliftInstrumentation();
       Collection<RegisterUpliftLocalConflictSummary.StatementSummary> summaries;
       if(scope != null && !ScopeRef.ROOT.equals(scope)) {
          Set<ScopeRef> scopes = new LinkedHashSet<>();
@@ -243,15 +245,27 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          summaries = conflictSummary.getAllSummaries();
       }
       for(RegisterUpliftLocalConflictSummary.StatementSummary summary : summaries) {
-         if(summary.getAlwaysClobberedRegisters().isEmpty()) {
-            continue;
+         Set<Registers.Register> clobberedRegisters = summary.getAlwaysClobberedRegisters();
+         Set<LiveRangeEquivalenceClass> keyClasses = new LinkedHashSet<>(summary.getReferencedClasses());
+         keyClasses.addAll(summary.getAssignedClasses());
+         keyClasses.addAll(summary.getAliveClasses());
+         RegisterUpliftStatementMemoization.Key key = RegisterUpliftStatementMemoization.buildKey(summary.getStatementIndex(), keyClasses, program);
+         RegisterUpliftStatementMemoization.Result memoized = memoization.get(key);
+         if(memoized != null) {
+            instrumentation.recordStatementMemoHit();
+            if(!memoized.isMissingFragment()) {
+               clobberedRegisters = memoized.getClobberedRegisters();
+            }
+         } else {
+            instrumentation.recordStatementMemoMiss();
          }
+         if(clobberedRegisters.isEmpty()) continue;
          for(LiveRangeEquivalenceClass aliveClass : summary.getAliveClasses()) {
             if(summary.getAssignedClasses().contains(aliveClass)) {
                continue;
             }
             Registers.Register register = aliveClass.getRegister();
-            if(register != null && summary.getAlwaysClobberedRegisters().contains(register)) {
+            if(register != null && clobberedRegisters.contains(register)) {
                return true;
             }
          }

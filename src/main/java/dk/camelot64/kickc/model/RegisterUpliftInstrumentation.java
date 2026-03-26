@@ -25,6 +25,8 @@ public class RegisterUpliftInstrumentation {
    private long optimisticBoundRejections;
    private long missingFragmentRejections;
    private long clobberRejections;
+   private long statementMemoHits;
+   private long statementMemoMisses;
 
    private long allocationResetNanos;
    private long snapshotRestorations;
@@ -58,6 +60,8 @@ public class RegisterUpliftInstrumentation {
       optimisticBoundRejections = 0L;
       missingFragmentRejections = 0L;
       clobberRejections = 0L;
+      statementMemoHits = 0L;
+      statementMemoMisses = 0L;
       allocationResetNanos = 0L;
       snapshotRestorations = 0L;
       overlapCheckNanos = 0L;
@@ -148,6 +152,14 @@ public class RegisterUpliftInstrumentation {
       this.clobberRejections++;
    }
 
+   public void recordStatementMemoHit() {
+      this.statementMemoHits++;
+   }
+
+   public void recordStatementMemoMiss() {
+      this.statementMemoMisses++;
+   }
+
    public void recordScopeResult(ScopeRef scopeRef, long testedCombinations, long acceptedCombinations, Integer bestScore, long elapsedNanos, boolean limited, boolean earlyStopped) {
       scopeInvocations++;
       scopeEvaluationNanos += elapsedNanos;
@@ -189,6 +201,8 @@ public class RegisterUpliftInstrumentation {
       out.append("Rejected optimistic bound    : ").append(optimisticBoundRejections).append("\n");
       out.append("Rejected missing fragment    : ").append(missingFragmentRejections).append("\n");
       out.append("Rejected clobber             : ").append(clobberRejections).append("\n");
+      out.append("Statement memo hits          : ").append(statementMemoHits).append("\n");
+      out.append("Statement memo misses        : ").append(statementMemoMisses).append("\n");
       out.append("Allocation reset time        : ").append(formatMillis(allocationResetNanos)).append("\n");
       out.append("Snapshot restorations        : ").append(snapshotRestorations).append("\n");
       out.append("Overlap check time           : ").append(formatMillis(overlapCheckNanos)).append("\n");

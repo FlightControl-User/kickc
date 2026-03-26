@@ -98,10 +98,13 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
             // Generate all combinations of potential register allocations for the referenced equivalence classes
             // one statement has so few references that all combinations wont explode
             RegisterCombinationIterator combinationIterator = registerPotentials.getAllCombinations(referencedClasses);
+            Set<LiveRangeEquivalenceClass> memoizationKeyClasses = new LinkedHashSet<>(referencedClasses);
+            memoizationKeyClasses.addAll(assignedClasses);
+            memoizationKeyClasses.addAll(aliveClasses);
 
             // For each combination generate the ASM and examine the clobber of all alive variables
             // Find the registers clobbered by all combinations!
-            Set<Registers.Register> alwaysClobbered = findAlwaysClobberedRegisters(block, statement, combinationIterator);
+            Set<Registers.Register> alwaysClobbered = findAlwaysClobberedRegisters(block, statement, combinationIterator, memoizationKeyClasses);
             localConflictSummary.addStatementSummary(
                   block.getScope(),
                   statement.getIndex(),
@@ -160,7 +163,11 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
     * @param combinations The regsiter combinations to test
     * @return A set with registers that are clobbered by all different register assignments in the combination
     */
-   private Set<Registers.Register> findAlwaysClobberedRegisters(Graph.Block block, Statement statement, RegisterCombinationIterator combinations) {
+   private Set<Registers.Register> findAlwaysClobberedRegisters(
+         Graph.Block block,
+         Statement statement,
+         RegisterCombinationIterator combinations,
+         Set<LiveRangeEquivalenceClass> memoizationKeyClasses) {
 
       // Initially assume all registers are always clobbered
       Set<Registers.Register> alwaysClobbered = new LinkedHashSet<>();
@@ -171,6 +178,8 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
          alwaysClobbered.add(Registers.getRegisterZ());
 
       Set<String> unknownFragments = new LinkedHashSet<>();
+      RegisterUpliftStatementMemoization memoization = getProgram().getRegisterUpliftStatementMemoization();
+      RegisterUpliftInstrumentation instrumentation = getProgram().getRegisterUpliftInstrumentation();
 
       while(combinations.hasNext()) {
          RegisterCombination combination = combinations.next();
@@ -178,6 +187,22 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
          new Pass4RegistersFinalize(getProgram()).allocate(false, false);
          // Apply the combination
          combination.allocate(getProgram());
+         RegisterUpliftStatementMemoization.Key memoizationKey =
+               RegisterUpliftStatementMemoization.buildKey(statement.getIndex(), memoizationKeyClasses, getProgram());
+         RegisterUpliftStatementMemoization.Result memoized = memoization.get(memoizationKey);
+         if(memoized != null) {
+            instrumentation.recordStatementMemoHit();
+            if(memoized.isMissingFragment()) {
+               unknownFragments.add(memoized.getMissingFragmentSignature());
+               continue;
+            }
+            alwaysClobbered.removeIf(alwaysClobberRegister -> !memoized.getClobberedRegisters().contains(alwaysClobberRegister));
+            if(alwaysClobbered.isEmpty()) {
+               break;
+            }
+            continue;
+         }
+         instrumentation.recordStatementMemoMiss();
          // Generate ASM
          AsmProgram asm = new AsmProgram(getProgram().getTargetCpu());
          asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(getProgram(), false));
@@ -185,6 +210,7 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
             (new Pass4CodeGeneration(getProgram(), false, false)).generateStatementAsm(asm, block, statement, false);
          } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
             unknownFragments.add(e.getFragmentSignature());
+            memoization.put(memoizationKey, RegisterUpliftStatementMemoization.missingFragment(e.getFragmentSignature()));
             StringBuilder msg = new StringBuilder();
             msg.append("Potential register analysis " + statement);
             msg.append(" missing fragment " + e.getFragmentSignature());
@@ -194,6 +220,7 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
          }
          CpuClobber clobber = asm.getClobber();
          Collection<Registers.Register> clobberRegisters = Pass4AssertNoCpuClobber.getClobberRegisters(clobber);
+         memoization.put(memoizationKey, RegisterUpliftStatementMemoization.clobber(clobberRegisters));
          alwaysClobbered.removeIf(alwaysClobberRegister -> !clobberRegisters.contains(alwaysClobberRegister));
          if(alwaysClobbered.isEmpty()) {
             // No register is always clobbered - abort combination search

@@ -147,6 +147,10 @@ public class Program {
      */
     private RegisterUpliftLocalConflictSummary registerUpliftLocalConflictSummary;
     /**
+     * Statement-local uplift memoization cache (keyed by statement + local allocation pattern). PASS 4 (DYNAMIC)
+     */
+    private RegisterUpliftStatementMemoization registerUpliftStatementMemoization;
+    /**
      * Precomputed index from scope to the blocks in that scope.
      * Reused across all scoped overlap checks during uplift to avoid full block iteration. PASS 4 (CACHED ON-DEMAND)
      */
@@ -269,6 +273,7 @@ public class Program {
         this.asmExportLibrary = null;
         this.registerUpliftInstrumentation = null;
         this.registerUpliftLocalConflictSummary = null;
+        this.registerUpliftStatementMemoization = null;
         this.blocksByScopeCache = null;
     }
 
@@ -298,6 +303,7 @@ public class Program {
         this.registerUpliftProgram = null;
         this.registerUpliftInstrumentation = null;
         this.registerUpliftLocalConflictSummary = null;
+        this.registerUpliftStatementMemoization = null;
         this.blocksByScopeCache = null;
     }
 
@@ -697,6 +703,12 @@ public class Program {
 
     public void setRegisterUpliftLocalConflictSummary(RegisterUpliftLocalConflictSummary registerUpliftLocalConflictSummary) {
         this.registerUpliftLocalConflictSummary = registerUpliftLocalConflictSummary;
+    }
+
+    public RegisterUpliftStatementMemoization getRegisterUpliftStatementMemoization() {
+        if(registerUpliftStatementMemoization == null)
+            this.registerUpliftStatementMemoization = new RegisterUpliftStatementMemoization();
+        return registerUpliftStatementMemoization;
     }
 
     /**
