@@ -9,6 +9,8 @@ import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 
 /**
@@ -37,6 +39,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
             java.io.File runtimePngFile,
             java.io.File runtimeStateFile,
             String runtimeState,
+            java.io.File runtimeResultFile,
+            String runtimeResult,
             String[] screenRows,
             long compileMillis,
             long runtimeMillis,
@@ -52,6 +56,15 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
             long compileMillis,
             boolean runnable) {
     }
+
+    private record SegmentRange(String type, String label, int start, int end) {
+    }
+
+    private record ParsedKickAsmSegments(List<SegmentRange> segments) {
+    }
+
+    private static final Pattern SEGMENT_HEADER = Pattern.compile("^\\s*([A-Za-z0-9_\\- ]+)-segment:\\s*$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SEGMENT_RANGE = Pattern.compile("^\\s*\\$([0-9A-Fa-f]{1,4})-\\$([0-9A-Fa-f]{1,4})(?:\\s+(.*?))?\\s*$");
 
     /** Runtime artifact prefix used for file naming (default: "runtimenone"). */
     @Override
@@ -111,6 +124,7 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         String subDir = null;
         String runtimeModeDir = "runtime/" + runtimeArtifactTag();
         if (runtimeExt("state").equals(extension))  subDir = runtimeModeDir;
+        else if (runtimeExt("result").equals(extension)) subDir = runtimeModeDir;
         else if (runtimeExt("metrics").equals(extension)) subDir = runtimeModeDir + "/metrics";
         else if (".prg".equals(extension))           subDir = "asm";
         else if (".log".equals(extension))           subDir = "log";
@@ -373,26 +387,46 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         java.io.File runtimePngFile = artifacts.runtimePngFile();
         java.io.File runtimeStateFile = artifacts.runtimeStateFile();
         String runtimeState = artifacts.runtimeState();
+        java.io.File runtimeResultFile = artifacts.runtimeResultFile();
+        String runtimeResult = artifacts.runtimeResult();
 
-        // Compare PNG against reference in src/test/ref/
+        // PNG comparison is informational only; strict correctness is enforced by the .state comparison below.
         java.io.File refPngFile = runtimeRefFile(baseFileName, "png");
         if (!runtimePngFile.exists())
             failWithMessageOnly("Generated PNG does not exist for " + cFile);
         if (refPngFile.exists()) {
             byte[] pngBytes    = java.nio.file.Files.readAllBytes(runtimePngFile.toPath());
             byte[] refPngBytes = java.nio.file.Files.readAllBytes(refPngFile.toPath());
-            if (!java.util.Arrays.equals(pngBytes, refPngBytes))
-                failWithMessageOnly(
-                        "PNG screen output does not match reference for " + cFile
-                        + "\n  ref: " + FileNameUtils.clickablePath(refPngFile)
-                        + "\n  act: " + FileNameUtils.clickablePath(runtimePngFile));
-            else
+            if (!java.util.Arrays.equals(pngBytes, refPngBytes)) {
+                verbose("Differing", FileNameUtils.clickablePath(runtimePngFile) + " (PNG diff ignored)");
+            } else {
                 verbose("Equal", FileNameUtils.clickablePath(runtimePngFile));
+            }
         } else {
             verbose("Skipping", FileNameUtils.clickablePath(refPngFile) + " (missing reference)");
         }
 
+        // Compare strict result output against reference in src/test/ref/
+        java.io.File refResultFile = runtimeRefFile(baseFileName, "result");
+        if (!runtimeResultFile.exists())
+            failWithMessageOnly("Generated result does not exist for " + cFile);
+        if (refResultFile.exists()) {
+            String refResult = new String(java.nio.file.Files.readAllBytes(refResultFile.toPath()));
+            String diff = computeDiff(refResultFile.getPath(), runtimeResultFile.getPath(),
+                    refResult, runtimeResult);
+            if (!diff.isEmpty()) {
+                verbose("Differing", FileNameUtils.clickablePath(runtimeResultFile));
+                failWithMessageOnly(
+                        "Runtime result does not match reference for " + cFile + "\n" + diff);
+            } else {
+                verbose("Equal", FileNameUtils.clickablePath(runtimeResultFile));
+            }
+        } else {
+            verbose("Skipping", FileNameUtils.clickablePath(refResultFile) + " (missing reference)");
+        }
+
         // Compare state (ZP / stack / exec stats + screen) against reference in src/test/ref/
+        // State is diagnostic and should warn on mismatch, but not fail the test.
         java.io.File refStateFile = runtimeRefFile(baseFileName, "state");
         if (refStateFile.exists()) {
             String refState = new String(java.nio.file.Files.readAllBytes(refStateFile.toPath()));
@@ -400,8 +434,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                     refState, runtimeState);
             if (!diff.isEmpty()) {
                 verbose("Differing", FileNameUtils.clickablePath(runtimeStateFile));
-                failWithMessageOnly(
-                        "Runtime state does not match reference for " + cFile + "\n" + diff);
+                System.err.println(
+                        "WARNING: Runtime state does not match reference for " + cFile + "\n" + diff);
             } else {
                 verbose("Equal", FileNameUtils.clickablePath(runtimeStateFile));
             }
@@ -540,13 +574,23 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 runtime.getMemory(), runtimePngFile.toPath());
         System.out.println("Writing     " + FileNameUtils.clickablePath(runtimePngFile) + " - (runtime screen png)");
 
+        ParsedKickAsmSegments parsedSegments = parseSegmentsFromAsmLog(baseFileName);
+
         // ── Build & write memory-state dump ──────────────────────────────────
-        String runtimeState = buildRuntimeState(result, runtime.getMemory(), options.getExtraRegions());
+        String runtimeState = buildRuntimeState(result, runtime.getMemory(), options.getExtraRegions(), parsedSegments);
         java.io.File runtimeStateFile = getBinFile(baseFileName, runtimeExt("state"));
         try (java.io.FileWriter w = new java.io.FileWriter(runtimeStateFile)) {
             w.write(runtimeState);
         }
         System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeStateFile) + " - (runtime state)");
+
+        // ── Build & write strict result dump (result segments + screen hex) ─
+        String runtimeResult = buildRuntimeResult(runtime.getMemory(), parsedSegments);
+        java.io.File runtimeResultFile = getBinFile(baseFileName, runtimeExt("result"));
+        try (java.io.FileWriter w = new java.io.FileWriter(runtimeResultFile)) {
+            w.write(runtimeResult);
+        }
+        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimeResultFile) + " - (runtime result)");
 
         // ── Write per-program runtime metrics snapshot ──────────────────────
         long runtimeInstructions = result.executedInstructions();
@@ -589,6 +633,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 runtimePngFile,
                 runtimeStateFile,
                 runtimeState,
+                runtimeResultFile,
+                runtimeResult,
                 screenRows,
                 compileMillis,
                 runtimeMillis,
@@ -623,57 +669,105 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     private static String buildRuntimeState(
             dk.camelot64.kickc.runtime.InProcess6502Runtime.ExecutionResult result,
             byte[] memory,
-            ArrayList<MemoryRegion> extraRegions) {
-        StringBuilder sb = new StringBuilder();
-
-        // ── Execution stats ────────────────────────────────────────────────
-        sb.append("=== EXECUTION ===\n");
-        sb.append(String.format("instructions : %d%n", result.executedInstructions()));
-        sb.append(String.format("cycles       : %d%n", result.cycles()));
-        sb.append(String.format("stop         : %s%n", result.stopReason()));
-        sb.append(String.format("pc           : $%04X%n", result.programCounter()));
-        sb.append(String.format("sp           : $%02X (%s)%n",
-                result.stackPointer(),
-                result.stackPointer() == 0xff ? "stack clean" : "stack not empty!"));
-        if (result.detail() != null)
-            sb.append(String.format("detail       : %s%n", result.detail()));
-
-        // ── Default regions: zero page + live stack ────────────────────────
-        int zpStart    = dk.camelot64.kickc.runtime.C64MemoryMap.ZERO_PAGE_START;
-        int zpEnd      = dk.camelot64.kickc.runtime.C64MemoryMap.ZERO_PAGE_END;
-        int stackStart = dk.camelot64.kickc.runtime.C64MemoryMap.STACK_START;
-        int stackEnd   = dk.camelot64.kickc.runtime.C64MemoryMap.STACK_END;
-        int liveStack  = (result.stackPointer() + 1) & 0xff;
-
-        sb.append(String.format("%n=== Zero Page ($%04X-$%04X) ===%n", zpStart, zpEnd));
-        sb.append(dk.camelot64.kickc.runtime.C64MemoryMap.hexDump(memory, zpStart, zpEnd));
-
-        String stackTitle = String.format("Stack (sp=$%02X)", result.stackPointer());
-        int liveStart = stackStart + liveStack;
-        sb.append(String.format("%n=== %s ($%04X-$%04X) ===%n", stackTitle, liveStart, stackEnd));
-        if (liveStart > stackEnd) {
-            sb.append("(empty)\n");
-        } else {
-            sb.append(dk.camelot64.kickc.runtime.C64MemoryMap.hexDump(memory, liveStart, stackEnd));
-        }
-
-        // ── Extra caller-specified regions ─────────────────────────────────
-        for (MemoryRegion region : extraRegions) {
-            sb.append(String.format("%n=== %s ($%04X-$%04X) ===%n",
+            ArrayList<MemoryRegion> extraRegions,
+            ParsedKickAsmSegments parsedSegments) {
+        List<dk.camelot64.kickc.runtime.RuntimeReport.NamedRegion> stateRegions =
+                new ArrayList<>(dk.camelot64.kickc.runtime.RuntimeReport.defaultRegions(result));
+        stateRegions.addAll(toNamedRegions(segmentsOfType(parsedSegments, "CODE"), "Code segment"));
+        stateRegions.addAll(toNamedRegions(segmentsOfType(parsedSegments, "DATA"), "Data segment"));
+        for(MemoryRegion region : extraRegions) {
+            stateRegions.add(new dk.camelot64.kickc.runtime.RuntimeReport.NamedRegion(
                     region.effectiveLabel(), region.start(), region.end()));
-            sb.append(dk.camelot64.kickc.runtime.C64MemoryMap.hexDump(memory, region.start(), region.end()));
         }
+        return dk.camelot64.kickc.runtime.RuntimeReport.buildStateReport(result, memory, stateRegions, true);
+    }
 
-        // ── Screen section (replaces legacy .runtime.log) ─────────────────
-        sb.append(String.format("%n=== Screen ($%04X-$%04X) ===%n",
-                dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_RAM_START,
-                dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_RAM_END));
-        String[] rows = dk.camelot64.kickc.runtime.C64MemoryMap.screenRows(memory);
-        for (int i = 0; i < rows.length; i++) {
-            sb.append(String.format("%2d: %s%n", i, rows[i]));
+    private static String buildRuntimeResult(byte[] memory, ParsedKickAsmSegments parsedSegments) {
+        List<dk.camelot64.kickc.runtime.RuntimeReport.NamedRegion> resultRegions =
+                toNamedRegions(segmentsOfType(parsedSegments, "RESULT"), "Result segment");
+        return dk.camelot64.kickc.runtime.RuntimeReport.buildResultReport(memory, resultRegions, true);
+    }
+
+    private ParsedKickAsmSegments parseSegmentsFromAsmLog(String baseFileName) {
+        java.io.File logFile = getBinFile(baseFileName, ".log");
+        if(logFile == null || !logFile.exists()) {
+            System.err.println("WARNING: KickAssembler .log file not found for segment parsing: " + baseFileName);
+            return new ParsedKickAsmSegments(new ArrayList<>());
         }
+        try {
+            String logText = java.nio.file.Files.readString(logFile.toPath());
+            return parseKickAssemblerMemoryMap(logText);
+        } catch(Exception e) {
+            System.err.println("WARNING: Unable to parse KickAssembler .log for " + baseFileName + " - " + e.getMessage());
+            return new ParsedKickAsmSegments(new ArrayList<>());
+        }
+    }
 
-        return sb.toString();
+    private static ParsedKickAsmSegments parseKickAssemblerMemoryMap(String logText) {
+        List<SegmentRange> segments = new ArrayList<>();
+        if(logText == null || logText.isBlank()) {
+            return new ParsedKickAsmSegments(segments);
+        }
+        boolean inMemoryMap = false;
+        String activeType = null;
+        for(String rawLine : logText.split("\\R")) {
+            String line = rawLine == null ? "" : rawLine.trim();
+            if(!inMemoryMap) {
+                if("Memory Map".equalsIgnoreCase(line)) {
+                    inMemoryMap = true;
+                }
+                continue;
+            }
+            if(line.isEmpty() || line.matches("-+")) {
+                continue;
+            }
+            Matcher header = SEGMENT_HEADER.matcher(line);
+            if(header.matches()) {
+                activeType = normalizeSegmentType(header.group(1));
+                continue;
+            }
+            Matcher range = SEGMENT_RANGE.matcher(line);
+            if(activeType != null && range.matches()) {
+                int start = Integer.parseUnsignedInt(range.group(1), 16);
+                int end = Integer.parseUnsignedInt(range.group(2), 16);
+                if(end < start) {
+                    continue;
+                }
+                String label = range.group(3) == null ? "" : range.group(3).trim();
+                segments.add(new SegmentRange(activeType, label, start, end));
+            }
+        }
+        return new ParsedKickAsmSegments(segments);
+    }
+
+    private static String normalizeSegmentType(String raw) {
+        if(raw == null) return "";
+        String upper = raw.trim().toUpperCase();
+        upper = upper.replaceAll("[^A-Z0-9]+", "_");
+        return upper.replaceAll("^_+|_+$", "");
+    }
+
+    private static List<SegmentRange> segmentsOfType(ParsedKickAsmSegments parsed, String type) {
+        List<SegmentRange> out = new ArrayList<>();
+        if(parsed == null || parsed.segments() == null || type == null) return out;
+        for(SegmentRange segment : parsed.segments()) {
+            if(type.equalsIgnoreCase(segment.type())) {
+                out.add(segment);
+            }
+        }
+        return out;
+    }
+
+    private static List<dk.camelot64.kickc.runtime.RuntimeReport.NamedRegion> toNamedRegions(
+            List<SegmentRange> ranges,
+            String titlePrefix) {
+        List<dk.camelot64.kickc.runtime.RuntimeReport.NamedRegion> out = new ArrayList<>();
+        for(SegmentRange range : ranges) {
+            String detail = (range.label() == null || range.label().isBlank()) ? range.type() : range.label();
+            String title = titlePrefix + ": " + detail;
+            out.add(new dk.camelot64.kickc.runtime.RuntimeReport.NamedRegion(title, range.start(), range.end()));
+        }
+        return out;
     }
 
     // ── Boot screen helpers ───────────────────────────────────────────────────

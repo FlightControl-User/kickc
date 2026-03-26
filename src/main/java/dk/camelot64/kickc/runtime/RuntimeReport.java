@@ -133,6 +133,43 @@ public final class RuntimeReport {
       return sb.toString();
    }
 
+   /**
+    * Build a strict result report containing selected memory regions as hex dumps.
+    * Intended for pass/fail artifact comparison (.runtime.result).
+    *
+    * @param memory           the full 64 KB memory array after execution
+    * @param resultRegions    ordered list of result regions to dump
+    * @param includeScreenHex when true append full screen RAM as hex dump
+    * @return formatted result report text
+    */
+   public static String buildResultReport(
+         byte[] memory,
+         List<NamedRegion> resultRegions,
+         boolean includeScreenHex) {
+      StringBuilder sb = new StringBuilder();
+
+      for(NamedRegion region : resultRegions) {
+         sb.append(region.header()).append('\n');
+         if(region.start() > region.end()) {
+            sb.append("(empty)\n");
+         } else {
+            sb.append(C64MemoryMap.hexDump(memory, region.start(), region.end()));
+         }
+         sb.append('\n');
+      }
+
+      if(includeScreenHex) {
+         NamedRegion screen = new NamedRegion(
+               "Screen Hex",
+               C64MemoryMap.SCREEN_RAM_START,
+               C64MemoryMap.SCREEN_RAM_END);
+         sb.append(screen.header()).append('\n');
+         sb.append(C64MemoryMap.hexDump(memory, screen.start(), screen.end()));
+      }
+
+      return sb.toString();
+   }
+
    // ── Spec parser ───────────────────────────────────────────────────────────
 
    /**
