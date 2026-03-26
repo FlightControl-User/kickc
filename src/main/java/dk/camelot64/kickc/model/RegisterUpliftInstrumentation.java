@@ -27,6 +27,7 @@ public class RegisterUpliftInstrumentation {
    private long clobberRejections;
 
    private long allocationResetNanos;
+   private long snapshotRestorations;
    private long overlapCheckNanos;
    private long localPrecheckNanos;
    private long optimisticBoundNanos;
@@ -58,6 +59,7 @@ public class RegisterUpliftInstrumentation {
       missingFragmentRejections = 0L;
       clobberRejections = 0L;
       allocationResetNanos = 0L;
+      snapshotRestorations = 0L;
       overlapCheckNanos = 0L;
       localPrecheckNanos = 0L;
       optimisticBoundNanos = 0L;
@@ -104,6 +106,10 @@ public class RegisterUpliftInstrumentation {
       this.localPrecheckNanos += localPrecheckNanos;
       this.codeGenerationNanos += codeGenerationNanos;
       this.clobberCheckNanos += clobberCheckNanos;
+   }
+
+   public void recordSnapshotRestoration() {
+      this.snapshotRestorations++;
    }
 
    public void addScoreTime(long scoreCalculationNanos) {
@@ -184,6 +190,7 @@ public class RegisterUpliftInstrumentation {
       out.append("Rejected missing fragment    : ").append(missingFragmentRejections).append("\n");
       out.append("Rejected clobber             : ").append(clobberRejections).append("\n");
       out.append("Allocation reset time        : ").append(formatMillis(allocationResetNanos)).append("\n");
+      out.append("Snapshot restorations        : ").append(snapshotRestorations).append("\n");
       out.append("Overlap check time           : ").append(formatMillis(overlapCheckNanos)).append("\n");
       out.append("Local precheck time          : ").append(formatMillis(localPrecheckNanos)).append("\n");
       out.append("Optimistic bound time        : ").append(formatMillis(optimisticBoundNanos)).append("\n");
@@ -269,6 +276,10 @@ public class RegisterUpliftInstrumentation {
       }
    }
 }
+
+
+
+
 
 
 

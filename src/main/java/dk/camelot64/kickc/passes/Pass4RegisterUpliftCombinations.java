@@ -33,7 +33,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          Set<String> unknownFragments,
          ScopeRef scope,
          Program program,
-         OptimisticBound optimisticBound
+         OptimisticBound optimisticBound,
+         AllocationSnapshot snapshot
    ) {
       long scopeStartNanos = System.nanoTime();
       RegisterUpliftInstrumentation instrumentation = program.getRegisterUpliftInstrumentation();
@@ -61,7 +62,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
                continue;
             }
          }
-         AttemptResult attemptResult = generateCombinationAsm(combination, program, unknownFragments, scope);
+         AttemptResult attemptResult = generateCombinationAsm(combination, program, unknownFragments, scope, snapshot);
          instrumentation.addAttemptTimings(
                attemptResult.allocationResetNanos,
                attemptResult.overlapCheckNanos,
@@ -114,6 +115,14 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       }
    }
 
+   public static AttemptResult generateCombinationAsm(
+         RegisterCombination combination,
+         Program program,
+         Set<String> unknownFragments,
+         ScopeRef scope) {
+      return generateCombinationAsm(combination, program, unknownFragments, scope, null);
+   }
+
    /**
     * Attempt generate ASM with a specific register combination.
     * The generation may result in failure if
@@ -127,16 +136,24 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
     * @param combination The register allocation combination
     * @param unknownFragments Will receive any AsmFragments that can not be found during the ASM code generation
     * @param scope The scope where the combination is tested. Used for logging and for OPT-U4 scope-limited overlap check.
-    * @return true if the generation was successful
+    * @param snapshot Phase 3: optional pre-captured allocation snapshot for fast restore. Pass null to use a full reset.
+    * @return the AttemptResult describing success or rejection reason
     */
    public static AttemptResult generateCombinationAsm(
          RegisterCombination combination,
          Program program,
          Set<String> unknownFragments,
-         ScopeRef scope) {
+         ScopeRef scope,
+         AllocationSnapshot snapshot) {
       // Reset register allocation to original zero page allocation
       long allocationResetStartNanos = System.nanoTime();
-      new Pass4RegistersFinalize(program).allocate(false, false);
+      if(snapshot != null) {
+         // Phase 3: fast restore of scope-EC variable allocations only
+         snapshot.restore(program.getSymbolInfos());
+         program.getRegisterUpliftInstrumentation().recordSnapshotRestoration();
+      } else {
+         new Pass4RegistersFinalize(program).allocate(false, false);
+      }
       long allocationResetNanos = System.nanoTime() - allocationResetStartNanos;
       // Apply the uplift combination
       combination.allocate(program);
@@ -331,16 +348,22 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
     * Check the register allocation for whether a register is being allocated to two variables with overlapping live ranges.
     * OPT-U4: Only examines blocks whose scope is in the given filter set.
     * Use this when only ECs within a known scope have changed, to avoid a full-program scan.
+    * Phase 3: uses the precomputed blocks-by-scope index from {@link Program#getBlocksByScopeCache()} to avoid
+    * iterating all blocks just to skip the non-matching ones.
     *
     * @param program The program
     * @param scopeFilter Set of scopes to check — typically the changed scope plus its direct callers
     * @return true if the register allocation contains an overlapping allocation in the filtered scopes.
     */
    static boolean isAllocationOverlapping(Program program, Set<ScopeRef> scopeFilter) {
-      for(Graph.Block block : program.getGraph().getAllBlocks()) {
-         if(!scopeFilter.contains(block.getScope())) continue;
-         for(Statement statement : block.getStatements()) {
-            if(isStatementAllocationOverlapping(program, statement)) return true;
+      Map<ScopeRef, List<Graph.Block>> blocksByScope = program.getBlocksByScopeCache();
+      for(ScopeRef scopeRef : scopeFilter) {
+         List<Graph.Block> blocks = blocksByScope.get(scopeRef);
+         if(blocks == null) continue;
+         for(Graph.Block block : blocks) {
+            for(Statement statement : block.getStatements()) {
+               if(isStatementAllocationOverlapping(program, statement)) return true;
+            }
          }
       }
       return false;
@@ -407,6 +430,14 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       List<RegisterUpliftScope> registerUpliftScopes = getProgram().getRegisterUpliftProgram().getRegisterUpliftScopes();
       for(RegisterUpliftScope upliftScope : registerUpliftScopes) {
          OptimisticBound optimisticBound = createOptimisticBound(upliftScope, getProgram(), unknownFragments);
+         // Phase 3: ensure baseline allocation is established for this scope.
+         // createOptimisticBound does a full reset inside when it runs; if it returned null it did not.
+         if(optimisticBound == null) {
+            new Pass4RegistersFinalize(getProgram()).allocate(false, false);
+         }
+         // Capture scope-EC variable allocations (now at baseline ZP state) for fast per-combination restore.
+         AllocationSnapshot snapshot = AllocationSnapshot.capture(
+               upliftScope.getEquivalenceClasses(), getProgram().getSymbolInfos());
          RegisterCombinationIterator combinationIterator = getProgram().getRegisterPotentials().getAllCombinations(upliftScope.getEquivalenceClasses());
          int combinationSpace = combinationIterator.getNumIterations();
          int effectiveMaxCombinations = Math.min(maxCombinations, combinationSpace);
@@ -422,7 +453,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
                unknownFragments,
                upliftScope.getScopeRef(),
                getProgram(),
-               optimisticBound);
+               optimisticBound,
+               snapshot);
       }
 
       if(unknownFragments.size() > 0) {

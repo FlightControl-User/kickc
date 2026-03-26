@@ -147,6 +147,11 @@ public class Program {
      */
     private RegisterUpliftLocalConflictSummary registerUpliftLocalConflictSummary;
     /**
+     * Precomputed index from scope to the blocks in that scope.
+     * Reused across all scoped overlap checks during uplift to avoid full block iteration. PASS 4 (CACHED ON-DEMAND)
+     */
+    private Map<ScopeRef, List<Graph.Block>> blocksByScopeCache;
+    /**
      * Live range equivalence classes containing variables that do not have overlapping live ranges. PASS 3-5 (DYNAMIC)
      */
     private LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet;
@@ -264,6 +269,7 @@ public class Program {
         this.asmExportLibrary = null;
         this.registerUpliftInstrumentation = null;
         this.registerUpliftLocalConflictSummary = null;
+        this.blocksByScopeCache = null;
     }
 
     /**
@@ -292,6 +298,7 @@ public class Program {
         this.registerUpliftProgram = null;
         this.registerUpliftInstrumentation = null;
         this.registerUpliftLocalConflictSummary = null;
+        this.blocksByScopeCache = null;
     }
 
     /**
@@ -690,6 +697,22 @@ public class Program {
 
     public void setRegisterUpliftLocalConflictSummary(RegisterUpliftLocalConflictSummary registerUpliftLocalConflictSummary) {
         this.registerUpliftLocalConflictSummary = registerUpliftLocalConflictSummary;
+    }
+
+    /**
+     * Get a precomputed index mapping each scope to the blocks it contains.
+     * Built lazily on first access during uplift; valid until {@link #endPass4()} clears it.
+     *
+     * @return Map from ScopeRef to the list of blocks in that scope
+     */
+    public Map<ScopeRef, List<Graph.Block>> getBlocksByScopeCache() {
+        if(blocksByScopeCache == null) {
+            blocksByScopeCache = new java.util.LinkedHashMap<>();
+            for(Graph.Block block : getGraph().getAllBlocks()) {
+                blocksByScopeCache.computeIfAbsent(block.getScope(), ignored -> new java.util.ArrayList<>()).add(block);
+            }
+        }
+        return blocksByScopeCache;
     }
 
     public void resetRegisterUpliftInstrumentation() {
