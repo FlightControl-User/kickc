@@ -70,15 +70,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
                attemptResult.codeGenerationNanos,
                attemptResult.clobberCheckNanos);
          if(!attemptResult.success) {
-            if(RejectionReason.OVERLAP.equals(attemptResult.rejectionReason)) {
-               instrumentation.recordOverlapRejection();
-            } else if(RejectionReason.LOCAL_PRECHECK.equals(attemptResult.rejectionReason)) {
-               instrumentation.recordLocalPrecheckRejection();
-            } else if(RejectionReason.MISSING_FRAGMENT.equals(attemptResult.rejectionReason)) {
-               instrumentation.recordMissingFragmentRejection();
-            } else if(RejectionReason.CLOBBER.equals(attemptResult.rejectionReason)) {
-               instrumentation.recordClobberRejection();
-            }
+            recordAttemptRejection(instrumentation, attemptResult.rejectionReason);
             continue;
          }
          // If no clobber - Find value of the resulting allocation
@@ -95,6 +87,28 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             program.getLog().append(msg.toString());
          }
          if(combinationScore < bestScore) {
+            if(scope != null && !ScopeRef.ROOT.equals(scope)) {
+               // Phase 5 safety: verify any new scoped best candidate with full-program generation/checking
+               // before accepting it as the global best.
+               AttemptResult fullAttemptResult = generateCombinationAsm(combination, program, unknownFragments, null, null);
+               instrumentation.addAttemptTimings(
+                     fullAttemptResult.allocationResetNanos,
+                     fullAttemptResult.overlapCheckNanos,
+                     fullAttemptResult.localPrecheckNanos,
+                     fullAttemptResult.codeGenerationNanos,
+                     fullAttemptResult.clobberCheckNanos);
+               if(!fullAttemptResult.success) {
+                  recordAttemptRejection(instrumentation, fullAttemptResult.rejectionReason);
+                  continue;
+               }
+               long fullScoreStartNanos = System.nanoTime();
+               int fullScore = getAsmScore(program, loopDepthCache);
+               instrumentation.addScoreTime(System.nanoTime() - fullScoreStartNanos);
+               if(fullScore >= bestScore) {
+                  continue;
+               }
+               combinationScore = fullScore;
+            }
             bestScore = combinationScore;
             bestCombination = combination;
             if(bestScore == 0) break;  // OPT-U9: perfect score — cannot do better
@@ -112,6 +126,18 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       }
       if(earlyStopped) {
          program.getLog().append("Early stop uplift search [" + scope + "] after " + countCombinations + " attempts.");
+      }
+   }
+
+   private static void recordAttemptRejection(RegisterUpliftInstrumentation instrumentation, RejectionReason rejectionReason) {
+      if(RejectionReason.OVERLAP.equals(rejectionReason)) {
+         instrumentation.recordOverlapRejection();
+      } else if(RejectionReason.LOCAL_PRECHECK.equals(rejectionReason)) {
+         instrumentation.recordLocalPrecheckRejection();
+      } else if(RejectionReason.MISSING_FRAGMENT.equals(rejectionReason)) {
+         instrumentation.recordMissingFragmentRejection();
+      } else if(RejectionReason.CLOBBER.equals(rejectionReason)) {
+         instrumentation.recordClobberRejection();
       }
    }
 
@@ -162,9 +188,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       long overlapCheckStartNanos = System.nanoTime();
       boolean overlapping;
       if(scope != null && !ScopeRef.ROOT.equals(scope)) {
-         Set<ScopeRef> changedScopes = new LinkedHashSet<>();
-         changedScopes.add(scope);
-         changedScopes.addAll(program.getCallGraph().getCallerProcs(scope));
+         Set<ScopeRef> changedScopes = getAffectedScopes(program, scope);
          overlapping = isAllocationOverlapping(program, changedScopes);
       } else {
          overlapping = isAllocationOverlapping(program);
@@ -198,7 +222,15 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       long codeGenerationNanos;
       try {
          program.clearPhiTransitions();
-         new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
+         Pass4CodeGeneration codeGeneration = new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing());
+         if(scope != null && !ScopeRef.ROOT.equals(scope)) {
+            // Phase 5: generate only affected procedure scopes (the changed scope + direct callers).
+            codeGeneration.setScopeFilter(getAffectedScopes(program, scope));
+            program.getRegisterUpliftInstrumentation().recordScopeLocalCodegen();
+         } else {
+            program.getRegisterUpliftInstrumentation().recordFullCodegen();
+         }
+         codeGeneration.generate(program.getAsmExportLibraryName());
          codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;
       } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
          codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;
@@ -228,6 +260,16 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       return AttemptResult.success(allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
    }
 
+   private static Set<ScopeRef> getAffectedScopes(Program program, ScopeRef scope) {
+      if(scope == null || ScopeRef.ROOT.equals(scope)) {
+         return Collections.emptySet();
+      }
+      Set<ScopeRef> changedScopes = new LinkedHashSet<>();
+      changedScopes.add(scope);
+      changedScopes.addAll(program.getCallGraph().getCallerProcs(scope));
+      return changedScopes;
+   }
+
    private static boolean hasLocalConflictPrecheckFailure(Program program, ScopeRef scope) {
       RegisterUpliftLocalConflictSummary conflictSummary = program.getRegisterUpliftLocalConflictSummary();
       if(conflictSummary == null) {
@@ -237,10 +279,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       RegisterUpliftInstrumentation instrumentation = program.getRegisterUpliftInstrumentation();
       Collection<RegisterUpliftLocalConflictSummary.StatementSummary> summaries;
       if(scope != null && !ScopeRef.ROOT.equals(scope)) {
-         Set<ScopeRef> scopes = new LinkedHashSet<>();
-         scopes.add(scope);
-         scopes.addAll(program.getCallGraph().getCallerProcs(scope));
-         summaries = conflictSummary.getSummaries(scopes);
+         summaries = conflictSummary.getSummaries(getAffectedScopes(program, scope));
       } else {
          summaries = conflictSummary.getAllSummaries();
       }

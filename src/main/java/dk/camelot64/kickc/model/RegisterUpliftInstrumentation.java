@@ -27,6 +27,8 @@ public class RegisterUpliftInstrumentation {
    private long clobberRejections;
    private long statementMemoHits;
    private long statementMemoMisses;
+   private long scopeLocalCodegenAttempts;
+   private long fullCodegenAttempts;
 
    private long allocationResetNanos;
    private long snapshotRestorations;
@@ -62,6 +64,8 @@ public class RegisterUpliftInstrumentation {
       clobberRejections = 0L;
       statementMemoHits = 0L;
       statementMemoMisses = 0L;
+      scopeLocalCodegenAttempts = 0L;
+      fullCodegenAttempts = 0L;
       allocationResetNanos = 0L;
       snapshotRestorations = 0L;
       overlapCheckNanos = 0L;
@@ -160,6 +164,14 @@ public class RegisterUpliftInstrumentation {
       this.statementMemoMisses++;
    }
 
+   public void recordScopeLocalCodegen() {
+      this.scopeLocalCodegenAttempts++;
+   }
+
+   public void recordFullCodegen() {
+      this.fullCodegenAttempts++;
+   }
+
    public void recordScopeResult(ScopeRef scopeRef, long testedCombinations, long acceptedCombinations, Integer bestScore, long elapsedNanos, boolean limited, boolean earlyStopped) {
       scopeInvocations++;
       scopeEvaluationNanos += elapsedNanos;
@@ -203,6 +215,8 @@ public class RegisterUpliftInstrumentation {
       out.append("Rejected clobber             : ").append(clobberRejections).append("\n");
       out.append("Statement memo hits          : ").append(statementMemoHits).append("\n");
       out.append("Statement memo misses        : ").append(statementMemoMisses).append("\n");
+      out.append("Scope-local codegen attempts : ").append(scopeLocalCodegenAttempts).append("\n");
+      out.append("Full codegen attempts        : ").append(fullCodegenAttempts).append("\n");
       out.append("Allocation reset time        : ").append(formatMillis(allocationResetNanos)).append("\n");
       out.append("Snapshot restorations        : ").append(snapshotRestorations).append("\n");
       out.append("Overlap check time           : ").append(formatMillis(overlapCheckNanos)).append("\n");
