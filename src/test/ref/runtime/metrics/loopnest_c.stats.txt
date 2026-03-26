@@ -1,0 +1,44 @@
+
+=== Source Metrics (loopnest.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 500         | 685         | 416         | 375         
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 49          | 35          | 29          | 22          
+avg             | 49          | 35          | 29          | 22          
+min             | 49          | 35          | 29          | 22          
+max             | 49          | 35          | 29          | 22          
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 46          | 31          | 31          | 15          
+avg             | 46          | 31          | 31          | 15          
+min             | 46          | 31          | 31          | 15          
+max             | 46          | 31          | 31          | 15          
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 50704       | 50704       | 50704       | 40603       
+avg             | 50704       | 50704       | 50704       | 40603       
+min             | 50704       | 50704       | 50704       | 40603       
+max             | 50704       | 50704       | 50704       | 40603       
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 182716      | 182716      | 182716      | 112013      
+avg             | 182716      | 182716      | 182716      | 112013      
+min             | 182716      | 182716      | 182716      | 112013      
+max             | 182716      | 182716      | 182716      | 112013      

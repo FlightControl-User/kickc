@@ -1,0 +1,8 @@
+program=loop-problem3.c
+mode=runtimeuplifted
+compile.ms=580
+runtime.wall.ms=7003
+runtime.cpu.ns=5890625000
+runtime.cpu.ms=5890
+runtime.instructions=10000000
+runtime.cycles=32720747

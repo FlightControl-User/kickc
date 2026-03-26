@@ -63,11 +63,13 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
     * @return true if the potential registers of the program was changed. Means that another call might refine them further
     */
    public boolean findPotentialRegisters() {
+      long startNanos = System.nanoTime();
 
       boolean modified = false;
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = getProgram().getLiveRangeEquivalenceClassSet();
 
       RegisterPotentials registerPotentials = getProgram().getRegisterPotentials();
+      RegisterUpliftLocalConflictSummary localConflictSummary = new RegisterUpliftLocalConflictSummary();
 
       VariableReferenceInfos referenceInfo = getProgram().getVariableReferenceInfos();
       for(var block : getProgram().getGraph().getAllBlocks()) {
@@ -87,6 +89,12 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
                referencedClasses.add(liveRangeEquivalenceClassSet.getEquivalenceClass(var));
             }
 
+            Set<LiveRangeEquivalenceClass> aliveClasses = new LinkedHashSet<>();
+            Collection<VariableRef> aliveVars = getProgram().getLiveRangeVariablesEffective().getAliveEffective(statement);
+            for(VariableRef aliveVar : aliveVars) {
+               aliveClasses.add(liveRangeEquivalenceClassSet.getEquivalenceClass(aliveVar));
+            }
+
             // Generate all combinations of potential register allocations for the referenced equivalence classes
             // one statement has so few references that all combinations wont explode
             RegisterCombinationIterator combinationIterator = registerPotentials.getAllCombinations(referencedClasses);
@@ -94,6 +102,13 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
             // For each combination generate the ASM and examine the clobber of all alive variables
             // Find the registers clobbered by all combinations!
             Set<Registers.Register> alwaysClobbered = findAlwaysClobberedRegisters(block, statement, combinationIterator);
+            localConflictSummary.addStatementSummary(
+                  block.getScope(),
+                  statement.getIndex(),
+                  referencedClasses,
+                  assignedClasses,
+                  aliveClasses,
+                  alwaysClobbered);
             if(alwaysClobbered.isEmpty()) {
                // No registers are always clobbered - move on to the next statement
                continue;
@@ -108,7 +123,6 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
             }
 
             // For all non-assigned live variables: remove always clobbered registers from their potential allocation
-            Collection<VariableRef> aliveVars = getProgram().getLiveRangeVariablesEffective().getAliveEffective(statement);
             for(VariableRef aliveVar : aliveVars) {
                LiveRangeEquivalenceClass aliveClass = liveRangeEquivalenceClassSet.getEquivalenceClass(aliveVar);
                if(assignedClasses.contains(aliveClass)) {
@@ -130,6 +144,8 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
       }
 
       getProgram().setRegisterPotentials(registerPotentials);
+      getProgram().setRegisterUpliftLocalConflictSummary(localConflictSummary);
+      getProgram().getRegisterUpliftInstrumentation().addPotentialRegisterAnalysisIteration(System.nanoTime() - startNanos, modified);
 
       return modified;
 

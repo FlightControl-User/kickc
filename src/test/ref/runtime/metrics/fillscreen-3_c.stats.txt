@@ -1,0 +1,44 @@
+
+=== Source Metrics (fillscreen-3.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 479         | 469         | 509         | 438         
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 8           | 7           | 7           | 6           
+avg             | 8           | 7           | 7           | 6           
+min             | 8           | 7           | 7           | 6           
+max             | 8           | 7           | 7           | 6           
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 15          | 0           | 0           | 0           
+avg             | 15          | 0           | 0           | 0           
+min             | 15          | 0           | 0           | 0           
+max             | 15          | 0           | 0           | 0           
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 9711        | 9711        | 9711        | 9711        
+avg             | 9711        | 9711        | 9711        | 9711        
+min             | 9711        | 9711        | 9711        | 9711        
+max             | 9711        | 9711        | 9711        | 9711        
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 30672       | 30672       | 30672       | 30672       
+avg             | 30672       | 30672       | 30672       | 30672       
+min             | 30672       | 30672       | 30672       | 30672       
+max             | 30672       | 30672       | 30672       | 30672       

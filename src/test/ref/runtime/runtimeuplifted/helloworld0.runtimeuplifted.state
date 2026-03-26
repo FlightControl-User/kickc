@@ -1,0 +1,46 @@
+=== EXECUTION ===
+instructions : 63
+cycles       : 205
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+(all zero)
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+
+=== Code segment: Code ($0805-$0812) ===
+0805:  A2 00 BD 13 08 9D 00 04  E8 E0 0C D0 F5 60  .............`
+
+=== Data segment: Data ($0813-$081F) ===
+0813:  08 05 0C 0C 0F 20 17 0F  12 0C 04 21 00  ..... .....!.
+
+=== Screen ($0400-$07E7) ===
+ 0: hello world!er runtime test platform    
+ 1: 38880 bytes free                        
+ 2:                                         
+ 3:                                         
+ 4:                                         
+ 5:                                         
+ 6:                                         
+ 7:                                         
+ 8:                                         
+ 9:                                         
+10:                                         
+11:                                         
+12:                                         
+13:                                         
+14:                                         
+15:                                         
+16:                                         
+17:                                         
+18:                                         
+19:                                         
+20:                                         
+21:                                         
+22:                                         
+23:                                         
+24:                                         

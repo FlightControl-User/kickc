@@ -1,0 +1,46 @@
+=== EXECUTION ===
+instructions : 7319
+cycles       : 22871
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+0000:  00 00 E8 07 00 00 00 00  00 00 00 00 00 00 00 00  ................
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+
+=== Code segment: Code ($0805-$0840) ===
+0805:  A9 00 85 02 A9 04 85 03  A5 03 C9 07 90 08 D0 0E  ................
+0815:  A5 02 C9 E8 B0 08 A0 00  B1 02 C9 01 D0 01 60 A0  ..............`.
+0825:  00 A9 01 D1 02 F0 07 91  02 C8 C0 28 D0 F3 A9 28  ...........(...(
+0835:  18 65 02 85 02 90 02 E6  03 4C 0D 08  .e.......L..
+
+=== Screen ($0400-$07E7) ===
+ 0: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaatform    
+ 1: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 2: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 3: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 4: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 5: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 6: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 7: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 8: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 9: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+10: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+11: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+12: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+13: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+14: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+15: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+16: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+17: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+18: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+19: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+20: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+21: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+22: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+23: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+24: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

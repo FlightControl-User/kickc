@@ -1,0 +1,44 @@
+
+=== Source Metrics (loophead-trivial-1.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 517         | 474         | 580         | 533         
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 0           | 0           | 0           | 0           
+avg             | 0           | 0           | 0           | 0           
+min             | 0           | 0           | 0           | 0           
+max             | 0           | 0           | 0           | 0           
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 0           | 0           | 0           | 0           
+avg             | 0           | 0           | 0           | 0           
+min             | 0           | 0           | 0           | 0           
+max             | 0           | 0           | 0           | 0           
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 327         | 327         | 327         | 245         
+avg             | 327         | 327         | 327         | 245         
+min             | 327         | 327         | 327         | 245         
+max             | 327         | 327         | 327         | 245         
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 1064        | 1064        | 1064        | 698         
+avg             | 1064        | 1064        | 1064        | 698         
+min             | 1064        | 1064        | 1064        | 698         
+max             | 1064        | 1064        | 1064        | 698         

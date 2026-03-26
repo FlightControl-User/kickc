@@ -1,0 +1,1821 @@
+******************************* Segment: Default *******************************
+******************************* Segment: Program *******************************
+[Entry]
+0801: 20 cf 0e  -         jsr __start
+0804: 00        -         brk
+
+[Code]
+0805: a5 1e     -         lda.z source
+0807: 18        -         clc
+0808: 69 c0     -         adc #<$19*$28-$28
+080a: 85 28     -         sta.z src_end
+080c: a5 1f     -         lda.z source+1
+080e: 69 03     -         adc #>$19*$28-$28
+0810: 85 29     -         sta.z src_end+1
+0812: a5 1f     -         lda.z src+1
+0814: c5 29     -         cmp.z src_end+1
+0816: d0 07     -         bne __b2
+0818: a5 1e     -         lda.z src
+081a: c5 28     -         cmp.z src_end
+081c: d0 01     -         bne __b2
+081e: 60        -         rts
+081f: a0 00     -         ldy #0
+0821: b1 1e     -         lda (src),y
+0823: 91 20     -         sta (dst),y
+0825: e6 20     -         inc.z dst
+0827: d0 02     -         bne !+
+0829: e6 21     -         inc.z dst+1
+082b: e6 1e     -         inc.z src
+082d: d0 02     -         bne !+
+082f: e6 1f     -         inc.z src+1
+0831: 4c 12 08  -         jmp __b1
+0834: a9 28     -         lda #$28
+0836: 18        -         clc
+0837: 65 1e     -         adc.z str
+0839: 85 20     -         sta.z end
+083b: a9 00     -         lda #0
+083d: 65 1f     -         adc.z str+1
+083f: 85 21     -         sta.z end+1
+0841: a5 1f     -         lda.z dst+1
+0843: c5 21     -         cmp.z end+1
+0845: d0 07     -         bne __b3
+0847: a5 1e     -         lda.z dst
+0849: c5 20     -         cmp.z end
+084b: d0 01     -         bne __b3
+084d: 60        -         rts
+084e: 8a        -         txa
+084f: a0 00     -         ldy #0
+0851: 91 1e     -         sta (dst),y
+0853: e6 1e     -         inc.z dst
+0855: d0 02     -         bne !+
+0857: e6 1f     -         inc.z dst+1
+0859: 4c 41 08  -         jmp __b2
+085c: a9 00     -         lda #<0
+085e: 85 18     -         sta.z len
+0860: 85 19     -         sta.z len+1
+0862: a9 95     -         lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0864: 85 1a     -         sta.z str
+0866: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0868: 85 1b     -         sta.z str+1
+086a: a0 00     -         ldy #0
+086c: b1 1a     -         lda (str),y
+086e: c9 00     -         cmp #0
+0870: d0 01     -         bne __b2
+0872: 60        -         rts
+0873: e6 18     -         inc.z len
+0875: d0 02     -         bne !+
+0877: e6 19     -         inc.z len+1
+0879: e6 1a     -         inc.z str
+087b: d0 02     -         bne !+
+087d: e6 1b     -         inc.z str+1
+087f: 4c 6a 08  -         jmp __b1
+0882: c9 01     -         cmp #'a'
+0884: 90 0a     -         bcc __breturn
+0886: c9 1a     -         cmp #'z'
+0888: 90 03     -         bcc __b1
+088a: f0 01     -         beq __b1
+088c: 60        -         rts
+088d: 18        -         clc
+088e: 69 40     -         adc #'A'-'a'
+0890: 60        -         rts
+0891: a9 95     -         lda #<str
+0893: 85 18     -         sta.z src
+0895: a9 0f     -         lda #>str
+0897: 85 19     -         sta.z src+1
+0899: a0 00     -         ldy #0
+089b: b1 18     -         lda (src),y
+089d: c9 00     -         cmp #0
+089f: d0 01     -         bne __b2
+08a1: 60        -         rts
+08a2: a0 00     -         ldy #0
+08a4: b1 18     -         lda (src),y
+08a6: 20 82 08  -         jsr toupper
+08a9: a0 00     -         ldy #0
+08ab: 91 18     -         sta (src),y
+08ad: e6 18     -         inc.z src
+08af: d0 02     -         bne !+
+08b1: e6 19     -         inc.z src+1
+08b3: 4c 99 08  -         jmp __b1
+08b6: a9 95     -         lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+08b8: 85 1a     -         sta.z buffer
+08ba: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+08bc: 85 1b     -         sta.z buffer+1
+08be: a2 00     -         ldx #0
+08c0: a9 08     -         lda #<printf_uint.uvalue
+08c2: 85 0e     -         sta.z value
+08c4: a9 00     -         lda #>printf_uint.uvalue
+08c6: 85 0f     -         sta.z value+1
+08c8: 8a        -         txa
+08c9: 85 28     -         sta.z digit
+08cb: a5 28     -         lda.z digit
+08cd: c9 04     -         cmp #max_digits-1
+08cf: 90 15     -         bcc __b2
+08d1: a6 0e     -         ldx.z value
+08d3: bd 41 0f  -         lda DIGITS,x
+08d6: a0 00     -         ldy #0
+08d8: 91 1a     -         sta (buffer),y
+08da: e6 1a     -         inc.z buffer
+08dc: d0 02     -         bne !+
+08de: e6 1b     -         inc.z buffer+1
+08e0: a9 00     -         lda #0
+08e2: a8        -         tay
+08e3: 91 1a     -         sta (buffer),y
+08e5: 60        -         rts
+08e6: a5 28     -         lda.z digit
+08e8: 0a        -         asl
+08e9: a8        -         tay
+08ea: b9 52 0f  -         lda RADIX_DECIMAL_VALUES,y
+08ed: 85 18     -         sta.z digit_value
+08ef: b9 53 0f  -         lda RADIX_DECIMAL_VALUES+1,y
+08f2: 85 19     -         sta.z digit_value+1
+08f4: e0 00     -         cpx #0
+08f6: d0 11     -         bne __b5
+08f8: c5 0f     -         cmp.z value+1
+08fa: d0 06     -         bne !+
+08fc: a5 18     -         lda.z digit_value
+08fe: c5 0e     -         cmp.z value
+0900: f0 07     -         beq __b5
+0902: 90 05     -         bcc __b5
+0904: e6 28     -         inc.z digit
+0906: 4c cb 08  -         jmp __b1
+0909: 20 f0 09  -         jsr utoa_append
+090c: e6 1a     -         inc.z buffer
+090e: d0 02     -         bne !+
+0910: e6 1b     -         inc.z buffer+1
+0912: a2 01     -         ldx #1
+0914: 4c 04 09  -         jmp __b4
+0917: a9 95     -         lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0919: 85 0e     -         sta.z buffer
+091b: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+091d: 85 0f     -         sta.z buffer+1
+091f: a2 00     -         ldx #0
+0921: 8a        -         txa
+0922: 85 1f     -         sta.z digit
+0924: a5 1f     -         lda.z digit
+0926: c9 09     -         cmp #$a-1
+0928: 90 16     -         bcc __b2
+092a: a5 10     -         lda.z value
+092c: a8        -         tay
+092d: b9 41 0f  -         lda DIGITS,y
+0930: a0 00     -         ldy #0
+0932: 91 0e     -         sta (buffer),y
+0934: e6 0e     -         inc.z buffer
+0936: d0 02     -         bne !+
+0938: e6 0f     -         inc.z buffer+1
+093a: a9 00     -         lda #0
+093c: a8        -         tay
+093d: 91 0e     -         sta (buffer),y
+093f: 60        -         rts
+0940: a5 1f     -         lda.z digit
+0942: 0a        -         asl
+0943: 0a        -         asl
+0944: a8        -         tay
+0945: b9 5a 0f  -         lda RADIX_DECIMAL_VALUES_LONG,y
+0948: 85 14     -         sta.z digit_value
+094a: b9 5b 0f  -         lda RADIX_DECIMAL_VALUES_LONG+1,y
+094d: 85 15     -         sta.z digit_value+1
+094f: b9 5c 0f  -         lda RADIX_DECIMAL_VALUES_LONG+2,y
+0952: 85 16     -         sta.z digit_value+2
+0954: b9 5d 0f  -         lda RADIX_DECIMAL_VALUES_LONG+3,y
+0957: 85 17     -         sta.z digit_value+3
+0959: e0 00     -         cpx #0
+095b: d0 23     -         bne __b5
+095d: a5 13     -         lda.z value+3
+095f: c5 17     -         cmp.z digit_value+3
+0961: 90 18     -         bcc !+
+0963: d0 1b     -         bne __b5
+0965: a5 12     -         lda.z value+2
+0967: c5 16     -         cmp.z digit_value+2
+0969: 90 10     -         bcc !+
+096b: d0 13     -         bne __b5
+096d: a5 11     -         lda.z value+1
+096f: c5 15     -         cmp.z digit_value+1
+0971: 90 08     -         bcc !+
+0973: d0 0b     -         bne __b5
+0975: a5 10     -         lda.z value
+0977: c5 14     -         cmp.z digit_value
+0979: b0 05     -         bcs __b5
+097b: e6 1f     -         inc.z digit
+097d: 4c 24 09  -         jmp __b1
+0980: 20 19 0a  -         jsr ultoa_append
+0983: e6 0e     -         inc.z buffer
+0985: d0 02     -         bne !+
+0987: e6 0f     -         inc.z buffer+1
+0989: a2 01     -         ldx #1
+098b: 4c 7b 09  -         jmp __b4
+098e: a9 95     -         lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0990: 85 18     -         sta.z buffer
+0992: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0994: 85 19     -         sta.z buffer+1
+0996: a9 00     -         lda #0
+0998: 85 23     -         sta.z started
+099a: 85 21     -         sta.z digit
+099c: a5 21     -         lda.z digit
+099e: c9 01     -         cmp #2-1
+09a0: 90 13     -         bcc __b2
+09a2: bd 41 0f  -         lda DIGITS,x
+09a5: a0 00     -         ldy #0
+09a7: 91 18     -         sta (buffer),y
+09a9: e6 18     -         inc.z buffer
+09ab: d0 02     -         bne !+
+09ad: e6 19     -         inc.z buffer+1
+09af: a9 00     -         lda #0
+09b1: a8        -         tay
+09b2: 91 18     -         sta (buffer),y
+09b4: 60        -         rts
+09b5: a4 21     -         ldy.z digit
+09b7: b9 51 0f  -         lda RADIX_HEXADECIMAL_VALUES_CHAR,y
+09ba: 85 1d     -         sta.z digit_value
+09bc: a5 23     -         lda.z started
+09be: d0 09     -         bne __b5
+09c0: e4 1d     -         cpx.z digit_value
+09c2: b0 05     -         bcs __b5
+09c4: e6 21     -         inc.z digit
+09c6: 4c 9c 09  -         jmp __b1
+09c9: 20 d9 09  -         jsr uctoa_append
+09cc: e6 18     -         inc.z buffer
+09ce: d0 02     -         bne !+
+09d0: e6 19     -         inc.z buffer+1
+09d2: a9 01     -         lda #1
+09d4: 85 23     -         sta.z started
+09d6: 4c c4 09  -         jmp __b4
+09d9: a0 00     -         ldy #0
+09db: e4 1d     -         cpx.z sub
+09dd: b0 08     -         bcs __b2
+09df: b9 41 0f  -         lda DIGITS,y
+09e2: a0 00     -         ldy #0
+09e4: 91 18     -         sta (buffer),y
+09e6: 60        -         rts
+09e7: c8        -         iny
+09e8: 8a        -         txa
+09e9: 38        -         sec
+09ea: e5 1d     -         sbc.z sub
+09ec: aa        -         tax
+09ed: 4c db 09  -         jmp __b1
+09f0: a2 00     -         ldx #0
+09f2: a5 19     -         lda.z sub+1
+09f4: c5 0f     -         cmp.z value+1
+09f6: d0 06     -         bne !+
+09f8: a5 18     -         lda.z sub
+09fa: c5 0e     -         cmp.z value
+09fc: f0 0a     -         beq __b2
+09fe: 90 08     -         bcc __b2
+0a00: bd 41 0f  -         lda DIGITS,x
+0a03: a0 00     -         ldy #0
+0a05: 91 1a     -         sta (buffer),y
+0a07: 60        -         rts
+0a08: e8        -         inx
+0a09: a5 0e     -         lda.z value
+0a0b: 38        -         sec
+0a0c: e5 18     -         sbc.z sub
+0a0e: 85 0e     -         sta.z value
+0a10: a5 0f     -         lda.z value+1
+0a12: e5 19     -         sbc.z sub+1
+0a14: 85 0f     -         sta.z value+1
+0a16: 4c f2 09  -         jmp __b1
+0a19: a2 00     -         ldx #0
+0a1b: a5 13     -         lda.z value+3
+0a1d: c5 17     -         cmp.z sub+3
+0a1f: 90 18     -         bcc !+
+0a21: d0 1e     -         bne __b2
+0a23: a5 12     -         lda.z value+2
+0a25: c5 16     -         cmp.z sub+2
+0a27: 90 10     -         bcc !+
+0a29: d0 16     -         bne __b2
+0a2b: a5 11     -         lda.z value+1
+0a2d: c5 15     -         cmp.z sub+1
+0a2f: 90 08     -         bcc !+
+0a31: d0 0e     -         bne __b2
+0a33: a5 10     -         lda.z value
+0a35: c5 14     -         cmp.z sub
+0a37: b0 08     -         bcs __b2
+0a39: bd 41 0f  -         lda DIGITS,x
+0a3c: a0 00     -         ldy #0
+0a3e: 91 0e     -         sta (buffer),y
+0a40: 60        -         rts
+0a41: e8        -         inx
+0a42: a5 10     -         lda.z value
+0a44: 38        -         sec
+0a45: e5 14     -         sbc.z sub
+0a47: 85 10     -         sta.z value
+0a49: a5 11     -         lda.z value+1
+0a4b: e5 15     -         sbc.z sub+1
+0a4d: 85 11     -         sta.z value+1
+0a4f: a5 12     -         lda.z value+2
+0a51: e5 16     -         sbc.z sub+2
+0a53: 85 12     -         sta.z value+2
+0a55: a5 13     -         lda.z value+3
+0a57: e5 17     -         sbc.z sub+3
+0a59: 85 13     -         sta.z value+3
+0a5b: 4c 1b 0a  -         jmp __b1
+0a5e: a9 00     -         lda #<COLORRAM
+0a60: 85 1a     -         sta.z line_cols
+0a62: a9 d8     -         lda #>COLORRAM
+0a64: 85 1b     -         sta.z line_cols+1
+0a66: a9 00     -         lda #<DEFAULT_SCREEN
+0a68: 85 0e     -         sta.z line_text
+0a6a: a9 04     -         lda #>DEFAULT_SCREEN
+0a6c: 85 0f     -         sta.z line_text+1
+0a6e: a2 00     -         ldx #0
+0a70: e0 19     -         cpx #$19
+0a72: 90 17     -         bcc __b2
+0a74: a9 00     -         lda #0
+0a76: 85 02     -         sta.z conio_cursor_x
+0a78: 85 03     -         sta.z conio_cursor_y
+0a7a: a9 00     -         lda #<DEFAULT_SCREEN
+0a7c: 85 06     -         sta.z conio_line_text
+0a7e: a9 04     -         lda #>DEFAULT_SCREEN
+0a80: 85 07     -         sta.z conio_line_text+1
+0a82: a9 00     -         lda #<COLORRAM
+0a84: 85 04     -         sta.z conio_line_color
+0a86: a9 d8     -         lda #>COLORRAM
+0a88: 85 05     -         sta.z conio_line_color+1
+0a8a: 60        -         rts
+0a8b: a0 00     -         ldy #0
+0a8d: c0 28     -         cpy #$28
+0a8f: 90 1a     -         bcc __b4
+0a91: a9 28     -         lda #$28
+0a93: 18        -         clc
+0a94: 65 0e     -         adc.z line_text
+0a96: 85 0e     -         sta.z line_text
+0a98: 90 02     -         bcc !+
+0a9a: e6 0f     -         inc.z line_text+1
+0a9c: a9 28     -         lda #$28
+0a9e: 18        -         clc
+0a9f: 65 1a     -         adc.z line_cols
+0aa1: 85 1a     -         sta.z line_cols
+0aa3: 90 02     -         bcc !+
+0aa5: e6 1b     -         inc.z line_cols+1
+0aa7: e8        -         inx
+0aa8: 4c 70 0a  -         jmp __b1
+0aab: a9 20     -         lda #' '
+0aad: 91 0e     -         sta (line_text),y
+0aaf: a9 0e     -         lda #LIGHT_BLUE
+0ab1: 91 1a     -         sta (line_cols),y
+0ab3: c8        -         iny
+0ab4: 4c 8d 0a  -         jmp __b3
+0ab7: e0 1a     -         cpx #$19+1
+0ab9: 90 02     -         bcc __b2
+0abb: a2 00     -         ldx #0
+0abd: a9 00     -         lda #0
+0abf: 85 02     -         sta.z conio_cursor_x
+0ac1: 86 03     -         stx.z conio_cursor_y
+0ac3: 8a        -         txa
+0ac4: 85 26     -         sta.z gotoxy__7
+0ac6: a9 00     -         lda #0
+0ac8: 85 27     -         sta.z gotoxy__7+1
+0aca: a5 26     -         lda.z gotoxy__7
+0acc: 0a        -         asl
+0acd: 85 24     -         sta.z gotoxy__8
+0acf: a5 27     -         lda.z gotoxy__7+1
+0ad1: 2a        -         rol
+0ad2: 85 25     -         sta.z gotoxy__8+1
+0ad4: 06 24     -         asl.z gotoxy__8
+0ad6: 26 25     -         rol.z gotoxy__8+1
+0ad8: 18        -         clc
+0ad9: a5 26     -         lda.z gotoxy__9
+0adb: 65 24     -         adc.z gotoxy__8
+0add: 85 26     -         sta.z gotoxy__9
+0adf: a5 27     -         lda.z gotoxy__9+1
+0ae1: 65 25     -         adc.z gotoxy__8+1
+0ae3: 85 27     -         sta.z gotoxy__9+1
+0ae5: 06 26     -         asl.z line_offset
+0ae7: 26 27     -         rol.z line_offset+1
+0ae9: 06 26     -         asl.z line_offset
+0aeb: 26 27     -         rol.z line_offset+1
+0aed: 06 26     -         asl.z line_offset
+0aef: 26 27     -         rol.z line_offset+1
+0af1: a5 26     -         lda.z line_offset
+0af3: 18        -         clc
+0af4: 69 00     -         adc #<DEFAULT_SCREEN
+0af6: 85 24     -         sta.z gotoxy__5
+0af8: a5 27     -         lda.z line_offset+1
+0afa: 69 04     -         adc #>DEFAULT_SCREEN
+0afc: 85 25     -         sta.z gotoxy__5+1
+0afe: a5 24     -         lda.z gotoxy__5
+0b00: 85 06     -         sta.z conio_line_text
+0b02: a5 25     -         lda.z gotoxy__5+1
+0b04: 85 07     -         sta.z conio_line_text+1
+0b06: a5 26     -         lda.z gotoxy__6
+0b08: 18        -         clc
+0b09: 69 00     -         adc #<COLORRAM
+0b0b: 85 26     -         sta.z gotoxy__6
+0b0d: a5 27     -         lda.z gotoxy__6+1
+0b0f: 69 d8     -         adc #>COLORRAM
+0b11: 85 27     -         sta.z gotoxy__6+1
+0b13: a5 26     -         lda.z gotoxy__6
+0b15: 85 04     -         sta.z conio_line_color
+0b17: a5 27     -         lda.z gotoxy__6+1
+0b19: 85 05     -         sta.z conio_line_color+1
+0b1b: 60        -         rts
+0b1c: ba        -         tsx
+0b1d: bd 03 01  -         lda STACK_BASE+OFFSET_STACK_C,x
+0b20: c9 cd     -         cmp #'\n'
+0b22: f0 14     -         beq __b1
+0b24: a4 02     -         ldy.z conio_cursor_x
+0b26: 91 06     -         sta (conio_line_text),y
+0b28: a5 09     -         lda.z conio_textcolor
+0b2a: 91 04     -         sta (conio_line_color),y
+0b2c: e6 02     -         inc.z conio_cursor_x
+0b2e: a9 28     -         lda #$28
+0b30: c5 02     -         cmp.z conio_cursor_x
+0b32: d0 03     -         bne __breturn
+0b34: 20 3c 0b  -         jsr cputln
+0b37: 60        -         rts
+0b38: 20 3c 0b  -         jsr cputln
+0b3b: 60        -         rts
+0b3c: a9 28     -         lda #$28
+0b3e: 18        -         clc
+0b3f: 65 06     -         adc.z conio_line_text
+0b41: 85 06     -         sta.z conio_line_text
+0b43: 90 02     -         bcc !+
+0b45: e6 07     -         inc.z conio_line_text+1
+0b47: a9 28     -         lda #$28
+0b49: 18        -         clc
+0b4a: 65 04     -         adc.z conio_line_color
+0b4c: 85 04     -         sta.z conio_line_color
+0b4e: 90 02     -         bcc !+
+0b50: e6 05     -         inc.z conio_line_color+1
+0b52: a9 00     -         lda #0
+0b54: 85 02     -         sta.z conio_cursor_x
+0b56: e6 03     -         inc.z conio_cursor_y
+0b58: 20 5c 0b  -         jsr cscroll
+0b5b: 60        -         rts
+0b5c: a9 19     -         lda #$19
+0b5e: c5 03     -         cmp.z conio_cursor_y
+0b60: d0 09     -         bne __breturn
+0b62: a5 08     -         lda.z conio_scroll_enable
+0b64: d0 06     -         bne __b3
+0b66: a2 00     -         ldx #0
+0b68: 20 b7 0a  -         jsr gotoxy
+0b6b: 60        -         rts
+0b6c: a9 00     -         lda #<DEFAULT_SCREEN
+0b6e: 85 20     -         sta.z memcpy.destination
+0b70: a9 04     -         lda #>DEFAULT_SCREEN
+0b72: 85 21     -         sta.z memcpy.destination+1
+0b74: a9 28     -         lda #<DEFAULT_SCREEN+$28
+0b76: 85 1e     -         sta.z memcpy.source
+0b78: a9 04     -         lda #>DEFAULT_SCREEN+$28
+0b7a: 85 1f     -         sta.z memcpy.source+1
+0b7c: 20 05 08  -         jsr memcpy
+0b7f: a9 00     -         lda #<COLORRAM
+0b81: 85 20     -         sta.z memcpy.destination
+0b83: a9 d8     -         lda #>COLORRAM
+0b85: 85 21     -         sta.z memcpy.destination+1
+0b87: a9 28     -         lda #<COLORRAM+$28
+0b89: 85 1e     -         sta.z memcpy.source
+0b8b: a9 d8     -         lda #>COLORRAM+$28
+0b8d: 85 1f     -         sta.z memcpy.source+1
+0b8f: 20 05 08  -         jsr memcpy
+0b92: a2 20     -         ldx #' '
+0b94: a9 c0     -         lda #<DEFAULT_SCREEN+$19*$28-$28
+0b96: 85 1e     -         sta.z memset.str
+0b98: a9 07     -         lda #>DEFAULT_SCREEN+$19*$28-$28
+0b9a: 85 1f     -         sta.z memset.str+1
+0b9c: 20 34 08  -         jsr memset
+0b9f: a6 09     -         ldx.z conio_textcolor
+0ba1: a9 c0     -         lda #<COLORRAM+$19*$28-$28
+0ba3: 85 1e     -         sta.z memset.str
+0ba5: a9 db     -         lda #>COLORRAM+$19*$28-$28
+0ba7: 85 1f     -         sta.z memset.str+1
+0ba9: 20 34 08  -         jsr memset
+0bac: 38        -         sec
+0bad: a5 06     -         lda.z conio_line_text
+0baf: e9 28     -         sbc #$28
+0bb1: 85 06     -         sta.z conio_line_text
+0bb3: a5 07     -         lda.z conio_line_text+1
+0bb5: e9 00     -         sbc #0
+0bb7: 85 07     -         sta.z conio_line_text+1
+0bb9: 38        -         sec
+0bba: a5 04     -         lda.z conio_line_color
+0bbc: e9 28     -         sbc #$28
+0bbe: 85 04     -         sta.z conio_line_color
+0bc0: a5 05     -         lda.z conio_line_color+1
+0bc2: e9 00     -         sbc #0
+0bc4: 85 05     -         sta.z conio_line_color+1
+0bc6: c6 03     -         dec.z conio_cursor_y
+0bc8: 60        -         rts
+0bc9: a6 d6     -         ldx.z BASIC_CURSOR_LINE
+0bcb: e0 19     -         cpx #$19
+0bcd: 90 02     -         bcc __b1
+0bcf: a2 18     -         ldx #$19-1
+0bd1: 20 b7 0a  -         jsr gotoxy
+0bd4: 60        -         rts
+0bd5: a0 00     -         ldy #0
+0bd7: b1 1a     -         lda (s),y
+0bd9: e6 1a     -         inc.z s
+0bdb: d0 02     -         bne !+
+0bdd: e6 1b     -         inc.z s+1
+0bdf: c9 00     -         cmp #0
+0be1: d0 01     -         bne __b2
+0be3: 60        -         rts
+0be4: 48        -         pha
+0be5: 20 ec 0b  -         jsr icall1
+0be8: 68        -         pla
+0be9: 4c d5 0b  -         jmp __b1
+0bec: 6c 0e 00  -         jmp (putc)
+0bef: a9 00     -         lda #0
+0bf1: 85 1c     -         sta.z i
+0bf3: a5 1c     -         lda.z i
+0bf5: c5 1d     -         cmp.z length
+0bf7: 90 01     -         bcc __b2
+0bf9: 60        -         rts
+0bfa: a5 1e     -         lda.z pad
+0bfc: 48        -         pha
+0bfd: 20 06 0c  -         jsr icall3
+0c00: 68        -         pla
+0c01: e6 1c     -         inc.z i
+0c03: 4c f3 0b  -         jmp __b1
+0c06: 6c 0e 00  -         jmp (putc)
+0c09: a9 00     -         lda #0
+0c0b: 8d 94 0f  -         sta printf_buffer
+0c0e: 20 17 09  -         jsr ultoa
+0c11: ad 94 0f  -         lda printf_buffer
+0c14: 85 1f     -         sta.z printf_number_buffer.buffer_sign
+0c16: a9 00     -         lda #0
+0c18: 85 21     -         sta.z printf_number_buffer.format_upper_case
+0c1a: a9 1c     -         lda #<cputc
+0c1c: 85 0e     -         sta.z printf_number_buffer.putc
+0c1e: a9 0b     -         lda #>cputc
+0c20: 85 0f     -         sta.z printf_number_buffer.putc+1
+0c22: a9 00     -         lda #0
+0c24: 85 22     -         sta.z printf_number_buffer.format_zero_padding
+0c26: 85 20     -         sta.z printf_number_buffer.format_justify_left
+0c28: aa        -         tax
+0c29: 20 78 0c  -         jsr printf_number_buffer
+0c2c: 60        -         rts
+0c2d: a9 00     -         lda #0
+0c2f: 8d 94 0f  -         sta printf_buffer
+0c32: 20 b6 08  -         jsr utoa
+0c35: ad 94 0f  -         lda printf_buffer
+0c38: 85 1f     -         sta.z printf_number_buffer.buffer_sign
+0c3a: a9 00     -         lda #format_upper_case
+0c3c: 85 21     -         sta.z printf_number_buffer.format_upper_case
+0c3e: a9 1c     -         lda #<putc
+0c40: 85 0e     -         sta.z printf_number_buffer.putc
+0c42: a9 0b     -         lda #>putc
+0c44: 85 0f     -         sta.z printf_number_buffer.putc+1
+0c46: a9 00     -         lda #format_zero_padding
+0c48: 85 22     -         sta.z printf_number_buffer.format_zero_padding
+0c4a: a9 00     -         lda #format_justify_left
+0c4c: 85 20     -         sta.z printf_number_buffer.format_justify_left
+0c4e: a2 00     -         ldx #format_min_length
+0c50: 20 78 0c  -         jsr printf_number_buffer
+0c53: 60        -         rts
+0c54: a9 00     -         lda #0
+0c56: 8d 94 0f  -         sta printf_buffer
+0c59: 20 8e 09  -         jsr uctoa
+0c5c: ad 94 0f  -         lda printf_buffer
+0c5f: 85 1f     -         sta.z printf_number_buffer.buffer_sign
+0c61: a9 00     -         lda #0
+0c63: 85 21     -         sta.z printf_number_buffer.format_upper_case
+0c65: a9 1c     -         lda #<cputc
+0c67: 85 0e     -         sta.z printf_number_buffer.putc
+0c69: a9 0b     -         lda #>cputc
+0c6b: 85 0f     -         sta.z printf_number_buffer.putc+1
+0c6d: a9 00     -         lda #0
+0c6f: 85 22     -         sta.z printf_number_buffer.format_zero_padding
+0c71: 85 20     -         sta.z printf_number_buffer.format_justify_left
+0c73: aa        -         tax
+0c74: 20 78 0c  -         jsr printf_number_buffer
+0c77: 60        -         rts
+0c78: e0 00     -         cpx #0
+0c7a: f0 16     -         beq __b6
+0c7c: 20 5c 08  -         jsr strlen
+0c7f: a4 18     -         ldy.z printf_number_buffer__19
+0c81: a5 1f     -         lda.z buffer_sign
+0c83: f0 01     -         beq __b13
+0c85: c8        -         iny
+0c86: 8a        -         txa
+0c87: 84 ff     -         sty.z $ff
+0c89: 38        -         sec
+0c8a: e5 ff     -         sbc.z $ff
+0c8c: 85 23     -         sta.z padding
+0c8e: c9 00     -         cmp #0
+0c90: 10 04     -         bpl __b1
+0c92: a9 00     -         lda #0
+0c94: 85 23     -         sta.z padding
+0c96: a5 20     -         lda.z format_justify_left
+0c98: d0 18     -         bne __b2
+0c9a: a5 22     -         lda.z format_zero_padding
+0c9c: d0 14     -         bne __b2
+0c9e: a5 23     -         lda.z padding
+0ca0: c9 00     -         cmp #0
+0ca2: d0 03     -         bne __b8
+0ca4: 4c b2 0c  -         jmp __b2
+0ca7: a5 23     -         lda.z padding
+0ca9: 85 1d     -         sta.z printf_padding.length
+0cab: a9 20     -         lda #' '
+0cad: 85 1e     -         sta.z printf_padding.pad
+0caf: 20 ef 0b  -         jsr printf_padding
+0cb2: a5 1f     -         lda.z buffer_sign
+0cb4: f0 05     -         beq __b3
+0cb6: 48        -         pha
+0cb7: 20 00 0d  -         jsr icall2
+0cba: 68        -         pla
+0cbb: a5 22     -         lda.z format_zero_padding
+0cbd: f0 14     -         beq __b4
+0cbf: a5 23     -         lda.z padding
+0cc1: c9 00     -         cmp #0
+0cc3: d0 03     -         bne __b10
+0cc5: 4c d3 0c  -         jmp __b4
+0cc8: a5 23     -         lda.z padding
+0cca: 85 1d     -         sta.z printf_padding.length
+0ccc: a9 30     -         lda #'0'
+0cce: 85 1e     -         sta.z printf_padding.pad
+0cd0: 20 ef 0b  -         jsr printf_padding
+0cd3: a5 21     -         lda.z format_upper_case
+0cd5: f0 03     -         beq __b5
+0cd7: 20 91 08  -         jsr strupr
+0cda: a9 95     -         lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0cdc: 85 1a     -         sta.z printf_str.s
+0cde: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0ce0: 85 1b     -         sta.z printf_str.s+1
+0ce2: 20 d5 0b  -         jsr printf_str
+0ce5: a5 20     -         lda.z format_justify_left
+0ce7: f0 16     -         beq __breturn
+0ce9: a5 22     -         lda.z format_zero_padding
+0ceb: d0 12     -         bne __breturn
+0ced: a5 23     -         lda.z padding
+0cef: c9 00     -         cmp #0
+0cf1: d0 01     -         bne __b12
+0cf3: 60        -         rts
+0cf4: a5 23     -         lda.z padding
+0cf6: 85 1d     -         sta.z printf_padding.length
+0cf8: a9 20     -         lda #' '
+0cfa: 85 1e     -         sta.z printf_padding.pad
+0cfc: 20 ef 0b  -         jsr printf_padding
+0cff: 60        -         rts
+0d00: 6c 0e 00  -         jmp (putc)
+0d03: 20 5e 0a  -         jsr clrscr
+0d06: a9 1c     -         lda #<cputc
+0d08: 85 0e     -         sta.z printf_str.putc
+0d0a: a9 0b     -         lda #>cputc
+0d0c: 85 0f     -         sta.z printf_str.putc+1
+0d0e: a9 ec     -         lda #<s
+0d10: 85 1a     -         sta.z printf_str.s
+0d12: a9 0e     -         lda #>s
+0d14: 85 1b     -         sta.z printf_str.s+1
+0d16: 20 d5 0b  -         jsr printf_str
+0d19: a9 1c     -         lda #<cputc
+0d1b: 85 0e     -         sta.z printf_str.putc
+0d1d: a9 0b     -         lda #>cputc
+0d1f: 85 0f     -         sta.z printf_str.putc+1
+0d21: a9 15     -         lda #<s1
+0d23: 85 1a     -         sta.z printf_str.s
+0d25: a9 0f     -         lda #>s1
+0d27: 85 1b     -         sta.z printf_str.s+1
+0d29: 20 d5 0b  -         jsr printf_str
+0d2c: 20 2d 0c  -         jsr printf_uint
+0d2f: 20 6c 0d  -         jsr queens
+0d32: a9 1c     -         lda #<cputc
+0d34: 85 0e     -         sta.z printf_str.putc
+0d36: a9 0b     -         lda #>cputc
+0d38: 85 0f     -         sta.z printf_str.putc+1
+0d3a: a9 28     -         lda #<s2
+0d3c: 85 1a     -         sta.z printf_str.s
+0d3e: a9 0f     -         lda #>s2
+0d40: 85 1b     -         sta.z printf_str.s+1
+0d42: 20 d5 0b  -         jsr printf_str
+0d45: a5 0a     -         lda.z count
+0d47: 85 10     -         sta.z printf_ulong.uvalue
+0d49: a5 0b     -         lda.z count+1
+0d4b: 85 11     -         sta.z printf_ulong.uvalue+1
+0d4d: a5 0c     -         lda.z count+2
+0d4f: 85 12     -         sta.z printf_ulong.uvalue+2
+0d51: a5 0d     -         lda.z count+3
+0d53: 85 13     -         sta.z printf_ulong.uvalue+3
+0d55: 20 09 0c  -         jsr printf_ulong
+0d58: a9 1c     -         lda #<cputc
+0d5a: 85 0e     -         sta.z printf_str.putc
+0d5c: a9 0b     -         lda #>cputc
+0d5e: 85 0f     -         sta.z printf_str.putc+1
+0d60: a9 92     -         lda #<s3
+0d62: 85 1a     -         sta.z printf_str.s
+0d64: a9 0f     -         lda #>s3
+0d66: 85 1b     -         sta.z printf_str.s+1
+0d68: 20 d5 0b  -         jsr printf_str
+0d6b: 60        -         rts
+0d6c: a9 00     -         lda #<0
+0d6e: 85 0a     -         sta.z count
+0d70: 85 0b     -         sta.z count+1
+0d72: a9 00     -         lda #<0>>$10
+0d74: 85 0c     -         sta.z count+2
+0d76: a9 00     -         lda #>0>>$10
+0d78: 85 0d     -         sta.z count+3
+0d7a: a9 01     -         lda #1
+0d7c: 85 28     -         sta.z row
+0d7e: a6 28     -         ldx.z row
+0d80: fe 7e 0f  -         inc board,x
+0d83: a4 28     -         ldy.z row
+0d85: b9 7e 0f  -         lda board,y
+0d88: c9 09     -         cmp #8+1
+0d8a: f0 2b     -         beq __b3
+0d8c: b9 7e 0f  -         lda board,y
+0d8f: 85 29     -         sta.z legal.column
+0d91: 20 ca 0d  -         jsr legal
+0d94: c9 00     -         cmp #0
+0d96: f0 e6     -         beq __b2
+0d98: a9 08     -         lda #8
+0d9a: c5 28     -         cmp.z row
+0d9c: f0 05     -         beq __b4
+0d9e: e6 28     -         inc.z row
+0da0: 4c 7e 0d  -         jmp __b2
+0da3: e6 0a     -         inc.z count
+0da5: d0 0a     -         bne !+
+0da7: e6 0b     -         inc.z count+1
+0da9: d0 06     -         bne !+
+0dab: e6 0c     -         inc.z count+2
+0dad: d0 02     -         bne !+
+0daf: e6 0d     -         inc.z count+3
+0db1: 20 14 0e  -         jsr print
+0db4: 4c 7e 0d  -         jmp __b2
+0db7: a9 00     -         lda #0
+0db9: a4 28     -         ldy.z row
+0dbb: 99 7e 0f  -         sta board,y
+0dbe: a9 01     -         lda #1
+0dc0: c5 28     -         cmp.z row
+0dc2: f0 05     -         beq __breturn
+0dc4: c6 28     -         dec.z row
+0dc6: 4c 7e 0d  -         jmp __b2
+0dc9: 60        -         rts
+0dca: a0 01     -         ldy #1
+0dcc: a6 28     -         ldx.z row
+0dce: ca        -         dex
+0dcf: 84 ff     -         sty.z $ff
+0dd1: e4 ff     -         cpx.z $ff
+0dd3: b0 06     -         bcs __b2
+0dd5: a9 01     -         lda #1
+0dd7: 60        -         rts
+0dd8: a9 00     -         lda #0
+0dda: 60        -         rts
+0ddb: b9 7e 0f  -         lda board,y
+0dde: c5 29     -         cmp.z column
+0de0: f0 f6     -         beq __b4
+0de2: b9 7e 0f  -         lda board,y
+0de5: c5 29     -         cmp.z column
+0de7: 90 21     -         bcc diff1___b1
+0de9: 38        -         sec
+0dea: e5 29     -         sbc.z column
+0dec: 85 20     -         sta.z diff1_return
+0dee: c4 28     -         cpy.z row
+0df0: 90 0f     -         bcc diff2___b1
+0df2: 98        -         tya
+0df3: 38        -         sec
+0df4: e5 28     -         sbc.z row
+0df6: c5 20     -         cmp.z diff1_return
+0df8: d0 03     -         bne __b3
+0dfa: 4c d8 0d  -         jmp __b4
+0dfd: c8        -         iny
+0dfe: 4c cc 0d  -         jmp __b1
+0e01: 98        -         tya
+0e02: 49 ff     -         eor #$ff
+0e04: 38        -         sec
+0e05: 65 28     -         adc.z row
+0e07: 4c f6 0d  -         jmp __b5
+0e0a: 49 ff     -         eor #$ff
+0e0c: 38        -         sec
+0e0d: 65 29     -         adc.z column
+0e0f: 85 20     -         sta.z diff1_return
+0e11: 4c ee 0d  -         jmp diff2
+0e14: a2 05     -         ldx #5
+0e16: 20 b7 0a  -         jsr gotoxy
+0e19: a9 1c     -         lda #<cputc
+0e1b: 85 0e     -         sta.z printf_str.putc
+0e1d: a9 0b     -         lda #>cputc
+0e1f: 85 0f     -         sta.z printf_str.putc+1
+0e21: a9 36     -         lda #<s
+0e23: 85 1a     -         sta.z printf_str.s
+0e25: a9 0f     -         lda #>s
+0e27: 85 1b     -         sta.z printf_str.s+1
+0e29: 20 d5 0b  -         jsr printf_str
+0e2c: a5 0a     -         lda.z count
+0e2e: 85 10     -         sta.z printf_ulong.uvalue
+0e30: a5 0b     -         lda.z count+1
+0e32: 85 11     -         sta.z printf_ulong.uvalue+1
+0e34: a5 0c     -         lda.z count+2
+0e36: 85 12     -         sta.z printf_ulong.uvalue+2
+0e38: a5 0d     -         lda.z count+3
+0e3a: 85 13     -         sta.z printf_ulong.uvalue+3
+0e3c: 20 09 0c  -         jsr printf_ulong
+0e3f: a9 1c     -         lda #<cputc
+0e41: 85 0e     -         sta.z printf_str.putc
+0e43: a9 0b     -         lda #>cputc
+0e45: 85 0f     -         sta.z printf_str.putc+1
+0e47: a9 39     -         lda #<s1
+0e49: 85 1a     -         sta.z printf_str.s
+0e4b: a9 0f     -         lda #>s1
+0e4d: 85 1b     -         sta.z printf_str.s+1
+0e4f: 20 d5 0b  -         jsr printf_str
+0e52: a9 01     -         lda #1
+0e54: 85 29     -         sta.z i
+0e56: a5 29     -         lda.z i
+0e58: c9 09     -         cmp #8+1
+0e5a: 90 69     -         bcc __b2
+0e5c: a9 01     -         lda #1
+0e5e: 85 29     -         sta.z i1
+0e60: a5 29     -         lda.z i1
+0e62: c9 09     -         cmp #8+1
+0e64: 90 01     -         bcc __b4
+0e66: 60        -         rts
+0e67: a9 1c     -         lda #<cputc
+0e69: 85 0e     -         sta.z printf_str.putc
+0e6b: a9 0b     -         lda #>cputc
+0e6d: 85 0f     -         sta.z printf_str.putc+1
+0e6f: a9 92     -         lda #<@s3
+0e71: 85 1a     -         sta.z printf_str.s
+0e73: a9 0f     -         lda #>@s3
+0e75: 85 1b     -         sta.z printf_str.s+1
+0e77: 20 d5 0b  -         jsr printf_str
+0e7a: a6 29     -         ldx.z i1
+0e7c: 20 54 0c  -         jsr printf_uchar
+0e7f: a9 01     -         lda #1
+0e81: 85 22     -         sta.z j
+0e83: a5 22     -         lda.z j
+0e85: c9 09     -         cmp #8+1
+0e87: 90 05     -         bcc __b6
+0e89: e6 29     -         inc.z i1
+0e8b: 4c 60 0e  -         jmp __b3
+0e8e: a4 29     -         ldy.z i1
+0e90: b9 7e 0f  -         lda board,y
+0e93: c5 22     -         cmp.z j
+0e95: f0 18     -         beq __b8
+0e97: a9 1c     -         lda #<cputc
+0e99: 85 0e     -         sta.z printf_str.putc
+0e9b: a9 0b     -         lda #>cputc
+0e9d: 85 0f     -         sta.z printf_str.putc+1
+0e9f: a9 3f     -         lda #<s4
+0ea1: 85 1a     -         sta.z printf_str.s
+0ea3: a9 0f     -         lda #>s4
+0ea5: 85 1b     -         sta.z printf_str.s+1
+0ea7: 20 d5 0b  -         jsr printf_str
+0eaa: e6 22     -         inc.z j
+0eac: 4c 83 0e  -         jmp __b5
+0eaf: a9 1c     -         lda #<cputc
+0eb1: 85 0e     -         sta.z printf_str.putc
+0eb3: a9 0b     -         lda #>cputc
+0eb5: 85 0f     -         sta.z printf_str.putc+1
+0eb7: a9 3d     -         lda #<s3
+0eb9: 85 1a     -         sta.z printf_str.s
+0ebb: a9 0f     -         lda #>s3
+0ebd: 85 1b     -         sta.z printf_str.s+1
+0ebf: 20 d5 0b  -         jsr printf_str
+0ec2: 4c aa 0e  -         jmp __b9
+0ec5: a6 29     -         ldx.z i
+0ec7: 20 54 0c  -         jsr printf_uchar
+0eca: e6 29     -         inc.z i
+0ecc: 4c 56 0e  -         jmp __b1
+0ecf: a9 00     -         lda #0
+0ed1: 85 02     -         sta.z conio_cursor_x
+0ed3: 85 03     -         sta.z conio_cursor_y
+0ed5: a9 00     -         lda #<DEFAULT_SCREEN
+0ed7: 85 06     -         sta.z conio_line_text
+0ed9: a9 04     -         lda #>DEFAULT_SCREEN
+0edb: 85 07     -         sta.z conio_line_text+1
+0edd: a9 00     -         lda #<COLORRAM
+0edf: 85 04     -         sta.z conio_line_color
+0ee1: a9 d8     -         lda #>COLORRAM
+0ee3: 85 05     -         sta.z conio_line_color+1
+0ee5: 20 c9 0b  -         jsr conio_c64_init
+0ee8: 20 03 0d  -         jsr main
+0eeb: 60        -         rts
+
+[Data]
+0eec: 20 2d 20 0e 20 11 15 05 05 0e 13 20 10 12 0f 02  -         .text " - n queens problem using backtracking -"
+0efc: 0c 05 0d 20 15 13 09 0e 07 20 02 01 03 0b 14 12 
+0f0c: 01 03 0b 09 0e 07 20 2d                         
+0f14: 00        -         .byte 0
+0f15: cd 0e 15 0d 02 05 12 20 0f 06 20 11 15 05 05 0e  -         .text @"\nnumber of queens:"
+0f25: 13 3a                                           
+0f27: 00        -         .byte 0
+0f28: cd cd 13 0f 0c 15 14 09 0f 0e 13 3a 20           -         .text @"\n\nsolutions: "
+0f35: 00        -         .byte 0
+0f36: cd 23     -         .text @"\n#"
+0f38: 00        -         .byte 0
+0f39: 3a cd 20  -         .text @":\n "
+0f3c: 00        -         .byte 0
+0f3d: 51        -         .text "Q"
+0f3e: 00        -         .byte 0
+0f3f: 2d        -         .text "-"
+0f40: 00        -         .byte 0
+0f41: 30 31 32 33 34 35 36 37 38 39 01 02 03 04 05 06  -         .text "0123456789abcdef"
+0f51: 10        -         .byte $10
+0f52: 10 27 e8 03 64 00 0a 00                          -         .word $2710, $3e8, $64, $a
+0f5a: 00 ca 9a 3b 00 e1 f5 05 80 96 98 00 40 42 0f 00  -         .dword $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a
+0f6a: a0 86 01 00 10 27 00 00 e8 03 00 00 64 00 00 00 
+0f7a: 0a 00 00 00                                     
+0f7e: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  -         .fill $14, 0
+0f8e: 00 00 00 00                                     
+0f92: cd        -         .text @"\n"
+0f93: 00        -         .byte 0
+0f94: 00 00 00 00 00 00 00 00 00 00 00 00              -         .fill SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER, 0
+******************************** Segment: Entry ********************************
+[Entry]
+0801: 20 cf 0e  -         jsr __start
+0804: 00        -         brk
+******************************** Segment: Code *********************************
+[Code]
+0805: a5 1e     - memcpy: lda.z source
+0807: 18        -         clc
+0808: 69 c0     -         adc #<$19*$28-$28
+080a: 85 28     -         sta.z src_end
+080c: a5 1f     -         lda.z source+1
+080e: 69 03     -         adc #>$19*$28-$28
+0810: 85 29     -         sta.z src_end+1
+0812: a5 1f     - __b1:   lda.z src+1
+0814: c5 29     -         cmp.z src_end+1
+0816: d0 07     -         bne __b2
+0818: a5 1e     -         lda.z src
+081a: c5 28     -         cmp.z src_end
+081c: d0 01     -         bne __b2
+081e: 60        -         rts
+081f: a0 00     - __b2:   ldy #0
+0821: b1 1e     -         lda (src),y
+0823: 91 20     -         sta (dst),y
+0825: e6 20     -         inc.z dst
+0827: d0 02     -         bne !+
+0829: e6 21     -         inc.z dst+1
+082b: e6 1e     -         inc.z src
+082d: d0 02     -         bne !+
+082f: e6 1f     -         inc.z src+1
+0831: 4c 12 08  -         jmp __b1
+0834: a9 28     - memset: lda #$28
+0836: 18        -         clc
+0837: 65 1e     -         adc.z str
+0839: 85 20     -         sta.z end
+083b: a9 00     -         lda #0
+083d: 65 1f     -         adc.z str+1
+083f: 85 21     -         sta.z end+1
+0841: a5 1f     - __b2:   lda.z dst+1
+0843: c5 21     -         cmp.z end+1
+0845: d0 07     -         bne __b3
+0847: a5 1e     -         lda.z dst
+0849: c5 20     -         cmp.z end
+084b: d0 01     -         bne __b3
+084d: 60        -         rts
+084e: 8a        - __b3:   txa
+084f: a0 00     -         ldy #0
+0851: 91 1e     -         sta (dst),y
+0853: e6 1e     -         inc.z dst
+0855: d0 02     -         bne !+
+0857: e6 1f     -         inc.z dst+1
+0859: 4c 41 08  -         jmp __b2
+085c: a9 00     - strlen: lda #<0
+085e: 85 18     -         sta.z len
+0860: 85 19     -         sta.z len+1
+0862: a9 95     -         lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0864: 85 1a     -         sta.z str
+0866: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0868: 85 1b     -         sta.z str+1
+086a: a0 00     - __b1:   ldy #0
+086c: b1 1a     -         lda (str),y
+086e: c9 00     -         cmp #0
+0870: d0 01     -         bne __b2
+0872: 60        -         rts
+0873: e6 18     - __b2:   inc.z len
+0875: d0 02     -         bne !+
+0877: e6 19     -         inc.z len+1
+0879: e6 1a     -         inc.z str
+087b: d0 02     -         bne !+
+087d: e6 1b     -         inc.z str+1
+087f: 4c 6a 08  -         jmp __b1
+0882: c9 01     - toupper:cmp #'a'
+0884: 90 0a     -         bcc __breturn
+0886: c9 1a     -         cmp #'z'
+0888: 90 03     -         bcc __b1
+088a: f0 01     -         beq __b1
+088c: 60        -         rts
+088d: 18        - __b1:   clc
+088e: 69 40     -         adc #'A'-'a'
+0890: 60        - __breturn:rts
+0891: a9 95     - strupr: lda #<str
+0893: 85 18     -         sta.z src
+0895: a9 0f     -         lda #>str
+0897: 85 19     -         sta.z src+1
+0899: a0 00     - __b1:   ldy #0
+089b: b1 18     -         lda (src),y
+089d: c9 00     -         cmp #0
+089f: d0 01     -         bne __b2
+08a1: 60        -         rts
+08a2: a0 00     - __b2:   ldy #0
+08a4: b1 18     -         lda (src),y
+08a6: 20 82 08  -         jsr toupper
+08a9: a0 00     -         ldy #0
+08ab: 91 18     -         sta (src),y
+08ad: e6 18     -         inc.z src
+08af: d0 02     -         bne !+
+08b1: e6 19     -         inc.z src+1
+08b3: 4c 99 08  -         jmp __b1
+08b6: a9 95     - utoa:   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+08b8: 85 1a     -         sta.z buffer
+08ba: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+08bc: 85 1b     -         sta.z buffer+1
+08be: a2 00     -         ldx #0
+08c0: a9 08     -         lda #<printf_uint.uvalue
+08c2: 85 0e     -         sta.z value
+08c4: a9 00     -         lda #>printf_uint.uvalue
+08c6: 85 0f     -         sta.z value+1
+08c8: 8a        -         txa
+08c9: 85 28     -         sta.z digit
+08cb: a5 28     - __b1:   lda.z digit
+08cd: c9 04     -         cmp #max_digits-1
+08cf: 90 15     -         bcc __b2
+08d1: a6 0e     -         ldx.z value
+08d3: bd 41 0f  -         lda DIGITS,x
+08d6: a0 00     -         ldy #0
+08d8: 91 1a     -         sta (buffer),y
+08da: e6 1a     -         inc.z buffer
+08dc: d0 02     -         bne !+
+08de: e6 1b     -         inc.z buffer+1
+08e0: a9 00     -         lda #0
+08e2: a8        -         tay
+08e3: 91 1a     -         sta (buffer),y
+08e5: 60        -         rts
+08e6: a5 28     - __b2:   lda.z digit
+08e8: 0a        -         asl
+08e9: a8        -         tay
+08ea: b9 52 0f  -         lda RADIX_DECIMAL_VALUES,y
+08ed: 85 18     -         sta.z digit_value
+08ef: b9 53 0f  -         lda RADIX_DECIMAL_VALUES+1,y
+08f2: 85 19     -         sta.z digit_value+1
+08f4: e0 00     -         cpx #0
+08f6: d0 11     -         bne __b5
+08f8: c5 0f     -         cmp.z value+1
+08fa: d0 06     -         bne !+
+08fc: a5 18     -         lda.z digit_value
+08fe: c5 0e     -         cmp.z value
+0900: f0 07     -         beq __b5
+0902: 90 05     -         bcc __b5
+0904: e6 28     - __b4:   inc.z digit
+0906: 4c cb 08  -         jmp __b1
+0909: 20 f0 09  - __b5:   jsr utoa_append
+090c: e6 1a     -         inc.z buffer
+090e: d0 02     -         bne !+
+0910: e6 1b     -         inc.z buffer+1
+0912: a2 01     -         ldx #1
+0914: 4c 04 09  -         jmp __b4
+0917: a9 95     - ultoa:  lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0919: 85 0e     -         sta.z buffer
+091b: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+091d: 85 0f     -         sta.z buffer+1
+091f: a2 00     -         ldx #0
+0921: 8a        -         txa
+0922: 85 1f     -         sta.z digit
+0924: a5 1f     - __b1:   lda.z digit
+0926: c9 09     -         cmp #$a-1
+0928: 90 16     -         bcc __b2
+092a: a5 10     -         lda.z value
+092c: a8        -         tay
+092d: b9 41 0f  -         lda DIGITS,y
+0930: a0 00     -         ldy #0
+0932: 91 0e     -         sta (buffer),y
+0934: e6 0e     -         inc.z buffer
+0936: d0 02     -         bne !+
+0938: e6 0f     -         inc.z buffer+1
+093a: a9 00     -         lda #0
+093c: a8        -         tay
+093d: 91 0e     -         sta (buffer),y
+093f: 60        -         rts
+0940: a5 1f     - __b2:   lda.z digit
+0942: 0a        -         asl
+0943: 0a        -         asl
+0944: a8        -         tay
+0945: b9 5a 0f  -         lda RADIX_DECIMAL_VALUES_LONG,y
+0948: 85 14     -         sta.z digit_value
+094a: b9 5b 0f  -         lda RADIX_DECIMAL_VALUES_LONG+1,y
+094d: 85 15     -         sta.z digit_value+1
+094f: b9 5c 0f  -         lda RADIX_DECIMAL_VALUES_LONG+2,y
+0952: 85 16     -         sta.z digit_value+2
+0954: b9 5d 0f  -         lda RADIX_DECIMAL_VALUES_LONG+3,y
+0957: 85 17     -         sta.z digit_value+3
+0959: e0 00     -         cpx #0
+095b: d0 23     -         bne __b5
+095d: a5 13     -         lda.z value+3
+095f: c5 17     -         cmp.z digit_value+3
+0961: 90 18     -         bcc !+
+0963: d0 1b     -         bne __b5
+0965: a5 12     -         lda.z value+2
+0967: c5 16     -         cmp.z digit_value+2
+0969: 90 10     -         bcc !+
+096b: d0 13     -         bne __b5
+096d: a5 11     -         lda.z value+1
+096f: c5 15     -         cmp.z digit_value+1
+0971: 90 08     -         bcc !+
+0973: d0 0b     -         bne __b5
+0975: a5 10     -         lda.z value
+0977: c5 14     -         cmp.z digit_value
+0979: b0 05     -         bcs __b5
+097b: e6 1f     - __b4:   inc.z digit
+097d: 4c 24 09  -         jmp __b1
+0980: 20 19 0a  - __b5:   jsr ultoa_append
+0983: e6 0e     -         inc.z buffer
+0985: d0 02     -         bne !+
+0987: e6 0f     -         inc.z buffer+1
+0989: a2 01     -         ldx #1
+098b: 4c 7b 09  -         jmp __b4
+098e: a9 95     - uctoa:  lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0990: 85 18     -         sta.z buffer
+0992: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0994: 85 19     -         sta.z buffer+1
+0996: a9 00     -         lda #0
+0998: 85 23     -         sta.z started
+099a: 85 21     -         sta.z digit
+099c: a5 21     - __b1:   lda.z digit
+099e: c9 01     -         cmp #2-1
+09a0: 90 13     -         bcc __b2
+09a2: bd 41 0f  -         lda DIGITS,x
+09a5: a0 00     -         ldy #0
+09a7: 91 18     -         sta (buffer),y
+09a9: e6 18     -         inc.z buffer
+09ab: d0 02     -         bne !+
+09ad: e6 19     -         inc.z buffer+1
+09af: a9 00     -         lda #0
+09b1: a8        -         tay
+09b2: 91 18     -         sta (buffer),y
+09b4: 60        -         rts
+09b5: a4 21     - __b2:   ldy.z digit
+09b7: b9 51 0f  -         lda RADIX_HEXADECIMAL_VALUES_CHAR,y
+09ba: 85 1d     -         sta.z digit_value
+09bc: a5 23     -         lda.z started
+09be: d0 09     -         bne __b5
+09c0: e4 1d     -         cpx.z digit_value
+09c2: b0 05     -         bcs __b5
+09c4: e6 21     - __b4:   inc.z digit
+09c6: 4c 9c 09  -         jmp __b1
+09c9: 20 d9 09  - __b5:   jsr uctoa_append
+09cc: e6 18     -         inc.z buffer
+09ce: d0 02     -         bne !+
+09d0: e6 19     -         inc.z buffer+1
+09d2: a9 01     -         lda #1
+09d4: 85 23     -         sta.z started
+09d6: 4c c4 09  -         jmp __b4
+09d9: a0 00     - uctoa_append:ldy #0
+09db: e4 1d     - __b1:   cpx.z sub
+09dd: b0 08     -         bcs __b2
+09df: b9 41 0f  -         lda DIGITS,y
+09e2: a0 00     -         ldy #0
+09e4: 91 18     -         sta (buffer),y
+09e6: 60        -         rts
+09e7: c8        - __b2:   iny
+09e8: 8a        -         txa
+09e9: 38        -         sec
+09ea: e5 1d     -         sbc.z sub
+09ec: aa        -         tax
+09ed: 4c db 09  -         jmp __b1
+09f0: a2 00     - utoa_append:ldx #0
+09f2: a5 19     - __b1:   lda.z sub+1
+09f4: c5 0f     -         cmp.z value+1
+09f6: d0 06     -         bne !+
+09f8: a5 18     -         lda.z sub
+09fa: c5 0e     -         cmp.z value
+09fc: f0 0a     -         beq __b2
+09fe: 90 08     -         bcc __b2
+0a00: bd 41 0f  -         lda DIGITS,x
+0a03: a0 00     -         ldy #0
+0a05: 91 1a     -         sta (buffer),y
+0a07: 60        -         rts
+0a08: e8        - __b2:   inx
+0a09: a5 0e     -         lda.z value
+0a0b: 38        -         sec
+0a0c: e5 18     -         sbc.z sub
+0a0e: 85 0e     -         sta.z value
+0a10: a5 0f     -         lda.z value+1
+0a12: e5 19     -         sbc.z sub+1
+0a14: 85 0f     -         sta.z value+1
+0a16: 4c f2 09  -         jmp __b1
+0a19: a2 00     - ultoa_append:ldx #0
+0a1b: a5 13     - __b1:   lda.z value+3
+0a1d: c5 17     -         cmp.z sub+3
+0a1f: 90 18     -         bcc !+
+0a21: d0 1e     -         bne __b2
+0a23: a5 12     -         lda.z value+2
+0a25: c5 16     -         cmp.z sub+2
+0a27: 90 10     -         bcc !+
+0a29: d0 16     -         bne __b2
+0a2b: a5 11     -         lda.z value+1
+0a2d: c5 15     -         cmp.z sub+1
+0a2f: 90 08     -         bcc !+
+0a31: d0 0e     -         bne __b2
+0a33: a5 10     -         lda.z value
+0a35: c5 14     -         cmp.z sub
+0a37: b0 08     -         bcs __b2
+0a39: bd 41 0f  -         lda DIGITS,x
+0a3c: a0 00     -         ldy #0
+0a3e: 91 0e     -         sta (buffer),y
+0a40: 60        -         rts
+0a41: e8        - __b2:   inx
+0a42: a5 10     -         lda.z value
+0a44: 38        -         sec
+0a45: e5 14     -         sbc.z sub
+0a47: 85 10     -         sta.z value
+0a49: a5 11     -         lda.z value+1
+0a4b: e5 15     -         sbc.z sub+1
+0a4d: 85 11     -         sta.z value+1
+0a4f: a5 12     -         lda.z value+2
+0a51: e5 16     -         sbc.z sub+2
+0a53: 85 12     -         sta.z value+2
+0a55: a5 13     -         lda.z value+3
+0a57: e5 17     -         sbc.z sub+3
+0a59: 85 13     -         sta.z value+3
+0a5b: 4c 1b 0a  -         jmp __b1
+0a5e: a9 00     - clrscr: lda #<COLORRAM
+0a60: 85 1a     -         sta.z line_cols
+0a62: a9 d8     -         lda #>COLORRAM
+0a64: 85 1b     -         sta.z line_cols+1
+0a66: a9 00     -         lda #<DEFAULT_SCREEN
+0a68: 85 0e     -         sta.z line_text
+0a6a: a9 04     -         lda #>DEFAULT_SCREEN
+0a6c: 85 0f     -         sta.z line_text+1
+0a6e: a2 00     -         ldx #0
+0a70: e0 19     - __b1:   cpx #$19
+0a72: 90 17     -         bcc __b2
+0a74: a9 00     -         lda #0
+0a76: 85 02     -         sta.z conio_cursor_x
+0a78: 85 03     -         sta.z conio_cursor_y
+0a7a: a9 00     -         lda #<DEFAULT_SCREEN
+0a7c: 85 06     -         sta.z conio_line_text
+0a7e: a9 04     -         lda #>DEFAULT_SCREEN
+0a80: 85 07     -         sta.z conio_line_text+1
+0a82: a9 00     -         lda #<COLORRAM
+0a84: 85 04     -         sta.z conio_line_color
+0a86: a9 d8     -         lda #>COLORRAM
+0a88: 85 05     -         sta.z conio_line_color+1
+0a8a: 60        -         rts
+0a8b: a0 00     - __b2:   ldy #0
+0a8d: c0 28     - __b3:   cpy #$28
+0a8f: 90 1a     -         bcc __b4
+0a91: a9 28     -         lda #$28
+0a93: 18        -         clc
+0a94: 65 0e     -         adc.z line_text
+0a96: 85 0e     -         sta.z line_text
+0a98: 90 02     -         bcc !+
+0a9a: e6 0f     -         inc.z line_text+1
+0a9c: a9 28     -         lda #$28
+0a9e: 18        -         clc
+0a9f: 65 1a     -         adc.z line_cols
+0aa1: 85 1a     -         sta.z line_cols
+0aa3: 90 02     -         bcc !+
+0aa5: e6 1b     -         inc.z line_cols+1
+0aa7: e8        -         inx
+0aa8: 4c 70 0a  -         jmp __b1
+0aab: a9 20     - __b4:   lda #' '
+0aad: 91 0e     -         sta (line_text),y
+0aaf: a9 0e     -         lda #LIGHT_BLUE
+0ab1: 91 1a     -         sta (line_cols),y
+0ab3: c8        -         iny
+0ab4: 4c 8d 0a  -         jmp __b3
+0ab7: e0 1a     - gotoxy: cpx #$19+1
+0ab9: 90 02     -         bcc __b2
+0abb: a2 00     -         ldx #0
+0abd: a9 00     - __b2:   lda #0
+0abf: 85 02     -         sta.z conio_cursor_x
+0ac1: 86 03     -         stx.z conio_cursor_y
+0ac3: 8a        -         txa
+0ac4: 85 26     -         sta.z gotoxy__7
+0ac6: a9 00     -         lda #0
+0ac8: 85 27     -         sta.z gotoxy__7+1
+0aca: a5 26     -         lda.z gotoxy__7
+0acc: 0a        -         asl
+0acd: 85 24     -         sta.z gotoxy__8
+0acf: a5 27     -         lda.z gotoxy__7+1
+0ad1: 2a        -         rol
+0ad2: 85 25     -         sta.z gotoxy__8+1
+0ad4: 06 24     -         asl.z gotoxy__8
+0ad6: 26 25     -         rol.z gotoxy__8+1
+0ad8: 18        -         clc
+0ad9: a5 26     -         lda.z gotoxy__9
+0adb: 65 24     -         adc.z gotoxy__8
+0add: 85 26     -         sta.z gotoxy__9
+0adf: a5 27     -         lda.z gotoxy__9+1
+0ae1: 65 25     -         adc.z gotoxy__8+1
+0ae3: 85 27     -         sta.z gotoxy__9+1
+0ae5: 06 26     -         asl.z line_offset
+0ae7: 26 27     -         rol.z line_offset+1
+0ae9: 06 26     -         asl.z line_offset
+0aeb: 26 27     -         rol.z line_offset+1
+0aed: 06 26     -         asl.z line_offset
+0aef: 26 27     -         rol.z line_offset+1
+0af1: a5 26     -         lda.z line_offset
+0af3: 18        -         clc
+0af4: 69 00     -         adc #<DEFAULT_SCREEN
+0af6: 85 24     -         sta.z gotoxy__5
+0af8: a5 27     -         lda.z line_offset+1
+0afa: 69 04     -         adc #>DEFAULT_SCREEN
+0afc: 85 25     -         sta.z gotoxy__5+1
+0afe: a5 24     -         lda.z gotoxy__5
+0b00: 85 06     -         sta.z conio_line_text
+0b02: a5 25     -         lda.z gotoxy__5+1
+0b04: 85 07     -         sta.z conio_line_text+1
+0b06: a5 26     -         lda.z gotoxy__6
+0b08: 18        -         clc
+0b09: 69 00     -         adc #<COLORRAM
+0b0b: 85 26     -         sta.z gotoxy__6
+0b0d: a5 27     -         lda.z gotoxy__6+1
+0b0f: 69 d8     -         adc #>COLORRAM
+0b11: 85 27     -         sta.z gotoxy__6+1
+0b13: a5 26     -         lda.z gotoxy__6
+0b15: 85 04     -         sta.z conio_line_color
+0b17: a5 27     -         lda.z gotoxy__6+1
+0b19: 85 05     -         sta.z conio_line_color+1
+0b1b: 60        -         rts
+0b1c: ba        - cputc,putc:tsx
+0b1d: bd 03 01  -         lda STACK_BASE+OFFSET_STACK_C,x
+0b20: c9 cd     -         cmp #'\n'
+0b22: f0 14     -         beq __b1
+0b24: a4 02     -         ldy.z conio_cursor_x
+0b26: 91 06     -         sta (conio_line_text),y
+0b28: a5 09     -         lda.z conio_textcolor
+0b2a: 91 04     -         sta (conio_line_color),y
+0b2c: e6 02     -         inc.z conio_cursor_x
+0b2e: a9 28     -         lda #$28
+0b30: c5 02     -         cmp.z conio_cursor_x
+0b32: d0 03     -         bne __breturn
+0b34: 20 3c 0b  -         jsr cputln
+0b37: 60        - __breturn:rts
+0b38: 20 3c 0b  - __b1:   jsr cputln
+0b3b: 60        -         rts
+0b3c: a9 28     - cputln: lda #$28
+0b3e: 18        -         clc
+0b3f: 65 06     -         adc.z conio_line_text
+0b41: 85 06     -         sta.z conio_line_text
+0b43: 90 02     -         bcc !+
+0b45: e6 07     -         inc.z conio_line_text+1
+0b47: a9 28     -         lda #$28
+0b49: 18        -         clc
+0b4a: 65 04     -         adc.z conio_line_color
+0b4c: 85 04     -         sta.z conio_line_color
+0b4e: 90 02     -         bcc !+
+0b50: e6 05     -         inc.z conio_line_color+1
+0b52: a9 00     -         lda #0
+0b54: 85 02     -         sta.z conio_cursor_x
+0b56: e6 03     -         inc.z conio_cursor_y
+0b58: 20 5c 0b  -         jsr cscroll
+0b5b: 60        -         rts
+0b5c: a9 19     - cscroll:lda #$19
+0b5e: c5 03     -         cmp.z conio_cursor_y
+0b60: d0 09     -         bne __breturn
+0b62: a5 08     -         lda.z conio_scroll_enable
+0b64: d0 06     -         bne __b3
+0b66: a2 00     -         ldx #0
+0b68: 20 b7 0a  -         jsr gotoxy
+0b6b: 60        - __breturn:rts
+0b6c: a9 00     - __b3:   lda #<DEFAULT_SCREEN
+0b6e: 85 20     -         sta.z memcpy.destination
+0b70: a9 04     -         lda #>DEFAULT_SCREEN
+0b72: 85 21     -         sta.z memcpy.destination+1
+0b74: a9 28     -         lda #<DEFAULT_SCREEN+$28
+0b76: 85 1e     -         sta.z memcpy.source
+0b78: a9 04     -         lda #>DEFAULT_SCREEN+$28
+0b7a: 85 1f     -         sta.z memcpy.source+1
+0b7c: 20 05 08  -         jsr memcpy
+0b7f: a9 00     -         lda #<COLORRAM
+0b81: 85 20     -         sta.z memcpy.destination
+0b83: a9 d8     -         lda #>COLORRAM
+0b85: 85 21     -         sta.z memcpy.destination+1
+0b87: a9 28     -         lda #<COLORRAM+$28
+0b89: 85 1e     -         sta.z memcpy.source
+0b8b: a9 d8     -         lda #>COLORRAM+$28
+0b8d: 85 1f     -         sta.z memcpy.source+1
+0b8f: 20 05 08  -         jsr memcpy
+0b92: a2 20     -         ldx #' '
+0b94: a9 c0     -         lda #<DEFAULT_SCREEN+$19*$28-$28
+0b96: 85 1e     -         sta.z memset.str
+0b98: a9 07     -         lda #>DEFAULT_SCREEN+$19*$28-$28
+0b9a: 85 1f     -         sta.z memset.str+1
+0b9c: 20 34 08  -         jsr memset
+0b9f: a6 09     -         ldx.z conio_textcolor
+0ba1: a9 c0     -         lda #<COLORRAM+$19*$28-$28
+0ba3: 85 1e     -         sta.z memset.str
+0ba5: a9 db     -         lda #>COLORRAM+$19*$28-$28
+0ba7: 85 1f     -         sta.z memset.str+1
+0ba9: 20 34 08  -         jsr memset
+0bac: 38        -         sec
+0bad: a5 06     -         lda.z conio_line_text
+0baf: e9 28     -         sbc #$28
+0bb1: 85 06     -         sta.z conio_line_text
+0bb3: a5 07     -         lda.z conio_line_text+1
+0bb5: e9 00     -         sbc #0
+0bb7: 85 07     -         sta.z conio_line_text+1
+0bb9: 38        -         sec
+0bba: a5 04     -         lda.z conio_line_color
+0bbc: e9 28     -         sbc #$28
+0bbe: 85 04     -         sta.z conio_line_color
+0bc0: a5 05     -         lda.z conio_line_color+1
+0bc2: e9 00     -         sbc #0
+0bc4: 85 05     -         sta.z conio_line_color+1
+0bc6: c6 03     -         dec.z conio_cursor_y
+0bc8: 60        -         rts
+0bc9: a6 d6     - conio_c64_init:ldx.z BASIC_CURSOR_LINE
+0bcb: e0 19     -         cpx #$19
+0bcd: 90 02     -         bcc __b1
+0bcf: a2 18     -         ldx #$19-1
+0bd1: 20 b7 0a  - __b1:   jsr gotoxy
+0bd4: 60        -         rts
+0bd5: a0 00     - printf_str,__b1:ldy #0
+0bd7: b1 1a     -         lda (s),y
+0bd9: e6 1a     -         inc.z s
+0bdb: d0 02     -         bne !+
+0bdd: e6 1b     -         inc.z s+1
+0bdf: c9 00     -         cmp #0
+0be1: d0 01     -         bne __b2
+0be3: 60        -         rts
+0be4: 48        - __b2:   pha
+0be5: 20 ec 0b  -         jsr icall1
+0be8: 68        -         pla
+0be9: 4c d5 0b  -         jmp __b1
+0bec: 6c 0e 00  - icall1: jmp (putc)
+0bef: a9 00     - printf_padding:lda #0
+0bf1: 85 1c     -         sta.z i
+0bf3: a5 1c     - __b1:   lda.z i
+0bf5: c5 1d     -         cmp.z length
+0bf7: 90 01     -         bcc __b2
+0bf9: 60        -         rts
+0bfa: a5 1e     - __b2:   lda.z pad
+0bfc: 48        -         pha
+0bfd: 20 06 0c  -         jsr icall3
+0c00: 68        -         pla
+0c01: e6 1c     -         inc.z i
+0c03: 4c f3 0b  -         jmp __b1
+0c06: 6c 0e 00  - icall3: jmp (putc)
+0c09: a9 00     - printf_ulong:lda #0
+0c0b: 8d 94 0f  -         sta printf_buffer
+0c0e: 20 17 09  -         jsr ultoa
+0c11: ad 94 0f  -         lda printf_buffer
+0c14: 85 1f     -         sta.z printf_number_buffer.buffer_sign
+0c16: a9 00     -         lda #0
+0c18: 85 21     -         sta.z printf_number_buffer.format_upper_case
+0c1a: a9 1c     -         lda #<cputc
+0c1c: 85 0e     -         sta.z printf_number_buffer.putc
+0c1e: a9 0b     -         lda #>cputc
+0c20: 85 0f     -         sta.z printf_number_buffer.putc+1
+0c22: a9 00     -         lda #0
+0c24: 85 22     -         sta.z printf_number_buffer.format_zero_padding
+0c26: 85 20     -         sta.z printf_number_buffer.format_justify_left
+0c28: aa        -         tax
+0c29: 20 78 0c  -         jsr printf_number_buffer
+0c2c: 60        -         rts
+0c2d: a9 00     - printf_uint:lda #0
+0c2f: 8d 94 0f  -         sta printf_buffer
+0c32: 20 b6 08  -         jsr utoa
+0c35: ad 94 0f  -         lda printf_buffer
+0c38: 85 1f     -         sta.z printf_number_buffer.buffer_sign
+0c3a: a9 00     -         lda #format_upper_case
+0c3c: 85 21     -         sta.z printf_number_buffer.format_upper_case
+0c3e: a9 1c     -         lda #<putc
+0c40: 85 0e     -         sta.z printf_number_buffer.putc
+0c42: a9 0b     -         lda #>putc
+0c44: 85 0f     -         sta.z printf_number_buffer.putc+1
+0c46: a9 00     -         lda #format_zero_padding
+0c48: 85 22     -         sta.z printf_number_buffer.format_zero_padding
+0c4a: a9 00     -         lda #format_justify_left
+0c4c: 85 20     -         sta.z printf_number_buffer.format_justify_left
+0c4e: a2 00     -         ldx #format_min_length
+0c50: 20 78 0c  -         jsr printf_number_buffer
+0c53: 60        -         rts
+0c54: a9 00     - printf_uchar:lda #0
+0c56: 8d 94 0f  -         sta printf_buffer
+0c59: 20 8e 09  -         jsr uctoa
+0c5c: ad 94 0f  -         lda printf_buffer
+0c5f: 85 1f     -         sta.z printf_number_buffer.buffer_sign
+0c61: a9 00     -         lda #0
+0c63: 85 21     -         sta.z printf_number_buffer.format_upper_case
+0c65: a9 1c     -         lda #<cputc
+0c67: 85 0e     -         sta.z printf_number_buffer.putc
+0c69: a9 0b     -         lda #>cputc
+0c6b: 85 0f     -         sta.z printf_number_buffer.putc+1
+0c6d: a9 00     -         lda #0
+0c6f: 85 22     -         sta.z printf_number_buffer.format_zero_padding
+0c71: 85 20     -         sta.z printf_number_buffer.format_justify_left
+0c73: aa        -         tax
+0c74: 20 78 0c  -         jsr printf_number_buffer
+0c77: 60        -         rts
+0c78: e0 00     - printf_number_buffer:cpx #0
+0c7a: f0 16     -         beq __b6
+0c7c: 20 5c 08  -         jsr strlen
+0c7f: a4 18     -         ldy.z printf_number_buffer__19
+0c81: a5 1f     -         lda.z buffer_sign
+0c83: f0 01     -         beq __b13
+0c85: c8        -         iny
+0c86: 8a        - __b13:  txa
+0c87: 84 ff     -         sty.z $ff
+0c89: 38        -         sec
+0c8a: e5 ff     -         sbc.z $ff
+0c8c: 85 23     -         sta.z padding
+0c8e: c9 00     -         cmp #0
+0c90: 10 04     -         bpl __b1
+0c92: a9 00     - __b6:   lda #0
+0c94: 85 23     -         sta.z padding
+0c96: a5 20     - __b1:   lda.z format_justify_left
+0c98: d0 18     -         bne __b2
+0c9a: a5 22     -         lda.z format_zero_padding
+0c9c: d0 14     -         bne __b2
+0c9e: a5 23     -         lda.z padding
+0ca0: c9 00     -         cmp #0
+0ca2: d0 03     -         bne __b8
+0ca4: 4c b2 0c  -         jmp __b2
+0ca7: a5 23     - __b8:   lda.z padding
+0ca9: 85 1d     -         sta.z printf_padding.length
+0cab: a9 20     -         lda #' '
+0cad: 85 1e     -         sta.z printf_padding.pad
+0caf: 20 ef 0b  -         jsr printf_padding
+0cb2: a5 1f     - __b2:   lda.z buffer_sign
+0cb4: f0 05     -         beq __b3
+0cb6: 48        -         pha
+0cb7: 20 00 0d  -         jsr icall2
+0cba: 68        -         pla
+0cbb: a5 22     - __b3:   lda.z format_zero_padding
+0cbd: f0 14     -         beq __b4
+0cbf: a5 23     -         lda.z padding
+0cc1: c9 00     -         cmp #0
+0cc3: d0 03     -         bne __b10
+0cc5: 4c d3 0c  -         jmp __b4
+0cc8: a5 23     - __b10:  lda.z padding
+0cca: 85 1d     -         sta.z printf_padding.length
+0ccc: a9 30     -         lda #'0'
+0cce: 85 1e     -         sta.z printf_padding.pad
+0cd0: 20 ef 0b  -         jsr printf_padding
+0cd3: a5 21     - __b4:   lda.z format_upper_case
+0cd5: f0 03     -         beq __b5
+0cd7: 20 91 08  -         jsr strupr
+0cda: a9 95     - __b5:   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0cdc: 85 1a     -         sta.z printf_str.s
+0cde: a9 0f     -         lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+0ce0: 85 1b     -         sta.z printf_str.s+1
+0ce2: 20 d5 0b  -         jsr printf_str
+0ce5: a5 20     -         lda.z format_justify_left
+0ce7: f0 16     -         beq __breturn
+0ce9: a5 22     -         lda.z format_zero_padding
+0ceb: d0 12     -         bne __breturn
+0ced: a5 23     -         lda.z padding
+0cef: c9 00     -         cmp #0
+0cf1: d0 01     -         bne __b12
+0cf3: 60        -         rts
+0cf4: a5 23     - __b12:  lda.z padding
+0cf6: 85 1d     -         sta.z printf_padding.length
+0cf8: a9 20     -         lda #' '
+0cfa: 85 1e     -         sta.z printf_padding.pad
+0cfc: 20 ef 0b  -         jsr printf_padding
+0cff: 60        - __breturn:rts
+0d00: 6c 0e 00  - icall2: jmp (putc)
+0d03: 20 5e 0a  - main:   jsr clrscr
+0d06: a9 1c     -         lda #<cputc
+0d08: 85 0e     -         sta.z printf_str.putc
+0d0a: a9 0b     -         lda #>cputc
+0d0c: 85 0f     -         sta.z printf_str.putc+1
+0d0e: a9 ec     -         lda #<s
+0d10: 85 1a     -         sta.z printf_str.s
+0d12: a9 0e     -         lda #>s
+0d14: 85 1b     -         sta.z printf_str.s+1
+0d16: 20 d5 0b  -         jsr printf_str
+0d19: a9 1c     -         lda #<cputc
+0d1b: 85 0e     -         sta.z printf_str.putc
+0d1d: a9 0b     -         lda #>cputc
+0d1f: 85 0f     -         sta.z printf_str.putc+1
+0d21: a9 15     -         lda #<s1
+0d23: 85 1a     -         sta.z printf_str.s
+0d25: a9 0f     -         lda #>s1
+0d27: 85 1b     -         sta.z printf_str.s+1
+0d29: 20 d5 0b  -         jsr printf_str
+0d2c: 20 2d 0c  -         jsr printf_uint
+0d2f: 20 6c 0d  -         jsr queens
+0d32: a9 1c     -         lda #<cputc
+0d34: 85 0e     -         sta.z printf_str.putc
+0d36: a9 0b     -         lda #>cputc
+0d38: 85 0f     -         sta.z printf_str.putc+1
+0d3a: a9 28     -         lda #<s2
+0d3c: 85 1a     -         sta.z printf_str.s
+0d3e: a9 0f     -         lda #>s2
+0d40: 85 1b     -         sta.z printf_str.s+1
+0d42: 20 d5 0b  -         jsr printf_str
+0d45: a5 0a     -         lda.z count
+0d47: 85 10     -         sta.z printf_ulong.uvalue
+0d49: a5 0b     -         lda.z count+1
+0d4b: 85 11     -         sta.z printf_ulong.uvalue+1
+0d4d: a5 0c     -         lda.z count+2
+0d4f: 85 12     -         sta.z printf_ulong.uvalue+2
+0d51: a5 0d     -         lda.z count+3
+0d53: 85 13     -         sta.z printf_ulong.uvalue+3
+0d55: 20 09 0c  -         jsr printf_ulong
+0d58: a9 1c     -         lda #<cputc
+0d5a: 85 0e     -         sta.z printf_str.putc
+0d5c: a9 0b     -         lda #>cputc
+0d5e: 85 0f     -         sta.z printf_str.putc+1
+0d60: a9 92     -         lda #<s3
+0d62: 85 1a     -         sta.z printf_str.s
+0d64: a9 0f     -         lda #>s3
+0d66: 85 1b     -         sta.z printf_str.s+1
+0d68: 20 d5 0b  -         jsr printf_str
+0d6b: 60        -         rts
+0d6c: a9 00     - queens: lda #<0
+0d6e: 85 0a     -         sta.z count
+0d70: 85 0b     -         sta.z count+1
+0d72: a9 00     -         lda #<0>>$10
+0d74: 85 0c     -         sta.z count+2
+0d76: a9 00     -         lda #>0>>$10
+0d78: 85 0d     -         sta.z count+3
+0d7a: a9 01     -         lda #1
+0d7c: 85 28     -         sta.z row
+0d7e: a6 28     - __b2:   ldx.z row
+0d80: fe 7e 0f  -         inc board,x
+0d83: a4 28     -         ldy.z row
+0d85: b9 7e 0f  -         lda board,y
+0d88: c9 09     -         cmp #8+1
+0d8a: f0 2b     -         beq __b3
+0d8c: b9 7e 0f  -         lda board,y
+0d8f: 85 29     -         sta.z legal.column
+0d91: 20 ca 0d  -         jsr legal
+0d94: c9 00     -         cmp #0
+0d96: f0 e6     -         beq __b2
+0d98: a9 08     -         lda #8
+0d9a: c5 28     -         cmp.z row
+0d9c: f0 05     -         beq __b4
+0d9e: e6 28     -         inc.z row
+0da0: 4c 7e 0d  -         jmp __b2
+0da3: e6 0a     - __b4:   inc.z count
+0da5: d0 0a     -         bne !+
+0da7: e6 0b     -         inc.z count+1
+0da9: d0 06     -         bne !+
+0dab: e6 0c     -         inc.z count+2
+0dad: d0 02     -         bne !+
+0daf: e6 0d     -         inc.z count+3
+0db1: 20 14 0e  -         jsr print
+0db4: 4c 7e 0d  -         jmp __b2
+0db7: a9 00     - __b3:   lda #0
+0db9: a4 28     -         ldy.z row
+0dbb: 99 7e 0f  -         sta board,y
+0dbe: a9 01     -         lda #1
+0dc0: c5 28     -         cmp.z row
+0dc2: f0 05     -         beq __breturn
+0dc4: c6 28     -         dec.z row
+0dc6: 4c 7e 0d  -         jmp __b2
+0dc9: 60        - __breturn:rts
+0dca: a0 01     - legal:  ldy #1
+0dcc: a6 28     - __b1:   ldx.z row
+0dce: ca        -         dex
+0dcf: 84 ff     -         sty.z $ff
+0dd1: e4 ff     -         cpx.z $ff
+0dd3: b0 06     -         bcs __b2
+0dd5: a9 01     -         lda #1
+0dd7: 60        -         rts
+0dd8: a9 00     - __b4:   lda #0
+0dda: 60        -         rts
+0ddb: b9 7e 0f  - __b2:   lda board,y
+0dde: c5 29     -         cmp.z column
+0de0: f0 f6     -         beq __b4
+0de2: b9 7e 0f  -         lda board,y
+0de5: c5 29     -         cmp.z column
+0de7: 90 21     -         bcc diff1___b1
+0de9: 38        -         sec
+0dea: e5 29     -         sbc.z column
+0dec: 85 20     -         sta.z diff1_return
+0dee: c4 28     - diff2:  cpy.z row
+0df0: 90 0f     -         bcc diff2___b1
+0df2: 98        -         tya
+0df3: 38        -         sec
+0df4: e5 28     -         sbc.z row
+0df6: c5 20     - __b5:   cmp.z diff1_return
+0df8: d0 03     -         bne __b3
+0dfa: 4c d8 0d  -         jmp __b4
+0dfd: c8        - __b3:   iny
+0dfe: 4c cc 0d  -         jmp __b1
+0e01: 98        - diff2___b1:tya
+0e02: 49 ff     -         eor #$ff
+0e04: 38        -         sec
+0e05: 65 28     -         adc.z row
+0e07: 4c f6 0d  -         jmp __b5
+0e0a: 49 ff     - diff1___b1:eor #$ff
+0e0c: 38        -         sec
+0e0d: 65 29     -         adc.z column
+0e0f: 85 20     -         sta.z diff1_return
+0e11: 4c ee 0d  -         jmp diff2
+0e14: a2 05     - print:  ldx #5
+0e16: 20 b7 0a  -         jsr gotoxy
+0e19: a9 1c     -         lda #<cputc
+0e1b: 85 0e     -         sta.z printf_str.putc
+0e1d: a9 0b     -         lda #>cputc
+0e1f: 85 0f     -         sta.z printf_str.putc+1
+0e21: a9 36     -         lda #<s
+0e23: 85 1a     -         sta.z printf_str.s
+0e25: a9 0f     -         lda #>s
+0e27: 85 1b     -         sta.z printf_str.s+1
+0e29: 20 d5 0b  -         jsr printf_str
+0e2c: a5 0a     -         lda.z count
+0e2e: 85 10     -         sta.z printf_ulong.uvalue
+0e30: a5 0b     -         lda.z count+1
+0e32: 85 11     -         sta.z printf_ulong.uvalue+1
+0e34: a5 0c     -         lda.z count+2
+0e36: 85 12     -         sta.z printf_ulong.uvalue+2
+0e38: a5 0d     -         lda.z count+3
+0e3a: 85 13     -         sta.z printf_ulong.uvalue+3
+0e3c: 20 09 0c  -         jsr printf_ulong
+0e3f: a9 1c     -         lda #<cputc
+0e41: 85 0e     -         sta.z printf_str.putc
+0e43: a9 0b     -         lda #>cputc
+0e45: 85 0f     -         sta.z printf_str.putc+1
+0e47: a9 39     -         lda #<s1
+0e49: 85 1a     -         sta.z printf_str.s
+0e4b: a9 0f     -         lda #>s1
+0e4d: 85 1b     -         sta.z printf_str.s+1
+0e4f: 20 d5 0b  -         jsr printf_str
+0e52: a9 01     -         lda #1
+0e54: 85 29     -         sta.z i
+0e56: a5 29     - __b1:   lda.z i
+0e58: c9 09     -         cmp #8+1
+0e5a: 90 69     -         bcc __b2
+0e5c: a9 01     -         lda #1
+0e5e: 85 29     -         sta.z i1
+0e60: a5 29     - __b3:   lda.z i1
+0e62: c9 09     -         cmp #8+1
+0e64: 90 01     -         bcc __b4
+0e66: 60        -         rts
+0e67: a9 1c     - __b4:   lda #<cputc
+0e69: 85 0e     -         sta.z printf_str.putc
+0e6b: a9 0b     -         lda #>cputc
+0e6d: 85 0f     -         sta.z printf_str.putc+1
+0e6f: a9 92     -         lda #<@s3
+0e71: 85 1a     -         sta.z printf_str.s
+0e73: a9 0f     -         lda #>@s3
+0e75: 85 1b     -         sta.z printf_str.s+1
+0e77: 20 d5 0b  -         jsr printf_str
+0e7a: a6 29     -         ldx.z i1
+0e7c: 20 54 0c  -         jsr printf_uchar
+0e7f: a9 01     -         lda #1
+0e81: 85 22     -         sta.z j
+0e83: a5 22     - __b5:   lda.z j
+0e85: c9 09     -         cmp #8+1
+0e87: 90 05     -         bcc __b6
+0e89: e6 29     -         inc.z i1
+0e8b: 4c 60 0e  -         jmp __b3
+0e8e: a4 29     - __b6:   ldy.z i1
+0e90: b9 7e 0f  -         lda board,y
+0e93: c5 22     -         cmp.z j
+0e95: f0 18     -         beq __b8
+0e97: a9 1c     -         lda #<cputc
+0e99: 85 0e     -         sta.z printf_str.putc
+0e9b: a9 0b     -         lda #>cputc
+0e9d: 85 0f     -         sta.z printf_str.putc+1
+0e9f: a9 3f     -         lda #<s4
+0ea1: 85 1a     -         sta.z printf_str.s
+0ea3: a9 0f     -         lda #>s4
+0ea5: 85 1b     -         sta.z printf_str.s+1
+0ea7: 20 d5 0b  -         jsr printf_str
+0eaa: e6 22     - __b9:   inc.z j
+0eac: 4c 83 0e  -         jmp __b5
+0eaf: a9 1c     - __b8:   lda #<cputc
+0eb1: 85 0e     -         sta.z printf_str.putc
+0eb3: a9 0b     -         lda #>cputc
+0eb5: 85 0f     -         sta.z printf_str.putc+1
+0eb7: a9 3d     -         lda #<s3
+0eb9: 85 1a     -         sta.z printf_str.s
+0ebb: a9 0f     -         lda #>s3
+0ebd: 85 1b     -         sta.z printf_str.s+1
+0ebf: 20 d5 0b  -         jsr printf_str
+0ec2: 4c aa 0e  -         jmp __b9
+0ec5: a6 29     - __b2:   ldx.z i
+0ec7: 20 54 0c  -         jsr printf_uchar
+0eca: e6 29     -         inc.z i
+0ecc: 4c 56 0e  -         jmp __b1
+0ecf: a9 00     - __start:lda #0
+0ed1: 85 02     -         sta.z conio_cursor_x
+0ed3: 85 03     -         sta.z conio_cursor_y
+0ed5: a9 00     -         lda #<DEFAULT_SCREEN
+0ed7: 85 06     -         sta.z conio_line_text
+0ed9: a9 04     -         lda #>DEFAULT_SCREEN
+0edb: 85 07     -         sta.z conio_line_text+1
+0edd: a9 00     -         lda #<COLORRAM
+0edf: 85 04     -         sta.z conio_line_color
+0ee1: a9 d8     -         lda #>COLORRAM
+0ee3: 85 05     -         sta.z conio_line_color+1
+0ee5: 20 c9 0b  -         jsr conio_c64_init
+0ee8: 20 03 0d  -         jsr main
+0eeb: 60        -         rts
+******************************** Segment: Data *********************************
+[Data]
+0eec: 20 2d 20 0e 20 11 15 05 05 0e 13 20 10 12 0f 02  - s:      .text " - n queens problem using backtracking -"
+0efc: 0c 05 0d 20 15 13 09 0e 07 20 02 01 03 0b 14 12 
+0f0c: 01 03 0b 09 0e 07 20 2d                         
+0f14: 00        -         .byte 0
+0f15: cd 0e 15 0d 02 05 12 20 0f 06 20 11 15 05 05 0e  - s1:     .text @"\nnumber of queens:"
+0f25: 13 3a                                           
+0f27: 00        -         .byte 0
+0f28: cd cd 13 0f 0c 15 14 09 0f 0e 13 3a 20           - s2:     .text @"\n\nsolutions: "
+0f35: 00        -         .byte 0
+0f36: cd 23     - s:      .text @"\n#"
+0f38: 00        -         .byte 0
+0f39: 3a cd 20  - s1:     .text @":\n "
+0f3c: 00        -         .byte 0
+0f3d: 51        - s3:     .text "Q"
+0f3e: 00        -         .byte 0
+0f3f: 2d        - s4:     .text "-"
+0f40: 00        -         .byte 0
+0f41: 30 31 32 33 34 35 36 37 38 39 01 02 03 04 05 06  - DIGITS: .text "0123456789abcdef"
+0f51: 10        - RADIX_HEXADECIMAL_VALUES_CHAR:.byte $10
+0f52: 10 27 e8 03 64 00 0a 00                          - RADIX_DECIMAL_VALUES:.word $2710, $3e8, $64, $a
+0f5a: 00 ca 9a 3b 00 e1 f5 05 80 96 98 00 40 42 0f 00  - RADIX_DECIMAL_VALUES_LONG:.dword $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a
+0f6a: a0 86 01 00 10 27 00 00 e8 03 00 00 64 00 00 00 
+0f7a: 0a 00 00 00                                     
+0f7e: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  - board:  .fill $14, 0
+0f8e: 00 00 00 00                                     
+0f92: cd        - s3:     .text @"\n"
+0f93: 00        -         .byte 0
+0f94: 00 00 00 00 00 00 00 00 00 00 00 00              - printf_buffer:.fill SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER, 0

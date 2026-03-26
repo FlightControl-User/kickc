@@ -5,6 +5,7 @@ import dk.camelot64.kickc.model.values.VariableRef;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Collections;
 
 /** A combination of register/ZP assignments for a set of equivalence classes */
 public class RegisterCombination {
@@ -18,6 +19,10 @@ public class RegisterCombination {
 
    public void setRegister(LiveRangeEquivalenceClass equivalenceClass, Registers.Register register) {
       allocation.put(equivalenceClass, register);
+   }
+
+   public Map<LiveRangeEquivalenceClass, Registers.Register> getAllocation() {
+      return Collections.unmodifiableMap(allocation);
    }
 
    /**

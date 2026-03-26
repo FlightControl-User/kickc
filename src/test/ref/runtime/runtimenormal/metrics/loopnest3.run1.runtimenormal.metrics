@@ -1,0 +1,8 @@
+program=loopnest3.c
+mode=runtimenormal
+compile.ms=454
+runtime.wall.ms=41
+runtime.cpu.ns=46875000
+runtime.cpu.ms=46
+runtime.instructions=72421
+runtime.cycles=248981

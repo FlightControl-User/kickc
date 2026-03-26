@@ -1,0 +1,8 @@
+program=loop-for-continue.c
+mode=runtimenormal
+compile.ms=732
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=305
+runtime.cycles=1039

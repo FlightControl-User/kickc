@@ -1,0 +1,8 @@
+program=loop-break.c
+mode=runtimecoalesced
+compile.ms=755
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=308
+runtime.cycles=959

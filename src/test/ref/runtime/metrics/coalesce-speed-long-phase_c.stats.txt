@@ -1,0 +1,44 @@
+
+=== Source Metrics (coalesce-speed-long-phase.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 3389        | 2816        | 3576        | 7480        
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 22          | 10          | 36          | 9           
+avg             | 22          | 10          | 36          | 9           
+min             | 22          | 10          | 36          | 9           
+max             | 22          | 10          | 36          | 9           
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 0           | 0           | 0           | 0           
+avg             | 0           | 0           | 0           | 0           
+min             | 0           | 0           | 0           | 0           
+max             | 0           | 0           | 0           | 0           
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 13674       | 12112       | 12112       | 10324       
+avg             | 13674       | 12112       | 12112       | 10324       
+min             | 13674       | 12112       | 12112       | 10324       
+max             | 13674       | 12112       | 12112       | 10324       
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 49697       | 43449       | 43449       | 31927       
+avg             | 49697       | 43449       | 43449       | 31927       
+min             | 49697       | 43449       | 43449       | 31927       
+max             | 49697       | 43449       | 43449       | 31927       

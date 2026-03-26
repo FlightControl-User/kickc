@@ -27,9 +27,20 @@ public class Pass4RegisterUpliftRemains extends Pass2Base {
          if(register.isMem() && register.getBytes()==1) {
             getLog().append("Attempting to uplift remaining variables in" + equivalenceClass);
             RegisterCombinationIterator combinationIterator = new RegisterCombinationIterator(Arrays.asList(equivalenceClass), getProgram().getRegisterPotentials());
+            int combinationSpace = combinationIterator.getNumIterations();
+            int effectiveMaxCombinations = Pass4RegisterUpliftCombinations.computeEffectiveCombinationLimit(
+                  maxCombinations,
+                  combinationSpace,
+                  registerWeights.getTotalWeight(equivalenceClass));
             VariableRef variableRef = equivalenceClass.getVariables().get(0);
             Scope testedScope = getProgram().getSymbolInfos().getVariable(variableRef).getScope();
-            Pass4RegisterUpliftCombinations.chooseBestUpliftCombination(combinationIterator, maxCombinations, unknownFragments, testedScope.getRef(), getProgram());
+            getProgram().getRegisterUpliftInstrumentation().recordScopePreparation(
+                  testedScope.getRef(),
+                  Arrays.asList(equivalenceClass),
+                  getProgram().getRegisterPotentials(),
+                  combinationSpace,
+                  effectiveMaxCombinations);
+            Pass4RegisterUpliftCombinations.chooseBestUpliftCombination(combinationIterator, effectiveMaxCombinations, unknownFragments, testedScope.getRef(), getProgram(), null);
          }
       }
 

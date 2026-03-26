@@ -1,0 +1,8 @@
+program=loop-problem2.c
+mode=runtimenone
+compile.ms=957
+runtime.wall.ms=7250
+runtime.cpu.ns=6718750000
+runtime.cpu.ms=6718
+runtime.instructions=10000000
+runtime.cycles=28752759

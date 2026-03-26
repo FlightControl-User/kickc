@@ -1,0 +1,8 @@
+program=loop-for-empty-body.c
+mode=runtimeuplifted
+compile.ms=384
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=39
+runtime.cycles=114

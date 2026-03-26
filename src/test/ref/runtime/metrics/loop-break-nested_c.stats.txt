@@ -1,0 +1,44 @@
+
+=== Source Metrics (loop-break-nested.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 886         | 767         | 1011        | 1032        
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 4           | 4           | 7           | 4           
+avg             | 4           | 4           | 7           | 4           
+min             | 4           | 4           | 7           | 4           
+max             | 4           | 4           | 7           | 4           
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 15          | 0           | 0           | 0           
+avg             | 15          | 0           | 0           | 0           
+min             | 15          | 0           | 0           | 0           
+max             | 15          | 0           | 0           | 0           
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 9325        | 9325        | 9325        | 7319        
+avg             | 9325        | 9325        | 9325        | 7319        
+min             | 9325        | 9325        | 9325        | 7319        
+max             | 9325        | 9325        | 9325        | 7319        
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 31859       | 31859       | 31859       | 22871       
+avg             | 31859       | 31859       | 31859       | 22871       
+min             | 31859       | 31859       | 31859       | 22871       
+max             | 31859       | 31859       | 31859       | 22871       

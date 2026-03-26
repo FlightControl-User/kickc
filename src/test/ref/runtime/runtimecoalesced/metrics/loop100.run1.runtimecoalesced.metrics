@@ -1,0 +1,8 @@
+program=loop100.c
+mode=runtimecoalesced
+compile.ms=391
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=507
+runtime.cycles=1624

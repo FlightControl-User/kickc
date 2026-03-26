@@ -1,0 +1,8 @@
+program=loopnest2.c
+mode=runtimecoalesced
+compile.ms=428
+runtime.wall.ms=6332
+runtime.cpu.ns=5953125000
+runtime.cpu.ms=5953
+runtime.instructions=10000000
+runtime.cycles=35940948

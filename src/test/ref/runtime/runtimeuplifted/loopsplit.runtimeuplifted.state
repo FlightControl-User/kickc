@@ -1,0 +1,44 @@
+=== EXECUTION ===
+instructions : 701
+cycles       : 1659
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+(all zero)
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+
+=== Code segment: Code ($0805-$081D) ===
+0805:  A0 00 A2 64 CA E0 00 D0  04 8C 00 04 60 E0 33 B0  ...d........`.3.
+0815:  04 88 4C 09 08 C8 4C 09  08  ..L...L..
+
+=== Screen ($0400-$07E7) ===
+ 0: .ickc compiler runtime test platform    
+ 1: 38882 bytes free                        
+ 2:                                         
+ 3:                                         
+ 4:                                         
+ 5:                                         
+ 6:                                         
+ 7:                                         
+ 8:                                         
+ 9:                                         
+10:                                         
+11:                                         
+12:                                         
+13:                                         
+14:                                         
+15:                                         
+16:                                         
+17:                                         
+18:                                         
+19:                                         
+20:                                         
+21:                                         
+22:                                         
+23:                                         
+24:                                         

@@ -1,0 +1,8 @@
+program=examples/rt/eightqueens.c
+mode=runtimenormal
+compile.ms=5739
+runtime.wall.ms=24490
+runtime.cpu.ns=1953125000
+runtime.cpu.ms=1953
+runtime.instructions=2250974
+runtime.cycles=7053315

@@ -1,0 +1,8 @@
+program=loop-break-nested.c
+mode=runtimenone
+compile.ms=886
+runtime.wall.ms=4
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
+runtime.instructions=9325
+runtime.cycles=31859

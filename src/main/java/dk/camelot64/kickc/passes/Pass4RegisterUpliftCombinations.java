@@ -32,24 +32,60 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          RegisterCombinationIterator combinationIterator, int maxCombinations,
          Set<String> unknownFragments,
          ScopeRef scope,
-         Program program
+         Program program,
+         OptimisticBound optimisticBound
    ) {
+      long scopeStartNanos = System.nanoTime();
+      RegisterUpliftInstrumentation instrumentation = program.getRegisterUpliftInstrumentation();
       int bestScore = Integer.MAX_VALUE;
       RegisterCombination bestCombination = null;
       int countCombinations = 0;
+      int acceptedCombinations = 0;
+      int totalIterations = combinationIterator.getNumIterations();
+      boolean earlyStopped = false;
       // OPT-U10: pre-compute statement-index → loop-depth map once for all combination scoring in this scope
       Map<Integer, Integer> loopDepthCache = buildStmtLoopDepthCache(program);
       while(combinationIterator.hasNext() && countCombinations < maxCombinations) {
          countCombinations++;
+         instrumentation.recordCombinationTested();
          if(countCombinations % 10000 == 0) {
-            program.getLog().append("Uplift attempts [" + scope + "] " + countCombinations + "/" + combinationIterator.getNumIterations() + " (limiting to " + maxCombinations + ")");
+            program.getLog().append("Uplift attempts [" + scope + "] " + countCombinations + "/" + totalIterations + " (limiting to " + maxCombinations + ")");
          }
          RegisterCombination combination = combinationIterator.next();
-         if(!generateCombinationAsm(combination, program, unknownFragments, scope)) {
+         if(bestCombination != null && optimisticBound != null) {
+            long optimisticBoundStartNanos = System.nanoTime();
+            boolean rejectedByBound = optimisticBound.cannotBeatBest(combination, bestScore);
+            instrumentation.addOptimisticBoundTime(System.nanoTime() - optimisticBoundStartNanos);
+            if(rejectedByBound) {
+               instrumentation.recordOptimisticBoundRejection();
+               continue;
+            }
+         }
+         AttemptResult attemptResult = generateCombinationAsm(combination, program, unknownFragments, scope);
+         instrumentation.addAttemptTimings(
+               attemptResult.allocationResetNanos,
+               attemptResult.overlapCheckNanos,
+               attemptResult.localPrecheckNanos,
+               attemptResult.codeGenerationNanos,
+               attemptResult.clobberCheckNanos);
+         if(!attemptResult.success) {
+            if(RejectionReason.OVERLAP.equals(attemptResult.rejectionReason)) {
+               instrumentation.recordOverlapRejection();
+            } else if(RejectionReason.LOCAL_PRECHECK.equals(attemptResult.rejectionReason)) {
+               instrumentation.recordLocalPrecheckRejection();
+            } else if(RejectionReason.MISSING_FRAGMENT.equals(attemptResult.rejectionReason)) {
+               instrumentation.recordMissingFragmentRejection();
+            } else if(RejectionReason.CLOBBER.equals(attemptResult.rejectionReason)) {
+               instrumentation.recordClobberRejection();
+            }
             continue;
          }
          // If no clobber - Find value of the resulting allocation
+         long scoreStartNanos = System.nanoTime();
          int combinationScore = getAsmScore(program, loopDepthCache);  // OPT-U10: use cached loop depths
+         instrumentation.addScoreTime(System.nanoTime() - scoreStartNanos);
+         instrumentation.recordCombinationAcceptedAndScored();
+         acceptedCombinations++;
          if(program.getLog().isVerboseUplift()) {
             StringBuilder msg = new StringBuilder();
             msg.append("Uplift attempt [" + scope + "] ");
@@ -68,8 +104,13 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          bestCombination.store(program.getLiveRangeEquivalenceClassSet());
          program.getLog().append("Uplifting [" + scope + "] best " + bestScore + " combination " + bestCombination.toString());
       }
-      if(combinationIterator.hasNext()) {
+      boolean limited = combinationIterator.hasNext();
+      instrumentation.recordScopeResult(scope, countCombinations, acceptedCombinations, bestCombination != null ? bestScore : null, System.nanoTime() - scopeStartNanos, limited, earlyStopped);
+      if(limited) {
          program.getLog().append("Limited combination testing to " + countCombinations + " combinations of " + combinationIterator.getNumIterations() + " possible.");
+      }
+      if(earlyStopped) {
+         program.getLog().append("Early stop uplift search [" + scope + "] after " + countCombinations + " attempts.");
       }
    }
 
@@ -88,17 +129,20 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
     * @param scope The scope where the combination is tested. Used for logging and for OPT-U4 scope-limited overlap check.
     * @return true if the generation was successful
     */
-   public static boolean generateCombinationAsm(
+   public static AttemptResult generateCombinationAsm(
          RegisterCombination combination,
          Program program,
          Set<String> unknownFragments,
          ScopeRef scope) {
       // Reset register allocation to original zero page allocation
+      long allocationResetStartNanos = System.nanoTime();
       new Pass4RegistersFinalize(program).allocate(false, false);
+      long allocationResetNanos = System.nanoTime() - allocationResetStartNanos;
       // Apply the uplift combination
       combination.allocate(program);
       // OPT-U4: scope-limited overlap check — when scope is a known procedure (not ROOT/null),
       // only check blocks in that scope plus its direct callers, since only those ECs changed.
+      long overlapCheckStartNanos = System.nanoTime();
       boolean overlapping;
       if(scope != null && !ScopeRef.ROOT.equals(scope)) {
          Set<ScopeRef> changedScopes = new LinkedHashSet<>();
@@ -108,6 +152,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       } else {
          overlapping = isAllocationOverlapping(program);
       }
+      long overlapCheckNanos = System.nanoTime() - overlapCheckStartNanos;
       if(overlapping) {
          if(program.getLog().isVerboseUplift()) {
             StringBuilder msg = new StringBuilder();
@@ -116,13 +161,30 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             msg.append(" allocation: ").append(combination.toString());
             program.getLog().append(msg.toString());
          }
-         return false;
+         return AttemptResult.rejected(RejectionReason.OVERLAP, allocationResetNanos, overlapCheckNanos, 0L, 0L, 0L);
       }
+      long localPrecheckStartNanos = System.nanoTime();
+      if(hasLocalConflictPrecheckFailure(program, scope)) {
+         long localPrecheckNanos = System.nanoTime() - localPrecheckStartNanos;
+         if(program.getLog().isVerboseUplift()) {
+            StringBuilder msg = new StringBuilder();
+            msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
+            msg.append("local-precheck");
+            msg.append(" allocation: ").append(combination.toString());
+            program.getLog().append(msg.toString());
+         }
+         return AttemptResult.rejected(RejectionReason.LOCAL_PRECHECK, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, 0L, 0L);
+      }
+      long localPrecheckNanos = System.nanoTime() - localPrecheckStartNanos;
       // Generate ASM
+      long codeGenerationStartNanos = System.nanoTime();
+      long codeGenerationNanos;
       try {
          program.clearPhiTransitions();
          new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
+         codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;
       } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
+         codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;
          unknownFragments.add(e.getFragmentSignature());
          if(program.getLog().isVerboseUplift()) {
             StringBuilder msg = new StringBuilder();
@@ -131,9 +193,11 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             msg.append(" allocation: ").append(combination.toString());
             program.getLog().append(msg.toString());
          }
-         return false;
+         return AttemptResult.rejected(RejectionReason.MISSING_FRAGMENT, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, 0L);
       }
+      long clobberCheckStartNanos = System.nanoTime();
       boolean hasClobberProblem = new Pass4AssertNoCpuClobber(program).hasClobberProblem(false);
+      long clobberCheckNanos = System.nanoTime() - clobberCheckStartNanos;
       if(hasClobberProblem) {
          if(program.getLog().isVerboseUplift()) {
             StringBuilder msg = new StringBuilder();
@@ -142,9 +206,40 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             msg.append(" allocation: ").append(combination.toString());
             program.getLog().append(msg.toString());
          }
+         return AttemptResult.rejected(RejectionReason.CLOBBER, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
+      }
+      return AttemptResult.success(allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
+   }
+
+   private static boolean hasLocalConflictPrecheckFailure(Program program, ScopeRef scope) {
+      RegisterUpliftLocalConflictSummary conflictSummary = program.getRegisterUpliftLocalConflictSummary();
+      if(conflictSummary == null) {
          return false;
       }
-      return true;
+      Collection<RegisterUpliftLocalConflictSummary.StatementSummary> summaries;
+      if(scope != null && !ScopeRef.ROOT.equals(scope)) {
+         Set<ScopeRef> scopes = new LinkedHashSet<>();
+         scopes.add(scope);
+         scopes.addAll(program.getCallGraph().getCallerProcs(scope));
+         summaries = conflictSummary.getSummaries(scopes);
+      } else {
+         summaries = conflictSummary.getAllSummaries();
+      }
+      for(RegisterUpliftLocalConflictSummary.StatementSummary summary : summaries) {
+         if(summary.getAlwaysClobberedRegisters().isEmpty()) {
+            continue;
+         }
+         for(LiveRangeEquivalenceClass aliveClass : summary.getAliveClasses()) {
+            if(summary.getAssignedClasses().contains(aliveClass)) {
+               continue;
+            }
+            Registers.Register register = aliveClass.getRegister();
+            if(register != null && summary.getAlwaysClobberedRegisters().contains(register)) {
+               return true;
+            }
+         }
+      }
+      return false;
    }
 
    /**
@@ -311,13 +406,23 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       Set<String> unknownFragments = new LinkedHashSet<>();
       List<RegisterUpliftScope> registerUpliftScopes = getProgram().getRegisterUpliftProgram().getRegisterUpliftScopes();
       for(RegisterUpliftScope upliftScope : registerUpliftScopes) {
-         RegisterCombinationIterator combinationIterator = upliftScope.getCombinationIterator(getProgram().getRegisterPotentials());
+         OptimisticBound optimisticBound = createOptimisticBound(upliftScope, getProgram(), unknownFragments);
+         RegisterCombinationIterator combinationIterator = getProgram().getRegisterPotentials().getAllCombinations(upliftScope.getEquivalenceClasses());
+         int combinationSpace = combinationIterator.getNumIterations();
+         int effectiveMaxCombinations = Math.min(maxCombinations, combinationSpace);
+         getProgram().getRegisterUpliftInstrumentation().recordScopePreparation(
+               upliftScope.getScopeRef(),
+               upliftScope.getEquivalenceClasses(),
+               getProgram().getRegisterPotentials(),
+               combinationSpace,
+               effectiveMaxCombinations);
          chooseBestUpliftCombination(
                combinationIterator,
-               maxCombinations,
+               effectiveMaxCombinations,
                unknownFragments,
                upliftScope.getScopeRef(),
-               getProgram());
+               getProgram(),
+               optimisticBound);
       }
 
       if(unknownFragments.size() > 0) {
@@ -325,6 +430,173 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          for(String unknownFragment : unknownFragments) {
             getLog().append("  " + unknownFragment);
          }
+      }
+   }
+
+   private static OptimisticBound createOptimisticBound(RegisterUpliftScope upliftScope, Program program, Set<String> unknownFragments) {
+      RegisterUpliftLocalConflictSummary summary = program.getRegisterUpliftLocalConflictSummary();
+      if(summary == null) {
+         return null;
+      }
+      Set<ScopeRef> scopes = new LinkedHashSet<>();
+      ScopeRef scopeRef = upliftScope.getScopeRef();
+      if(scopeRef != null && !ScopeRef.ROOT.equals(scopeRef)) {
+         scopes.add(scopeRef);
+         scopes.addAll(program.getCallGraph().getCallerProcs(scopeRef));
+      }
+      Collection<RegisterUpliftLocalConflictSummary.StatementSummary> summaries = scopes.isEmpty() ? summary.getAllSummaries() : summary.getSummaries(scopes);
+      Set<LiveRangeEquivalenceClass> impactfulClasses = new LinkedHashSet<>();
+      for(RegisterUpliftLocalConflictSummary.StatementSummary stmtSummary : summaries) {
+         impactfulClasses.addAll(stmtSummary.getReferencedClasses());
+         impactfulClasses.addAll(stmtSummary.getAssignedClasses());
+         impactfulClasses.addAll(stmtSummary.getAliveClasses());
+      }
+
+      new Pass4RegistersFinalize(program).allocate(false, false);
+      Map<LiveRangeEquivalenceClass, Registers.Register> baselineRegisters = captureCurrentRegisters(program, upliftScope.getEquivalenceClasses());
+      AttemptResult baselineAttempt = generateCombinationAsm(new RegisterCombination(), program, unknownFragments, scopeRef);
+      if(!baselineAttempt.isSuccess()) {
+         return new OptimisticBound(baselineRegisters, impactfulClasses, null);
+      }
+      int baselineScore = getAsmScore(program);
+      return new OptimisticBound(baselineRegisters, impactfulClasses, baselineScore);
+   }
+
+   private static Map<LiveRangeEquivalenceClass, Registers.Register> captureCurrentRegisters(Program program, Collection<LiveRangeEquivalenceClass> equivalenceClasses) {
+      Map<LiveRangeEquivalenceClass, Registers.Register> captured = new LinkedHashMap<>();
+      for(LiveRangeEquivalenceClass equivalenceClass : equivalenceClasses) {
+         captured.put(equivalenceClass, getCurrentRegister(program, equivalenceClass));
+      }
+      return captured;
+   }
+
+   private static Registers.Register getCurrentRegister(Program program, LiveRangeEquivalenceClass equivalenceClass) {
+      if(equivalenceClass.getVariables().isEmpty()) {
+         return null;
+      }
+      VariableRef variableRef = equivalenceClass.getVariables().get(0);
+      Variable variable = program.getSymbolInfos().getVariable(variableRef);
+      return variable.getAllocation();
+   }
+
+   static int computeEffectiveCombinationLimit(int maxCombinations, int combinationSpace, double scopeWeight) {
+      if(combinationSpace <= 0) {
+         return 0;
+      }
+      int hardCap = Math.min(maxCombinations, combinationSpace);
+      if(hardCap <= 0) {
+         return 1;
+      }
+      if(combinationSpace <= maxCombinations) {
+         return hardCap;
+      }
+      int reducedCap = Math.max(8, maxCombinations / 2);
+      if(combinationSpace > (long) maxCombinations * 100L) {
+         reducedCap = Math.max(8, maxCombinations / 3);
+      }
+      double weightBoost = Math.min(1.0, Math.log10(scopeWeight + 1.0) / 3.0);
+      int boostedCap = reducedCap + (int) Math.round((hardCap - reducedCap) * weightBoost);
+      return Math.max(1, Math.min(hardCap, boostedCap));
+   }
+
+   private static RegisterCombinationIterator createHeuristicIterator(RegisterUpliftScope upliftScope, Program program, VariableRegisterWeights registerWeights) {
+      List<LiveRangeEquivalenceClass> orderedClasses = new ArrayList<>(upliftScope.getEquivalenceClasses());
+      RegisterPotentials sourcePotentials = program.getRegisterPotentials();
+      RegisterPotentials orderedPotentials = new RegisterPotentials();
+      for(LiveRangeEquivalenceClass ec : orderedClasses) {
+         List<Registers.Register> potentials = sourcePotentials.getPotentialRegisters(ec);
+         orderedPotentials.setPotentialRegisters(ec, orderPotentialRegisters(ec, potentials, registerWeights));
+      }
+      return new RegisterCombinationIterator(orderedClasses, orderedPotentials);
+   }
+
+   private static List<Registers.Register> orderPotentialRegisters(
+         LiveRangeEquivalenceClass equivalenceClass,
+         List<Registers.Register> potentials,
+         VariableRegisterWeights registerWeights) {
+      if(potentials == null || potentials.size() <= 1) {
+         return potentials;
+      }
+      List<Registers.Register> ordered = new ArrayList<>(potentials);
+      final boolean preferCpu = registerWeights.getTotalWeight(equivalenceClass) > 1.0;
+      ordered.sort((r1, r2) -> Integer.compare(registerPriority(r1, preferCpu), registerPriority(r2, preferCpu)));
+      return ordered;
+   }
+
+   private static int registerPriority(Registers.Register register, boolean preferCpu) {
+      if(register.equals(Registers.getRegisterA())) return preferCpu ? 0 : 10;
+      if(register.equals(Registers.getRegisterX())) return preferCpu ? 1 : 11;
+      if(register.equals(Registers.getRegisterY())) return preferCpu ? 2 : 12;
+      if(register.equals(Registers.getRegisterZ())) return preferCpu ? 3 : 13;
+      if(register.isMem()) return preferCpu ? 20 : 0;
+      return 30;
+   }
+
+   private enum RejectionReason {
+      OVERLAP,
+      LOCAL_PRECHECK,
+      MISSING_FRAGMENT,
+      CLOBBER
+   }
+
+   public static class AttemptResult {
+      private final boolean success;
+      private final RejectionReason rejectionReason;
+      private final long allocationResetNanos;
+      private final long overlapCheckNanos;
+      private final long localPrecheckNanos;
+      private final long codeGenerationNanos;
+      private final long clobberCheckNanos;
+
+      private AttemptResult(boolean success, RejectionReason rejectionReason, long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
+         this.success = success;
+         this.rejectionReason = rejectionReason;
+         this.allocationResetNanos = allocationResetNanos;
+         this.overlapCheckNanos = overlapCheckNanos;
+         this.localPrecheckNanos = localPrecheckNanos;
+         this.codeGenerationNanos = codeGenerationNanos;
+         this.clobberCheckNanos = clobberCheckNanos;
+      }
+
+      private static AttemptResult success(long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
+         return new AttemptResult(true, null, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
+      }
+
+      private static AttemptResult rejected(RejectionReason rejectionReason, long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
+         return new AttemptResult(false, rejectionReason, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
+      }
+
+      public boolean isSuccess() {
+         return success;
+      }
+   }
+
+   static class OptimisticBound {
+      private final Map<LiveRangeEquivalenceClass, Registers.Register> baselineRegisters;
+      private final Set<LiveRangeEquivalenceClass> impactfulClasses;
+      private final Integer baselineScore;
+
+      OptimisticBound(
+            Map<LiveRangeEquivalenceClass, Registers.Register> baselineRegisters,
+            Set<LiveRangeEquivalenceClass> impactfulClasses,
+            Integer baselineScore) {
+         this.baselineRegisters = baselineRegisters;
+         this.impactfulClasses = impactfulClasses;
+         this.baselineScore = baselineScore;
+      }
+
+      boolean cannotBeatBest(RegisterCombination combination, int bestScore) {
+         if(baselineScore == null || bestScore == Integer.MAX_VALUE) {
+            return false;
+         }
+         for(Map.Entry<LiveRangeEquivalenceClass, Registers.Register> entry : combination.getAllocation().entrySet()) {
+            LiveRangeEquivalenceClass equivalenceClass = entry.getKey();
+            Registers.Register baselineRegister = baselineRegisters.get(equivalenceClass);
+            if(!Objects.equals(baselineRegister, entry.getValue()) && impactfulClasses.contains(equivalenceClass)) {
+               return false;
+            }
+         }
+         return baselineScore >= bestScore;
       }
    }
 

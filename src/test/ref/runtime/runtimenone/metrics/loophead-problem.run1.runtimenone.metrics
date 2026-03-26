@@ -1,0 +1,8 @@
+program=loophead-problem.c
+mode=runtimenone
+compile.ms=5970
+runtime.wall.ms=7
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
+runtime.instructions=42
+runtime.cycles=141

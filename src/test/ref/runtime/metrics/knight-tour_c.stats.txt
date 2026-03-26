@@ -1,0 +1,44 @@
+
+=== Source Metrics (knight-tour.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 10562       | 4881        | 4441        | 6264        
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 5671        | 5497        | 10291       | 5107        
+avg             | 5671        | 5497        | 10291       | 5107        
+min             | 5671        | 5497        | 10291       | 5107        
+max             | 5671        | 5497        | 10291       | 5107        
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 296         | 15          | 0           | 31          
+avg             | 296         | 15          | 0           | 31          
+min             | 296         | 15          | 0           | 31          
+max             | 296         | 15          | 0           | 31          
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 74902       | 74358       | 74358       | 65556       
+avg             | 74902       | 74358       | 74358       | 65556       
+min             | 74902       | 74358       | 74358       | 65556       
+max             | 74902       | 74358       | 74358       | 65556       
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 214207      | 213881      | 213881      | 179348      
+avg             | 214207      | 213881      | 213881      | 179348      
+min             | 214207      | 213881      | 213881      | 179348      
+max             | 214207      | 213881      | 213881      | 179348      

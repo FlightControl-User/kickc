@@ -1,0 +1,21 @@
+Output dir: C:\Users\svenv\OneDrive\Documents\GitHub\kickc\src\test\.target\testruntimeallonce-20260326-124524\examples\rt
+parsing
+flex pass 1
+flex pass 2
+flex pass 3
+Output pass
+Writing prg file: eightqueens.prg
+
+Memory Map
+----------
+Program-segment:
+
+Entry-segment:
+  $0801-$0804 Entry
+
+Code-segment:
+  $0805-$0eeb Code
+
+Data-segment:
+  $0eec-$0f9f Data
+

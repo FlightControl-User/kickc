@@ -1,0 +1,8 @@
+program=loop100.c
+mode=runtimenone
+compile.ms=498
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=507
+runtime.cycles=1624

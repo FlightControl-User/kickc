@@ -1,0 +1,8 @@
+program=loop-problem.c
+mode=runtimenormal
+compile.ms=505
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=39
+runtime.cycles=176

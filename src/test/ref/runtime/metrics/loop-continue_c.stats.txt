@@ -1,0 +1,44 @@
+
+=== Source Metrics (loop-continue.c) ===
+
+[Compile metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+ms              | 838         | 819         | 772         | 846         
+
+[Runtime metrics - ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 7           | 2           | 2           | 1           
+avg             | 7           | 2           | 2           | 1           
+min             | 7           | 2           | 2           | 1           
+max             | 7           | 2           | 2           | 1           
+
+[Runtime metrics - cpu-ms]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 15          | 15          | 0           | 0           
+avg             | 15          | 15          | 0           | 0           
+min             | 15          | 15          | 0           | 0           
+max             | 15          | 15          | 0           | 0           
+
+[Runtime metrics - instructions]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 2024        | 2024        | 2024        | 1495        
+avg             | 2024        | 2024        | 2024        | 1495        
+min             | 2024        | 2024        | 2024        | 1495        
+max             | 2024        | 2024        | 2024        | 1495        
+
+[Runtime metrics - cycles]
+measurement     | none        | normal      | coalesced   | uplifted    
+----------------|-------------|-------------|-------------|-------------
+runs            | 1           | 1           | 1           | 1           
+total           | 6455        | 6455        | 6455        | 4145        
+avg             | 6455        | 6455        | 6455        | 4145        
+min             | 6455        | 6455        | 6455        | 4145        
+max             | 6455        | 6455        | 6455        | 4145        

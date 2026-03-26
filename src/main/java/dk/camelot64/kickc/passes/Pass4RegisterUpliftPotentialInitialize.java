@@ -21,6 +21,7 @@ public class Pass4RegisterUpliftPotentialInitialize extends Pass2Base {
     * Initialize register potentials for each equivalence class with all potential registers
     */
    public void initPotentialRegisters() {
+      long startNanos = System.nanoTime();
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = getProgram().getLiveRangeEquivalenceClassSet();
       RegisterPotentials registerPotentials = new RegisterPotentials();
       for(LiveRangeEquivalenceClass equivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
@@ -70,6 +71,7 @@ public class Pass4RegisterUpliftPotentialInitialize extends Pass2Base {
          }
       }
       getProgram().setRegisterPotentials(registerPotentials);
+      getProgram().getRegisterUpliftInstrumentation().addPotentialRegisterInitializeTime(System.nanoTime() - startNanos);
    }
 
    /**

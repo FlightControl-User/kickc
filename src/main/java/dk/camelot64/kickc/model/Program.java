@@ -139,6 +139,14 @@ public class Program {
      */
     private RegisterPotentials registerPotentials;
     /**
+     * Instrumentation counters and timings for the uplift passes. PASS 4 (DYNAMIC)
+     */
+    private RegisterUpliftInstrumentation registerUpliftInstrumentation;
+    /**
+     * Conservative statement-local conflict summaries used for cheap uplift prechecks. PASS 4 (DYNAMIC)
+     */
+    private RegisterUpliftLocalConflictSummary registerUpliftLocalConflictSummary;
+    /**
      * Live range equivalence classes containing variables that do not have overlapping live ranges. PASS 3-5 (DYNAMIC)
      */
     private LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet;
@@ -254,6 +262,8 @@ public class Program {
         this.asmLibraryNamespaceSymbols = new HashMap<>();
         this.asmLibraryName = null;
         this.asmExportLibrary = null;
+        this.registerUpliftInstrumentation = null;
+        this.registerUpliftLocalConflictSummary = null;
     }
 
     /**
@@ -280,6 +290,8 @@ public class Program {
         this.liveRangeVariablesEffective = null;
         this.registerPotentials = null;
         this.registerUpliftProgram = null;
+        this.registerUpliftInstrumentation = null;
+        this.registerUpliftLocalConflictSummary = null;
     }
 
     /**
@@ -664,6 +676,24 @@ public class Program {
 
     public void setRegisterPotentials(RegisterPotentials registerPotentials) {
         this.registerPotentials = registerPotentials;
+    }
+
+    public RegisterUpliftInstrumentation getRegisterUpliftInstrumentation() {
+        if (registerUpliftInstrumentation == null)
+            this.registerUpliftInstrumentation = new RegisterUpliftInstrumentation();
+        return registerUpliftInstrumentation;
+    }
+
+    public RegisterUpliftLocalConflictSummary getRegisterUpliftLocalConflictSummary() {
+        return registerUpliftLocalConflictSummary;
+    }
+
+    public void setRegisterUpliftLocalConflictSummary(RegisterUpliftLocalConflictSummary registerUpliftLocalConflictSummary) {
+        this.registerUpliftLocalConflictSummary = registerUpliftLocalConflictSummary;
+    }
+
+    public void resetRegisterUpliftInstrumentation() {
+        getRegisterUpliftInstrumentation().reset();
     }
 
     /**

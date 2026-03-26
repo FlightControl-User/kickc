@@ -1,0 +1,8 @@
+program=helloworld0.c
+mode=runtimeuplifted
+compile.ms=543
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=63
+runtime.cycles=205

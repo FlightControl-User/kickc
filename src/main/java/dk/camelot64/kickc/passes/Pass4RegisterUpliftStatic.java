@@ -87,13 +87,13 @@ public class Pass4RegisterUpliftStatic extends Pass2Base {
       setRegister(combination, "main::i#1", Registers.getRegisterX());
       setRegister(combination, "main::i#2", Registers.getRegisterX());
 
-      boolean success = Pass4RegisterUpliftCombinations.generateCombinationAsm(
+      Pass4RegisterUpliftCombinations.AttemptResult result = Pass4RegisterUpliftCombinations.generateCombinationAsm(
             combination,
             getProgram(),
             new HashSet<>(),
             null);
 
-      if(success) {
+      if(result.isSuccess()) {
          // If no clobber - Find value of the resulting allocation
          int combinationScore = Pass4RegisterUpliftCombinations.getAsmScore(getProgram());
          if(getLog().isVerboseUplift()) {

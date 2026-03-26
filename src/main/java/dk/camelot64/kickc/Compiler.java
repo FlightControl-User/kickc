@@ -705,6 +705,7 @@ public class Compiler {
       if(disableUplift) {
          getLog().append("REGISTER UPLIFT DISABLED!");
       } else {
+         program.resetRegisterUpliftInstrumentation();
          // Find potential registers for each live range equivalence class - based on clobbering of fragments
          getLog().append("REGISTER UPLIFT POTENTIAL REGISTERS");
          new Pass4RegisterUpliftPotentialInitialize(program).initPotentialRegisters();
@@ -732,6 +733,8 @@ public class Compiler {
 
          // Attempt uplifting registers one at a time to catch remaining potential not realized by combination search
          new Pass4RegisterUpliftRemains(program).performUplift(upliftCombinations);
+
+         getLog().append(program.getRegisterUpliftInstrumentation().toLogString());
       }
 
       // Coalesce can be completely disabled for compilation speed reasons during programming and testing.

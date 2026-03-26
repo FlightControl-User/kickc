@@ -1,0 +1,8 @@
+program=loophead-problem.c
+mode=runtimecoalesced
+compile.ms=1266
+runtime.wall.ms=0
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
+runtime.instructions=42
+runtime.cycles=141
