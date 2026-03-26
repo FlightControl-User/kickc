@@ -1,6 +1,6 @@
 program=loop-while-min.c
 mode=runtimeuplifted
-compile.ms=872
+compile.ms=393
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

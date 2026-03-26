@@ -1,6 +1,6 @@
 program=loop-while-min.c
 mode=runtimenone
-compile.ms=577
+compile.ms=352
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

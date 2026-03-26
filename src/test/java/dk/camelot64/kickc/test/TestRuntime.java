@@ -89,6 +89,22 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         return "[testruntime] default runtime compiler settings";
     }
 
+    @Override
+    public void configureCompileLog(dk.camelot64.kickc.CompileLog log) {
+        log.setSysOut(false);
+        log.setVerboseUplift(false);
+        log.setVerboseSSAOptimize(false);
+        log.setVerboseSizeInfo(false);
+        log.setVerboseLoopAnalysis(false);
+        log.setVerboseLiveRanges(false);
+        log.setVerboseNonOptimization(false);
+    }
+
+    @Override
+    protected boolean useCompileLogSystemProperties() {
+        return false;
+    }
+
     @BeforeAll
     public static void setUp() {
         initRuntimeTestOutput("testruntime");
@@ -105,39 +121,56 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     // ── File routing: runtime subfolders ───────────────────────────────────────
 
     /**
-     * Routes runtime artifact files into dedicated subfolders inside the same
-     * directory that would normally contain the file:
+     * Routes runtime artifact files into dedicated top-level runtime folders inside
+     * the bindir while preserving any source-relative subpath:
      * <ul>
-     *   <li>{@code .runtime.state}  -> {@code runtime/<mode>/}</li>
-     *   <li>{@code .runtime.metrics}-> {@code runtime/<mode>/metrics/}</li>
-     *   <li>{@code .prg}            -> {@code asm/}</li>
-     *   <li>{@code .log}            -> {@code log/}</li>
-     *   <li>{@code .runtime.png}    -> {@code runtime/<mode>/}</li>
-     *   <li>{@code .runtime.trace}  -> {@code runtime/<mode>/}</li>
+     *   <li>{@code .runtime.state}                -> {@code runtime/<mode>/}</li>
+     *   <li>{@code .runtime.metrics}              -> {@code runtime/<mode>/metrics/}</li>
+     *   <li>{@code .runtime.result}               -> {@code runtime/<mode>/}</li>
+     *   <li>{@code .runtime.png}                  -> {@code runtime/<mode>/}</li>
+     *   <li>{@code .runtime.trace}                -> {@code runtime/<mode>/}</li>
      * </ul>
      * Example: for {@code baseFileName = "examples/rt/eightqueens"} and
      * mode {@code runtimenormal}, the state path becomes
-     * {@code .../examples/rt/runtime/runtimenormal/eightqueens.runtimenormal.state}.
+     * {@code .../runtime/runtimenormal/examples/rt/eightqueens.runtimenormal.state}.
      */
     @Override
     public java.io.File getBinFile(String fileName, String extension) {
-        String subDir = null;
-        String runtimeModeDir = "runtime/" + runtimeArtifactTag();
-        if (runtimeExt("state").equals(extension))  subDir = runtimeModeDir;
-        else if (runtimeExt("result").equals(extension)) subDir = runtimeModeDir;
-        else if (runtimeExt("metrics").equals(extension)) subDir = runtimeModeDir + "/metrics";
-        else if (".prg".equals(extension))           subDir = "asm";
-        else if (".log".equals(extension))           subDir = "log";
-        else if (runtimeExt("png").equals(extension))   subDir = runtimeModeDir;
-        else if (runtimeExt("trace").equals(extension)) subDir = runtimeModeDir;
-        if (subDir != null) {
-            int lastSep = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
-            String newName = (lastSep >= 0)
-                    ? fileName.substring(0, lastSep + 1) + subDir + "/" + fileName.substring(lastSep + 1)
-                    : subDir + "/" + fileName;
-            return super.getBinFile(newName, extension);
+        String routedPrefix = null;
+        String mode = runtimeArtifactTag();
+        if (runtimeExt("state").equals(extension)
+                || runtimeExt("result").equals(extension)
+                || runtimeExt("png").equals(extension)
+                || runtimeExt("trace").equals(extension)) {
+            routedPrefix = "runtime/" + mode;
+        } else if (runtimeExt("metrics").equals(extension)) {
+            routedPrefix = "runtime/" + mode + "/metrics";
         }
-        return super.getBinFile(fileName, extension);
+        if (routedPrefix == null) {
+            return super.getBinFile(fileName, extension);
+        }
+        return super.getBinFile(routeRuntimeArtifact(fileName, routedPrefix), extension);
+    }
+
+    @Override
+    protected java.io.File getCompileArtifactFile(String fileName, String extension) {
+        return getBinFile(routeRuntimeArtifact(fileName, "compile/" + runtimeArtifactTag()), extension);
+    }
+
+    @Override
+    protected java.io.File getLinkArtifactFile(String fileName, String extension) {
+        return getBinFile(routeRuntimeArtifact(fileName, "link/" + runtimeArtifactTag()), extension);
+    }
+
+    private static String routeRuntimeArtifact(String fileName, String routedPrefix) {
+        String normalized = fileName.replace('\\', '/');
+        while (normalized.startsWith("./")) {
+            normalized = normalized.substring(2);
+        }
+        while (normalized.startsWith("/")) {
+            normalized = normalized.substring(1);
+        }
+        return routedPrefix + "/" + normalized;
     }
 
     // ── Configuration types ───────────────────────────────────────────────────
@@ -446,9 +479,15 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     }
 
     private void logRuntimeModeFoldersVerbose() {
+        java.io.File targetCompileModeDir = new java.io.File(getBinDir(), "compile/" + runtimeArtifactTag());
+        java.io.File targetLinkModeDir = new java.io.File(getBinDir(), "link/" + runtimeArtifactTag());
         java.io.File targetRuntimeModeDir = new java.io.File(getBinDir(), "runtime/" + runtimeArtifactTag());
+        java.io.File targetMetricsModeDir = new java.io.File(targetRuntimeModeDir, "metrics");
         java.io.File refRuntimeModeDir = new java.io.File(REF_PATH + "runtime/" + runtimeArtifactTag());
-        verbose("Using", "target dir " + FileNameUtils.clickableAbsolutePath(targetRuntimeModeDir));
+        verbose("Using", "compile dir " + FileNameUtils.clickableAbsolutePath(targetCompileModeDir));
+        verbose("Using", "link dir " + FileNameUtils.clickableAbsolutePath(targetLinkModeDir));
+        verbose("Using", "runtime dir " + FileNameUtils.clickableAbsolutePath(targetRuntimeModeDir));
+        verbose("Using", "metrics dir " + FileNameUtils.clickableAbsolutePath(targetMetricsModeDir));
         verbose("Using", "ref dir " + FileNameUtils.clickableAbsolutePath(refRuntimeModeDir));
     }
 
@@ -483,9 +522,9 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         long compileMillis = (System.nanoTime() - compileStartNs) / 1_000_000L;
 
         String baseFileName = cFile.substring(0, cFile.lastIndexOf('.'));
-        java.io.File prgFile = getBinFile(baseFileName, ".prg");
+        java.io.File prgFile = getLinkArtifactFile(baseFileName, ".prg");
         if (!prgFile.exists() || prgFile.length() == 0) {
-            java.io.File fallbackPrgFile = super.getBinFile(baseFileName, ".prg");
+            java.io.File fallbackPrgFile = super.getLinkArtifactFile(baseFileName, ".prg");
             if (fallbackPrgFile.exists() && fallbackPrgFile.length() > 0) {
                 prgFile = fallbackPrgFile;
             }
@@ -514,7 +553,7 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         dk.camelot64.kickc.runtime.PrgLoader.LoadedPrg loadedPrg =
                 dk.camelot64.kickc.runtime.PrgLoader.loadToMemory(prg, runtime.getMemory());
         runtime.resetTo(loadedPrg.startAddress());
-        writeBootScreen(runtime.getMemory(), prg);
+        writeBootScreen(runtime.getMemory());
         if (options.getClockSpeedKhz() > 0)
             runtime.setClockSpeedKhz(options.getClockSpeedKhz());
         if (options.isTraceInstructions())
@@ -689,7 +728,7 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     }
 
     private ParsedKickAsmSegments parseSegmentsFromAsmLog(String baseFileName) {
-        java.io.File logFile = getBinFile(baseFileName, ".log");
+        java.io.File logFile = getLinkArtifactFile(baseFileName, ".log");
         if(logFile == null || !logFile.exists()) {
             System.err.println("WARNING: KickAssembler .log file not found for segment parsing: " + baseFileName);
             return new ParsedKickAsmSegments(new ArrayList<>());
@@ -777,14 +816,28 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
      *   Line 0: "KICKC COMPILER RUNTIME TEST PLATFORM"
      *   Line 1: "<N> BYTES FREE"
      */
-    private static void writeBootScreen(byte[] memory, byte[] prg) {
+    private static final int BOOT_FREE_START = 0x0801;
+    private static final int BOOT_FREE_END = 0xF000;
+
+    private static void writeBootScreen(byte[] memory) {
         int screenSize = dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_WIDTH
                        * dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_HEIGHT;
         for (int i = 0; i < screenSize; i++)
             memory[(dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_RAM_START + i) & 0xffff] = 0x20;
-        writeScreenText(memory, 0, "KICKC COMPILER RUNTIME TEST PLATFORM");
-        int freeBytes = 0xA000 - (0x0801 + (prg.length - 2));
-        writeScreenText(memory, 1, freeBytes + " BYTES FREE");
+        writeScreenTextCentered(memory, 1, "kickc runtime environment");
+        // Follow classic C64-style free-byte reporting, but for the runtime range 0x0801..0xF000.
+        int freeBytes = BOOT_FREE_END - BOOT_FREE_START;
+        writeScreenTextCentered(memory, 3, "64k system " + freeBytes + " bytes free");
+    }
+
+    /** Writes centered ASCII text to a screen RAM row as C64 screen codes. */
+    private static void writeScreenTextCentered(byte[] memory, int row, String text) {
+        int width = dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_WIDTH;
+        int cols = Math.min(text.length(), width);
+        int startCol = (width - cols) / 2;
+        int addr = dk.camelot64.kickc.runtime.C64MemoryMap.SCREEN_RAM_START + row * width + startCol;
+        for (int i = 0; i < cols; i++)
+            memory[(addr + i) & 0xffff] = (byte) toC64ScreenCode(text.charAt(i));
     }
 
     /** Writes ASCII text to a screen RAM row as C64 screen codes. */

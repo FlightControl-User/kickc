@@ -1,6 +1,6 @@
 program=loop-for-empty-body.c
 mode=runtimecoalesced
-compile.ms=635
+compile.ms=1054
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

@@ -1,8 +1,8 @@
 program=loop-continue.c
 mode=runtimecoalesced
-compile.ms=772
-runtime.wall.ms=2
-runtime.cpu.ns=0
-runtime.cpu.ms=0
+compile.ms=703
+runtime.wall.ms=1
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
 runtime.instructions=2024
 runtime.cycles=6455

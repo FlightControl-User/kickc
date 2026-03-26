@@ -1,6 +1,6 @@
 program=loop-while-sideeffect.c
 mode=runtimenone
-compile.ms=946
+compile.ms=874
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

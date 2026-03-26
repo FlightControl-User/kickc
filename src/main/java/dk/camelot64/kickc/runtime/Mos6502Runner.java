@@ -68,14 +68,6 @@ public class Mos6502Runner implements Callable<Integer> {
                        "Defaults to the directory of the PRG file.")
    private File outDir;
 
-   @Option(names = {"--vs"},
-         description = "Path to VICE symbol file (.vs). Defaults to <prg-basename>.vs next to PRG.")
-   private File vsFile;
-
-   @Option(names = {"--watch-file"},
-         description = "Path to runtime.watch file. If omitted, all non-internal symbols are dumped as type uchar.")
-   private File watchFile;
-
    @Option(names = {"--png"},
          description = "Also save a PNG screen-shot (requires AWT). Default: ${DEFAULT-VALUE}.",
          defaultValue = "" + RuntimeOptionsDefaults.SAVE_PNG)
@@ -174,7 +166,7 @@ public class Mos6502Runner implements Callable<Integer> {
       int entryPoint = loaded.startAddress();
       if(startAddressSpec != null && !startAddressSpec.isBlank()) {
          try {
-            entryPoint = parseHex(startAddressSpec.trim(), startAddressSpec);
+            entryPoint = RuntimeReport.parseHex(startAddressSpec.trim(), startAddressSpec);
             runtime.setProgramCounter(entryPoint);
          } catch(IllegalArgumentException e) {
             System.err.println("Error: invalid --start address \"" + startAddressSpec + "\": " + e.getMessage());
@@ -247,41 +239,12 @@ public class Mos6502Runner implements Callable<Integer> {
       Files.writeString(stateFile, state);
       System.out.println("Wrote  " + stateFile);
 
-      // ── Symbol output (.runtime.result) ──────────────────────────────────
-      Path resolvedVsPath = (vsFile != null)
-            ? vsFile.toPath()
-            : prgFile.toPath().resolveSibling(baseName + ".vs");
-      VsSymbolTable symbolTable = VsSymbolTable.parse(resolvedVsPath);
-
-      List<RuntimeWatchFile.Entry> watchEntries;
-      if(watchFile != null) {
-         List<RuntimeWatchFile.Entry> parsed = RuntimeWatchFile.parseWatchFile(watchFile.toPath());
-         watchEntries = new ArrayList<>(parsed.size());
-         for(RuntimeWatchFile.Entry entry : parsed) {
-            watchEntries.add(entry.withAddress(symbolTable.addressRelaxed(entry.name())));
-         }
-      } else {
-         watchEntries = new ArrayList<>();
-         for(java.util.Map.Entry<String, Integer> sym : symbolTable.dataCandidates()) {
-            watchEntries.add(new RuntimeWatchFile.Entry(sym.getKey(), RuntimeWatchFile.WatchType.UCHAR, sym.getValue()));
-         }
-      }
-
-      List<RuntimeWatchFile.Entry> resolvedEntries =
-            RuntimeWatchFile.resolveStructRegions(watchEntries, runtime.getMemory());
-      String runtimeOutput = RuntimeWatchFile.buildOutput(resolvedEntries, runtime.getMemory());
+      // ── Result output (.runtime.result) ──────────────────────────────────
+      // Keep result generation in the same shared formatter used by tests.
+      String runtimeOutput = RuntimeReport.buildResultReport(runtime.getMemory(), regions, true);
       Path outFile = outPath.resolve(baseName + ".runtime.result");
       Files.writeString(outFile, runtimeOutput);
       System.out.println("Wrote  " + outFile);
-
-      if(watchFile != null) {
-         String refWatch = Files.readString(watchFile.toPath());
-         String diff = compareWatchLines(watchFile.getPath(), outFile.toString(), refWatch, runtimeOutput);
-         if(!diff.isEmpty()) {
-            System.err.println("DIFF runtime.result vs runtime.watch:\n" + diff);
-            return 4;
-         }
-      }
 
       // ── Instruction trace ─────────────────────────────────────────────────
       java.util.List<String> traceLines = runtime.getTraceLog();
@@ -342,51 +305,12 @@ public class Mos6502Runner implements Callable<Integer> {
 
       for(String spec : dumpSpecs) {
          try {
-            list.add(parseRegion(spec));
+            list.add(RuntimeReport.parseRegion(spec));
          } catch(IllegalArgumentException e) {
             System.err.println("Warning: ignoring invalid --dump spec \"" + spec + "\": " + e.getMessage());
          }
       }
       return list;
-   }
-
-   /**
-    * Parse a region spec of the form {@code "Title=$START:$END"}.
-    * <ul>
-    *   <li>Title is everything before the last {@code =}.</li>
-    *   <li>START and END are hex addresses; leading {@code $} or {@code 0x} is optional.</li>
-    *   <li>Separator between addresses is {@code :}.</li>
-    * </ul>
-    *
-    * @throws IllegalArgumentException if the spec cannot be parsed
-    */
-   static RuntimeReport.NamedRegion parseRegion(String spec) {
-      int eq = spec.lastIndexOf('=');
-      if(eq < 1) throw new IllegalArgumentException("missing '=' separator between title and address range");
-      String title = spec.substring(0, eq).trim();
-      String range = spec.substring(eq + 1).trim();
-      int colon = range.indexOf(':');
-      if(colon < 0) throw new IllegalArgumentException("missing ':' separator between start and end address");
-      int start = parseHex(range.substring(0, colon).trim(), spec);
-      int end   = parseHex(range.substring(colon + 1).trim(), spec);
-      if(start < 0 || start > 0xffff) throw new IllegalArgumentException("start address out of range: " + start);
-      if(end   < 0 || end   > 0xffff) throw new IllegalArgumentException("end address out of range: "   + end);
-      if(end < start)                 throw new IllegalArgumentException("end address is before start address");
-      if(title.isEmpty())             throw new IllegalArgumentException("title must not be empty");
-      return new RuntimeReport.NamedRegion(title, start, end);
-   }
-
-   /** Parse a hex address string with optional {@code $} or {@code 0x} prefix. */
-   private static int parseHex(String s, String spec) {
-      if(s.isEmpty()) throw new IllegalArgumentException("empty address in spec: " + spec);
-      String digits = s.startsWith("$")  ? s.substring(1)
-                    : s.startsWith("0x") || s.startsWith("0X") ? s.substring(2)
-                    : s;
-      try {
-         return Integer.parseUnsignedInt(digits, 16);
-      } catch(NumberFormatException e) {
-         throw new IllegalArgumentException("invalid hex address \"" + s + "\" in spec: " + spec);
-      }
    }
 
    // ── Helpers ───────────────────────────────────────────────────────────────
@@ -399,56 +323,6 @@ public class Mos6502Runner implements Callable<Integer> {
       return sb.toString();
    }
 
-   /**
-    * Compare runtime.result against runtime.watch.
-    * Address-only differences are warnings; any data difference returns a diff.
-    */
-   static String compareWatchLines(String refLabel, String actLabel,
-                                   String refText, String actText) {
-      String[] refLines = refText.split("\n", -1);
-      String[] actLines = actText.split("\n", -1);
-
-      StringBuilder failDiff = new StringBuilder();
-      boolean anyDataDiff = false;
-
-      int maxLines = Math.max(refLines.length, actLines.length);
-      for(int i = 0; i < maxLines; i++) {
-         String refLine = i < refLines.length ? refLines[i] : "";
-         String actLine = i < actLines.length ? actLines[i] : "";
-         if(refLine.equals(actLine)) continue;
-         if(refLine.isBlank() && actLine.isBlank()) continue;
-
-         String refNormalized = normalizeWatchTypeAliases(refLine);
-         String actNormalized = normalizeWatchTypeAliases(actLine);
-         if(refNormalized.equals(actNormalized)) continue;
-
-         int rc = refLine.indexOf(':');
-         int ac = actLine.indexOf(':');
-         if(rc > 0 && ac > 0
-               && normalizeWatchTypeAliases(refLine.substring(rc)).equals(normalizeWatchTypeAliases(actLine.substring(ac)))) {
-            String refAddr = refLine.substring(0, rc).trim();
-            String actAddr = actLine.substring(0, ac).trim();
-            String symName = actLine.substring(ac + 1).trim().split("\\s+")[0];
-            System.out.println("WARNING: address changed for '" + symName
-                  + "': ref=$" + refAddr + " act=$" + actAddr);
-            continue;
-         }
-
-         anyDataDiff = true;
-         failDiff.append('-').append(refLine).append('\n');
-         failDiff.append('+').append(actLine).append('\n');
-      }
-
-      if(!anyDataDiff) return "";
-      return "--- " + refLabel + "\n"
-            + "+++ " + actLabel + "\n"
-            + failDiff;
-   }
-
-   private static String normalizeWatchTypeAliases(String line) {
-      return line.replace("(byte)", "(uchar)")
-            .replace("(char)", "(uchar)");
-   }
 
    private static String stripExtension(String fileName) {
       int dot = fileName.lastIndexOf('.');

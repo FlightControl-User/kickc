@@ -10,17 +10,17 @@ detail       : RTS unwound stack to initial position
 (all zero)
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ..............ch
 
 === Code segment: Code ($0805-$0816) ===
-0805:  A2 00 BD 00 04 C9 20 F0  03 FE 00 04 E8 E0 F1 D0  ...... .........
-0815:  F1 60  .`
+0805:  A2 00 BD 00 04 C9 20 F0  03 FE 00 04 E8 E0 F1 D0  ".=.di Pc~.dH`Qp
+0815:  F1 60  Q`
 
 === Screen ($0400-$07E7) ===
- 0: ljdld dpnqjmfs svoujnf uftu qmbugpsn    
- 1: 4999: czuft gsff                        
+ 0:                                         
+ 1:        ljdld svoujnf fowjsponfou        
  2:                                         
- 3:                                         
+ 3:       75l tztufn 6:4:2 czuft gsff       
  4:                                         
  5:                                         
  6:                                         

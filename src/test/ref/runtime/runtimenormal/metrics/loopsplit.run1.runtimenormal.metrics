@@ -1,6 +1,6 @@
 program=loopsplit.c
 mode=runtimenormal
-compile.ms=617
+compile.ms=408
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

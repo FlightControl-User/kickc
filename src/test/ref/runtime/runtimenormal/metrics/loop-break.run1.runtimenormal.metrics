@@ -1,8 +1,8 @@
 program=loop-break.c
 mode=runtimenormal
-compile.ms=908
-runtime.wall.ms=0
+compile.ms=548
+runtime.wall.ms=1
 runtime.cpu.ns=0
 runtime.cpu.ms=0
-runtime.instructions=308
-runtime.cycles=959
+runtime.instructions=2414
+runtime.cycles=7487

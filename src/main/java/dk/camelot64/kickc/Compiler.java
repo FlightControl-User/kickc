@@ -64,6 +64,19 @@ public class Compiler {
       this.disableUplift = disableUplift;
    }
 
+   /**
+    * Enable uplift verify mode: run a full-program codegen for every partial-score improvement
+    * found during the inner combination loop, as a second-opinion check.  This is slower but
+    * useful for validating that partial-score decisions match full-score decisions.
+    * The default is delta mode (verify = false), where only scoped/partial codegen runs inside
+    * the loop; correctness is guaranteed by the final full codegen that runs after all uplift.
+    *
+    * @param verify {@code true} to enable per-improvement full verification, {@code false} for fast delta mode.
+    */
+   public void setUpliftVerify(boolean verify) {
+      program.setUpliftDeltaMode(!verify);
+   }
+
    public void setDisableLongBranchFix(boolean disableLongBranchFix) {
       this.disableLongBranchFix = disableLongBranchFix;
    }

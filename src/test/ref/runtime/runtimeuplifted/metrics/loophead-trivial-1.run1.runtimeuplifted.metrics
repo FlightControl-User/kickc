@@ -1,6 +1,6 @@
 program=loophead-trivial-1.c
 mode=runtimeuplifted
-compile.ms=533
+compile.ms=605
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

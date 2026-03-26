@@ -10,17 +10,17 @@ detail       : RTS unwound stack to initial position
 0000:  00 00 00 28 00 00 00 00  00 00 00 00 00 00 00 00  ...(............
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ..............ch
 
 === Code segment: Code ($0805-$0820) ===
-0805:  A9 00 85 03 A9 0A 85 02  A5 02 C9 06 90 07 A5 03  ................
-0815:  18 65 02 85 03 C6 02 A5  02 D0 ED 60  .e.........`
+0805:  A9 00 85 03 A9 0A 85 02  A5 02 C9 06 90 07 A5 03  )..c)j.b%bif.g%c
+0815:  18 65 02 85 03 C6 02 A5  02 D0 ED 60  xEb.cfb%bpM`
 
 === Screen ($0400-$07E7) ===
- 0: kickc compiler runtime test platform    
- 1: 38879 bytes free                        
+ 0:                                         
+ 1:        kickc runtime environment        
  2:                                         
- 3:                                         
+ 3:       64k system 59391 bytes free       
  4:                                         
  5:                                         
  6:                                         

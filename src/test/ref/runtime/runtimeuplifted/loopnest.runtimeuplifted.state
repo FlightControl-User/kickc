@@ -1,6 +1,6 @@
 === EXECUTION ===
-instructions : 40603
-cycles       : 112013
+instructions : 40604
+cycles       : 112416
 stop         : BRK
 pc           : $0804
 sp           : $FF (stack clean)
@@ -10,17 +10,17 @@ detail       : RTS unwound stack to initial position
 (all zero)
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 09 08 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 0B 08 03 08  ............khch
 
-=== Code segment: Code ($0805-$081A) ===
-0805:  A0 64 20 10 08 88 C0 00  D0 F8 60 A2 64 8E 00 04  .d .......`.d...
-0815:  CA E0 00 D0 F8 60  .....`
+=== Code segment: Code ($0805-$081D) ===
+0805:  A9 64 85 02 20 13 08 C6  02 A5 02 D0 F7 60 A2 64  )D.b shfb%bpW`"D
+0815:  8E 00 04 CA E0 00 D0 F8  60  ..dj`.pX`
 
 === Screen ($0400-$07E7) ===
- 0: aickc compiler runtime test platform    
- 1: 38885 bytes free                        
+ 0: a                                       
+ 1:        kickc runtime environment        
  2:                                         
- 3:                                         
+ 3:       64k system 59391 bytes free       
  4:                                         
  5:                                         
  6:                                         

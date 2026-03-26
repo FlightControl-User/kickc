@@ -38,7 +38,16 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
    ) {
       long scopeStartNanos = System.nanoTime();
       RegisterUpliftInstrumentation instrumentation = program.getRegisterUpliftInstrumentation();
-      int bestScore = Integer.MAX_VALUE;
+      // Phase 5: track partial score (from scoped codegen) and full score separately.
+      // bestPartialScore is used for the main comparison loop and the optimistic bound so that
+      // scoped-codegen scores are always compared with other scoped-codegen scores — never with
+      // full-program scores.  Initialising from the pre-computed baseline means we only accept
+      // combinations that actually improve on the baseline ZP allocation, which prevents a
+      // regression where the best-so-far is set to a combination that is worse than baseline.
+      int bestFullScore = Integer.MAX_VALUE;
+      int bestPartialScore = (optimisticBound != null && optimisticBound.getBaselineScore() != null)
+            ? optimisticBound.getBaselineScore()
+            : Integer.MAX_VALUE;
       RegisterCombination bestCombination = null;
       int countCombinations = 0;
       int acceptedCombinations = 0;
@@ -55,7 +64,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          RegisterCombination combination = combinationIterator.next();
          if(bestCombination != null && optimisticBound != null) {
             long optimisticBoundStartNanos = System.nanoTime();
-            boolean rejectedByBound = optimisticBound.cannotBeatBest(combination, bestScore);
+            boolean rejectedByBound = optimisticBound.cannotBeatBest(combination, bestPartialScore);
             instrumentation.addOptimisticBoundTime(System.nanoTime() - optimisticBoundStartNanos);
             if(rejectedByBound) {
                instrumentation.recordOptimisticBoundRejection();
@@ -86,41 +95,90 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             msg.append(" allocation: ").append(combination.toString());
             program.getLog().append(msg.toString());
          }
-         if(combinationScore < bestScore) {
+         if(combinationScore < bestPartialScore) {
             if(scope != null && !ScopeRef.ROOT.equals(scope)) {
-               // Phase 5 safety: verify any new scoped best candidate with full-program generation/checking
-               // before accepting it as the global best.
-               AttemptResult fullAttemptResult = generateCombinationAsm(combination, program, unknownFragments, null, null);
-               instrumentation.addAttemptTimings(
-                     fullAttemptResult.allocationResetNanos,
-                     fullAttemptResult.overlapCheckNanos,
-                     fullAttemptResult.localPrecheckNanos,
-                     fullAttemptResult.codeGenerationNanos,
-                     fullAttemptResult.clobberCheckNanos);
-               if(!fullAttemptResult.success) {
-                  recordAttemptRejection(instrumentation, fullAttemptResult.rejectionReason);
-                  continue;
+               if(program.isUpliftDeltaMode()) {
+                  // Phase 5 delta mode (default): trust the partial/scoped score.
+                  // No full-program codegen in the hot loop — correctness is guaranteed by
+                  // the unconditional full codegen + clobber assertion that Compiler runs after
+                  // all uplift scopes are processed.
+                  bestPartialScore = combinationScore;
+                  // bestFullScore stays MAX_VALUE until the post-loop confirm below.
+               } else {
+                  // Verify mode (-OupliftVerify): run full-program generation for every partial
+                  // improvement as a second-opinion check.  Slower but useful for debugging.
+                  AttemptResult fullAttemptResult = generateCombinationAsm(combination, program, unknownFragments, null, null);
+                  instrumentation.addAttemptTimings(
+                        fullAttemptResult.allocationResetNanos,
+                        fullAttemptResult.overlapCheckNanos,
+                        fullAttemptResult.localPrecheckNanos,
+                        fullAttemptResult.codeGenerationNanos,
+                        fullAttemptResult.clobberCheckNanos);
+                  if(!fullAttemptResult.success) {
+                     recordAttemptRejection(instrumentation, fullAttemptResult.rejectionReason);
+                     continue;
+                  }
+                  long fullScoreStartNanos = System.nanoTime();
+                  int fullScore = getAsmScore(program, loopDepthCache);
+                  instrumentation.addScoreTime(System.nanoTime() - fullScoreStartNanos);
+                  if(fullScore >= bestFullScore) {
+                     // Full score did not improve — keep existing thresholds so the optimistic
+                     // bound and partial comparisons remain anchored to the current actual best.
+                     continue;
+                  }
+                  // Both partial and full scores improved — accept this combination.
+                  bestPartialScore = combinationScore;
+                  bestFullScore = fullScore;
                }
-               long fullScoreStartNanos = System.nanoTime();
-               int fullScore = getAsmScore(program, loopDepthCache);
-               instrumentation.addScoreTime(System.nanoTime() - fullScoreStartNanos);
-               if(fullScore >= bestScore) {
-                  continue;
-               }
-               combinationScore = fullScore;
+            } else {
+               // ROOT / null scope: full codegen was used, so partial score == full score.
+               bestPartialScore = combinationScore;
+               bestFullScore = combinationScore;
             }
-            bestScore = combinationScore;
             bestCombination = combination;
-            if(bestScore == 0) break;  // OPT-U9: perfect score — cannot do better
+            if(bestFullScore == 0) break;  // OPT-U9: perfect score — cannot do better
          }
       }
       if(bestCombination != null) {
-         // Save the best combination in the equivalence class
-         bestCombination.store(program.getLiveRangeEquivalenceClassSet());
-         program.getLog().append("Uplifting [" + scope + "] best " + bestScore + " combination " + bestCombination.toString());
+         // In delta mode the full score was never computed inside the loop for non-ROOT scopes.
+         // Run one final full-program codegen now to get the true score for the log and to leave
+         // program.getAsm() in a consistent full-program state for the rest of the pipeline.
+         // IMPORTANT: the confirm must run BEFORE store() so that a full-program clobber failure
+         // does not permanently corrupt the LiveRangeEquivalenceClassSet with an invalid register
+         // assignment.  (Storing first and then failing the confirm was the root cause of the
+         // "best 2147483647 combination reg byte y" clobber bug.)
+         if(program.isUpliftDeltaMode() && scope != null && !ScopeRef.ROOT.equals(scope) && bestFullScore == Integer.MAX_VALUE) {
+            AttemptResult confirmResult = generateCombinationAsm(bestCombination, program, unknownFragments, null, null);
+            instrumentation.addAttemptTimings(
+                  confirmResult.allocationResetNanos,
+                  confirmResult.overlapCheckNanos,
+                  confirmResult.localPrecheckNanos,
+                  confirmResult.codeGenerationNanos,
+                  confirmResult.clobberCheckNanos);
+            if(confirmResult.isSuccess()) {
+               bestFullScore = getAsmScore(program, loopDepthCache);
+               // Confirm passed – now safe to make the combination persistent.
+               bestCombination.store(program.getLiveRangeEquivalenceClassSet());
+            } else {
+               // Full-program validation rejected the combination (clobber/overlap/etc.).
+               // The scoped codegen was too optimistic – discard this combination entirely and
+               // keep the existing ZP allocation.  Resetting via Pass4RegistersFinalize reads
+               // the (unmodified) EC set, which still holds the last-good/ZP registers.
+               program.getLog().append("Uplift confirm FAILED [" + scope + "] full-program clobber detected – keeping ZP allocation for " + bestCombination.toString().trim());
+               instrumentation.recordClobberRejection();
+               new Pass4RegistersFinalize(program).allocate(false, false);
+               bestCombination = null;
+            }
+         } else {
+            // Non-delta mode or ROOT scope: full score was already verified in the loop, store immediately.
+            bestCombination.store(program.getLiveRangeEquivalenceClassSet());
+         }
+         if(bestCombination != null) {
+            program.getLog().append("Uplifting [" + scope + "] best " + bestFullScore + " combination " + bestCombination.toString());
+         }
       }
       boolean limited = combinationIterator.hasNext();
-      instrumentation.recordScopeResult(scope, countCombinations, acceptedCombinations, bestCombination != null ? bestScore : null, System.nanoTime() - scopeStartNanos, limited, earlyStopped);
+      instrumentation.recordScopeResult(scope, countCombinations, acceptedCombinations, bestCombination != null ? bestFullScore : null, System.nanoTime() - scopeStartNanos, limited, earlyStopped);
       if(limited) {
          program.getLog().append("Limited combination testing to " + countCombinations + " combinations of " + combinationIterator.getNumIterations() + " possible.");
       }
@@ -668,6 +726,16 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          this.baselineRegisters = baselineRegisters;
          this.impactfulClasses = impactfulClasses;
          this.baselineScore = baselineScore;
+      }
+
+      /**
+       * Return the pre-computed partial score of the baseline (ZP) allocation for this scope.
+       * Used by {@link #chooseBestUpliftCombination} to initialise {@code bestPartialScore} so that
+       * only combinations that genuinely improve on the baseline are accepted.
+       * May be {@code null} if the baseline codegen failed.
+       */
+      Integer getBaselineScore() {
+         return baselineScore;
       }
 
       boolean cannotBeatBest(RegisterCombination combination, int bestScore) {

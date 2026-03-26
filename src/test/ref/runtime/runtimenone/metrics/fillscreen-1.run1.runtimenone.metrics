@@ -1,8 +1,8 @@
 program=fillscreen-1.c
 mode=runtimenone
-compile.ms=638
-runtime.wall.ms=1
-runtime.cpu.ns=0
-runtime.cpu.ms=0
+compile.ms=563
+runtime.wall.ms=2
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
 runtime.instructions=2757
 runtime.cycles=10274

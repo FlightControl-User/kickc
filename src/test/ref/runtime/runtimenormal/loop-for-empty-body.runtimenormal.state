@@ -10,20 +10,20 @@ detail       : RTS unwound stack to initial position
 0000:  00 00 36 00 00 00 00 00  00 00 00 00 00 00 00 00  ..6.............
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ..............ch
 
 === Code segment: Code ($0805-$0821) ===
-0805:  A9 00 85 02 A4 02 B9 22  08 C9 00 D0 0B A7 02 CB  ......."........
-0815:  D0 86 02 8A 8D 00 04 60  E6 02 4C 09 08  .......`..L..
+0805:  A9 00 85 02 A4 02 B9 22  08 C9 00 D0 0B A7 02 CB  )..b$b9"hi.pk'bk
+0815:  D0 86 02 8A 8D 00 04 60  E6 02 4C 09 08  p.b...d`Fblih
 
 === Data segment: Data ($0822-$0828) ===
-0822:  48 05 0C 0C 0F 21 00  H....!.
+0822:  48 05 0C 0C 0F 21 00  hello!.
 
 === Screen ($0400-$07E7) ===
- 0: 6ickc compiler runtime test platform    
- 1: 38871 bytes free                        
+ 0: 6                                       
+ 1:        kickc runtime environment        
  2:                                         
- 3:                                         
+ 3:       64k system 59391 bytes free       
  4:                                         
  5:                                         
  6:                                         

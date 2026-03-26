@@ -1,6 +1,6 @@
 program=helloworld2.c
 mode=runtimenormal
-compile.ms=1070
+compile.ms=870
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

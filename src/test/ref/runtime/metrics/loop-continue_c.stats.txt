@@ -5,25 +5,25 @@
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 838         | 819         | 772         | 846         
+ms              | 634         | 759         | 703         | 631         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 7           | 2           | 2           | 1           
-avg             | 7           | 2           | 2           | 1           
-min             | 7           | 2           | 2           | 1           
-max             | 7           | 2           | 2           | 1           
+total           | 8           | 4           | 1           | 0           
+avg             | 8           | 4           | 1           | 0           
+min             | 8           | 4           | 1           | 0           
+max             | 8           | 4           | 1           | 0           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 15          | 15          | 0           | 0           
-avg             | 15          | 15          | 0           | 0           
-min             | 15          | 15          | 0           | 0           
-max             | 15          | 15          | 0           | 0           
+total           | 15          | 0           | 15          | 0           
+avg             | 15          | 0           | 15          | 0           
+min             | 15          | 0           | 15          | 0           
+max             | 15          | 0           | 15          | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    

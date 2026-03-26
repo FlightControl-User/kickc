@@ -1,6 +1,6 @@
 program=loopsplit.c
 mode=runtimenone
-compile.ms=948
+compile.ms=542
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

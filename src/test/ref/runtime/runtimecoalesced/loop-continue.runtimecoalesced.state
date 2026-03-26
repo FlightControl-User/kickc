@@ -7,20 +7,20 @@ sp           : $FF (stack clean)
 detail       : RTS unwound stack to initial position
 
 === Zero Page ($0000-$00FF) ===
-0000:  00 00 F1 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+0000:  00 00 F1 00 00 00 00 00  00 00 00 00 00 00 00 00  ..Q.............
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ..............ch
 
 === Code segment: Code ($0805-$081F) ===
-0805:  A9 00 85 02 A4 02 B9 00  04 C9 20 F0 05 A6 02 FE  .......... .....
-0815:  00 04 E6 02 A9 F1 C5 02  D0 EA 60  ..........`
+0805:  A9 00 85 02 A4 02 B9 00  04 C9 20 F0 05 A6 02 FE  )..b$b9.di Pe&b~
+0815:  00 04 E6 02 A9 F1 C5 02  D0 EA 60  .dFb)QebpJ`
 
 === Screen ($0400-$07E7) ===
- 0: ljdld dpnqjmfs svoujnf uftu qmbugpsn    
- 1: 49991 czuft gsff                        
+ 0:                                         
+ 1:        ljdld svoujnf fowjsponfou        
  2:                                         
- 3:                                         
+ 3:       75l tztufn 6:4:2 czuft gsff       
  4:                                         
  5:                                         
  6:                                         

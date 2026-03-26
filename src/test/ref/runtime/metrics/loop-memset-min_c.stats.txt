@@ -5,16 +5,16 @@
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 676         | 532         | 488         | 502         
+ms              | 529         | 479         | 618         | 1744        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 8           | 8           | 7           | 7           
-avg             | 8           | 8           | 7           | 7           
-min             | 8           | 8           | 7           | 7           
-max             | 8           | 8           | 7           | 7           
+total           | 8           | 8           | 9           | 10          
+avg             | 8           | 8           | 9           | 10          
+min             | 8           | 8           | 9           | 10          
+max             | 8           | 8           | 9           | 10          
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    

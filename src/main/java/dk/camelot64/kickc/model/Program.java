@@ -80,6 +80,21 @@ public class Program {
     private AsmFragmentTemplateMasterSynthesizer asmFragmentMasterSynthesizer;
 
     /**
+     * Phase 5 - delta uplift mode.
+     * When {@code true} (the default) the inner combination loop uses only scoped/partial
+     * codegen for scoring; full-program codegen is NOT run per-improvement inside the loop.
+     * The combination with the best partial score is accepted as the winner.  Correctness is
+     * guaranteed by the unconditional full codegen + clobber assertion that {@code Compiler}
+     * runs after all uplift scopes are processed.
+     * <p>
+     * When {@code false} (verify / safety mode) a full-program codegen is run every time a
+     * new partial best is found, giving a second opinion before the combination is accepted.
+     * This is slower but useful for validating that partial-score decisions match full-score
+     * decisions.  Enable with {@code -OupliftVerify} / {@code compiler.setUpliftVerify(true)}.
+     */
+    private boolean upliftDeltaMode = true;
+
+    /**
      * Missing fragments produce a warning instead of an error (STATIC)
      */
     private boolean warnFragmentMissing = false;
@@ -370,6 +385,14 @@ public class Program {
 
     public void setEnableLiveRangeCallPath(boolean enableLiveRangeCallPath) {
         this.enableLiveRangeCallPath = enableLiveRangeCallPath;
+    }
+
+    public boolean isUpliftDeltaMode() {
+        return upliftDeltaMode;
+    }
+
+    public void setUpliftDeltaMode(boolean upliftDeltaMode) {
+        this.upliftDeltaMode = upliftDeltaMode;
     }
 
     public boolean isWarnFragmentMissing() {

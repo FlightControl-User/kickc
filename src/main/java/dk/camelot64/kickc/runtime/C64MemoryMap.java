@@ -94,19 +94,20 @@ public final class C64MemoryMap {
             if((i - addr) % 8 == 0) sb.append(' ');
             sb.append(String.format(" %02X", memory[i & 0xffff] & 0xff));
          }
-         // ASCII column
+         // PETSCII low-caps text column (matches screen/state dump style)
          sb.append("  ");
          for(int i = addr; i <= lineEnd; i++) {
             int b = memory[i & 0xffff] & 0xff;
-            sb.append((b >= 0x20 && b <= 0x7e) ? (char) b : '.');
+            char c = decodePetsciiLowCaps(b);
+            sb.append(c == 0 ? '.' : c);
          }
          sb.append('\n');
       }
       return sb.length() == 0 ? "(all zero)\n" : sb.toString();
    }
 
-   /** Decode a byte as readable ASCII using PETSCII low-caps assumptions. */
-   private static char decodePetsciiLowCaps(int value) {
+   /** Decode a byte as readable text using PETSCII low-caps assumptions. */
+   public static char decodePetsciiLowCaps(int value) {
       int v = value & 0xff;
 
       // C64 screen-code letters often stored in screen RAM.

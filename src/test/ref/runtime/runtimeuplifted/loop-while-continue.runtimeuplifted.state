@@ -1,6 +1,6 @@
 === EXECUTION ===
-instructions : 1530
-cycles       : 4249
+instructions : 1532
+cycles       : 4258
 stop         : BRK
 pc           : $0804
 sp           : $FF (stack clean)
@@ -10,17 +10,17 @@ detail       : RTS unwound stack to initial position
 (all zero)
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ..............ch
 
 === Code segment: Code ($0805-$0819) ===
-0805:  A2 00 E8 E0 F0 90 01 60  BD 00 04 C9 20 F0 F3 FE  .......`.... ...
-0815:  00 04 4C 07 08  ..L..
+0805:  A2 00 E8 E0 F0 90 01 60  BD 00 04 C9 20 F0 F3 FE  ".H`P.a`=.di PS~
+0815:  00 04 4C 07 08  .dlgh
 
 === Screen ($0400-$07E7) ===
- 0: kjdld dpnqjmfs svoujnf uftu qmbugpsn    
- 1: 49997 czuft gsff                        
+ 0:                                         
+ 1:        ljdld svoujnf fowjsponfou        
  2:                                         
- 3:                                         
+ 3:       75l tztufn 6:4:2 czuft gsff       
  4:                                         
  5:                                         
  6:                                         

@@ -1,7 +1,7 @@
 program=coalesce-speed-long-phase.c
 mode=runtimeuplifted
-compile.ms=7480
-runtime.wall.ms=9
+compile.ms=5909
+runtime.wall.ms=5
 runtime.cpu.ns=0
 runtime.cpu.ms=0
 runtime.instructions=10324

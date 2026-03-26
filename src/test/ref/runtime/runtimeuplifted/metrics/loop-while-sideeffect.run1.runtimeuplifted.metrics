@@ -1,6 +1,6 @@
 program=loop-while-sideeffect.c
 mode=runtimeuplifted
-compile.ms=848
+compile.ms=739
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

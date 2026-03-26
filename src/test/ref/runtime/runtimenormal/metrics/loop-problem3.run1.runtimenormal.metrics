@@ -1,8 +1,8 @@
 program=loop-problem3.c
 mode=runtimenormal
-compile.ms=444
-runtime.wall.ms=6759
-runtime.cpu.ns=6078125000
-runtime.cpu.ms=6078
+compile.ms=301
+runtime.wall.ms=5360
+runtime.cpu.ns=4703125000
+runtime.cpu.ms=4703
 runtime.instructions=10000000
 runtime.cycles=32720747

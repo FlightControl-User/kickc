@@ -1,29 +1,29 @@
 === EXECUTION ===
 instructions : 10000000
-cycles       : 27426443
+cycles       : 27427617
 stop         : TIMEOUT
-pc           : $083E
+pc           : $083F
 sp           : $F9 (stack not empty!)
 detail       : Instruction budget exceeded
 
 === Zero Page ($0000-$00FF) ===
-0000:  00 00 62 64 64 00 00 00  00 00 00 00 00 00 00 00  ..bdd...........
+0000:  00 00 62 35 64 64 00 00  00 00 00 00 00 00 00 00  ..B5DD..........
 
 === Stack (sp=$F9) ($01FA-$01FF) ===
-01FA:  25 08 0F 08 03 08  %.....
+01FA:  27 08 0F 08 03 08  'hohch
 
-=== Code segment: Code ($0805-$0845) ===
-0805:  A9 64 85 03 A9 64 85 04  20 1D 08 C6 04 A5 04 D0  .d...d.. .......
-0815:  F7 C6 03 A5 03 D0 ED 60  A9 64 85 02 A9 64 20 34  .......`.d...d 4
-0825:  08 38 E9 01 C9 00 D0 F6  C6 02 A5 02 D0 EE 60 A2  .8............`.
-0835:  64 A0 64 8C 00 04 88 C0  00 D0 F8 CA E0 00 D0 F1  d.d.............
-0845:  60  `
+=== Code segment: Code ($0805-$0846) ===
+0805:  A9 64 85 04 A9 64 85 05  20 1D 08 C6 05 A5 05 D0  )D.d)D.e .hfe%ep
+0815:  F7 C6 04 A5 04 D0 ED 60  A9 64 85 02 A9 64 85 03  Wfd%dpM`)D.b)D.c
+0825:  20 35 08 C6 03 A5 03 D0  F7 C6 02 A5 02 D0 ED 60   5hfc%cpWfb%bpM`
+0835:  A2 64 A0 64 8C 00 04 88  C0 00 D0 F8 CA E0 00 D0  "D D..d.@.pXj`.p
+0845:  F1 60  Q`
 
 === Screen ($0400-$07E7) ===
- 0: vickc compiler runtime test platform    
- 1: 38842 bytes free                        
+ 0: y                                       
+ 1:        kickc runtime environment        
  2:                                         
- 3:                                         
+ 3:       64k system 59391 bytes free       
  4:                                         
  5:                                         
  6:                                         

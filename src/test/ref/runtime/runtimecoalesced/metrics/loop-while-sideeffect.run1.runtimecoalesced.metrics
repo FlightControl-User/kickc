@@ -1,6 +1,6 @@
 program=loop-while-sideeffect.c
 mode=runtimecoalesced
-compile.ms=822
+compile.ms=600
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

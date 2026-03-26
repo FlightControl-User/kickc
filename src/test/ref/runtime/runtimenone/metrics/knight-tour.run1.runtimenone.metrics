@@ -1,8 +1,8 @@
 program=knight-tour.c
 mode=runtimenone
-compile.ms=10562
-runtime.wall.ms=5671
-runtime.cpu.ns=296875000
-runtime.cpu.ms=296
+compile.ms=15068
+runtime.wall.ms=4534
+runtime.cpu.ns=125000000
+runtime.cpu.ms=125
 runtime.instructions=74902
 runtime.cycles=214207

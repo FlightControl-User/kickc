@@ -5,32 +5,32 @@
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 30          | 30          | 30          | 30          
-ms              | 47303       | 32148       | 32173       | 42821       
+ms              | 53875       | 39129       | 41376       | 52867       
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 30          | 30          | 30          | 30          
-total           | 53212       | 49907       | 54020       | 44581       
-avg             | 1773        | 1663        | 1800        | 1486        
+total           | 50293       | 39811       | 47911       | 36187       
+avg             | 1676        | 1327        | 1597        | 1206        
 min             | 0           | 0           | 0           | 0           
-max             | 25539       | 24490       | 24330       | 20804       
+max             | 25989       | 17469       | 17449       | 15022       
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 30          | 30          | 30          | 30          
-total           | 21531       | 20343       | 19093       | 17750       
-avg             | 717         | 678         | 636         | 591         
+total           | 19781       | 17078       | 17843       | 15828       
+avg             | 659         | 569         | 594         | 527         
 min             | 0           | 0           | 0           | 0           
-max             | 6781        | 6421        | 6015        | 6109        
+max             | 5875        | 5453        | 6328        | 5359        
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 30          | 30          | 30          | 30          
-total           | 32582422    | 32517198    | 32517198    | 32136484    
-avg             | 1086080     | 1083906     | 1083906     | 1071216     
+total           | 32584617    | 32519393    | 32519393    | 32138239    
+avg             | 1086153     | 1083979     | 1083979     | 1071274     
 min             | 12          | 12          | 12          | 9           
 max             | 10000000    | 10000000    | 10000000    | 10000000    
 
@@ -38,8 +38,8 @@ max             | 10000000    | 10000000    | 10000000    | 10000000
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 30          | 30          | 30          | 30          
-total           | 105577462   | 105335845   | 105335845   | 94993774    
-avg             | 3519248     | 3511194     | 3511194     | 3166459     
+total           | 105584298   | 105342681   | 105342681   | 95000201    
+avg             | 3519476     | 3511422     | 3511422     | 3166673     
 min             | 39          | 39          | 39          | 29          
 max             | 35940948    | 35940948    | 35940948    | 32720747    
 
@@ -51,25 +51,25 @@ Source: loophead-problem.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 5970        | 1418        | 1266        | 1412        
+ms              | 3965        | 1140        | 1471        | 1073        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 7           | 0           | 0           | 0           
-avg             | 7           | 0           | 0           | 0           
-min             | 7           | 0           | 0           | 0           
-max             | 7           | 0           | 0           | 0           
+total           | 6           | 0           | 0           | 0           
+avg             | 6           | 0           | 0           | 0           
+min             | 6           | 0           | 0           | 0           
+max             | 6           | 0           | 0           | 0           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 15          | 0           | 15          | 0           
-avg             | 15          | 0           | 15          | 0           
-min             | 15          | 0           | 15          | 0           
-max             | 15          | 0           | 15          | 0           
+total           | 0           | 0           | 0           | 0           
+avg             | 0           | 0           | 0           | 0           
+min             | 0           | 0           | 0           | 0           
+max             | 0           | 0           | 0           | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -95,7 +95,7 @@ Source: loop-while-sideeffect.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 946         | 740         | 822         | 848         
+ms              | 874         | 593         | 600         | 739         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -139,25 +139,25 @@ Source: loop-problem2.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 957         | 508         | 558         | 473         
+ms              | 1171        | 475         | 441         | 422         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 7250        | 6322        | 6436        | 6796        
-avg             | 7250        | 6322        | 6436        | 6796        
-min             | 7250        | 6322        | 6436        | 6796        
-max             | 7250        | 6322        | 6436        | 6796        
+total           | 7393        | 6711        | 5420        | 6517        
+avg             | 7393        | 6711        | 5420        | 6517        
+min             | 7393        | 6711        | 5420        | 6517        
+max             | 7393        | 6711        | 5420        | 6517        
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 6718        | 5750        | 6015        | 6109        
-avg             | 6718        | 5750        | 6015        | 6109        
-min             | 6718        | 5750        | 6015        | 6109        
-max             | 6718        | 5750        | 6015        | 6109        
+total           | 5875        | 5453        | 5000        | 5359        
+avg             | 5875        | 5453        | 5000        | 5359        
+min             | 5875        | 5453        | 5000        | 5359        
+max             | 5875        | 5453        | 5000        | 5359        
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -183,25 +183,25 @@ Source: loop-problem3.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 543         | 444         | 402         | 580         
+ms              | 313         | 301         | 297         | 398         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 7218        | 6759        | 6483        | 7003        
-avg             | 7218        | 6759        | 6483        | 7003        
-min             | 7218        | 6759        | 6483        | 7003        
-max             | 7218        | 6759        | 6483        | 7003        
+total           | 6365        | 5360        | 4952        | 5738        
+avg             | 6365        | 5360        | 4952        | 5738        
+min             | 6365        | 5360        | 4952        | 5738        
+max             | 6365        | 5360        | 4952        | 5738        
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 6312        | 6078        | 5687        | 5890        
-avg             | 6312        | 6078        | 5687        | 5890        
-min             | 6312        | 6078        | 5687        | 5890        
-max             | 6312        | 6078        | 5687        | 5890        
+total           | 5500        | 4703        | 4453        | 4953        
+avg             | 5500        | 4703        | 4453        | 4953        
+min             | 5500        | 4703        | 4453        | 4953        
+max             | 5500        | 4703        | 4453        | 4953        
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -227,7 +227,7 @@ Source: loop-problem.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 683         | 505         | 507         | 564         
+ms              | 645         | 441         | 375         | 361         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -271,43 +271,43 @@ Source: loopnest.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 500         | 685         | 416         | 375         
+ms              | 351         | 314         | 351         | 324         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 49          | 35          | 29          | 22          
-avg             | 49          | 35          | 29          | 22          
-min             | 49          | 35          | 29          | 22          
-max             | 49          | 35          | 29          | 22          
+total           | 38          | 29          | 22          | 13          
+avg             | 38          | 29          | 22          | 13          
+min             | 38          | 29          | 22          | 13          
+max             | 38          | 29          | 22          | 13          
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 46          | 31          | 31          | 15          
-avg             | 46          | 31          | 31          | 15          
-min             | 46          | 31          | 31          | 15          
-max             | 46          | 31          | 31          | 15          
+total           | 31          | 15          | 15          | 0           
+avg             | 31          | 15          | 15          | 0           
+min             | 31          | 15          | 15          | 0           
+max             | 31          | 15          | 15          | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 50704       | 50704       | 50704       | 40603       
-avg             | 50704       | 50704       | 50704       | 40603       
-min             | 50704       | 50704       | 50704       | 40603       
-max             | 50704       | 50704       | 50704       | 40603       
+total           | 50704       | 50704       | 50704       | 40604       
+avg             | 50704       | 50704       | 50704       | 40604       
+min             | 50704       | 50704       | 50704       | 40604       
+max             | 50704       | 50704       | 50704       | 40604       
 
 [Runtime metrics - cycles]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 182716      | 182716      | 182716      | 112013      
-avg             | 182716      | 182716      | 182716      | 112013      
-min             | 182716      | 182716      | 182716      | 112013      
-max             | 182716      | 182716      | 182716      | 112013      
+total           | 182716      | 182716      | 182716      | 112416      
+avg             | 182716      | 182716      | 182716      | 112416      
+min             | 182716      | 182716      | 182716      | 112416      
+max             | 182716      | 182716      | 182716      | 112416      
 
 Source: loop-continue.c
 
@@ -315,25 +315,25 @@ Source: loop-continue.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 838         | 819         | 772         | 846         
+ms              | 634         | 759         | 703         | 631         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 7           | 2           | 2           | 1           
-avg             | 7           | 2           | 2           | 1           
-min             | 7           | 2           | 2           | 1           
-max             | 7           | 2           | 2           | 1           
+total           | 8           | 4           | 1           | 0           
+avg             | 8           | 4           | 1           | 0           
+min             | 8           | 4           | 1           | 0           
+max             | 8           | 4           | 1           | 0           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 15          | 15          | 0           | 0           
-avg             | 15          | 15          | 0           | 0           
-min             | 15          | 15          | 0           | 0           
-max             | 15          | 15          | 0           | 0           
+total           | 15          | 0           | 15          | 0           
+avg             | 15          | 0           | 15          | 0           
+min             | 15          | 0           | 15          | 0           
+max             | 15          | 0           | 15          | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -359,16 +359,16 @@ Source: loop-memset-min.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 676         | 532         | 488         | 502         
+ms              | 529         | 479         | 618         | 1744        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 8           | 8           | 7           | 7           
-avg             | 8           | 8           | 7           | 7           
-min             | 8           | 8           | 7           | 7           
-max             | 8           | 8           | 7           | 7           
+total           | 8           | 8           | 9           | 10          
+avg             | 8           | 8           | 9           | 10          
+min             | 8           | 8           | 9           | 10          
+max             | 8           | 8           | 9           | 10          
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -403,7 +403,7 @@ Source: loop-for-empty-body.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 427         | 719         | 635         | 384         
+ms              | 1459        | 1059        | 1054        | 1255        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -447,25 +447,25 @@ Source: coalesce-speed-long-phase.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 3389        | 2816        | 3576        | 7480        
+ms              | 3420        | 2660        | 2407        | 5909        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 22          | 10          | 36          | 9           
-avg             | 22          | 10          | 36          | 9           
-min             | 22          | 10          | 36          | 9           
-max             | 22          | 10          | 36          | 9           
+total           | 9           | 7           | 12          | 5           
+avg             | 9           | 7           | 12          | 5           
+min             | 9           | 7           | 12          | 5           
+max             | 9           | 7           | 12          | 5           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 0           | 0           | 0           | 0           
-avg             | 0           | 0           | 0           | 0           
-min             | 0           | 0           | 0           | 0           
-max             | 0           | 0           | 0           | 0           
+total           | 0           | 15          | 15          | 0           
+avg             | 0           | 15          | 15          | 0           
+min             | 0           | 15          | 15          | 0           
+max             | 0           | 15          | 15          | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -491,16 +491,16 @@ Source: loop-while-continue.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 924         | 1472        | 821         | 842         
+ms              | 752         | 583         | 627         | 765         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 1           | 1           | 1           | 0           
-avg             | 1           | 1           | 1           | 0           
-min             | 1           | 1           | 1           | 0           
-max             | 1           | 1           | 1           | 0           
+total           | 1           | 1           | 0           | 1           
+avg             | 1           | 1           | 0           | 1           
+min             | 1           | 1           | 0           | 1           
+max             | 1           | 1           | 0           | 1           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -515,19 +515,19 @@ max             | 0           | 0           | 0           | 0
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 2055        | 2055        | 2055        | 1530        
-avg             | 2055        | 2055        | 2055        | 1530        
-min             | 2055        | 2055        | 2055        | 1530        
-max             | 2055        | 2055        | 2055        | 1530        
+total           | 2058        | 2058        | 2058        | 1532        
+avg             | 2058        | 2058        | 2058        | 1532        
+min             | 2058        | 2058        | 2058        | 1532        
+max             | 2058        | 2058        | 2058        | 1532        
 
 [Runtime metrics - cycles]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 6544        | 6544        | 6544        | 4249        
-avg             | 6544        | 6544        | 6544        | 4249        
-min             | 6544        | 6544        | 6544        | 4249        
-max             | 6544        | 6544        | 6544        | 4249        
+total           | 6556        | 6556        | 6556        | 4258        
+avg             | 6556        | 6556        | 6556        | 4258        
+min             | 6556        | 6556        | 6556        | 4258        
+max             | 6556        | 6556        | 6556        | 4258        
 
 Source: helloworld0.c
 
@@ -535,7 +535,7 @@ Source: helloworld0.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 612         | 600         | 586         | 543         
+ms              | 653         | 521         | 637         | 815         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -579,7 +579,7 @@ Source: helloworld2.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 1075        | 1070        | 923         | 800         
+ms              | 957         | 870         | 742         | 842         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -623,7 +623,7 @@ Source: loophead-trivial-1.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 517         | 474         | 580         | 533         
+ms              | 408         | 401         | 463         | 605         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -667,7 +667,7 @@ Source: loop100.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 498         | 406         | 391         | 435         
+ms              | 572         | 633         | 395         | 415         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -711,7 +711,7 @@ Source: loopmin.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 907         | 653         | 673         | 681         
+ms              | 1184        | 1180        | 753         | 702         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -755,7 +755,7 @@ Source: loop-for-sideeffect.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 441         | 423         | 526         | 553         
+ms              | 466         | 387         | 387         | 447         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -799,7 +799,7 @@ Source: loop-for-continue.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 773         | 732         | 820         | 959         
+ms              | 690         | 624         | 558         | 634         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -843,7 +843,7 @@ Source: loop-break-continue.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 883         | 673         | 648         | 675         
+ms              | 554         | 579         | 570         | 640         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -887,25 +887,25 @@ Source: examples/rt/eightqueens.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 7716        | 5739        | 7180        | 11101       
+ms              | 11179       | 5664        | 11775       | 14361       
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 25539       | 24490       | 24330       | 20804       
-avg             | 25539       | 24490       | 24330       | 20804       
-min             | 25539       | 24490       | 24330       | 20804       
-max             | 25539       | 24490       | 24330       | 20804       
+total           | 25989       | 17469       | 17449       | 15022       
+avg             | 25989       | 17469       | 17449       | 15022       
+min             | 25989       | 17469       | 17449       | 15022       
+max             | 25989       | 17469       | 17449       | 15022       
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 1250        | 1953        | 1328        | 1390        
-avg             | 1250        | 1953        | 1328        | 1390        
-min             | 1250        | 1953        | 1328        | 1390        
-max             | 1250        | 1953        | 1328        | 1390        
+total           | 2953        | 1703        | 1812        | 1218        
+avg             | 2953        | 1703        | 1812        | 1218        
+min             | 2953        | 1703        | 1812        | 1218        
+max             | 2953        | 1703        | 1812        | 1218        
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -931,25 +931,25 @@ Source: fillscreen-1.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 638         | 487         | 330         | 355         
+ms              | 563         | 423         | 620         | 531         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 1           | 1           | 1           | 1           
-avg             | 1           | 1           | 1           | 1           
-min             | 1           | 1           | 1           | 1           
-max             | 1           | 1           | 1           | 1           
+total           | 2           | 1           | 1           | 1           
+avg             | 2           | 1           | 1           | 1           
+min             | 2           | 1           | 1           | 1           
+max             | 2           | 1           | 1           | 1           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 0           | 0           | 0           | 0           
-avg             | 0           | 0           | 0           | 0           
-min             | 0           | 0           | 0           | 0           
-max             | 0           | 0           | 0           | 0           
+total           | 15          | 0           | 0           | 0           
+avg             | 15          | 0           | 0           | 0           
+min             | 15          | 0           | 0           | 0           
+max             | 15          | 0           | 0           | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -975,25 +975,25 @@ Source: fillscreen-2.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 1472        | 1258        | 551         | 527         
+ms              | 451         | 750         | 818         | 784         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 24          | 12          | 12          | 13          
-avg             | 24          | 12          | 12          | 13          
-min             | 24          | 12          | 12          | 13          
-max             | 24          | 12          | 12          | 13          
+total           | 10          | 21          | 13          | 12          
+avg             | 10          | 21          | 13          | 12          
+min             | 10          | 21          | 13          | 12          
+max             | 10          | 21          | 13          | 12          
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 15          | 15          | 0           | 15          
-avg             | 15          | 15          | 0           | 15          
-min             | 15          | 15          | 0           | 15          
-max             | 15          | 15          | 0           | 15          
+total           | 15          | 15          | 15          | 0           
+avg             | 15          | 15          | 15          | 0           
+min             | 15          | 15          | 15          | 0           
+max             | 15          | 15          | 15          | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1019,25 +1019,25 @@ Source: fillscreen-3.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 479         | 469         | 509         | 438         
+ms              | 533         | 446         | 524         | 4184        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 8           | 7           | 7           | 6           
-avg             | 8           | 7           | 7           | 6           
-min             | 8           | 7           | 7           | 6           
-max             | 8           | 7           | 7           | 6           
+total           | 7           | 6           | 37          | 11          
+avg             | 7           | 6           | 37          | 11          
+min             | 7           | 6           | 37          | 11          
+max             | 7           | 6           | 37          | 11          
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 15          | 0           | 0           | 0           
-avg             | 15          | 0           | 0           | 0           
-min             | 15          | 0           | 0           | 0           
-max             | 15          | 0           | 0           | 0           
+total           | 15          | 15          | 0           | 0           
+avg             | 15          | 15          | 0           | 0           
+min             | 15          | 15          | 0           | 0           
+max             | 15          | 15          | 0           | 0           
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1063,25 +1063,25 @@ Source: knight-tour.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 10562       | 4881        | 4441        | 6264        
+ms              | 15068       | 11576       | 10556       | 10805       
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 5671        | 5497        | 10291       | 5107        
-avg             | 5671        | 5497        | 10291       | 5107        
-min             | 5671        | 5497        | 10291       | 5107        
-max             | 5671        | 5497        | 10291       | 5107        
+total           | 4534        | 4469        | 4501        | 4159        
+avg             | 4534        | 4469        | 4501        | 4159        
+min             | 4534        | 4469        | 4501        | 4159        
+max             | 4534        | 4469        | 4501        | 4159        
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 296         | 15          | 0           | 31          
-avg             | 296         | 15          | 0           | 31          
-min             | 296         | 15          | 0           | 31          
-max             | 296         | 15          | 0           | 31          
+total           | 125         | 93          | 109         | 109         
+avg             | 125         | 93          | 109         | 109         
+min             | 125         | 93          | 109         | 109         
+max             | 125         | 93          | 109         | 109         
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1107,43 +1107,43 @@ Source: loop-break-nested.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 886         | 767         | 1011        | 1032        
+ms              | 4238        | 3609        | 1317        | 1013        
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 4           | 4           | 7           | 4           
-avg             | 4           | 4           | 7           | 4           
-min             | 4           | 4           | 7           | 4           
-max             | 4           | 4           | 7           | 4           
+total           | 9           | 14          | 4           | 3           
+avg             | 9           | 14          | 4           | 3           
+min             | 9           | 14          | 4           | 3           
+max             | 9           | 14          | 4           | 3           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 15          | 0           | 0           | 0           
-avg             | 15          | 0           | 0           | 0           
-min             | 15          | 0           | 0           | 0           
-max             | 15          | 0           | 0           | 0           
+total           | 15          | 0           | 15          | 15          
+avg             | 15          | 0           | 15          | 15          
+min             | 15          | 0           | 15          | 15          
+max             | 15          | 0           | 15          | 15          
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 9325        | 9325        | 9325        | 7319        
-avg             | 9325        | 9325        | 9325        | 7319        
-min             | 9325        | 9325        | 9325        | 7319        
-max             | 9325        | 9325        | 9325        | 7319        
+total           | 9411        | 9411        | 9411        | 7386        
+avg             | 9411        | 9411        | 9411        | 7386        
+min             | 9411        | 9411        | 9411        | 7386        
+max             | 9411        | 9411        | 9411        | 7386        
 
 [Runtime metrics - cycles]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 31859       | 31859       | 31859       | 22871       
-avg             | 31859       | 31859       | 31859       | 22871       
-min             | 31859       | 31859       | 31859       | 22871       
-max             | 31859       | 31859       | 31859       | 22871       
+total           | 32155       | 32155       | 32155       | 23080       
+avg             | 32155       | 32155       | 32155       | 23080       
+min             | 32155       | 32155       | 32155       | 23080       
+max             | 32155       | 32155       | 32155       | 23080       
 
 Source: loop-while-min.c
 
@@ -1151,7 +1151,7 @@ Source: loop-while-min.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 577         | 502         | 560         | 872         
+ms              | 352         | 421         | 370         | 393         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1195,16 +1195,16 @@ Source: loop-break.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 1100        | 908         | 755         | 768         
+ms              | 635         | 548         | 566         | 523         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 0           | 0           | 0           | 0           
-avg             | 0           | 0           | 0           | 0           
-min             | 0           | 0           | 0           | 0           
-max             | 0           | 0           | 0           | 0           
+total           | 1           | 1           | 1           | 0           
+avg             | 1           | 1           | 1           | 0           
+min             | 1           | 1           | 1           | 0           
+max             | 1           | 1           | 1           | 0           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1219,19 +1219,19 @@ max             | 0           | 0           | 0           | 0
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 308         | 308         | 308         | 246         
-avg             | 308         | 308         | 308         | 246         
-min             | 308         | 308         | 308         | 246         
-max             | 308         | 308         | 308         | 246         
+total           | 2414        | 2414        | 2414        | 1931        
+avg             | 2414        | 2414        | 2414        | 1931        
+min             | 2414        | 2414        | 2414        | 1931        
+max             | 2414        | 2414        | 2414        | 1931        
 
 [Runtime metrics - cycles]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 959         | 959         | 959         | 683         
-avg             | 959         | 959         | 959         | 683         
-min             | 959         | 959         | 959         | 683         
-max             | 959         | 959         | 959         | 683         
+total           | 7487        | 7487        | 7487        | 5315        
+avg             | 7487        | 7487        | 7487        | 5315        
+min             | 7487        | 7487        | 7487        | 5315        
+max             | 7487        | 7487        | 7487        | 5315        
 
 Source: loopnest2.c
 
@@ -1239,25 +1239,25 @@ Source: loopnest2.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 846         | 377         | 428         | 638         
+ms              | 320         | 299         | 412         | 448         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 7359        | 6718        | 6332        | 4772        
-avg             | 7359        | 6718        | 6332        | 4772        
-min             | 7359        | 6718        | 6332        | 4772        
-max             | 7359        | 6718        | 6332        | 4772        
+total           | 5874        | 5651        | 15443       | 4676        
+avg             | 5874        | 5651        | 15443       | 4676        
+min             | 5874        | 5651        | 15443       | 4676        
+max             | 5874        | 5651        | 15443       | 4676        
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 6781        | 6421        | 5953        | 4281        
-avg             | 6781        | 6421        | 5953        | 4281        
-min             | 6781        | 6421        | 5953        | 4281        
-max             | 6781        | 6421        | 5953        | 4281        
+total           | 5187        | 5000        | 6328        | 4156        
+avg             | 5187        | 5000        | 6328        | 4156        
+min             | 5187        | 5000        | 6328        | 4156        
+max             | 5187        | 5000        | 6328        | 4156        
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1272,10 +1272,10 @@ max             | 10000000    | 10000000    | 10000000    | 10000000
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 35940948    | 35940948    | 35940948    | 27426443    
-avg             | 35940948    | 35940948    | 35940948    | 27426443    
-min             | 35940948    | 35940948    | 35940948    | 27426443    
-max             | 35940948    | 35940948    | 35940948    | 27426443    
+total           | 35940948    | 35940948    | 35940948    | 27427617    
+avg             | 35940948    | 35940948    | 35940948    | 27427617    
+min             | 35940948    | 35940948    | 35940948    | 27427617    
+max             | 35940948    | 35940948    | 35940948    | 27427617    
 
 Source: loopnest3.c
 
@@ -1283,25 +1283,25 @@ Source: loopnest3.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 520         | 454         | 490         | 754         
+ms              | 397         | 986         | 584         | 543         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 44          | 41          | 46          | 36          
-avg             | 44          | 41          | 46          | 36          
-min             | 44          | 41          | 46          | 36          
-max             | 44          | 41          | 46          | 36          
+total           | 39          | 59          | 46          | 19          
+avg             | 39          | 59          | 46          | 19          
+min             | 39          | 59          | 46          | 19          
+max             | 39          | 59          | 46          | 19          
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 46          | 46          | 46          | 15          
-avg             | 46          | 46          | 46          | 15          
-min             | 46          | 46          | 46          | 15          
-max             | 46          | 46          | 46          | 15          
+total           | 31          | 46          | 46          | 15          
+avg             | 31          | 46          | 46          | 15          
+min             | 31          | 46          | 46          | 15          
+max             | 31          | 46          | 46          | 15          
 
 [Runtime metrics - instructions]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -1327,7 +1327,7 @@ Source: loopsplit.c
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 948         | 617         | 508         | 587         
+ms              | 542         | 408         | 385         | 561         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    

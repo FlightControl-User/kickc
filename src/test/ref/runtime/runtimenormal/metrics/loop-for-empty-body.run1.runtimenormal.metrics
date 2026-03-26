@@ -1,6 +1,6 @@
 program=loop-for-empty-body.c
 mode=runtimenormal
-compile.ms=719
+compile.ms=1059
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

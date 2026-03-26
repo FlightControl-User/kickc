@@ -7,61 +7,61 @@ sp           : $FF (stack clean)
 detail       : RTS unwound stack to initial position
 
 === Zero Page ($0000-$00FF) ===
-0000:  00 00 DC 0A 00 00 00 00  00 00 00 00 00 00 00 00  ................
+0000:  00 00 DC 0A 00 00 00 00  00 00 00 00 00 00 00 00  ..\j............
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 5D 08 1F 0A 03 08  ..........].....
+01F0:  00 00 00 00 00 00 00 00  00 00 5D 08 1F 0A 03 08  ..........]h.jch
 
 === Code segment: Code ($0805-$0A7F) ===
-0805:  AD E4 0A 0A 0A 8D 81 0A  AD 81 0A 18 6D E4 0A 8D  ............m...
-0815:  81 0A AD 81 0A 0A 0A 0A  8D 81 0A AD 81 0A 18 6D  ...............m
-0825:  E3 0A 8D 81 0A AD 80 0A  AC 81 0A 99 00 04 EE E3  ................
-0835:  0A A9 28 CD E3 0A D0 09  EE E4 0A A9 00 8D E3 0A  ..(.............
-0845:  60 60 EE E4 0A 60 A0 00  B1 02 C9 00 D0 01 60 A0  ``...`........`.
-0855:  00 B1 02 8D 80 0A 20 05  08 E6 02 D0 02 E6 03 4C  ...... ........L
-0865:  4B 08 AD 82 0A 4A 4A 4A  4A 8D 80 0A A9 0F 2D 80  K....JJJJ.....-.
-0875:  0A 8D 80 0A A9 0F 2D 82  0A 8D 82 0A AD 80 0A C9  ......-.........
-0885:  0A 90 3F A9 01 18 6D 80  0A 8D 80 0A AD 80 0A 38  ..?...m........8
-0895:  E9 0A 8D 80 0A 20 05 08  AD 82 0A C9 0A 90 16 A9  ..... ..........
-08A5:  01 18 6D 82 0A 8D 80 0A  AD 80 0A 38 E9 0A 8D 80  ..m........8....
-08B5:  0A 20 05 08 60 A9 30 18  6D 82 0A 8D 80 0A 20 05  . ..`.0.m..... .
-08C5:  08 60 A9 30 18 6D 80 0A  8D 80 0A 20 05 08 4C 9D  .`.0.m..... ..L.
-08D5:  08 A9 03 18 6D E2 0A 8D  83 0A 60 AD 85 0A 18 6D  ....m.....`....m
-08E5:  83 0A 8D 85 0A A9 01 2D  85 0A 8D 84 0A D0 0A AD  .......-........
-08F5:  85 0A 18 69 02 8D 85 0A  60 EE 85 0A 60 A9 78 18  ...i....`...`.x.
-0905:  6D 86 0A 8D 86 0A A9 5A  4D 86 0A 8D 86 0A 60 AD  m......ZM.....`.
-0915:  87 0A 18 6D E2 0A 8D 87  0A A9 0C 18 6D 87 0A 8D  ...m........m...
-0925:  87 0A 60 A9 00 8D DD 0A  AD DD 0A C9 F0 B0 03 4C  ..`............L
-0935:  72 0A A9 00 8D E1 0A 8D  E0 0A 8D DF 0A 8D DE 0A  r...............
-0945:  8D E2 0A AD E2 0A C9 60  B0 03 4C 21 0A A9 00 8D  .......`..L!....
-0955:  E4 0A 8D E3 0A A9 88 85  02 A9 0A 85 03 20 4B 08  ............. K.
-0965:  20 47 08 A9 00 8D E3 0A  A9 9C 85 02 A9 0A 85 03   G..............
-0975:  20 4B 08 20 47 08 20 47  08 A9 00 8D E3 0A A9 C1   K. G. G........
-0985:  85 02 A9 0A 85 03 20 4B  08 AD DE 0A 8D 82 0A 20  ...... K....... 
-0995:  67 08 A9 C5 85 02 A9 0A  85 03 20 4B 08 AD DF 0A  g......... K....
-09A5:  8D 82 0A 20 67 08 20 47  08 A9 00 8D E3 0A A9 CA  ... g. G........
-09B5:  85 02 A9 0A 85 03 20 4B  08 AD E0 0A 8D 82 0A 20  ...... K....... 
-09C5:  67 08 A9 CE 85 02 A9 0A  85 03 20 4B 08 AD E1 0A  g......... K....
-09D5:  8D 82 0A 20 67 08 20 47  08 A9 00 8D E3 0A A9 D3  ... g. G........
-09E5:  85 02 A9 0A 85 03 20 4B  08 AD DE 0A 4D DF 0A 8D  ...... K....M...
-09F5:  DE 0A AD E0 0A 4D E1 0A  8D E0 0A AD DE 0A 18 6D  .....M.........m
-0A05:  E0 0A 8D 82 0A 20 67 08  20 47 08 A9 00 8D E3 0A  ..... g. G......
-0A15:  A9 D8 85 02 A9 0A 85 03  20 4B 08 60 20 D6 08 A9  ........ K.` ...
-0A25:  33 4D E2 0A 8D 85 0A 20  E0 08 AD 85 0A 4D E2 0A  3M..... .....M..
-0A35:  8D 86 0A 20 02 09 AD 86  0A 8D 87 0A 20 14 09 AD  ... ........ ...
-0A45:  DE 0A 18 6D 83 0A 8D DE  0A AD DF 0A 18 6D 85 0A  ...m.........m..
-0A55:  8D DF 0A AD E0 0A 18 6D  86 0A 8D E0 0A AD E1 0A  .......m........
-0A65:  18 6D 87 0A 8D E1 0A EE  E2 0A 4C 48 09 A9 20 AC  .m........LH.. .
-0A75:  DD 0A 99 00 04 EE DD 0A  4C 2D 09  ........L-.
+0805:  AD E4 0A 0A 0A 8D 81 0A  AD 81 0A 18 6D E4 0A 8D  -Djjj..j-.jxMDj.
+0815:  81 0A AD 81 0A 0A 0A 0A  8D 81 0A AD 81 0A 18 6D  .j-.jjjj..j-.jxM
+0825:  E3 0A 8D 81 0A AD 80 0A  AC 81 0A 99 00 04 EE E3  Cj..j-.j,.j..dNC
+0835:  0A A9 28 CD E3 0A D0 09  EE E4 0A A9 00 8D E3 0A  j)(mCjpiNDj)..Cj
+0845:  60 60 EE E4 0A 60 A0 00  B1 02 C9 00 D0 01 60 A0  ``NDj` .1bi.pa` 
+0855:  00 B1 02 8D 80 0A 20 05  08 E6 02 D0 02 E6 03 4C  .1b..j ehFbpbFcl
+0865:  4B 08 AD 82 0A 4A 4A 4A  4A 8D 80 0A A9 0F 2D 80  kh-.jjjjj..j)o-.
+0875:  0A 8D 80 0A A9 0F 2D 82  0A 8D 82 0A AD 80 0A C9  j..j)o-.j..j-.ji
+0885:  0A 90 3F A9 01 18 6D 80  0A 8D 80 0A AD 80 0A 38  j.?)axM.j..j-.j8
+0895:  E9 0A 8D 80 0A 20 05 08  AD 82 0A C9 0A 90 16 A9  Ij..j eh-.jij.v)
+08A5:  01 18 6D 82 0A 8D 80 0A  AD 80 0A 38 E9 0A 8D 80  axM.j..j-.j8Ij..
+08B5:  0A 20 05 08 60 A9 30 18  6D 82 0A 8D 80 0A 20 05  j eh`)0xM.j..j e
+08C5:  08 60 A9 30 18 6D 80 0A  8D 80 0A 20 05 08 4C 9D  h`)0xM.j..j ehl.
+08D5:  08 A9 03 18 6D E2 0A 8D  83 0A 60 AD 85 0A 18 6D  h)cxMBj..j`-.jxM
+08E5:  83 0A 8D 85 0A A9 01 2D  85 0A 8D 84 0A D0 0A AD  .j..j)a-.j..jpj-
+08F5:  85 0A 18 69 02 8D 85 0A  60 EE 85 0A 60 A9 78 18  .jxIb..j`N.j`)Xx
+0905:  6D 86 0A 8D 86 0A A9 5A  4D 86 0A 8D 86 0A 60 AD  M.j..j)zm.j..j`-
+0915:  87 0A 18 6D E2 0A 8D 87  0A A9 0C 18 6D 87 0A 8D  .jxMBj..j)lxM.j.
+0925:  87 0A 60 A9 00 8D DD 0A  AD DD 0A C9 F0 B0 03 4C  .j`)..]j-]jiP0cl
+0935:  72 0A A9 00 8D E1 0A 8D  E0 0A 8D DF 0A 8D DE 0A  Rj)..Aj.`j._j.^j
+0945:  8D E2 0A AD E2 0A C9 60  B0 03 4C 21 0A A9 00 8D  .Bj-Bji`0cl!j)..
+0955:  E4 0A 8D E3 0A A9 88 85  02 A9 0A 85 03 20 4B 08  Dj.Cj)..b)j.c kh
+0965:  20 47 08 A9 00 8D E3 0A  A9 9C 85 02 A9 0A 85 03   gh)..Cj)..b)j.c
+0975:  20 4B 08 20 47 08 20 47  08 A9 00 8D E3 0A A9 C1   kh gh gh)..Cj)a
+0985:  85 02 A9 0A 85 03 20 4B  08 AD DE 0A 8D 82 0A 20  .b)j.c kh-^j..j 
+0995:  67 08 A9 C5 85 02 A9 0A  85 03 20 4B 08 AD DF 0A  Gh)e.b)j.c kh-_j
+09A5:  8D 82 0A 20 67 08 20 47  08 A9 00 8D E3 0A A9 CA  ..j Gh gh)..Cj)j
+09B5:  85 02 A9 0A 85 03 20 4B  08 AD E0 0A 8D 82 0A 20  .b)j.c kh-`j..j 
+09C5:  67 08 A9 CE 85 02 A9 0A  85 03 20 4B 08 AD E1 0A  Gh)n.b)j.c kh-Aj
+09D5:  8D 82 0A 20 67 08 20 47  08 A9 00 8D E3 0A A9 D3  ..j Gh gh)..Cj)s
+09E5:  85 02 A9 0A 85 03 20 4B  08 AD DE 0A 4D DF 0A 8D  .b)j.c kh-^jm_j.
+09F5:  DE 0A AD E0 0A 4D E1 0A  8D E0 0A AD DE 0A 18 6D  ^j-`jmAj.`j-^jxM
+0A05:  E0 0A 8D 82 0A 20 67 08  20 47 08 A9 00 8D E3 0A  `j..j Gh gh)..Cj
+0A15:  A9 D8 85 02 A9 0A 85 03  20 4B 08 60 20 D6 08 A9  )x.b)j.c kh` vh)
+0A25:  33 4D E2 0A 8D 85 0A 20  E0 08 AD 85 0A 4D E2 0A  3mBj..j `h-.jmBj
+0A35:  8D 86 0A 20 02 09 AD 86  0A 8D 87 0A 20 14 09 AD  ..j bi-.j..j ti-
+0A45:  DE 0A 18 6D 83 0A 8D DE  0A AD DF 0A 18 6D 85 0A  ^jxM.j.^j-_jxM.j
+0A55:  8D DF 0A AD E0 0A 18 6D  86 0A 8D E0 0A AD E1 0A  ._j-`jxM.j.`j-Aj
+0A65:  18 6D 87 0A 8D E1 0A EE  E2 0A 4C 48 09 A9 20 AC  xM.j.AjNBjlhi) ,
+0A75:  DD 0A 99 00 04 EE DD 0A  4C 2D 09  ]j..dN]jl-i
 
 === Data segment: Data ($0A80-$0AE4) ===
-0A80:  45 F3 00 62 00 D0 5D C8  43 4F 41 4C 45 53 43 45  E..b..].COALESCE
-0A90:  20 4C 4F 4E 47 20 50 48  41 53 45 00 45 18 10 05   LONG PHASE.E...
-0AA0:  03 14 20 03 0F 0D 10 09  0C 05 20 03 0F 01 0C 05  .. ....... .....
-0AB0:  13 03 05 20 14 0F 20 17  0F 12 0B 20 08 01 12 04  ... .. .... ....
-0AC0:  00 53 30 3D 00 20 53 31  3D 00 53 32 3D 00 20 53  .S0=. S1=.S2=. S
-0AD0:  33 3D 00 4D 49 58 3D 00  44 4F 4E 45 00 F0 70 80  3=.MIX=.DONE..p.
-0AE0:  F0 20 60 04 06  . `..
+0A80:  45 F3 00 62 00 D0 5D C8  43 4F 41 4C 45 53 43 45  eS.B.p]hcoalesce
+0A90:  20 4C 4F 4E 47 20 50 48  41 53 45 00 45 18 10 05   long phase.expe
+0AA0:  03 14 20 03 0F 0D 10 09  0C 05 20 03 0F 01 0C 05  ct compile coale
+0AB0:  13 03 05 20 14 0F 20 17  0F 12 0B 20 08 01 12 04  sce to work hard
+0AC0:  00 53 30 3D 00 20 53 31  3D 00 53 32 3D 00 20 53  .s0=. s1=.s2=. s
+0AD0:  33 3D 00 4D 49 58 3D 00  44 4F 4E 45 00 F0 70 80  3=.mix=.done.PP.
+0AE0:  F0 20 60 04 06  P `df
 
 === Screen ($0400-$07E7) ===
  0: coalesce long phase                     

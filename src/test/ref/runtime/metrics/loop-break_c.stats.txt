@@ -5,16 +5,16 @@
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 1100        | 908         | 755         | 768         
+ms              | 635         | 548         | 566         | 523         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 0           | 0           | 0           | 0           
-avg             | 0           | 0           | 0           | 0           
-min             | 0           | 0           | 0           | 0           
-max             | 0           | 0           | 0           | 0           
+total           | 1           | 1           | 1           | 0           
+avg             | 1           | 1           | 1           | 0           
+min             | 1           | 1           | 1           | 0           
+max             | 1           | 1           | 1           | 0           
 
 [Runtime metrics - cpu-ms]
 measurement     | none        | normal      | coalesced   | uplifted    
@@ -29,16 +29,16 @@ max             | 0           | 0           | 0           | 0
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 308         | 308         | 308         | 246         
-avg             | 308         | 308         | 308         | 246         
-min             | 308         | 308         | 308         | 246         
-max             | 308         | 308         | 308         | 246         
+total           | 2414        | 2414        | 2414        | 1931        
+avg             | 2414        | 2414        | 2414        | 1931        
+min             | 2414        | 2414        | 2414        | 1931        
+max             | 2414        | 2414        | 2414        | 1931        
 
 [Runtime metrics - cycles]
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-total           | 959         | 959         | 959         | 683         
-avg             | 959         | 959         | 959         | 683         
-min             | 959         | 959         | 959         | 683         
-max             | 959         | 959         | 959         | 683         
+total           | 7487        | 7487        | 7487        | 5315        
+avg             | 7487        | 7487        | 7487        | 5315        
+min             | 7487        | 7487        | 7487        | 5315        
+max             | 7487        | 7487        | 7487        | 5315        

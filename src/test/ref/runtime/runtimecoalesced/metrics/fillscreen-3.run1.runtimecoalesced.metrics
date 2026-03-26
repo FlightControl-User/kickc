@@ -1,7 +1,7 @@
 program=fillscreen-3.c
 mode=runtimecoalesced
-compile.ms=509
-runtime.wall.ms=7
+compile.ms=524
+runtime.wall.ms=37
 runtime.cpu.ns=0
 runtime.cpu.ms=0
 runtime.instructions=9711

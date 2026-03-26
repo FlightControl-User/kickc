@@ -5,7 +5,7 @@
 measurement     | none        | normal      | coalesced   | uplifted    
 ----------------|-------------|-------------|-------------|-------------
 runs            | 1           | 1           | 1           | 1           
-ms              | 577         | 502         | 560         | 872         
+ms              | 352         | 421         | 370         | 393         
 
 [Runtime metrics - ms]
 measurement     | none        | normal      | coalesced   | uplifted    

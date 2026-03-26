@@ -1,7 +1,7 @@
 program=loop-memset-min.c
 mode=runtimeuplifted
-compile.ms=502
-runtime.wall.ms=7
+compile.ms=1744
+runtime.wall.ms=10
 runtime.cpu.ns=0
 runtime.cpu.ms=0
 runtime.instructions=9711

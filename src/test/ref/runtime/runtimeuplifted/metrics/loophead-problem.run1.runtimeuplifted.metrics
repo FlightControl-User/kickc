@@ -1,6 +1,6 @@
 program=loophead-problem.c
 mode=runtimeuplifted
-compile.ms=1412
+compile.ms=1073
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

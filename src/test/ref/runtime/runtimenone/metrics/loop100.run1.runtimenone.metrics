@@ -1,6 +1,6 @@
 program=loop100.c
 mode=runtimenone
-compile.ms=498
+compile.ms=572
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

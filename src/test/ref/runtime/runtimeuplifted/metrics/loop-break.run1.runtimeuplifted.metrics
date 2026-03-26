@@ -1,8 +1,8 @@
 program=loop-break.c
 mode=runtimeuplifted
-compile.ms=768
+compile.ms=523
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0
-runtime.instructions=246
-runtime.cycles=683
+runtime.instructions=1931
+runtime.cycles=5315

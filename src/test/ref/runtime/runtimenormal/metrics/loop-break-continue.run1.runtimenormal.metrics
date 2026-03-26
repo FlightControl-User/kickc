@@ -1,6 +1,6 @@
 program=loop-break-continue.c
 mode=runtimenormal
-compile.ms=673
+compile.ms=579
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

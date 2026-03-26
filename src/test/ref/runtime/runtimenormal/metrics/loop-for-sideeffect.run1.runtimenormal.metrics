@@ -1,6 +1,6 @@
 program=loop-for-sideeffect.c
 mode=runtimenormal
-compile.ms=423
+compile.ms=387
 runtime.wall.ms=0
 runtime.cpu.ns=0
 runtime.cpu.ms=0

@@ -55,6 +55,19 @@ public class TestPrograms {
         return null;
     }
 
+    /**
+     * Hook for subclasses that need to tune compile-log verbosity for a specific test mode.
+     */
+    public void configureCompileLog(CompileLog ignoredLog) {
+    }
+
+    /**
+     * Hook for subclasses that need to ignore compile-log verbosity from system properties.
+     */
+    protected boolean useCompileLogSystemProperties() {
+        return true;
+    }
+
     protected static String verboseLine(String verb, String text) {
         String safeVerb = verb == null ? "" : verb;
         String safeText = text == null ? "" : text;
@@ -244,6 +257,10 @@ public class TestPrograms {
         if (compileLog == null) {
             compileLog = new CompileLog();
         }
+        configureCompileLog(compileLog);
+        if (useCompileLogSystemProperties()) {
+            configureCompileLogFromSystemProperties(compileLog);
+        }
         compiler.setLog(compileLog);
         compiler.setWarnFragmentMissing(true);
         compiler.setAsmFragmentBaseFolder(new File("src/main/fragment/").toPath());
@@ -278,8 +295,8 @@ public class TestPrograms {
         }
         for (Path file : files) {
             try {
-                String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
-                Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
+                String baseFileName = toRelativeBaseFileName(file);
+                Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
                 if (objectFilePath.toFile().exists()) {
                     System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
                     objectFilePath.toFile().delete();
@@ -291,7 +308,7 @@ public class TestPrograms {
                 objectFile.generateObjectFile(program.getAsm());
                 AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
                 if (asmExportLibrary != null) {
-                    Path prototypeHeaderPath = getBinFile(baseFileName, ".p").toPath();
+                    Path prototypeHeaderPath = getCompileArtifactFile(baseFileName, ".p").toPath();
                     asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
                 }
                 program.clean();
@@ -304,16 +321,16 @@ public class TestPrograms {
         ArrayList<Path> objectFiles = new ArrayList<>();
         for (Path processFile : files) {
             if (processFile.getFileName().toString().toLowerCase().endsWith(".c")) {
-                objectFiles.add(FileNameUtils.replaceExtension(processFile, ".o"));
+                objectFiles.add(getCompileArtifactFile(toRelativeBaseFileName(processFile), ".o").toPath());
             }
         }
         {
-            final Path primaryOFile = program.getOutputFileManager().getCurrentDir().resolve(objectFiles.get(0));
+            final Path primaryOFile = objectFiles.get(0).toAbsolutePath();
             program.getOutputFileManager().setPrimaryCFile(primaryOFile);
             Linker linker = new Linker(program);
             linker.setLog(compileLog);
-            String baseFileName = FileNameUtils.removeExtension(files.get(0).getFileName().toString());
-            Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
+            String baseFileName = toRelativeBaseFileName(files.get(0));
+            Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
             program.addLibraryPath(objectFilePath.getParent().toString());
             linker.link(objectFiles, program.getLibraryPaths());
         }
@@ -321,6 +338,11 @@ public class TestPrograms {
         boolean success = true;
         ReferenceHelper helper = new ReferenceHelperFolder(refPath);
         String baseFileName = FileNameUtils.removeExtension(fileName);
+        try {
+            writeFile(getCompileArtifactFile(baseFileName, ".log"), program.getLog().toString(), "compile log");
+        } catch (IOException e) {
+            throw new RuntimeException("Error writing compile log for " + fileNames, e);
+        }
         if (!skipAsmLogComparison) {
             try {
                 compileAsm(fileName, program);
@@ -356,6 +378,10 @@ public class TestPrograms {
         program.getOutputFileManager().setOutputDir(getBinDir().toPath());
         if (compileLog == null) {
             compileLog = new CompileLog();
+        }
+        configureCompileLog(compileLog);
+        if (useCompileLogSystemProperties()) {
+            configureCompileLogFromSystemProperties(compileLog);
         }
         compiler.setLog(compileLog);
         compiler.setWarnFragmentMissing(true);
@@ -396,8 +422,8 @@ public class TestPrograms {
         }
         for (Path file : files) {
             try {
-                String baseFileName = FileNameUtils.removeExtension(file.getFileName().toString());
-                Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
+                String baseFileName = toRelativeBaseFileName(file);
+                Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
                 if (objectFilePath.toFile().exists()) {
                     System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
                     objectFilePath.toFile().delete();
@@ -409,7 +435,7 @@ public class TestPrograms {
                 objectFile.generateObjectFile(program.getAsm());
                 AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
                 if (asmExportLibrary != null) {
-                    Path prototypeHeaderPath = getBinFile(baseFileName, ".p").toPath();
+                    Path prototypeHeaderPath = getCompileArtifactFile(baseFileName, ".p").toPath();
                     asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
                 }
                 program.clean();
@@ -422,16 +448,16 @@ public class TestPrograms {
         ArrayList<Path> objectFiles = new ArrayList<>();
         for (Path processFile : files) {
             if (processFile.getFileName().toString().toLowerCase().endsWith(".c")) {
-                objectFiles.add(FileNameUtils.replaceExtension(processFile, ".o"));
+                objectFiles.add(getCompileArtifactFile(toRelativeBaseFileName(processFile), ".o").toPath());
             }
         }
         {
-            final Path primaryOFile = program.getOutputFileManager().getCurrentDir().resolve(objectFiles.get(0));
+            final Path primaryOFile = objectFiles.get(0).toAbsolutePath();
             program.getOutputFileManager().setPrimaryCFile(primaryOFile);
             Linker linker = new Linker(program);
             linker.setLog(compileLog);
-            String baseFileName = FileNameUtils.removeExtension(files.get(0).getFileName().toString());
-            Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
+            String baseFileName = toRelativeBaseFileName(files.get(0));
+            Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
             program.addLibraryPath(objectFilePath.getParent().toString());
             linker.link(objectFiles, program.getLibraryPaths());
         }
@@ -439,6 +465,11 @@ public class TestPrograms {
         boolean success = true;
         ReferenceHelper helper = new ReferenceHelperFolder(refPath);
         String baseFileName = FileNameUtils.removeExtension(fileName);
+        try {
+            writeFile(getCompileArtifactFile(baseFileName, ".log"), program.getLog().toString(), "compile log");
+        } catch (IOException e) {
+            throw new RuntimeException("Error writing compile log for " + fileNames, e);
+        }
         try {
             compileAsm(fileName, program);
         } catch (IOException e) {
@@ -461,6 +492,31 @@ public class TestPrograms {
         }
     }
 
+    /**
+     * Apply optional test-time compile log verbosity from system properties.
+     * All flags default to false (no behavior change) unless explicitly enabled.
+     */
+    private static void configureCompileLogFromSystemProperties(CompileLog compileLog) {
+        if(Boolean.getBoolean("kickc.test.log.sysout")) {
+            compileLog.setSysOut(true);
+        }
+        if(Boolean.getBoolean("kickc.test.verbose.uplift")) {
+            compileLog.setVerboseUplift(true);
+        }
+        if(Boolean.getBoolean("kickc.test.verbose.ssa")) {
+            compileLog.setVerboseSSAOptimize(true);
+        }
+        if(Boolean.getBoolean("kickc.test.verbose.size")) {
+            compileLog.setVerboseSizeInfo(true);
+        }
+        if(Boolean.getBoolean("kickc.test.verbose.loop")) {
+            compileLog.setVerboseLoopAnalysis(true);
+        }
+        if(Boolean.getBoolean("kickc.test.verbose.nonopt")) {
+            compileLog.setVerboseNonOptimization(true);
+        }
+    }
+
     private static void appendDiff(StringBuilder message, String diff) {
         if (diff != null && !diff.isEmpty()) {
             message.append('\n').append(diff);
@@ -479,9 +535,9 @@ public class TestPrograms {
 
     private void compileAsm(String fileName, Program program) throws IOException {
         String baseFileName = FileNameUtils.removeExtension(fileName);
-        writeBinFile(baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false), program));
+        writeFile(getLinkArtifactFile(baseFileName, ".asm"), program.getAsm().toString(new AsmProgram.AsmPrintState(false), program), null);
         for (Path asmResourceFile : program.getAsmResourceFiles()) {
-            File asmFile = getBinFile(baseFileName, ".asm");
+            File asmFile = getLinkArtifactFile(baseFileName, ".asm");
             String asmFolder = asmFile.getParent();
             File resFile = new File(asmFolder, asmResourceFile.getFileName().toString());
             mkPath(resFile);
@@ -492,9 +548,9 @@ public class TestPrograms {
             }
         }
 
-        File asmFile = getBinFile(baseFileName, ".asm");
-        File asmPrgFile = getBinFile(baseFileName, ".prg");
-        File asmLogFile = getBinFile(baseFileName, ".log");
+        File asmFile = getLinkArtifactFile(baseFileName, ".asm");
+        File asmPrgFile = getLinkArtifactFile(baseFileName, ".prg");
+        File asmLogFile = getLinkArtifactFile(baseFileName, ".log");
         if (!asmFile.exists()) {
             System.err.println("ERROR: .asm file not found for " + baseFileName);
             return;
@@ -517,9 +573,26 @@ public class TestPrograms {
         } finally {
             System.setOut(originalOut);
         }
+        relocateAsmPrgIfNeeded(asmFile, asmPrgFile);
         if (asmRes != 0) {
             System.err.println("KickAssembler failed for " + baseFileName + ": " + kickAssOut.toString());
         }
+    }
+
+    private static void relocateAsmPrgIfNeeded(File asmFile, File asmPrgFile) throws IOException {
+        if (asmPrgFile.exists() && asmPrgFile.length() > 0) {
+            return;
+        }
+        File fallbackPrgFile = new File(asmFile.getParentFile(), asmPrgFile.getName());
+        if (fallbackPrgFile.equals(asmPrgFile) || !fallbackPrgFile.exists() || fallbackPrgFile.length() == 0) {
+            return;
+        }
+        mkPath(asmPrgFile);
+        Files.move(
+                fallbackPrgFile.toPath(),
+                asmPrgFile.toPath(),
+                StandardCopyOption.REPLACE_EXISTING);
+        System.out.println("Writing     " + FileNameUtils.clickablePath(asmPrgFile) + " - (program prg)");
     }
 
     public File writeBinFile(String fileName, String extension, String outputString) throws IOException {
@@ -534,10 +607,33 @@ public class TestPrograms {
         return file;
     }
 
+    protected File getCompileArtifactFile(String fileName, String extension) {
+        return getBinFile(fileName, extension);
+    }
+
+    protected File getLinkArtifactFile(String fileName, String extension) {
+        return getBinFile(fileName, extension);
+    }
+
+    protected File writeFile(File file, String outputString, String description) throws IOException {
+        FileOutputStream outputStream = new FileOutputStream(file);
+        OutputStreamWriter writer = new OutputStreamWriter(outputStream);
+        writer.write(outputString);
+        writer.close();
+        outputStream.close();
+        String suffix = (description == null || description.isBlank()) ? "" : " - (" + description + ")";
+        System.out.println("Writing     " + FileNameUtils.clickablePath(file) + suffix);
+        return file;
+    }
+
     public File getBinFile(String fileName, String extension) {
         File binFile = new File(getBinDir(), fileName + extension);
         mkPath(binFile);
         return binFile;
+    }
+
+    private static String toRelativeBaseFileName(Path file) {
+        return FileNameUtils.removeExtension(file.toString().replace("../", "").replace("..\\", ""));
     }
 
     /**

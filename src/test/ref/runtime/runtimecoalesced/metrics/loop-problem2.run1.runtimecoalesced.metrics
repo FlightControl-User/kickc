@@ -1,8 +1,8 @@
 program=loop-problem2.c
 mode=runtimecoalesced
-compile.ms=558
-runtime.wall.ms=6436
-runtime.cpu.ns=6015625000
-runtime.cpu.ms=6015
+compile.ms=441
+runtime.wall.ms=5420
+runtime.cpu.ns=5000000000
+runtime.cpu.ms=5000
 runtime.instructions=10000000
 runtime.cycles=28752759

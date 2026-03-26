@@ -1,7 +1,7 @@
 program=fillscreen-2.c
 mode=runtimenormal
-compile.ms=1258
-runtime.wall.ms=12
+compile.ms=750
+runtime.wall.ms=21
 runtime.cpu.ns=15625000
 runtime.cpu.ms=15
 runtime.instructions=16943

@@ -312,39 +312,10 @@ public final class RuntimeWatchFile {
       for(byte b : bytes) {
          int v = b & 0xff;
          if(stopAtNul && v == 0) break;
-         char c = decodePetsciiLowCaps(v);
+         char c = C64MemoryMap.decodePetsciiLowCaps(v);
          sb.append(c == 0 ? '.' : c);
       }
       return sb.toString();
-   }
-
-   /**
-    * Decode a byte as readable ASCII using PETSCII low-caps assumption.
-    * Also recognizes common C64 screen-code letter range (1..26).
-    */
-   private static char decodePetsciiLowCaps(int value) {
-      int v = value & 0xff;
-
-      // C64 screen-code letters often used in KickC string literals.
-      if(v >= 1 && v <= 26) {
-         return (char) ('a' + (v - 1));
-      }
-
-      // Normalize shifted PETSCII by clearing bit 7.
-      int base = (v >= 0x80) ? (v - 0x80) : v;
-
-      // PETSCII lowercase charset assumption: alphabetic ranges are swapped vs ASCII.
-      if(base >= 0x41 && base <= 0x5A) {
-         return (char) ('a' + (base - 0x41));
-      }
-      if(base >= 0x61 && base <= 0x7A) {
-         return (char) ('A' + (base - 0x61));
-      }
-
-      if(base >= 0x20 && base <= 0x7E) {
-         return (char) base;
-      }
-      return 0;
    }
 }
 

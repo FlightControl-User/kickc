@@ -1,8 +1,8 @@
 program=loopnest.c
 mode=runtimenone
-compile.ms=500
-runtime.wall.ms=49
-runtime.cpu.ns=46875000
-runtime.cpu.ms=46
+compile.ms=351
+runtime.wall.ms=38
+runtime.cpu.ns=31250000
+runtime.cpu.ms=31
 runtime.instructions=50704
 runtime.cycles=182716

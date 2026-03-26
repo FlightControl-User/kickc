@@ -7,23 +7,23 @@ sp           : $FF (stack clean)
 detail       : RTS unwound stack to initial position
 
 === Zero Page ($0000-$00FF) ===
-0000:  00 00 0C 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+0000:  00 00 0C 00 00 00 00 00  00 00 00 00 00 00 00 00  ..l.............
 
 === Stack (sp=$FF) ($0100-$01FF) ===
-01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ................
+01F0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 03 08  ..............ch
 
 === Code segment: Code ($0805-$0819) ===
-0805:  A9 00 85 02 A4 02 B9 1A  08 99 00 04 E6 02 A9 0C  ................
-0815:  C5 02 D0 F0 60  ....`
+0805:  A9 00 85 02 A4 02 B9 1A  08 99 00 04 E6 02 A9 0C  )..b$b9zh..dFb)l
+0815:  C5 02 D0 F0 60  ebpP`
 
 === Data segment: Data ($081A-$0826) ===
-081A:  08 05 0C 0C 0F 20 17 0F  12 0C 04 21 00  ..... .....!.
+081A:  08 05 0C 0C 0F 20 17 0F  12 0C 04 21 00  hello world!.
 
 === Screen ($0400-$07E7) ===
- 0: hello world!er runtime test platform    
- 1: 38873 bytes free                        
+ 0: hello world!                            
+ 1:        kickc runtime environment        
  2:                                         
- 3:                                         
+ 3:       64k system 59391 bytes free       
  4:                                         
  5:                                         
  6:                                         

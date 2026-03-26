@@ -1,8 +1,8 @@
 program=loop-problem2.c
 mode=runtimeuplifted
-compile.ms=473
-runtime.wall.ms=6796
-runtime.cpu.ns=6109375000
-runtime.cpu.ms=6109
+compile.ms=422
+runtime.wall.ms=6517
+runtime.cpu.ns=5359375000
+runtime.cpu.ms=5359
 runtime.instructions=10000000
 runtime.cycles=28336497

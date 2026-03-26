@@ -1,7 +1,7 @@
 program=loop-continue.c
 mode=runtimenone
-compile.ms=838
-runtime.wall.ms=7
+compile.ms=634
+runtime.wall.ms=8
 runtime.cpu.ns=15625000
 runtime.cpu.ms=15
 runtime.instructions=2024
