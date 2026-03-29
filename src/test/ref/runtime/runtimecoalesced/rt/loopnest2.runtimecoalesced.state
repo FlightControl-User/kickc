@@ -1,0 +1,47 @@
+=== EXECUTION ===
+instructions : 5575754
+cycles       : 19787866
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+(all zero)
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01F0:  00 00 00 00 00 00 00 00  00 00 27 08 0F 08 03 08  ..........'hohch
+
+=== Code segment: Code ($0805-$084E) ===
+0805:  A9 0A 85 06 A9 0A 85 07  20 1D 08 C6 07 A5 07 D0  )j.f)j.g .hfg%gp
+0815:  F7 C6 06 A5 06 D0 ED 60  A9 0A 85 04 A9 0A 85 05  Wff%fpM`)j.d)j.e
+0825:  20 35 08 C6 05 A5 05 D0  F7 C6 04 A5 04 D0 ED 60   5hfe%epWfd%dpM`
+0835:  A9 0A 85 02 A9 0A 85 03  A5 03 8D 00 04 C6 03 A5  )j.b)j.c%c..dfc%
+0845:  03 D0 F5 C6 02 A5 02 D0  EB 60  cpUfb%bpK`
+
+=== Screen ($0400-$07E7) ===
+ 0: a                                       
+ 1:        kickc runtime environment        
+ 2:                                         
+ 3:       64k system 59391 bytes free       
+ 4:                                         
+ 5:                                         
+ 6:                                         
+ 7:                                         
+ 8:                                         
+ 9:                                         
+10:                                         
+11:                                         
+12:                                         
+13:                                         
+14:                                         
+15:                                         
+16:                                         
+17:                                         
+18:                                         
+19:                                         
+20:                                         
+21:                                         
+22:                                         
+23:                                         
+24:                                         

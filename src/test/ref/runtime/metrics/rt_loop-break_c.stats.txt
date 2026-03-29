@@ -1,0 +1,39 @@
+
+=== Source Metrics (rt/loop-break.c) ===
+
+Compile source: rt/loop-break.c
+
+[Compile metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runs               | 1           | 1           | 1           | 1           
+comp.ms            | 1717        | 1713        | 1801        | 2176        
+comp.zp.max        | n/a         | n/a         | n/a         | n/a         
+comp.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Link metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+link.ms            | 0           | 0           | 0           | 0           
+link.zp.max        | n/a         | n/a         | n/a         | n/a         
+link.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Runtime metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runtime.exec.runs  | 1           | 1           | 1           | 1           
+runtime.exec.total | 1           | 1           | 1           | 1           
+runtime.exec.avg   | 1           | 1           | 1           | 1           
+runtime.exec.std   | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cpu.total  | 0           | 0           | 15          | 0           
+runtime.cpu.avg    | 0           | 0           | 15          | 0           
+runtime.cpu.std    | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.instr.total| 2414        | 2414        | 2414        | 1931        
+runtime.instr.avg  | 2414        | 2414        | 2414        | 1931        
+runtime.instr.std  | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cycl.total | 7487        | 7487        | 7487        | 5315        
+runtime.cycl.avg   | 7487        | 7487        | 7487        | 5315        
+runtime.cycl.std   | 0           | 0           | 0           | 0           

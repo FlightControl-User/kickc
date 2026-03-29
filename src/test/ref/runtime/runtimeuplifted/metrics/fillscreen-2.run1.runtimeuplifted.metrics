@@ -1,8 +1,0 @@
-program=fillscreen-2.c
-mode=runtimeuplifted
-compile.ms=784
-runtime.wall.ms=12
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=16943
-runtime.cycles=49136

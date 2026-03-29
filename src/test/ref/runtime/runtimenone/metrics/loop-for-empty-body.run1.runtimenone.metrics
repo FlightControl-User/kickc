@@ -1,8 +1,0 @@
-program=loop-for-empty-body.c
-mode=runtimenone
-compile.ms=1459
-runtime.wall.ms=0
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=49
-runtime.cycles=162

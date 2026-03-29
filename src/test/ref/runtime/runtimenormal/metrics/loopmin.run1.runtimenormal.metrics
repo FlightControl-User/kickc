@@ -1,8 +1,0 @@
-program=loopmin.c
-mode=runtimenormal
-compile.ms=1180
-runtime.wall.ms=0
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=86
-runtime.cycles=261

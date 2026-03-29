@@ -44,7 +44,7 @@ public class Pass4RegisterUpliftRemains extends Pass2Base {
             new Pass4RegistersFinalize(getProgram()).allocate(false, false);
             AllocationSnapshot snapshot = AllocationSnapshot.capture(
                   Arrays.asList(equivalenceClass), getProgram().getSymbolInfos());
-            Pass4RegisterUpliftCombinations.chooseBestUpliftCombination(combinationIterator, effectiveMaxCombinations, unknownFragments, testedScope.getRef(), getProgram(), null, snapshot);
+            Pass4RegisterUpliftCombinations.chooseBestUpliftCombination(combinationIterator, effectiveMaxCombinations, unknownFragments, testedScope.getRef(), getProgram(), null, snapshot, null);
          }
       }
 

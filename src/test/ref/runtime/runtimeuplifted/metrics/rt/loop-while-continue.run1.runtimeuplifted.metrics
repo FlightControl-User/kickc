@@ -1,0 +1,9 @@
+program=rt/loop-while-continue.c
+mode=runtimeuplifted
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=1532
+runtime.cycles=4258

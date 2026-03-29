@@ -1,0 +1,9 @@
+program=rt/loop-problem2.c
+mode=runtimenone
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=224
+runtime.cpu.ns=78125000
+runtime.cpu.ms=78
+runtime.instructions=9722
+runtime.cycles=30716

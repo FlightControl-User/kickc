@@ -1,0 +1,88 @@
+=== EXECUTION ===
+instructions : 4309
+cycles       : 13101
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+00E0:  1C 02 43 6B A9 0A 0C 6E  2D 14 40 10 6C 10 08 BA  .bcK)jlN-t@pLph:
+00F0:  09 50 00 2D 00 00 00 00  00 00 00 00 00 00 00 00  ip.-............
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01F0:  00 00 00 00 00 00 00 00  00 00 93 08 EC 09 03 08  ...........hLich
+
+=== Code segment: Code ($0805-$0A88) ===
+0805:  A5 E1 0A 0A 85 E3 A5 E3  18 65 E1 85 E3 A5 E3 0A  %Ajj.C%CxEA.C%Cj
+0815:  0A 0A 85 E3 A5 E3 18 65  E0 85 E3 A5 E2 A4 E3 99  jj.C%CxE`.C%B$C.
+0825:  00 04 E6 E0 A9 28 C5 E0  D0 07 E6 E1 A9 00 85 E0  .dF`)(e`pgFA)..`
+0835:  60 60 A0 00 B1 E4 C9 00  D0 01 60 A0 00 B1 E4 85  `` .1Di.pa` .1D.
+0845:  E2 20 05 08 E6 E4 D0 02  E6 E5 4C 37 08 A5 E6 4A  B ehFDpbFEl7h%Fj
+0855:  4A 4A 4A 85 E2 A9 0F 25  E2 85 E2 A9 0F 25 E6 85  jjj.B)o%B.B)o%F.
+0865:  E6 A5 E2 C9 0A 90 33 A9  41 18 65 E2 85 E2 A5 E2  F%Bij.3)axEB.B%B
+0875:  38 E9 0A 85 E2 20 05 08  A5 E6 C9 0A 90 12 A9 41  8Ij.B eh%Fij.r)a
+0885:  18 65 E6 85 E2 A5 E2 38  E9 0A 85 E2 20 05 08 60  xEF.B%B8Ij.B eh`
+0895:  A9 30 18 65 E6 85 E2 4C  91 08 A9 30 18 65 E2 85  )0xEF.Bl.h)0xEB.
+08A5:  E2 4C 7A 08 E6 E1 60 A9  03 18 65 E7 85 E7 60 A5  BlZhFA`)cxEG.G`%
+08B5:  E8 18 65 E9 85 E3 A5 E3  45 EA 85 E3 A9 17 18 65  HxEI.C%CeJ.C)wxE
+08C5:  E3 85 E3 A5 E8 45 E3 85  E8 A5 E8 18 65 E9 85 E8  C.C%HeC.H%HxEI.H
+08D5:  A9 5A 45 E8 85 E8 A5 EA  18 65 E8 85 EA A5 EA 45  )zeH.H%JxEH.J%Je
+08E5:  E9 85 EA 60 A5 E9 18 65  EB 85 E9 A9 01 25 E9 85  I.J`%IxEK.I)a%I.
+08F5:  E3 D0 08 A5 E9 18 69 02  85 E9 60 E6 E9 60 A9 00  Cph%IxIb.I`FI`).
+0905:  85 EF 85 F0 85 EC A9 31  85 E9 A9 00 85 EB A5 EB  .O.P.L)1.I)..K%K
+0915:  C9 10 B0 03 4C 19 0A A9  C5 8D AA 0A A9 5A 8D AB  ip0clyj)e.*j)z.+
+0925:  0A A5 EC 8D AC 0A A5 F0  85 E4 A9 00 85 E5 A5 E4  j%L.,j%P.D)..E%D
+0935:  8D AD 0A A5 EF 8D AE 0A  A5 E9 8D AF 0A A5 E9 18  .-j%O..j%I./j%Ix
+0945:  65 EC 85 E9 8D B0 0A A5  EF 85 E6 A5 EC 45 E6 85  EL.I.0j%O.F%LeF.
+0955:  EC 8D B1 0A A9 08 85 ED  A5 ED C9 10 B0 03 4C F2  L.1j)h.M%Mip0clR
+0965:  09 A9 00 85 E1 85 E0 A9  89 85 E4 A9 0A 85 E5 20  i)..A.`)..D)j.E 
+0975:  37 08 20 A9 08 A9 00 85  E0 A9 96 85 E4 A9 0A 85  7h )h)..`)..D)j.
+0985:  E5 20 37 08 AD AC 0A 85  E6 20 52 08 A9 9B 85 E4  E 7h-,j.F rh)..D
+0995:  A9 0A 85 E5 20 37 08 AD  AD 0A 85 E6 20 52 08 AD  )j.E 7h--j.F rh-
+09A5:  AE 0A 85 E6 20 52 08 A9  A1 85 E4 A9 0A 85 E5 20  .j.F rh)!.D)j.E 
+09B5:  37 08 AD AF 0A 85 E6 20  52 08 20 A9 08 A9 00 85  7h-/j.F rh )h)..
+09C5:  E0 A9 A5 85 E4 A9 0A 85  E5 20 37 08 A9 00 85 EE  `)%.D)j.E 7h)..N
+09D5:  A5 EE C9 08 90 01 60 A9  20 85 E2 20 05 08 A4 EE  %Nih.a`) .B eh$N
+09E5:  B9 AA 0A 85 E6 20 52 08  E6 EE 4C D5 09 A5 ED 0A  9*j.F rhFNlui%Mj
+09F5:  85 E2 A5 E2 18 65 ED 85  E2 06 E2 A5 E2 18 65 ED  .B%BxEM.BfB%BxEM
+0A05:  85 E2 A5 E2 A4 ED 18 79  A2 0A 85 E2 99 AA 0A E6  .B%B$MxY"j.B.*jF
+0A15:  ED 4C 5D 09 A5 E9 18 65  EB 85 E7 20 AC 08 A5 E9  Ml]i%IxEK.G ,h%I
+0A25:  45 EB 85 E9 A9 10 18 65  EB 85 EA A5 E7 85 E8 20  eK.I)pxEK.J%G.H 
+0A35:  B4 08 A5 EA 85 E9 20 E9  08 A5 EC 45 E9 85 EC A5  4h%J.I Ih%LeI.L%
+0A45:  E9 85 F1 A9 00 85 F2 18  A5 EF 65 F1 85 EF A5 F0  I.Q)..Rx%OEQ.O%P
+0A55:  65 F2 85 F0 A5 EB 0A 85  E8 A5 E8 18 65 EB 85 E8  ER.P%Kj.H%HxEK.H
+0A65:  85 F3 A9 00 85 F4 18 A5  EF 65 F3 85 EF A5 F0 65  .S)..Tx%OES.O%PE
+0A75:  F4 85 F0 A5 E7 45 EA 85  E7 A5 E9 45 E7 85 E9 E6  T.P%GeJ.G%IeG.IF
+0A85:  EB 4C 13 09  Klsi
+
+=== Data segment: Data ($0A89-$0AA9) ===
+0A89:  43 4F 41 4C 20 5A 50 20  54 45 53 54 00 41 43 43  coal zp test.acc
+0A99:  3D 00 20 53 55 4D 3D 00  20 56 3D 00 52 30 2E 2E  =. sum=. v=.r0..
+
+=== Screen ($0400-$07E7) ===
+ 0: coal zp test                            
+ 1: acc=d6 sum=09ba v=3e environment        
+ 2: r0.. c5 5a d6 09 ba 3e 14 6c            
+ 3:       64k system 59391 bytes free       
+ 4:                                         
+ 5:                                         
+ 6:                                         
+ 7:                                         
+ 8:                                         
+ 9:                                         
+10:                                         
+11:                                         
+12:                                         
+13:                                         
+14:                                         
+15:                                         
+16:                                         
+17:                                         
+18:                                         
+19:                                         
+20:                                         
+21:                                         
+22:                                         
+23:                                         
+24:                                         

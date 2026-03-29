@@ -52,9 +52,11 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-oext"}, description = "Override the output file extension. The default is specified in the target platform / linker configuration.")
    private String outputExtension = null;
 
+   //TODO: this needs to be removed with related functionality.
    @CommandLine.Option(names = {"--runtime-meta"},
          description = "Emit <output-basename>.runtime.meta containing inferred runtime data fields and watch types.")
    private boolean emitRuntimeMeta = false;
+   //
 
    @CommandLine.Option(names = {"-a"}, description = "Assemble the output file using KickAssembler. Produces a binary file.")
    private boolean assemble = false;
@@ -169,6 +171,9 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-vlink"}, description = "Verbosity Option. Linking object (.o) files into a program.")
    private boolean verboseLinker = false;
+
+   @CommandLine.Option(names = {"-vprofile"}, description = "Verbosity Option. Show wall/cpu time profiling for major compile phases.")
+   private boolean verboseCompileProfile = false;
 
    @CommandLine.Option(names = {"-Wfragment"}, description = "Warning Option. Missing fragments produces a warning instead of an error.")
    private boolean warnFragmentMissing = false;
@@ -651,7 +656,14 @@ public class KickC implements Callable<Integer> {
    }
 
    private void configVerbosity(Compiler compiler) {
+      boolean profileCompileSteps = verboseCompileProfile || Boolean.getBoolean("kickc.profile.compileSteps");
+
       if (verbose) {
+         compiler.getLog().setSysOut(true);
+      }
+
+      if(profileCompileSteps) {
+         compiler.getLog().setProfileCompileSteps(true);
          compiler.getLog().setSysOut(true);
       }
 

@@ -1,8 +1,0 @@
-program=loop-break-continue.c
-mode=runtimenone
-compile.ms=554
-runtime.wall.ms=0
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=354
-runtime.cycles=1157

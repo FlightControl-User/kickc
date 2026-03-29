@@ -66,6 +66,21 @@ public class Pass4CodeGeneration {
     }
 
     /**
+     * Generate ASM for a subset of scopes and return the generated program.
+     * Used by uplift delta regeneration to build replacement chunks for changed scopes only.
+     */
+    public AsmProgram generateDelta(String asmLibraryName, Set<ScopeRef> scopeFilter) {
+        Set<ScopeRef> oldScopeFilter = this.scopeFilter;
+        try {
+            this.scopeFilter = scopeFilter;
+            generate(asmLibraryName);
+            return program.getAsm();
+        } finally {
+            this.scopeFilter = oldScopeFilter;
+        }
+    }
+
+    /**
      * Keeps track of the phi transitions into blocks during code generation.
      * Used to ensure that duplicate transitions are only code generated once.
      * Maps to-blocks to the transition information for the block

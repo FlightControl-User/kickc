@@ -1,8 +1,0 @@
-program=loop-while-continue.c
-mode=runtimenormal
-compile.ms=583
-runtime.wall.ms=1
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=2058
-runtime.cycles=6556

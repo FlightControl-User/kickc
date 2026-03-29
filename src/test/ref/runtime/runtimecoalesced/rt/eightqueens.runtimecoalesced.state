@@ -1,0 +1,176 @@
+=== EXECUTION ===
+instructions : 2250974
+cycles       : 7053315
+stop         : BRK
+pc           : $0804
+sp           : $FF (stack clean)
+detail       : RTS unwound stack to initial position
+
+=== Zero Page ($0000-$00FF) ===
+0000:  00 00 00 12 D0 DA D0 06  00 00 5C 00 00 00 09 64  ...rpzpf..\...iD
+0010:  0B 02 02 00 00 00 0A 00  00 00 12 10 10 10 00 00  kbb...j...rppp..
+0020:  00 00 00 00 09 C8 04 C8  D8 CD 01 00 00 00 00 00  ....ihdhxma.....
+
+=== Stack (sp=$FF) ($0100-$01FF) ===
+01E0:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 47  ...............g
+01F0:  0C 38 4E A8 0B 88 0B 47  0C CD D4 0D 66 0F 03 08  l8n(k.kglmtmFoch
+
+=== Code segment: Code ($0805-$0F67) ===
+0805:  A5 1F 18 69 C0 85 2A A5  20 69 03 85 2B A5 20 C5  %.xI@.*% Ic.+% e
+0815:  2B D0 07 A5 1F C5 2A D0  01 60 A0 00 B1 1F 91 21  +pg%.e*pa` .1..!
+0825:  E6 21 D0 02 E6 22 E6 1F  D0 02 E6 20 4C 12 08 A9  F!pbF"F.pbF lrh)
+0835:  28 18 65 1F 85 21 A9 00  65 20 85 22 A5 20 C5 22  (xE..!).E ."% e"
+0845:  D0 07 A5 1F C5 21 D0 01  60 A5 29 A0 00 91 1F E6  pg%.e!pa`%) ...F
+0855:  1F D0 02 E6 20 4C 41 08  A9 00 85 1A 85 1B A9 11  .pbF lah)..z..)q
+0865:  85 1C A9 10 85 1D A0 00  B1 1C C9 00 D0 01 60 E6  ..)p.. .1.i.pa`F
+0875:  1A D0 02 E6 1B E6 1C D0  02 E6 1D 4C 6B 08 A5 0E  zpbF.F.pbF.lKh%n
+0885:  C9 01 90 0E A9 1A C5 0E  B0 01 60 A9 40 18 65 0E  ia.n)zen0a`)@xEn
+0895:  85 0E 60 A9 11 85 1A A9  10 85 1B A0 00 B1 1A C9  .n`)q.z)p.. .1zi
+08A5:  00 D0 01 60 A0 00 B1 1A  85 0E 20 83 08 A5 0E A0  .pa` .1z.n .h%n 
+08B5:  00 91 1A E6 1A D0 02 E6  1B 4C A0 08 A9 11 85 1C  ..zFzpbF.l h)q..
+08C5:  A9 10 85 1D A9 00 85 22  A9 08 85 0F A9 00 85 10  )p..)..")h.o)..p
+08D5:  A9 00 85 21 A5 21 C9 04  90 18 A5 0F 85 1F A8 B9  )..!%!id.x%o..(9
+08E5:  BD 0F A0 00 91 1C E6 1C  D0 02 E6 1D A9 00 A8 91  =o ...F.pbF.).(.
+08F5:  1C 60 A5 21 0A 85 0E A8  B9 CE 0F 85 1A B9 CF 0F  .`%!j.n(9no.z9oo
+0905:  85 1B A5 22 D0 13 A5 1B  C5 10 D0 06 A5 1A C5 0F  ..%"ps%.eppf%zeo
+0915:  F0 07 90 05 E6 21 4C D9  08 20 1B 0A E6 1C D0 02  Pg.eF!lyh .jF.pb
+0925:  E6 1D A9 01 85 22 4C 19  09 A9 11 85 0F A9 10 85  F.)a."lyi)q.o)p.
+0935:  10 A9 00 85 1E 85 0E A5  0E C9 09 90 18 A5 12 85  p)....n%nii.x%r.
+0945:  11 A8 B9 BD 0F A0 00 91  0F E6 0F D0 02 E6 10 A9  q(9=o ..oFopbFp)
+0955:  00 A8 91 0F 60 A5 0E 0A  0A 85 20 A8 B9 D6 0F 85  .(.o`%njj. (9vo.
+0965:  16 B9 D7 0F 85 17 B9 D8  0F 85 18 B9 D9 0F 85 19  v9wo.w9xo.x9yo.y
+0975:  A5 1E D0 23 A5 15 C5 19  90 18 D0 1B A5 14 C5 18  %.p#%uey.xp.%tex
+0985:  90 10 D0 13 A5 13 C5 17  90 08 D0 0B A5 12 C5 16  .pps%sew.hpk%rev
+0995:  B0 05 E6 0E 4C 3C 09 20  49 0A E6 0F D0 02 E6 10  0eFnl<i ijFopbFp
+09A5:  A9 01 85 1E 4C 97 09 A9  11 85 1A A9 10 85 1B A9  )a..l.i)q.z)p..)
+09B5:  00 85 22 85 0E A5 0E C9  01 90 15 A4 1E B9 BD 0F  ..".n%nia.u$.9=o
+09C5:  A0 00 91 1A E6 1A D0 02  E6 1B A9 00 A8 91 1A 60   ..zFzpbF.).(.z`
+09D5:  A4 0E B9 CD 0F 85 11 A5  22 D0 0B A5 1E C5 11 B0  $n9mo.q%"pk%.eq0
+09E5:  05 E6 0E 4C BA 09 20 FB  09 E6 1A D0 02 E6 1B A9  eFnl:i {iFzpbF.)
+09F5:  01 85 22 4C E6 09 A9 00  85 1F A5 1E C5 11 B0 0A  a."lFi)...%.eq0j
+0A05:  A4 1F B9 BD 0F A0 00 91  1A 60 E6 1F A5 1E 38 E5  $.9=o ..z`F.%.8E
+0A15:  11 85 1E 4C FF 09 A9 00  85 24 A5 1B C5 10 D0 06  q..l.i)..$%.eppf
+0A25:  A5 1A C5 0F F0 0C 90 0A  A4 24 B9 BD 0F A0 00 91  %zeoPl.j$$9=o ..
+0A35:  1C 60 E6 24 A5 0F 38 E5  1A 85 0F A5 10 E5 1B 85  .`F$%o8Ez.o%pE..
+0A45:  10 4C 1F 0A A9 00 85 11  A5 15 C5 19 90 18 D0 20  pl.j)..q%uey.xp 
+0A55:  A5 14 C5 18 90 10 D0 18  A5 13 C5 17 90 08 D0 10  %tex.ppx%sew.hpp
+0A65:  A5 12 C5 16 B0 0A A4 11  B9 BD 0F A0 00 91 0F 60  %rev0j$q9=o ..o`
+0A75:  E6 11 A5 12 38 E5 16 85  12 A5 13 E5 17 85 13 A5  Fq%r8Ev.r%sEw.s%
+0A85:  14 E5 18 85 14 A5 15 E5  19 85 15 4C 4D 0A A9 00  tEx.t%uEy.ulmj).
+0A95:  85 1C A9 D8 85 1D A9 00  85 0F A9 04 85 10 A9 00  ..)x..)..o)d.p).
+0AA5:  85 2A A5 2A C9 19 90 17  A9 00 85 02 85 03 A9 00  .*%*iy.w)..b.c).
+0AB5:  85 06 A9 04 85 07 A9 00  85 04 A9 D8 85 05 60 A9  .f)d.g)..d)x.e`)
+0AC5:  00 85 21 A5 21 C9 28 90  1B A9 28 18 65 0F 85 0F  ..!%!i(..)(xEo.o
+0AD5:  90 02 E6 10 A9 28 18 65  1C 85 1C 90 02 E6 1D E6  .bFp)(xE....bF.F
+0AE5:  2A 4C A7 0A A9 20 A4 21  91 0F A9 0E 91 1C E6 21  *l'j) $!.o)n..F!
+0AF5:  4C C8 0A A5 29 C9 1A 90  04 A9 00 85 29 A9 00 85  lhj%)iz.d)..))..
+0B05:  02 A5 29 85 03 A5 29 85  27 A9 00 85 28 A5 27 0A  b%).c%).')..(%'j
+0B15:  85 25 A5 28 2A 85 26 06  25 26 26 18 A5 27 65 25  .%%(*.&f%&&x%'E%
+0B25:  85 27 A5 28 65 26 85 28  06 27 26 28 06 27 26 28  .'%(E&.(f'&(f'&(
+0B35:  06 27 26 28 A5 27 18 69  00 85 25 A5 28 69 04 85  f'&(%'xI..%%(Id.
+0B45:  26 A5 25 85 06 A5 26 85  07 A5 27 18 69 00 85 27  &%%.f%&.g%'xI..'
+0B55:  A5 28 69 D8 85 28 A5 27  85 04 A5 28 85 05 60 BA  %(Ix.(%'.d%(.e`:
+0B65:  BD 03 01 85 29 A9 CD C5  29 F0 16 A5 29 A4 02 91  =ca.))me)Pv%)$b.
+0B75:  06 A5 09 91 04 E6 02 A9  28 C5 02 D0 03 20 8A 0B  f%i.dFb)(ebpc .k
+0B85:  60 20 8A 0B 60 A9 28 18  65 06 85 06 90 02 E6 07  ` .k`)(xEf.f.bFg
+0B95:  A9 28 18 65 04 85 04 90  02 E6 05 A9 00 85 02 E6  )(xEd.d.bFe)..bF
+0BA5:  03 20 AA 0B 60 A9 19 C5  03 D0 0B A5 08 D0 08 A9  c *k`)yecpk%hph)
+0BB5:  00 85 29 20 F8 0A 60 A9  00 85 21 A9 04 85 22 A9  ..) Xj`)..!)d.")
+0BC5:  28 85 1F A9 04 85 20 20  05 08 A9 00 85 21 A9 D8  (..)d.  eh)..!)x
+0BD5:  85 22 A9 28 85 1F A9 D8  85 20 20 05 08 A9 20 85  .")(..)x.  eh) .
+0BE5:  29 A9 C0 85 1F A9 07 85  20 20 34 08 A5 09 85 29  ))@..)g.  4h%i.)
+0BF5:  A9 C0 85 1F A9 DB 85 20  20 34 08 38 A5 06 E9 28  )@..)[.  4h8%fI(
+0C05:  85 06 A5 07 E9 00 85 07  38 A5 04 E9 28 85 04 A5  .f%gI..g8%dI(.d%
+0C15:  05 E9 00 85 05 C6 03 60  A5 D6 85 2B C9 19 90 04  eI..efc`%v.+iy.d
+0C25:  A9 18 85 2B A5 2B 85 29  20 F8 0A 60 A0 00 B1 1C  )x.+%+.) Xj` .1.
+0C35:  85 1E E6 1C D0 02 E6 1D  A5 1E D0 01 60 A5 1E 48  ..F.pbF.%.pa`%.h
+0C45:  20 4C 0C 68 4C 31 0C 6C  0F 00 A9 00 85 11 A5 11   llHl1lLo.)..q%q
+0C55:  C5 0E 90 01 60 A5 1E 48  20 66 0C 68 E6 11 4C 53  en.a`%.h FlHFqls
+0C65:  0C 6C 0F 00 A9 00 8D 10  10 20 2E 09 AD 10 10 85  lLo.)..pp .i-pp.
+0C75:  1F A9 00 85 20 A9 64 85  0F A9 0B 85 10 A9 00 85  .).. )D.o)k.p)..
+0C85:  23 85 21 85 22 20 E0 0C  60 A9 00 8D 10 10 20 C1  #.!." `l`)..pp a
+0C95:  08 AD 10 10 85 1F A9 00  85 20 A9 64 85 0F A9 0B  h-pp..).. )D.o)k
+0CA5:  85 10 A9 00 85 23 A9 00  85 21 A9 00 85 22 20 E0  .p)..#)..!).." `
+0CB5:  0C 60 A9 00 8D 10 10 A5  24 85 1E 20 AC 09 AD 10  l`)..pp%$.. ,i-p
+0CC5:  10 85 1F A9 00 85 20 A9  64 85 0F A9 0B 85 10 A9  p..).. )D.o)k.p)
+0CD5:  00 85 23 85 21 85 22 20  E0 0C 60 A5 22 F0 18 20  ..#.!." `l`%"Px 
+0CE5:  5D 08 A5 1A 85 0E A5 1F  F0 02 E6 0E A5 22 38 E5  ]h%z.n%.PbFn%"8E
+0CF5:  0E 85 22 C9 00 10 04 A9  00 85 22 A5 21 D0 18 A5  n."i.pd).."%!px%
+0D05:  23 D0 14 A5 22 C9 00 D0  03 4C 1C 0D A5 22 85 0E  #pt%"i.pcl.m%".n
+0D15:  A9 20 85 1E 20 4F 0C A5  1F F0 05 48 20 6A 0D 68  ) .. ol%.Peh JmH
+0D25:  A5 23 F0 14 A5 22 C9 00  D0 03 4C 3D 0D A5 22 85  %#Pt%"i.pcl=m%".
+0D35:  0E A9 30 85 1E 20 4F 0C  A5 20 F0 03 20 98 08 A9  n)0.. ol% Pc .h)
+0D45:  11 85 1C A9 10 85 1D 20  31 0C A5 21 F0 16 A5 23  q..)p.. 1l%!Pv%#
+0D55:  D0 12 A5 22 C9 00 D0 01  60 A5 22 85 0E A9 20 85  pr%"i.pa`%".n) .
+0D65:  1E 20 4F 0C 60 6C 0F 00  20 93 0A A9 64 85 0F A9  . ol`Lo. .j)D.o)
+0D75:  0B 85 10 A9 68 85 1C A9  0F 85 1D 20 31 0C A9 64  k.p)H..)o.. 1l)D
+0D85:  85 0F A9 0B 85 10 A9 91  85 1C A9 0F 85 1D 20 31  .o)k.p)...)o.. 1
+0D95:  0C 20 8E 0C 20 D6 0D A9  64 85 0F A9 0B 85 10 A9  l .l vm)D.o)k.p)
+0DA5:  A4 85 1C A9 0F 85 1D 20  31 0C A5 0A 85 12 A5 0B  $..)o.. 1l%j.r%k
+0DB5:  85 13 A5 0C 85 14 A5 0D  85 15 20 69 0C A9 64 85  .s%l.t%m.u Il)D.
+0DC5:  0F A9 0B 85 10 A9 0E 85  1C A9 10 85 1D 20 31 0C  o)k.p)n..)p.. 1l
+0DD5:  60 A9 00 85 0A 85 0B A9  00 85 0C A9 00 85 0D A9  `)..j.k)..l)..m)
+0DE5:  01 85 2A A6 2A FE FA 0F  A4 2A B9 FA 0F C9 09 F0  a.*&*~Zo$*9ZoiiP
+0DF5:  2B B9 FA 0F 85 22 20 34  0E A5 23 F0 E6 A9 08 C5  +9Zo." 4n%#PF)he
+0E05:  2A F0 05 E6 2A 4C E8 0D  E6 0A D0 0A E6 0B D0 06  *PeF*lHmFjpjFkpf
+0E15:  E6 0C D0 02 E6 0D 20 92  0E 4C E8 0D A9 00 A4 2A  FlpbFm .nlHm).$*
+0E25:  99 FA 0F A9 01 C5 2A F0  05 C6 2A 4C E8 0D 60 A9  .Zo)ae*Pef*lHm`)
+0E35:  01 85 21 A6 2A CA 86 0E  8A C5 21 B0 0A A9 01 85  a.!&*j.n.e!0j)a.
+0E45:  23 60 A9 00 85 23 60 A4  21 B9 FA 0F C5 22 F0 F2  #`)..#`$!9Zoe"PR
+0E55:  B9 FA 0F 85 1F C5 22 90  2A A5 1F 38 E5 22 85 1F  9Zo..e".*%.8E"..
+0E65:  A5 21 C5 2A 90 13 38 E5  2A 85 20 A5 1F C5 20 D0  %!e*.s8E*. %.e p
+0E75:  03 4C 47 0E E6 21 4C 38  0E A5 2A 38 E5 21 85 20  clgnF!l8n%*8E!. 
+0E85:  4C 70 0E A5 22 38 E5 1F  85 1F 4C 65 0E A9 05 85  lPn%"8E...lEn)e.
+0E95:  29 20 F8 0A A9 64 85 0F  A9 0B 85 10 A9 B2 85 1C  ) Xj)D.o)k.p)2..
+0EA5:  A9 0F 85 1D 20 31 0C A5  0A 85 12 A5 0B 85 13 A5  )o.. 1l%j.r%k.s%
+0EB5:  0C 85 14 A5 0D 85 15 20  69 0C A9 64 85 0F A9 0B  l.t%m.u Il)D.o)k
+0EC5:  85 10 A9 B5 85 1C A9 0F  85 1D 20 31 0C A9 01 85  .p)5..)o.. 1l)a.
+0ED5:  24 A5 24 C9 09 90 67 A9  01 85 24 A5 24 C9 09 90  $%$ii.G)a.$%$ii.
+0EE5:  01 60 A9 64 85 0F A9 0B  85 10 A9 0E 85 1C A9 10  a`)D.o)k.p)n..)p
+0EF5:  85 1D 20 31 0C 20 B7 0C  A9 01 85 0E A5 0E C9 09  .. 1l 7l)a.n%nii
+0F05:  90 05 E6 24 4C E0 0E A4  24 B9 FA 0F C5 0E F0 18  .eF$l`n$$9ZoenPx
+0F15:  A9 64 85 0F A9 0B 85 10  A9 BB 85 1C A9 0F 85 1D  )D.o)k.p);..)o..
+0F25:  20 31 0C E6 0E 4C 01 0F  A9 64 85 0F A9 0B 85 10   1lFnlao)D.o)k.p
+0F35:  A9 B9 85 1C A9 0F 85 1D  20 31 0C 4C 28 0F 20 B7  )9..)o.. 1ll(o 7
+0F45:  0C E6 24 4C D6 0E A9 00  85 02 85 03 A9 00 85 06  lF$lvn)..b.c)..f
+0F55:  A9 04 85 07 A9 00 85 04  A9 D8 85 05 20 1D 0C 20  )d.g)..d)x.e .l 
+0F65:  6D 0D 60  Mm`
+
+=== Data segment: Data ($0F68-$101B) ===
+0F68:  20 2D 20 0E 20 11 15 05  05 0E 13 20 10 12 0F 02   - n queens prob
+0F78:  0C 05 0D 20 15 13 09 0E  07 20 02 01 03 0B 14 12  lem using backtr
+0F88:  01 03 0B 09 0E 07 20 2D  00 CD 0E 15 0D 02 05 12  acking -.mnumber
+0F98:  20 0F 06 20 11 15 05 05  0E 13 3A 00 CD CD 13 0F   of queens:.mmso
+0FA8:  0C 15 14 09 0F 0E 13 3A  20 00 CD 23 00 3A CD 20  lutions: .m#.:m 
+0FB8:  00 51 00 2D 00 30 31 32  33 34 35 36 37 38 39 01  .q.-.0123456789a
+0FC8:  02 03 04 05 06 10 10 27  E8 03 64 00 0A 00 00 CA  bcdefpp'HcD.j..j
+0FD8:  9A 3B 00 E1 F5 05 80 96  98 00 40 42 0F 00 A0 86  .;.AUe....@bo. .
+0FE8:  01 00 10 27 00 00 E8 03  00 00 64 00 00 00 0A 00  a.p'..Hc..D...j.
+1008:  00 00 00 00 00 00 CD 00  00 39 32 00 00 00 00 00  ......m..92.....
+
+=== Screen ($0400-$07E7) ===
+ 0:  - n queens problem using backtracking -
+ 1:                                         
+ 2: number of queens:8                      
+ 3:                                         
+ 4:                                         
+ 5:                                         
+ 6: #92:                                    
+ 7:  12345678                               
+ 8: 1-------q                               
+ 9: 2---q----                               
+10: 3q-------                               
+11: 4--q-----                               
+12: 5-----q--                               
+13: 6-q------                               
+14: 7------q-                               
+15: 8----q---                               
+16:                                         
+17: solutions: 92                           
+18:                                         
+19:                                         
+20:                                         
+21:                                         
+22:                                         
+23:                                         
+24:                                         

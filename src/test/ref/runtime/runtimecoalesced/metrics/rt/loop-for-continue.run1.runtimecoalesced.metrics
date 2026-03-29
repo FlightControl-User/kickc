@@ -1,0 +1,9 @@
+program=rt/loop-for-continue.c
+mode=runtimecoalesced
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=0
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=305
+runtime.cycles=1039

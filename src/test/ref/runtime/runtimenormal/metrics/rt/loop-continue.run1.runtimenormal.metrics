@@ -1,0 +1,9 @@
+program=rt/loop-continue.c
+mode=runtimenormal
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=3
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
+runtime.instructions=2024
+runtime.cycles=6455

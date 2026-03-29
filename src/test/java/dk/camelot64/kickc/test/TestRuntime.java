@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.test;
 
 import dk.camelot64.kickc.FileNameUtils;
+import dk.camelot64.kickc.MetricsFile;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -8,7 +9,9 @@ import org.junit.jupiter.api.Test;
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -54,7 +57,28 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
             String baseFileName,
             java.io.File prgFile,
             long compileMillis,
+            Integer compileZpMaxRegister,
+            Integer compileZpRootBytes,
+            Long linkMillis,
+            Integer linkZpBytes,
+            Integer linkZpMinRegister,
+            Integer linkZpMaxRegister,
+            List<CompileSectionMetrics> compileSections,
+            LinkSectionMetrics linkSection,
             boolean runnable) {
+    }
+
+    protected record CompileSectionMetrics(
+            String sourceName,
+            long compileMillis,
+            Integer compileZpMaxRegister,
+            Integer compileZpBytes) {
+    }
+
+    protected record LinkSectionMetrics(
+            long linkMillis,
+            Integer linkZpMaxRegister,
+            Integer linkZpBytes) {
     }
 
     private record SegmentRange(String type, String label, int start, int end) {
@@ -77,7 +101,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     }
 
     protected java.io.File runtimeRefFile(String baseFileName, String kind) {
-        return new java.io.File(REF_PATH + "runtime/" + runtimeArtifactTag() + "/" + baseFileName + runtimeExt(kind));
+        String normalizedBase = normalizeRuntimeRelativePath(baseFileName);
+        return new java.io.File(REF_PATH + "runtime/" + runtimeArtifactTag() + "/" + normalizedBase + runtimeExt(kind));
     }
 
     protected java.io.File runtimeMetricsFile(String baseFileName) {
@@ -163,6 +188,15 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
     }
 
     private static String routeRuntimeArtifact(String fileName, String routedPrefix) {
+        String normalized = normalizeRuntimeRelativePath(fileName);
+        return routedPrefix + "/" + normalized;
+    }
+
+    /**
+     * Normalize a runtime source-relative path and keep source subfolders in artifacts/ref lookups.
+     * Runtime tests are rooted in rt/, so flat names are mapped to rt/<name>.
+     */
+    private static String normalizeRuntimeRelativePath(String fileName) {
         String normalized = fileName.replace('\\', '/');
         while (normalized.startsWith("./")) {
             normalized = normalized.substring(2);
@@ -170,7 +204,10 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         while (normalized.startsWith("/")) {
             normalized = normalized.substring(1);
         }
-        return routedPrefix + "/" + normalized;
+        if (!normalized.isEmpty() && normalized.indexOf('/') < 0) {
+            normalized = "rt/" + normalized;
+        }
+        return normalized;
     }
 
     // ── Configuration types ───────────────────────────────────────────────────
@@ -354,36 +391,37 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
 
     // ── Individual test cases ─────────────────────────────────────────────────
 
-    @Test public void testFillscreen1()          throws Exception { compileAndRuntime("fillscreen-1.c"); }
-    @Test public void testFillscreen2()          throws Exception { compileAndRuntime("fillscreen-2.c"); }
-    @Test public void testFillscreen3()          throws Exception { compileAndRuntime("fillscreen-3.c"); }
-    @Test public void testHelloworld0()          throws Exception { compileAndRuntime("helloworld0.c"); }
-    @Test public void testHelloworld2()          throws Exception { compileAndRuntime("helloworld2.c"); }
-    @Test public void testLoopBreakContinue()    throws Exception { compileAndRuntime("loop-break-continue.c"); }
-    @Test public void testLoopBreakNested()      throws Exception { compileAndRuntime("loop-break-nested.c"); }
-    @Test public void testLoopBreak()            throws Exception { compileAndRuntime("loop-break.c"); }
-    @Test public void testLoopContinue()         throws Exception { compileAndRuntime("loop-continue.c"); }
-    @Test public void testLoopForContinue()      throws Exception { compileAndRuntime("loop-for-continue.c"); }
-    @Test public void testLoopForEmptyBody()     throws Exception { compileAndRuntime("loop-for-empty-body.c", new RuntimeOptions().illegalOpcodes()); }
-    @Test public void testLoopForSideeffect()    throws Exception { compileAndRuntime("loop-for-sideeffect.c"); }
-    @Test public void testLoopMemsetMin()        throws Exception { compileAndRuntime("loop-memset-min.c"); }
-    @Test public void testLoopProblem()          throws Exception { compileAndRuntime("loop-problem.c"); }
-    @Test public void testLoopProblem2()         throws Exception { compileAndRuntime("loop-problem2.c"); }
-    @Test public void testLoopProblem3()         throws Exception { compileAndRuntime("loop-problem3.c"); }
-    @Test public void testLoopWhileContinue()    throws Exception { compileAndRuntime("loop-while-continue.c"); }
-    @Test public void testLoopWhileMin()         throws Exception { compileAndRuntime("loop-while-min.c"); }
-    @Test public void testLoopWhileSideeffect()  throws Exception { compileAndRuntime("loop-while-sideeffect.c"); }
-    @Test public void testLoop100()              throws Exception { compileAndRuntime("loop100.c"); }
-    @Test public void testLoopheadProblem()      throws Exception { compileAndRuntime("loophead-problem.c"); }
-    @Test public void testLoopheadTrivial1()     throws Exception { compileAndRuntime("loophead-trivial-1.c"); }
-    @Test public void testLoopmin()              throws Exception { compileAndRuntime("loopmin.c"); }
-    @Test public void testLoopnest()             throws Exception { compileAndRuntime("loopnest.c"); }
-    @Test public void testLoopnest2()            throws Exception { compileAndRuntime("loopnest2.c"); }
-    @Test public void testLoopnest3()            throws Exception { compileAndRuntime("loopnest3.c"); }
-    @Test public void testLoopsplit()            throws Exception { compileAndRuntime("loopsplit.c"); }
-    @Test public void testCoalesceSpeedLongPhase() throws Exception { compileAndRuntime("coalesce-speed-long-phase.c" ); }
-    @Test public void testKnightTour()           throws Exception { compileAndRuntime("knight-tour.c", new RuntimeOptions().showScreen().screenScale(2).clockSpeedKhz(100)); }
-    @Test public void testEightQueens()          throws Exception { compileAndRuntime("examples/rt/eightqueens.c", new RuntimeOptions().showScreen().screenScale(2).addRegion(0x0400, 0x07FF, "Screen RAM").clockSpeedKhz(500)); }
+    @Test public void testFillscreen1()          throws Exception { compileAndRuntime("rt/fillscreen-1.c"); }
+    @Test public void testFillscreen2()          throws Exception { compileAndRuntime("rt/fillscreen-2.c"); }
+    @Test public void testFillscreen3()          throws Exception { compileAndRuntime("rt/fillscreen-3.c"); }
+    @Test public void testHelloworld0()          throws Exception { compileAndRuntime("rt/helloworld0.c"); }
+    @Test public void testHelloworld2()          throws Exception { compileAndRuntime("rt/helloworld2.c"); }
+    @Test public void testLoopBreakContinue()    throws Exception { compileAndRuntime("rt/loop-break-continue.c"); }
+    @Test public void testLoopBreakNested()      throws Exception { compileAndRuntime("rt/loop-break-nested.c"); }
+    @Test public void testLoopBreak()            throws Exception { compileAndRuntime("rt/loop-break.c"); }
+    @Test public void testLoopContinue()         throws Exception { compileAndRuntime("rt/loop-continue.c"); }
+    @Test public void testLoopForContinue()      throws Exception { compileAndRuntime("rt/loop-for-continue.c"); }
+    @Test public void testLoopForEmptyBody()     throws Exception { compileAndRuntime("rt/loop-for-empty-body.c", new RuntimeOptions().illegalOpcodes()); }
+    @Test public void testLoopForSideeffect()    throws Exception { compileAndRuntime("rt/loop-for-sideeffect.c"); }
+    @Test public void testLoopMemsetMin()        throws Exception { compileAndRuntime("rt/loop-memset-min.c"); }
+    @Test public void testLoopProblem()          throws Exception { compileAndRuntime("rt/loop-problem.c"); }
+    @Test public void testLoopProblem2()         throws Exception { compileAndRuntime("rt/loop-problem2.c"); }
+    @Test public void testLoopProblem3()         throws Exception { compileAndRuntime("rt/loop-problem3.c"); }
+    @Test public void testLoopWhileContinue()    throws Exception { compileAndRuntime("rt/loop-while-continue.c"); }
+    @Test public void testLoopWhileMin()         throws Exception { compileAndRuntime("rt/loop-while-min.c"); }
+    @Test public void testLoopWhileSideeffect()  throws Exception { compileAndRuntime("rt/loop-while-sideeffect.c"); }
+    @Test public void testLoop100()              throws Exception { compileAndRuntime("rt/loop100.c"); }
+    @Test public void testLoopheadProblem()      throws Exception { compileAndRuntime("rt/loophead-problem.c"); }
+    @Test public void testLoopheadTrivial1()     throws Exception { compileAndRuntime("rt/loophead-trivial-1.c"); }
+    @Test public void testLoopmin()              throws Exception { compileAndRuntime("rt/loopmin.c"); }
+    @Test public void testLoopnest()             throws Exception { compileAndRuntime("rt/loopnest.c"); }
+    @Test public void testLoopnest2()            throws Exception { compileAndRuntime("rt/loopnest2.c"); }
+    @Test public void testLoopnest3()            throws Exception { compileAndRuntime("rt/loopnest3.c"); }
+    @Test public void testLoopsplit()            throws Exception { compileAndRuntime("rt/loopsplit.c"); }
+    @Test public void testCoalesceZpNearLimit()  throws Exception { compileAndRuntime("rt/coalesce-zp-near-limit.c"); }
+    @Test public void testCoalesceSpeedLongPhase() throws Exception { compileAndRuntime("rt/coalesce-speed-long-phase.c" ); }
+    @Test public void testKnightTour()           throws Exception { compileAndRuntime("rt/knight-tour.c", new RuntimeOptions().showScreen().screenScale(2)); }
+    @Test public void testEightQueens()          throws Exception { compileAndRuntime("rt/eightqueens.c", new RuntimeOptions().showScreen().screenScale(2)); }
 
     // ── Core runtime helpers ──────────────────────────────────────────────────
 
@@ -522,6 +560,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         long compileMillis = (System.nanoTime() - compileStartNs) / 1_000_000L;
 
         String baseFileName = cFile.substring(0, cFile.lastIndexOf('.'));
+        CompileZpMetrics compileZpMetrics = readCompileZpMetrics(baseFileName);
+        LinkZpMetrics linkZpMetrics = readLinkZpMetrics(baseFileName);
         java.io.File prgFile = getLinkArtifactFile(baseFileName, ".prg");
         if (!prgFile.exists() || prgFile.length() == 0) {
             java.io.File fallbackPrgFile = super.getLinkArtifactFile(baseFileName, ".prg");
@@ -529,8 +569,29 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
                 prgFile = fallbackPrgFile;
             }
         }
+        updateCompileAndLinkMetrics(cFile, baseFileName, compileMillis, compileZpMetrics, prgFile);
         boolean runnable = prgFile.exists() && prgFile.length() > 0;
-        return new CompiledRuntimeProgram(cFile, baseFileName, prgFile, compileMillis, runnable);
+        return new CompiledRuntimeProgram(
+                cFile,
+                baseFileName,
+                prgFile,
+                compileMillis,
+                compileZpMetrics.maxRegister(),
+                compileZpMetrics.rootBytes(),
+                linkZpMetrics.linkMillis(),
+                linkZpMetrics.bytes(),
+                linkZpMetrics.minRegister(),
+                linkZpMetrics.maxRegister(),
+                List.of(new CompileSectionMetrics(
+                        cFile,
+                        compileMillis,
+                        compileZpMetrics.maxRegister(),
+                        compileZpMetrics.rootBytes())),
+                new LinkSectionMetrics(
+                        linkZpMetrics.linkMillis() == null ? 0L : linkZpMetrics.linkMillis(),
+                        linkZpMetrics.maxRegister(),
+                        linkZpMetrics.bytes()),
+                runnable);
     }
 
     protected RuntimeArtifacts runRuntimeProgram(CompiledRuntimeProgram compiled, RuntimeOptions options) throws Exception {
@@ -538,6 +599,8 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         String baseFileName = compiled.baseFileName();
         java.io.File prgFile = compiled.prgFile();
         long compileMillis = compiled.compileMillis();
+        Integer compileZpMaxRegister = compiled.compileZpMaxRegister();
+        Integer compileZpRootBytes = compiled.compileZpRootBytes();
 
         if (!compiled.runnable()) {
             System.err.println("Skipping runtime test for " + FileNameUtils.clickablePath(prgFile) + ": .prg not found or empty.");
@@ -637,7 +700,12 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
         StringBuilder metricsText = new StringBuilder(256);
         metricsText.append("program=").append(cFile).append('\n');
         metricsText.append("mode=").append(runtimeArtifactTag()).append('\n');
-        metricsText.append("compile.ms=").append(compileMillis).append('\n');
+        metricsText.append("compile.zp.max.register=")
+                .append(compileZpMaxRegister == null ? "n/a" : compileZpMaxRegister)
+                .append('\n');
+        metricsText.append("compile.zp.root.bytes=")
+                .append(compileZpRootBytes == null ? "n/a" : compileZpRootBytes)
+                .append('\n');
         metricsText.append("runtime.wall.ms=").append(runtimeMillis).append('\n');
         if (runtimeCpuNanos >= 0) {
             metricsText.append("runtime.cpu.ns=").append(runtimeCpuNanos).append('\n');
@@ -740,6 +808,120 @@ public abstract class TestRuntime extends TestPrograms implements RuntimeTestMod
             System.err.println("WARNING: Unable to parse KickAssembler .log for " + baseFileName + " - " + e.getMessage());
             return new ParsedKickAsmSegments(new ArrayList<>());
         }
+    }
+
+    private record CompileZpMetrics(Integer maxRegister, Integer rootBytes) {
+    }
+
+    private record LinkZpMetrics(Long linkMillis, Integer bytes, Integer minRegister, Integer maxRegister) {
+    }
+
+    private CompileZpMetrics readCompileZpMetrics(String baseFileName) {
+        java.io.File compileMetrics = getCompileArtifactFile(baseFileName, ".compile.metrics");
+        if ((compileMetrics == null || !compileMetrics.exists())) {
+            compileMetrics = super.getCompileArtifactFile(baseFileName, ".compile.metrics");
+        }
+        if (compileMetrics == null || !compileMetrics.exists()) {
+            return new CompileZpMetrics(null, null);
+        }
+        try {
+            Map<String, String> metrics = MetricsFile.read(compileMetrics.toPath());
+            Integer maxRegister = parseMetricInt(metrics,
+                    "zp.after.finalize.max.nonfixed",
+                    "zp.after.finalize.max.register",
+                    "compile.zp.max.register");
+            Integer rootBytes = parseMetricInt(metrics,
+                    "zp.after.finalize.bytes",
+                    "compile.zp.root.bytes");
+            return new CompileZpMetrics(maxRegister, rootBytes);
+        } catch (Exception ignored) {
+            return new CompileZpMetrics(null, null);
+        }
+    }
+
+    private LinkZpMetrics readLinkZpMetrics(String baseFileName) {
+        java.io.File linkMetrics = getLinkArtifactFile(baseFileName, ".link.metrics");
+        if ((linkMetrics == null || !linkMetrics.exists())) {
+            linkMetrics = super.getLinkArtifactFile(baseFileName, ".link.metrics");
+        }
+        if (linkMetrics == null || !linkMetrics.exists()) {
+            return new LinkZpMetrics(null, null, null, null);
+        }
+        try {
+            Map<String, String> metrics = MetricsFile.read(linkMetrics.toPath());
+            Long linkMillis = parseMetricRoundedLong(metrics, "link.ms");
+            Integer bytes = parseMetricInt(metrics, "link.zp.bytes");
+            Integer minRegister = parseMetricInt(metrics, "link.zp.min.register");
+            Integer maxRegister = parseMetricInt(metrics, "link.zp.max.register");
+            return new LinkZpMetrics(linkMillis, bytes, minRegister, maxRegister);
+        } catch (Exception ignored) {
+            return new LinkZpMetrics(null, null, null, null);
+        }
+    }
+
+    private void updateCompileAndLinkMetrics(
+            String cFile,
+            String baseFileName,
+            long compileMillis,
+            CompileZpMetrics zpMetrics,
+            java.io.File prgFile) {
+        java.io.File compileMetrics = getCompileArtifactFile(baseFileName, ".compile.metrics");
+        java.io.File linkMetrics = getLinkArtifactFile(baseFileName, ".link.metrics");
+        java.io.File compileLog = getCompileArtifactFile(baseFileName, ".log");
+        java.io.File linkLog = getLinkArtifactFile(baseFileName, ".log");
+        java.io.File asmFile = getLinkArtifactFile(baseFileName, ".asm");
+        try {
+            LinkedHashMap<String, String> compileValues = MetricsFile.read(compileMetrics.toPath());
+            compileValues.put("program", cFile);
+            compileValues.put("mode", runtimeArtifactTag());
+            compileValues.put("compile.ms", String.valueOf(compileMillis));
+            compileValues.put("compile.zp.max.register", zpMetrics.maxRegister() == null ? "n/a" : String.valueOf(zpMetrics.maxRegister()));
+            compileValues.put("compile.zp.root.bytes", zpMetrics.rootBytes() == null ? "n/a" : String.valueOf(zpMetrics.rootBytes()));
+            compileValues.put("compile.log.exists", String.valueOf(compileLog != null && compileLog.exists()));
+            MetricsFile.write(compileMetrics.toPath(), compileValues);
+            System.out.println("Writing     " + FileNameUtils.clickablePath(compileMetrics) + " - (compile metrics)");
+
+            LinkedHashMap<String, String> linkValues = MetricsFile.read(linkMetrics.toPath());
+            linkValues.put("program", cFile);
+            linkValues.put("mode", runtimeArtifactTag());
+            linkValues.put("link.prg.bytes", prgFile != null && prgFile.exists() ? String.valueOf(prgFile.length()) : "n/a");
+            linkValues.put("link.asm.bytes", asmFile != null && asmFile.exists() ? String.valueOf(asmFile.length()) : "n/a");
+            linkValues.put("link.log.exists", String.valueOf(linkLog != null && linkLog.exists()));
+            linkValues.put("compile.zp.max.register", zpMetrics.maxRegister() == null ? "n/a" : String.valueOf(zpMetrics.maxRegister()));
+            linkValues.put("compile.zp.root.bytes", zpMetrics.rootBytes() == null ? "n/a" : String.valueOf(zpMetrics.rootBytes()));
+            MetricsFile.write(linkMetrics.toPath(), linkValues);
+            System.out.println("Writing     " + FileNameUtils.clickablePath(linkMetrics) + " - (link metrics)");
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to write compile/link metrics for " + cFile, e);
+        }
+    }
+
+    private static Integer parseMetricInt(Map<String, String> metrics, String... keys) {
+        for (String key : keys) {
+            String value = metrics.get(key);
+            if (value == null || value.isBlank() || "n/a".equalsIgnoreCase(value)) {
+                continue;
+            }
+            try {
+                return Integer.valueOf(value.trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return null;
+    }
+
+    private static Long parseMetricRoundedLong(Map<String, String> metrics, String... keys) {
+        for (String key : keys) {
+            String value = metrics.get(key);
+            if (value == null || value.isBlank() || "n/a".equalsIgnoreCase(value)) {
+                continue;
+            }
+            try {
+                return Math.round(Double.parseDouble(value.trim()));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return null;
     }
 
     private static ParsedKickAsmSegments parseKickAssemblerMemoryMap(String logText) {

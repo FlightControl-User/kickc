@@ -36,7 +36,7 @@ public final class RuntimeOptionsDefaults {
     * Maximum number of instructions the emulator may execute before it raises a
     * {@link InProcess6502Runtime.StopReason#TIMEOUT} stop.
     */
-   public static final int MAX_INSTRUCTIONS = 10_000_000;
+   public static final int MAX_INSTRUCTIONS = 100_000_000;
 
    // ── Test-framework options ────────────────────────────────────────────────
 

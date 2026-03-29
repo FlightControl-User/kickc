@@ -1,8 +1,0 @@
-program=loop-memset-min.c
-mode=runtimenone
-compile.ms=529
-runtime.wall.ms=8
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=9711
-runtime.cycles=30672

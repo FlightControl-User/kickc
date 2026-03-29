@@ -1,0 +1,39 @@
+
+=== Source Metrics (rt/coalesce-speed-long-phase.c) ===
+
+Compile source: rt/coalesce-speed-long-phase.c
+
+[Compile metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runs               | 1           | 1           | 1           | 1           
+comp.ms            | 4399        | 3649        | 4747        | 6986        
+comp.zp.max        | n/a         | n/a         | n/a         | n/a         
+comp.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Link metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+link.ms            | 0           | 0           | 0           | 0           
+link.zp.max        | n/a         | n/a         | n/a         | n/a         
+link.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Runtime metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runtime.exec.runs  | 1           | 1           | 1           | 1           
+runtime.exec.total | 6           | 9           | 25          | 5           
+runtime.exec.avg   | 6           | 9           | 25          | 5           
+runtime.exec.std   | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cpu.total  | 0           | 15          | 0           | 0           
+runtime.cpu.avg    | 0           | 15          | 0           | 0           
+runtime.cpu.std    | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.instr.total| 13674       | 12112       | 12112       | 10324       
+runtime.instr.avg  | 13674       | 12112       | 12112       | 10324       
+runtime.instr.std  | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cycl.total | 49697       | 43449       | 43449       | 31927       
+runtime.cycl.avg   | 49697       | 43449       | 43449       | 31927       
+runtime.cycl.std   | 0           | 0           | 0           | 0           

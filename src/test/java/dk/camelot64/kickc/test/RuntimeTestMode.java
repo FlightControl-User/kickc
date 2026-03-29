@@ -12,8 +12,7 @@ import dk.camelot64.kickc.Compiler;
  *
  * <p>Concrete implementations:
  * {@link TestRuntimeNone}, {@link TestRuntimeNormal},
- * {@link TestRuntimeCoalesced}, {@link TestRuntimeUplifted},
- * {@link TestRuntimeCompared}.
+ * {@link TestRuntimeCoalesced}, {@link TestRuntimeUplifted}.
  */
 public interface RuntimeTestMode {
 

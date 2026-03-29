@@ -1,0 +1,9 @@
+program=rt/knight-tour.c
+mode=runtimenormal
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=2257
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=74358
+runtime.cycles=213881

@@ -1,0 +1,39 @@
+
+=== Source Metrics (rt/coalesce-zp-near-limit.c) ===
+
+Compile source: rt/coalesce-zp-near-limit.c
+
+[Compile metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runs               | 1           | 1           | 1           | 1           
+comp.ms            | 4480        | 4066        | 3949        | 5840        
+comp.zp.max        | n/a         | n/a         | n/a         | n/a         
+comp.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Link metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+link.ms            | 0           | 0           | 0           | 0           
+link.zp.max        | n/a         | n/a         | n/a         | n/a         
+link.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Runtime metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runtime.exec.runs  | 1           | 1           | 1           | 1           
+runtime.exec.total | 2           | 2           | 1           | 1           
+runtime.exec.avg   | 2           | 2           | 1           | 1           
+runtime.exec.std   | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cpu.total  | 0           | 0           | 0           | 0           
+runtime.cpu.avg    | 0           | 0           | 0           | 0           
+runtime.cpu.std    | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.instr.total| 4245        | 4309        | 4309        | 3506        
+runtime.instr.avg  | 4245        | 4309        | 4309        | 3506        
+runtime.instr.std  | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cycl.total | 13879       | 13101       | 13101       | 10087       
+runtime.cycl.avg   | 13879       | 13101       | 13101       | 10087       
+runtime.cycl.std   | 0           | 0           | 0           | 0           

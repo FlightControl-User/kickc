@@ -96,9 +96,20 @@ public class TestPrograms {
     }
 
     protected void logTestingFileWithCompileMode(ArrayList<Path> fileNames) {
-        String fileDisplay = (fileNames != null && !fileNames.isEmpty())
-                ? FileNameUtils.clickablePath(fileNames.get(0))
-                : "<no file>";
+        String fileDisplay = "<no file>";
+        if (fileNames != null && !fileNames.isEmpty()) {
+            Path input = fileNames.get(0);
+            Path displayPath = input;
+            // Runtime tests pass paths like rt/foo.c; resolve them to src/test/kc/rt/foo.c for clickable output.
+            if (input != null && !input.isAbsolute() && !Files.exists(input)) {
+                Path candidate = Paths.get(testPath).resolve(input).normalize();
+                if (Files.exists(candidate)) {
+                    displayPath = candidate;
+                }
+            }
+            // Use absolute URI here; some IDE terminals only hyperlink file:// paths.
+            fileDisplay = FileNameUtils.clickableAbsolutePath(displayPath);
+        }
         System.out.println();
         verbose("Testing", fileDisplay);
         String description = compilerModeDescription();

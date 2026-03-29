@@ -1,0 +1,9 @@
+program=rt/loopnest2.c
+mode=runtimenone
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=4290
+runtime.cpu.ns=3359375000
+runtime.cpu.ms=3359
+runtime.instructions=5575754
+runtime.cycles=19787866

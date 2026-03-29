@@ -1,0 +1,9 @@
+program=rt/loop-problem3.c
+mode=runtimenormal
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=15
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=11281
+runtime.cycles=36918

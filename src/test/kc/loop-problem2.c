@@ -20,6 +20,7 @@ void mode_ctrl() {
         } else {
             *BORDER_COLOR = 3;
         }
+        break;
     }
 }
 

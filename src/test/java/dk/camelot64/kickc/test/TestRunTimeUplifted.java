@@ -39,5 +39,9 @@ public class TestRuntimeUplifted extends TestRuntime {
     public void configureCompiler(Compiler compiler) {
         configureUpliftedCompiler(compiler);
     }
-}
 
+    @Override
+    public void configureCompileLog(dk.camelot64.kickc.CompileLog log) {
+        super.configureCompileLog(log);
+    }
+}

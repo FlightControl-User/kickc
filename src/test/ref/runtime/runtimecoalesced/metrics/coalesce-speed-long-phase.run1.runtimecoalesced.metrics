@@ -1,8 +1,0 @@
-program=coalesce-speed-long-phase.c
-mode=runtimecoalesced
-compile.ms=2407
-runtime.wall.ms=12
-runtime.cpu.ns=15625000
-runtime.cpu.ms=15
-runtime.instructions=12112
-runtime.cycles=43449

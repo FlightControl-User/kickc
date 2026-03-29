@@ -15,10 +15,13 @@ import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.TokenSource;
 
 import java.io.File;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -28,8 +31,19 @@ public class Compiler {
 
    private Program program;
 
+   /** JVM bean used for optional per-thread CPU timing of compile phases. */
+   private final ThreadMXBean threadMxBean;
+
    public Compiler(Program program) {
       this.program = program;
+      this.threadMxBean = ManagementFactory.getThreadMXBean();
+      if(this.threadMxBean.isThreadCpuTimeSupported() && !this.threadMxBean.isThreadCpuTimeEnabled()) {
+         try {
+            this.threadMxBean.setThreadCpuTimeEnabled(true);
+         } catch(SecurityException ignored) {
+            // If not permitted, CPU timing gracefully falls back to N/A.
+         }
+      }
    }
 
    /** The number of combinations to test when uplifting variables into registers. */
@@ -198,6 +212,8 @@ public class Compiler {
       KickCParser.FileContext cFileContext = cParser.getParser().file();
 
       if(cParser.iscFilesModified()) {
+         final long compileStartWallNanos = System.nanoTime();
+         final long compileStartCpuNanos = getCurrentThreadCpuNanos();
 
          System.out.println("Compiling   " + FileNameUtils.clickablePath(cFile.toPath()));
 
@@ -216,11 +232,11 @@ public class Compiler {
          Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
          pass0GenerateStatementSequence.generate();
 
-         pass1GenerateSSA();
-         pass2Optimize();
-         pass2UnrollLoops();
-         pass2InlineConstants();
-         pass2FinalizeAllNumbers();
+         runProfiledStep("pass1GenerateSSA", this::pass1GenerateSSA);
+         runProfiledStep("pass2Optimize", this::pass2Optimize);
+         runProfiledStep("pass2UnrollLoops", this::pass2UnrollLoops);
+         runProfiledStep("pass2InlineConstants", this::pass2InlineConstants);
+         runProfiledStep("pass2FinalizeAllNumbers", this::pass2FinalizeAllNumbers);
 
          //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
          //getLog().append(program.prettyControlFlowGraph());
@@ -228,12 +244,44 @@ public class Compiler {
          //getLog().append("SYMBOL TABLE PASS 2");
          //getLog().append(program.getScope().toString(program, null));
 
-         pass3Analysis();
-         pass4RegisterAllocation();
-         pass5GenerateAndOptimizeAsm();
+         runProfiledStep("pass3Analysis", this::pass3Analysis);
+         runProfiledStep("pass4RegisterAllocation", this::pass4RegisterAllocation);
+         runProfiledStep("pass5GenerateAndOptimizeAsm", this::pass5GenerateAndOptimizeAsm);
+         logProfiledStep("compile.total", compileStartWallNanos, compileStartCpuNanos);
          return true;
       }
       return false;
+   }
+
+   private void runProfiledStep(String stepName, Runnable action) {
+      long startWallNanos = System.nanoTime();
+      long startCpuNanos = getCurrentThreadCpuNanos();
+      action.run();
+      logProfiledStep(stepName, startWallNanos, startCpuNanos);
+   }
+
+   private void logProfiledStep(String stepName, long startWallNanos, long startCpuNanos) {
+      if(!getLog().isProfileCompileSteps()) {
+         return;
+      }
+      long wallNanos = System.nanoTime() - startWallNanos;
+      long endCpuNanos = getCurrentThreadCpuNanos();
+      String cpuInfo;
+      if(startCpuNanos >= 0L && endCpuNanos >= 0L) {
+         long cpuNanos = Math.max(0L, endCpuNanos - startCpuNanos);
+         double cpuPct = wallNanos > 0L ? (100.0 * cpuNanos / wallNanos) : 0.0;
+         cpuInfo = String.format(Locale.ENGLISH, "cpu=%8.3f ms cpu/wall=%6.2f%%", cpuNanos / 1_000_000.0, cpuPct);
+      } else {
+         cpuInfo = "cpu=   n/a   ms cpu/wall=   n/a";
+      }
+      getLog().append(String.format(Locale.ENGLISH, "PROFILE %-30s wall=%8.3f ms %s", stepName, wallNanos / 1_000_000.0, cpuInfo));
+   }
+
+   private long getCurrentThreadCpuNanos() {
+      if(threadMxBean.isThreadCpuTimeSupported() && threadMxBean.isThreadCpuTimeEnabled()) {
+         return threadMxBean.getCurrentThreadCpuTime();
+      }
+      return -1L;
    }
 
    private void pass1GenerateSSA() {

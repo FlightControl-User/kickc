@@ -1,8 +1,0 @@
-program=knight-tour.c
-mode=runtimecoalesced
-compile.ms=10556
-runtime.wall.ms=4501
-runtime.cpu.ns=109375000
-runtime.cpu.ms=109
-runtime.instructions=74358
-runtime.cycles=213881

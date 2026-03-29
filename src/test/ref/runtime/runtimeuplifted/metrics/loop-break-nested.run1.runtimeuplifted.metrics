@@ -1,8 +1,0 @@
-program=loop-break-nested.c
-mode=runtimeuplifted
-compile.ms=1013
-runtime.wall.ms=3
-runtime.cpu.ns=15625000
-runtime.cpu.ms=15
-runtime.instructions=7386
-runtime.cycles=23080

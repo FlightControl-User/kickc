@@ -109,6 +109,11 @@ public class CompileLog {
    private boolean verboseLink = false;
 
    /**
+    * Print compile-step profiling (wall/cpu time) for major compiler phases.
+    */
+   private boolean profileCompileSteps = false;
+
+   /**
     * Should the log be output to System.out while being built
     */
    private boolean sysOut = false;
@@ -382,5 +387,13 @@ public class CompileLog {
 
    public boolean isVerboseLink() {
       return verboseLink;
+   }
+
+   public void setProfileCompileSteps(boolean profileCompileSteps) {
+      this.profileCompileSteps = profileCompileSteps;
+   }
+
+   public boolean isProfileCompileSteps() {
+      return profileCompileSteps;
    }
 }

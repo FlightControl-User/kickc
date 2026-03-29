@@ -1,0 +1,39 @@
+
+=== Source Metrics (rt/eightqueens.c) ===
+
+Compile source: rt/eightqueens.c
+
+[Compile metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runs               | 1           | 1           | 1           | 1           
+comp.ms            | 13882       | 12351       | 27721       | 43081       
+comp.zp.max        | n/a         | n/a         | n/a         | n/a         
+comp.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Link metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+link.ms            | 0           | 0           | 0           | 0           
+link.zp.max        | n/a         | n/a         | n/a         | n/a         
+link.zp.bytes      | n/a         | n/a         | n/a         | n/a         
+
+[Runtime metrics - ms]
+measurement        | none        | normal      | coalesced   | uplifted    
+-------------------|-------------|-------------|-------------|-------------
+runtime.exec.runs  | 1           | 1           | 1           | 1           
+runtime.exec.total | 6963        | 5316        | 7854        | 3791        
+runtime.exec.avg   | 6963        | 5316        | 7854        | 3791        
+runtime.exec.std   | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cpu.total  | 78          | 15          | 31          | 46          
+runtime.cpu.avg    | 78          | 15          | 31          | 46          
+runtime.cpu.std    | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.instr.total| 2313688     | 2250974     | 2250974     | 1926078     
+runtime.instr.avg  | 2313688     | 2250974     | 2250974     | 1926078     
+runtime.instr.std  | 0           | 0           | 0           | 0           
+-------------------|-------------|-------------|-------------|-------------
+runtime.cycl.total | 7287146     | 7053315     | 7053315     | 5939987     
+runtime.cycl.avg   | 7287146     | 7053315     | 7053315     | 5939987     
+runtime.cycl.std   | 0           | 0           | 0           | 0           

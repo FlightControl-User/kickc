@@ -1,0 +1,9 @@
+program=rt/loopnest3.c
+mode=runtimecoalesced
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=44
+runtime.cpu.ns=46875000
+runtime.cpu.ms=46
+runtime.instructions=72421
+runtime.cycles=248981

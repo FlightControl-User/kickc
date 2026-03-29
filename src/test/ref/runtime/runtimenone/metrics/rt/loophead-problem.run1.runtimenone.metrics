@@ -1,0 +1,9 @@
+program=rt/loophead-problem.c
+mode=runtimenone
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=4
+runtime.cpu.ns=15625000
+runtime.cpu.ms=15
+runtime.instructions=40
+runtime.cycles=142

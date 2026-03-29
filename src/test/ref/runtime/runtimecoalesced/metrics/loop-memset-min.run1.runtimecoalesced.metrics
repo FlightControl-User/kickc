@@ -1,8 +1,0 @@
-program=loop-memset-min.c
-mode=runtimecoalesced
-compile.ms=618
-runtime.wall.ms=9
-runtime.cpu.ns=15625000
-runtime.cpu.ms=15
-runtime.instructions=9711
-runtime.cycles=30672

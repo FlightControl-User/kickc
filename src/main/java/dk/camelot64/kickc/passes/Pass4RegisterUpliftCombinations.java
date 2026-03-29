@@ -34,7 +34,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          ScopeRef scope,
          Program program,
          OptimisticBound optimisticBound,
-         AllocationSnapshot snapshot
+         AllocationSnapshot snapshot,
+         RegisterUpliftBaselineSnapshot baselineSnapshot
    ) {
       long scopeStartNanos = System.nanoTime();
       RegisterUpliftInstrumentation instrumentation = program.getRegisterUpliftInstrumentation();
@@ -45,7 +46,9 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       // combinations that actually improve on the baseline ZP allocation, which prevents a
       // regression where the best-so-far is set to a combination that is worse than baseline.
       int bestFullScore = Integer.MAX_VALUE;
-      int bestPartialScore = (optimisticBound != null && optimisticBound.getBaselineScore() != null)
+      int bestPartialScore = baselineSnapshot != null
+            ? baselineSnapshot.getBaselineScore()
+            : (optimisticBound != null && optimisticBound.getBaselineScore() != null)
             ? optimisticBound.getBaselineScore()
             : Integer.MAX_VALUE;
       RegisterCombination bestCombination = null;
@@ -54,7 +57,9 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       int totalIterations = combinationIterator.getNumIterations();
       boolean earlyStopped = false;
       // OPT-U10: pre-compute statement-index → loop-depth map once for all combination scoring in this scope
-      Map<Integer, Integer> loopDepthCache = buildStmtLoopDepthCache(program);
+      Map<Integer, Integer> loopDepthCache = baselineSnapshot != null
+            ? baselineSnapshot.getLoopDepthCache()
+            : buildStmtLoopDepthCache(program);
       while(combinationIterator.hasNext() && countCombinations < maxCombinations) {
          countCombinations++;
          instrumentation.recordCombinationTested();
@@ -71,7 +76,12 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
                continue;
             }
          }
-         AttemptResult attemptResult = generateCombinationAsm(combination, program, unknownFragments, scope, snapshot);
+         AttemptResult attemptResult;
+         if(program.isUpliftDeltaMode() && scope != null && !ScopeRef.ROOT.equals(scope) && baselineSnapshot != null) {
+            attemptResult = generateDeltaCombinationAsm(combination, program, unknownFragments, scope, baselineSnapshot, snapshot);
+         } else {
+            attemptResult = generateCombinationAsm(combination, program, unknownFragments, scope, snapshot);
+         }
          instrumentation.addAttemptTimings(
                attemptResult.allocationResetNanos,
                attemptResult.overlapCheckNanos,
@@ -84,7 +94,12 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          }
          // If no clobber - Find value of the resulting allocation
          long scoreStartNanos = System.nanoTime();
-         int combinationScore = getAsmScore(program, loopDepthCache);  // OPT-U10: use cached loop depths
+         int combinationScore;
+         if(program.isUpliftDeltaMode() && scope != null && !ScopeRef.ROOT.equals(scope) && baselineSnapshot != null && attemptResult.getChangedScopes() != null) {
+            combinationScore = getDeltaScore(program, baselineSnapshot, attemptResult.getChangedScopes(), loopDepthCache);
+         } else {
+            combinationScore = getAsmScore(program, loopDepthCache);  // OPT-U10: use cached loop depths
+         }
          instrumentation.addScoreTime(System.nanoTime() - scoreStartNanos);
          instrumentation.recordCombinationAcceptedAndScored();
          acceptedCombinations++;
@@ -318,6 +333,118 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       return AttemptResult.success(allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
    }
 
+   /**
+    * Phase 5: Attempt generate/score with scoped (delta) code generation merged into a baseline ASM.
+    */
+   public static AttemptResult generateDeltaCombinationAsm(
+         RegisterCombination combination,
+         Program program,
+         Set<String> unknownFragments,
+         ScopeRef scope,
+         RegisterUpliftBaselineSnapshot baseline,
+         AllocationSnapshot snapshot) {
+      long allocationResetStartNanos = System.nanoTime();
+      if(snapshot != null) {
+         snapshot.restore(program.getSymbolInfos());
+         program.getRegisterUpliftInstrumentation().recordSnapshotRestoration();
+      } else {
+         new Pass4RegistersFinalize(program).allocate(false, false);
+      }
+      long allocationResetNanos = System.nanoTime() - allocationResetStartNanos;
+
+      combination.allocate(program);
+      Set<ScopeRef> changedScopes = getAffectedScopes(program, scope);
+
+      long overlapCheckStartNanos = System.nanoTime();
+      boolean overlapping = isAllocationOverlapping(program, changedScopes);
+      long overlapCheckNanos = System.nanoTime() - overlapCheckStartNanos;
+      if(overlapping) {
+         if(program.getLog().isVerboseUplift()) {
+            program.getLog().append("Uplift attempt [" + scope + "] overlapping allocation: " + combination.toString());
+         }
+         return AttemptResult.rejected(RejectionReason.OVERLAP, allocationResetNanos, overlapCheckNanos, 0L, 0L, 0L, changedScopes);
+      }
+
+      long localPrecheckStartNanos = System.nanoTime();
+      if(hasLocalConflictPrecheckFailure(program, scope)) {
+         long localPrecheckNanos = System.nanoTime() - localPrecheckStartNanos;
+         if(program.getLog().isVerboseUplift()) {
+            program.getLog().append("Uplift attempt [" + scope + "] local-precheck allocation: " + combination.toString());
+         }
+         return AttemptResult.rejected(RejectionReason.LOCAL_PRECHECK, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, 0L, 0L, changedScopes);
+      }
+      long localPrecheckNanos = System.nanoTime() - localPrecheckStartNanos;
+
+      long codeGenerationStartNanos = System.nanoTime();
+      long codeGenerationNanos;
+      try {
+         program.clearPhiTransitions();
+         Pass4CodeGeneration codeGeneration = new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing());
+         AsmProgram deltaAsm = codeGeneration.generateDelta(program.getAsmExportLibraryName(), changedScopes);
+         mergeBaselineWithDelta(program, baseline.getBaselineAsm(), deltaAsm, changedScopes);
+         codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;
+      } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
+         codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;
+         unknownFragments.add(e.getFragmentSignature());
+         if(program.getLog().isVerboseUplift()) {
+            program.getLog().append("Uplift attempt [" + scope + "] missing fragment " + e.getFragmentSignature() + " allocation: " + combination.toString());
+         }
+         return AttemptResult.rejected(RejectionReason.MISSING_FRAGMENT, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, 0L, changedScopes);
+      }
+
+      long clobberCheckStartNanos = System.nanoTime();
+      boolean hasClobberProblem = new Pass4AssertNoCpuClobber(program).hasClobberProblemInScopes(changedScopes, false);
+      long clobberCheckNanos = System.nanoTime() - clobberCheckStartNanos;
+      if(hasClobberProblem) {
+         if(program.getLog().isVerboseUplift()) {
+            program.getLog().append("Uplift attempt [" + scope + "] clobber allocation: " + combination.toString());
+         }
+         return AttemptResult.rejected(RejectionReason.CLOBBER, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos, changedScopes);
+      }
+
+      return AttemptResult.success(allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos, changedScopes);
+   }
+
+   private static void mergeBaselineWithDelta(
+         Program program,
+         AsmProgram baselineAsm,
+         AsmProgram deltaAsm,
+         Set<ScopeRef> changedScopes) {
+      AsmProgram merged = new AsmProgram(program.getTargetCpu());
+      List<AsmChunk> mergedChunks = merged.getChunks();
+
+      Set<String> changedScopeLabels = new LinkedHashSet<>();
+      for(ScopeRef changedScope : changedScopes) {
+         changedScopeLabels.add(changedScope.getFullName());
+      }
+
+      Map<String, List<AsmChunk>> deltaByScope = new LinkedHashMap<>();
+      for(AsmChunk deltaChunk : deltaAsm.getChunks()) {
+         deltaByScope.computeIfAbsent(deltaChunk.getScopeLabel(), k -> new ArrayList<>()).add(deltaChunk);
+      }
+
+      Set<String> insertedChangedScopes = new LinkedHashSet<>();
+      for(AsmChunk baselineChunk : baselineAsm.getChunks()) {
+         String baselineScope = baselineChunk.getScopeLabel();
+         if(changedScopeLabels.contains(baselineScope)) {
+            if(!insertedChangedScopes.contains(baselineScope)) {
+               List<AsmChunk> replacements = deltaByScope.get(baselineScope);
+               if(replacements != null && !replacements.isEmpty()) {
+                  mergedChunks.addAll(replacements);
+               } else {
+                  // Graceful fallback: keep baseline if a changed scope was not present in delta output.
+                  mergedChunks.add(baselineChunk);
+               }
+               insertedChangedScopes.add(baselineScope);
+            }
+         } else {
+            mergedChunks.add(baselineChunk);
+         }
+      }
+
+      program.setAsm(merged);
+   }
+
    private static Set<ScopeRef> getAffectedScopes(Program program, ScopeRef scope) {
       if(scope == null || ScopeRef.ROOT.equals(scope)) {
          return Collections.emptySet();
@@ -409,6 +536,36 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
    static int getAsmScore(Program program, Map<Integer, Integer> loopDepthCache) {
       int score = 0;
       for(AsmChunk asmChunk : program.getAsm().getChunks()) {
+         double cycles = asmChunk.getCycles();
+         if(cycles > 0) {
+            Integer statementIdx = asmChunk.getStatementIdx();
+            int depth = (statementIdx != null) ? loopDepthCache.getOrDefault(statementIdx, 1) : 1;
+            score += cycles * Math.pow(10, depth);
+         }
+      }
+      return score;
+   }
+
+   static int getDeltaScore(
+         Program program,
+         RegisterUpliftBaselineSnapshot baseline,
+         Set<ScopeRef> changedScopes,
+         Map<Integer, Integer> loopDepthCache) {
+      int newDelta = getAsmScoreForScopes(program.getAsm(), changedScopes, loopDepthCache);
+      int oldDelta = getAsmScoreForScopes(baseline.getBaselineAsm(), changedScopes, loopDepthCache);
+      return baseline.getBaselineScore() + (newDelta - oldDelta);
+   }
+
+   private static int getAsmScoreForScopes(AsmProgram asm, Set<ScopeRef> scopes, Map<Integer, Integer> loopDepthCache) {
+      Set<String> scopeLabels = new LinkedHashSet<>();
+      for(ScopeRef scope : scopes) {
+         scopeLabels.add(scope.getFullName());
+      }
+      int score = 0;
+      for(AsmChunk asmChunk : asm.getChunks()) {
+         if(!scopeLabels.contains(asmChunk.getScopeLabel())) {
+            continue;
+         }
          double cycles = asmChunk.getCycles();
          if(cycles > 0) {
             Integer statementIdx = asmChunk.getStatementIdx();
@@ -538,6 +695,11 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
    public void performUplift(int maxCombinations) {
       // Test uplift combinations to find the best one.
       Set<String> unknownFragments = new LinkedHashSet<>();
+      Map<Integer, Integer> loopDepthCache = buildStmtLoopDepthCache(getProgram());
+      int baselineScore = getAsmScore(getProgram(), loopDepthCache);
+      RegisterUpliftBaselineSnapshot baselineSnapshot = new RegisterUpliftBaselineSnapshot(getProgram().getAsm(), baselineScore, loopDepthCache);
+      getProgram().getLog().append("Uplift baseline captured");
+      getProgram().getLog().append("Uplift baseline score: " + baselineScore);
       List<RegisterUpliftScope> registerUpliftScopes = getProgram().getRegisterUpliftProgram().getRegisterUpliftScopes();
       for(RegisterUpliftScope upliftScope : registerUpliftScopes) {
          OptimisticBound optimisticBound = createOptimisticBound(upliftScope, getProgram(), unknownFragments);
@@ -565,7 +727,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
                upliftScope.getScopeRef(),
                getProgram(),
                optimisticBound,
-               snapshot);
+               snapshot,
+               baselineSnapshot);
       }
 
       if(unknownFragments.size() > 0) {
@@ -685,15 +848,17 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
    public static class AttemptResult {
       private final boolean success;
       private final RejectionReason rejectionReason;
+      private final Set<ScopeRef> changedScopes;
       private final long allocationResetNanos;
       private final long overlapCheckNanos;
       private final long localPrecheckNanos;
       private final long codeGenerationNanos;
       private final long clobberCheckNanos;
 
-      private AttemptResult(boolean success, RejectionReason rejectionReason, long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
+      private AttemptResult(boolean success, RejectionReason rejectionReason, Set<ScopeRef> changedScopes, long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
          this.success = success;
          this.rejectionReason = rejectionReason;
+         this.changedScopes = changedScopes;
          this.allocationResetNanos = allocationResetNanos;
          this.overlapCheckNanos = overlapCheckNanos;
          this.localPrecheckNanos = localPrecheckNanos;
@@ -702,15 +867,27 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       }
 
       private static AttemptResult success(long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
-         return new AttemptResult(true, null, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
+         return success(allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos, null);
+      }
+
+      private static AttemptResult success(long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos, Set<ScopeRef> changedScopes) {
+         return new AttemptResult(true, null, changedScopes, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
       }
 
       private static AttemptResult rejected(RejectionReason rejectionReason, long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos) {
-         return new AttemptResult(false, rejectionReason, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
+         return rejected(rejectionReason, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos, null);
+      }
+
+      private static AttemptResult rejected(RejectionReason rejectionReason, long allocationResetNanos, long overlapCheckNanos, long localPrecheckNanos, long codeGenerationNanos, long clobberCheckNanos, Set<ScopeRef> changedScopes) {
+         return new AttemptResult(false, rejectionReason, changedScopes, allocationResetNanos, overlapCheckNanos, localPrecheckNanos, codeGenerationNanos, clobberCheckNanos);
       }
 
       public boolean isSuccess() {
          return success;
+      }
+
+      public Set<ScopeRef> getChangedScopes() {
+         return changedScopes;
       }
    }
 

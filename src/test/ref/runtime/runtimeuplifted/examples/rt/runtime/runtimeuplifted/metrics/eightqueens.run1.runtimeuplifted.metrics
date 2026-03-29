@@ -1,8 +1,0 @@
-program=examples/rt/eightqueens.c
-mode=runtimeuplifted
-compile.ms=11101
-runtime.wall.ms=20804
-runtime.cpu.ns=1390625000
-runtime.cpu.ms=1390
-runtime.instructions=1926077
-runtime.cycles=5902199

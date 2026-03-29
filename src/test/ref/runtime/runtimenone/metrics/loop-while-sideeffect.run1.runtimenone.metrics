@@ -1,8 +1,0 @@
-program=loop-while-sideeffect.c
-mode=runtimenone
-compile.ms=874
-runtime.wall.ms=0
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=12
-runtime.cycles=39

@@ -1,8 +1,0 @@
-program=loopsplit.c
-mode=runtimeuplifted
-compile.ms=561
-runtime.wall.ms=0
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=701
-runtime.cycles=1659

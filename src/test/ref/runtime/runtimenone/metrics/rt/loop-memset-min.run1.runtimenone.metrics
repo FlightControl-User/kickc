@@ -1,0 +1,9 @@
+program=rt/loop-memset-min.c
+mode=runtimenone
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=7
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=9711
+runtime.cycles=30672

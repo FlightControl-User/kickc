@@ -573,6 +573,24 @@ This is the expected behaviour the first time a new test runs — copy the gener
 `src/test/ref/` to create references, and trim the `runtime.output` file down to the
 relevant symbols before saving it as `runtime.watch`.
 
+### 8.2.1 Expected result contract (none/normal/coalesced/uplifted)
+
+For runtime stress programs used to compare allocator/optimizer behavior (for example
+coalesce/uplift stress tests), the correctness contract is:
+
+1. The program must run successfully in all runtime suites:
+   `TestRuntimeNone`, `TestRuntimeNormal`, `TestRuntimeCoalesced`, `TestRuntimeUplifted`,
+   and therefore also in `TestRuntimeAllOnce` / `TestRuntimeAllFive`.
+2. The generated runtime result content must be identical for all modes.
+   In current runtime tests this means byte-for-byte equal generated `.runtime.result`
+   content for the same source program.
+3. Differences in compile/runtime metrics are allowed and expected.
+   Metrics (`.runtime.metrics`, `*.stats.txt`) are informational and are not a
+   correctness failure by themselves.
+
+In short: **same result data across all modes = pass**.  Optimization mode differences are
+treated as performance observations, not semantic differences.
+
 ### 8.3 Enabling the instruction trace in a test
 
 ```java

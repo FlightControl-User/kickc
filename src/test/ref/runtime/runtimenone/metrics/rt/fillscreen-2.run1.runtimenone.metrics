@@ -1,0 +1,9 @@
+program=rt/fillscreen-2.c
+mode=runtimenone
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=28
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=16943
+runtime.cycles=49136

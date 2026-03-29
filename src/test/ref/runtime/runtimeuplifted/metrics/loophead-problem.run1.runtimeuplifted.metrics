@@ -1,8 +1,0 @@
-program=loophead-problem.c
-mode=runtimeuplifted
-compile.ms=1073
-runtime.wall.ms=0
-runtime.cpu.ns=0
-runtime.cpu.ms=0
-runtime.instructions=29
-runtime.cycles=93

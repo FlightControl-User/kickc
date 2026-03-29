@@ -1,0 +1,9 @@
+program=rt/eightqueens.c
+mode=runtimecoalesced
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=7854
+runtime.cpu.ns=31250000
+runtime.cpu.ms=31
+runtime.instructions=2250974
+runtime.cycles=7053315

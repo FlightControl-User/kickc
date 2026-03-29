@@ -1,0 +1,9 @@
+program=rt/coalesce-zp-near-limit.c
+mode=runtimenone
+compile.zp.max.register=n/a
+compile.zp.root.bytes=n/a
+runtime.wall.ms=2
+runtime.cpu.ns=0
+runtime.cpu.ms=0
+runtime.instructions=4245
+runtime.cycles=13879
