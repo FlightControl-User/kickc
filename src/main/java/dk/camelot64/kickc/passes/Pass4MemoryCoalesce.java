@@ -288,7 +288,6 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
         // OPT-6A + OPT-6B: Fragment-availability check.
         // hasClobberProblem() is intentionally omitted — it is always false for
         // memory-allocated variables (every variable hits the isMem() early-continue
-        // in Pass4AssertNoCpuClobber).  See COALESCE_ANALYSIS.md §3 OPT-6A.
         // OPT-6B: when changedScopes is non-empty a scope filter is set on the code
         // generator so that only the affected procedures are (re-)generated.
         try {
