@@ -20,12 +20,23 @@ public class LinkProcedure {
             private final String type;
             private final String register;
             private final int size;
+            /** Object-relative ZP address — set when register="ZP", otherwise null. */
+            private final Integer zpAddr;
+            /** Symbolic memory label — set when register="MEM", otherwise null. */
+            private final String memRef;
 
-            public AbiBinding(String name, String type, String register, int size) {
+            public AbiBinding(String name, String type, String register, int size, Integer zpAddr, String memRef) {
                 this.name = name;
                 this.type = type;
                 this.register = register;
                 this.size = size;
+                this.zpAddr = zpAddr;
+                this.memRef = memRef;
+            }
+
+            /** Convenience constructor for CPU-register bindings (no zpAddr/memRef). */
+            public AbiBinding(String name, String type, String register, int size) {
+                this(name, type, register, size, null, null);
             }
 
             public String getName() {
@@ -42,6 +53,16 @@ public class LinkProcedure {
 
             public int getSize() {
                 return size;
+            }
+
+            /** Returns the object-relative ZP address, or null if this is not a ZP binding. */
+            public Integer getZpAddr() {
+                return zpAddr;
+            }
+
+            /** Returns the symbolic memory label, or null if this is not a MEM binding. */
+            public String getMemRef() {
+                return memRef;
             }
         }
 

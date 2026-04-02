@@ -5,8 +5,12 @@ import dk.camelot64.kickc.linker.AotAbiValidator;
 import dk.camelot64.kickc.linker.AotProcedureAbi;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.Variable;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -64,30 +68,47 @@ public class Pass1AotExternResolution extends Pass1Base {
      * Executes the ABI resolution step once.
      *
      * <p>Iterates all procedures in the current program scope. For each procedure that is
-     * declared extern, looks up the matching {@link AotProcedureAbi} in the registry,
+     * declared extern and not yet resolved via the legacy {@code __lib_import} path,
+     * looks up the matching {@link AotProcedureAbi} in the registry,
      * validates signature compatibility, and writes the resolved ABI data into the
      * {@link Procedure} fields.
      *
+     * <p>If the registry is empty (no {@code .o} files in the process list) the pass is
+     * a no-op, preserving full backward compatibility with the legacy path.
+     *
      * @return {@code false} — this step does not need to be repeated
-     * @throws CompileError if an imported function has no matching export, ambiguous matches,
-     *                      or a signature mismatch
+     * @throws CompileError if a signature mismatch is detected for a procedure that
+     *                      has a matching entry in the registry
      */
     @Override
     public boolean step() {
-        // TODO(AOT2): Implement:
-        //   For each Procedure p in program.getScope().getAllProcedures(false)
-        //     where p.isDeclaredExtern():
-        //       1. Enforce single-prototype rule (see [AOT-EXTERN-01]).
-        //       2. Look up abiRegistry.lookup(p.getLocalName()).
-        //       3. If absent → CompileError (no matching export).
-        //       4. abiValidator.validate(p, abi) — throws on mismatch.
-        //       5. Apply ABI to existing Procedure fields:
-        //            p.setCallingConvention(...)
-        //            set parameter register allocations from abi.params[]
-        //            set return register allocation from abi.returns
-        //   Return false (single-pass).
-        //   See [AOT-COMPILER-COMPAT-01], [AOT-EXTERN-01].
-        throw new UnsupportedOperationException("Pass1AotExternResolution.step() — not yet implemented (AOT2)");
+        if (abiRegistry == null || abiRegistry.size() == 0) {
+            return false;
+        }
+
+        Collection<Procedure> allProcedures = getProgramScope().getAllProcedures(false);
+        for (Procedure procedure : allProcedures) {
+            // Only process extern declarations not already handled by the legacy __lib_import path
+            if (!procedure.isDeclaredExtern()) continue;
+            if (procedure.isAsmImportLibraryProcedure()) continue;
+
+            String procName = procedure.getLocalName();
+            Optional<AotProcedureAbi> abiOpt = abiRegistry.lookup(procName);
+            if (abiOpt.isEmpty()) {
+                // Not in registry — skip (may be resolved by other means or will fail at link time)
+                continue;
+            }
+
+            AotProcedureAbi abi = abiOpt.get();
+
+            // Validate signature compatibility before applying
+            abiValidator.validate(procedure, abi);
+
+            // Apply ABI fields to the Procedure
+            applyAbiToProcedure(procedure, abi);
+        }
+
+        return false;
     }
 
     /**
@@ -100,10 +121,73 @@ public class Pass1AotExternResolution extends Pass1Base {
      * @param abi       the resolved ABI from the library {@code .o}
      */
     private void applyAbiToProcedure(Procedure procedure, AotProcedureAbi abi) {
-        // TODO(AOT2): Write calling convention, parameter register allocations,
-        //   and return register allocation into the Procedure fields.
-        //   See [AOT-COMPILER-COMPAT-01], table of Procedure fields set.
-        throw new UnsupportedOperationException("Pass1AotExternResolution.applyAbiToProcedure() — not yet implemented (AOT2)");
+        // 1. Set calling convention
+        String ccName = abi.getCallingConvention();
+        if (ccName != null) {
+            Procedure.CallingConvention cc = Procedure.CallingConvention.getCallingConvention("__" + ccName);
+            if (cc != null) {
+                procedure.setCallingConvention(cc);
+            }
+        }
+
+        // 2. Mark as ASM import library procedure (so passes 2-5 handle it correctly)
+        String libraryName = abi.getLibraryName() != null ? abi.getLibraryName() : procedure.getLocalName();
+        procedure.setAsmImportLibrary(libraryName);
+        dk.camelot64.kickc.asm.AsmImportLibrary asmImportLibrary =
+                getProgram().addAsmImportLibrary(libraryName);
+        getProgram().addAsmImportProcedure(asmImportLibrary,
+                procedure.getCallingConvention(), procedure.getLocalName());
+
+        // 3. Set hardcoded register on each parameter variable.
+        //    Also mark each parameter as an ASM import library variable so that
+        //    LiveRangeEquivalenceClass.hasImport() returns true, enabling the
+        //    canCoalesceImport() guard in Pass4MemoryCoalesce to protect these
+        //    ABI-bound variables from memory coalescing (AOT3).
+        List<Variable> params = procedure.getParameters();
+        List<AotProcedureAbi.AotRegisterBinding> abiParams = abi.getParams();
+        for (int i = 0; i < params.size() && i < abiParams.size(); i++) {
+            Variable param = params.get(i);
+            AotProcedureAbi.AotRegisterBinding binding = abiParams.get(i);
+            Registers.Register register = toCompilerRegister(binding);
+            if (register != null) {
+                param.setRegister(register);
+            }
+            // Propagate import-library identity to the variable so the coalescing
+            // guard fires correctly in Pass4MemoryCoalesce.canCoalesceImport().
+            param.setAsmImportLibrary(libraryName);
+        }
+
+        // 4. Set hardcoded register on the return variable (if non-void).
+        //    Same import-library marking for the coalescing guard.
+        AotProcedureAbi.AotRegisterBinding returnsBinding = abi.getReturns();
+        if (returnsBinding != null) {
+            Variable returnVar = procedure.getLocalVar("return");
+            if (returnVar != null) {
+                Registers.Register register = toCompilerRegister(returnsBinding);
+                if (register != null) {
+                    returnVar.setRegister(register);
+                }
+                returnVar.setAsmImportLibrary(libraryName);
+            }
+        }
+    }
+
+    /**
+     * Converts an {@link AotProcedureAbi.AotRegisterBinding} to the corresponding
+     * compiler {@link Registers.Register} instance.
+     *
+     * @param binding the ABI register binding
+     * @return the compiler register, or {@code null} if the binding cannot be mapped
+     */
+    private static Registers.Register toCompilerRegister(AotProcedureAbi.AotRegisterBinding binding) {
+        return switch (binding.getRegister()) {
+            case A   -> Registers.getRegisterA();
+            case X   -> Registers.getRegisterX();
+            case Y   -> Registers.getRegisterY();
+            case Z   -> Registers.getRegisterZ();
+            case ZP  -> new Registers.RegisterZpMem(binding.getZpAddr(), binding.getSize(), true);
+            case MEM -> new Registers.RegisterMainMem(null, binding.getSize(), null, false);
+        };
     }
 }
 

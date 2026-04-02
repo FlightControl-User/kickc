@@ -344,6 +344,11 @@ public class KickC implements Callable<Integer> {
 
          Collections.reverse(processFiles); // Compile from the least dependent to the most dependent.
 
+         // AOT2: Pre-populate the ABI registry from any .o files in the process list.
+         // This must happen after the list is finalized but before the compile loop starts
+         // so that Pass1AotExternResolution can resolve extern declarations.
+         program.setAotAbiRegistry(dk.camelot64.kickc.linker.AotLinker.loadAotLibAbis(processFiles, program));
+
          for (Path processFile : processFiles) {
             if (processFile.toFile().getName().endsWith(".c")) {
 

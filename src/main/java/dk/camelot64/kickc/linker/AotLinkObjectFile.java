@@ -1,11 +1,15 @@
 package dk.camelot64.kickc.linker;
 
+import dk.camelot64.kickc.SourceLoader;
+import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
 
-import javax.json.JsonObject;
+import javax.json.*;
+import javax.json.stream.JsonParsingException;
+import java.io.*;
 import java.nio.file.Path;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.LinkedHashMap;
 
 /**
  * AOT object-file serialiser/deserialiser.
@@ -132,33 +136,111 @@ public class AotLinkObjectFile extends LinkBase {
      * Lightweight compile-time read: loads only the {@code procedures}/{@code abi} sections
      * from the object file and returns the exported ABIs indexed by function name.
      *
-     * <p>Called by {@code KickC.loadAotLibAbis()} before the compile loop to pre-populate
+     * <p>Called by {@code AotLinker.loadAotLibAbis()} before the compile loop to pre-populate
      * the {@link AotAbiRegistry} (see [AOT-DISCOVERY-01]).
      *
      * @return map from unqualified function name to its {@link AotProcedureAbi}; only
      *         exported procedures (with an {@code abi} block) are included
      */
     public Map<String, AotProcedureAbi> parseExportedAbis() {
-        // TODO(AOT1): Read the object file JSON, iterate procedures, parse only those
-        //   with exported=true and an abi block, return the resulting map.
-        //   See [AOT-DISCOVERY-01].
-        throw new UnsupportedOperationException("AotLinkObjectFile.parseExportedAbis() — not yet implemented (AOT1)");
+        Map<String, AotProcedureAbi> result = new LinkedHashMap<>();
+        try {
+            File objectFileFound = SourceLoader.loadFile(objectFile.toFile().toString(), null, null);
+            if (objectFileFound == null) {
+                return result;
+            }
+            JsonObject jsonRoot;
+            try (JsonReader reader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)))) {
+                jsonRoot = reader.readObject();
+            }
+
+            // Read optional library name from the top-level "library" field
+            String libraryName = jsonRoot.getString("library", null);
+
+            JsonObject jsonProcedures = jsonRoot.getJsonObject("procedures");
+            if (jsonProcedures == null) return result;
+
+            for (String procedureName : jsonProcedures.keySet()) {
+                JsonObject jsonProc = jsonProcedures.getJsonObject(procedureName);
+                boolean exported = jsonProc.getBoolean("exported", false);
+                if (!exported) continue;
+                if (!jsonProc.containsKey("abi") || jsonProc.isNull("abi")) continue;
+
+                String callingConvention = jsonProc.getString("calling_convention", null);
+                JsonObject jsonAbi = jsonProc.getJsonObject("abi");
+                AotProcedureAbi abi = parseAotAbi(jsonAbi, callingConvention, libraryName);
+                result.put(procedureName, abi);
+            }
+            return result;
+        } catch (IOException | CompileError | JsonParsingException e) {
+            throw new CompileError("Error reading AOT object file " + objectFile + ": " + e.getMessage());
+        }
     }
 
     /**
      * Reads an {@code abi} JSON object back into an {@link AotProcedureAbi}.
      *
-     * <p>See [AOT-ABI-DESCRIPTOR-01] — Target implementation (planned).
+     * <p>See [AOT-ABI-DESCRIPTOR-01].
      *
-     * @param jsonAbi the {@code abi} JSON object from the procedure record
+     * @param jsonAbi           the {@code abi} JSON object from the procedure record
+     * @param callingConvention the calling convention string from the procedure root (may be null)
+     * @param libraryName       the library name from the .o file's top-level {@code library} field (may be null)
+     * @return the parsed ABI descriptor
+     */
+    public AotProcedureAbi parseAotAbi(JsonObject jsonAbi, String callingConvention, String libraryName) {
+        List<AotProcedureAbi.AotRegisterBinding> params = new ArrayList<>();
+        JsonArray jsonParams = jsonAbi.getJsonArray("params");
+        if (jsonParams != null) {
+            for (int i = 0; i < jsonParams.size(); i++) {
+                params.add(parseAotBinding(jsonParams.getJsonObject(i)));
+            }
+        }
+        AotProcedureAbi.AotRegisterBinding returns = null;
+        if (jsonAbi.containsKey("returns") && !jsonAbi.isNull("returns")) {
+            returns = parseAotBinding(jsonAbi.getJsonObject("returns"));
+        }
+        return new AotProcedureAbi(callingConvention, params, returns, libraryName);
+    }
+
+    /**
+     * Reads an {@code abi} JSON object back into an {@link AotProcedureAbi} (no library name).
+     *
+     * @param jsonAbi           the {@code abi} JSON object from the procedure record
      * @return the parsed ABI descriptor
      */
     public AotProcedureAbi parseAotAbi(JsonObject jsonAbi) {
-        // TODO(AOT1): Parse calling_convention (from procedure root, passed separately),
-        //   params[], and optional returns using the register enum rules.
-        //   ZP bindings require zp_addr; MEM bindings require mem_ref.
-        //   See [AOT-ABI-DESCRIPTOR-01].
-        throw new UnsupportedOperationException("AotLinkObjectFile.parseAotAbi() — not yet implemented (AOT1)");
+        return parseAotAbi(jsonAbi, null, null);
+    }
+
+    /**
+     * Parses a single ABI register binding JSON object into an {@link AotProcedureAbi.AotRegisterBinding}.
+     */
+    private AotProcedureAbi.AotRegisterBinding parseAotBinding(JsonObject jsonBinding) {
+        String name = jsonBinding.getString("name", null);
+        String type = jsonBinding.getString("type", null);
+        String registerStr = jsonBinding.getString("register", null);
+        int size = jsonBinding.getInt("size", 1);
+        AotProcedureAbi.RegisterKind kind = parseRegisterKind(registerStr);
+        Integer zpAddr = jsonBinding.containsKey("zp_addr") ? jsonBinding.getInt("zp_addr") : null;
+        String memRef = jsonBinding.getString("mem_ref", null);
+        return new AotProcedureAbi.AotRegisterBinding(name, type, kind, size, zpAddr, memRef);
+    }
+
+    /**
+     * Maps a JSON {@code register} string to its {@link AotProcedureAbi.RegisterKind} enum value.
+     */
+    private AotProcedureAbi.RegisterKind parseRegisterKind(String registerStr) {
+        if (registerStr == null)
+            throw new CompileError("AOT ABI binding is missing 'register' field");
+        return switch (registerStr.toUpperCase(java.util.Locale.ENGLISH)) {
+            case "A"   -> AotProcedureAbi.RegisterKind.A;
+            case "X"   -> AotProcedureAbi.RegisterKind.X;
+            case "Y"   -> AotProcedureAbi.RegisterKind.Y;
+            case "Z"   -> AotProcedureAbi.RegisterKind.Z;
+            case "ZP"  -> AotProcedureAbi.RegisterKind.ZP;
+            case "MEM" -> AotProcedureAbi.RegisterKind.MEM;
+            default    -> throw new CompileError("Unknown AOT ABI register kind: " + registerStr);
+        };
     }
 
     /**
@@ -166,13 +248,29 @@ public class AotLinkObjectFile extends LinkBase {
      *
      * <p>See [AOT-UNRESOLVED-01].
      *
-     * @return list of unresolved imported-function entries
+     * @return list of unresolved imported-function entries; empty if section is absent
      */
     public List<LinkObjectFile.UnresolvedExtern> parseAotUnresolvedExterns() {
-        // TODO(AOT1): Parse the unresolved_externs JSON array.
-        //   Migration-safe: return empty list if section absent.
-        //   See [AOT-UNRESOLVED-01].
-        throw new UnsupportedOperationException("AotLinkObjectFile.parseAotUnresolvedExterns() — not yet implemented (AOT1)");
+        List<LinkObjectFile.UnresolvedExtern> result = new ArrayList<>();
+        try {
+            File objectFileFound = SourceLoader.loadFile(objectFile.toFile().toString(), null, null);
+            if (objectFileFound == null) return result;
+            JsonObject jsonRoot;
+            try (JsonReader reader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)))) {
+                jsonRoot = reader.readObject();
+            }
+            JsonArray jsonArray = jsonRoot.getJsonArray("unresolved_externs");
+            if (jsonArray == null) return result;
+            for (int i = 0; i < jsonArray.size(); i++) {
+                JsonObject entry = jsonArray.getJsonObject(i);
+                result.add(new LinkObjectFile.UnresolvedExtern(
+                        entry.getString("name"),
+                        entry.getString("type_signature", null)));
+            }
+            return result;
+        } catch (IOException | CompileError | JsonParsingException e) {
+            throw new CompileError("Error reading AOT unresolved externs from " + objectFile + ": " + e.getMessage());
+        }
     }
 
     /**

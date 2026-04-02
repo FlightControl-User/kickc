@@ -7,6 +7,7 @@ import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
+import dk.camelot64.kickc.linker.AotAbiRegistry;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.values.LabelRef;
@@ -246,6 +247,12 @@ public class Program {
      * Defines the asm source to be imported with the defined procedures.
      */
     private Map<String, AsmImportLibrary> asmImportLibraries;
+
+    /**
+     * AOT ABI registry populated by {@code AotLinker.loadAotLibAbis()} before the compile loop.
+     * {@code null} if the AOT discovery phase was not run (legacy build).
+     */
+    private AotAbiRegistry aotAbiRegistry;
 
     /**
      * Defines the asm source to be exported with the defined procedures.
@@ -874,6 +881,23 @@ public class Program {
 
     public void setAsmImportLibraries(Map<String, AsmImportLibrary> asmImports) {
         this.asmImportLibraries = asmImports;
+    }
+
+    /**
+     * Returns the AOT ABI registry pre-populated by {@code AotLinker.loadAotLibAbis()}.
+     * Returns {@code null} if the AOT discovery phase was not run (legacy build path).
+     */
+    public AotAbiRegistry getAotAbiRegistry() {
+        return aotAbiRegistry;
+    }
+
+    /**
+     * Sets the AOT ABI registry.  Called by {@code KickC} before starting the compile loop.
+     *
+     * @param aotAbiRegistry the pre-populated registry; may be {@code null} to disable AOT resolution
+     */
+    public void setAotAbiRegistry(AotAbiRegistry aotAbiRegistry) {
+        this.aotAbiRegistry = aotAbiRegistry;
     }
 
     /**

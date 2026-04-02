@@ -150,9 +150,11 @@ public class AotProcedureAbi {
     private final String callingConvention;
     private final List<AotRegisterBinding> params;
     private final AotRegisterBinding returns;
+    /** Library name read from the {@code .o} file's top-level {@code library} field. May be {@code null}. */
+    private final String libraryName;
 
     /**
-     * Constructs an ABI descriptor.
+     * Constructs an ABI descriptor (no library name).
      *
      * @param callingConvention calling convention string ({@code "varcall"} or {@code "stackcall"})
      * @param params            parameter bindings (in declaration order)
@@ -160,9 +162,23 @@ public class AotProcedureAbi {
      */
     public AotProcedureAbi(String callingConvention, List<AotRegisterBinding> params,
                            AotRegisterBinding returns) {
+        this(callingConvention, params, returns, null);
+    }
+
+    /**
+     * Constructs an ABI descriptor with an explicit library name.
+     *
+     * @param callingConvention calling convention string ({@code "varcall"} or {@code "stackcall"})
+     * @param params            parameter bindings (in declaration order)
+     * @param returns           return binding, or {@code null} for void procedures
+     * @param libraryName       library name from the {@code .o} file's {@code library} field; may be {@code null}
+     */
+    public AotProcedureAbi(String callingConvention, List<AotRegisterBinding> params,
+                           AotRegisterBinding returns, String libraryName) {
         this.callingConvention = callingConvention;
         this.params = Collections.unmodifiableList(new ArrayList<>(params));
         this.returns = returns;
+        this.libraryName = libraryName;
     }
 
     /**
@@ -184,6 +200,14 @@ public class AotProcedureAbi {
      */
     public AotRegisterBinding getReturns() {
         return returns;
+    }
+
+    /**
+     * Returns the library name from the {@code .o} file's {@code library} field, or {@code null}
+     * if the {@code .o} file did not declare a library name.
+     */
+    public String getLibraryName() {
+        return libraryName;
     }
 
     @Override
