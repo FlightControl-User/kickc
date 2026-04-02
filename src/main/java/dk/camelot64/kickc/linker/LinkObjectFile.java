@@ -21,6 +21,26 @@ import java.util.*;
  */
 public class LinkObjectFile extends LinkBase {
 
+    /** Unresolved imported function entry parsed from object-file schema metadata. */
+    public static class UnresolvedExtern {
+
+        private final String name;
+        private final String typeSignature;
+
+        public UnresolvedExtern(String name, String typeSignature) {
+            this.name = name;
+            this.typeSignature = typeSignature;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getTypeSignature() {
+            return typeSignature;
+        }
+    }
+
     /** The path to the object file. */
     private final Path objectFile;
 
@@ -420,6 +440,60 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
+     * Parses unresolved imported-function metadata from the JSON object.
+     *
+     * @return the unresolved imported-function entries in declaration order
+     */
+    public List<UnresolvedExtern> parseUnresolvedExterns() {
+        List<UnresolvedExtern> unresolvedExterns = new ArrayList<>();
+        try {
+            final JsonArray jsonUnresolvedExterns = jsonReadObject.getJsonArray("unresolved_externs");
+            if (jsonUnresolvedExterns == null) {
+                return unresolvedExterns;
+            }
+            for (int i = 0; i < jsonUnresolvedExterns.size(); i++) {
+                final JsonObject jsonUnresolvedExtern = jsonUnresolvedExterns.getJsonObject(i);
+                unresolvedExterns.add(new UnresolvedExtern(
+                        jsonUnresolvedExtern.getString("name"),
+                        jsonUnresolvedExtern.getString("type_signature", null)
+                ));
+            }
+            return unresolvedExterns;
+        } catch (CompileError | JsonParsingException e) {
+            throw new CompileError("Error parsing unresolved externs " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
+        }
+    }
+
+    /**
+     * Parses procedure ABI metadata from the JSON object.
+     */
+    private LinkProcedure.ProcedureAbi parseProcedureAbi(JsonObject jsonAbi) {
+        final String callingConvention = jsonAbi.getString("calling_convention", null);
+        final List<LinkProcedure.ProcedureAbi.AbiBinding> params = new ArrayList<>();
+        final JsonArray jsonParams = jsonAbi.getJsonArray("params");
+        if (jsonParams != null) {
+            for (int i = 0; i < jsonParams.size(); i++) {
+                params.add(parseAbiBinding(jsonParams.getJsonObject(i)));
+            }
+        }
+        final JsonObject jsonReturns = jsonAbi.getJsonObject("returns");
+        final LinkProcedure.ProcedureAbi.AbiBinding returns = jsonReturns == null ? null : parseAbiBinding(jsonReturns);
+        return new LinkProcedure.ProcedureAbi(callingConvention, params, returns);
+    }
+
+    /**
+     * Parses a single ABI register binding from the JSON object.
+     */
+    private LinkProcedure.ProcedureAbi.AbiBinding parseAbiBinding(JsonObject jsonBinding) {
+        return new LinkProcedure.ProcedureAbi.AbiBinding(
+                jsonBinding.getString("name", null),
+                jsonBinding.getString("type", null),
+                jsonBinding.getString("register", null),
+                jsonBinding.getInt("size", 0)
+        );
+    }
+
+    /**
      * Parses the procedures from the JSON object.
      *
      * @param linkLibrary the link library
@@ -445,6 +519,9 @@ public class LinkObjectFile extends LinkBase {
                 linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
                 linkProcedure.setAsmVariables(jsonProcedure.getString("asm_variables", ""));
                 linkProcedure.setAsmEnd(jsonProcedure.getString("asm_end", ""));
+                if (jsonProcedure.containsKey("abi") && !jsonProcedure.isNull("abi")) {
+                    linkProcedure.setAbi(parseProcedureAbi(jsonProcedure.getJsonObject("abi")));
+                }
 
                 procedures.addProcedure(linkProcedure);
             }

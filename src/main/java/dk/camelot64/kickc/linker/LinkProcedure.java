@@ -1,10 +1,72 @@
 package dk.camelot64.kickc.linker;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /**
  * Represents a procedure in the linker.
  * This class manages the attributes and zero-page information for a procedure.
  */
 public class LinkProcedure {
+
+    /** Minimal ABI descriptor parsed from object-file schema metadata. */
+    public static class ProcedureAbi {
+
+        /** Single return/parameter binding in the ABI schema. */
+        public static class AbiBinding {
+
+            private final String name;
+            private final String type;
+            private final String register;
+            private final int size;
+
+            public AbiBinding(String name, String type, String register, int size) {
+                this.name = name;
+                this.type = type;
+                this.register = register;
+                this.size = size;
+            }
+
+            public String getName() {
+                return name;
+            }
+
+            public String getType() {
+                return type;
+            }
+
+            public String getRegister() {
+                return register;
+            }
+
+            public int getSize() {
+                return size;
+            }
+        }
+
+        private final String callingConvention;
+        private final List<AbiBinding> params;
+        private final AbiBinding returns;
+
+        public ProcedureAbi(String callingConvention, List<AbiBinding> params, AbiBinding returns) {
+            this.callingConvention = callingConvention;
+            this.params = Collections.unmodifiableList(new ArrayList<>(params));
+            this.returns = returns;
+        }
+
+        public String getCallingConvention() {
+            return callingConvention;
+        }
+
+        public List<AbiBinding> getParams() {
+            return params;
+        }
+
+        public AbiBinding getReturns() {
+            return returns;
+        }
+    }
 
     /** The name of the procedure. */
     private final String linkProcedureName;
@@ -38,6 +100,9 @@ public class LinkProcedure {
 
     /** Indicates whether the procedure is called. */
     private boolean called;
+
+    /** Optional ABI metadata parsed from the object-file schema. */
+    private ProcedureAbi abi;
 
     /**
      * Constructs a new LinkProcedure instance with the specified name, library name, and export status.
@@ -241,6 +306,33 @@ public class LinkProcedure {
      */
     public boolean isCalled() {
         return called;
+    }
+
+    /**
+     * Checks whether the procedure has ABI metadata.
+     *
+     * @return true if ABI metadata exists, false otherwise
+     */
+    public boolean hasAbi() {
+        return abi != null;
+    }
+
+    /**
+     * Gets the ABI metadata for the procedure.
+     *
+     * @return the ABI metadata or null if absent
+     */
+    public ProcedureAbi getAbi() {
+        return abi;
+    }
+
+    /**
+     * Sets the ABI metadata for the procedure.
+     *
+     * @param abi the ABI metadata
+     */
+    public void setAbi(ProcedureAbi abi) {
+        this.abi = abi;
     }
 
     /**
