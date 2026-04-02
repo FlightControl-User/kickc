@@ -64,7 +64,7 @@ The work is split as follows:
 2. **AOT link time**
    - Load all `.o` files.
    - Allocate final zero-page addresses.
-   - Map library-relative ABI ZP slots to real ZP addresses.
+   - Remap ABI ZP addresses alongside `local.fields[]` ZP bindings using the unified old→new ZP mapping.
    - Stitch the frozen assembly into the final program.
 
 The linker does **not** recompile procedures. It remains responsible for numerical ZP
@@ -91,7 +91,7 @@ following top-level sections:
 | `asm_upstart` | Global upstart directives |
 | `zp_reserved` | ZP addresses that must not be reused |
 | `call_graph` | Caller → callee edges for ZP lifetime sharing |
-| `globals` | ASM for global variables and constants |
+| `globals` | Global variable bindings (`fields[]`) and ASM chunks |
 | `procedures` | One entry per procedure (see [AOT-FORMAT-02]) |
 | `resources` | Auxiliary files (ASM includes, etc.) |
 | `unresolved_externs` | Imported functions this module requires but does not define (see [AOT-UNRESOLVED-01]) |
@@ -107,6 +107,77 @@ Policy for ABI object compatibility:
 - during migration, legacy-compatible fields may still be present
 - legacy-oriented `.o` sections are removed gradually as migration steps land
 
+### Complete `.o` File Example
+
+```json
+{
+  "target_platform": { "platform": "c64", "cpu": "mos6502x" },
+  "library": "calc",
+  "asm_upstart": "   .segmentdef Code\n   .segmentdef Data\n",
+  "zp_reserved": [0, 1],
+  "call_graph": {
+    "plus": [],
+    "add_internal": []
+  },
+  "globals": {
+    "fields": [
+      { "name": "screen_ptr", "type": "pbu", "register": "ZP",  "zp_addr": 2, "size": 2 },
+      { "name": "color_flag", "type": "vbu", "register": "MEM", "mem_ref": "color_flag", "size": 1 }
+    ],
+    "asm_begin": "  .segment Code\n",
+    "asm_constants": "",
+    "asm_variables": "  .label screen_ptr = 2\n",
+    "asm_end": ""
+  },
+  "procedures": {
+    "plus": {
+      "calling_convention": "varcall",
+      "exported": true,
+      "asm_begin": "plus: {\n",
+      "asm_constants": "",
+      "asm_variables": "  .label plus__b = 6\n",
+      "asm_end": "  txa\n  clc\n  adc plus__b\n  rts\n}\n",
+      "abi": {
+        "params": [
+          { "name": "a", "type": "vbu", "register": "X",  "size": 1 },
+          { "name": "b", "type": "vbu", "register": "ZP", "zp_addr": 6, "size": 1 }
+        ],
+        "returns": { "type": "vbu", "register": "A", "size": 1 }
+      },
+      "local": {
+        "fields": [
+          { "name": "c", "type": "vbu", "register": "ZP", "zp_addr": 7, "size": 1 }
+        ]
+      }
+    },
+    "add_internal": {
+      "calling_convention": "varcall",
+      "exported": false,
+      "asm_begin": "add_internal: {\n",
+      "asm_constants": "",
+      "asm_variables": "  .label add_internal__tmp = 7\n",
+      "asm_end": "  clc\n  adc add_internal__tmp\n  rts\n}\n",
+      "local": {
+        "fields": [
+          { "name": "tmp", "type": "vbu", "register": "ZP", "zp_addr": 7, "size": 1 }
+        ]
+      }
+    }
+  },
+  "resources": [],
+  "unresolved_externs": [
+    { "name": "cbm_clear", "type_signature": "vvo()"          },
+    { "name": "cbm_plot",  "type_signature": "vvo(vbu,vbu,vbu)" }
+  ]
+}
+```
+
+Notes on the example:
+- `plus` is exported: `abi` is required and present; `local.fields[]` lists the same ZP binding used internally.
+- `add_internal` is not exported: no `abi`; only `local.fields[]` for its internal ZP variable.
+- `globals.fields[]` uses the same binding structure as `local.fields[]`.
+- `unresolved_externs` records imported functions this module depends on but does not define.
+
 ---
 
 ## [AOT-FORMAT-02] Per-Procedure ASM Record
@@ -115,14 +186,20 @@ Each entry in the `procedures` map contains:
 
 | Field | Content |
 |---|---|
-| `zp` | Procedure-local ZP variables and their symbolic offsets |
+| `calling_convention` | `"varcall"` or `"stackcall"` — placed at procedure root (not inside `abi`) |
 | `exported` | Boolean — whether this procedure is part of the public ABI |
 | `interrupt` | Optional interrupt type flag |
 | `asm_begin` | ASM chunks before the constants block |
 | `asm_constants` | Compile-time constant declarations |
 | `asm_variables` | ZP variable label declarations |
 | `asm_end` | Body and epilogue ASM |
-| `abi` | ABI descriptor — present only when `exported` is true (see [AOT-ABI-DESCRIPTOR-01]) |
+| `abi` | ABI interface descriptor (see [AOT-ABI-DESCRIPTOR-01]). **Required** when `exported=true`; may be present as optional metadata when `exported=false` |
+| `local` | Procedure-internal allocated fields — an object with a `fields[]` binding array using the same fields as `abi.params` (`name`, `type`, `register`, `size`, `zp_addr`, `mem_ref`); not part of the public ABI |
+
+Rules:
+- If `exported=true`, `abi` **must** be present.
+- If `exported=false`, `abi` may be present as optional metadata but is not required.
+- `local.fields[]` is a JSON array of binding objects. The same binding fields as `abi.params` are used; `register=ZP` bindings carry `zp_addr` and are subject to the unified linker ZP remap.
 
 ZP variable references inside `asm_*` fields are symbolic names. The linker rewrites
 them to concrete addresses during ZP allocation.
@@ -135,64 +212,26 @@ them to concrete addresses during ZP allocation.
 Procedures that are never live at the same time (non-overlapping call paths) may share
 ZP addresses. This remains the only global optimisation the AOT linker performs.
 
-Important distinction:
-- procedure-local/internal ZP storage is represented numerically in `zp.zp_fields`
-  as `[address, size, hardcoded]`
-- exported-call ABI bindings are represented separately in the `abi` block as symbolic
-  bindings such as `A`, `X`, `Y`, `Z`, `zp(1)`, `zp(2)`
+Important: ABI ZP bindings and procedure-local bindings share the same numeric
+object-relative address space and the same linker remap logic:
+
+- procedure-local bindings are represented as a `local.fields[]` binding array, using the same
+  binding fields as `abi.params` (`name`, `type`, `register`, `size`, `zp_addr`, `mem_ref`)
+- ABI ZP bindings use `register=ZP` with a `zp_addr` field carrying the object-relative
+  numeric ZP address — the same address space used by `local.fields[]` ZP bindings
+
+Both are remapped by the existing old→new ZP address mapping that the linker applies to
+procedure ZP fields. No separate relative-slot numbering scheme (`zp(1)`, `zp(2)`, ...) is used.
 
 So the ABI-first work does **not** invent ZP relocation from scratch. It builds on the
 existing numeric ZP relocation model already used by the linker, and adds an explicit,
 machine-readable ABI layer for exported procedures.
 
-In the revised ABI model, exported library procedures may expose ABI ZP bindings that are
-**relative slots**, not final machine addresses. Those relative slots always start at `1`
-inside the library ABI description.
-
-Example:
-- callee ABI says parameter `a` is in `zp(1)`
-- callee ABI says parameter `b` is in `zp(2)`
-- `AotLinker.mapAbiRelativeZpSlots()` later maps `zp(1)` and `zp(2)` onto the actual
-  allocated zero-page addresses using the existing AOT ZP allocation logic
-
-This keeps the ABI stable while still letting the linker assign real ZP numbers.
-
 In other words:
-- `zp_fields` = internal/local numeric ZP placement used by procedure bodies and linker allocation
-- `abi.params[].register` / `abi.returns.register` = public calling-interface binding used by
-  compile-time imported-function resolution and link-time ABI validation
-
-```plantuml
-@startuml AOT-DIAG-01
-hide stereotype
-skinparam defaultFontName Arial
-skinparam shadowing false
-skinparam ArrowColor #555555
-skinparam rectangle {
-    BackgroundColor<<proc>> #FFD966
-    BorderColor<<proc>>     #C8A000
-    FontColor<<proc>>       #333333
-    RoundCorner<<proc>>     8
-    BackgroundColor<<data>> #C5E0B3
-    BorderColor<<data>>     #548235
-    FontColor<<data>>       #333333
-    RoundCorner<<data>>     2
-}
-
-rectangle "Load all .o files"                               <<proc>> as a1
-rectangle "Build unified call graph"                        <<proc>> as a2
-rectangle "Assign final ZP addresses\n(sharing where safe)" <<proc>> as a3
-rectangle "Map ABI-relative ZP slots\nto final addresses"   <<proc>> as a4
-rectangle "Concatenate ASM chunks"                          <<proc>> as a5
-rectangle "Linked output program"                           <<data>> as a6
-
-a1 --> a2
-a2 --> a3
-a3 --> a4
-a4 --> a5
-a5 ..> a6 : produce
-@enduml
-```
+- `local.fields[]` = procedure-internal binding list; ZP entries are remapped by the linker
+- `abi.params[].register` / `abi.returns.register` = public calling-interface register binding
+- when `register=ZP`, `zp_addr` holds the numeric ZP address subject to the same linker remap as `local.fields[]` ZP bindings
+- `MEM` bindings carry a `mem_ref` symbolic label and are **not** numerically remapped by the linker; KickAssembler resolves them
 
 ---
 
@@ -242,40 +281,6 @@ If there is:
 - **more than one matching exported function** → ambiguity error
 - **exactly one match** → use that ABI
 
-```plantuml
-@startuml AOT-DIAG-02
-hide stereotype
-skinparam defaultFontName Arial
-skinparam shadowing false
-skinparam ArrowColor #555555
-skinparam rectangle {
-    BackgroundColor<<data>> #C5E0B3
-    BorderColor<<data>>     #548235
-    FontColor<<data>>       #333333
-    RoundCorner<<data>>     2
-    BackgroundColor<<proc>> #B3D9FF
-    BorderColor<<proc>>     #5B9BD5
-    FontColor<<proc>>       #333333
-    RoundCorner<<proc>>     8
-}
-
-rectangle "Library .o\n(frozen ASM + ABI descriptor)"   <<data>> as l1
-rectangle "Consumer source\n(generated .i header)"      <<data>> as l2
-rectangle "Resolve imported function\nby unqualified name" <<proc>> as l3
-rectangle "Read callee ABI"                              <<proc>> as l4
-rectangle "Emit call using\ncallee register ABI"        <<proc>> as l5
-rectangle "Linker maps relative\nABI ZP slots"          <<proc>> as l6
-rectangle "Linked output program"                        <<data>> as l7
-
-l1 --> l3 : supply ABI
-l2 --> l3 : declare call
-l3 --> l4
-l4 --> l5
-l5 --> l6
-l6 ..> l7 : produce
-@enduml
-```
-
 ---
 
 ## [AOT-FRAGMENT-01] Register Accommodation During Consumer Compilation
@@ -289,38 +294,60 @@ try to place arguments and return handling directly in the ABI-required location
 | Binding kind | Preferred handling |
 |---|---|
 | `A`, `X`, `Y`, `Z` | Emit the call using those concrete CPU registers |
-| `zp(n)` | Treat as library-relative ABI ZP slot; final number assigned by `AotLinker` |
-| hard-coded main memory | Only when explicitly part of the ABI model |
+| `ZP` (with `zp_addr`) | ABI ZP binding; remapped by the unified linker ZP remap alongside `local.fields[]` ZP bindings |
+| `MEM` (with `mem_ref`) | Symbolic main-memory label; resolved by KickAssembler, not numerically remapped |
 
 This means the compiler should **accommodate** the ABI, not wait for a late linker repair pass.
 
 **Target implementation (planned):** `Pass4RegisterUpliftPotentialInitialize` should gain a
 `findAotAbiRegister()` method that searches for variables belonging to AOT-resolved imported
 procedures and returns the ABI-preferred CPU register (`A`, `X`, `Y`, `Z`). ZP-based ABI
-bindings are left to the linker. A `mapAbiStringToRegister()` helper should map ABI string
-representation to concrete `Registers.Register*` instances.
+bindings (`register=ZP`) are remapped by the linker using the unified old→new ZP address mapping.
+A `mapAbiStringToRegister()` helper should map the `register` enum value to concrete
+`Registers.Register*` instances.
 
 Current baseline note:
 - pass4 already considers imported procedures to some degree through existing declaration-driven
   register constraints and live-range handling (`isAsmImportLibraryProcedure()` path), but this
   is sourced from current header/directive declarations, not from compile-time `.o` ABI discovery.
-- CS2/CS3 extend this by using `.o` ABI metadata as the authority for imported call shaping.
+- AOT2/AOT3 extend this by using `.o` ABI metadata as the authority for imported call shaping.
 
 ---
 
 ## [AOT-ABI-DESCRIPTOR-01] ABI Descriptor in Library `.o`
 
-Each exported procedure's record gains an `abi` sub-object written by
-`AotLinkObjectFile.addProcedure()` and modelled by `AotProcedureAbi`.
+Each procedure's record gains:
+- a `calling_convention` field at the **procedure root** (not inside `abi`)
+- an `abi` sub-object for exported interface bindings, written by
+  `AotLinkObjectFile.addProcedure()` and modelled by `AotProcedureAbi`
+
+The **procedure root** fields relevant to ABI:
+- **`calling_convention`**: `"varcall"` or `"stackcall"`, from `Procedure.CallingConvention.getName()`
+- **`exported`**: boolean, controls whether `abi` is required
 
 The `abi` encodes:
-- **`calling_convention`**: `"varcall"` or `"stackcall"`, from `Procedure.CallingConvention.getName()`
-- **`params`**: list of `{ name, type, register, size }` — one per procedure parameter
-- **`returns`**: `{ type, register, size }` — null/absent for void procedures
+- **`params`**: list of `{ name, type, register, size [, zp_addr | mem_ref] }` — one per procedure parameter
+- **`returns`**: `{ type, register, size [, zp_addr | mem_ref] }` — absent for void procedures
 
-The `register` field uses a concrete, unambiguous representation:
-- `"A"`, `"X"`, `"Y"`, `"Z"` for CPU registers
-- `"zp(1)"`, `"zp(2)"`, ... for **library-relative ABI ZP slots**
+### Register Enum and Binding Rules
+
+The `register` field uses the following enumerated values:
+
+| Value | Meaning | Required extra field |
+|---|---|---|
+| `"A"` | CPU A register | none |
+| `"X"` | CPU X register | none |
+| `"Y"` | CPU Y register | none |
+| `"Z"` | CPU Z register (65CE02 / 45GS02) | none |
+| `"ZP"` | Zero-page variable | `zp_addr` (numeric, object-relative) |
+| `"MEM"` | Main-memory variable | `mem_ref` (symbolic label string) |
+
+Binding rules:
+- `register=ZP` **requires** `zp_addr` — a numeric, object-relative ZP address subject to linker remap.
+- `register=MEM` **requires** `mem_ref` — a symbolic label string. `mem_ref` is **never** numerically remapped; KickAssembler resolves it at assembly time.
+- `register=A/X/Y/Z` — no extra field.
+
+### Size and Type Fields
 
 The `size` field records the number of bytes occupied by the binding:
 - `1` for single-byte registers (`A`, `X`, `Y`, `Z`) and 1-byte ZP variables
@@ -330,65 +357,55 @@ The `size` field records the number of bytes occupied by the binding:
 The `type` field uses the established `AsmFragmentBindings.getTypePrefix()` encoding
 (e.g. `"vbu"` = unsigned byte, `"vwu"` = unsigned word, `"pbu"` = pointer to unsigned
 byte). The `size` field is always consistent with the type but is recorded explicitly
-so the linker can perform ZP slot allocation without re-deriving type sizes.
+so the linker can perform ZP allocation without re-deriving type sizes.
 
-For AOT libraries, ZP ABI numbers always start at `1`. They are **not** final machine ZP
-addresses. `AotLinker` maps them later using normal AOT ZP allocation.
+### Unified Numeric ZP Representation
 
-### Existing Numeric ZP Relocation vs ABI Strings
+Both ABI ZP bindings (`register=ZP`, `zp_addr`) and procedure-local bindings in `local.fields[]`
+use the same numeric object-relative address space. The linker applies the same old→new remap
+to both. No separate relative-slot numbering scheme is used.
 
-This is the easiest place to misunderstand the design.
-
-The current/prototype `.o` approach already carries relocatable numeric ZP information in
-`zp_fields`. Example shape:
+`local` is an object with a `fields[]` binding array using the same fields as `abi.params`. Example:
 
 ```json
-"zp_fields": {
-  "a": [24, 1, false],
-  "b": [25, 1, false]
+"local": {
+  "fields": [
+    { "name": "b", "type": "vbu", "register": "ZP", "zp_addr": 6, "size": 1 }
+  ]
 }
 ```
 
-Those numeric values are **not** the final linked machine addresses of the program. They are
-the object-file/local ZP positions that the linker may remap during final allocation.
+These are object-file-local ZP positions, not final machine addresses.
 
-The `abi` block adds a second representation for the exported interface, for example:
-
-```json
-"params": [
-  { "name": "a", "register": "zp(1)", "size": 1 },
-  { "name": "b", "register": "zp(2)", "size": 1 }
-]
-```
-
-So the real delta of the ABI-first approach is:
-1. keep numeric ZP relocation for internal procedure state
-2. add symbolic ABI bindings for exported parameters/returns
-3. let compile-time imported-function resolution use the ABI layer
-4. let final linking still perform numeric ZP allocation/remapping underneath
+Full procedure record example:
 
 ```json
+"calling_convention": "varcall",
+"exported": true,
 "abi": {
-  "calling_convention": "varcall",
   "params": [
     { "name": "a", "type": "vbu", "register": "X", "size": 1 },
-    { "name": "b", "type": "vbu", "register": "zp(1)", "size": 1 }
+    { "name": "b", "type": "vbu", "register": "ZP", "zp_addr": 6, "size": 1 }
   ],
   "returns": { "type": "vbu", "register": "A", "size": 1 }
+},
+"local": {
+  "fields": [
+    { "name": "b",   "type": "vbu", "register": "ZP", "zp_addr": 6, "size": 1 },
+    { "name": "tmp", "type": "vbu", "register": "ZP", "zp_addr": 7, "size": 1 }
+  ]
 }
 ```
 
-Because the `abi` block encodes calling convention alongside register bindings, no KickC
-annotation is required in the consumer header. See [AOT-EXTERN-01].
+Because `calling_convention` is at the procedure root and register bindings come from the
+`.o`, no KickC annotation is required in the consumer header. See [AOT-EXTERN-01].
 
 **Target implementation (planned):**
-- `AotLinkObjectFile.jsonProcedureAotAbi()` writes the `abi` JSON block for exported procedures.
-- `AotLinkObjectFile.getAotRegisterString()` converts register allocations to the stable
-  ABI string representation, using a relative ZP slot map (`zpSlotMap`) for `zp(n)` encoding.
+- `AotLinkObjectFile.jsonProcedureAotAbi()` writes the `abi` JSON block and `calling_convention` at procedure root.
+- `AotLinkObjectFile.getAotRegisterBinding()` converts register allocations to the `register` enum plus optional `zp_addr` or `mem_ref` fields.
 - `AotLinkObjectFile.getRegisterSize()` extracts the byte size from `Registers.Register`.
 - `AotLinkObjectFile.parseAotAbi()` reads the `abi` JSON back into an `AotProcedureAbi`.
-- `AotProcedureAbi.AotRegisterBinding` has a `setRegister()` method for linker-side rewriting
-  of relative ZP slots to final addresses.
+- `AotProcedureAbi.AotRegisterBinding` stores `register`, optional `zp_addr` (int), and optional `mem_ref` (String).
 
 ### Struct and Array Parameters
 
@@ -411,7 +428,7 @@ Current baseline note:
   (`__lib_import` / `#pragma lib_import` / generated `.p`) and therefore knows function
   signatures/calling declarations at compile time.
 - it does not yet preload ABI metadata from `.o` files before compiling consumers.
-- CS2 introduces compile-time `.o` ABI discovery to replace declaration-driven authority.
+- AOT2 introduces compile-time `.o` ABI discovery to replace declaration-driven authority.
 
 ### Mechanism
 
@@ -473,6 +490,60 @@ should perform all three checks and throw `CompileError` on mismatch. It should 
 
 ---
 
+## [AOT-COMPILER-COMPAT-01] No Deep Compiler Changes Required
+
+The ABI-first import path requires **no changes** to pass2, pass3, pass4, pass5, the
+fragment system, or any other part of the compiler beyond the two entry-point steps
+described in [AOT-DISCOVERY-01] and [AOT-ABI-VALIDATION-01].
+
+### Why This Works
+
+The compiler already has a complete flag model for imported/external procedures. Passes
+2–5 already read and respect these flags when they encounter an `isAsmImportLibraryProcedure()`
+procedure. The only missing piece in the old model was that those flags were populated from
+the generated `.p` header. In the ABI-first model they are populated from the `.o` ABI
+instead.
+
+The handoff is entirely contained in `Pass1AotExternResolution`:
+
+1. **Pass0** (`Pass0GenerateStatementSequence`) parses the consumer source (including the
+   `.i` header) and creates `Procedure` objects for every visible declaration. Imported
+   procedures arrive with `isDeclaredExtern()` set by the normal C parsing rules.
+
+2. **Pass1AotExternResolution** then looks up the matching `AotProcedureAbi` from
+   `AotAbiRegistry` and **writes the existing `Procedure` fields** from the ABI data:
+
+   | Procedure field set | Source |
+   |---|---|
+   | `setCallingConvention()` | `calling_convention` at procedure root in `.o` |
+   | parameter register allocations | `abi.params[].register` + `zp_addr` / `mem_ref` |
+   | return register allocation | `abi.returns.register` + `zp_addr` / `mem_ref` |
+   | `setDeclaredExtern(true)` | already set by pass0 from the `.i` declaration |
+   | `isAsmImportLibraryProcedure()` | already true for any extern declaration |
+
+3. After pass1 completes, the `Procedure` object is indistinguishable — from the perspective
+   of pass2 onwards — from a procedure that was annotated via the old `.p` / `__lib_import`
+   path. **Passes 2–5 see only a correctly-flagged imported procedure and behave exactly as
+   they always have.**
+
+### Scope of New Code
+
+The new code introduced by the ABI-first path is confined to:
+
+| Component | What it does |
+|---|---|
+| `KickC.loadAotLibAbis()` | Scans process list for `.o`, calls `parseExportedAbis()`, fills `AotAbiRegistry` |
+| `AotAbiRegistry` | Thin `Map<String, AotProcedureAbi>` with `register()` and `lookup()` |
+| `AotLinkObjectFile.parseExportedAbis()` | Lightweight read of `procedures`/`abi` sections only |
+| `Pass1AotExternResolution` | Resolves declarations → ABI, validates, writes existing `Procedure` fields |
+| `AotAbiValidator` | Checks param count / types / return type / calling convention |
+
+Everything else — the SSA construction in pass2, live-range analysis in pass3, register
+uplift and coalescing in pass4, code generation in pass5, and the entire fragment system —
+is unchanged.
+
+---
+
 ## [AOT-UNRESOLVED-01] Consumer `.o` Unresolved Imported-Function Recording
 
 The consumer's `.o` file must record which imported functions it requires but does not
@@ -509,9 +580,9 @@ Missing or ambiguous resolutions are link-time errors.
 | `AotLinkObjectFile` | **planned** (read) | AOT path reader for unresolved imported-function entries |
 | `AotLinker` | **planned** | `validateUnresolvedExterns()` step runs after all `.o` files are loaded |
 
-> **Note:** CS1 groundwork is now implemented in the current `Link*` baseline path:
+> **Note:** AOT1 groundwork is now implemented in the current `Link*` baseline path:
 > `LinkObjectFile` writes/reads `unresolved_externs` and parses procedure `abi` metadata.
-> The remaining gap is CS4 linker-side cross-object validation and enforcement.
+> The remaining gap is AOT4 linker-side cross-object validation and enforcement.
 
 ---
 
@@ -519,19 +590,24 @@ Missing or ambiguous resolutions are link-time errors.
 
 The codebase already supports global variable export/import through
 `isAsmExportLibraryGlobal()` / `isAsmImportLibraryGlobal()` on `Variable`. The `.o`
-format already records global ZP variables in the `globals.zp.zp_fields` section.
+format records global variables in `globals.fields[]` — a binding array using the
+same fields as `local.fields[]` (`name`, `type`, `register`, `size`, `zp_addr`, `mem_ref`).
 
 In the revised AOT model, exported global variables do **not** need a separate ABI
 descriptor. Their ZP placement is handled by the existing `AotLinker` ZP allocation
-logic, the same as today.
+logic, the same as today. `ZP` bindings in `globals.fields[]` are subject to the same
+old→new remap applied to procedure `local.fields[]` ZP bindings.
 
 Consumer-side global imports continue to work through `extern` variable declarations.
-The linker resolves them by label name against the globals section of library `.o` files.
+The linker resolves them by label name against the `globals.fields[]` binding list in
+library `.o` files.
 
-No new format changes are required for global variables; the existing `.o` structure
-is sufficient. However, the compile-time resolution (see [AOT-DISCOVERY-01])
-should also support global variable name lookup when the consumer has `extern` global
-declarations.
+No structural changes are required to the `asm_begin` / `asm_constants` / `asm_variables` /
+`asm_end` fields inside `globals`; only the variable binding list key changes from the
+legacy `zp.zp_fields` object to the `fields[]` binding array.
+
+The compile-time resolution (see [AOT-DISCOVERY-01]) should also support global variable
+name lookup against `globals.fields[]` when the consumer has `extern` global declarations.
 
 ---
 
@@ -560,7 +636,7 @@ The revised link phase focuses on **mapping** and **composition**, not call-site
 1. Load all `.o` files.
 2. Parse procedures, globals, call graph, resources, and ABI metadata.
 3. Allocate final ZP addresses using the existing call-graph-aware AOT logic.
-4. Map relative ABI ZP slots from exported/imported library procedures onto the final ZP addresses.
+4. Remap ABI ZP addresses (`register=ZP`, `zp_addr`) using the same old→new mapping applied to `local.fields[]` ZP bindings. `MEM` bindings (`mem_ref`) are not remapped.
 5. Validate that all unresolved imported functions are satisfied.
 6. Stitch the frozen assembly chunks into the final output program.
 
@@ -569,40 +645,6 @@ The preferred strategy does **not** require a general `resolveCallSiteAbi()` mar
 Supplying an entire library `.o` to the build is therefore compatible with selective linking:
 the `.o` acts as the ABI/source container, while the final linked output still only includes
 the referenced exports and the procedures they reach through the call graph.
-
-```plantuml
-@startuml AOT-DIAG-03
-hide stereotype
-skinparam defaultFontName Arial
-skinparam shadowing false
-skinparam ArrowColor #555555
-skinparam rectangle {
-    BackgroundColor<<proc>> #B3D9FF
-    BorderColor<<proc>>     #5B9BD5
-    FontColor<<proc>>       #333333
-    RoundCorner<<proc>>     8
-    BackgroundColor<<data>> #C5E0B3
-    BorderColor<<data>>     #548235
-    FontColor<<data>>       #333333
-    RoundCorner<<data>>     2
-}
-
-rectangle "Load AOT .o files"                           <<proc>> as r1
-rectangle "Read ABI + call graph + ASM"                 <<proc>> as r2
-rectangle "Allocate final ZP addresses"                 <<proc>> as r3
-rectangle "Map relative ABI ZP slots\nto final ZP"      <<proc>> as r4
-rectangle "Validate unresolved\nimported functions"      <<proc>> as r5
-rectangle "Concatenate ASM"                             <<proc>> as r6
-rectangle "Fully linked program"                        <<data>> as r7
-
-r1 --> r2
-r2 --> r3
-r3 --> r4
-r4 --> r5
-r5 --> r6
-r6 ..> r7 : produce
-@enduml
-```
 
 ---
 
@@ -738,10 +780,10 @@ final numerical ZP mapping.
 ### `var_model mem` Interaction
 
 When a procedure's parameters are allocated to main memory (not ZP), the ABI descriptor uses
-`mem(...)` bindings. The relative-slot renumbering (`zp(1)`, `zp(2)`, ...) performed by
-`AotLinker` does **not** apply to `mem` bindings — main-memory addresses are always absolute.
-This is intentional: `mem` bindings are used for large data or when ZP is exhausted, and
-their addresses are fixed at library compile time.
+`register=MEM` with a `mem_ref` symbolic label string. `MEM` bindings are **never** numerically
+remapped by the linker — there is no `zp_addr` field on a `MEM` binding. KickAssembler
+resolves `mem_ref` labels at assembly time. This is intentional: `mem` bindings are used for
+large data or when ZP is exhausted, and their addresses are fixed at library compile time.
 
 ---
 
@@ -807,7 +849,7 @@ This section is validated against the current Java sources:
 What is present now:
 - `LinkObjectFile.generateObjectFile()` writes the current `.o` sections:
   `target_platform`, `library`, `asm_upstart`, `zp_reserved`, `call_graph`, `globals`, `procedures`, `resources`.
-- `LinkObjectFile` now writes CS1 ABI-first schema sections in the existing `Link*` path:
+- `LinkObjectFile` now writes AOT1 ABI-first schema sections in the existing `Link*` path:
   - per-exported-procedure `abi` block
   - top-level `unresolved_externs` array
 - `LinkObjectFile` now parses those sections via `parseAotAbi()` and
@@ -819,8 +861,8 @@ What is present now:
 - `KickC` compiles `.c` to `.o`, then links object files; library prototype generation is still
   `AsmExportLibrary.writePrototypes()` (`.p` path).
 - Current/prototype AOT object shape already distinguishes two ZP views:
-  - numeric/internal relocation in `zp_fields`
-  - symbolic/exported ABI bindings such as `zp(1)` in `abi`
+  - numeric/internal relocation in `zp_fields` (now `local.fields[]` binding array in revised schema)
+  - numeric/exported ABI ZP bindings using `register=ZP` + `zp_addr` in `abi`
 
 What is not present yet (despite earlier draft claims):
 - No `Aot*` linker classes currently exist in source (`AotLinkObjectFile`, `AotLinker`,
@@ -837,7 +879,7 @@ What is not present yet (despite earlier draft claims):
 The remaining work is split into small change sets that can land independently.
 Each set includes explicit exit criteria and tests.
 
-#### CS0 - Policy lock and decommission target
+#### AOT0 - Policy lock and decommission target
 
 Scope:
 - Lock policy that ABI-capable `.o` is AOT-linker-only at end-state.
@@ -850,13 +892,16 @@ Exit criteria:
 Tests:
 - None (documentation-only gate).
 
-#### CS1 - Object schema groundwork (`abi` + `unresolved_externs` write/read)
+#### AOT1 - Object schema groundwork (`abi` + `unresolved_externs` write/read)
 
 Scope:
 - Extend object model (`LinkObjectFile`/`LinkProcedure` or `Aot*` equivalent) with:
-  - procedure `abi` descriptor
+  - procedure `calling_convention` at root (not inside `abi`)
+  - procedure `abi` descriptor with `register` enum (`A`|`X`|`Y`|`Z`|`ZP`|`MEM`) and payload rules
+  - procedure `local` section replacing the old `zp` section: an object with a `fields[]` binding array using the same fields as `abi.params`
   - top-level `unresolved_externs`
-- Implement round-trip parse/write for both sections.
+- Validate binding payload rules: `ZP` requires `zp_addr` (numeric); `MEM` requires `mem_ref` (symbolic).
+- Implement round-trip parse/write for all sections.
 - Keep legacy fields only as required during migration window.
 
 Exit criteria:
@@ -864,8 +909,13 @@ Exit criteria:
 - Migration compatibility behavior is explicit, with a removal plan for legacy-only fields.
 
 Tests:
-- JSON round-trip test for exported procedure ABI.
+- JSON round-trip test for exported procedure ABI (`calling_convention` at root, `register` enum, `zp_addr`, `mem_ref`).
 - JSON round-trip test for unresolved imported-function entries.
+- Assert `exported=true` requires `abi` to be present.
+- Assert non-exported procedure may include optional `abi` or omit it.
+- Assert void procedure omits `returns`.
+- Assert `register=ZP` binding has `zp_addr` and no `mem_ref`.
+- Assert `register=MEM` binding has `mem_ref` and no numeric address field.
 - Transitional compatibility test(s) only for the supported migration window.
 - Fixture integration begins from `src/test/kc/aotlinker/` (starting with
   `src/test/kc/aotlinker/test1-export-2-functions/`).
@@ -873,7 +923,7 @@ Tests:
 Implementation note (current progress):
 - Parser-level validation coverage is implemented in `TestAotObjectSchema`.
 
-#### CS2 - Compile-time ABI discovery and imported-function resolution
+#### AOT2 - Compile-time ABI discovery and imported-function resolution
 
 Scope:
 - Add compile-time ABI registry loaded from `.o` inputs before compile loop.
@@ -893,7 +943,7 @@ Tests:
 - Compile-pass fixture: multi-source consumer+library case from
   `src/test/kc/aotlinker/test1-export-2-functions/`.
 
-#### CS3 - Pass4 ABI accommodation (register uplift + coalescing guards)
+#### AOT3 - Pass4 ABI accommodation (register uplift + coalescing guards)
 
 Scope:
 - Integrate ABI-preferred register hints into uplift selection for imported function calls.
@@ -910,25 +960,27 @@ Tests:
 - Include ABI call-shape assertions derived from
   `src/test/kc/aotlinker/test1-export-2-functions/` variants.
 
-#### CS4 - Link-time ABI mapping and unresolved imported-function validation
+#### AOT4 - Link-time ABI mapping and unresolved imported-function validation
 
 Scope:
 - Add linker validation over `unresolved_externs` across all loaded objects.
-- Add relative ABI ZP slot mapping (`zp(1..n)` -> final allocated ZP addresses).
-- Keep global allocation algorithm unchanged except for ABI mapping integration point.
+- Apply unified old→new ZP address remap to ABI `zp_addr` fields alongside `local.fields[]` ZP bindings, reusing the existing proven linker ZP allocation path.
+- `MEM` bindings (`mem_ref`) are not remapped — pass through to KickAssembler as-is.
+- Keep global allocation algorithm unchanged except for ABI remap integration point.
 
 Exit criteria:
 - Linker fails on missing/ambiguous unresolved imported functions.
-- Linked output rewrites relative ABI ZP slots deterministically.
+- Linked output rewrites ABI ZP addresses deterministically using the unified remap.
 
 Tests:
 - Link-fail: unresolved imported function missing.
 - Link-fail: unresolved imported function ambiguous.
-- Link-pass: resolved imported function with expected mapped ZP references in output ASM.
+- Link-pass: remapped ABI `zp_addr` appears correctly in linked ASM output.
+- Link-pass: `MEM` binding `mem_ref` passes through unchanged to linked ASM.
 - Link-pass fixture coverage from `src/test/kc/aotlinker/` to validate multi-object
-  selective inclusion and ABI ZP remapping.
+  selective inclusion and ABI ZP address remapping.
 
-#### CS5 - Transition artifacts: `.i` plain-prototype generation and dual-path support
+#### AOT5 - Transition artifacts: `.i` plain-prototype generation and dual-path support
 
 Scope:
 - Wire automatic `.i` generation for export-library builds (plain prototypes, no binding annotations).
@@ -945,7 +997,7 @@ Tests:
 - End-to-end fixture: `src/test/kc/aotlinker/test1-export-2-functions/` using
   generated `.i` and multiple source files.
 
-#### CS6 - Deprecation and removal phases
+#### AOT6 - Deprecation and removal phases
 
 Scope:
 - Emit warnings on old `__lib_import()`/`.p`-only workflows (phase 2).
@@ -968,13 +1020,13 @@ introduced together with each change set.
 
 | Change Set | Automatable Tests | Test Harness / Location |
 |---|---|---|
-| CS0 | Fixture structure validation (folders, `.c`, `.i`, `deploy_model.h`, per-variant `.m`) | `TestAotLinkerSources` + `src/test/kc/aotlinker/*` |
-| CS1 | Object schema round-trip (`abi`, `unresolved_externs`), migration-window parse compatibility | Add dedicated linker/object tests (eg. `TestAotObjectSchema`) under `src/test/java/dk/camelot64/kickc/test/` |
-| CS2 | Compile-time negative diagnostics: missing export, ambiguous export, signature mismatch; positive compile with generated `.i` | `TestProgramsFast` / new focused AOT compile tests + fixtures in `src/test/kc/aotlinker/` |
-| CS3 | ASM golden checks for ABI-preferred register use and coalescing safety | `TestPrograms` compare-output flow (`.asm`/`.log`) + AOT fixture variants |
-| CS4 | Link integration pass/fail: unresolved imported function missing/ambiguous, deterministic ABI ZP mapping, selective inclusion | AOT integration tests using multi-source `.m` fixtures (`TestAotLinker` harness) |
-| CS5 | Generated `.i` presence/content checks, dual-path transition checks (`.i` preferred, `.p` still transitional) | `TestAotLinkerSources` + new header-content tests (eg. `TestAotHeaderGeneration`) |
-| CS6 | Deprecation warning assertions, removal compile-fail assertions, legacy-link-path rejection for ABI `.o` | New removal-phase tests (eg. `TestAotDeprecation`, `TestAotRemoval`) |
+| AOT0 | Fixture structure validation (folders, `.c`, `.i`, `deploy_model.h`, per-variant `.m`) | `TestAotLinkerSources` + `src/test/kc/aotlinker/*` |
+| AOT1 | Object schema round-trip (`abi`, `unresolved_externs`), migration-window parse compatibility | Add dedicated linker/object tests (eg. `TestAotObjectSchema`) under `src/test/java/dk/camelot64/kickc/test/` |
+| AOT2 | Compile-time negative diagnostics: missing export, ambiguous export, signature mismatch; positive compile with generated `.i` | `TestProgramsFast` / new focused AOT compile tests + fixtures in `src/test/kc/aotlinker/` |
+| AOT3 | ASM golden checks for ABI-preferred register use and coalescing safety | `TestPrograms` compare-output flow (`.asm`/`.log`) + AOT fixture variants |
+| AOT4 | Link integration pass/fail: unresolved imported function missing/ambiguous, deterministic ABI ZP mapping, selective inclusion | AOT integration tests using multi-source `.m` fixtures (`TestAotLinker` harness) |
+| AOT5 | Generated `.i` presence/content checks, dual-path transition checks (`.i` preferred, `.p` still transitional) | `TestAotLinkerSources` + new header-content tests (eg. `TestAotHeaderGeneration`) |
+| AOT6 | Deprecation warning assertions, removal compile-fail assertions, legacy-link-path rejection for ABI `.o` | New removal-phase tests (eg. `TestAotDeprecation`, `TestAotRemoval`) |
 
 ### AOT Fixture Coverage Policy
 
@@ -994,7 +1046,7 @@ entry point for `.m`-driven AOT fixture execution.
 The sequence below is strict: complete each phase and pass its listed test gate before
 starting code changes for the next phase.
 
-#### Phase CS0 - Policy lock and migration guardrails
+#### Phase AOT0 - Policy lock and migration guardrails
 
 Implementation checklist:
 - [ ] Record final policy lock in this document: ABI `.o` is AOT-linker-only end-state.
@@ -1002,24 +1054,28 @@ Implementation checklist:
 - [ ] Record legacy decommission target (directives, `.p`, legacy linker path).
 - [ ] Freeze naming direction for upcoming classes (`AotLink*` target naming vs transitional `Link*`).
 
-Test gate (must pass before CS1):
+Test gate (must pass before AOT1):
 - [ ] `TestAotLinkerSources` passes for all expected fixture files and variant `.m` files.
 
-#### Phase CS1 - Object schema groundwork (`abi` + `unresolved_externs`)
+#### Phase AOT1 - Object schema groundwork (`abi` + `unresolved_externs`)
 
 Implementation checklist:
-- [ ] Write per-procedure `abi` block into object JSON for exported procedures.
+- [ ] Write `calling_convention` at procedure root (not inside `abi`).
+- [ ] Write per-procedure `abi` block for exported procedures using `register` enum (`A`|`X`|`Y`|`Z`|`ZP`|`MEM`).
+- [ ] Write `local` section (replacing `zp`) as an object with a `fields[]` JSON array of bindings using the same fields as `abi.params`.
 - [ ] Write top-level `unresolved_externs` array into object JSON.
-- [ ] Parse per-procedure `abi` into linker-side procedure model.
+- [ ] Parse per-procedure `calling_convention` from procedure root.
+- [ ] Parse per-procedure `abi` with `register` enum and optional `zp_addr` / `mem_ref` payload fields.
+- [ ] Parse `local.fields[]` binding array; validate `register=ZP` has `zp_addr` and `register=MEM` has `mem_ref`.
 - [ ] Parse `unresolved_externs` with migration-safe missing-section behavior.
 - [ ] Ensure schema additions do not break existing non-AOT object parsing during migration.
 
-Test gate (must pass before CS2):
+Test gate (must pass before AOT2):
 - [ ] Object schema parser tests pass (`TestAotObjectSchema`).
 - [ ] AOT fixture source/header sanity tests still pass (`TestAotLinkerSources`).
 - [ ] Header hygiene tests still pass (`TestAotHeaderGeneration`).
 
-#### Phase CS2 - Compile-time ABI discovery and imported-function resolution
+#### Phase AOT2 - Compile-time ABI discovery and imported-function resolution
 
 Implementation checklist:
 - [ ] Add compile-time `.o` ABI loading before compile loop.
@@ -1029,14 +1085,14 @@ Implementation checklist:
 - [ ] Emit deterministic diagnostics for missing and ambiguous exports.
 - [ ] Enforce duplicate imported-function prototype rule in ABI-first path.
 
-Test gate (must pass before CS3):
+Test gate (must pass before AOT3):
 - [ ] Compile-fail test: missing export.
 - [ ] Compile-fail test: ambiguous export.
 - [ ] Compile-fail test: signature mismatch.
 - [ ] Compile-pass test: generated `.i` + `.o` multi-source fixture compiles.
 - [ ] Existing fast compile suites remain green.
 
-#### Phase CS3 - ABI-aware pass4 accommodation
+#### Phase AOT3 - ABI-aware pass4 accommodation
 
 Implementation checklist:
 - [ ] Integrate ABI-preferred register hints in uplift candidate selection.
@@ -1044,26 +1100,27 @@ Implementation checklist:
 - [ ] Keep fallback path when ideal ABI placement is not possible.
 - [ ] Ensure non-imported code paths are unaffected.
 
-Test gate (must pass before CS4):
+Test gate (must pass before AOT4):
 - [ ] ASM golden assertions for ABI-constrained imported calls across fixture variants.
 - [ ] Regression tests for uplift/coalescing remain green.
 - [ ] No unexpected ASM diffs in non-AOT baseline tests.
 
-#### Phase CS4 - Link-time ABI mapping and unresolved imported-function validation
+#### Phase AOT4 - Link-time ABI mapping and unresolved imported-function validation
 
 Implementation checklist:
 - [ ] Validate `unresolved_externs` against loaded exports at link time.
-- [ ] Implement deterministic mapping from relative ABI `zp(n)` slots to final ZP addresses.
-- [ ] Reuse existing proven call-graph/ZP allocation/stitching logic where applicable.
+- [ ] Apply unified old→new ZP address remap to ABI `zp_addr` fields alongside `local.fields[]` ZP bindings, reusing the existing linker ZP allocation/remap path.
+- [ ] Confirm `MEM` bindings (`mem_ref`) are passed through unchanged — no numeric remap.
 - [ ] Preserve selective inclusion behavior when a full library `.o` is supplied.
 
-Test gate (must pass before CS5):
+Test gate (must pass before AOT5):
 - [ ] Link-fail: unresolved imported function missing.
 - [ ] Link-fail: unresolved imported function ambiguous.
-- [ ] Link-pass: mapped ABI `zp(n)` appears correctly in linked ASM output.
+- [ ] Link-pass: remapped ABI `zp_addr` appears correctly in linked ASM output.
+- [ ] Link-pass: `MEM` `mem_ref` passes through to linked ASM unchanged.
 - [ ] Multi-object fixture link tests pass via `TestAotLinker` harness structure.
 
-#### Phase CS5 - `.i` generation wiring and transition operation
+#### Phase AOT5 - `.i` generation wiring and transition operation
 
 Implementation checklist:
 - [ ] Wire automatic `.i` emission after pass5 for export-library builds.
@@ -1071,13 +1128,13 @@ Implementation checklist:
 - [ ] Ensure generated `.i` content remains plain/annotation-free.
 - [ ] Ensure ABI-first consumer path works with `lib.o + lib.i` without legacy directives.
 
-Test gate (must pass before CS6):
+Test gate (must pass before AOT6):
 - [ ] Generated `.i` presence tests pass for all fixture libraries.
 - [ ] Generated `.i` content quality tests pass (plain prototypes, no annotations).
 - [ ] End-to-end compile+link fixture pass without `.p` include.
 - [ ] Legacy compatibility test with `.p` still passes during transition window.
 
-#### Phase CS6 - Deprecation and full legacy removal
+#### Phase AOT6 - Deprecation and full legacy removal
 
 Implementation checklist:
 - [ ] Emit deprecation warnings for old `__lib_import()` / `.p` workflows (phase 2).
@@ -1107,12 +1164,14 @@ Final release gate (must pass for completion):
   cases; the design goal is to accommodate the callee ABI as far as possible.
 - Stack-call procedures still require careful handling; the revised document primarily targets
   the existing register- and ZP-oriented AOT flow.
-- `mem(...)` bindings in the ABI are always absolute addresses and are not subject to
-  relative-slot renumbering. See [AOT-VAR-MODEL-01].
+- `MEM` bindings in the ABI carry a `mem_ref` symbolic label and are never numerically remapped
+  by the linker. KickAssembler resolves `mem_ref` labels at assembly time. See [AOT-VAR-MODEL-01].
 - Struct-by-value parameters are recorded in the ABI as their flattened register/ZP bindings,
   not as a composite type. See [AOT-ABI-DESCRIPTOR-01].
 - The `type` and `size` fields in the ABI must be consistent; `size` is derived from the
   register allocation, not from the C type system directly.
+- Compatibility note: during the migration window, a legacy `register` field value of the
+  form `"zp(n)"` may be accepted with a deprecation warning before being removed.
 
 ---
 
