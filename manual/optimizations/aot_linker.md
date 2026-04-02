@@ -1049,13 +1049,21 @@ starting code changes for the next phase.
 #### Phase AOT0 - Policy lock and migration guardrails
 
 Implementation checklist:
-- [ ] Record final policy lock in this document: ABI `.o` is AOT-linker-only end-state.
-- [ ] Record `.i` as preferred generated bridge header; `.h` not preferred in AOT flow.
-- [ ] Record legacy decommission target (directives, `.p`, legacy linker path).
-- [ ] Freeze naming direction for upcoming classes (`AotLink*` target naming vs transitional `Link*`).
+- [x] Record final policy lock in this document: ABI `.o` is AOT-linker-only end-state.
+- [x] Record `.i` as preferred generated bridge header; `.h` not preferred in AOT flow.
+- [x] Record legacy decommission target (directives, `.p`, legacy linker path).
+- [x] Freeze naming direction for upcoming classes (`AotLink*` target naming vs transitional `Link*`).
+  - Skeleton classes created to lock the AOT naming direction:
+    - `AotProcedureAbi` — ABI data model (`register` enum, `AotRegisterBinding`, ZP/MEM payload rules)
+    - `AotAbiRegistry` — thin `Map<String, AotProcedureAbi>` with `register()` and `lookup()`
+    - `AotAbiValidator` — signature validation stubs (implements AOT2)
+    - `AotLinkObjectFile` — AOT `.o` serialiser/deserialiser skeleton (implements AOT1)
+    - `AotLinker` — link-phase skeleton with `linkFiles()`, `allocateProceduresZeroPages()`,
+      `validateUnresolvedExterns()`, `loadAotLibAbis()` (implements AOT4)
+    - `Pass1AotExternResolution` — extern-resolution pass skeleton (implements AOT2)
 
 Test gate (must pass before AOT1):
-- [ ] `TestAotLinkerSources` passes for all expected fixture files and variant `.m` files.
+- [x] `TestAotLinkerSources` passes for all expected fixture files and variant `.m` files.
 
 #### Phase AOT1 - Object schema groundwork (`abi` + `unresolved_externs`)
 
