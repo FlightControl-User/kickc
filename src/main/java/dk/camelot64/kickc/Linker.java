@@ -179,6 +179,73 @@ public class Linker {
                 }
             }
         }
+
+        // AOT4: Apply the same old→new ZP mapping to ABI ZP bindings, reusing the proven
+        // mapping produced above for local.fields[] ZP variables. This satisfies the AOT4
+        // requirement that ABI zp_addr fields are remapped alongside local bindings.
+        // MEM bindings pass through unchanged — their mem_ref labels are resolved by KickAssembler.
+        // See [AOT-ZP-ALLOC-01], [AOT-LINK-PHASE-01].
+        if (proc.hasAbi() && !linkLibraryZpAllocations.isEmpty()) {
+            proc.setAbi(proc.getAbi().withRemappedZpBindings(linkLibraryZpAllocations));
+        }
+    }
+
+    /**
+     * Validates that every {@code unresolved_externs} entry across all loaded {@code .o} files
+     * is satisfied by exactly one exported procedure across all loaded libraries.
+     *
+     * <p>See [AOT-UNRESOLVED-01], [AOT-LINK-PHASE-01] (AOT4).
+     *
+     * @param objectFiles the loaded object files whose {@code unresolved_externs} sections are checked
+     * @throws CompileError if any extern is missing or matched by more than one export
+     */
+    private void validateUnresolvedExterns(List<LinkObjectFile> objectFiles) {
+        // Build name → export-count map across all libraries
+        Map<String, Integer> exportCounts = new HashMap<>();
+        for (LinkLibrary lib : linkLibraries.getLibraries()) {
+            if (lib.getLinkProcedures() == null) continue;
+            for (LinkProcedure proc : lib.getLinkProcedures().getLinkProcedures()) {
+                if (proc.isExported()) {
+                    exportCounts.merge(proc.getLinkProcedureName(), 1, Integer::sum);
+                }
+            }
+        }
+        // Collect all unresolved externs and validate
+        List<LinkObjectFile.UnresolvedExtern> allExterns = new ArrayList<>();
+        for (LinkObjectFile objectFile : objectFiles) {
+            allExterns.addAll(objectFile.parseUnresolvedExterns());
+        }
+        validateUnresolvedExternsImpl(exportCounts, allExterns);
+    }
+
+    /**
+     * Package-private static helper that performs unresolved-extern cross-checking.
+     *
+     * <p>Exposed at package scope so that unit tests in {@code dk.camelot64.kickc}
+     * can exercise the validation logic directly without running the full link phase.
+     *
+     * @param exportCounts      map of exported procedure name → number of libraries that export it
+     * @param unresolvedExterns the flat list of unresolved-extern entries to validate
+     * @throws CompileError if any extern is not satisfied (count == 0) or ambiguous (count &gt; 1)
+     */
+    static void validateUnresolvedExternsImpl(
+            Map<String, Integer> exportCounts,
+            List<LinkObjectFile.UnresolvedExtern> unresolvedExterns) {
+        for (LinkObjectFile.UnresolvedExtern extern : unresolvedExterns) {
+            String name = extern.getName();
+            int count = exportCounts.getOrDefault(name, 0);
+            if (count == 0) {
+                String sig = extern.getTypeSignature() != null
+                        ? " (expected signature: " + extern.getTypeSignature() + ")"
+                        : "";
+                throw new CompileError(
+                        "Link error: unresolved extern '" + name + "' — no loaded library exports this function." + sig);
+            }
+            if (count > 1) {
+                throw new CompileError(
+                        "Link error: unresolved extern '" + name + "' is ambiguous — exported by " + count + " different libraries.");
+            }
+        }
     }
 
     /**
@@ -509,6 +576,10 @@ public class Linker {
             allocateProceduresZeroPages(levelledCallGraph);
             logProcedureZeroPageUsagePerCallLevel(levelledCallGraph, true);
         }
+
+        // AOT4 [AOT-UNRESOLVED-01]: Validate that every unresolved_externs entry is satisfied
+        // by exactly one exported procedure across all loaded libraries.
+        validateUnresolvedExterns(linkJson.getLinkObjectFiles());
 
         // Copy all resources from the source to the output directory.
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {

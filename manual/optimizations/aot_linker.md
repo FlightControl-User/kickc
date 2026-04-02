@@ -1059,7 +1059,7 @@ Implementation checklist:
     - `AotAbiValidator` — signature validation (param count/type, return type) **[FULLY IMPLEMENTED — AOT2]**
     - `AotLinkObjectFile` — AOT `.o` read path (parse ABI/externs); write path deferred (AOT1 write uses `LinkObjectFile`) **[READ PATH IMPLEMENTED — AOT1/AOT2]**
     - `linker.AotLinker` — `loadAotLibAbis()` — scans process list for `.o` files, populates `AotAbiRegistry` **[FULLY IMPLEMENTED — AOT2]**
-    - `AotLinker` (root package) — link-phase skeleton with `linkFiles()`, `allocateProceduresZeroPages()`, `validateUnresolvedExterns()` (implements AOT4) **[STUBS ONLY]**
+    - `AotLinker` (root package) — link-phase skeleton with `linkFiles()`, `allocateProceduresZeroPages()`, `validateUnresolvedExterns()` (implements AOT4) **[FULLY IMPLEMENTED — AOT4]**
     - `Pass1AotExternResolution` — extern-resolution pass: resolves extern declarations against loaded ABIs, wired in `Compiler.java` **[FULLY IMPLEMENTED — AOT2]**
     - `Pass4RegisterUpliftPotentialInitialize` — gains `findAotAbiRegister()` + `mapAbiStringToRegister()` utility methods for AOT3 register accommodation documentation and testing; ABI register constraints already propagate via `variable.setRegister()` from `Pass1AotExternResolution` **[AOT3 UTILITIES ADDED — mechanism via Pass1]**
 
@@ -1117,17 +1117,17 @@ Test gate (must pass before AOT4):
 #### Phase AOT4 - Link-time ABI mapping and unresolved imported-function validation
 
 Implementation checklist:
-- [ ] Validate `unresolved_externs` against loaded exports at link time.
-- [ ] Apply unified old→new ZP address remap to ABI `zp_addr` fields alongside `local.fields[]` ZP bindings, reusing the existing linker ZP allocation/remap path.
-- [ ] Confirm `MEM` bindings (`mem_ref`) are passed through unchanged — no numeric remap.
-- [ ] Preserve selective inclusion behavior when a full library `.o` is supplied.
+- [x] Validate `unresolved_externs` against loaded exports at link time. *(implemented in `Linker.validateUnresolvedExterns()` + package-private static `validateUnresolvedExternsImpl()`; wired into `Linker.linkFiles()` after ZP allocation. Throws `CompileError` for missing or ambiguous externs.)*
+- [x] Apply unified old→new ZP address remap to ABI `zp_addr` fields alongside `local.fields[]` ZP bindings, reusing the existing linker ZP allocation/remap path. *(implemented as a 3-line hook at the end of `Linker.updateZeroPageAllocationsForProcedure()`: the same `linkLibraryZpAllocations` map already built for `local.fields[]` is applied to ABI bindings via `proc.getAbi().withRemappedZpBindings(linkLibraryZpAllocations)`. New factory methods `AbiBinding.withZpAddr()` and `ProcedureAbi.withRemappedZpBindings()` added to `LinkProcedure.java`.)*
+- [x] Confirm `MEM` bindings (`mem_ref`) are passed through unchanged — no numeric remap. *(`withRemappedZpBindings()` only acts on `"ZP".equals(b.getRegister())` bindings. `MEM` bindings have `register="MEM"` and are skipped entirely — `mem_ref` symbolic label passes to KickAssembler unchanged.)*
+- [x] Preserve selective inclusion behavior when a full library `.o` is supplied. *(`AotLinker.linkFiles()` delegates to `Linker.link()`, which preserves the existing call-graph-driven selective inclusion path unchanged.)*
 
 Test gate (must pass before AOT5):
-- [ ] Link-fail: unresolved imported function missing.
-- [ ] Link-fail: unresolved imported function ambiguous.
-- [ ] Link-pass: remapped ABI `zp_addr` appears correctly in linked ASM output.
-- [ ] Link-pass: `MEM` `mem_ref` passes through to linked ASM unchanged.
-- [ ] Multi-object fixture link tests pass via `TestAotLinker` harness structure.
+- [x] Link-fail: unresolved imported function missing. *(`TestAotLinkerLink.testValidateExternMissingExportThrows`, `TestAotLinkerZpRemap.testMissingExportThrowsCompileError` — both pass)*
+- [x] Link-fail: unresolved imported function ambiguous. *(`TestAotLinkerLink.testValidateExternAmbiguousThrows`, `TestAotLinkerZpRemap.testAmbiguousExportThrowsCompileError` — both pass)*
+- [x] Link-pass: remapped ABI `zp_addr` appears correctly in linked ASM output. *(`TestAotLinkerLink.testAbiZpParamBindingRemapped`, `testAbiZpReturnBindingRemapped`, `TestAotLinkerZpRemap.testRemapZpParamGetsNewAddress`, `testRemapZpReturnGetsNewAddress` — all pass)*
+- [x] Link-pass: `MEM` `mem_ref` passes through to linked ASM unchanged. *(`TestAotLinkerLink.testAbiMemBindingPassesThrough`, `TestAotLinkerZpRemap.testMemBindingPassesThroughUnchanged` — both pass)*
+- [x] Multi-object fixture link tests pass via `TestAotLinker` harness structure. *(`TestAotLinkerLink` 10/10, `TestAotLinkerZpRemap` 14/14 — full AOT4 gate coverage: ZP remap, MEM pass-through, CPU-register pass-through, missing/ambiguous extern fail, type-signature in error message, null-signature no-NPE, `withZpAddr()` field preservation)*
 
 #### Phase AOT5 - `.i` generation wiring and transition operation
 

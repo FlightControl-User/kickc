@@ -3,6 +3,7 @@ package dk.camelot64.kickc.linker;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Represents a procedure in the linker.
@@ -64,6 +65,20 @@ public class LinkProcedure {
             public String getMemRef() {
                 return memRef;
             }
+
+            /**
+             * Returns a copy of this binding with a different ZP address.
+             * Only meaningful when {@code register == "ZP"}; other bindings are returned unchanged.
+             *
+             * <p>Used by {@link ProcedureAbi#withRemappedZpBindings(Map)} to apply the linker's
+             * old→new ZP address mapping to ABI ZP bindings (see [AOT-ZP-ALLOC-01]).
+             *
+             * @param newZpAddr the new (post-remap) ZP address
+             * @return a new {@code AbiBinding} identical to this one except for {@code zpAddr}
+             */
+            public AbiBinding withZpAddr(int newZpAddr) {
+                return new AbiBinding(name, type, register, size, newZpAddr, memRef);
+            }
         }
 
         private final String callingConvention;
@@ -86,6 +101,36 @@ public class LinkProcedure {
 
         public AbiBinding getReturns() {
             return returns;
+        }
+
+        /**
+         * Returns a copy of this {@code ProcedureAbi} with all ZP bindings remapped using the
+         * given old→new address map.
+         *
+         * <p>Applies the same old→new ZP mapping that the linker already uses for
+         * {@code local.fields[]} ZP bindings (see [AOT-ZP-ALLOC-01]).
+         * {@code MEM} bindings and CPU-register bindings are returned unchanged.
+         *
+         * @param zpMap old ZP address → new ZP address; built by
+         *              {@link dk.camelot64.kickc.Linker#updateZeroPageAllocationsForProcedure}
+         * @return a new {@code ProcedureAbi} with ZP-kind bindings having remapped addresses
+         */
+        public ProcedureAbi withRemappedZpBindings(Map<Integer, Integer> zpMap) {
+            List<AbiBinding> remapped = new ArrayList<>();
+            for (AbiBinding b : params) {
+                if ("ZP".equals(b.getRegister()) && b.getZpAddr() != null) {
+                    Integer newAddr = zpMap.get(b.getZpAddr());
+                    remapped.add(newAddr != null ? b.withZpAddr(newAddr) : b);
+                } else {
+                    remapped.add(b);
+                }
+            }
+            AbiBinding remappedReturns = returns;
+            if (returns != null && "ZP".equals(returns.getRegister()) && returns.getZpAddr() != null) {
+                Integer newAddr = zpMap.get(returns.getZpAddr());
+                if (newAddr != null) remappedReturns = returns.withZpAddr(newAddr);
+            }
+            return new ProcedureAbi(callingConvention, remapped, remappedReturns);
         }
     }
 
