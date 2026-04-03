@@ -1132,16 +1132,16 @@ Test gate (must pass before AOT5):
 #### Phase AOT5 - `.i` generation wiring and transition operation
 
 Implementation checklist:
-- [ ] Wire automatic `.i` emission after pass5 for export-library builds.
-- [ ] Keep `.p` generation only for migration window compatibility.
-- [ ] Ensure generated `.i` content remains plain/annotation-free.
-- [ ] Ensure ABI-first consumer path works with `lib.o + lib.i` without legacy directives.
+- [x] Wire automatic `.i` emission after pass5 for export-library builds. *(implemented via `AsmExportLibrary.writePlainPrototypes()` called from `KickC.call()` compile loop and both variants of `TestPrograms.testFile()` compile loop alongside the existing `.p` write)*
+- [x] Keep `.p` generation only for migration window compatibility. *(`.p` generation via `writePrototypes()` is kept active in parallel with `.i` generation — see [AOT-MIGRATION-01] Phase 1)*
+- [x] Ensure generated `.i` content remains plain/annotation-free. *(`generateExternHeaders()` + `generatePlainProcedurePrototype()` in `AsmLibrary` emit only plain C prototypes — no `__lib_import`, `__register`, `__zp`, `__mem`, no `#pragma`)*
+- [x] Ensure ABI-first consumer path works with `lib.o + lib.i` without legacy directives. *(fixture consumer sources (`test1-export-2-functions.c`, `snake-library.c`, …) include the plain `.i` header and compile + link successfully via `testFile()` multi-source path)*
 
 Test gate (must pass before AOT6):
-- [ ] Generated `.i` presence tests pass for all fixture libraries.
-- [ ] Generated `.i` content quality tests pass (plain prototypes, no annotations).
-- [ ] End-to-end compile+link fixture pass without `.p` include.
-- [ ] Legacy compatibility test with `.p` still passes during transition window.
+- [x] Generated `.i` presence tests pass for all fixture libraries. *(`TestAotHeaderGeneration.testGeneratedIHeadersExist` — passes for all 4 fixtures)*
+- [x] Generated `.i` content quality tests pass (plain prototypes, no annotations). *(`TestAotHeaderGeneration.testGeneratedIHeadersArePlain` — passes for all 4 fixtures; `testGeneratedIHeadersAfterPass5Compilation` — full integration gate: compiles library + consumer sources, asserts generated `.i` is annotation-free and matches expected prototype list)*
+- [x] End-to-end compile+link fixture pass without `.p` include. *(consumer sources use `#include "lib.i"` — the plain AOT5 header — and link successfully through the `testFile()` multi-source pipeline)*
+- [x] Legacy compatibility test with `.p` still passes during transition window. *(`.p` is still generated in parallel; existing `.p`-based test paths remain unaffected)*
 
 #### Phase AOT6 - Deprecation and full legacy removal
 
@@ -1157,6 +1157,239 @@ Final release gate (must pass for completion):
 - [ ] Compile-fail tests pass for removed directives in removal configuration.
 - [ ] End-to-end ABI-first tests pass as sole supported import path.
 - [ ] Link-path rejection tests confirm ABI `.o` no longer goes through legacy linker flow.
+
+---
+
+## [AOT-TEST-PROGRAMS] Test Suite Reference
+
+This section documents every AOT-specific test class: its phase, purpose, and the individual
+test cases it covers. Tests are listed in AOT phase order.
+
+---
+
+### `TestAotLinkerSources` — AOT0 fixture structure guard
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT0  
+**Purpose:** Fast guard that validates the AOT fixture source tree exists and is complete.
+No compilation is performed; the test simply checks that the expected files are present on disk.
+
+| Test case | What it checks |
+|---|---|
+| `testAotFixtureSourcesExist` | For each of the 4 fixture cases (`test1-export-2-functions`, `test2-internal-function`, `test3-different-types`, `snake`): case root folder, consumer `.c`, library `.c`, committed `.i` snapshot, `deploy_model.h`, and all 4 deployment-variant makefiles (`mem-stackcall`, `mem-varcall`, `zp-stackcall`, `zp-varcall`) |
+
+---
+
+### `TestAotObjectSchema` — AOT1 object schema unit tests
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT1  
+**Purpose:** Validates parsing of the `.o` JSON schema — specifically the `abi`,
+`unresolved_externs`, `local`, and `calling_convention` sections — using hand-crafted inline
+JSON fixtures loaded via `LinkObjectFile`. No pre-built `.o` files on disk are needed.
+
+| Test case | What it checks |
+|---|---|
+| `testAotFixtureFolderExists` | Smoke test: `src/test/kc/aotlinker` root folder exists |
+| `testParseAbiAndUnresolvedExternsFromObjectJson` | Full round-trip: `plus(vbu,vbu):vbu` with ZP + CPU-register params and two `unresolved_externs`; verifies extern count, ABI param fields, register kinds, `zp_addr` |
+| `testVoidProcedureOmitsReturns` | Void exported procedure parses with `getReturns() == null` |
+| `testMemBindingHasMemRefAndNoZpAddr` | `MEM` param binding carries `mem_ref` and has no `zp_addr` |
+| `testNonExportedProcedureMayOmitAbi` | Non-exported procedure (`"exported": false`) may omit the `abi` block; parsed with `hasAbi() == false` |
+| `testCallingConventionAtProcedureRoot` | `calling_convention` is read from the procedure root object (not from inside `abi`); `stackcall` variant |
+
+---
+
+### `TestAotAbiValidator` — AOT2 ABI parse and signature validation
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT2  
+**Purpose:** Unit tests for `AotAbiValidator` (signature validation) and
+`AotLinkObjectFile.parseExportedAbis()` (ABI parse), using hand-crafted JSON fixtures in temp files.
+
+| Test case | What it checks |
+|---|---|
+| `testParseExportedAbisReturnsOnlyExported` | `parseExportedAbis()` includes only `"exported": true` procedures; internal ones are excluded |
+| `testParseExportedAbisCallingConventionAndBindings` | Calling convention, CPU register (`X`), ZP register with `zp_addr`, and return register (`A`) are parsed correctly |
+| `testRegistryDuplicateExportThrows` | Registering the same exported name from two different `.o` files into `AotAbiRegistry` throws `CompileError` |
+| `testParseMemBinding` | `MEM` binding parses to `RegisterKind.MEM`, carries `mem_ref`, has no `zp_addr` |
+| `testValidatePassExactMatch` | Consumer and library signatures match exactly (2 params, byte return) → no error |
+| `testValidatePassVoidProcedure` | Void consumer matches void library → no error |
+| `testValidateFailParamCountMismatch` | Consumer 2 params vs library 1 param → `CompileError` with `"ABI mismatch"` and `"declares 2 params"` |
+| `testValidateFailParamTypeMismatch` | Signed vs unsigned byte mismatch → `CompileError` |
+| `testValidateFailReturnTypeMismatch` | Byte vs word return type mismatch → `CompileError` with `"return type"` |
+| `testValidateFailVoidVsNonVoidReturn` | Non-void consumer vs void library → `CompileError` with `"return type"` |
+| `testBuildTypeSignatureVoid` | Type signature `vvo()` for void procedure |
+| `testBuildTypeSignatureNonVoid` | Type signature `vbu(vbu,vbu)` for `plus(byte,byte):byte` |
+
+---
+
+### `TestAotExternResolution` — AOT2 extern-resolution pass integration tests
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT2  
+**Purpose:** Integration tests for `Pass1AotExternResolution`. Each test builds a minimal program
+state, populates `AotAbiRegistry` from an inline `.o` JSON fixture, runs the pass, and checks
+post-conditions. No source files on disk are compiled.
+
+| Test case | What it checks |
+|---|---|
+| `testResolveExternProcedureFromRegistry` | Extern `plus(byte,byte):byte` is resolved: `isAsmImportLibraryProcedure()` is set, calling convention is applied |
+| `testResolveExternProcedureUsesLibraryNameFromObjectFile` | Library name is taken from the top-level `library` field in the `.o` JSON and propagated to `getAsmLibraryName()` |
+| `testResolveVoidExternProcedure` | Void extern procedure resolves without error |
+| `testSkipMissingExportSilently` | Extern not in registry is silently skipped (not a compile-time error; deferred to AOT4 link-time validation) |
+| `testEmptyRegistryIsNoOp` | Empty registry leaves all procedures unresolved; fully backward-compatible with legacy `__lib_import` path |
+| `testSignatureMismatchThrowsCompileError` | Library exports 1 param, consumer declares 2 → `CompileError` with `"ABI mismatch"` and `"declares 2 params"` |
+| `testNonExternProcedureIsIgnored` | A fully-defined (non-extern) procedure is not overridden even if the registry contains a matching name |
+
+---
+
+### `TestAotPass4Accommodation` — AOT3 ABI-aware pass4 accommodation
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT3  
+**Purpose:** Unit tests verifying that `Pass1AotExternResolution` correctly marks ABI-bound
+parameter/return variables with `isAsmLibraryImport()` (required by the coalescing guard), and
+that `Pass4RegisterUpliftPotentialInitialize` correctly constrains uplift candidates to the
+ABI-declared register. Uses inline `.o` JSON fixtures; no source files on disk are compiled.
+
+| Test case | What it checks |
+|---|---|
+| `testAotResolvedParamHasAsmImportLibrarySet` | After the pass, each parameter and the return variable of a resolved extern have `isAsmLibraryImport() == true` (required so `Pass4MemoryCoalesce.canCoalesceImport()` fires) |
+| `testAotResolvedVoidProcHasParamImportLibrarySet` | Same check for a void procedure; verifies no NPE when return variable is absent |
+| `testUpliftPotentialsWithDeclaredCpuRegisterAreSingleElement` | Variable with declared register A produces a single-element potential list `[A]` |
+| `testUpliftPotentialsWithDeclaredRegisterXAreSingleElement` | Same for register X |
+| `testUpliftPotentialsWithDeclaredZpRegisterAreSingleElement` | Variable with hardcoded-declared ZP address produces a single-element potential of that ZP register |
+| `testFindAotAbiRegisterReturnsCpuRegister` | `findAotAbiRegister()` returns the declared CPU register (A/X/Y) or null when none is declared |
+| `testFindAotAbiRegisterReturnsNullForZp` | Returns null for ZP bindings (linker-remapped; not CPU-register uplift candidates) |
+| `testMapAbiStringToRegister` | Maps `"A"`, `"X"`, `"Y"`, `"Z"` (case-insensitive) to compiler register instances; returns null for `"ZP"`, `"MEM"`, null, and unknown strings |
+
+---
+
+### `TestAotCoalesceGuard` — AOT3 coalescing guard direct tests
+
+**Package:** `dk.camelot64.kickc.passes`  
+**Phase:** AOT3  
+**Purpose:** Direct package-private tests of `Pass4MemoryCoalesce.canCoalesceImport()` and
+`canCoalesceCompatible()`. Placed in the `passes` package to access the package-private guard
+methods without a full compilation run.
+
+| Test case | What it checks |
+|---|---|
+| `testCanCoalesceImportBlocksImportLibraryVariable` | An EC containing a variable with `isAsmLibraryImport()` must not be coalesced with any other EC; guard fires symmetrically in both argument orders |
+| `testCanCoalesceImportAllowsNonImportVariables` | Two ECs with no import-library variables pass the import guard (regression: non-AOT code paths are unaffected) |
+| `testCanCoalesceImportEmptyEcPassesGuard` | Guard does not throw on non-import EC pairs |
+| `testCanCoalesceCompatibleBlocksHardcodedZpRegister` | An EC whose register has `isAddressHardcoded() == true` (ABI ZP binding from `Pass1AotExternResolution`) is rejected by `canCoalesceCompatible` — belt-and-suspenders protection independent of the import guard |
+
+---
+
+### `TestAotLinkerLink` — AOT4 link-time unit tests
+
+**Package:** `dk.camelot64.kickc`  
+**Phase:** AOT4  
+**Purpose:** Unit tests for the two core AOT4 link-time mechanisms: ABI ZP address remap
+(`LinkProcedure.ProcedureAbi.withRemappedZpBindings`) and unresolved extern validation
+(`Linker.validateUnresolvedExternsImpl`). Located in the root `dk.camelot64.kickc` package
+to access the package-private `validateUnresolvedExternsImpl` helper directly.
+
+| Test case | What it checks |
+|---|---|
+| `testAbiZpParamBindingRemapped` | ZP param is remapped from old address to new; CPU-register param passes through unchanged; no `zpAddr` is added to the CPU-register binding |
+| `testAbiZpReturnBindingRemapped` | ZP return binding is remapped via the same map |
+| `testAbiMemBindingPassesThrough` | MEM binding passes through with `mem_ref` preserved; no `zpAddr` is added |
+| `testAbiZpAddressNotInMapStaysUnchanged` | ZP address not present in the remap map retains its original value |
+| `testAbiCpuRegisterBindingsPassThrough` | A/X/Y/Z CPU register bindings all pass through without acquiring `zpAddr` |
+| `testValidateExternMissingExportThrows` | Extern with no matching export → `CompileError` mentioning the function name and a missing-export description |
+| `testValidateExternAmbiguousThrows` | Export count > 1 → `CompileError` mentioning the name and "ambiguous" |
+| `testValidateExternExactMatchPasses` | Exactly one export satisfies the extern → no exception |
+| `testValidateExternEmptyListPasses` | Empty extern list → no exception |
+| `testValidateMissingExternIncludesTypeSignatureInError` | Type signature appears in the error message for useful diagnostics |
+
+---
+
+### `TestAotLinkerZpRemap` — AOT4 ZP remap and extern validation (extended suite)
+
+**Package:** `dk.camelot64.kickc`  
+**Phase:** AOT4  
+**Purpose:** Extended unit tests for the same two AOT4 mechanisms as `TestAotLinkerLink`,
+with additional edge-case coverage, symmetry checks, and the `withZpAddr()` copy-helper test.
+
+| Test case | What it checks |
+|---|---|
+| `testRemapZpParamGetsNewAddress` | ZP param remapped from old to new address; CPU-register param and return binding unchanged |
+| `testRemapZpReturnGetsNewAddress` | ZP return binding remapped via the unified old→new map |
+| `testRemapZpAddrNotInMapPassesThrough` | ZP address absent from the map is retained unchanged |
+| `testMemBindingPassesThroughUnchanged` | MEM binding (`mem_ref`) is never numerically remapped; no `zpAddr` added |
+| `testCpuRegisterBindingPassesThroughUnchanged` | A/X/Y/Z CPU register bindings unaffected by any remap map; no `zpAddr` acquired |
+| `testRemapEmptyAbiIsNoOp` | Remapping an empty ABI (void, no params) is a no-op |
+| `testSatisfiedExternPassesValidation` | Single satisfied extern → no error |
+| `testNoExternsPassesValidation` | Empty extern list → no error |
+| `testMissingExportThrowsCompileError` | Missing export → `CompileError` with function name and "no loaded library" |
+| `testAmbiguousExportThrowsCompileError` | Count = 2 → `CompileError` with "ambiguous" |
+| `testFirstMissingExternIsReportedFirst` | Error is on the first unsatisfied extern in a mixed (satisfied + missing) list |
+| `testMissingExternErrorIncludesTypeSignature` | Type signature appears in the error message |
+| `testMissingExternWithNullSignatureNoNpe` | Null type signature → no NPE; function name still reported |
+| `testWithZpAddrPreservesOtherFields` | `AbiBinding.withZpAddr()` produces a copy with the new ZP address and preserves all other fields (name, type, register, size, memRef) |
+
+---
+
+### `TestAotHeaderGeneration` — AOT5 `.i` header generation gate
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT5  
+**Purpose:** Validates that AOT5 plain-prototype `.i` headers are generated correctly.
+Two fast tests check committed fixture snapshots on disk; the integration test compiles each
+fixture library through the full KickC pipeline and asserts the generated output.
+Extends `TestPrograms` to use the standard compiler pipeline.
+
+| Test case | What it checks |
+|---|---|
+| `testGeneratedIHeadersExist` | For each of the 4 fixture libraries the committed `.i` snapshot file exists on disk |
+| `testGeneratedIHeadersArePlain` | Each committed `.i` snapshot contains no `__lib_import`, `__register(`, `__zp(`, `__mem(`, or `#pragma`; prototype lines match the expected list |
+| `testGeneratedIHeadersAfterPass5Compilation` | **Integration gate**: compiles each fixture library source through the full pipeline, reads the generated `.i` from the bin directory, and asserts: file exists, content is annotation-free, prototype lines match expected prototypes |
+
+Expected fixture prototypes:
+
+| Fixture | Expected `.i` content |
+|---|---|
+| `test1-export-2-functions/calc-lib` | `char plus(char a, char b);` · `char min(char a, char b);` |
+| `test2-internal-function/calc-lib` | `char plus(char a, char b);` · `char min(char a, char b);` |
+| `test3-different-types/calc-lib` | `unsigned int plus(unsigned int a, unsigned int b);` · `unsigned long min(unsigned long a, unsigned long b);` |
+| `snake/plot-lib` | `void cbm_clear();` · `void cbm_plot(char c, char x, char y);` · `void cbm_line(char c, char x1, char y1, char x2, char y2);` |
+
+---
+
+### `TestAotLinkerRuntimeFixture` — AOT future runtime fixture (disabled)
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** Future (disabled until full linker migration)  
+**Purpose:** End-to-end runtime harness for multi-source fixture execution.
+Disabled with `@Disabled` until the full linker migration phases land.
+Each test runs all 4 deployment variants (`mem-stackcall`, `mem-varcall`,
+`zp-stackcall`, `zp-varcall`) of the named fixture through compile + runtime.
+
+| Test case | Fixture |
+|---|---|
+| `testAotFixtureExportTwoFunctions` | `test1-export-2-functions` |
+| `testAotFixtureInternalFunction` | `test2-internal-function` |
+| `testAotFixtureDifferentTypes` | `test3-different-types` |
+| `testAotFixtureSnake` | `snake` |
+
+---
+
+### `TestAotLinker` — abstract multi-source runtime harness
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** Shared infrastructure (no `@Test` methods)  
+**Purpose:** Abstract base class for AOT multi-source runtime tests. Extends `TestRuntimeAllOnce`.
+Concrete AOT runtime test classes extend this class.
+
+Key methods:
+
+| Method | What it does |
+|---|---|
+| `compileAndRuntime(List<String> cFiles, ...)` | Compiles and runs a multi-source case; sources are ordered least-dependent first, main/consumer source last |
+| `compileAndRuntimeMakefile(String makeFile, ...)` | Parses a `.m` makefile, extracts the source list and defines, and runs `compileAndRuntime` |
+| `compileRuntimeProgram(...)` override | Routes multi-source compilations through `testFile()` instead of the single-source path inherited from `TestRuntimeAllOnce` |
 
 ---
 

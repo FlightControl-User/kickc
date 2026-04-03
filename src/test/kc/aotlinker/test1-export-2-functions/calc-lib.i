@@ -1,2 +1,3 @@
-unsigned char plus(unsigned char a, unsigned char b);
-unsigned char min(unsigned char a, unsigned char b);
+char plus(char a, char b);
+char min(char a, char b);
+

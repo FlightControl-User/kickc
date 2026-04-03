@@ -356,6 +356,62 @@ public class AsmLibrary extends AsmLine {
       return structs.toString() + headers.toString();
    }
 
+   /**
+    * Generate a plain C function prototype header for AOT ABI-first consumers.
+    * The generated content contains only plain C function prototypes — no {@code __lib_import},
+    * no {@code __register}, no {@code __zp}, no calling-convention directives.
+    * Compiler-internal procedures (names starting with {@code __}) are excluded.
+    * See [AOT-I-FILE-01].
+    *
+    * @param program The program after pass 5.
+    * @return A string containing one plain prototype per exported user-visible procedure.
+    */
+   public String generateExternHeaders(Program program) {
+      StringBuilder headers = new StringBuilder();
+      for (String procedureName : this.getSymbols()) {
+         Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
+         if (procedure != null && procedure.isAsmExportLibraryProcedure()) {
+            // Skip compiler-generated internal procedures (names starting with '__'),
+            // such as the library startup stub __<lib>_start. These are ABI internals
+            // and must not appear in the plain consumer-facing .i header [AOT-I-FILE-01].
+            if (procedure.getLocalName().startsWith("__")) continue;
+            headers.append(generatePlainProcedurePrototype(procedure));
+         }
+      }
+      return headers.toString();
+   }
+
+   /**
+    * Generate a single plain C function prototype for the given exported procedure.
+    * The prototype contains the return type, name, and parameters without any
+    * register or calling-convention annotations.
+    *
+    * @param procedure The exported procedure.
+    * @return A plain C prototype string ending with {@code ;\n}.
+    */
+   private String generatePlainProcedurePrototype(Procedure procedure) {
+      StringBuilder signature = new StringBuilder();
+      // Return type — use the procedure's declared return type
+      signature.append(procedure.getReturnType().toCDecl());
+      signature.append(" ").append(procedure.getLocalName()).append("(");
+      int i = 0;
+      for (Variable parameter : procedure.getParameters()) {
+         if (i++ > 0) signature.append(", ");
+         // Resolve phi-master to first SSA version (same approach as generateProcedureHeader)
+         Variable resolved = parameter;
+         if (parameter.isKindPhiMaster()) {
+            List<Variable> versions = new ArrayList<>(procedure.getVersions(parameter));
+            if (!versions.isEmpty()) {
+               resolved = versions.get(0);
+            }
+         }
+         signature.append(resolved.getType().toCDecl(parameter.getLocalName()));
+      }
+      signature.append(");");
+      signature.append("\n");
+      return signature.toString();
+   }
+
    @Override
    public int getLineBytes() {
       return 0;

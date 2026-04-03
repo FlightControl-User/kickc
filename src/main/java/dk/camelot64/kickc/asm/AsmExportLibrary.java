@@ -47,4 +47,31 @@ public class AsmExportLibrary extends AsmLibrary {
             throw new CompileError("output error");
         }
     }
+
+    /**
+     * Write the AOT plain prototype header file ({@code .i}) containing plain C function prototypes
+     * without binding annotations. This is the ABI-first bridge header for consumers.
+     *
+     * <p>The generated content contains only plain C function prototypes — no {@code __lib_import},
+     * no {@code __register}, no {@code __zp}, no calling-convention directives. See [AOT-I-FILE-01].
+     *
+     * <p>{@code .p} generation via {@link #writePrototypes} is kept active in parallel during the
+     * AOT5 migration window (see [AOT-MIGRATION-01] Phase 1).
+     *
+     * @param program          The program after pass 5.
+     * @param outputHeaderPath The path to the {@code .i} file to write.
+     */
+    public void writePlainPrototypes(Program program, Path outputHeaderPath) {
+        try {
+            String headers = generateExternHeaders(program);
+            System.out.println("Writing     " + FileNameUtils.adjustPath(outputHeaderPath.toString()) + " - (AOT plain prototype header .i)");
+            FileOutputStream os = new FileOutputStream(outputHeaderPath.toFile());
+            OutputStreamWriter writer = new OutputStreamWriter(os);
+            writer.write(headers);
+            writer.close();
+            os.close();
+        } catch (IOException e) {
+            throw new CompileError("output error");
+        }
+    }
 }

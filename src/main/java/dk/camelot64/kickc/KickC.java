@@ -499,6 +499,9 @@ public class KickC implements Callable<Integer> {
                      Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
                      if (asmExportLibrary != null) {
                         asmExportLibrary.writePrototypes(program, asmExportHeaderPath);
+                        // AOT5: also emit the plain .i header for ABI-first consumers [AOT-I-FILE-01].
+                        Path externPrototypePath = program.getOutputFileManager().getExternPrototypeFile();
+                        asmExportLibrary.writePlainPrototypes(program, externPrototypePath);
                      }
 
                      // Save the fragment synthesizer cache files

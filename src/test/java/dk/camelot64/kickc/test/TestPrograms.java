@@ -321,6 +321,9 @@ public class TestPrograms {
                 if (asmExportLibrary != null) {
                     Path prototypeHeaderPath = getCompileArtifactFile(baseFileName, ".p").toPath();
                     asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
+                    // AOT5: Also write .i plain prototype header for ABI-first consumers [AOT-I-FILE-01].
+                    Path iHeaderPath = getCompileArtifactFile(baseFileName, ".i").toPath();
+                    asmExportLibrary.writePlainPrototypes(program, iHeaderPath);
                 }
                 program.clean();
             } catch (CompileError e) {
@@ -448,6 +451,9 @@ public class TestPrograms {
                 if (asmExportLibrary != null) {
                     Path prototypeHeaderPath = getCompileArtifactFile(baseFileName, ".p").toPath();
                     asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
+                    // AOT5: Also write .i plain prototype header for ABI-first consumers [AOT-I-FILE-01].
+                    Path iHeaderPath = getCompileArtifactFile(baseFileName, ".i").toPath();
+                    asmExportLibrary.writePlainPrototypes(program, iHeaderPath);
                 }
                 program.clean();
             } catch (CompileError e) {

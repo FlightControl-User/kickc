@@ -141,6 +141,18 @@ public class OutputFileManager {
    }
 
    /**
+    * AOT5 — returns the path to the plain {@code .i} prototype file generated alongside
+    * {@code .o} for export-library builds. The file contains plain C function prototypes
+    * without any binding annotations (no {@code __lib_import}, {@code __register},
+    * {@code __zp}, {@code __mem}). See [AOT-I-FILE-01].
+    *
+    * @return The path to the library plain prototype file {@code .i}.
+    */
+   public Path getExternPrototypeFile() {
+      return getOutputFile(getOutputDirectory(), "", "i");
+   }
+
+   /**
     * #834/x
     * @return The path to the object (.o) file that is generated when creating an export library.
     */
