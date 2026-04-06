@@ -254,9 +254,6 @@ public class Program {
      */
     private AotAbiRegistry aotAbiRegistry;
 
-    /**
-     * Defines the asm source to be exported with the defined procedures.
-     */
     private AsmExportLibrary asmExportLibrary = null;
 
 
@@ -885,7 +882,6 @@ public class Program {
 
     /**
      * Returns the AOT ABI registry pre-populated by {@code AotLinker.loadAotLibAbis()}.
-     * Returns {@code null} if the AOT discovery phase was not run (legacy build path).
      */
     public AotAbiRegistry getAotAbiRegistry() {
         return aotAbiRegistry;

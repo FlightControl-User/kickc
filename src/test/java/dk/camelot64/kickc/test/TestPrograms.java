@@ -2,9 +2,7 @@ package dk.camelot64.kickc.test;
 
 import dk.camelot64.kickc.Compiler;
 import dk.camelot64.kickc.*;
-import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.TargetPlatform;
@@ -44,6 +42,17 @@ public class TestPrograms {
      * Declared {@code public} so it can satisfy the {@link RuntimeTestMode} interface.
      */
     public void configureCompiler(Compiler ignoredCompiler) {
+    }
+
+    /**
+     * Hook for subclasses that need to add extra include paths for a specific compilation.
+     * Called in {@link #testFile} after the standard include paths have been registered.
+     * Subclasses can override this to supply paths for generated header files (e.g. AOT {@code .i} files).
+     *
+     * @return list of additional include path strings to pass to the compiler; never {@code null}
+     */
+    protected List<String> additionalIncludePaths() {
+        return Collections.emptyList();
     }
 
     /**
@@ -216,7 +225,6 @@ public class TestPrograms {
                         compileFiles.addAll(parseFiles);
                         defines.putAll(make.getDefines());
                     }
-                    Collections.reverse(compileFiles);
                     tester.testFile(Paths.get(makeFile), compileFiles, defines, null, null, false);
                 } else {
                     fail("KickC make file (.m) not found! : " + makeFile);
@@ -258,130 +266,17 @@ public class TestPrograms {
      * Compile and test a source file, with option to skip ASM and log file generation/comparison.
      */
     public void testFile(Path makeFile, ArrayList<Path> fileNames, Map<String, String> defines, Integer upliftCombinations, CompileLog compileLog, boolean skipAsmLogComparison) {
-        logTestingFileWithCompileMode(fileNames);
-        Program program = new Program();
-        Compiler compiler = new Compiler(program);
-        configureCompiler(compiler);
-        program.getOutputFileManager().setCurrentDir(getBinDir().toPath());
-        program.getOutputFileManager().setOutputDir(getBinDir().toPath());
-
-        if (compileLog == null) {
-            compileLog = new CompileLog();
-        }
-        configureCompileLog(compileLog);
-        if (useCompileLogSystemProperties()) {
-            configureCompileLogFromSystemProperties(compileLog);
-        }
-        compiler.setLog(compileLog);
-        compiler.setWarnFragmentMissing(true);
-        compiler.setAsmFragmentBaseFolder(new File("src/main/fragment/").toPath());
-        program.addIncludePath(testPath);
-        program.addIncludePath(stdIncludePath);
-        program.addIncludePath(getBinDir().getPath());
-        program.addLibraryPath(stdLibPath);
-        program.addTargetPlatformPath(stdPlatformPath);
-        if (upliftCombinations != null) {
-            compiler.setUpliftCombinations(upliftCombinations);
-        }
-        final ArrayList<Path> files = fileNames;
-        final Path targetPath;
-        try {
-            targetPath = Paths.get(getClass().getResource("/").toURI()).getParent();
-        } catch (URISyntaxException e) {
-            throw new RuntimeException("Error resolving fragment cache folder.", e);
-        }
-        final Path cacheFolder = targetPath.resolve("fragment-cache");
-        program.initAsmFragmentMasterSynthesizer(cacheFolder);
-        final File platformFile = SourceLoader.loadFile(TargetPlatform.DEFAULT_NAME + "." + CTargetPlatformParser.FILE_EXTENSION, files.get(0), program.getTargetPlatformPaths());
-        final TargetPlatform targetPlatform = CTargetPlatformParser.parseTargetPlatformFile(TargetPlatform.DEFAULT_NAME, platformFile, files.get(0), program.getTargetPlatformPaths());
-        program.setTargetPlatform(targetPlatform);
-        program.addReservedZps(program.getTargetPlatform().getReservedZps());
-        program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
-        Map<String, String> effectiveDefines = new HashMap<>();
-        if (program.getTargetPlatform().getDefines() != null) {
-            effectiveDefines.putAll(program.getTargetPlatform().getDefines());
-        }
-        if (defines != null) {
-            effectiveDefines.putAll(defines);
-        }
-        for (Path file : files) {
-            try {
-                String baseFileName = toRelativeBaseFileName(file);
-                Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
-                if (objectFilePath.toFile().exists()) {
-                    System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
-                    objectFilePath.toFile().delete();
-                }
-                program.getOutputFileManager().setPrimaryCFile(file);
-                compiler.compile(new ArrayList<>(Collections.singletonList(file)), effectiveDefines);
-                System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
-                LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
-                objectFile.generateObjectFile(program.getAsm());
-                AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
-                if (asmExportLibrary != null) {
-                    Path prototypeHeaderPath = getCompileArtifactFile(baseFileName, ".p").toPath();
-                    asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
-                    // AOT5: Also write .i plain prototype header for ABI-first consumers [AOT-I-FILE-01].
-                    Path iHeaderPath = getCompileArtifactFile(baseFileName, ".i").toPath();
-                    asmExportLibrary.writePlainPrototypes(program, iHeaderPath);
-                }
-                program.clean();
-            } catch (CompileError e) {
-                System.out.println(e.format());
-                throw e;
-            }
-        }
-        Collections.reverse(files);
-        ArrayList<Path> objectFiles = new ArrayList<>();
-        for (Path processFile : files) {
-            if (processFile.getFileName().toString().toLowerCase().endsWith(".c")) {
-                objectFiles.add(getCompileArtifactFile(toRelativeBaseFileName(processFile), ".o").toPath());
-            }
-        }
-        {
-            final Path primaryOFile = objectFiles.get(0).toAbsolutePath();
-            program.getOutputFileManager().setPrimaryCFile(primaryOFile);
-            Linker linker = new Linker(program);
-            linker.setLog(compileLog);
-            String baseFileName = toRelativeBaseFileName(files.get(0));
-            Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
-            program.addLibraryPath(objectFilePath.getParent().toString());
-            linker.link(objectFiles, program.getLibraryPaths());
-        }
-        String fileName = files.get(0).toString().replace("../", "").replace("..\\", "");
-        boolean success = true;
-        ReferenceHelper helper = new ReferenceHelperFolder(refPath);
-        String baseFileName = FileNameUtils.removeExtension(fileName);
-        try {
-            writeFile(getCompileArtifactFile(baseFileName, ".log"), program.getLog().toString(), "compile log");
-        } catch (IOException e) {
-            throw new RuntimeException("Error writing compile log for " + fileNames, e);
-        }
-        if (!skipAsmLogComparison) {
-            try {
-                compileAsm(fileName, program);
-            } catch (IOException e) {
-                throw new RuntimeException("Error compiling file " + fileNames, e);
-            }
-            ReferenceHelper.OutputComparison asmComparison = helper.compareOutput(
-                    baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
-            ReferenceHelper.OutputComparison logComparison = helper.compareOutput(
-                    baseFileName, ".log", program.getLog().toString());
-            success &= asmComparison.matches();
-            success &= logComparison.matches();
-            if (!success) {
-                StringBuilder message = new StringBuilder("Output does not match reference!");
-                appendDiff(message, asmComparison.diff());
-                appendDiff(message, logComparison.diff());
-                failWithMessageOnly(message.toString());
-            }
-            compiler.getAsmFragmentMasterSynthesizer().finalize(program.getLog());
-        }
+        testFile(makeFile, fileNames, defines, upliftCombinations, compileLog, skipAsmLogComparison, null);
     }
 
     /**
-     * Compile and test a source file, with option to skip ASM and log file generation/comparison.
-     * Optionally override the target platform.
+     * Compile and test source files, with option to skip ASM/log comparison and to override the
+     * target platform.
+     * <p>Source files must be in <em>natural order</em> (entry-point first). {@link Build#run}
+     * handles compile-order reversal and linking internally.
+     * <p>When {@code overridePlatform} is non-null (runtime-test callers), KickAssembler is
+     * always invoked. When it is {@code null} (comparison-test callers) KickAssembler is only
+     * invoked when {@code skipAsmLogComparison} is {@code false}.
      */
     public void testFile(Path makeFile, ArrayList<Path> fileNames, Map<String, String> defines, Integer upliftCombinations, CompileLog compileLog, boolean skipAsmLogComparison, TargetPlatform overridePlatform) {
         logTestingFileWithCompileMode(fileNames);
@@ -403,12 +298,14 @@ public class TestPrograms {
         program.addIncludePath(testPath);
         program.addIncludePath(stdIncludePath);
         program.addIncludePath(getBinDir().getPath());
+        for (String extraPath : additionalIncludePaths()) {
+            program.addIncludePath(extraPath);
+        }
         program.addLibraryPath(stdLibPath);
         program.addTargetPlatformPath(stdPlatformPath);
         if (upliftCombinations != null) {
             compiler.setUpliftCombinations(upliftCombinations);
         }
-        final ArrayList<Path> files = fileNames;
         final Path targetPath;
         try {
             targetPath = Paths.get(getClass().getResource("/").toURI()).getParent();
@@ -417,16 +314,18 @@ public class TestPrograms {
         }
         final Path cacheFolder = targetPath.resolve("fragment-cache");
         program.initAsmFragmentMasterSynthesizer(cacheFolder);
+
         TargetPlatform targetPlatform;
         if (overridePlatform != null) {
             targetPlatform = overridePlatform;
         } else {
-            final File platformFile = SourceLoader.loadFile(TargetPlatform.DEFAULT_NAME + "." + CTargetPlatformParser.FILE_EXTENSION, files.get(0), program.getTargetPlatformPaths());
-            targetPlatform = CTargetPlatformParser.parseTargetPlatformFile(TargetPlatform.DEFAULT_NAME, platformFile, files.get(0), program.getTargetPlatformPaths());
+            final File platformFile = SourceLoader.loadFile(TargetPlatform.DEFAULT_NAME + "." + CTargetPlatformParser.FILE_EXTENSION, fileNames.get(0), program.getTargetPlatformPaths());
+            targetPlatform = CTargetPlatformParser.parseTargetPlatformFile(TargetPlatform.DEFAULT_NAME, platformFile, fileNames.get(0), program.getTargetPlatformPaths());
         }
         program.setTargetPlatform(targetPlatform);
         program.addReservedZps(program.getTargetPlatform().getReservedZps());
         program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
+
         Map<String, String> effectiveDefines = new HashMap<>();
         if (program.getTargetPlatform().getDefines() != null) {
             effectiveDefines.putAll(program.getTargetPlatform().getDefines());
@@ -434,71 +333,46 @@ public class TestPrograms {
         if (defines != null) {
             effectiveDefines.putAll(defines);
         }
-        for (Path file : files) {
-            try {
-                String baseFileName = toRelativeBaseFileName(file);
-                Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
-                if (objectFilePath.toFile().exists()) {
-                    System.out.println("Removing    " + FileNameUtils.clickablePath(objectFilePath));
-                    objectFilePath.toFile().delete();
-                }
-                program.getOutputFileManager().setPrimaryCFile(file);
-                compiler.compile(new ArrayList<>(Collections.singletonList(file)), effectiveDefines);
-                System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
-                LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
-                objectFile.generateObjectFile(program.getAsm());
-                AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
-                if (asmExportLibrary != null) {
-                    Path prototypeHeaderPath = getCompileArtifactFile(baseFileName, ".p").toPath();
-                    asmExportLibrary.writePrototypes(program, prototypeHeaderPath);
-                    // AOT5: Also write .i plain prototype header for ABI-first consumers [AOT-I-FILE-01].
-                    Path iHeaderPath = getCompileArtifactFile(baseFileName, ".i").toPath();
-                    asmExportLibrary.writePlainPrototypes(program, iHeaderPath);
-                }
-                program.clean();
-            } catch (CompileError e) {
-                System.out.println(e.format());
-                throw e;
-            }
+
+        // Artifact resolver: maps (sourceFile, extension) → test-output path via getBinFile.
+        Build.ArtifactResolver resolver = (sourceFile, ext) ->
+                getCompileArtifactFile(toRelativeBaseFileName(sourceFile), ext).toPath();
+
+        Build build = new Build(program, compiler, resolver);
+        try {
+            build.run(fileNames, effectiveDefines);
+        } catch (CompileError e) {
+            System.out.println(e.format());
+            throw e;
         }
-        Collections.reverse(files);
-        ArrayList<Path> objectFiles = new ArrayList<>();
-        for (Path processFile : files) {
-            if (processFile.getFileName().toString().toLowerCase().endsWith(".c")) {
-                objectFiles.add(getCompileArtifactFile(toRelativeBaseFileName(processFile), ".o").toPath());
-            }
-        }
-        {
-            final Path primaryOFile = objectFiles.get(0).toAbsolutePath();
-            program.getOutputFileManager().setPrimaryCFile(primaryOFile);
-            Linker linker = new Linker(program);
-            linker.setLog(compileLog);
-            String baseFileName = toRelativeBaseFileName(files.get(0));
-            Path objectFilePath = getCompileArtifactFile(baseFileName, ".o").toPath();
-            program.addLibraryPath(objectFilePath.getParent().toString());
-            linker.link(objectFiles, program.getLibraryPaths());
-        }
-        String fileName = files.get(0).toString().replace("../", "").replace("..\\", "");
-        boolean success = true;
-        ReferenceHelper helper = new ReferenceHelperFolder(refPath);
+
+        // fileNames is not mutated by Build.run(); get(0) is still the entry-point file.
+        String fileName = fileNames.get(0).toString().replace("../", "").replace("..\\", "");
         String baseFileName = FileNameUtils.removeExtension(fileName);
         try {
             writeFile(getCompileArtifactFile(baseFileName, ".log"), program.getLog().toString(), "compile log");
         } catch (IOException e) {
             throw new RuntimeException("Error writing compile log for " + fileNames, e);
         }
-        try {
-            compileAsm(fileName, program);
-        } catch (IOException e) {
-            throw new RuntimeException("Error compiling file " + fileNames, e);
+
+        // Assemble: always for runtime-test callers (overridePlatform != null),
+        //           otherwise only when comparison output is needed.
+        boolean shouldAssemble = (overridePlatform != null) || !skipAsmLogComparison;
+        if (shouldAssemble) {
+            try {
+                compileAsm(fileName, program);
+            } catch (IOException e) {
+                throw new RuntimeException("Error compiling file " + fileNames, e);
+            }
         }
+
         if (!skipAsmLogComparison) {
+            ReferenceHelper helper = new ReferenceHelperFolder(refPath);
             ReferenceHelper.OutputComparison asmComparison = helper.compareOutput(
                     baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
             ReferenceHelper.OutputComparison logComparison = helper.compareOutput(
                     baseFileName, ".log", program.getLog().toString());
-            success &= asmComparison.matches();
-            success &= logComparison.matches();
+            boolean success = asmComparison.matches() && logComparison.matches();
             if (!success) {
                 StringBuilder message = new StringBuilder("Output does not match reference!");
                 appendDiff(message, asmComparison.diff());
@@ -539,6 +413,7 @@ public class TestPrograms {
             message.append('\n').append(diff);
         }
     }
+
 
     /**
      * Fail a test with a concise message only.

@@ -180,14 +180,6 @@ public class Linker {
             }
         }
 
-        // AOT4: Apply the same old→new ZP mapping to ABI ZP bindings, reusing the proven
-        // mapping produced above for local.fields[] ZP variables. This satisfies the AOT4
-        // requirement that ABI zp_addr fields are remapped alongside local bindings.
-        // MEM bindings pass through unchanged — their mem_ref labels are resolved by KickAssembler.
-        // See [AOT-ZP-ALLOC-01], [AOT-LINK-PHASE-01].
-        if (proc.hasAbi() && !linkLibraryZpAllocations.isEmpty()) {
-            proc.setAbi(proc.getAbi().withRemappedZpBindings(linkLibraryZpAllocations));
-        }
     }
 
     /**

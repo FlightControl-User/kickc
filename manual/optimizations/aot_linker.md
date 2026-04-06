@@ -757,8 +757,8 @@ metadata from the `.o`, not from the header.
 Example generated content:
 
 ```c
-unsigned char plus(unsigned char a, unsigned char b);
-unsigned char min(unsigned char a, unsigned char b);
+extern unsigned char plus(unsigned char a, unsigned char b);
+extern unsigned char min(unsigned char a, unsigned char b);
 ```
 
 Policy decision:
@@ -1390,6 +1390,44 @@ Key methods:
 | `compileAndRuntime(List<String> cFiles, ...)` | Compiles and runs a multi-source case; sources are ordered least-dependent first, main/consumer source last |
 | `compileAndRuntimeMakefile(String makeFile, ...)` | Parses a `.m` makefile, extracts the source list and defines, and runs `compileAndRuntime` |
 | `compileRuntimeProgram(...)` override | Routes multi-source compilations through `testFile()` instead of the single-source path inherited from `TestRuntimeAllOnce` |
+
+---
+
+### `TestAotRuntimeAllOnce` — AOT alphabet fixture batch suite (once per mode)
+
+**Package:** `dk.camelot64.kickc.test`  
+**Phase:** AOT end-to-end  
+**Purpose:** Concrete AOT runtime batch suite that compiles the `alphabet` multi-source
+fixture across all four deployment variants × all four optimization modes, producing
+**16 AOT compilations** in total.  Extends `TestAotLinker` (which extends `TestRuntimeAllOnce`).
+
+Deployment variants tested:
+
+| Variant | `var_model` | `calling` |
+|---|---|---|
+| `mem-stackcall` | `mem` | `__stackcall` |
+| `mem-varcall`   | `mem` | `__varcall`   |
+| `zp-stackcall`  | `zp`  | `__stackcall` |
+| `zp-varcall`    | `zp`  | `__varcall`   |
+
+For each variant the `TestRuntimeAll` batch loop drives the four optimization modes
+(none / normal / coalesced / uplifted), yielding 4 × 4 = **16 compilations** for the
+alphabet fixture alone.
+
+Target platform: `rt.tgt` (MOS 6502 CPU, C64 runtime emulator, no BASIC upstart).
+
+In addition to the four AOT alphabet tests the suite inherits the full standard
+`TestRuntime` battery from the parent chain; those cases run through the same four-mode
+loop via the single-source fall-through path in `TestAotLinker`.
+
+`runtimeRunsPerMode()` returns `1` (analogous to `TestRuntimeAllOnce`).
+
+| Test case | Fixture | Variants compiled |
+|---|---|---|
+| `testAlphabetMemStackcall` | `alphabet/mem-stackcall/alphabet-library.m` | 4 modes |
+| `testAlphabetMemVarcall`   | `alphabet/mem-varcall/alphabet-library.m`   | 4 modes |
+| `testAlphabetZpStackcall`  | `alphabet/zp-stackcall/alphabet-library.m`  | 4 modes |
+| `testAlphabetZpVarcall`    | `alphabet/zp-varcall/alphabet-library.m`    | 4 modes |
 
 ---
 

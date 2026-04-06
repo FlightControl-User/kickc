@@ -116,40 +116,6 @@ public class LinkObjectFile extends LinkBase {
         return Json.createArrayBuilder(program.getReservedZps());
     }
 
-    /**
-     * Generates the JSON object for the zero-page variables in the specified scope.
-     *
-     * @param scopeRef the reference to the scope
-     * @return the JSON object builder for the zero-page variables
-     */
-    public JsonObjectBuilder jsonScopeZpUsage(ScopeRef scopeRef) {
-        JsonObjectBuilder jsonZpBuilder = Json.createObjectBuilder();
-        JsonObjectBuilder jsonZpFields = Json.createObjectBuilder();
-
-        Scope scope = program.getScope().getScope(scopeRef);
-        List<String> added = new ArrayList<>();
-        Collection<Variable> scopeVars = scope.getAllVariables(false);
-        for (Variable scopeVar : scopeVars) {
-            Registers.Register register = scopeVar.getAllocation();
-            if (register != null && !scopeVar.isKindConstant()) {
-                if (Registers.RegisterType.ZP_MEM.equals(register.getType())) {
-                    Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
-                    String asmName = scopeVar.getAsmName();
-                    if (asmName != null && !added.contains(asmName) && !program.getReservedZps().contains(registerZp.getZp())) {
-                        added.add(asmName);
-                        JsonArrayBuilder jsonZpProperties = Json.createArrayBuilder();
-                        jsonZpProperties.add(registerZp.getZp());
-                        jsonZpProperties.add(registerZp.getBytes());
-                        jsonZpProperties.add(register.isAddressHardcoded());
-                        jsonZpFields.add(asmName.replace("$", scopeVar.getScope().getLocalName() + "__"), jsonZpProperties);
-                    }
-                }
-            }
-        }
-
-        jsonZpBuilder.add("zp_fields", jsonZpFields);
-        return jsonZpBuilder;
-    }
 
     /**
      * Adds the library name to the JSON object.
@@ -204,8 +170,7 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
-     * Adds the global variables to the JSON object.
-     * Writes the new [AOT-FORMAT-01] fields[] binding array plus the legacy zp section for migration.
+     * Adds the global variables to the JSON object. [AOT-FORMAT-01]
      *
      * @param asm the assembly program
      */
@@ -218,10 +183,8 @@ public class LinkObjectFile extends LinkBase {
 
         JsonObjectBuilder globalsBuilder = Json.createObjectBuilder();
 
-        // [AOT-FORMAT-01] New fields[] binding array (spec-compliant format)
+        // [AOT-FORMAT-01] fields[] binding array
         globalsBuilder.add("fields", jsonScopeFieldBindings(ScopeRef.ROOT));
-        // Legacy zp section — kept during migration window
-        globalsBuilder.add("zp", jsonScopeZpUsage(ScopeRef.ROOT));
 
         if (asmChunksBegin != null)
             globalsBuilder.add("asm_begin", asmChunksBegin.toString());
@@ -258,7 +221,12 @@ public class LinkObjectFile extends LinkBase {
             added.add(asmName);
 
             JsonObjectBuilder bindingBuilder = Json.createObjectBuilder();
-            bindingBuilder.add("name", asmName);
+
+            // Replace raw asmName with the resolved KickAssembler label name
+            String resolvedName = AsmFormat.asmFix2(asmName, scopeVar.getScope().getLocalName());
+            bindingBuilder.add("name", resolvedName);
+
+//            bindingBuilder.add("name", asmName);
             bindingBuilder.add("type", AsmFragmentBindings.getTypePrefix(scopeVar.getType()));
 
             if (register instanceof Registers.RegisterAByte) {
@@ -423,9 +391,8 @@ public class LinkObjectFile extends LinkBase {
     /**
      * Adds a procedure to the JSON object. [AOT-FORMAT-02]
      * <p>
-     * Writes calling_convention at procedure root (NOT inside abi), abi block for exported
-     * procedures (params + optional returns), and local section with fields[] binding array.
-     * Also retains legacy zp section for migration compatibility.
+     * Writes calling_convention at procedure root, abi block for exported procedures,
+     * and local section with fields[] binding array.
      *
      * @param asm the assembly program
      * @param scopeRef the reference to the scope of the procedure
@@ -469,8 +436,6 @@ public class LinkObjectFile extends LinkBase {
 
         // [AOT-FORMAT-02] local section: fields[] binding array (spec-compliant)
         procedureBuilder.add("local", jsonScopeLocalSection(scopeRef));
-        // Legacy zp section — kept during migration window for existing linker code
-        procedureBuilder.add("zp", jsonScopeZpUsage(scopeRef));
 
         proceduresBuilder.add(procedure.getLocalName(), procedureBuilder);
     }
@@ -676,24 +641,6 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
-    /**
-     * Parses the zero-page variables from the JSON object.
-     *
-     * @param jsonZp the JSON object for zero-page variables
-     * @return the link zero-pages
-     */
-    public LinkZpVariables parseZpFields(JsonObject jsonZp, LinkLibrary linkLibrary) {
-        LinkZpVariables linkZpVariables = new LinkZpVariables();
-        final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
-        for (String zpName : jsonZpFields.keySet()) {
-            JsonArray jsonZpProperties = jsonZpFields.getJsonArray(zpName);
-            int address = jsonZpProperties.getInt(0);
-            int bytes = jsonZpProperties.getInt(1);
-            boolean hardcoded = jsonZpProperties.getBoolean(2);
-            linkZpVariables.addLinkZpVariable(zpName, new LinkZpVariable(linkLibrary, zpName, address, bytes, hardcoded));
-        }
-        return linkZpVariables;
-    }
 
     /**
      * Parses reserved zero-page
@@ -728,7 +675,7 @@ public class LinkObjectFile extends LinkBase {
                 return unresolvedExterns;
             }
             for (int i = 0; i < jsonUnresolvedExterns.size(); i++) {
-                final JsonObject jsonUnresolvedExtern = jsonUnresolvedExterns.getJsonObject(i);
+                JsonObject jsonUnresolvedExtern = jsonUnresolvedExterns.getJsonObject(i);
                 unresolvedExterns.add(new UnresolvedExtern(
                         jsonUnresolvedExtern.getString("name"),
                         jsonUnresolvedExtern.getString("type_signature", null)
@@ -741,52 +688,86 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
-     * Parses procedure ABI metadata from the JSON object. [AOT-ABI-DESCRIPTOR-01]
-     * <p>
-     * calling_convention is read from the procedure root (passed as parameter).
-     * For migration compatibility, if callingConvention is null we fall back to the legacy
-     * "calling_convention" key inside the abi block.
+     * Parses procedure ABI metadata from the JSON abi block. [AOT-ABI-DESCRIPTOR-01]
+     * calling_convention is read from the procedure root and passed as a parameter.
      *
-     * @param jsonAbi            the abi JSON object (params + returns only in new format)
-     * @param callingConvention  value read from the procedure root (may be null for old files)
+     * @param jsonAbi           the abi JSON object (params + optional returns)
+     * @param callingConvention the calling convention read from the procedure root
+     * @param libraryName       the library name from the object file root
+     * @return the parsed ProcedureAbi
      */
-    private LinkProcedure.ProcedureAbi parseProcedureAbi(JsonObject jsonAbi, String callingConvention) {
-        // Fallback: old files may embed calling_convention inside abi
-        if (callingConvention == null) {
-            callingConvention = jsonAbi.getString("calling_convention", null);
-        }
-        final List<LinkProcedure.ProcedureAbi.AbiBinding> params = new ArrayList<>();
-        final JsonArray jsonParams = jsonAbi.getJsonArray("params");
+    private LinkProcedure.ProcedureAbi parseProcedureAbi(JsonObject jsonAbi, String callingConvention, String libraryName) {
+        List<LinkProcedure.ProcedureAbi.AbiBinding> params = new ArrayList<>();
+        JsonArray jsonParams = jsonAbi.getJsonArray("params");
         if (jsonParams != null) {
             for (int i = 0; i < jsonParams.size(); i++) {
-                params.add(parseAbiBinding(jsonParams.getJsonObject(i)));
+                LinkProcedure.ProcedureAbi.AbiBinding binding = parseAbiBinding(jsonParams.getJsonObject(i));
+                if (binding != null) params.add(binding);
             }
         }
-        final JsonObject jsonReturns = jsonAbi.getJsonObject("returns");
-        final LinkProcedure.ProcedureAbi.AbiBinding returns = jsonReturns == null ? null : parseAbiBinding(jsonReturns);
-        return new LinkProcedure.ProcedureAbi(callingConvention, params, returns);
+        LinkProcedure.ProcedureAbi.AbiBinding returns = null;
+        if (jsonAbi.containsKey("returns") && !jsonAbi.isNull("returns")) {
+            returns = parseAbiBinding(jsonAbi.getJsonObject("returns"));
+        }
+        return new LinkProcedure.ProcedureAbi(callingConvention, params, returns, libraryName);
     }
 
     /**
-     * Parses a single ABI register binding from the JSON object. [AOT-ABI-DESCRIPTOR-01]
-     * Reads the register enum value plus optional zp_addr (for ZP) and mem_ref (for MEM).
+     * Parses a single ABI binding object from JSON.
+     *
+     * @param jsonBinding the JSON object for the binding
+     * @return the parsed AbiBinding
      */
     private LinkProcedure.ProcedureAbi.AbiBinding parseAbiBinding(JsonObject jsonBinding) {
-        String name     = jsonBinding.getString("name", null);
-        String type     = jsonBinding.getString("type", null);
-        String register = jsonBinding.getString("register", null);
-        int    size     = jsonBinding.getInt("size", 0);
-        // Optional payload fields — present only for ZP and MEM bindings respectively
-        Integer zpAddr = jsonBinding.containsKey("zp_addr") ? jsonBinding.getInt("zp_addr") : null;
-        String  memRef = jsonBinding.getString("mem_ref", null);
+        String  name     = jsonBinding.getString("name", null);
+        String  type     = jsonBinding.getString("type", null);
+        String  register = jsonBinding.getString("register", null);
+        int     size     = jsonBinding.getInt("size", 1);
+        Integer zpAddr   = jsonBinding.containsKey("zp_addr") ? jsonBinding.getInt("zp_addr") : null;
+        String  memRef   = jsonBinding.getString("mem_ref", null);
         return new LinkProcedure.ProcedureAbi.AbiBinding(name, type, register, size, zpAddr, memRef);
+    }
+
+    /**
+     * Lightweight compile-time read: loads only the exported procedures' {@code abi} sections
+     * from the object file and returns them indexed by unqualified function name.
+     *
+     * <p>Called by {@link dk.camelot64.kickc.Linker#initAotRegistry} before the compile loop to
+     * pre-populate the ABI registry (see [AOT-DISCOVERY-01]).
+     * Missing or unreadable files return an empty map; parse errors throw {@link dk.camelot64.kickc.model.CompileError}.
+     *
+     * @return map from unqualified function name to its {@link LinkProcedure.ProcedureAbi};
+     *         only exported procedures that carry an {@code abi} block are included
+     */
+    public Map<String, LinkProcedure.ProcedureAbi> parseExportedAbis() {
+        Map<String, LinkProcedure.ProcedureAbi> result = new LinkedHashMap<>();
+        try {
+            File objectFileFound = SourceLoader.loadFile(objectFile.toFile().getAbsolutePath(), null, null);
+            if (objectFileFound == null) return result;
+            JsonObject jsonRoot;
+            try (JsonReader reader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)))) {
+                jsonRoot = reader.readObject();
+            }
+            String libraryName = jsonRoot.getString("library", null);
+            JsonObject jsonProcedures = jsonRoot.getJsonObject("procedures");
+            if (jsonProcedures == null) return result;
+            for (String procedureName : jsonProcedures.keySet()) {
+                JsonObject jsonProc = jsonProcedures.getJsonObject(procedureName);
+                if (!jsonProc.getBoolean("exported", false)) continue;
+                if (!jsonProc.containsKey("abi") || jsonProc.isNull("abi")) continue;
+                String callingConvention = jsonProc.getString("calling_convention", null);
+                result.put(procedureName, parseProcedureAbi(jsonProc.getJsonObject("abi"), callingConvention, libraryName));
+            }
+            return result;
+        } catch (IOException | JsonParsingException e) {
+            throw new CompileError("Error parsing exported ABIs " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
+        }
     }
 
     /**
      * Parses the procedures from the JSON object. [AOT-FORMAT-02]
      * <p>
-     * Reads calling_convention from the procedure root (new schema) and passes it to
-     * parseProcedureAbi(). Falls back to legacy zp section when local.fields[] is absent.
+     * Reads local.fields[] for ZP variables.
      *
      * @param linkLibrary the link library
      * @return the link procedures
@@ -800,25 +781,17 @@ public class LinkObjectFile extends LinkBase {
 
                 final boolean isExported = jsonProcedure.getBoolean("exported", false);
                 final boolean isInterrupt = jsonProcedure.getBoolean("interrupt", false);
-                // [AOT-FORMAT-02] calling_convention is at procedure root
-                final String callingConvention = jsonProcedure.getString("calling_convention", null);
 
                 LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName());
                 linkProcedure.setExported(isExported);
                 linkProcedure.setInterrupt(isInterrupt);
 
-                // ZP variable lookup: prefer local.fields[], fall back to legacy zp section
+                // [AOT-FORMAT-02] ZP variable lookup: read from local.fields[]
                 if (jsonProcedure.containsKey("local")) {
                     JsonObject jsonLocal = jsonProcedure.getJsonObject("local");
                     if (jsonLocal.containsKey("fields")) {
                         linkProcedure.setZpVariables(parseLocalFieldBindings(jsonLocal.getJsonArray("fields"), linkLibrary));
-                    } else if (jsonLocal.containsKey("zp_fields")) {
-                        // local with legacy zp_fields sub-key
-                        linkProcedure.setZpVariables(parseZpFields(jsonLocal, linkLibrary));
                     }
-                } else if (jsonProcedure.containsKey("zp")) {
-                    // Pure legacy file without local section
-                    linkProcedure.setZpVariables(parseZpFields(jsonProcedure.getJsonObject("zp"), linkLibrary));
                 }
 
                 linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
@@ -826,10 +799,6 @@ public class LinkObjectFile extends LinkBase {
                 linkProcedure.setAsmVariables(jsonProcedure.getString("asm_variables", ""));
                 linkProcedure.setAsmEnd(jsonProcedure.getString("asm_end", ""));
 
-                if (jsonProcedure.containsKey("abi") && !jsonProcedure.isNull("abi")) {
-                    // Pass callingConvention from procedure root into parseProcedureAbi
-                    linkProcedure.setAbi(parseProcedureAbi(jsonProcedure.getJsonObject("abi"), callingConvention));
-                }
 
                 procedures.addProcedure(linkProcedure);
             }
@@ -864,7 +833,7 @@ public class LinkObjectFile extends LinkBase {
 
     /**
      * Parses the global variables from the JSON object. [AOT-FORMAT-01]
-     * Reads fields[] binding array when present; falls back to legacy zp.zp_fields.
+     * Reads fields[] binding array.
      *
      * @param linkLibrary the link library
      * @return the link globals
@@ -874,11 +843,9 @@ public class LinkObjectFile extends LinkBase {
         try {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
 
-            // Prefer new fields[] format; fall back to legacy zp section
+            // [AOT-FORMAT-01] read from fields[] binding array
             if (jsonGlobals.containsKey("fields")) {
                 globals.setLinkZpVariables(parseLocalFieldBindings(jsonGlobals.getJsonArray("fields"), linkLibrary));
-            } else if (jsonGlobals.containsKey("zp")) {
-                globals.setLinkZpVariables(parseZpFields(jsonGlobals.getJsonObject("zp"), linkLibrary));
             }
 
             globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));

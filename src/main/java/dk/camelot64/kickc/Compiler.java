@@ -301,11 +301,6 @@ public class Compiler {
       new Pass1ResolveForwardReferences(program).execute();
       new Pass1ByteXIntrinsicRewrite(program).execute();
       new Pass1AssertProcedureDefined(program).execute();
-      // AOT2: Resolve extern function declarations against preloaded library ABIs.
-      // No-op when the AOT ABI registry is null or empty (legacy / fresh-build path).
-      if (program.getAotAbiRegistry() != null) {
-         new Pass1AotExternResolution(program, program.getAotAbiRegistry()).execute();
-      }
       new Pass1AssertVariableDefined(program).execute();
       new PassNAssertStructMembers(program).execute();
       new Pass1UnwindBlockScopes(program).execute();

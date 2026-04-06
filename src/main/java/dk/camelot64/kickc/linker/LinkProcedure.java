@@ -3,7 +3,6 @@ package dk.camelot64.kickc.linker;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Represents a procedure in the linker.
@@ -11,7 +10,7 @@ import java.util.Map;
  */
 public class LinkProcedure {
 
-    /** Minimal ABI descriptor parsed from object-file schema metadata. */
+    /** Minimal ABI descriptor parsed from object-file schema metadata. Used at compile-time by AotAbiRegistry. */
     public static class ProcedureAbi {
 
         /** Single return/parameter binding in the ABI schema. */
@@ -40,98 +39,42 @@ public class LinkProcedure {
                 this(name, type, register, size, null, null);
             }
 
-            public String getName() {
-                return name;
-            }
-
-            public String getType() {
-                return type;
-            }
-
-            public String getRegister() {
-                return register;
-            }
-
-            public int getSize() {
-                return size;
-            }
-
+            public String getName() { return name; }
+            public String getType() { return type; }
+            public String getRegister() { return register; }
+            public int getSize() { return size; }
             /** Returns the object-relative ZP address, or null if this is not a ZP binding. */
-            public Integer getZpAddr() {
-                return zpAddr;
-            }
-
+            public Integer getZpAddr() { return zpAddr; }
             /** Returns the symbolic memory label, or null if this is not a MEM binding. */
-            public String getMemRef() {
-                return memRef;
-            }
-
-            /**
-             * Returns a copy of this binding with a different ZP address.
-             * Only meaningful when {@code register == "ZP"}; other bindings are returned unchanged.
-             *
-             * <p>Used by {@link ProcedureAbi#withRemappedZpBindings(Map)} to apply the linker's
-             * old→new ZP address mapping to ABI ZP bindings (see [AOT-ZP-ALLOC-01]).
-             *
-             * @param newZpAddr the new (post-remap) ZP address
-             * @return a new {@code AbiBinding} identical to this one except for {@code zpAddr}
-             */
-            public AbiBinding withZpAddr(int newZpAddr) {
-                return new AbiBinding(name, type, register, size, newZpAddr, memRef);
-            }
+            public String getMemRef() { return memRef; }
         }
 
         private final String callingConvention;
         private final List<AbiBinding> params;
         private final AbiBinding returns;
+        /** Library name from the .o file — null if the object file did not declare a library name. */
+        private final String libraryName;
 
         public ProcedureAbi(String callingConvention, List<AbiBinding> params, AbiBinding returns) {
+            this(callingConvention, params, returns, null);
+        }
+
+        public ProcedureAbi(String callingConvention, List<AbiBinding> params, AbiBinding returns, String libraryName) {
             this.callingConvention = callingConvention;
             this.params = Collections.unmodifiableList(new ArrayList<>(params));
             this.returns = returns;
+            this.libraryName = libraryName;
         }
 
-        public String getCallingConvention() {
-            return callingConvention;
-        }
-
-        public List<AbiBinding> getParams() {
-            return params;
-        }
-
-        public AbiBinding getReturns() {
-            return returns;
-        }
+        public String getCallingConvention() { return callingConvention; }
+        public List<AbiBinding> getParams() { return params; }
+        public AbiBinding getReturns() { return returns; }
 
         /**
-         * Returns a copy of this {@code ProcedureAbi} with all ZP bindings remapped using the
-         * given old→new address map.
-         *
-         * <p>Applies the same old→new ZP mapping that the linker already uses for
-         * {@code local.fields[]} ZP bindings (see [AOT-ZP-ALLOC-01]).
-         * {@code MEM} bindings and CPU-register bindings are returned unchanged.
-         *
-         * @param zpMap old ZP address → new ZP address; built by
-         *              {@link dk.camelot64.kickc.Linker#updateZeroPageAllocationsForProcedure}
-         * @return a new {@code ProcedureAbi} with ZP-kind bindings having remapped addresses
+         * Returns the library name from the .o file,
+         * or null if the .o file did not declare a library name.
          */
-        public ProcedureAbi withRemappedZpBindings(Map<Integer, Integer> zpMap) {
-            List<AbiBinding> remapped = new ArrayList<>();
-            for (AbiBinding b : params) {
-                if ("ZP".equals(b.getRegister()) && b.getZpAddr() != null) {
-                    Integer newAddr = zpMap.get(b.getZpAddr());
-                    remapped.add(newAddr != null ? b.withZpAddr(newAddr) : b);
-                } else {
-                    remapped.add(b);
-                }
-            }
-            AbiBinding remappedReturns = returns;
-            if (returns != null && "ZP".equals(returns.getRegister()) && returns.getZpAddr() != null) {
-                Integer newAddr = zpMap.get(returns.getZpAddr());
-                if (newAddr != null) remappedReturns = returns.withZpAddr(newAddr);
-            }
-            return new ProcedureAbi(callingConvention, remapped, remappedReturns);
-        }
+        public String getLibraryName() { return libraryName; }
     }
 
     /** The name of the procedure. */
@@ -167,11 +110,8 @@ public class LinkProcedure {
     /** Indicates whether the procedure is called. */
     private boolean called;
 
-    /** Optional ABI metadata parsed from the object-file schema. */
-    private ProcedureAbi abi;
-
     /**
-     * Constructs a new LinkProcedure instance with the specified name, library name, and export status.
+     * Constructs a new LinkProcedure instance with the specified name and library name.
      *
      * @param procedureName the name of the procedure
      * @param libraryName the name of the library containing the procedure
@@ -257,95 +197,16 @@ public class LinkProcedure {
         return zpVariables;
     }
 
-    /**
-     * Sets the assembly code to be executed at the beginning of the procedure.
-     *
-     * @param asmBegin the assembly code to set
-     */
-    public void setAsmBegin(String asmBegin) {
-        this.asmBegin = asmBegin;
-    }
-
-    /**
-     * Sets the assembly constants used in the procedure.
-     *
-     * @param asmConstants the assembly constants to set
-     */
-    public void setAsmConstants(String asmConstants) {
-        this.asmConstants = asmConstants;
-    }
-
-    /**
-     * Sets the assembly variables used in the procedure.
-     *
-     * @param asmVariables the assembly variables to set
-     */
-    public void setAsmVariables(String asmVariables) {
-        this.asmVariables = asmVariables;
-    }
-
-    /**
-     * Sets the assembly code to be executed at the end of the procedure.
-     *
-     * @param asmEnd the assembly code to set
-     */
-    public void setAsmEnd(String asmEnd) {
-        this.asmEnd = asmEnd;
-    }
-
-    /**
-     * Gets the assembly code to be executed at the beginning of the procedure.
-     *
-     * @return the assembly code to be executed at the beginning
-     */
-    public String getAsmBegin() {
-        return asmBegin;
-    }
-
-    /**
-     * Gets the assembly constants used in the procedure.
-     *
-     * @return the assembly constants
-     */
-    public String getAsmConstants() {
-        return asmConstants;
-    }
-
-    /**
-     * Gets the assembly code to be executed at the end of the procedure.
-     *
-     * @return the assembly code to be executed at the end
-     */
-    public String getAsmEnd() {
-        return asmEnd;
-    }
-
-    /**
-     * Gets the assembly variables used in the procedure.
-     *
-     * @return the assembly variables
-     */
-    public String getAsmVariables() {
-        return asmVariables;
-    }
-
-    /**
-     * Gets the name of the procedure.
-     *
-     * @return the name of the procedure
-     */
-    public String getLinkProcedureName() {
-        return linkProcedureName;
-    }
-
-    /**
-     * Gets the name of the library containing the procedure.
-     *
-     * @return the name of the library containing the procedure
-     */
-    public String getLinkLibraryName() {
-        return linkLibraryName;
-    }
+    public void setAsmBegin(String asmBegin) { this.asmBegin = asmBegin; }
+    public void setAsmConstants(String asmConstants) { this.asmConstants = asmConstants; }
+    public void setAsmVariables(String asmVariables) { this.asmVariables = asmVariables; }
+    public void setAsmEnd(String asmEnd) { this.asmEnd = asmEnd; }
+    public String getAsmBegin() { return asmBegin; }
+    public String getAsmConstants() { return asmConstants; }
+    public String getAsmEnd() { return asmEnd; }
+    public String getAsmVariables() { return asmVariables; }
+    public String getLinkProcedureName() { return linkProcedureName; }
+    public String getLinkLibraryName() { return linkLibraryName; }
 
     /**
      * Gets the full name of the procedure including the library name.
@@ -356,50 +217,8 @@ public class LinkProcedure {
         return ((linkLibraryName == null) ? "" : linkLibraryName + ".") + linkProcedureName;
     }
 
-    /**
-     * Sets whether the procedure is called.
-     *
-     * @param called true if the procedure is called, false otherwise
-     */
-    public void setCalled(boolean called) {
-        this.called = called;
-    }
-
-    /**
-     * Checks whether the procedure is called.
-     *
-     * @return true if the procedure is called, false otherwise
-     */
-    public boolean isCalled() {
-        return called;
-    }
-
-    /**
-     * Checks whether the procedure has ABI metadata.
-     *
-     * @return true if ABI metadata exists, false otherwise
-     */
-    public boolean hasAbi() {
-        return abi != null;
-    }
-
-    /**
-     * Gets the ABI metadata for the procedure.
-     *
-     * @return the ABI metadata or null if absent
-     */
-    public ProcedureAbi getAbi() {
-        return abi;
-    }
-
-    /**
-     * Sets the ABI metadata for the procedure.
-     *
-     * @param abi the ABI metadata
-     */
-    public void setAbi(ProcedureAbi abi) {
-        this.abi = abi;
-    }
+    public void setCalled(boolean called) { this.called = called; }
+    public boolean isCalled() { return called; }
 
     /**
      * Checks whether the procedure has an allocated level.
@@ -410,62 +229,13 @@ public class LinkProcedure {
         return allocatedLevel != -1;
     }
 
-    /**
-     * Gets the allocated level of the procedure.
-     *
-     * @return the allocated level of the procedure
-     */
-    public int getAllocatedLevel() {
-        return allocatedLevel;
-    }
+    public int getAllocatedLevel() { return allocatedLevel; }
+    public void setAllocatedLevel(int allocatedLevel) { this.allocatedLevel = allocatedLevel; }
+    public boolean isExported() { return exported; }
+    public void setExported(boolean exported) { this.exported = exported; }
+    public boolean isInterrupt() { return interrupt; }
+    public void setInterrupt(boolean interrupt) { this.interrupt = interrupt; }
 
-    /**
-     * Sets the allocated level of the procedure.
-     *
-     * @param allocatedLevel the allocated level to set
-     */
-    public void setAllocatedLevel(int allocatedLevel) {
-        this.allocatedLevel = allocatedLevel;
-    }
-
-    /**
-     * Checks whether the procedure is exported.
-     *
-     * @return true if the procedure is exported, false otherwise
-     */
-    public boolean isExported() {
-        return exported;
-    }
-
-    /**
-     * Sets the procedure flagged as exported.
-     * @param exported true indicates the procedure is exported.
-     */
-    public void setExported(boolean exported) {
-        this.exported = exported;
-    }
-
-    /**
-     * Checks if the procedure is an interrupt service routine.
-     * @return true indicates the procedure is an interrupt service routine.
-     */
-    public boolean isInterrupt() {
-        return interrupt;
-    }
-
-    /**
-     * Sets the procedure as an interrupt service routine.
-     * @param interrupt true indicates the procedure is an interrupt service routine.
-     */
-    public void setInterrupt(boolean interrupt) {
-        this.interrupt = interrupt;
-    }
-
-    /**
-     * Returns a string representation of the link procedure.
-     *
-     * @return the full name of the procedure including the library name and zero-page information
-     */
     @Override
     public String toString() {
         return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName +

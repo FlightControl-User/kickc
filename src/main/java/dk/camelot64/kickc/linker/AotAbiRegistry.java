@@ -1,65 +1,99 @@
 package dk.camelot64.kickc.linker;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 /**
- * Registry of exported procedure ABIs loaded from library {@code .o} files at compile time.
+ * Registry of AOT ABI descriptors loaded from pre-built {@code .o} object files.
+ * Populated by {@link AotLinker#loadAotLibAbis} before the compile loop starts.
  *
- * <p>Keyed by unqualified function name. Used during compile-time ABI discovery
- * (see [AOT-DISCOVERY-01]) to resolve imported function declarations against available
- * library exports before the compile loop runs.
- *
- * <p>If two libraries export the same unqualified name, {@link #register} throws a
- * {@link dk.camelot64.kickc.model.CompileError} (see [AOT-KNOWN-ISSUES]).
- *
- * <p>Part of the {@code Aot*} naming scope (see [AOT-NAMING-01]).
+ * <p>Entries are keyed by unqualified procedure name (without library prefix).
+ * The registry is consulted during {@code Pass0GenerateStatementSequence} to
+ * configure extern procedure declarations (see [AOT-EXTERN-01]).
  */
 public class AotAbiRegistry {
 
-    private final Map<String, AotProcedureAbi> registry = new LinkedHashMap<>();
+    private final Map<String, AotProcedureAbi> registry;
+
+    public AotAbiRegistry() {
+        this.registry = new LinkedHashMap<>();
+    }
+
+    private AotAbiRegistry(Map<String, AotProcedureAbi> registry) {
+        this.registry = new LinkedHashMap<>(registry);
+    }
 
     /**
-     * Registers an exported ABI under the given unqualified function name.
+     * Returns the {@link AotProcedureAbi} for the given procedure name, if present.
      *
-     * @param name the unqualified function name
-     * @param abi  the ABI descriptor
-     * @throws dk.camelot64.kickc.model.CompileError if a different ABI is already registered
-     *         under {@code name} (ambiguous export — see [AOT-KNOWN-ISSUES])
+     * @param procedureName unqualified procedure name
+     * @return an Optional containing the ABI, or empty if not found
      */
-    public void register(String name, AotProcedureAbi abi) {
-        if (registry.containsKey(name)) {
-            throw new dk.camelot64.kickc.model.CompileError(
-                    "AOT ABI registry: ambiguous export — '" + name + "' is exported by more than one library.");
+    public Optional<AotProcedureAbi> lookup(String procedureName) {
+        return Optional.ofNullable(registry.get(procedureName));
+    }
+
+    /**
+     * Returns {@code true} if the registry contains no ABI entries.
+     */
+    public boolean isEmpty() {
+        return registry.isEmpty();
+    }
+
+    /**
+     * Merges new ABI entries from a freshly compiled or loaded object file.
+     * Entries from {@code newAbis} overwrite existing entries with the same name.
+     *
+     * @param newAbis map from procedure name to {@link LinkProcedure.ProcedureAbi}
+     */
+    public void merge(Map<String, LinkProcedure.ProcedureAbi> newAbis) {
+        for (Map.Entry<String, LinkProcedure.ProcedureAbi> entry : newAbis.entrySet()) {
+            registry.put(entry.getKey(), toAotProcedureAbi(entry.getValue()));
         }
-        registry.put(name, abi);
     }
 
     /**
-     * Looks up the ABI for the given unqualified function name.
+     * Creates an {@code AotAbiRegistry} pre-populated from a map of
+     * {@link LinkProcedure.ProcedureAbi} objects (as returned by
+     * {@link LinkObjectFile#parseExportedAbis()}).
      *
-     * @param name the unqualified function name
-     * @return the ABI descriptor, or {@link Optional#empty()} if not registered
+     * @param abis the source map
+     * @return the populated registry
      */
-    public Optional<AotProcedureAbi> lookup(String name) {
-        return Optional.ofNullable(registry.get(name));
+    public static AotAbiRegistry fromProcedureAbis(Map<String, LinkProcedure.ProcedureAbi> abis) {
+        AotAbiRegistry reg = new AotAbiRegistry();
+        reg.merge(abis);
+        return reg;
     }
 
-    /**
-     * Returns {@code true} if the registry contains an ABI for the given name.
-     *
-     * @param name the unqualified function name
-     */
-    public boolean contains(String name) {
-        return registry.containsKey(name);
+    // ── Conversion helpers ───────────────────────────────────────────────────
+
+    private static AotProcedureAbi toAotProcedureAbi(LinkProcedure.ProcedureAbi abi) {
+        List<AotProcedureAbi.AotRegisterBinding> params = new ArrayList<>();
+        for (LinkProcedure.ProcedureAbi.AbiBinding binding : abi.getParams()) {
+            AotProcedureAbi.AotRegisterBinding converted = toAotBinding(binding);
+            if (converted != null) params.add(converted);
+        }
+        AotProcedureAbi.AotRegisterBinding returns = null;
+        if (abi.getReturns() != null) {
+            returns = toAotBinding(abi.getReturns());
+        }
+        return new AotProcedureAbi(abi.getCallingConvention(), abi.getLibraryName(), params, returns);
     }
 
-    /**
-     * Returns the number of registered ABIs.
-     */
-    public int size() {
-        return registry.size();
+    private static AotProcedureAbi.AotRegisterBinding toAotBinding(LinkProcedure.ProcedureAbi.AbiBinding binding) {
+        if (binding.getRegister() == null) return null;
+        AotProcedureAbi.RegisterType regType = switch (binding.getRegister().toUpperCase(Locale.ENGLISH)) {
+            case "A"   -> AotProcedureAbi.RegisterType.A;
+            case "X"   -> AotProcedureAbi.RegisterType.X;
+            case "Y"   -> AotProcedureAbi.RegisterType.Y;
+            case "Z"   -> AotProcedureAbi.RegisterType.Z;
+            case "ZP"  -> AotProcedureAbi.RegisterType.ZP;
+            case "MEM" -> AotProcedureAbi.RegisterType.MEM;
+            default    -> null;
+        };
+        if (regType == null) return null;
+        int zpAddr = binding.getZpAddr() != null ? binding.getZpAddr() : 0;
+        return new AotProcedureAbi.AotRegisterBinding(regType, zpAddr, binding.getSize());
     }
 }
 

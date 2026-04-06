@@ -1,6 +1,5 @@
 package dk.camelot64.kickc.linker;
 
-import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
 
 import java.nio.file.Path;
@@ -8,54 +7,62 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * AOT linker utilities.
+ * AOT linker utilities: loads ABI descriptors from pre-built {@code .o} object files
+ * and accumulates them into the program's {@link AotAbiRegistry}.
  *
- * <p>Provides static helpers used at compile time (before the compile loop) to pre-populate
- * the {@link AotAbiRegistry} from library {@code .o} files listed in the process-file list.
- *
- * <p>Part of the {@code Aot*} naming scope (see [AOT-NAMING-01]).
+ * <p>Called by {@link dk.camelot64.kickc.Build} during the build pipeline:
+ * <ol>
+ *   <li>{@link #loadAotLibAbis} — initial load from all pre-existing {@code .o} files</li>
+ *   <li>{@link #accumulateAotAbisFromObjectFile} — called after each new {@code .o} is written</li>
+ * </ol>
  */
 public class AotLinker {
 
-    private AotLinker() { /* static utility class */ }
+    private AotLinker() {
+        // Utility class — no instances
+    }
 
     /**
-     * Scans {@code processFiles} for {@code .o} entries, parses their exported-ABI sections,
-     * and returns a populated {@link AotAbiRegistry}.
+     * Loads exported ABI descriptors from all pre-built {@code .o} files in {@code sourceFiles}
+     * and returns an {@link AotAbiRegistry} pre-populated with the results.
      *
-     * <p>Missing or unreadable {@code .o} files are silently skipped so that a fresh build
-     * (where no {@code .o} exists yet) does not fail during the discovery phase.
-     * A duplicate export name across two different {@code .o} files throws
-     * {@link CompileError} (ambiguous export — see [AOT-KNOWN-ISSUES]).
+     * <p>Non-{@code .o} files are silently skipped.
      *
-     * <p>See [AOT-DISCOVERY-01].
-     *
-     * @param processFiles the ordered list of source / object files from the KickC process list
-     * @param program      the program object (used for library-path lookup inside
-     *                     {@link AotLinkObjectFile})
-     * @return a newly constructed registry; never {@code null}
+     * @param sourceFiles the source/object file list for the build
+     * @param program     the program context (used by {@link LinkObjectFile})
+     * @return the populated registry; never {@code null}
      */
-    public static AotAbiRegistry loadAotLibAbis(List<Path> processFiles, Program program) {
+    public static AotAbiRegistry loadAotLibAbis(List<Path> sourceFiles, Program program) {
         AotAbiRegistry registry = new AotAbiRegistry();
-        if (processFiles == null) return registry;
-
-        for (Path processFile : processFiles) {
-            String fileName = processFile.toString();
-            if (!fileName.endsWith(".o")) continue;
-            try {
-                AotLinkObjectFile aotObjectFile = new AotLinkObjectFile(program, processFile);
-                Map<String, AotProcedureAbi> abis = aotObjectFile.parseExportedAbis();
-                for (Map.Entry<String, AotProcedureAbi> entry : abis.entrySet()) {
-                    registry.register(entry.getKey(), entry.getValue());
-                }
-            } catch (CompileError ce) {
-                // Rethrow CompileErrors (e.g. ambiguous export) — these are real errors.
-                throw ce;
-            } catch (Exception e) {
-                // Silently skip unreadable or missing .o files (fresh build scenario).
+        for (Path sourceFile : sourceFiles) {
+            if (!sourceFile.getFileName().toString().endsWith(".o")) continue;
+            LinkObjectFile lof = new LinkObjectFile(program, sourceFile);
+            Map<String, LinkProcedure.ProcedureAbi> abis = lof.parseExportedAbis();
+            if (!abis.isEmpty()) {
+                registry.merge(abis);
             }
         }
         return registry;
+    }
+
+    /**
+     * Accumulates exported ABI descriptors from a freshly compiled {@code .o} file into
+     * the program's existing registry.
+     *
+     * <p>This is called after each source file is compiled so that subsequent compilations
+     * in the same build can see the newly exported ABIs [AOT-EXTERN-01].
+     *
+     * @param program        the program (supplies the registry via {@code getAotAbiRegistry()})
+     * @param objectFilePath the path to the freshly written {@code .o} file
+     */
+    public static void accumulateAotAbisFromObjectFile(Program program, Path objectFilePath) {
+        AotAbiRegistry registry = program.getAotAbiRegistry();
+        if (registry == null) return;
+        LinkObjectFile lof = new LinkObjectFile(program, objectFilePath);
+        Map<String, LinkProcedure.ProcedureAbi> abis = lof.parseExportedAbis();
+        if (!abis.isEmpty()) {
+            registry.merge(abis);
+        }
     }
 }
 

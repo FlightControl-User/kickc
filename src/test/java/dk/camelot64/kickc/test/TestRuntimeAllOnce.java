@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeAll;
 /**
  * Runtime batch suite: compile each source once per mode, run once per mode.
  */
-public class TestRuntimeAllOnce extends TestRuntimeAll {
+public class TestRuntimeAllOnce extends TestRuntimeAllTests {
 
     @BeforeAll
     public static void setUp() {

@@ -19,14 +19,14 @@ import java.util.Map;
  *   <li><b>Uplifted</b>  — uplift enabled,  zero-page coalesce enabled</li>
  * </ul>
  *
- * <p>Each {@code @Test} case inherited from {@link TestRuntime} is executed
+ * <p>Each {@code @Test} case (inherited via {@link TestRuntimeAllTests}) is executed
  * with one compile per mode and multiple runtime executions per mode
  * (default: 5 runs), in the order listed above,
  * inside a single test-suite run.
  * The active mode is tracked via {@link #activeMode} and its
  * {@link RuntimeTestMode} hooks are delegated automatically.
  */
-public abstract class TestRuntimeAll extends TestRuntime {
+public abstract class TestRuntimeAll extends TestRuntimeBase {
 
     private static String currentSuiteJobName = "testruntimeall";
     private static String currentSuiteDisplayName = "TestRuntimeAll";
@@ -206,7 +206,7 @@ public abstract class TestRuntimeAll extends TestRuntime {
         }
     }
 
-    private void assertCrossModeRuntimeResultEqual(String cFile, Map<String, RuntimeArtifacts> artifactsByMode) {
+    void assertCrossModeRuntimeResultEqual(String cFile, Map<String, RuntimeArtifacts> artifactsByMode) {
         List<String> missingModes = new ArrayList<>();
         for (String mode : MODE_ORDER) {
             if (!artifactsByMode.containsKey(mode) || artifactsByMode.get(mode) == null) {
@@ -260,7 +260,7 @@ public abstract class TestRuntimeAll extends TestRuntime {
      * - strip first 4 chars of each line
      * - mask embedded $XXXX addresses
      */
-    private static String normalizeResultForAddressAgnosticComparison(String runtimeResult) {
+    protected static String normalizeResultForAddressAgnosticComparison(String runtimeResult) {
         if (runtimeResult == null || runtimeResult.isBlank()) {
             return runtimeResult;
         }
