@@ -92,30 +92,30 @@ public class Pass4RegisterUpliftPotentialInitialize extends Pass2Base {
    }
 
    /**
-    * AOT3: Returns the ABI-preferred CPU register for a variable that belongs to an
-    * AOT-resolved imported procedure, or {@code null} if the variable has no ABI-declared
+    * Returns the ABI-preferred CPU register for a variable that belongs to an
+    * ABI-resolved imported procedure, or {@code null} if the variable has no ABI-declared
     * register or if the declared register is not a CPU register (A/X/Y/Z).
     *
-    * <p>In the ABI-first AOT path (see [AOT-COMPILER-COMPAT-01]),
+    * <p>In the ABI-first path (see [AOT-COMPILER-COMPAT-01]),
     * {@link dk.camelot64.kickc.passes.Pass1AotExternResolution} sets
     * {@link Variable#setRegister} on each parameter and return variable of an
     * extern-resolved procedure directly from the library {@code .o} ABI descriptor.
     * {@link #initPotentialRegisters()} already honours this via the
     * {@code declaredRegister != null} branch — calling this method from that branch
     * is therefore <em>not</em> necessary. This utility exists as an explicit named
-    * entry-point for AOT3 intent documentation, testing, and potential future use.
+    * entry-point for ABI intent documentation, testing, and potential future use.
     *
     * <p>ZP-based ABI bindings ({@code register=ZP}) are intentionally excluded from the
     * return value: they are already pinned as hardcoded addresses by
-    * {@link Pass1AotExternResolution} and are remapped at link time by
-    * {@code AotLinker} — the compiler must not treat them as "free" uplift candidates.
+    * {@link Pass1AotExternResolution} and are remapped at link time —
+    * the compiler must not treat them as "free" uplift candidates.
     *
     * @param variable the variable to inspect
     * @return the ABI-preferred CPU register (A, X, Y, or Z), or {@code null}
     * @see #mapAbiStringToRegister(String)
     * @see Pass1AotExternResolution
     */
-   public static Registers.Register findAotAbiRegister(Variable variable) {
+   public static Registers.Register findAbiRegister(Variable variable) {
       Registers.Register declared = variable.getRegister();
       if (declared == null) return null;
       // Only return CPU registers; ZP/MEM bindings are not uplift candidates.

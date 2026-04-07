@@ -1,7 +1,7 @@
 package dk.camelot64.kickc;
 
 import dk.camelot64.kickc.asm.AsmExportLibrary;
-import dk.camelot64.kickc.linker.AotLinker;
+import dk.camelot64.kickc.linker.AbiRegistry;
 import dk.camelot64.kickc.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.Program;
 
@@ -103,7 +103,7 @@ public class Build {
      * {@code extern} declarations from pre-built libraries [AOT-EXTERN-01].
      */
     public void initAotRegistry(List<Path> sourceFiles) {
-        program.setAotAbiRegistry(AotLinker.loadAotLibAbis(sourceFiles, program));
+        program.setAbiRegistry(AbiRegistry.fromObjectFiles(sourceFiles, program));
     }
 
     // ── Phase 2: Compilation ──────────────────────────────────────────────────
@@ -135,7 +135,8 @@ public class Build {
         if (compiled) {
             System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
             new LinkObjectFile(program, objectFilePath).generateObjectFile(program.getAsm());
-            AotLinker.accumulateAotAbisFromObjectFile(program, objectFilePath);
+            AbiRegistry reg = program.getAbiRegistry();
+            if (reg != null) reg.addFromObjectFile(program, objectFilePath);
             writeExportHeaders(sourceFile);
             onFileCompiled.accept(new CompiledFileResult(sourceFile, objectFilePath, program, compiler));
         }
@@ -146,7 +147,6 @@ public class Build {
     private void writeExportHeaders(Path sourceFile) {
         AsmExportLibrary lib = program.getAsmExportLibrary();
         if (lib == null) return;
-        lib.writePrototypes(program, resolver.resolve(sourceFile, ".p"));
         lib.writePlainPrototypes(program, resolver.resolve(sourceFile, ".i"));
     }
 

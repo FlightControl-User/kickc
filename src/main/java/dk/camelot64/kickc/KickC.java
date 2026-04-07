@@ -1,6 +1,5 @@
 package dk.camelot64.kickc;
 
-import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateCache;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateUsages;
@@ -8,7 +7,6 @@ import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSynthesisResult;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
-import dk.camelot64.kickc.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.parser.CParser;
@@ -417,7 +415,6 @@ public class KickC implements Callable<Integer> {
          Build.ArtifactResolver resolver = (sourceFile, ext) -> {
             switch (ext) {
                case ".o": return program.getOutputFileManager().getObjectFile("");
-               case ".p": return program.getOutputFileManager().getAsmExportHeaderFile();
                case ".i": return program.getOutputFileManager().getExternPrototypeFile();
                default:   throw new RuntimeException("Unknown artifact extension: " + ext);
             }

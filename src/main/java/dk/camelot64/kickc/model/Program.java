@@ -7,7 +7,7 @@ import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
-import dk.camelot64.kickc.linker.AotAbiRegistry;
+import dk.camelot64.kickc.linker.AbiRegistry;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.values.LabelRef;
@@ -249,10 +249,10 @@ public class Program {
     private Map<String, AsmImportLibrary> asmImportLibraries;
 
     /**
-     * AOT ABI registry populated by {@code AotLinker.loadAotLibAbis()} before the compile loop.
+     * ABI registry populated by {@link dk.camelot64.kickc.linker.AbiRegistry#fromObjectFiles} before the compile loop.
      * {@code null} if the AOT discovery phase was not run (legacy build).
      */
-    private AotAbiRegistry aotAbiRegistry;
+    private AbiRegistry abiRegistry;
 
     private AsmExportLibrary asmExportLibrary = null;
 
@@ -881,19 +881,19 @@ public class Program {
     }
 
     /**
-     * Returns the AOT ABI registry pre-populated by {@code AotLinker.loadAotLibAbis()}.
+     * Returns the ABI registry pre-populated by {@link dk.camelot64.kickc.linker.AbiRegistry#fromObjectFiles}.
      */
-    public AotAbiRegistry getAotAbiRegistry() {
-        return aotAbiRegistry;
+    public AbiRegistry getAbiRegistry() {
+        return abiRegistry;
     }
 
     /**
      * Sets the AOT ABI registry.  Called by {@code KickC} before starting the compile loop.
      *
-     * @param aotAbiRegistry the pre-populated registry; may be {@code null} to disable AOT resolution
+     * @param abiRegistry the pre-populated registry; may be {@code null} to disable AOT resolution
      */
-    public void setAotAbiRegistry(AotAbiRegistry aotAbiRegistry) {
-        this.aotAbiRegistry = aotAbiRegistry;
+    public void setAbiRegistry(AbiRegistry abiRegistry) {
+        this.abiRegistry = abiRegistry;
     }
 
     /**

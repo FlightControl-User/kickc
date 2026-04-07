@@ -696,36 +696,36 @@ public class LinkObjectFile extends LinkBase {
      * @param libraryName       the library name from the object file root
      * @return the parsed ProcedureAbi
      */
-    private LinkProcedure.ProcedureAbi parseProcedureAbi(JsonObject jsonAbi, String callingConvention, String libraryName) {
-        List<LinkProcedure.ProcedureAbi.AbiBinding> params = new ArrayList<>();
+    private LinkProcedure.JsonAbi parseProcedureAbi(JsonObject jsonAbi, String callingConvention, String libraryName) {
+        List<LinkProcedure.JsonAbi.Binding> params = new ArrayList<>();
         JsonArray jsonParams = jsonAbi.getJsonArray("params");
         if (jsonParams != null) {
             for (int i = 0; i < jsonParams.size(); i++) {
-                LinkProcedure.ProcedureAbi.AbiBinding binding = parseAbiBinding(jsonParams.getJsonObject(i));
+                LinkProcedure.JsonAbi.Binding binding = parseAbiBinding(jsonParams.getJsonObject(i));
                 if (binding != null) params.add(binding);
             }
         }
-        LinkProcedure.ProcedureAbi.AbiBinding returns = null;
+        LinkProcedure.JsonAbi.Binding returns = null;
         if (jsonAbi.containsKey("returns") && !jsonAbi.isNull("returns")) {
             returns = parseAbiBinding(jsonAbi.getJsonObject("returns"));
         }
-        return new LinkProcedure.ProcedureAbi(callingConvention, params, returns, libraryName);
+        return new LinkProcedure.JsonAbi(callingConvention, params, returns, libraryName);
     }
 
     /**
      * Parses a single ABI binding object from JSON.
      *
      * @param jsonBinding the JSON object for the binding
-     * @return the parsed AbiBinding
+     * @return the parsed Binding
      */
-    private LinkProcedure.ProcedureAbi.AbiBinding parseAbiBinding(JsonObject jsonBinding) {
+    private LinkProcedure.JsonAbi.Binding parseAbiBinding(JsonObject jsonBinding) {
         String  name     = jsonBinding.getString("name", null);
         String  type     = jsonBinding.getString("type", null);
         String  register = jsonBinding.getString("register", null);
         int     size     = jsonBinding.getInt("size", 1);
         Integer zpAddr   = jsonBinding.containsKey("zp_addr") ? jsonBinding.getInt("zp_addr") : null;
         String  memRef   = jsonBinding.getString("mem_ref", null);
-        return new LinkProcedure.ProcedureAbi.AbiBinding(name, type, register, size, zpAddr, memRef);
+        return new LinkProcedure.JsonAbi.Binding(name, type, register, size, zpAddr, memRef);
     }
 
     /**
@@ -736,11 +736,11 @@ public class LinkObjectFile extends LinkBase {
      * pre-populate the ABI registry (see [AOT-DISCOVERY-01]).
      * Missing or unreadable files return an empty map; parse errors throw {@link dk.camelot64.kickc.model.CompileError}.
      *
-     * @return map from unqualified function name to its {@link LinkProcedure.ProcedureAbi};
+     * @return map from unqualified function name to its {@link LinkProcedure.JsonAbi};
      *         only exported procedures that carry an {@code abi} block are included
      */
-    public Map<String, LinkProcedure.ProcedureAbi> parseExportedAbis() {
-        Map<String, LinkProcedure.ProcedureAbi> result = new LinkedHashMap<>();
+    public Map<String, LinkProcedure.JsonAbi> parseExportedAbis() {
+        Map<String, LinkProcedure.JsonAbi> result = new LinkedHashMap<>();
         try {
             File objectFileFound = SourceLoader.loadFile(objectFile.toFile().getAbsolutePath(), null, null);
             if (objectFileFound == null) return result;

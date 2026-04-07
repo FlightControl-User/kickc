@@ -28,9 +28,9 @@ public class ProcedureAbiValidator {
      * @param abi       the ABI loaded from the library {@code .o}
      * @throws CompileError if any mismatch is detected
      */
-    public void validate(Procedure procedure, LinkProcedure.ProcedureAbi abi) {
+    public void validate(Procedure procedure, LinkProcedure.JsonAbi abi) {
         List<Variable> procParams = procedure.getParameters();
-        List<LinkProcedure.ProcedureAbi.AbiBinding> abiParams = abi.getParams();
+        List<LinkProcedure.JsonAbi.Binding> abiParams = abi.getParams();
 
         // 1. Parameter count check
         if (procParams.size() != abiParams.size()) {

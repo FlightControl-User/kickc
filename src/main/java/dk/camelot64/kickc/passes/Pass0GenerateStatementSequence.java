@@ -7,8 +7,8 @@ import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.asm.AsmLibrary;
-import dk.camelot64.kickc.linker.AotAbiRegistry;
-import dk.camelot64.kickc.linker.AotProcedureAbi;
+import dk.camelot64.kickc.linker.AbiRegistry;
+import dk.camelot64.kickc.linker.ProcedureAbi;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.operators.*;
@@ -643,22 +643,22 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       // If this is a prototype and the ABI registry has the procedure,
       // immediately configure extern + import library + calling convention.
       // [AOT-EXTERN-01]
-      AotProcedureAbi aotAbi = null;
-         AotAbiRegistry abiReg = program.getAotAbiRegistry();
+      ProcedureAbi abi = null;
+         AbiRegistry abiReg = program.getAbiRegistry();
       if (!defineProcedure) {
-            Optional<AotProcedureAbi> abiOpt = abiReg.lookup(procedure.getLocalName());
+            Optional<ProcedureAbi> abiOpt = abiReg.lookup(procedure.getLocalName());
             if (abiOpt.isPresent()) {
-               aotAbi = abiOpt.get();
-            if (aotAbi != null) {
+               abi = abiOpt.get();
+            if (abi != null) {
                procedure.setDeclaredExtern(true);
                // Apply calling convention
-               String ccName = aotAbi.getCallingConvention();
+               String ccName = abi.getCallingConvention();
                if (ccName != null) {
                   Procedure.CallingConvention cc = Procedure.CallingConvention.getCallingConvention("__" + ccName);
                   if (cc != null) procedure.setCallingConvention(cc);
                }
                // Mark as import library procedure
-               String libraryName = aotAbi.getLibraryName() != null ? aotAbi.getLibraryName() : procedure.getLocalName();
+               String libraryName = abi.getLibraryName() != null ? abi.getLibraryName() : procedure.getLocalName();
                procedure.setAsmImportLibrary(libraryName);
                AsmImportLibrary asmImportLib = program.addAsmImportLibrary(libraryName);
                program.addAsmImportProcedure(asmImportLib, procedure.getCallingConvention(), procedure.getLocalName());
@@ -787,21 +787,21 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       }
 
       // Phase 2: apply register allocations from ABI to the now-created param/return vars.
-      if (aotAbi != null) {
-         String libraryName = aotAbi.getLibraryName() != null ? aotAbi.getLibraryName() : procedure.getLocalName();
-         List<AotProcedureAbi.AotRegisterBinding> abiParams = aotAbi.getParams();
+      if (abi != null) {
+         String libraryName = abi.getLibraryName() != null ? abi.getLibraryName() : procedure.getLocalName();
+         List<ProcedureAbi.RegisterBinding> abiParams = abi.getParams();
          List<Variable> abiParamVars = procedure.getParameters();
          for (int i = 0; i < abiParamVars.size() && i < abiParams.size(); i++) {
-            AotProcedureAbi.AotRegisterBinding binding = abiParams.get(i);
-            Registers.Register reg = aotAbiBindingToRegister(binding);
+            ProcedureAbi.RegisterBinding binding = abiParams.get(i);
+            Registers.Register reg = abiBindingToRegister(binding);
             if (reg != null) abiParamVars.get(i).setRegister(reg);
             abiParamVars.get(i).setAsmImportLibrary(libraryName);
          }
-         AotProcedureAbi.AotRegisterBinding returnsBinding = aotAbi.getReturns();
+         ProcedureAbi.RegisterBinding returnsBinding = abi.getReturns();
          if (returnsBinding != null) {
             Variable returnVar = procedure.getLocalVar("return");
             if (returnVar != null) {
-               Registers.Register reg = aotAbiBindingToRegister(returnsBinding);
+               Registers.Register reg = abiBindingToRegister(returnsBinding);
                if (reg != null) returnVar.setRegister(reg);
                returnVar.setAsmImportLibrary(libraryName);
             }
@@ -871,10 +871,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
     /**
-     * Converts an {@link AotProcedureAbi.AotRegisterBinding} to the equivalent
-     * compiler {@link Registers.Register} instance. Used during AOT Phase 2 import setup.
+     * Converts an {@link ProcedureAbi.RegisterBinding} to the equivalent
+     * compiler {@link Registers.Register} instance. Used during Phase 2 import setup.
      */
-    private static Registers.Register aotAbiBindingToRegister(AotProcedureAbi.AotRegisterBinding binding) {
+    private static Registers.Register abiBindingToRegister(ProcedureAbi.RegisterBinding binding) {
        return switch (binding.getRegister()) {
           case A   -> Registers.getRegisterA();
           case X   -> Registers.getRegisterX();

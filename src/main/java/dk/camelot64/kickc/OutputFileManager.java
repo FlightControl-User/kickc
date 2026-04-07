@@ -126,19 +126,6 @@ public class OutputFileManager {
    }
 
 
-   /**
-    * #820/8 - When creating an object library, an object library header file is created with the
-    * C function parameter and return {@code prototypes} with appropriate object library import directives!
-    *
-    * The name of the object library prototype file is the base name of the object library file + `.p`.
-    * The header file is written in the output directory, specified by the KickC
-    * compiler setting {@code -odir}, to ensure that as a result of compilation,
-    * the {@code .o} and the {@code .p} files can be included from the same location.
-    * @return The path to the library prototype file {@code .p} that is generated.
-    */
-   public Path getAsmExportHeaderFile() {
-      return getOutputFile(getOutputDirectory(), "", "p");
-   }
 
    /**
     * AOT5 — returns the path to the plain {@code .i} prototype file generated alongside

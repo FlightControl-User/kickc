@@ -4,14 +4,14 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Compile-time ABI descriptor for an AOT-linked procedure.
+ * Compile-time ABI descriptor for a procedure with a pre-built ABI.
  * Populated from the {@code abi} block in a pre-built {@code .o} object file.
  *
  * <p>This is the internal, type-safe representation used during the compile phase.
- * The on-disk representation uses {@link LinkProcedure.ProcedureAbi} (string-based registers).
- * Conversion is handled by {@link AotAbiRegistry}.
+ * The on-disk representation uses {@link LinkProcedure.JsonAbi} (string-based registers).
+ * Conversion is handled by {@link AbiRegistry}.
  */
-public class AotProcedureAbi {
+public class ProcedureAbi {
 
     /** CPU/memory register kinds supported by the ABI. */
     public enum RegisterType { A, X, Y, Z, ZP, MEM }
@@ -19,13 +19,13 @@ public class AotProcedureAbi {
     /**
      * A single parameter or return value binding in the ABI.
      */
-    public static class AotRegisterBinding {
+    public static class RegisterBinding {
 
         private final RegisterType register;
         private final int zpAddr;
         private final int size;
 
-        public AotRegisterBinding(RegisterType register, int zpAddr, int size) {
+        public RegisterBinding(RegisterType register, int zpAddr, int size) {
             this.register = register;
             this.zpAddr = zpAddr;
             this.size = size;
@@ -38,11 +38,11 @@ public class AotProcedureAbi {
 
     private final String callingConvention;
     private final String libraryName;
-    private final List<AotRegisterBinding> params;
-    private final AotRegisterBinding returns;
+    private final List<RegisterBinding> params;
+    private final RegisterBinding returns;
 
-    public AotProcedureAbi(String callingConvention, String libraryName,
-                           List<AotRegisterBinding> params, AotRegisterBinding returns) {
+    public ProcedureAbi(String callingConvention, String libraryName,
+                        List<RegisterBinding> params, RegisterBinding returns) {
         this.callingConvention = callingConvention;
         this.libraryName = libraryName;
         this.params = Collections.unmodifiableList(params);
@@ -51,7 +51,7 @@ public class AotProcedureAbi {
 
     public String getCallingConvention() { return callingConvention; }
     public String getLibraryName() { return libraryName; }
-    public List<AotRegisterBinding> getParams() { return params; }
-    public AotRegisterBinding getReturns() { return returns; }
+    public List<RegisterBinding> getParams() { return params; }
+    public RegisterBinding getReturns() { return returns; }
 }
 

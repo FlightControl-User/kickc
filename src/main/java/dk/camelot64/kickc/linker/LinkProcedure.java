@@ -10,11 +10,11 @@ import java.util.List;
  */
 public class LinkProcedure {
 
-    /** Minimal ABI descriptor parsed from object-file schema metadata. Used at compile-time by AotAbiRegistry. */
-    public static class ProcedureAbi {
+    /** ABI descriptor parsed from object-file JSON schema metadata. The on-disk/wire-format representation. */
+    public static class JsonAbi {
 
-        /** Single return/parameter binding in the ABI schema. */
-        public static class AbiBinding {
+        /** Single return/parameter binding in the JSON ABI schema. */
+        public static class Binding {
 
             private final String name;
             private final String type;
@@ -25,7 +25,7 @@ public class LinkProcedure {
             /** Symbolic memory label — set when register="MEM", otherwise null. */
             private final String memRef;
 
-            public AbiBinding(String name, String type, String register, int size, Integer zpAddr, String memRef) {
+            public Binding(String name, String type, String register, int size, Integer zpAddr, String memRef) {
                 this.name = name;
                 this.type = type;
                 this.register = register;
@@ -35,7 +35,7 @@ public class LinkProcedure {
             }
 
             /** Convenience constructor for CPU-register bindings (no zpAddr/memRef). */
-            public AbiBinding(String name, String type, String register, int size) {
+            public Binding(String name, String type, String register, int size) {
                 this(name, type, register, size, null, null);
             }
 
@@ -50,16 +50,16 @@ public class LinkProcedure {
         }
 
         private final String callingConvention;
-        private final List<AbiBinding> params;
-        private final AbiBinding returns;
+        private final List<Binding> params;
+        private final Binding returns;
         /** Library name from the .o file — null if the object file did not declare a library name. */
         private final String libraryName;
 
-        public ProcedureAbi(String callingConvention, List<AbiBinding> params, AbiBinding returns) {
+        public JsonAbi(String callingConvention, List<Binding> params, Binding returns) {
             this(callingConvention, params, returns, null);
         }
 
-        public ProcedureAbi(String callingConvention, List<AbiBinding> params, AbiBinding returns, String libraryName) {
+        public JsonAbi(String callingConvention, List<Binding> params, Binding returns, String libraryName) {
             this.callingConvention = callingConvention;
             this.params = Collections.unmodifiableList(new ArrayList<>(params));
             this.returns = returns;
@@ -67,8 +67,8 @@ public class LinkProcedure {
         }
 
         public String getCallingConvention() { return callingConvention; }
-        public List<AbiBinding> getParams() { return params; }
-        public AbiBinding getReturns() { return returns; }
+        public List<Binding> getParams() { return params; }
+        public Binding getReturns() { return returns; }
 
         /**
          * Returns the library name from the .o file,

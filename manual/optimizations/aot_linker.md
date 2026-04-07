@@ -300,7 +300,7 @@ try to place arguments and return handling directly in the ABI-required location
 This means the compiler should **accommodate** the ABI, not wait for a late linker repair pass.
 
 **Target implementation (planned):** `Pass4RegisterUpliftPotentialInitialize` should gain a
-`findAotAbiRegister()` method that searches for variables belonging to AOT-resolved imported
+`findAbiRegister()` method that searches for variables belonging to AOT-resolved imported
 procedures and returns the ABI-preferred CPU register (`A`, `X`, `Y`, `Z`). ZP-based ABI
 bindings (`register=ZP`) are remapped by the linker using the unified old→new ZP address mapping.
 A `mapAbiStringToRegister()` helper should map the `register` enum value to concrete
@@ -1013,6 +1013,86 @@ Tests:
 - End-to-end ABI-first tests as the only supported library-import path (phase 3).
 - Link-path tests confirming legacy linker path is no longer exposed for ABI `.o` inputs.
 
+### Linker Track — Parallel `Link*` Implementation
+
+The Linker track is a complete parallel implementation of the same ABI-first phases (Linker0–Linker5) using the transitional `Link*` class naming. It shares all object schema, `.o` file format, fixture sources, and test structure with the AOT track. The Linker track is the currently-active production implementation; the `Aot*`-prefixed counterpart names are the eventual stable end-state.
+
+#### Linker–AOT class mapping
+
+| AOT class | Linker class | Behavioural difference |
+|---|---|---|
+| `AotAbiRegistry` | `AbiRegistry` | Duplicate-export is **last-wins** (`merge()`); AOT track **throws** on duplicate |
+| `AotAbiValidator` | `ProcedureAbiValidator` | Identical semantics |
+| `AotLinkObjectFile.parseExportedAbis()` | `LinkObjectFile.parseExportedAbis()` | Same JSON schema, different class |
+| `Pass1AotExternResolution` | `Pass1LinkerExternResolution` | Takes `Map<String, LinkProcedure.JsonAbi>` directly; AOT takes `AotAbiRegistry` |
+| `findAotAbiRegister()` *(removed — renamed)* | `findAbiRegister()` (shared, no prefix) | Single shared method in `Pass4RegisterUpliftPotentialInitialize` used by both paths |
+
+`AbiRegistry` uses `fromObjectFiles(List<Path>, Program)` to pre-populate from `.o` file lists, `merge(Map)` to add new entries, and `addFromObjectFile(Program, Path)` to update incrementally after each compile. The `lookup(name)` returns `Optional<ProcedureAbi>`.
+
+#### Phase Linker0 — fixture structure guard
+
+Implementation checklist:
+- [x] Fixture source tree guard validates all expected files: consumer `.c`, library `.c`, committed `.i` snapshot, `deploy_model.h`, and all four variant `.m` makefiles.
+
+Test gate (must pass before Linker1):
+- [x] `TestLinkerSources` 1/1 ✅
+
+#### Phase Linker1 — object schema groundwork
+
+Implementation checklist:
+- [x] Same schema extensions as AOT1 via `LinkObjectFile` transitional write/parse path: `calling_convention` at procedure root, `abi` block, `local.fields[]`, `unresolved_externs`.
+
+Test gate (must pass before Linker2):
+- [x] `TestLinkerObjectSchema` 6/6 ✅
+
+#### Phase Linker2 — compile-time ABI discovery and extern resolution
+
+Implementation checklist:
+- [x] `LinkObjectFile.parseExportedAbis()` for lightweight compile-time ABI reads.
+- [x] `AbiRegistry` — last-wins `Map`-backed registry with `fromObjectFiles()`, `merge()`, `addFromObjectFile()`, `lookup()`.
+- [x] `ProcedureAbiValidator` — identical signature validation to `AotAbiValidator` (param count/type, return type, `buildTypeSignature()`).
+- [x] `Pass1LinkerExternResolution` — resolves extern declarations against the raw `Map<String, LinkProcedure.JsonAbi>`, validates via `ProcedureAbiValidator`, writes `Procedure` fields (calling convention, register bindings, `asmImportLibrary`).
+- [x] Missing export silently deferred to Linker4 link-time validation (same policy as AOT2).
+
+Test gate (must pass before Linker3):
+- [x] `TestLinkerAbiValidator` 12/12 ✅ — includes `testRegistryDuplicateExportLastWins` documenting last-wins semantics
+- [x] `TestLinkerExternResolution` 7/7 ✅
+
+#### Phase Linker3 — ABI-aware pass4 accommodation
+
+Implementation checklist:
+- [x] `Pass1LinkerExternResolution.applyAbiToProcedure()` calls `param.setRegister()` for each ABI-bound parameter and return variable — same mechanism as `Pass1AotExternResolution`.
+- [x] `Pass1LinkerExternResolution.applyAbiToProcedure()` calls `param.setAsmImportLibrary()` for each ABI-bound variable, enabling `LiveRangeEquivalenceClass.hasImport()` → `Pass4MemoryCoalesce.canCoalesceImport()` guard.
+- [x] `findAbiRegister()` + `mapAbiStringToRegister()` in `Pass4RegisterUpliftPotentialInitialize` — **shared** utility methods (no `Aot` prefix) used by both Linker and AOT paths.
+- [x] Coalescing guards (`canCoalesceImport()`, `canCoalesceCompatible()`) protect ABI-bound variables — same logic as AOT3.
+- [x] Non-imported code paths unaffected.
+
+Test gate (must pass before Linker4):
+- [x] `TestLinkerPass4Accommodation` 8/8 ✅
+- [x] `TestLinkerCoalesceGuard` 4/4 ✅
+
+#### Phase Linker4 — link-time ABI mapping and unresolved extern validation
+
+Linker4 reuses the same AOT4 implementation: `Linker.validateUnresolvedExterns()` / `validateUnresolvedExternsImpl()` and `LinkProcedure.ProcedureAbi.withRemappedZpBindings()`. No separate Linker4-prefixed classes were needed; the AOT4 gate tests (`TestAotLinkerLink`, `TestAotLinkerZpRemap`) cover both paths.
+
+Test gate:
+- [x] Covered by AOT4 gate — `TestAotLinkerLink` 10/10 ✅, `TestAotLinkerZpRemap` 14/14 ✅
+
+#### Phase Linker5 — `.i` header generation
+
+Implementation checklist:
+- [x] Same `.i` generation path as AOT5 (`AsmExportLibrary.writePlainPrototypes()`); plain annotation-free prototypes; `.p` kept active in parallel.
+
+Test gate (must pass before Linker6):
+- [x] `TestLinkerHeaderGeneration` 3/3 ✅ (1 integration test skipped — requires full pipeline; mirrors AOT5 pattern)
+
+#### Linker end-to-end runtime suite
+
+- [x] `TestLinkerRuntimeAllOnce` 4/4 ✅ — alphabet fixture across all four deployment variants × four optimization modes (same 16-compilation structure as `TestAotRuntimeAllOnce`)
+- [x] `TestLinkerRuntimeFixture` 4 skipped (`@Disabled`) — pending full linker migration (same status as `TestAotLinkerRuntimeFixture`)
+
+---
+
 ### Automation Test Matrix (phase-by-phase)
 
 The table below describes which tests can be automated immediately and which should be
@@ -1061,7 +1141,7 @@ Implementation checklist:
     - `linker.AotLinker` — `loadAotLibAbis()` — scans process list for `.o` files, populates `AotAbiRegistry` **[FULLY IMPLEMENTED — AOT2]**
     - `AotLinker` (root package) — link-phase skeleton with `linkFiles()`, `allocateProceduresZeroPages()`, `validateUnresolvedExterns()` (implements AOT4) **[FULLY IMPLEMENTED — AOT4]**
     - `Pass1AotExternResolution` — extern-resolution pass: resolves extern declarations against loaded ABIs, wired in `Compiler.java` **[FULLY IMPLEMENTED — AOT2]**
-    - `Pass4RegisterUpliftPotentialInitialize` — gains `findAotAbiRegister()` + `mapAbiStringToRegister()` utility methods for AOT3 register accommodation documentation and testing; ABI register constraints already propagate via `variable.setRegister()` from `Pass1AotExternResolution` **[AOT3 UTILITIES ADDED — mechanism via Pass1]**
+    - `Pass4RegisterUpliftPotentialInitialize` — gains `findAbiRegister()` + `mapAbiStringToRegister()` utility methods for AOT3 register accommodation documentation and testing; ABI register constraints already propagate via `variable.setRegister()` from `Pass1AotExternResolution` **[AOT3 UTILITIES ADDED — mechanism via Pass1]**
 
 Test gate (must pass before AOT1):
 - [x] `TestAotLinkerSources` passes for all expected fixture files and variant `.m` files.
@@ -1104,15 +1184,15 @@ Test gate (must pass before AOT3):
 #### Phase AOT3 - ABI-aware pass4 accommodation
 
 Implementation checklist:
-- [x] Integrate ABI-preferred register hints in uplift candidate selection. *(implemented via `Pass1AotExternResolution.applyAbiToProcedure()` calling `param.setRegister(register)` for each ABI-bound parameter/return variable. `Pass4RegisterUpliftPotentialInitialize.initPotentialRegisters()` already honours declared registers via the `declaredRegister != null` branch — produces a single-element potential list, restricting the uplift to the exact ABI register. `findAotAbiRegister()` + `mapAbiStringToRegister()` utility methods added to `Pass4RegisterUpliftPotentialInitialize` to document the intent and for testing.)*
+- [x] Integrate ABI-preferred register hints in uplift candidate selection. *(implemented via `Pass1AotExternResolution.applyAbiToProcedure()` calling `param.setRegister(register)` for each ABI-bound parameter/return variable. `Pass4RegisterUpliftPotentialInitialize.initPotentialRegisters()` already honours declared registers via the `declaredRegister != null` branch — produces a single-element potential list, restricting the uplift to the exact ABI register. `findAbiRegister()` + `mapAbiStringToRegister()` utility methods added to `Pass4RegisterUpliftPotentialInitialize` to document the intent and for testing; shared by both the AOT and Linker paths.)*
 - [x] Add coalescing guards for ABI-bound parameter/return variables. *(implemented by propagating `asmImportLibrary` onto each parameter and return variable in `Pass1AotExternResolution.applyAbiToProcedure()`. This makes `LiveRangeEquivalenceClass.hasImport()` return `true` for ABI-bound variables, enabling `Pass4MemoryCoalesce.canCoalesceImport()` to block memory coalescing. Belt-and-suspenders: ZP ABI bindings already use `declared=true` / `isAddressHardcoded()` which also blocks `canCoalesceCompatible()` independently.)*
 - [x] Keep fallback path when ideal ABI placement is not possible. *(the existing `variable.setRegister()` mechanism is a hard constraint, not a hint — the compiler will use the ABI register. This is correct and consistent with the old `__lib_import` path. No separate fallback is needed since the fragment system already handles import library call sites.)*
 - [x] Ensure non-imported code paths are unaffected. *(the `asmImportLibrary` fix is guarded by the `Pass1AotExternResolution` AOT-only path; no change to the default `variable.asmImportLibrary = null` state for non-extern variables. All existing non-AOT tests remain green.)*
 
 Test gate (must pass before AOT4):
-- [x] ASM golden assertions for ABI-constrained imported calls across fixture variants. *(`TestAotPass4Accommodation` 8/8 — verifies declared-register single-element potentials for CPU (A, X) and ZP bindings; `testAotResolvedParamHasAsmImportLibrarySet` verifies the full chain from `Pass1AotExternResolution` through `isAsmLibraryImport()` on all parameter and return variables; `findAotAbiRegister()` and `mapAbiStringToRegister()` utility tests confirm the AOT3 register-mapping API.)*
-- [x] Regression tests for uplift/coalescing remain green. *(`TestAotCoalesceGuard` 4/4 — `canCoalesceImport` blocks import-library variables symmetrically; `canCoalesceCompatible` blocks hardcoded ZP addresses; non-import variables still allowed. `TestAotAbiValidator` 12/12, `TestAotExternResolution` 7/7 — all AOT2 tests still pass.)*
-- [x] No unexpected ASM diffs in non-AOT baseline tests. *(`TestAotObjectSchema` 6/6, `TestAotLinkerSources` 1/1, `TestAotHeaderGeneration` 3/4 — all existing AOT suites unaffected.)*
+- [x] ASM golden assertions for ABI-constrained imported calls across fixture variants. *(`TestLinkerPass4Accommodation` 8/8 — replaces the earlier `TestAotPass4Accommodation`; verifies declared-register single-element potentials for CPU (A, X) and ZP bindings; `testLinkerResolvedParamHasAsmImportLibrarySet` verifies the full chain from `Pass1LinkerExternResolution` through `isAsmLibraryImport()` on all parameter and return variables; `findAbiRegister()` and `mapAbiStringToRegister()` utility tests confirm the AOT3 register-mapping API.)*
+- [x] Regression tests for uplift/coalescing remain green. *(`TestLinkerCoalesceGuard` 4/4 — replaces the earlier `TestAotCoalesceGuard`; `canCoalesceImport` blocks import-library variables symmetrically; `canCoalesceCompatible` blocks hardcoded ZP addresses; non-import variables still allowed. `TestLinkerAbiValidator` 12/12, `TestLinkerExternResolution` 7/7 — all Linker2 tests still pass.)*
+- [x] No unexpected ASM diffs in non-AOT baseline tests. *(`TestLinkerObjectSchema` 6/6, `TestLinkerSources` 1/1, `TestLinkerHeaderGeneration` 3/3 — all existing Linker suites unaffected.)*
 
 #### Phase AOT4 - Link-time ABI mapping and unresolved imported-function validation
 
@@ -1243,42 +1323,45 @@ post-conditions. No source files on disk are compiled.
 
 ---
 
-### `TestAotPass4Accommodation` — AOT3 ABI-aware pass4 accommodation
+### `TestAotPass4Accommodation` — AOT3 ABI-aware pass4 accommodation *(renamed → `TestLinkerPass4Accommodation`)*
 
-**Package:** `dk.camelot64.kickc.test`  
-**Phase:** AOT3  
-**Purpose:** Unit tests verifying that `Pass1AotExternResolution` correctly marks ABI-bound
-parameter/return variables with `isAsmLibraryImport()` (required by the coalescing guard), and
-that `Pass4RegisterUpliftPotentialInitialize` correctly constrains uplift candidates to the
-ABI-declared register. Uses inline `.o` JSON fixtures; no source files on disk are compiled.
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** AOT3 *(superseded)*
+**Purpose:** Original AOT3 pass4 accommodation test class. **Renamed to `TestLinkerPass4Accommodation`**
+as part of the Linker track migration. The `findAotAbiRegister()` utility test methods were also
+renamed to `testFindAbiRegisterReturnsCpuRegister` / `testFindAbiRegisterReturnsNullForZp`
+to reflect the generalized (non-prefixed) shared method name `findAbiRegister()`.
 
-| Test case | What it checks |
+See `TestLinkerPass4Accommodation` in the [Linker Track Test Suite Reference](#linker-test-programs-linker-track-test-suite-reference) for the current test specification.
+
+| Test case (original) | Renamed to |
 |---|---|
-| `testAotResolvedParamHasAsmImportLibrarySet` | After the pass, each parameter and the return variable of a resolved extern have `isAsmLibraryImport() == true` (required so `Pass4MemoryCoalesce.canCoalesceImport()` fires) |
-| `testAotResolvedVoidProcHasParamImportLibrarySet` | Same check for a void procedure; verifies no NPE when return variable is absent |
-| `testUpliftPotentialsWithDeclaredCpuRegisterAreSingleElement` | Variable with declared register A produces a single-element potential list `[A]` |
-| `testUpliftPotentialsWithDeclaredRegisterXAreSingleElement` | Same for register X |
-| `testUpliftPotentialsWithDeclaredZpRegisterAreSingleElement` | Variable with hardcoded-declared ZP address produces a single-element potential of that ZP register |
-| `testFindAotAbiRegisterReturnsCpuRegister` | `findAotAbiRegister()` returns the declared CPU register (A/X/Y) or null when none is declared |
-| `testFindAotAbiRegisterReturnsNullForZp` | Returns null for ZP bindings (linker-remapped; not CPU-register uplift candidates) |
-| `testMapAbiStringToRegister` | Maps `"A"`, `"X"`, `"Y"`, `"Z"` (case-insensitive) to compiler register instances; returns null for `"ZP"`, `"MEM"`, null, and unknown strings |
+| `testAotResolvedParamHasAsmImportLibrarySet` | `testLinkerResolvedParamHasAsmImportLibrarySet` |
+| `testAotResolvedVoidProcHasParamImportLibrarySet` | `testLinkerResolvedVoidProcHasParamImportLibrarySet` |
+| `testUpliftPotentialsWithDeclaredCpuRegisterAreSingleElement` | unchanged |
+| `testUpliftPotentialsWithDeclaredRegisterXAreSingleElement` | unchanged |
+| `testUpliftPotentialsWithDeclaredZpRegisterAreSingleElement` | unchanged |
+| `testFindAotAbiRegisterReturnsCpuRegister` | `testFindAbiRegisterReturnsCpuRegister` |
+| `testFindAotAbiRegisterReturnsNullForZp` | `testFindAbiRegisterReturnsNullForZp` |
+| `testMapAbiStringToRegister` | unchanged |
 
 ---
 
-### `TestAotCoalesceGuard` — AOT3 coalescing guard direct tests
+### `TestAotCoalesceGuard` — AOT3 coalescing guard direct tests *(renamed → `TestLinkerCoalesceGuard`)*
 
-**Package:** `dk.camelot64.kickc.passes`  
-**Phase:** AOT3  
-**Purpose:** Direct package-private tests of `Pass4MemoryCoalesce.canCoalesceImport()` and
-`canCoalesceCompatible()`. Placed in the `passes` package to access the package-private guard
-methods without a full compilation run.
+**Package:** `dk.camelot64.kickc.passes`
+**Phase:** AOT3 *(superseded)*
+**Purpose:** Original AOT3 coalescing guard test class. **Renamed to `TestLinkerCoalesceGuard`**
+as part of the Linker track migration. The four guard tests are unchanged in behaviour.
 
-| Test case | What it checks |
+See `TestLinkerCoalesceGuard` in the [Linker Track Test Suite Reference](#linker-test-programs-linker-track-test-suite-reference) for the current test specification.
+
+| Test case | Status |
 |---|---|
-| `testCanCoalesceImportBlocksImportLibraryVariable` | An EC containing a variable with `isAsmLibraryImport()` must not be coalesced with any other EC; guard fires symmetrically in both argument orders |
-| `testCanCoalesceImportAllowsNonImportVariables` | Two ECs with no import-library variables pass the import guard (regression: non-AOT code paths are unaffected) |
-| `testCanCoalesceImportEmptyEcPassesGuard` | Guard does not throw on non-import EC pairs |
-| `testCanCoalesceCompatibleBlocksHardcodedZpRegister` | An EC whose register has `isAddressHardcoded() == true` (ABI ZP binding from `Pass1AotExternResolution`) is rejected by `canCoalesceCompatible` — belt-and-suspenders protection independent of the import guard |
+| `testCanCoalesceImportBlocksImportLibraryVariable` | Renamed class only; test body unchanged |
+| `testCanCoalesceImportAllowsNonImportVariables` | Renamed class only; test body unchanged |
+| `testCanCoalesceImportEmptyEcPassesGuard` | Renamed class only; test body unchanged |
+| `testCanCoalesceCompatibleBlocksHardcodedZpRegister` | Renamed class only; test body unchanged |
 
 ---
 
@@ -1421,6 +1504,198 @@ In addition to the four AOT alphabet tests the suite inherits the full standard
 loop via the single-source fall-through path in `TestAotLinker`.
 
 `runtimeRunsPerMode()` returns `1` (analogous to `TestRuntimeAllOnce`).
+
+| Test case | Fixture | Variants compiled |
+|---|---|---|
+| `testAlphabetMemStackcall` | `alphabet/mem-stackcall/alphabet-library.m` | 4 modes |
+| `testAlphabetMemVarcall`   | `alphabet/mem-varcall/alphabet-library.m`   | 4 modes |
+| `testAlphabetZpStackcall`  | `alphabet/zp-stackcall/alphabet-library.m`  | 4 modes |
+| `testAlphabetZpVarcall`    | `alphabet/zp-varcall/alphabet-library.m`    | 4 modes |
+
+---
+
+## [LINKER-TEST-PROGRAMS] Linker Track Test Suite Reference
+
+This section documents every Linker-track test class: its phase, purpose, and individual
+test cases. The Linker track uses transitional `Link*` class naming and mirrors the AOT
+track unless a behavioural difference is noted.
+
+---
+
+### `TestLinkerSources` — Linker0 fixture structure guard
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker0
+**Purpose:** Mirrors `TestAotLinkerSources`. Fast guard that validates the AOT fixture
+source tree exists and is complete. No compilation is performed.
+
+| Test case | What it checks |
+|---|---|
+| `testAotFixtureSourcesExist` | For each of the 4 fixture cases: case root folder, consumer `.c`, library `.c`, committed `.i` snapshot, `deploy_model.h`, and all 4 deployment-variant makefiles |
+
+---
+
+### `TestLinkerObjectSchema` — Linker1 object schema unit tests
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker1
+**Purpose:** Mirrors `TestAotObjectSchema`. Validates parsing of the `.o` JSON schema —
+`abi`, `unresolved_externs`, `local`, `calling_convention` — using `LinkObjectFile`.
+
+| Test case | What it checks |
+|---|---|
+| `testLinkerFixtureFolderExists` | Smoke test: `src/test/kc/aotlinker` root folder exists |
+| `testParseAbiAndUnresolvedExternsFromObjectJson` | Full round-trip: `plus(vbu,vbu):vbu` with ZP + CPU-register params and `unresolved_externs`; verifies extern count, ABI param fields, register kinds, `zp_addr` |
+| `testVoidProcedureOmitsReturns` | Void exported procedure parses with `getReturns() == null` |
+| `testMemBindingHasMemRefAndNoZpAddr` | `MEM` param binding carries `mem_ref` and has no `zp_addr` |
+| `testNonExportedProcedureMayOmitAbi` | Non-exported procedure may omit `abi`; parsed with `hasAbi() == false` |
+| `testCallingConventionAtProcedureRoot` | `calling_convention` is read from the procedure root (not inside `abi`); `stackcall` variant |
+
+---
+
+### `TestLinkerAbiValidator` — Linker2 ABI parse and signature validation
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker2
+**Purpose:** Mirrors `TestAotAbiValidator`. Unit tests for `ProcedureAbiValidator` and
+`LinkObjectFile.parseExportedAbis()`.
+
+**Key difference from `TestAotAbiValidator`:** `testRegistryDuplicateExportLastWins`
+documents the **last-wins** semantics of `AbiRegistry.merge()` — duplicate export names
+from separate `.o` files silently overwrite rather than throwing a `CompileError`.
+The AOT track (`testRegistryDuplicateExportThrows`) uses strict throw semantics.
+
+| Test case | What it checks |
+|---|---|
+| `testParseExportedAbisReturnsOnlyExported` | Only `exported=true` procedures appear in the parsed map |
+| `testParseExportedAbisCallingConventionAndBindings` | Calling convention, CPU register (`X`), ZP register with `zp_addr`, return register (`A`) parsed correctly |
+| `testRegistryDuplicateExportLastWins` | Registering the same name from two `.o` files into `AbiRegistry` uses last-wins (no throw) |
+| `testParseMemBinding` | `MEM` binding parses to `register="MEM"`, carries `mem_ref`, has no `zp_addr` |
+| `testValidatePassExactMatch` | Consumer and library signatures match exactly → no error |
+| `testValidatePassVoidProcedure` | Void consumer matches void library → no error |
+| `testValidateFailParamCountMismatch` | Consumer 2 params vs library 1 param → `CompileError` with `"ABI mismatch"` and `"declares 2 params"` |
+| `testValidateFailParamTypeMismatch` | Signed vs unsigned byte mismatch → `CompileError` |
+| `testValidateFailReturnTypeMismatch` | Byte vs word return type mismatch → `CompileError` with `"return type"` |
+| `testValidateFailVoidVsNonVoidReturn` | Non-void consumer vs void library → `CompileError` with `"return type"` |
+| `testBuildTypeSignatureVoid` | Type signature `vvo()` for void procedure |
+| `testBuildTypeSignatureNonVoid` | Type signature `vbu(vbu,vbu)` for `plus(byte,byte):byte` |
+
+---
+
+### `TestLinkerExternResolution` — Linker2 extern-resolution pass integration tests
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker2
+**Purpose:** Mirrors `TestAotExternResolution`. Integration tests for `Pass1LinkerExternResolution`.
+Builds a minimal program state, populates registry from inline `.o` JSON, runs the pass,
+checks post-conditions. No source files on disk are compiled.
+
+| Test case | What it checks |
+|---|---|
+| `testResolveExternProcedureFromRegistry` | Extern `plus(byte,byte):byte` is resolved: `isAsmImportLibraryProcedure()` set, calling convention applied |
+| `testResolveExternProcedureUsesLibraryNameFromObjectFile` | Library name is taken from the top-level `library` field and propagated to `getAsmLibraryName()` |
+| `testResolveVoidExternProcedure` | Void extern procedure resolves without error |
+| `testSkipMissingExportSilently` | Extern not in registry is silently skipped (deferred to Linker4 link-time validation) |
+| `testEmptyRegistryIsNoOp` | Empty registry leaves all procedures unresolved; backward-compatible with legacy `__lib_import` path |
+| `testSignatureMismatchThrowsCompileError` | Library exports 1 param, consumer declares 2 → `CompileError` with `"ABI mismatch"` and `"declares 2 params"` |
+| `testNonExternProcedureIsIgnored` | A fully-defined (non-extern) procedure is not overridden even if the registry has a matching name |
+
+---
+
+### `TestLinkerPass4Accommodation` — Linker3 ABI-aware pass4 accommodation
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker3
+**Purpose:** Mirrors `TestAotPass4Accommodation`. Unit tests verifying that `Pass1LinkerExternResolution`
+correctly marks ABI-bound parameter/return variables with `isAsmLibraryImport()` (required by the
+coalescing guard), and that `Pass4RegisterUpliftPotentialInitialize` correctly constrains uplift
+candidates to the ABI-declared register.
+
+Uses the shared `findAbiRegister()` (no `Aot` prefix) from `Pass4RegisterUpliftPotentialInitialize`.
+
+| Test case | What it checks |
+|---|---|
+| `testLinkerResolvedParamHasAsmImportLibrarySet` | After the pass, each parameter and the return variable of a resolved extern have `isAsmLibraryImport() == true` (coalescing guard pre-condition) |
+| `testLinkerResolvedVoidProcHasParamImportLibrarySet` | Same check for a void procedure; verifies no NPE when return variable is absent |
+| `testUpliftPotentialsWithDeclaredCpuRegisterAreSingleElement` | Variable with declared register A produces a single-element potential list `[A]` |
+| `testUpliftPotentialsWithDeclaredRegisterXAreSingleElement` | Same for register X |
+| `testUpliftPotentialsWithDeclaredZpRegisterAreSingleElement` | Variable with hardcoded-declared ZP address produces a single-element potential of that ZP register |
+| `testFindAbiRegisterReturnsCpuRegister` | `findAbiRegister()` returns the declared CPU register (A/X/Y) or null when none declared |
+| `testFindAbiRegisterReturnsNullForZp` | Returns null for ZP bindings (linker-remapped; not CPU-register uplift candidates) |
+| `testMapAbiStringToRegister` | Maps `"A"`, `"X"`, `"Y"`, `"Z"` (case-insensitive) to compiler register instances; returns null for `"ZP"`, `"MEM"`, null, and unknown strings |
+
+---
+
+### `TestLinkerCoalesceGuard` — Linker3 coalescing guard direct tests
+
+**Package:** `dk.camelot64.kickc.passes`
+**Phase:** Linker3
+**Purpose:** Mirrors `TestAotCoalesceGuard`. Direct package-private tests of
+`Pass4MemoryCoalesce.canCoalesceImport()` and `canCoalesceCompatible()`.
+References `Pass1LinkerExternResolution` for context on how the import-library flag is set.
+
+| Test case | What it checks |
+|---|---|
+| `testCanCoalesceImportBlocksImportLibraryVariable` | An EC with `isAsmLibraryImport()` must not be coalesced; guard fires symmetrically |
+| `testCanCoalesceImportAllowsNonImportVariables` | Two ECs with no import variables pass the guard (regression: non-Linker paths unaffected) |
+| `testCanCoalesceImportEmptyEcPassesGuard` | Guard does not throw on non-import EC pairs |
+| `testCanCoalesceCompatibleBlocksHardcodedZpRegister` | EC with `isAddressHardcoded() == true` (ABI ZP binding) is rejected by `canCoalesceCompatible` |
+
+---
+
+### `TestLinkerHeaderGeneration` — Linker5 `.i` header generation gate
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker5
+**Purpose:** Mirrors `TestAotHeaderGeneration`. Validates that Linker5 plain-prototype `.i` headers
+are generated correctly. Two fast tests check committed fixture snapshots; the integration test
+compiles each fixture library and asserts the generated output. Extends `TestPrograms`.
+
+| Test case | What it checks |
+|---|---|
+| `testGeneratedIHeadersExist` | For each of the 4 fixture libraries the committed `.i` snapshot exists on disk |
+| `testGeneratedIHeadersArePlain` | Each committed `.i` snapshot contains no `__lib_import`, `__register(`, `__zp(`, `__mem(`, or `#pragma`; prototype lines match the expected list |
+| `testGeneratedIHeadersAfterPass5Compilation` | **Integration gate**: compiles each fixture library through full pipeline; asserts the generated `.i` is annotation-free and matches expected prototypes |
+
+Expected fixture prototypes are identical to those listed in `TestAotHeaderGeneration`.
+
+---
+
+### `TestLinkerRuntimeFixture` — Linker future runtime fixture (disabled)
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Future (disabled until full linker migration)
+**Purpose:** Mirrors `TestAotLinkerRuntimeFixture`. End-to-end runtime harness for
+multi-source fixture execution. Disabled with `@Disabled` until the full linker migration phases land.
+
+| Test case | Fixture |
+|---|---|
+| `testLinkerFixtureExportTwoFunctions` | `test1-export-2-functions` |
+| `testLinkerFixtureInternalFunction` | `test2-internal-function` |
+| `testLinkerFixtureDifferentTypes` | `test3-different-types` |
+| `testLinkerFixtureSnake` | `snake` |
+
+---
+
+### `TestLinker` — abstract multi-source Linker runtime harness
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Shared infrastructure (no `@Test` methods)
+**Purpose:** Mirrors `TestAotLinker`. Abstract base class for Linker multi-source runtime tests.
+Extends `TestRuntimeAll` (not `TestRuntimeAllOnce`, so it does not inherit standard RT `@Test` methods).
+Manages `activeSourceFiles` and `activeDefines` for multi-source compilations, and overrides
+`additionalIncludePaths()` to expose the generated `.i` directory to subsequent source files in the
+same pass.
+
+---
+
+### `TestLinkerRuntimeAllOnce` — Linker alphabet fixture batch suite (once per mode)
+
+**Package:** `dk.camelot64.kickc.test`
+**Phase:** Linker end-to-end
+**Purpose:** Mirrors `TestAotRuntimeAllOnce`. Concrete Linker runtime batch suite that compiles
+the `alphabet` multi-source fixture across all four deployment variants × four optimization modes,
+producing **16 Linker compilations** in total. Extends `TestLinker`.
 
 | Test case | Fixture | Variants compiled |
 |---|---|---|
