@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.test;
 
+import dk.camelot64.kickc.Build;
 import dk.camelot64.kickc.FileNameUtils;
 import dk.camelot64.kickc.Make;
 import dk.camelot64.kickc.SourceLoader;
@@ -158,6 +159,7 @@ public abstract class TestLinker extends TestRuntimeAll {
         long compileStartNs = System.nanoTime();
         testFile(null, makeFiles, activeDefines, null, null, true, rtPlatform);
         long compileMillis = (System.nanoTime() - compileStartNs) / 1_000_000L;
+        Build.BuildResult buildResult = getLastBuildResult();
 
         String mainSource = activeSourceFiles.get(activeSourceFiles.size() - 1);
         String baseFileName = FileNameUtils.removeExtension(
@@ -174,8 +176,22 @@ public abstract class TestLinker extends TestRuntimeAll {
         boolean runnable = prgFile.exists() && prgFile.length() > 0;
         List<CompileSectionMetrics> compileSections = new ArrayList<>();
         long perSourceMillis = Math.max(1L, compileMillis / Math.max(1, activeSourceFiles.size()));
+        Integer compileZpMaxRegister = null;
+        Integer compileZpBytes = null;
         for (String sourceFile : activeSourceFiles) {
-            compileSections.add(new CompileSectionMetrics(sourceFile, perSourceMillis, null, null));
+            ZpUsageMetrics sourceZpMetrics = getLastCompiledSourceZpMetrics(sourceFile);
+            Integer sourceZpMax = sourceZpMetrics == null ? null : sourceZpMetrics.maxRegister();
+            Integer sourceZpBytes = sourceZpMetrics == null ? null : sourceZpMetrics.bytes();
+            compileSections.add(new CompileSectionMetrics(sourceFile, perSourceMillis, sourceZpMax, sourceZpBytes));
+            compileZpMaxRegister = maxNullable(compileZpMaxRegister, sourceZpMax);
+            compileZpBytes = maxNullable(compileZpBytes, sourceZpBytes);
+        }
+
+        Integer linkZpMaxRegister = null;
+        Integer linkZpBytes = null;
+        if (buildResult != null && buildResult.linker() != null) {
+            linkZpMaxRegister = buildResult.linker().getLinkedZpMaxRegister();
+            linkZpBytes = buildResult.linker().getLinkedZpBytes();
         }
 
         return new CompiledRuntimeProgram(
@@ -183,15 +199,21 @@ public abstract class TestLinker extends TestRuntimeAll {
                 baseFileName,
                 prgFile,
                 compileMillis,
+                compileZpMaxRegister,
+                compileZpBytes,
                 null,
+                linkZpBytes,
                 null,
-                null,
-                null,
-                null,
-                null,
+                linkZpMaxRegister,
                 Collections.unmodifiableList(compileSections),
-                new LinkSectionMetrics(0L, null, null),
+                new LinkSectionMetrics(0L, linkZpMaxRegister, linkZpBytes),
                 runnable);
+    }
+
+    private static Integer maxNullable(Integer left, Integer right) {
+        if (left == null) return right;
+        if (right == null) return left;
+        return Math.max(left, right);
     }
 }
 

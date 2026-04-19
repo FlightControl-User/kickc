@@ -406,6 +406,62 @@ public class Linker {
     }
 
     /**
+     * Gets the maximum linked zero-page address used by all linked globals and procedures.
+     *
+     * @return the maximum linked zero-page address, or {@code null} if no linked ZP variables exist
+     */
+    public Integer getLinkedZpMaxRegister() {
+        int maxZp = -1;
+        for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+            maxZp = Math.max(maxZp, maxZp(linkLibrary.getLinkGlobalsZpVariables()));
+            LinkProcedures procedures = linkLibrary.getLinkProcedures();
+            if (procedures == null) continue;
+            for (LinkProcedure procedure : procedures.getLinkProcedures()) {
+                maxZp = Math.max(maxZp, maxZp(procedure.getZpVariables().getLinkZpVariables().values()));
+            }
+        }
+        return maxZp < 0 ? null : maxZp;
+    }
+
+    /**
+     * Gets the total number of linked zero-page bytes used by all linked globals and procedures.
+     *
+     * @return the number of linked zero-page bytes, or {@code null} if no linked ZP variables exist
+     */
+    public Integer getLinkedZpBytes() {
+        Set<Integer> usedBytes = new HashSet<>();
+        for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+            addZpUsage(usedBytes, linkLibrary.getLinkGlobalsZpVariables());
+            LinkProcedures procedures = linkLibrary.getLinkProcedures();
+            if (procedures == null) continue;
+            for (LinkProcedure procedure : procedures.getLinkProcedures()) {
+                addZpUsage(usedBytes, procedure.getZpVariables().getLinkZpVariables().values());
+            }
+        }
+        return usedBytes.isEmpty() ? null : usedBytes.size();
+    }
+
+    private static int maxZp(Collection<LinkZpVariable> zpVariables) {
+        int maxZp = -1;
+        if (zpVariables == null) return maxZp;
+        for (LinkZpVariable variable : zpVariables) {
+            if (variable == null || variable.getAddress() == null || variable.getSize() == null) continue;
+            maxZp = Math.max(maxZp, variable.getAddress() + variable.getSize() - 1);
+        }
+        return maxZp;
+    }
+
+    private static void addZpUsage(Set<Integer> usedBytes, Collection<LinkZpVariable> zpVariables) {
+        if (usedBytes == null || zpVariables == null) return;
+        for (LinkZpVariable variable : zpVariables) {
+            if (variable == null || variable.getAddress() == null || variable.getSize() == null) continue;
+            for (int i = 0; i < variable.getSize(); i++) {
+                usedBytes.add(variable.getAddress() + i);
+            }
+        }
+    }
+
+    /**
      * Prints the zero-page usage of procedures at different levels.
      *
      * @param procedureLevels the levels of procedures in the call graph

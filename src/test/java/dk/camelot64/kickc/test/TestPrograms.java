@@ -3,9 +3,17 @@ package dk.camelot64.kickc.test;
 import dk.camelot64.kickc.Compiler;
 import dk.camelot64.kickc.*;
 import dk.camelot64.kickc.asm.AsmProgram;
+import dk.camelot64.kickc.linker.LinkGlobals;
+import dk.camelot64.kickc.linker.LinkLibrary;
+import dk.camelot64.kickc.linker.LinkObjectFile;
+import dk.camelot64.kickc.linker.LinkProcedure;
+import dk.camelot64.kickc.linker.LinkProcedures;
+import dk.camelot64.kickc.linker.LinkZpVariable;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.TargetPlatform;
+import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.parser.CTargetPlatformParser;
 import dk.camelot64.kickc.Make;
 import kickass.KickAssembler65CE02;
@@ -31,11 +39,121 @@ public class TestPrograms {
 
     private static final int VERBOSE_VERB_WIDTH = 12;
 
+    protected record ZpUsageMetrics(Integer maxRegister, Integer bytes) {
+    }
+
     final String stdIncludePath = "src/main/kc/include";
     final String stdLibPath = "src/main/kc/lib";
     final String stdPlatformPath = "src/main/kc/target";
     final String testPath = "src/test/kc";
     final String refPath = "src/test/ref/";
+
+    private Build.BuildResult lastBuildResult;
+    private final Map<String, ZpUsageMetrics> lastCompiledSourceZpMetrics = new LinkedHashMap<>();
+
+    protected Build.BuildResult getLastBuildResult() {
+        return lastBuildResult;
+    }
+
+    protected ZpUsageMetrics getLastCompiledSourceZpMetrics(String sourceFile) {
+        String rawKey = normalizeSourceMetricKey(sourceFile);
+        ZpUsageMetrics metrics = lastCompiledSourceZpMetrics.get(rawKey);
+        if (metrics != null) {
+            return metrics;
+        }
+        return lastCompiledSourceZpMetrics.get(normalizeResolvedSourceMetricKey(sourceFile));
+    }
+
+    protected static String normalizeSourceMetricKey(String sourceFile) {
+        return sourceFile == null ? "" : sourceFile.replace('\\', '/');
+    }
+
+    private static String normalizeResolvedSourceMetricKey(String sourceFile) {
+        if (sourceFile == null || sourceFile.isBlank()) return "";
+        try {
+            return normalizeSourceMetricKey(Paths.get(sourceFile).normalize().toString());
+        } catch (Exception ignored) {
+            return normalizeSourceMetricKey(sourceFile);
+        }
+    }
+
+    private static String normalizeSourceMetricKey(Path sourceFile) {
+        return sourceFile == null ? "" : normalizeSourceMetricKey(sourceFile.toString());
+    }
+
+    private static ZpUsageMetrics captureCompileZpMetrics(Program program, Path objectFile) {
+        ZpUsageMetrics objectMetrics = captureCompileZpMetricsFromObjectFile(program, objectFile);
+        if (objectMetrics != null) {
+            return objectMetrics;
+        }
+        return captureCompileZpMetricsFromProgram(program);
+    }
+
+    private static ZpUsageMetrics captureCompileZpMetricsFromProgram(Program program) {
+        if (program == null || program.getScope() == null) {
+            return new ZpUsageMetrics(null, null);
+        }
+        Set<Integer> usedBytes = new LinkedHashSet<>();
+        int maxRegister = -1;
+        for (Variable variable : program.getScope().getAllVariables(true)) {
+            Registers.Register allocation = variable.getAllocation();
+            if (!(allocation instanceof Registers.RegisterZpMem zpMem)) {
+                continue;
+            }
+            int zp = zpMem.getZp();
+            int bytes = Math.max(0, zpMem.getBytes());
+            for (int i = 0; i < bytes; i++) {
+                int address = zp + i;
+                usedBytes.add(address);
+                maxRegister = Math.max(maxRegister, address);
+            }
+        }
+        return new ZpUsageMetrics(maxRegister < 0 ? null : maxRegister, usedBytes.isEmpty() ? null : usedBytes.size());
+    }
+
+    private static ZpUsageMetrics captureCompileZpMetricsFromObjectFile(Program program, Path objectFile) {
+        if (program == null || objectFile == null || !objectFile.toFile().exists()) {
+            return null;
+        }
+        try {
+            LinkObjectFile linkObjectFile = new LinkObjectFile(program, objectFile);
+            linkObjectFile.readObjectFile();
+            LinkLibrary linkLibrary = linkObjectFile.parseLibrary();
+            LinkGlobals globals = linkObjectFile.parseGlobals(linkLibrary);
+            LinkProcedures procedures = linkObjectFile.parseProcedures(linkLibrary);
+
+            Set<Integer> usedBytes = new LinkedHashSet<>();
+            int maxRegister = -1;
+            if (globals != null) {
+                for (LinkZpVariable variable : globals.getLinkZpVariables().getLinkZpVariables().values()) {
+                    maxRegister = addZpUsage(usedBytes, maxRegister, variable);
+                }
+            }
+            if (procedures != null) {
+                for (LinkProcedure procedure : procedures.getLinkProcedures()) {
+                    for (LinkZpVariable variable : procedure.getZpVariables().getLinkZpVariables().values()) {
+                        maxRegister = addZpUsage(usedBytes, maxRegister, variable);
+                    }
+                }
+            }
+            return new ZpUsageMetrics(maxRegister < 0 ? null : maxRegister, usedBytes.isEmpty() ? null : usedBytes.size());
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private static int addZpUsage(Set<Integer> usedBytes, int currentMaxRegister, LinkZpVariable variable) {
+        if (variable == null || variable.getAddress() == null || variable.getSize() == null) {
+            return currentMaxRegister;
+        }
+        int maxRegister = currentMaxRegister;
+        for (int i = 0; i < variable.getSize(); i++) {
+            int address = variable.getAddress() + i;
+            usedBytes.add(address);
+            maxRegister = Math.max(maxRegister, address);
+        }
+        return maxRegister;
+    }
 
     /**
      * Hook for subclasses that need to tweak compiler behavior for a specific test run.
@@ -280,6 +398,8 @@ public class TestPrograms {
      */
     public void testFile(Path makeFile, ArrayList<Path> fileNames, Map<String, String> defines, Integer upliftCombinations, CompileLog compileLog, boolean skipAsmLogComparison, TargetPlatform overridePlatform) {
         logTestingFileWithCompileMode(fileNames);
+        this.lastBuildResult = null;
+        this.lastCompiledSourceZpMetrics.clear();
         Program program = new Program();
         Compiler compiler = new Compiler(program);
         configureCompiler(compiler);
@@ -339,8 +459,15 @@ public class TestPrograms {
                 getCompileArtifactFile(toRelativeBaseFileName(sourceFile), ext).toPath();
 
         Build build = new Build(program, compiler, resolver);
+        build.onFileCompiled(result -> {
+            ZpUsageMetrics zpUsageMetrics = captureCompileZpMetrics(result.program(), result.objectFile());
+            String rawKey = normalizeSourceMetricKey(result.sourceFile());
+            String normalizedKey = normalizeResolvedSourceMetricKey(result.sourceFile().toString());
+            lastCompiledSourceZpMetrics.put(rawKey, zpUsageMetrics);
+            lastCompiledSourceZpMetrics.put(normalizedKey, zpUsageMetrics);
+        });
         try {
-            build.run(fileNames, effectiveDefines);
+            this.lastBuildResult = build.run(fileNames, effectiveDefines);
         } catch (CompileError e) {
             System.out.println(e.format());
             throw e;
