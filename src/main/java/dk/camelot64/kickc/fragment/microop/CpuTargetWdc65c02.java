@@ -89,5 +89,20 @@ public class CpuTargetWdc65c02 extends CpuTargetMos6502 {
         }
         return b.build();
     }
+
+    /**
+     * Override ZeroFillRun: use {@code stz} for each zero byte instead of
+     * {@code lda #0; sta; sta; …}. Saves {@code count} bytes and frees A.
+     * This is the primary benefit of the micro-op IR for Phase 5a (zero-extend tails).
+     */
+    @Override
+    protected AsmLines lowerZeroFillRun(String binding, boolean isZp, int startByte, int count) {
+        AsmLines.Builder b = AsmLines.builder();
+        for (int i = 0; i < count; i++) {
+            b.add("stz " + memRef(binding, startByte + i));
+        }
+        return b.build();
+    }
 }
+
 

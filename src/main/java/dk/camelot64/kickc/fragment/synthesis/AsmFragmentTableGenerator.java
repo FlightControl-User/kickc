@@ -2,6 +2,13 @@ package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentClobber;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
+import dk.camelot64.kickc.fragment.microop.Addr;
+import dk.camelot64.kickc.fragment.microop.CpuTarget;
+import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
+import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.MicroOpFeatureFlag;
+import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -200,7 +207,14 @@ public class AsmFragmentTableGenerator {
         String srcBinding = extractBinding(srcName);
         String dstBinding = extractBinding(dstName);
 
-        String body = generateByteAssignBody(dstLoc, dstBinding, srcLoc, srcBinding);
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2: micro-op path — identical output for mos6502/mos6502x; no byte-level STZ difference
+            body = generateByteAssignBodyViaOps(
+                    dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetRegistry.of(targetCpu));
+        } else {
+            body = generateByteAssignBody(dstLoc, dstBinding, srcLoc, srcBinding);
+        }
         if (body == null) return null;
 
         return new AsmFragmentTemplate(assignment.getName(), body, targetCpu);
@@ -274,7 +288,7 @@ public class AsmFragmentTableGenerator {
      *       {@code dstWidth} low bytes from the source.</li>
      * </ol>
      */
-    private static String generateMultiByteAssignBody(
+    static String generateMultiByteAssignBody(
             AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth) {
 
@@ -350,8 +364,16 @@ public class AsmFragmentTableGenerator {
         String dstBinding = extractBinding(dstName);
         String srcBinding = extractBinding(srcName);
 
-        String body = generateMultiByteAssignBody(dstLoc, dstBinding, dstWidth,
-                srcLoc, srcBinding, srcWidth);
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2 Phase 5a: micro-op path — wdc65c02 uses STZ for zero-extend tails
+            body = generateMultiByteAssignBodyViaOps(
+                    dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth,
+                    CpuTargetRegistry.of(targetCpu));
+        } else {
+            body = generateMultiByteAssignBody(dstLoc, dstBinding, dstWidth,
+                    srcLoc, srcBinding, srcWidth);
+        }
         if (body == null) return null;
 
         return new AsmFragmentTemplate(assignment.getName(), body, targetCpu);
@@ -1852,7 +1874,231 @@ public class AsmFragmentTableGenerator {
     }
 
     // =====================================================================
-    // Phase 1: Byte Assignment
+    // Phase 1 / Phase 5a: Micro-Op-based emission (Stage M2)
+    // See [FRAG-MICROOP-PHASE-REWORK] Phase 1 and Phase 5a
+    // =====================================================================
+
+    /**
+     * Generate the ASM body for a byte assignment via the micro-op IR.
+     * <p>
+     * Produces a {@link MicroOpSequence} from the location/binding info and lowers it
+     * through the given {@link CpuTarget}.  For {@code mos6502} and {@code mos6502x} the
+     * output is byte-for-byte identical to {@link #generateByteAssignBody}; no byte-level
+     * CPU differences exist at this phase (STZ only affects multi-byte zero-fill in Phase 5a).
+     * <p>
+     * Called by {@link #generateAssignment} when {@code MicroOpFeatureFlag.isEnabled()}.
+     *
+     * @param dstLoc     destination location
+     * @param dstBinding destination binding slot name (e.g. {@code "m1"})
+     * @param srcLoc     source location
+     * @param srcBinding source binding slot name
+     * @param cpuTarget  the target CPU lowering strategy
+     * @return the lowered ASM body, or {@code null} if this combination is unsupported
+     */
+    static String generateByteAssignBodyViaOps(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding,
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding,
+            CpuTarget cpuTarget) {
+        MicroOpSequence seq = buildByteAssignSequence(dstLoc, dstBinding, srcLoc, srcBinding);
+        if (seq == null) return null;
+        return cpuTarget.lowerAll(seq).toAsmBody();
+    }
+
+    /**
+     * Build a {@link MicroOpSequence} for a byte assignment: {@code dst ← src}.
+     * <p>
+     * Uses {@link MicroOp.Transfer}/{@link MicroOp.Load}/{@link MicroOp.Store}/
+     * {@link MicroOp.LoadImm} for clean mappings; falls back to {@link MicroOp.RawAsm}
+     * for the X↔Y via-temp-$ff corner cases that are not modelled by the starter IR.
+     *
+     * @return the sequence, or {@code null} if the combination is unsupported
+     */
+    static MicroOpSequence buildByteAssignSequence(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding,
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding) {
+
+        // No-op: same location + same binding
+        if (dstLoc == srcLoc && java.util.Objects.equals(dstBinding, srcBinding))
+            return MicroOpSequence.builder().build();
+
+        // --- Register to Register ---
+        if (dstLoc.isRegister() && srcLoc.isRegister()) {
+            if (dstLoc == AsmFragmentGeneratorLocation.REG_A && srcLoc == AsmFragmentGeneratorLocation.REG_X)
+                return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.X, RegisterId.A));
+            if (dstLoc == AsmFragmentGeneratorLocation.REG_A && srcLoc == AsmFragmentGeneratorLocation.REG_Y)
+                return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.Y, RegisterId.A));
+            if (dstLoc == AsmFragmentGeneratorLocation.REG_X && srcLoc == AsmFragmentGeneratorLocation.REG_A)
+                return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.X));
+            if (dstLoc == AsmFragmentGeneratorLocation.REG_Y && srcLoc == AsmFragmentGeneratorLocation.REG_A)
+                return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
+            // X↔Y via temp $ff: no native instruction — use RawAsm fallback
+            String raw = getRegToRegTransfer(dstLoc, srcLoc);
+            if (raw == null) return null;
+            return MicroOpSequence.of(new MicroOp.RawAsm(raw));
+        }
+
+        // --- DST = A ---
+        if (dstLoc == AsmFragmentGeneratorLocation.REG_A) {
+            MicroOp op = buildLoadToAOp(srcLoc, srcBinding);
+            if (op == null) return null;
+            return MicroOpSequence.of(op);
+        }
+
+        // --- DST = X ---
+        if (dstLoc == AsmFragmentGeneratorLocation.REG_X) {
+            switch (srcLoc) {
+                case REG_A:
+                    return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.X));
+                case MEMORY:
+                    return MicroOpSequence.of(new MicroOp.Load(RegisterId.X, Addr.abs(srcBinding)));
+                case ZEROPAGE:
+                    return MicroOpSequence.of(new MicroOp.Load(RegisterId.X, Addr.zp(srcBinding)));
+                case CONSTANT:
+                    return MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.X, "#" + formatBinding(srcBinding)));
+                default:
+                    // REG_Y → temp: RawAsm
+                    break;
+            }
+            String raw = loadToX(srcLoc, srcBinding);
+            if (raw == null) return null;
+            return MicroOpSequence.of(new MicroOp.RawAsm(raw));
+        }
+
+        // --- DST = Y ---
+        if (dstLoc == AsmFragmentGeneratorLocation.REG_Y) {
+            switch (srcLoc) {
+                case REG_A:
+                    return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
+                case MEMORY:
+                    return MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, Addr.abs(srcBinding)));
+                case ZEROPAGE:
+                    return MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, Addr.zp(srcBinding)));
+                case CONSTANT:
+                    return MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.Y, "#" + formatBinding(srcBinding)));
+                default:
+                    // REG_X → temp: RawAsm
+                    break;
+            }
+            String raw = loadToY(srcLoc, srcBinding);
+            if (raw == null) return null;
+            return MicroOpSequence.of(new MicroOp.RawAsm(raw));
+        }
+
+        // --- DST = MEMORY or ZEROPAGE ---
+        if (dstLoc == AsmFragmentGeneratorLocation.MEMORY
+                || dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE) {
+            Addr dstAddr = dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE
+                    ? Addr.zp(dstBinding) : Addr.abs(dstBinding);
+            if (srcLoc == AsmFragmentGeneratorLocation.REG_A)
+                return MicroOpSequence.of(new MicroOp.Store(RegisterId.A, dstAddr));
+            if (srcLoc == AsmFragmentGeneratorLocation.REG_X)
+                return MicroOpSequence.of(new MicroOp.Store(RegisterId.X, dstAddr));
+            if (srcLoc == AsmFragmentGeneratorLocation.REG_Y)
+                return MicroOpSequence.of(new MicroOp.Store(RegisterId.Y, dstAddr));
+            // MEM/ZP/CONST → A → DST
+            MicroOp load = buildLoadToAOp(srcLoc, srcBinding);
+            if (load == null) return null;
+            return MicroOpSequence.builder()
+                    .add(load)
+                    .add(new MicroOp.Store(RegisterId.A, dstAddr))
+                    .build();
+        }
+
+        return null;
+    }
+
+    /**
+     * Build the {@link MicroOp} that loads {@code srcLoc}/{@code srcBinding} into A.
+     * Returns {@code null} for locations that cannot be loaded into A directly.
+     */
+    private static MicroOp buildLoadToAOp(
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding) {
+        switch (srcLoc) {
+            case REG_X:   return new MicroOp.Transfer(RegisterId.X, RegisterId.A);
+            case REG_Y:   return new MicroOp.Transfer(RegisterId.Y, RegisterId.A);
+            case MEMORY:  return new MicroOp.Load(RegisterId.A, Addr.abs(srcBinding));
+            case ZEROPAGE:return new MicroOp.Load(RegisterId.A, Addr.zp(srcBinding));
+            case CONSTANT:return new MicroOp.LoadImm(RegisterId.A, "#" + formatBinding(srcBinding));
+            default:      return null;
+        }
+    }
+
+    // =====================================================================
+    // Phase 5a: Micro-Op-based multi-byte assignment (Stage M2)
+    // =====================================================================
+
+    /**
+     * Generate the ASM body for a multi-byte assignment via the micro-op IR.
+     * <p>
+     * Uses {@link MicroOp.ZeroFillRun} for zero-extend tail bytes, which lets
+     * {@link dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02} replace the legacy
+     * {@code lda #0; sta; sta; …} sequence with individual {@code stz} instructions
+     * (one STZ saves 2 bytes per byte; a 4-byte dword zero-extension saves 4 bytes total).
+     * On {@code mos6502} the {@code ZeroFillRun} lowers to the same optimized
+     * {@code lda #0; sta; sta; …} output as the legacy path.
+     *
+     * @param dstLoc     destination storage class
+     * @param dstBinding destination binding name
+     * @param dstWidth   destination byte width (2, 3, or 4)
+     * @param srcLoc     source storage class
+     * @param srcBinding source binding name
+     * @param srcWidth   source byte width (may differ from dstWidth)
+     * @param cpuTarget  CPU target for lowering
+     * @return the lowered ASM body, or {@code null} if unsupported
+     */
+    static String generateMultiByteAssignBodyViaOps(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth,
+            CpuTarget cpuTarget) {
+
+        int copyWidth = Math.min(dstWidth, srcWidth);
+
+        MicroOpSequence.Builder b = MicroOpSequence.builder();
+
+        // Copy bytes from source to destination
+        for (int i = 0; i < copyWidth; i++) {
+            MicroOp load  = buildMultiByteLoadOp(srcLoc, srcBinding, i);
+            MicroOp store = buildMultiByteStoreOp(dstLoc, dstBinding, i);
+            if (load == null || store == null) return null;
+            b.add(load).add(store);
+        }
+
+        // Zero-fill tail (ZeroFillRun enables STZ on wdc65c02)
+        if (dstWidth > srcWidth) {
+            boolean dstIsZp = dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE;
+            b.add(new MicroOp.ZeroFillRun(dstBinding, dstIsZp, copyWidth, dstWidth - copyWidth));
+        }
+
+        return cpuTarget.lowerAll(b.build()).toAsmBody();
+    }
+
+    /**
+     * Build the micro-op that loads byte {@code byteIndex} of a multi-byte source into A.
+     */
+    private static MicroOp buildMultiByteLoadOp(
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding, int byteIndex) {
+        switch (srcLoc) {
+            case MEMORY:   return new MicroOp.Load(RegisterId.A, Addr.absOff(srcBinding, byteIndex));
+            case ZEROPAGE: return new MicroOp.Load(RegisterId.A, Addr.zpOff(srcBinding, byteIndex));
+            case CONSTANT: return new MicroOp.LoadImm(RegisterId.A, constByteImm(srcBinding, byteIndex));
+            default:       return null;
+        }
+    }
+
+    /**
+     * Build the micro-op that stores A into byte {@code byteIndex} of a multi-byte destination.
+     */
+    private static MicroOp buildMultiByteStoreOp(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding, int byteIndex) {
+        switch (dstLoc) {
+            case MEMORY:   return new MicroOp.Store(RegisterId.A, Addr.absOff(dstBinding, byteIndex));
+            case ZEROPAGE: return new MicroOp.Store(RegisterId.A, Addr.zpOff(dstBinding, byteIndex));
+            default:       return null;
+        }
+    }
+
+    // =====================================================================
+    // Phase 1: Byte Assignment (legacy string-building path)
     // =====================================================================
 
     /**

@@ -40,7 +40,8 @@ public sealed interface MicroOp
         MicroOp.IncWide, MicroOp.DecWide,
         MicroOp.LoadWide, MicroOp.StoreWide,
         MicroOp.AddWide, MicroOp.SubWide,
-        MicroOp.ShlWide, MicroOp.ShrWide {
+        MicroOp.ShlWide, MicroOp.ShrWide,
+        MicroOp.ZeroFillRun {
 
     // =========================================================================
     // Loads and stores
@@ -258,5 +259,30 @@ public sealed interface MicroOp
      *               if {@code false}, logical shift (zero-fill from MSB).
      */
     record ShrWide(String binding, int byteWidth, boolean signed) implements MicroOp {}
+
+    // -------------------------------------------------------------------------
+
+    /**
+     * Fill {@code count} consecutive memory bytes with zero, starting at
+     * {@code {binding}+startByte}.
+     * <p>
+     * This is the key multi-byte optimization hook:
+     * <ul>
+     *   <li>{@code mos6502}: {@code lda #0; sta {b}+startByte; sta {b}+startByte+1; …}
+     *       (one load, {@code count} stores — matches the hand-optimized pattern).</li>
+     *   <li>{@code wdc65c02}: {@code stz {b}+startByte; stz {b}+startByte+1; …}
+     *       (one STZ per byte — no A-register needed, saves {@code count} bytes).</li>
+     * </ul>
+     * Use this instead of a {@link LoadImm}/{@link Store} pair for zero-fill tails in
+     * multi-byte zero-extension (Phase 5a).
+     *
+     * @param binding   the destination binding name (e.g. {@code "m1"}, {@code "z1"})
+     * @param isZp      {@code true} if the binding is a zero-page slot ({@code z*})
+     * @param startByte byte offset of the first zero byte (0 = no previous copy bytes)
+     * @param count     number of consecutive bytes to fill with zero (≥ 1)
+     */
+    record ZeroFillRun(String binding, boolean isZp, int startByte, int count) implements MicroOp {}
 }
+
+
 

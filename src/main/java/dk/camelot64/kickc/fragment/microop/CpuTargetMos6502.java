@@ -100,6 +100,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (op instanceof MicroOp.SubWide   sw) return lowerSubWide(sw.dst(), sw.rhs(), sw.byteWidth());
         if (op instanceof MicroOp.ShlWide   sh) return lowerShlWide(sh.binding(), sh.byteWidth());
         if (op instanceof MicroOp.ShrWide   sh) return lowerShrWide(sh.binding(), sh.byteWidth(), sh.signed());
+        if (op instanceof MicroOp.ZeroFillRun z) return lowerZeroFillRun(z.binding(), z.isZp(), z.startByte(), z.count());
 
         throw new UnsupportedOperationException("Unhandled MicroOp: " + op.getClass().getSimpleName() + " — " + op);
     }
@@ -408,6 +409,27 @@ public class CpuTargetMos6502 implements CpuTarget {
         return b.build();
     }
 
+    /**
+     * Lower {@link MicroOp.ZeroFillRun}: fill {@code count} consecutive bytes with zero.
+     * <p>
+     * Base MOS 6502: one {@code lda #0} followed by {@code count} individual {@code sta} instructions.
+     * This matches the hand-optimized multi-byte zero-extension pattern in the legacy generator.
+     * WDC 65C02 overrides to {@code stz} per byte (no A-register load needed).
+     *
+     * @param binding   destination binding name
+     * @param isZp      true if zero-page binding (formatting is identical; reserved for future peepholes)
+     * @param startByte byte offset of first zero byte
+     * @param count     number of bytes to zero
+     */
+    protected AsmLines lowerZeroFillRun(String binding, boolean isZp, int startByte, int count) {
+        AsmLines.Builder b = AsmLines.builder();
+        b.add("lda #0");
+        for (int i = 0; i < count; i++) {
+            b.add("sta " + memRef(binding, startByte + i));
+        }
+        return b.build();
+    }
+
     // =========================================================================
     // Internal static helpers
     // =========================================================================
@@ -421,4 +443,6 @@ public class CpuTargetMos6502 implements CpuTarget {
         return "{" + binding + "}+" + offset;
     }
 }
+
+
 
