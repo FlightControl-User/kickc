@@ -808,8 +808,17 @@ public class AsmFragmentTableGenerator {
         String rightName = (rightExpr instanceof AsmFragmentSignatureExpr.Variable)
                 ? ((AsmFragmentSignatureExpr.Variable) rightExpr).getName() : "";
 
-        String body = generateByteAluBody(aluOp, rightOperand.location, rightOperand.binding,
-                rightOperand.immediateValue, leftName, rightName);
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2 Phase 2: micro-op path — identical output for all three targets in this phase.
+            // CPU-specific peepholes (ANC/ALR for mos6502x, BIT#imm/TRB/TSB for wdc65c02) are deferred.
+            // See [FRAG-MICROOP-PHASE-REWORK] Phase 2 and [FRAG-MICROOP-CPU-OPTIMS-P2].
+            body = generateByteAluBodyViaOps(aluOp, rightOperand.location, rightOperand.binding,
+                    rightOperand.immediateValue, CpuTargetRegistry.of(targetCpu));
+        } else {
+            body = generateByteAluBody(aluOp, rightOperand.location, rightOperand.binding,
+                    rightOperand.immediateValue, leftName, rightName);
+        }
         if (body == null) return null;
 
         return new AsmFragmentTemplate(sigName, body, targetCpu);
@@ -922,7 +931,7 @@ public class AsmFragmentTableGenerator {
      * @param rightName      The right operand name (for self-op detection)
      * @return The ASM body string, or null if unsupported
      */
-    private static String generateByteAluBody(
+    static String generateByteAluBody(
             AsmFragmentGeneratorAluOp aluOp,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
             String immediateValue,
@@ -1003,6 +1012,156 @@ public class AsmFragmentTableGenerator {
                 return true;
             default:
                 return false;
+        }
+    }
+
+    // =====================================================================
+    // Phase 2: Byte ALU — Micro-Op-based path (Stage M2)
+    // =====================================================================
+
+    /**
+     * Generate the ASM body for a byte ALU operation via the micro-op IR.
+     * <p>
+     * All three CPUs ({@code mos6502}, {@code mos6502x}, {@code wdc65c02}) produce
+     * identical output for byte ALU in Stage M2 — no CPU-specific peepholes are
+     * applied at this phase.  The method exists so the byte ALU path is wired through
+     * the micro-op IR scaffold, enabling future peepholes without changing callers.
+     *
+     * @param aluOp          the ALU operation
+     * @param rightLoc       right-operand location
+     * @param rightBinding   right-operand binding name (e.g. {@code "c1"}, {@code "m1"}),
+     *                       {@code null} for registers
+     * @param immediateValue for literal-number right operands (e.g. {@code "1"}, {@code "2"}),
+     *                       the raw decimal string; {@code null} otherwise
+     * @param cpuTarget      CPU target for lowering
+     * @return the ASM body string, or {@code null} if unsupported
+     */
+    static String generateByteAluBodyViaOps(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentGeneratorLocation rightLoc, String rightBinding,
+            String immediateValue,
+            CpuTarget cpuTarget) {
+        MicroOpSequence seq = buildByteAluSequence(aluOp, rightLoc, rightBinding, immediateValue);
+        if (seq == null) return null;
+        return cpuTarget.lowerAll(seq).toAsmBody();
+    }
+
+    /**
+     * Build a {@link MicroOpSequence} for a byte ALU operation: {@code A ← A op right}.
+     * <p>
+     * The accumulator is both the implicit left operand and the destination.
+     * Carry setup ({@link MicroOp.Clc}/{@link MicroOp.Sec}) is inserted before
+     * the ALU micro-op when required by the operation.
+     * <p>
+     * Special cases:
+     * <ul>
+     *   <li>Self-operation (right == REG_A): uses {@link MicroOp.Asl}/{@link MicroOp.LoadImm}/
+     *       empty sequence, depending on the operator.</li>
+     *   <li>X/Y register operands: uses {@link MicroOp.RawAsm} for the temp-$ff idiom
+     *       (no structured {@link Addr} type exists for the literal {@code $ff} scratch byte).</li>
+     *   <li>DEREF_ZP: injects {@link MicroOp.LoadImm LoadImm(Y, "#0")} before the ALU op.</li>
+     * </ul>
+     *
+     * @return the sequence, or {@code null} if unsupported
+     */
+    static MicroOpSequence buildByteAluSequence(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentGeneratorLocation rightLoc, String rightBinding,
+            String immediateValue) {
+
+        // --- Self-operation: A OP A ---
+        if (rightLoc == AsmFragmentGeneratorLocation.REG_A) {
+            switch (aluOp) {
+                case PLUS:  return MicroOpSequence.of(new MicroOp.Asl(Addr.acc()));
+                case MINUS: return MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.A, "#0"));
+                case BAND:  return MicroOpSequence.builder().build();  // A & A == A  (no-op)
+                case BOR:   return MicroOpSequence.builder().build();  // A | A == A  (no-op)
+                case BXOR:  return MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.A, "#0"));
+                default:    return null;
+            }
+        }
+
+        // --- Literal number immediate (e.g. _plus_1, _minus_2) ---
+        if (immediateValue != null && rightLoc == AsmFragmentGeneratorLocation.CONSTANT) {
+            MicroOpSequence.Builder b = MicroOpSequence.builder();
+            if (aluOp.getCarrySetup() != null) b.add(aluCarrySetupOp(aluOp));
+            b.add(aluDataOp(aluOp, Addr.imm("#" + immediateValue)));
+            return b.build();
+        }
+
+        // --- X / Y register operands: temp $ff ---
+        // There is no Addr type for the literal $ff zero-page scratch address,
+        // so we fall back to RawAsm for the entire instruction triplet.
+        if (rightLoc == AsmFragmentGeneratorLocation.REG_X
+                || rightLoc == AsmFragmentGeneratorLocation.REG_Y) {
+            String tempStore  = (rightLoc == AsmFragmentGeneratorLocation.REG_X) ? "stx $ff" : "sty $ff";
+            String carryInstr = aluOp.getCarrySetup();
+            String aluInstr   = aluOp.getInstruction() + " $ff";
+            StringBuilder sb  = new StringBuilder(tempStore);
+            if (carryInstr != null) sb.append("\n").append(carryInstr);
+            sb.append("\n").append(aluInstr);
+            return MicroOpSequence.of(new MicroOp.RawAsm(sb.toString()));
+        }
+
+        // --- All other right-operand locations ---
+        Addr addr = buildAluOperandAddr(rightLoc, rightBinding);
+        if (addr == null) return null;
+
+        MicroOpSequence.Builder b = MicroOpSequence.builder();
+        if (aluOp.getCarrySetup() != null) b.add(aluCarrySetupOp(aluOp));
+        // DEREF_ZP needs ldy #0 before the ALU instruction
+        if (rightLoc == AsmFragmentGeneratorLocation.DEREF_ZP) {
+            b.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
+        }
+        b.add(aluDataOp(aluOp, addr));
+        return b.build();
+    }
+
+    /**
+     * Map an ALU operation's carry-setup step to its {@link MicroOp} flag-set instruction.
+     * Returns {@code null} for bitwise operations that have no carry setup.
+     */
+    private static MicroOp aluCarrySetupOp(AsmFragmentGeneratorAluOp aluOp) {
+        switch (aluOp) {
+            case PLUS:  return new MicroOp.Clc();
+            case MINUS: return new MicroOp.Sec();
+            default:    return null;
+        }
+    }
+
+    /**
+     * Map an ALU operation + addressing mode to the corresponding {@link MicroOp} data instruction.
+     */
+    private static MicroOp aluDataOp(AsmFragmentGeneratorAluOp aluOp, Addr addr) {
+        switch (aluOp) {
+            case PLUS:  return new MicroOp.Adc(addr);
+            case MINUS: return new MicroOp.Sbc(addr);
+            case BAND:  return new MicroOp.And(addr);
+            case BOR:   return new MicroOp.Ora(addr);
+            case BXOR:  return new MicroOp.Eor(addr);
+            default:    return null;
+        }
+    }
+
+    /**
+     * Build the {@link Addr} descriptor for a byte ALU right-operand location.
+     * <p>
+     * REG_X / REG_Y are <strong>not</strong> handled here — callers must use
+     * {@link MicroOp.RawAsm} for the temp-$ff store/load idiom on those locations.
+     *
+     * @return the {@link Addr}, or {@code null} for unsupported locations
+     */
+    private static Addr buildAluOperandAddr(
+            AsmFragmentGeneratorLocation loc, String binding) {
+        switch (loc) {
+            case CONSTANT:    return Addr.imm("#{" + binding + "}");
+            case MEMORY:      return Addr.abs(binding);
+            case ZEROPAGE:    return Addr.zp(binding);
+            case IDX_CONST_X: return new Addr.AbsIdxX(binding);
+            case IDX_CONST_Y: return new Addr.AbsIdxY(binding);
+            case IDX_ZP_Y:    return new Addr.ZpIndY(binding);
+            case DEREF_ZP:    return new Addr.ZpIndY(binding);  // caller injects ldy #0
+            default:          return null;
         }
     }
 

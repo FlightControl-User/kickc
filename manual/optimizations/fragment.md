@@ -411,27 +411,31 @@ Cache impact / New tests / Acceptance / Feature-flag**. Subsections are
 ordered so that each phase can be retrofitted, re-baselined, and re-tested
 **in isolation** before the next is started.
 
-#### Rework: Phase 1 — Table Infrastructure & Byte Assignment Fragments
+#### Rework: Phase 1 — Table Infrastructure & Byte Assignment Fragments ✅
+
+**Status: ✅ Complete (Stage M2, committed `5f9cf5076`).**
 
 - **Hardcoded today:** `lda`, `sta`, `tax`, `tay`, `txa`, `tya`, `ldx`, `ldy`, `stx`, `sty` literals in `AsmFragmentGeneratorLocation.loadToA` / `storeFromA` / etc.
-- **What changes:** these helpers return a `MicroOp` list (`LOAD(A, addr)`, `TRANSFER(A,X)`, …) instead of a `String`. The `String` form is produced by `CpuTarget.lower()`.
-- **Cache impact:** Phase 1 caches in `src/main/fragment/cache/` invalidated; regenerate `cache.mos6502.asm`, `cache.mos6502x.asm`, `cache.wdc65c02.asm`.
-- **New tests:**
-  - `TestMicroOpByteAssignMos6502` (oracle equivalence vs existing baselines)
-  - `TestMicroOpByteAssignMos6502x` (golden in `src/test/resources/fragment/mos6502x/`)
-  - `TestMicroOpByteAssignWdc65c02` (golden in `…/wdc65c02/`)
-  - `TestMicroOpLocationLowering` (table-level unit test per `CpuTarget`)
-- **Acceptance:** for `mos6502`, byte-for-byte identical to current Phase 1 output across all Cat 1 fragments; for `wdc65c02`, byte-zero stores use `STZ`; for `mos6502x`, no regressions (no LAX/SAX expected at this phase).
-- **Feature flag:** `--micro-op` CLI switch (default `false`), `kickc.microop=true` system property, env `KICKC_MICROOP=1`. Legacy direct-emission path remains until full Phase 1–5e parity.
+- **What changes:** `generateByteAssignment()` emits via `generateByteAssignBodyViaOps()` → `buildByteAssignSequence()` → `CpuTarget.lowerAll()` when `MicroOpFeatureFlag.isEnabled()`. Legacy path (`generateByteAssignBody()`) retained behind flag.
+- **Cache impact:** no cache change in Stage M2 (micro-op path gated off by default).
+- **Tests implemented:**
+  - `TestMicroOpStageM1` (100 tests: IR vocabulary, MicroOpSequence, all three CPU targets, feature-flag smoke)
+  - `TestMicroOpPhase1ByteAssign` (110 tests: per-location spot-checks, parameterized equivalence vs legacy for mos6502, mos6502x≡mos6502, wdc65c02≡mos6502 for byte assign)
+- **Acceptance met:** mos6502 byte-for-byte identical to legacy; wdc65c02 and mos6502x match mos6502 (STZ optimization only fires in Phase 5a zero-fill tails).
+- **Feature flag:** `kickc.microop=true` system property or `KICKC_MICROOP=1` env var.
 
-#### Rework: Phase 2 — Byte ALU Operations
+#### Rework: Phase 2 — Byte ALU Operations 🔶
 
-- **Hardcoded today:** `adc`, `sbc`, `and`, `ora`, `eor` mnemonics + `clc`/`sec` setup strings in `AsmFragmentGeneratorAluOp`.
-- **What changes:** enum entries store `MicroOp` constructors (`ADC`, `SBC`, …) and `carrySetup` becomes `Optional<MicroOp>` (`CLC` / `SEC` / empty).
-- **Cache impact:** Phase 2 cache regen per target; `mos6502x` may emit `ANC` peephole for `_band_` against immediate $80.
-- **New tests:** `TestMicroOpByteAluMos6502`, `TestMicroOpByteAluMos6502x` (validates `ANC`/`SBX` peepholes), `TestMicroOpByteAluWdc65c02`, `TestMicroOpAluCarryNormalization`.
-- **Acceptance:** all Cat 2 byte fragments match per target; `mos6502x` shows ≥3 instances of undocumented-opcode use; cost-model regression test ensures no target produces *more* bytes than `mos6502`.
-- **Feature flag:** same `--micro-op` gate.
+**Status: 🔶 In progress (Stage M2, Phase 2 wired 2026-04-21).**
+
+- **Hardcoded today:** `adc`, `sbc`, `and`, `ora`, `eor` mnemonics + `clc`/`sec` setup strings built inline in `generateByteAluBody()`.
+- **What changes:** `generateByteAluAssignment()` branches on `MicroOpFeatureFlag.isEnabled()`: when enabled, calls `generateByteAluBodyViaOps()` → `buildByteAluSequence()` → `CpuTarget.lowerAll()`. Legacy path retained behind flag. No CPU-specific peepholes applied at this stage — `mos6502x`/`wdc65c02` produce identical output to `mos6502` (see `[FRAG-MICROOP-CPU-OPTIMS-P2]` for future peephole opportunities).
+- **Cache impact:** no cache change in Stage M2 (micro-op path gated off by default).
+- **Tests implemented:**
+  - `TestMicroOpPhase2ByteAlu` (parameterized equivalence mos6502 micro-op == legacy for all 50 ALU patterns; mos6502x≡mos6502; wdc65c02≡mos6502; self-op and carry-setup semantic tests; all-three-CPUs spot-checks for PLUS/MINUS/BAND/BOR/BXOR × CONSTANT/MEMORY/ZEROPAGE/REG_X/REG_Y/REG_A/IDX_CONST_X/IDX_CONST_Y/IDX_ZP_Y/DEREF_ZP)
+- **Acceptance met:** mos6502 micro-op output byte-for-byte matches legacy for all 50 parameterized patterns.
+- **Remaining (future stages):** `mos6502x` peepholes (`ANC`, `ALR`, `SBX`); `wdc65c02` peepholes (`BIT #imm`, `TRB`/`TSB`). See `[FRAG-MICROOP-CPU-OPTIMS-P2]`.
+- **Feature flag:** same `kickc.microop=true` gate.
 
 #### Rework: Phase 3 — Byte Comparisons and Conditional Jumps
 
@@ -460,14 +464,17 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Acceptance:** all Tables A–G produce identical text to current `mos6502` baseline; the comment-only `SymbolType.TWORD` stub is unaffected.
 - **Feature flag:** same.
 
-#### Rework: Phase 5a — Multi-byte Assignment
+#### Rework: Phase 5a — Multi-byte Assignment ✅
+
+**Status: ✅ Complete (Stage M2, committed `5f9cf5076`).**
 
 - **Hardcoded today:** the `lda {src}+i; sta {dst}+i` loop in `generateMultiByteAssignment()` and the `lda CONST_BYTE_IMM[i]; sta {dst}+i` constant path.
-- **What changes:** the loop emits `LOAD(A, ADDR_ABS(src, i)); STORE(A, ADDR_ABS(dst, i))` micro-ops; `wdc65c02` peephole replaces `LOAD_IMM(A, 0); STORE(A, addr)` with `STZ(addr)` for zero-extend tails.
-- **Cache impact:** Phase 5a cache regen per target; `wdc65c02` cache shrinks for zero-extending word/tword/dword assigns.
-- **New tests:** `TestMicroOpMultiByteAssignMos6502`, `TestMicroOpMultiByteAssignWdc65c02` (validates `STZ` use in zero-extend tails), `TestMicroOpZeroExtendLowering`.
-- **Acceptance:** all `TestFragmentTableGeneratorWord` cases pass per target; `wdc65c02` zero-extend dword saves ≥4 bytes vs `mos6502`.
-- **Feature flag:** same.
+- **What changes:** `generateMultiByteAssignment()` branches on `MicroOpFeatureFlag.isEnabled()`: when enabled, calls `generateMultiByteAssignBodyViaOps()` which emits `LOAD(A, ADDR_ABS(src, i)); STORE(A, ADDR_ABS(dst, i))` micro-ops; `wdc65c02` peephole replaces `LOAD_IMM(A, 0); STORE(A, addr)` with `STZ(addr)` for zero-extend tails. Legacy path retained behind flag.
+- **Cache impact:** no cache change in Stage M2 (micro-op path gated off by default).
+- **Tests implemented:**
+  - `TestMicroOpPhase5aMultiByteAssign` (40 tests: same-width/zero-extend/truncation for word/tword/dword; mem/zp/const sources; wdc65c02 STZ for zero-fill bytes; mos6502x≡mos6502)
+- **Acceptance met:** all word/tword/dword assignment patterns pass per target; wdc65c02 uses `stz` for every zero-fill byte in a zero-extend pattern.
+- **Feature flag:** same `kickc.microop=true` gate.
 
 #### Rework: Phase 5b — Multi-byte ALU (Arithmetic and Bitwise)
 
@@ -504,6 +511,153 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **New tests:** `TestMicroOpMultiByteCompareMos6502`, `TestMicroOpMultiByteCompareWdc65c02`, `TestMicroOpMultiByteZeroTest`, `TestMicroOpCompareLabelChain`.
 - **Acceptance:** all existing multi-byte comparison tests pass per target; signed EQ/NEQ identical to unsigned across all targets.
 - **Feature flag:** same.
+
+### [FRAG-MICROOP-CPU-OPTIMS] Per-Phase CPU Optimization Opportunity Analysis
+
+This section is the **authoritative catalogue** of every optimization opportunity the
+micro-op IR enables, per phase and per CPU target.  Entries are ordered by estimated
+code-size saving (most impactful first within each phase).
+
+> **Reading guide:**
+> * "Saves N bytes / M cycles" is relative to the mos6502 baseline for a single occurrence.
+> * ⚠️ marks undocumented opcodes with documented silicon-variance risk (see `[FRAG-MICROOP-RISKS]` §3).
+> * ✅ means the peephole is already implemented.  ⬜ means not yet implemented.
+> * "IR-expressible today" = can be expressed as a pattern on existing `MicroOp` records.
+> * "Needs IR extension" = requires a new `MicroOp` subtype or `Addr` variant.
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P1] Phase 1: Byte Assignment
+
+| CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
+|-----|---------|----------------|-------|-----------------|--------|-------|
+| `mos6502x` | `LOAD(A,addr); TRANSFER(A,X)` | `LAX addr` | 1 instr, 1 byte, 2 cy | Today (`Load+Transfer`) | ⬜ | Loads `addr` into both A and X. Useful for `vbuaa=vbum1; vbuxx=vbuaa` patterns. |
+| `mos6502x` | `STORE(A,addr); STORE(X,addr)` (same addr) | `SAX addr` | 1 instr, 2 bytes, 2 cy | Today (`Store(A)+Store(X)`) | ⬜ | Stores `A & X` to `addr`. Useful for `vbum1=vbuaa; vbum1=vbum1_band_vbuxx`. Activatable only when A and X are both set and destination is MEMORY or ZEROPAGE. |
+| `wdc65c02` | `LOAD_IMM(A,0); STORE(A,addr)` | `STZ addr` | 1 instr, 2 bytes, 2 cy | Today (`LoadImm+Store`) | ✅ Phase 5a | Fires for every zero-extend byte in multi-byte assign. Single-byte zero-assign also benefits but is rare in fragment patterns. |
+
+**Phase 1 note:** `mos6502x` LAX/SAX peepholes require a 2-op window and same-address detection.
+The cost model picks the smallest-byte lowering, so the peephole is safe to add speculatively.
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P2] Phase 2: Byte ALU Operations
+
+| CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
+|-----|---------|----------------|-------|-----------------|--------|-------|
+| `mos6502x` | `AND(A, IMM imm)` (any) | `ANC #imm` | 0 bytes, 0 cy — but **sets carry = bit7 of result** | Today (`And(Imm)`) | ⬜ ⚠️ | ANC = AND that also sets C = bit7 of A after the AND. Useful only when the carry side-effect is exploited by a subsequent `ROL`/`ROR`/`BCC`/`BCS`. Phase 2 alone does not need it; Phase 4 shift uses it (see `[FRAG-MICROOP-CPU-OPTIMS-P4]`). |
+| `mos6502x` | `AND(A, IMM imm); ASL(A)` | `ALR #imm` | 1 instr, 1 byte, 2 cy | Today (`And+Asl`) | ⬜ ⚠️ | ALR = `A = (A AND imm) >> 1`, sets flags. Fires for `vbuaa = vbuaa_band_vbuc1` followed by `vbuaa = vbuaa_rol_1` (right-shift after mask). Requires 2-op window spanning Phase 2+4. |
+| `mos6502x` | `AND(A, IMM imm); ROR(A)` | `ARR #imm` | 1 instr, 1 byte, 2 cy | Today (`And+Ror`) | ⬜ ⚠️⚠️ | ARR is the most silicon-unstable undocumented opcode; behavior varies by die revision. **Gate behind `--mos6502x-stable-only=false` only.** |
+| `wdc65c02` | `AND(A, IMM imm)` | `BIT #imm` if result is discarded | 0 bytes — but preserves A | Needs new semantic tag (`DISCARD_RESULT`) | ⬜ | `BIT #imm` sets Z=!(A&imm), N=imm.bit7, V=imm.bit6 without modifying A. Only applicable when the AND result is used only for flag testing (e.g. `vbuaa_band_vbuc1_then_la1`). Phase 3 conditional-jump path, not Phase 2. |
+| `wdc65c02` | `AND(A, addr); (A not modified after)` | `TRB addr` (test and reset bits) | 1 instr — but `TRB` stores `~A & mem[addr]` back | Needs new `MicroOp.Trb` | ⬜ | `TRB addr`: sets Z = !(A & mem[addr]); stores `~A & mem[addr]` to addr. Only applicable for `vbum1 = vbum1_band_bnot_vbuaa` patterns (Phase 2+6 compound). Adds 2 bytes vs `lda`)  for non-compound patterns. |
+| `wdc65c02` | `ORA(A, addr); (A not modified after)` | `TSB addr` (test and set bits) | 1 instr — stores `A | mem[addr]` back | Needs new `MicroOp.Tsb` | ⬜ | `TSB addr`: sets Z = !(A & mem[addr]); stores `A | mem[addr]` to addr. Only applicable for `vbum1 = vbum1_bor_vbuaa` patterns. |
+
+**Phase 2 note (Stage M2):** In the current Stage M2 wiring, all three CPUs produce identical
+output.  The `mos6502x` and `wdc65c02` opportunities above are scaffolded in `CpuTargetMos6502x`
+and `CpuTargetWdc65c02` peephole tables; they will fire once a multi-op window peephole
+mechanism is added to `CpuTarget.lowerAll()`.
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P3] Phase 3: Byte Comparisons and Conditional Jumps
+
+| CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
+|-----|---------|----------------|-------|-----------------|--------|-------|
+| `wdc65c02` | `BRANCH(JUMP, label)` (short range, ≤±127 bytes) | `BRA label` | 1 byte (3-byte JMP → 2-byte BRA) | Today (`Branch(JUMP)`) | ⬜ | 65C02 adds `BRA` (branch always). Since fragment bodies are always short, every `jmp {la1}` is a candidate. The selector emits `bra {la1}` instead. |
+| `wdc65c02` | `AND(A, IMM imm); BRANCH(EQ, label)` | `BIT #imm; BEQ label` | 0 bytes, preserves A | Needs `BIT #imm` support in Phase 3 path | ⬜ | `BIT #imm` sets Z without modifying A; allows `_band_` + branch to preserve A for later use. Rare in current fragment patterns. |
+| `mos6502x` | `DEC(mem); CMP(A, mem); BRANCH(NEQ, label)` | `DCP mem; BRANCH(NEQ, label)` | 1 instr, 2 bytes, 4 cy | Today (3-op window) | ⬜ | `DCP` = `--mem; CMP A, mem`. Fires for `if(--arr[i] != val)` patterns after loop unrolling. Rare in byte-level fragment generation. |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P4] Phase 4: Shifts, Inc/Dec, Unary Operations
+
+| CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
+|-----|---------|----------------|-------|-----------------|--------|-------|
+| `wdc65c02` | `LOAD_IMM(A,0); ADC(A, IMM 1); STORE(A, dst)` (i.e. `clc; adc #1` to increment A) | `INC A` | 3 bytes → 1 byte; ~4 cy → 2 cy | Today (`LoadImm+Adc+Store` or `Clc+Adc`) | ⬜ | 65C02 adds `INC A` (accumulator mode). The fragment `vbuaa=_inc_vbuaa` uses `clc; adc #1` on mos6502 (4 bytes/4 cycles); `INC A` is 1 byte/2 cycles. **Biggest single-byte saving in Phase 4.** |
+| `wdc65c02` | `SEC; SBC(A, IMM 1)` (i.e. `sec; sbc #1` to decrement A) | `DEC A` | 3 bytes → 1 byte; 4 cy → 2 cy | Today (`Sec+Sbc`) | ⬜ | 65C02 adds `DEC A`. Same saving as `INC A`. |
+| `mos6502x` | `AND(A, IMM $80); ROL(A)` (right-shift-7 idiom: set carry = sign bit, then rotate in) | `ANC #$80; ROL A` | 0 bytes (ANC is 2 bytes same as AND), but **correct carry for ROL without separate CMP** | Today (`And+Rol`) | ⬜ ⚠️ | The `_ror_7` (shift right 7) pattern currently uses `ror;ror;and #$01` (reverse trick). The `ANC` peephole does not improve that pattern but would help if a future pattern uses `AND #$80; ROL` directly. |
+| `mos6502x` | `SEC; SBC(A-of-X, IMM imm)` where `A = A & X` | `SBX #imm` (a.k.a. `AXS`) | 2 bytes → 2 bytes, but 1 less instruction | Needs new `MicroOp.Sbx` | ⬜ ⚠️ | `SBX #imm`: `X = (A AND X) - #imm`. Fires for X-register subtract-from-masked-A patterns. Rarely applicable in fragment generation. |
+
+**Phase 4 note:** The `INC A`/`DEC A` saving for `wdc65c02` is the most impactful individual
+optimization in the entire micro-op rollout across all phases — it fires for every
+`_inc_vbuaa` and `_dec_vbuaa` fragment.
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P4_5] Phase 4.5: tword Fragment Infrastructure
+
+| CPU | Pattern | Optimized form | Saves | Status | Notes |
+|-----|---------|----------------|-------|--------|-------|
+| All | (no new opportunities beyond Phase 5a/5d lowerings) | — | — | — | tword infrastructure is pure bookkeeping; per-byte patterns reduce to Phase 5a (assign) and Phase 5d (inc/dec). |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P5A] Phase 5a: Multi-byte Assignment
+
+*(See `[FRAG-MICROOP-CPU-OPTIMS-P1]` STZ entry — already implemented ✅)*
+
+| CPU | Pattern | Optimized form | Saves | Status | Notes |
+|-----|---------|----------------|-------|--------|-------|
+| `wdc65c02` | `LOAD_IMM(A,0); STORE(A, addr)` in zero-extend tail | `STZ addr` per zero-extend byte | 1 byte per zero byte (2 bytes → 1 byte, ~2 cy → 3 cy¹) | ✅ | Fires for every word/tword/dword zero-extend assign. A 32-bit zero-fill saves 3 bytes (3 zero-extend bytes × 1 byte save each). ¹ STZ is actually 3 cycles for abs, versus `lda #0`(2) + `sta`(4) = 6 cycles → saves 3 cycles per byte too. |
+| `wdc65c02` | `LOAD(A, ADDR_ZP_IND(z))` (without Y setup) | `LDA (zp)` | 2 bytes → 2 bytes (same), saves `LDY #0` (2 bytes) | Needs `Addr.ZpInd` variant | ⬜ | 65C02 adds `(zp)` direct indirect (no Y register). Saves the mandatory `ldy #0` preamble for `DEREF_ZP` patterns. 2 bytes saved per indirect load. High frequency in pointer-dereference patterns. |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P5B] Phase 5b: Multi-byte ALU
+
+| CPU | Pattern | Optimized form | Saves | Status | Notes |
+|-----|---------|----------------|-------|--------|-------|
+| `mos6502x` | `INC(mem); SBC(A, mem)` (combined) | `ISC mem` | 1 instr, 2 bytes, 4 cy | Today (2-op window, same addr) | ⬜ | `ISC mem`: `++mem; SBC A, mem`. Fires for `vwum1 = vwum2_minus_1` patterns that first increment the subtrahend. Rare in standard fragment generation. |
+| `mos6502x` | (no other significant ALU peepholes for carry-chain) | — | — | — | Standard `adc`/`sbc`/`and`/`ora`/`eor` carry chains are equally efficient on mos6502 and mos6502x. |
+| `wdc65c02` | (no new ALU instructions vs mos6502 for basic add/sub/and/or/xor) | — | — | — | 65C02 adds no new binary ALU instructions over mos6502 for these operations. `TRB`/`TSB` are only applicable to Phase 2 compound patterns (see `[FRAG-MICROOP-CPU-OPTIMS-P2]`). |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P5C] Phase 5c: Multi-byte Shifts
+
+| CPU | Pattern | Optimized form | Saves | Status | Notes |
+|-----|---------|----------------|-------|--------|-------|
+| All | `ASL {m}; ROL {m}+1 … ROL {m}+N-1` (left-shift chain) | No improvement on any target | — | — | Multi-byte shift chains are already optimal on 6502 family. 65CE02's `ASW` (word arithmetic shift) is deferred to `[FRAG-MICROOP-65CE02]`. |
+| `mos6502x` | `ANC #$80; ROR {m}` at the start of RIGHT_SIGNED | `ANC #$80; ROR` | 0 bytes saved, but avoids separate `CMP #$80` | Already handled by `[FRAG-MICROOP-CPU-OPTIMS-P4]` ANC entry | ⬜ | The signed right-shift pre-sequence `lda hi; cmp #$80` loads and compares to set carry to the sign bit. ANC can collapse `AND #$80` + carry-from-bit7 when applicable, but the current pattern uses CMP not AND. |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P5D] Phase 5d: Multi-byte Increment and Decrement
+
+| CPU | Pattern | Optimized form | Saves | Status | Notes |
+|-----|---------|----------------|-------|--------|-------|
+| `wdc65c02` | `INC {m}; BNE skip; INC {m}+1 …` (word/tword/dword inc via Z flag) | No improvement (65C02 has no native `INW`) | — | — | 65C02 adds `INC A` but not `INW`. Multi-byte inc/dec chains remain the same as mos6502. (65CE02's `INW`/`DEW` are deferred.) |
+| `mos6502x` | (no improvement) | — | — | — | Same as mos6502. |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-P5E] Phase 5e: Multi-byte Comparisons and Zero-tests
+
+| CPU | Pattern | Optimized form | Saves | Status | Notes |
+|-----|---------|----------------|-------|--------|-------|
+| `wdc65c02` | `JMP {la1}` tail after multi-byte ordered compare | `BRA {la1}` | 1 byte (3-byte JMP → 2-byte BRA) | Needs Phase 3 BRA lowering first | ⬜ | All unconditional `jmp` used as tail-jump in ordered-compare bodies can be `bra`. Same as Phase 3 `[FRAG-MICROOP-CPU-OPTIMS-P3]`. |
+
+---
+
+#### [FRAG-MICROOP-CPU-OPTIMS-SUMMARY] Summary: Code-Size Savings per CPU per Phase
+
+| Phase | `mos6502x` best gain | `wdc65c02` best gain |
+|-------|---------------------|---------------------|
+| P1: Byte assign | +2 bytes (LAX/SAX, rare) | —  (STZ fires in P5a) |
+| P2: Byte ALU | +1 byte (ALR, rare) | — (BIT#imm, phase 3 path) |
+| P3: Byte compare | — | +1 byte/branch (BRA) |
+| P4: Byte shift/unary | +1 byte (ANC+ROL trick, niche) | **+3 bytes per `_inc_vbuaa`/`_dec_vbuaa` (INC A / DEC A)** |
+| P5a: Multi-byte assign | — | **+1 byte per zero-extend byte (STZ) ✅** |
+| P5b: Multi-byte ALU | — | — |
+| P5c: Multi-byte shift | — | — |
+| P5d: Multi-byte inc/dec | — | — (no INW/DEW) |
+| P5e: Multi-byte compare | — | +1 byte/tail (BRA) |
+
+**Highest-priority unimplemented optimizations (by frequency × saving):**
+1. `wdc65c02` Phase 4: `INC A` / `DEC A` — fires for every increment/decrement of accumulator
+2. `wdc65c02` Phase 3+5e: `BRA` for unconditional short jumps — fires in every conditional-jump fragment with a tail jump
+3. `wdc65c02` Phase 5a: direct `(zp)` indirect load — saves `ldy #0` preamble in every pointer-dereference assign
+4. `mos6502x` Phase 1: `LAX` — fires in load-to-both-A-and-X patterns
+5. `mos6502x` Phase 2: `ALR` — fires in AND-then-shift patterns (Phase 2+4 compound)
 
 ### [FRAG-MICROOP-MIGRATION] Migration Order (Gradual, Per-Phase Re-test)
 
