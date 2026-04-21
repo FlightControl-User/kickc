@@ -447,14 +447,15 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Feature flag:** same `kickc.microop=true` gate.
 - **Completed (Stage M2):** `generateConditionalJump()` wired behind `MicroOpFeatureFlag`; `wdc65c02.branchMnemonic(JUMP)` returns `"bra"`; unconditional-jump case (GE 0) lowered via `MicroOp.Branch(JUMP, "{la1}")` — all other patterns still delegate to legacy helpers.
 
-#### Rework: Phase 4 — Shifts, Inc/Dec, Unary Operations
+#### Rework: Phase 4 — Shifts, Inc/Dec, Unary Operations 🔶 in progress
 
 - **Hardcoded today:** `asl`/`lsr`/`rol`/`ror`/`inc`/`dec`/`inx`/`dex`/`iny`/`dey`/`eor #$ff`/`clc; adc #1` literals, plus the variable-shift loop template, in `AsmFragmentGeneratorShiftOp` and `AsmFragmentGeneratorSpecialOp`.
 - **What changes:** shift-by-N becomes a `SHIFT_N(target, dir, signed, count)` macro-op lowered to N×`ASL`/`LSR`/`ROR`+`AND` per `CpuTarget`. Inc-by-1 on A becomes `INC(A)` (lowers to `INC A` on 65C02, to `CLC; ADC #1` on 6502).
 - **Cache impact:** Phase 4 cache regen; `wdc65c02` cache shrinks measurably from `INC A` substitution; `mos6502x` may emit `ANC #$80; ROL` for `_ror_7`.
-- **New tests:** `TestMicroOpShiftUnaryMos6502`, `TestMicroOpShiftUnaryMos6502x` (validates `ANC` shift trick), `TestMicroOpShiftUnaryWdc65c02` (validates `INC A`/`DEC A`), `TestMicroOpVariableShiftLoop`, `TestMicroOpNegateIdentities`.
+- **New tests:** `TestMicroOpPhase4ByteUnary` (validates `INC A`/`DEC A` for `wdc65c02`; all other patterns match `mos6502` legacy; `mos6502x`≡`mos6502`).
 - **Acceptance:** the byte-size shift fragments currently matched by Phase 4 still match `mos6502`; `wdc65c02` saves ≥3 bytes per `_inc_vbuaa` fragment; deferred items (indexed/deref/cross-type) remain deferred to Phase 6/7.
-- **Feature flag:** same.
+- **Feature flag:** same `kickc.microop=true` gate.
+- **Completed (Stage M2):** `generateByteUnaryAssignment()` inc/dec branch wired behind `MicroOpFeatureFlag`; `generateByteIncDecBodyViaOps()` emits `MicroOp.Inc(Addr.acc())` / `MicroOp.Dec(Addr.acc())` for the REG_A self-case — `wdc65c02` lowers to `inc`/`dec` (1 byte); all other patterns delegate to legacy. Shifts and bnot/neg deferred.
 
 #### Rework: Phase 4.5 — tword Fragment Infrastructure (fragment layer only)
 
@@ -573,8 +574,8 @@ mechanism is added to `CpuTarget.lowerAll()`.
 
 | CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
 |-----|---------|----------------|-------|-----------------|--------|-------|
-| `wdc65c02` | `LOAD_IMM(A,0); ADC(A, IMM 1); STORE(A, dst)` (i.e. `clc; adc #1` to increment A) | `INC A` | 3 bytes → 1 byte; ~4 cy → 2 cy | Today (`LoadImm+Adc+Store` or `Clc+Adc`) | ⬜ | 65C02 adds `INC A` (accumulator mode). The fragment `vbuaa=_inc_vbuaa` uses `clc; adc #1` on mos6502 (4 bytes/4 cycles); `INC A` is 1 byte/2 cycles. **Biggest single-byte saving in Phase 4.** |
-| `wdc65c02` | `SEC; SBC(A, IMM 1)` (i.e. `sec; sbc #1` to decrement A) | `DEC A` | 3 bytes → 1 byte; 4 cy → 2 cy | Today (`Sec+Sbc`) | ⬜ | 65C02 adds `DEC A`. Same saving as `INC A`. |
+| `wdc65c02` | `LOAD_IMM(A,0); ADC(A, IMM 1); STORE(A, dst)` (i.e. `clc; adc #1` to increment A) | `INC A` | 3 bytes → 1 byte; ~4 cy → 2 cy | Today (`LoadImm+Adc+Store` or `Clc+Adc`) | ✅ | 65C02 adds `INC A` (accumulator mode). The fragment `vbuaa=_inc_vbuaa` uses `clc; adc #1` on mos6502 (4 bytes/4 cycles); `INC A` is 1 byte/2 cycles. **Biggest single-byte saving in Phase 4.** |
+| `wdc65c02` | `SEC; SBC(A, IMM 1)` (i.e. `sec; sbc #1` to decrement A) | `DEC A` | 3 bytes → 1 byte; 4 cy → 2 cy | Today (`Sec+Sbc`) | ✅ | 65C02 adds `DEC A`. Same saving as `INC A`. |
 | `mos6502x` | `AND(A, IMM $80); ROL(A)` (right-shift-7 idiom: set carry = sign bit, then rotate in) | `ANC #$80; ROL A` | 0 bytes (ANC is 2 bytes same as AND), but **correct carry for ROL without separate CMP** | Today (`And+Rol`) | ⬜ ⚠️ | The `_ror_7` (shift right 7) pattern currently uses `ror;ror;and #$01` (reverse trick). The `ANC` peephole does not improve that pattern but would help if a future pattern uses `AND #$80; ROL` directly. |
 | `mos6502x` | `SEC; SBC(A-of-X, IMM imm)` where `A = A & X` | `SBX #imm` (a.k.a. `AXS`) | 2 bytes → 2 bytes, but 1 less instruction | Needs new `MicroOp.Sbx` | ⬜ ⚠️ | `SBX #imm`: `X = (A AND X) - #imm`. Fires for X-register subtract-from-masked-A patterns. Rarely applicable in fragment generation. |
 
