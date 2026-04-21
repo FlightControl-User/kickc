@@ -1,0 +1,262 @@
+package dk.camelot64.kickc.fragment.microop;
+
+/**
+ * A single semantic step in a micro-op IR sequence.
+ * <p>
+ * All subtypes are sealed records grouped by operation class. Micro-ops model
+ * <em>what</em> the fragment generator wants to do; {@link CpuTarget} lowering
+ * decides <em>how</em> a specific CPU expresses it.
+ * <p>
+ * Composite macro-ops ({@link IncWide}, {@link DecWide}, etc.) represent common
+ * N-byte idioms; each {@link CpuTarget} implementation is responsible for
+ * expanding them into primitive micro-ops (or native wide instructions where available).
+ * <p>
+ * See [FRAG-MICROOP-IR] for the full vocabulary and rationale.
+ */
+public sealed interface MicroOp
+        permits
+        // Loads and stores
+        MicroOp.Load, MicroOp.LoadImm, MicroOp.Store, MicroOp.StoreZero,
+        // ALU (accumulator-targeted)
+        MicroOp.Adc, MicroOp.Sbc, MicroOp.And, MicroOp.Ora, MicroOp.Eor,
+        // Shifts / rotates
+        MicroOp.Asl, MicroOp.Lsr, MicroOp.Rol, MicroOp.Ror,
+        // Register transfer
+        MicroOp.Transfer,
+        // Stack
+        MicroOp.Push, MicroOp.Pull, MicroOp.PushFlags, MicroOp.PullFlags,
+        // Flag-only ops
+        MicroOp.Clc, MicroOp.Sec, MicroOp.Cld, MicroOp.Sed,
+        MicroOp.Cli, MicroOp.Sei, MicroOp.Clv,
+        // Compare
+        MicroOp.Cmp,
+        // Branches and labels
+        MicroOp.Branch, MicroOp.Label,
+        // Inc / Dec (register, memory, or accumulator)
+        MicroOp.Inc, MicroOp.Dec,
+        // Raw ASM escape hatch
+        MicroOp.RawAsm,
+        // Composite / wide macro-ops
+        MicroOp.IncWide, MicroOp.DecWide,
+        MicroOp.LoadWide, MicroOp.StoreWide,
+        MicroOp.AddWide, MicroOp.SubWide,
+        MicroOp.ShlWide, MicroOp.ShrWide {
+
+    // =========================================================================
+    // Loads and stores
+    // =========================================================================
+
+    /** {@code lda/ldx/ldy addr} */
+    record Load(RegisterId reg, Addr addr) implements MicroOp {}
+
+    /**
+     * Load immediate value into register.
+     * {@code lda/ldx/ldy #imm}
+     * The {@code imm} string is already in KickC template syntax, e.g. {@code "#0"},
+     * {@code "#$ff"}, {@code "#<{c1}"}.
+     */
+    record LoadImm(RegisterId reg, String imm) implements MicroOp {}
+
+    /** {@code sta/stx/sty addr} */
+    record Store(RegisterId reg, Addr addr) implements MicroOp {}
+
+    /**
+     * Store zero to memory.
+     * On {@code mos6502} lowers to {@code lda #0; sta addr}.
+     * On {@code wdc65c02} lowers to {@code stz addr} (saves 2 bytes).
+     * See [FRAG-MICROOP-PEEPHOLES] wdc65c02 table.
+     */
+    record StoreZero(Addr addr) implements MicroOp {}
+
+    // =========================================================================
+    // ALU operations — always {@code A ← A op addr}
+    // =========================================================================
+
+    /** {@code adc addr} */
+    record Adc(Addr addr) implements MicroOp {}
+
+    /** {@code sbc addr} */
+    record Sbc(Addr addr) implements MicroOp {}
+
+    /** {@code and addr} */
+    record And(Addr addr) implements MicroOp {}
+
+    /** {@code ora addr} */
+    record Ora(Addr addr) implements MicroOp {}
+
+    /** {@code eor addr} */
+    record Eor(Addr addr) implements MicroOp {}
+
+    // =========================================================================
+    // Shift and rotate — target = {@link Addr.Acc} for accumulator, or a memory Addr
+    // =========================================================================
+
+    /** {@code asl} (accumulator) or {@code asl addr} */
+    record Asl(Addr target) implements MicroOp {}
+
+    /** {@code lsr} (accumulator) or {@code lsr addr} */
+    record Lsr(Addr target) implements MicroOp {}
+
+    /** {@code rol} (accumulator) or {@code rol addr} */
+    record Rol(Addr target) implements MicroOp {}
+
+    /** {@code ror} (accumulator) or {@code ror addr} */
+    record Ror(Addr target) implements MicroOp {}
+
+    // =========================================================================
+    // Register transfer
+    // =========================================================================
+
+    /**
+     * Register-to-register transfer.
+     * {@code tax / tay / txa / tya}
+     * (Transfers between X and Y are not available on NMOS 6502.)
+     */
+    record Transfer(RegisterId src, RegisterId dst) implements MicroOp {}
+
+    // =========================================================================
+    // Stack operations
+    // =========================================================================
+
+    /**
+     * Push register onto stack.
+     * {@code mos6502}: A→{@code pha}; X→{@code txa; pha}; Y→{@code tya; pha}.
+     * {@code wdc65c02}: X→{@code phx}; Y→{@code phy}.
+     */
+    record Push(RegisterId reg) implements MicroOp {}
+
+    /**
+     * Pull register from stack.
+     * {@code mos6502}: A→{@code pla}; X→{@code pla; tax}; Y→{@code pla; tay}.
+     * {@code wdc65c02}: X→{@code plx}; Y→{@code ply}.
+     */
+    record Pull(RegisterId reg) implements MicroOp {}
+
+    /** {@code php} — push processor status */
+    record PushFlags() implements MicroOp {}
+
+    /** {@code plp} — pull processor status */
+    record PullFlags() implements MicroOp {}
+
+    // =========================================================================
+    // Flag-only operations
+    // =========================================================================
+
+    record Clc() implements MicroOp {}
+    record Sec() implements MicroOp {}
+    record Cld() implements MicroOp {}
+    record Sed() implements MicroOp {}
+    record Cli() implements MicroOp {}
+    record Sei() implements MicroOp {}
+    record Clv() implements MicroOp {}
+
+    // =========================================================================
+    // Compare — sets N/Z/C; does not modify the register
+    // =========================================================================
+
+    /** {@code cmp/cpx/cpy addr} */
+    record Cmp(RegisterId reg, Addr addr) implements MicroOp {}
+
+    // =========================================================================
+    // Branch and label
+    // =========================================================================
+
+    /** Conditional or unconditional branch/jump. */
+    record Branch(BranchCond cond, String label) implements MicroOp {}
+
+    /** Emits a label line (e.g. {@code "!e:"} or {@code "!a:"}). */
+    record Label(String name) implements MicroOp {}
+
+    // =========================================================================
+    // Increment / Decrement
+    // =========================================================================
+
+    /**
+     * Increment target by 1.
+     * <ul>
+     *   <li>{@code mos6502}: accumulator → {@code clc; adc #1}; mem → {@code inc addr};
+     *       X → {@code inx}; Y → {@code iny}.</li>
+     *   <li>{@code wdc65c02}: accumulator → {@code inc} (1 byte!).</li>
+     * </ul>
+     */
+    record Inc(Addr target) implements MicroOp {}
+
+    /**
+     * Decrement target by 1.
+     * <ul>
+     *   <li>{@code mos6502}: accumulator → {@code sec; sbc #1}; mem → {@code dec addr};
+     *       X → {@code dex}; Y → {@code dey}.</li>
+     *   <li>{@code wdc65c02}: accumulator → {@code dec} (1 byte!).</li>
+     * </ul>
+     */
+    record Dec(Addr target) implements MicroOp {}
+
+    // =========================================================================
+    // Raw ASM escape hatch
+    // =========================================================================
+
+    /**
+     * Emit a verbatim ASM line (or multi-line string with embedded {@code \n}).
+     * Use sparingly; prefer structured micro-ops so the selector can optimise.
+     * This is a fallback for idioms not yet modelled in the IR.
+     */
+    record RawAsm(String asm) implements MicroOp {}
+
+    // =========================================================================
+    // Composite / wide macro-ops (expanded by CpuTarget.lower())
+    // =========================================================================
+
+    /**
+     * N-byte increment-in-place using Z-flag chain.
+     * {@code inc {b}; bne !e+; inc {b}+1; [bne !e+; …]; !e:}
+     */
+    record IncWide(String binding, int byteWidth) implements MicroOp {}
+
+    /**
+     * N-byte decrement-in-place using Z-flag chain.
+     * Checks each low byte (lo→hi), then decrements each high byte (hi→lo),
+     * with sequential {@code !a:} / {@code !b:} labels.
+     */
+    record DecWide(String binding, int byteWidth) implements MicroOp {}
+
+    /**
+     * N-byte copy: {@code lda {src}+i; sta {dst}+i} for i in 0..byteWidth-1.
+     * When {@code src == null}, emits {@code lda #0; sta {dst}+i} (zero-fill);
+     * on {@code wdc65c02} zero-fill bytes use {@code stz {dst}+i} instead.
+     */
+    record LoadWide(String dst, String src, int byteWidth) implements MicroOp {}
+
+    /**
+     * Store a constant's bytes to memory (lo→hi).
+     * Each byte uses the appropriate constant-byte-immediate template
+     * ({@code #<{c}}, {@code #>{c}}, {@code #<{c}>>$10}, {@code #>{c}>>$10}).
+     */
+    record StoreWide(String dst, String constBinding, int byteWidth) implements MicroOp {}
+
+    /**
+     * N-byte addition with carry propagation.
+     * {@code clc; lda {dst}; adc {rhs}; sta {dst}; lda {dst}+1; adc {rhs}+1; …}
+     */
+    record AddWide(String dst, String rhs, int byteWidth) implements MicroOp {}
+
+    /**
+     * N-byte subtraction with borrow propagation.
+     * {@code sec; lda {dst}; sbc {rhs}; sta {dst}; …}
+     */
+    record SubWide(String dst, String rhs, int byteWidth) implements MicroOp {}
+
+    /**
+     * N-byte logical left shift.
+     * {@code asl {m}; rol {m}+1; …; rol {m}+N-1}
+     */
+    record ShlWide(String binding, int byteWidth) implements MicroOp {}
+
+    /**
+     * N-byte right shift.
+     *
+     * @param signed If {@code true}, arithmetic shift preserving sign bit (MSB preserved);
+     *               if {@code false}, logical shift (zero-fill from MSB).
+     */
+    record ShrWide(String binding, int byteWidth, boolean signed) implements MicroOp {}
+}
+

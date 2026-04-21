@@ -1,0 +1,117 @@
+package dk.camelot64.kickc.fragment.microop;
+
+/**
+ * Addressing-mode descriptor for a micro-op operand.
+ * <p>
+ * Fragment bindings (e.g., {@code "m1"}, {@code "z1"}, {@code "c1"}) are preserved
+ * as strings so that the emitted ASM template still contains KickC binding slots
+ * (e.g., <code>{m1}</code>). All formatting to KickC template syntax is done by
+ * {@link CpuTargetMos6502#fmtAddr(Addr)}.
+ * <p>
+ * See [FRAG-MICROOP-IR] for addressing-mode notation.
+ */
+public sealed interface Addr
+        permits Addr.Abs, Addr.AbsOff,
+                Addr.Zp, Addr.ZpOff,
+                Addr.ImmStr, Addr.ImmInt,
+                Addr.AbsIdxX, Addr.AbsIdxY,
+                Addr.ZpIndY, Addr.ZpInd,
+                Addr.Acc {
+
+    // -------------------------------------------------------------------------
+    // Subtypes
+    // -------------------------------------------------------------------------
+
+    /** Absolute memory address via binding — emits <code>{binding}</code>. */
+    record Abs(String binding) implements Addr {}
+
+    /** Absolute memory address at byte offset — emits <code>{binding}+N</code>. */
+    record AbsOff(String binding, int offset) implements Addr {}
+
+    /** Zero-page address via binding — emits <code>{binding}</code>. */
+    record Zp(String binding) implements Addr {}
+
+    /** Zero-page address at byte offset — emits <code>{binding}+N</code>. */
+    record ZpOff(String binding, int offset) implements Addr {}
+
+    /**
+     * Immediate value as a pre-formatted string.
+     * Use for values already in KickC immediate syntax:
+     * {@code "#0"}, {@code "#$ff"}, {@code "#<{c1}"}, {@code "#>{c1}>>$10"}.
+     */
+    record ImmStr(String value) implements Addr {}
+
+    /**
+     * Immediate integer literal — emits {@code #$NN} (hex, 2 digits, lower-case).
+     * Use for simple compile-time constants like {@code 0}, {@code 1}, {@code 127}, {@code 255}.
+     */
+    record ImmInt(int value) implements Addr {}
+
+    /** Absolute indexed by X — emits <code>{binding},x</code>. */
+    record AbsIdxX(String binding) implements Addr {}
+
+    /** Absolute indexed by Y — emits <code>{binding},y</code>. */
+    record AbsIdxY(String binding) implements Addr {}
+
+    /** Zero-page indirect post-indexed by Y — emits <code>({binding}),y</code>. */
+    record ZpIndY(String binding) implements Addr {}
+
+    /**
+     * Zero-page indirect (65C02+) — emits <code>({binding})</code>.
+     * No index register; requires WDC 65C02 or later.
+     */
+    record ZpInd(String binding) implements Addr {}
+
+    /**
+     * Accumulator (implicit operand).
+     * Used for shift/rotate and, on 65C02, for {@code inc A} / {@code dec A}.
+     * Lowered to the bare mnemonic (no operand) by 6502 targets.
+     */
+    record Acc() implements Addr {}
+
+    // -------------------------------------------------------------------------
+    // Static factory helpers
+    // -------------------------------------------------------------------------
+
+    /** Absolute memory binding. */
+    static Addr abs(String binding) {
+        return new Abs(binding);
+    }
+
+    /**
+     * Absolute memory binding with offset.
+     * Returns {@link Abs} when offset==0, {@link AbsOff} otherwise.
+     */
+    static Addr absOff(String binding, int offset) {
+        return offset == 0 ? new Abs(binding) : new AbsOff(binding, offset);
+    }
+
+    /** Zero-page binding. */
+    static Addr zp(String binding) {
+        return new Zp(binding);
+    }
+
+    /**
+     * Zero-page binding with offset.
+     * Returns {@link Zp} when offset==0, {@link ZpOff} otherwise.
+     */
+    static Addr zpOff(String binding, int offset) {
+        return offset == 0 ? new Zp(binding) : new ZpOff(binding, offset);
+    }
+
+    /** Pre-formatted immediate string (e.g. {@code "#<{c1}"}). */
+    static Addr imm(String value) {
+        return new ImmStr(value);
+    }
+
+    /** Integer immediate literal. */
+    static Addr imm(int value) {
+        return new ImmInt(value);
+    }
+
+    /** Accumulator addressing-mode singleton. */
+    static Addr acc() {
+        return new Acc();
+    }
+}
+
