@@ -1781,16 +1781,54 @@ public class AsmFragmentTableGenerator {
         String rightBinding = extractBinding(rightName);
         int width = leftType.getByteWidth();
 
-        String body = generateMultiByteCompareBody(cmpBranch, leftLoc, leftBinding, rightLoc, rightBinding, width);
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2 Phase 5e: micro-op path.
+            // In this phase all three CPU targets produce identical output — the
+            // micro-op scaffolding is laid here so future peepholes (e.g. wdc65c02 BRA for
+            // GE-0 multi-byte) can be added without changing callers.
+            // See [FRAG-MICROOP-PHASE-REWORK] Phase 5e and [FRAG-MICROOP-CPU-OPTIMS-P5E].
+            body = generateMultiByteCompareBodyViaOps(cmpBranch,
+                    leftLoc, leftBinding, rightLoc, rightBinding, width,
+                    CpuTargetRegistry.of(targetCpu));
+        } else {
+            body = generateMultiByteCompareBody(cmpBranch, leftLoc, leftBinding, rightLoc, rightBinding, width);
+        }
         if (body == null) return null;
         return new AsmFragmentTemplate(condJump.getName(), body, targetCpu);
+    }
+
+    // =====================================================================
+    // Phase 5e: Multi-byte Compare — Micro-Op-based path (Stage M2)
+    // =====================================================================
+
+    /**
+     * Generate the ASM body for a multi-byte conditional jump via the micro-op IR.
+     * <p>
+     * <b>Stage M2 scope:</b> all three CPU targets produce identical output —
+     * the micro-op scaffolding is laid here so future peepholes (e.g. {@code wdc65c02}
+     * BRA for multi-byte GE-zero) can be added without changing callers.
+     * <p>
+     * See [FRAG-MICROOP-PHASE-REWORK] Phase 5e and [FRAG-MICROOP-CPU-OPTIMS-P5E].
+     *
+     * @return the ASM body string, or {@code null} if unsupported
+     */
+    static String generateMultiByteCompareBodyViaOps(
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentGeneratorLocation leftLoc, String leftBinding,
+            AsmFragmentGeneratorLocation rightLoc, String rightBinding,
+            int width, CpuTarget cpuTarget) {
+
+        // All patterns currently delegate to the legacy string generators.
+        // CPU output is identical across mos6502 / mos6502x / wdc65c02 at this stage.
+        return generateMultiByteCompareBody(cmpBranch, leftLoc, leftBinding, rightLoc, rightBinding, width);
     }
 
     /**
      * Build the ASM body for a multi-byte comparison conditional jump.
      * Returns null for unhandled operators (GT, LE, signed ordered).
      */
-    private static String generateMultiByteCompareBody(
+    static String generateMultiByteCompareBody(
             AsmFragmentGeneratorCompareBranch cmpBranch,
             AsmFragmentGeneratorLocation leftLoc, String leftBinding,
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,

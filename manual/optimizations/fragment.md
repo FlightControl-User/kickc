@@ -508,14 +508,15 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Feature flag:** same `kickc.microop=true` gate.
 - **Completed (Stage M2):** `generateMultiByteIncDecAssignment()` wired behind `MicroOpFeatureFlag`; uses `IncWide`/`DecWide` macro-ops which produce identical output to legacy on all three CPU targets.
 
-#### Rework: Phase 5e — Multi-byte Comparisons and Zero-tests
+#### Rework: Phase 5e — Multi-byte Comparisons and Zero-tests 🔶 in progress
 
 - **Hardcoded today:** `lda`/`cmp`/`bne`/`bcc`/`bcs`/`beq` literals in `generateMultiByteEqNeqBody()` and `generateMultiByteOrderedBody()`; Table H label generation.
 - **What changes:** emits `LOAD(A, m); CMP(A, addr); BRANCH(cond, L)` chain. `wdc65c02` peephole: trailing unconditional jumps become `BRA`.
 - **Cache impact:** Phase 5e cache regen; small `wdc65c02` win on tail jumps.
-- **New tests:** `TestMicroOpMultiByteCompareMos6502`, `TestMicroOpMultiByteCompareWdc65c02`, `TestMicroOpMultiByteZeroTest`, `TestMicroOpCompareLabelChain`.
+- **New tests:** `TestMicroOpPhase5eMultiByteCompare` (EQ/NEQ/LT/GE × word/tword/dword × MEM/ZP/CONST; micro-op path matches legacy; all three CPUs identical at this stage).
 - **Acceptance:** all existing multi-byte comparison tests pass per target; signed EQ/NEQ identical to unsigned across all targets.
-- **Feature flag:** same.
+- **Feature flag:** same `kickc.microop=true` gate.
+- **Completed (Stage M2):** `generateMultiByteCompareJump()` wired behind `MicroOpFeatureFlag`; `generateMultiByteCompareBodyViaOps()` currently delegates to the legacy string generators — all three CPUs produce identical output. Future: add BRA peephole for GE-zero multi-byte case.
 
 ### [FRAG-MICROOP-CPU-OPTIMS] Per-Phase CPU Optimization Opportunity Analysis
 
