@@ -438,9 +438,118 @@ public class AsmFragmentTableGenerator {
         String rightBinding = extractBinding(rightName);
         int width = dstType.getByteWidth();
 
-        String body = generateMultiByteAluBody(aluOp, dstLoc, dstBinding, leftLoc, leftBinding, rightLoc, rightBinding, width);
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2 Phase 5b: micro-op path.
+            // In this phase all three CPU targets produce identical output — the
+            // micro-op IR scaffolding is laid here so future peepholes (e.g.
+            // mos6502x ISC/DCP composites) can be added without changing callers.
+            // See [FRAG-MICROOP-PHASE-REWORK] Phase 5b and [FRAG-MICROOP-CPU-OPTIMS-P5B].
+            body = generateMultiByteAluBodyViaOps(aluOp,
+                    dstLoc, dstBinding, leftLoc, leftBinding, rightLoc, rightBinding,
+                    width, CpuTargetRegistry.of(targetCpu));
+        } else {
+            body = generateMultiByteAluBody(aluOp, dstLoc, dstBinding, leftLoc, leftBinding, rightLoc, rightBinding, width);
+        }
         if (body == null) return null;
         return new AsmFragmentTemplate(sigName, body, targetCpu);
+    }
+
+    // =====================================================================
+    // Phase 5b: Multi-byte ALU — Micro-Op-based path (Stage M2)
+    // =====================================================================
+
+    /**
+     * Generate the ASM body for a multi-byte ALU operation via the micro-op IR.
+     * <p>
+     * <b>Stage M2 scope:</b> all three CPU targets produce identical output —
+     * the micro-op IR scaffolding is laid here so future peepholes (e.g.
+     * {@code mos6502x ISC/DCP} composite ops) can be added without changing callers.
+     * <p>
+     * Pattern per byte {@code i}:
+     * <pre>
+     *   LOAD(A, left+i)
+     *   [CLC | SEC]      ← byte 0 only, carry-chain ops (PLUS / MINUS)
+     *   ADC/SBC/AND/ORA/EOR(right+i)
+     *   STORE(A, dst+i)
+     * </pre>
+     * <p>
+     * See [FRAG-MICROOP-PHASE-REWORK] Phase 5b and [FRAG-MICROOP-CPU-OPTIMS-P5B].
+     *
+     * @param aluOp       the ALU operation
+     * @param dstLoc      destination location (MEMORY or ZEROPAGE)
+     * @param dstBinding  destination binding slot
+     * @param leftLoc     left operand location
+     * @param leftBinding left operand binding slot
+     * @param rightLoc    right operand location (MEMORY, ZEROPAGE, or CONSTANT)
+     * @param rightBinding right operand binding slot
+     * @param width       byte width (2 for word, 3 for tword, 4 for dword)
+     * @param cpuTarget   the CPU target for lowering
+     * @return the ASM body string, or {@code null} if unsupported
+     */
+    static String generateMultiByteAluBodyViaOps(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentGeneratorLocation dstLoc,   String dstBinding,
+            AsmFragmentGeneratorLocation leftLoc,  String leftBinding,
+            AsmFragmentGeneratorLocation rightLoc, String rightBinding,
+            int width, CpuTarget cpuTarget) {
+
+        MicroOpSequence.Builder b = MicroOpSequence.builder();
+
+        for (int i = 0; i < width; i++) {
+            // Load left byte i into A
+            MicroOp load = buildMultiByteLoadOp(leftLoc, leftBinding, i);
+            if (load == null) return null;
+            b.add(load);
+
+            // Carry setup before byte 0 for carry-chain operations (PLUS / MINUS)
+            if (i == 0 && aluOp.usesCarryChain()) {
+                b.add(aluOp == AsmFragmentGeneratorAluOp.PLUS
+                        ? new MicroOp.Clc()
+                        : new MicroOp.Sec());
+            }
+
+            // ALU operation on right byte i
+            Addr rightAddr = buildMultiByteRightAddr(rightLoc, rightBinding, i);
+            if (rightAddr == null) return null;
+            MicroOp aluMicroOp = buildByteAluMicroOp(aluOp, rightAddr);
+            if (aluMicroOp == null) return null;
+            b.add(aluMicroOp);
+
+            // Store A to dst byte i
+            MicroOp store = buildMultiByteStoreOp(dstLoc, dstBinding, i);
+            if (store == null) return null;
+            b.add(store);
+        }
+
+        return cpuTarget.lowerAll(b.build()).toAsmBody();
+    }
+
+    /**
+     * Build the right-operand {@link Addr} for byte {@code byteIndex} of a multi-byte ALU op.
+     */
+    private static Addr buildMultiByteRightAddr(
+            AsmFragmentGeneratorLocation rightLoc, String rightBinding, int byteIndex) {
+        switch (rightLoc) {
+            case MEMORY:   return Addr.absOff(rightBinding, byteIndex);
+            case ZEROPAGE: return Addr.zpOff(rightBinding, byteIndex);
+            case CONSTANT: return Addr.imm(constByteImm(rightBinding, byteIndex));
+            default:       return null;
+        }
+    }
+
+    /**
+     * Build the micro-op for one byte of a multi-byte ALU operation.
+     */
+    private static MicroOp buildByteAluMicroOp(AsmFragmentGeneratorAluOp aluOp, Addr rightAddr) {
+        switch (aluOp) {
+            case PLUS:  return new MicroOp.Adc(rightAddr);
+            case MINUS: return new MicroOp.Sbc(rightAddr);
+            case BAND:  return new MicroOp.And(rightAddr);
+            case BOR:   return new MicroOp.Ora(rightAddr);
+            case BXOR:  return new MicroOp.Eor(rightAddr);
+            default:    return null;
+        }
     }
 
     /**
@@ -454,7 +563,7 @@ public class AsmFragmentTableGenerator {
      *   sta {dst+i}
      * </pre>
      */
-    private static String generateMultiByteAluBody(
+    static String generateMultiByteAluBody(
             AsmFragmentGeneratorAluOp aluOp,
             AsmFragmentGeneratorLocation dstLoc,  String dstBinding,
             AsmFragmentGeneratorLocation leftLoc, String leftBinding,

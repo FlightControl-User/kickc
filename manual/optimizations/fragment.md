@@ -478,14 +478,15 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Acceptance met:** all word/tword/dword assignment patterns pass per target; wdc65c02 uses `stz` for every zero-fill byte in a zero-extend pattern.
 - **Feature flag:** same `kickc.microop=true` gate.
 
-#### Rework: Phase 5b — Multi-byte ALU (Arithmetic and Bitwise)
+#### Rework: Phase 5b — Multi-byte ALU (Arithmetic and Bitwise) 🔶 in progress
 
 - **Hardcoded today:** the carry-chain and bitwise-loop emission inside `generateMultiByteAluBody()` and `multiByteAluOperandRef()`.
 - **What changes:** lowers to `(CLC|SEC)?; (LOAD; ADC|SBC|AND|ORA|EOR; STORE)*` micro-op chain. `mos6502x` peephole opportunities are limited at this phase (no DCP equivalent for EOR), so this target shows few Phase 5b deltas.
 - **Cache impact:** Phase 5b cache regen; minimal binary delta expected on non-`mos6502` targets.
-- **New tests:** `TestMicroOpMultiByteAluMos6502`, `TestMicroOpMultiByteAluCarryChain`, `TestMicroOpMultiByteAluBitwise`.
+- **New tests:** `TestMicroOpPhase5bMultiByteAlu` (PLUS/MINUS/BAND/BOR/BXOR × word/tword/dword × MEM/ZP/CONST; micro-op path matches legacy for all three CPU targets).
 - **Acceptance:** existing `TestFragmentTableGeneratorMultiByte` PLUS/MINUS/BAND/BOR/BXOR cases pass per target.
-- **Feature flag:** same.
+- **Feature flag:** same `kickc.microop=true` gate.
+- **Completed (Stage M2):** `generateMultiByteAluAssignment()` wired behind `MicroOpFeatureFlag`; `generateMultiByteAluBodyViaOps()` emits `(Clc|Sec)?; Load; Adc/Sbc/And/Ora/Eor; Store` per byte; all three CPUs produce identical output at this phase.
 
 #### Rework: Phase 5c — Multi-byte Shifts
 
