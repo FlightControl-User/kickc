@@ -35,6 +35,10 @@ public interface AsmFragmentSignatureExpr {
             this.right = right;
         }
 
+        public OperatorBinary getOperator() {
+            return operator;
+        }
+
         public AsmFragmentSignatureExpr getLeft() {
             return left;
         }
@@ -60,6 +64,14 @@ public interface AsmFragmentSignatureExpr {
         public DerefIdx(AsmFragmentSignatureExpr pointer, AsmFragmentSignatureExpr index) {
             this.pointer = pointer;
             this.index = index;
+        }
+
+        public AsmFragmentSignatureExpr getPointer() {
+            return pointer;
+        }
+
+        public AsmFragmentSignatureExpr getIndex() {
+            return index;
         }
 
         @Override
@@ -316,6 +328,10 @@ public interface AsmFragmentSignatureExpr {
         public Unary(OperatorUnary operator, AsmFragmentSignatureExpr operand) {
             this.operator = operator;
             this.operand = operand;
+        }
+
+        public OperatorUnary getOperator() {
+            return operator;
         }
 
         public AsmFragmentSignatureExpr getOperand() {

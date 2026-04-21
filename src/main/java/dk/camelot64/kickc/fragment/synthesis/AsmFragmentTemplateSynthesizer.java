@@ -2,6 +2,7 @@ package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.fragment.*;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
@@ -74,6 +75,21 @@ public class AsmFragmentTemplateSynthesizer {
 
     public AsmFragmentInstance getFragmentInstance(AsmFragmentInstanceSpec instanceSpec, CompileLog log) {
         String signature = instanceSpec.getSignature();
+        // [FRAG-INTEGRATION] Try the table-driven generator first (if typed signature is available)
+        AsmFragmentSignature typedSignature = instanceSpec.getTypedSignature();
+        if (typedSignature != null) {
+            AsmFragmentTemplate tableTemplate = AsmFragmentTableGenerator.generate(typedSignature, targetCpu);
+            if (tableTemplate != null) {
+                AsmFragmentTemplateUsages.incUsage(new AsmFragmentSynthesisResult(tableTemplate, false, false, null, new java.util.ArrayList<>()));
+                return new AsmFragmentInstance(
+                        instanceSpec.getProgram(),
+                        signature,
+                        instanceSpec.getCodeScope(),
+                        tableTemplate,
+                        instanceSpec.getBindings());
+            }
+        }
+        // [FRAG-FALLBACK-00] Legacy path: disk load + regex synthesis
         AsmFragmentTemplate fragmentTemplate = getFragmentTemplate(signature, log);
         // Return the resulting fragment instance
         return new AsmFragmentInstance(

@@ -1,6 +1,5 @@
 sta {m1}
-// sign-extend the byte
-ora #$7f 
+ora #$7f
 bmi !+
 lda #0
 !:

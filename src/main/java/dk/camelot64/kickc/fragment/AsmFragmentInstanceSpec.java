@@ -27,6 +27,12 @@ public class AsmFragmentInstanceSpec {
    private String signature;
 
    /**
+    * The typed fragment signature object. Preserved for use by the table-driven generator.
+    * See [FRAG-INTEGRATION].
+    */
+   private AsmFragmentSignature typedSignature;
+
+   /**
     * Binding of named values in the fragment to values (constants, variables, ...) .
     */
    private Map<String, Value> bindings;
@@ -47,6 +53,7 @@ public class AsmFragmentInstanceSpec {
    public AsmFragmentInstanceSpec(Program program, AsmFragmentSignature signature, AsmFragmentBindings bindings, ScopeRef codeScopeRef) {
       this.program = program;
       this.signature = signature.getName();
+      this.typedSignature = signature;
       this.bindings = bindings.variables;
       this.codeScopeRef = codeScopeRef;
    }
@@ -54,6 +61,14 @@ public class AsmFragmentInstanceSpec {
 
    public String getSignature() {
       return signature;
+   }
+
+   /**
+    * Get the typed fragment signature object, if available.
+    * @return The typed signature, or null if not preserved
+    */
+   public AsmFragmentSignature getTypedSignature() {
+      return typedSignature;
    }
 
    public Program getProgram() {

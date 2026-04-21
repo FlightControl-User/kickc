@@ -47,6 +47,14 @@ public interface AsmFragmentSignature {
             this.rValue = rValue;
         }
 
+        public AsmFragmentSignatureExpr getLValue() {
+            return lValue;
+        }
+
+        public AsmFragmentSignatureExpr getRValue() {
+            return rValue;
+        }
+
         @Override
         public String getName() {
             return lValue.getName() + "=" + rValue.getName();
@@ -104,6 +112,14 @@ public interface AsmFragmentSignature {
         public ConditionalJump(AsmFragmentSignatureExpr condition, AsmFragmentSignatureExpr label) {
             this.condition = condition;
             this.label = label;
+        }
+
+        public AsmFragmentSignatureExpr getCondition() {
+            return condition;
+        }
+
+        public AsmFragmentSignatureExpr getLabel() {
+            return label;
         }
 
         @Override

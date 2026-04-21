@@ -1,0 +1,226 @@
+package dk.camelot64.kickc.fragment;
+
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
+import dk.camelot64.kickc.model.TargetCpu;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Phase 1 equivalence tests: byte-size assignment fragments.
+ * <p>
+ * For every simple byte assignment .asm file in mos6502-common/,
+ * verifies that the table generator produces identical output.
+ * <p>
+ * See [FRAG-PHASES] Phase 1 and [FRAG-VALIDATION].
+ */
+public class TestFragmentTableGeneratorByteAssign {
+
+    private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;
+    private static final TargetCpu CPU = TargetCpu.MOS6502X;
+
+    // ========================================================
+    // Individual known-good tests (sanity checks)
+    // ========================================================
+
+    @Test
+    public void testRegAFromConst() {
+        assertGenerates("vbuaa=vbuc1", "lda #{c1}");
+    }
+
+    @Test
+    public void testRegXFromConst() {
+        assertGenerates("vbuxx=vbuc1", "ldx #{c1}");
+    }
+
+    @Test
+    public void testRegYFromConst() {
+        assertGenerates("vbuyy=vbuc1", "ldy #{c1}");
+    }
+
+    @Test
+    public void testRegAFromX() {
+        assertGenerates("vbuaa=vbuxx", "txa");
+    }
+
+    @Test
+    public void testRegAFromY() {
+        assertGenerates("vbuaa=vbuyy", "tya");
+    }
+
+    @Test
+    public void testRegXFromA() {
+        assertGenerates("vbuxx=vbuaa", "tax");
+    }
+
+    @Test
+    public void testRegYFromA() {
+        assertGenerates("vbuyy=vbuaa", "tay");
+    }
+
+    @Test
+    public void testRegXFromY() {
+        assertGenerates("vbuxx=vbuyy", "sty $ff\nldx $ff");
+    }
+
+    @Test
+    public void testRegYFromX() {
+        assertGenerates("vbuyy=vbuxx", "stx $ff\nldy $ff");
+    }
+
+    @Test
+    public void testRegAFromMem() {
+        assertGenerates("vbuaa=vbum1", "lda {m1}");
+    }
+
+    @Test
+    public void testRegXFromMem() {
+        assertGenerates("vbuxx=vbum1", "ldx {m1}");
+    }
+
+    @Test
+    public void testRegYFromMem() {
+        assertGenerates("vbuyy=vbum1", "ldy {m1}");
+    }
+
+    @Test
+    public void testMemFromRegA() {
+        assertGenerates("vbum1=vbuaa", "sta {m1}");
+    }
+
+    @Test
+    public void testMemFromRegX() {
+        assertGenerates("vbum1=vbuxx", "stx {m1}");
+    }
+
+    @Test
+    public void testMemFromRegY() {
+        assertGenerates("vbum1=vbuyy", "sty {m1}");
+    }
+
+    @Test
+    public void testRegAFromA_noop() {
+        assertGenerates("vbuaa=vbuaa", "");
+    }
+
+    // ========================================================
+    // Parameterized equivalence test against .asm files
+    // ========================================================
+
+    /**
+     * Provides all simple byte assignment signatures found in the fragment directory.
+     */
+    static Stream<String> simpleByteAssignSignatures() {
+        return FragmentTestHelper.listSimpleByteAssignmentSignatures(FRAGMENT_DIR).stream();
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("simpleByteAssignSignatures")
+    public void testEquivalenceWithAsmFile(String signature) {
+        String expectedBody = FragmentTestHelper.loadFragmentBody(FRAGMENT_DIR, signature);
+        assertNotNull(expectedBody, "Expected .asm file body for: " + signature);
+
+        String generatedBody = FragmentTestHelper.generateFromTable(signature, CPU);
+        if (generatedBody == null) {
+            // Table generator doesn't handle this one yet — skip (not fail)
+            // Phase 1 only covers a subset of byte assignments
+            return;
+        }
+
+        assertEquals(expectedBody, generatedBody,
+                "Table generator output differs from .asm file for: " + signature);
+    }
+
+    // ========================================================
+    // Clobber consistency test
+    // ========================================================
+
+    @Test
+    public void testClobberConsistency() {
+        // Verify table-computed clobber matches ASM-parsed clobber for generated fragments
+        List<String> signatures = FragmentTestHelper.listSimpleByteAssignmentSignatures(FRAGMENT_DIR);
+        List<String> mismatches = new ArrayList<>();
+
+        for (String sigStr : signatures) {
+            AsmFragmentSignature sig = AsmFragmentSignature.parse(sigStr);
+            AsmFragmentTemplate template = AsmFragmentTableGenerator.generate(sig, CPU);
+            if (template == null) continue;
+
+            // Get clobber from ASM parsing
+            AsmFragmentClobber asmClobber = template.getClobber();
+
+            // Compute expected clobber from table
+            String[] parts = sigStr.split("=", 2);
+            AsmFragmentGeneratorLocation dstLoc = AsmFragmentGeneratorLocation.fromSignatureVar(parts[0]);
+            AsmFragmentGeneratorLocation srcLoc = AsmFragmentGeneratorLocation.fromSignatureVar(parts[1]);
+            if (dstLoc == null || srcLoc == null) continue;
+            AsmFragmentClobber tableClobber = AsmFragmentTableGenerator.computeByteAssignClobber(dstLoc, srcLoc);
+
+            if (!asmClobber.equals(tableClobber)) {
+                mismatches.add(sigStr + ": ASM=" + asmClobber + " Table=" + tableClobber);
+            }
+        }
+
+        if (!mismatches.isEmpty()) {
+            fail("Clobber mismatches:\n" + String.join("\n", mismatches));
+        }
+    }
+
+    // ========================================================
+    // Coverage report
+    // ========================================================
+
+    @Test
+    public void testCoverageReport() {
+        List<String> signatures = FragmentTestHelper.listSimpleByteAssignmentSignatures(FRAGMENT_DIR);
+        int total = signatures.size();
+        int generated = 0;
+        int skipped = 0;
+        List<String> skippedList = new ArrayList<>();
+
+        for (String sig : signatures) {
+            String body = FragmentTestHelper.generateFromTable(sig, CPU);
+            if (body != null) {
+                generated++;
+            } else {
+                skipped++;
+                skippedList.add(sig);
+            }
+        }
+
+        System.out.println("=== Phase 1 Byte Assignment Coverage ===");
+        System.out.println("Total .asm files: " + total);
+        System.out.println("Generated by table: " + generated + " (" + (total > 0 ? (100 * generated / total) : 0) + "%)");
+        System.out.println("Not yet covered: " + skipped);
+        if (!skippedList.isEmpty()) {
+            System.out.println("Skipped signatures:");
+            for (String s : skippedList) {
+                System.out.println("  " + s);
+            }
+        }
+    }
+
+    // ========================================================
+    // Helpers
+    // ========================================================
+
+    /**
+     * Assert that the table generator produces the expected ASM body for the given signature.
+     */
+    private void assertGenerates(String signature, String expectedBody) {
+        String generated = FragmentTestHelper.generateFromTable(signature, CPU);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+}
+

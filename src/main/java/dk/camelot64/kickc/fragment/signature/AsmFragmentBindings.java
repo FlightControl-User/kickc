@@ -86,6 +86,9 @@ public class AsmFragmentBindings {
             return "du";
         } else if (SymbolType.SDWORD.equals(baseType)) {
             return "ds";
+        // TODO: SymbolType.TWORD / STWORD not yet defined in the type system.
+        // When added, wire up here: SymbolType.TWORD → "tu", SymbolType.STWORD → "ts"
+        // See [FRAG-TWORD-TYPE] in fragment.md for the full plan.
         } else if (SymbolType.VOID.equals(baseType)) {
             return "vo";
         } else if (SymbolType.BOOLEAN.equals(baseType)) {

@@ -1,7 +1,3 @@
-asl
-asl
-asl
-asl
-asl
-asl
-asl
+ror
+ror
+and #$80

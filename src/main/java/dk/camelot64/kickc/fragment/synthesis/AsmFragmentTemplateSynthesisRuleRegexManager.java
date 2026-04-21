@@ -162,6 +162,26 @@ public class AsmFragmentTemplateSynthesisRuleRegexManager {
        mapSToU.put("vwsc1", "vwuc1");
        mapSToU.put("vwsc2", "vwuc2");
        mapSToU.put("vwsc3", "vwuc3");
+       // tword (3-byte) signed→unsigned — see [FRAG-TWORD-TYPE] in fragment.md
+       mapSToU.put("vwsz1", "vwuz1");
+       mapSToU.put("vwsz2", "vwuz2");
+       mapSToU.put("vwsz3", "vwuz3");
+       mapSToU.put("vwsm1", "vwum1");
+       mapSToU.put("vwsm2", "vwum2");
+       mapSToU.put("vwsm3", "vwum3");
+       mapSToU.put("vwsc1", "vwuc1");
+       mapSToU.put("vwsc2", "vwuc2");
+       mapSToU.put("vwsc3", "vwuc3");
+       // tword (3-byte) signed→unsigned — see [FRAG-TWORD-TYPE] in fragment.md
+       mapSToU.put("vtsz1", "vtuz1");
+       mapSToU.put("vtsz2", "vtuz2");
+       mapSToU.put("vtsz3", "vtuz3");
+       mapSToU.put("vtsm1", "vtum1");
+       mapSToU.put("vtsm2", "vtum2");
+       mapSToU.put("vtsm3", "vtum3");
+       mapSToU.put("vtsc1", "vtuc1");
+       mapSToU.put("vtsc2", "vtuc2");
+       mapSToU.put("vtsc3", "vtuc3");
        mapSToU.put("vdsz1", "vduz1");
        mapSToU.put("vdsz2", "vduz2");
        mapSToU.put("vdsz3", "vduz3");

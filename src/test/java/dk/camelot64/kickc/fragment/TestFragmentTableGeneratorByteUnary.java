@@ -1,0 +1,235 @@
+package dk.camelot64.kickc.fragment;
+
+import dk.camelot64.kickc.model.TargetCpu;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.io.File;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Phase 4 equivalence tests: byte-size shift, inc/dec, bnot, and neg fragments.
+ * <p>
+ * See [FRAG-PHASES] Phase 4 and [FRAG-VALIDATION].
+ */
+public class TestFragmentTableGeneratorByteUnary {
+
+    private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;
+    private static final TargetCpu CPU = TargetCpu.MOS6502X;
+
+    // Patterns for Phase 4 byte-size signatures:
+    // Unsigned/signed byte as dst, with inc/dec/bnot/neg/rol/ror on RHS
+    private static final Pattern PHASE4_PATTERN = Pattern.compile(
+            "vb[us](aa|xx|yy|m\\d|z\\d)=.*(_inc_|_dec_|_bnot_|_neg_|_rol_|_ror_).*");
+
+    // ========================================================
+    // Inc/Dec sanity tests
+    // ========================================================
+
+    @Test public void testIncX()       { assertGenerates("vbuxx=_inc_vbuxx", "inx"); }
+    @Test public void testDecX()       { assertGenerates("vbuxx=_dec_vbuxx", "dex"); }
+    @Test public void testIncY()       { assertGenerates("vbuyy=_inc_vbuyy", "iny"); }
+    @Test public void testDecY()       { assertGenerates("vbuyy=_dec_vbuyy", "dey"); }
+    @Test public void testIncMem()     { assertGenerates("vbum1=_inc_vbum1", "inc {m1}"); }
+    @Test public void testDecMem()     { assertGenerates("vbum1=_dec_vbum1", "dec {m1}"); }
+    @Test public void testIncXtoMem()  { assertGenerates("vbum1=_inc_vbuxx", "stx {m1}\ninc {m1}"); }
+    @Test public void testIncYtoMem()  { assertGenerates("vbum1=_inc_vbuyy", "sty {m1}\ninc {m1}"); }
+
+    // ========================================================
+    // Bnot/Neg sanity tests
+    // ========================================================
+
+    @Test public void testBnotA()      { assertGenerates("vbuaa=_bnot_vbuaa", "eor #$ff"); }
+    @Test public void testNegA()       { assertGenerates("vbuaa=_neg_vbuaa", "eor #$ff\nclc\nadc #$01"); }
+    @Test public void testNegX()       { assertGenerates("vbuaa=_neg_vbuxx", "dex\ntxa\neor #$ff"); }
+    @Test public void testNegY()       { assertGenerates("vbuaa=_neg_vbuyy", "dey\ntya\neor #$ff"); }
+    @Test public void testNegAtoX()    { assertGenerates("vbuxx=_neg_vbuaa", "eor #$ff\ntax\ninx"); }
+    @Test public void testNegAtoY()    { assertGenerates("vbuyy=_neg_vbuaa", "eor #$ff\ntay\niny"); }
+    @Test public void testSignedNegA() { assertGenerates("vbsaa=_neg_vbsaa", "eor #$ff\nclc\nadc #$01"); }
+
+    // ========================================================
+    // Unsigned shift-left (rol) sanity tests
+    // ========================================================
+
+    @Test public void testRol1()  { assertGenerates("vbuaa=vbuaa_rol_1", "asl"); }
+    @Test public void testRol2()  { assertGenerates("vbuaa=vbuaa_rol_2", "asl\nasl"); }
+    @Test public void testRol3()  { assertGenerates("vbuaa=vbuaa_rol_3", "asl\nasl\nasl"); }
+    @Test public void testRol4()  { assertGenerates("vbuaa=vbuaa_rol_4", "asl\nasl\nasl\nasl"); }
+    @Test public void testRol5()  { assertGenerates("vbuaa=vbuaa_rol_5", "ror\nror\nror\nand #$e0"); }
+    @Test public void testRol6()  { assertGenerates("vbuaa=vbuaa_rol_6", "ror\nror\nror\nand #$c0"); }
+    @Test public void testRol7()  { assertGenerates("vbuaa=vbuaa_rol_7", "ror\nror\nand #$80"); }
+
+    // ========================================================
+    // Unsigned shift-right (ror) sanity tests
+    // ========================================================
+
+    @Test public void testRor1()  { assertGenerates("vbuaa=vbuaa_ror_1", "lsr"); }
+    @Test public void testRor2()  { assertGenerates("vbuaa=vbuaa_ror_2", "lsr\nlsr"); }
+    @Test public void testRor3()  { assertGenerates("vbuaa=vbuaa_ror_3", "lsr\nlsr\nlsr"); }
+    @Test public void testRor4()  { assertGenerates("vbuaa=vbuaa_ror_4", "lsr\nlsr\nlsr\nlsr"); }
+    @Test public void testRor5()  { assertGenerates("vbuaa=vbuaa_ror_5", "rol\nrol\nrol\nand #$07"); }
+    @Test public void testRor6()  { assertGenerates("vbuaa=vbuaa_ror_6", "rol\nrol\nrol\nand #$03"); }
+    @Test public void testRor7()  { assertGenerates("vbuaa=vbuaa_ror_7", "rol\nrol\nand #$01"); }
+
+    // ========================================================
+    // Memory shift sanity tests
+    // ========================================================
+
+    @Test public void testMemRol1() { assertGenerates("vbum1=vbum1_rol_1", "asl {m1}"); }
+    @Test public void testMemRor1() { assertGenerates("vbum1=vbum1_ror_1", "lsr {m1}"); }
+
+    // ========================================================
+    // Variable shift (loop) sanity tests
+    // ========================================================
+
+    @Test public void testRolVarX()  { assertGenerates("vbuaa=vbuaa_rol_vbuxx", "cpx #0\nbeq !e+\n!:\nasl\ndex\nbne !-\n!e:"); }
+    @Test public void testRolVarY()  { assertGenerates("vbuaa=vbuaa_rol_vbuyy", "cpy #0\nbeq !e+\n!:\nasl\ndey\nbne !-\n!e:"); }
+    @Test public void testRorVarX()  { assertGenerates("vbuaa=vbuaa_ror_vbuxx", "cpx #0\nbeq !e+\n!:\nlsr\ndex\nbne !-\n!e:"); }
+    @Test public void testRorVarY()  { assertGenerates("vbuaa=vbuaa_ror_vbuyy", "cpy #0\nbeq !e+\n!:\nlsr\ndey\nbne !-\n!e:"); }
+
+    // ========================================================
+    // Signed shift sanity tests
+    // ========================================================
+
+    @Test public void testSignedRol1() { assertGenerates("vbsaa=vbsaa_rol_1", "asl"); }
+    @Test public void testSignedRol2() { assertGenerates("vbsaa=vbsaa_rol_2", "asl\nasl"); }
+    @Test public void testSignedRol3() { assertGenerates("vbsaa=vbsaa_rol_3", "asl\nasl\nasl"); }
+    @Test public void testSignedRol4() { assertGenerates("vbsaa=vbsaa_rol_4", "asl\nasl\nasl\nasl"); }
+
+    @Test public void testSignedRor1() { assertGenerates("vbsaa=vbsaa_ror_1", "cmp #$80\nror"); }
+    @Test public void testSignedRor2() { assertGenerates("vbsaa=vbsaa_ror_2", "cmp #$80\nror\ncmp #$80\nror"); }
+    @Test public void testSignedRor4() { assertGenerates("vbsaa=vbsaa_ror_4", "cmp #$80\nror\ncmp #$80\nror\ncmp #$80\nror\ncmp #$80\nror"); }
+
+    @Test public void testSignedRorVarX() { assertGenerates("vbsaa=vbsaa_ror_vbuxx",
+            "cpx #0\nbeq !e+\n!l:\ncmp #$80\nror\ndex\nbne !l-\n!e:"); }
+    @Test public void testSignedRorVarY() { assertGenerates("vbsaa=vbsaa_ror_vbuyy",
+            "cpy #0\nbeq !e+\n!l:\ncmp #$80\nror\ndey\nbne !l-\n!e:"); }
+
+    // Signed shift with transfer: vbsaa=vbsxx_ror_vbuxx → txa; cpx #0; beq !e+; ...
+    @Test public void testSignedRorXX() { assertGenerates("vbsaa=vbsxx_ror_vbuxx",
+            "txa\ncpx #0\nbeq !e+\n!l:\ncmp #$80\nror\ndex\nbne !l-\n!e:"); }
+    @Test public void testSignedRorYY() { assertGenerates("vbsaa=vbsyy_ror_vbuyy",
+            "tya\ncpy #0\nbeq !e+\n!l:\ncmp #$80\nror\ndey\nbne !l-\n!e:"); }
+
+    // ========================================================
+    // Special: constant shifted by variable
+    // ========================================================
+
+    @Test public void testConstRolVarA() { assertGenerates("vbuaa=vbuc1_rol_vbuaa",
+            "tax\nlda #{c1}\ncpx #0\nbeq !e+\n!:\nasl\ndex\nbne !-\n!e:"); }
+
+    // ========================================================
+    // Byte shift by 8+ → always 0
+    // ========================================================
+
+    @Test public void testMemRol8() { assertGenerates("vbum1=vbum2_rol_8", "lda #0\nsta {m1}"); }
+
+    // ========================================================
+    // Parameterized equivalence test against .asm files
+    // ========================================================
+
+    /**
+     * Known acceptable differences or cross-phase patterns not yet covered.
+     */
+    private static final java.util.Set<String> KNOWN_EXCLUSIONS = java.util.Set.of(
+            // Cross-type: signed neg of unsigned cast
+            "vbsaa=_neg__sbyte_vbuaa"
+    );
+
+    static Stream<String> phase4Signatures() {
+        return listPhase4Signatures(FRAGMENT_DIR).stream();
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("phase4Signatures")
+    public void testEquivalenceWithAsmFile(String signature) {
+        String expectedBody = FragmentTestHelper.loadFragmentBody(FRAGMENT_DIR, signature);
+        assertNotNull(expectedBody, "Expected .asm file body for: " + signature);
+
+        String generatedBody = FragmentTestHelper.generateFromTable(signature, CPU);
+        if (generatedBody == null) return; // Skip uncovered
+
+        if (KNOWN_EXCLUSIONS.contains(signature)) return;
+
+        assertEquals(expectedBody, generatedBody,
+                "Table generator output differs from .asm file for: " + signature);
+    }
+
+    // ========================================================
+    // Coverage report
+    // ========================================================
+
+    @Test
+    public void testCoverageReport() {
+        List<String> signatures = listPhase4Signatures(FRAGMENT_DIR);
+        int total = signatures.size();
+        int generated = 0;
+        int matched = 0;
+        int mismatched = 0;
+        List<String> skippedList = new ArrayList<>();
+        List<String> mismatchList = new ArrayList<>();
+
+        for (String sig : signatures) {
+            String generatedBody = FragmentTestHelper.generateFromTable(sig, CPU);
+            if (generatedBody == null) {
+                skippedList.add(sig);
+                continue;
+            }
+            generated++;
+            String expectedBody = FragmentTestHelper.loadFragmentBody(FRAGMENT_DIR, sig);
+            if (expectedBody != null && expectedBody.equals(generatedBody)) {
+                matched++;
+            } else {
+                mismatched++;
+                mismatchList.add(sig + " expected=[" + expectedBody + "] got=[" + generatedBody + "]");
+            }
+        }
+
+        System.out.println("=== Phase 4 Byte Shift/Unary Coverage ===");
+        System.out.println("Total .asm files: " + total);
+        System.out.println("Generated by table: " + generated + " (" + (total > 0 ? (100 * generated / total) : 0) + "%)");
+        System.out.println("  Matched: " + matched);
+        System.out.println("  Mismatched: " + mismatched);
+        System.out.println("Not yet covered: " + skippedList.size());
+        if (!skippedList.isEmpty()) {
+            System.out.println("Skipped signatures:");
+            for (String s : skippedList) System.out.println("  " + s);
+        }
+        if (!mismatchList.isEmpty()) {
+            System.out.println("Mismatched signatures:");
+            for (String s : mismatchList) System.out.println("  " + s);
+        }
+    }
+
+    // ========================================================
+    // Helpers
+    // ========================================================
+
+    static List<String> listPhase4Signatures(Path fragmentDir) {
+        List<String> result = new ArrayList<>();
+        File dir = fragmentDir.toFile();
+        if (!dir.isDirectory()) return result;
+        File[] files = dir.listFiles((d, name) ->
+                name.endsWith(".asm") &&
+                        PHASE4_PATTERN.matcher(name.replace(".asm", "")).matches());
+        if (files != null) {
+            for (File file : files) result.add(file.getName().replace(".asm", ""));
+        }
+        result.sort(String::compareTo);
+        return result;
+    }
+
+    private void assertGenerates(String signature, String expectedBody) {
+        String generated = FragmentTestHelper.generateFromTable(signature, CPU);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+}
+
