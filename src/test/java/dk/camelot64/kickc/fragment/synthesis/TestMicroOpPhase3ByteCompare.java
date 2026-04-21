@@ -199,15 +199,15 @@ class TestMicroOpPhase3ByteCompare {
             AsmFragmentSignatureExpr rightExpr) {
 
         String microOp = gen(isSigned, leftLoc, leftName, cmpBranch, rightExpr, M6502);
-        boolean isGeZero = !isSigned
-                && cmpBranch == AsmFragmentGeneratorCompareBranch.GE
-                && isZeroExpr(rightExpr);
-        if (isGeZero) {
-            // Only case where we verify the exact value here; all others delegate to legacy.
-            assertEquals("jmp {la1}", microOp);
-        }
-        // For non-GE-0 patterns the via-ops path IS the legacy path (for mos6502),
-        // so any non-null result is by construction identical to legacy.
+        String legacy  = AsmFragmentTableGenerator.generateByteCompareLegacyBody(
+                isSigned, leftLoc, leftName, cmpBranch, rightExpr);
+
+        assertNotNull(microOp, "micro-op path must not return null for mos6502");
+        // Both paths must produce identical output for mos6502 (the semantic oracle).
+        assertEquals(legacy, microOp,
+                "mos6502 micro-op path must match legacy for: "
+                        + isSigned + " " + leftLoc + ":" + leftName
+                        + " " + cmpBranch + " right=" + rightExpr);
     }
 
     @ParameterizedTest(name = "{0} {1}:{2} {3} right={4}")

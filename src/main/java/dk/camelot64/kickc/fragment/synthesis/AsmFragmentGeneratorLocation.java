@@ -45,6 +45,9 @@ public enum AsmFragmentGeneratorLocation {
     /** Indexed access via constant base + Y. Pattern: pbuc1_derefidx_vbuyy. */
     IDX_CONST_Y("derefidx_y", "lda {v},y", "sta {v},y", null, null, "cmp {v},y", null, false, false, false, false),
 
+    /** Indexed access via ZP pointer + X (X copied to Y via $ff, then (zp),y). Pattern: pbuz1_derefidx_vbuxx. */
+    IDX_ZP_X("derefidx_zp_x", "stx $ff\nldy $ff\nlda ({v}),y", "stx $ff\nldy $ff\nsta ({v}),y", null, null, null, null, false, false, false, false),
+
     /** Indexed access via ZP pointer + Y. Pattern: pbuz1_derefidx_vbuyy. */
     IDX_ZP_Y("derefidx_zp_y", "lda ({v}),y", "sta ({v}),y", null, null, null, null, false, false, false, false),
 
@@ -55,7 +58,21 @@ public enum AsmFragmentGeneratorLocation {
     DEREF_MEM("deref_mem",
             "ldy {v}\nsty $fe\nldy {v}+1\nsty $ff\nldy #0\nlda ($fe),y",
             "ldy {v}\nsty $fe\nldy {v}+1\nsty $ff\nldy #0\nsta ($fe),y",
-            null, null, null, null, false, false, true, false);
+            null, null, null, null, false, false, true, false),
+
+    /** Dereference main-memory pointer indexed by current Y. Pattern: pbum1_derefidx_vbuyy.
+     *  The pointer (2-byte address) is stored at {v}/{v}+1 in absolute memory;
+     *  it is copied to ZP $fe/$ff and dereferenced with the current Y value.
+     *  Note: the Phase 7 micro-op path ({@code buildStoreFromAOps}) is the primary
+     *  code path; this legacy enum string is retained for compare/predicate callers.
+     *  TODO(Phase 8): retire these enum strings once all callers use micro-ops. */
+    DEREF_MEM_Y("deref_mem_y",
+            "lda {v}\nsta $fe\nlda {v}+1\nsta $ff\nlda ($fe),y",
+            // Correct store-from-A sequence: Y holds the live index and A holds the live
+            // value; Y is saved to $fd, used as the carrier to copy {v}/{v}+1 into $fe/$ff,
+            // restored, then sta ($fe),y writes the value without clobbering A.
+            "sty $fd\nldy {v}\nsty $fe\nldy {v}+1\nsty $ff\nldy $fd\nsta ($fe),y",
+            null, null, null, null, true, false, false, false);
 
     // --- Fields ---
 
@@ -149,6 +166,18 @@ public enum AsmFragmentGeneratorLocation {
             }
         }
         return null;
+    }
+
+    /**
+     * Format the loadToA template string with the given binding substituted for {@code {v}}.
+     * Returns {@code null} if this location has no load-to-A instruction.
+     *
+     * @param binding the operand binding slot (e.g. "z1", "m1", "c1")
+     * @return the formatted load instruction string, or {@code null}
+     */
+    public String formatLoadToA(String binding) {
+        if (loadToA == null) return null;
+        return loadToA.replace("{v}", "{" + binding + "}");
     }
 
     /**

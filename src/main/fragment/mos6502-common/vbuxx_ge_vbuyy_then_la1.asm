@@ -1,3 +1,3 @@
 sty $ff
 cpx $ff
-bcs  {la1}
+bcs {la1}

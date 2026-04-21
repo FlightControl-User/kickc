@@ -53,6 +53,8 @@ public class TestFragmentTableGeneratorByteUnary {
     @Test public void testNegAtoX()    { assertGenerates("vbuxx=_neg_vbuaa", "eor #$ff\ntax\ninx"); }
     @Test public void testNegAtoY()    { assertGenerates("vbuyy=_neg_vbuaa", "eor #$ff\ntay\niny"); }
     @Test public void testSignedNegA() { assertGenerates("vbsaa=_neg_vbsaa", "eor #$ff\nclc\nadc #$01"); }
+    /** Cross-type cast negate: _neg_(_sbyte_vbuaa) — CAST_SBYTE is a transparent no-op. */
+    @Test public void testNegCastSbyteA() { assertGenerates("vbsaa=_neg__sbyte_vbuaa", "eor #$ff\nclc\nadc #$01"); }
 
     // ========================================================
     // Unsigned shift-left (rol) sanity tests
@@ -99,6 +101,30 @@ public class TestFragmentTableGeneratorByteUnary {
     // ========================================================
 
     @Test public void testSignedRol1() { assertGenerates("vbsaa=vbsaa_rol_1", "asl"); }
+
+    // ========================================================
+    // Indexed-source shift (Phase 4 extension)  — load from (zp),y then shift
+    // ========================================================
+
+    /** Load from ZP-indirect indexed by Y, then shift left 1 (no optimized trick — carry unknown). */
+    @Test public void testIdxZpYRol1() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_1", "lda ({z1}),y\nasl"); }
+
+    /** Load from ZP-indirect-Y, shift left 3. */
+    @Test public void testIdxZpYRol3() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_3", "lda ({z1}),y\nasl\nasl\nasl"); }
+
+    /** Load from ZP-indirect-Y, shift right 2. */
+    @Test public void testIdxZpYRor2() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_2", "lda ({z1}),y\nlsr\nlsr"); }
+
+    /** Naive shifts used even for count 5 and 6 (carry state unknown after load). */
+    @Test public void testIdxZpYRol5() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_5",
+            "lda ({z1}),y\nasl\nasl\nasl\nasl\nasl"); }
+    @Test public void testIdxZpYRol6() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_6",
+            "lda ({z1}),y\nasl\nasl\nasl\nasl\nasl\nasl"); }
+    @Test public void testIdxZpYRor5() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_5",
+            "lda ({z1}),y\nlsr\nlsr\nlsr\nlsr\nlsr"); }
+    @Test public void testIdxZpYRor6() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_6",
+            "lda ({z1}),y\nlsr\nlsr\nlsr\nlsr\nlsr\nlsr"); }
+
     @Test public void testSignedRol2() { assertGenerates("vbsaa=vbsaa_rol_2", "asl\nasl"); }
     @Test public void testSignedRol3() { assertGenerates("vbsaa=vbsaa_rol_3", "asl\nasl\nasl"); }
     @Test public void testSignedRol4() { assertGenerates("vbsaa=vbsaa_rol_4", "asl\nasl\nasl\nasl"); }
@@ -136,12 +162,10 @@ public class TestFragmentTableGeneratorByteUnary {
     // ========================================================
 
     /**
-     * Known acceptable differences or cross-phase patterns not yet covered.
+     * Known acceptable differences: indexed/deref shift patterns deferred to Phase 7.
+     * All other patterns are now fully covered by the generator.
      */
-    private static final java.util.Set<String> KNOWN_EXCLUSIONS = java.util.Set.of(
-            // Cross-type: signed neg of unsigned cast
-            "vbsaa=_neg__sbyte_vbuaa"
-    );
+    private static final java.util.Set<String> KNOWN_EXCLUSIONS = java.util.Set.of();
 
     static Stream<String> phase4Signatures() {
         return listPhase4Signatures(FRAGMENT_DIR).stream();

@@ -83,6 +83,12 @@ public class TestFragmentTableGeneratorByteAlu {
         assertGenerates("vbuaa=vbuaa_plus__deref_pbuz1", "clc\nldy #0\nadc ({z1}),y");
     }
 
+    /** IDX_ZP_X: ZP-indirect indexed by X (copy X → Y via $ff, then use (zp),y). */
+    @Test
+    public void testBorIdxZpX() {
+        assertGenerates("vbuaa=vbuaa_bor_pbuz1_derefidx_vbuxx", "stx $ff\nldy $ff\nora ({z1}),y");
+    }
+
     // --- Minus ---
     @Test
     public void testMinusConst() {
@@ -208,8 +214,16 @@ public class TestFragmentTableGeneratorByteAlu {
     }
 
     // ========================================================
-    // Parameterized equivalence test against .asm files
+    // Byte-extraction operand tests (A op BYTE1/BYTE0 of multi-byte mem)
     // ========================================================
+
+    @Test public void testBorByte1WordMem()   { assertGenerates("vbuaa=vbuaa_bor__byte1_vwum1",  "ora {m1}+1"); }
+    @Test public void testBorByte1SWordMem()  { assertGenerates("vbuaa=vbuaa_bor__byte1_vwsm1",  "ora {m1}+1"); }
+    @Test public void testBorByte0PtrMem()    { assertGenerates("vbuaa=vbuaa_bor__byte0_pvom1",  "ora {m1}"); }
+    @Test public void testPlusByte1WordMem()  { assertGenerates("vbuaa=vbuaa_plus__byte1_vwum1", "clc\nadc {m1}+1"); }
+    @Test public void testPlusByte1SWordMem() { assertGenerates("vbuaa=vbuaa_plus__byte1_vwsm1", "clc\nadc {m1}+1"); }
+
+
 
     /**
      * Provides all byte ALU signatures found in the fragment directory.

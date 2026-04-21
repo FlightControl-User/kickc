@@ -102,6 +102,9 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (op instanceof MicroOp.ShrWide   sh) return lowerShrWide(sh.binding(), sh.byteWidth(), sh.signed());
         if (op instanceof MicroOp.ZeroFillRun z) return lowerZeroFillRun(z.binding(), z.isZp(), z.startByte(), z.count());
 
+        // ---- Phase 7: mem→ZP pointer-prep composite ----
+        if (op instanceof MicroOp.BuildZpPtrFromMem p) return lowerBuildZpPtrFromMem(p.memBinding(), p.via());
+
         throw new UnsupportedOperationException("Unhandled MicroOp: " + op.getClass().getSimpleName() + " — " + op);
     }
 
@@ -127,6 +130,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (addr instanceof Addr.AbsIdxX a) return "{" + a.binding() + "},x";
         if (addr instanceof Addr.AbsIdxY a) return "{" + a.binding() + "},y";
         if (addr instanceof Addr.ZpIndY z)  return "({" + z.binding() + "}),y";
+        if (addr instanceof Addr.ZpIndYLit z) return "(" + z.literal() + "),y";
         if (addr instanceof Addr.ZpInd z)   return "({" + z.binding() + "})";  // 65C02+
         if (addr instanceof Addr.Acc)       return "a";
         throw new UnsupportedOperationException("Unknown Addr type: " + addr.getClass().getSimpleName());
@@ -248,6 +252,10 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (target instanceof Addr.AbsOff a) return AsmLines.of("inc {" + a.binding() + "}+" + a.offset());
         if (target instanceof Addr.Zp z)   return AsmLines.of("inc {" + z.binding() + "}");
         if (target instanceof Addr.ZpOff z) return AsmLines.of("inc {" + z.binding() + "}+" + z.offset());
+        // Phase 7: indexed memory inc — native `inc {b},x` is valid; `inc {b},y` is NOT
+        // a 6502 addressing mode (only X-indexed inc exists). Callers must decompose
+        // IDX_CONST_Y in-place inc into load-modify-store.
+        if (target instanceof Addr.AbsIdxX a) return AsmLines.of("inc {" + a.binding() + "},x");
         // Fallback: generic form
         return AsmLines.of("inc " + fmtAddr(target));
     }
@@ -263,7 +271,28 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (target instanceof Addr.AbsOff a) return AsmLines.of("dec {" + a.binding() + "}+" + a.offset());
         if (target instanceof Addr.Zp z)     return AsmLines.of("dec {" + z.binding() + "}");
         if (target instanceof Addr.ZpOff z)  return AsmLines.of("dec {" + z.binding() + "}+" + z.offset());
+        // Phase 7: indexed memory dec — native `dec {b},x` only (no abs,y form on 6502)
+        if (target instanceof Addr.AbsIdxX a) return AsmLines.of("dec {" + a.binding() + "},x");
         return AsmLines.of("dec " + fmtAddr(target));
+    }
+
+    // =========================================================================
+    // Phase 7: pointer-prep composite lowering
+    // =========================================================================
+
+    /**
+     * Lower {@link MicroOp.BuildZpPtrFromMem}: copy a 2-byte pointer from
+     * absolute memory {@code {m}/{m}+1} into ZP scratch {@code $fe/$ff} using
+     * the specified carrier register. See micro-op javadoc for policy.
+     */
+    protected AsmLines lowerBuildZpPtrFromMem(String memBinding, RegisterId via) {
+        String load  = loadMnemonic(via);
+        String store = storeMnemonic(via);
+        return AsmLines.of(
+                load  + " {" + memBinding + "}",
+                store + " $fe",
+                load  + " {" + memBinding + "}+1",
+                store + " $ff");
     }
 
     // =========================================================================

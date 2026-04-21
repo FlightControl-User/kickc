@@ -78,6 +78,85 @@ public class TestFragmentTableGeneratorCast {
     }
 
     // ────────────────────────────────────────────────────────────────────────
+    // Byte extraction into X/Y registers
+    // ────────────────────────────────────────────────────────────────────────
+
+    @Test
+    public void testByte0FromWordMem_toX() {
+        assertEquivalentToFile("vbuxx=_byte0_vwum1");
+    }
+
+    @Test
+    public void testByte1FromWordMem_toX() {
+        assertEquivalentToFile("vbuxx=_byte1_vwum1");
+    }
+
+    @Test
+    public void testByte0FromDwordMem_toX() {
+        assertEquivalentToFile("vbuxx=_byte0_vdum1");
+    }
+
+    @Test
+    public void testByte2FromDwordMem_toX() {
+        assertEquivalentToFile("vbuxx=_byte2_vdum1");
+    }
+
+    @Test
+    public void testByte3FromDwordMem_toX() {
+        assertEquivalentToFile("vbuxx=_byte3_vdum1");
+    }
+
+    @Test
+    public void testByte0FromWordMem_toX_generated() {
+        assertGenerates("vbuxx=_byte0_vwum1", "ldx {m1}");
+    }
+
+    @Test
+    public void testByte1FromWordMem_toX_generated() {
+        assertGenerates("vbuxx=_byte1_vwum1", "ldx {m1}+1");
+    }
+
+    @Test
+    public void testByte2FromDwordMem_toX_generated() {
+        assertGenerates("vbuxx=_byte2_vdum1", "ldx {m1}+2");
+    }
+
+    @Test
+    public void testByte0FromWordMem_toY() {
+        assertEquivalentToFile("vbuyy=_byte0_vwum1");
+    }
+
+    @Test
+    public void testByte1FromWordMem_toY() {
+        assertEquivalentToFile("vbuyy=_byte1_vwum1");
+    }
+
+    @Test
+    public void testByte0FromDwordMem_toY() {
+        assertEquivalentToFile("vbuyy=_byte0_vdum1");
+    }
+
+    @Test
+    public void testByte3FromDwordMem_toY() {
+        assertEquivalentToFile("vbuyy=_byte3_vdum1");
+    }
+
+    @Test
+    public void testByte0FromWordMem_toY_generated() {
+        assertGenerates("vbuyy=_byte0_vwum1", "ldy {m1}");
+    }
+
+    @Test
+    public void testByte1FromWordMem_toY_generated() {
+        assertGenerates("vbuyy=_byte1_vwum1", "ldy {m1}+1");
+    }
+
+    @Test
+    public void testByte2FromDwordMem_toY_generated() {
+        assertGenerates("vbuyy=_byte2_vdum1", "ldy {m1}+2");
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
     // Word extraction from dword (WORD0 / WORD1)
     // ────────────────────────────────────────────────────────────────────────
 
@@ -225,8 +304,8 @@ public class TestFragmentTableGeneratorCast {
     /** Enumerate known cast/extraction signatures with .asm files in mos6502-common. */
     private static List<String> listCastSignatures() {
         List<String> result = new ArrayList<>();
-        // byte-extraction from multi-byte
-        for (String base : new String[]{"vbuaa", "vbum1", "vbuz1"}) {
+        // byte-extraction from multi-byte — destinations: A (lda), X (ldx), Y (ldy)
+        for (String base : new String[]{"vbuaa", "vbuxx", "vbuyy"}) {
             for (String src : new String[]{"vwum", "vwsm", "vdum", "vdsm"}) {
                 for (int b = 0; b < 4; b++) {
                     String op = (b == 0 ? "_byte0_" : b == 1 ? "_byte1_" : b == 2 ? "_byte2_" : "_byte3_");
@@ -237,11 +316,9 @@ public class TestFragmentTableGeneratorCast {
                 }
             }
         }
-        // word-extraction from dword
-        for (String dst : new String[]{"vwum1", "vwsm1", "vwuz1"}) {
-            result.add(dst + "=_word0_vdum2");
-            result.add(dst + "=_word1_vdum2");
-        }
+        // word-extraction from dword (only vwum1 dst has .asm files)
+        result.add("vwum1=_word0_vdum2");
+        result.add("vwum1=_word1_vdum2");
         // widening casts
         result.add("vwum1=_word_vbuaa");
         result.add("vwsm1=_sword_vbsaa");

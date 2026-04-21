@@ -108,6 +108,9 @@ public enum AsmFragmentGeneratorAluOp {
                 return instruction + " {" + srcBinding + "},x";
             case IDX_CONST_Y:
                 return instruction + " {" + srcBinding + "},y";
+            case IDX_ZP_X:
+                // X was already stored to $ff by getRegTempStore(); load into Y then use (zp),y
+                return "ldy $ff\n" + instruction + " ({" + srcBinding + "}),y";
             case IDX_ZP_Y:
                 return instruction + " ({" + srcBinding + "}),y";
             case DEREF_ZP:
@@ -123,7 +126,8 @@ public enum AsmFragmentGeneratorAluOp {
      */
     public static String getRegTempStore(AsmFragmentGeneratorLocation srcLoc) {
         switch (srcLoc) {
-            case REG_X: return "stx $ff";
+            case REG_X:
+            case IDX_ZP_X: return "stx $ff";
             case REG_Y: return "sty $ff";
             default: return null;
         }

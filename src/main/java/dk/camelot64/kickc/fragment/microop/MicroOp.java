@@ -41,7 +41,8 @@ public sealed interface MicroOp
         MicroOp.LoadWide, MicroOp.StoreWide,
         MicroOp.AddWide, MicroOp.SubWide,
         MicroOp.ShlWide, MicroOp.ShrWide,
-        MicroOp.ZeroFillRun {
+        MicroOp.ZeroFillRun,
+        MicroOp.BuildZpPtrFromMem {
 
     // =========================================================================
     // Loads and stores
@@ -282,6 +283,31 @@ public sealed interface MicroOp
      * @param count     number of consecutive bytes to fill with zero (≥ 1)
      */
     record ZeroFillRun(String binding, boolean isZp, int startByte, int count) implements MicroOp {}
+
+    // -------------------------------------------------------------------------
+    // Phase 7: pointer-prep composite
+    // -------------------------------------------------------------------------
+
+    /**
+     * Copy a 2-byte memory pointer ({@code {memBinding}/{memBinding}+1}) into the
+     * fixed ZP scratch slot {@code $fe/$ff}, using {@code via} as the carrier register.
+     * <p>
+     * On 6502 there is no {@code (abs),y} addressing mode — pointers stored in
+     * absolute memory must first be copied to a zero-page location before they
+     * can be dereferenced via {@code (zp),y}. This composite encapsulates that
+     * unavoidable preamble for Phase 7 {@code DEREF_MEM} / {@code DEREF_MEM_Y}.
+     * <p>
+     * Carrier register choice (caller policy):
+     * <ul>
+     *   <li>{@link RegisterId#A}: emits {@code lda {m}; sta $fe; lda {m}+1; sta $ff}.
+     *       Use when A is dead at the prep point.</li>
+     *   <li>{@link RegisterId#Y}: emits {@code ldy {m}; sty $fe; ldy {m}+1; sty $ff}.
+     *       Use when A is live (e.g. holds the value to be stored). Y is clobbered.</li>
+     * </ul>
+     * The destination ZP slot is currently fixed at {@code $fe/$ff} (the project's
+     * shared scratch). Future cross-pointer support may parameterise this.
+     */
+    record BuildZpPtrFromMem(String memBinding, RegisterId via) implements MicroOp {}
 }
 
 

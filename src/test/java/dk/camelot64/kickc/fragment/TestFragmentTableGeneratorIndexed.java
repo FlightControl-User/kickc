@@ -1,0 +1,138 @@
+package dk.camelot64.kickc.fragment;
+
+import dk.camelot64.kickc.model.TargetCpu;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+/**
+ * Phase 7 equivalence tests: indexed and indirect byte access patterns.
+ * <p>
+ * For every in-scope Phase 7 byte fragment, verifies that the micro-op-driven
+ * table generator produces byte-for-byte identical output to the hand-written
+ * {@code .asm} file.
+ * <p>
+ * Out-of-scope (deferred to Phase 8 / separate tickets):
+ * <ul>
+ *   <li>Cross-pointer mem-mem RMW — hand-tuned per-file ZP slot ordering.</li>
+ *   <li>Same-pointer different-index with {@code vbuc1} idx — Y-prep ordering variant.</li>
+ *   <li>Nested {@code derefidx_(…)} patterns — Phase 8.</li>
+ *   <li>Conditional-jump Phase 3 uses of Phase 7 operands.</li>
+ * </ul>
+ *
+ * See [FRAG-VALIDATION] Phase 7 and {@code manual/optimizations/phase7-inventory.md}.
+ */
+public class TestFragmentTableGeneratorIndexed {
+
+    private static final TargetCpu CPU = TargetCpu.MOS6502X;
+
+    private static void assertGenerates(String signature, String expected) {
+        String actual = FragmentTestHelper.generateFromTable(signature, CPU);
+        assertNotNull(actual, "Generator returned null for signature: " + signature);
+        assertEquals(expected, actual, "Signature: " + signature);
+    }
+
+    private static void assertMatchesDiskFragment(String signature) {
+        String expected = FragmentTestHelper.loadFragmentBody(
+                FragmentTestHelper.MOS6502_COMMON_DIR, signature);
+        assertNotNull(expected, ".asm file not found for signature: " + signature);
+        String actual = FragmentTestHelper.generateFromTable(signature, CPU);
+        assertNotNull(actual, "Generator returned null for signature: " + signature);
+        assertEquals(expected, actual, "Signature: " + signature);
+    }
+
+    // =========================================================================
+    // Category 1: Assign-store — LHS is Phase 7, RHS is register/constant
+    // =========================================================================
+
+    @Test public void idxConstX_fromA()      { assertMatchesDiskFragment("pbuc1_derefidx_vbuxx=vbuaa"); }
+    @Test public void idxConstY_fromA()      { assertMatchesDiskFragment("pbuc1_derefidx_vbuyy=vbuaa"); }
+    @Test public void idxZpY_fromA()         { assertMatchesDiskFragment("pbuz1_derefidx_vbuyy=vbuaa"); }
+    @Test public void derefZp_fromA()        { assertMatchesDiskFragment("_deref_pbuz1=vbuaa"); }
+    @Test public void derefZpSigned_fromA()  { assertMatchesDiskFragment("_deref_pbsz1=vbsaa"); }
+    @Test public void derefMem_fromA()       { assertMatchesDiskFragment("_deref_pbum1=vbuaa"); }
+    @Test public void derefMemY_fromA()      { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=vbuaa"); }
+    @Test public void idxConstA_fromA()      { assertMatchesDiskFragment("pbuc1_derefidx_vbuaa=vbuaa"); }
+
+    // =========================================================================
+    // Category 2: Assign-load — RHS is Phase 7, LHS is byte register
+    // =========================================================================
+
+    @Test public void aFromIdxConstX()  { assertMatchesDiskFragment("vbuaa=pbuc1_derefidx_vbuxx"); }
+    @Test public void aFromIdxConstY()  { assertMatchesDiskFragment("vbuaa=pbuc1_derefidx_vbuyy"); }
+    @Test public void aFromIdxZpY()     { assertMatchesDiskFragment("vbuaa=pbuz1_derefidx_vbuyy"); }
+    @Test public void aFromDerefZp()    { assertMatchesDiskFragment("vbuaa=_deref_pbuz1"); }
+    @Test public void aFromDerefMemY()  { assertMatchesDiskFragment("vbuaa=pbum1_derefidx_vbuyy"); }
+    @Test public void xFromIdxConstY()  { assertMatchesDiskFragment("vbuxx=pbuc1_derefidx_vbuyy"); }
+    @Test public void yFromIdxConstX()  { assertMatchesDiskFragment("vbuyy=pbuc1_derefidx_vbuxx"); }
+
+    // =========================================================================
+    // Category 3: Assign-cross — both sides Phase 7 (indexed-const base, swap index reg)
+    // =========================================================================
+
+    @Test public void idxConstX_fromIdxConstY() { assertMatchesDiskFragment("pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy"); }
+    // Note: pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx.asm has a corrupted leading ", " prefix
+    // on disk (pre-existing data defect); verify structural correctness here instead.
+    @Test public void idxConstY_fromIdxConstX() {
+        assertGenerates("pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx",
+                "lda {c1},x\nsta {c1},y");
+    }
+
+    // =========================================================================
+    // Category 4: ALU-RHS — A = A op P7
+    // =========================================================================
+
+    @Test public void aluOraDerefZp()       { assertMatchesDiskFragment("vbuaa=vbuaa_bor__deref_pbuz1"); }
+    @Test public void aluAndDerefZp()       { assertMatchesDiskFragment("vbuaa=vbuaa_band__deref_pbuz1"); }
+    @Test public void aluEorDerefZp()       { assertMatchesDiskFragment("vbuaa=vbuaa_bxor__deref_pbuz1"); }
+    @Test public void aluAdcDerefZp()       { assertMatchesDiskFragment("vbuaa=vbuaa_plus__deref_pbuz1"); }
+    @Test public void aluSbcDerefZp()       { assertMatchesDiskFragment("vbuaa=vbuaa_minus__deref_pbuz1"); }
+
+    @Test public void aluOraIdxConstX()     { assertMatchesDiskFragment("vbuaa=vbuaa_bor_pbuc1_derefidx_vbuxx"); }
+    @Test public void aluOraIdxConstY()     { assertMatchesDiskFragment("vbuaa=vbuaa_bor_pbuc1_derefidx_vbuyy"); }
+    @Test public void aluOraIdxZpY()        { assertMatchesDiskFragment("vbuaa=vbuaa_bor_pbuz1_derefidx_vbuyy"); }
+    @Test public void aluOraIdxZpX()        { assertMatchesDiskFragment("vbuaa=vbuaa_bor_pbuz1_derefidx_vbuxx"); }
+
+    @Test public void aluAndIdxConstX()     { assertMatchesDiskFragment("vbuaa=vbuaa_band_pbuc1_derefidx_vbuxx"); }
+    @Test public void aluAndIdxConstY()     { assertMatchesDiskFragment("vbuaa=vbuaa_band_pbuc1_derefidx_vbuyy"); }
+    @Test public void aluAndIdxZpY()        { assertMatchesDiskFragment("vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy"); }
+
+    @Test public void aluEorIdxConstX()     { assertMatchesDiskFragment("vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuxx"); }
+    @Test public void aluEorIdxConstY()     { assertMatchesDiskFragment("vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuyy"); }
+    @Test public void aluEorIdxZpY()        { assertMatchesDiskFragment("vbuaa=vbuaa_bxor_pbuz1_derefidx_vbuyy"); }
+
+    @Test public void aluAdcIdxConstX()     { assertMatchesDiskFragment("vbuaa=vbuaa_plus_pbuc1_derefidx_vbuxx"); }
+    @Test public void aluAdcIdxConstY()     { assertMatchesDiskFragment("vbuaa=vbuaa_plus_pbuc1_derefidx_vbuyy"); }
+    @Test public void aluAdcIdxZpY()        { assertMatchesDiskFragment("vbuaa=vbuaa_plus_pbuz1_derefidx_vbuyy"); }
+
+    @Test public void aluSbcIdxConstX()     { assertMatchesDiskFragment("vbuaa=vbuaa_minus_pbuc1_derefidx_vbuxx"); }
+    @Test public void aluSbcIdxConstY()     { assertMatchesDiskFragment("vbuaa=vbuaa_minus_pbuc1_derefidx_vbuyy"); }
+
+    // =========================================================================
+    // Category 5: ALU-RMW (single pointer) — P7 = P7 op register/constant
+    // =========================================================================
+
+    @Test public void rmwDerefZp_oraA()  { assertMatchesDiskFragment("_deref_pbuz1=_deref_pbuz1_bor_vbuaa"); }
+    @Test public void rmwDerefMem_oraA() { assertMatchesDiskFragment("_deref_pbum1=_deref_pbum1_bor_vbuaa"); }
+
+    // =========================================================================
+    // Category 6: In-place inc/dec direct (native `inc {c},x`)
+    // =========================================================================
+
+    @Test public void incIdxConstX() { assertMatchesDiskFragment("pbuc1_derefidx_vbuxx=_inc_pbuc1_derefidx_vbuxx"); }
+    @Test public void decIdxConstX() { assertMatchesDiskFragment("pbuc1_derefidx_vbuxx=_dec_pbuc1_derefidx_vbuxx"); }
+
+    // =========================================================================
+    // Category 7: In-place inc/dec on indirect (load + adc/sbc #1 + store)
+    // =========================================================================
+
+    @Test public void incRmwDerefMem()            { assertMatchesDiskFragment("_deref_pbum1=_inc__deref_pbum1"); }
+    @Test public void incRmwIdxConstY()           { assertMatchesDiskFragment("pbuc1_derefidx_vbuyy=_inc_pbuc1_derefidx_vbuyy"); }
+    @Test public void decRmwDerefMemY()           { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=_dec_pbum1_derefidx_vbuyy"); }
+    @Test public void incPlus1_derefMemY()        { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=pbum1_derefidx_vbuyy_plus_1"); }
+    @Test public void decRmwIdxZpY()              { assertMatchesDiskFragment("pbuz1_derefidx_vbuyy=_dec_pbuz1_derefidx_vbuyy"); }
+    @Test public void decMinus1_idxZpY()          { assertMatchesDiskFragment("pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_minus_1"); }
+}
+
+

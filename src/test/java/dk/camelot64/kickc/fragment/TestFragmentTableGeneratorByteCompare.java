@@ -165,22 +165,62 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testSMemLtZero() { assertGenerates("vbsm1_lt_0_then_la1", "lda {m1}\nbmi {la1}"); }
 
     // ========================================================
+    // Byte-vs-word compare (byte left, word right)  — now supported
+    // ========================================================
+
+    /** A >= word: if word.hi == 0 → compare A vs word.lo; else always false. */
+    @Test
+    public void testByteVsWordGe() {
+        assertGenerates("vbuaa_ge_vwum1_then_la1", "cmp {m1}\nbcc !+\nlda {m1}+1\nbeq {la1}\n!:");
+    }
+
+    /** A < word: if word.hi != 0 → always true; else compare A vs word.lo. */
+    @Test
+    public void testByteVsWordLt() {
+        assertGenerates("vbuaa_lt_vwum2_then_la1", "ldx {m2}+1\nbne {la1}\ncmp {m2}\nbcc {la1}");
+    }
+
+    /** mem < word: if word.hi != 0 → always true; else compare mem vs word.lo. */
+    @Test
+    public void testByteMemVsWordLt() {
+        assertGenerates("vbum1_lt_vwum2_then_la1", "lda {m2}+1\nbne {la1}\nlda {m1}\ncmp {m2}\nbcc {la1}");
+    }
+
+    // ========================================================
+    // Memory-pointer-indexed-by-Y compare (DEREF_MEM_Y) — now supported
+    // ========================================================
+
+    /** mem eq (ptr_in_mem),y: copy ptr to ZP, load via (zp),y, compare with mem.
+     *  Pattern: vbum1_eq_pbum2_derefidx_vbuyy_then_la1 */
+    @Test
+    public void testMemEqDerefMemY() {
+        assertGenerates("vbum1_eq_pbum2_derefidx_vbuyy_then_la1",
+                "lda {m2}\nsta $fe\nlda {m2}+1\nsta $ff\nlda ($fe),y\ncmp {m1}\nbeq {la1}");
+    }
+
+    /** mem neq (ptr_in_mem),y. Pattern: vbum1_neq_pbum2_derefidx_vbuyy_then_la1 */
+    @Test
+    public void testMemNeqDerefMemY() {
+        assertGenerates("vbum1_neq_pbum2_derefidx_vbuyy_then_la1",
+                "lda {m2}\nsta $fe\nlda {m2}+1\nsta $ff\nlda ($fe),y\ncmp {m1}\nbne {la1}");
+    }
+
+    /** X neq (ptr_in_mem),y: save X to $fd, load via (zp),y, compare.
+     *  Pattern: vbuxx_neq_pbum1_derefidx_vbuyy_then_la1 */
+    @Test
+    public void testXNeqDerefMemY() {
+        assertGenerates("vbuxx_neq_pbum1_derefidx_vbuyy_then_la1",
+                "stx $fd\nlda {m1}\nsta $fe\nlda {m1}+1\nsta $ff\nlda ($fe),y\ncmp $fd\nbne {la1}");
+    }
+
     // Parameterized equivalence test against .asm files
     // ========================================================
 
     /**
-     * Known acceptable differences between generated and .asm file output:
-     * - vbuaa_ge_vwum1, vbuaa_lt_vwum2: word-size comparisons (Phase 5)
-     * - vbuxx_ge_vbuyy: .asm has extra space "bcs  {la1}" (typo)
-     * - vbuxx_neq_vbuyy, vbuyy_eq_vbuxx: symmetric ops, equally correct store-left vs store-right
+     * No known style variants remain — all generated signatures match their .asm files.
+     * Byte-vs-word compare patterns (Phase 5) and indexed/deref (Phase 7) return null.
      */
-    private static final java.util.Set<String> KNOWN_STYLE_VARIANTS = java.util.Set.of(
-            "vbuaa_ge_vwum1_then_la1",
-            "vbuaa_lt_vwum2_then_la1",
-            "vbuxx_ge_vbuyy_then_la1",
-            "vbuxx_neq_vbuyy_then_la1",
-            "vbuyy_eq_vbuxx_then_la1"
-    );
+    private static final java.util.Set<String> KNOWN_STYLE_VARIANTS = java.util.Set.of();
 
     static Stream<String> byteCompareSignatures() {
         return listByteCompareSignatures(FRAGMENT_DIR).stream();

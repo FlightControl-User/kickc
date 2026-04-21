@@ -16,6 +16,7 @@ public sealed interface Addr
                 Addr.ImmStr, Addr.ImmInt,
                 Addr.AbsIdxX, Addr.AbsIdxY,
                 Addr.ZpIndY, Addr.ZpInd,
+                Addr.ZpIndYLit,
                 Addr.Acc {
 
     // -------------------------------------------------------------------------
@@ -55,6 +56,14 @@ public sealed interface Addr
 
     /** Zero-page indirect post-indexed by Y — emits <code>({binding}),y</code>. */
     record ZpIndY(String binding) implements Addr {}
+
+    /**
+     * Zero-page indirect post-indexed by Y, where the ZP slot is given as a
+     * raw literal address (e.g. {@code "$fe"}) rather than a binding placeholder.
+     * Emits <code>(literal),y</code> with no curly-brace wrapping.
+     * Used by {@code MicroOp.BuildZpPtrFromMem}-prepared scratch pointers (Phase 7).
+     */
+    record ZpIndYLit(String literal) implements Addr {}
 
     /**
      * Zero-page indirect (65C02+) — emits <code>({binding})</code>.
