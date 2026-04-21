@@ -488,23 +488,25 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Feature flag:** same `kickc.microop=true` gate.
 - **Completed (Stage M2):** `generateMultiByteAluAssignment()` wired behind `MicroOpFeatureFlag`; `generateMultiByteAluBodyViaOps()` emits `(Clc|Sec)?; Load; Adc/Sbc/And/Ora/Eor; Store` per byte; all three CPUs produce identical output at this phase.
 
-#### Rework: Phase 5c — Multi-byte Shifts
+#### Rework: Phase 5c — Multi-byte Shifts 🔶 in progress
 
 - **Hardcoded today:** `LEFT_UNSIGNED`/`RIGHT_UNSIGNED`/`RIGHT_SIGNED` template strings (`"asl %s"`, `"rol %s"`, `"lda %s\ncmp #$80\n"`) in `AsmFragmentGeneratorMultiByteShift`.
 - **What changes:** entries return `MicroOp` builders; `RIGHT_SIGNED` pre-sequence becomes `LOAD(A, hi); CMP(A, IMM $80)`. No native equivalents on `wdc65c02`/`mos6502x`, so lowerings match `mos6502`.
 - **Cache impact:** Phase 5c cache regen; identical bytes across targets.
-- **New tests:** `TestMicroOpMultiByteShiftMos6502`, `TestMicroOpSignedRightShiftLowering`.
+- **New tests:** `TestMicroOpPhase5cdShiftIncDec` (combined with Phase 5d).
 - **Acceptance:** all existing shift tests pass per target; deterministic emission across selector iteration order.
-- **Feature flag:** same.
+- **Feature flag:** same `kickc.microop=true` gate.
+- **Completed (Stage M2):** `generateMultiByteShiftAssignment()` wired behind `MicroOpFeatureFlag`; uses `ShlWide`/`ShrWide` macro-ops which produce identical output to legacy on all three CPU targets.
 
-#### Rework: Phase 5d — Multi-byte Increment and Decrement
+#### Rework: Phase 5d — Multi-byte Increment and Decrement 🔶 in progress
 
 - **Hardcoded today:** `INCREMENT` / `DECREMENT` template strings (`"inc {%s}"`, `"bne !e+"`, `"dec {%s}"`, `"!%c:"`).
 - **What changes:** both patterns become `INC_WIDE(addr, width)` / `DEC_WIDE(addr, width)` macro-ops; default lowering matches today's output. Future `wdc65ce02` selector overrides to native `INW`/`DEW` (deferred).
 - **Cache impact:** Phase 5d cache regen; identical bytes across `mos6502`/`mos6502x`/`wdc65c02`.
-- **New tests:** `TestMicroOpMultiByteIncDecMos6502`, `TestMicroOpIncDecLabelExpansion` (verifies `!a:`/`!b:`/`!c:` chars per width).
+- **New tests:** `TestMicroOpPhase5cdShiftIncDec` (combined with Phase 5c; verifies inc/dec width-2/3/4 for all widths and locations).
 - **Acceptance:** all existing inc/dec tests pass per target.
-- **Feature flag:** same.
+- **Feature flag:** same `kickc.microop=true` gate.
+- **Completed (Stage M2):** `generateMultiByteIncDecAssignment()` wired behind `MicroOpFeatureFlag`; uses `IncWide`/`DecWide` macro-ops which produce identical output to legacy on all three CPU targets.
 
 #### Rework: Phase 5e — Multi-byte Comparisons and Zero-tests
 

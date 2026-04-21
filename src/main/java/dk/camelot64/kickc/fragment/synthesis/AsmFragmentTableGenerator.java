@@ -653,7 +653,19 @@ public class AsmFragmentTableGenerator {
         AsmFragmentGeneratorMultiByteShift strategy =
                 AsmFragmentGeneratorMultiByteShift.fromShiftParams(isLeft, dstType.isSigned());
 
-        String body = strategy.generateShiftSequence(dstBinding, dstType.getByteWidth());
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2 Phase 5c: micro-op path.
+            // ShlWide/ShrWide produce identical output on all three CPU targets —
+            // the macro-ops are scaffolding for future native-wide-shift instructions
+            // (e.g. 65CE02's ASW/LSR). See [FRAG-MICROOP-PHASE-REWORK] Phase 5c.
+            MicroOp op = isLeft
+                    ? new MicroOp.ShlWide(dstBinding, dstType.getByteWidth())
+                    : new MicroOp.ShrWide(dstBinding, dstType.getByteWidth(), dstType.isSigned());
+            body = CpuTargetRegistry.of(targetCpu).lower(op).toAsmBody();
+        } else {
+            body = strategy.generateShiftSequence(dstBinding, dstType.getByteWidth());
+        }
         return new AsmFragmentTemplate(sigName, body, targetCpu);
     }
 
@@ -702,7 +714,18 @@ public class AsmFragmentTableGenerator {
         if (!dstBinding.equals(extractBinding(operandName))) return null;
 
         AsmFragmentGeneratorMultiByteIncDec strategy = AsmFragmentGeneratorMultiByteIncDec.fromIsIncrement(isIncrement);
-        String body = strategy.generateSequence(dstBinding, dstType.getByteWidth());
+        String body;
+        if (MicroOpFeatureFlag.isEnabled()) {
+            // Stage M2 Phase 5d: micro-op path.
+            // IncWide/DecWide produce identical output on all three CPU targets at this phase.
+            // See [FRAG-MICROOP-PHASE-REWORK] Phase 5d and [FRAG-MICROOP-CPU-OPTIMS-P5D].
+            MicroOp wideOp = isIncrement
+                    ? new MicroOp.IncWide(dstBinding, dstType.getByteWidth())
+                    : new MicroOp.DecWide(dstBinding, dstType.getByteWidth());
+            body = CpuTargetRegistry.of(targetCpu).lower(wideOp).toAsmBody();
+        } else {
+            body = strategy.generateSequence(dstBinding, dstType.getByteWidth());
+        }
         return new AsmFragmentTemplate(sigName, body, targetCpu);
     }
 
