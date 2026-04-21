@@ -437,14 +437,15 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Remaining (future stages):** `mos6502x` peepholes (`ANC`, `ALR`, `SBX`); `wdc65c02` peepholes (`BIT #imm`, `TRB`/`TSB`). See `[FRAG-MICROOP-CPU-OPTIMS-P2]`.
 - **Feature flag:** same `kickc.microop=true` gate.
 
-#### Rework: Phase 3 — Byte Comparisons and Conditional Jumps
+#### Rework: Phase 3 — Byte Comparisons and Conditional Jumps 🔶 in progress
 
 - **Hardcoded today:** `cmp`/`cpx`/`cpy` + `bcc`/`bcs`/`beq`/`bne`/`bmi`/`bpl` literals and the multi-instr signed sequence (`sec; sbc; bvc !+; eor #$80; !:; …`) in `AsmFragmentGeneratorCompareBranch`.
 - **What changes:** `CMP` and `BRANCH(cond, label)` micro-ops; the signed-non-zero sequence becomes a composite `BRANCH_SIGNED(cond, label)` macro-op lowered per target.
 - **Cache impact:** Phase 3 cache regen; `wdc65c02` uses `BRA` for unconditional tail jumps.
-- **New tests:** `TestMicroOpByteCompareMos6502`, `TestMicroOpByteCompareWdc65c02` (validates `BRA` substitution), `TestMicroOpSignedBranchLowering`, `TestMicroOpCompareBranchOracle` (semantic oracle).
+- **New tests:** `TestMicroOpPhase3ByteCompare` (GE 0 → `BRA` on `wdc65c02`; all other patterns match `mos6502` legacy output).
 - **Acceptance:** all Phase 3 fragments match per target; the `KNOWN_STYLE_VARIANTS` list is resolved or re-classified as `EXPECTED_TARGET_DELTAS`.
-- **Feature flag:** same.
+- **Feature flag:** same `kickc.microop=true` gate.
+- **Completed (Stage M2):** `generateConditionalJump()` wired behind `MicroOpFeatureFlag`; `wdc65c02.branchMnemonic(JUMP)` returns `"bra"`; unconditional-jump case (GE 0) lowered via `MicroOp.Branch(JUMP, "{la1}")` — all other patterns still delegate to legacy helpers.
 
 #### Rework: Phase 4 — Shifts, Inc/Dec, Unary Operations
 

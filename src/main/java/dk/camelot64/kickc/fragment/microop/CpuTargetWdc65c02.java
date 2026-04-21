@@ -91,6 +91,22 @@ public class CpuTargetWdc65c02 extends CpuTargetMos6502 {
     }
 
     /**
+     * Override branch mnemonic: {@code JUMP} uses {@code bra} (branch always, 65C02)
+     * instead of the 3-byte {@code jmp} absolute. Since fragment branch targets are
+     * always short-range (within the same generated snippet), the signed 8-bit
+     * displacement of {@code bra} is always sufficient.
+     * <p>
+     * This saves 1 byte per unconditional jump in every fragment that contains one
+     * (most notably {@code vbu*_ge_0_then_la1} which becomes a bare {@code bra}).
+     * See [FRAG-MICROOP-CPU-OPTIMS-P3].
+     */
+    @Override
+    protected String branchMnemonic(BranchCond cond) {
+        if (cond == BranchCond.JUMP) return "bra";
+        return super.branchMnemonic(cond);
+    }
+
+    /**
      * Override ZeroFillRun: use {@code stz} for each zero byte instead of
      * {@code lda #0; sta; sta; …}. Saves {@code count} bytes and frees A.
      * This is the primary benefit of the micro-op IR for Phase 5a (zero-extend tails).
@@ -104,5 +120,6 @@ public class CpuTargetWdc65c02 extends CpuTargetMos6502 {
         return b.build();
     }
 }
+
 
 
