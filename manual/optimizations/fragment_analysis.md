@@ -33,18 +33,18 @@ This file maps every `.asm` fragment to:
 
 | Status | Count | % |
 |--------|------:|---:|
-| OK | 415 | 21.3% |
-| NULL | 1037 | 53.2% |
-| MISMATCH | 93 | 4.8% |
+| OK | 412 | 21.1% |
+| NULL | 1039 | 53.3% |
+| MISMATCH | 94 | 4.8% |
 | STAYS | 282 | 14.5% |
 | TODO | 122 | 6.3% |
 | PARSE_ERROR | 0 | 0.0% |
 | **Total** | **1949** | 100.0% |
 
 **Reading this:**
-- The table generator **directly produces byte-exact output for 415 fragments** (21.3%).
-- 1037 fragments (53.2%) are served by the disk-fallback path — functionally correct but not table-owned.
-- **93 fragments are MISMATCH** — see the dedicated section below.
+- The table generator **directly produces byte-exact output for 412 fragments** (21.1%).
+- 1039 fragments (53.3%) are served by the disk-fallback path — functionally correct but not table-owned.
+- **94 fragments are MISMATCH** — see the dedicated section below.
 - 282 fragments are intentionally kept as hand-written.
 - 122 fragments are TODO (Phase 7a/7b).
 
@@ -55,12 +55,12 @@ This file maps every `.asm` fragment to:
 | `cache/` | 3 | 0 | 0 | 0 | 3 | 0 | 0 |
 | `csg65ce02-common/` | 98 | 0 | 0 | 0 | 98 | 0 | 0 |
 | `mega45gs02-common/` | 9 | 0 | 0 | 0 | 9 | 0 | 0 |
-| `mos6502-common/` | 1810 | 415 | 1037 | 93 | 143 | 122 | 0 |
+| `mos6502-common/` | 1810 | 412 | 1039 | 94 | 143 | 122 | 0 |
 | `mos6502-selfmod/` | 7 | 0 | 0 | 0 | 7 | 0 | 0 |
 | `mos6502-undoc/` | 18 | 0 | 0 | 0 | 18 | 0 | 0 |
 | `wdc65c02-common/` | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | `wdc65c02-specific/` | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
-| **Total** | **1949** | **415** | **1037** | **93** | **282** | **122** | **0** |
+| **Total** | **1949** | **412** | **1039** | **94** | **282** | **122** | **0** |
 
 ## Summary — by phase
 
@@ -69,7 +69,7 @@ This file maps every `.asm` fragment to:
 | Phase 1 | 31 | 20 | 11 | 0 | 0 | 0 | 0 |
 | Phase 2 | 87 | 35 | 52 | 0 | 0 | 0 | 0 |
 | Phase 3 | 108 | 86 | 22 | 0 | 0 | 0 | 0 |
-| Phase 4 | 82 | 52 | 30 | 0 | 0 | 0 | 0 |
+| Phase 4 | 82 | 49 | 32 | 1 | 0 | 0 | 0 |
 | Phase 5a | 59 | 7 | 50 | 2 | 0 | 0 | 0 |
 | Phase 5b | 119 | 30 | 77 | 12 | 0 | 0 | 0 |
 | Phase 5c | 163 | 8 | 155 | 0 | 0 | 0 | 0 |
@@ -85,13 +85,14 @@ This file maps every `.asm` fragment to:
 
 ## MISMATCH fragments — table generator output != disk
 
-**93 fragments** where the generator returns a body but it does not
+**94 fragments** where the generator returns a body but it does not
 match the disk `.asm` file. These are the highest-priority items to investigate.
 
 ### MISMATCH grouped by phase / category / directory
 
 | Phase | Category | Directory | Count |
 |-------|----------|-----------|------:|
+| Phase 4 | Byte shift | `mos6502-common/` | 1 |
 | Phase 5a | Multi-byte assign | `mos6502-common/` | 2 |
 | Phase 5b | Multi-byte ALU | `mos6502-common/` | 12 |
 | Phase 5d | Multi-byte inc/dec | `mos6502-common/` | 4 |
@@ -177,6 +178,7 @@ match the disk `.asm` file. These are the highest-priority items to investigate.
 | `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_bxor_vwuc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
 | `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_minus_vwuc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
 | `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_vbuaa` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
+| `vbum1=vbum2_rol_8` | `mos6502-common/` | Phase 4 | Byte shift |
 | `vdsm1=_sdword_vdum1` | `mos6502-common/` | Phase 5a | Multi-byte assign |
 | `vdsm1=_sdword_vwsm2` | `mos6502-common/` | Phase 5a | Multi-byte assign |
 | `vdsm1=vdsm2_plus_vdsm3` | `mos6502-common/` | Phase 5b | Multi-byte ALU |
@@ -1430,9 +1432,9 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbum1=vbum1_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbum1=vbum1_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbum1=vbum1_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbum1=vbum1_rol_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
-| `vbum1=vbum1_ror_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
-| `vbum1=vbum2_rol_8` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
+| `vbum1=vbum1_rol_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | NULL |
+| `vbum1=vbum1_ror_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | NULL |
+| `vbum1=vbum2_rol_8` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | MISMATCH |
 | `vbum1=vbuxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbum1=vbuxx_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbum1=vbuyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
