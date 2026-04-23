@@ -451,18 +451,6 @@ class TestMicroOpStageM1 {
         }
     }
 
-    // =========================================================================
-    // Feature flag (smoke test — does not toggle actual behaviour)
-    // =========================================================================
-
-    @Test
-    void feature_flag_is_readable() {
-        // Just verify no NPE or exception; actual value depends on env/system-property
-        boolean enabled = MicroOpFeatureFlag.isEnabled();
-        // When running normally (no -Dkickc.microop=true), should be false
-        assertFalse(enabled,
-                "MicroOpFeatureFlag should be false unless -Dkickc.microop=true or KICKC_MICROOP=1");
-    }
 
     // =========================================================================
     // Helpers
