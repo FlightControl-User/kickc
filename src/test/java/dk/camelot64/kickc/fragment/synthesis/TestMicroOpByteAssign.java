@@ -17,18 +17,18 @@ import static org.junit.jupiter.api.Assertions.*;
  * Stage M2 — Phase 1 byte-assignment micro-op wiring tests.
  * <p>
  * Verifies that {@link AsmFragmentTableGenerator#generateByteAssignBodyViaOps} produces
- * byte-for-byte identical output to the legacy {@link AsmFragmentTableGenerator#generateByteAssignBody}
- * for {@code mos6502} and {@code mos6502x} across all byte-assignment patterns.
+ * deterministic expected output for {@code mos6502} and {@code mos6502x}
+ * across all byte-assignment patterns.
  * <p>
  * For {@code wdc65c02}, byte assignments produce the same output as {@code mos6502} because
  * the 65C02 {@code STZ} optimization only applies to multi-byte zero-fill tails (Phase 5a).
  * <p>
  * See [FRAG-MICROOP-PHASE-REWORK] Phase 1 and per-phase acceptance criteria.
  */
-class TestMicroOpPhase1ByteAssign {
+class TestMicroOpByteAssign {
 
     // =========================================================================
-    // Parameterized equivalence: mos6502 micro-op == legacy string-based output
+    // Parameterized equivalence: mos6502 micro-op == expected output
     // =========================================================================
 
     static Stream<Arguments> byteAssignPatterns() {
@@ -89,18 +89,15 @@ class TestMicroOpPhase1ByteAssign {
 
     @ParameterizedTest(name = "{0}:{1} ← {2}:{3}")
     @MethodSource("byteAssignPatterns")
-    void mos6502_microop_matches_legacy(
+    void mos6502_microop_matches_expected(
             AsmFragmentGeneratorLocation dstLoc, String dstBinding,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
             String expectedBody) {
 
-        String legacy  = AsmFragmentTableGenerator.generateByteAssignBody(dstLoc, dstBinding, srcLoc, srcBinding);
         String microOp = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
                 dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502.INSTANCE);
 
-        // Legacy and micro-op must agree
-        assertEquals(legacy, microOp, "mos6502 micro-op output should match legacy");
-        // And both must match the expected body
+        // Micro-op body must match expected output.
         assertEquals(expectedBody, microOp, "mos6502 micro-op output");
     }
 

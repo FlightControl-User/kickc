@@ -65,7 +65,7 @@ public enum AsmFragmentGeneratorLocation {
      *  it is copied to ZP $fe/$ff and dereferenced with the current Y value.
      *  Note: the Phase 7 micro-op path ({@code buildStoreFromAOps}) is the primary
      *  code path; this legacy enum string is retained for compare/predicate callers.
-     *  TODO(Phase 8): retire these enum strings once all callers use micro-ops. */
+     *  TODO(Phase 20): retire these enum strings once all callers use micro-ops. */
     DEREF_MEM_Y("deref_mem_y",
             "lda {v}\nsta $fe\nlda {v}+1\nsta $ff\nlda ($fe),y",
             // Correct store-from-A sequence: Y holds the live index and A holds the live

@@ -13,11 +13,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * table generator produces byte-for-byte identical output to the hand-written
  * {@code .asm} file.
  * <p>
- * Out-of-scope (deferred to Phase 8 / separate tickets):
+ * Out-of-scope (deferred to Phase 20 / separate tickets):
  * <ul>
  *   <li>Cross-pointer mem-mem RMW — hand-tuned per-file ZP slot ordering.</li>
  *   <li>Same-pointer different-index with {@code vbuc1} idx — Y-prep ordering variant.</li>
- *   <li>Nested {@code derefidx_(…)} patterns — Phase 8.</li>
+ *   <li>Nested {@code derefidx_(…)} patterns — Phase 20.</li>
  *   <li>Conditional-jump Phase 3 uses of Phase 7 operands.</li>
  * </ul>
  *
@@ -133,6 +133,46 @@ public class TestFragmentTableGeneratorIndexed {
     @Test public void incPlus1_derefMemY()        { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=pbum1_derefidx_vbuyy_plus_1"); }
     @Test public void decRmwIdxZpY()              { assertMatchesDiskFragment("pbuz1_derefidx_vbuyy=_dec_pbuz1_derefidx_vbuyy"); }
     @Test public void decMinus1_idxZpY()          { assertMatchesDiskFragment("pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_minus_1"); }
+
+    // =========================================================================
+    // Category 8: Byte-extraction RHS over Phase 7 location
+    //   _byte0_/_byte1_ wrapping a DerefIdx — A = byteN(ptr[idx])
+    // =========================================================================
+
+    // _byte0 = direct load (no offset)
+    @Test public void byte0_pwuc1_idxX()  { assertMatchesDiskFragment("vbuaa=_byte0_pwuc1_derefidx_vbuxx"); }
+    @Test public void byte0_pwuc1_idxY()  { assertMatchesDiskFragment("vbuaa=_byte0_pwuc1_derefidx_vbuyy"); }
+    @Test public void byte0_pwsc1_idxX()  { assertMatchesDiskFragment("vbuaa=_byte0_pwsc1_derefidx_vbuxx"); }
+    @Test public void byte0_pwsc1_idxY()  { assertMatchesDiskFragment("vbuaa=_byte0_pwsc1_derefidx_vbuyy"); }
+    @Test public void byte0_pwuz1_idxY()  { assertMatchesDiskFragment("vbuaa=_byte0_pwuz1_derefidx_vbuyy"); }
+    @Test public void byte0_qvoz1_idxC()  { assertMatchesDiskFragment("vbuaa=_byte0_qvoz1_derefidx_vbuc1"); }
+
+    // _byte1 = +1 offset
+    @Test public void byte1_pwuc1_idxX()  { assertMatchesDiskFragment("vbuaa=_byte1_pwuc1_derefidx_vbuxx"); }
+    @Test public void byte1_pwuc1_idxY()  { assertMatchesDiskFragment("vbuaa=_byte1_pwuc1_derefidx_vbuyy"); }
+    @Test public void byte1_pwsc1_idxX()  { assertMatchesDiskFragment("vbuaa=_byte1_pwsc1_derefidx_vbuxx"); }
+    @Test public void byte1_pwsc1_idxY()  { assertMatchesDiskFragment("vbuaa=_byte1_pwsc1_derefidx_vbuyy"); }
+    @Test public void byte1_pwuz1_idxY()  { assertMatchesDiskFragment("vbuaa=_byte1_pwuz1_derefidx_vbuyy"); }
+    @Test public void byte1_pwuz1_idxC()  { assertMatchesDiskFragment("vbuaa=_byte1_pwuz1_derefidx_vbuc1"); }
+    @Test public void byte1_qvoz1_idxC()  { assertMatchesDiskFragment("vbuaa=_byte1_qvoz1_derefidx_vbuc1"); }
+
+    // =========================================================================
+    // Category 9: Mem-pointer + constant-Y index store (DEREF_MEM_C LHS)
+    //   pbum1_derefidx_vbuc1 = (vbuaa | pbum1_derefidx_vbuyy)
+    // =========================================================================
+
+    @Test public void memCStore_fromA()        { assertMatchesDiskFragment("pbum1_derefidx_vbuc1=vbuaa"); }
+    @Test public void memCStore_fromMemY()     { assertMatchesDiskFragment("pbum1_derefidx_vbuc1=pbum1_derefidx_vbuyy"); }
+    // =========================================================================
+    // Category 10: Cross-pointer mem-mem (Item 1)
+    //   pbum1_derefidx_vbuyy = pbum2_derefidx_vbuyy [op c]
+    // =========================================================================
+    @Test public void crossMemMem_assign()    { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy"); }
+    @Test public void crossMemMem_bandConst() { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_band_vbuc1"); }
+    @Test public void crossMemMem_borConst()  { assertMatchesDiskFragment("pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_bor_vbuc1"); }
+    // ============================================================
+    // Category 11: Cross-pointer mem-mem conditional jump (Item 4)
+    // ============================================================
+
+    @Test public void crossMemMem_eqJump() { assertMatchesDiskFragment("pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1"); }
 }
-
-

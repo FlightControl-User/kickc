@@ -28,9 +28,25 @@ public final class MicroOpFeatureFlag {
             Boolean.getBoolean("kickc.microop") ||
             "1".equals(System.getenv("KICKC_MICROOP"));
 
+    /**
+     * Debug switch for byte-assign graph solver trace capture.
+     * Enable via -Dkickc.microop.explain=true or KICKC_MICROOP_EXPLAIN=1.
+     */
+    private static final boolean EXPLAIN_ENABLED =
+            Boolean.getBoolean("kickc.microop.explain") ||
+            "1".equals(System.getenv("KICKC_MICROOP_EXPLAIN"));
+
     /** Returns {@code true} if the micro-op IR code-generation path is enabled. */
     public static boolean isEnabled() {
         return ENABLED;
+    }
+
+    /**
+     * Returns {@code true} if the byte-assign graph solver should record rejected
+     * alternatives for explain-trace output.
+     */
+    public static boolean isExplainEnabled() {
+        return EXPLAIN_ENABLED;
     }
 
     private MicroOpFeatureFlag() {}

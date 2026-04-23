@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * See [FRAG-MICROOP-PHASE-REWORK] Phases 5c/5d and
  * [FRAG-MICROOP-CPU-OPTIMS-P5C] / [FRAG-MICROOP-CPU-OPTIMS-P5D].
  */
-class TestMicroOpPhase5cdShiftIncDec {
+class TestMicroOpMultiByteShiftIncDec {
 
     private static final CpuTargetMos6502  M6502  = CpuTargetMos6502.INSTANCE;
     private static final CpuTargetMos6502x M6502X = CpuTargetMos6502x.INSTANCE;

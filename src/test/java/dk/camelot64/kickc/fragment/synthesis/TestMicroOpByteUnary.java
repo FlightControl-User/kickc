@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-MICROOP-PHASE-REWORK] Phase 4 and [FRAG-MICROOP-CPU-OPTIMS-P4].
  */
-class TestMicroOpPhase4ByteUnary {
+class TestMicroOpByteUnary {
 
     private static final CpuTargetMos6502  M6502  = CpuTargetMos6502.INSTANCE;
     private static final CpuTargetMos6502x M6502X = CpuTargetMos6502x.INSTANCE;

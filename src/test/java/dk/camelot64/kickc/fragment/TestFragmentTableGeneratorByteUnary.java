@@ -26,7 +26,7 @@ public class TestFragmentTableGeneratorByteUnary {
 
     // Patterns for Phase 4 byte-size signatures:
     // Unsigned/signed byte as dst, with inc/dec/bnot/neg/rol/ror on RHS
-    private static final Pattern PHASE4_PATTERN = Pattern.compile(
+    private static final Pattern BYTE_UNARY_PATTERN = Pattern.compile(
             "vb[us](aa|xx|yy|m\\d|z\\d)=.*(_inc_|_dec_|_bnot_|_neg_|_rol_|_ror_).*");
 
     // ========================================================
@@ -167,12 +167,12 @@ public class TestFragmentTableGeneratorByteUnary {
      */
     private static final java.util.Set<String> KNOWN_EXCLUSIONS = java.util.Set.of();
 
-    static Stream<String> phase4Signatures() {
-        return listPhase4Signatures(FRAGMENT_DIR).stream();
+    static Stream<String> byteUnarySignatures() {
+        return listByteUnarySignatures(FRAGMENT_DIR).stream();
     }
 
     @ParameterizedTest(name = "{0}")
-    @MethodSource("phase4Signatures")
+    @MethodSource("byteUnarySignatures")
     public void testEquivalenceWithAsmFile(String signature) {
         String expectedBody = FragmentTestHelper.loadFragmentBody(FRAGMENT_DIR, signature);
         assertNotNull(expectedBody, "Expected .asm file body for: " + signature);
@@ -192,7 +192,7 @@ public class TestFragmentTableGeneratorByteUnary {
 
     @Test
     public void testCoverageReport() {
-        List<String> signatures = listPhase4Signatures(FRAGMENT_DIR);
+        List<String> signatures = listByteUnarySignatures(FRAGMENT_DIR);
         int total = signatures.size();
         int generated = 0;
         int matched = 0;
@@ -236,13 +236,13 @@ public class TestFragmentTableGeneratorByteUnary {
     // Helpers
     // ========================================================
 
-    static List<String> listPhase4Signatures(Path fragmentDir) {
+    static List<String> listByteUnarySignatures(Path fragmentDir) {
         List<String> result = new ArrayList<>();
         File dir = fragmentDir.toFile();
         if (!dir.isDirectory()) return result;
         File[] files = dir.listFiles((d, name) ->
                 name.endsWith(".asm") &&
-                        PHASE4_PATTERN.matcher(name.replace(".asm", "")).matches());
+                        BYTE_UNARY_PATTERN.matcher(name.replace(".asm", "")).matches());
         if (files != null) {
             for (File file : files) result.add(file.getName().replace(".asm", ""));
         }

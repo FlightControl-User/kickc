@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-MICROOP-PHASE-REWORK] Phase 3 and [FRAG-MICROOP-CPU-OPTIMS-P3].
  */
-class TestMicroOpPhase3ByteCompare {
+class TestMicroOpByteCompare {
 
     private static final CpuTargetMos6502  M6502  = CpuTargetMos6502.INSTANCE;
     private static final CpuTargetMos6502x M6502X = CpuTargetMos6502x.INSTANCE;

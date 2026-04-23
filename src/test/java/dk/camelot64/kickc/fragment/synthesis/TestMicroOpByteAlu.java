@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-MICROOP-PHASE-REWORK] Phase 2 and [FRAG-MICROOP-PEEPHOLES].
  */
-class TestMicroOpPhase2ByteAlu {
+class TestMicroOpByteAlu {
 
     // Convenience aliases
     private static final CpuTargetMos6502  M6502  = CpuTargetMos6502.INSTANCE;

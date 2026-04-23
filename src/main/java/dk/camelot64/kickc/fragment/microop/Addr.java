@@ -15,6 +15,7 @@ public sealed interface Addr
                 Addr.Zp, Addr.ZpOff,
                 Addr.ImmStr, Addr.ImmInt,
                 Addr.AbsIdxX, Addr.AbsIdxY,
+                Addr.AbsIdxXOff, Addr.AbsIdxYOff,
                 Addr.ZpIndY, Addr.ZpInd,
                 Addr.ZpIndYLit,
                 Addr.Acc {
@@ -53,6 +54,12 @@ public sealed interface Addr
 
     /** Absolute indexed by Y — emits <code>{binding},y</code>. */
     record AbsIdxY(String binding) implements Addr {}
+
+    /** Absolute indexed by X with byte offset — emits <code>{binding}+N,x</code> (N&gt;0). */
+    record AbsIdxXOff(String binding, int offset) implements Addr {}
+
+    /** Absolute indexed by Y with byte offset — emits <code>{binding}+N,y</code> (N&gt;0). */
+    record AbsIdxYOff(String binding, int offset) implements Addr {}
 
     /** Zero-page indirect post-indexed by Y — emits <code>({binding}),y</code>. */
     record ZpIndY(String binding) implements Addr {}

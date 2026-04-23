@@ -69,12 +69,14 @@ public class TestFragmentTableGeneratorByteAssign {
 
     @Test
     public void testRegXFromY() {
-        assertGenerates("vbuxx=vbuyy", "sty $ff\nldx $ff");
+        // Graph solver prefers Y -> A -> X over Y -> X via temp (cheaper: 2 bytes vs 4 bytes)
+        assertGenerates("vbuxx=vbuyy", "tya\ntax");
     }
 
     @Test
     public void testRegYFromX() {
-        assertGenerates("vbuyy=vbuxx", "stx $ff\nldy $ff");
+        // Graph solver prefers X -> A -> Y over X -> Y via temp (cheaper: 2 bytes vs 4 bytes)
+        assertGenerates("vbuyy=vbuxx", "txa\ntay");
     }
 
     @Test

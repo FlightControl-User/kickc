@@ -129,6 +129,8 @@ public class CpuTargetMos6502 implements CpuTarget {
         }
         if (addr instanceof Addr.AbsIdxX a) return "{" + a.binding() + "},x";
         if (addr instanceof Addr.AbsIdxY a) return "{" + a.binding() + "},y";
+        if (addr instanceof Addr.AbsIdxXOff a) return "{" + a.binding() + "}+" + a.offset() + ",x";
+        if (addr instanceof Addr.AbsIdxYOff a) return "{" + a.binding() + "}+" + a.offset() + ",y";
         if (addr instanceof Addr.ZpIndY z)  return "({" + z.binding() + "}),y";
         if (addr instanceof Addr.ZpIndYLit z) return "(" + z.literal() + "),y";
         if (addr instanceof Addr.ZpInd z)   return "({" + z.binding() + "})";  // 65C02+
