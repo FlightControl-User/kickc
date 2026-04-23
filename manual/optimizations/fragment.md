@@ -866,7 +866,7 @@ Extended `ByteAssignGraphPolicy` to enforce clobber constraints during graph exp
 Tests validate that A* respects register-protection policies:
 
 - **Unconstrained** (default policy): X↔Y routes via A (2 ops: transfer×2)
-- **A-protected**: X↔Y routes via temp $ff (4 ops: store + load)
+- **A-protected**: X↔Y routes via temp $ff (2 ops: store + load)
 
 This demonstrates the architecture: **path choice is driven by policy, not just cost**.
 Old `.asm` files used $ff paths due to legacy constraints or older generator logic;
@@ -882,6 +882,31 @@ with modern unconstrained solving, via-A is optimal and production-correct.
   builders to avoid duplicate hardcoded literals.
 - Do not touch Phase 2+ generation logic in this change set.
 - Keep Phase 20 cleanup TODOs for removing residual legacy symbols/rules.
+
+### [FRAG-UNIFIED-GRAPH] Unified Whole-Fragment A* Solver
+
+The target architecture is a **single A* solver for the whole fragment**, not one
+solver per phase.
+
+- Graph node: full `MachineState` (register value-slots, carry state, named memory slots)
+- Graph edge: one instruction transition (`FragmentEdge`) with precondition,
+  transition function, emitted micro-ops, bytes/cycles/clobber from CPU opcode tables
+- Goal: `FragmentGoal` derived from typed signature (`Assignment`, `ConditionalJump`, ...)
+- Policy: `FragmentGraphPolicy` gates edge expansion (protected registers/carry constraints)
+
+#### Migration checklist
+
+- [x] Add core unified graph model: `ValueSlot`, `CarryState`, `MachineState`
+- [x] Add unified solver core: `FragmentEdge`, `FragmentEdgeProvider`, `FragmentAStarSolver`, `FragmentSolution`
+- [x] Add goal model for current scope: `FragmentGoal.byteAssign()` and `FragmentGoal.byteAlu()`
+- [x] Add targeted tests for unified solver (`TestFragmentAStarSolver`)
+- [x] Wire byte-assign generation to unified solver (`generateByteAssignBodyViaGraph()`)
+- [ ] Expand goal builder + edge provider for compare/branch, shifts, and multi-byte operations
+- [ ] Route all assignment/jump generation through a single `FragmentAStarSolver` entrypoint
+- [ ] Remove specialized per-phase graph solvers once parity is reached
+
+Current adoption level: Phase 1 (byte-assign) is now emitted by unified graph
+solver wiring; Phase 2+ still uses the staged micro-op builders pending migration.
 
 ### Phase 2: Byte ALU Operations
 

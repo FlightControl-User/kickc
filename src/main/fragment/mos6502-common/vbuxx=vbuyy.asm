@@ -1,2 +1,2 @@
-sty $ff
-ldx $ff
+tya
+tax

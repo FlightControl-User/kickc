@@ -1,7 +1,6 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
 import dk.camelot64.cpufamily6502.CpuClobber;
-import dk.camelot64.kickc.fragment.microop.MicroOpFeatureFlag;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -39,7 +38,7 @@ public final class ByteAssignAStarSolver {
 
     public ByteAssignGraphTrace explain(ByteAssignGraphProblem problem) {
         ByteAssignGraphSolution chosen = solve(problem);
-        if (!MicroOpFeatureFlag.isExplainEnabled() || chosen == null) {
+        if (chosen == null) {
             return new ByteAssignGraphTrace(chosen, Collections.emptyList());
         }
         return new ByteAssignGraphTrace(chosen, alternatives(problem, chosen));

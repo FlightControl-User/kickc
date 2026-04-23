@@ -16,10 +16,10 @@ import dk.camelot64.kickc.model.operators.OperatorBinary;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.operators.Operators;
 
-import dk.camelot64.kickc.fragment.synthesis.graph.ByteAssignAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.ByteAssignGraphEdgeProvider;
-import dk.camelot64.kickc.fragment.synthesis.graph.ByteAssignGraphProblem;
-import dk.camelot64.kickc.fragment.synthesis.graph.ByteAssignGraphSolution;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentSolution;
 import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
 import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSetFactory;
 
@@ -2940,7 +2940,7 @@ public class AsmFragmentTableGenerator {
         ResourceNode targetNode = toResourceNode(dstLoc);
         if (sourceNode == null || targetNode == null) return null;
 
-        ByteAssignGraphProblem problem = new ByteAssignGraphProblem(
+        FragmentGoal goal = FragmentGoal.byteAssign(
                 sourceNode,
                 sourceNode == ResourceNode.M || sourceNode == ResourceNode.C ? srcBinding : null,
                 targetNode,
@@ -2948,7 +2948,7 @@ public class AsmFragmentTableGenerator {
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
 
-        ByteAssignGraphSolution solution = new ByteAssignAStarSolver().solve(problem);
+        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
         if (solution == null) return null;
         return cpuTarget.lowerAll(solution.sequence()).toAsmBody();
     }
@@ -3926,7 +3926,11 @@ public class AsmFragmentTableGenerator {
             cA = true;
         }
 
-        // X↔Y transfer via temp: only target register clobbered (already set above)
+        // X↔Y transfers route via A on 6502 (TYA+TAX / TXA+TAY), so A is also clobbered.
+        if ((dstLoc == AsmFragmentGeneratorLocation.REG_X && srcLoc == AsmFragmentGeneratorLocation.REG_Y)
+                || (dstLoc == AsmFragmentGeneratorLocation.REG_Y && srcLoc == AsmFragmentGeneratorLocation.REG_X)) {
+            cA = true;
+        }
 
         return new AsmFragmentClobber(cA, cX, cY, cZ);
     }

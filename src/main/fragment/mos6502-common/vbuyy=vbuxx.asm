@@ -1,2 +1,2 @@
-stx $ff
-ldy $ff
+txa
+tay
