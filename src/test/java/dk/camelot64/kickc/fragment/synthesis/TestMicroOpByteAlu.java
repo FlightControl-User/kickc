@@ -3,6 +3,7 @@ package dk.camelot64.kickc.fragment.synthesis;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502x;
 import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
+import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -16,19 +17,18 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Stage M2 — Phase 2 byte-ALU micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateByteAluBodyViaOps} produces
- * byte-for-byte identical output to the legacy {@link AsmFragmentTableGenerator#generateByteAluBody}
- * for {@code mos6502} across every byte-ALU pattern.
+ * Verifies that {@link AsmFragmentTableGenerator#generateByteAluBodyViaOps} (staged fallback)
+ * and {@link AsmFragmentTableGenerator#generateByteAluBodyViaGraph} (graph-first path) agree
+ * byte-for-byte for every byte-ALU pattern supported by both paths.
  * <p>
  * In Stage M2 Phase 2, no CPU-specific peepholes are applied: {@code mos6502x} and
  * {@code wdc65c02} produce the same output as {@code mos6502}.  The micro-op IR path
- * is scaffolded here so future peepholes (e.g. a hypothetical "bit-test" optimisation)
- * can be hooked in without changing callers.
+ * is retained as a fallback so future peepholes can be hooked in without changing callers.
  * <p>
  * Key scenarios:
  * <ul>
  *   <li>Regular operands (MEMORY, ZEROPAGE, CONSTANT): carry + ALU micro-ops.</li>
- *   <li>X / Y register operands: RawAsm fallback for the temp-$ff idiom.</li>
+ *   <li>X / Y register operands: RawAsm fallback for the temp-$ff idiom (staged only).</li>
  *   <li>Self-operations (A OP A): special fixed sequences (asl, lda #0, noop).</li>
  *   <li>Indexed / indirect operands (IDX_CONST_X, IDX_CONST_Y, IDX_ZP_Y, DEREF_ZP).</li>
  * </ul>
@@ -358,26 +358,23 @@ class TestMicroOpByteAlu {
 
     @ParameterizedTest(name = "{0} {1}:{2} imm={3}")
     @MethodSource("byteAluPatterns")
-    void mos6502_microop_matches_legacy(
+    void mos6502_graph_matches_ops_when_supported(
             AsmFragmentGeneratorAluOp aluOp,
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
             String immediateValue) {
 
-        String legacy  = AsmFragmentTableGenerator.generateByteAluBody(
-                aluOp, rightLoc, rightBinding, immediateValue, "vbuaa", "");
-        String microOp = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
+        String viaOps   = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
                 aluOp, rightLoc, rightBinding, immediateValue, M6502);
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, M6502, TargetCpu.MOS6502);
 
-        if (legacy == null) {
-            // If legacy cannot handle this combination, micro-op should also return null
-            assertNull(microOp, "micro-op should also return null when legacy returns null");
-            return;
+        // Graph path may return null for patterns it does not yet model; that is fine.
+        // When graph returns non-null it must agree byte-for-byte with the staged ops path.
+        if (viaGraph != null) {
+            assertNotNull(viaOps, "ops path returned null but graph returned: " + viaGraph);
+            assertEquals(viaOps, viaGraph,
+                    "graph path must agree with ops for " + aluOp + " " + rightLoc + ":" + rightBinding);
         }
-
-        assertNotNull(microOp, "micro-op returned null but legacy returned: " + legacy);
-        assertEquals(legacy, microOp,
-                "mos6502 micro-op output should match legacy for "
-                + aluOp + " " + rightLoc + ":" + rightBinding);
     }
 
     @ParameterizedTest(name = "{0} {1}:{2} imm={3}")

@@ -920,6 +920,53 @@ public class AsmFragmentTableGenerator {
     }
 
     // =====================================================================
+    // Phase 2: Byte ALU -- Graph-first path
+    // =====================================================================
+    /**
+     * Generate byte ALU body through unified fragment graph.
+     * Returns null for unsupported patterns so caller falls back to staged path.
+     */
+    static String generateByteAluBodyViaGraph(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentGeneratorLocation rightLoc, String rightBinding,
+            String immediateValue,
+            CpuTarget cpuTarget,
+            TargetCpu targetCpu) {
+        if (immediateValue != null) return null;
+        dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode rightNode;
+        switch (rightLoc) {
+            case REG_A:    rightNode = dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.A; break;
+            case REG_X:    rightNode = dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.X; break;
+            case REG_Y:    rightNode = dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.Y; break;
+            case MEMORY:
+            case ZEROPAGE: rightNode = dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.M; break;
+            case CONSTANT: rightNode = dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.C; break;
+            default:       return null;
+        }
+        if ((rightNode == dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.M
+                || rightNode == dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.C)
+                && (rightBinding == null || rightBinding.isEmpty())) return null;
+        dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp;
+        switch (aluOp) {
+            case PLUS:  graphAluOp = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.PLUS;  break;
+            case MINUS: graphAluOp = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.MINUS; break;
+            case BAND:  graphAluOp = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.AND;   break;
+            case BOR:   graphAluOp = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.OR;    break;
+            case BXOR:  graphAluOp = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.XOR;   break;
+            default:    return null;
+        }
+        String rBinding = (rightNode == dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.M
+                        || rightNode == dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode.C)
+                ? rightBinding : null;
+        FragmentGoal goal = FragmentGoal.byteAlu(
+                ResourceNode.A, null, graphAluOp,
+                ResourceNode.A, null,
+                rightNode, rBinding,
+                ResourceSetFactory.from(targetCpu.getCpu65xx()), targetCpu.getCpu65xx());
+        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
+        if (solution == null) return null;
+        return cpuTarget.lowerAll(solution.sequence()).toAsmBody();
+    }    // =====================================================================
     // Phase 2: Byte ALU Operations
     // =====================================================================
 
@@ -993,12 +1040,14 @@ public class AsmFragmentTableGenerator {
         String rightName = (rightExpr instanceof AsmFragmentSignatureExpr.Variable)
                 ? ((AsmFragmentSignatureExpr.Variable) rightExpr).getName() : "";
 
-        String body;
-        // Stage M2 Phase 2: micro-op path — identical output for all three targets in this phase.
-        // CPU-specific peepholes (ANC/ALR for mos6502x, BIT#imm/TRB/TSB for wdc65c02) are deferred.
-        // See [FRAG-MICROOP-PHASE-REWORK] Phase 2 and [FRAG-MICROOP-CPU-OPTIMS-P2].
-        body = generateByteAluBodyViaOps(aluOp, rightOperand.location, rightOperand.binding,
-                rightOperand.immediateValue, CpuTargetRegistry.of(targetCpu));
+        // Graph-first Phase 2: try unified FragmentAStarSolver before staged fallback.
+        CpuTarget cpuTarget = CpuTargetRegistry.of(targetCpu);
+        String body = generateByteAluBodyViaGraph(aluOp, rightOperand.location, rightOperand.binding,
+                rightOperand.immediateValue, cpuTarget, targetCpu);
+        if (body == null) {
+            body = generateByteAluBodyViaOps(aluOp, rightOperand.location, rightOperand.binding,
+                    rightOperand.immediateValue, cpuTarget);
+        }
         if (body == null) return null;
 
         return new AsmFragmentTemplate(sigName, body, targetCpu);
@@ -1105,90 +1154,6 @@ public class AsmFragmentTableGenerator {
         return null;
     }
 
-    /**
-     * Generate the ASM body for: A = A OP src.
-     *
-     * @param aluOp        The ALU operation
-     * @param srcLoc       The right operand location
-     * @param srcBinding   The right operand binding (e.g. "c1", "m1"), null for registers
-     * @param immediateValue For literal numbers (e.g. "1", "2"), the raw value; null otherwise
-     * @param leftName       The left operand name (for self-op detection)
-     * @param rightName      The right operand name (for self-op detection)
-     * @return The ASM body string, or null if unsupported
-     */
-    /**
-     * Generate the ASM body for: A = A OP src.
-     *
-     * @param aluOp          The ALU operation
-     * @param srcLoc         The right operand location
-     * @param srcBinding     The right operand binding (e.g. "c1", "m1"), null for registers
-     * @param immediateValue For literal numbers (e.g. "1", "2"), the raw value; null otherwise
-     * @param leftName       The left operand name (for self-op detection)
-     * @param rightName      The right operand name (for self-op detection)
-     * @return The ASM body string, or null if unsupported
-     */
-    static String generateByteAluBody(
-            AsmFragmentGeneratorAluOp aluOp,
-            AsmFragmentGeneratorLocation srcLoc, String srcBinding,
-            String immediateValue,
-            String leftName, String rightName) {
-
-        // --- Special case: A OP A (self-operations) ---
-        if (srcLoc == AsmFragmentGeneratorLocation.REG_A) {
-            return generateSelfAluBody(aluOp);
-        }
-
-        // --- Handle literal number operand (e.g. _plus_1, _minus_2) ---
-        if (immediateValue != null && srcLoc == AsmFragmentGeneratorLocation.CONSTANT) {
-            String aluInstr = aluOp.getInstruction() + " #" + immediateValue;
-            String carrySetup = aluOp.getCarrySetup();
-            if (carrySetup != null) {
-                return carrySetup + "\n" + aluInstr;
-            } else {
-                return aluInstr;
-            }
-        }
-
-        // --- Normal case: build instruction sequence ---
-        // 1. Register temp store (stx $ff / sty $ff) if needed
-        String regTempStore = AsmFragmentGeneratorAluOp.getRegTempStore(srcLoc);
-        // 2. Carry setup (clc / sec) if needed
-        String carrySetup = aluOp.getCarrySetup();
-        // 3. ALU instruction
-        String aluInstr = aluOp.formatInstruction(srcLoc, srcBinding);
-        if (aluInstr == null) return null;
-
-        StringBuilder sb = new StringBuilder();
-        if (regTempStore != null) {
-            sb.append(regTempStore).append("\n");
-        }
-        if (carrySetup != null) {
-            sb.append(carrySetup).append("\n");
-        }
-        sb.append(aluInstr);
-        return sb.toString();
-    }
-
-    /**
-     * Handle special self-operations: A OP A.
-     * <ul>
-     *   <li>A + A → asl (shift left = multiply by 2)</li>
-     *   <li>A - A → lda #0 (subtract self = zero)</li>
-     *   <li>A & A → no-op (AND with self = identity)</li>
-     *   <li>A | A → no-op (OR with self = identity)</li>
-     *   <li>A ^ A → lda #0 (XOR with self = zero)</li>
-     * </ul>
-     */
-    private static String generateSelfAluBody(AsmFragmentGeneratorAluOp aluOp) {
-        switch (aluOp) {
-            case PLUS: return "asl";
-            case MINUS: return "lda #0";
-            case BAND: return "";
-            case BOR: return "";
-            case BXOR: return "lda #0";
-            default: return null;
-        }
-    }
 
     /**
      * Check if a location is valid as an ALU right-hand operand.
@@ -1213,8 +1178,6 @@ public class AsmFragmentTableGenerator {
                 return false;
         }
     }
-
-    // =====================================================================
     // Phase 2: Byte ALU — Micro-Op-based path (Stage M2)
     // =====================================================================
 

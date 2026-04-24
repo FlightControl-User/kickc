@@ -866,7 +866,7 @@ Extended `ByteAssignGraphPolicy` to enforce clobber constraints during graph exp
 Tests validate that A* respects register-protection policies:
 
 - **Unconstrained** (default policy): X↔Y routes via A (2 ops: transfer×2)
-- **A-protected**: X↔Y routes via temp $ff (2 ops: store + load)
+- **A-protected**: X↔Y routes via temp $ff (4 ops: store + load)
 
 This demonstrates the architecture: **path choice is driven by policy, not just cost**.
 Old `.asm` files used $ff paths due to legacy constraints or older generator logic;
