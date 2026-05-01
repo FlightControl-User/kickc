@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  *   <li>Cross-pointer mem-mem RMW — hand-tuned per-file ZP slot ordering.</li>
  *   <li>Same-pointer different-index with {@code vbuc1} idx — Y-prep ordering variant.</li>
  *   <li>Nested {@code derefidx_(…)} patterns — Phase 20.</li>
- *   <li>Conditional-jump Phase 3 uses of Phase 7 operands.</li>
+ *   <li>Conditional-jump byte-compare uses of Phase 7 operands.</li>
  * </ul>
  *
  * See [FRAG-VALIDATION] Phase 7 and {@code manual/optimizations/phase7-inventory.md}.

@@ -16,10 +16,18 @@ import java.util.Set;
  * <ul>
  *   <li>{@link #byteAssign} – Phase 1 data-move: {@code dst = src}</li>
  *   <li>{@link #byteAlu}    – Phase 2 byte ALU:   {@code dst = left OP right}</li>
+ *   <li>{@link #multiByteAssign} – Phase 5a wide copy / truncate / zero-extend</li>
  * </ul>
  */
 public final class FragmentGoal {
 
+    public enum Kind {
+        BYTE_ASSIGN,
+        BYTE_ALU,
+        MULTI_BYTE_ASSIGN
+    }
+
+    private final Kind kind;
     private final MachineState startState;
     private final MachineState goalState;
     /** binding-name → true if zero-page, false if absolute/constant */
@@ -27,8 +35,9 @@ public final class FragmentGoal {
     private final ResourceSet resources;
     private final Cpu65xx cpu;
 
-    private FragmentGoal(MachineState startState, MachineState goalState,
+    private FragmentGoal(Kind kind, MachineState startState, MachineState goalState,
                          Map<String, Boolean> bindings, ResourceSet resources, Cpu65xx cpu) {
+        this.kind = kind;
         this.startState = startState;
         this.goalState  = goalState;
         this.bindings   = Collections.unmodifiableMap(new LinkedHashMap<>(bindings));
@@ -40,6 +49,7 @@ public final class FragmentGoal {
     // Accessors
     // ------------------------------------------------------------------
 
+    public Kind kind()               { return kind; }
     public MachineState startState() { return startState; }
     public MachineState goalState()  { return goalState; }
     /** All named bindings and their ZP flag. Constant bindings start with {@code 'c'}. */
@@ -110,7 +120,53 @@ public final class FragmentGoal {
         if (dstBinding != null && !dstBinding.equals(srcBinding))
             bindingMap.put(dstBinding, dstBinding.charAt(0) == 'z');
 
-        return new FragmentGoal(start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+    }
+
+    // ------------------------------------------------------------------
+    // Factory: multi-byte assign   dst[0..N-1] = src[0..M-1]
+    // ------------------------------------------------------------------
+
+    /**
+     * Creates a goal for a flat multi-byte assignment (Phase 5a).
+     *
+     * <p>The copy is expressed as a single wide goal over byte-offset bindings so the
+     * unified A* solver can optimise the whole fragment at once.
+     */
+    public static FragmentGoal multiByteAssign(
+            String dstBinding, boolean dstZp, int dstWidth,
+            String srcBinding, boolean srcZp, boolean srcConst, int srcWidth,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        MachineState goal = MachineState.empty();
+        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+
+        int copyWidth = Math.min(dstWidth, srcWidth);
+        for (int i = 0; i < copyWidth; i++) {
+            String srcByteBinding = FragmentEdgeProvider.bindByteOffset(srcBinding, i);
+            String dstByteBinding = FragmentEdgeProvider.bindByteOffset(dstBinding, i);
+            ValueSlot srcValue = new ValueSlot.Binding(srcByteBinding);
+
+            start = start.withMem(srcByteBinding, srcValue);
+            goal = goal.withMem(dstByteBinding, srcValue);
+
+            bindingMap.put(srcByteBinding, srcConst ? false : srcZp);
+            bindingMap.put(dstByteBinding, dstZp);
+        }
+
+        if (dstWidth > srcWidth) {
+            ValueSlot zero = new ValueSlot.Binding("0");
+            start = start.withMem("0", zero);
+            bindingMap.put("0", false);
+            for (int i = copyWidth; i < dstWidth; i++) {
+                String dstByteBinding = FragmentEdgeProvider.bindByteOffset(dstBinding, i);
+                goal = goal.withMem(dstByteBinding, zero);
+                bindingMap.put(dstByteBinding, dstZp);
+            }
+        }
+
+        return new FragmentGoal(Kind.MULTI_BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
     }
 
     // ------------------------------------------------------------------
@@ -142,7 +198,7 @@ public final class FragmentGoal {
 
         ValueSlot leftValue  = slotFor(leftNode,  leftBinding);
         ValueSlot rightValue = slotFor(rightNode, rightBinding);
-        ValueSlot resultValue = new ValueSlot.Result(aluOp, leftValue, rightValue);
+        ValueSlot resultValue = normalizeResult(aluOp, leftValue, rightValue);
 
         // Start state: encode what resources hold the source values
         MachineState start = MachineState.empty();
@@ -162,13 +218,45 @@ public final class FragmentGoal {
         if (rightBinding != null) bindingMap.put(rightBinding, rightBinding.charAt(0) == 'z');
         if (dstBinding   != null && !bindingMap.containsKey(dstBinding))
             bindingMap.put(dstBinding, dstBinding.charAt(0) == 'z');
+        // Self-op normalization may produce a "0" goal binding (MINUS/XOR self-op → lda #0)
+        if (resultValue instanceof ValueSlot.Binding && ((ValueSlot.Binding) resultValue).name().equals("0")) {
+            bindingMap.put("0", false);
+            // Also seed the start state so getMem("0") returns Binding("0") rather than UNKNOWN.
+            // Without this, the load-immediate edge "lda #0" sets A=UNKNOWN and the goal
+            // A=Binding("0") can never be reached, causing the A* solver to loop forever.
+            start = start.withMem("0", new ValueSlot.Binding("0"));
+        }
 
-        return new FragmentGoal(start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
     }
 
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
+
+    /**
+     * Algebraically normalizes a self-operation result so A* can solve it without
+     * needing to understand semantic equivalence at goal-match time.
+     * <ul>
+     *   <li>PLUS(v, v)  → Result(PLUS, v, v)  — kept; solved by the {@code asl acc} edge.</li>
+     *   <li>BAND(v, v)  → v                    — idempotent; start state already satisfies goal.</li>
+     *   <li>BOR(v, v)   → v                    — idempotent; start state already satisfies goal.</li>
+     *   <li>MINUS(v, v) → Binding("0")         — always zero; solved by {@code lda #0}.</li>
+     *   <li>XOR(v, v)   → Binding("0")         — always zero; solved by {@code lda #0}.</li>
+     * </ul>
+     */
+    private static ValueSlot normalizeResult(AluOp op, ValueSlot left, ValueSlot right) {
+        if (left.equals(right)) {
+            switch (op) {
+                case AND: return left;           // A & A == A  (no-op)
+                case OR:  return left;           // A | A == A  (no-op)
+                case MINUS: return new ValueSlot.Binding("0"); // A - A == 0
+                case XOR:   return new ValueSlot.Binding("0"); // A ^ A == 0
+                default: break; // PLUS -> keep as Result (solved by asl acc)
+            }
+        }
+        return new ValueSlot.Result(op, left, right);
+    }
 
     private static ValueSlot slotFor(ResourceNode node, String binding) {
         if (node == ResourceNode.M || node == ResourceNode.C) {
@@ -190,6 +278,6 @@ public final class FragmentGoal {
 
     @Override
     public String toString() {
-        return "FragmentGoal{start=" + startState + ", goal=" + goalState + ", bindings=" + bindings + "}";
+        return "FragmentGoal{kind=" + kind + ", start=" + startState + ", goal=" + goalState + ", bindings=" + bindings + "}";
     }
 }

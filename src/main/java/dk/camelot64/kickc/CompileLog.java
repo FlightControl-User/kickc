@@ -25,6 +25,11 @@ public class CompileLog {
    private boolean verboseFragmentLog = false;
 
    /**
+    * Should the A* fragment solver emit step-by-step trace output.
+    */
+   private boolean verboseAStarSolver = false;
+
+   /**
     * Should ASM optimization be verbose.
     */
    private boolean verboseAsmOptimize = false;
@@ -305,6 +310,22 @@ public class CompileLog {
 
    public CompileLog verboseFragmentLog() {
       setVerboseFragmentLog(true);
+      return this;
+   }
+
+   public boolean isVerboseAStarSolver() {
+      return verboseAStarSolver;
+   }
+
+   public void setVerboseAStarSolver(boolean verboseAStarSolver) {
+      this.verboseAStarSolver = verboseAStarSolver;
+      // Wire directly to the static field on the solver.
+      dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver.verboseOut =
+            verboseAStarSolver ? System.err : null;
+   }
+
+   public CompileLog verboseAStarSolver() {
+      setVerboseAStarSolver(true);
       return this;
    }
 

@@ -77,6 +77,47 @@ public enum AsmFragmentGeneratorMultiByteType {
     }
 
     /**
+     * Get the byte width for any multi-byte LHS name, including pointer and quad-pointer types.
+     * <p>
+     * All pointer types ({@code p}/{@code q} prefix with a valid location suffix
+     * {@code m/z/c + digit}) are 2-byte values on the 6502 (16-bit address bus).
+     * This covers void-pointers ({@code pvo}, {@code qvo}), word pointers ({@code pwu},
+     * {@code pws}), dword pointers ({@code pdu}, {@code pds}), and any other KickC pointer
+     * type that does not have an explicit entry in this enum.
+     *
+     * @param varName The variable name from the fragment signature
+     * @return The byte width, or {@code null} if not a recognised multi-byte name
+     */
+    public static Integer getByteWidthForAnyName(String varName) {
+        if (varName == null || varName.length() < 2) return null;
+        // Value types (v prefix) — use the enum
+        AsmFragmentGeneratorMultiByteType t = fromVarName(varName);
+        if (t != null) return t.getByteWidth();
+        // Pointer / quad-pointer types (p/q prefix) are always 2-byte on 6502
+        char first = varName.charAt(0);
+        if (first == 'p' || first == 'q') {
+            AsmFragmentGeneratorLocation loc = AsmFragmentGeneratorLocation.fromSignatureVar(varName);
+            if (loc == AsmFragmentGeneratorLocation.MEMORY
+                    || loc == AsmFragmentGeneratorLocation.ZEROPAGE
+                    || loc == AsmFragmentGeneratorLocation.CONSTANT) {
+                return 2;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Returns {@code true} if the name represents any multi-byte type,
+     * including pointer types ({@code p}/{@code q} prefix).
+     *
+     * @param varName The variable name from the fragment signature
+     * @return true if the name represents a multi-byte value or pointer
+     */
+    public static boolean isAnyMultiByteVar(String varName) {
+        return getByteWidthForAnyName(varName) != null;
+    }
+
+    /**
      * Get the unsigned equivalent of this type.
      * For unsigned types, returns itself. For signed types, returns the matching unsigned type.
      *

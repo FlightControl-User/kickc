@@ -93,10 +93,10 @@ def classify(sig: str, directory: str) -> dict:
         if "_derefidx_" in rhs or "_deref_" in rhs:
             return _b("Phase 7", "Compare -> bool materialization on P7 loc",
                       "TestFragmentTableGeneratorByteCompare (partial)", None)
-        return _b("Phase 3", "Compare -> bool materialization", "TestFragmentTableGeneratorByteCompare (partial)", None)
+        return _b("Byte compare and predicate lowering", "Compare -> bool materialization", "TestFragmentTableGeneratorByteCompare (partial)", None)
 
     if lhs.startswith("vbo") and "_or_" in rhs:
-        return _b("Phase 2", "Byte ALU", "TestFragmentTableGeneratorByteAlu", None)
+        return _b("Byte ALU synthesis", "Byte ALU", "TestFragmentTableGeneratorByteAlu", None)
 
     if sig.endswith("_then_la1"):
         body = sig[:-len("_then_la1")]
@@ -109,7 +109,7 @@ def classify(sig: str, directory: str) -> dict:
                 return _b("Phase 7b", "Cond-jump on ptr-ptr operand", "(none -- TODO)", "TODO")
             return _b("Phase 7", "Cond-jump w/ indexed/indirect operand",
                       "TestFragmentTableGeneratorByteCompare (partial)", None)
-        return _b("Phase 3", "Byte compare/jump", "TestFragmentTableGeneratorByteCompare", None)
+        return _b("Byte compare and predicate lowering", "Byte compare/jump", "TestFragmentTableGeneratorByteCompare", None)
 
     if re.search(r"=_byte\d?_", sig) or re.search(r"=_word\d?_", sig) or "=_dword_" in sig \
        or "=_sword_" in sig or "=_sbyte_" in sig or "=_ptr_" in sig or "=_addr_" in sig:
@@ -185,12 +185,12 @@ def classify(sig: str, directory: str) -> dict:
     if any(op in sig for op in ("_plus_","_minus_","_band_","_bor_","_bxor_")):
         if w in ("word","tword","dword"):
             return _b("Phase 5b", "Multi-byte ALU", "TestFragmentTableGeneratorMultiByte", None)
-        return _b("Phase 2", "Byte ALU", "TestFragmentTableGeneratorByteAlu", None)
+        return _b("Byte ALU synthesis", "Byte ALU", "TestFragmentTableGeneratorByteAlu", None)
 
     if "=" in sig:
         if w in ("word","tword","dword"):
             return _b("Phase 5a", "Multi-byte assign", "TestFragmentTableGeneratorWord", None)
-        return _b("Phase 1", "Byte assign", "TestFragmentTableGeneratorByteAssign", None)
+        return _b("Byte assignment / data movement", "Byte assign", "TestFragmentTableGeneratorByteAssign", None)
 
     return _b("UNCLASSIFIED", "Unknown signature shape", "(needs review)", "TODO")
 
@@ -249,7 +249,7 @@ def main():
     a(f"**Total fragments analyzed: {total}** across {len(by_dir)} directories.")
     a("")
     a("This file maps every `.asm` fragment to:")
-    a("- the implementation **phase** of the table-driven fragment generator (`fragment.md` `[FRAG-PHASES]`),")
+    a("- the implementation **workstream / phase** of the table-driven fragment generator (`fragment.md` `[FRAG-PHASES]`),")
     a("- the **test class** that proves byte-exact equivalence with the disk fragment, and")
     a("- the **status** of the table generator on this fragment, derived from a literal call to")
     a("  `AsmFragmentTableGenerator.generate(parse(sig), MOS6502)` against the disk content.")
@@ -302,11 +302,11 @@ def main():
       f"**{by_status.get('PARSE_ERROR',0)}** |")
     a("")
 
-    a("## Summary — by phase")
+    a("## Summary — by workstream / phase")
     a("")
-    a("| Phase | Files | OK | NULL | MISMATCH | STAYS | TODO | PARSE_ERROR |")
+    a("| Workstream / phase | Files | OK | NULL | MISMATCH | STAYS | TODO | PARSE_ERROR |")
     a("|-------|------:|---:|-----:|---------:|------:|-----:|------------:|")
-    phase_order = ["Phase 1","Phase 2","Phase 3","Phase 4",
+    phase_order = ["Byte assignment / data movement","Byte ALU synthesis","Byte compare and predicate lowering","Phase 4",
                    "Phase 5a","Phase 5b","Phase 5c","Phase 5d","Phase 5e",
                    "Phase 6","Phase 7","Phase 7a","Phase 7b",
                    "STAYS","CPU-EXT","CACHE","UNCLASSIFIED"]
@@ -331,7 +331,7 @@ def main():
         groups = defaultdict(list)
         for s, d, c in mismatches:
             groups[(c["phase"], c["category"], d)].append(s)
-        a("### MISMATCH grouped by phase / category / directory")
+        a("### MISMATCH grouped by workstream / phase / category / directory")
         a("")
         a("| Phase | Category | Directory | Count |")
         a("|-------|----------|-----------|------:|")

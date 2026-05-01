@@ -3,6 +3,7 @@ package dk.camelot64.kickc.fragment.synthesis.graph;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -28,7 +29,7 @@ public final class MachineState {
         EnumMap<ResourceNode, ValueSlot> registerCopy = new EnumMap<>(ResourceNode.class);
         registerCopy.putAll(registers);
         this.registers = Collections.unmodifiableMap(registerCopy);
-        this.memSlots  = Collections.unmodifiableMap(new HashMap<>(memSlots));
+        this.memSlots  = Collections.unmodifiableMap(new LinkedHashMap<>(memSlots));
         this.carry     = carry;
     }
 
@@ -38,7 +39,7 @@ public final class MachineState {
 
     /** Creates an empty state: all registers unknown, carry unknown. */
     public static MachineState empty() {
-        return new MachineState(new EnumMap<>(ResourceNode.class), new HashMap<>(), CarryState.UNKNOWN);
+        return new MachineState(new EnumMap<>(ResourceNode.class), new LinkedHashMap<>(), CarryState.UNKNOWN);
     }
 
     // ------------------------------------------------------------------
@@ -55,6 +56,11 @@ public final class MachineState {
         return memSlots.getOrDefault(binding, ValueSlot.UNKNOWN);
     }
 
+    /** Returns the set of memory binding names currently tracked by this state. */
+    public java.util.Set<String> memSlotKeys() {
+        return Collections.unmodifiableSet(memSlots.keySet());
+    }
+
     /** Returns the carry state. */
     public CarryState carry() {
         return carry;
@@ -64,18 +70,30 @@ public final class MachineState {
     // Derived states
     // ------------------------------------------------------------------
 
-    /** Returns a new state with the given register set to the given slot. */
+    /** Returns a new state with the given register set to the given slot.
+     *  Setting a register to {@link ValueSlot#UNKNOWN} is equivalent to clearing it
+     *  (removes the entry), so semantically-identical states always compare equal. */
     public MachineState withRegister(ResourceNode reg, ValueSlot value) {
         Map<ResourceNode, ValueSlot> next = new EnumMap<>(ResourceNode.class);
         next.putAll(registers);
-        next.put(reg, value);
+        if (value instanceof ValueSlot.Unknown) {
+            next.remove(reg);
+        } else {
+            next.put(reg, value);
+        }
         return new MachineState(next, memSlots, carry);
     }
 
-    /** Returns a new state with the given memory binding set to the given slot. */
+    /** Returns a new state with the given memory binding set to the given slot.
+     *  Setting a binding to {@link ValueSlot#UNKNOWN} is equivalent to clearing it
+     *  (removes the entry), so semantically-identical states always compare equal. */
     public MachineState withMem(String binding, ValueSlot value) {
-        Map<String, ValueSlot> next = new HashMap<>(memSlots);
-        next.put(binding, value);
+        Map<String, ValueSlot> next = new LinkedHashMap<>(memSlots);
+        if (value instanceof ValueSlot.Unknown) {
+            next.remove(binding);
+        } else {
+            next.put(binding, value);
+        }
         return new MachineState(registers, next, carry);
     }
 
@@ -100,6 +118,22 @@ public final class MachineState {
             if (!getMem(entry.getKey()).matches(entry.getValue())) return false;
         }
         return carry.matches(goal.carry);
+    }
+
+    /**
+     * Returns the number of goal constraints this state already satisfies.
+     * Used as a tiebreaker in A*: states closer to the goal are preferred when
+     * byte costs are equal.
+     */
+    public int goalProgress(MachineState goal) {
+        int count = 0;
+        for (Map.Entry<ResourceNode, ValueSlot> entry : goal.registers.entrySet()) {
+            if (!(entry.getValue() instanceof ValueSlot.Unknown) && get(entry.getKey()).equals(entry.getValue())) count++;
+        }
+        for (Map.Entry<String, ValueSlot> entry : goal.memSlots.entrySet()) {
+            if (!(entry.getValue() instanceof ValueSlot.Unknown) && getMem(entry.getKey()).equals(entry.getValue())) count++;
+        }
+        return count;
     }
 
     // ------------------------------------------------------------------

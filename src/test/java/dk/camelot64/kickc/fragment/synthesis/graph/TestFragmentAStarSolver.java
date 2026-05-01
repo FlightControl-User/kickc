@@ -3,6 +3,8 @@ package dk.camelot64.kickc.fragment.synthesis.graph;
 import dk.camelot64.cpufamily6502.cpus.Cpu65CE02;
 import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
 import dk.camelot64.kickc.fragment.microop.Addr;
+import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
+import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import org.junit.jupiter.api.Test;
@@ -12,13 +14,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests for {@link FragmentAStarSolver} covering byte-assign (Phase 1) and byte-ALU (Phase 2)
+ * Tests for {@link FragmentAStarSolver} covering byte assignment / data movement and byte-ALU
  * fragment goals.
  */
 public class TestFragmentAStarSolver {
 
     // ===========================================================================
-    // Phase 1: byte-assign  (data movement)
+    // Byte assignment / data movement
     // ===========================================================================
 
     @Test
@@ -115,7 +117,7 @@ public class TestFragmentAStarSolver {
     }
 
     // ===========================================================================
-    // Phase 2: byte ALU  (A ← A OP right)
+    // Byte ALU synthesis (A ← A OP right)
     // ===========================================================================
 
     @Test
@@ -151,6 +153,42 @@ public class TestFragmentAStarSolver {
     }
 
     @Test
+    public void byteAlu_aaa_plus_const_insertsCLCandADCImm() {
+        FragmentSolution sol = solveAlu(AluOp.PLUS, ResourceNode.A, null, ResourceNode.C, "c1");
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Clc(),
+                new MicroOp.Adc(Addr.imm("#{c1}")));
+    }
+
+    @Test
+    public void byteAlu_aaa_minus_const_insertsSECandSBCImm() {
+        FragmentSolution sol = solveAlu(AluOp.MINUS, ResourceNode.A, null, ResourceNode.C, "c1");
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Sec(),
+                new MicroOp.Sbc(Addr.imm("#{c1}")));
+    }
+
+    @Test
+    public void byteAlu_aaa_plus_literal_insertsCLCandADCImm() {
+        FragmentSolution sol = solveAlu(AluOp.PLUS, ResourceNode.A, null, ResourceNode.C, "1");
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Clc(),
+                new MicroOp.Adc(Addr.imm("#1")));
+    }
+
+    @Test
+    public void byteAlu_aaa_minus_literal_insertsSECandSBCImm() {
+        FragmentSolution sol = solveAlu(AluOp.MINUS, ResourceNode.A, null, ResourceNode.C, "1");
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Sec(),
+                new MicroOp.Sbc(Addr.imm("#1")));
+    }
+
+    @Test
     public void byteAlu_aaa_or_mem_insertsORA() {
         FragmentSolution sol = solveAlu(AluOp.OR, ResourceNode.A, null, ResourceNode.M, "m1");
         assertNotNull(sol);
@@ -169,6 +207,101 @@ public class TestFragmentAStarSolver {
     }
 
     @Test
+    public void byteAlu_aaa_plus_x_usesScratchTemp() {
+        FragmentSolution sol = solveAlu(AluOp.PLUS, ResourceNode.A, null, ResourceNode.X, null);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.RawAsm("stx $ff"),
+                new MicroOp.Clc(),
+                new MicroOp.RawAsm("adc $ff"));
+    }
+
+    @Test
+    public void byteAlu_aaa_minus_y_usesScratchTemp() {
+        FragmentSolution sol = solveAlu(AluOp.MINUS, ResourceNode.A, null, ResourceNode.Y, null);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.RawAsm("sty $ff"),
+                new MicroOp.Sec(),
+                new MicroOp.RawAsm("sbc $ff"));
+    }
+
+    @Test
+    public void byteAlu_aaa_plus_idxConstX_insertsCLCandADCAbsX() {
+        FragmentSolution sol = solveAluSpecial(AluOp.PLUS, FragmentEdgeProvider.bindIdxConstX("c1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Clc(),
+                new MicroOp.Adc(new Addr.AbsIdxX("c1")));
+    }
+
+    @Test
+    public void byteAlu_aaa_minus_idxConstY_insertsSECandSBCAbsY() {
+        FragmentSolution sol = solveAluSpecial(AluOp.MINUS, FragmentEdgeProvider.bindIdxConstY("c1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Sec(),
+                new MicroOp.Sbc(new Addr.AbsIdxY("c1")));
+    }
+
+    @Test
+    public void byteAlu_aaa_and_idxZpY_insertsANDIndirectY() {
+        FragmentSolution sol = solveAluSpecial(AluOp.AND, FragmentEdgeProvider.bindIdxZpY("z1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.And(new Addr.ZpIndY("z1")));
+    }
+
+    @Test
+    public void byteAlu_aaa_or_idxZpX_usesScratchXtoYThenOraIndirectY() {
+        FragmentSolution sol = solveAluSpecial(AluOp.OR, FragmentEdgeProvider.bindIdxZpX("z1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.RawAsm("stx $ff"),
+                new MicroOp.RawAsm("ldy $ff"),
+                new MicroOp.Ora(new Addr.ZpIndY("z1")));
+    }
+
+    @Test
+    public void byteAlu_aaa_plus_derefZp_insertsLdy0ClcAndAdcIndirectY() {
+        FragmentSolution sol = solveAluSpecial(AluOp.PLUS, FragmentEdgeProvider.bindDerefZp("z1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.LoadImm(RegisterId.Y, "#0"),
+                new MicroOp.Clc(),
+                new MicroOp.Adc(new Addr.ZpIndY("z1")));
+    }
+
+    @Test
+    public void byteAlu_aaa_plus_derefMem_buildsScratchPtrThenClcThenAdc() {
+        FragmentSolution sol = solveAluSpecial(AluOp.PLUS, FragmentEdgeProvider.bindDerefMem("m1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
+                new MicroOp.RawAsm("sty $fe"),
+                new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
+                new MicroOp.RawAsm("sty $ff"),
+                new MicroOp.LoadImm(RegisterId.Y, "#0"),
+                new MicroOp.Clc(),
+                new MicroOp.Adc(new Addr.ZpIndYLit("$fe")));
+    }
+
+    @Test
+    public void byteAlu_aaa_minus_derefMemY_preservesYThenSecThenSbc() {
+        FragmentSolution sol = solveAluSpecial(AluOp.MINUS, FragmentEdgeProvider.bindDerefMemY("m1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.RawAsm("sty $fd"),
+                new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
+                new MicroOp.RawAsm("sty $fe"),
+                new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
+                new MicroOp.RawAsm("sty $ff"),
+                new MicroOp.RawAsm("ldy $fd"),
+                new MicroOp.Sec(),
+                new MicroOp.Sbc(new Addr.ZpIndYLit("$fe")));
+    }
+
+    @Test
     public void byteAlu_mem_equals_mem_plus_mem_fullSequence() {
         // vbum1 = vbum1 + vbum2  →  LDA {m1}; CLC; ADC {m2}; STA {m1}
         ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
@@ -180,14 +313,64 @@ public class TestFragmentAStarSolver {
                 resources, Cpu6502Official.INSTANCE);
         FragmentSolution sol = new FragmentAStarSolver().solve(goal);
         assertNotNull(sol);
-        List<MicroOp> ops = sol.sequence().getOps();
-        // Expected 4-op sequence
-        assertEquals(4, ops.size(), "expected LDA, CLC, ADC, STA");
-        boolean loadThenClc = ops.get(0) instanceof MicroOp.Load && ops.get(1).equals(new MicroOp.Clc());
-        boolean clcThenLoad = ops.get(0).equals(new MicroOp.Clc()) && ops.get(1) instanceof MicroOp.Load;
-        assertTrue(loadThenClc || clcThenLoad, "first two ops must be LDA/CLC in either order");
-        assertInstanceOf(MicroOp.Adc.class, ops.get(2), "op2 should be ADC");
-        assertInstanceOf(MicroOp.Store.class, ops.get(3), "op3 should be STA");
+        assertOps(sol,
+                new MicroOp.Load(RegisterId.A, Addr.abs("m1")),
+                new MicroOp.Clc(),
+                new MicroOp.Adc(Addr.abs("m2")),
+                new MicroOp.Store(RegisterId.A, Addr.abs("m1")));
+    }
+
+    @Test
+    public void byteAlu_mem_equals_mem_minus_mem_fullSequence() {
+        // vbum1 = vbum1 - vbum2  →  LDA {m1}; SEC; SBC {m2}; STA {m1}
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAlu(
+                ResourceNode.M, "m1",
+                AluOp.MINUS,
+                ResourceNode.M, "m1",
+                ResourceNode.M, "m2",
+                resources, Cpu6502Official.INSTANCE);
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Load(RegisterId.A, Addr.abs("m1")),
+                new MicroOp.Sec(),
+                new MicroOp.Sbc(Addr.abs("m2")),
+                new MicroOp.Store(RegisterId.A, Addr.abs("m1")));
+    }
+
+    // ===========================================================================
+    // Phase 5a: multi-byte assignment via the unified solver
+    // ===========================================================================
+
+    @Test
+    public void multiByteAssign_wordToDword_sharesSingleZeroLoadOn6502() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.multiByteAssign(
+                "m1", false, 4,
+                "m2", false, false, 2,
+                resources, Cpu6502Official.INSTANCE);
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        assertNotNull(sol);
+        String asm = CpuTargetMos6502.INSTANCE.lowerAll(sol.sequence()).toAsmBody();
+        assertEquals(
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\nlda #0\nsta {m1}+2\nsta {m1}+3",
+                asm);
+    }
+
+    @Test
+    public void multiByteAssign_wordToDword_usesStoreZeroOn65c02() {
+        ResourceSet resources = ResourceSetFactory.from(dk.camelot64.cpufamily6502.cpus.Cpu65C02.INSTANCE);
+        FragmentGoal goal = FragmentGoal.multiByteAssign(
+                "m1", false, 4,
+                "m2", false, false, 2,
+                resources, dk.camelot64.cpufamily6502.cpus.Cpu65C02.INSTANCE);
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        assertNotNull(sol);
+        String asm = CpuTargetWdc65c02.INSTANCE.lowerAll(sol.sequence()).toAsmBody();
+        assertEquals(
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\nstz {m1}+2\nstz {m1}+3",
+                asm);
     }
 
     // ===========================================================================
@@ -218,6 +401,17 @@ public class TestFragmentAStarSolver {
                 op,
                 leftNode, leftBinding,
                 rightNode, rightBinding,
+                resources, Cpu6502Official.INSTANCE);
+        return new FragmentAStarSolver().solve(goal);
+    }
+
+    private static FragmentSolution solveAluSpecial(AluOp op, String encodedBinding) {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAlu(
+                ResourceNode.A, null,
+                op,
+                ResourceNode.A, null,
+                ResourceNode.M, encodedBinding,
                 resources, Cpu6502Official.INSTANCE);
         return new FragmentAStarSolver().solve(goal);
     }

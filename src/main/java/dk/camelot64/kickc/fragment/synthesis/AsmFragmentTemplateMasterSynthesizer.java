@@ -16,8 +16,6 @@ public class AsmFragmentTemplateMasterSynthesizer {
    private final Path cacheFragmentFolder;
    /** Fragment base folder. */
    private final Path baseFragmentFolder;
-   /** Use the fragment synthesis cache */
-   private boolean useFragmentCache;
    /** Compile Log. */
    private CompileLog log;
 

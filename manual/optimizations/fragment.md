@@ -1,29 +1,101 @@
-# Fragment Generator — Table-Driven ASM Fragment Generation
+﻿# Fragment Generator — Table-Driven ASM Fragment Generation
+
+This file documents the implementation of the new fragment generator system.
+The fragment synthesizer is a key component of the code generation pipeline: it produces the final assembly instructions for each fragment, based on the fragment's signature and the target CPU's capabilities. The new table-driven design replaces the existing hand-written `.asm` files and regex synthesis rules with a structured, data-driven approach that encodes the mapping from fragment signatures to assembly instructions in a set of tables.
+The fragment solver is implemented using an A* graph solver.
+The graph is built using micro-op nodes derived from the fragment signature and the tables, and the A* solver finds the optimal path through this graph to produce the final assembly sequence.
+There are no fallback scenarios allowed.
+The .asm files of the legacy code are for documentation only. Because these were manually created, there can be mistakes in those .asm file.
+In case you're not sure if an .asm file is correct, you ask, during your analysis.
+
+Test coverage should be as complete as possible, almost every variation should be tested.
 
 ## Status Overview
 
-> Last updated: 2026-04-21. This is the authoritative phase-status table; it
+> Last updated: 2026-04-27. This is the authoritative phase-status table; it
 > is updated as each phase lands.
 
-| Phase | Title                                                  | Status | Coverage / scope (one line) |
-|------:|--------------------------------------------------------|:------:|------|
-| 1     | Table infrastructure & byte assignment                 | OK | All byte load/store/move; Stage M2 micro-op path wired. |
-| 2     | Byte ALU (`_plus_`/`_minus_`/`_band_`/`_bor_`/`_bxor_`)| WIP | Legacy + micro-op parity reached for mos6502; CPU peepholes pending. |
-| 3     | Byte comparisons & conditional jumps                   | WIP | 39 patterns parity; `wdc65c02` `bra` for unconditional GE 0. |
-| 4     | Shifts, inc/dec, unary                                 | WIP | 61/66 byte `.asm` matched; nested-deref/word-ptr deferred to P5/P7. |
-| 4.5   | tword fragment infrastructure                          | OK | Enums + grammar updated; 3-byte width supported throughout P5. |
-| 5a    | Multi-byte assignment (word/tword/dword)               | OK | All same-width / zero-extend / truncation cases. |
-| 5b    | Multi-byte ALU (carry-chain + bitwise)                 | WIP | Stage M2 wired; identical output across CPUs at this phase. |
-| 5c    | Multi-byte shifts (left/right unsigned + RIGHT_SIGNED) | WIP | Stage M2 wired; native equivalents on other CPUs none. |
-| 5d    | Multi-byte inc/dec (Z-flag carry chain)                | WIP | Stage M2 wired; INW/DEW deferred to 65CE02. |
-| 5e    | Multi-byte comparisons & zero-tests                    | WIP | EQ/NEQ/LT/GE wired; `wdc65c02` `bra` peephole pending. |
-| 6     | Type casts & byte/word extraction                      | WIP | Core byte/word/zero-/sign-widening complete; tword variants deferred. |
-| 7     | Indexed & indirect access patterns (single-byte)       | OK | 108/203 byte-exact via micro-op path; remaining 92 served by disk-fallback; 3 MISMATCH (1 known disk defect + 2 to fix). Items 1–4 landed. |
-| 7a    | Multi-byte (word/dword) pointer RMW & assign           | WIP | 362 fragments (`pwu*/pws*/pdu*/pds*_derefidx_*` and wide-var operands); 296 currently disk-fallback, 66 generated but MISMATCH. Carry-chain across pointer slots. |
-| 7b    | Nested `derefidx(...)` and pointer-of-pointer (`q*`)   | TODO | 122 fragments (`qbu/qwu/qvo` operands, `_derefidx_(...)` nested, `_deref_(_deref_...)`). Requires the recursive nested-pattern resolver. |
-| 8     | Retire redundant regex synthesis rules                 | TODO | Not started; pending Phase 7a closure. |
+| Workstream / phase | Title                                                   | Status | Coverage / scope (one line) |
+|--------------------|---------------------------------------------------------|:------:|------|
+| 1                  | Table infrastructure & byte assignment                  | OK | All byte load/store/move; Stage M2 micro-op path wired. |
+| 2                  | Byte ALU (`_plus_`/`_minus_`/`_band_`/`_bor_`/`_bxor_`) | OK | All 13 RHS addressing families graph-owned; self-op (A op A) solved via A*; 56/58 byte-exact, 2 skips are Phase 7b nested spillovers. |
+| 3                  | Byte comparisons & conditional jumps                    | OK | All 13 RHS families (A/X/Y/zp/abs/imm + all 7 indexed/indirect); `wdc65c02` `bra` for unconditional GE 0; legacy dead code deleted. |
+| 3a                 | Compare→bool materialisation                            | OK | `vboaa=vbuaa_OP_src` / `vboaa=vbsaa_OP_src` / `vboaa=vbuxx_OP_src` / `vboaa=vbuyy_OP_src`; evaluates comparison and writes a 0/1 byte into A. |
+| 4                  | Shifts, inc/dec, unary                                  | OK | 61/66 byte `.asm` matched; 5 remaining are nested-deref (3×Phase 7b) and word-ptr indexed shifts (2×Phase 7a) — all explicitly deferred. `wdc65c02` `INC A`/`DEC A` optimisation implemented; all other patterns identical across CPUs. |
+| 4.5                | tword fragment infrastructure                           | OK | Enums + grammar updated; 3-byte width supported throughout P5. |
+| 5a                 | Multi-byte assignment (word/tword/dword)                | OK | All same-width / zero-extend / truncation cases. |
+| 5b                 | Multi-byte ALU (carry-chain + bitwise)                  | WIP | Stage M2 wired; identical output across CPUs at this phase. |
+| 5c                 | Multi-byte shifts (left/right unsigned + RIGHT_SIGNED)  | WIP | Stage M2 wired; native equivalents on other CPUs none. |
+| 5d                 | Multi-byte inc/dec (Z-flag carry chain)                 | WIP | Stage M2 wired; INW/DEW deferred to 65CE02. |
+| 5e                 | Multi-byte comparisons & zero-tests                     | WIP | EQ/NEQ/LT/GE wired; `wdc65c02` `bra` peephole pending. |
+| 6                  | Type casts & byte/word extraction                       | WIP | Core byte/word/zero-/sign-widening complete; tword variants deferred. |
+| 7                  | Indexed & indirect access patterns (single-byte)        | OK | 108/203 byte-exact via graph path; remaining 92 awaiting micro-op implementation; 3 MISMATCH (1 known disk defect + 2 to fix). Items 1–4 landed. |
+| 7a                 | Multi-byte (word/dword) pointer RMW & assign            | WIP | 362 fragments (`pwu*/pws*/pdu*/pds*_derefidx_*` and wide-var operands); 296 awaiting micro-op implementation, 66 generated but MISMATCH. Carry-chain across pointer slots. |
+| 7b                 | Nested `derefidx(...)` and pointer-of-pointer (`q*`)    | TODO | 122 fragments (`qbu/qwu/qvo` operands, `_derefidx_(...)` nested, `_deref_(_deref_...)`). Requires the recursive nested-pattern resolver. |
+| 8                  | Retire redundant regex synthesis rules                  | TODO | Not started; pending Phase 7a closure. |
 
 Status legend: **OK** = complete, **WIP** = in progress, **TODO** = not started.
+
+### Addressing Mode Coverage by Phase
+
+Each column is a 6502 addressing mode (derived from `AsmFragmentGeneratorLocation`).
+Each cell shows whether that phase **is required to cover fragments that use that mode**.
+This is a **scope / requirement matrix**, not an implementation-status matrix.
+For Phase 2 the mode applies to the **RHS operand** (DST and LHS are always `A`).
+For Phases 3–6 (including 3a, 4.5) it applies to the operand / src location.
+
+Requirement policy used in this matrix: every operational phase (1, 2, 3, 3a,
+4, 5a–5e, 6, 7, 7a, 7b) must be able to cover all addressing-mode families.
+Under this policy, Phases 7 / 7a are not exclusive scope gates for indexed/
+indirect support; they are refinement milestones for lowering quality,
+normalization, and performance across those families.
+
+| Phase                           | `A` | `X` | `Y` | `zp` | `abs` | `#imm` | `abs,X` | `abs,Y` | `(zp->X)`† | `(zp),Y` | `(zp)` | `(abs)` | `(abs),Y` | nested‡ |
+|---------------------------------|:---:|:---:|:---:|:----:|:-----:|:------:|:-------:|:-------:|:----------:|:--------:|:------:|:-------:|:---------:|:-------:|
+| **1** Byte assign               |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **2** Byte ALU — RHS            |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **3** Byte cond-jump            |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **3a** Compare→bool             |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **4** Shift / inc / dec / unary |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **4.5** tword infrastructure    |  -  |  -  |  -  |  -   |   -   |   -    |    -    |    -    |     -      |    -     |   -    |    -    |     -     |    -    |
+| **5a** Multi-byte assign        |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **5b** Multi-byte ALU           |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **5c** Multi-byte shift         |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **5d** Multi-byte inc/dec       |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **5e** Multi-byte compare       |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **6** Type casts & extraction   |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **7** Indexed/indirect (byte)   |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **7a** Multi-byte indexed/indirect (non-nested) |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **7b** Nested / `q*` ptr        |  +  |  +  |  +  |  +   |   +   |   +    |    +    |    +    |     +      |    +     |   +    |    +    |     +     |    +    |
+| **8** Retire regex rules        |  -  |  -  |  -  |  -   |   -   |   -    |    -    |    -    |     -      |    -     |   -    |    -    |     -     |    -    |
+
+**Cell legend:** `+` required for that phase's documented scope, `-` not required for that phase's documented scope.
+
+**Column key:**
+
+| Column | `AsmFragmentGeneratorLocation` | Sig-fragment example | 6502 opcode form |
+|--------|-------------------------------|----------------------|-----------------|
+| `A` | `REG_A` | `vbuaa` | accumulator |
+| `X` | `REG_X` | `vbuxx` | X register |
+| `Y` | `REG_Y` | `vbuyy` | Y register |
+| `zp` | `ZEROPAGE` | `vbuz1` | zero-page direct |
+| `abs` | `MEMORY` | `vbum1` | absolute direct |
+| `#imm` | `CONSTANT` | `vbuc1` | immediate |
+| `abs,X` | `IDX_CONST_X` | `pbuc1_derefidx_vbuxx` | absolute indexed X |
+| `abs,Y` | `IDX_CONST_Y` | `pbuc1_derefidx_vbuyy` | absolute indexed Y |
+| `(zp->X)`† | `IDX_ZP_X` | `pbuz1_derefidx_vbuxx` | ZP-ptr + X (via `$ff` bridge) |
+| `(zp),Y` | `IDX_ZP_Y` | `pbuz1_derefidx_vbuyy` | ZP-ptr indirect indexed Y |
+| `(zp)` | `DEREF_ZP` | `_deref_pbuz1` | ZP-ptr indirect (Y=0) |
+| `(abs)` | `DEREF_MEM` | `_deref_pbum1` | abs-ptr copied to ZP, indirect |
+| `(abs),Y` | `DEREF_MEM_Y` | `pbum1_derefidx_vbuyy` | abs-ptr copied to ZP, indexed Y |
+| `nested` | — | `_derefidx_(derefidx(...))` | nested indirect / `q*` pointer-of-pointer |
+
+† `IDX_ZP_X`: the 6502 has no true `lda (zp,x)` indirect-X form usable here; instead
+  the X index is bridged via the `$ff` ZP scratch byte (`stx $ff; ldy $ff; lda (zp),y`).
+
+‡ `nested` = `_derefidx_(...)` with a nested operand, or pointer-of-pointer `q*` operands.
+  These require the recursive nested-pattern resolver (Phase 7b) and are out of scope for
+  all earlier phases.
 
 ### Where to Read What
 
@@ -32,14 +104,14 @@ Status legend: **OK** = complete, **WIP** = in progress, **TODO** = not started.
 | What this generator is and the overall goal | `[FRAG-GOAL]` |
 | How operands map to 6502 storage locations  | `[FRAG-ANALYSIS-LOCATIONS]` |
 | The categories of operations to generate    | `[FRAG-ANALYSIS-OPS]` |
-| The phased implementation plan + each phase | `[FRAG-PHASES]` |
+| The implementation roadmap + each workstream | `[FRAG-PHASES]` |
 | The micro-op IR architecture                | `[FRAG-MICROOP]` (in Addenda) |
 | Multi-byte table-design tables A-H          | `[FRAG-MULTIBYTE-TABLES]` (in Addenda) |
 | The tword type spec                         | `[FRAG-TWORD-TYPE]` (in Addenda) |
 | 6502 instruction-flag reference             | `[FRAG-6502-FLAGS]` (in Addenda) |
 | Test classes & validation strategy          | `[FRAG-VALIDATION]` |
 | Cross-cutting design notes                  | `[FRAG-FURTHER]` |
-| Detailed per-phase rich status & checklists | "Status Updates and Architecture Addenda" near the bottom of this file |
+| Detailed per-workstream rich status & checklists | "Status Updates and Architecture Addenda" near the bottom of this file |
 
 
 This document captures the analysis and phased implementation plan for a table-driven
@@ -64,8 +136,11 @@ existing `.asm` files and regex synthesis rules. The table encodes:
 - How comparisons map to flag-test/branch sequences.
 - How a CPU-target-neutral micro-op IR is lowered to per-target ASM (see `[FRAG-MICROOP]`).
 
-The existing `.asm` files and synthesis rules remain as a fallback; the table generator
-is introduced incrementally alongside them.
+The existing `.asm` files and regex synthesis rules remain in the codebase during the
+migration; the table generator is introduced incrementally (byte assignment / data movement,
+byte ALU synthesis, byte compare and predicate lowering, then phases 4–7) to replace them.
+Once all phases reach parity, regex rules will be removed and the system will use graph+A*
+synthesis exclusively for non-ISR fragments (see Phase 20).
 
 ---
 
@@ -136,8 +211,8 @@ Pattern: `vbuaa=vbuaa_OP_src`
 
 | Operation | 6502 instruction | Carry setup |
 |-----------|-----------------|-------------|
-| `_plus_` | `adc` | `clc` before |
-| `_minus_` | `sbc` | `sec` before |
+| `_plus_` | `adc` | `clc` immediately before `adc` |
+| `_minus_` | `sbc` | `sec` immediately before `sbc` |
 
 The operand `src` determines the addressing mode of `adc`/`sbc`:
 
@@ -157,9 +232,9 @@ Pattern: `vbuaa=vbuaa_OP_src`
 
 | Operation | 6502 instruction | Carry setup |
 |-----------|-----------------|-------------|
-| `_band_` | `and` | None |
-| `_bor_` | `ora` | None |
-| `_bxor_` | `eor` | None |
+| `_band_` | `and` | None (`and` is the full operation) |
+| `_bor_` | `ora` | None (`ora` is the full operation) |
+| `_bxor_` | `eor` | None (`eor` is the full operation) |
 
 Same addressing mode table as arithmetic (immediate, zeropage, absolute, indexed).
 
@@ -264,15 +339,15 @@ and whether the files will be **replaced** (generated by table) or **stay** (kep
 
 | Category | Phase | Files | Impact | Description |
 |----------|-------|------:|--------|-------------|
-| Cat 1: Load/Store/Move | Phase 1 | 357 | **Replaced** | `dst=src` assignments (reg←const, reg←reg, reg←mem, mem←reg, indexed stores/loads) |
-| Cat 2: Arithmetic | Phase 2 + 5 + 6 | 417 | **Replaced** | `_plus_` / `_minus_` (byte, word, dword; includes indexed operand variants) |
-| Cat 3: Bitwise | Phase 2 + 5 | 113 | **Replaced** | `_band_` / `_bor_` / `_bxor_` (byte, word; includes indexed operand variants) |
+| Cat 1: Load/Store/Move | Byte assignment / data movement | 357 | **Replaced** | `dst=src` assignments (reg←const, reg←reg, reg←mem, mem←reg, indexed stores/loads) |
+| Cat 2: Arithmetic | Byte ALU synthesis + 5 + 6 | 417 | **Replaced** | `_plus_` / `_minus_` (byte, word, dword; includes indexed operand variants) |
+| Cat 3: Bitwise | Byte ALU synthesis + 5 | 113 | **Replaced** | `_band_` / `_bor_` / `_bxor_` (byte, word; includes indexed operand variants) |
 | Cat 4: Shifts/Rotates | Phase 4 + 5 + 6 | 241 | **Replaced** | `_rol_N` / `_ror_N` (byte, word, dword; fixed and variable count) |
 | Cat 5: Inc/Dec | Phase 4 + 5 | 40 | **Replaced** | `=_inc_` / `=_dec_` (byte, word) |
 | Cat 6: Unary/Neg/Bnot | Phase 4 | 19 | **Replaced** | `=_neg_` / `=_bnot_` |
 | Cat 6: Type Casts | Phase 6 | 149 | **Replaced** | `_byte_`, `_byte0_`–`_byte3_`, `_word_`, `_sbyte_`, `_sword_`, `_ptr_`, `_addr_` |
 | Cat 6: Byte Insert | Phase 6 | 32 | **Replaced** | `setbyte0` / `setbyte1` — insert byte into word/pointer |
-| Cat 7: Compare/Branch | Phase 3 + 5 + 6 | 302 | **Replaced** | `*_then_la1` conditional jumps (byte, word, dword; signed/unsigned) |
+| Cat 7: Compare/Branch | Byte compare and predicate lowering + 5 + 6 | 302 | **Replaced** | `*_then_la1` conditional jumps (byte, word, dword; signed/unsigned) |
 | Cat 9: Calls/Stack | — | 102 | **Stays** | `call_*`, `_stackpull*`, `_stackpush*`, `_stackidx*` — calling conventions, stack ops |
 | Cat 9: ISR Entry/Exit | — | 20 | **Stays** | `isr_*_entry` / `isr_*_exit` — interrupt service routine prologues/epilogues |
 | Memcpy | — | 18 | **Stays** | `*memcpy*` — block memory copy fragments |
@@ -284,7 +359,7 @@ and whether the files will be **replaced** (generated by table) or **stay** (kep
 ### Impact on CPU-Extension Directories
 
 These directories contain CPU-specific overrides. They are **not targeted** by the
-initial (Phase 1–7) table generator, which covers only mos6502-common. They will
+initial roadmap (byte assignment / data movement, byte ALU synthesis, byte compare and predicate lowering, then phases 4–7), which covers only mos6502-common. They will
 **stay as-is** until the CPU-agnostic table architecture (Phase 20+) is extended to
 cover these CPU families.
 
@@ -481,7 +556,7 @@ Each CPU family defines its addressing modes as entries in `AddressingModeDef`:
 
 ### Initial Implementation: 6502 Only
 
-For Phase 1–7, we implement `CpuFragmentProfile6502` as concrete enums (the current
+For the current roadmap (byte assignment / data movement, byte ALU synthesis, byte compare and predicate lowering, then phases 4–7), we implement `CpuFragmentProfile6502` as concrete enums (the current
 plan). The interface abstraction is designed in but **not enforced** until a second
 CPU family is added. This avoids premature abstraction while keeping the door open.
 
@@ -596,7 +671,7 @@ The generator will also compute `AsmFragmentClobber` directly from the table dat
 | `CpuFragmentProfile.java` | Interface defining the table contract for any CPU |
 | `CpuFragmentProfile6502.java` | 6502 implementation (wraps the enums above) |
 
-These are **not created in Phase 1** — the enums are concrete 6502 classes first.
+These are **not created in the byte-assignment workstream** — the enums are concrete 6502 classes first.
 The interface is extracted when a second CPU family is added.
 
 ### Test Code (`src/test/java/dk/camelot64/kickc/fragment/`)
@@ -605,9 +680,9 @@ All fragment generator tests go in a **new `fragment` package** under the test t
 
 | File | Purpose |
 |------|---------|
-| `TestFragmentTableGeneratorByteAssign.java` | Phase 1: byte assignment equivalence tests |
-| `TestFragmentTableGeneratorByteAlu.java` | Phase 2: byte ALU equivalence tests |
-| `TestFragmentTableGeneratorByteCompare.java` | Phase 3: byte comparison equivalence tests |
+| `TestFragmentTableGeneratorByteAssign.java` | Byte assignment / data movement equivalence tests |
+| `TestFragmentTableGeneratorByteAlu.java` | Byte ALU synthesis equivalence tests |
+| `TestFragmentTableGeneratorByteCompare.java` | Byte compare and predicate lowering equivalence tests |
 | `TestFragmentTableGeneratorShiftUnary.java` | Phase 4: shift/inc/dec/unary equivalence tests |
 | `TestFragmentTableGeneratorWord.java` | Phase 5: word operation equivalence tests |
 | `TestFragmentTableGeneratorDword.java` | Phase 6: dword/cast equivalence tests |
@@ -679,27 +754,6 @@ The remaining ~57 rules handle type-level and slot-renumbering concerns that are
 orthogonal to code generation. These can be kept as-is, or optionally refactored
 into simpler pre-processing of the signature before table lookup.
 
-### New Synthesis Flow
-
-```
-Signature requested
-    │
-    ├─ 1. Table Generator: signature → AsmFragmentTemplate?
-    │     (covers ~80% of all signatures directly)
-    │
-    ├─ 2. If null: Orthogonal rewrites (slot renumber, signed→unsigned, ptr→word)
-    │     transform signature → simpler signature
-    │     → retry Table Generator on rewritten signature
-    │
-    ├─ 3. If still null: Load from .asm file on disk
-    │
-    └─ 4. If still null: Full regex synthesis graph (legacy fallback)
-```
-
-This means the expensive regex matching + graph exploration path is only used
-for edge cases the table generator doesn't cover yet. As phases are completed,
-the regex path handles fewer and fewer signatures.
-
 ---
 
 ## [FRAG-FALLBACK] Fallback Logic Reference Codes
@@ -715,15 +769,15 @@ tagged with a comment when the table generator phase that replaces it is complet
 
 | Code | Lines | Category | Replaced by |
 |------|-------|----------|-------------|
-| `[FRAG-FALLBACK-01]` | 284–348 | Register substitution (AA↔XX↔YY↔ZZ) | Phase 1 (Table 1 locations) |
-| `[FRAG-FALLBACK-02]` | 350–530 | Memory→Register (M→AA/XX/YY prefixes) | Phase 1 (Table 1 locations) |
+| `[FRAG-FALLBACK-01]` | 284–348 | Register substitution (AA↔XX↔YY↔ZZ) | Byte assignment / data movement (Table 1 locations) |
+| `[FRAG-FALLBACK-02]` | 350–530 | Memory→Register (M→AA/XX/YY prefixes) | Byte assignment / data movement (Table 1 locations) |
 | `[FRAG-FALLBACK-03]` | 530–640 | Deref→Register (_deref_ rewriting) | Phase 7 (Table 1 deref modes) |
-| `[FRAG-FALLBACK-04]` | 640–743 | Constant→Register (C→AA/XX/YY) | Phase 1 (Table 1 constants) |
-| `[FRAG-FALLBACK-05]` | 576–587 | Comparison operand swapping (gt↔lt) | Phase 3 (Table 4 both orderings) |
-| `[FRAG-FALLBACK-06]` | 590–592 | Commutative operand swapping | Phase 2 (Table 2 isCommutative) |
+| `[FRAG-FALLBACK-04]` | 640–743 | Constant→Register (C→AA/XX/YY) | Byte assignment / data movement (Table 1 constants) |
+| `[FRAG-FALLBACK-05]` | 576–587 | Comparison operand swapping (gt↔lt) | Byte compare and predicate lowering (Table 4 both orderings) |
+| `[FRAG-FALLBACK-06]` | 590–592 | Commutative operand swapping | Byte ALU synthesis (Table 2 isCommutative) |
 | `[FRAG-FALLBACK-07]` | 858–862 | Inc/Dec→plus/minus rewriting | Phase 4 (Table 7 inc/dec) |
 | `[FRAG-FALLBACK-08]` | 770–777 | Shift rewriting (_rol_N → ASL) | Phase 4 (Table 3 shift chains) |
-| `[FRAG-FALLBACK-09]` | 594–614 | Assignment LHS rewriting (xx=, yy=, z1=) | Phase 1 (Table 1 stores) |
+| `[FRAG-FALLBACK-09]` | 594–614 | Assignment LHS rewriting (xx=, yy=, z1=) | Byte assignment / data movement (Table 1 stores) |
 | `[FRAG-FALLBACK-10]` | 672–713 | Indexed deref LHS rewriting | Phase 7 (Table 1 indexed stores) |
 | `[FRAG-FALLBACK-11]` | 753–768 | Trailing deref RHS rewriting | Phase 7 (Table 1 indexed loads) |
 | `[FRAG-FALLBACK-12]` | 779–812 | Array indexing C,x/C,y rewriting | Phase 7 (Table 1 IDX_CONST_X/Y) |
@@ -743,9 +797,9 @@ tagged with a comment when the table generator phase that replaces it is complet
 
 | Code | Scope | Action |
 |------|-------|--------|
-| `[FRAG-ARCHIVE-01]` | Byte assignment .asm files | Archive after Phase 1 |
-| `[FRAG-ARCHIVE-02]` | Byte ALU .asm files | Archive after Phase 2 |
-| `[FRAG-ARCHIVE-03]` | Byte comparison .asm files | Archive after Phase 3 |
+| `[FRAG-ARCHIVE-01]` | Byte assignment .asm files | Archive after byte assignment / data movement |
+| `[FRAG-ARCHIVE-02]` | Byte ALU .asm files | Archive after byte ALU synthesis |
+| `[FRAG-ARCHIVE-03]` | Byte comparison .asm files | Archive after byte compare and predicate lowering |
 | `[FRAG-ARCHIVE-04]` | Shift/inc/dec/unary .asm files | Archive after Phase 4 |
 | `[FRAG-ARCHIVE-05]` | Word operation .asm files | Archive after Phase 5 |
 | `[FRAG-ARCHIVE-06]` | DWord/cast .asm files | Archive after Phase 6 |
@@ -773,9 +827,9 @@ grep -rn "FRAG-ARCHIVE" src/main/fragment/
 
 ---
 
-## [FRAG-PHASES] Phased Implementation Plan
+## [FRAG-PHASES] Implementation Roadmap by Workstream
 
-### Phase 1: Table Infrastructure & Byte Assignment Fragments
+### Byte assignment / data movement: table infrastructure and byte assignment fragments
 
 **Goal**: Build the table data structures and generate the simplest fragments:
 byte-size load/store/move assignments between the pure byte locations
@@ -788,10 +842,10 @@ byte-size load/store/move assignments between the pure byte locations
 Covered examples: `vbuaa=vbuc1`, `vbuaa=vbuxx`, `vbuaa=vbum1`, `vbum1=vbuaa`,
 `vbuxx=vbuc1`, `vboaa=vbom1`, `vboyy=vboxx`, etc.
 
-**Out-of-scope for Phase 1** (classified in later phases):
+**Out-of-scope for byte assignment / data movement** (classified in later workstreams/phases):
 - Stack pull/index forms (`vbuaa=_stackpullbyte_`, `pvom1=_stackpullptr_`, …) → **Phase 8** (hand-written, permanently)
-- Compare-to-bool materialisation (`vboaa=vbuaa_eq_vbuc1`, `vboaa=vbsaa_lt_vbsc1`, …) → **Phase 3**
-- Bool OR (`vboaa=vboaa_or_vbom1`, …) → **Phase 2**
+- Compare-to-bool materialisation (`vboaa=vbuaa_eq_vbuc1`, `vboaa=vbsaa_lt_vbsc1`, …) → **Byte compare and predicate lowering**
+- Bool OR (`vboaa=vboaa_or_vbom1`, …) → **Byte ALU synthesis**
 - Narrowing from a wider type (`vbuaa=vdum1`, `vbuxx=vwum1`, `vbuyy=vwuc1`, …) → **Phase 6**
 - Pointer-sized word assignments (`pvom1=pvom2`, `pvom1=pvoc1`, `pvom1=vwuc1`, `qvom1=qvoc1`, …) → **Phase 5a**
 - setbyte insert helpers (`pvom1=pvom1_setbyte0_vbuaa`, …) → **Phase 6**
@@ -855,7 +909,7 @@ assignment synthesis. It is the working checklist used while landing the change.
 #### Architecture decision: Always-enabled synthesis paths
 
 Removed conditional feature flag. Fragment synthesis now always uses:
-- **Phase 1 (byte-assign)**: graph-first via A* solver over byte-assign resource edges
+- **Byte assignment / data movement**: graph-first via A* solver over byte-assign resource edges
 - **Phases 2–5e**: structured micro-op IR paths (Stage M2)
 
 This ensures all synthesis paths are deterministic and reuses common graph infrastructure.
@@ -880,7 +934,7 @@ with modern unconstrained solving, via-A is optimal and production-correct.
 - For register pairs without native transfer opcodes (X↔Y), scratch-transfer
   micro-op definitions live in graph infrastructure and are reused by sequence
   builders to avoid duplicate hardcoded literals.
-- Do not touch Phase 2+ generation logic in this change set.
+- Do not touch byte-ALU or later generation logic in this change set.
 - Keep Phase 20 cleanup TODOs for removing residual legacy symbols/rules.
 
 ### [FRAG-UNIFIED-GRAPH] Unified Whole-Fragment A* Solver
@@ -905,10 +959,14 @@ solver per phase.
 - [ ] Route all assignment/jump generation through a single `FragmentAStarSolver` entrypoint
 - [ ] Remove specialized per-phase graph solvers once parity is reached
 
-Current adoption level: Phase 1 (byte-assign) is now emitted by unified graph
-solver wiring; Phase 2+ still uses the staged micro-op builders pending migration.
+Current adoption level: byte assignment / data movement is emitted by the unified graph
+solver. Byte ALU synthesis now has broad unified-graph ownership for direct byte-ALU RHS
+families (`REG_X`, `REG_Y`, `REG_A`, `MEMORY`, `ZEROPAGE`, `CONSTANT`) plus
+indexed/simple-indirect RHS families (`IDX_CONST_X`, `IDX_CONST_Y`, `IDX_ZP_X`,
+`IDX_ZP_Y`, `DEREF_ZP`, `DEREF_MEM`, `DEREF_MEM_Y`). Nested pointer forms belong
+to Phase 7b rather than true byte-ALU scope.
 
-### Phase 2: Byte ALU Operations
+### Byte ALU synthesis
 
 **Goal**: Generate byte-size arithmetic and bitwise fragments.
 
@@ -929,38 +987,123 @@ maps directly to `ORA` and is therefore part of the standard ALU table.
 - Handle bool OR using `ORA` — same code path as `_bor_`, just byte-typed as `vbo`
 - Unit test comparing against existing `.asm` files
 
-### Phase 3: Byte Comparisons and Conditional Jumps
+**Landing status (2026-04-27): + Complete**
 
-**Goal**: Generate conditional jump fragments for byte-size values, and
-materialise compare results into a boolean byte.
+All 13 RHS addressing families are graph-owned in `generateByteAluBodyViaGraph()` /
+`generateByteAluAssignment()`:
+- Direct RHS: `REG_A`, `REG_X`, `REG_Y`, `ZEROPAGE`, `MEMORY`, `CONSTANT` (symbolic + literal-immediate)
+- Indexed/indirect RHS: `IDX_CONST_X`, `IDX_CONST_Y`, `IDX_ZP_X`, `IDX_ZP_Y`, `DEREF_ZP`, `DEREF_MEM`, `DEREF_MEM_Y`
 
-**Scope**: ~108 fragments in two sub-groups:
+REG_A self-ops (`A op A`) solved by A* graph via:
+- `PLUS` (A+A) → `asl acc` edge added to `FragmentEdgeProvider`
+- `BAND`/`BOR` (A&A, A|A) → goal normalization: result = A (trivial zero-cost path)
+- `MINUS`/`BXOR` (A-A, A^A) → goal normalization: result = `Binding("0")` → `lda #0`
 
-1. **Conditional jumps** — `vbuaa_OP_src_then_la1`, `vbuxx_OP_src_then_la1`,
+Staged fallback (`generateByteAluBodyViaOps`, `buildByteAluSequence` and helpers)
+fully deleted. The dead else-branch in `generateByteAluAssignment` collapsed to a
+direct call. No hardcoded ASM strings remain in the Phase 2 path.
+
+Graph/A* carry rule:
+- `PLUS` → preamble work first, then `clc`, then `adc`
+- `MINUS` → preamble work first, then `sec`, then `sbc`
+- `BAND` / `BOR` / `BXOR` → no carry setup; `and` / `ora` / `eor` is the whole ALU step
+
+Not true byte-ALU scope: nested `_deref_(...)` / `_derefidx_(...)` / `q*`
+pointer-of-pointer forms — Phase 7b recursive-resolver work.
+
+Disk coverage (`TestFragmentTableGeneratorByteAlu`): **56 / 58 byte-exact**, **0 mismatches**;
+2 skipped signatures are both Phase 7b nested spillovers, not byte-ALU gaps.
+
+### Byte compare and predicate lowering — Phase 3: conditional jumps
+
+**Goal**: Generate conditional jump fragments for byte-size values.
+
+**Scope**: byte conditional jump signatures (`*_then_la1`):
+
+- **Conditional jumps** — `vbuaa_OP_src_then_la1`, `vbuxx_OP_src_then_la1`,
    `vbuyy_OP_src_then_la1`, `vbsaa_OP_0_then_la1`, `vbom1_lt_0_then_la1`, etc.:
    emit a `CMP`/`CPX`/`CPY` + branch sequence.
 
-2. **Compare → bool materialisation** — `vboaa=vbuaa_OP_src`,
-   `vboaa=vbsaa_OP_src`, `vboaa=vbuxx_OP_src`, `vboaa=vbuyy_OP_src`,
-   `vboaa=pvom1_neq_vbuaa`: evaluate the comparison and store a 0/1 byte in A.
-   These share the same compare-sequence logic as sub-group 1, but instead of
-   branching they write the boolean result to A.
-
-   Signed forms: `vboaa=vbsaa_eq_vbsc1`, `vboaa=vbsaa_gt_vbsc1`, `vboaa=vbsaa_lt_vbsc1`
-   Unsigned forms: `vboaa=vbuaa_eq_vbuc1`, `vboaa=vbuaa_ge_vbuc1`, `vboaa=vbuaa_gt_vbuc1`,
-   `vboaa=vbuaa_lt_vbuc1`, `vboaa=vbuaa_neq_vbuc1`, `vboaa=vbuaa_neq_vbum1`,
-   `vboaa=vbuxx_eq_vbuc1`, `vboaa=vbuxx_lt_vbuc1`, `vboaa=vbuxx_neq_vbuc1`,
-   `vboaa=vbuyy_eq_vbuc1`, `vboaa=vbuyy_lt_vbuc1`, `vboaa=vbuyy_neq_vbuc1`
-
-**What will be implemented**:
+**What will be implemented in this workstream**:
 - `AsmFragmentGeneratorCompareBranch` enum with 6 entries (lt, ge, eq, neq, gt, le)
 - Extension of the signature parser to recognize conditional jump signatures
 - Generator logic: emit compare instruction (`cmp`/`cpx`/`cpy`) + branch sequence from table
 - Handle signed vs unsigned: `bcc`/`bcs` vs `bmi`/`bpl`
 - Handle complex conditions (gt, le) that need multi-instruction branch sequences
 - Handle zero-test special case (`_eq_0`, `_neq_0`)
-- Handle bool materialisation: reuse the compare sequence but emit a 0/1 result into A instead of a branch
 - Unit test comparing against existing `.asm` files
+
+**Out-of-scope here**:
+- Compare→bool materialisation → **Phase 3a**
+- Multi-byte compare/jump → **Phase 5e**
+- Nested pointer / pointer-of-pointer compare patterns (`q*`, nested deref) → **Phase 7b**
+
+**Landing status (2026-04-27): conditional jumps — complete for all addressing modes**
+
+All 7 indexed/indirect RHS families are synthesised via `buildCompareCmpRhs()` in
+`generateByteCompareBodyViaOps()` — no fallback to legacy string generators:
+
+| RHS addressing mode | Preamble | CMP addressing form |
+|---------------------|----------|---------------------|
+| `IDX_CONST_X` | — | `cmp {b},x` |
+| `IDX_CONST_Y` | — | `cmp {b},y` |
+| `IDX_ZP_Y` | — | `cmp ({b}),y` |
+| `IDX_ZP_X` | `stx $ff; ldy $ff` | `cmp ({b}),y` |
+| `DEREF_ZP` | `ldy #0` | `cmp ({b}),y` |
+| `DEREF_MEM` | `BuildZpPtrFromMem; ldy #0` | `cmp ($fe),y` |
+| `DEREF_MEM_Y` | `sty $fd; BuildZpPtrFromMem; ldy $fd` | `cmp ($fe),y` |
+
+When the left operand is in X or Y and the RHS is indexed/indirect (CPX/CPY do not
+support those modes), a `txa`/`tya` preamble moves the value into A first so that
+CMP can be used with the indexed/indirect address.  Signed non-zero ordered
+comparisons use the overflow-correct SBC sequence (`sec; sbc; bvc !+; eor #$80; !:`)
+which supports the same addressing modes as CMP.
+
+The `generateByteCompareBodyViaOps()` entry point no longer falls back to legacy:
+it returns `null` only for signatures outside byte-compare scope (Phase 5 / 7b).
+
+All legacy string generators have been deleted (2026-04-27):
+`generateByteCompareLegacyBody`, `generateUnsignedByteCompare`,
+`generateMemoryLeftCompare`, `generateSignedByteCompare`,
+`generateSignedAZeroCompare`, `generateSignedRegZeroCompare`,
+`generateSignedANonZeroCompare`, `generateCompareInstruction`, `isZeroOperand`.
+`generateByteVsWordCompare` is retained — it remains live for the byte-left vs
+word-right (LT/GE) special case in `generateConditionalJump()`.
+
+**Phase 3 status: OK.**
+
+### Phase 3a: Compare→Bool Materialisation
+
+**Goal**: Evaluate a byte comparison and materialise a `0`/`1` boolean result into A.
+
+**Scope**: assignment signatures where the RHS is a binary comparison expression
+and the LHS is a boolean byte in A (`vboaa`):
+
+- Unsigned: `vboaa=vbuaa_OP_src`, `vboaa=vbuxx_OP_src`, `vboaa=vbuyy_OP_src`,
+  `vboaa=pvom1_neq_vbuaa`
+- Signed: `vboaa=vbsaa_OP_src`
+
+Example signatures:
+`vboaa=vbuaa_eq_vbuc1`, `vboaa=vbuaa_ge_vbuc1`, `vboaa=vbuaa_gt_vbuc1`,
+`vboaa=vbuaa_lt_vbuc1`, `vboaa=vbuaa_neq_vbuc1`, `vboaa=vbuaa_neq_vbum1`,
+`vboaa=vbuxx_eq_vbuc1`, `vboaa=vbuxx_lt_vbuc1`, `vboaa=vbuxx_neq_vbuc1`,
+`vboaa=vbuyy_eq_vbuc1`, `vboaa=vbuyy_lt_vbuc1`, `vboaa=vbuyy_neq_vbuc1`,
+`vboaa=vbsaa_eq_vbsc1`, `vboaa=vbsaa_gt_vbsc1`, `vboaa=vbsaa_lt_vbsc1`
+
+**What will be implemented**:
+- Extend `generateAssignment()` to dispatch comparison-operator binary RHS to a new
+  `generateCompareBoolAssignment()` handler
+- Reuse `buildByteCompareSequence()` compare logic; instead of emitting a branch,
+  emit a `lda #0` / `lda #1` materialisation sequence (or `rol`-from-carry trick
+  for the simple unsigned cases)
+- Unit test comparing against existing `.asm` files
+
+**Out-of-scope here**:
+- Indexed/indirect RHS for compare→bool (non-A/X/Y/zp/abs/imm right operand) → **Phase 7**
+- Multi-byte compare→bool → **Phase 5e**
+- Nested pointer forms → **Phase 7b**
+
+**Status**: OK — landed 2026-04-27.
 
 ### Phase 4: Shifts, Inc/Dec, Unary Operations
 
@@ -980,7 +1123,7 @@ materialise compare results into a boolean byte.
 
 ### Phase 5: Word-Size Operations
 
-**Goal**: Extend all Phase 1–4 generators to 16-bit (word) operations, and add
+**Goal**: Extend the byte assignment / data movement, byte ALU synthesis, byte compare and predicate lowering, and Phase 4 generators to 16-bit (word) operations, and add
 plain word-width pointer / q-pointer assignments.
 
 **Scope**: ~390+ fragments split into sub-phases:
@@ -1043,8 +1186,29 @@ all cases where the code narrows or reinterprets a wider value to a byte/word.
 
 **Goal**: Generate fragments involving pointer dereference and indexed access.
 
-**Scope**: `_deref_pbuz1`, `pbuc1_derefidx_vbuxx`, `pbuz1_derefidx_vbuyy`,
-and compound patterns (deref+ALU, deref+compare) — ~150 fragments.
+Under the requirement policy above, indexed/indirect support is required across
+all operational phases; therefore Phase 7 / 7a / 7b are treated as **refinement
+tracks** (coverage quality, canonical lowering, and performance for complex
+addressing trees), not as exclusive gating of addressing-mode availability.
+
+**Scope decomposition** (fine-grained):
+
+- **Phase 7 (byte indexed/indirect)**
+  - Byte-width deref/indexed addressing patterns and their byte ALU / compare forms.
+  - Examples: `_deref_pbuz1`, `pbuc1_derefidx_vbuxx`, `pbuz1_derefidx_vbuyy`,
+    byte compound patterns (`deref+ALU`, `deref+compare`).
+
+- **Phase 7a (multi-byte indexed/indirect, non-nested)**
+  - Same addressing families as Phase 7, but applied to word/tword/dword and
+    pointer-typed wide operands.
+  - Internal work slices:
+    1. **7a.1 Assign/load/store** (flat wide moves through indexed/indirect forms)
+    2. **7a.2 RMW ALU/shift/inc/dec** (carry chains and lane-wise updates)
+    3. **7a.3 Compare/jump/bool** (ordered/equality paths over indexed/indirect wide operands)
+
+- **Phase 7b (nested / `q*`)**
+  - Recursive nested deref/indexed operands and pointer-of-pointer (`q*`) forms.
+  - Requires nested operand-tree resolver; intentionally separate from 7/7a.
 
 **What will be implemented**:
 - Extend the signature parser to recognize deref/indexed operand patterns
@@ -1054,17 +1218,32 @@ and compound patterns (deref+ALU, deref+compare) — ~150 fragments.
 - Handle compound patterns: `vbuaa=pbuc1_derefidx_vbuxx_plus_vbuc2` etc.
 - Unit test comparing against existing `.asm` files
 
-### Phase 20: Retire Redundant Regex Synthesis Rules
+### Phase 20: Remove Dead Regex Rules and Retire Disk-Only Archive
 
-**Goal**: Remove the ~238 regex rules made redundant by the table generator.
-Keep the ~57 orthogonal rules (slot renumbering, signed→unsigned, pointer→word).
+**Goal**: Delete the ~238 regex rules made redundant by the table generator.
+Restore the ~57 orthogonal rules (slot renumbering, signed→unsigned, pointer→word)
+as a simpler pre-processor (`AsmFragmentSignatureNormalizer`) before table lookup.
+
+**Execution prerequisites**:
+- All Phases 1–7 syntax are fully wired to graph+A* synthesis
+- Test suite passes with 100% of non-ISR fragments via graph path (zero regex matches)
+- ISR-only fragments isolated and tested in their dedicated fallback path
+- No regex rules are hit by the test suite
+
+**Execution steps**:
+1. Instrument synthesis to log which path each signature takes (graph/normalizer/ISR-exception/error)
+2. Run full test suite; verify zero non-ISR signatures reach regex rules
+3. Delete tagged `[FRAG-FALLBACK-01]`–`[FRAG-FALLBACK-12]` blocks from `AsmFragmentTemplateSynthesisRuleRegexManager`
+4. Extract `[FRAG-ORTHO-01]`–`[FRAG-ORTHO-06]` into cleaner `AsmFragmentSignatureNormalizer` class
+5. Move replaced `.asm` files to `mos6502-common-legacy/` archive (or delete if tests confirm)
+6. Benchmark: expect significant compile-time speedup from eliminating regex matching overhead
 
 ### Phase 8: Stack ABI Fragments
 
 **Goal**: Document and permanently maintain all stack calling-convention fragments
 as hand-written `.asm` files under `mos6502-common/`.
 
-**Status**: These fragments are always **STAYS** — they encode 6502 calling-convention
+**Status**: These fragments are permanently hand-written — they encode 6502 calling-convention
 ABI mechanics (`pla`/`pha` sequences and `tsx; lda STACK_BASE+c,x` frame reads) that
 are driven by ABI layout decisions, not expressible as table formulas. No table-generator
 logic is planned for this phase.
@@ -1162,18 +1341,26 @@ Each phase will include:
    Measure fragment resolution time with and without the
    table generator to confirm it reduces compile time.
 
-5. **Fallback coverage test** (part of each equivalence test):
-   Log every signature that falls through to the legacy regex path.
-   After each phase, verify the fallback count decreases.
-   Tag unresolved signatures with `[FRAG-FALLBACK-nn]` references
-   so they can be tracked for cleanup.
+5. **Synthesis path instrumentation** (part of each equivalence test):
+   Log which synthesis path each signature takes (graph/normalize/ISR-exception/error).
+   After each phase, verify that 100% of non-ISR signatures within that phase's
+   scope are handled by the graph+A* path (not falling back to regex).
+   Any non-ISR signature that must use regex/disk fallback indicates incomplete
+   implementation and must be highlighted for Phase 20 work.
+
+6. **Carry-adjacency assertions for graph/A* ALU paths**:
+   `TestMicroOpByteAlu` and `TestFragmentAStarSolver` explicitly verify that for
+   carry-sensitive byte ALU operations the emitted sequence is canonical:
+   any load/pointer/index preamble comes first, then `clc`/`sec`, then the
+   consuming `adc`/`sbc`. The same tests also verify that `BAND`/`BOR`/`BXOR`
+   emit no carry setup at all.
 
 ---
 
 ## [FRAG-FURTHER] Further Considerations
 
-1. **Fallback ordering**: Table generator → orthogonal rewrites → disk files → regex synthesis.
-   This allows incremental adoption without breaking anything.
+1. **Synthesis flow**: Graph+A* table generator (primary) → orthogonal rewrites (pre-processing)
+   → ISR-only fallback exception. Non-ISR unsupported signatures fail fast, never silent fallback.
 
 2. **Cycle cost**: The table can compute exact cycle costs from instruction
    tables rather than parsing ASM, speeding up uplift optimization.
@@ -1189,10 +1376,10 @@ Each phase will include:
    and graph exploration overhead for covered signatures, directly addressing
    the compile-time cost of the current synthesis system.
 
-6. **Optimization tricks audit** (Phase 1–4 review, 2026-04-19):
+6. **Optimization tricks audit** (early byte-workstream + Phase 4 review, 2026-04-19):
 
    The generator currently matches all `.asm` files byte-for-byte (0 mismatches across
-   Phases 1–4: 118 matched fragments). An audit of the hand-written `.asm` files and
+   the early byte workstreams plus Phase 4: 118 matched fragments). An audit of the hand-written `.asm` files and
    CPU-extension directories revealed several optimization patterns that the generator
    could adopt in the future to produce *better* code than the current `.asm` files:
 
@@ -1233,7 +1420,7 @@ Each phase will include:
    generator's CPU-agnostic design means these optimizations can be added as conditional
    entries without changing the generation algorithm.
 
-   **G. Phase 3 style variants (documented, not bugs)**
+   **G. Byte-compare style variants (documented, not bugs)**
    5 comparison fragments are tracked as `KNOWN_STYLE_VARIANTS` where the generator and .asm
    produce semantically equivalent but textually different code:
    - 3× symmetric register-register comparisons (store-right/compare-left vs store-left/compare-right)
@@ -1267,8 +1454,8 @@ Each phase will include:
    | Assignment (load/store/move) | No — `lda`/`sta` are bit-agnostic | Orthogonal `vbs→vbu` rewrite (`[FRAG-ORTHO-02]`) maps signed to unsigned; table generator sees unsigned |
    | Addition / Subtraction | No — `adc`/`sbc` work identically for two's complement | Same `vbs→vbu` rewrite |
    | Bitwise (and/or/xor) | No — bit operations are sign-agnostic | Same `vbs→vbu` rewrite |
-   | Equality (eq/neq) | No — `beq`/`bne` test the Z flag, sign-agnostic | Same `vbs→vbu` rewrite; Phase 3 signed comparisons delegate eq/neq to unsigned path |
-   | **Ordered comparisons (lt/ge/gt/le)** | **Yes** — unsigned uses `bcc`/`bcs` (carry), signed uses `bmi`/`bpl` (vs zero) or `sec;sbc;bvc !+;eor #$80;!:;branch` (vs non-zero) | **Phase 3**: generator explicitly handles `isSigned` with separate `generateSignedByteCompare()` path |
+   | Equality (eq/neq) | No — `beq`/`bne` test the Z flag, sign-agnostic | Same `vbs→vbu` rewrite; byte-compare signed comparisons delegate eq/neq to unsigned path |
+   | **Ordered comparisons (lt/ge/gt/le)** | **Yes** — unsigned uses `bcc`/`bcs` (carry), signed uses `bmi`/`bpl` (vs zero) or `sec;sbc;bvc !+;eor #$80;!:;branch` (vs non-zero) | **Byte compare and predicate lowering**: generator explicitly handles `isSigned` with separate `generateSignedByteCompare()` path |
    | **Right shifts** | **Yes** — unsigned uses `lsr` (zero-fill), signed uses `cmp #$80;ror` (arithmetic shift preserving sign) | **Phase 4**: generator checks `isSignedRightShift` flag derived from `vbs` prefix |
    | Left shifts | No — `asl` works the same (sign bit is just the MSB, shifted out) | Orthogonal rewrite |
    | Inc/Dec | No — `inx`/`dex`/`inc`/`dec` are sign-agnostic | Orthogonal rewrite |
@@ -1324,8 +1511,9 @@ all set N and Z but **never modify C**. This means:
 - `clc` followed by `lda` is equivalent to `lda` followed by `clc` — the carry flag
   is preserved across loads and transfers.
 - `sec` followed by `lda` is equivalent to `lda` followed by `sec`.
-- The ordering of carry setup (`clc`/`sec`) relative to `lda` is a **style choice**,
-  not a correctness issue. Both orderings produce identical machine behavior.
+- Generator policy: although both orderings are semantically correct, emitted
+  fragment bodies use a **canonical carry-nearest-ALU rule** — `clc` / `sec`
+  is placed immediately before the `adc` / `sbc` that consumes it.
 | Instruction | N | V | Z | C | Notes |
 |-------------|---|---|---|---|-------|
 | `lda` | ✓ | — | ✓ | — | Sets N,Z from loaded value. **Does NOT touch C.** |
@@ -1451,15 +1639,20 @@ Branches do NOT modify any flags.
 `pha`, `pla`,
 `jmp`, `jsr`, `rts`, `nop`,
 all branch instructions (`bcc`, `bcs`, `beq`, `bne`, `bmi`, `bpl`, `bvc`, `bvs`)
-This list is critical for understanding when `clc`/`sec` can be freely reordered:
+This list is critical for understanding why the generator can safely delay `clc`/`sec`
+until immediately before the carry-using ALU instruction:
 ### Implications for Fragment Generation
-1. **`clc`/`sec` placement is a style choice, not a correctness issue.**
-   Since `lda`/`ldx`/`ldy` and all transfer instructions do NOT modify C:
-   - `clc; lda {m1}; adc {m2}` ≡ `lda {m1}; clc; adc {m2}` — both produce identical results.
-   - `sec; lda {m1}; sbc {m2}` ≡ `lda {m1}; sec; sbc {m2}` — both produce identical results.
-   The `.asm` fragment files use BOTH orderings inconsistently. The table generator
-   should pick one convention per pattern and stick with it. **Both orderings are equally
-   correct.** Test cases should NOT fail on carry-setup ordering differences.
+1. **Canonical carry-placement rule for graph/A*-solved ALU fragments:** `clc` / `sec`
+   is emitted immediately before the `adc` / `sbc` instruction that consumes it.
+   Since `lda`/`ldx`/`ldy` and all transfer instructions do NOT modify C, earlier
+   placement would also be semantically correct; however, the generator now uses a
+   single canonical convention so graph-solved carry-sensitive output is deterministic.
+   Concretely:
+   - `ldy #0; clc; adc ({z1}),y` is preferred over `clc; ldy #0; adc ({z1}),y`
+   - `sty $fd; ...; ldy $fd; sec; sbc ($fe),y` is preferred over setting carry before
+     the pointer/index preamble
+   - `lda {m1}; clc; adc {m2}; sta {m1}` is preferred over `clc; lda {m1}; adc {m2}; sta {m1}`
+   Tests validate that the line or micro-op immediately before `adc` / `sbc` is the carry setup.
 2. **Word increment uses Z flag, not C flag.**
    `inc {m1}; bne !+; inc {m1}+1; !:` works because `inc` sets Z when result = 0
    (i.e., wrapped from $FF→$00). `bne` skips the high-byte increment when the low byte
@@ -1483,13 +1676,42 @@ This list is critical for understanding when `clc`/`sec` can be freely reordered
    (not the result). V = operand bit 6, N = operand bit 7. A is NOT modified. This is
    occasionally used for testing I/O ports and is not commonly needed in fragment generation.
 
-
 ---
-5. **Fallback coverage test** (part of each equivalence test):
-   Log every signature that falls through to the legacy regex path.
-   After each phase, verify the fallback count decreases.
-   Tag unresolved signatures with `[FRAG-FALLBACK-nn]` references
-   so they can be tracked for cleanup.
+
+### Phase 7: Indexed and Indirect Access Patterns
+
+**Goal**: Generate fragments involving pointer dereference and indexed access **entirely
+through the micro-op IR** — no hardcoded ASM strings in the synthesis layer. Building
+blocks must compose with existing byte-assignment, byte-ALU, and Phase 4 micro-ops, and must be ready for the Phase 20
+recursive nested-pattern resolver (`derefidx_(...)`).
+
+**Scope**: `_deref_pbuz1`, `_deref_pbum1`, `_deref_pbsz1`, `pbuc1_derefidx_vbuxx`,
+`pbuc1_derefidx_vbuyy`, `pbuc1_derefidx_vbuaa`, `pbuz1_derefidx_vbuxx`,
+`pbuz1_derefidx_vbuyy`, `pbum1_derefidx_vbuyy` — and all compound patterns
+(assign/load/ALU/inc-dec/shift) reachable by composing those addressing modes
+with the byte ALU/load/store/inc-dec micro-ops already in place. Single-pointer
+read-modify-write is in scope. **Cross-pointer mem-mem assign and bitwise
+ALU** (`pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy[_band_/_bor_ vbuc1]`) and
+**cross-pointer mem-mem conditional jumps** are in scope and landed
+(2026-04-22, Items 1 & 4). **Multi-byte (word/dword) pointer RMW and assign
+through a pointer is broken out as Phase 7a** — see the dedicated `### Phase 7a`
+section below — because those carry-chain across multiple bytes through a
+single pointer slot, and the table generator currently produces output that
+does not byte-match the hand-tuned `.asm` files (66 of 362 wide-pointer
+fragments are MISMATCH; 296 awaiting graph/micro-op implementation). **Nested
+`derefidx(...)` and pointer-of-pointer (`q*`) patterns are broken out as
+Phase 7b** because they require the recursive nested-pattern resolver.
+
+**Per-fragment status:** see [`fragment_analysis.md`](fragment_analysis.md)
+for the authoritative table mapping every `.asm` fragment to its phase, test
+class, and ground-truth status (OK / NULL / MISMATCH / TODO).
+
+## [FRAG-VALIDATION] Testing Strategy
+
+All tests are located in `src/test/java/dk/camelot64/kickc/fragment/`.
+
+Each phase will include:
+
 1. **Equivalence test** (per-phase test class, e.g. `TestFragmentTableGeneratorByteAssign`):
    For every signature that has an existing `.asm` file in the phase's scope,
    generate via the table and compare the ASM output character-by-character.
@@ -1514,7 +1736,7 @@ All tests are located in `src/test/java/dk/camelot64/kickc/fragment/`.
 
 **Goal**: Generate fragments involving pointer dereference and indexed access **entirely
 through the micro-op IR** — no hardcoded ASM strings in the synthesis layer. Building
-blocks must compose with existing Phase 1/2/4 micro-ops, and must be ready for the Phase 20
+blocks must compose with existing byte-assignment, byte-ALU, and Phase 4 micro-ops, and must be ready for the Phase 20
 recursive nested-pattern resolver (`derefidx_(...)`).
 
 **Scope**: `_deref_pbuz1`, `_deref_pbum1`, `_deref_pbsz1`, `pbuc1_derefidx_vbuxx`,
@@ -1530,7 +1752,7 @@ through a pointer is broken out as Phase 7a** — see the dedicated `### Phase 7
 section below — because those carry-chain across multiple bytes through a
 single pointer slot, and the table generator currently produces output that
 does not byte-match the hand-tuned `.asm` files (66 of 362 wide-pointer
-fragments are MISMATCH; 296 fall through to the disk-file fallback). **Nested
+fragments are MISMATCH; 296 awaiting graph/micro-op implementation). **Nested
 `derefidx(...)` and pointer-of-pointer (`q*`) patterns are broken out as
 Phase 7b** because they require the recursive nested-pattern resolver.
 
@@ -1538,13 +1760,13 @@ Phase 7b** because they require the recursive nested-pattern resolver.
 for the authoritative table mapping every `.asm` fragment to its phase, test
 class, and ground-truth status (OK / NULL / MISMATCH / STAYS / TODO).
 
-**Status**: ✅ Single-byte Phase 7 finalized (2026-04-22).
+**Status**: + Single-byte Phase 7 finalized (2026-04-22).
 
 - Items 1, 2, 3, 4 all landed (see checklist below).
 - Ground-truth coverage (`TestFragmentTableGeneratorCoverage` enumerating every
   `.asm` file and calling `AsmFragmentTableGenerator.generate(...)` against
-  disk content): **108/203 single-byte indexed/indirect fragments produce
-  byte-exact output**; 92 served by disk-fallback; **3 MISMATCH** remain:
+  ground truth): **108/203 single-byte indexed/indirect fragments produce
+  byte-exact output via graph path**; 92 awaiting graph/micro-op implementation; **3 MISMATCH** remain:
   - `pbsm1_derefidx_vbuyy=vbsc1` — signed-const store via mem-pointer
   - `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` — known disk defect (`.asm`
     file has a corrupted leading `, ` prefix; tracked in
@@ -1600,17 +1822,17 @@ exist, so `IDX_CONST_Y` uses the load-modify-store RMW path).
 - [x] `buildLoadToAOps(srcLoc, srcBinding) → List<MicroOp>` covering every Phase 7 src location (uses shared `buildP7PreambleAndAddr`)
 - [x] `buildStoreFromAOps(dstLoc, dstBinding) → List<MicroOp>` covering every Phase 7 dst location
 - [x] `buildP7PreambleAndAddr(loc, binding) → (preamble, Addr)` — single source of truth for Phase 7 addressing; reused by load, store, inc/dec, RMW, and ALU-RHS paths
-- [x] Extend `buildAluOperandAddrWithPreamble` (Phase 2 RHS) to cover `IDX_ZP_X`, `DEREF_MEM`, `DEREF_MEM_Y`; wire into `buildByteAluSequence`
+- [x] Extend `buildAluOperandAddrWithPreamble` (byte-ALU RHS) to cover `IDX_ZP_X`, `DEREF_MEM`, `DEREF_MEM_Y`; wire into `buildByteAluSequence`
 - [x] Fix `DEREF_MEM_Y.storeFromA` A-clobber bug in the legacy `AsmFragmentGeneratorLocation` enum
 - [x] Relax LHS guard in `generateAssignment` and add `generatePhase7Assignment` dispatcher (assign-store, assign-cross-simple, in-place inc/dec, RMW, `pbuc1_derefidx_vbuaa` special)
 - [x] RHS = Phase 7 expression (assign-load) routed through `buildByteAssignSequence` extended with Phase 7 src cases
 - [x] `ResolvedOperand.preamble` field (empty in Phase 7; populated by Phase 20 nested resolver)
 - [x] Unit test: `TestFragmentTableGeneratorIndexed` — 66 tests across 11 categories: assign-store, assign-load, assign-cross-simple, ALU-RHS, ALU-RMW single-ptr, in-place inc/dec direct + indirect, byte-extraction (`_byte0_`/`_byte1_`) over P7 locations, mem-pointer constant-Y store, **cross-pointer mem-mem assign + bitwise (Item 1)**, **cross-pointer mem-mem conditional jump (Item 4)**
 - [x] **Item 1 landed (2026-04-22)** — Cross-pointer mem-mem assign/bitwise (`pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy[_band_/_bor_ vbuc1]`) — 3 tests in `TestFragmentTableGeneratorIndexed.crossMemMem_*` pass byte-exact against disk fragments
-- [x] **Item 4 landed (2026-04-22)** — Cross-pointer mem-mem conditional jump (`pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1`) — Phase 3 conditional-jump path now accepts P7 mem-mem operands; covered by `TestFragmentTableGeneratorIndexed.crossMemMem_eqJump`
+- [x] **Item 4 landed (2026-04-22)** — Cross-pointer mem-mem conditional jump (`pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1`) — byte-compare conditional-jump path now accepts P7 mem-mem operands; covered by `TestFragmentTableGeneratorIndexed.crossMemMem_eqJump`
 - [x] **Item 3 landed (2026-04-22)** — `_byte0_`/`_byte1_` RHS byte-extraction over P7 locations (e.g. `vbuaa=_byte0_pwuc1_derefidx_vbuxx`, `vbuaa=_byte1_pwuz1_derefidx_vbuyy`) — 13 tests in `TestFragmentTableGeneratorIndexed.byte0_*` / `byte1_*` pass byte-exact
 - [x] **Item 2 landed (2026-04-22)** — `pbum1_derefidx_vbuc1=*` (mem-pointer + constant-Y index store, DEREF_MEM_C LHS) — dedicated `tryGenerateMemPtrConstIdxStore` dispatcher in `AsmFragmentTableGenerator` covers `vbuaa` RHS and same-pointer different-index `pbum1_derefidx_vbuyy` RHS; 2 tests in `TestFragmentTableGeneratorIndexed.memCStore_*` pass byte-exact
-- [→] **Moved to Phase 7a** — Multi-byte (word/dword) pointer RMW (`pw[us]*_derefidx_v*=pw[us]*_derefidx_v* OP ...`, `pd[us]*_derefidx_v*=...`); 362 wide-pointer fragments (66 currently MISMATCH, 296 disk-fallback). See dedicated Phase 7a section.
+- [→] **Moved to Phase 7a** — Multi-byte (word/dword) pointer RMW (`pw[us]*_derefidx_v*=pw[us]*_derefidx_v* OP ...`, `pd[us]*_derefidx_v*=...`); 362 wide-pointer fragments (66 currently MISMATCH, 296 awaiting graph/micro-op implementation). See dedicated Phase 7a section.
 - [→] **Moved to Phase 7b** — Nested `derefidx(...)`, double-`_deref_(_deref_)`, and pointer-of-pointer (`qbu`/`qwu`/`qvo`) patterns; 122 fragments. See dedicated Phase 7b section.
 
 ### Phase 7a: Multi-byte Pointer RMW & Assign
@@ -1631,7 +1853,7 @@ fragments** in `mos6502-common/` matching `pw[us]*_derefidx_*` or
 | Multi-byte ptr bitwise RMW (`_band_`/`_bor_`/`_bxor_`) | 7 | MISMATCH |
 | Multi-byte ptr inc/dec | 6 | MISMATCH |
 | Multi-byte ptr assign / load (no op) | 11 | mostly MISMATCH; some NULL |
-| Other multi-byte ptr (shift, partial coverage) | 296 | NULL — served by disk-fallback / regex synthesis |
+| Other multi-byte ptr (shift, partial coverage) | 296 | NULL — awaiting graph/micro-op implementation |
 | **Total** | **362** | **0 OK / 296 NULL / 66 MISMATCH** |
 
 **Why it's its own phase**: The single-byte Phase 7 dispatcher composes a
@@ -1652,11 +1874,11 @@ need to:
 (`generateMultiByteAluAssignment` etc.) currently routes wide-pointer
 patterns through Phase 5b/5c/5d generators, which emit a working sequence
 but using different ZP scratch slots / different Y-walk ordering than the
-hand-tuned `.asm` files. They are **functionally correct** (the regex
-synthesis fallback chooses the disk version at runtime, since MISMATCH
-means the table generator's body is not adopted) but are not byte-exact.
+hand-tuned `.asm` files. They are **functionally correct** but are not byte-exact.
+Under the fail-fast policy, these MISMATCH fragments should be improved via
+graph/micro-op synthesis rather than being routed to any fallback path.
 
-**Status**: ⬜ Not yet wired as a dedicated dispatcher.
+**Status**: o Not yet wired as a dedicated dispatcher.
 
 **Checklist**:
 - [ ] Add `tryGenerateMultiByteIndexedAssign` dispatcher in
@@ -1723,9 +1945,10 @@ The `q*` (pointer-of-pointer) types specifically need:
 - A canonical slot policy so the generated code is deterministic across
   signatures
 
-**Status**: ⬜ Not yet attempted by the generator (`AsmFragmentTableGenerator.generate()`
-returns `null` for every Phase 7b fragment; the disk-fallback / regex synthesis
-serves them at runtime).
+**Status**: o Awaiting graph/micro-op implementation. Currently returns `null` from
+`AsmFragmentTableGenerator.generate()` for every Phase 7b fragment, so non-ISR
+signatures will fail fast per policy (they should not be routed through regex
+synthesis fallback).
 
 **Checklist**:
 - [ ] Extend `AsmFragmentSignatureExpr` parser to expose nested `derefidx`
@@ -1763,7 +1986,7 @@ enumeration found inside Phase 7's single-byte scope:
 | `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` | MISMATCH (data defect) | Disk `.asm` file has corrupted leading `, ` prefix — pre-existing bug, **not a generator bug**. Already tracked in `TestFragmentTableGeneratorIndexed.idxConstY_fromIdxConstX` via `assertGenerates` instead of `assertMatchesDiskFragment`. |
 | `pbuz1_derefidx_vbuyy=_inc_pbuz1_derefidx_vbuyy` | MISMATCH | In-place inc on `(zp),y`; generator emits a different but semantically equivalent sequence — needs investigation |
 
-**Status**: ⬜ Not started.
+**Status**: o Not started.
 
 **Checklist**:
 - [ ] Diff generator vs disk for `pbsm1_derefidx_vbuyy=vbsc1`; pick the
@@ -1771,26 +1994,16 @@ enumeration found inside Phase 7's single-byte scope:
 - [ ] Repair the disk `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx.asm` corrupted
       prefix and switch the test to `assertMatchesDiskFragment`
 - [ ] Diff generator vs disk for `pbuz1_derefidx_vbuyy=_inc_pbuz1_derefidx_vbuyy`;
-      align with disk convention
+       align with disk convention
 
 
 ### Phase 20: Retire Redundant Regex Synthesis Rules
 
-**Goal**: Remove the ~238 regex rules made redundant by the table generator.
-Keep the ~57 orthogonal rules (slot renumbering, signed→unsigned, pointer→word).
+(See main Phase 20 definition earlier in this document, section `[FRAG-PHASES]`.)
 
-**Status**: ⬜ Not started; pending Phase 7a closure (see analysis in
-[`fragment_analysis.md`](fragment_analysis.md) — until Phase 7a's 66 MISMATCH
-fragments are byte-exact, the regex fallback is still required for them).
-
-**Checklist**:
-- [ ] Implement the new synthesis flow: Table → Orthogonal rewrites → Disk → Legacy regex
-- [ ] Add instrumentation to log which path each signature takes (table/rewrite/disk/regex)
-- [ ] Run the full test suite, verify zero signatures fall through to legacy regex for covered categories
-- [ ] Delete redundant regex rule blocks from `AsmFragmentTemplateSynthesisRuleRegexManager`
-- [ ] Extract the ~57 orthogonal rules into a separate, simpler pre-processing step (`AsmFragmentSignatureNormalizer`) that runs before table lookup
-- [ ] Archive replaced `.asm` files to `mos6502-common-legacy/`
-- [ ] Benchmark compile times: expect significant speedup from eliminating regex matching
+**Status**: o Pending Phase 7a/7b closure — until all wide-pointer and nested-pattern
+fragments reach graph/micro-op implementation (currently returning `null` and
+following fail-fast policy), regex rules remain as a fallback (temporary only).
 - [ ] Document any remaining signatures that still require the legacy regex path
 **Checklist**:
 - [x] Byte extraction to REG_A (`_byte0_vwum1`, `_byte2_vdum1` etc.): `lda {m1}+N` — via `generateByteExtractionFromMultiByte()`
@@ -1804,7 +2017,7 @@ fragments are byte-exact, the regex fallback is still required for them).
 - [x] Unit test: `TestFragmentTableGeneratorCast` — 39 tests, 44/44 .asm coverage (100%)
 - [ ] tword zero-widening (`_tword_vwum1`): 2-byte copy + `lda #0; sta {m}+2` — deferred (no tword type yet)
 - [ ] tword sign-widening (`_stword_vwsm1`): 2-byte copy + sign-extend byte into byte 2 — deferred
-**Status**: 🔶 In progress (core patterns complete 2026-04-21; tword deferred).
+**Status**:  In progress (core patterns complete 2026-04-21; tword deferred).
 **Scope**: `_byte0_`, `_byte1_`, `_byte2_`, `_byte3_`, `_word0_`, `_word1_`, `_word_`,
 `_dword_`, `_sword_`, `_tword_` (when added) — ~100 fragments.
 **Goal**: Generate fragments for type conversions across widths — narrowing,
@@ -1816,7 +2029,7 @@ widening (zero/sign extension), and byte/word extraction.
 
 This section introduces a **Micro-Op IR** layer that sits between the table-driven
 fragment generator (`[FRAG-TABLE-DESIGN]`) and the emitted CPU assembly. Every
-phase from Phase 1 onward currently emits hardcoded MOS 6502 mnemonics directly
+workstream from byte assignment / data movement onward currently emits hardcoded MOS 6502 mnemonics directly
 from generator code (`lda`, `adc`, `bcc`, `inc {m1}`, …). The micro-op layer
 **decouples *what* the generator wants to do from *how* a specific CPU target
 expresses it**, enabling per-target instruction selection (`mos6502`,
@@ -1825,7 +2038,8 @@ is explicitly deferred (see `[FRAG-MICROOP-65CE02]`).
 
 > **This is a prerequisite for Phase 6.** Phase 6 (Type Casts and
 > Byte/Word Extraction) will be authored on top of the micro-op IR rather
-> than on hardcoded ASM. Phases 1, 2, 3, 4, 4.5, 5a, 5b, 5c, 5d, 5e must
+> than on hardcoded ASM. Byte assignment / data movement, byte ALU synthesis,
+> byte compare and predicate lowering, then Phases 4, 4.5, 5a, 5b, 5c, 5d, 5e must
 > first be retrofitted (see `[FRAG-MICROOP-PHASE-REWORK]`) so that each
 > phase can be re-tested in isolation against per-CPU baselines.
 
@@ -1850,7 +2064,8 @@ is explicitly deferred (see `[FRAG-MICROOP-65CE02]`).
 
 ### [FRAG-MICROOP-REWORK-NOTICE] Rework Notice for Already-Implemented Phases
 
-> **The previously implemented Phases 1, 2, 3, 4, 4.5, 5a, 5b, 5c, 5d, and 5e
+> **The previously implemented byte assignment / data movement, byte ALU synthesis,
+> byte compare and predicate lowering, plus Phases 4, 4.5, 5a, 5b, 5c, 5d, and 5e
 > must be retrofitted to emit micro-op IR instead of raw 6502 mnemonics.** This
 > includes:
 >
@@ -1878,7 +2093,7 @@ operation, **not** a 6502 mnemonic. Operands reference fragment bindings
 (`{m1}`, `{z1}`, `{c1}`, `A`, `X`, `Y`) and addressing-mode descriptors
 (see `[FRAG-ANALYSIS-LOCATIONS]`).
 
-**Starter set (Phase 1–5e coverage):**
+**Starter set (byte assignment / data movement through Phase 5e coverage):**
 
 | Group | Micro-ops |
 |---|---|
@@ -1968,12 +2183,12 @@ target, then compares observable post-state (registers, flags, memory) on a
 
 Each subsection follows the same shape: **Hardcoded today / What changes /
 Cache impact / New tests / Acceptance / Feature-flag**. Subsections are
-ordered so that each phase can be retrofitted, re-baselined, and re-tested
+ordered so that each workstream/phase can be retrofitted, re-baselined, and re-tested
 **in isolation** before the next is started.
 
-#### Rework: Phase 1 — Table Infrastructure & Byte Assignment Fragments ✅
+#### Rework: Byte assignment / data movement +
 
-**Status: ✅ Complete (Stage M2, committed `5f9cf5076`).**
+**Status: + Complete (Stage M2, committed `5f9cf5076`).**
 
 - **Hardcoded today:** `lda`, `sta`, `tax`, `tay`, `txa`, `tya`, `ldx`, `ldy`, `stx`, `sty` literals in `AsmFragmentGeneratorLocation.loadToA` / `storeFromA` / etc.
 - **What changes:** `generateByteAssignment()` emits via `generateByteAssignBodyViaOps()` → `buildByteAssignSequence()` → `CpuTarget.lowerAll()` when `MicroOpFeatureFlag.isEnabled()`. Legacy path (`generateByteAssignBody()`) retained behind flag.
@@ -1984,33 +2199,46 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Acceptance met:** mos6502 byte-for-byte identical to legacy; wdc65c02 and mos6502x match mos6502 (STZ optimization only fires in Phase 5a zero-fill tails).
 - **Feature flag:** `kickc.microop=true` system property or `KICKC_MICROOP=1` env var.
 
-#### Rework: Phase 2 — Byte ALU Operations 🔶
+#### Rework: Byte ALU synthesis
 
-**Status: 🔶 In progress (Stage M2, Phase 2 wired 2026-04-21).**
+**Status:  In progress (Stage M2; graph/micro-op migration actively landed through 2026-04-26).**
 
-- **Hardcoded today:** `adc`, `sbc`, `and`, `ora`, `eor` mnemonics + `clc`/`sec` setup strings built inline in `generateByteAluBody()`.
-- **What changes:** `generateByteAluAssignment()` branches on `MicroOpFeatureFlag.isEnabled()`: when enabled, calls `generateByteAluBodyViaOps()` → `buildByteAluSequence()` → `CpuTarget.lowerAll()`. Legacy path retained behind flag. No CPU-specific peepholes applied at this stage — `mos6502x`/`wdc65c02` produce identical output to `mos6502` (see `[FRAG-MICROOP-CPU-OPTIMS-P2]` for future peephole opportunities).
-- **Cache impact:** no cache change in Stage M2 (micro-op path gated off by default).
-- **Tests implemented:**
-  - `TestMicroOpPhase2ByteAlu` (parameterized equivalence mos6502 micro-op == legacy for all 50 ALU patterns; mos6502x≡mos6502; wdc65c02≡mos6502; self-op and carry-setup semantic tests; all-three-CPUs spot-checks for PLUS/MINUS/BAND/BOR/BXOR × CONSTANT/MEMORY/ZEROPAGE/REG_X/REG_Y/REG_A/IDX_CONST_X/IDX_CONST_Y/IDX_ZP_Y/DEREF_ZP)
-- **Acceptance met:** mos6502 micro-op output byte-for-byte matches legacy for all 50 parameterized patterns.
-- **Remaining (future stages):** `mos6502x` peepholes (`ANC`, `ALR`, `SBX`); `wdc65c02` peepholes (`BIT #imm`, `TRB`/`TSB`). See `[FRAG-MICROOP-CPU-OPTIMS-P2]`.
-- **Feature flag:** same `kickc.microop=true` gate.
+- **Hardcoded/staged residue today:** the staged byte-ALU builder still exists as the structural helper / parity oracle, but the graph-first path now owns the full plain byte-ALU RHS slice.
+- **What changed:** `generateByteAluAssignment()` is always enabled and now dispatches a graph-owned slice through `generateByteAluBodyViaGraph()` + `FragmentGoal.byteAlu()` + `FragmentAStarSolver`. Nested pointer forms that belong to Phase 7b remain outside true byte-ALU scope. Current graph-owned byte-ALU slice:
+  - `REG_X`, `REG_Y` via the exact `$ff` temp-byte idiom
+  - `MEMORY`, `ZEROPAGE`
+  - symbolic and literal `CONSTANT` immediates
+  - `REG_A` self-ops (wrapper-owned to preserve exact identities: `asl`, `lda #0`, noop)
+  - `IDX_CONST_X`, `IDX_CONST_Y`, `IDX_ZP_X`, `IDX_ZP_Y`, `DEREF_ZP`, `DEREF_MEM`, `DEREF_MEM_Y`
+  - canonical carry order for arithmetic forms: any preamble (`ldy #0`, pointer-prep to `$fe/$ff`, Y save/restore, scratch-register staging) is emitted first; `clc` / `sec` is then emitted immediately before `adc` / `sbc`
+- **Cache impact:** none at this phase.
+- **Tests implemented / extended:**
+  - `TestMicroOpByteAlu` — direct graph-vs-staged parity for direct, indexed, `DEREF_ZP`, `DEREF_MEM`, and `DEREF_MEM_Y` RHS families; CPU parity across `mos6502`, `mos6502x`, and `wdc65c02`; explicit carry-nearest-ALU assertions
+  - `TestFragmentAStarSolver` — solver-level coverage for direct, indexed, `DEREF_ZP`, `DEREF_MEM`, and `DEREF_MEM_Y` byte-ALU goals
+  - `TestFragmentTableGeneratorByteAlu` — byte-exact disk regression and coverage report for the narrow `vbuaa=vbuaa_*` byte-ALU file set, plus synthetic end-to-end tests for `DEREF_MEM` / `DEREF_MEM_Y`
+- **Acceptance met so far:**
+  - direct graph path matches staged output byte-for-byte for the landed byte-ALU slice
+  - narrow byte-ALU disk coverage is **56 / 58 matched, 0 mismatches**
+  - the 2 skipped signatures are nested Phase 7b spillovers (`_deref_(_deref_q...)` / nested `_derefidx_(...)`), not remaining plain byte-ALU ownership gaps
+- **Remaining (future stages):**
+  - Phase 7b recursive nested resolver for pointer-of-pointer / nested deref forms
+  - later CPU peepholes (`mos6502x` `ANC` / `ALR` / `SBX`, `wdc65c02` `BIT #imm` / `TRB` / `TSB`) — see `[FRAG-MICROOP-CPU-OPTIMS-P2]`
+- **Feature flag:** none — synthesis paths are now always enabled.
 
-#### Rework: Phase 3 — Byte Comparisons and Conditional Jumps 🔶
+#### Rework: Byte compare and predicate lowering
 
-**Status: 🔶 In progress (Stage M2, Phase 3 fully wired 2026-04-21).**
+**Status:  In progress (Stage M2, byte-compare path fully wired 2026-04-21).**
 
 - **Hardcoded today:** `cmp`/`cpx`/`cpy` + `bcc`/`bcs`/`beq`/`bne`/`bmi`/`bpl` literals and the multi-instr signed sequence (`sec; sbc; bvc !+; eor #$80; !:; …`) in `AsmFragmentGeneratorCompareBranch`.
-- **What changes:** `generateByteCompareBodyViaOps()` now calls `buildByteCompareSequence()` which emits proper `MicroOp` sequences (CMP/BRANCH/LABEL/SEC/SBC/EOR) for all byte comparison patterns; `CpuTarget.lowerAll()` selects CPU-specific mnemonics. Legacy path retained as fallback (`generateByteCompareLegacyBody()`).
+- **What changes:** `generateByteCompareBodyViaOps()` now calls `buildByteCompareSequence()` which emits proper `MicroOp` sequences (CMP/BRANCH/LABEL/SEC/SBC/EOR) for all byte comparison patterns; `CpuTarget.lowerAll()` selects CPU-specific mnemonics. Direct-emission path retained during migration (`generateByteCompareLegacyBody()`).
 - **Cache impact:** no cache change in Stage M2 (micro-op path gated off by default).
 - **Tests implemented:**
   - `TestMicroOpPhase3ByteCompare` (155 tests: GE 0 → `BRA` on `wdc65c02`; all 39 parameterized patterns verify mos6502 micro-op == legacy exactly; mos6502x≡mos6502; wdc65c02 matches mos6502 for all patterns except GE 0)
 - **Acceptance met:** mos6502 micro-op output byte-for-byte matches legacy for all 39 parameterized patterns including unsigned LT/GE/EQ/NEQ/GT/LE, signed vs-zero, signed vs-nonzero (overflow-correct), cross-register (temp $ff), memory-left zero-test. wdc65c02 uses `bra` for GE 0 (the only unconditional-jump pattern). mos6502x identical to mos6502.
-- **Remaining (future stages):** `wdc65c02` `BRA` for all unconditional short jumps (Phase 3+5e compound); `mos6502x` `DCP` peephole. See `[FRAG-MICROOP-CPU-OPTIMS-P3]`.
+- **Remaining (future stages):** `wdc65c02` `BRA` for all unconditional short jumps (byte-compare + Phase 5e compound); `mos6502x` `DCP` peephole. See `[FRAG-MICROOP-CPU-OPTIMS-P3]`.
 - **Feature flag:** same `kickc.microop=true` gate.
 
-#### Rework: Phase 4 — Shifts, Inc/Dec, Unary Operations 🔶 in progress
+#### Rework: Phase 4 — Shifts, Inc/Dec, Unary Operations  ✅ Complete
 
 - **Hardcoded today:** `asl`/`lsr`/`rol`/`ror`/`inc`/`dec`/`inx`/`dex`/`iny`/`dey`/`eor #$ff`/`clc; adc #1` literals, plus the variable-shift loop template, in `AsmFragmentGeneratorShiftOp` and `AsmFragmentGeneratorSpecialOp`.
 - **What changes:** shift-by-N becomes a `SHIFT_N(target, dir, signed, count)` macro-op lowered to N×`ASL`/`LSR`/`ROR`+`AND` per `CpuTarget`. Inc-by-1 on A becomes `INC(A)` (lowers to `INC A` on 65C02, to `CLC; ADC #1` on 6502).
@@ -2018,7 +2246,15 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **New tests:** `TestMicroOpPhase4ByteUnary` (validates `INC A`/`DEC A` for `wdc65c02`; all other patterns match `mos6502` legacy; `mos6502x`≡`mos6502`).
 - **Acceptance:** the byte-size shift fragments currently matched by Phase 4 still match `mos6502`; `wdc65c02` saves ≥3 bytes per `_inc_vbuaa` fragment; deferred items (indexed/deref/cross-type) remain deferred to Phase 6/7.
 - **Feature flag:** same `kickc.microop=true` gate.
-- **Completed (Stage M2):** `generateByteUnaryAssignment()` inc/dec branch wired behind `MicroOpFeatureFlag`; `generateByteIncDecBodyViaOps()` emits `MicroOp.Inc(Addr.acc())` / `MicroOp.Dec(Addr.acc())` for the REG_A self-case — `wdc65c02` lowers to `inc`/`dec` (1 byte); all other patterns delegate to legacy. Shifts and bnot/neg deferred.
+- **Completed (Stage M2+):**
+  - `generateByteUnaryAssignment()` binds `INCREMENT`/`DECREMENT`/`BOOL_NOT`/`NEG` entirely through the micro-op IR.
+  - `generateByteIncDecBodyViaOps()` emits `MicroOp.Inc(Addr.acc())` / `MicroOp.Dec(Addr.acc())` for REG_A self-case — `wdc65c02` lowers to `inc`/`dec` (1 byte); all other patterns delegate to legacy string generator.
+  - `generateByteBnot()` / `generateByteNeg()` fully wired through `MicroOp.Eor + Clc + Adc` sequences.
+  - `generateByteShiftAssignment()` / `generateByteConstantShift()` / `buildAccumulatorShiftSeq()` implement the optimized reverse-shift-then-mask trick for counts 5–7 and the `cmp #$80; ror` signed-right-shift sequence.
+  - `generateByteVariableShift()` emits the `cpx/cpy #0; beq !e+; !:; asl/lsr/cmp+ror; dex/dey; bne !-; !e:` loop for variable counts in X/Y; handles constant-left-shifted-by-A-in-register path.
+  - Phase 4 extension: indexed source shifts (`pbuz1_derefidx_vbuyy_rol_N`) handled via `resolveOperand()` + `generateNaiveAccumulatorShift()`.
+  - **Coverage:** 61/66 byte `.asm` files matched exactly. 5 remain skipped (3 nested-deref Phase 7b + 2 word-ptr Phase 7a); 0 mismatches.
+  - `TestMicroOpByteUnary` (22 tests), `TestFragmentTableGeneratorByteUnary` (40+ tests) all green.
 
 #### Rework: Phase 4.5 — tword Fragment Infrastructure (fragment layer only)
 
@@ -2029,19 +2265,16 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Acceptance:** all Tables A–G produce identical text to current `mos6502` baseline; the comment-only `SymbolType.TWORD` stub is unaffected.
 - **Feature flag:** same.
 
-#### Rework: Phase 5a — Multi-byte Assignment ✅
+#### Rework: Phase 5a — Multi-byte Assignment +
 
-**Status: ✅ Complete (Stage M2, committed `5f9cf5076`).**
+**Status: + Complete. Legacy path deleted — no fallback.**
 
-- **Hardcoded today:** the `lda {src}+i; sta {dst}+i` loop in `generateMultiByteAssignment()` and the `lda CONST_BYTE_IMM[i]; sta {dst}+i` constant path.
-- **What changes:** `generateMultiByteAssignment()` branches on `MicroOpFeatureFlag.isEnabled()`: when enabled, calls `generateMultiByteAssignBodyViaOps()` which emits `LOAD(A, ADDR_ABS(src, i)); STORE(A, ADDR_ABS(dst, i))` micro-ops; `wdc65c02` peephole replaces `LOAD_IMM(A, 0); STORE(A, addr)` with `STZ(addr)` for zero-extend tails. Legacy path retained behind flag.
-- **Cache impact:** no cache change in Stage M2 (micro-op path gated off by default).
-- **Tests implemented:**
-  - `TestMicroOpPhase5aMultiByteAssign` (40 tests: same-width/zero-extend/truncation for word/tword/dword; mem/zp/const sources; wdc65c02 STZ for zero-fill bytes; mos6502x≡mos6502)
-- **Acceptance met:** all word/tword/dword assignment patterns pass per target; wdc65c02 uses `stz` for every zero-fill byte in a zero-extend pattern.
-- **Feature flag:** same `kickc.microop=true` gate.
+- **Was hardcoded:** the `lda {src}+i; sta {dst}+i` loop (`generateMultiByteAssignBody()`) and associated helpers `MULTI_BYTE_LOAD_FMT`, `MULTI_BYTE_STORE_FMT`, `multiByteLoadInstr()`, `multiByteStoreInstr()` — all deleted.
+- **Current path:** `generateMultiByteAssignment()` calls `generateMultiByteAssignBodyViaOps()` directly (no feature flag, no fallback). Emits `LOAD(A, ADDR_ABS(src, i)); STORE(A, ADDR_ABS(dst, i))` micro-ops; `wdc65c02` peephole replaces `LOAD_IMM(A, 0); STORE(A, addr)` with `STZ(addr)` for zero-extend tails.
+- **Tests:** `TestMicroOpMultiByteAssign` — same-width/zero-extend/truncation for word/tword/dword; mem/zp/const sources; `wdc65c02` STZ for zero-fill bytes; `mos6502x`≡`mos6502`. Legacy-equivalence tests removed (no legacy to compare against).
+- **Acceptance:** all word/tword/dword assignment patterns pass per target; `wdc65c02` uses `stz` for every zero-fill byte in a zero-extend pattern.
 
-#### Rework: Phase 5b — Multi-byte ALU (Arithmetic and Bitwise) 🔶 in progress
+#### Rework: Phase 5b — Multi-byte ALU (Arithmetic and Bitwise)  in progress
 
 - **Hardcoded today:** the carry-chain and bitwise-loop emission inside `generateMultiByteAluBody()` and `multiByteAluOperandRef()`.
 - **What changes:** lowers to `(CLC|SEC)?; (LOAD; ADC|SBC|AND|ORA|EOR; STORE)*` micro-op chain. `mos6502x` peephole opportunities are limited at this phase (no DCP equivalent for EOR), so this target shows few Phase 5b deltas.
@@ -2051,7 +2284,7 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Feature flag:** same `kickc.microop=true` gate.
 - **Completed (Stage M2):** `generateMultiByteAluAssignment()` wired behind `MicroOpFeatureFlag`; `generateMultiByteAluBodyViaOps()` emits `(Clc|Sec)?; Load; Adc/Sbc/And/Ora/Eor; Store` per byte; all three CPUs produce identical output at this phase.
 
-#### Rework: Phase 5c — Multi-byte Shifts 🔶 in progress
+#### Rework: Phase 5c — Multi-byte Shifts  in progress
 
 - **Hardcoded today:** `LEFT_UNSIGNED`/`RIGHT_UNSIGNED`/`RIGHT_SIGNED` template strings (`"asl %s"`, `"rol %s"`, `"lda %s\ncmp #$80\n"`) in `AsmFragmentGeneratorMultiByteShift`.
 - **What changes:** entries return `MicroOp` builders; `RIGHT_SIGNED` pre-sequence becomes `LOAD(A, hi); CMP(A, IMM $80)`. No native equivalents on `wdc65c02`/`mos6502x`, so lowerings match `mos6502`.
@@ -2061,7 +2294,7 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Feature flag:** same `kickc.microop=true` gate.
 - **Completed (Stage M2):** `generateMultiByteShiftAssignment()` wired behind `MicroOpFeatureFlag`; uses `ShlWide`/`ShrWide` macro-ops which produce identical output to legacy on all three CPU targets.
 
-#### Rework: Phase 5d — Multi-byte Increment and Decrement 🔶 in progress
+#### Rework: Phase 5d — Multi-byte Increment and Decrement  in progress
 
 - **Hardcoded today:** `INCREMENT` / `DECREMENT` template strings (`"inc {%s}"`, `"bne !e+"`, `"dec {%s}"`, `"!%c:"`).
 - **What changes:** both patterns become `INC_WIDE(addr, width)` / `DEC_WIDE(addr, width)` macro-ops; default lowering matches today's output. Future `wdc65ce02` selector overrides to native `INW`/`DEW` (deferred).
@@ -2071,7 +2304,7 @@ ordered so that each phase can be retrofitted, re-baselined, and re-tested
 - **Feature flag:** same `kickc.microop=true` gate.
 - **Completed (Stage M2):** `generateMultiByteIncDecAssignment()` wired behind `MicroOpFeatureFlag`; uses `IncWide`/`DecWide` macro-ops which produce identical output to legacy on all three CPU targets.
 
-#### Rework: Phase 5e — Multi-byte Comparisons and Zero-tests 🔶 in progress
+#### Rework: Phase 5e — Multi-byte Comparisons and Zero-tests  in progress
 
 - **Hardcoded today:** `lda`/`cmp`/`bne`/`bcc`/`bcs`/`beq` literals in `generateMultiByteEqNeqBody()` and `generateMultiByteOrderedBody()`; Table H label generation.
 - **What changes:** emits `LOAD(A, m); CMP(A, addr); BRANCH(cond, L)` chain. `wdc65c02` peephole: trailing unconditional jumps become `BRA`.
@@ -2090,50 +2323,50 @@ code-size saving (most impactful first within each phase).
 > **Reading guide:**
 > * "Saves N bytes / M cycles" is relative to the mos6502 baseline for a single occurrence.
 > * ⚠️ marks undocumented opcodes with documented silicon-variance risk (see `[FRAG-MICROOP-RISKS]` §3).
-> * ✅ means the peephole is already implemented.  ⬜ means not yet implemented.
+> * + means the peephole is already implemented.  o means not yet implemented.
 > * "IR-expressible today" = can be expressed as a pattern on existing `MicroOp` records.
 > * "Needs IR extension" = requires a new `MicroOp` subtype or `Addr` variant.
 
 ---
 
-#### [FRAG-MICROOP-CPU-OPTIMS-P1] Phase 1: Byte Assignment
+#### [FRAG-MICROOP-CPU-OPTIMS-P1] Byte assignment / data movement
 
 | CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
 |-----|---------|----------------|-------|-----------------|--------|-------|
-| `mos6502x` | `LOAD(A,addr); TRANSFER(A,X)` | `LAX addr` | 1 instr, 1 byte, 2 cy | Today (`Load+Transfer`) | ⬜ | Loads `addr` into both A and X. Useful for `vbuaa=vbum1; vbuxx=vbuaa` patterns. |
-| `mos6502x` | `STORE(A,addr); STORE(X,addr)` (same addr) | `SAX addr` | 1 instr, 2 bytes, 2 cy | Today (`Store(A)+Store(X)`) | ⬜ | Stores `A & X` to `addr`. Useful for `vbum1=vbuaa; vbum1=vbum1_band_vbuxx`. Activatable only when A and X are both set and destination is MEMORY or ZEROPAGE. |
-| `wdc65c02` | `LOAD_IMM(A,0); STORE(A,addr)` | `STZ addr` | 1 instr, 2 bytes, 2 cy | Today (`LoadImm+Store`) | ✅ Phase 5a | Fires for every zero-extend byte in multi-byte assign. Single-byte zero-assign also benefits but is rare in fragment patterns. |
+| `mos6502x` | `LOAD(A,addr); TRANSFER(A,X)` | `LAX addr` | 1 instr, 1 byte, 2 cy | Today (`Load+Transfer`) | o | Loads `addr` into both A and X. Useful for `vbuaa=vbum1; vbuxx=vbuaa` patterns. |
+| `mos6502x` | `STORE(A,addr); STORE(X,addr)` (same addr) | `SAX addr` | 1 instr, 2 bytes, 2 cy | Today (`Store(A)+Store(X)`) | o | Stores `A & X` to `addr`. Useful for `vbum1=vbuaa; vbum1=vbum1_band_vbuxx`. Activatable only when A and X are both set and destination is MEMORY or ZEROPAGE. |
+| `wdc65c02` | `LOAD_IMM(A,0); STORE(A,addr)` | `STZ addr` | 1 instr, 2 bytes, 2 cy | Today (`LoadImm+Store`) | + Phase 5a | Fires for every zero-extend byte in multi-byte assign. Single-byte zero-assign also benefits but is rare in fragment patterns. |
 
-**Phase 1 note:** `mos6502x` LAX/SAX peepholes require a 2-op window and same-address detection.
+**Byte-assignment note:** `mos6502x` LAX/SAX peepholes require a 2-op window and same-address detection.
 The cost model picks the smallest-byte lowering, so the peephole is safe to add speculatively.
 
 ---
 
-#### [FRAG-MICROOP-CPU-OPTIMS-P2] Phase 2: Byte ALU Operations
+#### [FRAG-MICROOP-CPU-OPTIMS-P2] Byte ALU synthesis
 
 | CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
 |-----|---------|----------------|-------|-----------------|--------|-------|
-| `mos6502x` | `AND(A, IMM imm)` (any) | `ANC #imm` | 0 bytes, 0 cy — but **sets carry = bit7 of result** | Today (`And(Imm)`) | ⬜ ⚠️ | ANC = AND that also sets C = bit7 of A after the AND. Useful only when the carry side-effect is exploited by a subsequent `ROL`/`ROR`/`BCC`/`BCS`. Phase 2 alone does not need it; Phase 4 shift uses it (see `[FRAG-MICROOP-CPU-OPTIMS-P4]`). |
-| `mos6502x` | `AND(A, IMM imm); ASL(A)` | `ALR #imm` | 1 instr, 1 byte, 2 cy | Today (`And+Asl`) | ⬜ ⚠️ | ALR = `A = (A AND imm) >> 1`, sets flags. Fires for `vbuaa = vbuaa_band_vbuc1` followed by `vbuaa = vbuaa_rol_1` (right-shift after mask). Requires 2-op window spanning Phase 2+4. |
-| `mos6502x` | `AND(A, IMM imm); ROR(A)` | `ARR #imm` | 1 instr, 1 byte, 2 cy | Today (`And+Ror`) | ⬜ ⚠️⚠️ | ARR is the most silicon-unstable undocumented opcode; behavior varies by die revision. **Gate behind `--mos6502x-stable-only=false` only.** |
-| `wdc65c02` | `AND(A, IMM imm)` | `BIT #imm` if result is discarded | 0 bytes — but preserves A | Needs new semantic tag (`DISCARD_RESULT`) | ⬜ | `BIT #imm` sets Z=!(A&imm), N=imm.bit7, V=imm.bit6 without modifying A. Only applicable when the AND result is used only for flag testing (e.g. `vbuaa_band_vbuc1_then_la1`). Phase 3 conditional-jump path, not Phase 2. |
-| `wdc65c02` | `AND(A, addr); (A not modified after)` | `TRB addr` (test and reset bits) | 1 instr — but `TRB` stores `~A & mem[addr]` back | Needs new `MicroOp.Trb` | ⬜ | `TRB addr`: sets Z = !(A & mem[addr]); stores `~A & mem[addr]` to addr. Only applicable for `vbum1 = vbum1_band_bnot_vbuaa` patterns (Phase 2+6 compound). Adds 2 bytes vs `lda`)  for non-compound patterns. |
-| `wdc65c02` | `ORA(A, addr); (A not modified after)` | `TSB addr` (test and set bits) | 1 instr — stores `A | mem[addr]` back | Needs new `MicroOp.Tsb` | ⬜ | `TSB addr`: sets Z = !(A & mem[addr]); stores `A | mem[addr]` to addr. Only applicable for `vbum1 = vbum1_bor_vbuaa` patterns. |
+| `mos6502x` | `AND(A, IMM imm)` (any) | `ANC #imm` | 0 bytes, 0 cy — but **sets carry = bit7 of result** | Today (`And(Imm)`) | o ⚠️ | ANC = AND that also sets C = bit7 of A after the AND. Useful only when the carry side-effect is exploited by a subsequent `ROL`/`ROR`/`BCC`/`BCS`. Byte ALU synthesis alone does not need it; Phase 4 shift uses it (see `[FRAG-MICROOP-CPU-OPTIMS-P4]`). |
+| `mos6502x` | `AND(A, IMM imm); ASL(A)` | `ALR #imm` | 1 instr, 1 byte, 2 cy | Today (`And+Asl`) | o ⚠️ | ALR = `A = (A AND imm) >> 1`, sets flags. Fires for `vbuaa = vbuaa_band_vbuc1` followed by `vbuaa = vbuaa_rol_1` (right-shift after mask). Requires a 2-op window spanning byte ALU synthesis + Phase 4. |
+| `mos6502x` | `AND(A, IMM imm); ROR(A)` | `ARR #imm` | 1 instr, 1 byte, 2 cy | Today (`And+Ror`) | o ⚠️⚠️ | ARR is the most silicon-unstable undocumented opcode; behavior varies by die revision. **Gate behind `--mos6502x-stable-only=false` only.** |
+| `wdc65c02` | `AND(A, IMM imm)` | `BIT #imm` if result is discarded | 0 bytes — but preserves A | Needs new semantic tag (`DISCARD_RESULT`) | o | `BIT #imm` sets Z=!(A&imm), N=imm.bit7, V=imm.bit6 without modifying A. Only applicable when the AND result is used only for flag testing (e.g. `vbuaa_band_vbuc1_then_la1`). Byte-compare conditional-jump path, not byte ALU synthesis. |
+| `wdc65c02` | `AND(A, addr); (A not modified after)` | `TRB addr` (test and reset bits) | 1 instr — but `TRB` stores `~A & mem[addr]` back | Needs new `MicroOp.Trb` | o | `TRB addr`: sets Z = !(A & mem[addr]); stores `~A & mem[addr]` to addr. Only applicable for `vbum1 = vbum1_band_bnot_vbuaa` patterns (byte-ALU + Phase 6 compound). Adds 2 bytes vs `lda`)  for non-compound patterns. |
+| `wdc65c02` | `ORA(A, addr); (A not modified after)` | `TSB addr` (test and set bits) | 1 instr — stores `A | mem[addr]` back | Needs new `MicroOp.Tsb` | o | `TSB addr`: sets Z = !(A & mem[addr]); stores `A | mem[addr]` to addr. Only applicable for `vbum1 = vbum1_bor_vbuaa` patterns. |
 
-**Phase 2 note (Stage M2):** In the current Stage M2 wiring, all three CPUs produce identical
+**Byte-ALU note (Stage M2):** In the current Stage M2 wiring, all three CPUs produce identical
 output.  The `mos6502x` and `wdc65c02` opportunities above are scaffolded in `CpuTargetMos6502x`
 and `CpuTargetWdc65c02` peephole tables; they will fire once a multi-op window peephole
 mechanism is added to `CpuTarget.lowerAll()`.
 
 ---
 
-#### [FRAG-MICROOP-CPU-OPTIMS-P3] Phase 3: Byte Comparisons and Conditional Jumps
+#### [FRAG-MICROOP-CPU-OPTIMS-P3] Byte compare and predicate lowering
 
 | CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
 |-----|---------|----------------|-------|-----------------|--------|-------|
-| `wdc65c02` | `BRANCH(JUMP, label)` (short range, ≤±127 bytes) | `BRA label` | 1 byte (3-byte JMP → 2-byte BRA) | Today (`Branch(JUMP)`) | ⬜ | 65C02 adds `BRA` (branch always). Since fragment bodies are always short, every `jmp {la1}` is a candidate. The selector emits `bra {la1}` instead. |
-| `wdc65c02` | `AND(A, IMM imm); BRANCH(EQ, label)` | `BIT #imm; BEQ label` | 0 bytes, preserves A | Needs `BIT #imm` support in Phase 3 path | ⬜ | `BIT #imm` sets Z without modifying A; allows `_band_` + branch to preserve A for later use. Rare in current fragment patterns. |
-| `mos6502x` | `DEC(mem); CMP(A, mem); BRANCH(NEQ, label)` | `DCP mem; BRANCH(NEQ, label)` | 1 instr, 2 bytes, 4 cy | Today (3-op window) | ⬜ | `DCP` = `--mem; CMP A, mem`. Fires for `if(--arr[i] != val)` patterns after loop unrolling. Rare in byte-level fragment generation. |
+| `wdc65c02` | `BRANCH(JUMP, label)` (short range, ≤±127 bytes) | `BRA label` | 1 byte (3-byte JMP → 2-byte BRA) | Today (`Branch(JUMP)`) | o | 65C02 adds `BRA` (branch always). Since fragment bodies are always short, every `jmp {la1}` is a candidate. The selector emits `bra {la1}` instead. |
+| `wdc65c02` | `AND(A, IMM imm); BRANCH(EQ, label)` | `BIT #imm; BEQ label` | 0 bytes, preserves A | Needs `BIT #imm` support in byte-compare path | o | `BIT #imm` sets Z without modifying A; allows `_band_` + branch to preserve A for later use. Rare in current fragment patterns. |
+| `mos6502x` | `DEC(mem); CMP(A, mem); BRANCH(NEQ, label)` | `DCP mem; BRANCH(NEQ, label)` | 1 instr, 2 bytes, 4 cy | Today (3-op window) | o | `DCP` = `--mem; CMP A, mem`. Fires for `if(--arr[i] != val)` patterns after loop unrolling. Rare in byte-level fragment generation. |
 
 ---
 
@@ -2141,10 +2374,10 @@ mechanism is added to `CpuTarget.lowerAll()`.
 
 | CPU | Pattern | Optimized form | Saves | IR-expressible? | Status | Notes |
 |-----|---------|----------------|-------|-----------------|--------|-------|
-| `wdc65c02` | `LOAD_IMM(A,0); ADC(A, IMM 1); STORE(A, dst)` (i.e. `clc; adc #1` to increment A) | `INC A` | 3 bytes → 1 byte; ~4 cy → 2 cy | Today (`LoadImm+Adc+Store` or `Clc+Adc`) | ✅ | 65C02 adds `INC A` (accumulator mode). The fragment `vbuaa=_inc_vbuaa` uses `clc; adc #1` on mos6502 (4 bytes/4 cycles); `INC A` is 1 byte/2 cycles. **Biggest single-byte saving in Phase 4.** |
-| `wdc65c02` | `SEC; SBC(A, IMM 1)` (i.e. `sec; sbc #1` to decrement A) | `DEC A` | 3 bytes → 1 byte; 4 cy → 2 cy | Today (`Sec+Sbc`) | ✅ | 65C02 adds `DEC A`. Same saving as `INC A`. |
-| `mos6502x` | `AND(A, IMM $80); ROL(A)` (right-shift-7 idiom: set carry = sign bit, then rotate in) | `ANC #$80; ROL A` | 0 bytes (ANC is 2 bytes same as AND), but **correct carry for ROL without separate CMP** | Today (`And+Rol`) | ⬜ ⚠️ | The `_ror_7` (shift right 7) pattern currently uses `ror;ror;and #$01` (reverse trick). The `ANC` peephole does not improve that pattern but would help if a future pattern uses `AND #$80; ROL` directly. |
-| `mos6502x` | `SEC; SBC(A-of-X, IMM imm)` where `A = A & X` | `SBX #imm` (a.k.a. `AXS`) | 2 bytes → 2 bytes, but 1 less instruction | Needs new `MicroOp.Sbx` | ⬜ ⚠️ | `SBX #imm`: `X = (A AND X) - #imm`. Fires for X-register subtract-from-masked-A patterns. Rarely applicable in fragment generation. |
+| `wdc65c02` | `LOAD_IMM(A,0); ADC(A, IMM 1); STORE(A, dst)` (i.e. `clc; adc #1` to increment A) | `INC A` | 3 bytes → 1 byte; ~4 cy → 2 cy | Today (`LoadImm+Adc+Store` or `Clc+Adc`) | + | 65C02 adds `INC A` (accumulator mode). The fragment `vbuaa=_inc_vbuaa` uses `clc; adc #1` on mos6502 (4 bytes/4 cycles); `INC A` is 1 byte/2 cycles. **Biggest single-byte saving in Phase 4.** |
+| `wdc65c02` | `SEC; SBC(A, IMM 1)` (i.e. `sec; sbc #1` to decrement A) | `DEC A` | 3 bytes → 1 byte; 4 cy → 2 cy | Today (`Sec+Sbc`) | + | 65C02 adds `DEC A`. Same saving as `INC A`. |
+| `mos6502x` | `AND(A, IMM $80); ROL(A)` (right-shift-7 idiom: set carry = sign bit, then rotate in) | `ANC #$80; ROL A` | 0 bytes (ANC is 2 bytes same as AND), but **correct carry for ROL without separate CMP** | Today (`And+Rol`) | o ⚠️ | The `_ror_7` (shift right 7) pattern currently uses `ror;ror;and #$01` (reverse trick). The `ANC` peephole does not improve that pattern but would help if a future pattern uses `AND #$80; ROL` directly. |
+| `mos6502x` | `SEC; SBC(A-of-X, IMM imm)` where `A = A & X` | `SBX #imm` (a.k.a. `AXS`) | 2 bytes → 2 bytes, but 1 less instruction | Needs new `MicroOp.Sbx` | o ⚠️ | `SBX #imm`: `X = (A AND X) - #imm`. Fires for X-register subtract-from-masked-A patterns. Rarely applicable in fragment generation. |
 
 **Phase 4 note:** The `INC A`/`DEC A` saving for `wdc65c02` is the most impactful individual
 optimization in the entire micro-op rollout across all phases — it fires for every
@@ -2162,12 +2395,12 @@ optimization in the entire micro-op rollout across all phases — it fires for e
 
 #### [FRAG-MICROOP-CPU-OPTIMS-P5A] Phase 5a: Multi-byte Assignment
 
-*(See `[FRAG-MICROOP-CPU-OPTIMS-P1]` STZ entry — already implemented ✅)*
+*(See `[FRAG-MICROOP-CPU-OPTIMS-P1]` STZ entry — already implemented +)*
 
 | CPU | Pattern | Optimized form | Saves | Status | Notes |
 |-----|---------|----------------|-------|--------|-------|
-| `wdc65c02` | `LOAD_IMM(A,0); STORE(A, addr)` in zero-extend tail | `STZ addr` per zero-extend byte | 1 byte per zero byte (2 bytes → 1 byte, ~2 cy → 3 cy¹) | ✅ | Fires for every word/tword/dword zero-extend assign. A 32-bit zero-fill saves 3 bytes (3 zero-extend bytes × 1 byte save each). ¹ STZ is actually 3 cycles for abs, versus `lda #0`(2) + `sta`(4) = 6 cycles → saves 3 cycles per byte too. |
-| `wdc65c02` | `LOAD(A, ADDR_ZP_IND(z))` (without Y setup) | `LDA (zp)` | 2 bytes → 2 bytes (same), saves `LDY #0` (2 bytes) | Needs `Addr.ZpInd` variant | ⬜ | 65C02 adds `(zp)` direct indirect (no Y register). Saves the mandatory `ldy #0` preamble for `DEREF_ZP` patterns. 2 bytes saved per indirect load. High frequency in pointer-dereference patterns. |
+| `wdc65c02` | `LOAD_IMM(A,0); STORE(A, addr)` in zero-extend tail | `STZ addr` per zero-extend byte | 1 byte per zero byte (2 bytes → 1 byte, ~2 cy → 3 cy¹) | + | Fires for every word/tword/dword zero-extend assign. A 32-bit zero-fill saves 3 bytes (3 zero-extend bytes × 1 byte save each). ¹ STZ is actually 3 cycles for abs, versus `lda #0`(2) + `sta`(4) = 6 cycles → saves 3 cycles per byte too. |
+| `wdc65c02` | `LOAD(A, ADDR_ZP_IND(z))` (without Y setup) | `LDA (zp)` | 2 bytes → 2 bytes (same), saves `LDY #0` (2 bytes) | Needs `Addr.ZpInd` variant | o | 65C02 adds `(zp)` direct indirect (no Y register). Saves the mandatory `ldy #0` preamble for `DEREF_ZP` patterns. 2 bytes saved per indirect load. High frequency in pointer-dereference patterns. |
 
 ---
 
@@ -2175,9 +2408,9 @@ optimization in the entire micro-op rollout across all phases — it fires for e
 
 | CPU | Pattern | Optimized form | Saves | Status | Notes |
 |-----|---------|----------------|-------|--------|-------|
-| `mos6502x` | `INC(mem); SBC(A, mem)` (combined) | `ISC mem` | 1 instr, 2 bytes, 4 cy | Today (2-op window, same addr) | ⬜ | `ISC mem`: `++mem; SBC A, mem`. Fires for `vwum1 = vwum2_minus_1` patterns that first increment the subtrahend. Rare in standard fragment generation. |
+| `mos6502x` | `INC(mem); SBC(A, mem)` (combined) | `ISC mem` | 1 instr, 2 bytes, 4 cy | Today (2-op window, same addr) | o | `ISC mem`: `++mem; SBC A, mem`. Fires for `vwum1 = vwum2_minus_1` patterns that first increment the subtrahend. Rare in standard fragment generation. |
 | `mos6502x` | (no other significant ALU peepholes for carry-chain) | — | — | — | Standard `adc`/`sbc`/`and`/`ora`/`eor` carry chains are equally efficient on mos6502 and mos6502x. |
-| `wdc65c02` | (no new ALU instructions vs mos6502 for basic add/sub/and/or/xor) | — | — | — | 65C02 adds no new binary ALU instructions over mos6502 for these operations. `TRB`/`TSB` are only applicable to Phase 2 compound patterns (see `[FRAG-MICROOP-CPU-OPTIMS-P2]`). |
+| `wdc65c02` | (no new ALU instructions vs mos6502 for basic add/sub/and/or/xor) | — | — | — | 65C02 adds no new binary ALU instructions over mos6502 for these operations. `TRB`/`TSB` are only applicable to byte-ALU compound patterns (see `[FRAG-MICROOP-CPU-OPTIMS-P2]`). |
 
 ---
 
@@ -2186,7 +2419,7 @@ optimization in the entire micro-op rollout across all phases — it fires for e
 | CPU | Pattern | Optimized form | Saves | Status | Notes |
 |-----|---------|----------------|-------|--------|-------|
 | All | `ASL {m}; ROL {m}+1 … ROL {m}+N-1` (left-shift chain) | No improvement on any target | — | — | Multi-byte shift chains are already optimal on 6502 family. 65CE02's `ASW` (word arithmetic shift) is deferred to `[FRAG-MICROOP-65CE02]`. |
-| `mos6502x` | `ANC #$80; ROR {m}` at the start of RIGHT_SIGNED | `ANC #$80; ROR` | 0 bytes saved, but avoids separate `CMP #$80` | Already handled by `[FRAG-MICROOP-CPU-OPTIMS-P4]` ANC entry | ⬜ | The signed right-shift pre-sequence `lda hi; cmp #$80` loads and compares to set carry to the sign bit. ANC can collapse `AND #$80` + carry-from-bit7 when applicable, but the current pattern uses CMP not AND. |
+| `mos6502x` | `ANC #$80; ROR {m}` at the start of RIGHT_SIGNED | `ANC #$80; ROR` | 0 bytes saved, but avoids separate `CMP #$80` | Already handled by `[FRAG-MICROOP-CPU-OPTIMS-P4]` ANC entry | o | The signed right-shift pre-sequence `lda hi; cmp #$80` loads and compares to set carry to the sign bit. ANC can collapse `AND #$80` + carry-from-bit7 when applicable, but the current pattern uses CMP not AND. |
 
 ---
 
@@ -2203,7 +2436,7 @@ optimization in the entire micro-op rollout across all phases — it fires for e
 
 | CPU | Pattern | Optimized form | Saves | Status | Notes |
 |-----|---------|----------------|-------|--------|-------|
-| `wdc65c02` | `JMP {la1}` tail after multi-byte ordered compare | `BRA {la1}` | 1 byte (3-byte JMP → 2-byte BRA) | Needs Phase 3 BRA lowering first | ⬜ | All unconditional `jmp` used as tail-jump in ordered-compare bodies can be `bra`. Same as Phase 3 `[FRAG-MICROOP-CPU-OPTIMS-P3]`. |
+| `wdc65c02` | `JMP {la1}` tail after multi-byte ordered compare | `BRA {la1}` | 1 byte (3-byte JMP → 2-byte BRA) | Needs byte-compare BRA lowering first | o | All unconditional `jmp` used as tail-jump in ordered-compare bodies can be `bra`. Same as byte compare and predicate lowering `[FRAG-MICROOP-CPU-OPTIMS-P3]`. |
 
 ---
 
@@ -2211,11 +2444,11 @@ optimization in the entire micro-op rollout across all phases — it fires for e
 
 | Phase | `mos6502x` best gain | `wdc65c02` best gain |
 |-------|---------------------|---------------------|
-| P1: Byte assign | +2 bytes (LAX/SAX, rare) | —  (STZ fires in P5a) |
-| P2: Byte ALU | +1 byte (ALR, rare) | — (BIT#imm, phase 3 path) |
-| P3: Byte compare | — | +1 byte/branch (BRA) |
+| Byte assignment / data movement | +2 bytes (LAX/SAX, rare) | —  (STZ fires in P5a) |
+| Byte ALU synthesis | +1 byte (ALR, rare) | — (BIT#imm, byte-compare path) |
+| Byte compare and predicate lowering | — | +1 byte/branch (BRA) |
 | P4: Byte shift/unary | +1 byte (ANC+ROL trick, niche) | **+3 bytes per `_inc_vbuaa`/`_dec_vbuaa` (INC A / DEC A)** |
-| P5a: Multi-byte assign | — | **+1 byte per zero-extend byte (STZ) ✅** |
+| P5a: Multi-byte assign | — | **+1 byte per zero-extend byte (STZ) +** |
 | P5b: Multi-byte ALU | — | — |
 | P5c: Multi-byte shift | — | — |
 | P5d: Multi-byte inc/dec | — | — (no INW/DEW) |
@@ -2223,21 +2456,21 @@ optimization in the entire micro-op rollout across all phases — it fires for e
 
 **Highest-priority unimplemented optimizations (by frequency × saving):**
 1. `wdc65c02` Phase 4: `INC A` / `DEC A` — fires for every increment/decrement of accumulator
-2. `wdc65c02` Phase 3+5e: `BRA` for unconditional short jumps — fires in every conditional-jump fragment with a tail jump
+2. `wdc65c02` byte-compare + Phase 5e: `BRA` for unconditional short jumps — fires in every conditional-jump fragment with a tail jump
 3. `wdc65c02` Phase 5a: direct `(zp)` indirect load — saves `ldy #0` preamble in every pointer-dereference assign
-4. `mos6502x` Phase 1: `LAX` — fires in load-to-both-A-and-X patterns
-5. `mos6502x` Phase 2: `ALR` — fires in AND-then-shift patterns (Phase 2+4 compound)
+4. `mos6502x` byte assignment / data movement: `LAX` — fires in load-to-both-A-and-X patterns
+5. `mos6502x` byte ALU synthesis: `ALR` — fires in AND-then-shift patterns (byte-ALU + Phase 4 compound)
 
 ### [FRAG-MICROOP-MIGRATION] Migration Order (Gradual, Per-Phase Re-test)
 
 To enable gradual per-phase retest without big-bang risk:
 
-1. Land `MicroOp` types and `CpuTargetMos6502` skeleton (no behavioral change; legacy path on by default).
-2. Retrofit Phase 1 → re-baseline → flip default to `--micro-op=true` for Phase 1 only → run `TestMicroOpByteAssign*`.
-3. Retrofit Phase 2, 3, 4 in order (each: re-baseline → enable → run that phase's micro-op tests in isolation).
-4. Retrofit Phase 4.5, 5a, 5b, 5c, 5d, 5e in dependency order, with the same per-phase test gate.
+1. Land `MicroOp` types and `CpuTargetMos6502` skeleton (no behavioral change; direct-emission path remains default).
+2. Retrofit byte assignment / data movement → re-baseline → flip default to `--micro-op=true` for that workstream only → run `TestMicroOpByteAssign*`.
+3. Retrofit byte ALU synthesis, byte compare and predicate lowering, then Phase 4 in order (each: re-baseline → enable → run that workstream's micro-op tests in isolation).
+4. Retrofit Phase 4.5, 5a ✅ (legacy deleted), 5b, 5c, 5d, 5e in dependency order, with the same per-phase test gate.
 5. Add `CpuTargetWdc65c02` and `CpuTargetMos6502x` (each new target gates on its own `--target-cpu`); re-run all prior phase tests against each new target.
-6. After all phases reach parity on all three targets, remove the legacy direct-emission path.
+6. After all phases reach parity on all three targets, remove the direct-emission path (now all synthesis goes through micro-op IR).
 7. **Then and only then**, begin Phase 6 (Type Casts and Byte/Word Extraction) on top of the micro-op IR.
 
 ### [FRAG-MICROOP-PHASE6-READY] Phase 6 Readiness
@@ -2249,7 +2482,7 @@ Prerequisites that the micro-op rollout delivers **before** Phase 6 begins:
 - Per-target cost model — required to choose between `EOR/CLC/ADC #1` (sign-extend on `mos6502`), `SBX` on `mos6502x`, and shorter sequences elsewhere.
 - Address-mode descriptors abstract `{m}+N` offset arithmetic — needed by every byte-extraction fragment.
 - Validation harness — Phase 6's sign-widening (`_sword_vbsm1`) is exactly the kind of pattern the oracle was built for.
-- All Phase 1–5e tests green under `--micro-op=true` for `mos6502`, `mos6502x`, and `wdc65c02`.
+- All byte assignment / data movement, byte ALU synthesis, byte compare and predicate lowering, and Phase 4–5e tests green under `--micro-op=true` for `mos6502`, `mos6502x`, and `wdc65c02`.
 
 ### [FRAG-MICROOP-65CE02] 65CE02 Deferred
 
@@ -2295,7 +2528,7 @@ hard-coding `A`/`X`/`Y`) is what keeps this extension cheap.
 - [x] Unit tests: `TestFragmentTableGeneratorMultiByte` — 18 comparison tests: EQ/NEQ/LT/GE × word/tword/dword, mem/zp/const right operand, signed EQ/NEQ confirmed identical to unsigned
 **Scope**: `vwum1_eq_vwum2_then_la1`, `vwum1_lt_vwum2_then_la1`, etc., for
 word/tword/dword; mem/zp/const right operands; signed EQ/NEQ.
-**Status**: ✅ Complete (EQ/NEQ/LT/GE; GT/LE and signed ordered deferred).
+**Status**: + Complete (EQ/NEQ/LT/GE; GT/LE and signed ordered deferred).
 **Goal**: Conditional jump fragments for multi-byte values — equality, ordering,
 and zero-test — for all widths.
 ### Phase 5e: Multi-byte Comparisons and Zero-tests
@@ -2317,7 +2550,7 @@ flag. It uses the **Z flag** set by `inc`/`dec` and tested by `bne`. This is
 fundamentally different from the ALU carry chain (Phase 5b).
 **Scope**: `vwum1=_inc_vwum1`, `vwum1=_dec_vwum1`, tword/dword equivalents,
 ZP variants, signed variants (identical ASM).
-**Status**: ✅ Complete.
+**Status**: + Complete.
 ### Table H — Ordered Multi-byte Compare Pattern
 
 For ordered comparisons (LT/GE/GT/LE) on multi-byte values, comparison proceeds
@@ -2353,7 +2586,7 @@ Branch instructions come from `AsmFragmentGeneratorCompareBranch.getUnsignedBran
 layer so all Phases 5a–5e cover widths 2, 3, and 4 uniformly. No language-level
 changes (type system, parser, operators) are made in this phase.
 
-**Status**: ✅ Complete.
+**Status**: + Complete.
 
 **Checklist**:
 - [x] Create `AsmFragmentGeneratorMultiByteType` enum (see `[FRAG-MULTIBYTE-TABLES]` Table A) — entries `WORD_U/WORD_S/TWORD_U/TWORD_S/DWORD_U/DWORD_S` with `getTypePrefix()`, `getByteWidth()`, `isSigned()`, `fromVarName()`, `isMultiByteVar()`, `toUnsigned()`
@@ -2382,7 +2615,7 @@ changes (type system, parser, operators) are made in this phase.
 **Goal**: Generate width-parameterized assignment fragments for word (2 B),
 tword (3 B), and dword (4 B) — both unsigned and signed variants.
 
-**Status**: ✅ Complete.
+**Status**: + Complete.
 
 **Scope**: Same-width, zero-extend (narrow → wide), truncation (wide → narrow),
 all location combos (MEMORY `m`, ZEROPAGE `z`), constant sources (`c`),
@@ -2391,20 +2624,22 @@ and all signedness combos (`vwu/vws/vtu/vts/vdu/vds`).
 **Checklist**:
 - [x] Add `isMultiByteVar(String)` helper returning true for `vwu/vws/vtu/vts/vdu/vds`
 - [x] Add `generateMultiByteAssignment()` entry-point in `AsmFragmentTableGenerator`, wired into `generateAssignment()` before the byte path (activated when either side is not byte-size)
-- [x] Variable-to-variable: loop `min(dstWidth,srcWidth)` times — emit `lda {src}+i; sta {dst}+i` using `memRef()`
-- [x] Constant-to-variable: loop `byteWidth` times — emit `lda CONST_BYTE_IMM[i].format({c1}); sta {dst}+i`
-- [x] Zero-extend: after copying `srcWidth` bytes, emit `lda #0` then `sta {dst}+i` for remaining bytes
-- [x] Truncation: `srcWidth > dstWidth` — copy only the `dstWidth` low bytes (no special handling needed; `copyWidth = Math.min(dstWidth, srcWidth)`)
+- [x] Micro-op path: `generateMultiByteAssignBodyViaOps()` emits `LOAD(A, addr+i); STORE(A, dst+i)` micro-ops for copy bytes; `ZeroFillRun` macro-op emits zero-fill tail — `wdc65c02` lowers to `stz`, `mos6502`/`mos6502x` to `lda #0; sta*`
+- [x] Variable-to-variable: loop `min(dstWidth,srcWidth)` times — `LOAD+STORE` pairs using `Addr.absOff` / `Addr.zpOff`
+- [x] Constant-to-variable: loop `byteWidth` times — `LoadImm(A, constByteImm(b,i)) + Store` pairs
+- [x] Zero-extend: after copying `srcWidth` bytes, `ZeroFillRun(dst, isZp, copyWidth, dstWidth-copyWidth)` fills remaining bytes
+- [x] Truncation: `srcWidth > dstWidth` — copy only the `dstWidth` low bytes (`copyWidth = Math.min(dstWidth, srcWidth)`)
 - [x] Source and destination may each be ZEROPAGE or MEMORY — all four combinations handled; offset-0 produces `{m1}` / `{z1}` (no spurious `+0`) via `memRef()`
 - [x] Signed and unsigned variants produce identical ASM — `isSigned()` not consulted
 - [x] `AsmFragmentSignature.g4` VAR token updated: `[bwdpsv]` → `[bwdpstv]` (adds `t` for tword) so the grammar accepts `vtu*`/`vts*`
-- [x] Unit test: `TestFragmentTableGeneratorWord` — covers all five categories: same-width (word/tword/dword, mem and zp, const/mem/zp sources), zeropage-only, mixed-location, signed same-width, cross-signedness (u↔s), and truncation
+- [x] Legacy helpers deleted: `generateMultiByteAssignBody()`, `multiByteLoadInstr()`, `multiByteStoreInstr()`, `MULTI_BYTE_LOAD_FMT`, `MULTI_BYTE_STORE_FMT` — no fallback
+- [x] Unit tests: `TestMicroOpMultiByteAssign` — same-width (word/tword/dword, all location combos), zero-extend (`wdc65c02` STZ, `mos6502` lda#0), truncation; `TestFragmentTableGeneratorWord` — integration coverage
 
 ### Phase 5b: Multi-byte ALU (Arithmetic and Bitwise)
 
 **Goal**: Generate add, subtract, AND, OR, XOR for all multi-byte widths.
 
-**Status**: ✅ Complete.
+**Status**: + Complete.
 
 **Scope**: `vwum1=vwum1_plus_vwum2`, `vwum1=vwum1_band_vwuc1`, plus
 tword/dword and signed equivalents. All location combos (MEMORY `m`, ZEROPAGE `z`),
@@ -2426,7 +2661,7 @@ constant right operands (`c`), and distinct dst/left/right slots.
 **Goal**: Left-shift and right-shift for all multi-byte widths, including signed
 arithmetic right-shift.
 
-**Status**: ✅ Complete.
+**Status**: + Complete.
 
 **Scope**: `vwum1=vwum1_rol_1`, `vwum1=vwum1_ror_1`, `vwsm1=vwsm1_ror_1`
 (signed), and tword/dword equivalents.  Zeropage destinations also covered.
@@ -2648,7 +2883,7 @@ type following the same naming convention.
 **Scope**: `_rol_N`, `_ror_N`, `_rol_vbuxx` (variable shift), `_inc_`, `_dec_`,
 `_bnot_`, `_neg_` — 66 byte-size `.asm` files (unsigned + signed).
 
-**Status**: 🔶 In progress — 61/66 byte-size shift/unary `.asm` files matched (92%).
+**Status**:  In progress — 61/66 byte-size shift/unary `.asm` files matched (92%).
 0 mismatches. Remaining 5 are nested-deref or word-pointer patterns (Phase 7/5).
 
 **Checklist**:

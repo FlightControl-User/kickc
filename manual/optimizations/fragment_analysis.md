@@ -8,7 +8,7 @@
 **Total fragments analyzed: 1949** across 8 directories.
 
 This file maps every `.asm` fragment to:
-- the implementation **phase** of the table-driven fragment generator (`fragment.md` `[FRAG-PHASES]`),
+- the implementation **workstream / phase** of the table-driven fragment generator (`fragment.md` `[FRAG-PHASES]`),
 - the **test class** that proves byte-exact equivalence with the disk fragment, and
 - the **status** of the table generator on this fragment, derived from a literal call to
   `AsmFragmentTableGenerator.generate(parse(sig), MOS6502)` against the disk content.
@@ -62,13 +62,13 @@ This file maps every `.asm` fragment to:
 | `wdc65c02-specific/` | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | **Total** | **1949** | **412** | **1039** | **94** | **282** | **122** | **0** |
 
-## Summary — by phase
+## Summary — by workstream / phase
 
-| Phase | Files | OK | NULL | MISMATCH | STAYS | TODO | PARSE_ERROR |
+| Workstream / phase | Files | OK | NULL | MISMATCH | STAYS | TODO | PARSE_ERROR |
 |-------|------:|---:|-----:|---------:|------:|-----:|------------:|
-| Phase 1 | 31 | 20 | 11 | 0 | 0 | 0 | 0 |
-| Phase 2 | 87 | 35 | 52 | 0 | 0 | 0 | 0 |
-| Phase 3 | 108 | 86 | 22 | 0 | 0 | 0 | 0 |
+| Byte assignment / data movement | 31 | 20 | 11 | 0 | 0 | 0 | 0 |
+| Byte ALU synthesis | 87 | 35 | 52 | 0 | 0 | 0 | 0 |
+| Byte compare and predicate lowering | 108 | 86 | 22 | 0 | 0 | 0 | 0 |
 | Phase 4 | 82 | 49 | 32 | 1 | 0 | 0 | 0 |
 | Phase 5a | 59 | 7 | 50 | 2 | 0 | 0 | 0 |
 | Phase 5b | 119 | 30 | 77 | 12 | 0 | 0 | 0 |
@@ -88,7 +88,7 @@ This file maps every `.asm` fragment to:
 **94 fragments** where the generator returns a body but it does not
 match the disk `.asm` file. These are the highest-priority items to investigate.
 
-### MISMATCH grouped by phase / category / directory
+### MISMATCH grouped by workstream / phase / category / directory
 
 | Phase | Category | Directory | Count |
 |-------|----------|-----------|------:|
@@ -711,7 +711,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | MISMATCH |
 | `pbuc1_derefidx_vbuyy=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
 | `pbuc1_eq__deref_qbuc2_then_la1` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `pbuc1_eq_pbuc2_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
+| `pbuc1_eq_pbuc2_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
 | `pbuc1_eq_qbuz1_derefidx_vbuyy_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `pbuc1_neq__deref_qbuc2_then_la1` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
 | `pbum1_derefidx_vbuc1=pbum1_derefidx_vbuyy` | Phase 7 | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
@@ -790,7 +790,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `pvoc1_derefidx_vbuxx=pvoc2_derefidx_vbuxx_memcpy_vbuyy` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoc1_derefidx_vbuyy=_deref_pvoc2_memcpy_vbuc3` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoc1_derefidx_vbuyy=pvoc2_derefidx_vbuyy_memcpy_vbuxx` | STAYS | memcpy / memset | (none) | STAYS |
-| `pvoc1_le_pvoc2_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
+| `pvoc1_le_pvoc2_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
 | `pvoc1_neq__deref_qvoz1_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `pvom1=_addr__deref_pvoc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `pvom1=_dec_pvom2` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
@@ -814,20 +814,20 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `pvom1=pvoaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvoc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `pvom1=pvoc1_plus__deref_pwuz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pvom1=pvoc1_plus_vwsm1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvoc1_plus_vwsm2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvom1_plus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvom1_plus_vwsm2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvoc1_plus_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvoc1_plus_vwsm2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom1_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom1_plus_vwsm2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `pvom1=pvom1_setbyte0_vbuaa` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom1_setbyte1_vbuaa` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom1_setbyte1_vbuxx` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom1_setbyte1_vbuyy` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom2` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `pvom1=pvom2_minus_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvom2_plus__byte1_vwum3` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvom2_plus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvom2_plus_vwsm1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `pvom1=pvom2_plus_vwsm3` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom2_minus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom2_plus__byte1_vwum3` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom2_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom2_plus_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `pvom1=pvom2_plus_vwsm3` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `pvom1=pvom2_setbyte0_vbuaa` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom2_setbyte1_vbuaa` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom2_setbyte1_vbuxx` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
@@ -1034,20 +1034,20 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `qvoc1_derefidx_vbuyy=qvoz1_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `qvom1=qvoaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `qvom1=qvoc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `qvom1=qvoc1_plus_vwsm1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvoc1_plus_vwsm2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvoc1_plus_vwum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvoc1_plus_vwum2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom1_plus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom1_plus_vwsm2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom1_plus_vwum2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvoc1_plus_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvoc1_plus_vwsm2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvoc1_plus_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvoc1_plus_vwum2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom1_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom1_plus_vwsm2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom1_plus_vwum2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `qvom1=qvom2` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `qvom1=qvom2_minus_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom2_plus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom2_plus_vwsm1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom2_plus_vwsm3` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=qvom2_plus_vwum3` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvom1=vwum1_plus_qvom2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom2_minus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom2_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom2_plus_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom2_plus_vwsm3` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=qvom2_plus_vwum3` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `qvom1=vwum1_plus_qvom2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `qvoz1_derefidx_vbuc1=_deref_qvoz2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `qvoz1_derefidx_vbuyy=_deref_qvoc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `qvoz1_derefidx_vbuyy=_ptr_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -1061,40 +1061,40 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vboaa=pbuc1_derefidx_vbuyy_eq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `vboaa=pbuc1_derefidx_vbuyy_neq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `vboaa=pbuz1_derefidx_vbuyy_eq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=pvom1_neq_vbuaa` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vboaa_or_vbom1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vboaa=vboaa_or_vboxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vboaa=vboaa_or_vboyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vboaa=vboc1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboaa=vbom1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboaa=vboxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboaa=vboyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboaa=vbsaa_eq_vbsc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbsaa_gt_vbsc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbsaa_lt_vbsc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuaa_eq_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuaa_ge_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuaa_gt_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuaa_lt_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuaa_neq_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuaa_neq_vbum1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuxx_eq_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuxx_lt_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuxx_neq_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuyy_eq_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuyy_lt_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=vbuyy_neq_vbuc1` | Phase 3 | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
+| `vboaa=pvom1_neq_vbuaa` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vboaa_or_vbom1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vboaa=vboaa_or_vboxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vboaa=vboaa_or_vboyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vboaa=vboc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboaa=vbom1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboaa=vboxx` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboaa=vboyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboaa=vbsaa_eq_vbsc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbsaa_gt_vbsc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbsaa_lt_vbsc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuaa_eq_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuaa_ge_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuaa_gt_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuaa_lt_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuaa_neq_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuaa_neq_vbum1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuxx_eq_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuxx_lt_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuxx_neq_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuyy_eq_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuyy_lt_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=vbuyy_neq_vbuc1` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
 | `vbom1=_stackpullbool_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vbom1=vboaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboxx=vboaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboxx=vbom1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboxx=vboyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboxx_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
-| `vboyy=vboaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboyy=vbom1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboyy=vboxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
-| `vboyy_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
+| `vbom1=vboaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboxx=vboaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboxx=vbom1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboxx=vboyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
+| `vboyy=vboaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboyy=vbom1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboyy=vboxx` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | NULL |
+| `vboyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
 | `vbsaa=_neg__sbyte_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=_neg_vbsaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=_sbyte_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -1129,58 +1129,58 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbsaa=vbsaa_ror_4` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbsaa_ror_vbuxx` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbsaa_ror_vbuyy` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
-| `vbsaa=vbsc1_minus_vbsaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsaa=vbsc1_minus_vbsaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbsaa=vbsxx_ror_vbuxx` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbsyy_ror_vbuyy` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbuaa_band_pbsc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbsaa=vbuc1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbsaa=vbuc1_minus_vbsaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbsaa=vbuc1_plus_vbsaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsaa=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbsaa=vbuc1_minus_vbsaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsaa=vbuc1_plus_vbsaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbsaa=vwsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbsaa_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_ge_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_ge_vbsc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_ge_vbsm1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_ge_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_gt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_gt_vbsc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_gt_vbsz1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_le_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_le_vbsc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_le_vbsm1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_lt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_lt_vbsc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_lt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsaa_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_ge_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_ge_vbsc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_ge_vbsm1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_ge_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_gt_vbsc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_gt_vbsz1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_le_vbsc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_le_vbsm1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_lt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_lt_vbsc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_lt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsaa_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsc1_eq_vwsm2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vbsm1=pbsc1_derefidx_vbum2_minus_pbsc2_derefidx_vbum2` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
 | `vbsm1=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
 | `vbsm1=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
 | `vbsm1=vbsm1_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbsm1=vbsm1_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbsm1=vbsm1_minus_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsm1=vbsm1_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsm1=vbsm1_minus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbsm1=vbsm1_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbsm1=vbsm1_plus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbsm1_lt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsm1=vbsm1_plus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsm1_lt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsxx=_sbyte_vbum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbsxx=_sbyte_vbuxx` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbsxx=_sbyte_vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbsxx=vbsxx_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbsxx=vbsxx_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbsxx=vbsxx_minus_4` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbsxx_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsxx_ge_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsxx_le_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsxx_lt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsxx_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsxx=vbsxx_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsxx=vbsxx_minus_4` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbsxx_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsxx_ge_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsxx_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsxx_lt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsxx_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsyy=_sbyte_vbuyy` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbsyy=_sbyte_vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbsyy=_stackidxsbyte_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vbsyy_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsyy_ge_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsyy_le_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsyy_lt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbsyy_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsyy_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsyy_ge_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsyy_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsyy_lt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbsyy_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa=(_deref_qbuc1)_derefidx_vbuyy` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
 | `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbum2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbuxx` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
@@ -1284,66 +1284,66 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=pwuc1_derefidx_vbuxx_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
 | `vbuaa=pwuc1_derefidx_vbuyy_band_vbuaa` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
 | `vbuaa=pwuc1_derefidx_vbuyy_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vbuaa=vbsaa_band_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuaa=vbsaa_band_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuaa=vbuaa_band__deref_(_deref_qbuc1)` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
 | `vbuaa=vbuaa_band__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_band_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_band_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_band_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_band_vbum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_band_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_band_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_band_vdum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_band_vwum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor__byte0_pvom1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor__byte1_vwsm1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor__byte1_vwum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_band_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_band_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_band_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_band_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_band_vdum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_band_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor__byte0_pvom1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor__byte1_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor__byte1_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bor_pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa=vbuaa_bor_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bor_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bor_pbuz1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bor_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bor_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor_vbum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor_vdum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor_vwum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vdum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bor_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bxor__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bxor_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bxor_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bxor_vbum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bxor_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bxor_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bxor_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bxor_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bxor_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_bxor_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuaa=vbuaa_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_minus__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_minus_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_minus_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_minus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_minus_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_minus_vbum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_minus_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_minus_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_minus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_minus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_minus_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_minus_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_minus_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuaa=vbuaa_plus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus__byte1_vwsm1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus__byte1_vwum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus__byte1_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus__byte1_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_plus__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_plus_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_plus_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_plus_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_plus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus_vbum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
+| `vbuaa=vbuaa_plus_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_rol_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=vbuaa_rol_2` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=vbuaa_rol_3` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
@@ -1362,61 +1362,61 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=vbuaa_ror_7` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=vbuaa_ror_vbuxx` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=vbuaa_ror_vbuyy` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuaa=vbuc1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuaa=vbuc1_band_vbum1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa=vbuc1_minus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuaa=vbuc1_band_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuc1_minus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuaa=vbuc1_rol_vbuaa` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuaa=vbum1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuaa=vbum1_minus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa=vbuxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuaa=vbuxx_minus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa=vbuxx_minus_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbum1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuaa=vbum1_minus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuxx` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuaa=vbuxx_minus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuxx_minus_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuaa=vbuxx_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuaa=vbuxx_plus_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa=vbuyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuaa=vbuyy_minus_vbuaa` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa=vbuyy_minus_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuxx_plus_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuaa=vbuyy_minus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuyy_minus_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuaa=vbuyy_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuaa=vbuyy_plus_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa=vbuyy_plus_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuaa=vbuz1_bor_pbuc1_derefidx_(pbuz2_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa=vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vwuc1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuaa=vwum1_band_vbuc1` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa=vwum1_band_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuaa_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_eq__deref_pbuz1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_eq_pbuz1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_eq_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_eq_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_ge_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_eq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_eq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_ge_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa_ge_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_ge_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_ge_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_ge_vbuxx_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_ge_vbuyy_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_ge_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_ge_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_ge_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_ge_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_vwum1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
-| `vbuaa_gt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_gt_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_gt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_gt_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_le_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_gt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_gt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_le_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_le_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_le_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa_lt_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_lt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_lt_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_lt_vbuxx_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_lt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_lt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_lt_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_lt_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
-| `vbuaa_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_neq_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_neq_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_neq_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuc1_ge_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
+| `vbuaa_neq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuaa_neq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuc1_ge_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
 | `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `vbum1=_dec_vbum1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
@@ -1426,24 +1426,24 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbum1=pbum2_derefidx_vbuyy_band_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
 | `vbum1=pbum2_derefidx_vbuyy_band_vbuc1_temp` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
 | `vbum1=pbum2_derefidx_vbuyy_temp` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `vbum1=vbsaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbum1=vbuaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbum1=vbuaa_band_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbum1=vbsaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbum1=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbum1=vbuaa_band_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbum1=vbum1_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbum1=vbum1_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbum1=vbum1_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbum1=vbum1_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbum1=vbum1_rol_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbum1=vbum1_ror_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbum1=vbum2_rol_8` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | MISMATCH |
-| `vbum1=vbuxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbum1=vbuxx` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbum1=vbuxx_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbum1=vbuyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbum1=vbuyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbum1=vbuyy_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbum1_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbum1_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbum1_eq_pbum2_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbum1_gt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbum1_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbum1_lt_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
-| `vbum1_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbum1_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbum1_neq_pbum2_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuxx=_byte0_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuxx=_byte0_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -1467,41 +1467,41 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuxx=_inc_vbuxx` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuxx=_neg_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuxx=pbuc1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuxx=vbuaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuxx=vbuc1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuxx=vbum1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuxx=vbuxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuxx=vbuxx_bor_vbuxx` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuxx=vbuxx_bxor_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuxx=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuxx=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuxx=vbum1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuxx=vbuxx` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuxx=vbuxx_bor_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuxx=vbuxx_bxor_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuxx=vbuxx_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuxx=vbuxx_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuxx=vbuxx_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuxx=vbuxx_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuxx=vbuxx_plus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuxx=vbuyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuxx=vbuxx_plus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuxx=vbuyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuxx=vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuxx=vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuxx=vwuc1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuxx=vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuxx_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_eq_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_eq_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_ge_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_ge_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_ge_vbuyy_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_gt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_gt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_gt_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_le_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_le_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_lt_vbuaa_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_lt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_lt_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_lt_vbuyy_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_eq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_eq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_ge_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_ge_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_ge_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_gt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_gt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_le_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_lt_vbuaa_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_lt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_lt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_lt_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuxx_neq_pbum1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuxx_neq_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_neq_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_neq_vbuyy_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_neq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_neq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuxx_neq_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuyy=_byte0_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuyy=_byte0_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuyy=_byte0_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -1524,40 +1524,40 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuyy=_inc_vbuyy` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuyy=_neg_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuyy=pbuc1_derefidx_vbuxx` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuyy=vbuaa` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuyy=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuyy=vbuaa_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuyy=vbuc1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuyy=vbum1` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuyy=vbuxx` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuyy=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuyy=vbum1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuyy=vbuxx` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuyy=vbuxx_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuyy=vbuyy` | Phase 1 | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuyy=vbuyy_bor_vbuyy` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuyy=vbuyy_minus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuyy=vbuyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
+| `vbuyy=vbuyy_bor_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuyy=vbuyy_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuyy=vbuyy_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `vbuyy=vbuyy_plus_2` | Phase 2 | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
+| `vbuyy=vbuyy_plus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuyy=vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuyy=vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuyy=vwuc1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuyy=vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuyy_eq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_eq_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_eq_vbuxx_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_ge_vbuaa_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_ge_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_ge_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_ge_vbuxx_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_gt_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_gt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_gt_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_le_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_le_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_lt_vbuaa_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_lt_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_lt_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_lt_vbuxx_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_neq_0_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_neq_vbuc1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuyy_neq_vbum1_then_la1` | Phase 3 | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_eq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_eq_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_ge_vbuaa_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_ge_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_ge_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_ge_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_gt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_gt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_le_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_lt_vbuaa_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_lt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_lt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_lt_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_neq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
+| `vbuyy_neq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuz1_lt_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdsm1=_neg_vdsm2` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
 | `vdsm1=_sdword_vdum1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | MISMATCH |

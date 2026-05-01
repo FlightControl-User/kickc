@@ -161,6 +161,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-vfragment"}, description = "Verbosity Option. Synthesis of Assembler fragments.")
    private boolean verboseFragments = false;
 
+   @CommandLine.Option(names = {"-vastar"}, description = "Verbosity Option. A* fragment solver – emits step-by-step trace of every expand/prune/goal event to stderr.")
+   private boolean verboseAStarSolver = false;
+
    @CommandLine.Option(names = {"-vasmoptimize"}, description = "Verbosity Option. Assembler optimization.")
    private boolean verboseAsmOptimize = false;
 
@@ -642,6 +645,10 @@ public class KickC implements Callable<Integer> {
       }
       if (verboseFragments) {
          compiler.getLog().setVerboseFragmentLog(true);
+         compiler.getLog().setSysOut(true);
+      }
+      if (verboseAStarSolver) {
+         compiler.getLog().setVerboseAStarSolver(true);
          compiler.getLog().setSysOut(true);
       }
       if (verboseAsmOptimize) {

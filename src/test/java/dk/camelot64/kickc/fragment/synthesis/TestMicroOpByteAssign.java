@@ -14,7 +14,7 @@ import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Stage M2 — Phase 1 byte-assignment micro-op wiring tests.
+ * Stage M2 — byte-assignment / data-movement micro-op wiring tests.
  * <p>
  * Verifies that {@link AsmFragmentTableGenerator#generateByteAssignBodyViaOps} produces
  * deterministic expected output for {@code mos6502} and {@code mos6502x}
@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * For {@code wdc65c02}, byte assignments produce the same output as {@code mos6502} because
  * the 65C02 {@code STZ} optimization only applies to multi-byte zero-fill tails (Phase 5a).
  * <p>
- * See [FRAG-MICROOP-PHASE-REWORK] Phase 1 and per-phase acceptance criteria.
+ * See [FRAG-MICROOP-PHASE-REWORK] byte-assignment / data-movement workstream and its acceptance criteria.
  */
 class TestMicroOpByteAssign {
 
@@ -114,7 +114,7 @@ class TestMicroOpByteAssign {
                 dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502x.INSTANCE);
 
         assertEquals(mos6502, mos6502x,
-                "mos6502x should produce identical output to mos6502 (no peepholes in Stage M2 Phase 1)");
+                "mos6502x should produce identical output to mos6502 (no byte-assignment peepholes in Stage M2)");
     }
 
     @ParameterizedTest(name = "{0}:{1} ← {2}:{3}")

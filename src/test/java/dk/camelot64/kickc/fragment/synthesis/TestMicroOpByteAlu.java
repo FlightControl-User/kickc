@@ -15,25 +15,23 @@ import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Stage M2 — Phase 2 byte-ALU micro-op wiring tests.
+ * Stage M2 — byte-ALU graph synthesis tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateByteAluBodyViaOps} (staged fallback)
- * and {@link AsmFragmentTableGenerator#generateByteAluBodyViaGraph} (graph-first path) agree
- * byte-for-byte for every byte-ALU pattern supported by both paths.
+ * Verifies that {@link AsmFragmentTableGenerator#generateByteAluBodyViaGraph} produces
+ * non-null, correct output for every byte-ALU pattern across all three CPU targets.
  * <p>
- * In Stage M2 Phase 2, no CPU-specific peepholes are applied: {@code mos6502x} and
- * {@code wdc65c02} produce the same output as {@code mos6502}.  The micro-op IR path
- * is retained as a fallback so future peepholes can be hooked in without changing callers.
+ * In this Stage M2 byte-ALU slice, no CPU-specific peepholes are applied: {@code mos6502x} and
+ * {@code wdc65c02} produce the same output as {@code mos6502}.
  * <p>
  * Key scenarios:
  * <ul>
  *   <li>Regular operands (MEMORY, ZEROPAGE, CONSTANT): carry + ALU micro-ops.</li>
- *   <li>X / Y register operands: RawAsm fallback for the temp-$ff idiom (staged only).</li>
- *   <li>Self-operations (A OP A): special fixed sequences (asl, lda #0, noop).</li>
- *   <li>Indexed / indirect operands (IDX_CONST_X, IDX_CONST_Y, IDX_ZP_Y, DEREF_ZP).</li>
+ *   <li>X / Y register operands: temp-$ff idiom via graph.</li>
+ *   <li>Self-operations (A OP A): graph-solved (asl acc / lda #0 / trivial).</li>
+ *   <li>Indexed / indirect operands (IDX_CONST_X, IDX_CONST_Y, IDX_ZP_Y, IDX_ZP_X, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y).</li>
  * </ul>
  * <p>
- * See [FRAG-MICROOP-PHASE-REWORK] Phase 2 and [FRAG-MICROOP-PEEPHOLES].
+ * See [FRAG-MICROOP-PHASE-REWORK] byte-ALU synthesis.
  */
 class TestMicroOpByteAlu {
 
@@ -53,15 +51,36 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_plus_const_clc_adc() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, CONSTANT, "c1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc #{c1}", viaGraph);
+    }
+
+    @Test
     void plus_mem_clc_adc() {
         assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, MEMORY, "m1", null,
                 "clc\nadc {m1}");
     }
 
     @Test
+    void graph_plus_mem_clc_adc() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, MEMORY, "m1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc {m1}", viaGraph);
+    }
+
+    @Test
     void plus_zp_clc_adc() {
         assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, ZEROPAGE, "z1", null,
                 "clc\nadc {z1}");
+    }
+
+    @Test
+    void graph_plus_zp_clc_adc() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, ZEROPAGE, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc {z1}", viaGraph);
     }
 
     @Test
@@ -77,9 +96,30 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_plus_reg_x_uses_temp_ff() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, REG_X, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("stx $ff\nclc\nadc $ff", viaGraph);
+    }
+
+    @Test
+    void graph_plus_reg_y_uses_temp_ff() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, REG_Y, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("sty $ff\nclc\nadc $ff", viaGraph);
+    }
+
+    @Test
     void plus_self_asl() {
-        // A + A = asl (shift left = multiply by 2)
+        // A + A = asl (shift left = multiply by 2) — solved via asl acc edge in graph
         assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, REG_A, null, null, "asl");
+    }
+
+    @Test
+    void graph_plus_self_asl() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, REG_A, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("asl", viaGraph);
     }
 
     @Test
@@ -101,10 +141,77 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void plus_idx_zp_x_uses_temp_ff_to_y() {
+        assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_X, "z1", null,
+                "stx $ff\nldy $ff\nclc\nadc ({z1}),y");
+    }
+
+    @Test
+    void graph_plus_idx_const_x_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, IDX_CONST_X, "c1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc {c1},x", viaGraph);
+    }
+
+    @Test
+    void graph_plus_idx_const_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, IDX_CONST_Y, "c1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc {c1},y", viaGraph);
+    }
+
+    @Test
+    void graph_plus_idx_zp_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_Y, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc ({z1}),y", viaGraph);
+    }
+
+    @Test
+    void graph_plus_idx_zp_x_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_X, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("stx $ff\nldy $ff\nclc\nadc ({z1}),y", viaGraph);
+    }
+
+    @Test
     void plus_deref_zp_injects_ldy0() {
         // deref via (z1),y: must inject ldy #0
         assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, DEREF_ZP, "z1", null,
-                "clc\nldy #0\nadc ({z1}),y");
+                "ldy #0\nclc\nadc ({z1}),y");
+    }
+
+    @Test
+    void graph_plus_deref_zp_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, DEREF_ZP, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("ldy #0\nclc\nadc ({z1}),y", viaGraph);
+    }
+
+    @Test
+    void plus_deref_mem_carry_before_adc() {
+        assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM, "m1", null,
+                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nclc\nadc ($fe),y");
+    }
+
+    @Test
+    void graph_plus_deref_mem_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM, "m1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nclc\nadc ($fe),y", viaGraph);
+    }
+
+    @Test
+    void plus_deref_mem_y_preserves_y_and_carry_before_adc() {
+        assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM_Y, "m1", null,
+                "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nclc\nadc ($fe),y");
+    }
+
+    @Test
+    void graph_plus_deref_mem_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM_Y, "m1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nclc\nadc ($fe),y", viaGraph);
     }
 
     @Test
@@ -112,6 +219,13 @@ class TestMicroOpByteAlu {
         // numeric literal (e.g. vbuaa=vbuaa_plus_1) → clc; adc #1
         assertAllCpus(AsmFragmentGeneratorAluOp.PLUS, CONSTANT, null, "1",
                 "clc\nadc #1");
+    }
+
+    @Test
+    void graph_plus_literal_immediate_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, CONSTANT, null, "1", M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc #1", viaGraph);
     }
 
     // =========================================================================
@@ -125,15 +239,50 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_minus_const_sec_sbc() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, CONSTANT, "c1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("sec\nsbc #{c1}", viaGraph);
+    }
+
+    @Test
+    void graph_minus_literal_immediate_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, CONSTANT, null, "1", M6502, TargetCpu.MOS6502);
+        assertEquals("sec\nsbc #1", viaGraph);
+    }
+
+    @Test
+    void graph_minus_idx_const_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, IDX_CONST_Y, "c1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("sec\nsbc {c1},y", viaGraph);
+    }
+
+    @Test
     void minus_mem_sec_sbc() {
         assertAllCpus(AsmFragmentGeneratorAluOp.MINUS, MEMORY, "m1", null,
                 "sec\nsbc {m1}");
     }
 
     @Test
+    void graph_minus_mem_sec_sbc() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, MEMORY, "m1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("sec\nsbc {m1}", viaGraph);
+    }
+
+    @Test
     void minus_reg_x_uses_temp_ff() {
         assertAllCpus(AsmFragmentGeneratorAluOp.MINUS, REG_X, null, null,
                 "stx $ff\nsec\nsbc $ff");
+    }
+
+    @Test
+    void graph_minus_reg_x_uses_temp_ff() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, REG_X, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("stx $ff\nsec\nsbc $ff", viaGraph);
     }
 
     @Test
@@ -149,9 +298,34 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_minus_self_lda0() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, REG_A, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("lda #0", viaGraph);
+    }    @Test
     void minus_deref_zp_injects_ldy0() {
         assertAllCpus(AsmFragmentGeneratorAluOp.MINUS, DEREF_ZP, "z1", null,
-                "sec\nldy #0\nsbc ({z1}),y");
+                "ldy #0\nsec\nsbc ({z1}),y");
+    }
+
+    @Test
+    void graph_minus_deref_zp_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, DEREF_ZP, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("ldy #0\nsec\nsbc ({z1}),y", viaGraph);
+    }
+
+    @Test
+    void minus_deref_mem_carry_before_sbc() {
+        assertAllCpus(AsmFragmentGeneratorAluOp.MINUS, DEREF_MEM, "m1", null,
+                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nsec\nsbc ($fe),y");
+    }
+
+    @Test
+    void graph_minus_deref_mem_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, DEREF_MEM_Y, "m1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nsec\nsbc ($fe),y", viaGraph);
     }
 
     // =========================================================================
@@ -195,6 +369,13 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_band_self_noop() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.BAND, REG_A, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("", viaGraph);
+    }
+
+    @Test
     void band_idx_const_x() {
         assertAllCpus(AsmFragmentGeneratorAluOp.BAND, IDX_CONST_X, "c1", null,
                 "and {c1},x");
@@ -207,9 +388,29 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_band_idx_const_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.BAND, IDX_CONST_Y, "c1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("and {c1},y", viaGraph);
+    }
+
+    @Test
+    void graph_band_idx_zp_y_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.BAND, IDX_ZP_Y, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("and ({z1}),y", viaGraph);
+    }
+
+    @Test
     void band_deref_zp_injects_ldy0() {
         assertAllCpus(AsmFragmentGeneratorAluOp.BAND, DEREF_ZP, "z1", null,
                 "ldy #0\nand ({z1}),y");
+    }
+
+    @Test
+    void band_deref_mem_has_no_carry_setup() {
+        assertAllCpus(AsmFragmentGeneratorAluOp.BAND, DEREF_MEM, "m1", null,
+                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nand ($fe),y");
     }
 
     // =========================================================================
@@ -241,15 +442,35 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_bor_self_noop() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.BOR, REG_A, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("", viaGraph);
+    }
+
+    @Test
     void bor_idx_const_x() {
         assertAllCpus(AsmFragmentGeneratorAluOp.BOR, IDX_CONST_X, "c1", null,
                 "ora {c1},x");
     }
 
     @Test
+    void graph_bor_idx_zp_x_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.BOR, IDX_ZP_X, "z1", null, M6502, TargetCpu.MOS6502);
+        assertEquals("stx $ff\nldy $ff\nora ({z1}),y", viaGraph);
+    }
+
+    @Test
     void bor_deref_zp_injects_ldy0() {
         assertAllCpus(AsmFragmentGeneratorAluOp.BOR, DEREF_ZP, "z1", null,
                 "ldy #0\nora ({z1}),y");
+    }
+
+    @Test
+    void bor_deref_mem_y_has_no_carry_setup() {
+        assertAllCpus(AsmFragmentGeneratorAluOp.BOR, DEREF_MEM_Y, "m1", null,
+                "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nora ($fe),y");
     }
 
     // =========================================================================
@@ -281,6 +502,13 @@ class TestMicroOpByteAlu {
     }
 
     @Test
+    void graph_bxor_self_lda0() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.BXOR, REG_A, null, null, M6502, TargetCpu.MOS6502);
+        assertEquals("lda #0", viaGraph);
+    }
+
+    @Test
     void bxor_idx_const_x() {
         assertAllCpus(AsmFragmentGeneratorAluOp.BXOR, IDX_CONST_X, "c1", null,
                 "eor {c1},x");
@@ -307,8 +535,11 @@ class TestMicroOpByteAlu {
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, REG_A,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, IDX_CONST_X, "c1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, IDX_CONST_Y, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_X,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_Y,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, DEREF_ZP,    "z1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM,   "m1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM_Y, "m1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, CONSTANT, null, "1"),
                 Arguments.of(AsmFragmentGeneratorAluOp.PLUS, CONSTANT, null, "2"),
                 // MINUS
@@ -320,8 +551,11 @@ class TestMicroOpByteAlu {
                 Arguments.of(AsmFragmentGeneratorAluOp.MINUS, REG_A,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.MINUS, IDX_CONST_X, "c1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.MINUS, IDX_CONST_Y, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.MINUS, IDX_ZP_X,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.MINUS, IDX_ZP_Y,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.MINUS, DEREF_ZP,    "z1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.MINUS, DEREF_MEM,   "m1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.MINUS, DEREF_MEM_Y, "m1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.MINUS, CONSTANT, null, "1"),
                 // BAND
                 Arguments.of(AsmFragmentGeneratorAluOp.BAND, CONSTANT, "c1", null),
@@ -331,8 +565,12 @@ class TestMicroOpByteAlu {
                 Arguments.of(AsmFragmentGeneratorAluOp.BAND, REG_Y,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BAND, REG_A,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BAND, IDX_CONST_X, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BAND, IDX_CONST_Y, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BAND, IDX_ZP_X,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BAND, IDX_ZP_Y,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BAND, DEREF_ZP,    "z1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BAND, DEREF_MEM,   "m1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BAND, DEREF_MEM_Y, "m1", null),
                 // BOR
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, CONSTANT, "c1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, MEMORY,   "m1", null),
@@ -341,8 +579,12 @@ class TestMicroOpByteAlu {
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, REG_Y,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, REG_A,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, IDX_CONST_X, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BOR, IDX_CONST_Y, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BOR, IDX_ZP_X,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, IDX_ZP_Y,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BOR, DEREF_ZP,    "z1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BOR, DEREF_MEM,   "m1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BOR, DEREF_MEM_Y, "m1", null),
                 // BXOR
                 Arguments.of(AsmFragmentGeneratorAluOp.BXOR, CONSTANT, "c1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BXOR, MEMORY,   "m1", null),
@@ -351,30 +593,27 @@ class TestMicroOpByteAlu {
                 Arguments.of(AsmFragmentGeneratorAluOp.BXOR, REG_Y,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BXOR, REG_A,    null, null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BXOR, IDX_CONST_X, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BXOR, IDX_CONST_Y, "c1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BXOR, IDX_ZP_X,    "z1", null),
                 Arguments.of(AsmFragmentGeneratorAluOp.BXOR, IDX_ZP_Y,    "z1", null),
-                Arguments.of(AsmFragmentGeneratorAluOp.BXOR, DEREF_ZP,    "z1", null)
+                Arguments.of(AsmFragmentGeneratorAluOp.BXOR, DEREF_ZP,    "z1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BXOR, DEREF_MEM,   "m1", null),
+                Arguments.of(AsmFragmentGeneratorAluOp.BXOR, DEREF_MEM_Y, "m1", null)
         );
     }
 
     @ParameterizedTest(name = "{0} {1}:{2} imm={3}")
     @MethodSource("byteAluPatterns")
-    void mos6502_graph_matches_ops_when_supported(
+    void graph_path_is_non_null_for_all_owned_families(
             AsmFragmentGeneratorAluOp aluOp,
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
             String immediateValue) {
 
-        String viaOps   = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, M6502);
         String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
                 aluOp, rightLoc, rightBinding, immediateValue, M6502, TargetCpu.MOS6502);
 
-        // Graph path may return null for patterns it does not yet model; that is fine.
-        // When graph returns non-null it must agree byte-for-byte with the staged ops path.
-        if (viaGraph != null) {
-            assertNotNull(viaOps, "ops path returned null but graph returned: " + viaGraph);
-            assertEquals(viaOps, viaGraph,
-                    "graph path must agree with ops for " + aluOp + " " + rightLoc + ":" + rightBinding);
-        }
+        assertNotNull(viaGraph,
+                "graph path must return non-null for owned family " + aluOp + " " + rightLoc + ":" + rightBinding);
     }
 
     @ParameterizedTest(name = "{0} {1}:{2} imm={3}")
@@ -384,13 +623,13 @@ class TestMicroOpByteAlu {
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
             String immediateValue) {
 
-        String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, M6502);
-        String mos6502x = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, M6502X);
+        String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, M6502, TargetCpu.MOS6502);
+        String mos6502x = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, M6502X, TargetCpu.MOS6502X);
 
         assertEquals(mos6502, mos6502x,
-                "mos6502x should produce identical output to mos6502 (no Stage M2 Phase 2 peepholes)");
+                "mos6502x should produce identical output to mos6502 (no Stage M2 byte-ALU peepholes)");
     }
 
     @ParameterizedTest(name = "{0} {1}:{2} imm={3}")
@@ -400,10 +639,10 @@ class TestMicroOpByteAlu {
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
             String immediateValue) {
 
-        String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, M6502);
-        String wdc65c02 = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, W65C02);
+        String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, M6502, TargetCpu.MOS6502);
+        String wdc65c02 = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, W65C02, TargetCpu.WDC65C02);
 
         assertEquals(mos6502, wdc65c02,
                 "wdc65c02 byte ALU should be identical to mos6502 (STZ optimization only applies to Phase 5a zero-fills)");
@@ -416,12 +655,13 @@ class TestMicroOpByteAlu {
     @Test
     void self_ops_all_cpus_agree() {
         for (AsmFragmentGeneratorAluOp aluOp : AsmFragmentGeneratorAluOp.values()) {
-            String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                    aluOp, REG_A, null, null, M6502);
-            String mos6502x = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                    aluOp, REG_A, null, null, M6502X);
-            String wdc65c02 = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                    aluOp, REG_A, null, null, W65C02);
+            String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                    aluOp, REG_A, null, null, M6502, TargetCpu.MOS6502);
+            String mos6502x = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                    aluOp, REG_A, null, null, M6502X, TargetCpu.MOS6502X);
+            String wdc65c02 = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                    aluOp, REG_A, null, null, W65C02, TargetCpu.WDC65C02);
+            assertNotNull(mos6502,  "graph must handle self-op " + aluOp);
             assertEquals(mos6502,  mos6502x,  "Self-op " + aluOp + ": mos6502x != mos6502");
             assertEquals(mos6502,  wdc65c02,  "Self-op " + aluOp + ": wdc65c02 != mos6502");
         }
@@ -434,14 +674,14 @@ class TestMicroOpByteAlu {
     @Test
     void plus_and_minus_have_carry_setup() {
         // PLUS → clc prefix
-        String plus = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                AsmFragmentGeneratorAluOp.PLUS, MEMORY, "m1", null, M6502);
+        String plus = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, MEMORY, "m1", null, M6502, TargetCpu.MOS6502);
         assertNotNull(plus);
         assertTrue(plus.startsWith("clc\n"), "PLUS must start with clc; got: " + plus);
 
         // MINUS → sec prefix
-        String minus = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                AsmFragmentGeneratorAluOp.MINUS, MEMORY, "m1", null, M6502);
+        String minus = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.MINUS, MEMORY, "m1", null, M6502, TargetCpu.MOS6502);
         assertNotNull(minus);
         assertTrue(minus.startsWith("sec\n"), "MINUS must start with sec; got: " + minus);
     }
@@ -452,14 +692,53 @@ class TestMicroOpByteAlu {
                 AsmFragmentGeneratorAluOp.BAND,
                 AsmFragmentGeneratorAluOp.BOR,
                 AsmFragmentGeneratorAluOp.BXOR }) {
-            String body = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                    aluOp, MEMORY, "m1", null, M6502);
+            String body = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                    aluOp, MEMORY, "m1", null, M6502, TargetCpu.MOS6502);
             assertNotNull(body, aluOp + " returned null");
             assertFalse(body.contains("clc"),
                     aluOp + " body should NOT contain 'clc': " + body);
             assertFalse(body.contains("sec"),
                     aluOp + " body should NOT contain 'sec': " + body);
         }
+    }
+
+    @Test
+    void carry_setup_is_immediately_before_carry_alu_in_graph() {
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, MEMORY, "m1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.MINUS, CONSTANT, "c1", null, M6502, TargetCpu.MOS6502),
+                "sec", "sbc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, DEREF_ZP, "z1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, DEREF_MEM, "m1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.MINUS, DEREF_MEM_Y, "m1", null, M6502, TargetCpu.MOS6502),
+                "sec", "sbc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_X, "z1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        // Extended: cover remaining indexed forms
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, IDX_CONST_X, "c1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, IDX_CONST_Y, "c1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, IDX_ZP_Y, "z1", null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        // REG_X / REG_Y scratch path
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.PLUS, REG_X, null, null, M6502, TargetCpu.MOS6502),
+                "clc", "adc");
+        assertCarryImmediatelyBeforeAlu(
+                AsmFragmentTableGenerator.generateByteAluBodyViaGraph(AsmFragmentGeneratorAluOp.MINUS, REG_Y, null, null, M6502, TargetCpu.MOS6502),
+                "sec", "sbc");
     }
 
     // =========================================================================
@@ -476,19 +755,34 @@ class TestMicroOpByteAlu {
             String immediateValue,
             String expectedBody) {
 
-        String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, M6502);
-        String mos6502x = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, M6502X);
-        String wdc65c02 = AsmFragmentTableGenerator.generateByteAluBodyViaOps(
-                aluOp, rightLoc, rightBinding, immediateValue, W65C02);
+        String mos6502  = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, M6502, TargetCpu.MOS6502);
+        String mos6502x = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, M6502X, TargetCpu.MOS6502X);
+        String wdc65c02 = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                aluOp, rightLoc, rightBinding, immediateValue, W65C02, TargetCpu.WDC65C02);
 
         assertEquals(expectedBody, mos6502,
                 "mos6502 body for " + aluOp + " " + rightLoc + ":" + rightBinding);
         assertEquals(mos6502, mos6502x,
-                "mos6502x should match mos6502 (no Phase 2 peepholes)");
+                "mos6502x should match mos6502 (no byte-ALU peepholes)");
         assertEquals(mos6502, wdc65c02,
                 "wdc65c02 should match mos6502 for byte ALU (no STZ applicable)");
+    }
+
+    private static void assertCarryImmediatelyBeforeAlu(String body, String carryInstr, String aluInstr) {
+        assertNotNull(body);
+        String[] lines = body.split("\\n");
+        int aluIdx = -1;
+        for (int i = 0; i < lines.length; i++) {
+            if (lines[i].startsWith(aluInstr + " ")) {
+                aluIdx = i;
+                break;
+            }
+        }
+        assertTrue(aluIdx > 0, "Expected " + aluInstr + " line in body: " + body);
+        assertEquals(carryInstr, lines[aluIdx - 1],
+                "Carry setup must appear immediately before " + aluInstr + " in body: " + body);
     }
 }
 

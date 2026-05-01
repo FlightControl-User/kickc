@@ -14,12 +14,11 @@ import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Stage M2 — Phase 5a multi-byte assignment micro-op wiring tests.
+ * Phase 5a — Multi-byte assignment graph tests.
  * <p>
- * This is the most important Stage M2 test class because it demonstrates the first
- * <em>concrete CPU-specific optimization</em>: on {@code wdc65c02}, zero-fill tail bytes
- * use {@code stz} instead of {@code lda #0; sta}, saving 1 instruction and 1 byte per
- * zero-filled byte.
+ * Verifies {@link AsmFragmentTableGenerator#generateMultiByteAssignBodyViaOps} for all
+ * width, location, and CPU-target combinations. Production routes Phase 5a
+ * through the micro-op IR; {@code wdc65c02} uses {@code stz} for zero-fill bytes.
  * <p>
  * Key scenarios:
  * <ul>
@@ -29,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *   <li>Narrow-truncate copy (dword→word): only low 2 bytes copied; no zero-fill.</li>
  * </ul>
  * <p>
- * See [FRAG-MICROOP-PHASE-REWORK] Phase 5a and [FRAG-MICROOP-PEEPHOLES] wdc65c02 table.
+ * See [FRAG-MICROOP-PHASE-REWORK] Phase 5a and [FRAG-MICROOP-CPU-OPTIMS-P5A].
  */
 class TestMicroOpMultiByteAssign {
 
@@ -39,7 +38,7 @@ class TestMicroOpMultiByteAssign {
     private static final CpuTargetWdc65c02 W65C02 = CpuTargetWdc65c02.INSTANCE;
 
     // =========================================================================
-    // Same-width copy (no zero-fill): all CPUs identical — matches legacy
+    // Same-width copy (no zero-fill): all CPUs identical
     // =========================================================================
 
     static Stream<Arguments> sameWidthCopyPatterns() {
@@ -67,21 +66,18 @@ class TestMicroOpMultiByteAssign {
 
     @ParameterizedTest(name = "{0}({2}B) ← {3}({5}B) same-width")
     @MethodSource("sameWidthCopyPatterns")
-    void sameWidth_microop_matches_legacy(
+    void sameWidth_copy_all_cpus_produce_expected(
             AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth,
             String expectedBody) {
 
-        String legacy  = AsmFragmentTableGenerator.generateMultiByteAssignBody(
-                dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
-        String mos6502 = gen(M6502,  dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
+        String mos6502  = gen(M6502,  dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
         String mos6502x = gen(M6502X, dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
-        String wdc65c02 = gen(W65C02,  dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
+        String wdc65c02 = gen(W65C02, dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
 
-        assertEquals(legacy,  mos6502,  "mos6502 same-width copy should match legacy");
+        assertEquals(expectedBody, mos6502,  "mos6502 same-width copy");
         assertEquals(mos6502, mos6502x, "mos6502x should match mos6502 (no peepholes for same-width copy)");
         assertEquals(mos6502, wdc65c02, "wdc65c02 same-width copy should match mos6502 (no zero-fill)");
-        assertEquals(expectedBody, mos6502);
     }
 
     // =========================================================================
@@ -216,52 +212,6 @@ class TestMicroOpMultiByteAssign {
         assertEquals(mos6502,  wdc65c02, "wdc65c02 dword→word truncate == mos6502 (no zero-fill)");
     }
 
-    // =========================================================================
-    // Legacy equivalence: mos6502 micro-op == legacy string-based for all widths
-    // =========================================================================
-
-    static Stream<Arguments> legacyEquivalencePatterns() {
-        return Stream.of(
-                // Same width copies
-                Arguments.of(MEMORY, "m1", 2, MEMORY, "m2", 2),
-                Arguments.of(MEMORY, "m1", 3, MEMORY, "m2", 3),
-                Arguments.of(MEMORY, "m1", 4, MEMORY, "m2", 4),
-                Arguments.of(MEMORY, "m1", 2, CONSTANT, "c1", 2),
-                Arguments.of(MEMORY, "m1", 4, CONSTANT, "c1", 4),
-                // Zero extends
-                Arguments.of(MEMORY, "m1", 2, MEMORY, "m2", 1),
-                Arguments.of(MEMORY, "m1", 3, MEMORY, "m2", 1),
-                Arguments.of(MEMORY, "m1", 4, MEMORY, "m2", 1),
-                Arguments.of(MEMORY, "m1", 3, MEMORY, "m2", 2),
-                Arguments.of(MEMORY, "m1", 4, MEMORY, "m2", 2),
-                Arguments.of(MEMORY, "m1", 4, MEMORY, "m2", 3),
-                // ZP variants
-                Arguments.of(ZEROPAGE, "z1", 2, MEMORY, "m1", 1),
-                Arguments.of(ZEROPAGE, "z1", 4, MEMORY, "m1", 2),
-                Arguments.of(MEMORY, "m1", 4, ZEROPAGE, "z1", 2),
-                // Const with zero extends
-                Arguments.of(MEMORY, "m1", 4, CONSTANT, "c1", 2),
-                Arguments.of(MEMORY, "m1", 4, CONSTANT, "c1", 3),
-                // Truncates
-                Arguments.of(MEMORY, "m1", 2, MEMORY, "m2", 4),
-                Arguments.of(MEMORY, "m1", 1, MEMORY, "m2", 4)
-        );
-    }
-
-    @ParameterizedTest(name = "dst({2}B) ← src({5}B)")
-    @MethodSource("legacyEquivalencePatterns")
-    void mos6502_microop_matches_legacy_for_all_width_combos(
-            AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
-            AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth) {
-
-        String legacy  = AsmFragmentTableGenerator.generateMultiByteAssignBody(
-                dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
-        String microOp = gen(M6502, dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth);
-
-        assertEquals(legacy, microOp, String.format(
-                "mos6502 multi-byte assign micro-op should match legacy: dst=%s(%dB) src=%s(%dB)",
-                dstLoc, dstWidth, srcLoc, srcWidth));
-    }
 
     // =========================================================================
     // Savings quantification: wdc65c02 vs mos6502
@@ -287,7 +237,7 @@ class TestMicroOpMultiByteAssign {
     }
 
     @Test
-    void wdc65c02_saves_lines_on_tword_to_dword_zero_extension() {
+    void  wdc65c02_saves_lines_on_tword_to_dword_zero_extension() {
         String mos6502  = gen(M6502,  MEMORY, "m1", 4, MEMORY, "m2", 3);
         String wdc65c02 = gen(W65C02, MEMORY, "m1", 4, MEMORY, "m2", 3);
 
@@ -306,7 +256,8 @@ class TestMicroOpMultiByteAssign {
             AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth) {
         return AsmFragmentTableGenerator.generateMultiByteAssignBodyViaOps(
-                dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth, target);
+                dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth,
+                target);
     }
 }
 

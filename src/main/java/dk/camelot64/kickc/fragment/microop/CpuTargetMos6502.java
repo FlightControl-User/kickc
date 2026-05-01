@@ -104,6 +104,7 @@ public class CpuTargetMos6502 implements CpuTarget {
 
         // ---- Phase 7: mem→ZP pointer-prep composite ----
         if (op instanceof MicroOp.BuildZpPtrFromMem p) return lowerBuildZpPtrFromMem(p.memBinding(), p.via());
+        if (op instanceof MicroOp.BuildZpPtrAt p) return lowerBuildZpPtrAt(p.memBinding(), p.via(), p.slotLow(), p.slotHigh());
 
         throw new UnsupportedOperationException("Unhandled MicroOp: " + op.getClass().getSimpleName() + " — " + op);
     }
@@ -295,6 +296,21 @@ public class CpuTargetMos6502 implements CpuTarget {
                 store + " $fe",
                 load  + " {" + memBinding + "}+1",
                 store + " $ff");
+    }
+
+    /**
+     * Lower {@link MicroOp.BuildZpPtrAt}: like {@link #lowerBuildZpPtrFromMem} but writes
+     * to explicitly specified ZP slots instead of the fixed {@code $fe/$ff} scratch.
+     */
+    protected AsmLines lowerBuildZpPtrAt(String memBinding, RegisterId via,
+            String slotLow, String slotHigh) {
+        String load  = loadMnemonic(via);
+        String store = storeMnemonic(via);
+        return AsmLines.of(
+                load  + " {" + memBinding + "}",
+                store + " " + slotLow,
+                load  + " {" + memBinding + "}+1",
+                store + " " + slotHigh);
     }
 
     // =========================================================================

@@ -42,7 +42,8 @@ public sealed interface MicroOp
         MicroOp.AddWide, MicroOp.SubWide,
         MicroOp.ShlWide, MicroOp.ShrWide,
         MicroOp.ZeroFillRun,
-        MicroOp.BuildZpPtrFromMem {
+        MicroOp.BuildZpPtrFromMem,
+        MicroOp.BuildZpPtrAt {
 
     // =========================================================================
     // Loads and stores
@@ -308,6 +309,22 @@ public sealed interface MicroOp
      * shared scratch). Future cross-pointer support may parameterise this.
      */
     record BuildZpPtrFromMem(String memBinding, RegisterId via) implements MicroOp {}
+
+    /**
+     * Copy a 2-byte memory pointer ({@code {memBinding}/{memBinding}+1}) into
+     * explicitly specified ZP scratch slots, using {@code via} as the carrier register.
+     * <p>
+     * This is the parameterised variant of {@link BuildZpPtrFromMem} for cases where
+     * two pointers must be prepared simultaneously into distinct scratch locations
+     * (e.g. {@code $fc/$fd} for left and {@code $fe/$ff} for right in cross-pointer patterns).
+     *
+     * @param memBinding the absolute-memory binding name
+     * @param via        carrier register (A, X, or Y)
+     * @param slotLow    ZP address for the low pointer byte (e.g. {@code "$fc"})
+     * @param slotHigh   ZP address for the high pointer byte (e.g. {@code "$fd"})
+     */
+    record BuildZpPtrAt(String memBinding, RegisterId via,
+                        String slotLow, String slotHigh) implements MicroOp {}
 }
 
 

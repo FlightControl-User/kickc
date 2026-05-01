@@ -14,7 +14,10 @@ public enum AluOp {
     OR,
     XOR;
 
-    /** Returns the carry state required before performing this operation, or {@code null} if none. */
+    /**
+     * Returns the carry state that must be established immediately before performing this operation,
+     * or {@code null} for ALU operations that have no carry-setup step.
+     */
     public CarryState requiredCarry() {
         switch (this) {
             case PLUS:  return CarryState.CLEAR;
@@ -23,7 +26,11 @@ public enum AluOp {
         }
     }
 
-    /** Returns the carry-setup mnemonic for this operation, or {@code null} if none required. */
+    /**
+     * Returns the canonical carry-setup mnemonic for this operation, or {@code null} if none required.
+     * In graph/A*-solved byte ALU fragments this setup is fused into the consuming ALU edge so it
+     * cannot float earlier than unrelated load or pointer/index preamble work.
+     */
     public String carrySetupMnemonic() {
         switch (this) {
             case PLUS:  return "clc";

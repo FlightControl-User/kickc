@@ -18,16 +18,17 @@ import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Stage M2 — Phase 3 byte-compare/conditional-jump micro-op wiring tests.
+ * Stage M2 — byte compare and predicate lowering micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateByteCompareBodyViaOps} produces:
+ * Verifies that {@link AsmFragmentTableGenerator#generateByteCompareBodyViaOps} produces
+ * correct output across every comparison pattern:
  * <ul>
- *   <li>Byte-for-byte identical output to the legacy generators for {@code mos6502}
- *       across every comparison pattern.</li>
+ *   <li>Explicit golden-value assertions for every supported pattern (REG_A/X/Y ×
+ *       CONSTANT/MEMORY/ZEROPAGE/0 × all 6 conditions, plus all 7 indexed/indirect RHS modes).</li>
  *   <li>The {@code wdc65c02}-specific BRA substitution: the unconditional-jump case
  *       ({@code GE 0} = always true) emits {@code bra {la1}} instead of
  *       {@code jmp {la1}}.</li>
- *   <li>{@code mos6502x} is identical to {@code mos6502} (no Phase 3 peepholes).</li>
+ *   <li>{@code mos6502x} is identical to {@code mos6502} (no byte-compare peepholes).</li>
  * </ul>
  * <p>
  * Key scenarios:
@@ -35,12 +36,10 @@ import static org.junit.jupiter.api.Assertions.*;
  *   <li>GE 0: unconditional jump — only pattern where wdc65c02 differs.</li>
  *   <li>Unsigned vs signed compare bodies (REG_A/REG_X/REG_Y × CONSTANT/MEMORY/ZEROPAGE/0).</li>
  *   <li>Complex multi-instruction branches (GT, LE, signed non-zero).</li>
+ *   <li>All 7 indexed/indirect RHS families; CPX/CPY left forces TXA/TYA preamble.</li>
  * </ul>
  * <p>
- * The test passes {@link AsmFragmentSignatureExpr} values directly; the method under test
- * resolves operand location internally.
- * <p>
- * See [FRAG-MICROOP-PHASE-REWORK] Phase 3 and [FRAG-MICROOP-CPU-OPTIMS-P3].
+ * See [FRAG-MICROOP-PHASE-REWORK] byte compare and predicate lowering and [FRAG-MICROOP-CPU-OPTIMS-P3].
  */
 class TestMicroOpByteCompare {
 
@@ -49,7 +48,7 @@ class TestMicroOpByteCompare {
     private static final CpuTargetWdc65c02 W65C02 = CpuTargetWdc65c02.INSTANCE;
 
     // =========================================================================
-    // wdc65c02 BRA substitution — the key Phase 3 optimization
+    // wdc65c02 BRA substitution — the key byte-compare optimization
     // =========================================================================
 
     @Test
@@ -73,7 +72,7 @@ class TestMicroOpByteCompare {
         String mos  = gen(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.GE, zero, M6502);
         String mosx = gen(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.GE, zero, M6502X);
 
-        assertEquals(mos, mosx, "mos6502x GE 0 must also use jmp (no Phase 3 peepholes)");
+        assertEquals(mos, mosx, "mos6502x GE 0 must also use jmp (no byte-compare peepholes)");
     }
 
     // =========================================================================
@@ -192,26 +191,6 @@ class TestMicroOpByteCompare {
 
     @ParameterizedTest(name = "{0} {1}:{2} {3} right={4}")
     @MethodSource("byteComparePatterns")
-    void mos6502_microop_matches_legacy(
-            boolean isSigned,
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSignatureExpr rightExpr) {
-
-        String microOp = gen(isSigned, leftLoc, leftName, cmpBranch, rightExpr, M6502);
-        String legacy  = AsmFragmentTableGenerator.generateByteCompareLegacyBody(
-                isSigned, leftLoc, leftName, cmpBranch, rightExpr);
-
-        assertNotNull(microOp, "micro-op path must not return null for mos6502");
-        // Both paths must produce identical output for mos6502 (the semantic oracle).
-        assertEquals(legacy, microOp,
-                "mos6502 micro-op path must match legacy for: "
-                        + isSigned + " " + leftLoc + ":" + leftName
-                        + " " + cmpBranch + " right=" + rightExpr);
-    }
-
-    @ParameterizedTest(name = "{0} {1}:{2} {3} right={4}")
-    @MethodSource("byteComparePatterns")
     void mos6502x_matches_mos6502(
             boolean isSigned,
             AsmFragmentGeneratorLocation leftLoc, String leftName,
@@ -220,7 +199,7 @@ class TestMicroOpByteCompare {
 
         String mos  = gen(isSigned, leftLoc, leftName, cmpBranch, rightExpr, M6502);
         String mosx = gen(isSigned, leftLoc, leftName, cmpBranch, rightExpr, M6502X);
-        assertEquals(mos, mosx, "mos6502x has no Phase 3 peepholes — must match mos6502");
+        assertEquals(mos, mosx, "mos6502x has no byte-compare peepholes — must match mos6502");
     }
 
     @ParameterizedTest(name = "{0} {1}:{2} {3} right={4}")
@@ -299,6 +278,92 @@ class TestMicroOpByteCompare {
      */
     static AsmFragmentSignatureExpr makeVar(String name) {
         return new AsmFragmentSignatureExpr.Variable(name, null);
+    }
+
+    /** Creates a {@code ptr[idx]} (DerefIdx) expression used for indexed access like {@code pbuc1_derefidx_vbuxx}. */
+    private static AsmFragmentSignatureExpr makeDerefIdx(String ptrName, String idxName) {
+        return new AsmFragmentSignatureExpr.DerefIdx(makeVar(ptrName), makeVar(idxName));
+    }
+
+    /** Creates a {@code *ptr} (DerefSimple) expression used for dereference like {@code _deref_pbuz1}. */
+    private static AsmFragmentSignatureExpr makeDeref(String ptrName) {
+        return new AsmFragmentSignatureExpr.DerefSimple(makeVar(ptrName));
+    }
+
+    // =========================================================================
+    // Phase 3: Indexed / indirect right-operand comparisons
+    // These patterns are NOT covered by legacy; they are defined by 6502 ISA
+    // (CMP supports abs,X / abs,Y / (zp),Y; CPX/CPY do not → left moves to A).
+    // =========================================================================
+
+    @Test void idx_const_x_lt_a()   { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LT,
+            makeDerefIdx("pbuc1", "vbuxx"), "cmp {c1},x\nbcc {la1}"); }
+    @Test void idx_const_y_eq_a()   { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,
+            makeDerefIdx("pbuc1", "vbuyy"), "cmp {c1},y\nbeq {la1}"); }
+    @Test void idx_zp_y_neq_a()     { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.NEQ,
+            makeDerefIdx("pbuz1", "vbuyy"), "cmp ({z1}),y\nbne {la1}"); }
+    @Test void idx_zp_x_lt_a()      { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LT,
+            makeDerefIdx("pbuz1", "vbuxx"), "stx $ff\nldy $ff\ncmp ({z1}),y\nbcc {la1}"); }
+    @Test void deref_zp_eq_a()      { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,
+            makeDeref("pbuz1"), "ldy #0\ncmp ({z1}),y\nbeq {la1}"); }
+    @Test void deref_mem_lt_a()     { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LT,
+            makeDeref("pbum1"), "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\ncmp ($fe),y\nbcc {la1}"); }
+    @Test void deref_mem_y_eq_a()   { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,
+            makeDerefIdx("pbum1", "vbuyy"),
+            "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbeq {la1}"); }
+
+    // Left = X or Y: must TXA/TYA before indexed CMP
+    @Test void idx_const_y_lt_x()  { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT,
+            makeDerefIdx("pbuc1", "vbuyy"), "txa\ncmp {c1},y\nbcc {la1}"); }
+    @Test void idx_const_x_eq_y()  { assertAllCpus(false, REG_Y, "vbuyy", AsmFragmentGeneratorCompareBranch.EQ,
+            makeDerefIdx("pbuc1", "vbuxx"), "tya\ncmp {c1},x\nbeq {la1}"); }
+    @Test void deref_zp_neq_x()    { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.NEQ,
+            makeDeref("pbuz1"), "txa\nldy #0\ncmp ({z1}),y\nbne {la1}"); }
+    @Test void deref_mem_y_lt_x()  { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT,
+            makeDerefIdx("pbum1", "vbuyy"),
+            "txa\nsty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbcc {la1}"); }
+    @Test void deref_mem_y_lt_y()  { assertAllCpus(false, REG_Y, "vbuyy", AsmFragmentGeneratorCompareBranch.LT,
+            makeDerefIdx("pbum1", "vbuyy"),
+            "tya\nsty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbcc {la1}"); }
+
+    // Unsigned GT and LE with indexed RHS
+    @Test void idx_const_x_gt_a()  { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.GT,
+            makeDerefIdx("pbuc1", "vbuxx"), "cmp {c1},x\nbeq !+\nbcs {la1}\n!:"); }
+    @Test void idx_zp_y_le_a()     { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LE,
+            makeDerefIdx("pbuz1", "vbuyy"), "cmp ({z1}),y\nbcc {la1}\nbeq {la1}"); }
+
+    // Signed A vs indexed non-zero (overflow-correct SBC sequence)
+    @Test void signed_idx_const_y_lt_a() {
+        assertAllCpus(true, REG_A, "vbsaa", AsmFragmentGeneratorCompareBranch.LT,
+                makeDerefIdx("pbsc1", "vbuyy"),
+                "sec\nsbc {c1},y\nbvc !+\neor #$80\n!:\nbmi {la1}");
+    }
+    @Test void signed_deref_mem_ge_a() {
+        assertAllCpus(true, REG_A, "vbsaa", AsmFragmentGeneratorCompareBranch.GE,
+                makeDeref("pbsm1"),
+                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nsec\nsbc ($fe),y\nbvc !+\neor #$80\n!:\nbpl {la1}");
+    }
+    @Test void signed_idx_const_x_eq_a() {
+        // EQ path uses CMP, not SBC
+        assertAllCpus(true, REG_A, "vbsaa", AsmFragmentGeneratorCompareBranch.EQ,
+                makeDerefIdx("pbsc1", "vbuxx"), "cmp {c1},x\nbeq {la1}");
+    }
+
+    // =========================================================================
+    // MEM/ZP left vs DEREF_MEM_Y right — fully migrated to micro-op path
+    // =========================================================================
+
+    /** pbum1 == pbum2_derefidx_vbuyy: load right via pointer, compare with left mem. */
+    @Test void mem_left_deref_mem_y_eq() {
+        assertAllCpus(false, MEMORY, "pbum1", AsmFragmentGeneratorCompareBranch.EQ,
+                makeDerefIdx("pbum2", "vbuyy"),
+                "lda {m2}\nsta $fe\nlda {m2}+1\nsta $ff\nlda ($fe),y\ncmp {m1}\nbeq {la1}");
+    }
+
+    @Test void mem_left_deref_mem_y_neq() {
+        assertAllCpus(false, MEMORY, "pbum1", AsmFragmentGeneratorCompareBranch.NEQ,
+                makeDerefIdx("pbum2", "vbuyy"),
+                "lda {m2}\nsta $fe\nlda {m2}+1\nsta $ff\nlda ($fe),y\ncmp {m1}\nbne {la1}");
     }
 }
 

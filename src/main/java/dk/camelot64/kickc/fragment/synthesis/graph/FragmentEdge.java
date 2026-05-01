@@ -60,4 +60,14 @@ public final class FragmentEdge {
     public int bytes()            { return bytes; }
     public double cycles()        { return cycles; }
     public CpuClobber clobber()   { return clobber; }
+
+    /** Compact human-readable description of the emitted micro-ops (used in verbose tracing). */
+    public String opsToString() {
+        StringBuilder sb = new StringBuilder();
+        for (MicroOp op : ops) {
+            if (sb.length() > 0) sb.append("; ");
+            sb.append(op);
+        }
+        return sb.toString();
+    }
 }

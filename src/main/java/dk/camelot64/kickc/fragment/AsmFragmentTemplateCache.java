@@ -16,6 +16,18 @@ import java.util.Map;
 /** Cache for ASM fragments. The cache remembers all synthesized fragments allowing for faster access after the first synthesis. */
 public class AsmFragmentTemplateCache {
 
+   /**
+    * When {@code true} the disk-backed fragment cache is completely bypassed:
+    * no cache file is loaded on startup and no cache file is written on shutdown.
+    * The in-process memory cache still works normally within a single compile run.
+    *
+    * <p>Default: {@code true} (disabled) during development.
+    * Set to {@code false} (or pass {@code -Dkickc.fragment.cache.disabled=false})
+    * to enable persistent caching for production use.
+    */
+   public static boolean CACHE_DISABLED =
+           Boolean.parseBoolean(System.getProperty("kickc.fragment.cache.disabled", "true"));
+
    /** Hash and lastModify information for the fragment system. */
    private AsmFragmentSystemHash fragmentSystemHash;
 

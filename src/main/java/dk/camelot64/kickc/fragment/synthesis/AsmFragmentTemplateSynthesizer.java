@@ -34,7 +34,7 @@ public class AsmFragmentTemplateSynthesizer {
         this.targetCpu = targetCpu;
         this.synthesisGraph = new LinkedHashMap<>();
         this.bestTemplateUpdate = new ArrayDeque<>();
-        if (fragmentCacheFolder!=null)
+        if (fragmentCacheFolder != null && !AsmFragmentTemplateCache.CACHE_DISABLED)
             this.fragmentCache = AsmFragmentTemplateCache.load(targetCpu, fragmentCacheFolder, baseFragmentFolder, log);
         else
             this.fragmentCache = AsmFragmentTemplateCache.memoryCache(targetCpu);
@@ -60,7 +60,7 @@ public class AsmFragmentTemplateSynthesizer {
 
    /** Finalize the fragment template synthesizer. */
     void finalize(CompileLog log) {
-        if (fragmentCache != null)
+        if (fragmentCache != null && !AsmFragmentTemplateCache.CACHE_DISABLED)
             fragmentCache.save(baseFragmentFolder, log);
     }
 

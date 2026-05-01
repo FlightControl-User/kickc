@@ -48,6 +48,10 @@ public class TestFragmentTableGeneratorCoverage {
                 sig = sig.substring(0, sig.length() - 4);
                 String status;
                 try {
+                    if (FragmentTestHelper.isKnownUnparsableSignature(sig)) {
+                        rows.add(new String[] {dir, sig, "PARSE_ERROR"});
+                        continue;
+                    }
                     AsmFragmentSignature parsed = AsmFragmentSignature.parse(sig);
                     if (parsed == null) {
                         status = "PARSE_ERROR";
