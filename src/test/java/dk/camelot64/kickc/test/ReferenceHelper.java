@@ -194,7 +194,7 @@ abstract class ReferenceHelper {
    }
 
    File getTmpFile(String fileName, String extension) {
-      File file = new File(tempDir.toFile(), fileName + extension);
+      File file = new File(getTempDir().toFile(), fileName + extension);
       mkPath(file);
       return file;
    }
