@@ -24,12 +24,16 @@ synthesized _deref_pbuz1=pbuz2_derefidx_vbuc1_band_pbuz3_derefidx_vbuc2 - clobbe
   and ({z3}),y
   ldy #0
   sta ({z1}),y
-synthesized pbuz1_derefidx_vbuaa=pbuz2_derefidx_vbuc1_band_pbuz3_derefidx_vbuc2 - clobber:A Y   cycles:23.0
+synthesized pbuz1_derefidx_vbuaa=pbuz2_derefidx_vbuc1_band_pbuz3_derefidx_vbuc2 - clobber:A Y   cycles:35.0
+  sta $fb
   ldy #{c1}
   lda ({z2}),y
   ldy #{c2}
   and ({z3}),y
+  sta $fa
+  lda $fb
   tay
+  lda $fa
   sta ({z1}),y
 synthesized pbuc1_derefidx_(pbuz1_derefidx_vbuc2)=pbuz1_derefidx_vbuc3 - clobber:A X Y   cycles:26.0
   ldy #{c3}

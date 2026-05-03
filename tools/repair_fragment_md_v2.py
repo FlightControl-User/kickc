@@ -153,7 +153,7 @@ STATUS_OVERVIEW = '''## Status Overview
 | 1     | Table infrastructure & byte assignment                 | OK | All byte load/store/move; Stage M2 micro-op path wired. |
 | 2     | Byte ALU (`_plus_`/`_minus_`/`_band_`/`_bor_`/`_bxor_`)| WIP | Legacy + micro-op parity reached for mos6502; CPU peepholes pending. |
 | 3     | Byte comparisons & conditional jumps                   | WIP | 39 patterns parity; `wdc65c02` `bra` for unconditional GE 0. |
-| 4     | Shifts, inc/dec, unary                                 | WIP | 61/66 byte `.asm` matched; nested-deref/word-ptr deferred to P5/P7. |
+| 4     | Shifts, inc/dec, unary                                 | WIP | 61/66 byte `.asm` matched; nested-deref/word-ptr deferred to P5/indexed/indirect. |
 | 4.5   | tword fragment infrastructure                          | OK | Enums + grammar updated; 3-byte width supported throughout P5. |
 | 5a    | Multi-byte assignment (word/tword/dword)               | OK | All same-width / zero-extend / truncation cases. |
 | 5b    | Multi-byte ALU (carry-chain + bitwise)                 | WIP | Stage M2 wired; identical output across CPUs at this phase. |
@@ -162,7 +162,7 @@ STATUS_OVERVIEW = '''## Status Overview
 | 5e    | Multi-byte comparisons & zero-tests                    | WIP | EQ/NEQ/LT/GE wired; `wdc65c02` `bra` peephole pending. |
 | 6     | Type casts & byte/word extraction                      | WIP | Core byte/word/zero-/sign-widening complete; tword variants deferred. |
 | 7     | Indexed & indirect access patterns                     | WIP | Core 47/47 byte-exact; 4 originally-deferred items now in active implementation. |
-| 8     | Retire redundant regex synthesis rules                 | TODO | Not started; pending Phase 7 closure + nested-deref resolver. |
+| 8     | Retire redundant regex synthesis rules                 | TODO | Not started; pending Indexed/indirect closure + nested-deref resolver. |
 
 Status legend: **OK** = complete, **WIP** = in progress, **TODO** = not started.
 
@@ -191,7 +191,7 @@ ADDENDA_NOTICE = '''---
 > The sections below were appended after the original design document above.
 > They contain richer per-phase status, the Micro-Op IR architecture, the
 > Multi-byte table designs, the tword type spec, the 6502 flag reference, and
-> the Phase 7 implementation plan. The [FRAG-6502-FLAGS] sub-tree has been
+> the Indexed/indirect implementation plan. The [FRAG-6502-FLAGS] sub-tree has been
 > re-ordered to natural reading order. Some H3 sub-section ordering inside
 > the other addenda may not reflect a fully-natural reading order - they were
 > preserved verbatim to avoid information loss; future cleanup can fold them

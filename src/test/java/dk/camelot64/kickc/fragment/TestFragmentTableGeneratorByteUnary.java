@@ -162,7 +162,7 @@ public class TestFragmentTableGeneratorByteUnary {
     // ========================================================
 
     /**
-     * Known acceptable differences: indexed/deref shift patterns deferred to Phase 7.
+     * Known acceptable differences: indexed/deref shift patterns deferred to the indexed/indirect generator.
      * All other patterns are now fully covered by the generator.
      */
     private static final java.util.Set<String> KNOWN_EXCLUSIONS = java.util.Set.of();

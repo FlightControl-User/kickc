@@ -7,9 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Phase 7 equivalence tests: indexed and indirect byte access patterns.
+ * Indexed/indirect equivalence tests: byte access patterns.
  * <p>
- * For every in-scope Phase 7 byte fragment, verifies that the micro-op-driven
+ * For every in-scope indexed/indirect byte fragment, verifies that the micro-op-driven
  * table generator produces byte-for-byte identical output to the hand-written
  * {@code .asm} file.
  * <p>
@@ -18,10 +18,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  *   <li>Cross-pointer mem-mem RMW — hand-tuned per-file ZP slot ordering.</li>
  *   <li>Same-pointer different-index with {@code vbuc1} idx — Y-prep ordering variant.</li>
  *   <li>Nested {@code derefidx_(…)} patterns — Phase 20.</li>
- *   <li>Conditional-jump byte-compare uses of Phase 7 operands.</li>
+ *   <li>Conditional-jump byte-compare uses of indexed/indirect operands.</li>
  * </ul>
  *
- * See [FRAG-VALIDATION] Phase 7 and {@code manual/optimizations/phase7-inventory.md}.
+ * See the indexed/indirect fragment validation inventory.
  */
 public class TestFragmentTableGeneratorIndexed {
 
@@ -43,7 +43,7 @@ public class TestFragmentTableGeneratorIndexed {
     }
 
     // =========================================================================
-    // Category 1: Assign-store — LHS is Phase 7, RHS is register/constant
+    // Category 1: Assign-store — LHS is indexed/indirect, RHS is register/constant
     // =========================================================================
 
     @Test public void idxConstX_fromA()      { assertMatchesDiskFragment("pbuc1_derefidx_vbuxx=vbuaa"); }
@@ -56,7 +56,7 @@ public class TestFragmentTableGeneratorIndexed {
     @Test public void idxConstA_fromA()      { assertMatchesDiskFragment("pbuc1_derefidx_vbuaa=vbuaa"); }
 
     // =========================================================================
-    // Category 2: Assign-load — RHS is Phase 7, LHS is byte register
+    // Category 2: Assign-load — RHS is indexed/indirect, LHS is byte register
     // =========================================================================
 
     @Test public void aFromIdxConstX()  { assertMatchesDiskFragment("vbuaa=pbuc1_derefidx_vbuxx"); }
@@ -68,7 +68,7 @@ public class TestFragmentTableGeneratorIndexed {
     @Test public void yFromIdxConstX()  { assertMatchesDiskFragment("vbuyy=pbuc1_derefidx_vbuxx"); }
 
     // =========================================================================
-    // Category 3: Assign-cross — both sides Phase 7 (indexed-const base, swap index reg)
+    // Category 3: Assign-cross — both sides indexed/indirect (indexed-const base, swap index reg)
     // =========================================================================
 
     @Test public void idxConstX_fromIdxConstY() { assertMatchesDiskFragment("pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy"); }
@@ -80,7 +80,7 @@ public class TestFragmentTableGeneratorIndexed {
     }
 
     // =========================================================================
-    // Category 4: ALU-RHS — A = A op P7
+    // Category 4: ALU-RHS — A = A op indexed/indirect operand
     // =========================================================================
 
     @Test public void aluOraDerefZp()       { assertMatchesDiskFragment("vbuaa=vbuaa_bor__deref_pbuz1"); }
@@ -110,7 +110,7 @@ public class TestFragmentTableGeneratorIndexed {
     @Test public void aluSbcIdxConstY()     { assertMatchesDiskFragment("vbuaa=vbuaa_minus_pbuc1_derefidx_vbuyy"); }
 
     // =========================================================================
-    // Category 5: ALU-RMW (single pointer) — P7 = P7 op register/constant
+    // Category 5: ALU-RMW (single pointer) — indexed/indirect target = same location op register/constant
     // =========================================================================
 
     @Test public void rmwDerefZp_oraA()  { assertMatchesDiskFragment("_deref_pbuz1=_deref_pbuz1_bor_vbuaa"); }
@@ -135,7 +135,7 @@ public class TestFragmentTableGeneratorIndexed {
     @Test public void decMinus1_idxZpY()          { assertMatchesDiskFragment("pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_minus_1"); }
 
     // =========================================================================
-    // Category 8: Byte-extraction RHS over Phase 7 location
+    // Category 8: Byte-extraction RHS over indexed/indirect location
     //   _byte0_/_byte1_ wrapping a DerefIdx — A = byteN(ptr[idx])
     // =========================================================================
 

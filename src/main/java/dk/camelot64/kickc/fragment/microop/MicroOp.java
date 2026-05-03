@@ -286,7 +286,7 @@ public sealed interface MicroOp
     record ZeroFillRun(String binding, boolean isZp, int startByte, int count) implements MicroOp {}
 
     // -------------------------------------------------------------------------
-    // Phase 7: pointer-prep composite
+    // Indexed/indirect dereference pointer-prep composite
     // -------------------------------------------------------------------------
 
     /**
@@ -296,7 +296,7 @@ public sealed interface MicroOp
      * On 6502 there is no {@code (abs),y} addressing mode — pointers stored in
      * absolute memory must first be copied to a zero-page location before they
      * can be dereferenced via {@code (zp),y}. This composite encapsulates that
-     * unavoidable preamble for Phase 7 {@code DEREF_MEM} / {@code DEREF_MEM_Y}.
+     * unavoidable preamble for {@code DEREF_MEM} / {@code DEREF_MEM_Y}.
      * <p>
      * Carrier register choice (caller policy):
      * <ul>

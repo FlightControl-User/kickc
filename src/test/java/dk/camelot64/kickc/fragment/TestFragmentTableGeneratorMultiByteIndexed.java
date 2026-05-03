@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>
  * Complements the location-level micro-op tests by exercising the real
  * signature parser + table-generator dispatcher for wide copies that include
- * Phase 7 addressing families on either side.
+ * indexed/indirect addressing families on either side.
  */
 public class TestFragmentTableGeneratorMultiByteIndexed {
 

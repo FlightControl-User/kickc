@@ -18,10 +18,10 @@ Test coverage should be as complete as possible, almost every variation should b
 | Workstream / phase | Title                                                   | Status | Coverage / scope (one line) |
 |--------------------|---------------------------------------------------------|:------:|------|
 | 1                  | Table infrastructure & byte assignment                  | OK | All byte load/store/move; Stage M2 micro-op path wired. |
-| 2                  | Byte ALU (`_plus_`/`_minus_`/`_band_`/`_bor_`/`_bxor_`) | OK | All 13 RHS addressing families graph-owned; self-op (A op A) solved via A*; 56/58 byte-exact, 2 skips are Phase 7b nested spillovers. |
+| 2                  | Byte ALU (`_plus_`/`_minus_`/`_band_`/`_bor_`/`_bxor_`) | OK | All 13 RHS addressing families graph-owned; self-op (A op A) solved via A*; 56/58 byte-exact, 2 skips are Indexed/indirect nested nested spillovers. |
 | 3                  | Byte comparisons & conditional jumps                    | OK | All 13 RHS families (A/X/Y/zp/abs/imm + all 7 indexed/indirect); `wdc65c02` `bra` for unconditional GE 0; legacy dead code deleted. |
 | 3a                 | Compare→bool materialisation                            | OK | `vboaa=vbuaa_OP_src` / `vboaa=vbsaa_OP_src` / `vboaa=vbuxx_OP_src` / `vboaa=vbuyy_OP_src`; evaluates comparison and writes a 0/1 byte into A. |
-| 4                  | Shifts, inc/dec, unary                                  | OK | 61/66 byte `.asm` matched; 5 remaining are nested-deref (3×Phase 7b) and word-ptr indexed shifts (2×Phase 7a) — all explicitly deferred. `wdc65c02` `INC A`/`DEC A` optimisation implemented; all other patterns identical across CPUs. |
+| 4                  | Shifts, inc/dec, unary                                  | OK | 61/66 byte `.asm` matched; 5 remaining are nested-deref (3×Indexed/indirect nested) and word-ptr indexed shifts (2×Indexed/indirect multi-byte) — all explicitly deferred. `wdc65c02` `INC A`/`DEC A` optimisation implemented; all other patterns identical across CPUs. |
 | 4.5                | tword fragment infrastructure                           | OK | Enums + grammar updated; 3-byte width supported throughout P5. |
 | 5a                 | Multi-byte assignment (word/tword/dword)                | OK | All same-width / zero-extend / truncation cases. |
 | 5b                 | Multi-byte ALU (carry-chain + bitwise)                  | WIP | Stage M2 wired; identical output across CPUs at this phase. |
@@ -32,7 +32,7 @@ Test coverage should be as complete as possible, almost every variation should b
 | 7                  | Indexed & indirect access patterns (single-byte)        | OK | 108/203 byte-exact via graph path; remaining 92 awaiting micro-op implementation; 3 MISMATCH (1 known disk defect + 2 to fix). Items 1–4 landed. |
 | 7a                 | Multi-byte (word/dword) pointer RMW & assign            | WIP | 362 fragments (`pwu*/pws*/pdu*/pds*_derefidx_*` and wide-var operands); 296 awaiting micro-op implementation, 66 generated but MISMATCH. Carry-chain across pointer slots. |
 | 7b                 | Nested `derefidx(...)` and pointer-of-pointer (`q*`)    | TODO | 122 fragments (`qbu/qwu/qvo` operands, `_derefidx_(...)` nested, `_deref_(_deref_...)`). Requires the recursive nested-pattern resolver. |
-| 8                  | Retire redundant regex synthesis rules                  | TODO | Not started; pending Phase 7a closure. |
+| 8                  | Retire redundant regex synthesis rules                  | TODO | Not started; pending Indexed/indirect multi-byte closure. |
 
 Status legend: **OK** = complete, **WIP** = in progress, **TODO** = not started.
 
@@ -94,7 +94,7 @@ normalization, and performance across those families.
   the X index is bridged via the `$ff` ZP scratch byte (`stx $ff; ldy $ff; lda (zp),y`).
 
 ‡ `nested` = `_derefidx_(...)` with a nested operand, or pointer-of-pointer `q*` operands.
-  These require the recursive nested-pattern resolver (Phase 7b) and are out of scope for
+  These require the recursive nested-pattern resolver (Indexed/indirect nested) and are out of scope for
   all earlier phases.
 
 ### Where to Read What
@@ -686,7 +686,7 @@ All fragment generator tests go in a **new `fragment` package** under the test t
 | `TestFragmentTableGeneratorShiftUnary.java` | Phase 4: shift/inc/dec/unary equivalence tests |
 | `TestFragmentTableGeneratorWord.java` | Phase 5: word operation equivalence tests |
 | `TestFragmentTableGeneratorDword.java` | Phase 6: dword/cast equivalence tests |
-| `TestFragmentTableGeneratorIndexed.java` | Phase 7: indexed/indirect equivalence tests |
+| `TestFragmentTableGeneratorIndexed.java` | Indexed/indirect: indexed/indirect equivalence tests |
 | `TestFragmentTableGeneratorClobber.java` | All phases: clobber consistency tests |
 | `TestFragmentTableGeneratorIntegration.java` | Integration: compile C programs with/without table generator |
 | `TestFragmentTableGeneratorPerformance.java` | Performance: synthesis time benchmarks |
@@ -746,7 +746,7 @@ These rules handle concerns **outside** the scope of the table generator:
 
 ### Impact
 
-Once the table generator is complete through Phase 7, **~80% of the regex rules
+Once the table generator is complete through Indexed/indirect, **~80% of the regex rules
 (~238 of ~295) become dead code** — they will never match because the table generator
 produces the template before the synthesis graph exploration even starts.
 
@@ -771,16 +771,16 @@ tagged with a comment when the table generator phase that replaces it is complet
 |------|-------|----------|-------------|
 | `[FRAG-FALLBACK-01]` | 284–348 | Register substitution (AA↔XX↔YY↔ZZ) | Byte assignment / data movement (Table 1 locations) |
 | `[FRAG-FALLBACK-02]` | 350–530 | Memory→Register (M→AA/XX/YY prefixes) | Byte assignment / data movement (Table 1 locations) |
-| `[FRAG-FALLBACK-03]` | 530–640 | Deref→Register (_deref_ rewriting) | Phase 7 (Table 1 deref modes) |
+| `[FRAG-FALLBACK-03]` | 530–640 | Deref→Register (_deref_ rewriting) | Indexed/indirect (Table 1 deref modes) |
 | `[FRAG-FALLBACK-04]` | 640–743 | Constant→Register (C→AA/XX/YY) | Byte assignment / data movement (Table 1 constants) |
 | `[FRAG-FALLBACK-05]` | 576–587 | Comparison operand swapping (gt↔lt) | Byte compare and predicate lowering (Table 4 both orderings) |
 | `[FRAG-FALLBACK-06]` | 590–592 | Commutative operand swapping | Byte ALU synthesis (Table 2 isCommutative) |
 | `[FRAG-FALLBACK-07]` | 858–862 | Inc/Dec→plus/minus rewriting | Phase 4 (Table 7 inc/dec) |
 | `[FRAG-FALLBACK-08]` | 770–777 | Shift rewriting (_rol_N → ASL) | Phase 4 (Table 3 shift chains) |
 | `[FRAG-FALLBACK-09]` | 594–614 | Assignment LHS rewriting (xx=, yy=, z1=) | Byte assignment / data movement (Table 1 stores) |
-| `[FRAG-FALLBACK-10]` | 672–713 | Indexed deref LHS rewriting | Phase 7 (Table 1 indexed stores) |
-| `[FRAG-FALLBACK-11]` | 753–768 | Trailing deref RHS rewriting | Phase 7 (Table 1 indexed loads) |
-| `[FRAG-FALLBACK-12]` | 779–812 | Array indexing C,x/C,y rewriting | Phase 7 (Table 1 IDX_CONST_X/Y) |
+| `[FRAG-FALLBACK-10]` | 672–713 | Indexed deref LHS rewriting | Indexed/indirect (Table 1 indexed stores) |
+| `[FRAG-FALLBACK-11]` | 753–768 | Trailing deref RHS rewriting | Indexed/indirect (Table 1 indexed loads) |
+| `[FRAG-FALLBACK-12]` | 779–812 | Array indexing C,x/C,y rewriting | Indexed/indirect (Table 1 IDX_CONST_X/Y) |
 
 ### Orthogonal Rules (Kept, but extractable)
 
@@ -803,7 +803,7 @@ tagged with a comment when the table generator phase that replaces it is complet
 | `[FRAG-ARCHIVE-04]` | Shift/inc/dec/unary .asm files | Archive after Phase 4 |
 | `[FRAG-ARCHIVE-05]` | Word operation .asm files | Archive after Phase 5 |
 | `[FRAG-ARCHIVE-06]` | DWord/cast .asm files | Archive after Phase 6 |
-| `[FRAG-ARCHIVE-07]` | Indexed/indirect .asm files | Archive after Phase 7 |
+| `[FRAG-ARCHIVE-07]` | Indexed/indirect .asm files | Archive after Indexed/indirect |
 
 ### Cleanup Procedure
 
@@ -964,7 +964,7 @@ solver. Byte ALU synthesis now has broad unified-graph ownership for direct byte
 families (`REG_X`, `REG_Y`, `REG_A`, `MEMORY`, `ZEROPAGE`, `CONSTANT`) plus
 indexed/simple-indirect RHS families (`IDX_CONST_X`, `IDX_CONST_Y`, `IDX_ZP_X`,
 `IDX_ZP_Y`, `DEREF_ZP`, `DEREF_MEM`, `DEREF_MEM_Y`). Nested pointer forms belong
-to Phase 7b rather than true byte-ALU scope.
+to Indexed/indirect nested rather than true byte-ALU scope.
 
 ### Byte ALU synthesis
 
@@ -1009,10 +1009,10 @@ Graph/A* carry rule:
 - `BAND` / `BOR` / `BXOR` → no carry setup; `and` / `ora` / `eor` is the whole ALU step
 
 Not true byte-ALU scope: nested `_deref_(...)` / `_derefidx_(...)` / `q*`
-pointer-of-pointer forms — Phase 7b recursive-resolver work.
+pointer-of-pointer forms — Indexed/indirect nested recursive-resolver work.
 
 Disk coverage (`TestFragmentTableGeneratorByteAlu`): **56 / 58 byte-exact**, **0 mismatches**;
-2 skipped signatures are both Phase 7b nested spillovers, not byte-ALU gaps.
+2 skipped signatures are both Indexed/indirect nested nested spillovers, not byte-ALU gaps.
 
 ### Byte compare and predicate lowering — Phase 3: conditional jumps
 
@@ -1036,7 +1036,7 @@ Disk coverage (`TestFragmentTableGeneratorByteAlu`): **56 / 58 byte-exact**, **0
 **Out-of-scope here**:
 - Compare→bool materialisation → **Phase 3a**
 - Multi-byte compare/jump → **Phase 5e**
-- Nested pointer / pointer-of-pointer compare patterns (`q*`, nested deref) → **Phase 7b**
+- Nested pointer / pointer-of-pointer compare patterns (`q*`, nested deref) → **Indexed/indirect nested**
 
 **Landing status (2026-04-27): conditional jumps — complete for all addressing modes**
 
@@ -1099,9 +1099,9 @@ Example signatures:
 - Unit test comparing against existing `.asm` files
 
 **Out-of-scope here**:
-- Indexed/indirect RHS for compare→bool (non-A/X/Y/zp/abs/imm right operand) → **Phase 7**
+- Indexed/indirect RHS for compare→bool (non-A/X/Y/zp/abs/imm right operand) → **Indexed/indirect**
 - Multi-byte compare→bool → **Phase 5e**
-- Nested pointer forms → **Phase 7b**
+- Nested pointer forms → **Indexed/indirect nested**
 
 **Status**: OK — landed 2026-04-27.
 
@@ -1182,31 +1182,31 @@ all cases where the code narrows or reinterprets a wider value to a byte/word.
 - Pointer zero-extend from A: `sta {m1}; lda #0; sta {m1}+1`
 - Unit test comparing against existing `.asm` files
 
-### Phase 7: Indexed and Indirect Access Patterns
+### Indexed/indirect: Indexed and Indirect Access Patterns
 
 **Goal**: Generate fragments involving pointer dereference and indexed access.
 
 Under the requirement policy above, indexed/indirect support is required across
-all operational phases; therefore Phase 7 / 7a / 7b are treated as **refinement
+all operational phases; therefore Indexed/indirect / 7a / 7b are treated as **refinement
 tracks** (coverage quality, canonical lowering, and performance for complex
 addressing trees), not as exclusive gating of addressing-mode availability.
 
 **Scope decomposition** (fine-grained):
 
-- **Phase 7 (byte indexed/indirect)**
+- **Indexed/indirect (byte indexed/indirect)**
   - Byte-width deref/indexed addressing patterns and their byte ALU / compare forms.
   - Examples: `_deref_pbuz1`, `pbuc1_derefidx_vbuxx`, `pbuz1_derefidx_vbuyy`,
     byte compound patterns (`deref+ALU`, `deref+compare`).
 
-- **Phase 7a (multi-byte indexed/indirect, non-nested)**
-  - Same addressing families as Phase 7, but applied to word/tword/dword and
+- **Indexed/indirect multi-byte (multi-byte indexed/indirect, non-nested)**
+  - Same addressing families as Indexed/indirect, but applied to word/tword/dword and
     pointer-typed wide operands.
   - Internal work slices:
     1. **7a.1 Assign/load/store** (flat wide moves through indexed/indirect forms)
     2. **7a.2 RMW ALU/shift/inc/dec** (carry chains and lane-wise updates)
     3. **7a.3 Compare/jump/bool** (ordered/equality paths over indexed/indirect wide operands)
 
-- **Phase 7b (nested / `q*`)**
+- **Indexed/indirect nested (nested / `q*`)**
   - Recursive nested deref/indexed operands and pointer-of-pointer (`q*`) forms.
   - Requires nested operand-tree resolver; intentionally separate from 7/7a.
 
@@ -1481,7 +1481,7 @@ Each phase will include:
 > The sections below were appended after the original design document above.
 > They contain richer per-phase status, the Micro-Op IR architecture, the
 > Multi-byte table designs, the tword type spec, the 6502 flag reference, and
-> the Phase 7 implementation plan. The [FRAG-6502-FLAGS] sub-tree has been
+> the Indexed/indirect implementation plan. The [FRAG-6502-FLAGS] sub-tree has been
 > re-ordered to natural reading order. Some H3 sub-section ordering inside
 > the other addenda may not reflect a fully-natural reading order - they were
 > preserved verbatim to avoid information loss; future cleanup can fold them
@@ -1678,7 +1678,7 @@ until immediately before the carry-using ALU instruction:
 
 ---
 
-### Phase 7: Indexed and Indirect Access Patterns
+### Indexed/indirect: Indexed and Indirect Access Patterns
 
 **Goal**: Generate fragments involving pointer dereference and indexed access **entirely
 through the micro-op IR** — no hardcoded ASM strings in the synthesis layer. Building
@@ -1694,13 +1694,13 @@ read-modify-write is in scope. **Cross-pointer mem-mem assign and bitwise
 ALU** (`pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy[_band_/_bor_ vbuc1]`) and
 **cross-pointer mem-mem conditional jumps** are in scope and landed
 (2026-04-22, Items 1 & 4). **Multi-byte (word/dword) pointer RMW and assign
-through a pointer is broken out as Phase 7a** — see the dedicated `### Phase 7a`
+through a pointer is broken out as Indexed/indirect multi-byte** — see the dedicated `### Indexed/indirect multi-byte`
 section below — because those carry-chain across multiple bytes through a
 single pointer slot, and the table generator currently produces output that
 does not byte-match the hand-tuned `.asm` files (66 of 362 wide-pointer
 fragments are MISMATCH; 296 awaiting graph/micro-op implementation). **Nested
 `derefidx(...)` and pointer-of-pointer (`q*`) patterns are broken out as
-Phase 7b** because they require the recursive nested-pattern resolver.
+Indexed/indirect nested** because they require the recursive nested-pattern resolver.
 
 **Per-fragment status:** see [`fragment_analysis.md`](fragment_analysis.md)
 for the authoritative table mapping every `.asm` fragment to its phase, test
@@ -1732,7 +1732,7 @@ Each phase will include:
 
 All tests are located in `src/test/java/dk/camelot64/kickc/fragment/`.
 
-### Phase 7: Indexed and Indirect Access Patterns
+### Indexed/indirect: Indexed and Indirect Access Patterns
 
 **Goal**: Generate fragments involving pointer dereference and indexed access **entirely
 through the micro-op IR** — no hardcoded ASM strings in the synthesis layer. Building
@@ -1748,19 +1748,19 @@ read-modify-write is in scope. **Cross-pointer mem-mem assign and bitwise
 ALU** (`pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy[_band_/_bor_ vbuc1]`) and
 **cross-pointer mem-mem conditional jumps** are in scope and landed
 (2026-04-22, Items 1 & 4). **Multi-byte (word/dword) pointer RMW and assign
-through a pointer is broken out as Phase 7a** — see the dedicated `### Phase 7a`
+through a pointer is broken out as Indexed/indirect multi-byte** — see the dedicated `### Indexed/indirect multi-byte`
 section below — because those carry-chain across multiple bytes through a
 single pointer slot, and the table generator currently produces output that
 does not byte-match the hand-tuned `.asm` files (66 of 362 wide-pointer
 fragments are MISMATCH; 296 awaiting graph/micro-op implementation). **Nested
 `derefidx(...)` and pointer-of-pointer (`q*`) patterns are broken out as
-Phase 7b** because they require the recursive nested-pattern resolver.
+Indexed/indirect nested** because they require the recursive nested-pattern resolver.
 
 **Per-fragment status:** see [`fragment_analysis.md`](fragment_analysis.md)
 for the authoritative table mapping every `.asm` fragment to its phase, test
 class, and ground-truth status (OK / NULL / MISMATCH / STAYS / TODO).
 
-**Status**: + Single-byte Phase 7 finalized (2026-04-22).
+**Status**: + Single-byte Indexed/indirect finalized (2026-04-22).
 
 - Items 1, 2, 3, 4 all landed (see checklist below).
 - Ground-truth coverage (`TestFragmentTableGeneratorCoverage` enumerating every
@@ -1776,15 +1776,15 @@ class, and ground-truth status (OK / NULL / MISMATCH / STAYS / TODO).
     `(zp),y` indirect; generator emits a different but semantically
     equivalent sequence
 - Multi-byte pointer ops (`pwu*`/`pws*`/`pdu*`/`pds*_derefidx_*`) are split
-  into **Phase 7a** (see below).
+  into **Indexed/indirect multi-byte** (see below).
 - Nested `derefidx(...)` and pointer-of-pointer (`q*`) patterns are split
-  into **Phase 7b** (see below).
+  into **Indexed/indirect nested** (see below).
 
-**See**: [phase7-inventory.md](phase7-inventory.md) for the full per-fragment inventory.
+**See**: [indexed-indirect-inventory.md](indexed-indirect-inventory.md) for the full per-fragment inventory.
 
 #### Building Blocks (micro-op-driven, no per-fragment hardcoding)
 
-| Phase 7 location | Preamble micro-ops (once) | Reusable `Addr` |
+| Indexed/indirect location | Preamble micro-ops (once) | Reusable `Addr` |
 |---|---|---|
 | `IDX_CONST_X` | _(none)_ | `AbsIdxX(b)` |
 | `IDX_CONST_Y` | _(none)_ | `AbsIdxY(b)` |
@@ -1796,14 +1796,14 @@ class, and ground-truth status (OK / NULL / MISMATCH / STAYS / TODO).
 | `DEREF_MEM_Y` (store when A+Y live) | `RawAsm("sty $fd")`, `BuildZpPtrFromMem(b,Y)`, `RawAsm("ldy $fd")` | `ZpIndYLit("$fe")` |
 | `pbuc1_derefidx_vbuaa` (LHS only) | `Transfer(A,X)` | `AbsIdxX(b)` |
 
-The Phase 7 dispatcher (`generatePhase7Assignment`) emits the preamble **once**
+The Indexed/indirect dispatcher (`generateIndexedIndirectAssignment`) emits the preamble **once**
 per fragment, then composes load + ALU + store micro-ops that all share the
 same `Addr`. This removes the per-fragment hardcoding and lets the exact same
 building blocks feed simple assign-stores, read-modify-writes, and in-place
 inc/dec. Phase 20's recursive nested-pattern resolver can prepend additional
-`ResolvedOperand.preamble` entries without changing Phase 7 code paths.
+`ResolvedOperand.preamble` entries without changing Indexed/indirect code paths.
 
-**`BuildZpPtrFromMem(memBinding, via)`**: the only new composite micro-op in Phase 7.
+**`BuildZpPtrFromMem(memBinding, via)`**: the only new composite micro-op in Indexed/indirect.
 Copies `{m}/{m}+1` to ZP scratch `$fe/$ff` using either A (`lda/sta`) or Y
 (`ldy/sty`) as carrier. Carrier choice is policy: **Y-via** for `DEREF_MEM`
 (matches hand-written convention even when A is dead); **A-via** for
@@ -1815,27 +1815,27 @@ exist, so `IDX_CONST_Y` uses the load-modify-store RMW path).
 
 #### Checklist
 
-- [x] Update fragment.md with Phase 7 plan (this section) + generate `phase7-inventory.md`
+- [x] Update fragment.md with Indexed/indirect plan (this section) + generate `indexed-indirect-inventory.md`
 - [x] Add `Addr.ZpIndYLit(String literal)` for raw `($lit),y` indirection
 - [x] Add `MicroOp.BuildZpPtrFromMem(String memBinding, RegisterId via)` composite + lowering on `CpuTargetMos6502`
 - [x] Extend `lowerInc`/`lowerDec` with explicit `AbsIdxX` clauses (6502 has no `inc abs,y`; `AbsIdxY` target is caller error)
-- [x] `buildLoadToAOps(srcLoc, srcBinding) → List<MicroOp>` covering every Phase 7 src location (uses shared `buildP7PreambleAndAddr`)
-- [x] `buildStoreFromAOps(dstLoc, dstBinding) → List<MicroOp>` covering every Phase 7 dst location
-- [x] `buildP7PreambleAndAddr(loc, binding) → (preamble, Addr)` — single source of truth for Phase 7 addressing; reused by load, store, inc/dec, RMW, and ALU-RHS paths
+- [x] `buildLoadToAOps(srcLoc, srcBinding) → List<MicroOp>` covering every Indexed/indirect src location (uses shared `buildindexed/indirectPreambleAndAddr`)
+- [x] `buildStoreFromAOps(dstLoc, dstBinding) → List<MicroOp>` covering every Indexed/indirect dst location
+- [x] `buildindexed/indirectPreambleAndAddr(loc, binding) → (preamble, Addr)` — single source of truth for Indexed/indirect addressing; reused by load, store, inc/dec, RMW, and ALU-RHS paths
 - [x] Extend `buildAluOperandAddrWithPreamble` (byte-ALU RHS) to cover `IDX_ZP_X`, `DEREF_MEM`, `DEREF_MEM_Y`; wire into `buildByteAluSequence`
 - [x] Fix `DEREF_MEM_Y.storeFromA` A-clobber bug in the legacy `AsmFragmentGeneratorLocation` enum
-- [x] Relax LHS guard in `generateAssignment` and add `generatePhase7Assignment` dispatcher (assign-store, assign-cross-simple, in-place inc/dec, RMW, `pbuc1_derefidx_vbuaa` special)
-- [x] RHS = Phase 7 expression (assign-load) routed through `buildByteAssignSequence` extended with Phase 7 src cases
-- [x] `ResolvedOperand.preamble` field (empty in Phase 7; populated by Phase 20 nested resolver)
-- [x] Unit test: `TestFragmentTableGeneratorIndexed` — 66 tests across 11 categories: assign-store, assign-load, assign-cross-simple, ALU-RHS, ALU-RMW single-ptr, in-place inc/dec direct + indirect, byte-extraction (`_byte0_`/`_byte1_`) over P7 locations, mem-pointer constant-Y store, **cross-pointer mem-mem assign + bitwise (Item 1)**, **cross-pointer mem-mem conditional jump (Item 4)**
+- [x] Relax LHS guard in `generateAssignment` and add `generateIndexedIndirectAssignment` dispatcher (assign-store, assign-cross-simple, in-place inc/dec, RMW, `pbuc1_derefidx_vbuaa` special)
+- [x] RHS = Indexed/indirect expression (assign-load) routed through `buildByteAssignSequence` extended with Indexed/indirect src cases
+- [x] `ResolvedOperand.preamble` field (empty in Indexed/indirect; populated by Phase 20 nested resolver)
+- [x] Unit test: `TestFragmentTableGeneratorIndexed` — 66 tests across 11 categories: assign-store, assign-load, assign-cross-simple, ALU-RHS, ALU-RMW single-ptr, in-place inc/dec direct + indirect, byte-extraction (`_byte0_`/`_byte1_`) over indexed/indirect locations, mem-pointer constant-Y store, **cross-pointer mem-mem assign + bitwise (Item 1)**, **cross-pointer mem-mem conditional jump (Item 4)**
 - [x] **Item 1 landed (2026-04-22)** — Cross-pointer mem-mem assign/bitwise (`pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy[_band_/_bor_ vbuc1]`) — 3 tests in `TestFragmentTableGeneratorIndexed.crossMemMem_*` pass byte-exact against disk fragments
-- [x] **Item 4 landed (2026-04-22)** — Cross-pointer mem-mem conditional jump (`pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1`) — byte-compare conditional-jump path now accepts P7 mem-mem operands; covered by `TestFragmentTableGeneratorIndexed.crossMemMem_eqJump`
-- [x] **Item 3 landed (2026-04-22)** — `_byte0_`/`_byte1_` RHS byte-extraction over P7 locations (e.g. `vbuaa=_byte0_pwuc1_derefidx_vbuxx`, `vbuaa=_byte1_pwuz1_derefidx_vbuyy`) — 13 tests in `TestFragmentTableGeneratorIndexed.byte0_*` / `byte1_*` pass byte-exact
+- [x] **Item 4 landed (2026-04-22)** — Cross-pointer mem-mem conditional jump (`pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1`) — byte-compare conditional-jump path now accepts indexed/indirect mem-mem operands; covered by `TestFragmentTableGeneratorIndexed.crossMemMem_eqJump`
+- [x] **Item 3 landed (2026-04-22)** — `_byte0_`/`_byte1_` RHS byte-extraction over indexed/indirect locations (e.g. `vbuaa=_byte0_pwuc1_derefidx_vbuxx`, `vbuaa=_byte1_pwuz1_derefidx_vbuyy`) — 13 tests in `TestFragmentTableGeneratorIndexed.byte0_*` / `byte1_*` pass byte-exact
 - [x] **Item 2 landed (2026-04-22)** — `pbum1_derefidx_vbuc1=*` (mem-pointer + constant-Y index store, DEREF_MEM_C LHS) — dedicated `tryGenerateMemPtrConstIdxStore` dispatcher in `AsmFragmentTableGenerator` covers `vbuaa` RHS and same-pointer different-index `pbum1_derefidx_vbuyy` RHS; 2 tests in `TestFragmentTableGeneratorIndexed.memCStore_*` pass byte-exact
-- [→] **Moved to Phase 7a** — Multi-byte (word/dword) pointer RMW (`pw[us]*_derefidx_v*=pw[us]*_derefidx_v* OP ...`, `pd[us]*_derefidx_v*=...`); 362 wide-pointer fragments (66 currently MISMATCH, 296 awaiting graph/micro-op implementation). See dedicated Phase 7a section.
-- [→] **Moved to Phase 7b** — Nested `derefidx(...)`, double-`_deref_(_deref_)`, and pointer-of-pointer (`qbu`/`qwu`/`qvo`) patterns; 122 fragments. See dedicated Phase 7b section.
+- [→] **Moved to Indexed/indirect multi-byte** — Multi-byte (word/dword) pointer RMW (`pw[us]*_derefidx_v*=pw[us]*_derefidx_v* OP ...`, `pd[us]*_derefidx_v*=...`); 362 wide-pointer fragments (66 currently MISMATCH, 296 awaiting graph/micro-op implementation). See dedicated Indexed/indirect multi-byte section.
+- [→] **Moved to Indexed/indirect nested** — Nested `derefidx(...)`, double-`_deref_(_deref_)`, and pointer-of-pointer (`qbu`/`qwu`/`qvo`) patterns; 122 fragments. See dedicated Indexed/indirect nested section.
 
-### Phase 7a: Multi-byte Pointer RMW & Assign
+### Indexed/indirect multi-byte: Multi-byte Pointer RMW & Assign
 
 **Goal**: Generate fragments where the **operand sits behind a wide-pointer
 deref** — `pwu`/`pws`/`pvo`/`pdu`/`pds` pointers — and the operation walks
@@ -1856,7 +1856,7 @@ fragments** in `mos6502-common/` matching `pw[us]*_derefidx_*` or
 | Other multi-byte ptr (shift, partial coverage) | 296 | NULL — awaiting graph/micro-op implementation |
 | **Total** | **362** | **0 OK / 296 NULL / 66 MISMATCH** |
 
-**Why it's its own phase**: The single-byte Phase 7 dispatcher composes a
+**Why it's its own phase**: The single-byte Indexed/indirect dispatcher composes a
 fixed preamble + a single load/op/store sequence. Multi-byte pointer ops
 need to:
 1. Build the ZP scratch pointer **once** per fragment (e.g. copy `{m1}/{m1}+1`
@@ -1885,7 +1885,7 @@ graph/micro-op synthesis rather than being routed to any fallback path.
       `AsmFragmentTableGenerator` that fires before
       `generateMultiByteAluAssignment` when LHS or RHS contains a wide-pointer
       deref operand
-- [ ] Build a Phase 7a addressing helper:
+- [ ] Build a Indexed/indirect multi-byte addressing helper:
       `buildWidePtrPreambleAndAddrChain(ptrBinding, byteCount, viaReg) → (preamble, List<Addr>)`
       returning N `ZpIndYLit("$fe")` `Addr` values with `iny` micro-ops
       interspersed (or `LDY #N` reset, depending on policy)
@@ -1893,7 +1893,7 @@ graph/micro-op synthesis rather than being routed to any fallback path.
       `$fc/$fd` for the RHS pointer in cross-pointer multi-byte) and document
       it in this section so the picked slot stays deterministic
 - [ ] Extend `buildAluOperandAddrWithPreamble` to handle wide-pointer RHS
-      (currently it only handles narrow Phase 7 ops)
+      (currently it only handles narrow Indexed/indirect ops)
 - [ ] Multi-byte pointer assign (no op) — same Y-walk pattern, no carry setup
 - [ ] Multi-byte pointer arithmetic RMW — emit `clc`/`sec` once, then per-byte
       `lda ($fe),y; adc ($fc),y; sta ($fe),y; iny` (with end-of-loop trim)
@@ -1906,11 +1906,11 @@ graph/micro-op synthesis rather than being routed to any fallback path.
 - [ ] Add `TestFragmentTableGeneratorMultiBytePtrIndexed.java` mirroring
       `TestFragmentTableGeneratorIndexed`'s structure: byte-exact equivalence
       tests for each sub-category against the disk fragments listed in
-      `fragment_analysis.md` Phase 7a section
-- [ ] **Acceptance**: 362 OK / 0 MISMATCH for Phase 7a in the next
+      `fragment_analysis.md` Indexed/indirect multi-byte section
+- [ ] **Acceptance**: 362 OK / 0 MISMATCH for Indexed/indirect multi-byte in the next
       `TestFragmentTableGeneratorCoverage` run
 
-### Phase 7b: Nested `derefidx(...)` & Pointer-of-Pointer (`q*`)
+### Indexed/indirect nested: Nested `derefidx(...)` & Pointer-of-Pointer (`q*`)
 
 **Goal**: Generate fragments where an operand contains a **nested deref or
 indexed deref**, or uses a **pointer-of-pointer** (`q*`) type — patterns the
@@ -1929,14 +1929,14 @@ flat single-pass operand resolver cannot handle.
 | Nested `_deref_(derefidx)` | 3 | `_deref_(qbuc1_derefidx_vbuyy)=vbuaa` |
 | **Total** | **122** | |
 
-**Why it's its own phase**: The current single-byte Phase 7 dispatcher
+**Why it's its own phase**: The current single-byte Indexed/indirect dispatcher
 returns `ResolvedOperand{location, binding, preamble=[]}` from a flat scan.
 Nested patterns require a **recursive resolver** that:
 1. Lowers the **inner** operand to A or X/Y first (with its own preamble),
 2. Stashes that intermediate value to a deterministic ZP scratch slot,
 3. Treats the stashed slot as the "binding" for the **outer** operand,
 4. Composes the two preambles (inner before outer) into the final
-   `ResolvedOperand.preamble` field that Phase 7 already supports but
+   `ResolvedOperand.preamble` field that Indexed/indirect already supports but
    currently leaves empty.
 
 The `q*` (pointer-of-pointer) types specifically need:
@@ -1946,14 +1946,14 @@ The `q*` (pointer-of-pointer) types specifically need:
   signatures
 
 **Status**: o Awaiting graph/micro-op implementation. Currently returns `null` from
-`AsmFragmentTableGenerator.generate()` for every Phase 7b fragment, so non-ISR
+`AsmFragmentTableGenerator.generate()` for every Indexed/indirect nested fragment, so non-ISR
 signatures will fail fast per policy (they should not be routed through regex
 synthesis fallback).
 
 **Checklist**:
 - [ ] Extend `AsmFragmentSignatureExpr` parser to expose nested `derefidx`
       and `_deref_(...)` substructures cleanly (it already parses them; the
-      Phase 7 resolver just doesn't recurse)
+      Indexed/indirect resolver just doesn't recurse)
 - [ ] Add `Addr.ZpIndYLit("$fc")` companion to the existing `"$fe"` so two
       pointer slots can coexist
 - [ ] Implement `resolveOperandRecursive(expr) → ResolvedOperand` that:
@@ -1963,22 +1963,22 @@ synthesis fallback).
         ZP scratch slot (`$fc/$fd` first, then `$fe/$ff`), and returns a
         `DEREF_MEM_LIT` location bound to that slot
       - Carry the composed preamble back up the stack
-- [ ] Wire the recursive resolver into `generatePhase7Assignment`
+- [ ] Wire the recursive resolver into `generateIndexedIndirectAssignment`
       (replace the current flat `resolveOperand` calls)
 - [ ] Handle `qbu`/`qwu`/`qvo` (pointer-of-pointer) types: an additional
       lowering of the outer pointer before the inner deref
 - [ ] Conditional-jump variant: route `_then_la1` patterns with nested
       operands through the same recursive resolver before the compare
 - [ ] Add `TestFragmentTableGeneratorNested.java`: byte-exact equivalence
-      tests for each of the 6 Phase 7b sub-categories above against the disk
+      tests for each of the 6 Indexed/indirect nested sub-categories above against the disk
       fragments listed in `fragment_analysis.md`
-- [ ] **Acceptance**: 122 OK / 0 TODO for Phase 7b in the next
+- [ ] **Acceptance**: 122 OK / 0 TODO for Indexed/indirect nested in the next
       `TestFragmentTableGeneratorCoverage` run
 
-### Phase 7c: Cleanup of remaining single-byte MISMATCH (3 items)
+### Indexed/indirectc: Cleanup of remaining single-byte MISMATCH (3 items)
 
 **Goal**: Resolve the 3 remaining MISMATCH items that the ground-truth
-enumeration found inside Phase 7's single-byte scope:
+enumeration found inside Indexed/indirect's single-byte scope:
 
 | Signature | Status | Notes |
 |---|---|---|
@@ -2001,7 +2001,7 @@ enumeration found inside Phase 7's single-byte scope:
 
 (See main Phase 20 definition earlier in this document, section `[FRAG-PHASES]`.)
 
-**Status**: o Pending Phase 7a/7b closure — until all wide-pointer and nested-pattern
+**Status**: o Pending indexed/indirect multi-byte and nested closure — until all wide-pointer and nested-pattern
 fragments reach graph/micro-op implementation (currently returning `null` and
 following fail-fast policy), regex rules remain as a fallback (temporary only).
 - [ ] Document any remaining signatures that still require the legacy regex path
@@ -2204,7 +2204,7 @@ ordered so that each workstream/phase can be retrofitted, re-baselined, and re-t
 **Status:  In progress (Stage M2; graph/micro-op migration actively landed through 2026-04-26).**
 
 - **Hardcoded/staged residue today:** the staged byte-ALU builder still exists as the structural helper / parity oracle, but the graph-first path now owns the full plain byte-ALU RHS slice.
-- **What changed:** `generateByteAluAssignment()` is always enabled and now dispatches a graph-owned slice through `generateByteAluBodyViaGraph()` + `FragmentGoal.byteAlu()` + `FragmentAStarSolver`. Nested pointer forms that belong to Phase 7b remain outside true byte-ALU scope. Current graph-owned byte-ALU slice:
+- **What changed:** `generateByteAluAssignment()` is always enabled and now dispatches a graph-owned slice through `generateByteAluBodyViaGraph()` + `FragmentGoal.byteAlu()` + `FragmentAStarSolver`. Nested pointer forms that belong to Indexed/indirect nested remain outside true byte-ALU scope. Current graph-owned byte-ALU slice:
   - `REG_X`, `REG_Y` via the exact `$ff` temp-byte idiom
   - `MEMORY`, `ZEROPAGE`
   - symbolic and literal `CONSTANT` immediates
@@ -2219,9 +2219,9 @@ ordered so that each workstream/phase can be retrofitted, re-baselined, and re-t
 - **Acceptance met so far:**
   - direct graph path matches staged output byte-for-byte for the landed byte-ALU slice
   - narrow byte-ALU disk coverage is **56 / 58 matched, 0 mismatches**
-  - the 2 skipped signatures are nested Phase 7b spillovers (`_deref_(_deref_q...)` / nested `_derefidx_(...)`), not remaining plain byte-ALU ownership gaps
+  - the 2 skipped signatures are nested Indexed/indirect nested spillovers (`_deref_(_deref_q...)` / nested `_derefidx_(...)`), not remaining plain byte-ALU ownership gaps
 - **Remaining (future stages):**
-  - Phase 7b recursive nested resolver for pointer-of-pointer / nested deref forms
+  - Indexed/indirect nested recursive nested resolver for pointer-of-pointer / nested deref forms
   - later CPU peepholes (`mos6502x` `ANC` / `ALR` / `SBX`, `wdc65c02` `BIT #imm` / `TRB` / `TSB`) — see `[FRAG-MICROOP-CPU-OPTIMS-P2]`
 - **Feature flag:** none — synthesis paths are now always enabled.
 
@@ -2253,7 +2253,7 @@ ordered so that each workstream/phase can be retrofitted, re-baselined, and re-t
   - `generateByteShiftAssignment()` / `generateByteConstantShift()` / `buildAccumulatorShiftSeq()` implement the optimized reverse-shift-then-mask trick for counts 5–7 and the `cmp #$80; ror` signed-right-shift sequence.
   - `generateByteVariableShift()` emits the `cpx/cpy #0; beq !e+; !:; asl/lsr/cmp+ror; dex/dey; bne !-; !e:` loop for variable counts in X/Y; handles constant-left-shifted-by-A-in-register path.
   - Phase 4 extension: indexed source shifts (`pbuz1_derefidx_vbuyy_rol_N`) handled via `resolveOperand()` + `generateNaiveAccumulatorShift()`.
-  - **Coverage:** 61/66 byte `.asm` files matched exactly. 5 remain skipped (3 nested-deref Phase 7b + 2 word-ptr Phase 7a); 0 mismatches.
+  - **Coverage:** 61/66 byte `.asm` files matched exactly. 5 remain skipped (3 nested-deref Indexed/indirect nested + 2 word-ptr Indexed/indirect multi-byte); 0 mismatches.
   - `TestMicroOpByteUnary` (22 tests), `TestFragmentTableGeneratorByteUnary` (40+ tests) all green.
 
 #### Rework: Phase 4.5 — tword Fragment Infrastructure (fragment layer only)
@@ -2884,7 +2884,7 @@ type following the same naming convention.
 `_bnot_`, `_neg_` — 66 byte-size `.asm` files (unsigned + signed).
 
 **Status**:  In progress — 61/66 byte-size shift/unary `.asm` files matched (92%).
-0 mismatches. Remaining 5 are nested-deref or word-pointer patterns (Phase 7/5).
+0 mismatches. Remaining 5 are nested-deref or word-pointer patterns (Indexed/indirect/5).
 
 **Checklist**:
 - [x] Unary expression handling: generator recognizes `AsmFragmentSignatureExpr.Unary` RHS and dispatches by operator
@@ -2908,7 +2908,7 @@ type following the same naming convention.
 - [x] Unit test: `TestFragmentTableGeneratorByteUnary` — 40+ individual sanity tests + parameterized equivalence against all `.asm` files + coverage report
 - [x] Cross-type cast negate (`_neg__sbyte_vbuaa`): strip transparent `CAST_BYTE`/`CAST_SBYTE` wrapper → same body as `_neg_vbuaa` — added 2026-04-21
 - [x] Indexed-source shifts: `pbuz1_derefidx_vbuyy_rol/ror_N` — load via `(z1),y`, then N naive `asl`/`lsr` instructions (carry state unknown after load, so reverse-shift optimization not applied) — added 2026-04-21
-- [ ] Handle nested-deref shift operands (`pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_N`) — deferred to Phase 7
+- [ ] Handle nested-deref shift operands (`pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_N`) — deferred to Indexed/indirect
 - [ ] Handle word-pointer deref shifts (`pwuc1_derefidx_vbuxx_ror_2`) — 16-bit rotation composite, deferred to Phase 5/7
 
 **Design decisions** (resolved during implementation):
@@ -2926,7 +2926,7 @@ type following the same naming convention.
    Counts 1–4 use straightforward N×`asl`/`lsr` repetitions. The `.asm` files have been
    updated to match the optimized patterns.
 Remaining ~14 are cross-phase patterns (word-size RHS → Phase 5, double-deref/memory-pointer
-indexed → Phase 7).
+indexed → Indexed/indirect).
 
 **Checklist**:
 - [x] `AsmFragmentGeneratorCompareBranch` enum with 6 entries (lt, ge, eq, neq, gt, le) mapping IR condition to unsigned branch, signed-zero branch, and signed-non-zero branch sequences
@@ -2944,4 +2944,4 @@ indexed → Phase 7).
 - [x] Unit test: `TestFragmentTableGeneratorByteCompare` — 60+ individual sanity tests + parameterized equivalence against all `.asm` files + coverage report
 - [x] Known style variants tracked: 5 signatures where generator produces semantically equivalent output with different register ordering for symmetric cross-register comparisons (e.g. `vbuxx_ge_vbuyy`: generator emits `sty $ff; cpx $ff` while `.asm` file has extra space `bcs  {la1}`)
 - [ ] Handle word-size RHS comparisons (`vbuaa_ge_vwum1`, `vbum1_lt_vwum2`) — deferred to Phase 5
-- [ ] Handle double-deref indexed (`pbuc1_derefidx_(pbuc2_derefidx_vbuxx)`) — deferred to Phase 7
+- [ ] Handle double-deref indexed (`pbuc1_derefidx_(pbuc2_derefidx_vbuxx)`) — deferred to Indexed/indirect

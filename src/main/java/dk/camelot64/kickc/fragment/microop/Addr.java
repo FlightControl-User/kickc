@@ -68,7 +68,7 @@ public sealed interface Addr
      * Zero-page indirect post-indexed by Y, where the ZP slot is given as a
      * raw literal address (e.g. {@code "$fe"}) rather than a binding placeholder.
      * Emits <code>(literal),y</code> with no curly-brace wrapping.
-     * Used by {@code MicroOp.BuildZpPtrFromMem}-prepared scratch pointers (Phase 7).
+     * Used by {@code MicroOp.BuildZpPtrFromMem}-prepared scratch pointers.
      */
     record ZpIndYLit(String literal) implements Addr {}
 

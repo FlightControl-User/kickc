@@ -24,7 +24,7 @@ This file maps every `.asm` fragment to:
 - **STAYS** — intentionally kept as a hand-written `.asm`; out of table-generator scope
   (CPU-extension dirs, calls/stack/ISR/memcpy in `mos6502-common/`).
 - **TODO** — in-scope future work that has no fragment yet, or has a disk fragment but
-  the generator does not even attempt it (Phase 7a, Phase 7b nested patterns).
+  the generator does not even attempt it (indexed/indirect multi-byte and nested patterns).
 - **PARSE_ERROR** — `AsmFragmentSignature.parse()` cannot parse the filename.
 
 ---
@@ -46,7 +46,7 @@ This file maps every `.asm` fragment to:
 - 1039 fragments (53.3%) are served by the disk-fallback path — functionally correct but not table-owned.
 - **94 fragments are MISMATCH** — see the dedicated section below.
 - 282 fragments are intentionally kept as hand-written.
-- 122 fragments are TODO (Phase 7a/7b).
+- 122 fragments are TODO (indexed/indirect multi-byte and nested).
 
 ## Summary — by directory
 
@@ -76,9 +76,9 @@ This file maps every `.asm` fragment to:
 | Phase 5d | 18 | 0 | 14 | 4 | 0 | 0 | 0 |
 | Phase 5e | 147 | 18 | 127 | 2 | 0 | 0 | 0 |
 | Phase 6 | 166 | 51 | 111 | 4 | 0 | 0 | 0 |
-| Phase 7 | 203 | 108 | 92 | 3 | 0 | 0 | 0 |
-| Phase 7a | 362 | 0 | 296 | 66 | 0 | 0 | 0 |
-| Phase 7b | 122 | 0 | 0 | 0 | 0 | 122 | 0 |
+| Indexed/indirect | 203 | 108 | 92 | 3 | 0 | 0 | 0 |
+| Indexed/indirect multi-byte | 362 | 0 | 296 | 66 | 0 | 0 | 0 |
+| Indexed/indirect nested | 122 | 0 | 0 | 0 | 0 | 122 | 0 |
 | STAYS | 56 | 0 | 0 | 0 | 56 | 0 | 0 |
 | CPU-EXT | 136 | 0 | 0 | 0 | 136 | 0 | 0 |
 | CACHE | 3 | 0 | 0 | 0 | 3 | 0 | 0 |
@@ -98,86 +98,86 @@ match the disk `.asm` file. These are the highest-priority items to investigate.
 | Phase 5d | Multi-byte inc/dec | `mos6502-common/` | 4 |
 | Phase 5e | Multi-byte compare/jump | `mos6502-common/` | 2 |
 | Phase 6 | Cast / byteN / wordN extract | `mos6502-common/` | 4 |
-| Phase 7 | In-place inc/dec on P7 loc | `mos6502-common/` | 1 |
-| Phase 7 | Indexed/indirect assign | `mos6502-common/` | 2 |
-| Phase 7a | Multi-byte ptr arithmetic RMW | `mos6502-common/` | 42 |
-| Phase 7a | Multi-byte ptr assign / load | `mos6502-common/` | 11 |
-| Phase 7a | Multi-byte ptr bitwise RMW | `mos6502-common/` | 7 |
-| Phase 7a | Multi-byte ptr inc/dec | `mos6502-common/` | 6 |
+| Indexed/indirect | In-place inc/dec on indexed/indirect loc | `mos6502-common/` | 1 |
+| Indexed/indirect | Indexed/indirect assign | `mos6502-common/` | 2 |
+| Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | `mos6502-common/` | 42 |
+| Indexed/indirect multi-byte | Multi-byte ptr assign / load | `mos6502-common/` | 11 |
+| Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | `mos6502-common/` | 7 |
+| Indexed/indirect multi-byte | Multi-byte ptr inc/dec | `mos6502-common/` | 6 |
 
 ### MISMATCH full list
 
 | Signature | Directory | Phase | Category |
 |-----------|-----------|-------|----------|
-| `_deref_pwsz1=_deref_pwsz1_plus_vwsm2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `_deref_pwuz1=_dec__deref_pwuz1` | `mos6502-common/` | Phase 7a | Multi-byte ptr inc/dec |
-| `_deref_pwuz1=_deref_pwuz1_minus_vwuc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `_deref_pwuz1=_deref_pwuz1_minus_vwuz2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `_deref_pwuz1=vbuaa` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pbsm1_derefidx_vbuyy=vbsc1` | `mos6502-common/` | Phase 7 | Indexed/indirect assign |
-| `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` | `mos6502-common/` | Phase 7 | Indexed/indirect assign |
-| `pbuz1_derefidx_vbuyy=_inc_pbuz1_derefidx_vbuyy` | `mos6502-common/` | Phase 7 | In-place inc/dec on P7 loc |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsm2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsm2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pdsm1_derefidx_vbuyy=vbsaa` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pdsm1_derefidx_vbuyy=vbsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_minus_vdsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_plus_vdsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pduc1_derefidx_vbuxx=pduc1_derefidx_vbuxx_plus_vdum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pduc1_derefidx_vbuxx=pduc2_derefidx_vbuxx` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pduc1_derefidx_vbuyy=pduc2_derefidx_vbuyy` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pduz1_derefidx_vbuyy=vbuc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vbum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsm1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_vbsm1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsm1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_vbsm1_temp` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsm2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsm2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwsz1_derefidx_vbuyy=pwsz1_derefidx_vbuyy_plus_vbsm2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=_dec_pwuc1_derefidx_vbuxx` | `mos6502-common/` | Phase 7a | Multi-byte ptr inc/dec |
-| `pwuc1_derefidx_vbuxx=_inc_pwuc1_derefidx_vbuxx` | `mos6502-common/` | Phase 7a | Multi-byte ptr inc/dec |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_band_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bor_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bxor_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwuz1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vbuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuz1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuxx=pwuc2_derefidx_vbuyy` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pwuc1_derefidx_vbuxx=vbuaa` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pwuc1_derefidx_vbuyy=_inc_pwuc1_derefidx_vbuyy` | `mos6502-common/` | Phase 7a | Multi-byte ptr inc/dec |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_band_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bor_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bxor_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vbuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwuc2` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwum1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuc1_derefidx_vbuyy=pwuc2_derefidx_vbuxx` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pwuc1_derefidx_vbuyy=vbuaa` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pwuc1_derefidx_vbuyy=vbuaa ` | `mos6502-common/` | Phase 7a | Multi-byte ptr assign / load |
-| `pwuz1_derefidx_vbuyy=_dec_pwuz1_derefidx_vbuyy` | `mos6502-common/` | Phase 7a | Multi-byte ptr inc/dec |
-| `pwuz1_derefidx_vbuyy=_inc_pwuz1_derefidx_vbuyy` | `mos6502-common/` | Phase 7a | Multi-byte ptr inc/dec |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_bxor_vwuc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr bitwise RMW |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_minus_vwuc1` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_vbuaa` | `mos6502-common/` | Phase 7a | Multi-byte ptr arithmetic RMW |
+| `_deref_pwsz1=_deref_pwsz1_plus_vwsm2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `_deref_pwuz1=_dec__deref_pwuz1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec |
+| `_deref_pwuz1=_deref_pwuz1_minus_vwuc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `_deref_pwuz1=_deref_pwuz1_minus_vwuz2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `_deref_pwuz1=vbuaa` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pbsm1_derefidx_vbuyy=vbsc1` | `mos6502-common/` | Indexed/indirect | Indexed/indirect assign |
+| `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect | Indexed/indirect assign |
+| `pbuz1_derefidx_vbuyy=_inc_pbuz1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect | In-place inc/dec on indexed/indirect loc |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsm2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsm2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pdsm1_derefidx_vbuyy=vbsaa` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pdsm1_derefidx_vbuyy=vbsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_minus_vdsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_plus_vdsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pduc1_derefidx_vbuxx=pduc1_derefidx_vbuxx_plus_vdum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pduc1_derefidx_vbuxx=pduc2_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pduc1_derefidx_vbuyy=pduc2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pduz1_derefidx_vbuyy=vbuc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vbum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsm1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_vbsm1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsm1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_vbsm1_temp` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsm2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsm2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwsz1_derefidx_vbuyy=pwsz1_derefidx_vbuyy_plus_vbsm2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=_dec_pwuc1_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec |
+| `pwuc1_derefidx_vbuxx=_inc_pwuc1_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_band_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bor_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bxor_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwuz1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vbuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuz1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuxx=pwuc2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pwuc1_derefidx_vbuxx=vbuaa` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pwuc1_derefidx_vbuyy=_inc_pwuc1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_band_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bor_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bxor_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vbuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwuc2` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwum1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuc1_derefidx_vbuyy=pwuc2_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pwuc1_derefidx_vbuyy=vbuaa` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pwuc1_derefidx_vbuyy=vbuaa ` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr assign / load |
+| `pwuz1_derefidx_vbuyy=_dec_pwuz1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec |
+| `pwuz1_derefidx_vbuyy=_inc_pwuz1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_bxor_vwuc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_minus_vwuc1` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_vbuaa` | `mos6502-common/` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW |
 | `vbum1=vbum2_rol_8` | `mos6502-common/` | Phase 4 | Byte shift |
 | `vdsm1=_sdword_vdum1` | `mos6502-common/` | Phase 5a | Multi-byte assign |
 | `vdsm1=_sdword_vwsm2` | `mos6502-common/` | Phase 5a | Multi-byte assign |
@@ -206,143 +206,143 @@ match the disk `.asm` file. These are the highest-priority items to investigate.
 
 ## TODO fragments — in-scope future work, generator does not attempt
 
-**122 fragments** classified as TODO (Phase 7a / Phase 7b nested patterns).
+**122 fragments** classified as TODO (Indexed/indirect multi-byte / Indexed/indirect nested nested patterns).
 
 | Phase | Category | Count |
 |-------|----------|------:|
-| Phase 7b | Cond-jump on ptr-ptr operand | 12 |
-| Phase 7b | Double-deref _deref_(_deref_) | 8 |
-| Phase 7b | Nested _deref_(derefidx) | 3 |
-| Phase 7b | Nested derefidx(...) | 34 |
-| Phase 7b | Pointer-of-pointer _deref_q* | 9 |
-| Phase 7b | Ptr-ptr (q*) operand | 56 |
+| Indexed/indirect nested | Cond-jump on ptr-ptr operand | 12 |
+| Indexed/indirect nested | Double-deref _deref_(_deref_) | 8 |
+| Indexed/indirect nested | Nested _deref_(derefidx) | 3 |
+| Indexed/indirect nested | Nested derefidx(...) | 34 |
+| Indexed/indirect nested | Pointer-of-pointer _deref_q* | 9 |
+| Indexed/indirect nested | Ptr-ptr (q*) operand | 56 |
 
 ### Full TODO list
 
 | Signature | Directory | Phase | Category |
 |-----------|-----------|-------|----------|
-| `(_deref_qbuc1)_derefidx_vbuyy=vbuaa` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(_deref_qbuz1)_derefidx_vbum2=(_deref_qbuz1)_derefidx_vbum2_bor_pbuc1_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbum2` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(_deref_qwuc1)_derefidx_vbuyy=vwuc2` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(_deref_qwuc1)_derefidx_vbuyy=vwum1` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(qbuc1_derefidx_vbuxx)_derefidx_vbuc2=vbuaa` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(qbuc1_derefidx_vbuyy)_derefidx_(pbuc2_derefidx_vbuxx)=vbuz1` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `(qwuz1_derefidx_vbuyy)_derefidx_vbuc2=pwuz1_derefidx_vbuc2` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_bxor_vbuc2` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_plus_vbuaa` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `_deref_(_deref_qbuc1)=vbuaa` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `_deref_(_deref_qbuz1)=vbuaa` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `_deref_(_deref_qwuc1)=_deref_(_deref_qwuc2)` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `_deref_(qbuc1_derefidx_vbuxx)=vbuaa` | `mos6502-common/` | Phase 7b | Nested _deref_(derefidx) |
-| `_deref_(qbuc1_derefidx_vbuyy)=pbuc2_derefidx_(pbuc3_derefidx_vbuxx)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `_deref_(qbuc1_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Phase 7b | Nested _deref_(derefidx) |
-| `_deref_(qbuz1_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Phase 7b | Nested _deref_(derefidx) |
-| `_deref_qvoc1=_deref_qvoc1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=_deref_qvoc1_minus_vwuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=_deref_qvoc1_minus_vwum1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=_deref_qvoc1_plus_vwuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=_deref_qvoc1_plus_vwum1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=_deref_qvoz1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=_inc__deref_qvoc1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=qvoc2_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=qvoc2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=vwuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1=vwum1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoc1_eq__deref_qvoc2_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `_deref_qvom1=vwum2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1=_inc__deref_qvoz1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1=pvoc1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1=pvom2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1=vbuaa` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1=vwum2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `_deref_qvoz1_eq_0_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `_deref_qvoz1_eq_pvoc1_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `_deref_qvoz1_neq_0_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `_deref_qvoz1_neq_pvom2_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `pbuc1_derefidx_(_deref_pbuz1)=_inc_pbuc1_derefidx_(_deref_pbuz1)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuc1_derefidx_(pbuc2_derefidx_vbuxx)=pbuc3_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=pbuc3_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuc1_derefidx_(pbuz1_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuc1_eq__deref_qbuc2_then_la1` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `pbuc1_eq_qbuz1_derefidx_vbuyy_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `pbuc1_neq__deref_qbuc2_then_la1` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pbuz1=qbuc1_derefidx_vbuxx_plus_pwuc2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pbuz1=qbuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pbuz1_derefidx_(_deref_pbuz2)=_inc_pbuz1_derefidx_(_deref_pbuz2)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuz1_derefidx_(pbsc1_derefidx_vbuxx)=vbuaa` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=pbuz2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=vbuaa` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuz1_derefidx_vbuyy=pbuz2_derefidx_(pbuz1_derefidx_vbuyy)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `pbuz1_neq__deref_qbuc1_then_la1` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `pvoc1_neq__deref_qvoz1_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `pvom1=_deref_qvoc1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=_deref_qvoc1_minus_vbuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=_deref_qvoc1_plus_vwuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=_deref_qvom2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=_deref_qvoz2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=_deref_qvoz2_plus_vbuaa` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvoc1_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvoc1_derefidx_vbuxx_plus_vbuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvoc1_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvoc1_derefidx_vbuyy_plus_vbuc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvom1_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvom2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvom1_ge__deref_qvoc1_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `pvoz1=_deref_qvoz1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvoz1=_deref_qvoz1_plus_vbuaa` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pvoz1=qvoz1_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `pwsm1=_deref_qwsz2_plus__deref_pwsz3` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `pwsz1=_deref_qwsz1_plus__deref_pwsz2` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `pwuc1_derefidx_vbuyy=(_deref_qwuc2)_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `pwuz1=_deref_qwuz1_plus__deref_pwuz2` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `qvoc1_derefidx_vbuxx=pvoc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoc1_derefidx_vbuxx=pvom1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoc1_derefidx_vbuxx=qvoc2_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoc1_derefidx_vbuyy=pvoc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoc1_derefidx_vbuyy=pvom1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoc1_derefidx_vbuyy=qvoc2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoc1_derefidx_vbuyy=qvoz1_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoz1_derefidx_vbuc1=_deref_qvoz2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoz1_derefidx_vbuyy=_deref_qvoc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoz1_derefidx_vbuyy=pvoc2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoz1_derefidx_vbuyy=pvom2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `qvoz1_derefidx_vbuyy=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `vbuaa=(_deref_qbuc1)_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbum2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbuxx` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `vbuaa=_deref_(_deref_qbuc1)` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `vbuaa=_deref_(_deref_qbuc1)_bxor_vbuc2` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuc2)_bor_pbuc3_derefidx_(pbuz1_derefidx_vbuc4)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_band_vbuc2` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_6` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_2` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_4` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuz1_derefidx_(pbuz2_derefidx_vbuyy)_plus_pbuz3_derefidx_(pbuz4_derefidx_vbuyy)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz2_derefidx_(pbuz3_derefidx_vbuyy)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=vbuaa_band__deref_(_deref_qbuc1)` | `mos6502-common/` | Phase 7b | Double-deref _deref_(_deref_) |
-| `vbuaa=vbuaa_bor_pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa=vbuz1_bor_pbuc1_derefidx_(pbuz2_derefidx_vbuyy)` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | `mos6502-common/` | Phase 7b | Nested derefidx(...) |
-| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | `mos6502-common/` | Phase 7b | Cond-jump on ptr-ptr operand |
-| `vdum1=_deref_qvoc1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `vwum1=(_deref_qwuc1)_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Pointer-of-pointer _deref_q* |
-| `vwum1=_deref_qvoz2` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `vwum1=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
-| `vwum1=vwum2_plus__deref_qvoc1` | `mos6502-common/` | Phase 7b | Ptr-ptr (q*) operand |
+| `(_deref_qbuc1)_derefidx_vbuyy=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(_deref_qbuz1)_derefidx_vbum2=(_deref_qbuz1)_derefidx_vbum2_bor_pbuc1_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbum2` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(_deref_qwuc1)_derefidx_vbuyy=vwuc2` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(_deref_qwuc1)_derefidx_vbuyy=vwum1` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(qbuc1_derefidx_vbuxx)_derefidx_vbuc2=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(qbuc1_derefidx_vbuyy)_derefidx_(pbuc2_derefidx_vbuxx)=vbuz1` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `(qwuz1_derefidx_vbuyy)_derefidx_vbuc2=pwuz1_derefidx_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_bxor_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_plus_vbuaa` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `_deref_(_deref_qbuc1)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `_deref_(_deref_qbuz1)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `_deref_(_deref_qwuc1)=_deref_(_deref_qwuc2)` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `_deref_(qbuc1_derefidx_vbuxx)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested _deref_(derefidx) |
+| `_deref_(qbuc1_derefidx_vbuyy)=pbuc2_derefidx_(pbuc3_derefidx_vbuxx)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `_deref_(qbuc1_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested _deref_(derefidx) |
+| `_deref_(qbuz1_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested _deref_(derefidx) |
+| `_deref_qvoc1=_deref_qvoc1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=_deref_qvoc1_minus_vwuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=_deref_qvoc1_minus_vwum1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=_deref_qvoc1_plus_vwuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=_deref_qvoc1_plus_vwum1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=_deref_qvoz1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=_inc__deref_qvoc1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=qvoc2_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=qvoc2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=vwuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1=vwum1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoc1_eq__deref_qvoc2_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `_deref_qvom1=vwum2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1=_inc__deref_qvoz1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1=pvoc1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1=pvom2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1=vwum2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `_deref_qvoz1_eq_0_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `_deref_qvoz1_eq_pvoc1_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `_deref_qvoz1_neq_0_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `_deref_qvoz1_neq_pvom2_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `pbuc1_derefidx_(_deref_pbuz1)=_inc_pbuc1_derefidx_(_deref_pbuz1)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuc1_derefidx_(pbuc2_derefidx_vbuxx)=pbuc3_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=pbuc3_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuc1_derefidx_(pbuz1_derefidx_vbuyy)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuc1_eq__deref_qbuc2_then_la1` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `pbuc1_eq_qbuz1_derefidx_vbuyy_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `pbuc1_neq__deref_qbuc2_then_la1` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pbuz1=qbuc1_derefidx_vbuxx_plus_pwuc2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pbuz1=qbuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pbuz1_derefidx_(_deref_pbuz2)=_inc_pbuz1_derefidx_(_deref_pbuz2)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuz1_derefidx_(pbsc1_derefidx_vbuxx)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=pbuz2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=vbuaa` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuz1_derefidx_vbuyy=pbuz2_derefidx_(pbuz1_derefidx_vbuyy)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `pbuz1_neq__deref_qbuc1_then_la1` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `pvoc1_neq__deref_qvoz1_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `pvom1=_deref_qvoc1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=_deref_qvoc1_minus_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=_deref_qvoc1_plus_vwuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=_deref_qvom2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=_deref_qvoz2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=_deref_qvoz2_plus_vbuaa` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvoc1_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvoc1_derefidx_vbuxx_plus_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvoc1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvoc1_derefidx_vbuyy_plus_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvom1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvom2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvom1_ge__deref_qvoc1_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `pvoz1=_deref_qvoz1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvoz1=_deref_qvoz1_plus_vbuaa` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pvoz1=qvoz1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `pwsm1=_deref_qwsz2_plus__deref_pwsz3` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `pwsz1=_deref_qwsz1_plus__deref_pwsz2` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `pwuc1_derefidx_vbuyy=(_deref_qwuc2)_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `pwuz1=_deref_qwuz1_plus__deref_pwuz2` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `qvoc1_derefidx_vbuxx=pvoc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoc1_derefidx_vbuxx=pvom1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoc1_derefidx_vbuxx=qvoc2_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoc1_derefidx_vbuyy=pvoc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoc1_derefidx_vbuyy=pvom1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoc1_derefidx_vbuyy=qvoc2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoc1_derefidx_vbuyy=qvoz1_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoz1_derefidx_vbuc1=_deref_qvoz2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoz1_derefidx_vbuyy=_deref_qvoc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoz1_derefidx_vbuyy=pvoc2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoz1_derefidx_vbuyy=pvom2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `qvoz1_derefidx_vbuyy=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `vbuaa=(_deref_qbuc1)_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbum2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbuxx` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `vbuaa=_deref_(_deref_qbuc1)` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `vbuaa=_deref_(_deref_qbuc1)_bxor_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuc2)_bor_pbuc3_derefidx_(pbuz1_derefidx_vbuc4)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_band_vbuc2` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_6` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_2` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_4` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuz1_derefidx_(pbuz2_derefidx_vbuyy)_plus_pbuz3_derefidx_(pbuz4_derefidx_vbuyy)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz2_derefidx_(pbuz3_derefidx_vbuyy)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=vbuaa_band__deref_(_deref_qbuc1)` | `mos6502-common/` | Indexed/indirect nested | Double-deref _deref_(_deref_) |
+| `vbuaa=vbuaa_bor_pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa=vbuz1_bor_pbuc1_derefidx_(pbuz2_derefidx_vbuyy)` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | `mos6502-common/` | Indexed/indirect nested | Nested derefidx(...) |
+| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | `mos6502-common/` | Indexed/indirect nested | Cond-jump on ptr-ptr operand |
+| `vdum1=_deref_qvoc1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `vwum1=(_deref_qwuc1)_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Pointer-of-pointer _deref_q* |
+| `vwum1=_deref_qvoz2` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `vwum1=qvoz2_derefidx_vbuyy` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
+| `vwum1=vwum2_plus__deref_qvoc1` | `mos6502-common/` | Indexed/indirect nested | Ptr-ptr (q*) operand |
 
 ## PARSE_ERROR fragments — signature parser cannot read
 
@@ -483,35 +483,35 @@ All 1949 fragments, alphabetically by signature within each directory.
 
 | Signature | Phase | Category | Test class | Status |
 |-----------|-------|----------|------------|--------|
-| `(_deref_qbuc1)_derefidx_vbuyy=vbuaa` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(_deref_qbuz1)_derefidx_vbum2=(_deref_qbuz1)_derefidx_vbum2_bor_pbuc1_derefidx_vbuxx` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbum2` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbuyy` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(_deref_qwuc1)_derefidx_vbuyy=vwuc2` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(_deref_qwuc1)_derefidx_vbuyy=vwum1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(qbuc1_derefidx_vbuxx)_derefidx_vbuc2=vbuaa` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(qbuc1_derefidx_vbuyy)_derefidx_(pbuc2_derefidx_vbuxx)=vbuz1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `(qwuz1_derefidx_vbuyy)_derefidx_vbuc2=pwuz1_derefidx_vbuc2` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(_deref_qbuc1)_derefidx_vbuyy=vbuaa` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(_deref_qbuz1)_derefidx_vbum2=(_deref_qbuz1)_derefidx_vbum2_bor_pbuc1_derefidx_vbuxx` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbum2` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbuyy` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(_deref_qwuc1)_derefidx_vbuyy=vwuc2` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(_deref_qwuc1)_derefidx_vbuyy=vwum1` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(qbuc1_derefidx_vbuxx)_derefidx_vbuc2=vbuaa` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(qbuc1_derefidx_vbuyy)_derefidx_(pbuc2_derefidx_vbuxx)=vbuz1` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `(qwuz1_derefidx_vbuyy)_derefidx_vbuc2=pwuz1_derefidx_vbuc2` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
 | `0_eq_vdum1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `0_neq_vdum1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_bxor_vbuc2` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_plus_vbuaa` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `_deref_(_deref_qbuc1)=vbuaa` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `_deref_(_deref_qbuz1)=vbuaa` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `_deref_(_deref_qwuc1)=_deref_(_deref_qwuc2)` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `_deref_(qbuc1_derefidx_vbuxx)=vbuaa` | Phase 7b | Nested _deref_(derefidx) | (none -- TODO) | TODO |
-| `_deref_(qbuc1_derefidx_vbuyy)=pbuc2_derefidx_(pbuc3_derefidx_vbuxx)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `_deref_(qbuc1_derefidx_vbuyy)=vbuaa` | Phase 7b | Nested _deref_(derefidx) | (none -- TODO) | TODO |
-| `_deref_(qbuz1_derefidx_vbuyy)=vbuaa` | Phase 7b | Nested _deref_(derefidx) | (none -- TODO) | TODO |
-| `_deref_pbsz1=vbsaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `_deref_pbum1=_deref_pbum1_bor_vbuaa` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `_deref_pbum1=_inc__deref_pbum1` | Phase 7 | In-place inc/dec on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `_deref_pbum1=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `_deref_pbuz1=_deref_pbuz1_bor_vbuaa` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `_deref_pbuz1=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `_deref_pduz1=vdum2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_bxor_vbuc2` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `_deref_(_deref_qbuc1)=_deref_(_deref_qbuc1)_plus_vbuaa` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `_deref_(_deref_qbuc1)=vbuaa` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `_deref_(_deref_qbuz1)=vbuaa` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `_deref_(_deref_qwuc1)=_deref_(_deref_qwuc2)` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `_deref_(qbuc1_derefidx_vbuxx)=vbuaa` | Indexed/indirect nested | Nested _deref_(derefidx) | (none -- TODO) | TODO |
+| `_deref_(qbuc1_derefidx_vbuyy)=pbuc2_derefidx_(pbuc3_derefidx_vbuxx)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `_deref_(qbuc1_derefidx_vbuyy)=vbuaa` | Indexed/indirect nested | Nested _deref_(derefidx) | (none -- TODO) | TODO |
+| `_deref_(qbuz1_derefidx_vbuyy)=vbuaa` | Indexed/indirect nested | Nested _deref_(derefidx) | (none -- TODO) | TODO |
+| `_deref_pbsz1=vbsaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `_deref_pbum1=_deref_pbum1_bor_vbuaa` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `_deref_pbum1=_inc__deref_pbum1` | Indexed/indirect | In-place inc/dec on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `_deref_pbum1=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `_deref_pbuz1=_deref_pbuz1_bor_vbuaa` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `_deref_pbuz1=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `_deref_pduz1=vdum2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `_deref_pvoc1=_deref_pvoc2_memcpy_vbuxx` | STAYS | memcpy / memset | (none) | STAYS |
 | `_deref_pvoc1=_deref_pvoc2_memcpy_vbuyy` | STAYS | memcpy / memset | (none) | STAYS |
 | `_deref_pvoc1=_deref_pvoc2_memcpy_vwuc3` | STAYS | memcpy / memset | (none) | STAYS |
@@ -527,78 +527,78 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `_deref_pvom1=pvom1_derefidx_vbuyy_memcpy_vbuxx` | STAYS | memcpy / memset | (none) | STAYS |
 | `_deref_pvoz1=_deref_pvoz2_memcpy_vbuc1` | STAYS | memcpy / memset | (none) | STAYS |
 | `_deref_pvoz1=_deref_pvoz2_memcpy_vbuxx` | STAYS | memcpy / memset | (none) | STAYS |
-| `_deref_pwsz1=_dec__deref_pwsz2` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=_deref_pwsz1_plus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `_deref_pwsz1=_deref_pwsz1_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=_deref_pwsz1_rol_3` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=_deref_pwsz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=_deref_pwsz2_minus_vwsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=_deref_pwsz2_plus_vwsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=_inc__deref_pwsz2` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=vwsc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1=vwsm2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwsz1_eq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `_deref_pwsz1_eq_vbuc1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwsz1=_dec__deref_pwsz2` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=_deref_pwsz1_plus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `_deref_pwsz1=_deref_pwsz1_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=_deref_pwsz1_rol_3` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=_deref_pwsz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=_deref_pwsz2_minus_vwsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=_deref_pwsz2_plus_vwsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=_inc__deref_pwsz2` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1=vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwsz1_eq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwsz1_eq_vbuc1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `_deref_pwsz1_eq_vwsm2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwsz1_ge_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwsz1_ge_vwsm2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `_deref_pwsz1_gt__deref_pwsz2_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `_deref_pwsz1_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwsz1_gt__deref_pwsz2_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwsz1_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `_deref_pwsz1_neq_vwsm2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `_deref_pwuz1=_dec__deref_pwuz1` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
-| `_deref_pwuz1=_dec__deref_pwuz2` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz1_minus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `_deref_pwuz1=_deref_pwuz1_minus_vwuz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `_deref_pwuz1=_deref_pwuz1_plus_pwuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz2_bxor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz2_minus_vwum3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz2_plus__deref_pwuz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz2_plus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_deref_pwuz2_plus_vwum3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=_inc__deref_pwuz2` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=pwuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `_deref_pwuz1=vwuc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1=vwum2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `_deref_pwuz1_eq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `_deref_pwuz1_eq_vbuc1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwuz1=_dec__deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
+| `_deref_pwuz1=_dec__deref_pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz1_minus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `_deref_pwuz1=_deref_pwuz1_minus_vwuz2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `_deref_pwuz1=_deref_pwuz1_plus_pwuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz2_bxor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz2_minus_vwum3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz2_plus__deref_pwuz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz2_plus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_deref_pwuz2_plus_vwum3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=_inc__deref_pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=pwuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `_deref_pwuz1=vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1=vwum2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `_deref_pwuz1_eq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwuz1_eq_vbuc1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `_deref_pwuz1_eq_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwuz1_ge_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwuz1_gt_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwuz1_le_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwuz1_lt_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `_deref_pwuz1_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `_deref_pwuz1_neq_pwuz2_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwuz1_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `_deref_pwuz1_neq_pwuz2_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `_deref_pwuz1_neq_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `_deref_pwuz1_neq_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `_deref_qvoc1=_deref_qvoc1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=_deref_qvoc1_minus_vwuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=_deref_qvoc1_minus_vwum1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=_deref_qvoc1_plus_vwuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=_deref_qvoc1_plus_vwum1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=_deref_qvoz1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=_inc__deref_qvoc1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_deref_qvoc1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_deref_qvoc1_minus_vwuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_deref_qvoc1_minus_vwum1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_deref_qvoc1_plus_vwuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_deref_qvoc1_plus_vwum1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_deref_qvoz1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=_inc__deref_qvoc1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `_deref_qvoc1=_ptr_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `_deref_qvoc1=qvoc2_derefidx_vbuxx` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=qvoc2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=vwuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1=vwum1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoc1_eq__deref_qvoc2_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `_deref_qvom1=vwum2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoz1=_inc__deref_qvoz1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=qvoc2_derefidx_vbuxx` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=qvoc2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=vwuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1=vwum1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoc1_eq__deref_qvoc2_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `_deref_qvom1=vwum2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoz1=_inc__deref_qvoz1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `_deref_qvoz1=_ptr_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `_deref_qvoz1=_ptr_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `_deref_qvoz1=pvoc1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoz1=pvom2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoz1=qvoz2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoz1=vbuaa` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoz1=vwum2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `_deref_qvoz1_eq_0_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `_deref_qvoz1_eq_pvoc1_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `_deref_qvoz1_neq_0_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `_deref_qvoz1_neq_pvom2_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `_deref_qvoz1=pvoc1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoz1=pvom2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoz1=qvoz2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoz1=vbuaa` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoz1=vwum2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `_deref_qvoz1_eq_0_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `_deref_qvoz1_eq_pvoc1_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `_deref_qvoz1_neq_0_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `_deref_qvoz1_neq_pvom2_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `_stackidxbool_vbuc1=vboaa` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `_stackidxbool_vbuc1=vbom1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `_stackidxbool_vbuc1=vboyy` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
@@ -692,114 +692,114 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `isr_rom_sys_plus4_exit` | STAYS | ISR entry/exit | (none) | STAYS |
 | `isr_rom_sys_vic20_entry` | STAYS | ISR entry/exit | (none) | STAYS |
 | `isr_rom_sys_vic20_exit` | STAYS | ISR entry/exit | (none) | STAYS |
-| `pboc1_derefidx_vbuxx_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `pboc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `pbom1_derefidx_vbuyy=vboc1` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `pbsm1_derefidx_vbuc1=pbsm1_derefidx_vbuyy` | Phase 7 | Mem-ptr + const-Y store (Item 2) | TestFragmentTableGeneratorIndexed | OK |
-| `pbsm1_derefidx_vbuyy=vbsc1` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | MISMATCH |
-| `pbuc1_derefidx_(_deref_pbuz1)=_inc_pbuc1_derefidx_(_deref_pbuz1)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuc1_derefidx_(pbuc2_derefidx_vbuxx)=pbuc3_derefidx_vbuxx` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=pbuc3_derefidx_vbuyy` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=vbuaa` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuc1_derefidx_(pbuz1_derefidx_vbuyy)=vbuaa` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuc1_derefidx_vbuaa=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_derefidx_vbuxx=_dec_pbuc1_derefidx_vbuxx` | Phase 7 | In-place inc/dec on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_derefidx_vbuxx=_inc_pbuc1_derefidx_vbuxx` | Phase 7 | In-place inc/dec on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_derefidx_vbuxx=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_derefidx_vbuyy=_inc_pbuc1_derefidx_vbuyy` | Phase 7 | In-place inc/dec on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | MISMATCH |
-| `pbuc1_derefidx_vbuyy=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `pbuc1_eq__deref_qbuc2_then_la1` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pboc1_derefidx_vbuxx_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pboc1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pbom1_derefidx_vbuyy=vboc1` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `pbsm1_derefidx_vbuc1=pbsm1_derefidx_vbuyy` | Indexed/indirect | Mem-ptr + const-Y store (Item 2) | TestFragmentTableGeneratorIndexed | OK |
+| `pbsm1_derefidx_vbuyy=vbsc1` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | MISMATCH |
+| `pbuc1_derefidx_(_deref_pbuz1)=_inc_pbuc1_derefidx_(_deref_pbuz1)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuc1_derefidx_(pbuc2_derefidx_vbuxx)=pbuc3_derefidx_vbuxx` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=pbuc3_derefidx_vbuyy` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuc1_derefidx_(pbuc2_derefidx_vbuyy)=vbuaa` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuc1_derefidx_(pbuz1_derefidx_vbuyy)=vbuaa` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuc1_derefidx_vbuaa=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_derefidx_vbuxx=_dec_pbuc1_derefidx_vbuxx` | Indexed/indirect | In-place inc/dec on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_derefidx_vbuxx=_inc_pbuc1_derefidx_vbuxx` | Indexed/indirect | In-place inc/dec on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_derefidx_vbuxx=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_derefidx_vbuyy=_inc_pbuc1_derefidx_vbuyy` | Indexed/indirect | In-place inc/dec on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_derefidx_vbuyy=pbuc1_derefidx_vbuxx` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | MISMATCH |
+| `pbuc1_derefidx_vbuyy=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `pbuc1_eq__deref_qbuc2_then_la1` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
 | `pbuc1_eq_pbuc2_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
-| `pbuc1_eq_qbuz1_derefidx_vbuyy_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `pbuc1_neq__deref_qbuc2_then_la1` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `pbum1_derefidx_vbuc1=pbum1_derefidx_vbuyy` | Phase 7 | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuc1=vbuaa` | Phase 7 | Mem-ptr + const-Y store (Item 2) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy=_dec_pbum1_derefidx_vbuyy` | Phase 7 | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy=pbum1_derefidx_vbuyy_plus_1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy` | Phase 7 | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_band_vbuc1` | Phase 7 | Cross-ptr mem-mem bitwise (Item 1) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_bor_vbuc1` | Phase 7 | Cross-ptr mem-mem bitwise (Item 1) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1` | Phase 7 | Cross-ptr mem-mem cond-jump (Item 4) | TestFragmentTableGeneratorIndexed | OK |
-| `pbum1_derefidx_vbuyy_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pbuz1=qbuc1_derefidx_vbuxx_plus_pwuc2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pbuz1=qbuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pbuz1_derefidx_(_deref_pbuz2)=_inc_pbuz1_derefidx_(_deref_pbuz2)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuz1_derefidx_(pbsc1_derefidx_vbuxx)=vbuaa` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=pbuz2_derefidx_vbuyy` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=vbuaa` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuc1_eq_qbuz1_derefidx_vbuyy_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `pbuc1_neq__deref_qbuc2_then_la1` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pbum1_derefidx_vbuc1=pbum1_derefidx_vbuyy` | Indexed/indirect | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuc1=vbuaa` | Indexed/indirect | Mem-ptr + const-Y store (Item 2) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy=_dec_pbum1_derefidx_vbuyy` | Indexed/indirect | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy=pbum1_derefidx_vbuyy_plus_1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy` | Indexed/indirect | Cross-ptr mem-mem assign (Item 1) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_band_vbuc1` | Indexed/indirect | Cross-ptr mem-mem bitwise (Item 1) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_bor_vbuc1` | Indexed/indirect | Cross-ptr mem-mem bitwise (Item 1) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1` | Indexed/indirect | Cross-ptr mem-mem cond-jump (Item 4) | TestFragmentTableGeneratorIndexed | OK |
+| `pbum1_derefidx_vbuyy_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pbuz1=qbuc1_derefidx_vbuxx_plus__deref_pwuz2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pbuz1=qbuc1_derefidx_vbuxx_plus_pwuc2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pbuz1=qbuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pbuz1_derefidx_(_deref_pbuz2)=_inc_pbuz1_derefidx_(_deref_pbuz2)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuz1_derefidx_(pbsc1_derefidx_vbuxx)=vbuaa` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=pbuz2_derefidx_vbuyy` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuz1_derefidx_(pbuc1_derefidx_vbuxx)=vbuaa` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
 | `pbuz1_derefidx_vbuyy=_byte_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `pbuz1_derefidx_vbuyy=_dec_pbuz1_derefidx_vbuyy` | Phase 7 | In-place inc/dec on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbuz1_derefidx_vbuyy=_inc_pbuz1_derefidx_vbuyy` | Phase 7 | In-place inc/dec on P7 loc | TestFragmentTableGeneratorIndexed | MISMATCH |
-| `pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_minus_1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_plus_vbuaa` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `pbuz1_derefidx_vbuyy=pbuz2_derefidx_(pbuz1_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `pbuz1_derefidx_vbuyy=pbuz2_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `pbuz1_derefidx_vbuyy=vbuaa` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `pbuz1_neq__deref_qbuc1_then_la1` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `pbuz2_derefidx_vbuyy_lt_pbuz1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `pdsc1_derefidx_vbuxx=vdsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsc1_derefidx_vbuxx=vdsm1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsc1_derefidx_vbuyy=vdsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsc1_derefidx_vbuyy=vdsm1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsm1_derefidx_vbuc1=pdsm1_derefidx_vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsm1_derefidx_vbuc1=pdsm2_derefidx_vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pdsm1_derefidx_vbuyy=pdsm2_derefidx_vbuyy_minus_vdsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pdsm1_derefidx_vbuyy=pdsm2_derefidx_vbuyy_plus_vdsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pdsm1_derefidx_vbuyy=vbsaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pdsm1_derefidx_vbuyy=vbsc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pdsm1_derefidx_vbuyy=vdsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsm1_derefidx_vbuyy=vdsm2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsz1_derefidx_vbuc1=pdsm2_derefidx_vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsz1_derefidx_vbuc1=pdsz1_derefidx_vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsz1_derefidx_vbuc1=pdsz2_derefidx_vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_minus_vdsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_plus_vdsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pdsz1_derefidx_vbuyy=vdsc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pdsz1_derefidx_vbuyy=vdsm2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuaa=pduc1_derefidx_vbuaa_plus_pduc2_derefidx_vbuaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuaa=pduc2_derefidx_vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbum1=pduc1_derefidx_vbum1_plus_pduc2_derefidx_vbum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbum1=pduc2_derefidx_vbum1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbum1=vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbum1=vwuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuxx=pduc1_derefidx_vbuxx_plus_pduc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuxx=pduc1_derefidx_vbuxx_plus_vdum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pduc1_derefidx_vbuxx=pduc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pduc1_derefidx_vbuxx=vdum1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuyy=pduc1_derefidx_vbuyy_plus_pduc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuyy=pduc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pduc1_derefidx_vbuyy=vduc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduc1_derefidx_vbuyy=vdum1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduz1_derefidx_vbuc1=vbuc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduz1_derefidx_vbuyy=vbuc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pduz1_derefidx_vbuyy=vduc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pduz1_derefidx_vbuyy=vdum2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pssc1_derefidx_vbuxx=_deref_qssz1` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `pssm1=_deref_qssm1` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `pssz1=qssz2_derefidx_vbuc1_plus_vbuc2` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
+| `pbuz1_derefidx_vbuyy=_dec_pbuz1_derefidx_vbuyy` | Indexed/indirect | In-place inc/dec on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbuz1_derefidx_vbuyy=_inc_pbuz1_derefidx_vbuyy` | Indexed/indirect | In-place inc/dec on indexed/indirect loc | TestFragmentTableGeneratorIndexed | MISMATCH |
+| `pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_minus_1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbuz1_derefidx_vbuyy=pbuz1_derefidx_vbuyy_plus_vbuaa` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `pbuz1_derefidx_vbuyy=pbuz2_derefidx_(pbuz1_derefidx_vbuyy)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `pbuz1_derefidx_vbuyy=pbuz2_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `pbuz1_derefidx_vbuyy=vbuaa` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `pbuz1_neq__deref_qbuc1_then_la1` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pbuz2_derefidx_vbuyy_lt_pbuz1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pdsc1_derefidx_vbuxx=vdsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsc1_derefidx_vbuxx=vdsm1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsc1_derefidx_vbuyy=vdsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsc1_derefidx_vbuyy=vdsm1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsm1_derefidx_vbuc1=pdsm1_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsm1_derefidx_vbuc1=pdsm2_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_minus_vdsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pdsm1_derefidx_vbuyy=pdsm1_derefidx_vbuyy_plus_vdsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pdsm1_derefidx_vbuyy=pdsm2_derefidx_vbuyy_minus_vdsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pdsm1_derefidx_vbuyy=pdsm2_derefidx_vbuyy_plus_vdsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pdsm1_derefidx_vbuyy=vbsaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pdsm1_derefidx_vbuyy=vbsc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pdsm1_derefidx_vbuyy=vdsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsm1_derefidx_vbuyy=vdsm2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsz1_derefidx_vbuc1=pdsm2_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsz1_derefidx_vbuc1=pdsz1_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsz1_derefidx_vbuc1=pdsz2_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_minus_vdsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pdsz1_derefidx_vbuyy=pdsz1_derefidx_vbuyy_plus_vdsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pdsz1_derefidx_vbuyy=vdsc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pdsz1_derefidx_vbuyy=vdsm2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuaa=pduc1_derefidx_vbuaa_plus_pduc2_derefidx_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuaa=pduc2_derefidx_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbum1=pduc1_derefidx_vbum1_plus_pduc2_derefidx_vbum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbum1=pduc2_derefidx_vbum1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbum1=vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbum1=vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuxx=pduc1_derefidx_vbuxx_plus_pduc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuxx=pduc1_derefidx_vbuxx_plus_vdum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pduc1_derefidx_vbuxx=pduc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pduc1_derefidx_vbuxx=vdum1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuyy=pduc1_derefidx_vbuyy_plus_pduc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuyy=pduc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pduc1_derefidx_vbuyy=vduc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduc1_derefidx_vbuyy=vdum1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduz1_derefidx_vbuc1=vbuc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduz1_derefidx_vbuyy=vbuc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pduz1_derefidx_vbuyy=vduc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pduz1_derefidx_vbuyy=vdum2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pssc1_derefidx_vbuxx=_deref_qssz1` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `pssm1=_deref_qssm1` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `pssz1=qssz2_derefidx_vbuc1_plus_vbuc2` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
 | `pvoc1_derefidx_vbuxx=_deref_pvoc2_memcpy_vbuc3` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoc1_derefidx_vbuxx=pvoc2_derefidx_vbuxx_memcpy_vbuyy` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoc1_derefidx_vbuyy=_deref_pvoc2_memcpy_vbuc3` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoc1_derefidx_vbuyy=pvoc2_derefidx_vbuyy_memcpy_vbuxx` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoc1_le_pvoc2_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
-| `pvoc1_neq__deref_qvoz1_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `pvom1=_addr__deref_pvoc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `pvoc1_neq__deref_qvoz1_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `pvom1=_addr__deref_pvoc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `pvom1=_dec_pvom2` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `pvom1=_deref_qvoc1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=_deref_qvoc1_minus_vbuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=_deref_qvoc1_plus_vwuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=_deref_qvom2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=_deref_qvoz2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=_deref_qvoz2_plus_vbuaa` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=_deref_qvoc1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=_deref_qvoc1_minus_vbuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=_deref_qvoc1_plus_vwuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=_deref_qvom2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=_deref_qvoz2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=_deref_qvoz2_plus_vbuaa` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `pvom1=_inc_pvom1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `pvom1=_inc_pvom2` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `pvom1=_ptr_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -813,7 +813,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `pvom1=pbuc1_setbyte1_vbuaa` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvoaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvoc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `pvom1=pvoc1_plus__deref_pwuz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pvom1=pvoc1_plus__deref_pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `pvom1=pvoc1_plus_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `pvom1=pvoc1_plus_vwsm2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `pvom1=pvom1_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
@@ -832,206 +832,206 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `pvom1=pvom2_setbyte1_vbuaa` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom2_setbyte1_vbuxx` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `pvom1=pvom2_setbyte1_vbuyy` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
-| `pvom1=qvoc1_derefidx_vbuxx` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=qvoc1_derefidx_vbuxx_plus_vbuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=qvoc1_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=qvoc1_derefidx_vbuyy_plus_vbuc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=qvom1_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=qvom2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvom1=qvoz2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvoc1_derefidx_vbuxx` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvoc1_derefidx_vbuxx_plus_vbuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvoc1_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvoc1_derefidx_vbuyy_plus_vbuc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvom1_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvom2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1=qvoz2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `pvom1=vwuc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `pvom1_ge__deref_qvoc1_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `pvoz1=_deref_qvoz1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvoz1=_deref_qvoz1_plus_vbuaa` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `pvoz1=pvoc1_plus__deref_pwuz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pvoz1=qvoz1_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvom1_ge__deref_qvoc1_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `pvoz1=_deref_qvoz1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvoz1=_deref_qvoz1_plus_vbuaa` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `pvoz1=pvoc1_plus__deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pvoz1=qvoz1_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `pvoz1_derefidx_vbuyy=_deref_pvoc1_memcpy_vbuc2` | STAYS | memcpy / memset | (none) | STAYS |
 | `pvoz1_derefidx_vbuyy=_deref_pvoz2_memcpy_vbuc2 temp` | STAYS | memcpy / memset | (none) | STAYS |
-| `pwsc1_derefidx_vbuaa=pwsc1_derefidx_vbuaa_minus_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuaa=pwsc1_derefidx_vbuaa_minus_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=_deref_pwsz1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vbuaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vbum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsm1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_pbsc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_pwsc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_vbsm1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuxx=pwsm1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=pwsz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=vwsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=vwsm1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx=vwsm1_plus_pwsc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuxx_ge_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsc1_derefidx_vbuaa=pwsc1_derefidx_vbuaa_minus_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuaa=pwsc1_derefidx_vbuaa_minus_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=_deref_pwsz1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vbum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_minus_vwsm1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_pbsc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_pwsc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=pwsc1_derefidx_vbuxx_plus_vbsm1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuxx=pwsm1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=pwsz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=vwsm1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx=vwsm1_plus_pwsc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuxx_ge_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsc1_derefidx_vbuxx_ge_vwsm1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwsc1_derefidx_vbuxx_gt_vwsc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsc1_derefidx_vbuxx_lt_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsc1_derefidx_vbuxx_lt_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsc1_derefidx_vbuxx_lt_vwsc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbuaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsm1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_pwsc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_vbsm1_temp` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsc1_derefidx_vbuyy=vwsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy=vwsm1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy=vwsm1_plus_pwsc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsc1_derefidx_vbuyy_ge_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_minus_vwsm1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_pwsc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy=pwsc1_derefidx_vbuyy_plus_vbsm1_temp` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsc1_derefidx_vbuyy=vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy=vwsm1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy=vwsm1_plus_pwsc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsc1_derefidx_vbuyy_ge_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsc1_derefidx_vbuyy_ge_vwsm1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwsc1_derefidx_vbuyy_gt_vwsc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsc1_derefidx_vbuyy_lt_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsc1_derefidx_vbuyy_lt_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsc1_derefidx_vbuyy_lt_vwsc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsm1=_deref_qwsz2_plus__deref_pwsz3` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `pwsm1_derefidx_vbuxx=pwsm2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsm1_derefidx_vbuyy=pwsm2_derefidx_vbuyy_minus_vwsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsm1_derefidx_vbuyy=pwsm2_derefidx_vbuyy_plus_vwsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsm1_derefidx_vbuyy=vwsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsm1_derefidx_vbuyy=vwsm2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsm1_derefidx_vbuyy_gt_vbsc1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsm1=_deref_qwsz2_plus__deref_pwsz3` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pwsm1_derefidx_vbuxx=pwsm2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_minus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuyy_plus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsm1_derefidx_vbuyy=pwsm2_derefidx_vbuyy_minus_vwsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsm1_derefidx_vbuyy=pwsm2_derefidx_vbuyy_plus_vwsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsm1_derefidx_vbuyy=vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsm1_derefidx_vbuyy=vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsm1_derefidx_vbuyy_gt_vbsc1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsm1_derefidx_vbuyy_gt_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsm1_derefidx_vbuyy_lt_vbsc1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsm1_derefidx_vbuyy_lt_vbsc1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsm1_derefidx_vbuyy_lt_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsz1=_deref_qwsz1_plus__deref_pwsz2` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `pwsz1_derefidx_vbuc1=pwsz1_derefidx_vbuc1_plus_pbsz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwsz1_derefidx_vbuyy=_deref_pwsc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsz1=_deref_qwsz1_plus__deref_pwsz2` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pwsz1_derefidx_vbuc1=pwsz1_derefidx_vbuc1_plus_pbsz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwsz1_derefidx_vbuyy=_deref_pwsc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `pwsz1_derefidx_vbuyy=_sword_vbum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `pwsz1_derefidx_vbuyy=pwsz1_derefidx_vbuyy_plus_vbsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwsz1_derefidx_vbuyy=pwsz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsz1_derefidx_vbuyy=vwsc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwsz1_derefidx_vbuyy=vwsm2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsz1_derefidx_vbuyy=pwsz1_derefidx_vbuyy_plus_vbsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwsz1_derefidx_vbuyy=pwsz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsz1_derefidx_vbuyy=vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwsz1_derefidx_vbuyy=vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `pwsz1_derefidx_vbuyy_ge_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsz1_derefidx_vbuyy_gt_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsz1_derefidx_vbuyy_gt_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsz1_derefidx_vbuyy_gt_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwsz1_derefidx_vbuyy_le_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwsz1_derefidx_vbuyy_lt_vbsc1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwsz1_derefidx_vbuyy_lt_vbsc1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwsz1_derefidx_vbuyy_lt_vwsc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuc1_derefidx_vbum1=pwuc1_derefidx_vbum1_minus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbum1=pwuc1_derefidx_vbum1_plus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuxx=_dec_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=_deref_pwuz1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuxx=_inc_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=_inc_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbum1=pwuc1_derefidx_vbum1_minus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbum1=pwuc1_derefidx_vbum1_plus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=_dec_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=_deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=_inc_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=_inc_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
 | `pwuc1_derefidx_vbuxx=_word_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_band_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bor_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bxor_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwuz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_setbyte0_vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuyy_plus_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuxx=pwuc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=pwuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuxx=vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuxx=vwuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuxx=vwum1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_band_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bor_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_bxor_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_minus_vwuz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_plus_vwuz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuxx_setbyte0_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=pwuc1_derefidx_vbuyy_plus_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=pwuc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=pwuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuxx=vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuxx=vwum1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `pwuc1_derefidx_vbuxx_eq_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuc1_derefidx_vbuxx_le_vwum1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuc1_derefidx_vbuxx_lt_vbuc2_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `pwuc1_derefidx_vbuxx_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuc1_derefidx_vbuxx_lt_vbuc2_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuc1_derefidx_vbuxx_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwuc1_derefidx_vbuxx_neq_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuc1_derefidx_vbuyy=(_deref_qwuc2)_derefidx_vbuyy` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `pwuc1_derefidx_vbuyy=_inc_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=_inc_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=(_deref_qwuc2)_derefidx_vbuyy` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pwuc1_derefidx_vbuyy=_inc_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=_inc_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
 | `pwuc1_derefidx_vbuyy=_word_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuxx_plus_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_band_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bor_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bxor_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_setbyte0_vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=pwuc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=pwuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=vbuaa ` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
-| `pwuc1_derefidx_vbuyy=vwuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy=vwum1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuyy_eq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuxx_plus_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_band_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bor_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_bxor_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_minus_vwum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_plus_vwum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuc1_derefidx_vbuyy_setbyte0_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=pwuc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=pwuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=vbuaa ` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | MISMATCH |
+| `pwuc1_derefidx_vbuyy=vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy=vwum1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuyy_eq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwuc1_derefidx_vbuyy_eq_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuc1_derefidx_vbuyy_le_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuc1_derefidx_vbuyy_le_vwum1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuc1_derefidx_vbuyy_lt_vbuc2_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuc1_derefidx_vbuyy_lt_vbuc2_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwuc1_derefidx_vbuyy_lt_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuc1_derefidx_vbuyy_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `pwuc1_derefidx_vbuyy_neq_vbum1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuc1_derefidx_vbuyy_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuc1_derefidx_vbuyy_neq_vbum1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwuc1_derefidx_vbuyy_neq_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuc1_derefidx_vbuz1=pwuc1_derefidx_vbuz1_minus_vwuz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuc1_derefidx_vbuz1=pwuc1_derefidx_vbuz1_plus_vwuz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwum1_derefidx_vbuyy=vwum2_temp` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1=_deref_qwuz1_plus__deref_pwuz2` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `pwuc1_derefidx_vbuz1=pwuc1_derefidx_vbuz1_minus_vwuz2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuc1_derefidx_vbuz1=pwuc1_derefidx_vbuz1_plus_vwuz2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwum1_derefidx_vbuyy=vwum2_temp` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1=_deref_qwuz1_plus__deref_pwuz2` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
 | `pwuz1_derefidx_vbuc1=_ptr_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_minus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_plus_pwuz1_derefidx_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_plus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_temp` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuc1=vbuaa` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuc1=vwum2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=_dec_pwuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
-| `pwuz1_derefidx_vbuyy=_deref_pwuc2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=_deref_pwuz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=_inc_pwuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
-| `pwuz1_derefidx_vbuyy=pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_bxor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_minus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_vbuaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
-| `pwuz1_derefidx_vbuyy=pwuz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=pwuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=vwuc1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy=vwum2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuyy_eq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_minus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_plus_pwuz1_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_plus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc1_temp` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuc1=pwuz1_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuc1=vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuc1=vwum2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=_dec_pwuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
+| `pwuz1_derefidx_vbuyy=_deref_pwuc2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=_deref_pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=_inc_pwuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr inc/dec | (none -- partial via legacy) | MISMATCH |
+| `pwuz1_derefidx_vbuyy=pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_bxor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_minus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=pwuz1_derefidx_vbuyy_plus_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | MISMATCH |
+| `pwuz1_derefidx_vbuyy=pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=pwuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy=vwum2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuyy_eq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwuz1_derefidx_vbuyy_eq_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuz1_derefidx_vbuyy_eq_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuz1_derefidx_vbuyy_gt_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuz1_derefidx_vbuyy_lt_vdum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuz1_derefidx_vbuyy_lt_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuz1_derefidx_vbuyy_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `pwuz1_derefidx_vbuyy_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `pwuz1_derefidx_vbuyy_neq_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `pwuz1_derefidx_vbuyy_neq_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `pwuz1_derefidx_vbuz2=pwuz3_derefidx_vbuz2_band_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `pwuz1_derefidx_vbuz2=pwuz3_derefidx_vbuz2_bor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuz2=pwuz3_derefidx_vbuz2_band_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `pwuz1_derefidx_vbuz2=pwuz3_derefidx_vbuz2_bor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
 | `qbuz1=qbuz1_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `qbuz1=qbuz2_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `qprc1_derefidx_vbuyy_eq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `qssc1_derefidx_vbuxx=_deref_qssz1` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `qssc1_derefidx_vbuxx=qssm1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `qssc1_derefidx_vbuxx=qssz1_derefidx_vbuc2` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
-| `qssc1_derefidx_vbuxx_eq_pssz1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `qssc1_derefidx_vbuyy_eq_pssz1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `qprc1_derefidx_vbuyy_eq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `qssc1_derefidx_vbuxx=_deref_qssz1` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `qssc1_derefidx_vbuxx=qssm1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `qssc1_derefidx_vbuxx=qssz1_derefidx_vbuc2` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `qssc1_derefidx_vbuxx_eq_pssz1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `qssc1_derefidx_vbuyy_eq_pssz1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `qssz1=qssz1_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `qssz1=qssz2_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
-| `qssz1_derefidx_vbuc1_eq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `qssz1_derefidx_vbuc1_neq_0_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `qvoc1_derefidx_vbuxx=pvoc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoc1_derefidx_vbuxx=pvom1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoc1_derefidx_vbuxx=qvoc2_derefidx_vbuxx` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoc1_derefidx_vbuyy=pvoc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoc1_derefidx_vbuyy=pvom1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoc1_derefidx_vbuyy=qvoc2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoc1_derefidx_vbuyy=qvoz1_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qssz1_derefidx_vbuc1_eq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `qssz1_derefidx_vbuc1_neq_0_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `qvoc1_derefidx_vbuxx=pvoc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoc1_derefidx_vbuxx=pvom1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoc1_derefidx_vbuxx=qvoc2_derefidx_vbuxx` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoc1_derefidx_vbuyy=pvoc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoc1_derefidx_vbuyy=pvom1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoc1_derefidx_vbuyy=qvoc2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoc1_derefidx_vbuyy=qvoz1_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `qvom1=qvoaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `qvom1=qvoc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `qvom1=qvoc1_plus_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
@@ -1048,19 +1048,19 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `qvom1=qvom2_plus_vwsm3` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `qvom1=qvom2_plus_vwum3` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `qvom1=vwum1_plus_qvom2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `qvoz1_derefidx_vbuc1=_deref_qvoz2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoz1_derefidx_vbuyy=_deref_qvoc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoz1_derefidx_vbuc1=_deref_qvoz2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoz1_derefidx_vbuyy=_deref_qvoc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `qvoz1_derefidx_vbuyy=_ptr_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `qvoz1_derefidx_vbuyy=_ptr_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `qvoz1_derefidx_vbuyy=pvoc2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoz1_derefidx_vbuyy=pvom2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `qvoz1_derefidx_vbuyy=qvoz2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoz1_derefidx_vbuyy=pvoc2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoz1_derefidx_vbuyy=pvom2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `qvoz1_derefidx_vbuyy=qvoz2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `vboaa=_stackpullbool_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vboaa=pbuc1_derefidx_vbuxx_eq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=pbuc1_derefidx_vbuxx_neq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=pbuc1_derefidx_vbuyy_eq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=pbuc1_derefidx_vbuyy_neq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
-| `vboaa=pbuz1_derefidx_vbuyy_eq_vbuaa` | Phase 7 | Compare -> bool materialization on P7 loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=pbuc1_derefidx_vbuxx_eq_vbuaa` | Indexed/indirect | Compare -> bool materialization on indexed/indirect loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=pbuc1_derefidx_vbuxx_neq_vbuaa` | Indexed/indirect | Compare -> bool materialization on indexed/indirect loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=pbuc1_derefidx_vbuyy_eq_vbuaa` | Indexed/indirect | Compare -> bool materialization on indexed/indirect loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=pbuc1_derefidx_vbuyy_neq_vbuaa` | Indexed/indirect | Compare -> bool materialization on indexed/indirect loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
+| `vboaa=pbuz1_derefidx_vbuyy_eq_vbuaa` | Indexed/indirect | Compare -> bool materialization on indexed/indirect loc | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `vboaa=pvom1_neq_vbuaa` | Byte compare and predicate lowering | Compare -> bool materialization | TestFragmentTableGeneratorByteCompare (partial) | NULL |
 | `vboaa=vboaa_or_vbom1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vboaa=vboaa_or_vboxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
@@ -1102,24 +1102,24 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbsaa=_sbyte_vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbsaa=_stackidxsbyte_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vbsaa=_stackpullsbyte_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vbsaa=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc2_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc2_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=pbsz1_derefidx_vbuyy_plus_pbsz1_derefidx_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsaa=vbsaa_minus_pbsc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbsaa=vbsaa_minus_pbsc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbsaa=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc2_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuxx_plus_pbsc2_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=pbsz1_derefidx_vbuyy_plus_pbsz1_derefidx_vbuc1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsaa=vbsaa_minus_pbsc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbsaa=vbsaa_minus_pbsc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbsaa=vbsaa_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
-| `vbsaa=vbsaa_plus_pbsc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbsaa=vbsaa_plus_pbsc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbsaa=vbsaa_plus_pbsz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbsaa=vbsaa_plus_pbsc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbsaa=vbsaa_plus_pbsc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbsaa=vbsaa_plus_pbsz1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbsaa=vbsaa_rol_1` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbsaa_rol_2` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbsaa_rol_3` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
@@ -1132,7 +1132,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbsaa=vbsc1_minus_vbsaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbsaa=vbsxx_ror_vbuxx` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
 | `vbsaa=vbsyy_ror_vbuyy` | Phase 4 | Byte shift | TestFragmentTableGeneratorByteUnary | OK |
-| `vbsaa=vbuaa_band_pbsc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbsaa=vbuaa_band_pbsc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbsaa=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbsaa=vbuc1_minus_vbsaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbsaa=vbuc1_plus_vbsaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
@@ -1153,9 +1153,9 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbsaa_lt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsaa_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsc1_eq_vwsm2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `vbsm1=pbsc1_derefidx_vbum2_minus_pbsc2_derefidx_vbum2` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsm1=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbsm1=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsm1=pbsc1_derefidx_vbum2_minus_pbsc2_derefidx_vbum2` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsm1=pbsc1_derefidx_vbuxx_minus_pbsc2_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbsm1=pbsc1_derefidx_vbuyy_minus_pbsc2_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
 | `vbsm1=vbsm1_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbsm1=vbsm1_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbsm1=vbsm1_minus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
@@ -1181,20 +1181,20 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbsyy_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsyy_lt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbsyy_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa=(_deref_qbuc1)_derefidx_vbuyy` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
-| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbum2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbuxx` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `vbuaa=(_deref_qbuc1)_derefidx_vbuyy` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbum2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `vbuaa=(qbuz1_derefidx_vbuyy)_derefidx_vbuxx` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `vbuaa=_bnot_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuaa=_byte0__deref_pwsz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0__deref_pwuz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0__deref_qvoz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0__deref_pwsz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0__deref_pwuz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0__deref_qvoz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=_byte0_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuaa=_byte0_pwsc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0_pwsc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0_pwuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0_pwuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0_pwuz1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte0_qvoz1_derefidx_vbuc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0_pwsc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0_pwsc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0_pwuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0_pwuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0_pwuz1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte0_qvoz1_derefidx_vbuc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=_byte0_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte0_vbsxx` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte0_vbsyy` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -1205,18 +1205,18 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=_byte0_vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vbuaa=_byte0_vwsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vbuaa=_byte0_vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
-| `vbuaa=_byte1__deref_pwsz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=_byte1__deref_pwuz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=_byte1__deref_qvoz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=_byte1__deref_pwsz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=_byte1__deref_pwuz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=_byte1__deref_qvoz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `vbuaa=_byte1__word_vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte1_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuaa=_byte1_pwsc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte1_pwsc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte1_pwuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte1_pwuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte1_pwuz1_derefidx_vbuc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte1_pwuz1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte1_qvoz1_derefidx_vbuc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_pwsc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_pwsc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_pwuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_pwuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_pwuz1_derefidx_vbuc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_pwuz1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte1_qvoz1_derefidx_vbuc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=_byte1_vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vbuaa=_byte1_vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vbuaa=_byte1_vwsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
@@ -1225,72 +1225,72 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=_byte2_vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vbuaa=_byte3_vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vbuaa=_byte3_vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
-| `vbuaa=_byte__deref_pwsz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte__deref_pwuz1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte_pbuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte_pbuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte__deref_pwsz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte__deref_pwuz1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte_pbuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte_pbuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=_byte_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuaa=_byte_pwsc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte_pwsc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte_pwuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=_byte_pwuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte_pwsc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte_pwsc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte_pwuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_byte_pwuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=_byte_vboaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte_vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte_vwsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=_byte_vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vbuaa=_deref_(_deref_qbuc1)` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `vbuaa=_deref_(_deref_qbuc1)_bxor_vbuc2` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `vbuaa=_deref_pbuz1` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=_deref_(_deref_qbuc1)` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `vbuaa=_deref_(_deref_qbuc1)_bxor_vbuc2` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `vbuaa=_deref_pbuz1` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=_neg_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=_neg_vbuxx` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=_neg_vbuyy` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=_stackidxbyte_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vbuaa=_stackpullbyte_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vbuaa=pbsc1_derefidx_vbuxx` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=pbsc1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuc2)_bor_pbuc3_derefidx_(pbuz1_derefidx_vbuc4)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_band_vbuc2` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_6` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_2` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_4` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuc1_derefidx_vbuxx` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=pbuc1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=pbum1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=pbum1_derefidx_vbuyy_band_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbum1_derefidx_vbuyy_plus_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbuz1_derefidx_(pbuz2_derefidx_vbuyy)_plus_pbuz3_derefidx_(pbuz4_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuz1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_minus_1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbuz1_derefidx_vbuyy_minus_vbuaa` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbuz1_derefidx_vbuyy_minus_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbuz1_derefidx_vbuyy_minus_vbum2` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz1_derefidx_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz2_derefidx_(pbuz3_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=pbuz1_derefidx_vbuyy_rol_1` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_rol_2` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_rol_3` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_rol_4` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_rol_5` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_rol_6` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_ror_1` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_ror_2` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_ror_3` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_ror_4` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_ror_5` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pbuz1_derefidx_vbuyy_ror_6` | Phase 7 | Shift on P7 loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
-| `vbuaa=pwuc1_derefidx_vbuxx_band_vbuaa` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vbuaa=pwuc1_derefidx_vbuxx_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vbuaa=pwuc1_derefidx_vbuyy_band_vbuaa` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vbuaa=pwuc1_derefidx_vbuyy_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vbuaa=pbsc1_derefidx_vbuxx` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=pbsc1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuc2)_bor_pbuc3_derefidx_(pbuz1_derefidx_vbuc4)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_band_vbuc2` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_6` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_2` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_4` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuc1_derefidx_vbuxx` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=pbuc1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=pbum1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=pbum1_derefidx_vbuyy_band_vbuc1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbum1_derefidx_vbuyy_plus_vbuc1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbuz1_derefidx_(pbuz2_derefidx_vbuyy)_plus_pbuz3_derefidx_(pbuz4_derefidx_vbuyy)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuz1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_minus_1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbuz1_derefidx_vbuyy_minus_vbuaa` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbuz1_derefidx_vbuyy_minus_vbuc1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbuz1_derefidx_vbuyy_minus_vbum2` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz1_derefidx_vbuc1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz2_derefidx_(pbuz3_derefidx_vbuyy)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=pbuz1_derefidx_vbuyy_rol_1` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_rol_2` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_rol_3` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_rol_4` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_rol_5` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_rol_6` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_ror_1` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_ror_2` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_ror_3` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_ror_4` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_ror_5` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pbuz1_derefidx_vbuyy_ror_6` | Indexed/indirect | Shift on indexed/indirect loc | TestFragmentTableGeneratorByteUnary (partial) | OK |
+| `vbuaa=pwuc1_derefidx_vbuxx_band_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vbuaa=pwuc1_derefidx_vbuxx_ror_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vbuaa=pwuc1_derefidx_vbuyy_band_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vbuaa=pwuc1_derefidx_vbuyy_ror_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
 | `vbuaa=vbsaa_band_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
-| `vbuaa=vbuaa_band__deref_(_deref_qbuc1)` | Phase 7b | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
-| `vbuaa=vbuaa_band__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_band_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_band_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_band__deref_(_deref_qbuc1)` | Indexed/indirect nested | Double-deref _deref_(_deref_) | (none -- TODO) | TODO |
+| `vbuaa=vbuaa_band__deref_pbuz1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_band_pbuc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_band_pbuc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_band_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_band_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_band_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
@@ -1300,12 +1300,12 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=vbuaa_bor__byte0_pvom1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor__byte1_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor__byte1_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bor__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bor_pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa=vbuaa_bor_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bor_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bor_pbuz1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bor_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bor__deref_pbuz1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bor_pbuc1_derefidx_(pbuz1_derefidx_vbuyy)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=vbuaa_bor_pbuc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bor_pbuc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bor_pbuz1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bor_pbuz1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bor_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
@@ -1313,19 +1313,19 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=vbuaa_bor_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor_vdum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bor_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_bxor__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_bxor_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bxor__deref_pbuz1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bxor_pbuc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_bxor_pbuz1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_bxor_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bxor_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bxor_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_bxor_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuaa=vbuaa_minus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_minus__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_minus_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_minus_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_minus__deref_pbuz1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_minus_pbuc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_minus_pbuc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_minus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_minus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_minus_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
@@ -1335,10 +1335,10 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=vbuaa_plus_2` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_plus__byte1_vwsm1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_plus__byte1_vwum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
-| `vbuaa=vbuaa_plus__deref_pbuz1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_plus_pbuc1_derefidx_vbuxx` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_plus_pbuc1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
-| `vbuaa=vbuaa_plus_pbuz1_derefidx_vbuyy` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_plus__deref_pbuz1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_plus_pbuc1_derefidx_vbuxx` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_plus_pbuc1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
+| `vbuaa=vbuaa_plus_pbuz1_derefidx_vbuyy` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | OK |
 | `vbuaa=vbuaa_plus_vbuaa` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_plus_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
 | `vbuaa=vbuaa_plus_vbum1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | OK |
@@ -1378,54 +1378,54 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuaa=vbuyy_minus_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuaa=vbuyy_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbuaa=vbuyy_plus_vbuyy` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
-| `vbuaa=vbuz1_bor_pbuc1_derefidx_(pbuz2_derefidx_vbuyy)` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa=vbuz1_bor_pbuc1_derefidx_(pbuz2_derefidx_vbuyy)` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
 | `vbuaa=vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vdum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vwuc1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuaa=vwum1_band_vbuc1` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
 | `vbuaa_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_eq__deref_pbuz1_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
-| `vbuaa_eq_pbuz1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_eq__deref_pbuz1_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_eq_pbuz1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_eq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_eq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa_ge_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa_ge_pbuc1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_ge_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_ge_vwum1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
 | `vbuaa_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_gt_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_gt_pbuc1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_gt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_gt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_le_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_le_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_le_pbuc1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_le_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | Phase 7b | Nested derefidx(...) | (none -- TODO) | TODO |
-| `vbuaa_lt_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1` | Indexed/indirect nested | Nested derefidx(...) | (none -- TODO) | TODO |
+| `vbuaa_lt_pbuc1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_lt_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_lt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_lt_vbuxx_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_lt_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
 | `vbuaa_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuaa_neq_pbuc1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuaa_neq_pbuc1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuaa_neq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuaa_neq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuc1_ge_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | NULL |
-| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
-| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | Phase 7b | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
+| `vbuc1_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1` | Indexed/indirect nested | Cond-jump on ptr-ptr operand | (none -- TODO) | TODO |
 | `vbum1=_dec_vbum1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbum1=_inc_vbum1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbum1=_inc_vbuxx` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbum1=_inc_vbuyy` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
-| `vbum1=pbum2_derefidx_vbuyy_band_vbuc1` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbum1=pbum2_derefidx_vbuyy_band_vbuc1_temp` | Phase 7 | ALU-RHS / RMW on P7 loc | TestFragmentTableGeneratorIndexed | NULL |
-| `vbum1=pbum2_derefidx_vbuyy_temp` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
+| `vbum1=pbum2_derefidx_vbuyy_band_vbuc1` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbum1=pbum2_derefidx_vbuyy_band_vbuc1_temp` | Indexed/indirect | ALU-RHS / RMW on indexed/indirect loc | TestFragmentTableGeneratorIndexed | NULL |
+| `vbum1=pbum2_derefidx_vbuyy_temp` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | NULL |
 | `vbum1=vbsaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbum1=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbum1=vbuaa_band_vbuxx` | Byte ALU synthesis | Byte ALU | TestFragmentTableGeneratorByteAlu | NULL |
@@ -1440,11 +1440,11 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbum1=vbuyy` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbum1=vbuyy_plus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbum1_eq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbum1_eq_pbum2_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbum1_eq_pbum2_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbum1_gt_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbum1_lt_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
 | `vbum1_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbum1_neq_pbum2_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbum1_neq_pbum2_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuxx=_byte0_pvom1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuxx=_byte0_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vbuxx=_byte0_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
@@ -1466,7 +1466,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuxx=_dec_vbuxx` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuxx=_inc_vbuxx` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuxx=_neg_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuxx=pbuc1_derefidx_vbuyy` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuxx=pbuc1_derefidx_vbuyy` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
 | `vbuxx=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuxx=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuxx=vbum1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
@@ -1498,7 +1498,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuxx_lt_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuxx_lt_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuxx_neq_0_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
-| `vbuxx_neq_pbum1_derefidx_vbuyy_then_la1` | Phase 7 | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
+| `vbuxx_neq_pbum1_derefidx_vbuyy_then_la1` | Indexed/indirect | Cond-jump w/ indexed/indirect operand | TestFragmentTableGeneratorByteCompare (partial) | OK |
 | `vbuxx_neq_vbuc1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuxx_neq_vbum1_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
 | `vbuxx_neq_vbuyy_then_la1` | Byte compare and predicate lowering | Byte compare/jump | TestFragmentTableGeneratorByteCompare | OK |
@@ -1523,7 +1523,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vbuyy=_dec_vbuyy` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuyy=_inc_vbuyy` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | OK |
 | `vbuyy=_neg_vbuaa` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | OK |
-| `vbuyy=pbuc1_derefidx_vbuxx` | Phase 7 | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
+| `vbuyy=pbuc1_derefidx_vbuxx` | Indexed/indirect | Indexed/indirect assign | TestFragmentTableGeneratorIndexed | OK |
 | `vbuyy=vbuaa` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
 | `vbuyy=vbuaa_minus_1` | Phase 4 | Byte inc/dec | TestFragmentTableGeneratorByteUnary | NULL |
 | `vbuyy=vbuc1` | Byte assignment / data movement | Byte assign | TestFragmentTableGeneratorByteAssign | OK |
@@ -1565,9 +1565,9 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vdsm1=_sdword_vwsm2` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | MISMATCH |
 | `vdsm1=_stackidxsdword_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vdsm1=_stackpullsdword_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vdsm1=pdsm2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vdsm1=pdsm2_derefidx_vbuyy_plus_vdsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vdsm1=pdsz2_derefidx_vbuc1_plus_pdsz2_derefidx_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdsm1=pdsm2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vdsm1=pdsm2_derefidx_vbuyy_plus_vdsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdsm1=pdsz2_derefidx_vbuc1_plus_pdsz2_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vdsm1=vdsc1_plus_vwsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdsm1=vdsm1_minus_vwsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdsm1=vdsm1_plus_vwsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -1607,13 +1607,13 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vdum1=_bnot_vdum2` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
 | `vdum1=_dec_vdum1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vdum1=_dec_vdum2` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
-| `vdum1=_deref_pduz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vdum1=_deref_qvoc1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
-| `vdum1=_dword__deref_pwuz2` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vdum1=_dword__deref_qvoc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vdum1=_dword_pwuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vdum1=_dword_pwuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vdum1=_dword_pwuz2_derefidx_vbuc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vdum1=_deref_pduz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vdum1=_deref_qvoc1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `vdum1=_dword__deref_pwuz2` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vdum1=_dword__deref_qvoc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vdum1=_dword_pwuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vdum1=_dword_pwuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vdum1=_dword_pwuz2_derefidx_vbuc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `vdum1=_dword_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vdum1=_dword_vdsm1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | MISMATCH |
 | `vdum1=_dword_vdsm2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
@@ -1645,10 +1645,10 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vdum1=_stackidxdword_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vdum1=_stackpulldword_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vdum1=_stackpullword_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vdum1=_word_pbuz2_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vdum1=pduc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vdum1=pduc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vdum1=pduz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vdum1=_word_pbuz2_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vdum1=pduc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vdum1=pduc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vdum1=pduz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `vdum1=vbuaa` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vdum1=vduc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | OK |
 | `vdum1=vduc1_minus_vdum1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -1659,11 +1659,11 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vdum1=vduc1_plus_vwum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdum1=vdum1_band_vdum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vdum1=vdum1_bxor_vdum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
-| `vdum1=vdum1_minus_pduz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdum1=vdum1_minus_pduz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vdum1=vdum1_minus_vduc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vdum1=vdum1_minus_vdum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vdum1=vdum1_minus_vwum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vdum1=vdum1_plus_pduz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdum1=vdum1_plus_pduz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vdum1=vdum1_plus_vbuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdum1=vdum1_plus_vdum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vdum1=vdum1_plus_vwsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -1698,9 +1698,9 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vdum1=vdum2_minus_vdum1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vdum1=vdum2_minus_vdum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vdum1=vdum2_plus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
-| `vdum1=vdum2_plus_pduc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vdum1=vdum2_plus_pduc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vdum1=vdum2_plus_pduz3_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdum1=vdum2_plus_pduc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdum1=vdum2_plus_pduc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vdum1=vdum2_plus_pduz3_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vdum1=vdum2_plus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdum1=vdum2_plus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdum1=vdum2_plus_vdum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
@@ -1760,10 +1760,10 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vdum1_neq_0_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vdum1_neq_vduc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
 | `vdum1_neq_vdum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
-| `vduz1=_deref_pduz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vduz1=_dword_pwuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vduz1=_dword_pwuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vduz1=_dword_pwuz2_derefidx_vbuc1` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vduz1=_deref_pduz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vduz1=_dword_pwuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vduz1=_dword_pwuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vduz1=_dword_pwuz2_derefidx_vbuc1` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `vduz1=vduz1_ror_1` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | OK |
 | `vssm1=_stackidxstruct_1_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vssm1=_stackidxstruct_2_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
@@ -1782,68 +1782,68 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwsc1_ge_vwsm1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsc1_lt_pwsc2_derefidx_vbuxx_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsc1_lt_pwsc2_derefidx_vbuyy_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwsm1=_deref_pbsz2_minus__deref_pbsz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2_band_vwsc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2_minus__deref_pwsz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2_minus_vwsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2_plus_vwsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2_plus_vwsm3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=_deref_pwsz2_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwsm1=_neg_pwsc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwsm1=_neg_pwsc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pbsz2_minus__deref_pbsz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2_band_vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2_minus__deref_pwsz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2_minus_vwsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2_plus_vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2_plus_vwsm3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=_deref_pwsz2_ror_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsm1=_neg_pwsc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwsm1=_neg_pwsc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `vwsm1=_neg_vwsm1` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
 | `vwsm1=_neg_vwsm2` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
 | `vwsm1=_stackidxsword_vbuc1` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
 | `vwsm1=_stackpullsword_` | Phase 8 | Stack push/pull/idx | (none) | STAYS |
-| `vwsm1=_sword_pbsz2_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vwsm1=_sword_pbuc1_derefidx_vbuxx` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vwsm1=_sword_pbuc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwsm1=_sword_pbsz2_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwsm1=_sword_pbuc1_derefidx_vbuxx` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwsm1=_sword_pbuc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `vwsm1=_sword_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwsm1=_sword_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | MISMATCH |
 | `vwsm1=_sword_vdsm2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwsm1=_sword_vdum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwsm1=_sword_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
-| `vwsm1=pwsc1_derefidx_vbuxx_minus_pwsc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuxx_minus_pwsc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuxx_minus_vwsc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuxx_plus__deref_pwsz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuxx_plus_pwsc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuxx_plus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuxx_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_minus_pwsc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_minus_pwsc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_minus_vwsc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_plus_pwsc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_plus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsc1_derefidx_vbuyy_ror_8` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsm1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsm2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsm2_derefidx_vbuyy_plus_pwsm2_derefidx_vbuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsm2_derefidx_vbuyy_plus_vbsaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsm3_derefidx_vbuyy_minus_pwsm2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsm3_derefidx_vbuyy_plus_pwsm2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsz2_derefidx_vbuyy_plus_vbsc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=pwsz2_derefidx_vbuyy_ror_vbuxx` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_minus_pwsc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_minus_pwsc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_minus_vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_plus__deref_pwsz2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_plus_pwsc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_plus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuxx_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_minus_pwsc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_minus_pwsc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_minus_vwsc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_plus_pwsc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_plus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsc1_derefidx_vbuyy_ror_8` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsm1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsm2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsm2_derefidx_vbuyy_plus_pwsm2_derefidx_vbuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsm2_derefidx_vbuyy_plus_vbsaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsm3_derefidx_vbuyy_minus_pwsm2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsm3_derefidx_vbuyy_plus_pwsm2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsz2_derefidx_vbuyy_plus_vbsc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=pwsz2_derefidx_vbuyy_ror_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
 | `vwsm1=vbsaa` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwsm1=vbsaa_minus_vbsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vbsaa_plus_vbuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vbsaa_plus_vwsc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vbsc1` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwsm1=vbuaa` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `vwsm1=vwsc1_minus_pwsc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsc1_minus_pwsc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsc1_minus_pwsc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsc1_minus_pwsc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwsm1=vwsc1_minus_vwsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsc1_plus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm1_minus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm1_minus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm1_minus_vbuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm1_plus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwsm1=vwsm1_plus_pbsz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm1_plus_pbsz2_derefidx_vbuyy ` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm1_plus_pbuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm1_plus_pwsz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm1_plus_pbsz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm1_plus_pbsz2_derefidx_vbuyy ` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm1_plus_pbuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm1_plus_pwsz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwsm1=vwsm1_plus_vbum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm1_plus_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vwsm1=vwsm1_rol_1` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | OK |
@@ -1866,17 +1866,17 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwsm1=vwsm1_ror_vbuyy` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_band_vdsc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_minus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwsm1=vwsm2_minus__deref_pwsz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm2_minus_pwsc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm2_minus_pwsc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm2_minus__deref_pwsz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm2_minus_pwsc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm2_minus_pwsc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwsm1=vwsm2_minus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_minus_vbsc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_minus_vbuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_minus_vwsc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vwsm1=vwsm2_plus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwsm1=vwsm2_plus_pbsz3_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm2_plus_pbuz3_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsm1=vwsm2_plus_pwsz3_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm2_plus_pbsz3_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm2_plus_pbuz3_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsm1=vwsm2_plus_pwsz3_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwsm1=vwsm2_plus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_plus_vbsc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1=vwsm2_plus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -1937,43 +1937,43 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwsm1_neq_pwsc1_derefidx_vbuxx_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1_neq_pwsc1_derefidx_vbuyy_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwsm1_neq_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
-| `vwsz1=_deref_pbsz2_minus__deref_pbsz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsz1=_deref_pwsz1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwsz1=_deref_pwsz1_minus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsz1=_deref_pwsz1_plus_vwsc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsz1=_deref_pwsz1_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwsz1=_deref_pwsz1_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwsz1=_deref_pwsz2_minus__deref_pwsz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsz1=pwsc1_derefidx_vbuxx_plus__deref_pwsz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsz1=pwsz1_derefidx_vbuc1_plus_vwsm2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwsz1=pwsz1_derefidx_vbuyy_plus_pwsz2_derefidx_vbuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pbsz2_minus__deref_pbsz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pwsz1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pwsz1_minus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pwsz1_plus_vwsc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pwsz1_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pwsz1_ror_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwsz1=_deref_pwsz2_minus__deref_pwsz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=pwsc1_derefidx_vbuxx_plus__deref_pwsz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=pwsz1_derefidx_vbuc1_plus_vwsm2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwsz1=pwsz1_derefidx_vbuyy_plus_pwsz2_derefidx_vbuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwuc1_le_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwuc1_lt_vwuc2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=(_deref_qwuc1)_derefidx_vbuyy` | Phase 7b | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
+| `vwum1=(_deref_qwuc1)_derefidx_vbuyy` | Indexed/indirect nested | Pointer-of-pointer _deref_q* | (none -- TODO) | TODO |
 | `vwum1=_bnot_vwum2` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
 | `vwum1=_byte0_vwum1` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vwum1=_byte0_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vwum1=_byte1_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vwum1=_dec_vwum1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vwum1=_dec_vwum2` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=_deref_pbuz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pbuz2_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pbuz2_word__deref_pbuz3` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuc1_minus__deref_pwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwum1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwum2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwum2_band_vwuc1_temp` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_band_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_bor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_minus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_plus__deref_pwuz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_plus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_plus_vwum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_plus_vwum3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_pwuz2_ror_8` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=_deref_qvoz2` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `vwum1=_deref_pbuz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pbuz2_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pbuz2_word__deref_pbuz3` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuc1_minus__deref_pwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwum1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwum2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwum2_band_vwuc1_temp` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_band_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_bor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_minus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_plus__deref_pwuz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_plus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_plus_vwum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_plus_vwum3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_pwuz2_ror_8` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=_deref_qvoz2` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `vwum1=_inc_vwum1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vwum1=_neg_vwum1` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
 | `vwum1=_neg_vwum2` | Phase 4 | Byte unary (neg/bnot) | TestFragmentTableGeneratorByteUnary | NULL |
@@ -1988,63 +1988,63 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=_word0_vdum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwum1=_word0_vwsm2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
 | `vwum1=_word0_vwum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | NULL |
-| `vwum1=_word1_pduc1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwum1=_word1_pduc1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `vwum1=_word1_vdsm2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwum1=_word1_vdum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
-| `vwum1=_word__deref_pbuz2` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vwum1=_word_pbum1_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vwum1=_word_pbum2_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
-| `vwum1=_word_pbuz2_derefidx_vbuyy` | Phase 7 | Byte-extract over P7 location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwum1=_word__deref_pbuz2` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwum1=_word_pbum1_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwum1=_word_pbum2_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
+| `vwum1=_word_pbuz2_derefidx_vbuyy` | Indexed/indirect | Byte-extract over indexed/indirect location (Item 3) | TestFragmentTableGeneratorIndexed | NULL |
 | `vwum1=_word_pvom2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | MISMATCH |
 | `vwum1=_word_vbsaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | MISMATCH |
 | `vwum1=_word_vbuaa` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwum1=_word_vdum2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
 | `vwum1=_word_vwsm2` | Phase 6 | Cast / byteN / wordN extract | TestFragmentTableGeneratorCast | OK |
-| `vwum1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pbuc1_derefidx_vbuyy_word_pbuc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pbum1_derefidx_vbuyy_word_pbum2_derefidx_vbuyy_temp` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pbuz2_derefidx_vbuyy_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pbuz2_derefidx_vbuyy_word__deref_pbuz2` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pbuz2_derefidx_vbuyy_word_pbuz3_derefidx_vbuyy_temp` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pbuc1_derefidx_vbuyy_word_pbuc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pbum1_derefidx_vbuyy_word_pbum2_derefidx_vbuyy_temp` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pbuz2_derefidx_vbuyy_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pbuz2_derefidx_vbuyy_word__deref_pbuz2` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pbuz2_derefidx_vbuyy_word_pbuz3_derefidx_vbuyy_temp` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `vwum1=pvom1_band_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=pvom2_band_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_band_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_minus_pwuc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_minus_vwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_minus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_plus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_plus_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_plus_pwuc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_plus_vbuaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_rol_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_rol_3` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_rol_4` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuxx_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_band_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_minus_pwuc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_minus_vwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_minus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_plus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_plus_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_plus_vbuaa` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_rol_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_rol_3` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_rol_4` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_ror_2` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwuc1_derefidx_vbuyy_ror_8` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=pwum1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pwum2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy_minus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy_minus_vwum1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy_minus_vwum3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy_plus_1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=pwuz2_derefidx_vbuyy_ror_8` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwum1=qvoz2_derefidx_vbuyy` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `vwum1=pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_band_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_minus_pwuc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_minus_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_minus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_plus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_plus_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_plus_pwuc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_plus_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_rol_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_rol_3` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_rol_4` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuxx_ror_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_band_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_minus_pwuc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_minus_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_minus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_plus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_plus_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_plus_vbuaa` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_rol_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_rol_3` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_rol_4` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_ror_2` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwuc1_derefidx_vbuyy_ror_8` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=pwum1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pwum2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy_minus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy_minus_vwum1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy_minus_vwum3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy_plus_1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy_plus_pwuc2_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=pwuz2_derefidx_vbuyy_ror_8` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum1=qvoz2_derefidx_vbuyy` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `vwum1=vbsaa_plus_vbum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vbuaa` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwum1=vbuaa_band_vbuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -2063,9 +2063,9 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=vbuaa_rol_vbuyy` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vbuaa_ror_1` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vbuaa_word__byte0_vwsm2` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `vwum1=vbuaa_word_pbuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=vbuaa_word_pbuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwum1=vbuaa_word_pbuz2_derefidx_vbuyy_temp` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=vbuaa_word_pbuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=vbuaa_word_pbuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=vbuaa_word_pbuz2_derefidx_vbuyy_temp` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `vwum1=vbuaa_word_vbum2` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwum1=vbuaa_word_vbuxx` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwum1=vbuaa_word_vbuyy` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
@@ -2076,7 +2076,7 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=vbuc1_setbyte1_vbuyy` | Phase 6 | setbyte0/setbyte1 insert | TestFragmentTableGeneratorCast | NULL |
 | `vwum1=vbuxx_word_vbuaa` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwum1=vbuxx_word_vbuyy` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
-| `vwum1=vbuyy_word_pbum1_derefidx_vbum2_temp` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwum1=vbuyy_word_pbum1_derefidx_vbum2_temp` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
 | `vwum1=vbuyy_word_vbuaa` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwum1=vbuyy_word_vbuxx` | Phase 5a | Multi-byte assign | TestFragmentTableGeneratorWord | NULL |
 | `vwum1=vdum2_band_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -2087,8 +2087,8 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=vwuc1_minus_vwum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwuc1_plus__word1_vdsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwuc1_plus__word1_vdum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=vwuc1_plus_pwuc2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwuc1_plus_pwuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwuc1_plus_pwuc2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwuc1_plus_pwuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwum1=vwuc1_plus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwuc1_plus_vbsm2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwuc1_plus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -2108,17 +2108,17 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=vwum1_bxor_vwsc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vwum1=vwum1_bxor_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | MISMATCH |
 | `vwum1=vwum1_bxor_vwum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
-| `vwum1=vwum1_minus_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum1_minus_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum1_minus_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum1_minus_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwum1=vwum1_minus_vbum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum1_minus_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vwum1=vwum1_minus_vwum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vwum1=vwum1_plus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum1_plus__word1_vdum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=vwum1_plus_pbuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum1_plus_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum1_plus_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum1_plus_pwuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum1_plus_pbuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum1_plus_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum1_plus_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum1_plus_pwuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwum1=vwum1_plus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum1_plus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum1_plus_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
@@ -2171,8 +2171,8 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=vwum2_bxor_vwum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vwum1=vwum2_minus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum2_minus__word1_vdum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=vwum2_minus_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum2_minus_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum2_minus_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum2_minus_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwum1=vwum2_minus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum2_minus_vbuaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum2_minus_vbuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
@@ -2184,12 +2184,12 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1=vwum2_minus_vwum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vwum1=vwum2_plus_1` | Phase 5d | Multi-byte inc/dec | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum2_plus__byte0_pbum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=vwum2_plus__deref_pwuz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum2_plus__deref_qvoc1` | Phase 7b | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
+| `vwum1=vwum2_plus__deref_pwuz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum2_plus__deref_qvoc1` | Indexed/indirect nested | Ptr-ptr (q*) operand | (none -- TODO) | TODO |
 | `vwum1=vwum2_plus__word1_vdum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum2_plus__word1_vwum2` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
-| `vwum1=vwum2_plus_pwuc1_derefidx_vbuxx` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwum1=vwum2_plus_pwuc1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum2_plus_pwuc1_derefidx_vbuxx` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwum1=vwum2_plus_pwuc1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
 | `vwum1=vwum2_plus_vbsaa` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1=vwum2_plus_vwuc1` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
 | `vwum1=vwum2_plus_vwum3` | Phase 5b | Multi-byte ALU | TestFragmentTableGeneratorMultiByte | OK |
@@ -2262,35 +2262,35 @@ All 1949 fragments, alphabetically by signature within each directory.
 | `vwum1_neq_vbum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwum1_neq_vwuc1_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
 | `vwum1_neq_vwum2_then_la1` | Phase 5e | Multi-byte compare/jump | TestFragmentTableGeneratorMultiByte | OK |
-| `vwum2=_deref_pwuz1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_band_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_bor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_bxor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_plus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_plus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz1_ror_8` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz2_minus__deref_pwuz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz2_plus__deref_pwuz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=_deref_pwuz2_plus_vwuc1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pbuz1_derefidx_vbuyy_word_pbuz2_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwuz1=pbuz2_derefidx_vbuyy_word_pbuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuc1_derefidx_vbuz2_minus_pwuc2_derefidx_vbuz2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy` | Phase 7a | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_band_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_bor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_bxor_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_minus_vwuc2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_minus_vwum2` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_minus_vwum2 copy` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz1_derefidx_vbuyy_ror_8` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz2_derefidx_vbuyy_band_vwuc1` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz2_derefidx_vbuyy_band_vwuc2` | Phase 7a | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz2_derefidx_vbuyy_minus_vwuz1` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz2_derefidx_vbuyy_minus_vwuz3` | Phase 7a | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
-| `vwuz1=pwuz2_derefidx_vbuyy_rol_1` | Phase 7a | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwum2=_deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_band_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_bor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_bxor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_plus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_plus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz1_ror_8` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz2_minus__deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz2_plus__deref_pwuz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=_deref_pwuz2_plus_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pbuz1_derefidx_vbuyy_word_pbuz2_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwuz1=pbuz2_derefidx_vbuyy_word_pbuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuc1_derefidx_vbuz2_minus_pwuc2_derefidx_vbuz2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy` | Indexed/indirect multi-byte | Multi-byte ptr assign / load | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_band_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_bor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_bxor_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_minus_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_minus_vwum2` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_minus_vwum2 copy` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz1_derefidx_vbuyy_ror_8` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz2_derefidx_vbuyy_band_vwuc1` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz2_derefidx_vbuyy_band_vwuc2` | Indexed/indirect multi-byte | Multi-byte ptr bitwise RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz2_derefidx_vbuyy_minus_vwuz1` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz2_derefidx_vbuyy_minus_vwuz3` | Indexed/indirect multi-byte | Multi-byte ptr arithmetic RMW | (none -- partial via legacy) | NULL |
+| `vwuz1=pwuz2_derefidx_vbuyy_rol_1` | Indexed/indirect multi-byte | Multi-byte ptr shift | (none -- partial via legacy) | NULL |
 | `vwuz1=vwuz1_ror_vbuxx` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | NULL |
 | `vwuz1=vwuz1_ror_vbuyy` | Phase 5c | Multi-byte shift | TestFragmentTableGeneratorMultiByte | NULL |
 

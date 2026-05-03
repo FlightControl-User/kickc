@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  *   <li>Reversed EOR: {@code vboaa=pvom1_neq_vbuaa}</li>
  * </ul>
  * <p>
- * Indexed / indirect LHS patterns are deferred to Phase 7.
+ * Indexed / indirect LHS patterns are deferred to the indexed/indirect generator.
  * <p>
  * See [FRAG-VALIDATION] Phase 3a.
  */

@@ -81,17 +81,17 @@ def classify(sig: str, directory: str) -> dict:
         return _b("STAYS", "ISR entry/exit", "(none)", "STAYS")
 
     if re.search(r"_derefidx_\([^)]*_(derefidx|deref)_", sig) or sig.startswith("("):
-        return _b("Phase 7b", "Nested derefidx(...)", "(none -- TODO)", "TODO")
+        return _b("Indexed/indirect nested", "Nested derefidx(...)", "(none -- TODO)", "TODO")
     if re.search(r"_deref_\([^)]*_deref_", sig):
-        return _b("Phase 7b", "Double-deref _deref_(_deref_)", "(none -- TODO)", "TODO")
+        return _b("Indexed/indirect nested", "Double-deref _deref_(_deref_)", "(none -- TODO)", "TODO")
     if re.search(r"_deref_\([^)]*_derefidx_", sig):
-        return _b("Phase 7b", "Nested _deref_(derefidx)", "(none -- TODO)", "TODO")
+        return _b("Indexed/indirect nested", "Nested _deref_(derefidx)", "(none -- TODO)", "TODO")
     if re.search(r"_deref_q[bw]", sig) or re.search(r"^_deref_\(_deref_q", sig):
-        return _b("Phase 7b", "Pointer-of-pointer _deref_q*", "(none -- TODO)", "TODO")
+        return _b("Indexed/indirect nested", "Pointer-of-pointer _deref_q*", "(none -- TODO)", "TODO")
 
     if lhs.startswith("vbo") and any(op in rhs for op in ("_eq_", "_neq_", "_lt_", "_gt_", "_le_", "_ge_")):
         if "_derefidx_" in rhs or "_deref_" in rhs:
-            return _b("Phase 7", "Compare -> bool materialization on P7 loc",
+            return _b("Indexed/indirect", "Compare -> bool materialization on indexed/indirect loc",
                       "TestFragmentTableGeneratorByteCompare (partial)", None)
         return _b("Byte compare and predicate lowering", "Compare -> bool materialization", "TestFragmentTableGeneratorByteCompare (partial)", None)
 
@@ -104,17 +104,17 @@ def classify(sig: str, directory: str) -> dict:
             return _b("Phase 5e", "Multi-byte compare/jump", "TestFragmentTableGeneratorMultiByte", None)
         if "_derefidx_" in body or "_deref_" in body:
             if "pbum" in body and body.count("_derefidx_") >= 2:
-                return _b("Phase 7", "Cross-ptr mem-mem cond-jump (Item 4)", "TestFragmentTableGeneratorIndexed", None)
+                return _b("Indexed/indirect", "Cross-ptr mem-mem cond-jump (Item 4)", "TestFragmentTableGeneratorIndexed", None)
             if any(p in body for p in ("qbu","qwu","qvo")):
-                return _b("Phase 7b", "Cond-jump on ptr-ptr operand", "(none -- TODO)", "TODO")
-            return _b("Phase 7", "Cond-jump w/ indexed/indirect operand",
+                return _b("Indexed/indirect nested", "Cond-jump on ptr-ptr operand", "(none -- TODO)", "TODO")
+            return _b("Indexed/indirect", "Cond-jump w/ indexed/indirect operand",
                       "TestFragmentTableGeneratorByteCompare (partial)", None)
         return _b("Byte compare and predicate lowering", "Byte compare/jump", "TestFragmentTableGeneratorByteCompare", None)
 
     if re.search(r"=_byte\d?_", sig) or re.search(r"=_word\d?_", sig) or "=_dword_" in sig \
        or "=_sword_" in sig or "=_sbyte_" in sig or "=_ptr_" in sig or "=_addr_" in sig:
         if "_derefidx_" in rhs or "_deref_" in rhs:
-            return _b("Phase 7", "Byte-extract over P7 location (Item 3)", "TestFragmentTableGeneratorIndexed", None)
+            return _b("Indexed/indirect", "Byte-extract over indexed/indirect location (Item 3)", "TestFragmentTableGeneratorIndexed", None)
         return _b("Phase 6", "Cast / byteN / wordN extract", "TestFragmentTableGeneratorCast", None)
     if "_setbyte" in rhs and "_derefidx_" not in sig and "_deref_" not in sig:
         return _b("Phase 6", "setbyte0/setbyte1 insert", "TestFragmentTableGeneratorCast", None)
@@ -129,43 +129,43 @@ def classify(sig: str, directory: str) -> dict:
 
     if "_derefidx_" in sig or "_deref_" in sig:
         if any(p in lhs for p in ("qbu","qwu","qvo")) or any(p in rhs for p in ("qbu","qwu","qvo")):
-            return _b("Phase 7b", "Ptr-ptr (q*) operand", "(none -- TODO)", "TODO")
-        # Phase 7a: multi-byte (word/dword) pointer RMW or assign through wide pointer.
-        # These are genuinely a separate phase — the byte-level Phase 7 micro-ops compose
+            return _b("Indexed/indirect nested", "Ptr-ptr (q*) operand", "(none -- TODO)", "TODO")
+        # Indexed/indirect multi-byte: multi-byte (word/dword) pointer RMW or assign through wide pointer.
+        # These are genuinely a separate phase — the byte-level Indexed/indirect micro-ops compose
         # but the carry-chain across multiple bytes through a pointer needs its own design.
         is_wide_ptr = any(p in lhs for p in ("pwu","pws","pvo","pdu","pds")) \
                       or any(p in rhs for p in ("pwu","pws","pvo","pdu","pds"))
         is_wide_var = any(p in (lhs+rhs) for p in ("vwu","vws","vtu","vts","vdu","vds"))
         if is_wide_ptr or is_wide_var:
             if any(op in rhs for op in ("_plus_","_minus_")):
-                return _b("Phase 7a", "Multi-byte ptr arithmetic RMW",
+                return _b("Indexed/indirect multi-byte", "Multi-byte ptr arithmetic RMW",
                           "(none -- partial via legacy)", None)
             if any(op in rhs for op in ("_band_","_bor_","_bxor_")):
-                return _b("Phase 7a", "Multi-byte ptr bitwise RMW",
+                return _b("Indexed/indirect multi-byte", "Multi-byte ptr bitwise RMW",
                           "(none -- partial via legacy)", None)
             if "=_inc_" in sig or "=_dec_" in sig:
-                return _b("Phase 7a", "Multi-byte ptr inc/dec",
+                return _b("Indexed/indirect multi-byte", "Multi-byte ptr inc/dec",
                           "(none -- partial via legacy)", None)
             if "_rol_" in sig or "_ror_" in sig:
-                return _b("Phase 7a", "Multi-byte ptr shift",
+                return _b("Indexed/indirect multi-byte", "Multi-byte ptr shift",
                           "(none -- partial via legacy)", None)
-            return _b("Phase 7a", "Multi-byte ptr assign / load",
+            return _b("Indexed/indirect multi-byte", "Multi-byte ptr assign / load",
                       "(none -- partial via legacy)", None)
-        # Phase 7 single-byte sub-cases
+        # Indexed/indirect single-byte sub-cases
         if "pbum" in lhs and "pbum" in rhs and "_derefidx_" in lhs and "_derefidx_" in rhs:
             if any(op in rhs for op in ("_band_","_bor_","_bxor_")):
-                return _b("Phase 7", "Cross-ptr mem-mem bitwise (Item 1)", "TestFragmentTableGeneratorIndexed", None)
+                return _b("Indexed/indirect", "Cross-ptr mem-mem bitwise (Item 1)", "TestFragmentTableGeneratorIndexed", None)
             if not any(op in rhs for op in ("_plus_","_minus_")):
-                return _b("Phase 7", "Cross-ptr mem-mem assign (Item 1)", "TestFragmentTableGeneratorIndexed", None)
+                return _b("Indexed/indirect", "Cross-ptr mem-mem assign (Item 1)", "TestFragmentTableGeneratorIndexed", None)
         if "_derefidx_vbuc1" in lhs:
-            return _b("Phase 7", "Mem-ptr + const-Y store (Item 2)", "TestFragmentTableGeneratorIndexed", None)
+            return _b("Indexed/indirect", "Mem-ptr + const-Y store (Item 2)", "TestFragmentTableGeneratorIndexed", None)
         if "=_inc_" in sig or "=_dec_" in sig:
-            return _b("Phase 7", "In-place inc/dec on P7 loc", "TestFragmentTableGeneratorIndexed", None)
+            return _b("Indexed/indirect", "In-place inc/dec on indexed/indirect loc", "TestFragmentTableGeneratorIndexed", None)
         if any(op in rhs for op in ("_plus_","_minus_","_band_","_bor_","_bxor_")):
-            return _b("Phase 7", "ALU-RHS / RMW on P7 loc", "TestFragmentTableGeneratorIndexed", None)
+            return _b("Indexed/indirect", "ALU-RHS / RMW on indexed/indirect loc", "TestFragmentTableGeneratorIndexed", None)
         if "_rol_" in sig or "_ror_" in sig:
-            return _b("Phase 7", "Shift on P7 loc", "TestFragmentTableGeneratorByteUnary (partial)", None)
-        return _b("Phase 7", "Indexed/indirect assign", "TestFragmentTableGeneratorIndexed", None)
+            return _b("Indexed/indirect", "Shift on indexed/indirect loc", "TestFragmentTableGeneratorByteUnary (partial)", None)
+        return _b("Indexed/indirect", "Indexed/indirect assign", "TestFragmentTableGeneratorIndexed", None)
 
     w = width_of_lhs(sig)
 
@@ -265,7 +265,7 @@ def main():
     a("- **STAYS** — intentionally kept as a hand-written `.asm`; out of table-generator scope")
     a("  (CPU-extension dirs, calls/stack/ISR/memcpy in `mos6502-common/`).")
     a("- **TODO** — in-scope future work that has no fragment yet, or has a disk fragment but")
-    a("  the generator does not even attempt it (Phase 7a, Phase 7b nested patterns).")
+    a("  the generator does not even attempt it (indexed/indirect multi-byte and nested patterns).")
     a("- **PARSE_ERROR** — `AsmFragmentSignature.parse()` cannot parse the filename.")
     a("")
     a("---")
@@ -285,7 +285,7 @@ def main():
     a(f"- {by_status.get('NULL',0)} fragments ({100*by_status.get('NULL',0)/total:.1f}%) are served by the disk-fallback path — functionally correct but not table-owned.")
     a(f"- **{by_status.get('MISMATCH',0)} fragments are MISMATCH** — see the dedicated section below.")
     a(f"- {by_status.get('STAYS',0)} fragments are intentionally kept as hand-written.")
-    a(f"- {by_status.get('TODO',0)} fragments are TODO (Phase 7a/7b).")
+    a(f"- {by_status.get('TODO',0)} fragments are TODO (indexed/indirect multi-byte and nested).")
     a("")
 
     a("## Summary — by directory")
@@ -308,7 +308,7 @@ def main():
     a("|-------|------:|---:|-----:|---------:|------:|-----:|------------:|")
     phase_order = ["Byte assignment / data movement","Byte ALU synthesis","Byte compare and predicate lowering","Phase 4",
                    "Phase 5a","Phase 5b","Phase 5c","Phase 5d","Phase 5e",
-                   "Phase 6","Phase 7","Phase 7a","Phase 7b",
+                   "Phase 6","Indexed/indirect","Indexed/indirect multi-byte","Indexed/indirect nested",
                    "STAYS","CPU-EXT","CACHE","UNCLASSIFIED"]
     for p in phase_order:
         if p not in by_phase:
@@ -351,7 +351,7 @@ def main():
     if not todos:
         a("_(none)_")
     else:
-        a(f"**{len(todos)} fragments** classified as TODO (Phase 7a / Phase 7b nested patterns).")
+        a(f"**{len(todos)} fragments** classified as TODO (indexed/indirect multi-byte / indexed/indirect nested nested patterns).")
         a("")
         groups = defaultdict(list)
         for s, d, c in todos:

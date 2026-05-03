@@ -37,7 +37,7 @@ public enum AsmFragmentGeneratorLocation {
     /** Compile-time constant (immediate). Signature suffix: c1–c6. */
     CONSTANT("c", "lda #{v}", null, null, null, "cmp #{v}", null, false, false, false, false),
 
-    // --- Indexed / Indirect (Phase 7 targets, stubs for completeness) ---
+    // --- Indexed / Indirect ---
 
     /** Indexed access via constant base + X. Pattern: pbuc1_derefidx_vbuxx. */
     IDX_CONST_X("derefidx_x", "lda {v},x", "sta {v},x", null, null, "cmp {v},x", null, false, false, false, false),
@@ -63,7 +63,7 @@ public enum AsmFragmentGeneratorLocation {
     /** Dereference main-memory pointer indexed by current Y. Pattern: pbum1_derefidx_vbuyy.
      *  The pointer (2-byte address) is stored at {v}/{v}+1 in absolute memory;
      *  it is copied to ZP $fe/$ff and dereferenced with the current Y value.
-     *  Note: the Phase 7 micro-op path ({@code buildStoreFromAOps}) is the primary
+     *  Note: the indexed/indirect dereference micro-op path ({@code buildStoreFromAOps}) is the primary
      *  code path; this legacy enum string is retained for compare/predicate callers.
      *  TODO(Phase 20): retire these enum strings once all callers use micro-ops. */
     DEREF_MEM_Y("deref_mem_y",

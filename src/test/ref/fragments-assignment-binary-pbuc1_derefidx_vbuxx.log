@@ -1,4 +1,7 @@
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuaa_band_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuaa_band_vbuaa - clobber:A    cycles:11.0
+  sta $fb
+  and $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuaa_band_vbuxx - clobber:A    cycles:11.0
   stx $ff
   and $ff
@@ -22,7 +25,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuaa_plus__deref_pbuc2 - clobber:A    cycles:1
   clc
   adc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuaa_plus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuaa_plus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:26.5
+  sta $fb
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuaa_band_pbuz1_derefidx_vbuyy - clobber:A    cycles:10.5
   and ({z1}),y
   sta {c1},x
@@ -43,7 +54,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuaa_minus_pbuz1_derefidx_vbuc2 - clobber:A Y 
   sec
   sbc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuaa_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuaa_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:25.5
+  sta $fb
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuaa_plus_pbuc1_derefidx_vbuxx - clobber:A    cycles:11.5
   clc
   adc {c1},x
@@ -60,7 +79,14 @@ synthesized pbuc1_derefidx_vbuxx=vbuaa_bor_pbuc1_derefidx_vbuc2 - clobber:A Y   
   ldy #{c2}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuaa_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuaa_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:23.5
+  sta $fb
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuaa_minus_pbuc2_derefidx_vbuxx - clobber:A    cycles:11.5
   sec
   sbc {c2},x
@@ -88,7 +114,11 @@ synthesized pbuc1_derefidx_vbuxx=vbuaa_bor_vbuc1 - clobber:A    cycles:7.0
 synthesized pbuc1_derefidx_vbuxx=vbuaa_bxor_vbuc2 - clobber:A    cycles:7.0
   eor #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuxx_bxor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuxx_bxor_vbuaa - clobber:A    cycles:13.0
+  sta $fb
+  txa
+  eor $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuxx_minus_vbuxx - clobber:A    cycles:15.0
   txa
   stx $ff
@@ -114,7 +144,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuxx_bor__deref_pbuc2 - clobber:A    cycles:11
   txa
   ora {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuxx_bor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuxx_bor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:26.5
+  sta $fb
+  txa
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuxx_bxor_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:18.5
   txa
   stx $ff
@@ -143,7 +181,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuxx_band_pbuz1_derefidx_vbuc2 - clobber:A Y  
   ldy #{c2}
   and ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuxx_bor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuxx_bor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:25.5
+  sta $fb
+  txa
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuxx_bor_pbuc1_derefidx_vbuxx - clobber:A    cycles:11.5
   txa
   ora {c1},x
@@ -238,7 +284,16 @@ synthesized pbuc1_derefidx_vbuxx=vbuyy_plus__deref_pbuc2 - clobber:A    cycles:1
   clc
   adc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuyy_plus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuyy_plus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:28.5
+  sta $fb
+  tya
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuyy_band_pbuz1_derefidx_vbuyy - clobber:A    cycles:12.5
   tya
   and ({z1}),y
@@ -264,7 +319,16 @@ synthesized pbuc1_derefidx_vbuxx=vbuyy_minus_pbuz1_derefidx_vbuc2 - clobber:A Y 
   sec
   sbc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuyy_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuyy_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:27.5
+  sta $fb
+  tya
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuyy_plus_pbuc1_derefidx_vbuxx - clobber:A    cycles:13.5
   tya
   clc
@@ -285,7 +349,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuyy_bor_pbuc1_derefidx_vbuc2 - clobber:A Y   
   ldy #{c2}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuyy_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuyy_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:25.5
+  sta $fb
+  tya
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuyy_bxor_pbuc2_derefidx_vbuxx - clobber:A    cycles:11.5
   tya
   eor {c2},x
@@ -319,7 +391,11 @@ synthesized pbuc1_derefidx_vbuxx=vbuyy_bxor_vbuc2 - clobber:A    cycles:9.0
   tya
   eor #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuz1_bxor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuz1_bxor_vbuaa - clobber:A    cycles:14.0
+  sta $fb
+  lda {z1}
+  eor $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuz1_minus_vbuxx - clobber:A    cycles:16.0
   lda {z1}
   stx $ff
@@ -355,7 +431,16 @@ synthesized pbuc1_derefidx_vbuxx=vbuz1_bxor__deref_pbuc2 - clobber:A    cycles:1
   lda {z1}
   eor {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuz1_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuz1_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:29.5
+  sta $fb
+  lda {z1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuz1_minus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:21.5
   lda {z1}
   stx $ff
@@ -383,7 +468,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuz1_bor_pbuz1_derefidx_vbuc2 - clobber:A Y   
   ldy #{c2}
   ora ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuz1_bxor_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuz1_bxor_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:27.5
+  sta $fb
+  lda {z1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuz1_minus_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:21.5
   lda {z1}
   stx $ff
@@ -417,7 +510,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuz1_bor_pbuz2_derefidx_vbuc2 - clobber:A Y   
   ldy #{c2}
   ora ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuz1_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuz1_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:26.5
+  sta $fb
+  lda {z1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuz1_bxor_pbuc1_derefidx_vbuxx - clobber:A    cycles:12.5
   lda {z1}
   eor {c1},x
@@ -444,7 +545,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuz1_band_pbuc1_derefidx_vbuc2 - clobber:A Y  
   ldy #{c2}
   and {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuz1_bor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuz1_bor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:26.5
+  sta $fb
+  lda {z1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuz1_bor_pbuc2_derefidx_vbuxx - clobber:A    cycles:12.5
   lda {z1}
   ora {c2},x
@@ -484,7 +593,12 @@ synthesized pbuc1_derefidx_vbuxx=vbuz1_bor_vbuc2 - clobber:A    cycles:10.0
   lda {z1}
   ora #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor_vbuaa - clobber:A Y   cycles:18.5
+  sta $fb
+  ldy #0
+  lda ({z1}),y
+  eor $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_minus_vbuxx - clobber:A Y   cycles:20.5
   ldy #0
   lda ({z1}),y
@@ -527,7 +641,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor__deref_pbuc2 - clobber:A Y   
   lda ({z1}),y
   eor {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #0
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_minus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:26.0
   ldy #0
   lda ({z1}),y
@@ -561,7 +684,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuz1_derefidx_vbuc2 - clobber
   ldy #{c2}
   ora ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #0
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy #0
   lda ({z1}),y
@@ -601,7 +733,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuz2_derefidx_vbuc2 - clobber
   ldy #{c2}
   ora ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #0
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bxor_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy #0
   lda ({z1}),y
@@ -633,7 +774,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_band_pbuc1_derefidx_vbuc2 - clobbe
   ldy #{c2}
   and {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuz1_band_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_band_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #0
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy #0
   lda ({z1}),y
@@ -680,7 +830,11 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuz1_bor_vbuc2 - clobber:A Y   cycles:1
   lda ({z1}),y
   ora #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc1_bxor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_bxor_vbuaa - clobber:A    cycles:15.0
+  sta $fb
+  lda {c1}
+  eor $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_bxor_vbuxx - clobber:A    cycles:15.0
   lda {c1}
   stx $ff
@@ -707,7 +861,15 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_band__deref_pbuc2 - clobber:A    c
   lda {c1}
   and {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc1_bor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_bor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:28.5
+  sta $fb
+  lda {c1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_bor_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:20.5
   lda {c1}
   stx $ff
@@ -736,7 +898,15 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_plus_pbuz1_derefidx_vbuc1 - clobbe
   clc
   adc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc1_band_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_band_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:27.5
+  sta $fb
+  lda {c1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_band_pbuc1_derefidx_vbuxx - clobber:A    cycles:13.5
   lda {c1}
   and {c1},x
@@ -762,7 +932,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_minus_pbuc1_derefidx_vbuc2 - clobb
   sec
   sbc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc1_plus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_plus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:29.5
+  sta $fb
+  lda {c1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_band_pbuc2_derefidx_vbuyy - clobber:A    cycles:13.5
   lda {c1}
   and {c2},y
@@ -797,7 +976,12 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc1_plus_vbuc2 - clobber:A    cycles:1
   clc
   adc #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_vbuaa - clobber:A    cycles:17.0
+  sta $fb
+  lda {c2}
+  clc
+  adc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_band_vbuyy - clobber:A    cycles:15.0
   lda {c2}
   sty $ff
@@ -826,7 +1010,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_minus__deref_pbuc3 - clobber:A    
   sec
   sbc {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:30.5
+  sta $fb
+  lda {c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_band_pbuz1_derefidx_vbuyy - clobber:A    cycles:14.5
   lda {c2}
   and ({z1}),y
@@ -858,7 +1051,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_minus_pbuz1_derefidx_vbuc3 - clobb
   sec
   sbc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:29.5
+  sta $fb
+  lda {c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_band_pbuc1_derefidx_vbuyy - clobber:A    cycles:13.5
   lda {c2}
   and {c1},y
@@ -883,7 +1085,16 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_bxor_pbuc1_derefidx_vbuc3 - clobbe
   ldy #{c3}
   eor {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc2_minus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_minus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:29.5
+  sta $fb
+  lda {c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_plus_pbuc2_derefidx_vbuxx - clobber:A    cycles:15.5
   lda {c2}
   clc
@@ -909,7 +1120,15 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_bxor_pbuc2_derefidx_vbuc3 - clobbe
   ldy #{c3}
   eor {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=_deref_pbuc2_bxor_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_bxor_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:27.5
+  sta $fb
+  lda {c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_minus_pbuc3_derefidx_vbuxx - clobber:A    cycles:15.5
   lda {c2}
   sec
@@ -955,7 +1174,13 @@ synthesized pbuc1_derefidx_vbuxx=_deref_pbuc2_minus_vbuc3 - clobber:A    cycles:
   sec
   sbc #{c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_plus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_plus_vbuaa - clobber:A Y   cycles:20.5
+  sta $fb
+  tay
+  lda ({z1}),y
+  clc
+  adc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_band_vbuyy - clobber:A Y   cycles:18.5
   tay
   lda ({z1}),y
@@ -1033,7 +1258,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuz1_derefidx_vbuc2
   sec
   sbc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_plus_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_plus_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:34.0
+  sta $fb
+  tay
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_plus_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:26.0
   tay
   lda ({z1}),y
@@ -1073,7 +1308,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuz2_derefidx_vbuc2
   sec
   sbc ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  tay
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_plus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:19.0
   tay
   lda ({z1}),y
@@ -1104,7 +1349,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_bxor_pbuc1_derefidx_vbuc2 
   ldy #{c2}
   eor {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  tay
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:19.0
   tay
   lda ({z1}),y
@@ -1152,7 +1407,14 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuaa_minus_vbuc2 - clobber:A Y 
   sec
   sbc #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_vbuaa - clobber:A Y   cycles:24.5
+  sta $fb
+  stx $ff
+  ldy $ff
+  lda ({z1}),y
+  clc
+  adc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_vbuxx - clobber:A Y   cycles:24.5
   stx $ff
   ldy $ff
@@ -1201,7 +1463,18 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus__deref_pbuc2 - clobb
   sec
   sbc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:38.0
+  sta $fb
+  stx $ff
+  ldy $ff
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_band_pbuz1_derefidx_vbuyy - clobber:A Y   cycles:22.0
   stx $ff
   ldy $ff
@@ -1237,7 +1510,18 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_pbuz1_derefidx_vbuc2
   sec
   sbc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:38.0
+  sta $fb
+  stx $ff
+  ldy $ff
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:30.0
   stx $ff
   ldy $ff
@@ -1282,7 +1566,18 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_bxor_pbuz2_derefidx_vbuc2 
   ldy #{c2}
   eor ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:37.0
+  sta $fb
+  stx $ff
+  ldy $ff
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_plus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   stx $ff
   ldy $ff
@@ -1318,7 +1613,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_bxor_pbuc1_derefidx_vbuc2 
   ldy #{c2}
   eor {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:35.0
+  sta $fb
+  stx $ff
+  ldy $ff
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:23.0
   stx $ff
   ldy $ff
@@ -1375,7 +1680,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuxx_minus_vbuc2 - clobber:A Y 
   sec
   sbc #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_vbuaa - clobber:A    cycles:18.5
+  sta $fb
+  lda ({z1}),y
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_plus_vbuxx - clobber:A    cycles:18.5
   lda ({z1}),y
   stx $ff
@@ -1409,7 +1719,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus__deref_pbuc2 - clobb
   sec
   sbc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_plus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_plus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_band_pbuz1_derefidx_vbuyy - clobber:A    cycles:16.0
   lda ({z1}),y
   and ({z1}),y
@@ -1434,7 +1753,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_bxor_pbuz1_derefidx_vbuc2 
   ldy #{c2}
   eor ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_plus_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:24.0
   lda ({z1}),y
   stx $ff
@@ -1467,7 +1795,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_bxor_pbuz2_derefidx_vbuc2 
   ldy #{c2}
   eor ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_pbuc1_derefidx_vbuxx - clobber:A    cycles:17.0
   lda ({z1}),y
   sec
@@ -1493,7 +1830,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_bor_pbuc1_derefidx_vbuc2 -
   ldy #{c2}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:29.0
+  sta $fb
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_minus_pbuc2_derefidx_vbuxx - clobber:A    cycles:17.0
   lda ({z1}),y
   sec
@@ -1533,7 +1878,13 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuyy_bxor_vbuc2 - clobber:A    
   lda ({z1}),y
   eor #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_vbuaa - clobber:A Y   cycles:21.5
+  sta $fb
+  ldy {z1}
+  lda ({z1}),y
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_plus_vbuxx - clobber:A Y   cycles:21.5
   ldy {z1}
   lda ({z1}),y
@@ -1576,7 +1927,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus__deref_pbuc2 - clobb
   sec
   sbc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:35.0
+  sta $fb
+  ldy {z1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_plus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:27.0
   ldy {z1}
   lda ({z1}),y
@@ -1609,7 +1970,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuz1_derefidx_vbuc2 
   ldy #{c2}
   eor ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:35.0
+  sta $fb
+  ldy {z1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:27.0
   ldy {z1}
   lda ({z1}),y
@@ -1648,7 +2019,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuz2_derefidx_vbuc2 
   ldy #{c2}
   eor ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy {z1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_minus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:20.0
   ldy {z1}
   lda ({z1}),y
@@ -1680,7 +2060,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bor_pbuc1_derefidx_vbuc2 -
   ldy #{c2}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy {z1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:18.0
   ldy {z1}
   lda ({z1}),y
@@ -1728,7 +2117,13 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz1_bxor_vbuc2 - clobber:A Y  
   lda ({z1}),y
   eor #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_minus_vbuaa - clobber:A Y   cycles:21.5
+  sta $fb
+  ldy {z2}
+  lda ({z1}),y
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_minus_vbuxx - clobber:A Y   cycles:21.5
   ldy {z2}
   lda ({z1}),y
@@ -1827,7 +2222,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuz1_derefidx_vbuc2 
   clc
   adc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:35.0
+  sta $fb
+  ldy {z2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_band_pbuz2_derefidx_vbuyy - clobber:A Y   cycles:19.0
   ldy {z2}
   lda ({z1}),y
@@ -1865,7 +2270,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_minus_pbuz2_derefidx_vbuc2
   sec
   sbc ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuz3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuz3_derefidx_vbuaa - clobber:A Y   cycles:35.0
+  sta $fb
+  ldy {z2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc ({z3}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_band_pbuz3_derefidx_vbuyy - clobber:A Y   cycles:19.0
   ldy {z2}
   lda ({z1}),y
@@ -1952,7 +2367,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuc1_derefidx_vbuc2 
   clc
   adc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_plus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:34.0
+  sta $fb
+  ldy {z2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_band_pbuc2_derefidx_vbuyy - clobber:A Y   cycles:18.0
   ldy {z2}
   lda ({z1}),y
@@ -2002,7 +2427,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuz2_band_vbuc2 - clobber:A Y  
   lda ({z1}),y
   and #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_vbuaa - clobber:A Y   cycles:18.5
+  sta $fb
+  ldy #{c1}
+  lda ({z1}),y
+  ora $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_vbuxx - clobber:A Y   cycles:18.5
   ldy #{c1}
   lda ({z1}),y
@@ -2044,7 +2474,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_band__deref_pbuc2 - clobbe
   lda ({z1}),y
   and {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bxor_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy #{c1}
   lda ({z1}),y
@@ -2078,7 +2517,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_plus_pbuz1_derefidx_vbuc1 
   clc
   adc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_band_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_band_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy #{c1}
   lda ({z1}),y
@@ -2118,7 +2566,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_plus_pbuz2_derefidx_vbuc1 
   clc
   adc ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_band_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_band_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c1}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_bor_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy #{c1}
   lda ({z1}),y
@@ -2203,7 +2660,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc1_band_vbuc2 - clobber:A Y  
   lda ({z1}),y
   and #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_band_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_band_vbuaa - clobber:A Y   cycles:18.5
+  sta $fb
+  ldy #{c2}
+  lda ({z1}),y
+  and $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_vbuxx - clobber:A Y   cycles:18.5
   ldy #{c2}
   lda ({z1}),y
@@ -2251,7 +2713,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor__deref_pbuc3 - clobber
   lda ({z1}),y
   ora {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy #{c2}
   lda ({z1}),y
@@ -2291,7 +2762,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_band_pbuz1_derefidx_vbuc3 
   ldy #{c3}
   and ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy #{c2}
   lda ({z1}),y
@@ -2337,7 +2817,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuz2_derefidx_vbuc3 -
   ldy #{c3}
   ora ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy #{c2}
   lda ({z1}),y
@@ -2375,7 +2864,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuc1_derefidx_vbuc3 -
   ldy #{c3}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy #{c2}
   lda ({z1}),y
@@ -2413,7 +2911,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuc2_derefidx_vbuc3 -
   ldy #{c3}
   ora {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bor_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c2}
+  lda ({z1}),y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_bxor_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy #{c2}
   lda ({z1}),y
@@ -2473,7 +2980,13 @@ synthesized pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2_minus_vbuc3 - clobber:A Y 
   sec
   sbc #{c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_plus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_plus_vbuaa - clobber:A Y   cycles:19.5
+  sta $fb
+  tay
+  lda {c1},y
+  clc
+  adc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_plus_vbuxx - clobber:A Y   cycles:19.5
   tay
   lda {c1},y
@@ -2502,7 +3015,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_bxor__deref_pbuc2 - clobbe
   lda {c1},y
   eor {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  tay
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_plus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:25.0
   tay
   lda {c1},y
@@ -2535,7 +3058,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_bor_pbuz1_derefidx_vbuc2 -
   ldy #{c2}
   ora ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  tay
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_minus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:18.0
   tay
   lda {c1},y
@@ -2561,7 +3093,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_band_pbuc1_derefidx_vbuc2 
   ldy #{c2}
   and {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_band_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_band_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  tay
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_bor_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:16.0
   tay
   lda {c1},y
@@ -2605,37 +3146,133 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuaa_band_vbuc2 - clobber:A Y  
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_vbuaa - clobber:A    cycles:9.5
   ora {c1},x
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_vbuxx
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_vbuyy
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_vbuxx - clobber:A    cycles:15.5
+  lda {c1},x
+  stx $ff
+  eor $ff
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_vbuyy - clobber:A    cycles:15.5
+  lda {c1},x
+  sty $ff
+  eor $ff
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_vbuz1 - clobber:A    cycles:14.5
   lda {c1},x
   sec
   sbc {z1}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus__deref_pbuz1
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus__deref_pbuz1 - clobber:A Y   cycles:19.0
+  lda {c1},x
+  ldy #0
+  clc
+  adc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus__deref_pbuc1 - clobber:A    cycles:15.5
   lda {c1},x
   clc
   adc {c1}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuz1_derefidx_vbuaa
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuz1_derefidx_vbuxx
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuz1_derefidx_vbuyy
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_pbuz1_derefidx_vbuz1
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuz1_derefidx_vbuz2
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuz1_derefidx_vbuc1
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus_pbuz1_derefidx_vbuc2
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc1_derefidx_vbuxx
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc1_derefidx_vbuyy
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuc1_derefidx_vbuz1
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_pbuc1_derefidx_vbuc1
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuc1_derefidx_vbuc2
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuc2_derefidx_vbuaa
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus_pbuc2_derefidx_vbuxx
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc2_derefidx_vbuz1
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc2_derefidx_vbuc1
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuc2_derefidx_vbuc2
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_pbuc2_derefidx_vbuc3
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:29.0
+  sta $fb
+  lda {c1},x
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:21.0
+  lda {c1},x
+  stx $ff
+  ldy $ff
+  ora ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuz1_derefidx_vbuyy - clobber:A    cycles:15.0
+  lda {c1},x
+  ora ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_pbuz1_derefidx_vbuz1 - clobber:A Y   cycles:18.0
+  lda {c1},x
+  ldy {z1}
+  eor ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuz1_derefidx_vbuz2 - clobber:A Y   cycles:20.0
+  lda {c1},x
+  ldy {z2}
+  sec
+  sbc ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuz1_derefidx_vbuc1 - clobber:A Y   cycles:19.0
+  lda {c1},x
+  ldy #{c1}
+  sec
+  sbc ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus_pbuz1_derefidx_vbuc2 - clobber:A Y   cycles:19.0
+  lda {c1},x
+  ldy #{c2}
+  clc
+  adc ({z1}),y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc1_derefidx_vbuxx - clobber:A    cycles:14.0
+  lda {c1},x
+  and {c1},x
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc1_derefidx_vbuyy - clobber:A    cycles:14.0
+  lda {c1},x
+  and {c1},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuc1_derefidx_vbuz1 - clobber:A Y   cycles:17.0
+  lda {c1},x
+  ldy {z1}
+  ora {c1},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_pbuc1_derefidx_vbuc1 - clobber:A Y   cycles:16.0
+  lda {c1},x
+  ldy #{c1}
+  eor {c1},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuc1_derefidx_vbuc2 - clobber:A Y   cycles:18.0
+  lda {c1},x
+  ldy #{c2}
+  sec
+  sbc {c1},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  lda {c1},x
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c2},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_plus_pbuc2_derefidx_vbuxx - clobber:A    cycles:16.0
+  lda {c1},x
+  clc
+  adc {c2},x
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc2_derefidx_vbuz1 - clobber:A Y   cycles:17.0
+  lda {c1},x
+  ldy {z1}
+  and {c2},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_band_pbuc2_derefidx_vbuc1 - clobber:A Y   cycles:16.0
+  lda {c1},x
+  ldy #{c1}
+  and {c2},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bor_pbuc2_derefidx_vbuc2 - clobber:A Y   cycles:16.0
+  lda {c1},x
+  ldy #{c2}
+  ora {c2},y
+  sta {c1},x
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_pbuc2_derefidx_vbuc3 - clobber:A Y   cycles:16.0
+  lda {c1},x
+  ldy #{c3}
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_bxor_vbuc1 - clobber:A    cycles:11.5
   lda {c1},x
   eor #{c1}
@@ -2645,7 +3282,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuxx_minus_vbuc2 - clobber:A   
   sec
   sbc #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_plus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_plus_vbuaa - clobber:A    cycles:17.5
+  sta $fb
+  lda {c1},y
+  clc
+  adc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_plus_vbuxx - clobber:A    cycles:17.5
   lda {c1},y
   stx $ff
@@ -2669,7 +3311,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_bxor__deref_pbuc2 - clobbe
   lda {c1},y
   eor {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_plus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   lda {c1},y
   stx $ff
@@ -2697,7 +3348,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_bor_pbuz1_derefidx_vbuc2 -
   ldy #{c2}
   ora ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_minus_pbuc1_derefidx_vbuxx - clobber:A    cycles:16.0
   lda {c1},y
   sec
@@ -2719,7 +3378,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_band_pbuc1_derefidx_vbuc2 
   ldy #{c2}
   and {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_band_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_band_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_bor_pbuc2_derefidx_vbuxx - clobber:A    cycles:14.0
   lda {c1},y
   ora {c2},x
@@ -2755,7 +3422,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuyy_band_vbuc2 - clobber:A    
   lda {c1},y
   and #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor_vbuaa - clobber:A Y   cycles:18.5
+  sta $fb
+  ldy {z1}
+  lda {c1},y
+  ora $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bxor_vbuxx - clobber:A Y   cycles:18.5
   ldy {z1}
   lda {c1},y
@@ -2797,7 +3469,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor__deref_pbuc2 - clobber
   lda {c1},y
   ora {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy {z1}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bxor_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy {z1}
   lda {c1},y
@@ -2831,7 +3512,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_pbuz1_derefidx_vbuc2 
   ldy #{c2}
   and ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy {z1}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:24.0
   ldy {z1}
   lda {c1},y
@@ -2870,7 +3560,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_pbuz2_derefidx_vbuc2 
   ldy #{c2}
   and ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy {z1}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_bor_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:17.0
   ldy {z1}
   lda {c1},y
@@ -2956,7 +3655,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuz1_band_vbuc2 - clobber:A Y  
   lda {c1},y
   and #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_bor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_bor_vbuaa - clobber:A Y   cycles:17.5
+  sta $fb
+  ldy #{c1}
+  lda {c1},y
+  ora $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_bor_vbuxx - clobber:A Y   cycles:17.5
   ldy #{c1}
   lda {c1},y
@@ -2988,7 +3692,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_plus__deref_pbuc1 - clobbe
   clc
   adc {c1}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_band_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_band_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c1}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_band_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   ldy #{c1}
   lda {c1},y
@@ -3027,7 +3740,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_plus_pbuz1_derefidx_vbuc2 
   clc
   adc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_plus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_plus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c1}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_band_pbuc1_derefidx_vbuyy - clobber:A Y   cycles:16.0
   ldy #{c1}
   lda {c1},y
@@ -3051,7 +3774,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_bxor_pbuc1_derefidx_vbuc2 
   ldy #{c2}
   eor {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_minus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_minus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c1}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_plus_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:18.0
   ldy #{c1}
   lda {c1},y
@@ -3093,7 +3826,13 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc1_minus_vbuc2 - clobber:A Y 
   sec
   sbc #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_vbuaa - clobber:A Y   cycles:19.5
+  sta $fb
+  ldy #{c2}
+  lda {c1},y
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_plus_vbuxx - clobber:A Y   cycles:19.5
   ldy #{c2}
   lda {c1},y
@@ -3127,7 +3866,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bxor__deref_pbuc3 - clobbe
   lda {c1},y
   eor {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  ldy #{c2}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_plus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:25.0
   ldy #{c2}
   lda {c1},y
@@ -3166,7 +3915,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bxor_pbuz1_derefidx_vbuc3 
   ldy #{c3}
   eor ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c2}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_plus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:18.0
   ldy #{c2}
   lda {c1},y
@@ -3197,7 +3956,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bor_pbuc1_derefidx_vbuc3 -
   ldy #{c3}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  ldy #{c2}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_minus_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:18.0
   ldy #{c2}
   lda {c1},y
@@ -3229,7 +3997,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_band_pbuc2_derefidx_vbuc3 
   ldy #{c3}
   and {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bor_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bor_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  ldy #{c2}
+  lda {c1},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bxor_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:16.0
   ldy #{c2}
   lda {c1},y
@@ -3281,7 +4058,13 @@ synthesized pbuc1_derefidx_vbuxx=pbuc1_derefidx_vbuc2_bxor_vbuc3 - clobber:A Y  
   lda {c1},y
   eor #{c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_vbuaa - clobber:A Y   cycles:19.5
+  sta $fb
+  tay
+  lda {c2},y
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_plus_vbuxx - clobber:A Y   cycles:19.5
   tay
   lda {c2},y
@@ -3317,7 +4100,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bxor__deref_pbuc3 - clobbe
   lda {c2},y
   eor {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  tay
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:25.0
   tay
   lda {c2},y
@@ -3356,7 +4149,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bxor_pbuz1_derefidx_vbuc3 
   ldy #{c3}
   eor ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  tay
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_minus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:18.0
   tay
   lda {c2},y
@@ -3387,7 +4190,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bor_pbuc1_derefidx_vbuc3 -
   ldy #{c3}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bxor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bxor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  tay
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bxor_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:16.0
   tay
   lda {c2},y
@@ -3419,7 +4231,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_band_pbuc2_derefidx_vbuc3 
   ldy #{c3}
   and {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bor_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bor_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  tay
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bor_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:16.0
   tay
   lda {c2},y
@@ -3472,7 +4293,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuaa_bxor_vbuc3 - clobber:A Y  
   lda {c2},y
   eor #{c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_minus_vbuaa - clobber:A    cycles:17.5
+  sta $fb
+  lda {c2},x
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_minus_vbuxx - clobber:A    cycles:17.5
   lda {c2},x
   stx $ff
@@ -3502,7 +4328,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor__deref_pbuc3 - clobbe
   lda {c2},x
   eor {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:29.0
+  sta $fb
+  lda {c2},x
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_minus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   lda {c2},x
   stx $ff
@@ -3536,7 +4370,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_pbuz1_derefidx_vbuc3 
   ldy #{c3}
   eor ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c2},x
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_minus_pbuc1_derefidx_vbuxx - clobber:A    cycles:16.0
   lda {c2},x
   sec
@@ -3563,7 +4405,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bor_pbuc1_derefidx_vbuc3 -
   ldy #{c3}
   ora {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c2},x
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_pbuc2_derefidx_vbuxx - clobber:A    cycles:14.0
   lda {c2},x
   eor {c2},x
@@ -3590,7 +4440,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_band_pbuc2_derefidx_vbuc3 
   ldy #{c3}
   and {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_band_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_band_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c2},x
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bor_pbuc3_derefidx_vbuxx - clobber:A    cycles:14.0
   lda {c2},x
   ora {c3},x
@@ -3633,7 +4491,11 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuxx_bxor_vbuc3 - clobber:A    
   lda {c2},x
   eor #{c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_vbuaa - clobber:A    cycles:15.5
+  sta $fb
+  lda {c2},y
+  eor $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_minus_vbuxx - clobber:A    cycles:17.5
   lda {c2},y
   stx $ff
@@ -3663,7 +4525,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bor__deref_pbuc3 - clobber
   lda {c2},y
   ora {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:29.0
+  sta $fb
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_minus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   lda {c2},y
   stx $ff
@@ -3697,7 +4567,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bor_pbuz1_derefidx_vbuc3 -
   ldy #{c3}
   ora ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_minus_pbuc1_derefidx_vbuxx - clobber:A    cycles:16.0
   lda {c2},y
   sec
@@ -3724,7 +4602,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_band_pbuc1_derefidx_vbuc3 
   ldy #{c3}
   and {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bor_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bor_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bxor_pbuc2_derefidx_vbuxx - clobber:A    cycles:14.0
   lda {c2},y
   eor {c2},x
@@ -3751,7 +4637,15 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_plus_pbuc2_derefidx_vbuc2 
   clc
   adc {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_band_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_band_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:28.0
+  sta $fb
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bor_pbuc3_derefidx_vbuxx - clobber:A    cycles:14.0
   lda {c2},y
   ora {c3},x
@@ -3795,7 +4689,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuyy_bor_vbuc3 - clobber:A    c
   lda {c2},y
   ora #{c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_bxor_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_bxor_vbuaa - clobber:A Y   cycles:18.5
+  sta $fb
+  ldy {z1}
+  lda {c2},y
+  eor $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_vbuxx - clobber:A Y   cycles:20.5
   ldy {z1}
   lda {c2},y
@@ -3843,7 +4742,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_bxor__deref_pbuc3 - clobbe
   lda {c2},y
   eor {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:34.0
+  sta $fb
+  ldy {z1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_plus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:26.0
   ldy {z1}
   lda {c2},y
@@ -3882,7 +4791,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_bxor_pbuz1_derefidx_vbuc3 
   ldy #{c3}
   eor ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuz2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuz2_derefidx_vbuaa - clobber:A Y   cycles:34.0
+  sta $fb
+  ldy {z1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc ({z2}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_plus_pbuz2_derefidx_vbuxx - clobber:A Y   cycles:26.0
   ldy {z1}
   lda {c2},y
@@ -3928,7 +4847,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuz2_derefidx_vbuc3
   sec
   sbc ({z2}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  ldy {z1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_plus_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:19.0
   ldy {z1}
   lda {c2},y
@@ -3966,7 +4895,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc1_derefidx_vbuc3
   sec
   sbc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  ldy {z1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_plus_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:19.0
   ldy {z1}
   lda {c2},y
@@ -4003,7 +4942,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_bxor_pbuc2_derefidx_vbuc3 
   ldy #{c3}
   eor {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_minus_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:33.0
+  sta $fb
+  ldy {z1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_plus_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:19.0
   ldy {z1}
   lda {c2},y
@@ -4059,7 +5008,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuz1_plus_vbuc2 - clobber:A Y  
   clc
   adc #{c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_band_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_band_vbuaa - clobber:A Y   cycles:17.5
+  sta $fb
+  ldy #{c1}
+  lda {c2},y
+  and $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_bor_vbuxx - clobber:A Y   cycles:17.5
   ldy #{c1}
   lda {c2},y
@@ -4096,7 +5050,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_plus__deref_pbuc2 - clobbe
   clc
   adc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_band_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_band_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_band_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   ldy #{c1}
   lda {c2},y
@@ -4178,7 +5141,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_plus_pbuc1_derefidx_vbuc3 
   clc
   adc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_plus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_plus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_band_pbuc2_derefidx_vbuyy - clobber:A Y   cycles:16.0
   ldy #{c1}
   lda {c2},y
@@ -4209,7 +5182,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_minus_pbuc2_derefidx_vbuc3
   sec
   sbc {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_minus_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_minus_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c1}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc1_plus_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:18.0
   ldy #{c1}
   lda {c2},y
@@ -4386,7 +5369,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_minus_pbuc1_derefidx_vbuc3
   sec
   sbc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_plus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_plus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c2}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_band_pbuc2_derefidx_vbuyy - clobber:A Y   cycles:16.0
   ldy #{c2}
   lda {c2},y
@@ -4416,7 +5409,17 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_bxor_pbuc2_derefidx_vbuc3 
   ldy #{c3}
   eor {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_minus_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_minus_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:32.0
+  sta $fb
+  ldy #{c2}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc2_plus_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:18.0
   ldy #{c2}
   lda {c2},y
@@ -4512,7 +5515,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_plus__deref_pbuc3 - clobbe
   clc
   adc {c3}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:31.0
+  sta $fb
+  ldy #{c3}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:23.0
   ldy #{c3}
   lda {c2},y
@@ -4558,7 +5570,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_plus_pbuz1_derefidx_vbuc3 
   clc
   adc ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  ldy #{c3}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_bor_pbuc1_derefidx_vbuxx - clobber:A Y   cycles:16.0
   ldy #{c3}
   lda {c2},y
@@ -4596,7 +5617,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_plus_pbuc1_derefidx_vbuc3 
   clc
   adc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  ldy #{c3}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_bor_pbuc2_derefidx_vbuxx - clobber:A Y   cycles:16.0
   ldy #{c3}
   lda {c2},y
@@ -4634,7 +5664,16 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_plus_pbuc2_derefidx_vbuc3 
   clc
   adc {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:30.0
+  sta $fb
+  ldy #{c3}
+  lda {c2},y
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_band_pbuc3_derefidx_vbuxx - clobber:A Y   cycles:16.0
   ldy #{c3}
   lda {c2},y
@@ -4741,7 +5780,12 @@ synthesized pbuc1_derefidx_vbuxx=pbuc2_derefidx_vbuc3_bxor_vbuc4 - clobber:A Y  
   lda {c2},y
   eor #{c4}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc1_minus_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc1_minus_vbuaa - clobber:A    cycles:15.0
+  sta $fb
+  lda #{c1}
+  sec
+  sbc $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc1_minus_vbuxx - clobber:A    cycles:15.0
   lda #{c1}
   stx $ff
@@ -4767,7 +5811,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuc1_bor__deref_pbuc2 - clobber:A    cycles:11
   lda #{c1}
   ora {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc1_bxor_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc1_bxor_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:26.5
+  sta $fb
+  lda #{c1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  eor ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc1_minus_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:20.5
   lda #{c1}
   stx $ff
@@ -4796,7 +5848,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuc1_band_pbuz1_derefidx_vbuc2 - clobber:A Y  
   ldy #{c2}
   and ({z1}),y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc1_bor_pbuc1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc1_bor_pbuc1_derefidx_vbuaa - clobber:A Y   cycles:25.5
+  sta $fb
+  lda #{c1}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  ora {c1},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc1_bxor_pbuc1_derefidx_vbuxx - clobber:A    cycles:11.5
   lda #{c1}
   eor {c1},x
@@ -4858,7 +5918,11 @@ synthesized pbuc1_derefidx_vbuxx=vbuc1_plus_vbuc1 - clobber:A    cycles:11.0
   clc
   adc #{c1}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc2_band_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc2_band_vbuaa - clobber:A    cycles:13.0
+  sta $fb
+  lda #{c2}
+  and $fb
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc2_bor_vbuxx - clobber:A    cycles:13.0
   lda #{c2}
   stx $ff
@@ -4889,7 +5953,15 @@ synthesized pbuc1_derefidx_vbuxx=vbuc2_plus__deref_pbuc2 - clobber:A    cycles:1
   clc
   adc {c2}
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc2_band_pbuz1_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc2_band_pbuz1_derefidx_vbuaa - clobber:A Y   cycles:26.5
+  sta $fb
+  lda #{c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  and ({z1}),y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc2_band_pbuz1_derefidx_vbuxx - clobber:A Y   cycles:18.5
   lda #{c2}
   stx $ff
@@ -4958,7 +6030,16 @@ synthesized pbuc1_derefidx_vbuxx=vbuc2_plus_pbuc1_derefidx_vbuc3 - clobber:A Y  
   clc
   adc {c1},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc2_plus_pbuc2_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc2_plus_pbuc2_derefidx_vbuaa - clobber:A Y   cycles:27.5
+  sta $fb
+  lda #{c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  clc
+  adc {c2},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc2_band_pbuc2_derefidx_vbuyy - clobber:A    cycles:11.5
   lda #{c2}
   and {c2},y
@@ -4984,7 +6065,16 @@ synthesized pbuc1_derefidx_vbuxx=vbuc2_minus_pbuc2_derefidx_vbuc3 - clobber:A Y 
   sec
   sbc {c2},y
   sta {c1},x
-CANNOT SYNTHESIZE pbuc1_derefidx_vbuxx=vbuc2_minus_pbuc3_derefidx_vbuaa
+synthesized pbuc1_derefidx_vbuxx=vbuc2_minus_pbuc3_derefidx_vbuaa - clobber:A Y   cycles:27.5
+  sta $fb
+  lda #{c2}
+  sta $fa
+  lda $fb
+  tay
+  lda $fa
+  sec
+  sbc {c3},y
+  sta {c1},x
 synthesized pbuc1_derefidx_vbuxx=vbuc2_plus_pbuc3_derefidx_vbuxx - clobber:A    cycles:13.5
   lda #{c2}
   clc

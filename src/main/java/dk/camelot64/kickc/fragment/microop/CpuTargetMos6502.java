@@ -102,7 +102,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (op instanceof MicroOp.ShrWide   sh) return lowerShrWide(sh.binding(), sh.byteWidth(), sh.signed());
         if (op instanceof MicroOp.ZeroFillRun z) return lowerZeroFillRun(z.binding(), z.isZp(), z.startByte(), z.count());
 
-        // ---- Phase 7: mem→ZP pointer-prep composite ----
+        // ---- Mem-to-ZP pointer-prep composite ----
         if (op instanceof MicroOp.BuildZpPtrFromMem p) return lowerBuildZpPtrFromMem(p.memBinding(), p.via());
         if (op instanceof MicroOp.BuildZpPtrAt p) return lowerBuildZpPtrAt(p.memBinding(), p.via(), p.slotLow(), p.slotHigh());
 
@@ -255,7 +255,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (target instanceof Addr.AbsOff a) return AsmLines.of("inc {" + a.binding() + "}+" + a.offset());
         if (target instanceof Addr.Zp z)   return AsmLines.of("inc {" + z.binding() + "}");
         if (target instanceof Addr.ZpOff z) return AsmLines.of("inc {" + z.binding() + "}+" + z.offset());
-        // Phase 7: indexed memory inc — native `inc {b},x` is valid; `inc {b},y` is NOT
+        // Indexed memory inc: native `inc {b},x` is valid; `inc {b},y` is NOT
         // a 6502 addressing mode (only X-indexed inc exists). Callers must decompose
         // IDX_CONST_Y in-place inc into load-modify-store.
         if (target instanceof Addr.AbsIdxX a) return AsmLines.of("inc {" + a.binding() + "},x");
@@ -274,13 +274,13 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (target instanceof Addr.AbsOff a) return AsmLines.of("dec {" + a.binding() + "}+" + a.offset());
         if (target instanceof Addr.Zp z)     return AsmLines.of("dec {" + z.binding() + "}");
         if (target instanceof Addr.ZpOff z)  return AsmLines.of("dec {" + z.binding() + "}+" + z.offset());
-        // Phase 7: indexed memory dec — native `dec {b},x` only (no abs,y form on 6502)
+        // Indexed memory dec: native `dec {b},x` only (no abs,y form on 6502)
         if (target instanceof Addr.AbsIdxX a) return AsmLines.of("dec {" + a.binding() + "},x");
         return AsmLines.of("dec " + fmtAddr(target));
     }
 
     // =========================================================================
-    // Phase 7: pointer-prep composite lowering
+    // Pointer-prep composite lowering
     // =========================================================================
 
     /**
@@ -482,8 +482,8 @@ public class CpuTargetMos6502 implements CpuTarget {
     // =========================================================================
 
     /**
-     * Format a memory reference with byte offset — same contract as
-     * {@link dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator#memRef}.
+     * Format a memory reference with byte offset — same contract as the table
+     * generator's memory-reference formatter.
      */
     protected static String memRef(String binding, int offset) {
         if (offset == 0) return "{" + binding + "}";
