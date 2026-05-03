@@ -1,6 +1,11 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
+import dk.camelot64.kickc.fragment.microop.Addr;
+import dk.camelot64.kickc.fragment.microop.CpuTarget;
+import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -63,6 +68,49 @@ final class AsmFragmentMultiByteAssignmentGenerator {
         String srcName = src.getName();
         if (isByteVar(dstName) && isByteVar(srcName)) return null;
         return generateMultiByteAssignment(assignment, targetCpu);
+    }
+
+    /** Multi-byte assignment lowering via micro-op IR (Stage M2 path). */
+    static String generateMultiByteAssignBodyViaOps(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth,
+            CpuTarget cpuTarget) {
+
+        int copyWidth = Math.min(dstWidth, srcWidth);
+        MicroOpSequence.Builder b = MicroOpSequence.builder();
+
+        for (int i = 0; i < copyWidth; i++) {
+            MicroOp load = buildMultiByteLoadOp(srcLoc, srcBinding, i);
+            MicroOp store = buildMultiByteStoreOp(dstLoc, dstBinding, i);
+            if (load == null || store == null) return null;
+            b.add(load).add(store);
+        }
+
+        if (dstWidth > srcWidth) {
+            boolean dstIsZp = dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE;
+            b.add(new MicroOp.ZeroFillRun(dstBinding, dstIsZp, copyWidth, dstWidth - copyWidth));
+        }
+
+        return cpuTarget.lowerAll(b.build()).toAsmBody();
+    }
+
+    private static MicroOp buildMultiByteLoadOp(
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding, int byteIndex) {
+        switch (srcLoc) {
+            case MEMORY:   return new MicroOp.Load(RegisterId.A, Addr.absOff(srcBinding, byteIndex));
+            case ZEROPAGE: return new MicroOp.Load(RegisterId.A, Addr.zpOff(srcBinding, byteIndex));
+            case CONSTANT: return new MicroOp.LoadImm(RegisterId.A, constByteImm(srcBinding, byteIndex));
+            default:       return null;
+        }
+    }
+
+    private static MicroOp buildMultiByteStoreOp(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding, int byteIndex) {
+        switch (dstLoc) {
+            case MEMORY:   return new MicroOp.Store(RegisterId.A, Addr.absOff(dstBinding, byteIndex));
+            case ZEROPAGE: return new MicroOp.Store(RegisterId.A, Addr.zpOff(dstBinding, byteIndex));
+            default:       return null;
+        }
     }
 }
 

@@ -178,7 +178,7 @@ public class AsmFragmentTableGenerator {
 
         String body;
         // Stage M2 Phase 5a: micro-op path â€” wdc65c02 uses STZ for zero-extend tails
-        body = generateMultiByteAssignBodyViaOps(
+        body = AsmFragmentMultiByteAssignmentGenerator.generateMultiByteAssignBodyViaOps(
                 dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth,
                 CpuTargetRegistry.of(targetCpu));
         if (body == null) return null;
@@ -2602,29 +2602,6 @@ public class AsmFragmentTableGenerator {
         }
     }
 
-    /** Multi-byte assignment lowering via micro-op IR (Stage M2 path). */
-    static String generateMultiByteAssignBodyViaOps(
-            AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
-            AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth,
-            CpuTarget cpuTarget) {
-
-        int copyWidth = Math.min(dstWidth, srcWidth);
-        MicroOpSequence.Builder b = MicroOpSequence.builder();
-
-        for (int i = 0; i < copyWidth; i++) {
-            MicroOp load = buildMultiByteLoadOp(srcLoc, srcBinding, i);
-            MicroOp store = buildMultiByteStoreOp(dstLoc, dstBinding, i);
-            if (load == null || store == null) return null;
-            b.add(load).add(store);
-        }
-
-        if (dstWidth > srcWidth) {
-            boolean dstIsZp = dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE;
-            b.add(new MicroOp.ZeroFillRun(dstBinding, dstIsZp, copyWidth, dstWidth - copyWidth));
-        }
-
-        return cpuTarget.lowerAll(b.build()).toAsmBody();
-    }
 
     private static MicroOp buildMultiByteLoadOp(
             AsmFragmentGeneratorLocation srcLoc, String srcBinding, int byteIndex) {

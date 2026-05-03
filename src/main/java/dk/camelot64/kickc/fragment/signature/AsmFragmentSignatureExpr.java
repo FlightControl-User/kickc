@@ -20,14 +20,125 @@ public interface AsmFragmentSignatureExpr {
      */
     String getName();
 
+    /** Accept a visitor. */
+    <T> T accept(Visitor<T> visitor);
+
+    /** Visitor for all expression node shapes. */
+    interface Visitor<T> {
+        T visitBinary(Binary expr);
+
+        T visitDerefIdx(DerefIdx expr);
+
+        T visitDerefSimple(DerefSimple expr);
+
+        T visitMakelong4(Makelong4 expr);
+
+        T visitMemcpy(Memcpy expr);
+
+        T visitMemset(Memset expr);
+
+        T visitNumber(Number expr);
+
+        T visitStackIdx(StackIdx expr);
+
+        T visitStackPull(StackPull expr);
+
+        T visitStackPullPadding(StackPullPadding expr);
+
+        T visitStackPush(StackPush expr);
+
+        T visitStackPushPadding(StackPushPadding expr);
+
+        T visitUnary(Unary expr);
+
+        T visitVariable(Variable expr);
+    }
+
+    /** Default visitor implementation returning defaultVisit() for every node. */
+    abstract class BaseVisitor<T> implements Visitor<T> {
+        protected T defaultVisit(AsmFragmentSignatureExpr expr) {
+            return null;
+        }
+
+        @Override
+        public T visitBinary(Binary expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitDerefIdx(DerefIdx expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitDerefSimple(DerefSimple expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitMakelong4(Makelong4 expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitMemcpy(Memcpy expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitMemset(Memset expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitNumber(Number expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitStackIdx(StackIdx expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitStackPull(StackPull expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitStackPullPadding(StackPullPadding expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitStackPush(StackPush expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitStackPushPadding(StackPushPadding expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitUnary(Unary expr) {
+            return defaultVisit(expr);
+        }
+
+        @Override
+        public T visitVariable(Variable expr) {
+            return defaultVisit(expr);
+        }
+    }
+
     /**
      * A binary expression that is part of an ASM fragment signature.
      */
     class Binary implements AsmFragmentSignatureExpr {
 
-        final private OperatorBinary operator;
-        final private AsmFragmentSignatureExpr left;
-        final private AsmFragmentSignatureExpr right;
+        private final OperatorBinary operator;
+        private final AsmFragmentSignatureExpr left;
+        private final AsmFragmentSignatureExpr right;
 
         public Binary(OperatorBinary operator, AsmFragmentSignatureExpr left, AsmFragmentSignatureExpr right) {
             this.operator = operator;
@@ -63,8 +174,8 @@ public interface AsmFragmentSignatureExpr {
      */
     class DerefIdx implements AsmFragmentSignatureExpr {
 
-        final private AsmFragmentSignatureExpr pointer;
-        final private AsmFragmentSignatureExpr index;
+        private final AsmFragmentSignatureExpr pointer;
+        private final AsmFragmentSignatureExpr index;
 
         public DerefIdx(AsmFragmentSignatureExpr pointer, AsmFragmentSignatureExpr index) {
             this.pointer = pointer;
@@ -84,10 +195,9 @@ public interface AsmFragmentSignatureExpr {
             final boolean pointerHasDeref = hasDeref(pointer);
             final boolean indexHasDeref = hasDeref(index);
 
-            return
-                    (pointerHasDeref ? "(" : "") + pointer.getName() + (pointerHasDeref ? ")" : "")
-                            + "_derefidx_"
-                            + (indexHasDeref ? "(" : "") + index.getName() + (indexHasDeref ? ")" : "");
+            return (pointerHasDeref ? "(" : "") + pointer.getName() + (pointerHasDeref ? ")" : "")
+                    + "_derefidx_"
+                    + (indexHasDeref ? "(" : "") + index.getName() + (indexHasDeref ? ")" : "");
         }
 
         @Override
@@ -101,7 +211,7 @@ public interface AsmFragmentSignatureExpr {
      */
     class DerefSimple implements AsmFragmentSignatureExpr {
 
-        final private AsmFragmentSignatureExpr pointer;
+        private final AsmFragmentSignatureExpr pointer;
 
         public DerefSimple(AsmFragmentSignatureExpr pointer) {
             this.pointer = pointer;
@@ -114,10 +224,9 @@ public interface AsmFragmentSignatureExpr {
         @Override
         public String getName() {
             if (hasDeref(pointer)) {
-                return "_deref_" + "(" + pointer.getName() + ")";
-            } else {
-                return "_deref_" + pointer.getName();
+                return "_deref_(" + pointer.getName() + ")";
             }
+            return "_deref_" + pointer.getName();
         }
 
         @Override
@@ -131,13 +240,36 @@ public interface AsmFragmentSignatureExpr {
      */
     class Makelong4 implements AsmFragmentSignatureExpr {
 
-        final private AsmFragmentSignatureExpr byte0;
-        final private AsmFragmentSignatureExpr byte1;
-        final private AsmFragmentSignatureExpr byte2;
-        final private AsmFragmentSignatureExpr byte3;
+        private final AsmFragmentSignatureExpr byte0;
+        private final AsmFragmentSignatureExpr byte1;
+        private final AsmFragmentSignatureExpr byte2;
+        private final AsmFragmentSignatureExpr byte3;
 
+        public Makelong4(
+                AsmFragmentSignatureExpr byte0,
+                AsmFragmentSignatureExpr byte1,
+                AsmFragmentSignatureExpr byte2,
+                AsmFragmentSignatureExpr byte3) {
+            this.byte0 = byte0;
+            this.byte1 = byte1;
             this.byte2 = byte2;
             this.byte3 = byte3;
+        }
+
+        public AsmFragmentSignatureExpr getByte0() {
+            return byte0;
+        }
+
+        public AsmFragmentSignatureExpr getByte1() {
+            return byte1;
+        }
+
+        public AsmFragmentSignatureExpr getByte2() {
+            return byte2;
+        }
+
+        public AsmFragmentSignatureExpr getByte3() {
+            return byte3;
         }
 
         @Override
@@ -156,16 +288,24 @@ public interface AsmFragmentSignatureExpr {
     }
 
     /**
-     * Memcpy copies a number of bytes in memory
+     * Memcpy copies a number of bytes in memory.
      */
     class Memcpy implements AsmFragmentSignatureExpr {
 
-        final private AsmFragmentSignatureExpr source;
-        final private AsmFragmentSignatureExpr size;
+        private final AsmFragmentSignatureExpr source;
+        private final AsmFragmentSignatureExpr size;
 
         public Memcpy(AsmFragmentSignatureExpr source, AsmFragmentSignatureExpr size) {
             this.source = source;
             this.size = size;
+        }
+
+        public AsmFragmentSignatureExpr getSource() {
+            return source;
+        }
+
+        public AsmFragmentSignatureExpr getSize() {
+            return size;
         }
 
         @Override
@@ -180,12 +320,22 @@ public interface AsmFragmentSignatureExpr {
     }
 
     /**
-     * Memset zero-fills a number of bytes in memory
+     * Memset zero-fills a number of bytes in memory.
      */
     class Memset implements AsmFragmentSignatureExpr {
 
-        final private AsmFragmentSignatureExpr size;
+        private final AsmFragmentSignatureExpr size;
 
+        public Memset(AsmFragmentSignatureExpr size) {
+            this.size = size;
+        }
+
+        public AsmFragmentSignatureExpr getSize() {
+            return size;
+        }
+
+        @Override
+        public String getName() {
             return "_memset_" + size.getName();
         }
 
@@ -197,17 +347,18 @@ public interface AsmFragmentSignatureExpr {
 
     /**
      * A very small constant number (eg. 0, 1, 2, ...).
-     * USed for optimizing fragments for very small constant numbers.
+     * Used for optimizing fragments for very small constant numbers.
      */
     class Number implements AsmFragmentSignatureExpr {
 
-        /**
-         * The number
-         */
-        final private ConstantInteger number;
+        private final ConstantInteger number;
 
         public Number(ConstantInteger number) {
             this.number = number;
+        }
+
+        public ConstantInteger getNumber() {
+            return number;
         }
 
         @Override
@@ -221,14 +372,14 @@ public interface AsmFragmentSignatureExpr {
         }
     }
 
-        /**
-         * If the type is a struct this holds the size fo the struct. Otherwise null.
-         */
-        final private AsmFragmentSignatureExpr structTypeSize;
-        /**
-         * The byte offset on the stack where the value is placed.
-         */
-        final private AsmFragmentSignatureExpr offset;
+    /** Stack index access. */
+    class StackIdx implements AsmFragmentSignatureExpr {
+
+        private final SymbolType type;
+        /** If the type is a struct this holds the struct byte size; otherwise null. */
+        private final AsmFragmentSignatureExpr structTypeSize;
+        /** The byte offset on the stack where the value is placed. */
+        private final AsmFragmentSignatureExpr offset;
 
         public StackIdx(SymbolType type, AsmFragmentSignatureExpr structTypeSize, AsmFragmentSignatureExpr offset) {
             this.type = type;
@@ -236,40 +387,71 @@ public interface AsmFragmentSignatureExpr {
             this.offset = offset;
         }
 
+        public SymbolType getType() {
+            return type;
+        }
+
+        public AsmFragmentSignatureExpr getStructTypeSize() {
+            return structTypeSize;
+        }
+
+        public AsmFragmentSignatureExpr getOffset() {
+            return offset;
+        }
+
         @Override
         public String getName() {
             String typeShortName;
-            if(type instanceof SymbolTypeStruct) {
+            if (type instanceof SymbolTypeStruct) {
                 typeShortName = "struct";
             } else {
-              typeShortName = Operators.getCastUnary(type).getAsmOperator().replace("_", "");
-            }             
+                typeShortName = Operators.getCastUnary(type).getAsmOperator().replace("_", "");
+            }
             String structTypeSizeName = "";
-            if (this.structTypeSize != null)
+            if (this.structTypeSize != null) {
                 structTypeSizeName = "_" + this.structTypeSize.getName();
+            }
+            return "_stackidx" + typeShortName + structTypeSizeName + "_" + offset.getName();
+        }
+
+        @Override
+        public <T> T accept(Visitor<T> visitor) {
             return visitor.visitStackIdx(this);
         }
     }
 
     class StackPull implements AsmFragmentSignatureExpr {
 
-        /**
-         * The type of value to pull from the stack.
-         */
-        final private SymbolType type;
-        /**
-         * If the type is a struct this holds the size fo the struct. Otherwise null.
-         */
-        final private AsmFragmentSignatureExpr structTypeSize;
+        /** The type of value to pull from the stack. */
+        private final SymbolType type;
+        /** If the type is a struct this holds the struct byte size; otherwise null. */
+        private final AsmFragmentSignatureExpr structTypeSize;
 
         public StackPull(SymbolType type, AsmFragmentSignatureExpr structTypeSize) {
             this.type = type;
             this.structTypeSize = structTypeSize;
         }
 
+        public SymbolType getType() {
+            return type;
+        }
+
+        public AsmFragmentSignatureExpr getStructTypeSize() {
+            return structTypeSize;
+        }
+
         @Override
         public String getName() {
+            String typeShortName;
+            if (type instanceof SymbolTypeStruct) {
+                typeShortName = "struct";
+            } else {
+                typeShortName = Operators.getCastUnary(type).getAsmOperator().replace("_", "");
+            }
+            String structTypeSizeName = "";
+            if (this.structTypeSize != null) {
                 structTypeSizeName = this.structTypeSize.getName() + "_";
+            }
             return "_stackpull" + typeShortName + "_" + structTypeSizeName;
         }
 
@@ -281,12 +463,20 @@ public interface AsmFragmentSignatureExpr {
 
     class StackPullPadding implements AsmFragmentSignatureExpr {
 
-        /**
-         * The number of padding bytes to pull.
-         */
-        final private ConstantInteger bytes;
+        /** The number of padding bytes to pull. */
+        private final ConstantInteger bytes;
 
         public StackPullPadding(ConstantInteger bytes) {
+            this.bytes = bytes;
+        }
+
+        public ConstantInteger getBytes() {
+            return bytes;
+        }
+
+        @Override
+        public String getName() {
+            return "_stackpullpadding_" + bytes;
         }
 
         @Override
@@ -297,20 +487,36 @@ public interface AsmFragmentSignatureExpr {
 
     class StackPush implements AsmFragmentSignatureExpr {
 
-        /**
-         * The type of value to push onto the stack.
-         */
-        final private SymbolType type;
-        /**
-         * If the type is a struct this holds the size fo the struct. Otherwise null.
-         */
-        final private AsmFragmentSignatureExpr structTypeSize;
+        /** The type of value to push onto the stack. */
+        private final SymbolType type;
+        /** If the type is a struct this holds the struct byte size; otherwise null. */
+        private final AsmFragmentSignatureExpr structTypeSize;
 
         public StackPush(SymbolType type, AsmFragmentSignatureExpr structTypeSize) {
             this.type = type;
+            this.structTypeSize = structTypeSize;
+        }
+
+        public SymbolType getType() {
+            return type;
+        }
+
+        public AsmFragmentSignatureExpr getStructTypeSize() {
+            return structTypeSize;
+        }
+
+        @Override
+        public String getName() {
+            String typeShortName;
+            if (type instanceof SymbolTypeStruct) {
+                typeShortName = "struct";
+            } else {
+                typeShortName = Operators.getCastUnary(type).getAsmOperator().replace("_", "");
+            }
             String structTypeSizeName = "";
-            if (this.structTypeSize != null)
+            if (this.structTypeSize != null) {
                 structTypeSizeName = this.structTypeSize.getName() + "_";
+            }
             return "_stackpush" + typeShortName + "_" + structTypeSizeName;
         }
 
@@ -322,18 +528,20 @@ public interface AsmFragmentSignatureExpr {
 
     class StackPushPadding implements AsmFragmentSignatureExpr {
 
-        /**
-         * The number of padding bytes to push.
-         */
-        final private ConstantInteger bytes;
+        /** The number of padding bytes to push. */
+        private final ConstantInteger bytes;
 
         public StackPushPadding(ConstantInteger bytes) {
             this.bytes = bytes;
         }
 
+        public ConstantInteger getBytes() {
+            return bytes;
+        }
+
         @Override
         public String getName() {
-            return "_stackpushpadding_" + bytes.toString();
+            return "_stackpushpadding_" + bytes;
         }
 
         @Override
@@ -343,12 +551,12 @@ public interface AsmFragmentSignatureExpr {
     }
 
     /**
-     * An unary expression that is part of an ASM fragment signature.
+     * A unary expression that is part of an ASM fragment signature.
      */
     class Unary implements AsmFragmentSignatureExpr {
 
-        final private OperatorUnary operator;
-        final private AsmFragmentSignatureExpr operand;
+        private final OperatorUnary operator;
+        private final AsmFragmentSignatureExpr operand;
 
         public Unary(OperatorUnary operator, AsmFragmentSignatureExpr operand) {
             this.operator = operator;
@@ -360,6 +568,12 @@ public interface AsmFragmentSignatureExpr {
         }
 
         public AsmFragmentSignatureExpr getOperand() {
+            return operand;
+        }
+
+        @Override
+        public String getName() {
+            return operator.getAsmOperator() + operand.getName();
         }
 
         @Override
@@ -377,36 +591,41 @@ public interface AsmFragmentSignatureExpr {
      */
     class Variable implements AsmFragmentSignatureExpr {
 
-        /**
-         * The name of the fragment value. Eg. <code>pbuz1</code>.
-         */
-        final private String name;
-        /**
-         * The type of the fragment value. Eg. <code>uint8_t * __zp</code>
-         */
-        final private SymbolType type;
+        /** The name of the fragment value. Eg. <code>pbuz1</code>. */
+        private final String name;
+        /** The type of the fragment value. Eg. <code>uint8_t * __zp</code>. */
+        private final SymbolType type;
 
         public Variable(String name, SymbolType type) {
             this.name = name;
             this.type = type;
         }
 
+        @Override
         public String getName() {
             return name;
         }
 
+        public SymbolType getType() {
+            return type;
+        }
+
+        @Override
+        public <T> T accept(Visitor<T> visitor) {
+            return visitor.visitVariable(this);
         }
     }
 
     /**
-     * Detect if an expression has a deref
+     * Detect if an expression has a deref.
      *
      * @param pointer The expression
      * @return true if the expression has a deref
      */
     static boolean hasDeref(AsmFragmentSignatureExpr pointer) {
-        if (pointer instanceof DerefSimple)
-        if (pointer == null) return false;
+        if (pointer == null) {
+            return false;
+        }
         return pointer.accept(HAS_DEREF_VISITOR);
     }
 
@@ -417,27 +636,25 @@ public interface AsmFragmentSignatureExpr {
         }
 
         @Override
+        public Boolean visitDerefIdx(DerefIdx expr) {
             return true;
-        else if (pointer instanceof DerefIdx)
         }
 
         @Override
         public Boolean visitDerefSimple(DerefSimple expr) {
             return true;
-        else if (pointer instanceof Unary)
-            return hasDeref(((Unary) pointer).getOperand());
-        else if (pointer instanceof Binary) {
-            return hasDeref(((Binary) pointer).getLeft()) || hasDeref(((Binary) pointer).getRight());
-        } else
-            return false;
-    }
         }
 
         @Override
         public Boolean visitUnary(Unary expr) {
             return hasDeref(expr.getOperand());
         }
+
+        @Override
+        public Boolean visitBinary(Binary expr) {
+            return hasDeref(expr.getLeft()) || hasDeref(expr.getRight());
+        }
     };
-
-
 }
+
+
