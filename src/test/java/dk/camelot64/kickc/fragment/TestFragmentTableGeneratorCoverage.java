@@ -12,8 +12,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * Ground-truth coverage enumeration. For every {@code .asm} fragment under
@@ -40,7 +42,7 @@ public class TestFragmentTableGeneratorCoverage {
             List<Path> asmFiles = walk
                     .filter(p -> p.toString().endsWith(".asm"))
                     .sorted()
-                    .collect(Collectors.toList());
+                    .toList();
 
             for (Path asm : asmFiles) {
                 String dir = asm.getParent().getFileName().toString();
@@ -96,6 +98,50 @@ public class TestFragmentTableGeneratorCoverage {
         System.out.println("  NULL (gen returns null):" + nul);
         System.out.println("  PARSE_ERROR:            " + err);
         System.out.println("Wrote: " + OUT_CSV.toAbsolutePath());
+    }
+
+    @Test
+    public void sharedSequenceMotif_signaturesRemainByteExact() {
+        assertByteExact("vbuaa=vbuaa_minus_vbuxx");
+        assertByteExact("vbuaa=pbuc1_derefidx_vbuyy");
+        assertByteExact("vbuaa_lt_pbuc1_derefidx_vbuyy_then_la1");
+        assertByteExact("vbuaa_ge_0_then_la1");
+    }
+
+    @Test
+    public void qPointerAndNestedDeref_signaturesMustGenerate() {
+        assertGenerated("(_deref_qbuc1)_derefidx_vbuyy=vbuaa");
+        assertGenerated("(_deref_qbuz1)_derefidx_vbum2=(_deref_qbuz1)_derefidx_vbum2_bor_pbuc1_derefidx_vbuxx");
+        assertGenerated("(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbum2");
+        assertGenerated("(_deref_qbuz1)_derefidx_vbuxx=(_deref_qbuz1)_derefidx_vbuxx_bor_pbuc1_derefidx_vbuyy");
+        assertGenerated("(_deref_qwuc1)_derefidx_vbuyy=vwuc2");
+        assertGenerated("(_deref_qwuc1)_derefidx_vbuyy=vwum1");
+        assertGenerated("(qbuc1_derefidx_vbuxx)_derefidx_vbuc2=vbuaa");
+        assertGenerated("(qbuc1_derefidx_vbuyy)_derefidx_(pbuc2_derefidx_vbuxx)=vbuz1");
+        assertGenerated("(qwuz1_derefidx_vbuyy)_derefidx_vbuc2=pwuz1_derefidx_vbuc2");
+    }
+
+    private static void assertByteExact(String signature) {
+        AsmFragmentSignature parsed = AsmFragmentSignature.parse(signature);
+        var template = AsmFragmentTableGenerator.generate(parsed, CPU);
+        assertNotNull(template, "table generator returned null for " + signature);
+        String generated = template.getBody();
+        String disk = FragmentTestHelper.loadFragmentBody(FragmentTestHelper.MOS6502_COMMON_DIR, signature);
+        assertNotNull(disk, "missing disk fragment for " + signature);
+        assertEquals(disk, generated, "byte-exact mismatch for " + signature);
+    }
+
+    private static void assertGenerated(String signature) {
+        AsmFragmentSignature parsed = AsmFragmentSignature.parse(signature);
+        assertNotNull(parsed, "signature parse failed for " + signature);
+        var template = AsmFragmentTableGenerator.generate(parsed, CPU);
+
+        System.out.println("=== FRAGMENT SIGNATURE ===");
+        System.out.println(signature);
+        System.out.println("=== GENERATED FRAGMENT ===");
+        System.out.println(template == null ? "<null>" : template.getBody());
+
+        assertNotNull(template, "table generator returned null for " + signature);
     }
 
     private static String escapeCsv(String s) {

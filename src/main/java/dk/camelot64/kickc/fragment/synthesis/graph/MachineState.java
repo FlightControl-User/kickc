@@ -2,7 +2,6 @@ package dk.camelot64.kickc.fragment.synthesis.graph;
 
 import java.util.Collections;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -21,6 +20,24 @@ import java.util.Objects;
  */
 public final class MachineState {
 
+    /**
+     * Abstract name for the first zero-page scratch byte slot.
+     * Used as a named binding in {@link MachineState} so the A* solver can treat
+     * scratch ZP storage as a normal memory binding — enabling it to discover
+     * pointer-copy-to-scratch patterns without hand-written preambles.
+     */
+    public static final String SCRATCH_0 = "$s0";
+
+    /**
+     * Abstract name for the second zero-page scratch byte slot (high byte of a pointer).
+     */
+    public static final String SCRATCH_1 = "$s1";
+
+    /**
+     * Abstract name for the third zero-page scratch byte slot (e.g. saved Y register).
+     */
+    public static final String SCRATCH_2 = "$s2";
+
     private final Map<ResourceNode, ValueSlot> registers;
     private final Map<String, ValueSlot> memSlots;
     private final CarryState carry;
@@ -37,9 +54,13 @@ public final class MachineState {
     // Factory
     // ------------------------------------------------------------------
 
-    /** Creates an empty state: all registers unknown, carry unknown. */
+    /** Creates an empty state: all registers unknown, carry unknown, and scratch slots pre-seeded. */
     public static MachineState empty() {
-        return new MachineState(new EnumMap<>(ResourceNode.class), new LinkedHashMap<>(), CarryState.UNKNOWN);
+        LinkedHashMap<String, ValueSlot> mem = new LinkedHashMap<>();
+        mem.put(SCRATCH_0, ValueSlot.UNKNOWN);
+        mem.put(SCRATCH_1, ValueSlot.UNKNOWN);
+        mem.put(SCRATCH_2, ValueSlot.UNKNOWN);
+        return new MachineState(new EnumMap<>(ResourceNode.class), mem, CarryState.UNKNOWN);
     }
 
     // ------------------------------------------------------------------
@@ -66,6 +87,63 @@ public final class MachineState {
         return carry;
     }
 
+    /**
+     * Returns {@code true} if any value currently tracked in this state (registers or memory slots)
+     * contains a {@link ValueSlot.Shifted} node with the given {@code op} and exactly {@code operand}
+     * as its inner operand — regardless of the shift count.
+     *
+     * <p>Used by shift-edge preconditions to enforce a <em>relevance filter</em> analogous to the
+     * one on indexed-load edges: a shift edge is only fired when the goal actually needs a
+     * {@code Shifted(op, k, operand)} value, preventing A* from exploring unbounded shift chains
+     * on operands that can never satisfy the goal.
+     */
+    public boolean containsMatchingShifted(ShiftOp op, ValueSlot operand) {
+        for (ValueSlot v : registers.values()) {
+            if (containsMatchingShiftedSubterm(op, operand, v)) return true;
+        }
+        for (ValueSlot v : memSlots.values()) {
+            if (containsMatchingShiftedSubterm(op, operand, v)) return true;
+        }
+        return false;
+    }
+
+    /** Recursive helper for {@link #containsMatchingShifted}. */
+    private static boolean containsMatchingShiftedSubterm(ShiftOp op, ValueSlot operand, ValueSlot tree) {
+        if (tree instanceof ValueSlot.Shifted s && s.op() == op && s.operand().equals(operand))
+            return true;
+        if (tree instanceof ValueSlot.Result r)
+            return containsMatchingShiftedSubterm(op, operand, r.left())
+                    || containsMatchingShiftedSubterm(op, operand, r.right());
+        if (tree instanceof ValueSlot.Shifted s)          // different op or different operand — recurse
+            return containsMatchingShiftedSubterm(op, operand, s.operand());
+        if (tree instanceof ValueSlot.IndexedLoad il)
+            return containsMatchingShiftedSubterm(op, operand, il.ptr())
+                    || containsMatchingShiftedSubterm(op, operand, il.idx());
+        if (tree instanceof ValueSlot.DerefLoad dl)
+            return containsMatchingShiftedSubterm(op, operand, dl.ptr());
+        if (tree instanceof ValueSlot.ByteOf bo)
+            return containsMatchingShiftedSubterm(op, operand, bo.operand());
+        return false;
+    }
+
+    /**
+     * Returns {@code true} if {@code candidate} appears as a sub-term inside any value currently
+     * tracked in this state (registers or memory slots).
+     *
+     * <p>Used by indexed-load edge preconditions to enforce a <em>relevance filter</em>: an
+     * indexed-load edge is only fired when the {@link ValueSlot.IndexedLoad} value it would produce
+     * is actually needed somewhere in the goal state — preventing infinite nesting of load values.
+     */
+    public boolean containsSubterm(ValueSlot candidate) {
+        for (ValueSlot v : registers.values()) {
+            if (ValueSlot.isSubterm(candidate, v)) return true;
+        }
+        for (ValueSlot v : memSlots.values()) {
+            if (ValueSlot.isSubterm(candidate, v)) return true;
+        }
+        return false;
+    }
+
     // ------------------------------------------------------------------
     // Derived states
     // ------------------------------------------------------------------
@@ -90,7 +168,12 @@ public final class MachineState {
     public MachineState withMem(String binding, ValueSlot value) {
         Map<String, ValueSlot> next = new LinkedHashMap<>(memSlots);
         if (value instanceof ValueSlot.Unknown) {
-            next.remove(binding);
+            // Keep canonical scratch bindings present even when unknown.
+            if (SCRATCH_0.equals(binding) || SCRATCH_1.equals(binding) || SCRATCH_2.equals(binding)) {
+                next.put(binding, ValueSlot.UNKNOWN);
+            } else {
+                next.remove(binding);
+            }
         } else {
             next.put(binding, value);
         }
@@ -160,5 +243,3 @@ public final class MachineState {
         return "MachineState{regs=" + registers + ", mem=" + memSlots + ", carry=" + carry + "}";
     }
 }
-
-

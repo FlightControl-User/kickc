@@ -4,7 +4,9 @@ import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.model.TargetCpu;
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -23,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-PHASES] byte assignment / data movement and [FRAG-VALIDATION].
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorByteAssign {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;
@@ -82,6 +85,27 @@ public class TestFragmentTableGeneratorByteAssign {
     @Test
     public void testRegAFromMem() {
         assertGenerates("vbuaa=vbum1", "lda {m1}");
+    }
+
+    @Test
+    public void testRegAFromIdxConstX() {
+        assertGenerates("vbuaa=pbuc1_derefidx_vbuxx", "lda {c1},x");
+    }
+
+    @Test
+    public void testRegAFromDerefZp() {
+        assertGenerates("vbuaa=_deref_pbuz1", "ldy #0\nlda ({z1}),y");
+    }
+
+    @Test
+    public void testRegAFromDerefMem() {
+        assertGenerates("vbuaa=_deref_pbum1", "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nlda ($fe),y");
+    }
+
+    @Test
+    public void testMemFromDerefMemY() {
+        assertGenerates("vbum2=pbum1_derefidx_vbuyy",
+                "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nlda ($fe),y\nsta {m2}");
     }
 
     @Test

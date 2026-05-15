@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.model.TargetCpu;
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -19,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-MULTIBYTE-TABLES] and [FRAG-VALIDATION].
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorWord {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;

@@ -95,6 +95,10 @@ class TestMicroOpByteCompare {
 
     @Test void unsigned_cpx_lt_const() { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT, makeVar("vbuc1"), "cpx #{c1}\nbcc {la1}"); }
     @Test void unsigned_cpy_eq_mem()   { assertAllCpus(false, REG_Y, "vbuyy", AsmFragmentGeneratorCompareBranch.EQ, makeVar("vbum1"), "cpy {m1}\nbeq {la1}"); }
+    @Test void unsigned_cpx_lt_a_uses_scratch_motif() {
+        assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT,
+                makeVar("vbuaa"), "sta $ff\ncpx $ff\nbcc {la1}");
+    }
 
     @Test void mem_left_eq_zero()   { assertAllCpus(false, MEMORY,   "vbum1", AsmFragmentGeneratorCompareBranch.EQ,  makeZero(), "lda {m1}\nbeq {la1}"); }
     @Test void mem_left_neq_zero()  { assertAllCpus(false, MEMORY,   "vbum1", AsmFragmentGeneratorCompareBranch.NEQ, makeZero(), "lda {m1}\nbne {la1}"); }

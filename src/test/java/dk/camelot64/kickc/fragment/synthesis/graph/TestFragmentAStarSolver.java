@@ -10,8 +10,10 @@ import dk.camelot64.kickc.fragment.microop.RegisterId;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 
 /**
  * Tests for {@link FragmentAStarSolver} covering byte assignment / data movement and byte-ALU
@@ -114,6 +116,51 @@ public class TestFragmentAStarSolver {
         FragmentSolution sol = new FragmentAStarSolver().solve(goal);
         assertNotNull(sol);
         assertOps(sol, new MicroOp.RawAsm("taz"));
+    }
+
+    @Test
+    public void byteAssign_a_from_idxConstY_usesLdaAbsY() {
+        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindIdxConstY("c1"), ResourceNode.A, null);
+        assertNotNull(sol);
+        assertOps(sol, new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY("c1")));
+    }
+
+    @Test
+    public void byteAssign_x_from_idxConstY_usesLdxAbsY() {
+        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindIdxConstY("c1"), ResourceNode.X, null);
+        assertNotNull(sol);
+        assertOps(sol, new MicroOp.Load(RegisterId.X, new Addr.AbsIdxY("c1")));
+    }
+
+    @Test
+    public void byteAssign_y_from_idxConstX_usesLdyAbsX() {
+        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindIdxConstX("c1"), ResourceNode.Y, null);
+        assertNotNull(sol);
+        assertOps(sol, new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxX("c1")));
+    }
+
+    @Test
+    public void byteAssign_a_from_derefZp_insertsLdy0ThenLdaIndirectY() {
+        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindDerefZp("z1"), ResourceNode.A, null);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.LoadImm(RegisterId.Y, "#0"),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")));
+    }
+
+    @Test
+    public void byteAssign_mem_from_derefMemY_loadsViaAThenStores() {
+        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindDerefMemY("m1"), ResourceNode.M, "m2");
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.RawAsm("sty $fd"),
+                new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
+                new MicroOp.RawAsm("sty $fe"),
+                new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
+                new MicroOp.RawAsm("sty $ff"),
+                new MicroOp.RawAsm("ldy $fd"),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")),
+                new MicroOp.Store(RegisterId.A, Addr.abs("m2")));
     }
 
     // ===========================================================================
@@ -391,6 +438,13 @@ public class TestFragmentAStarSolver {
         return new FragmentAStarSolver(new FragmentEdgeProvider(), policy).solve(goal);
     }
 
+    private static FragmentSolution solveAssignSpecial(String encodedBinding, ResourceNode dst, String dstBinding) {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAssign(ResourceNode.M, encodedBinding, dst, dstBinding,
+                resources, Cpu6502Official.INSTANCE);
+        return new FragmentAStarSolver().solve(goal);
+    }
+
     private static FragmentSolution solveAlu(
             AluOp op,
             ResourceNode leftNode, String leftBinding,
@@ -423,6 +477,27 @@ public class TestFragmentAStarSolver {
         for (int i = 0; i < expected.length; i++) {
             assertEquals(expected[i], ops.get(i), "op[" + i + "] mismatch");
         }
+    }
+
+    private static FragmentSolution solveShift(
+            ResourceNode src, String srcBinding,
+            ShiftOp shiftOp, int count,
+            ResourceNode dst, String dstBinding) {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteShift(
+                src, srcBinding, shiftOp, count, dst, dstBinding,
+                resources, Cpu6502Official.INSTANCE);
+        return new FragmentAStarSolver().solve(goal);
+    }
+
+    private static FragmentSolution solveIndexedLoad(
+            ValueSlot goalValue, Map<String, Boolean> bindings,
+            boolean yIsSource, boolean xIsSource) {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteIndexedLoad(
+                goalValue, bindings, yIsSource, xIsSource,
+                ResourceNode.A, null, resources, Cpu6502Official.INSTANCE);
+        return new FragmentAStarSolver().solve(goal);
     }
 }
 

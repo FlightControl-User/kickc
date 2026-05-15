@@ -18,6 +18,7 @@ public sealed interface Addr
                 Addr.AbsIdxXOff, Addr.AbsIdxYOff,
                 Addr.ZpIndY, Addr.ZpInd,
                 Addr.ZpIndYLit,
+                Addr.ZpScratch, Addr.ZpScratchOff, Addr.ZpScratchIndIdx,
                 Addr.Acc {
 
     // -------------------------------------------------------------------------
@@ -77,6 +78,40 @@ public sealed interface Addr
      * No index register; requires WDC 65C02 or later.
      */
     record ZpInd(String binding) implements Addr {}
+
+    // -------------------------------------------------------------------------
+    // Scratch ZP slots — dynamically assigned per fragment path (see [FRAG-SCRATCH])
+    // -------------------------------------------------------------------------
+
+    /**
+     * A scratch ZP slot resolved at lowering time via {@link ScratchLayout}.
+     * <p>
+     * Carries an abstract {@link ScratchSlot} handle vended during edge generation.
+     * The concrete ZP address is NOT known at this point — it is assigned by
+     * {@link ScratchLayout} after the A* solver selects the optimal path.
+     * <p>
+     * {@link CpuTarget#lower} resolves this to the equivalent of {@link Addr.ZpIndYLit}
+     * with the actual address: {@code layout.addressOf(slot)}.
+     */
+    record ZpScratch(ScratchSlot slot) implements Addr {}
+
+    /**
+     * A scratch ZP slot with a byte offset, resolved at lowering time.
+     * <p>
+     * Used to address non-zero bytes within a multi-byte scratch region,
+     * e.g. the high byte ({@code offset=1}) of a 2-byte pointer slot.
+     * {@code offset} must be &gt;= 0 and &lt; {@code slot.byteSize()}.
+     */
+    record ZpScratchOff(ScratchSlot slot, int offset) implements Addr {}
+
+    /**
+     * Scratch ZP slot indirect post-indexed — emits <code>($addr),reg</code>
+     * where {@code $addr} is resolved from the slot at lowering time.
+     * <p>
+     * Used together with {@link ZpScratch} for the {@code (zp),y} deref idiom after
+     * a pointer has been copied into the scratch slot.
+     */
+    record ZpScratchIndIdx(ScratchSlot slot, RegisterId reg) implements Addr {}
 
     /**
      * Accumulator (implicit operand).

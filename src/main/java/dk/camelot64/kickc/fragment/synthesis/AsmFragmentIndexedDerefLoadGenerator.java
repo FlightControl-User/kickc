@@ -1,7 +1,6 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
-import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
 import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -22,32 +21,41 @@ final class AsmFragmentIndexedDerefLoadGenerator {
             String sigName,
             TargetCpu targetCpu) {
 
+        AsmFragmentSequencePlan nestedQLoad = AsmFragmentIndexedDerefOps.tryBuildNestedQByteLoadPlan(lValue, rValue);
+        if (nestedQLoad != null) return nestedQLoad.toTemplate(sigName, targetCpu);
+
         String dstName = lValue.getName();
         if (!isByteVar(dstName)) return null;
         AsmFragmentGeneratorLocation dstLoc = AsmFragmentGeneratorLocation.fromSignatureVar(dstName);
         if (dstLoc == null) return null;
 
-        ResolvedOperand src = resolveOperand(rValue);
+        var cpuTarget = dk.camelot64.kickc.fragment.microop.CpuTargetRegistry.of(targetCpu);
+        String graphBody = generateByteAssignBodyViaGraph(dstLoc, extractBinding(dstName), rValue, targetCpu, cpuTarget);
+        if (graphBody != null) return new AsmFragmentTemplate(sigName, graphBody, targetCpu);
+
+        AsmFragmentSemanticAccess src = resolveSemanticAccess(rValue);
         if (src == null) return null;
         if (!AsmFragmentIndexedDerefOps.isIndexedDerefLocation(src.location)
-                && src.location != AsmFragmentGeneratorLocation.MEMORY
-                && src.location != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+                && !src.isMemoryLike()) return null;
 
-        MicroOpSequence seq = buildByteAssignSequence(dstLoc, extractBinding(dstName),
-                src.location, src.binding);
-        if (seq == null) return null;
+        graphBody = generateByteAssignBodyViaGraph(dstLoc, extractBinding(dstName), src, targetCpu, cpuTarget);
+        if (graphBody != null) return new AsmFragmentTemplate(sigName, graphBody, targetCpu);
 
-        // Prepend preamble (e.g. TAY, LDY for indexed patterns).
-        if (!src.preamble.isEmpty()) {
+        MicroOpSequence seq;
+        if (AsmFragmentIndexedDerefOps.isIndexedDerefLocation(src.location) && !src.preamble.isEmpty()) {
+            MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src);
+            if (loadOps == null) return null;
             MicroOpSequence.Builder pb = MicroOpSequence.builder();
-            pb.addAll(src.preamble);
-            pb.addAll(seq);
+            pb.addAll(loadOps);
+            if (dstLoc == AsmFragmentGeneratorLocation.REG_X) pb.add(new dk.camelot64.kickc.fragment.microop.MicroOp.Transfer(dk.camelot64.kickc.fragment.microop.RegisterId.A, dk.camelot64.kickc.fragment.microop.RegisterId.X));
+            else if (dstLoc == AsmFragmentGeneratorLocation.REG_Y) pb.add(new dk.camelot64.kickc.fragment.microop.MicroOp.Transfer(dk.camelot64.kickc.fragment.microop.RegisterId.A, dk.camelot64.kickc.fragment.microop.RegisterId.Y));
             seq = pb.build();
+        } else {
+            seq = buildByteAssignSequence(dstLoc, extractBinding(dstName), src.location, src.binding);
+            if (seq == null) return null;
         }
 
-        String body = CpuTargetRegistry.of(targetCpu).lowerAll(seq).toAsmBody();
-        if (body == null) return null;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSequencePlan.of(seq).toTemplate(sigName, targetCpu);
     }
 }
 

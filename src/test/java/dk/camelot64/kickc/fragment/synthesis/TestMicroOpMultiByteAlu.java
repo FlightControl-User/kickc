@@ -18,8 +18,9 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Stage M2 — Phase 5b multi-byte ALU micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateMultiByteAluBodyViaOps} produces
- * byte-for-byte identical output to the legacy {@link AsmFragmentTableGenerator#generateMultiByteAluBody}
+ * Verifies that {@link AsmFragmentMultiByteAssignmentGenerator#generateMultiByteAluBodyViaOps} produces
+ * byte-for-byte identical output to the legacy ALU codegen path in
+ * {@link AsmFragmentMultiByteAssignmentGenerator#generateMultiByteAluAssignment}
  * for {@code mos6502} across every multi-byte ALU pattern.
  * <p>
  * In Stage M2 Phase 5b, no CPU-specific peepholes are applied:
@@ -225,7 +226,7 @@ class TestMicroOpMultiByteAlu {
             AsmFragmentGeneratorLocation leftLoc,  String leftBinding,
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
             int width, CpuTarget cpu) {
-        return AsmFragmentTableGenerator.generateMultiByteAluBodyViaOps(
+        return AsmFragmentMultiByteAssignmentGenerator.generateMultiByteAluBodyViaOps(
                 aluOp, dstLoc, dstBinding, leftLoc, leftBinding, rightLoc, rightBinding, width, cpu);
     }
 

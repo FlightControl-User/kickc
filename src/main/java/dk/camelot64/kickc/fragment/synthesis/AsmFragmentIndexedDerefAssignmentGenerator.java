@@ -23,6 +23,41 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
             AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue,
             String sigName, TargetCpu targetCpu) {
 
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQByteStorePlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildMixedNestedQByteStorePlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxByteStorePlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxWideStorePlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxByteRmwPlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedIndexedPointerByteStorePlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
+        {
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedIndexedPointerWideStorePlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+        }
+
         // -------- Special: pbuc1_derefidx_vbuaa = vbuaa  --> tax; sta {c1},x --
         // resolveOperand does not currently model ptr=CONSTANT & idx=REG_A.
         if (lValue instanceof AsmFragmentSignatureExpr.DerefIdx
@@ -39,27 +74,21 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 if (pLoc == AsmFragmentGeneratorLocation.CONSTANT
                         && iLoc == AsmFragmentGeneratorLocation.REG_A
                         && rLoc == AsmFragmentGeneratorLocation.REG_A) {
-                    java.util.List<MicroOp> out = new java.util.ArrayList<>();
-                    out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.X));
-                    out.add(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxX(extractBinding(ptrName))));
-                    return AsmFragmentIndexedDerefOps.emitIndexedDeref(out, sigName, targetCpu);
+                    var seq = dk.camelot64.kickc.fragment.microop.MicroOpSequence.builder()
+                            .add(new MicroOp.Transfer(RegisterId.A, RegisterId.X))
+                            .add(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxX(extractBinding(ptrName))))
+                            .build();
+                    return AsmFragmentSequencePlan.of(seq).toTemplate(sigName, targetCpu);
                 }
             }
-        }
-
-        // Item 2: pbum1_derefidx_vbuc1 = (vbuaa | pbum1_derefidx_vbuyy)
-        // (DEREF_MEM_C LHS - not modelled by resolveOperand).
-        {
-            AsmFragmentTemplate t = AsmFragmentIndexedDerefOps.tryGenerateMemPtrConstIdxStore(lValue, rValue, sigName, targetCpu);
-            if (t != null) return t;
         }
 
         // Item 1: cross-pointer mem-mem (DEREF_MEM_Y = DEREF_MEM_Y [op c]).
         // Slot policy is per-shape; assign-cross uses dst->$fc/src->$fe;
         // ALU-RMW uses dst->$fe/src->$fc.
         {
-            AsmFragmentTemplate t = AsmFragmentIndexedDerefOps.tryGenerateCrossMemMemY(lValue, rValue, sigName, targetCpu);
-            if (t != null) return t;
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildCrossMemMemYPlan(lValue, rValue);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
         }
 
         // -------- Special: pbuc1_derefidx_(pbuz1_derefidx_vbuc2) = rhs ----
@@ -69,12 +98,12 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         if (lValue instanceof AsmFragmentSignatureExpr.DerefIdx) {
             AsmFragmentSignatureExpr.DerefIdx outerDi = (AsmFragmentSignatureExpr.DerefIdx) lValue;
             if (outerDi.getIndex() instanceof AsmFragmentSignatureExpr.DerefIdx) {
-                AsmFragmentTemplate t = AsmFragmentIndexedDerefOps.tryGenerateComputedIdxStore(outerDi, rValue, sigName, targetCpu);
-                if (t != null) return t;
+                AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildComputedIdxStorePlan(outerDi, rValue);
+                if (plan != null) return plan.toTemplate(sigName, targetCpu);
             }
         }
 
-        ResolvedOperand dst = resolveOperand(lValue);
+        AsmFragmentSemanticAccess dst = resolveSemanticAccess(lValue);
         if (dst == null || !AsmFragmentIndexedDerefOps.isIndexedDerefLocation(dst.location) || dst.binding == null) return null;
 
         // -------- Assign-store: RHS is a simple variable -------------------
@@ -83,16 +112,19 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
             AsmFragmentGeneratorLocation rLoc = AsmFragmentGeneratorLocation.fromSignatureVar(rhsName);
             if (rLoc == null || !isByteVar(rhsName)) return null;
             String rBinding = extractBinding(rhsName);
-            java.util.List<MicroOp> out = new java.util.ArrayList<>(dst.preamble);
+            var out = dk.camelot64.kickc.fragment.microop.MicroOpSequence.builder();
             if (rLoc != AsmFragmentGeneratorLocation.REG_A) {
-                java.util.List<MicroOp> loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(rLoc, rBinding);
+                var loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(rLoc, rBinding);
                 if (loadOps == null) return null;
                 out.addAll(loadOps);
             }
-            java.util.List<MicroOp> storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst.location, dst.binding);
+            var storeOps = AsmFragmentIndexedDerefOps.isMemPtrConstIdx(dst)
+                    ? AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst)
+                    : AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst.location, dst.binding);
             if (storeOps == null) return null;
+            if (!AsmFragmentIndexedDerefOps.isMemPtrConstIdx(dst)) out.addAll(dst.preamble);
             out.addAll(storeOps);
-            return AsmFragmentIndexedDerefOps.emitIndexedDeref(out, sigName, targetCpu);
+            return AsmFragmentSequencePlan.of(out.build()).toTemplate(sigName, targetCpu);
         }
 
         // -------- Assign-cross-simple: RHS is another indexed/indirect dereference expression ---
@@ -107,10 +139,10 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
             boolean isInc = un.getOperator() == Operators.INCREMENT;
             boolean isDec = un.getOperator() == Operators.DECREMENT;
             if ((isInc || isDec) && exprsEqual(un.getOperand(), lValue)) {
-                return AsmFragmentIndexedDerefOps.emitIndexedDerefInPlaceIncDec(dst, isInc, sigName, targetCpu);
+                return AsmFragmentIndexedDerefOps.buildIndexedDerefInPlaceIncDecPlan(dst, isInc).toTemplate(sigName, targetCpu);
             }
-            AsmFragmentTemplate t = AsmFragmentIndexedDerefOps.emitIndexedDerefUnary(dst, un, sigName, targetCpu);
-            if (t != null) return t;
+            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.buildIndexedDerefUnaryPlan(dst, un);
+            if (plan != null) return plan.toTemplate(sigName, targetCpu);
         }
 
         // -------- RMW: indexed/deref target = same indexed/deref location op RHS -----
@@ -124,18 +156,19 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     String n = ((AsmFragmentSignatureExpr.Number) bin.getRight()).getName();
                     if ("1".equals(n) && (aluOp == AsmFragmentGeneratorAluOp.PLUS
                             || aluOp == AsmFragmentGeneratorAluOp.MINUS)) {
-                        return AsmFragmentIndexedDerefOps.emitIndexedDerefInPlaceIncDec(dst, aluOp == AsmFragmentGeneratorAluOp.PLUS,
-                                sigName, targetCpu);
+                        return AsmFragmentIndexedDerefOps.buildIndexedDerefInPlaceIncDecPlan(dst, aluOp == AsmFragmentGeneratorAluOp.PLUS)
+                                .toTemplate(sigName, targetCpu);
                     }
                 }
                 // General RMW
-                return AsmFragmentIndexedDerefOps.emitIndexedDerefRmw(dst, aluOp, bin.getRight(), sigName, targetCpu);
+                return AsmFragmentIndexedDerefOps.buildIndexedDerefRmwPlan(dst, aluOp, bin.getRight())
+                        .toTemplate(sigName, targetCpu);
             } else if (aluOp != null) {
                 // Non-RMW: indexed/deref dst = left OP right (dst differs from left operand)
                 // e.g. pbuc1_derefidx_vbuz1 = pbuz2_derefidx_vbuz1 band pbuz3_derefidx_vbuc2
-                AsmFragmentTemplate t = AsmFragmentIndexedDerefOps.emitIndexedDerefBinaryNonRmw(
-                        dst, aluOp, bin.getLeft(), bin.getRight(), sigName, targetCpu);
-                if (t != null) return t;
+                AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.buildIndexedDerefBinaryNonRmwPlan(
+                        dst, aluOp, bin.getLeft(), bin.getRight());
+                if (plan != null) return plan.toTemplate(sigName, targetCpu);
             }
         }
 

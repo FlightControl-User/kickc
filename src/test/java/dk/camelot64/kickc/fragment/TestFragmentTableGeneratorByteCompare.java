@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.model.TargetCpu;
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -19,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-PHASES] byte compare and predicate lowering and [FRAG-VALIDATION].
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorByteCompare {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;
@@ -63,6 +66,8 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testANeqIdxY()   { assertGenerates("vbuaa_neq_pbuc1_derefidx_vbuyy_then_la1", "cmp {c1},y\nbne {la1}"); }
     @Test public void testAEqDerefZp() { assertGenerates("vbuaa_eq__deref_pbuz1_then_la1", "ldy #0\ncmp ({z1}),y\nbeq {la1}"); }
     @Test public void testAEqIdxZpY()  { assertGenerates("vbuaa_eq_pbuz1_derefidx_vbuyy_then_la1", "cmp ({z1}),y\nbeq {la1}"); }
+    @Test public void testALtDerefMem() { assertGenerates("vbuaa_lt__deref_pbum1_then_la1", "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\ncmp ($fe),y\nbcc {la1}"); }
+    @Test public void testAEqDerefMemY() { assertGenerates("vbuaa_eq_pbum1_derefidx_vbuyy_then_la1", "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbeq {la1}"); }
 
     // ========================================================
     // Unsigned X comparisons

@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Stage M2 — Phase 4 byte-unary (inc/dec) micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateByteIncDecBodyViaOps} produces:
+ * Verifies that {@link AsmFragmentByteAssignmentGenerator#generateByteIncDecBodyViaOps} produces:
  * <ul>
  *   <li>The {@code wdc65c02}-specific {@code INC A} / {@code DEC A} substitution for
  *       self-increment / self-decrement on the accumulator:
@@ -192,7 +192,7 @@ class TestMicroOpByteUnary {
             AsmFragmentGeneratorLocation dstLoc, String dstBinding,
             AsmFragmentGeneratorLocation operandLoc, String operandBinding,
             boolean isInc, CpuTarget cpu) {
-        return AsmFragmentTableGenerator.generateByteIncDecBodyViaOps(
+        return AsmFragmentByteAssignmentGenerator.generateByteIncDecBodyViaOps(
                 dstLoc, dstBinding, operandLoc, operandBinding, isInc, cpu);
     }
 

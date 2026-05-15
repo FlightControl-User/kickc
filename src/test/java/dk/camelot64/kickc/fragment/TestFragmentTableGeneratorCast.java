@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -23,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-VALIDATION] §6 and fragment.md Phase 6 checklist.
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorCast {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;

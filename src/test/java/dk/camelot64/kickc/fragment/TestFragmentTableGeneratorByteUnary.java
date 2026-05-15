@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -19,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-PHASES] Phase 4 and [FRAG-VALIDATION].
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorByteUnary {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;
@@ -55,6 +58,10 @@ public class TestFragmentTableGeneratorByteUnary {
     @Test public void testSignedNegA() { assertGenerates("vbsaa=_neg_vbsaa", "eor #$ff\nclc\nadc #$01"); }
     /** Cross-type cast negate: _neg_(_sbyte_vbuaa) — CAST_SBYTE is a transparent no-op. */
     @Test public void testNegCastSbyteA() { assertGenerates("vbsaa=_neg__sbyte_vbuaa", "eor #$ff\nclc\nadc #$01"); }
+    /** Unary over byte extraction now goes through the semantic expression loader instead of failing early. */
+    @Test public void testNegByte1WordMem() { assertGenerates("vbuaa=_neg__byte1_vwum1", "lda {m1}+1\neor #$ff\nclc\nadc #$01"); }
+    /** Transparent byte cast wrapped around byte extraction should normalize away before loading. */
+    @Test public void testNegCastByteByte1WordMem() { assertGenerates("vbuaa=_neg__byte__byte1_vwum1", "lda {m1}+1\neor #$ff\nclc\nadc #$01"); }
 
     // ========================================================
     // Unsigned shift-left (rol) sanity tests

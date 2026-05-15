@@ -35,9 +35,9 @@ final class AsmFragmentConditionalJumpGenerator {
 
         // Item 4: cross-pointer mem-mem conditional jump (DEREF_MEM_Y vs DEREF_MEM_Y).
         // Left is a DerefIdx (not a Variable), so this must run before the Variable check.
-        AsmFragmentTemplate crossMemMem = AsmFragmentIndexedDerefOps.tryGenerateCrossMemMemYCondJump(
-                leftExpr, rightExpr, cmpBranch, condJump.getName(), targetCpu);
-        if (crossMemMem != null) return crossMemMem;
+        AsmFragmentSequencePlan crossMemMem = AsmFragmentIndexedDerefOps.tryBuildCrossMemMemYCondJumpPlan(
+                leftExpr, rightExpr, cmpBranch);
+        if (crossMemMem != null) return crossMemMem.toTemplate(condJump.getName(), targetCpu);
 
         // Left must be a simple variable (the test register/memory)
         if (!(leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar)) return null;
@@ -77,11 +77,6 @@ final class AsmFragmentConditionalJumpGenerator {
 
         AsmFragmentGeneratorLocation leftLoc = AsmFragmentGeneratorLocation.fromSignatureVar(leftName);
         if (leftLoc == null) return null;
-
-        // Resolve the right operand. The byte-compare builder resolves it again;
-        // this preserves the previous early-null guard behavior.
-        AsmFragmentTableGenerator.ResolvedOperand rightOperand = resolveOperand(rightExpr);
-        if (rightOperand == null) return null;
 
         // Stage M2 Phase 3: micro-op path.
         // The only CPU-specific delta in this phase is that wdc65c02 emits "bra {la1}"

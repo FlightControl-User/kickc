@@ -1,8 +1,12 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
+import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502x;
 import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
+import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -226,6 +230,27 @@ class TestMicroOpByteAlu {
         String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
                 AsmFragmentGeneratorAluOp.PLUS, CONSTANT, null, "1", M6502, TargetCpu.MOS6502);
         assertEquals("clc\nadc #1", viaGraph);
+    }
+
+    @Test
+    void graph_plus_literal_semantic_access_owned() {
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, new AsmFragmentLiteralAccess("1"), M6502, TargetCpu.MOS6502);
+        assertEquals("clc\nadc #1", viaGraph);
+    }
+
+    @Test
+    void graph_plus_semantic_access_with_non_clobbering_preamble_owned() {
+        AsmFragmentSemanticAccess rhs = new AsmFragmentIndexedAccess(
+                IDX_CONST_Y,
+                "c1",
+                CONSTANT,
+                MEMORY,
+                "m1",
+                MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, Addr.abs("m1"))));
+        String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
+                AsmFragmentGeneratorAluOp.PLUS, rhs, M6502, TargetCpu.MOS6502);
+        assertEquals("ldy {m1}\nclc\nadc {c1},y", viaGraph);
     }
 
     // =========================================================================
@@ -700,6 +725,16 @@ class TestMicroOpByteAlu {
             assertFalse(body.contains("sec"),
                     aluOp + " body should NOT contain 'sec': " + body);
         }
+    }
+
+    @Test
+    void a_conflict_non_commutative_sequence_regression() {
+        MicroOpSequence loadLeft = MicroOpSequence.of(new MicroOp.Load(RegisterId.A, Addr.abs("m1")));
+        MicroOpSequence seq = AsmFragmentSequencePatterns.buildAConflictNonCommutativeSequence(
+                loadLeft, AsmFragmentGeneratorAluOp.MINUS);
+        assertNotNull(seq);
+        String asm = M6502.lowerAll(seq).toAsmBody();
+        assertEquals("sta $ff\nlda {m1}\nsec\nsbc $ff", asm);
     }
 
     @Test

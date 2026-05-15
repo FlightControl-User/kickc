@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Phase 5a — Multi-byte assignment graph tests.
  * <p>
- * Verifies {@link AsmFragmentTableGenerator#generateMultiByteAssignBodyViaOps} for all
+ * Verifies {@link AsmFragmentMultiByteAssignmentGenerator#generateMultiByteAssignBodyViaOps} for all
  * width, location, and CPU-target combinations. Production routes Phase 5a
  * through the micro-op IR; {@code wdc65c02} uses {@code stz} for zero-fill bytes.
  * <p>
@@ -255,7 +255,7 @@ class TestMicroOpMultiByteAssign {
             dk.camelot64.kickc.fragment.microop.CpuTarget target,
             AsmFragmentGeneratorLocation dstLoc, String dstBinding, int dstWidth,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth) {
-        return AsmFragmentTableGenerator.generateMultiByteAssignBodyViaOps(
+        return AsmFragmentMultiByteAssignmentGenerator.generateMultiByteAssignBodyViaOps(
                 dstLoc, dstBinding, dstWidth, srcLoc, srcBinding, srcWidth,
                 target);
     }

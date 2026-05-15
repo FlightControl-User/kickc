@@ -14,7 +14,7 @@ class DebugVerboseMultiByteTraceTest {
         System.err.println("==== TRACE CASE: word->dword MEMORY<-MEMORY mos6502 ====");
         FragmentAStarSolver.verboseOut = System.err;
         try {
-            String asm = AsmFragmentTableGenerator.generateMultiByteAssignBodyViaOps(
+            String asm = AsmFragmentMultiByteAssignmentGenerator.generateMultiByteAssignBodyViaOps(
                     MEMORY, "m1", 4,
                     MEMORY, "m2", 2,
                     CpuTargetMos6502.INSTANCE);

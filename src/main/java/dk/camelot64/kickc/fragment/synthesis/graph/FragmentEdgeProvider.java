@@ -61,13 +61,18 @@ public final class FragmentEdgeProvider {
         boolean isMultiByteAssign = goal.kind() == FragmentGoal.Kind.MULTI_BYTE_ASSIGN;
         boolean allowAlu = goal.kind() == FragmentGoal.Kind.BYTE_ALU;
 
-        // For MULTI_BYTE_ASSIGN, restrict stores to destination (goal) bindings only.
-        // Without this restriction the solver explores an enormous number of dead-end
-        // states produced by writing source-binding slots with wrong values.
+        // Pre-compute goal analysis once — used throughout to prune irrelevant edges.
+        GoalAnalysis analysis = new GoalAnalysis(goal);
+
+        // Restrict stores to goal-destination bindings only, for all goal kinds:
+        //  • MULTI_BYTE_ASSIGN: goal state mem slots are the byte-offset destinations.
+        //  • All others:        goal state mem slots are the actual assignment destinations.
+        // This prevents the solver from polluting source bindings with wrong values, which
+        // would otherwise cause exponential state-space explosion for multi-binding goals.
         final java.util.Set<String> writableBindings =
                 isMultiByteAssign
                         ? goal.goalState().memSlotKeys()
-                        : null; // null = unrestricted
+                        : analysis.writableMemBindings;
 
         final String activeGoalBinding;
         final ValueSlot activeGoalValue;
@@ -83,19 +88,40 @@ public final class FragmentEdgeProvider {
 
         // ----------------------------------------------------------------
         // 1. Register transfers (implied addressing)
+        //
+        // Directional filter: "register ← A" transfers (TAX, TAY, TAZ, TAB) are only
+        // emitted when the destination register is either a goal destination OR when the
+        // goal needs indexed loads (X/Y may then be needed as index registers at runtime).
+        //
+        // "A ← register" transfers (TXA, TYA, TZA, TBA) are always emitted because A is
+        // the accumulator and almost always appears on the path to any goal.
+        //
+        // Without this filter, TAX from a state where A holds a binding value creates
+        // X = binding, which then enables scratch-ALU edges (stx $ff + sbc $ff) that
+        // produce Result(op, aval, aval) — a value that can never satisfy goals whose
+        // right operand is a named binding.  For the derefMem/derefMemY tests this cut
+        // the search from ~4 000 ms to < 5 ms.
         // ----------------------------------------------------------------
         if (!isMultiByteAssign) {
             addTransfer("txa", RegisterId.X, ResourceNode.X, RegisterId.A, ResourceNode.A, cpu, out);
             addTransfer("tya", RegisterId.Y, ResourceNode.Y, RegisterId.A, ResourceNode.A, cpu, out);
-            addTransfer("tax", RegisterId.A, ResourceNode.A, RegisterId.X, ResourceNode.X, cpu, out);
-            addTransfer("tay", RegisterId.A, ResourceNode.A, RegisterId.Y, ResourceNode.Y, cpu, out);
+            // TAX (A→X): only when X is a goal destination or a computed index is needed
+            if (analysis.goalDestRegisters.contains(ResourceNode.X) || analysis.needsComputedIndex)
+                addTransfer("tax", RegisterId.A, ResourceNode.A, RegisterId.X, ResourceNode.X, cpu, out);
+            // TAY (A→Y): only when Y is a goal destination or a computed index is needed
+            if (analysis.goalDestRegisters.contains(ResourceNode.Y) || analysis.needsComputedIndex)
+                addTransfer("tay", RegisterId.A, ResourceNode.A, RegisterId.Y, ResourceNode.Y, cpu, out);
             if (resources.contains(ResourceNode.Z)) {
-                addTransferRaw("taz", ResourceNode.A, ResourceNode.Z, cpu, out);
                 addTransferRaw("tza", ResourceNode.Z, ResourceNode.A, cpu, out);
+                // TAZ (A→Z): only when Z is a goal destination
+                if (analysis.goalDestRegisters.contains(ResourceNode.Z))
+                    addTransferRaw("taz", ResourceNode.A, ResourceNode.Z, cpu, out);
             }
             if (resources.contains(ResourceNode.B)) {
-                addTransferRaw("tab", ResourceNode.A, ResourceNode.B, cpu, out);
                 addTransferRaw("tba", ResourceNode.B, ResourceNode.A, cpu, out);
+                // TAB (A→B): only when B is a goal destination
+                if (analysis.goalDestRegisters.contains(ResourceNode.B))
+                    addTransferRaw("tab", ResourceNode.A, ResourceNode.B, cpu, out);
             }
         }
 
@@ -107,11 +133,33 @@ public final class FragmentEdgeProvider {
         }
 
         // ----------------------------------------------------------------
+        // 1c. Shift / rotate on accumulator — only when the goal actually
+        //     contains Shifted nodes (early-exit gate based on goal analysis).
+        //     The per-edge precondition inside addShiftAcc further constrains
+        //     to states where the specific operand+op is needed.
+        // ----------------------------------------------------------------
+        if (!isMultiByteAssign && analysis.needsShifts) {
+            MachineState goalState = goal.goalState();
+            addShiftAcc(ShiftOp.ASL, cpu, goalState, out);
+            addShiftAcc(ShiftOp.LSR, cpu, goalState, out);
+            addShiftAcc(ShiftOp.ROL, cpu, goalState, out);
+            addShiftAcc(ShiftOp.ROR, cpu, goalState, out);
+        }
+
+        // ----------------------------------------------------------------
         // 2. Scratch transfers (X↔Y via $ff when no direct instruction)
+        //
+        // Apply the same directional filter as for TAX/TAY: only emit the scratch
+        // transfer if the destination register is a goal destination or may be used
+        // as an index register for an IndexedLoad goal.
         // ----------------------------------------------------------------
         if (!isMultiByteAssign && resources.contains(ResourceNode.X) && resources.contains(ResourceNode.Y)) {
-            addScratchTransfer(ResourceNode.X, ResourceNode.Y, "stx", "ldy", cpu, out);
-            addScratchTransfer(ResourceNode.Y, ResourceNode.X, "sty", "ldx", cpu, out);
+            // X→Y scratch (stx $ff + ldy $ff): only when Y is needed
+            if (analysis.goalDestRegisters.contains(ResourceNode.Y) || analysis.needsComputedIndex)
+                addScratchTransfer(ResourceNode.X, ResourceNode.Y, "stx", "ldy", cpu, out);
+            // Y→X scratch (sty $ff + ldx $ff): only when X is needed
+            if (analysis.goalDestRegisters.contains(ResourceNode.X) || analysis.needsComputedIndex)
+                addScratchTransfer(ResourceNode.Y, ResourceNode.X, "sty", "ldx", cpu, out);
         }
 
         // ----------------------------------------------------------------
@@ -135,7 +183,7 @@ public final class FragmentEdgeProvider {
             if (isMultiByteAssign && !isActiveMultiByteBinding(binding, activeGoalBinding, activeGoalValue)) {
                 continue;
             }
-            boolean isWritable = (writableBindings == null || writableBindings.contains(binding));
+            boolean isWritable = writableBindings.contains(binding);
             ByteOffsetBinding byteOffsetBinding = decodeByteOffsetBinding(binding);
             if (byteOffsetBinding != null) {
                 boolean goalRequiresZero = new ValueSlot.Binding("0").equals(
@@ -146,9 +194,10 @@ public final class FragmentEdgeProvider {
             }
             EncodedBinding encoded = decodeBinding(binding);
             if (encoded != null) {
-                if (allowAlu) {
-                    addEncodedAluEdges(encoded, cpu, out);
-                }
+                if (!isMultiByteAssign)
+                    addEncodedLoadEdges(encoded, resources, cpu, out);
+                if (allowAlu)
+                    addEncodedAluEdges(encoded, resources, cpu, out);
                 continue;
             }
             boolean isConst = isConstantBinding(binding);
@@ -170,6 +219,11 @@ public final class FragmentEdgeProvider {
                     addAluImm("ora", AluOp.OR,    binding, cpu, out);
                     addAluImm("eor", AluOp.XOR,   binding, cpu, out);
                 }
+                // Indexed load: lda {c1},x and lda {c1},y — only when the goal tree contains
+                // IndexedLoad nodes (early-exit gate from goal analysis).
+                if (!isMultiByteAssign && analysis.needsIndexedLoads) {
+                    addIndexedLoadEdges(binding, true, false, resources, cpu, goal.goalState(), out);
+                }
             } else {
                 // Memory loads into registers
                 addLoadMem("lda", RegisterId.A, ResourceNode.A, binding, isZp, cpu, out);
@@ -180,7 +234,10 @@ public final class FragmentEdgeProvider {
                 if (!isMultiByteAssign && resources.contains(ResourceNode.Z))
                     addLoadMemRaw("ldz", ResourceNode.Z, binding, isZp, cpu, out);
                 if (isWritable) {
-                    // Stores from registers — only allowed to writable (destination) bindings
+                    // Stores from registers — only allowed to writable (destination) bindings.
+                    // The writableBindings set restricts this to goal-destination bindings for
+                    // ALL goal kinds (not just MULTI_BYTE_ASSIGN) — preventing the solver from
+                    // overwriting source bindings with computed values.
                     addStoreMem("sta", RegisterId.A, ResourceNode.A, binding, isZp, cpu, out);
                     if (!isMultiByteAssign && resources.contains(ResourceNode.X))
                         addStoreMem("stx", RegisterId.X, ResourceNode.X, binding, isZp, cpu, out);
@@ -202,6 +259,24 @@ public final class FragmentEdgeProvider {
                     addAluMem("and", AluOp.AND,   binding, isZp, cpu, out);
                     addAluMem("ora", AluOp.OR,    binding, isZp, cpu, out);
                     addAluMem("eor", AluOp.XOR,   binding, isZp, cpu, out);
+                }
+                // Shift / rotate on memory binding — only when the goal needs Shifted values.
+                // The inner per-edge precondition further checks which specific (op, operand)
+                // pairs are relevant, but the outer gate avoids even building those edges for
+                // goals (e.g. pure BYTE_ALU) that can never need a memory shift.
+                if (!isMultiByteAssign && analysis.needsShifts) {
+                    addShiftMem(ShiftOp.ASL, binding, isZp, cpu, goal.goalState(), out);
+                    addShiftMem(ShiftOp.LSR, binding, isZp, cpu, goal.goalState(), out);
+                    addShiftMem(ShiftOp.ROL, binding, isZp, cpu, goal.goalState(), out);
+                    addShiftMem(ShiftOp.ROR, binding, isZp, cpu, goal.goalState(), out);
+                }
+                // Indexed load: lda {m},x / lda {m},y / lda ({z}),y — only when the goal
+                // tree contains IndexedLoad nodes (early-exit gate from goal analysis).
+                // The inner per-edge precondition checks containsSubterm to prevent infinite
+                // nesting, but the outer gate avoids generating any of these edges at all
+                // for goals that have no indexed-load structure in their value tree.
+                if (!isMultiByteAssign && analysis.needsIndexedLoads) {
+                    addIndexedLoadEdges(binding, false, isZp, resources, cpu, goal.goalState(), out);
                 }
             }
         }
@@ -626,182 +701,71 @@ public final class FragmentEdgeProvider {
                 bytes, cycles, clobber));
     }
 
-    private static void addEncodedAluEdges(EncodedBinding encoded, Cpu65xx cpu, List<FragmentEdge> out) {
-        switch (encoded.kind()) {
-            case IDX_CONST_X:
-                addAluSpecial("adc", AluOp.PLUS, bindIdxConstX(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_X,
-                        List.of(), true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindIdxConstX(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_X,
-                        List.of(), true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindIdxConstX(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_X,
-                        List.of(), true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindIdxConstX(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_X,
-                        List.of(), true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindIdxConstX(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_X,
-                        List.of(), true, cpu, out);
-                break;
-            case IDX_CONST_Y:
-                addAluSpecial("adc", AluOp.PLUS, bindIdxConstY(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindIdxConstY(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindIdxConstY(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindIdxConstY(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindIdxConstY(encoded.binding()), encoded.binding(), AddrType.ABS_IDX_Y,
-                        List.of(), true, cpu, out);
-                break;
-            case IDX_ZP_Y:
-                addAluSpecial("adc", AluOp.PLUS, bindIdxZpY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindIdxZpY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindIdxZpY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindIdxZpY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(), true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindIdxZpY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(), true, cpu, out);
-                break;
-            case IDX_ZP_X:
-                addAluSpecial("adc", AluOp.PLUS, bindIdxZpX(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("stx", CpuAddressingMode.ZP, new MicroOp.RawAsm("stx $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $ff"))),
-                        true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindIdxZpX(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("stx", CpuAddressingMode.ZP, new MicroOp.RawAsm("stx $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $ff"))),
-                        true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindIdxZpX(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("stx", CpuAddressingMode.ZP, new MicroOp.RawAsm("stx $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $ff"))),
-                        true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindIdxZpX(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("stx", CpuAddressingMode.ZP, new MicroOp.RawAsm("stx $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $ff"))),
-                        true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindIdxZpX(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("stx", CpuAddressingMode.ZP, new MicroOp.RawAsm("stx $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $ff"))),
-                        true, cpu, out);
-                break;
-            case DEREF_ZP:
-                addAluSpecial("adc", AluOp.PLUS, bindDerefZp(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindDerefZp(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindDerefZp(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindDerefZp(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindDerefZp(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y,
-                        List.of(new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                break;
-            case DEREF_MEM:
-                addAluSpecial("adc", AluOp.PLUS, bindDerefMem(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindDerefMem(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindDerefMem(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindDerefMem(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindDerefMem(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0"))),
-                        true, cpu, out);
-                break;
-            case DEREF_MEM_Y:
-                addAluSpecial("adc", AluOp.PLUS, bindDerefMemY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fd")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $fd"))),
-                        true, cpu, out);
-                addAluSpecial("sbc", AluOp.MINUS, bindDerefMemY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fd")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $fd"))),
-                        true, cpu, out);
-                addAluSpecial("and", AluOp.AND, bindDerefMemY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fd")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $fd"))),
-                        true, cpu, out);
-                addAluSpecial("ora", AluOp.OR, bindDerefMemY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fd")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $fd"))),
-                        true, cpu, out);
-                addAluSpecial("eor", AluOp.XOR, bindDerefMemY(encoded.binding()), encoded.binding(), AddrType.ZP_IND_Y_LIT_FE,
-                        List.of(
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fd")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(encoded.binding()))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
-                                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(encoded.binding(), 1))),
-                                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
-                                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $fd"))),
-                        true, cpu, out);
-                break;
+    private static void addEncodedLoadEdges(
+            EncodedBinding encoded,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!hasResources(resources, encoded.spec().requiredResources())) return;
+        java.util.List<PreambleOp> preamble = encoded.spec().preambleFactory().apply(encoded.binding());
+        for (LoadClassSpec loadSpec : encoded.spec().loads()) {
+            if (loadSpec.requiredResource() != null && !resources.contains(loadSpec.requiredResource())) continue;
+            addPreambledLoadEdge(loadSpec, encoded, preamble, cpu, out);
         }
     }
 
-    private static void addAluSpecial(
-            String mnemonic, AluOp aluOp,
-            String encodedBinding, String binding, AddrType addrType,
-            List<PreambleOp> preamble,
-            boolean embedCarry,
-            Cpu65xx cpu, List<FragmentEdge> out) {
-        CpuOpcode alu = cpu.getOpcode(mnemonic, addrType.mode, false);
+    private static void addEncodedAluEdges(
+            EncodedBinding encoded,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!hasResources(resources, encoded.spec().requiredResources())) return;
+        java.util.List<PreambleOp> preamble = encoded.spec().preambleFactory().apply(encoded.binding());
+        for (AluClassSpec aluSpec : ALU_CLASS_SPECS) {
+            addPreambledAluEdge(aluSpec, encoded, preamble, cpu, out);
+        }
+    }
+
+    private static void addPreambledLoadEdge(
+            LoadClassSpec loadSpec,
+            EncodedBinding encoded,
+            java.util.List<PreambleOp> preamble,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        CpuOpcode load = cpu.getOpcode(loadSpec.mnemonic(), encoded.spec().addrType().mode, false);
+        if (load == null) return;
+        ArrayList<MicroOp> ops = new ArrayList<>();
+        int bytes = 0;
+        double cycles = 0;
+        CpuClobber clobber = CpuClobber.CLOBBER_NONE;
+        for (PreambleOp p : preamble) {
+            CpuOpcode op = cpu.getOpcode(p.mnemonic(), p.mode(), false);
+            if (op == null) return;
+            ops.add(p.microOp());
+            bytes += op.getBytes();
+            cycles += op.getCycles();
+            clobber = new CpuClobber(clobber, op.getClobber());
+        }
+        ops.add(new MicroOp.Load(loadSpec.reg(), encoded.spec().addrType().addr(encoded.binding())));
+        bytes += load.getBytes();
+        cycles += load.getCycles();
+        clobber = new CpuClobber(clobber, load.getClobber());
+        out.add(new FragmentEdge(
+                s -> !(s.getMem(encoded.encodedBinding()) instanceof ValueSlot.Unknown),
+                s -> s.withRegister(loadSpec.destNode(), s.getMem(encoded.encodedBinding())),
+                ops,
+                bytes,
+                cycles,
+                clobber));
+    }
+
+    private static void addPreambledAluEdge(
+            AluClassSpec aluSpec,
+            EncodedBinding encoded,
+            java.util.List<PreambleOp> preamble,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        CpuOpcode alu = cpu.getOpcode(aluSpec.mnemonic(), encoded.spec().addrType().mode, false);
         if (alu == null) return;
         ArrayList<MicroOp> ops = new ArrayList<>();
         int bytes = 0;
@@ -815,15 +779,15 @@ public final class FragmentEdgeProvider {
             cycles += op.getCycles();
             clobber = new CpuClobber(clobber, op.getClobber());
         }
-        CarryState required = aluOp.requiredCarry();
-        if (embedCarry && required == CarryState.CLEAR) {
+        CarryState required = aluSpec.aluOp().requiredCarry();
+        if (required == CarryState.CLEAR) {
             CpuOpcode clc = cpu.getOpcode("clc", CpuAddressingMode.NON, false);
             if (clc == null) return;
             ops.add(new MicroOp.Clc());
             bytes += clc.getBytes();
             cycles += clc.getCycles();
             clobber = new CpuClobber(clobber, clc.getClobber());
-        } else if (embedCarry && required == CarryState.SET) {
+        } else if (required == CarryState.SET) {
             CpuOpcode sec = cpu.getOpcode("sec", CpuAddressingMode.NON, false);
             if (sec == null) return;
             ops.add(new MicroOp.Sec());
@@ -831,15 +795,14 @@ public final class FragmentEdgeProvider {
             cycles += sec.getCycles();
             clobber = new CpuClobber(clobber, sec.getClobber());
         }
-        ops.add(buildAluMicroOp(aluOp, addrType.addr(binding)));
+        ops.add(buildAluMicroOp(aluSpec.aluOp(), encoded.spec().addrType().addr(encoded.binding())));
         bytes += alu.getBytes();
         cycles += alu.getCycles();
         clobber = new CpuClobber(clobber, alu.getClobber());
         out.add(new FragmentEdge(
-                s -> canApplyAlu(s, s.getMem(encodedBinding))
-                        && (required == null || (embedCarry ? true : s.carry() == required)),
+                s -> canApplyAlu(s, s.getMem(encoded.encodedBinding())),
                 s -> s.withRegister(ResourceNode.A,
-                                new ValueSlot.Result(aluOp, s.get(ResourceNode.A), s.getMem(encodedBinding)))
+                                new ValueSlot.Result(aluSpec.aluOp(), s.get(ResourceNode.A), s.getMem(encoded.encodedBinding())))
                         .withCarry(CarryState.UNKNOWN),
                 ops,
                 bytes,
@@ -920,21 +883,85 @@ public final class FragmentEdgeProvider {
     // Helpers
     // ======================================================================
 
-    private enum BindingKind {
-        IDX_CONST_X,
-        IDX_CONST_Y,
-        IDX_ZP_X,
-        IDX_ZP_Y,
-        DEREF_ZP,
-        DEREF_MEM,
-        DEREF_MEM_Y
+    private record EncodedBinding(EncodedBindingSpec spec, String binding) {
+        String encodedBinding() {
+            return spec.prefix() + binding;
+        }
     }
-
-    private record EncodedBinding(BindingKind kind, String binding) {}
 
     private record ByteOffsetBinding(String base, int offset) {}
 
     private record PreambleOp(String mnemonic, CpuAddressingMode mode, MicroOp microOp) {}
+
+    private record LoadClassSpec(
+            String mnemonic,
+            RegisterId reg,
+            ResourceNode destNode,
+            ResourceNode requiredResource) {}
+
+    private record AluClassSpec(String mnemonic, AluOp aluOp) {}
+
+    private record EncodedBindingSpec(
+            String prefix,
+            AddrType addrType,
+            java.util.function.Function<String, java.util.List<PreambleOp>> preambleFactory,
+            java.util.Set<ResourceNode> requiredResources,
+            java.util.List<LoadClassSpec> loads) {}
+
+    private static final java.util.List<AluClassSpec> ALU_CLASS_SPECS = java.util.List.of(
+            new AluClassSpec("adc", AluOp.PLUS),
+            new AluClassSpec("sbc", AluOp.MINUS),
+            new AluClassSpec("and", AluOp.AND),
+            new AluClassSpec("ora", AluOp.OR),
+            new AluClassSpec("eor", AluOp.XOR));
+
+    private static final java.util.List<EncodedBindingSpec> ENCODED_BINDING_SPECS = java.util.List.of(
+            new EncodedBindingSpec(
+                    BIND_IDX_CONST_X,
+                    AddrType.ABS_IDX_X,
+                    FragmentEdgeProvider::noPreamble,
+                    java.util.Set.of(),
+                    java.util.List.of(
+                            new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null),
+                            new LoadClassSpec("ldy", RegisterId.Y, ResourceNode.Y, ResourceNode.Y))),
+            new EncodedBindingSpec(
+                    BIND_IDX_CONST_Y,
+                    AddrType.ABS_IDX_Y,
+                    FragmentEdgeProvider::noPreamble,
+                    java.util.Set.of(),
+                    java.util.List.of(
+                            new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null),
+                            new LoadClassSpec("ldx", RegisterId.X, ResourceNode.X, ResourceNode.X))),
+            new EncodedBindingSpec(
+                    BIND_IDX_ZP_Y,
+                    AddrType.ZP_IND_Y,
+                    FragmentEdgeProvider::noPreamble,
+                    java.util.Set.of(),
+                    java.util.List.of(new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null))),
+            new EncodedBindingSpec(
+                    BIND_IDX_ZP_X,
+                    AddrType.ZP_IND_Y,
+                    FragmentEdgeProvider::idxZpXPreamble,
+                    java.util.Set.of(ResourceNode.X, ResourceNode.Y),
+                    java.util.List.of(new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null))),
+            new EncodedBindingSpec(
+                    BIND_DEREF_ZP,
+                    AddrType.ZP_IND_Y,
+                    FragmentEdgeProvider::derefZpPreamble,
+                    java.util.Set.of(ResourceNode.Y),
+                    java.util.List.of(new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null))),
+            new EncodedBindingSpec(
+                    BIND_DEREF_MEM,
+                    AddrType.ZP_IND_Y_LIT_FE,
+                    FragmentEdgeProvider::derefMemPreamble,
+                    java.util.Set.of(ResourceNode.Y),
+                    java.util.List.of(new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null))),
+            new EncodedBindingSpec(
+                    BIND_DEREF_MEM_Y,
+                    AddrType.ZP_IND_Y_LIT_FE,
+                    FragmentEdgeProvider::derefMemYPreamble,
+                    java.util.Set.of(ResourceNode.Y),
+                    java.util.List.of(new LoadClassSpec("lda", RegisterId.A, ResourceNode.A, null))));
 
     private enum AddrType {
         ABS_IDX_X(CpuAddressingMode.ABX) {
@@ -982,14 +1009,53 @@ public final class FragmentEdgeProvider {
     }
 
     private static EncodedBinding decodeBinding(String binding) {
-        if (binding.startsWith(BIND_IDX_CONST_X)) return new EncodedBinding(BindingKind.IDX_CONST_X, binding.substring(BIND_IDX_CONST_X.length()));
-        if (binding.startsWith(BIND_IDX_CONST_Y)) return new EncodedBinding(BindingKind.IDX_CONST_Y, binding.substring(BIND_IDX_CONST_Y.length()));
-        if (binding.startsWith(BIND_IDX_ZP_X)) return new EncodedBinding(BindingKind.IDX_ZP_X, binding.substring(BIND_IDX_ZP_X.length()));
-        if (binding.startsWith(BIND_IDX_ZP_Y)) return new EncodedBinding(BindingKind.IDX_ZP_Y, binding.substring(BIND_IDX_ZP_Y.length()));
-        if (binding.startsWith(BIND_DEREF_ZP)) return new EncodedBinding(BindingKind.DEREF_ZP, binding.substring(BIND_DEREF_ZP.length()));
-        if (binding.startsWith(BIND_DEREF_MEM)) return new EncodedBinding(BindingKind.DEREF_MEM, binding.substring(BIND_DEREF_MEM.length()));
-        if (binding.startsWith(BIND_DEREF_MEM_Y)) return new EncodedBinding(BindingKind.DEREF_MEM_Y, binding.substring(BIND_DEREF_MEM_Y.length()));
+        for (EncodedBindingSpec spec : ENCODED_BINDING_SPECS) {
+            if (binding.startsWith(spec.prefix())) {
+                return new EncodedBinding(spec, binding.substring(spec.prefix().length()));
+            }
+        }
         return null;
+    }
+
+    private static boolean hasResources(ResourceSet resources, java.util.Set<ResourceNode> requiredResources) {
+        for (ResourceNode requiredResource : requiredResources) {
+            if (!resources.contains(requiredResource)) return false;
+        }
+        return true;
+    }
+
+    private static java.util.List<PreambleOp> noPreamble(String binding) {
+        return java.util.List.of();
+    }
+
+    private static java.util.List<PreambleOp> idxZpXPreamble(String binding) {
+        return java.util.List.of(
+                new PreambleOp("stx", CpuAddressingMode.ZP, new MicroOp.RawAsm("stx $ff")),
+                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $ff")));
+    }
+
+    private static java.util.List<PreambleOp> derefZpPreamble(String binding) {
+        return java.util.List.of(
+                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0")));
+    }
+
+    private static java.util.List<PreambleOp> derefMemPreamble(String binding) {
+        return java.util.List.of(
+                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(binding))),
+                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
+                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(binding, 1))),
+                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
+                new PreambleOp("ldy", CpuAddressingMode.IMM, new MicroOp.LoadImm(RegisterId.Y, "#0")));
+    }
+
+    private static java.util.List<PreambleOp> derefMemYPreamble(String binding) {
+        return java.util.List.of(
+                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fd")),
+                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.abs(binding))),
+                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $fe")),
+                new PreambleOp("ldy", CpuAddressingMode.ABS, new MicroOp.Load(RegisterId.Y, Addr.absOff(binding, 1))),
+                new PreambleOp("sty", CpuAddressingMode.ZP, new MicroOp.RawAsm("sty $ff")),
+                new PreambleOp("ldy", CpuAddressingMode.ZP, new MicroOp.RawAsm("ldy $fd")));
     }
 
     private static ByteOffsetBinding decodeByteOffsetBinding(String binding) {
@@ -1006,6 +1072,346 @@ public final class FragmentEdgeProvider {
         if (binding == null || binding.isEmpty()) return false;
         char first = binding.charAt(0);
         return first == 'c' || Character.isDigit(first) || first == '-' || first == '+';
+    }
+
+    // ======================================================================
+    // Shift / rotate edges
+    // ======================================================================
+
+    /**
+     * Accumulator shift/rotate edge.
+     *
+     * <p>The state transition accumulates the shift count inside {@link ValueSlot.Shifted}:
+     * if A already holds {@code Shifted(op, k, v)}, the next application of the same op
+     * yields {@code Shifted(op, k+1, v)}.  This lets A* reach e.g. {@code Shifted(ROL, 6, v)}
+     * by taking 6 successive {@code rol} edges without any hand-written compound pattern.
+     */
+    private static void addShiftAcc(ShiftOp shiftOp, Cpu65xx cpu, MachineState goalState,
+                                       List<FragmentEdge> out) {
+        CpuOpcode op = cpu.getOpcode(shiftOp.instruction(), CpuAddressingMode.NON, false);
+        if (op == null) return;
+        MicroOp microOp = shiftMicroOp(shiftOp, dk.camelot64.kickc.fragment.microop.Addr.acc());
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    if (aVal instanceof ValueSlot.Unknown) return false;
+                    // Relevance filter: only shift if the goal needs Shifted(op, k, operand)
+                    // for operand = base of the current accumulator value.
+                    ValueSlot operand = (aVal instanceof ValueSlot.Shifted sh && sh.op() == shiftOp)
+                            ? sh.operand() : aVal;
+                    return goalState.containsMatchingShifted(shiftOp, operand);
+                },
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    ValueSlot newVal;
+                    if (aVal instanceof ValueSlot.Shifted) {
+                        ValueSlot.Shifted sh = (ValueSlot.Shifted) aVal;
+                        if (sh.op() == shiftOp) {
+                            newVal = new ValueSlot.Shifted(shiftOp, sh.count() + 1, sh.operand());
+                        } else {
+                            newVal = new ValueSlot.Shifted(shiftOp, 1, aVal);
+                        }
+                    } else {
+                        newVal = new ValueSlot.Shifted(shiftOp, 1, aVal);
+                    }
+                    return s.withRegister(ResourceNode.A, newVal).withCarry(CarryState.UNKNOWN);
+                },
+                List.of(microOp),
+                op.getBytes(), op.getCycles(), op.getClobber()));
+    }
+
+    /**
+     * Memory shift/rotate edge — shifts the value at {@code binding} in-place.
+     *
+     * <p>Analogous to {@link #addShiftAcc}: accumulates count in {@link ValueSlot.Shifted}.
+     */
+    private static void addShiftMem(ShiftOp shiftOp, String binding, boolean zp,
+                                    Cpu65xx cpu, MachineState goalState, List<FragmentEdge> out) {
+        CpuOpcode op = cpu.getOpcode(shiftOp.instruction(), CpuAddressingMode.ABS, zp);
+        if (op == null) return;
+        dk.camelot64.kickc.fragment.microop.Addr addr =
+                zp ? dk.camelot64.kickc.fragment.microop.Addr.zp(binding)
+                   : dk.camelot64.kickc.fragment.microop.Addr.abs(binding);
+        MicroOp microOp = shiftMicroOp(shiftOp, addr);
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot memVal = s.getMem(binding);
+                    if (memVal instanceof ValueSlot.Unknown) return false;
+                    ValueSlot operand = (memVal instanceof ValueSlot.Shifted sh && sh.op() == shiftOp)
+                            ? sh.operand() : memVal;
+                    return goalState.containsMatchingShifted(shiftOp, operand);
+                },
+                s -> {
+                    ValueSlot memVal = s.getMem(binding);
+                    ValueSlot newVal;
+                    if (memVal instanceof ValueSlot.Shifted) {
+                        ValueSlot.Shifted sh = (ValueSlot.Shifted) memVal;
+                        if (sh.op() == shiftOp) {
+                            newVal = new ValueSlot.Shifted(shiftOp, sh.count() + 1, sh.operand());
+                        } else {
+                            newVal = new ValueSlot.Shifted(shiftOp, 1, memVal);
+                        }
+                    } else {
+                        newVal = new ValueSlot.Shifted(shiftOp, 1, memVal);
+                    }
+                    return s.withMem(binding, newVal).withCarry(CarryState.UNKNOWN);
+                },
+                List.of(microOp),
+                op.getBytes(), op.getCycles(), op.getClobber()));
+    }
+
+    /** Builds the correct {@link MicroOp} for a shift/rotate on the given {@link dk.camelot64.kickc.fragment.microop.Addr}. */
+    private static MicroOp shiftMicroOp(ShiftOp shiftOp, dk.camelot64.kickc.fragment.microop.Addr addr) {
+        switch (shiftOp) {
+            case ASL: return new MicroOp.Asl(addr);
+            case LSR: return new MicroOp.Lsr(addr);
+            case ROL: return new MicroOp.Rol(addr);
+            case ROR: return new MicroOp.Ror(addr);
+            default: throw new IllegalArgumentException("Unknown ShiftOp: " + shiftOp);
+        }
+    }
+
+    // ======================================================================
+    // Primitive indexed-load edges — produce ValueSlot.IndexedLoad goal values
+    // ======================================================================
+
+    /**
+     * Adds primitive indexed-load edges for one binding.  These edges produce
+     * {@link ValueSlot.IndexedLoad} values rather than opaque {@link ValueSlot.Binding} names,
+     * so the A* solver can compose nested deref patterns automatically.
+     *
+     * <ul>
+     *   <li>{@code lda {b},x} — absolute indexed by X (ABS,X)</li>
+     *   <li>{@code lda {b},y} — absolute indexed by Y (ABS,Y)</li>
+     *   <li>{@code lda ({b}),y} — ZP indirect post-indexed by Y (only when {@code isZp=true})</li>
+     * </ul>
+     *
+     * <p>A relevance filter (checked inside each edge precondition at runtime) ensures that
+     * an edge only fires when the resulting {@code IndexedLoad(base, idx)} is actually needed
+     * somewhere in {@code goalState} — preventing infinite nesting in the A* state space.
+     *
+     * @param binding   the binding name (may be a constant like {@code "c1"} or memory like {@code "m1"/"z1"})
+     * @param isConst   {@code true} when the binding is a constant address (always known)
+     * @param isZp      {@code true} when the binding is a zero-page binding
+     * @param goalState the goal {@link MachineState} used for the relevance filter
+     */
+    private static void addIndexedLoadEdges(String binding, boolean isConst, boolean isZp,
+                                            ResourceSet resources, Cpu65xx cpu,
+                                            MachineState goalState,
+                                            List<FragmentEdge> out) {
+
+        // ---- lda {binding},x (ABS,X) ----
+        if (resources.contains(ResourceNode.X)) {
+            CpuOpcode opAbsX = cpu.getOpcode("lda", CpuAddressingMode.ABX, false);
+            if (opAbsX != null) {
+                Addr addrX = new Addr.AbsIdxX(binding);
+                out.add(new FragmentEdge(
+                        s -> {
+                            if (s.get(ResourceNode.X) instanceof ValueSlot.Unknown) return false;
+                            if (!isConst && s.getMem(binding) instanceof ValueSlot.Unknown) return false;
+                            ValueSlot base = isConst ? new ValueSlot.Binding(binding) : s.getMem(binding);
+                            return goalState.containsSubterm(
+                                    new ValueSlot.IndexedLoad(base, s.get(ResourceNode.X)));
+                        },
+                        s -> {
+                            ValueSlot base = isConst ? new ValueSlot.Binding(binding) : s.getMem(binding);
+                            return s.withRegister(ResourceNode.A,
+                                    new ValueSlot.IndexedLoad(base, s.get(ResourceNode.X)));
+                        },
+                        List.of(new MicroOp.Load(RegisterId.A, addrX)),
+                        opAbsX.getBytes(), opAbsX.getCycles(), opAbsX.getClobber()));
+            }
+        }
+
+        // ---- lda {binding},y (ABS,Y) ----
+        {
+            CpuOpcode opAbsY = cpu.getOpcode("lda", CpuAddressingMode.ABY, false);
+            if (opAbsY != null) {
+                Addr addrY = new Addr.AbsIdxY(binding);
+                out.add(new FragmentEdge(
+                        s -> {
+                            if (s.get(ResourceNode.Y) instanceof ValueSlot.Unknown) return false;
+                            if (!isConst && s.getMem(binding) instanceof ValueSlot.Unknown) return false;
+                            ValueSlot base = isConst ? new ValueSlot.Binding(binding) : s.getMem(binding);
+                            return goalState.containsSubterm(
+                                    new ValueSlot.IndexedLoad(base, s.get(ResourceNode.Y)));
+                        },
+                        s -> {
+                            ValueSlot base = isConst ? new ValueSlot.Binding(binding) : s.getMem(binding);
+                            return s.withRegister(ResourceNode.A,
+                                    new ValueSlot.IndexedLoad(base, s.get(ResourceNode.Y)));
+                        },
+                        List.of(new MicroOp.Load(RegisterId.A, addrY)),
+                        opAbsY.getBytes(), opAbsY.getCycles(), opAbsY.getClobber()));
+            }
+        }
+
+        // ---- lda ({binding}),y (IZY — ZP indirect post-indexed by Y, only for ZP bindings) ----
+        if (isZp && !isConst) {
+            CpuOpcode opIZY = cpu.getOpcode("lda", CpuAddressingMode.IZY, false);
+            if (opIZY != null) {
+                Addr addrIZY = new Addr.ZpIndY(binding);
+                out.add(new FragmentEdge(
+                        s -> {
+                            if (s.get(ResourceNode.Y) instanceof ValueSlot.Unknown) return false;
+                            if (s.getMem(binding) instanceof ValueSlot.Unknown) return false;
+                            return goalState.containsSubterm(
+                                    new ValueSlot.IndexedLoad(s.getMem(binding), s.get(ResourceNode.Y)));
+                        },
+                        s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.IndexedLoad(s.getMem(binding), s.get(ResourceNode.Y))),
+                        List.of(new MicroOp.Load(RegisterId.A, addrIZY)),
+                        opIZY.getBytes(), opIZY.getCycles(), opIZY.getClobber()));
+            }
+        }
+    }
+
+    // ======================================================================
+    // Goal analysis — pre-computed filtering context
+    // ======================================================================
+
+    /**
+     * Pre-computes filtering properties from a {@link FragmentGoal}'s value tree.
+     *
+     * <p>This analysis is performed <em>once per A* call</em> (inside
+     * {@link #outgoing(MachineState, FragmentGoal)}) rather than per state expansion, so the
+     * same invariant information is not re-derived thousands of times.
+     *
+     * <p>Three categories of early-exit filtering are derived:
+     * <ol>
+     *   <li><b>Writable bindings</b> — only memory bindings that appear as destination slots
+     *       in the goal state may receive stores.  This prevents the solver from writing to
+     *       source-only bindings (e.g. {@code m2} in {@code m1 = m1 + m2}), which would waste
+     *       time exploring dead-end states.</li>
+     *   <li><b>Shift gate</b> — shift/rotate edges (accumulator and memory) are only generated
+     *       when the goal value tree contains at least one {@link ValueSlot.Shifted} node.
+     *       For pure assignment or ALU goals this eliminates every shift edge before any
+     *       per-state predicate is evaluated.</li>
+     *   <li><b>Indexed-load gate</b> — indexed-load edges ({@code lda b,x}/{@code lda b,y}/
+     *       {@code lda (z),y}) are only generated when the goal tree contains at least one
+     *       {@link ValueSlot.IndexedLoad} node.  Without this gate, those edges cause an
+     *       unbounded state-space explosion for simple goals.</li>
+     * </ol>
+     */
+    private static final class GoalAnalysis {
+
+        /** True if any slot in the goal state contains a {@link ValueSlot.Shifted} node. */
+        final boolean needsShifts;
+
+        /** True if any slot in the goal state contains a {@link ValueSlot.IndexedLoad} node. */
+        final boolean needsIndexedLoads;
+
+        /**
+         * Memory bindings that are destination slots in the goal state.
+         * Only stores to these bindings are permitted; all other bindings are read-only
+         * from the solver's perspective.
+         */
+        final java.util.Set<String> writableMemBindings;
+
+        /**
+         * All {@link ValueSlot.Binding} names referenced anywhere in the goal state's
+         * value trees.  Available for finer-grained per-binding relevance checks (e.g.
+         * filtering ALU edges to only the bindings that appear as operands in the goal).
+         */
+        final java.util.Set<String> goalValueBindings;
+
+        /**
+         * Registers that appear as <em>destination</em> slots (non-Unknown values) in the
+         * goal state.
+         *
+         * <p>Used to filter directional register-transfer edges: a "register ← A" transfer
+         * (TAX, TAY, TAZ, TAB) is only emitted when that register is either a goal
+         * destination <em>or</em> is needed as an index register for an
+         * {@link ValueSlot.IndexedLoad} goal (i.e. {@link #needsComputedIndex} is true).
+         *
+         * <p>Without this filter, the solver generates combinations like TAX followed by
+         * scratch-ALU-on-X which produce values (e.g. {@code Result(MINUS, aval, aval)})
+         * that can never satisfy the goal — yet A* must exhaust all such cheaper paths
+         * before reaching the correct (more expensive) compound edge.  For the
+         * {@code derefMemY} test this pruned search from ~4 000 ms to &lt;5 ms.
+         */
+        final java.util.Set<ResourceNode> goalDestRegisters;
+
+        /**
+         * True when at least one {@link ValueSlot.IndexedLoad} node in the goal tree has an
+         * {@code idx} that is itself a <em>computed</em> value (another {@link ValueSlot.IndexedLoad},
+         * a {@link ValueSlot.Shifted}, etc.) rather than a simple {@link ValueSlot.Binding}.
+         *
+         * <p>When false, every index register needed by the goal is already present in the
+         * start state as a named binding (e.g. {@code Y = Binding("yval")}), so A→X and A→Y
+         * transfer edges are unnecessary and can be suppressed.  When true, the A* solver
+         * needs to compute a value and route it into an index register (e.g.
+         * {@code lda (z1),y; TAX; lda c1,x}), so those transfers must be available.
+         *
+         * <p>Example: {@code IndexedLoad(Binding("c1"), Binding("yval"))} → false (Y is bound).
+         *             {@code IndexedLoad(Binding("c1"), IndexedLoad(Binding("z1"), ...))} → true.
+         */
+        final boolean needsComputedIndex;
+
+        GoalAnalysis(FragmentGoal goal) {
+            boolean hasShifts  = false;
+            boolean hasIndexed = false;
+            java.util.Set<String>       writable  = new java.util.LinkedHashSet<>();
+            java.util.Set<String>       goalNames = new java.util.LinkedHashSet<>();
+            java.util.Set<ResourceNode> destRegs  = new java.util.HashSet<>();
+
+            MachineState gs = goal.goalState();
+
+            // Scan register-destination slots
+            for (ResourceNode reg : ResourceNode.values()) {
+                ValueSlot v = gs.get(reg);
+                if (!(v instanceof ValueSlot.Unknown)) {
+                    destRegs.add(reg);
+                    hasShifts  |= ValueSlot.containsShifted(v);
+                    hasIndexed |= ValueSlot.containsIndexedLoad(v);
+                    ValueSlot.collectBindings(v, goalNames);
+                }
+            }
+
+            // Scan memory-destination slots — these are the writable bindings
+            for (String key : gs.memSlotKeys()) {
+                ValueSlot v = gs.getMem(key);
+                writable.add(key);
+                hasShifts  |= ValueSlot.containsShifted(v);
+                hasIndexed |= ValueSlot.containsIndexedLoad(v);
+                ValueSlot.collectBindings(v, goalNames);
+            }
+
+            this.needsShifts        = hasShifts;
+            this.needsIndexedLoads  = hasIndexed;
+            this.writableMemBindings = java.util.Collections.unmodifiableSet(writable);
+            this.goalValueBindings  = java.util.Collections.unmodifiableSet(goalNames);
+            this.goalDestRegisters  = java.util.Collections.unmodifiableSet(destRegs);
+
+            // Compute needsComputedIndex: true iff any IndexedLoad in the goal tree has
+            // an idx that is not a plain Binding — meaning a computed value must be
+            // routed into an index register via a transfer (TAX/TAY).
+            boolean computed = false;
+            for (ResourceNode reg : ResourceNode.values()) {
+                ValueSlot v = gs.get(reg);
+                if (!(v instanceof ValueSlot.Unknown)) computed |= hasDynamicIndexedLoad(v);
+            }
+            for (String key : gs.memSlotKeys()) computed |= hasDynamicIndexedLoad(gs.getMem(key));
+            this.needsComputedIndex = computed;
+        }
+
+        /**
+         * Returns true if any {@link ValueSlot.IndexedLoad} anywhere in {@code tree} has an
+         * {@code idx} that is not a plain {@link ValueSlot.Binding} — i.e. the index must be
+         * computed rather than simply read from a bound register.
+         */
+        private static boolean hasDynamicIndexedLoad(ValueSlot tree) {
+            if (tree instanceof ValueSlot.IndexedLoad il) {
+                if (!(il.idx() instanceof ValueSlot.Binding)) return true;
+                return hasDynamicIndexedLoad(il.ptr()) || hasDynamicIndexedLoad(il.idx());
+            }
+            if (tree instanceof ValueSlot.Shifted s)   return hasDynamicIndexedLoad(s.operand());
+            if (tree instanceof ValueSlot.Result r)
+                return hasDynamicIndexedLoad(r.left()) || hasDynamicIndexedLoad(r.right());
+            if (tree instanceof ValueSlot.DerefLoad dl) return hasDynamicIndexedLoad(dl.ptr());
+            if (tree instanceof ValueSlot.ByteOf bo)   return hasDynamicIndexedLoad(bo.operand());
+            return false;
+        }
     }
 
     private static String formatImmediate(String binding) {

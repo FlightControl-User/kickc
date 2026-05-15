@@ -13,7 +13,7 @@ class DebugVerboseMultiByteTrace65c02Test {
         System.err.println("==== TRACE CASE: word->dword MEMORY<-MEMORY wdc65c02 ====");
         FragmentAStarSolver.verboseOut = System.err;
         try {
-            String asm = AsmFragmentTableGenerator.generateMultiByteAssignBodyViaOps(
+            String asm = AsmFragmentMultiByteAssignmentGenerator.generateMultiByteAssignBodyViaOps(
                     MEMORY, "m1", 4,
                     MEMORY, "m2", 2,
                     CpuTargetWdc65c02.INSTANCE);

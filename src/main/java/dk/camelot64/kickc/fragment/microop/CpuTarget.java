@@ -46,5 +46,16 @@ public interface CpuTarget {
         }
         return out.build();
     }
+
+    /**
+     * Lower a complete {@link MicroOpSequence} using a resolved scratch layout.
+     * <p>
+     * Implementations that support {@link Addr.ZpScratch}-family operands should override
+     * this method. The default falls back to {@link #lowerAll(MicroOpSequence)} so callers
+     * can adopt the overload incrementally.
+     */
+    default AsmLines lowerAll(MicroOpSequence sequence, ScratchLayout scratchLayout) {
+        return lowerAll(sequence);
+    }
 }
 

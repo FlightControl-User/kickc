@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -28,6 +30,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * See [FRAG-MULTIBYTE-TABLES] Table D in fragment.md.
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorMultiByte {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;

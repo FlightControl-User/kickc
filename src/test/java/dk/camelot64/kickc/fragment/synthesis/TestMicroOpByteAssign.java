@@ -3,6 +3,7 @@ package dk.camelot64.kickc.fragment.synthesis;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502x;
 import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
+import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -223,6 +224,42 @@ class TestMicroOpByteAssign {
     }
 
     // =========================================================================
+    // Graph fast-path spot checks for canonical direct-goal routing
+    // =========================================================================
+
+    @Test
+    void graph_idx_const_x_to_a_owned() {
+        assertViaGraphBody(REG_A, null, IDX_CONST_X, "c1", null, "lda {c1},x");
+    }
+
+    @Test
+    void graph_deref_zp_to_x_owned() {
+        assertViaGraphBody(REG_X, null, DEREF_ZP, "z1", null, "ldy #0\nlda ({z1}),y\ntax");
+    }
+
+    @Test
+    void graph_deref_mem_to_a_owned() {
+        assertViaGraphBody(REG_A, null, DEREF_MEM, "m1", null,
+                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nlda ($fe),y");
+    }
+
+    @Test
+    void graph_deref_mem_y_to_mem_owned() {
+        assertViaGraphBody(MEMORY, "m2", DEREF_MEM_Y, "m1", null,
+                "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nlda ($fe),y\nsta {m2}");
+    }
+
+    @Test
+    void graph_semantic_access_path_matches_direct_location_path() {
+        AsmFragmentSemanticAccess src = new AsmFragmentDirectAccess(DEREF_MEM_Y, "m1");
+        String viaSemantic = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                MEMORY, "m2", src, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
+        String viaLocation = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                MEMORY, "m2", DEREF_MEM_Y, "m1", null, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
+        assertEquals(viaLocation, viaSemantic);
+    }
+
+    // =========================================================================
     // Helpers
     // =========================================================================
 
@@ -234,6 +271,18 @@ class TestMicroOpByteAssign {
                 dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502.INSTANCE);
         assertEquals(expectedBody, result,
                 "mos6502 micro-op: " + dstLoc + ":" + dstBinding + " ← " + srcLoc + ":" + srcBinding);
+    }
+
+    private static void assertViaGraphBody(
+            AsmFragmentGeneratorLocation dstLoc, String dstBinding,
+            AsmFragmentGeneratorLocation srcLoc, String srcBinding,
+            String immediateValue,
+            String expectedBody) {
+        String result = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, immediateValue,
+                TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
+        assertEquals(expectedBody, result,
+                "mos6502 graph: " + dstLoc + ":" + dstBinding + " ← " + srcLoc + ":" + srcBinding);
     }
 }
 

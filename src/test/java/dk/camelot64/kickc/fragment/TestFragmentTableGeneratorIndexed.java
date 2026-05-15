@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -23,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  *
  * See the indexed/indirect fragment validation inventory.
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorIndexed {
 
     private static final TargetCpu CPU = TargetCpu.MOS6502X;
@@ -175,4 +178,30 @@ public class TestFragmentTableGeneratorIndexed {
     // ============================================================
 
     @Test public void crossMemMem_eqJump() { assertMatchesDiskFragment("pbum1_derefidx_vbuyy_eq_pbum2_derefidx_vbuyy_then_la1"); }
+
+    // ============================================================
+    // Category 12: Nested computed-index store
+    // ============================================================
+
+    @Test public void computedIdxStore_fromZpIdxConst() {
+        assertGenerates("pbuc1_derefidx_(pbuz1_derefidx_vbuc2)=pbuz1_derefidx_vbuc3",
+                "ldy #{c3}\nlda ({z1}),y\ntax\nldy #{c2}\nlda ({z1}),y\ntay\ntxa\nsta {c1},y");
+    }
+
+    // ============================================================
+    // Category 13: Phase 7b start — nested deref of q* pointer-of-pointer
+    // ============================================================
+
+    @Test public void nestedQDerefStore_fromA() {
+        assertMatchesDiskFragment("_deref_(_deref_qbuz1)=vbuaa");
+    }
+
+    @Test public void regA_fromNestedQDeref() {
+        assertGenerates("vbuaa=_deref_(_deref_qbuz1)",
+                "ldy #1\nlda ({z1}),y\nsta $ff\ndey\nlda ({z1}),y\nsta $fe\nlda ($fe),y");
+    }
+
+    @Test public void mixedNestedQDerefStore_fromComputedConstIdx() {
+        assertMatchesDiskFragment("_deref_(qbuc1_derefidx_vbuyy)=pbuc2_derefidx_(pbuc3_derefidx_vbuxx)");
+    }
 }

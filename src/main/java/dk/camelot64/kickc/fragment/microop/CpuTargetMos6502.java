@@ -19,11 +19,28 @@ public class CpuTargetMos6502 implements CpuTarget {
     /** Singleton instance. */
     public static final CpuTargetMos6502 INSTANCE = new CpuTargetMos6502();
 
+    private ScratchLayout currentScratchLayout = ScratchLayout.EMPTY;
+
     protected CpuTargetMos6502() {}
 
     @Override
     public String getId() {
         return "mos6502";
+    }
+
+    @Override
+    public AsmLines lowerAll(MicroOpSequence sequence, ScratchLayout scratchLayout) {
+        ScratchLayout previousLayout = this.currentScratchLayout;
+        this.currentScratchLayout = scratchLayout == null ? ScratchLayout.EMPTY : scratchLayout;
+        try {
+            AsmLines.Builder out = AsmLines.builder();
+            for (MicroOp op : sequence.getOps()) {
+                out.addAll(lower(op));
+            }
+            return out.build();
+        } finally {
+            this.currentScratchLayout = previousLayout;
+        }
     }
 
     // =========================================================================
@@ -135,8 +152,16 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (addr instanceof Addr.ZpIndY z)  return "({" + z.binding() + "}),y";
         if (addr instanceof Addr.ZpIndYLit z) return "(" + z.literal() + "),y";
         if (addr instanceof Addr.ZpInd z)   return "({" + z.binding() + "})";  // 65C02+
+        if (addr instanceof Addr.ZpScratch z) return formatScratchAddress(currentScratchLayout.addressOf(z.slot()));
+        if (addr instanceof Addr.ZpScratchOff z) return formatScratchAddress(currentScratchLayout.addressOf(z.slot(), z.offset()));
+        if (addr instanceof Addr.ZpScratchIndIdx z)
+            return "(" + formatScratchAddress(currentScratchLayout.addressOf(z.slot())) + ")," + z.reg().name().toLowerCase();
         if (addr instanceof Addr.Acc)       return "a";
         throw new UnsupportedOperationException("Unknown Addr type: " + addr.getClass().getSimpleName());
+    }
+
+    private String formatScratchAddress(int addr) {
+        return String.format("$%02x", addr & 0xff);
     }
 
     // =========================================================================

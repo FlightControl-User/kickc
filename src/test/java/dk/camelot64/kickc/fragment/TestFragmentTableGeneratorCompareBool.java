@@ -1,7 +1,9 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -26,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * <p>
  * See [FRAG-VALIDATION] Phase 3a.
  */
+@ExtendWith(TimingExtension.class)
 public class TestFragmentTableGeneratorCompareBool {
 
     private static final TargetCpu CPU = TargetCpu.MOS6502X;

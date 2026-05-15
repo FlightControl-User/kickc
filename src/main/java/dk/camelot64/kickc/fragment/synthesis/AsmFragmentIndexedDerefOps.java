@@ -1,29 +1,23 @@
 package dk.camelot64.kickc.fragment.synthesis;
-
-import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
 import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.BranchCond;
-import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
-import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.operators.Operators;
-
-import java.util.List;
-
+import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator.*;
 /**
  * Indexed/indirect dereference operations.
- * <p>
- * This class owns the micro-op driven indexed/indirect dereference generation paths.
  */
 final class AsmFragmentIndexedDerefOps {
-
     private AsmFragmentIndexedDerefOps() {
     }
-
+    private record NestedQPointer(String binding) {
+    }
+    record AddrPrep(MicroOpSequence preamble, Addr addr) {
+    }
     static MicroOp buildLoadYFromLoc(AsmFragmentGeneratorLocation loc, String binding) {
         return switch (loc) {
             case ZEROPAGE -> new MicroOp.Load(RegisterId.Y, Addr.zp(binding));
@@ -32,62 +26,372 @@ final class AsmFragmentIndexedDerefOps {
             default -> null;
         };
     }
-
     static boolean isIndexedDerefLocation(AsmFragmentGeneratorLocation loc) {
         return switch (loc) {
             case IDX_CONST_X, IDX_CONST_Y, IDX_ZP_X, IDX_ZP_Y, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> true;
             default -> false;
         };
     }
-
-    static List<MicroOp> buildLoadToAOps(AsmFragmentGeneratorLocation srcLoc, String srcBinding) {
-        java.util.List<MicroOp> ops = new java.util.ArrayList<>();
-        switch (srcLoc) {
-            case REG_A:
-                return ops;
-            case REG_X:
-                ops.add(new MicroOp.Transfer(RegisterId.X, RegisterId.A)); return ops;
-            case REG_Y:
-                ops.add(new MicroOp.Transfer(RegisterId.Y, RegisterId.A)); return ops;
-            case CONSTANT:
-                ops.add(new MicroOp.LoadImm(RegisterId.A, "#" + AsmFragmentTableGenerator.formatBinding(srcBinding))); return ops;
-            default:
-                java.util.Map.Entry<java.util.List<MicroOp>, Addr> pa =
-                        buildIndexedDerefPreambleAndAddr(srcLoc, srcBinding);
-                if (pa == null) return null;
-                ops.addAll(pa.getKey());
-                ops.add(new MicroOp.Load(RegisterId.A, pa.getValue()));
-                return ops;
-        }
+    static boolean isMemPtrConstIdx(AsmFragmentSemanticAccess access) {
+        return access instanceof AsmFragmentDerefAccess deref
+                && access.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y
+                && deref.pointerLocation == AsmFragmentGeneratorLocation.MEMORY
+                && deref.indexLocation == AsmFragmentGeneratorLocation.CONSTANT
+                && deref.indexBinding != null;
     }
+    private static NestedQPointer matchNestedQPointerDeref(AsmFragmentSignatureExpr expr) {
+        if (!(expr instanceof AsmFragmentSignatureExpr.DerefSimple outer)) return null;
+        if (!(outer.getPointer() instanceof AsmFragmentSignatureExpr.DerefSimple inner)) return null;
+        if (!(inner.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        String ptrName = ptrVar.getName();
+        if (!ptrName.startsWith("q")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        String binding = extractBinding(ptrName);
+        return binding == null ? null : new NestedQPointer(binding);
+    }
+    private static MicroOpSequence buildNestedQPointerPrep(NestedQPointer nestedQPointer) {
+        return MicroOpSequence.builder()
+                .add(new MicroOp.LoadImm(RegisterId.Y, "#1"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(nestedQPointer.binding())))
+                .add(new MicroOp.RawAsm("sta $ff"))
+                .add(new MicroOp.RawAsm("dey"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(nestedQPointer.binding())))
+                .add(new MicroOp.RawAsm("sta $fe"))
+                .build();
+    }
+    static AsmFragmentSequencePlan tryBuildNestedQByteStorePlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        NestedQPointer nestedQPointer = matchNestedQPointerDeref(lValue);
+        if (nestedQPointer == null) return null;
+        AsmFragmentSemanticAccess rhs = resolveSemanticAccess(rValue);
+        if (rhs == null || !isAluOperandLocation(rhs.location)) return null;
+        MicroOpSequence rhsLoadOps = buildLoadToAOps(rhs);
+        if (rhsLoadOps == null) return null;
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .addAll(rhsLoadOps)
+                .add(new MicroOp.RawAsm("pha"))
+                .addAll(buildNestedQPointerPrep(nestedQPointer))
+                .add(new MicroOp.RawAsm("pla"))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .build());
+    }
+    static AsmFragmentSequencePlan tryBuildNestedQByteLoadPlan(
+            AsmFragmentSignatureExpr.Variable lValue, AsmFragmentSignatureExpr rValue) {
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(lValue.getName()) != AsmFragmentGeneratorLocation.REG_A) return null;
+        NestedQPointer nestedQPointer = matchNestedQPointerDeref(rValue);
+        if (nestedQPointer == null) return null;
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .addAll(buildNestedQPointerPrep(nestedQPointer))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .build());
+    }
+    static AsmFragmentSequencePlan tryBuildMixedNestedQByteStorePlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefSimple outerStore)) return null;
+        if (!(outerStore.getPointer() instanceof AsmFragmentSignatureExpr.DerefIdx outerPtrIdx)) return null;
+        if (!(outerPtrIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable outerPtrVar)) return null;
+        if (!(outerPtrIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable outerIdxVar)) return null;
+        String outerPtrName = outerPtrVar.getName();
+        String outerIdxName = outerIdxVar.getName();
+        if (!outerPtrName.startsWith("q")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(outerPtrName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(outerIdxName) != AsmFragmentGeneratorLocation.REG_Y) return null;
 
-    static List<MicroOp> buildStoreFromAOps(AsmFragmentGeneratorLocation dstLoc, String dstBinding) {
-        java.util.List<MicroOp> ops = new java.util.ArrayList<>();
-        if (dstLoc == AsmFragmentGeneratorLocation.DEREF_MEM_Y) {
-            ops.add(new MicroOp.RawAsm("sty $fd"));
-            ops.add(new MicroOp.BuildZpPtrFromMem(dstBinding, RegisterId.Y));
-            ops.add(new MicroOp.RawAsm("ldy $fd"));
-            ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            return ops;
+        if (!(rValue instanceof AsmFragmentSignatureExpr.DerefIdx srcOuterIdx)) return null;
+        if (!(srcOuterIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable srcOuterPtrVar)) return null;
+        if (!(srcOuterIdx.getIndex() instanceof AsmFragmentSignatureExpr.DerefIdx srcInnerIdx)) return null;
+        if (!(srcInnerIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable srcInnerPtrVar)) return null;
+        if (!(srcInnerIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable srcInnerIdxVar)) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(srcOuterPtrVar.getName()) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(srcInnerPtrVar.getName()) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(srcInnerIdxVar.getName()) != AsmFragmentGeneratorLocation.REG_X) return null;
+
+        String outerPtrBinding = extractBinding(outerPtrName);
+        String srcOuterPtrBinding = extractBinding(srcOuterPtrVar.getName());
+        String srcInnerPtrBinding = extractBinding(srcInnerPtrVar.getName());
+        if (outerPtrBinding == null || srcOuterPtrBinding == null || srcInnerPtrBinding == null) return null;
+
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(outerPtrBinding)))
+                .add(new MicroOp.RawAsm("sta $fe"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(outerPtrBinding, 1)))
+                .add(new MicroOp.RawAsm("sta $ff"))
+                .add(new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxX(srcInnerPtrBinding)))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(srcOuterPtrBinding)))
+                .add(new MicroOp.LoadImm(RegisterId.Y, "#0"))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .build());
+    }
+    static AsmFragmentSequencePlan tryBuildNestedQDerefIdxByteStorePlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx)) return null;
+        if (!(derefIdx.getPointer() instanceof AsmFragmentSignatureExpr.DerefSimple ptrDeref)) return null;
+        if (!(ptrDeref.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(derefIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable idxVar)) return null;
+        String ptrName = ptrVar.getName();
+        String idxName = idxVar.getName();
+        if (!ptrName.startsWith("qb")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(idxName) != AsmFragmentGeneratorLocation.REG_Y) return null;
+        AsmFragmentSemanticAccess rhs = resolveSemanticAccess(rValue);
+        if (rhs == null || !isAluOperandLocation(rhs.location)) return null;
+        MicroOpSequence rhsLoadOps = buildLoadToAOps(rhs);
+        if (rhsLoadOps == null) return null;
+        String ptrBinding = extractBinding(ptrName);
+        if (ptrBinding == null) return null;
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .addAll(rhsLoadOps)
+                .addAll(buildQConstPointerToScratchWithX(ptrBinding))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .build());
+    }
+    static AsmFragmentSequencePlan tryBuildNestedQDerefIdxWideStorePlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx)) return null;
+        if (!(derefIdx.getPointer() instanceof AsmFragmentSignatureExpr.DerefSimple ptrDeref)) return null;
+        if (!(ptrDeref.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(derefIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable idxVar)) return null;
+        String ptrName = ptrVar.getName();
+        String idxName = idxVar.getName();
+        if (!ptrName.startsWith("qw")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(idxName) != AsmFragmentGeneratorLocation.REG_Y) return null;
+        if (!(rValue instanceof AsmFragmentSignatureExpr.Variable srcVar)) return null;
+        String srcName = srcVar.getName();
+        Integer srcWidth = AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(srcName);
+        if (srcWidth == null || srcWidth != 2) return null;
+        AsmFragmentGeneratorLocation srcLoc = AsmFragmentGeneratorLocation.fromSignatureVar(srcName);
+        if (srcLoc != AsmFragmentGeneratorLocation.CONSTANT
+                && srcLoc != AsmFragmentGeneratorLocation.MEMORY
+                && srcLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        String ptrBinding = extractBinding(ptrName);
+        String srcBinding = extractBinding(srcName);
+        if (ptrBinding == null || srcBinding == null) return null;
+        MicroOpSequence lo = buildLoadToAOpsWithByteOffset(srcLoc, srcBinding, 0);
+        MicroOpSequence hi = buildLoadToAOpsWithByteOffset(srcLoc, srcBinding, 1);
+        if (lo == null || hi == null) return null;
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .addAll(buildQConstPointerToScratchWithA(ptrBinding))
+                .addAll(lo)
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.RawAsm("iny"))
+                .addAll(hi)
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .build());
+    }
+    static AsmFragmentSequencePlan tryBuildNestedQDerefIdxByteRmwPlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefIdx dst)) return null;
+        if (!(dst.getPointer() instanceof AsmFragmentSignatureExpr.DerefSimple ptrDeref)) return null;
+        if (!(ptrDeref.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(dst.getIndex() instanceof AsmFragmentSignatureExpr.Variable dstIdxVar)) return null;
+        String ptrName = ptrVar.getName();
+        if (!ptrName.startsWith("qb")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        if (!(rValue instanceof AsmFragmentSignatureExpr.Binary bin)) return null;
+        if (!exprsEqual(bin.getLeft(), lValue)) return null;
+        AsmFragmentGeneratorAluOp aluOp = AsmFragmentGeneratorAluOp.fromOperator(bin.getOperator());
+        if (aluOp == null) return null;
+        if (!(bin.getRight() instanceof AsmFragmentSignatureExpr.DerefIdx rhsDeref)) return null;
+        if (!(rhsDeref.getPointer() instanceof AsmFragmentSignatureExpr.Variable rhsPtrVar)) return null;
+        if (!(rhsDeref.getIndex() instanceof AsmFragmentSignatureExpr.Variable rhsIdxVar)) return null;
+        String rhsPtrName = rhsPtrVar.getName();
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(rhsPtrName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        String ptrBinding = extractBinding(ptrName);
+        String rhsPtrBinding = extractBinding(rhsPtrName);
+        if (ptrBinding == null || rhsPtrBinding == null) return null;
+        AsmFragmentGeneratorLocation dstIdxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(dstIdxVar.getName());
+        AsmFragmentGeneratorLocation rhsIdxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(rhsIdxVar.getName());
+        String rhsIdxBinding = extractBinding(rhsIdxVar.getName());
+        if (dstIdxLoc == AsmFragmentGeneratorLocation.MEMORY && rhsIdxLoc == AsmFragmentGeneratorLocation.REG_X) {
+            return AsmFragmentSequencePlan.of(MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                    "ldy #0",
+                    "lda (" + formatBinding(ptrBinding) + "),y",
+                    "sta $fe",
+                    "iny",
+                    "lda (" + formatBinding(ptrBinding) + "),y",
+                    "sta $ff",
+                    "ldy " + formatBinding(extractBinding(dstIdxVar.getName())),
+                    "lda ($fe),y",
+                    formatIndexedAluAsm(aluOp, formatBinding(rhsPtrBinding) + ",x"),
+                    "sta ($fe),y"))));
         }
-        java.util.Map.Entry<java.util.List<MicroOp>, Addr> pa =
-                buildIndexedDerefPreambleAndAddr(dstLoc, dstBinding);
+        if (dstIdxLoc == AsmFragmentGeneratorLocation.REG_X && rhsIdxLoc == AsmFragmentGeneratorLocation.MEMORY && rhsIdxBinding != null) {
+            return AsmFragmentSequencePlan.of(MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                    "ldy #0",
+                    "lda (" + formatBinding(ptrBinding) + "),y",
+                    "sta $fe",
+                    "iny",
+                    "lda (" + formatBinding(ptrBinding) + "),y",
+                    "sta $ff",
+                    "txa",
+                    "tay",
+                    "ldx " + formatBinding(rhsIdxBinding),
+                    "lda ($fe),y",
+                    formatIndexedAluAsm(aluOp, formatBinding(rhsPtrBinding) + ",x"),
+                    "sta ($fe),y"))));
+        }
+        if (dstIdxLoc == AsmFragmentGeneratorLocation.REG_X && rhsIdxLoc == AsmFragmentGeneratorLocation.REG_Y) {
+            return AsmFragmentSequencePlan.of(MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                    "sty $fd",
+                    "ldy #0",
+                    "lda (" + formatBinding(ptrBinding) + "),y",
+                    "sta $fe",
+                    "iny",
+                    "lda (" + formatBinding(ptrBinding) + "),y",
+                    "sta $ff",
+                    "txa",
+                    "tay",
+                    "ldx $fd",
+                    "lda ($fe),y",
+                    formatIndexedAluAsm(aluOp, formatBinding(rhsPtrBinding) + ",x"),
+                    "sta ($fe),y"))));
+        }
+        return null;
+    }
+    static AsmFragmentSequencePlan tryBuildNestedIndexedPointerByteStorePlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefIdx outer)) return null;
+        if (!(outer.getPointer() instanceof AsmFragmentSignatureExpr.DerefIdx innerPtr)) return null;
+        if (!(innerPtr.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(innerPtr.getIndex() instanceof AsmFragmentSignatureExpr.Variable ptrIdxVar)) return null;
+        String ptrName = ptrVar.getName();
+        if (!ptrName.startsWith("qb")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        MicroOpSequence ptrPrep = buildIndexedPointerToScratch(innerPtr);
+        if (ptrPrep == null) return null;
+        MicroOpSequence outerIdxOps = buildLoadYExprOps(outer.getIndex(), 0);
+        if (outerIdxOps == null) return null;
+        AsmFragmentSemanticAccess rhs = resolveSemanticAccess(rValue);
+        if (rhs == null || !isAluOperandLocation(rhs.location)) return null;
+        MicroOpSequence rhsLoadOps = buildLoadToAOps(rhs);
+        if (rhsLoadOps == null) return null;
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .addAll(ptrPrep)
+                .addAll(outerIdxOps)
+                .addAll(rhsLoadOps)
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .build());
+    }
+    static AsmFragmentSequencePlan tryBuildNestedIndexedPointerWideStorePlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
+        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefIdx outer)) return null;
+        if (!(outer.getPointer() instanceof AsmFragmentSignatureExpr.DerefIdx innerPtr)) return null;
+        if (!(innerPtr.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(innerPtr.getIndex() instanceof AsmFragmentSignatureExpr.Variable ptrIdxVar)) return null;
+        if (!(rValue instanceof AsmFragmentSignatureExpr.DerefIdx || rValue instanceof AsmFragmentSignatureExpr.DerefSimple)) return null;
+        String ptrName = ptrVar.getName();
+        if (!ptrName.startsWith("qw")) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        MicroOpSequence ptrPrep = buildIndexedPointerToScratch(innerPtr);
+        if (ptrPrep == null) return null;
+        AsmFragmentSemanticAccess src = resolveSemanticAccess(rValue);
+        if (src == null) return null;
+        for (int i = 0; i < 2; i++) {
+            if (buildLoadToAOpsWithByteOffset(src, i) == null) return null;
+            if (buildLoadYExprOps(outer.getIndex(), i) == null) return null;
+        }
+        MicroOpSequence.Builder out = MicroOpSequence.builder().addAll(ptrPrep);
+        for (int i = 0; i < 2; i++) {
+            out.addAll(buildLoadToAOpsWithByteOffset(src, i));
+            out.addAll(buildLoadYExprOps(outer.getIndex(), i));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
+        }
+        return AsmFragmentSequencePlan.of(out.build());
+    }
+    static MicroOpSequence buildLoadToAOps(AsmFragmentGeneratorLocation srcLoc, String srcBinding) {
+        if (srcLoc == AsmFragmentGeneratorLocation.REG_A) return MicroOpSequence.builder().build();
+        if (srcLoc == AsmFragmentGeneratorLocation.REG_X)
+            return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.X, RegisterId.A));
+        if (srcLoc == AsmFragmentGeneratorLocation.REG_Y)
+            return MicroOpSequence.of(new MicroOp.Transfer(RegisterId.Y, RegisterId.A));
+        if (srcLoc == AsmFragmentGeneratorLocation.CONSTANT)
+            return MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.A, "#" + formatBinding(srcBinding)));
+        AddrPrep pa = buildIndexedDerefPreambleAndAddr(srcLoc, srcBinding);
         if (pa == null) return null;
-        ops.addAll(pa.getKey());
-        ops.add(new MicroOp.Store(RegisterId.A, pa.getValue()));
-        return ops;
+        return MicroOpSequence.builder().addAll(pa.preamble()).add(new MicroOp.Load(RegisterId.A, pa.addr())).build();
     }
-
-    static AsmFragmentTemplate emitIndexedDeref(List<MicroOp> ops, String sigName, TargetCpu targetCpu) {
-        MicroOpSequence.Builder b = MicroOpSequence.builder();
-        for (MicroOp op : ops) b.add(op);
-        String body = CpuTargetRegistry.of(targetCpu).lowerAll(b.build()).toAsmBody();
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+    static MicroOpSequence buildLoadToAOps(AsmFragmentSemanticAccess src) {
+        if (isMemPtrConstIdx(src)) {
+            AsmFragmentDerefAccess deref = (AsmFragmentDerefAccess) src;
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.BuildZpPtrFromMem(src.binding, RegisterId.A))
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}"))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .build();
+        }
+        MicroOpSequence tail = buildLoadToAOps(src.location, src.binding);
+        if (tail == null) return null;
+        return MicroOpSequence.builder().addAll(src.preamble).addAll(tail).build();
     }
-
-    static java.util.Map.Entry<java.util.List<MicroOp>, Addr> buildIndexedDerefPreambleAndAddr(
-            AsmFragmentGeneratorLocation loc, String binding) {
-        java.util.List<MicroOp> pre = new java.util.ArrayList<>();
+    static MicroOpSequence buildStoreFromAOps(AsmFragmentGeneratorLocation dstLoc, String dstBinding) {
+        if (dstLoc == AsmFragmentGeneratorLocation.DEREF_MEM_Y) {
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.RawAsm("sty $fd"))
+                    .add(new MicroOp.BuildZpPtrFromMem(dstBinding, RegisterId.Y))
+                    .add(new MicroOp.RawAsm("ldy $fd"))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .build();
+        }
+        AddrPrep pa = buildIndexedDerefPreambleAndAddr(dstLoc, dstBinding);
+        if (pa == null) return null;
+        return MicroOpSequence.builder().addAll(pa.preamble()).add(new MicroOp.Store(RegisterId.A, pa.addr())).build();
+    }
+    static MicroOpSequence buildStoreFromAOps(AsmFragmentSemanticAccess dst) {
+        if (dst instanceof AsmFragmentDerefAccess deref && isMemPtrConstIdx(dst)) {
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.BuildZpPtrFromMem(dst.binding, RegisterId.Y))
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}"))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .build();
+        }
+        MicroOpSequence tail = buildStoreFromAOps(dst.location, dst.binding);
+        if (tail == null) return null;
+        return MicroOpSequence.builder().addAll(dst.preamble).addAll(tail).build();
+    }
+    static MicroOpSequence buildStoreFromAOpsWithByteOffset(AsmFragmentSemanticAccess dst, int byteOffset) {
+        if (byteOffset == 0) return buildStoreFromAOps(dst);
+        if (dst instanceof AsmFragmentIndexedAccess indexed
+                && dst.location == AsmFragmentGeneratorLocation.IDX_ZP_Y
+                && indexed.pointerLocation == AsmFragmentGeneratorLocation.ZEROPAGE
+                && indexed.indexLocation == AsmFragmentGeneratorLocation.CONSTANT
+                && indexed.indexBinding != null) {
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + indexed.indexBinding + "}+" + byteOffset))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndY(dst.binding)))
+                    .build();
+        }
+        if (dst instanceof AsmFragmentDerefAccess deref && isMemPtrConstIdx(dst)) {
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.BuildZpPtrFromMem(dst.binding, RegisterId.A))
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}+" + byteOffset))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .build();
+        }
+        MicroOpSequence tail = buildStoreFromAOpsWithByteOffset(dst.location, dst.binding, byteOffset);
+        if (tail == null) return null;
+        return MicroOpSequence.builder().addAll(dst.preamble).addAll(tail).build();
+    }
+    static MicroOpSequence buildStoreFromAOpsWithByteOffset(
+            AsmFragmentGeneratorLocation loc, String binding, int byteOffset) {
+        if (byteOffset == 0) return buildStoreFromAOps(loc, binding);
+        return switch (loc) {
+            case MEMORY -> MicroOpSequence.of(new MicroOp.Store(RegisterId.A, Addr.absOff(binding, byteOffset)));
+            case ZEROPAGE -> MicroOpSequence.of(new MicroOp.Store(RegisterId.A, Addr.zpOff(binding, byteOffset)));
+            case IDX_CONST_X -> MicroOpSequence.of(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxXOff(binding, byteOffset)));
+            case IDX_CONST_Y -> MicroOpSequence.of(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxYOff(binding, byteOffset)));
+            case IDX_ZP_X, IDX_ZP_Y, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> {
+                AddrPrep pa = buildIndexedDerefPreambleAndAddr(loc, binding);
+                if (pa == null) yield null;
+                MicroOpSequence.Builder ops = MicroOpSequence.builder().addAll(pa.preamble());
+                for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.RawAsm("iny"));
+                yield ops.add(new MicroOp.Store(RegisterId.A, pa.addr())).build();
+            }
+            default -> null;
+        };
+    }
+    static AddrPrep buildIndexedDerefPreambleAndAddr(AsmFragmentGeneratorLocation loc, String binding) {
+        MicroOpSequence.Builder pre = MicroOpSequence.builder();
         Addr addr;
         switch (loc) {
             case MEMORY:      addr = Addr.abs(binding); break;
@@ -96,8 +400,7 @@ final class AsmFragmentIndexedDerefOps {
             case IDX_CONST_Y: addr = new Addr.AbsIdxY(binding); break;
             case IDX_ZP_Y:    addr = new Addr.ZpIndY(binding); break;
             case IDX_ZP_X:
-                pre.add(new MicroOp.RawAsm("stx $ff"));
-                pre.add(new MicroOp.RawAsm("ldy $ff"));
+                AsmFragmentSequencePatterns.addCopyXToYScratch(pre);
                 addr = new Addr.ZpIndY(binding); break;
             case DEREF_ZP:
                 pre.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
@@ -112,183 +415,107 @@ final class AsmFragmentIndexedDerefOps {
             default:
                 return null;
         }
-        return new java.util.AbstractMap.SimpleEntry<>(pre, addr);
+        return new AddrPrep(pre.build(), addr);
     }
-
-    static AsmFragmentTemplate tryGenerateMemPtrConstIdxStore(
-            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue,
-            String sigName, TargetCpu targetCpu) {
-        if (!(lValue instanceof AsmFragmentSignatureExpr.DerefIdx)) return null;
-        AsmFragmentSignatureExpr.DerefIdx lDi = (AsmFragmentSignatureExpr.DerefIdx) lValue;
-        if (!(lDi.getPointer() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        if (!(lDi.getIndex() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        String lPtrName = ((AsmFragmentSignatureExpr.Variable) lDi.getPointer()).getName();
-        String lIdxName = ((AsmFragmentSignatureExpr.Variable) lDi.getIndex()).getName();
-        if (AsmFragmentGeneratorLocation.fromSignatureVar(lPtrName)
-                != AsmFragmentGeneratorLocation.MEMORY) return null;
-        if (AsmFragmentGeneratorLocation.fromSignatureVar(lIdxName)
-                != AsmFragmentGeneratorLocation.CONSTANT) return null;
-        String mBinding = AsmFragmentTableGenerator.extractBinding(lPtrName);
-        String cBinding = AsmFragmentTableGenerator.extractBinding(lIdxName);
-
-        if (rValue instanceof AsmFragmentSignatureExpr.Variable) {
-            String rhsName = ((AsmFragmentSignatureExpr.Variable) rValue).getName();
-            if (AsmFragmentGeneratorLocation.fromSignatureVar(rhsName)
-                    != AsmFragmentGeneratorLocation.REG_A) return null;
-            java.util.List<MicroOp> out = new java.util.ArrayList<>();
-            out.add(new MicroOp.BuildZpPtrFromMem(mBinding, RegisterId.Y));
-            out.add(new MicroOp.LoadImm(RegisterId.Y, "#{" + cBinding + "}"));
-            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            return emitIndexedDeref(out, sigName, targetCpu);
-        }
-
-        if (rValue instanceof AsmFragmentSignatureExpr.DerefIdx) {
-            AsmFragmentSignatureExpr.DerefIdx rDi = (AsmFragmentSignatureExpr.DerefIdx) rValue;
-            if (!(rDi.getPointer() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-            if (!(rDi.getIndex() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-            String rPtrName = ((AsmFragmentSignatureExpr.Variable) rDi.getPointer()).getName();
-            String rIdxName = ((AsmFragmentSignatureExpr.Variable) rDi.getIndex()).getName();
-            if (AsmFragmentGeneratorLocation.fromSignatureVar(rPtrName)
-                    != AsmFragmentGeneratorLocation.MEMORY) return null;
-            if (!mBinding.equals(AsmFragmentTableGenerator.extractBinding(rPtrName))) return null;
-            if (AsmFragmentGeneratorLocation.fromSignatureVar(rIdxName)
-                    != AsmFragmentGeneratorLocation.REG_Y) return null;
-            java.util.List<MicroOp> out = new java.util.ArrayList<>();
-            out.add(new MicroOp.BuildZpPtrFromMem(mBinding, RegisterId.A));
-            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            out.add(new MicroOp.LoadImm(RegisterId.Y, "#{" + cBinding + "}"));
-            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            return emitIndexedDeref(out, sigName, targetCpu);
-        }
-        return null;
-    }
-
-    static AsmFragmentTemplate tryGenerateCrossMemMemY(
-            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue,
-            String sigName, TargetCpu targetCpu) {
+    static AsmFragmentSequencePlan tryBuildCrossMemMemYPlan(
+            AsmFragmentSignatureExpr lValue, AsmFragmentSignatureExpr rValue) {
         String dstBinding = matchMemDerefIdxY(lValue);
         if (dstBinding == null) return null;
-
         if (rValue instanceof AsmFragmentSignatureExpr.DerefIdx) {
             String srcBinding = matchMemDerefIdxY(rValue);
             if (srcBinding == null || srcBinding.equals(dstBinding)) return null;
-            java.util.List<MicroOp> out = new java.util.ArrayList<>();
-            out.add(new MicroOp.BuildZpPtrAt(dstBinding, RegisterId.A, "$fc", "$fd"));
-            out.add(new MicroOp.BuildZpPtrAt(srcBinding, RegisterId.A, "$fe", "$ff"));
-            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fc")));
-            return emitIndexedDeref(out, sigName, targetCpu);
+            return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                    .add(new MicroOp.BuildZpPtrAt(dstBinding, RegisterId.A, "$fc", "$fd"))
+                    .add(new MicroOp.BuildZpPtrAt(srcBinding, RegisterId.A, "$fe", "$ff"))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fc")))
+                    .build());
         }
-
-        if (rValue instanceof AsmFragmentSignatureExpr.Binary) {
-            AsmFragmentSignatureExpr.Binary bin = (AsmFragmentSignatureExpr.Binary) rValue;
+        if (rValue instanceof AsmFragmentSignatureExpr.Binary bin) {
             AsmFragmentGeneratorAluOp aluOp = AsmFragmentGeneratorAluOp.fromOperator(bin.getOperator());
             if (aluOp == null) return null;
             String srcBinding = matchMemDerefIdxY(bin.getLeft());
             if (srcBinding == null || srcBinding.equals(dstBinding)) return null;
-            if (!(bin.getRight() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-            String rhsName = ((AsmFragmentSignatureExpr.Variable) bin.getRight()).getName();
-            if (AsmFragmentGeneratorLocation.fromSignatureVar(rhsName)
-                    != AsmFragmentGeneratorLocation.CONSTANT) return null;
-            String cBinding = AsmFragmentTableGenerator.extractBinding(rhsName);
-            java.util.List<MicroOp> out = new java.util.ArrayList<>();
-            out.add(new MicroOp.BuildZpPtrAt(dstBinding, RegisterId.A, "$fe", "$ff"));
-            out.add(new MicroOp.BuildZpPtrAt(srcBinding, RegisterId.A, "$fc", "$fd"));
-            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fc")));
+            if (!(bin.getRight() instanceof AsmFragmentSignatureExpr.Variable rhsVar)) return null;
+            String rhsName = rhsVar.getName();
+            if (AsmFragmentGeneratorLocation.fromSignatureVar(rhsName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+            String cBinding = extractBinding(rhsName);
+            MicroOpSequence.Builder out = MicroOpSequence.builder()
+                    .add(new MicroOp.BuildZpPtrAt(dstBinding, RegisterId.A, "$fe", "$ff"))
+                    .add(new MicroOp.BuildZpPtrAt(srcBinding, RegisterId.A, "$fc", "$fd"))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fc")));
             if (aluOp.getCarrySetup() != null) out.add(aluCarrySetupOpIndexedDeref(aluOp));
-            out.add(aluDataOp(aluOp, Addr.imm("#{" + cBinding + "}")));
-            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            return emitIndexedDeref(out, sigName, targetCpu);
+            out.add(aluDataOp(aluOp, Addr.imm("#{" + cBinding + "}")))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
+            return AsmFragmentSequencePlan.of(out.build());
         }
         return null;
     }
-
-    static AsmFragmentTemplate tryGenerateComputedIdxStore(
+    static AsmFragmentSequencePlan tryBuildComputedIdxStorePlan(
             AsmFragmentSignatureExpr.DerefIdx outerDI,
-            AsmFragmentSignatureExpr rhsExpr,
-            String sigName, TargetCpu targetCpu) {
-        if (!(outerDI.getPointer() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        String outerPtrName = ((AsmFragmentSignatureExpr.Variable) outerDI.getPointer()).getName();
-        AsmFragmentGeneratorLocation outerPtrLoc = AsmFragmentGeneratorLocation.fromSignatureVar(outerPtrName);
-        if (outerPtrLoc != AsmFragmentGeneratorLocation.CONSTANT) return null;
-        String outerPtrBinding = AsmFragmentTableGenerator.extractBinding(outerPtrName);
-        if (!(outerDI.getIndex() instanceof AsmFragmentSignatureExpr.DerefIdx)) return null;
-        AsmFragmentSignatureExpr.DerefIdx innerDI = (AsmFragmentSignatureExpr.DerefIdx) outerDI.getIndex();
-        if (!(innerDI.getPointer() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        if (!(innerDI.getIndex() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        String innerPtrName = ((AsmFragmentSignatureExpr.Variable) innerDI.getPointer()).getName();
-        String innerIdxName = ((AsmFragmentSignatureExpr.Variable) innerDI.getIndex()).getName();
-        AsmFragmentGeneratorLocation innerPtrLoc = AsmFragmentGeneratorLocation.fromSignatureVar(innerPtrName);
-        AsmFragmentGeneratorLocation innerIdxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(innerIdxName);
-        if (innerPtrLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
-        if (innerIdxLoc != AsmFragmentGeneratorLocation.CONSTANT) return null;
-        String innerPtrBinding = AsmFragmentTableGenerator.extractBinding(innerPtrName);
-        String innerIdxBinding = AsmFragmentTableGenerator.extractBinding(innerIdxName);
-        AsmFragmentTableGenerator.ResolvedOperand rhsOp = AsmFragmentTableGenerator.resolveOperand(rhsExpr);
-        if (rhsOp == null) return null;
-        if (rhsOp.location == AsmFragmentGeneratorLocation.REG_X) return null;
-        java.util.List<MicroOp> rhsLoadOps = buildLoadToAOps(rhsOp.location, rhsOp.binding);
+            AsmFragmentSignatureExpr rhsExpr) {
+        if (!(outerDI.getPointer() instanceof AsmFragmentSignatureExpr.Variable outerPtrVar)) return null;
+        String outerPtrName = outerPtrVar.getName();
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(outerPtrName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        String outerPtrBinding = extractBinding(outerPtrName);
+        if (!(outerDI.getIndex() instanceof AsmFragmentSignatureExpr.DerefIdx innerDI)) return null;
+        if (!(innerDI.getPointer() instanceof AsmFragmentSignatureExpr.Variable innerPtrVar)) return null;
+        if (!(innerDI.getIndex() instanceof AsmFragmentSignatureExpr.Variable innerIdxVar)) return null;
+        String innerPtrName = innerPtrVar.getName();
+        String innerIdxName = innerIdxVar.getName();
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(innerPtrName) != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(innerIdxName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        String innerPtrBinding = extractBinding(innerPtrName);
+        String innerIdxBinding = extractBinding(innerIdxName);
+        AsmFragmentSemanticAccess rhs = resolveSemanticAccess(rhsExpr);
+        if (rhs == null || rhs.location == AsmFragmentGeneratorLocation.REG_X) return null;
+        MicroOpSequence rhsLoadOps = buildLoadToAOps(rhs);
         if (rhsLoadOps == null) return null;
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
-        out.addAll(rhsOp.preamble);
-        out.addAll(rhsLoadOps);
-        out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.X));
-        MicroOp ldyInner = buildLoadYFromLoc(innerIdxLoc, innerIdxBinding);
+        MicroOp ldyInner = buildLoadYFromLoc(AsmFragmentGeneratorLocation.CONSTANT, innerIdxBinding);
         if (ldyInner == null) return null;
-        out.add(ldyInner);
-        out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(innerPtrBinding)));
-        out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
-        out.add(new MicroOp.Transfer(RegisterId.X, RegisterId.A));
-        out.add(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxY(outerPtrBinding)));
-        return emitIndexedDeref(out, sigName, targetCpu);
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .addAll(rhsLoadOps)
+                .add(new MicroOp.Transfer(RegisterId.A, RegisterId.X))
+                .add(ldyInner)
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(innerPtrBinding)))
+                .add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y))
+                .add(new MicroOp.Transfer(RegisterId.X, RegisterId.A))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxY(outerPtrBinding)))
+                .build());
     }
-
-    static AsmFragmentTemplate emitIndexedDerefInPlaceIncDec(
-            AsmFragmentTableGenerator.ResolvedOperand dst,
-            boolean isInc,
-            String sigName,
-            TargetCpu targetCpu) {
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
+    static AsmFragmentSequencePlan buildIndexedDerefInPlaceIncDecPlan(
+            AsmFragmentSemanticAccess dst,
+            boolean isInc) {
         if (dst.location == AsmFragmentGeneratorLocation.IDX_CONST_X) {
             Addr a = new Addr.AbsIdxX(dst.binding);
-            out.add(isInc ? new MicroOp.Inc(a) : new MicroOp.Dec(a));
-            return emitIndexedDeref(out, sigName, targetCpu);
+            return AsmFragmentSequencePlan.of(MicroOpSequence.of(isInc ? new MicroOp.Inc(a) : new MicroOp.Dec(a)));
         }
-        java.util.Map.Entry<java.util.List<MicroOp>, Addr> pa =
-                buildIndexedDerefPreambleAndAddr(dst.location, dst.binding);
+        AddrPrep pa = buildIndexedDerefPreambleAndAddr(dst.location, dst.binding);
         if (pa == null) return null;
-        out.addAll(pa.getKey());
-        out.add(new MicroOp.Load(RegisterId.A, pa.getValue()));
+        MicroOpSequence.Builder out = MicroOpSequence.builder()
+                .addAll(pa.preamble())
+                .add(new MicroOp.Load(RegisterId.A, pa.addr()));
         if (isInc) {
-            out.add(new MicroOp.Clc());
-            out.add(new MicroOp.Adc(Addr.imm("#1")));
+            out.add(new MicroOp.Clc()).add(new MicroOp.Adc(Addr.imm("#1")));
         } else {
-            out.add(new MicroOp.Sec());
-            out.add(new MicroOp.Sbc(Addr.imm("#1")));
+            out.add(new MicroOp.Sec()).add(new MicroOp.Sbc(Addr.imm("#1")));
         }
-        out.add(new MicroOp.Store(RegisterId.A, pa.getValue()));
-        return emitIndexedDeref(out, sigName, targetCpu);
+        out.add(new MicroOp.Store(RegisterId.A, pa.addr()));
+        return AsmFragmentSequencePlan.of(out.build());
     }
-
-    static AsmFragmentTemplate emitIndexedDerefUnary(
-            AsmFragmentTableGenerator.ResolvedOperand dst,
-            AsmFragmentSignatureExpr.Unary unary,
-            String sigName,
-            TargetCpu targetCpu) {
-        AsmFragmentTableGenerator.ResolvedOperand operand = AsmFragmentTableGenerator.resolveOperand(unary.getOperand());
+    static AsmFragmentSequencePlan buildIndexedDerefUnaryPlan(
+            AsmFragmentSemanticAccess dst,
+            AsmFragmentSignatureExpr.Unary unary) {
+        AsmFragmentSemanticAccess operand = resolveSemanticAccess(unary.getOperand());
         if (operand == null) return null;
-        if (!AsmFragmentTableGenerator.isByteAssignLocation(operand.location) && !isIndexedDerefLocation(operand.location)) return null;
-
-        boolean saveIncomingA = preambleTransfersAToY(operand.preamble)
-                || preambleTransfersAToY(dst.preamble);
-        java.util.List<MicroOp> loadOps = buildLoadToAOps(operand.location, operand.binding);
+        if (!isByteAssignLocation(operand.location) && !isIndexedDerefLocation(operand.location)) return null;
+        boolean saveIncomingA = preambleTransfersAToY(operand.preamble) || preambleTransfersAToY(dst.preamble);
+        MicroOpSequence loadOps = buildLoadToAOps(operand);
         if (loadOps == null) return null;
-        java.util.List<MicroOp> storeOps = buildStoreFromAOps(dst.location, dst.binding);
+        MicroOpSequence storeOps = buildStoreFromAOps(dst);
         if (storeOps == null) return null;
-
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
+        MicroOpSequence.Builder out = MicroOpSequence.builder();
         if (saveIncomingA) out.add(new MicroOp.RawAsm("sta $fb"));
-        out.addAll(operand.preamble);
         out.addAll(loadOps);
         if (!addUnaryAOps(out, unary.getOperator())) return null;
         if (preambleTransfersAToY(dst.preamble)) {
@@ -300,50 +527,42 @@ final class AsmFragmentIndexedDerefOps {
             out.addAll(dst.preamble);
         }
         out.addAll(storeOps);
-        return emitIndexedDeref(out, sigName, targetCpu);
+        return AsmFragmentSequencePlan.of(out.build());
     }
-
-    static AsmFragmentTemplate emitIndexedDerefRmw(
-            AsmFragmentTableGenerator.ResolvedOperand dst,
+    static AsmFragmentSequencePlan buildIndexedDerefRmwPlan(
+            AsmFragmentSemanticAccess dst,
             AsmFragmentGeneratorAluOp aluOp,
-            AsmFragmentSignatureExpr rhsExpr,
-            String sigName,
-            TargetCpu targetCpu) {
-        AsmFragmentTableGenerator.ResolvedOperand rhs = AsmFragmentTableGenerator.resolveOperand(rhsExpr);
-        if (rhs == null) return null;
-        if (!isAluOperandLocation(rhs.location)) return null;
-
+            AsmFragmentSignatureExpr rhsExpr) {
+        AsmFragmentSemanticAccess rhs = resolveSemanticAccess(rhsExpr);
+        if (rhs == null || !isAluOperandLocation(rhs.location)) return null;
         if (rhs.location == AsmFragmentGeneratorLocation.REG_A
                 && aluOp.isCommutative()
                 && dst.location != AsmFragmentGeneratorLocation.DEREF_MEM_Y
                 && !preambleTransfersAToY(dst.preamble)) {
-            java.util.Map.Entry<java.util.List<MicroOp>, Addr> pa =
-                    buildIndexedDerefPreambleAndAddr(dst.location, dst.binding);
+            AddrPrep pa = buildIndexedDerefPreambleAndAddr(dst.location, dst.binding);
             if (pa == null) return null;
-            java.util.List<MicroOp> direct = new java.util.ArrayList<>(dst.preamble);
-            direct.addAll(pa.getKey());
+            MicroOpSequence.Builder direct = MicroOpSequence.builder()
+                    .addAll(dst.preamble)
+                    .addAll(pa.preamble());
             MicroOp carrySetup = aluCarrySetupOpIndexedDeref(aluOp);
             if (carrySetup != null) direct.add(carrySetup);
-            direct.add(aluDataOp(aluOp, pa.getValue()));
-            direct.add(new MicroOp.Store(RegisterId.A, pa.getValue()));
-            return emitIndexedDeref(direct, sigName, targetCpu);
+            direct.add(aluDataOp(aluOp, pa.addr()));
+            direct.add(new MicroOp.Store(RegisterId.A, pa.addr()));
+            return AsmFragmentSequencePlan.of(direct.build());
         }
-
         boolean saveIncomingA = rhs.location == AsmFragmentGeneratorLocation.REG_A
                 || preambleTransfersAToY(rhs.preamble)
                 || preambleTransfersAToY(dst.preamble);
-        java.util.List<MicroOp> loadOps = buildLoadToAOps(dst.location, dst.binding);
+        MicroOpSequence loadOps = buildLoadToAOps(dst);
         if (loadOps == null) return null;
         MicroOpSequence aluSeq = rhs.location == AsmFragmentGeneratorLocation.REG_A
                 ? null
-                : AsmFragmentTableGenerator.buildByteAluSequence(aluOp, rhs.location, rhs.binding, rhs.immediateValue);
+                : buildByteAluSequence(aluOp, rhs.location, rhs.binding, rhs.immediateValue);
         if (rhs.location != AsmFragmentGeneratorLocation.REG_A && aluSeq == null) return null;
-        java.util.List<MicroOp> storeOps = buildStoreFromAOps(dst.location, dst.binding);
+        MicroOpSequence storeOps = buildStoreFromAOps(dst);
         if (storeOps == null) return null;
-
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
+        MicroOpSequence.Builder out = MicroOpSequence.builder();
         if (saveIncomingA) out.add(new MicroOp.RawAsm("sta $fb"));
-        out.addAll(dst.preamble);
         out.addAll(loadOps);
         if (rhs.location == AsmFragmentGeneratorLocation.REG_A) {
             out.add(rawAluWithSavedA(aluOp));
@@ -352,10 +571,9 @@ final class AsmFragmentIndexedDerefOps {
             out.add(new MicroOp.RawAsm("lda $fb"));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
             out.add(new MicroOp.RawAsm("lda $fa"));
-            out.addAll(aluSeq.getOps());
+            out.addAll(aluSeq);
         } else {
-            out.addAll(rhs.preamble);
-            out.addAll(aluSeq.getOps());
+            out.addAll(buildByteAluSequence(aluOp, rhs));
         }
         if (preambleTransfersAToY(dst.preamble)) {
             out.add(new MicroOp.RawAsm("sta $fa"));
@@ -366,37 +584,29 @@ final class AsmFragmentIndexedDerefOps {
             out.addAll(dst.preamble);
         }
         out.addAll(storeOps);
-        return emitIndexedDeref(out, sigName, targetCpu);
+        return AsmFragmentSequencePlan.of(out.build());
     }
-
-    static AsmFragmentTemplate emitIndexedDerefBinaryNonRmw(
-            AsmFragmentTableGenerator.ResolvedOperand dst,
+    static AsmFragmentSequencePlan buildIndexedDerefBinaryNonRmwPlan(
+            AsmFragmentSemanticAccess dst,
             AsmFragmentGeneratorAluOp aluOp,
             AsmFragmentSignatureExpr leftExpr,
-            AsmFragmentSignatureExpr rightExpr,
-            String sigName,
-            TargetCpu targetCpu) {
-        AsmFragmentTableGenerator.ResolvedOperand leftOp = AsmFragmentTableGenerator.resolveOperand(leftExpr);
-        if (leftOp == null) return null;
-        AsmFragmentTableGenerator.ResolvedOperand rightOp = AsmFragmentTableGenerator.resolveOperand(rightExpr);
-        if (rightOp == null) return null;
-        if (!isAluOperandLocation(rightOp.location)) return null;
-
+            AsmFragmentSignatureExpr rightExpr) {
+        AsmFragmentSemanticAccess leftOp = resolveSemanticAccess(leftExpr);
+        AsmFragmentSemanticAccess rightOp = resolveSemanticAccess(rightExpr);
+        if (leftOp == null || rightOp == null || !isAluOperandLocation(rightOp.location)) return null;
         boolean saveIncomingA = rightOp.location == AsmFragmentGeneratorLocation.REG_A
                 || preambleTransfersAToY(rightOp.preamble)
                 || preambleTransfersAToY(dst.preamble);
-        java.util.List<MicroOp> leftLoadOps = buildLoadToAOps(leftOp.location, leftOp.binding);
+        MicroOpSequence leftLoadOps = buildLoadToAOps(leftOp);
         if (leftLoadOps == null) return null;
         MicroOpSequence aluSeq = rightOp.location == AsmFragmentGeneratorLocation.REG_A
                 ? null
-                : AsmFragmentTableGenerator.buildByteAluSequence(aluOp, rightOp.location, rightOp.binding, rightOp.immediateValue);
+                : buildByteAluSequence(aluOp, rightOp.location, rightOp.binding, rightOp.immediateValue);
         if (rightOp.location != AsmFragmentGeneratorLocation.REG_A && aluSeq == null) return null;
-        java.util.List<MicroOp> storeOps = buildStoreFromAOps(dst.location, dst.binding);
+        MicroOpSequence storeOps = buildStoreFromAOps(dst);
         if (storeOps == null) return null;
-
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
+        MicroOpSequence.Builder out = MicroOpSequence.builder();
         if (saveIncomingA) out.add(new MicroOp.RawAsm("sta $fb"));
-        out.addAll(leftOp.preamble);
         out.addAll(leftLoadOps);
         if (rightOp.location == AsmFragmentGeneratorLocation.REG_A) {
             out.add(rawAluWithSavedA(aluOp));
@@ -405,10 +615,9 @@ final class AsmFragmentIndexedDerefOps {
             out.add(new MicroOp.RawAsm("lda $fb"));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
             out.add(new MicroOp.RawAsm("lda $fa"));
-            out.addAll(aluSeq.getOps());
+            out.addAll(aluSeq);
         } else {
-            out.addAll(rightOp.preamble);
-            out.addAll(aluSeq.getOps());
+            out.addAll(buildByteAluSequence(aluOp, rightOp));
         }
         if (preambleTransfersAToY(dst.preamble)) {
             out.add(new MicroOp.RawAsm("sta $fa"));
@@ -419,134 +628,75 @@ final class AsmFragmentIndexedDerefOps {
             out.addAll(dst.preamble);
         }
         out.addAll(storeOps);
-        return emitIndexedDeref(out, sigName, targetCpu);
+        return AsmFragmentSequencePlan.of(out.build());
     }
-
-    static AsmFragmentTemplate tryGenerateByteExtractFromIndexedDeref(
+    static AsmFragmentSequencePlan tryBuildByteExtractFromIndexedDerefPlan(
             AsmFragmentSignatureExpr.Variable dstVar,
-            AsmFragmentSignatureExpr.Unary unaryExpr,
-            String sigName,
-            TargetCpu targetCpu) {
+            AsmFragmentSignatureExpr.Unary unaryExpr) {
         int off = byteExtractOffsetForIndexedDeref(unaryExpr.getOperator());
         if (off < 0) return null;
         AsmFragmentSignatureExpr inner = unaryExpr.getOperand();
-        if (!(inner instanceof AsmFragmentSignatureExpr.DerefIdx)
-                && !(inner instanceof AsmFragmentSignatureExpr.DerefSimple)) return null;
-        AsmFragmentGeneratorLocation dstLoc =
-                AsmFragmentGeneratorLocation.fromSignatureVar(dstVar.getName());
-        if (dstLoc != AsmFragmentGeneratorLocation.REG_A) return null;
-
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
-
-        if (inner instanceof AsmFragmentSignatureExpr.DerefIdx) {
-            AsmFragmentSignatureExpr.DerefIdx di = (AsmFragmentSignatureExpr.DerefIdx) inner;
-            if (di.getPointer() instanceof AsmFragmentSignatureExpr.Variable
-                    && di.getIndex() instanceof AsmFragmentSignatureExpr.Variable) {
-                String ptrName = ((AsmFragmentSignatureExpr.Variable) di.getPointer()).getName();
-                String idxName = ((AsmFragmentSignatureExpr.Variable) di.getIndex()).getName();
-                AsmFragmentGeneratorLocation ptrLoc = AsmFragmentGeneratorLocation.fromSignatureVar(ptrName);
-                AsmFragmentGeneratorLocation idxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(idxName);
-                if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE
-                        && idxLoc == AsmFragmentGeneratorLocation.CONSTANT) {
-                    String ptrBinding = AsmFragmentTableGenerator.extractBinding(ptrName);
-                    String idxBinding = AsmFragmentTableGenerator.extractBinding(idxName);
-                    String imm = "#{" + idxBinding + "}" + (off > 0 ? "+" + off : "");
-                    out.add(new MicroOp.LoadImm(RegisterId.Y, imm));
-                    out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(ptrBinding)));
-                    return emitIndexedDeref(out, sigName, targetCpu);
-                }
-            }
-        }
-
-        AsmFragmentTableGenerator.ResolvedOperand src = AsmFragmentTableGenerator.resolveOperand(inner);
+        if (!(inner instanceof AsmFragmentSignatureExpr.DerefIdx) && !(inner instanceof AsmFragmentSignatureExpr.DerefSimple)) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(dstVar.getName()) != AsmFragmentGeneratorLocation.REG_A) return null;
+        AsmFragmentSemanticAccess src = resolveSemanticAccess(inner);
         if (src == null) return null;
-        java.util.List<MicroOp> loadOps = buildLoadToAOpsWithByteOffset(
-                src.location, src.binding, off);
-        if (loadOps == null) return null;
-        out.addAll(loadOps);
-        return emitIndexedDeref(out, sigName, targetCpu);
+        MicroOpSequence loadOps = buildLoadToAOpsWithByteOffset(src, off);
+        return loadOps == null ? null : AsmFragmentSequencePlan.of(loadOps);
     }
-
     static String matchMemDerefIdxY(AsmFragmentSignatureExpr expr) {
-        if (!(expr instanceof AsmFragmentSignatureExpr.DerefIdx)) return null;
-        AsmFragmentSignatureExpr.DerefIdx di = (AsmFragmentSignatureExpr.DerefIdx) expr;
-        if (!(di.getPointer() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        if (!(di.getIndex() instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        String ptrName = ((AsmFragmentSignatureExpr.Variable) di.getPointer()).getName();
-        String idxName = ((AsmFragmentSignatureExpr.Variable) di.getIndex()).getName();
-        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName)
-                != AsmFragmentGeneratorLocation.MEMORY) return null;
-        if (AsmFragmentGeneratorLocation.fromSignatureVar(idxName)
-                != AsmFragmentGeneratorLocation.REG_Y) return null;
-        return AsmFragmentTableGenerator.extractBinding(ptrName);
+        if (!(expr instanceof AsmFragmentSignatureExpr.DerefIdx di)) return null;
+        if (!(di.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(di.getIndex() instanceof AsmFragmentSignatureExpr.Variable idxVar)) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrVar.getName()) != AsmFragmentGeneratorLocation.MEMORY) return null;
+        if (AsmFragmentGeneratorLocation.fromSignatureVar(idxVar.getName()) != AsmFragmentGeneratorLocation.REG_Y) return null;
+        return extractBinding(ptrVar.getName());
     }
-
-    static AsmFragmentTemplate tryGenerateCrossMemMemYCondJump(
-            AsmFragmentSignatureExpr leftExpr, AsmFragmentSignatureExpr rightExpr,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            String sigName, TargetCpu targetCpu) {
+    static AsmFragmentSequencePlan tryBuildCrossMemMemYCondJumpPlan(
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            AsmFragmentGeneratorCompareBranch cmpBranch) {
         String leftBinding = matchMemDerefIdxY(leftExpr);
         if (leftBinding == null) return null;
         String rightBinding = matchMemDerefIdxY(rightExpr);
         if (rightBinding == null || rightBinding.equals(leftBinding)) return null;
-        BranchCond bc;
-        switch (cmpBranch) {
-            case EQ:  bc = BranchCond.EQ;  break;
-            case NEQ: bc = BranchCond.NEQ; break;
-            default:  return null;
-        }
-        java.util.List<MicroOp> out = new java.util.ArrayList<>();
-        out.add(new MicroOp.BuildZpPtrAt(leftBinding,  RegisterId.A, "$fc", "$fd"));
-        out.add(new MicroOp.BuildZpPtrAt(rightBinding, RegisterId.A, "$fe", "$ff"));
-        out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fc")));
-        out.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-        out.add(new MicroOp.Branch(bc, "{la1}"));
-        return emitIndexedDeref(out, sigName, targetCpu);
+        BranchCond bc = switch (cmpBranch) {
+            case EQ -> BranchCond.EQ;
+            case NEQ -> BranchCond.NEQ;
+            default -> null;
+        };
+        if (bc == null) return null;
+        return AsmFragmentSequencePlan.of(MicroOpSequence.builder()
+                .add(new MicroOp.BuildZpPtrAt(leftBinding, RegisterId.A, "$fc", "$fd"))
+                .add(new MicroOp.BuildZpPtrAt(rightBinding, RegisterId.A, "$fe", "$ff"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fc")))
+                .add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Branch(bc, "{la1}"))
+                .build());
     }
-
     private static boolean isAluOperandLocation(AsmFragmentGeneratorLocation loc) {
-        switch (loc) {
-            case REG_A:
-            case REG_X:
-            case REG_Y:
-            case ZEROPAGE:
-            case MEMORY:
-            case CONSTANT:
-            case IDX_CONST_X:
-            case IDX_CONST_Y:
-            case IDX_ZP_X:
-            case IDX_ZP_Y:
-            case DEREF_ZP:
-            case DEREF_MEM:
-            case DEREF_MEM_Y:
-                return true;
-            default:
-                return false;
-        }
+        return switch (loc) {
+            case REG_A, REG_X, REG_Y, ZEROPAGE, MEMORY, CONSTANT,
+                    IDX_CONST_X, IDX_CONST_Y, IDX_ZP_X, IDX_ZP_Y,
+                    DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> true;
+            default -> false;
+        };
     }
-
-    private static boolean preambleTransfersAToY(java.util.List<MicroOp> preamble) {
-        for (MicroOp op : preamble) {
-            if (op instanceof MicroOp.Transfer
-                    && ((MicroOp.Transfer) op).src() == RegisterId.A
-                    && ((MicroOp.Transfer) op).dst() == RegisterId.Y) return true;
+    private static boolean preambleTransfersAToY(MicroOpSequence preamble) {
+        for (MicroOp op : preamble.getOps()) {
+            if (op instanceof MicroOp.Transfer transfer
+                    && transfer.src() == RegisterId.A
+                    && transfer.dst() == RegisterId.Y) return true;
         }
         return false;
     }
-
     private static MicroOp rawAluWithSavedA(AsmFragmentGeneratorAluOp aluOp) {
         StringBuilder asm = new StringBuilder();
         if (aluOp.getCarrySetup() != null) asm.append(aluOp.getCarrySetup()).append('\n');
         asm.append(aluOp.getInstruction()).append(" $fb");
         return new MicroOp.RawAsm(asm.toString());
     }
-
-    private static boolean addUnaryAOps(java.util.List<MicroOp> out, OperatorUnary operator) {
-        if (operator == Operators.POS
-                || operator == Operators.CAST_BYTE
-                || operator == Operators.CAST_SBYTE) {
-            return true;
-        }
+    private static boolean addUnaryAOps(MicroOpSequence.Builder out, OperatorUnary operator) {
+        if (operator == Operators.POS || operator == Operators.CAST_BYTE || operator == Operators.CAST_SBYTE) return true;
         if (operator == Operators.INCREMENT) {
             out.add(new MicroOp.Clc());
             out.add(new MicroOp.Adc(Addr.imm("#1")));
@@ -569,26 +719,23 @@ final class AsmFragmentIndexedDerefOps {
         }
         return false;
     }
-
     private static MicroOp aluCarrySetupOpIndexedDeref(AsmFragmentGeneratorAluOp aluOp) {
-        switch (aluOp) {
-            case PLUS:  return new MicroOp.Clc();
-            case MINUS: return new MicroOp.Sec();
-            default:    return null;
-        }
+        return switch (aluOp) {
+            case PLUS -> new MicroOp.Clc();
+            case MINUS -> new MicroOp.Sec();
+            default -> null;
+        };
     }
-
     private static MicroOp aluDataOp(AsmFragmentGeneratorAluOp aluOp, Addr addr) {
-        switch (aluOp) {
-            case PLUS:  return new MicroOp.Adc(addr);
-            case MINUS: return new MicroOp.Sbc(addr);
-            case BAND:  return new MicroOp.And(addr);
-            case BOR:   return new MicroOp.Ora(addr);
-            case BXOR:  return new MicroOp.Eor(addr);
-            default:    return null;
-        }
+        return switch (aluOp) {
+            case PLUS -> new MicroOp.Adc(addr);
+            case MINUS -> new MicroOp.Sbc(addr);
+            case BAND -> new MicroOp.And(addr);
+            case BOR -> new MicroOp.Ora(addr);
+            case BXOR -> new MicroOp.Eor(addr);
+            default -> null;
+        };
     }
-
     private static int byteExtractOffsetForIndexedDeref(OperatorUnary op) {
         if (op == Operators.CAST_BYTE || op == Operators.BYTE0) return 0;
         if (op == Operators.BYTE1) return 1;
@@ -596,24 +743,158 @@ final class AsmFragmentIndexedDerefOps {
         if (op == Operators.BYTE3) return 3;
         return -1;
     }
-
-    private static java.util.List<MicroOp> buildLoadToAOpsWithByteOffset(
+    static MicroOpSequence buildLoadToAOpsWithByteOffset(AsmFragmentSemanticAccess src, int byteOffset) {
+        if (byteOffset == 0) return buildLoadToAOps(src);
+        if (src instanceof AsmFragmentIndexedAccess indexed
+                && src.location == AsmFragmentGeneratorLocation.IDX_ZP_Y
+                && indexed.pointerLocation == AsmFragmentGeneratorLocation.ZEROPAGE
+                && indexed.indexLocation == AsmFragmentGeneratorLocation.CONSTANT
+                && indexed.indexBinding != null) {
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + indexed.indexBinding + "}+" + byteOffset))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(src.binding)))
+                    .build();
+        }
+        if (src instanceof AsmFragmentDerefAccess deref && isMemPtrConstIdx(src)) {
+            return MicroOpSequence.builder()
+                    .add(new MicroOp.BuildZpPtrFromMem(src.binding, RegisterId.A))
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}+" + byteOffset))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .build();
+        }
+        MicroOpSequence tail = buildLoadToAOpsWithByteOffset(src.location, src.binding, byteOffset);
+        if (tail == null) return null;
+        return MicroOpSequence.builder().addAll(src.preamble).addAll(tail).build();
+    }
+    static MicroOpSequence buildLoadToAOpsWithByteOffset(
             AsmFragmentGeneratorLocation loc, String binding, int byteOffset) {
         if (byteOffset == 0) return buildLoadToAOps(loc, binding);
-        java.util.List<MicroOp> ops = new java.util.ArrayList<>();
         switch (loc) {
+            case MEMORY:
+                return MicroOpSequence.of(new MicroOp.Load(RegisterId.A, Addr.absOff(binding, byteOffset)));
+            case ZEROPAGE:
+                return MicroOpSequence.of(new MicroOp.Load(RegisterId.A, Addr.zpOff(binding, byteOffset)));
+            case CONSTANT:
+                return MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.A, constByteImm(binding, byteOffset)));
             case IDX_CONST_X:
-                ops.add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxXOff(binding, byteOffset)));
-                return ops;
+                return MicroOpSequence.of(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxXOff(binding, byteOffset)));
             case IDX_CONST_Y:
-                ops.add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(binding, byteOffset)));
-                return ops;
-            case IDX_ZP_Y:
+                return MicroOpSequence.of(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(binding, byteOffset)));
+            case IDX_ZP_X, IDX_ZP_Y, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y: {
+                AddrPrep pa = buildIndexedDerefPreambleAndAddr(loc, binding);
+                if (pa == null) return null;
+                MicroOpSequence.Builder ops = MicroOpSequence.builder().addAll(pa.preamble());
                 for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.RawAsm("iny"));
-                ops.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding)));
-                return ops;
+                return ops.add(new MicroOp.Load(RegisterId.A, pa.addr())).build();
+            }
             default:
                 return null;
         }
+    }
+    private static MicroOpSequence buildQConstPointerToScratchWithX(String binding) {
+        return MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                "ldx " + formatBinding(binding),
+                "stx $fe",
+                "ldx " + formatBinding(binding) + "+1",
+                "stx $ff")));
+    }
+    private static MicroOpSequence buildQConstPointerToScratchWithA(String binding) {
+        return MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                "lda " + formatBinding(binding),
+                "sta $fe",
+                "lda " + formatBinding(binding) + "+1",
+                "sta $ff")));
+    }
+    private static MicroOpSequence buildQConstIdxXPointerToScratch(String binding) {
+        return MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                "ldy " + formatBinding(binding) + ",x",
+                "sty $fe",
+                "ldy " + formatBinding(binding) + "+1,x",
+                "sty $ff")));
+    }
+    private static MicroOpSequence buildQConstIdxYPointerToScratch(String binding) {
+        return MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                "lda " + formatBinding(binding) + ",y",
+                "sta $fe",
+                "lda " + formatBinding(binding) + "+1,y",
+                "sta $ff")));
+    }
+    private static MicroOpSequence buildQZpPointerToScratch(String binding) {
+        return MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                "ldy #0",
+                "lda (" + formatBinding(binding) + "),y",
+                "sta $fe",
+                "iny",
+                "lda (" + formatBinding(binding) + "),y",
+                "sta $ff")));
+    }
+    private static MicroOpSequence buildQZpIdxYPointerToScratch(String binding) {
+        return MicroOpSequence.of(new MicroOp.RawAsm(String.join("\n",
+                "lda (" + formatBinding(binding) + "),y",
+                "sta $fe",
+                "iny",
+                "lda (" + formatBinding(binding) + "),y",
+                "sta $ff")));
+    }
+    private static MicroOpSequence buildIndexedPointerToScratch(AsmFragmentSignatureExpr.DerefIdx pointerExpr) {
+        if (!(pointerExpr.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        if (!(pointerExpr.getIndex() instanceof AsmFragmentSignatureExpr.Variable idxVar)) return null;
+        String ptrName = ptrVar.getName();
+        String idxName = idxVar.getName();
+        AsmFragmentGeneratorLocation ptrLoc = AsmFragmentGeneratorLocation.fromSignatureVar(ptrName);
+        AsmFragmentGeneratorLocation idxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(idxName);
+        String ptrBinding = extractBinding(ptrName);
+        if (ptrBinding == null || ptrLoc == null || idxLoc == null) return null;
+        if (ptrLoc == AsmFragmentGeneratorLocation.CONSTANT && idxLoc == AsmFragmentGeneratorLocation.REG_X) {
+            return buildQConstIdxXPointerToScratch(ptrBinding);
+        }
+        if (ptrLoc == AsmFragmentGeneratorLocation.CONSTANT && idxLoc == AsmFragmentGeneratorLocation.REG_Y) {
+            return buildQConstIdxYPointerToScratch(ptrBinding);
+        }
+        if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_Y) {
+            return buildQZpIdxYPointerToScratch(ptrBinding);
+        }
+        return null;
+    }
+    private static MicroOpSequence buildLoadYExprOps(AsmFragmentSignatureExpr expr, int byteOffset) {
+        if (expr instanceof AsmFragmentSignatureExpr.Variable var) {
+            String name = var.getName();
+            AsmFragmentGeneratorLocation loc = AsmFragmentGeneratorLocation.fromSignatureVar(name);
+            String binding = extractBinding(name);
+            if (loc == null) return null;
+            return switch (loc) {
+                case REG_Y -> byteOffset == 0 ? MicroOpSequence.builder().build() : null;
+                case REG_X -> byteOffset == 0
+                        ? MicroOpSequence.of(new MicroOp.RawAsm("txa\ntay"))
+                        : null;
+                case REG_A -> byteOffset == 0
+                        ? MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y))
+                        : null;
+                case CONSTANT -> MicroOpSequence.of(new MicroOp.LoadImm(RegisterId.Y,
+                        byteOffset == 0 ? "#{" + binding + "}" : "#{" + binding + "}+" + byteOffset));
+                case MEMORY -> MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, Addr.absOff(binding, byteOffset)));
+                case ZEROPAGE -> MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, Addr.zpOff(binding, byteOffset)));
+                default -> null;
+            };
+        }
+        if (byteOffset == 0 && expr instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx) {
+            if (!(derefIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+            if (!(derefIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable idxVar)) return null;
+            String ptrName = ptrVar.getName();
+            String idxName = idxVar.getName();
+            if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) == AsmFragmentGeneratorLocation.CONSTANT
+                    && AsmFragmentGeneratorLocation.fromSignatureVar(idxName) == AsmFragmentGeneratorLocation.REG_X) {
+                String ptrBinding = extractBinding(ptrName);
+                if (ptrBinding == null) return null;
+                return MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxX(ptrBinding)));
+            }
+        }
+        return null;
+    }
+    private static String formatIndexedAluAsm(AsmFragmentGeneratorAluOp aluOp, String operand) {
+        StringBuilder asm = new StringBuilder();
+        if (aluOp.getCarrySetup() != null) asm.append(aluOp.getCarrySetup()).append('\n');
+        asm.append(aluOp.getInstruction()).append(' ').append(operand);
+        return asm.toString();
     }
 }

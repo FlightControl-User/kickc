@@ -1,12 +1,15 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
 import dk.camelot64.cpufamily6502.Cpu65xx;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * A fragment synthesis goal: describes the initial machine state, the desired goal machine state,
@@ -24,6 +27,7 @@ public final class FragmentGoal {
     public enum Kind {
         BYTE_ASSIGN,
         BYTE_ALU,
+        BYTE_SHIFT,
         MULTI_BYTE_ASSIGN
     }
 
@@ -170,6 +174,165 @@ public final class FragmentGoal {
     }
 
     // ------------------------------------------------------------------
+    // Factory: byte indexed/nested load  dst = goalValue (IndexedLoad / Shifted / ...)
+    // ------------------------------------------------------------------
+
+    /**
+     * Creates a goal for any value expressible as a {@link ValueSlot} expression tree —
+     * covering simple indexed loads ({@link ValueSlot.IndexedLoad}), nested derefs, shifted
+     * loads ({@link ValueSlot.Shifted} wrapping an {@link ValueSlot.IndexedLoad}), etc.
+     *
+     * <p>This is the universal factory for complex signature goals.  The caller constructs the
+     * goal {@link ValueSlot} expression (mirroring the parsed signature AST) and passes in the
+     * set of bindings needed to seed the start state.
+     *
+     * <p>Example — {@code vbuaa = pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_6}:
+     * <pre>{@code
+     * ValueSlot inner = new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Binding("yval"));
+     * ValueSlot outer = new ValueSlot.IndexedLoad(new ValueSlot.Binding("c1"), inner);
+     * ValueSlot goal  = new ValueSlot.Shifted(ShiftOp.ROL, 6, outer);
+     * Map<String,Boolean> bindings = Map.of("z1", true, "c1", false);
+     * FragmentGoal g = FragmentGoal.byteIndexedLoad(goal, bindings, true, false,
+     *                      ResourceNode.A, null, resources, cpu);
+     * }</pre>
+     *
+     * @param goalValue   the target {@link ValueSlot} expression that must land in {@code dstNode}
+     * @param bindingMap  all memory/constant bindings referenced in the goal, mapped to their ZP flag
+     * @param yIsSource   if {@code true}, seeds Y with {@code Binding("yval")} in the start state
+     * @param xIsSource   if {@code true}, seeds X with {@code Binding("xval")} in the start state
+     * @param dstNode     destination resource node (usually A)
+     * @param dstBinding  destination binding name when {@code dstNode == M}, {@code null} otherwise
+     * @param resources   active resource set
+     * @param cpu         target CPU
+     */
+    public static FragmentGoal byteIndexedLoad(
+            ValueSlot goalValue,
+            Map<String, Boolean> bindingMap,
+            boolean yIsSource,
+            boolean xIsSource,
+            ResourceNode dstNode, String dstBinding,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        // Build start state: seed all memory/constant bindings and any index registers
+        MachineState start = MachineState.empty();
+        for (Map.Entry<String, Boolean> entry : bindingMap.entrySet()) {
+            start = start.withMem(entry.getKey(), new ValueSlot.Binding(entry.getKey()));
+        }
+        if (yIsSource) start = start.withRegister(ResourceNode.Y, new ValueSlot.Binding("yval"));
+        if (xIsSource) start = start.withRegister(ResourceNode.X, new ValueSlot.Binding("xval"));
+
+        // Build goal state
+        MachineState goal = MachineState.empty();
+        Map<String, Boolean> allBindings = new LinkedHashMap<>(bindingMap);
+        if (dstNode == ResourceNode.M) {
+            goal = goal.withMem(dstBinding, goalValue);
+            allBindings.put(dstBinding, dstBinding.charAt(0) == 'z');
+        } else {
+            goal = goal.withRegister(dstNode, goalValue);
+        }
+
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, allBindings, resources, cpu);
+    }
+
+    /**
+     * Creates a byte-assign goal from a parsed signature expression.
+     *
+     * <p>The source expression is mapped recursively to a {@link ValueSlot} tree and all
+     * leaf bindings/register sentinels needed to evaluate that tree are seeded in start state.
+     */
+    public static FragmentGoal byteAssignExpr(
+            ResourceNode dstNode,
+            String dstBinding,
+            AsmFragmentSignatureExpr srcExpr,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        return byteAssignValue(dstNode, dstBinding, valueSlotFromExpr(srcExpr), resources, cpu);
+    }
+
+    /**
+     * Creates a byte-assign goal directly from a structural {@link ValueSlot} source tree.
+     */
+    public static FragmentGoal byteAssignValue(
+            ResourceNode dstNode,
+            String dstBinding,
+            ValueSlot srcValue,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        MachineState start = MachineState.empty();
+        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+        start = seedInputsForValue(start, srcValue, bindingMap);
+
+        MachineState goal = MachineState.empty();
+        if (dstNode == ResourceNode.M) {
+            goal = goal.withMem(dstBinding, srcValue);
+            bindingMap.putIfAbsent(dstBinding, dstBinding.charAt(0) == 'z');
+        } else {
+            goal = goal.withRegister(dstNode, srcValue);
+        }
+
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+    }
+
+    // ------------------------------------------------------------------
+    // Factory: byte shift/rotate   dst = src SHIFTOP count
+    // ------------------------------------------------------------------
+
+    /**
+     * Creates a goal for a byte shift or rotate operation {@code dst ← shiftOp^count(src)}.
+     *
+     * <p>The A* solver will discover the optimal sequence — e.g. six consecutive {@code rol}
+     * instructions for {@code ROL, count=6} — driven purely by the edge provider's
+     * shift-accumulating transitions.
+     *
+     * @param srcNode    source resource node (A, X, Y, M …)
+     * @param srcBinding binding name when srcNode is M (e.g. {@code "m1"}), {@code null} for register
+     * @param shiftOp    which shift/rotate operation
+     * @param count      how many times to apply the operation (≥ 1)
+     * @param dstNode    destination resource node
+     * @param dstBinding binding name when dstNode is M, {@code null} otherwise
+     * @param resources  active resource set
+     * @param cpu        target CPU
+     */
+    public static FragmentGoal byteShift(
+            ResourceNode srcNode, String srcBinding,
+            ShiftOp shiftOp, int count,
+            ResourceNode dstNode, String dstBinding,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        ValueSlot srcValue;
+        if (srcNode == ResourceNode.M || srcNode == ResourceNode.C) {
+            srcValue = new ValueSlot.Binding(srcBinding);
+        } else {
+            srcValue = new ValueSlot.Binding(srcNode.name().toLowerCase() + "val");
+        }
+
+        ValueSlot goalValue = new ValueSlot.Shifted(shiftOp, count, srcValue);
+
+        // Build start state
+        MachineState start = MachineState.empty();
+        if (srcNode == ResourceNode.M || srcNode == ResourceNode.C) {
+            start = start.withMem(srcBinding, srcValue);
+        } else {
+            start = start.withRegister(srcNode, srcValue);
+        }
+
+        // Build goal state
+        MachineState goal = MachineState.empty();
+        if (dstNode == ResourceNode.M) {
+            goal = goal.withMem(dstBinding, goalValue);
+        } else {
+            goal = goal.withRegister(dstNode, goalValue);
+        }
+
+        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+        if (srcBinding != null) bindingMap.put(srcBinding, srcBinding.charAt(0) == 'z');
+        if (dstBinding != null && !dstBinding.equals(srcBinding))
+            bindingMap.put(dstBinding, dstBinding.charAt(0) == 'z');
+
+        return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu);
+    }
+
+    // ------------------------------------------------------------------
     // Factory: byte ALU   dst = left OP right
     // ------------------------------------------------------------------
 
@@ -230,6 +393,140 @@ public final class FragmentGoal {
         return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
     }
 
+    /**
+     * Creates a byte ALU goal from parsed signature expressions.
+     */
+    public static FragmentGoal byteAluExpr(
+            ResourceNode dstNode,
+            String dstBinding,
+            AluOp aluOp,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        return byteAluValue(
+                dstNode,
+                dstBinding,
+                aluOp,
+                valueSlotFromExpr(leftExpr),
+                valueSlotFromExpr(rightExpr),
+                resources,
+                cpu);
+    }
+
+    /**
+     * Creates a byte ALU goal directly from structural {@link ValueSlot} operands.
+     */
+    public static FragmentGoal byteAluValue(
+            ResourceNode dstNode,
+            String dstBinding,
+            AluOp aluOp,
+            ValueSlot leftValue,
+            ValueSlot rightValue,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        ValueSlot resultValue = normalizeResult(aluOp, leftValue, rightValue);
+
+        MachineState start = MachineState.empty();
+        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+        start = seedInputsForValue(start, leftValue, bindingMap);
+        start = seedInputsForValue(start, rightValue, bindingMap);
+
+        MachineState goal = MachineState.empty();
+        if (dstNode == ResourceNode.M) {
+            goal = goal.withMem(dstBinding, resultValue);
+            bindingMap.putIfAbsent(dstBinding, dstBinding.charAt(0) == 'z');
+        } else {
+            goal = goal.withRegister(dstNode, resultValue);
+        }
+
+        if (resultValue instanceof ValueSlot.Binding b && "0".equals(b.name())) {
+            bindingMap.put("0", false);
+            start = start.withMem("0", new ValueSlot.Binding("0"));
+        }
+
+        return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
+    }
+
+    // ------------------------------------------------------------------
+    // Recursive signature -> ValueSlot mapping
+    // ------------------------------------------------------------------
+
+    private static final Pattern BINDING_SUFFIX = Pattern.compile(".*([mzc]\\d+)$");
+
+    /**
+     * Converts a parsed signature expression into a structural {@link ValueSlot} tree.
+     *
+     * <p>This is used by graph-goal construction to avoid hand-written per-pattern encoding.
+     */
+    public static ValueSlot valueSlotFromExpr(AsmFragmentSignatureExpr expr) {
+        if (expr == null) return ValueSlot.UNKNOWN;
+        return expr.accept(new AsmFragmentSignatureExpr.BaseVisitor<>() {
+            @Override
+            public ValueSlot visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx e) {
+                return new ValueSlot.IndexedLoad(valueSlotFromExpr(e.getPointer()), valueSlotFromExpr(e.getIndex()));
+            }
+
+            @Override
+            public ValueSlot visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple e) {
+                return new ValueSlot.DerefLoad(valueSlotFromExpr(e.getPointer()));
+            }
+
+            @Override
+            public ValueSlot visitNumber(AsmFragmentSignatureExpr.Number e) {
+                return new ValueSlot.Const(e.getNumber().getInteger().intValue());
+            }
+
+            @Override
+            public ValueSlot visitVariable(AsmFragmentSignatureExpr.Variable e) {
+                String var = e.getName();
+                if (var.endsWith("aa")) return new ValueSlot.Binding("aval");
+                if (var.endsWith("xx")) return new ValueSlot.Binding("xval");
+                if (var.endsWith("yy")) return new ValueSlot.Binding("yval");
+                Matcher m = BINDING_SUFFIX.matcher(var);
+                if (m.matches()) return new ValueSlot.Binding(m.group(1));
+                return new ValueSlot.Binding(var);
+            }
+
+            @Override
+            public ValueSlot visitBinary(AsmFragmentSignatureExpr.Binary e) {
+                String asmOp = e.getOperator().getAsmOperator();
+                AluOp aluOp = switch (asmOp) {
+                    case "_plus_" -> AluOp.PLUS;
+                    case "_minus_" -> AluOp.MINUS;
+                    case "_band_" -> AluOp.AND;
+                    case "_bor_" -> AluOp.OR;
+                    case "_bxor_" -> AluOp.XOR;
+                    default -> null;
+                };
+                if (aluOp == null) return ValueSlot.UNKNOWN;
+                return new ValueSlot.Result(aluOp, valueSlotFromExpr(e.getLeft()), valueSlotFromExpr(e.getRight()));
+            }
+
+            @Override
+            public ValueSlot visitUnary(AsmFragmentSignatureExpr.Unary e) {
+                String asmOp = e.getOperator().getAsmOperator();
+                ValueSlot operand = valueSlotFromExpr(e.getOperand());
+                if (asmOp.startsWith("_rol_")) return new ValueSlot.Shifted(ShiftOp.ROL, parseCount(asmOp, "_rol_"), operand);
+                if (asmOp.startsWith("_ror_")) return new ValueSlot.Shifted(ShiftOp.ROR, parseCount(asmOp, "_ror_"), operand);
+                if (asmOp.startsWith("_asl_")) return new ValueSlot.Shifted(ShiftOp.ASL, parseCount(asmOp, "_asl_"), operand);
+                if (asmOp.startsWith("_lsr_")) return new ValueSlot.Shifted(ShiftOp.LSR, parseCount(asmOp, "_lsr_"), operand);
+                if ("_byte0_".equals(asmOp)) return new ValueSlot.ByteOf(operand, 0);
+                if ("_byte1_".equals(asmOp)) return new ValueSlot.ByteOf(operand, 1);
+                return ValueSlot.UNKNOWN;
+            }
+        });
+    }
+
+    private static int parseCount(String asmOp, String prefix) {
+        try {
+            String tail = asmOp.substring(prefix.length());
+            return tail.isEmpty() ? 1 : Integer.parseInt(tail);
+        } catch (Exception ignored) {
+            return 1;
+        }
+    }
+
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
@@ -270,6 +567,38 @@ public final class FragmentGoal {
             return state.withMem(binding, value);
         }
         return state.withRegister(node, value);
+    }
+
+    private static MachineState seedInputsForValue(
+            MachineState state,
+            ValueSlot value,
+            Map<String, Boolean> bindingMap) {
+        if (value instanceof ValueSlot.Binding b) {
+            String name = b.name();
+            if ("aval".equals(name)) return state.withRegister(ResourceNode.A, b);
+            if ("xval".equals(name)) return state.withRegister(ResourceNode.X, b);
+            if ("yval".equals(name)) return state.withRegister(ResourceNode.Y, b);
+            bindingMap.putIfAbsent(name, name.charAt(0) == 'z');
+            return state.withMem(name, b);
+        }
+        if (value instanceof ValueSlot.Result r) {
+            state = seedInputsForValue(state, r.left(), bindingMap);
+            return seedInputsForValue(state, r.right(), bindingMap);
+        }
+        if (value instanceof ValueSlot.IndexedLoad il) {
+            state = seedInputsForValue(state, il.ptr(), bindingMap);
+            return seedInputsForValue(state, il.idx(), bindingMap);
+        }
+        if (value instanceof ValueSlot.DerefLoad dl) {
+            return seedInputsForValue(state, dl.ptr(), bindingMap);
+        }
+        if (value instanceof ValueSlot.Shifted sh) {
+            return seedInputsForValue(state, sh.operand(), bindingMap);
+        }
+        if (value instanceof ValueSlot.ByteOf bo) {
+            return seedInputsForValue(state, bo.operand(), bindingMap);
+        }
+        return state;
     }
 
     // ------------------------------------------------------------------
