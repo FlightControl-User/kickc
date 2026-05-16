@@ -1,7 +1,7 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.microop.Addr;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 
 /**
@@ -21,14 +21,14 @@ sealed abstract class AsmFragmentSemanticAccess permits
     final AsmFragmentGeneratorLocation location;
     final String binding;
     final String immediateValue;
-    final MicroOpSequence preamble;
+    final MicroOps preamble;
 
     AsmFragmentSemanticAccess(AsmFragmentGeneratorLocation location, String binding,
-                              String immediateValue, MicroOpSequence preamble) {
+                              String immediateValue, MicroOps preamble) {
         this.location = location;
         this.binding = binding;
         this.immediateValue = immediateValue;
-        this.preamble = preamble == null ? MicroOpSequence.builder().build() : preamble;
+        this.preamble = preamble == null ? MicroOps.builder().build() : preamble;
     }
 
     boolean isMemoryLike() {
@@ -80,7 +80,7 @@ final class AsmFragmentRegisterAccess extends AsmFragmentSemanticAccess {
     final RegisterId registerId;
 
     AsmFragmentRegisterAccess(AsmFragmentGeneratorLocation location, RegisterId registerId) {
-        super(location, null, null, MicroOpSequence.builder().build());
+        super(location, null, null, MicroOps.builder().build());
         this.registerId = registerId;
     }
 }
@@ -88,10 +88,10 @@ final class AsmFragmentRegisterAccess extends AsmFragmentSemanticAccess {
 final class AsmFragmentDirectAccess extends AsmFragmentSemanticAccess {
 
     AsmFragmentDirectAccess(AsmFragmentGeneratorLocation location, String binding) {
-        super(location, binding, null, MicroOpSequence.builder().build());
+        super(location, binding, null, MicroOps.builder().build());
     }
 
-    AsmFragmentDirectAccess(AsmFragmentGeneratorLocation location, String binding, MicroOpSequence preamble) {
+    AsmFragmentDirectAccess(AsmFragmentGeneratorLocation location, String binding, MicroOps preamble) {
         super(location, binding, null, preamble);
     }
 }
@@ -107,7 +107,7 @@ final class AsmFragmentIndexedAccess extends AsmFragmentSemanticAccess {
                              AsmFragmentGeneratorLocation pointerLocation,
                              AsmFragmentGeneratorLocation indexLocation,
                              String indexBinding,
-                             MicroOpSequence preamble) {
+                             MicroOps preamble) {
         super(location, binding, null, preamble);
         this.pointerLocation = pointerLocation;
         this.indexLocation = indexLocation;
@@ -126,7 +126,7 @@ final class AsmFragmentDerefAccess extends AsmFragmentSemanticAccess {
                            AsmFragmentGeneratorLocation pointerLocation,
                            AsmFragmentGeneratorLocation indexLocation,
                            String indexBinding,
-                           MicroOpSequence preamble) {
+                           MicroOps preamble) {
         super(location, binding, null, preamble);
         this.pointerLocation = pointerLocation;
         this.indexLocation = indexLocation;
@@ -139,7 +139,7 @@ final class AsmFragmentLiteralAccess extends AsmFragmentSemanticAccess {
     final String literalValue;
 
     AsmFragmentLiteralAccess(String literalValue) {
-        super(AsmFragmentGeneratorLocation.CONSTANT, null, literalValue, MicroOpSequence.builder().build());
+        super(AsmFragmentGeneratorLocation.CONSTANT, null, literalValue, MicroOps.builder().build());
         this.literalValue = literalValue;
     }
 }

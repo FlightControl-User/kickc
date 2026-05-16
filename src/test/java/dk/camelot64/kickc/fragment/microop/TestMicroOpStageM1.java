@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *   <li>{@link CpuTargetWdc65c02} produces shorter code for the key overridden micro-ops.</li>
  *   <li>{@link CpuTargetMos6502x} produces code identical to the mos6502 baseline (no peepholes yet).</li>
  *   <li>{@link CpuTargetRegistry} resolves each {@link TargetCpu} to the correct implementation.</li>
- *   <li>{@link MicroOpSequence} builder chains correctly and produces ordered output.</li>
+ *   <li>{@link MicroOps} builder chains correctly and produces ordered output.</li>
  *   <li>{@link AsmLines} joins lines with {@code \n} and strips blanks.</li>
  * </ul>
  * Stage M1 does not wire the IR into {@link dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator};
@@ -95,12 +95,12 @@ class TestMicroOpStageM1 {
     }
 
     // =========================================================================
-    // MicroOpSequence builder
+    // MicroOps builder
     // =========================================================================
 
     @Test
     void sequence_preserves_order() {
-        MicroOpSequence seq = MicroOpSequence.builder()
+        MicroOps seq = MicroOps.builder()
                 .add(new MicroOp.Clc())
                 .add(new MicroOp.Load(RegisterId.A, Addr.abs("m1")))
                 .add(new MicroOp.Adc(Addr.abs("m2")))
@@ -115,7 +115,7 @@ class TestMicroOpStageM1 {
 
     @Test
     void sequence_lowerAll_produces_expected_body() {
-        MicroOpSequence seq = MicroOpSequence.builder()
+        MicroOps seq = MicroOps.builder()
                 .add(new MicroOp.Clc())
                 .add(new MicroOp.Load(RegisterId.A, Addr.abs("m1")))
                 .add(new MicroOp.Adc(Addr.abs("m2")))

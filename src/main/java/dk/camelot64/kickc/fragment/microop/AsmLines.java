@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * The lines of assembly code produced by {@link CpuTarget#lowerAll(MicroOpSequence)}.
+ * The lines of assembly code produced by {@link CpuTarget#lowerAll(MicroOps)}.
  * <p>
  * Each entry is a single KickC fragment template line.  Lines may contain KickC
  * binding placeholders such as <code>{m1}</code> or <code>{z1}+2</code>.

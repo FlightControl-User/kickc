@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
+
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -13,36 +15,26 @@ import java.util.Objects;
  * <ul>
  *   <li>Register values ({@link ResourceNode#A}, {@link ResourceNode#X}, {@link ResourceNode#Y},
  *       {@link ResourceNode#Z}, {@link ResourceNode#B}) as {@link ValueSlot}s.</li>
- *   <li>Memory-slot values (named bindings such as {@code "m1"}, {@code "z1"}) — what is
- *       currently stored at each named memory location.</li>
+ *   <li>Memory-slot values keyed by typed {@link MemKey} values.</li>
  *   <li>The carry flag as a {@link CarryState}.</li>
  * </ul>
  */
 public final class MachineState {
 
-    /**
-     * Abstract name for the first zero-page scratch byte slot.
-     * Used as a named binding in {@link MachineState} so the A* solver can treat
-     * scratch ZP storage as a normal memory binding — enabling it to discover
-     * pointer-copy-to-scratch patterns without hand-written preambles.
-     */
-    public static final String SCRATCH_0 = "$s0";
+    // Canonical 1-byte scratch slots used by legacy String compatibility keys ($s0/$s1/$s2).
+    private static final ScratchSlot SCRATCH_SLOT_0 = new ScratchSlot(0, 1);
+    private static final ScratchSlot SCRATCH_SLOT_1 = new ScratchSlot(1, 1);
+    private static final ScratchSlot SCRATCH_SLOT_2 = new ScratchSlot(2, 1);
 
-    /**
-     * Abstract name for the second zero-page scratch byte slot (high byte of a pointer).
-     */
-    public static final String SCRATCH_1 = "$s1";
-
-    /**
-     * Abstract name for the third zero-page scratch byte slot (e.g. saved Y register).
-     */
-    public static final String SCRATCH_2 = "$s2";
+    private static final MemKey.Scratch SCRATCH_KEY_0 = new MemKey.Scratch(SCRATCH_SLOT_0);
+    private static final MemKey.Scratch SCRATCH_KEY_1 = new MemKey.Scratch(SCRATCH_SLOT_1);
+    private static final MemKey.Scratch SCRATCH_KEY_2 = new MemKey.Scratch(SCRATCH_SLOT_2);
 
     private final Map<ResourceNode, ValueSlot> registers;
-    private final Map<String, ValueSlot> memSlots;
+    private final Map<MemKey, ValueSlot> memSlots;
     private final CarryState carry;
 
-    private MachineState(Map<ResourceNode, ValueSlot> registers, Map<String, ValueSlot> memSlots, CarryState carry) {
+    private MachineState(Map<ResourceNode, ValueSlot> registers, Map<MemKey, ValueSlot> memSlots, CarryState carry) {
         EnumMap<ResourceNode, ValueSlot> registerCopy = new EnumMap<>(ResourceNode.class);
         registerCopy.putAll(registers);
         this.registers = Collections.unmodifiableMap(registerCopy);
@@ -56,10 +48,10 @@ public final class MachineState {
 
     /** Creates an empty state: all registers unknown, carry unknown, and scratch slots pre-seeded. */
     public static MachineState empty() {
-        LinkedHashMap<String, ValueSlot> mem = new LinkedHashMap<>();
-        mem.put(SCRATCH_0, ValueSlot.UNKNOWN);
-        mem.put(SCRATCH_1, ValueSlot.UNKNOWN);
-        mem.put(SCRATCH_2, ValueSlot.UNKNOWN);
+        LinkedHashMap<MemKey, ValueSlot> mem = new LinkedHashMap<>();
+        mem.put(SCRATCH_KEY_0, ValueSlot.UNKNOWN);
+        mem.put(SCRATCH_KEY_1, ValueSlot.UNKNOWN);
+        mem.put(SCRATCH_KEY_2, ValueSlot.UNKNOWN);
         return new MachineState(new EnumMap<>(ResourceNode.class), mem, CarryState.UNKNOWN);
     }
 
@@ -72,15 +64,17 @@ public final class MachineState {
         return registers.getOrDefault(reg, ValueSlot.UNKNOWN);
     }
 
-    /** Returns the value slot for a named memory binding, or {@link ValueSlot#UNKNOWN} if unset. */
-    public ValueSlot getMem(String binding) {
-        return memSlots.getOrDefault(binding, ValueSlot.UNKNOWN);
+    /** Returns the value slot for a typed memory key, or {@link ValueSlot#UNKNOWN} if unset. */
+    public ValueSlot getMem(MemKey key) {
+        return memSlots.getOrDefault(key, ValueSlot.UNKNOWN);
     }
 
-    /** Returns the set of memory binding names currently tracked by this state. */
-    public java.util.Set<String> memSlotKeys() {
+
+    /** Returns typed memory keys currently tracked by this state. */
+    public java.util.Set<MemKey> memKeys() {
         return Collections.unmodifiableSet(memSlots.keySet());
     }
+
 
     /** Returns the carry state. */
     public CarryState carry() {
@@ -119,8 +113,12 @@ public final class MachineState {
         if (tree instanceof ValueSlot.IndexedLoad il)
             return containsMatchingShiftedSubterm(op, operand, il.ptr())
                     || containsMatchingShiftedSubterm(op, operand, il.idx());
-        if (tree instanceof ValueSlot.DerefLoad dl)
-            return containsMatchingShiftedSubterm(op, operand, dl.ptr());
+        if (tree instanceof ValueSlot.WordValue w)
+            return containsMatchingShiftedSubterm(op, operand, w.lo())
+                    || containsMatchingShiftedSubterm(op, operand, w.hi());
+        if (tree instanceof ValueSlot.CompareResult c)
+            return containsMatchingShiftedSubterm(op, operand, c.left())
+                    || containsMatchingShiftedSubterm(op, operand, c.right());
         if (tree instanceof ValueSlot.ByteOf bo)
             return containsMatchingShiftedSubterm(op, operand, bo.operand());
         return false;
@@ -162,27 +160,29 @@ public final class MachineState {
         return new MachineState(next, memSlots, carry);
     }
 
-    /** Returns a new state with the given memory binding set to the given slot.
-     *  Setting a binding to {@link ValueSlot#UNKNOWN} is equivalent to clearing it
-     *  (removes the entry), so semantically-identical states always compare equal. */
-    public MachineState withMem(String binding, ValueSlot value) {
-        Map<String, ValueSlot> next = new LinkedHashMap<>(memSlots);
+    /** Returns a new state with the given memory key set to the given slot. */
+    public MachineState withMem(MemKey key, ValueSlot value) {
+        Map<MemKey, ValueSlot> next = new LinkedHashMap<>(memSlots);
         if (value instanceof ValueSlot.Unknown) {
-            // Keep canonical scratch bindings present even when unknown.
-            if (SCRATCH_0.equals(binding) || SCRATCH_1.equals(binding) || SCRATCH_2.equals(binding)) {
-                next.put(binding, ValueSlot.UNKNOWN);
+            if (isCanonicalScratchKey(key)) {
+                next.put(key, ValueSlot.UNKNOWN);
             } else {
-                next.remove(binding);
+                next.remove(key);
             }
         } else {
-            next.put(binding, value);
+            next.put(key, value);
         }
         return new MachineState(registers, next, carry);
     }
 
+
     /** Returns a new state with a modified carry flag. */
     public MachineState withCarry(CarryState newCarry) {
         return new MachineState(registers, memSlots, newCarry);
+    }
+
+    private static boolean isCanonicalScratchKey(MemKey key) {
+        return SCRATCH_KEY_0.equals(key) || SCRATCH_KEY_1.equals(key) || SCRATCH_KEY_2.equals(key);
     }
 
     // ------------------------------------------------------------------
@@ -197,7 +197,7 @@ public final class MachineState {
         for (Map.Entry<ResourceNode, ValueSlot> entry : goal.registers.entrySet()) {
             if (!get(entry.getKey()).matches(entry.getValue())) return false;
         }
-        for (Map.Entry<String, ValueSlot> entry : goal.memSlots.entrySet()) {
+        for (Map.Entry<MemKey, ValueSlot> entry : goal.memSlots.entrySet()) {
             if (!getMem(entry.getKey()).matches(entry.getValue())) return false;
         }
         return carry.matches(goal.carry);
@@ -213,7 +213,7 @@ public final class MachineState {
         for (Map.Entry<ResourceNode, ValueSlot> entry : goal.registers.entrySet()) {
             if (!(entry.getValue() instanceof ValueSlot.Unknown) && get(entry.getKey()).equals(entry.getValue())) count++;
         }
-        for (Map.Entry<String, ValueSlot> entry : goal.memSlots.entrySet()) {
+        for (Map.Entry<MemKey, ValueSlot> entry : goal.memSlots.entrySet()) {
             if (!(entry.getValue() instanceof ValueSlot.Unknown) && getMem(entry.getKey()).equals(entry.getValue())) count++;
         }
         return count;

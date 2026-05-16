@@ -2,7 +2,7 @@ package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
 import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.ScratchLayout;
 import dk.camelot64.kickc.model.TargetCpu;
 
@@ -12,13 +12,13 @@ import dk.camelot64.kickc.model.TargetCpu;
  * This is the coordinator/generator boundary type: Ops builders return plans,
  * and non-Ops generators lower them to {@link AsmFragmentTemplate}.
  */
-record AsmFragmentSequencePlan(MicroOpSequence sequence, Integer scratchBaseAddr) {
+record AsmFragmentSequencePlan(MicroOps sequence, Integer scratchBaseAddr) {
 
-    static AsmFragmentSequencePlan of(MicroOpSequence sequence) {
+    static AsmFragmentSequencePlan of(MicroOps sequence) {
         return new AsmFragmentSequencePlan(sequence, null);
     }
 
-    static AsmFragmentSequencePlan withScratch(MicroOpSequence sequence, int scratchBaseAddr) {
+    static AsmFragmentSequencePlan withScratch(MicroOps sequence, int scratchBaseAddr) {
         return new AsmFragmentSequencePlan(sequence, scratchBaseAddr);
     }
 

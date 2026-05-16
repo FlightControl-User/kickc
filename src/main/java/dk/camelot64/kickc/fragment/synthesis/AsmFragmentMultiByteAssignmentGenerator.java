@@ -5,7 +5,7 @@ import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.CpuTarget;
 import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
@@ -233,7 +233,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
             int width, CpuTarget cpuTarget) {
 
-        MicroOpSequence.Builder b = MicroOpSequence.builder();
+        MicroOps.Builder b = MicroOps.builder();
 
         for (int i = 0; i < width; i++) {
             // Load left byte i into A
@@ -508,7 +508,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             CpuTarget cpuTarget) {
 
         int copyWidth = Math.min(dstWidth, srcWidth);
-        MicroOpSequence.Builder b = MicroOpSequence.builder();
+        MicroOps.Builder b = MicroOps.builder();
 
         for (int i = 0; i < copyWidth; i++) {
             MicroOp load = buildMultiByteLoadOp(srcLoc, srcBinding, i);
@@ -549,9 +549,9 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             AsmFragmentSemanticAccess src, int srcWidth,
             String sigName, TargetCpu targetCpu) {
         int copyWidth = Math.min(dstWidth, srcWidth);
-        MicroOpSequence.Builder ops = MicroOpSequence.builder();
+        MicroOps.Builder ops = MicroOps.builder();
         for (int i = 0; i < copyWidth; i++) {
-            MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(src, i);
+            MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(src, i);
             if (loadOps == null) return null;
             MicroOp storeOp = buildMultiByteStoreOp(dstLoc, dstBinding, i);
             if (storeOp == null) return null;
@@ -570,15 +570,15 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             AsmFragmentGeneratorLocation srcLoc, String srcBinding, int srcWidth,
             String sigName, TargetCpu targetCpu) {
         int copyWidth = Math.min(dstWidth, srcWidth);
-        MicroOpSequence.Builder ops = MicroOpSequence.builder();
+        MicroOps.Builder ops = MicroOps.builder();
         for (int i = 0; i < copyWidth; i++) {
-            MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(srcLoc, srcBinding, i);
-            MicroOpSequence storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
+            MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(srcLoc, srcBinding, i);
+            MicroOps storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
             if (loadOps == null || storeOps == null) return null;
             ops.addAll(loadOps).addAll(storeOps);
         }
         for (int i = copyWidth; i < dstWidth; i++) {
-            MicroOpSequence storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
+            MicroOps storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
             if (storeOps == null) return null;
             ops.add(new MicroOp.LoadImm(RegisterId.A, "#0")).addAll(storeOps);
         }
@@ -590,15 +590,15 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             AsmFragmentSemanticAccess src, int srcWidth,
             String sigName, TargetCpu targetCpu) {
         int copyWidth = Math.min(dstWidth, srcWidth);
-        MicroOpSequence.Builder ops = MicroOpSequence.builder();
+        MicroOps.Builder ops = MicroOps.builder();
         for (int i = 0; i < copyWidth; i++) {
-            MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(src, i);
-            MicroOpSequence storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
+            MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(src, i);
+            MicroOps storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
             if (loadOps == null || storeOps == null) return null;
             ops.addAll(loadOps).addAll(storeOps);
         }
         for (int i = copyWidth; i < dstWidth; i++) {
-            MicroOpSequence storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
+            MicroOps storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOpsWithByteOffset(dst, i);
             if (storeOps == null) return null;
             ops.add(new MicroOp.LoadImm(RegisterId.A, "#0")).addAll(storeOps);
         }

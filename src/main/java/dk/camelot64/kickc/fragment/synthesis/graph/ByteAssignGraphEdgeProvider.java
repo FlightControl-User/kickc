@@ -1,21 +1,26 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
 import dk.camelot64.cpufamily6502.Cpu65xx;
-import dk.camelot64.cpufamily6502.CpuAddressingMode;
-import dk.camelot64.cpufamily6502.CpuClobber;
-import dk.camelot64.cpufamily6502.CpuOpcode;
 import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
  * Enumerates graph edges using active CPU opcode tables.
+ *
+ * <p>All edges carry only typed {@link MicroOp}s — no {@link MicroOp.RawAsm}
+ * is ever emitted into an edge payload (see {@code fragment.md} —
+ * "no RawAsm in the graph").
  */
 public final class ByteAssignGraphEdgeProvider {
+
+    /** Shared scratch slot used by the X↔Y save/restore macro-edge. */
+    private static final ScratchSlot SCRATCH_TEMP = new ScratchSlot(0, 1);
 
     public List<ByteAssignGraphEdge> outgoing(
             ResourceNode from,
@@ -41,10 +46,10 @@ public final class ByteAssignGraphEdgeProvider {
                 addYOutgoing(targetBinding, resources, cpu, out);
                 break;
             case Z:
-                addImpliedRaw(ResourceNode.Z, ResourceNode.A, "tza", cpu, out);
+                addTransfer(ResourceNode.Z, ResourceNode.A, RegisterId.Z, RegisterId.A, cpu, out);
                 break;
             case B:
-                addImpliedRaw(ResourceNode.B, ResourceNode.A, "tba", cpu, out);
+                addTransfer(ResourceNode.B, ResourceNode.A, RegisterId.B, RegisterId.A, cpu, out);
                 break;
             default:
                 break;
@@ -54,119 +59,100 @@ public final class ByteAssignGraphEdgeProvider {
 
     private void addMemoryLoads(String binding, ResourceSet resources, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
         boolean zp = isZp(binding);
-        addLoadToReg(ResourceNode.A, "lda", RegisterId.A, binding, zp, cpu, out);
-        if (resources.contains(ResourceNode.X)) addLoadToReg(ResourceNode.X, "ldx", RegisterId.X, binding, zp, cpu, out);
-        if (resources.contains(ResourceNode.Y)) addLoadToReg(ResourceNode.Y, "ldy", RegisterId.Y, binding, zp, cpu, out);
-        if (resources.contains(ResourceNode.Z)) addLoadRaw(ResourceNode.Z, "ldz", binding, zp, cpu, out);
+        addLoadToReg(ResourceNode.A, RegisterId.A, binding, zp, cpu, out);
+        if (resources.contains(ResourceNode.X)) addLoadToReg(ResourceNode.X, RegisterId.X, binding, zp, cpu, out);
+        if (resources.contains(ResourceNode.Y)) addLoadToReg(ResourceNode.Y, RegisterId.Y, binding, zp, cpu, out);
+        if (resources.contains(ResourceNode.Z)) addLoadToReg(ResourceNode.Z, RegisterId.Z, binding, zp, cpu, out);
     }
 
     private void addConstantLoads(String binding, ResourceSet resources, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        addLoadImmToReg(ResourceNode.A, "lda", RegisterId.A, binding, cpu, out);
-        if (resources.contains(ResourceNode.X)) addLoadImmToReg(ResourceNode.X, "ldx", RegisterId.X, binding, cpu, out);
-        if (resources.contains(ResourceNode.Y)) addLoadImmToReg(ResourceNode.Y, "ldy", RegisterId.Y, binding, cpu, out);
-        if (resources.contains(ResourceNode.Z)) addLoadImmRaw(ResourceNode.Z, "ldz", binding, cpu, out);
+        addLoadImmToReg(ResourceNode.A, RegisterId.A, binding, cpu, out);
+        if (resources.contains(ResourceNode.X)) addLoadImmToReg(ResourceNode.X, RegisterId.X, binding, cpu, out);
+        if (resources.contains(ResourceNode.Y)) addLoadImmToReg(ResourceNode.Y, RegisterId.Y, binding, cpu, out);
+        if (resources.contains(ResourceNode.Z)) addLoadImmToReg(ResourceNode.Z, RegisterId.Z, binding, cpu, out);
     }
 
     private void addAccumulatorOutgoing(String targetBinding, ResourceSet resources, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        if (resources.contains(ResourceNode.X)) addTransfer(ResourceNode.A, ResourceNode.X, "tax", RegisterId.A, RegisterId.X, cpu, out);
-        if (resources.contains(ResourceNode.Y)) addTransfer(ResourceNode.A, ResourceNode.Y, "tay", RegisterId.A, RegisterId.Y, cpu, out);
-        if (resources.contains(ResourceNode.Z)) addImpliedRaw(ResourceNode.A, ResourceNode.Z, "taz", cpu, out);
-        if (resources.contains(ResourceNode.B)) addImpliedRaw(ResourceNode.A, ResourceNode.B, "tab", cpu, out);
-        addStore(ResourceNode.A, "sta", RegisterId.A, targetBinding, cpu, out);
+        if (resources.contains(ResourceNode.X)) addTransfer(ResourceNode.A, ResourceNode.X, RegisterId.A, RegisterId.X, cpu, out);
+        if (resources.contains(ResourceNode.Y)) addTransfer(ResourceNode.A, ResourceNode.Y, RegisterId.A, RegisterId.Y, cpu, out);
+        if (resources.contains(ResourceNode.Z)) addTransfer(ResourceNode.A, ResourceNode.Z, RegisterId.A, RegisterId.Z, cpu, out);
+        if (resources.contains(ResourceNode.B)) addTransfer(ResourceNode.A, ResourceNode.B, RegisterId.A, RegisterId.B, cpu, out);
+        addStore(ResourceNode.A, RegisterId.A, targetBinding, cpu, out);
     }
 
     private void addXOutgoing(String targetBinding, ResourceSet resources, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        addTransfer(ResourceNode.X, ResourceNode.A, "txa", RegisterId.X, RegisterId.A, cpu, out);
-        if (resources.contains(ResourceNode.Y)) addScratchTransfer(ResourceNode.X, ResourceNode.Y, "stx", "ldy", cpu, out);
-        addStore(ResourceNode.X, "stx", RegisterId.X, targetBinding, cpu, out);
+        addTransfer(ResourceNode.X, ResourceNode.A, RegisterId.X, RegisterId.A, cpu, out);
+        if (resources.contains(ResourceNode.Y)) addScratchTransfer(ResourceNode.X, ResourceNode.Y, cpu, out);
+        addStore(ResourceNode.X, RegisterId.X, targetBinding, cpu, out);
     }
 
     private void addYOutgoing(String targetBinding, ResourceSet resources, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        addTransfer(ResourceNode.Y, ResourceNode.A, "tya", RegisterId.Y, RegisterId.A, cpu, out);
-        if (resources.contains(ResourceNode.X)) addScratchTransfer(ResourceNode.Y, ResourceNode.X, "sty", "ldx", cpu, out);
-        addStore(ResourceNode.Y, "sty", RegisterId.Y, targetBinding, cpu, out);
+        addTransfer(ResourceNode.Y, ResourceNode.A, RegisterId.Y, RegisterId.A, cpu, out);
+        if (resources.contains(ResourceNode.X)) addScratchTransfer(ResourceNode.Y, ResourceNode.X, cpu, out);
+        addStore(ResourceNode.Y, RegisterId.Y, targetBinding, cpu, out);
     }
 
-    private void addLoadToReg(ResourceNode to, String mnemonic, RegisterId reg, String binding, boolean zp, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.ABS, zp);
-        if (op == null) return;
-        out.add(single(ResourceNode.M, to,
-                new MicroOp.Load(reg, zp ? Addr.zp(binding) : Addr.abs(binding)), op));
+    private void addLoadToReg(ResourceNode to, RegisterId reg, String binding, boolean zp, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
+        MicroOp op = new MicroOp.Load(reg, zp ? Addr.zp(binding) : Addr.abs(binding));
+        if (op.info(cpu) == null) return;
+        out.add(single(ResourceNode.M, to, op, cpu));
     }
 
-    private void addLoadRaw(ResourceNode to, String mnemonic, String binding, boolean zp, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.ABS, zp);
-        if (op == null) return;
-        out.add(single(ResourceNode.M, to, new MicroOp.RawAsm(mnemonic + " {" + binding + "}"), op));
+    private void addLoadImmToReg(ResourceNode to, RegisterId reg, String binding, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
+        MicroOp op = new MicroOp.LoadImm(reg, "#{" + binding + "}");
+        if (op.info(cpu) == null) return;
+        out.add(single(ResourceNode.C, to, op, cpu));
     }
 
-    private void addLoadImmToReg(ResourceNode to, String mnemonic, RegisterId reg, String binding, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.IMM, false);
-        if (op == null) return;
-        out.add(single(ResourceNode.C, to, new MicroOp.LoadImm(reg, "#{" + binding + "}"), op));
+    private void addTransfer(ResourceNode from, ResourceNode to, RegisterId src, RegisterId dst, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
+        MicroOp op = new MicroOp.Transfer(src, dst);
+        if (op.info(cpu) == null) return;
+        out.add(single(from, to, op, cpu));
     }
 
-    private void addLoadImmRaw(ResourceNode to, String mnemonic, String binding, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.IMM, false);
-        if (op == null) return;
-        out.add(single(ResourceNode.C, to, new MicroOp.RawAsm(mnemonic + " #{" + binding + "}"), op));
-    }
-
-    private void addTransfer(ResourceNode from, ResourceNode to, String mnemonic, RegisterId src, RegisterId dst, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
-        if (op == null) return;
-        out.add(single(from, to, new MicroOp.Transfer(src, dst), op));
-    }
-
-    private void addImpliedRaw(ResourceNode from, ResourceNode to, String mnemonic, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
-        if (op == null) return;
-        out.add(single(from, to, new MicroOp.RawAsm(mnemonic), op));
-    }
-
-    private void addStore(ResourceNode from, String mnemonic, RegisterId reg, String binding, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
+    private void addStore(ResourceNode from, RegisterId reg, String binding, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
         if (binding == null) return;
         boolean zp = isZp(binding);
-        CpuOpcode op = cpu.getOpcode(mnemonic, CpuAddressingMode.ABS, zp);
-        if (op == null) return;
-        out.add(single(from, ResourceNode.M,
-                new MicroOp.Store(reg, zp ? Addr.zp(binding) : Addr.abs(binding)), op));
+        MicroOp op = new MicroOp.Store(reg, zp ? Addr.zp(binding) : Addr.abs(binding));
+        if (op.info(cpu) == null) return;
+        out.add(single(from, ResourceNode.M, op, cpu));
     }
 
-    private void addScratchTransfer(ResourceNode from, ResourceNode to, String storeMnemonic, String loadMnemonic, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
-        CpuOpcode store = cpu.getOpcode(storeMnemonic, CpuAddressingMode.ZP, true);
-        CpuOpcode load = cpu.getOpcode(loadMnemonic, CpuAddressingMode.ZP, true);
-        if (store == null || load == null) return;
-        out.add(new ByteAssignGraphEdge(
-                from,
-                to,
-                scratchTransferOps(from, to),
-                store.getBytes() + load.getBytes(),
-                store.getCycles() + load.getCycles(),
-                new CpuClobber(store.getClobber(), load.getClobber())));
+    private void addScratchTransfer(ResourceNode from, ResourceNode to, Cpu65xx cpu, List<ByteAssignGraphEdge> out) {
+        List<MicroOp> ops = scratchTransferOps(from, to);
+        if (ops == null) return;
+        // Probe addressing-mode support before committing the macro-edge.
+        for (MicroOp op : ops) if (op.info(cpu) == null) return;
+        out.add(new ByteAssignGraphEdge(from, to,
+                MicroOps.builder(cpu).addAll(ops).build()));
     }
 
     /**
      * Canonical scratch-transfer micro-ops for register pairs without a direct transfer instruction.
-     * Returns null for unsupported pairs.
+     * Returns {@code null} for unsupported pairs.
+     *
+     * <p>Public for reuse from {@code AsmFragmentTableGenerator}.
      */
     public static List<MicroOp> scratchTransferOps(ResourceNode from, ResourceNode to) {
         if (from == ResourceNode.X && to == ResourceNode.Y) {
-            return List.of(new MicroOp.RawAsm("stx $ff"), new MicroOp.RawAsm("ldy $ff"));
+            return List.of(
+                    new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(SCRATCH_TEMP)),
+                    new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(SCRATCH_TEMP)));
         }
         if (from == ResourceNode.Y && to == ResourceNode.X) {
-            return List.of(new MicroOp.RawAsm("sty $ff"), new MicroOp.RawAsm("ldx $ff"));
+            return List.of(
+                    new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_TEMP)),
+                    new MicroOp.Load(RegisterId.X, new Addr.ZpScratch(SCRATCH_TEMP)));
         }
         return null;
     }
 
-    private static ByteAssignGraphEdge single(ResourceNode from, ResourceNode to, MicroOp op, CpuOpcode opcode) {
-        return new ByteAssignGraphEdge(from, to, Collections.singletonList(op), opcode.getBytes(), opcode.getCycles(), opcode.getClobber());
+    private static ByteAssignGraphEdge single(ResourceNode from, ResourceNode to, MicroOp op, Cpu65xx cpu) {
+        return new ByteAssignGraphEdge(from, to, MicroOps.of(cpu, op));
     }
 
     static boolean isZp(String binding) {
         return binding != null && !binding.isEmpty() && binding.charAt(0) == 'z';
     }
 }
-
 

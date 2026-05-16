@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment.microop;
 
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TreeMap;
@@ -7,8 +8,8 @@ import java.util.TreeMap;
  * Maps each {@link ScratchSlot} used by a winning A* path to a concrete ZP address.
  * <p>
  * Created once per FragmentSolution by
- * {@link #fromSequence(MicroOpSequence, int)}. The layout is then passed to
- * {@code CpuTarget.lower(MicroOpSequence, ScratchLayout)} so that
+ * {@link #fromSequence(MicroOps, int)}. The layout is then passed to
+ * {@code CpuTarget.lower(MicroOps, ScratchLayout)} so that
  * {@link Addr.ZpScratch}, {@link Addr.ZpScratchOff}, and
  * {@link Addr.ZpScratchIndIdx} operands can be resolved to concrete ZP addresses.
  * <p>
@@ -43,7 +44,7 @@ public final class ScratchLayout {
      * @param baseAddr first ZP byte available for scratch (e.g. {@code 0xfc})
      * @return a fully resolved layout, or {@link #EMPTY} if no scratch slots appear
      */
-    public static ScratchLayout fromSequence(MicroOpSequence sequence, int baseAddr) {
+    public static ScratchLayout fromSequence(MicroOps sequence, int baseAddr) {
         // Collect slots in slot-index order (TreeMap sorts by index key)
         Map<Integer, ScratchSlot> byIndex = new TreeMap<>();
         for (MicroOp op : sequence.getOps()) {
@@ -54,6 +55,46 @@ public final class ScratchLayout {
         LinkedHashMap<ScratchSlot, Integer> addresses = new LinkedHashMap<>();
         int nextAddr = baseAddr;
         for (ScratchSlot slot : byIndex.values()) {
+            addresses.put(slot, nextAddr);
+            nextAddr += slot.byteSize();
+        }
+        return new ScratchLayout(addresses);
+    }
+
+    /**
+     * Like {@link #fromSequence(MicroOps, int)} but allocates slots in <em>descending</em>
+     * index order so that higher-indexed slots get lower addresses, and all used bytes fit
+     * contiguously ending at {@code topAddr}.
+     * <p>
+     * This satisfies the project's canonical scratch-address convention:
+     * <ul>
+     *   <li>SCRATCH_TEMP_0 (index 0, 1 byte) always maps to {@code topAddr} when used alone.</li>
+     *   <li>SCRATCH_PTR_0  (index 1, 2 bytes) maps to {@code topAddr-1 .. topAddr} when used alone.</li>
+     *   <li>SCRATCH_SAVED_Y(index 2, 1 byte) maps to the byte just below SCRATCH_PTR_0.</li>
+     * </ul>
+     * With {@code topAddr = 0xff} this gives the canonical {@code $ff}, {@code $fe/$ff},
+     * {@code $fd..$ff} address ranges used throughout the fragment generator.
+     *
+     * @param sequence the winning MicroOps from the solver
+     * @param topAddr  highest ZP address available for scratch (e.g. {@code 0xff})
+     * @return a fully resolved layout, or {@link #EMPTY} if no scratch slots appear
+     */
+    public static ScratchLayout fromSequenceTopAddr(MicroOps sequence, int topAddr) {
+        // Collect slots in DESCENDING index order (highest index = lowest address)
+        Map<Integer, ScratchSlot> byIndexDesc = new TreeMap<>(Comparator.reverseOrder());
+        for (MicroOp op : sequence.getOps()) {
+            collectSlots(op, byIndexDesc);
+        }
+        if (byIndexDesc.isEmpty()) return EMPTY;
+
+        // Compute total bytes and derive base address
+        int totalBytes = 0;
+        for (ScratchSlot slot : byIndexDesc.values()) totalBytes += slot.byteSize();
+        int baseAddr = topAddr - totalBytes + 1;
+
+        LinkedHashMap<ScratchSlot, Integer> addresses = new LinkedHashMap<>();
+        int nextAddr = baseAddr;
+        for (ScratchSlot slot : byIndexDesc.values()) {
             addresses.put(slot, nextAddr);
             nextAddr += slot.byteSize();
         }

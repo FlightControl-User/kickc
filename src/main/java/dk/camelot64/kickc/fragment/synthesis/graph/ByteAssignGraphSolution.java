@@ -1,8 +1,8 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
-import dk.camelot64.kickc.fragment.microop.MicroOp;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -10,22 +10,16 @@ import java.util.List;
  */
 public record ByteAssignGraphSolution(
         List<ByteAssignGraphEdge> edges,
-        MicroOpSequence sequence,
+        MicroOps sequence,
         int bytes,
         double cycles) {
 
     static ByteAssignGraphSolution from(List<ByteAssignGraphEdge> edges) {
-        int bytes = 0;
-        double cycles = 0.0;
-        MicroOpSequence.Builder seq = MicroOpSequence.builder();
-        for (ByteAssignGraphEdge edge : edges) {
-            bytes += edge.bytes();
-            cycles += edge.cycles();
-            for (MicroOp op : edge.ops()) {
-                seq.add(op);
-            }
-        }
-        return new ByteAssignGraphSolution(List.copyOf(edges), seq.build(), bytes, cycles);
+        List<MicroOps> parts = new ArrayList<>(edges.size());
+        for (ByteAssignGraphEdge edge : edges) parts.add(edge.microOps());
+        MicroOps sequence = MicroOps.concat(parts);
+        return new ByteAssignGraphSolution(List.copyOf(edges), sequence,
+                sequence.bytes(), sequence.cycles());
     }
 }
 

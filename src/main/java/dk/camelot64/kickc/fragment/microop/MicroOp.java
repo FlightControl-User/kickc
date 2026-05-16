@@ -1,5 +1,10 @@
 package dk.camelot64.kickc.fragment.microop;
 
+import dk.camelot64.cpufamily6502.Cpu65xx;
+import dk.camelot64.cpufamily6502.CpuAddressingMode;
+import dk.camelot64.cpufamily6502.CpuClobber;
+import dk.camelot64.cpufamily6502.CpuOpcode;
+
 /**
  * A single semantic step in a micro-op IR sequence.
  * <p>
@@ -44,6 +49,179 @@ public sealed interface MicroOp
         MicroOp.ZeroFillRun,
         MicroOp.BuildZpPtrFromMem,
         MicroOp.BuildZpPtrAt {
+
+    /**
+     * CPU-resolved cost metadata: byte size, cycle count, and register-clobber mask.
+     * Returned by {@link #info(Cpu65xx)} as a CPU-abstract alternative to {@link CpuOpcode}.
+     */
+    record OpcodeInfo(int bytes, double cycles, CpuClobber clobber) {}
+
+    /**
+     * Resolve cost metadata for this micro-op on the given CPU.
+     *
+     * <p>Returns {@code null} when this op has no 1:1 native opcode on the target CPU
+     * (e.g. composite/virtual ops such as {@link RawAsm}, wide macros).
+     * This is the CPU-abstract entry point; callers that only need bytes/cycles/clobber
+     * should prefer this over {@link #opcode(Cpu65xx)}.
+     */
+    default OpcodeInfo info(Cpu65xx cpu) {
+        if (this instanceof StoreZero sz) {
+            // Prefers stz (WDC65C02 / MEGA65) if available; falls back to lda #0 + sta (NMOS 6502).
+            CpuOpcode stz = opcodeForAddressed(cpu, "stz", sz.addr());
+            if (stz != null) return new OpcodeInfo(stz.getBytes(), stz.getCycles(), stz.getClobber());
+            CpuOpcode ldaImm = cpu.getOpcode("lda", CpuAddressingMode.IMM, false);
+            CpuOpcode sta    = opcodeForAddressed(cpu, "sta", sz.addr());
+            if (ldaImm != null && sta != null)
+                return new OpcodeInfo(
+                        ldaImm.getBytes() + sta.getBytes(),
+                        ldaImm.getCycles() + sta.getCycles(),
+                        new CpuClobber(ldaImm.getClobber(), sta.getClobber()));
+            return null;
+        }
+        CpuOpcode op = opcode(cpu);
+        return op == null ? null : new OpcodeInfo(op.getBytes(), op.getCycles(), op.getClobber());
+    }
+
+    /**
+     * Resolve this micro-op to the concrete CPU opcode metadata when supported.
+     *
+     * <p>Returns {@code null} for composite/virtual ops that do not map 1:1 to a
+     * concrete instruction (eg. {@link StoreZero}, {@link RawAsm}, wide macros).
+     * Prefer {@link #info(Cpu65xx)} when only bytes/cycles/clobber are needed.
+     */
+    default CpuOpcode opcode(Cpu65xx cpu) {
+        if (this instanceof Load load)
+            return opcodeForAddressed(cpu, loadMnemonic(load.reg()), load.addr());
+        if (this instanceof LoadImm loadImm)
+            return cpu.getOpcode(loadMnemonic(loadImm.reg()), CpuAddressingMode.IMM, false);
+        if (this instanceof Store store)
+            return opcodeForAddressed(cpu, storeMnemonic(store.reg()), store.addr());
+        if (this instanceof Adc adc)
+            return opcodeForAddressed(cpu, "adc", adc.addr());
+        if (this instanceof Sbc sbc)
+            return opcodeForAddressed(cpu, "sbc", sbc.addr());
+        if (this instanceof And and)
+            return opcodeForAddressed(cpu, "and", and.addr());
+        if (this instanceof Ora ora)
+            return opcodeForAddressed(cpu, "ora", ora.addr());
+        if (this instanceof Eor eor)
+            return opcodeForAddressed(cpu, "eor", eor.addr());
+        if (this instanceof Asl asl)
+            return opcodeForAddressed(cpu, "asl", asl.target());
+        if (this instanceof Lsr lsr)
+            return opcodeForAddressed(cpu, "lsr", lsr.target());
+        if (this instanceof Rol rol)
+            return opcodeForAddressed(cpu, "rol", rol.target());
+        if (this instanceof Ror ror)
+            return opcodeForAddressed(cpu, "ror", ror.target());
+        if (this instanceof Cmp cmp)
+            return opcodeForAddressed(cpu, cmpMnemonic(cmp.reg()), cmp.addr());
+        if (this instanceof Branch branch) {
+            CpuAddressingMode mode = branch.cond() == BranchCond.JUMP ? CpuAddressingMode.ABS : CpuAddressingMode.REL;
+            return cpu.getOpcode(branchMnemonic(branch.cond()), mode, false);
+        }
+        if (this instanceof Transfer t) {
+            String mnemonic = transferMnemonic(t.src(), t.dst());
+            return mnemonic != null ? cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false) : null;
+        }
+        if (this instanceof Clc)
+            return cpu.getOpcode("clc", CpuAddressingMode.NON, false);
+        if (this instanceof Sec)
+            return cpu.getOpcode("sec", CpuAddressingMode.NON, false);
+        return null;
+    }
+
+    private static String transferMnemonic(RegisterId src, RegisterId dst) {
+        if (src == RegisterId.A && dst == RegisterId.X) return "tax";
+        if (src == RegisterId.A && dst == RegisterId.Y) return "tay";
+        if (src == RegisterId.X && dst == RegisterId.A) return "txa";
+        if (src == RegisterId.Y && dst == RegisterId.A) return "tya";
+        if (src == RegisterId.X && dst == RegisterId.Y) return "txy";
+        if (src == RegisterId.Y && dst == RegisterId.X) return "tyx";
+        if (src == RegisterId.A && dst == RegisterId.Z) return "taz";
+        if (src == RegisterId.Z && dst == RegisterId.A) return "tza";
+        if (src == RegisterId.A && dst == RegisterId.B) return "tab";
+        if (src == RegisterId.B && dst == RegisterId.A) return "tba";
+        return null;
+    }
+
+    private static CpuOpcode opcodeForAddressed(Cpu65xx cpu, String mnemonic, Addr addr) {
+        return cpu.getOpcode(mnemonic, modeFor(addr), zpFlagFor(addr));
+    }
+
+    private static CpuAddressingMode modeFor(Addr addr) {
+        if (addr instanceof Addr.Abs || addr instanceof Addr.AbsOff || addr instanceof Addr.Zp || addr instanceof Addr.ZpOff)
+            return CpuAddressingMode.ABS;
+        if (addr instanceof Addr.ImmStr || addr instanceof Addr.ImmInt)
+            return CpuAddressingMode.IMM;
+        if (addr instanceof Addr.AbsIdxX || addr instanceof Addr.AbsIdxXOff)
+            return CpuAddressingMode.ABX;
+        if (addr instanceof Addr.AbsIdxY || addr instanceof Addr.AbsIdxYOff)
+            return CpuAddressingMode.ABY;
+        if (addr instanceof Addr.ZpIndY || addr instanceof Addr.ZpIndYLit || addr instanceof Addr.ZpScratchIndIdx)
+            return CpuAddressingMode.IZY;
+        if (addr instanceof Addr.ZpInd)
+            return CpuAddressingMode.INZ;
+        if (addr instanceof Addr.ZpScratch || addr instanceof Addr.ZpScratchOff)
+            return CpuAddressingMode.ZP;
+        if (addr instanceof Addr.Acc)
+            return CpuAddressingMode.NON;
+        throw new IllegalArgumentException("Unsupported Addr for opcode lookup: " + addr);
+    }
+
+    private static boolean zpFlagFor(Addr addr) {
+        return addr instanceof Addr.Zp
+                || addr instanceof Addr.ZpOff
+                || addr instanceof Addr.ZpScratch
+                || addr instanceof Addr.ZpScratchOff;
+    }
+
+    private static String loadMnemonic(RegisterId reg) {
+        return switch (reg) {
+            case A -> "lda";
+            case X -> "ldx";
+            case Y -> "ldy";
+            case Z -> "ldz";
+            default -> throw new IllegalArgumentException("Unsupported load register " + reg);
+        };
+    }
+
+    private static String storeMnemonic(RegisterId reg) {
+        return switch (reg) {
+            case A -> "sta";
+            case X -> "stx";
+            case Y -> "sty";
+            // Note: on CSG 4510 / MEGA65 the "stz" mnemonic stores the Z register.
+            // On wdc65c02 the same mnemonic stores the immediate constant zero — that
+            // CPU does not expose the Z register, so {@link MicroOp.Store} with
+            // reg == Z is never constructed there.
+            case Z -> "stz";
+            default -> throw new IllegalArgumentException("Unsupported store register " + reg);
+        };
+    }
+
+    private static String cmpMnemonic(RegisterId reg) {
+        return switch (reg) {
+            case A -> "cmp";
+            case X -> "cpx";
+            case Y -> "cpy";
+            default -> throw new IllegalArgumentException("Unsupported compare register " + reg);
+        };
+    }
+
+    private static String branchMnemonic(BranchCond cond) {
+        return switch (cond) {
+            case EQ -> "beq";
+            case NEQ -> "bne";
+            case LT_U -> "bcc";
+            case GE_U -> "bcs";
+            case LT_S, MINUS -> "bmi";
+            case GE_S, PLUS -> "bpl";
+            case V_SET -> "bvs";
+            case V_CLR -> "bvc";
+            case JUMP -> "jmp";
+        };
+    }
 
     // =========================================================================
     // Loads and stores

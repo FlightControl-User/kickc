@@ -29,7 +29,7 @@ public class CpuTargetMos6502 implements CpuTarget {
     }
 
     @Override
-    public AsmLines lowerAll(MicroOpSequence sequence, ScratchLayout scratchLayout) {
+    public AsmLines lowerAll(MicroOps sequence, ScratchLayout scratchLayout) {
         ScratchLayout previousLayout = this.currentScratchLayout;
         this.currentScratchLayout = scratchLayout == null ? ScratchLayout.EMPTY : scratchLayout;
         try {

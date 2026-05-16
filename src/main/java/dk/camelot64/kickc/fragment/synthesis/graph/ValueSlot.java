@@ -1,19 +1,25 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
+import dk.camelot64.kickc.fragment.microop.BranchCond;
+
 /**
  * The semantic value held by a resource (register or memory slot) in a {@link MachineState}.
  *
  * <ul>
- *   <li>{@link Unknown}      – don't-care / wildcard; matches any slot when used as a goal.</li>
- *   <li>{@link Binding}      – slot holds the value of a named fragment binding (e.g. {@code "m1"}, {@code "c1"}).</li>
- *   <li>{@link Result}       – slot holds the result of an ALU operation on two sub-values.</li>
- *   <li>{@link Shifted}      – slot holds the result of N applications of a shift/rotate on an operand.</li>
- *   <li>{@link IndexedLoad}  – slot holds the byte loaded from {@code *(ptr + idx)}.</li>
- *   <li>{@link Const}        – slot holds a known integer constant.</li>
+ *   <li>{@link Unknown}      - don't-care / wildcard; matches any slot when used as a goal.</li>
+ *   <li>{@link Binding}      - slot holds the value of a named fragment binding (e.g. {@code "m1"}, {@code "c1"}).</li>
+ *   <li>{@link Result}       - slot holds the result of an ALU operation on two sub-values.</li>
+ *   <li>{@link Shifted}      - slot holds the result of N applications of a shift/rotate on an operand.</li>
+ *   <li>{@link IndexedLoad}  - slot holds the byte loaded from {@code *(ptr + idx)}.</li>
+ *   <li>{@link WordValue}    - slot holds a composed 2-byte value (lo + hi).</li>
+ *   <li>{@link CompareResult} - slot holds compare semantics used by conditional goals.</li>
+ *   <li>{@link BranchTaken}  - slot models a taken branch goal.</li>
+ *   <li>{@link Const}        - slot holds a known integer constant.</li>
  * </ul>
  */
 public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, ValueSlot.Result,
-        ValueSlot.Shifted, ValueSlot.IndexedLoad, ValueSlot.DerefLoad, ValueSlot.ByteOf, ValueSlot.Const {
+        ValueSlot.Shifted, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
+        ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const {
 
     /** Singleton unknown / wildcard slot. */
     Unknown UNKNOWN = new Unknown();
@@ -45,8 +51,18 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return a.ptr().matches(b.ptr())
                     && a.idx().matches(b.idx());
 
-        if (this instanceof DerefLoad a && goal instanceof DerefLoad b)
-            return a.ptr().matches(b.ptr());
+        if (this instanceof WordValue a && goal instanceof WordValue b)
+            return a.lo().matches(b.lo())
+                    && a.hi().matches(b.hi());
+
+        if (this instanceof CompareResult a && goal instanceof CompareResult b)
+            return a.op().equals(b.op())
+                    && a.signed() == b.signed()
+                    && a.left().matches(b.left())
+                    && a.right().matches(b.right());
+
+        if (this instanceof BranchTaken a && goal instanceof BranchTaken b)
+            return a.cond() == b.cond();
 
         if (this instanceof ByteOf a && goal instanceof ByteOf b)
             return a.byteIndex() == b.byteIndex()
@@ -70,8 +86,10 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return isSubterm(candidate, s.operand());
         if (tree instanceof IndexedLoad il)
             return isSubterm(candidate, il.ptr()) || isSubterm(candidate, il.idx());
-        if (tree instanceof DerefLoad dl)
-            return isSubterm(candidate, dl.ptr());
+        if (tree instanceof WordValue w)
+            return isSubterm(candidate, w.lo()) || isSubterm(candidate, w.hi());
+        if (tree instanceof CompareResult c)
+            return isSubterm(candidate, c.left()) || isSubterm(candidate, c.right());
         if (tree instanceof ByteOf bo)
             return isSubterm(candidate, bo.operand());
         return false;
@@ -90,7 +108,10 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsShifted(r.left()) || containsShifted(r.right());
         if (tree instanceof IndexedLoad il)
             return containsShifted(il.ptr()) || containsShifted(il.idx());
-        if (tree instanceof DerefLoad dl) return containsShifted(dl.ptr());
+        if (tree instanceof WordValue w)
+            return containsShifted(w.lo()) || containsShifted(w.hi());
+        if (tree instanceof CompareResult c)
+            return containsShifted(c.left()) || containsShifted(c.right());
         if (tree instanceof ByteOf bo)    return containsShifted(bo.operand());
         return false;
     }
@@ -107,7 +128,10 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (tree instanceof Shifted s)   return containsIndexedLoad(s.operand());
         if (tree instanceof Result r)
             return containsIndexedLoad(r.left()) || containsIndexedLoad(r.right());
-        if (tree instanceof DerefLoad dl) return containsIndexedLoad(dl.ptr());
+        if (tree instanceof WordValue w)
+            return containsIndexedLoad(w.lo()) || containsIndexedLoad(w.hi());
+        if (tree instanceof CompareResult c)
+            return containsIndexedLoad(c.left()) || containsIndexedLoad(c.right());
         if (tree instanceof ByteOf bo)   return containsIndexedLoad(bo.operand());
         return false;
     }
@@ -124,7 +148,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (tree instanceof Result r)     { collectBindings(r.left(), out); collectBindings(r.right(), out); return; }
         if (tree instanceof Shifted s)    { collectBindings(s.operand(), out); return; }
         if (tree instanceof IndexedLoad il) { collectBindings(il.ptr(), out); collectBindings(il.idx(), out); return; }
-        if (tree instanceof DerefLoad dl) { collectBindings(dl.ptr(), out); return; }
+        if (tree instanceof WordValue w)  { collectBindings(w.lo(), out); collectBindings(w.hi(), out); return; }
+        if (tree instanceof CompareResult c) { collectBindings(c.left(), out); collectBindings(c.right(), out); return; }
         if (tree instanceof ByteOf bo)    { collectBindings(bo.operand(), out); }
     }
 
@@ -185,15 +210,29 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
     }
 
     /**
-     * Slot holds the byte at the address stored in {@code ptr} (simple pointer dereference, no index).
-     *
-     * <p>Distinct from {@link IndexedLoad}: {@code DerefLoad} corresponds to {@code lda (zp),y}
-     * with {@code y=0}, i.e. {@code *(zp + 0)} — the ZP location holds a 2-byte pointer and the
-     * result is the byte at that pointer address.
+     * Slot holds a composed 2-byte value.
      */
-    record DerefLoad(ValueSlot ptr) implements ValueSlot {
+    record WordValue(ValueSlot lo, ValueSlot hi) implements ValueSlot {
         @Override
-        public String toString() { return "DerefLoad(" + ptr + ")"; }
+        public String toString() { return "WordValue(" + lo + ", " + hi + ")"; }
+    }
+
+    /**
+     * Slot models compare intent used by conditional-jump goals.
+     */
+    record CompareResult(String op, ValueSlot left, ValueSlot right, boolean signed) implements ValueSlot {
+        @Override
+        public String toString() {
+            return "CompareResult(" + op + ", " + left + ", " + right + ", signed=" + signed + ")";
+        }
+    }
+
+    /**
+     * Slot models a control-flow goal where a given branch condition is taken.
+     */
+    record BranchTaken(BranchCond cond) implements ValueSlot {
+        @Override
+        public String toString() { return "BranchTaken(" + cond + ")"; }
     }
 
     /**

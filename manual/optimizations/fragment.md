@@ -1,6 +1,6 @@
 # Fragment Generator — Pure-Primitive Graph A*
 
-> Last updated: 2026-05-15
+> Last updated: 2026-05-16
 
 ---
 
@@ -11,7 +11,7 @@ parallel realities — a "target" graph design and a "current" template-based
 implementation — held together by a long migration table. That dual framing
 is gone. There is now **one** model: a pure-primitive A* graph.
 
-**Removed sections** (and the concepts they described, all retired):
+**Removed sections** (and the concepts they described, retired unless noted):
 
 | Removed | Reason |
 |---|---|
@@ -20,7 +20,7 @@ is gone. There is now **one** model: a pure-primitive A* graph.
 | `[FRAG-PHASES]` (Phase 1–10 status grid) | Status tracked in git history, not in the spec. |
 | "Current implementation note" / "Indexed/deref migration note" / "Compatibility seams" | The dual reality those described no longer exists. |
 | "Ops-layer return contract" | Replaced by the stricter **no-templates rule** in `[FRAG-PRODUCERS]`. |
-| `EncodedBindingSpec` / `@idx-*` / `@deref-*` / `@byte-off:` string-encoded bindings | Replaced by the typed `MemKey` sealed type. |
+| `EncodedBindingSpec` / `@idx-*` / `@deref-*` / `@byte-off:` string-encoded bindings | Mostly replaced by typed `MemKey`; legacy adapters still parse/emit `@byte-off:*` during Stage 4 closure. |
 | String-encoded `*Preamble` fused edges (parallel codepath, bypassed the producer table) | Replaced by **typed macro-edges** that live inside the producer table and carry typed `MicroOp` lists — see `[FRAG-PRINCIPLE]` rule 1. |
 | `AsmFragmentTemplateSynthesisRule*` regex synthesis stack | Compositional template synthesis is gone; A* composes via sub-goals. |
 | `MicroOpSequence`, `AsmFragmentSequencePatterns`, `AsmFragmentSequencePlan`, `AsmFragmentGraphDirectGoals`, `AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp` | Folded into `MicroOps` / typed `Addr` / `FragmentGoal`. |
@@ -463,10 +463,30 @@ Label(LabelRef label)
 RawAsm(String asm)
 ```
 
-`RawAsm` is the **last resort**. It is a bug to add a new `RawAsm` callsite
-inside the generator. The graph layer must never construct a `RawAsm` with a
-hardcoded ZP literal (`$ff`, `$fe`, `$fd`); all scratch goes through
-`ZpScratch(slot)`.
+`RawAsm` is the **last resort** for non-graph emission paths only (e.g. the
+legacy direct-ASM fragment generators in `AsmFragmentTableGenerator`,
+`AsmFragmentSequencePatterns`, `AsmFragmentIndexedDerefOps`). **No graph
+edge may ever carry a `RawAsm`.** Both `FragmentEdge` and
+`ByteAssignGraphEdge` enforce this structurally:
+
+- The only ways to build a `FragmentEdge` are
+  `new FragmentEdge(pre, trans, MicroOps)` and
+  `new FragmentEdge(pre, trans, MicroOp, Cpu65xx)` — both require a
+  cost-bearing `MicroOps`, and cost is derived from each op's
+  `MicroOp.info(cpu)`. `RawAsm.info(cpu)` returns `null`, so a `RawAsm`
+  cannot be added to a `MicroOps.builder(cpu)` / `MicroOps.of(cpu, …)` —
+  the builder throws `IllegalArgumentException`.
+- The legacy `FragmentEdge(pre, trans, List<MicroOp>, bytes, cycles, clobber)`
+  constructor and the `MicroOps.ofExplicit(…)` escape hatch have been
+  **removed**. To flatten a solver path of cost-bearing edge payloads,
+  use `MicroOps.concat(Iterable<MicroOps>)` — it sums already-known costs
+  without per-op CPU lookup.
+- All scratch in the graph layer goes through `ZpScratch(slot)` — never a
+  hardcoded ZP literal (`$ff`, `$fe`, `$fd`).
+
+Z/B register paths (extended MEGA65 / CSG 4510 registers) use typed
+`MicroOp.Load(Z, …)`, `MicroOp.Store(Z, …)`, `MicroOp.Transfer(A, Z)`,
+etc., resolved on the active CPU just like A/X/Y.
 
 ---
 
@@ -745,19 +765,21 @@ size — earlier stages unblock later ones.
 
 **Goal:** eliminate string-encoded memory keys throughout the graph layer.
 
-- [ ] Create sealed interface `MemKey` with variants `Binding`,
+- [x] Create sealed interface `MemKey` with variants `Binding`,
       `BindingOff`, `Scratch(ScratchSlot)`, `ScratchOff(ScratchSlot, n)`
       in `…fragment.synthesis.graph`.
-- [ ] Convert `MachineState.memSlots` from `Map<String,ValueSlot>` to
+- [x] Convert `MachineState.memSlots` from `Map<String,ValueSlot>` to
       `Map<MemKey,ValueSlot>`. Remove the `SCRATCH_0/1/2` string
       constants and the `@byte-off:` decoder.
-- [ ] Update `getMem`, `withMem`, `memSlotKeys`, `satisfies`,
+- [x] Update `getMem`, `withMem`, `memSlotKeys`, `satisfies`,
       `goalProgress`, `containsSubterm`, `containsMatchingShifted` to
       use `MemKey`.
-- [ ] Provide a `MemKey.Binding(name)` adapter at every callsite that
+- [x] Provide a `MemKey.Binding(name)` adapter at every callsite that
       currently passes a `String` (one-liner; synthesis internals
-      untouched).
-- [ ] Update `FragmentEdgeProvider`, `FragmentGoal`, `FragmentSolution`,
+      untouched). Implemented via compatibility adapters on
+      `MachineState.getMem(String)` / `MachineState.withMem(String)` and
+      `MemKey.fromLegacy(...)`.
+- [x] Update `FragmentEdgeProvider`, `FragmentGoal`, `FragmentSolution`,
       `TestFragmentAStarSolver` to compile against the new type.
 - [ ] **Exit criterion:** full build + `mvn test` green; no string keys
       remain in `MachineState` / `FragmentGoal`.
@@ -767,11 +789,11 @@ size — earlier stages unblock later ones.
 **Goal:** add the `ValueSlot` variants needed to express compare/branch
 and multi-byte goals as A* sub-terms.
 
-- [ ] Add `Const(int)`, `WordValue(lo, hi)`, `CompareResult(op, l, r,
+- [x] Add `Const(int)`, `WordValue(lo, hi)`, `CompareResult(op, l, r,
       signed)`, `BranchTaken(BranchCond cond)` to `ValueSlot`.
-- [ ] Fold `DerefLoad(ptr)` into `IndexedLoad(ptr, Const(0))`; remove
+- [x] Fold `DerefLoad(ptr)` into `IndexedLoad(ptr, Const(0))`; remove
       the `DerefLoad` variant.
-- [ ] Update every `instanceof` / `switch` over `ValueSlot` (in
+- [x] Update every `instanceof` / `switch` over `ValueSlot` (in
       `MachineState`, `FragmentEdgeProvider`, `ValueSlot.matches`,
       `ValueSlot.collectBindings`, etc.) to handle the new variants.
 - [ ] Add unit tests for each new variant's structural matching.
@@ -783,16 +805,29 @@ and multi-byte goals as A* sub-terms.
 **Goal:** introduce the producer-table dispatch and migrate the easy half
 of the producers from `FragmentEdgeProvider`.
 
-- [ ] Create `ValueProducerTable` keyed on `ValueSlot` variant.
-- [ ] Implement primitive producers for `Binding` (loads/stores/imm),
+- [x] Create `ValueProducerTable` skeleton keyed on `ValueSlot` demand
+      categories (`Binding`, `Const`, `Result`, `Shifted`) and unsatisfied
+      goal-subterm analysis.
+- [x] Implement primitive producers for `Binding` (loads/stores/imm),
       `Const`, `Result(op, l, r)` (carry-paired ALU as the first
       macro-edge), `Shifted(op, k, v)`.
-- [ ] Wire `FragmentEdgeProvider.outgoing(state, goal)` to walk the goal
+      **Stage-3 completion note:** producer dispatch is now centralized in
+      `ValueProducerTable` (`ProducerRequest` + `ProducerKind` +
+      `shouldEmit*Producer()`); concrete edge construction still uses the
+      existing helper methods in `FragmentEdgeProvider` as an intentional
+      compatibility seam until Stage 4 extraction.
+- [x] Wire `FragmentEdgeProvider.outgoing(state, goal)` to walk the goal
       tree, collect unsatisfied sub-terms, and dispatch through the
-      table for these variants. Keep the old enumeration path alive for
-      variants not yet migrated (parallel run).
-- [ ] **Exit criterion:** byte-assign / byte-ALU tests still green; A*
-      now reaches their solutions via the producer table.
+      table skeleton for demand-gated emission (now driven by
+      `ProducerRequest` kind checks). Keep the old enumeration path alive
+      for variants not yet migrated (parallel run).
+- [x] Add initial producer-table unit tests (`TestValueProducerTable`) for
+      request extraction and demand flags (`Binding`/`Const`/`Result`/
+      `Shifted`).
+- [x] **Exit criterion:** byte-assign / byte-ALU tests still green; A*
+      now reaches their solutions via the producer-table dispatch layer
+      (with legacy edge builders as the temporary Stage-3 compatibility
+      backend).
 
 ### Stage 4 — Atomic-edge purge + macro-edge inventory
 
@@ -800,20 +835,82 @@ of the producers from `FragmentEdgeProvider`.
 producer table; reintroduce them as typed macro-edges per the inventory
 in `[FRAG-PRODUCERS]`.
 
-- [ ] In `FragmentEdgeProvider`, delete `addScratchTransfer`,
+- [x] In `FragmentEdgeProvider`, delete `addScratchTransfer`,
       `addAluScratchRegister`, `addPreambledLoadEdge`,
       `addPreambledAluEdge`, the `EncodedBindingSpec`/`PreambleOp`/
       `AddrType`/`LoadClassSpec`/`AluClassSpec` records, all `BIND_*`
       constants, and `decodeBinding`.
-- [ ] Implement the macro-edges from `[FRAG-PRODUCERS]` (2-byte pointer
+      **Completed (2026-05-16):** all named legacy emitters, helper records,
+      `BIND_*` constants and `decodeBinding` are gone from `FragmentEdgeProvider`.
+      Scratch-transfer/scratch-ALU and indexed/deref paths emit typed `MicroOp`
+      edges using `Addr.ZpScratch*()`; the old encoded-binding/preamble dispatch
+      path and its support records are removed. Indexed/deref load+ALU emitters
+      are owned by `ValueProducerTable` and invoked from `FragmentEdgeProvider`
+      as producer-table calls. Every edge is built via the cost-aware
+      `MicroOps.builder(cpu)` / `MicroOps.of(cpu, …)` factories — no `RawAsm`,
+      no `ofExplicit`, no legacy 6-arg `FragmentEdge` constructor (all removed,
+      see `[FRAG-MICROOP]` *Escape hatch*). The only remaining seam is binding
+      iteration, which still accepts legacy string keys and normalizes via
+      `MemKey.fromLegacy(...)`; this is now scoped to that single call site
+      and does not affect edge construction.
+- [x] Implement the macro-edges from `[FRAG-PRODUCERS]` (2-byte pointer
       stage, `(zp),y` with constant index, save-restore via scratch,
       multi-byte carry-chain step, compare+branch terminator, multi-byte
       equality short-circuit, index-via-A staging) as producer entries
       that emit `FragmentEdge` values whose `ops` list has length > 1.
-- [ ] Each macro-edge producer carries a Javadoc **invariance argument**
+      **Progress (2026-05-15):** implemented in the
+      `ValueProducerTable` compatibility seam and dispatched from
+      `FragmentEdgeProvider`: pointer-stage + consume,
+      save/restore-Y pointer deref, `(zp),y` constant-index preamble,
+      index-via-transfer staging macro-edges, and a compare+branch
+      terminator macro-edge emitter. Emission is demand-gated by
+      goal binding references to reduce irrelevant special-binding expansion.
+      Completed inventory now also includes multi-byte carry-chain step and
+      multi-byte equality short-circuit emitters in
+      `ValueProducerTable`.
+- [x] Each macro-edge producer carries a Javadoc **invariance argument**
       explaining why splitting it cannot improve any solution.
+      **Progress (2026-05-15):** completed for all currently implemented
+      Stage-4 macro-edge producers in `FragmentEdgeProvider` and
+      `ValueProducerTable` (scratch transfer/ALU, index-via-transfer,
+      deref pointer-stage load/ALU families).
 - [ ] **Exit criterion:** indexed-load / deref tests still green; no
       `*Preamble` code or string-encoded bindings remain.
+      **Progress (2026-05-16):** not yet complete. Direct-goal helpers now route
+      indexed/deref locations through structural `ValueSlot` trees only, the
+      special-binding parse/bind seam is removed, and edge emission is handled
+      by typed structural indexed/deref load+ALU producers. Remaining Phase 4
+      blockers:
+      - `MemKey.fromLegacy()` and `MemKey.legacyName()` still carry `@byte-off:*`
+        compatibility.
+      - `MachineState.getMem(String)` / `MachineState.withMem(String)` still expose
+        legacy string access.
+      - `ValueProducerTable` still includes string-binding adapters and tests still
+        assert through `legacyName()` for `BindingOff` demand.
+
+#### Stage 4 verification snapshot (2026-05-16)
+
+- Legacy seam grep still matches in graph layer:
+  - `src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/MemKey.java`
+  - `src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/MachineState.java`
+  - `src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ValueProducerTable.java`
+- Stage-3 helper cleanup status:
+  - Removed unused `ValueProducerTable.ProducerDemand` / `analyze()` API.
+  - Kept `ProducerRequest` + `shouldEmit*Producer()` as the active demand gate.
+  - `shouldEmitBindingProducer()` now uses MemKey-first dispatch only; legacy
+    string overload removed after callsites/tests migrated to typed
+    `MemKey` (`Binding`/`BindingOff`).
+  - `MicroOp` now exposes CPU-opcode resolution for primitive ops; indexed/branch
+    producer paths in `ValueProducerTable` use `microOp.opcode(cpu)` instead of
+    local mnemonic lookup helpers.
+  - Indexed ALU producers now use dedicated opcode lookup helper
+    `aluOpcode(cpu, aluOp, mode)` to centralize mnemonic mapping.
+  - Fixed indexed ALU applicability checks to validate `canApplyAlu()` against
+    the actual computed right operand (not `A`), and added a deref-mem
+    macro-edge regression test in `TestFragmentAStarSolver`.
+- Focused graph tests were executed:
+  - `mvn "-Dtest=dk.camelot64.kickc.fragment.synthesis.graph.TestValueProducerTable,dk.camelot64.kickc.fragment.synthesis.graph.TestFragmentAStarSolver" test`
+  - Current result: **BUILD SUCCESS** (focused suite green).
 
 ### Stage 5 — Solver upgrades
 

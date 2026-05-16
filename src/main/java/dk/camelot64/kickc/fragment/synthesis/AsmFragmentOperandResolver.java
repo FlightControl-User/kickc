@@ -1,7 +1,7 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.microop.MicroOp;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 
@@ -46,39 +46,39 @@ final class AsmFragmentOperandResolver
         // Determine the indexed location type
         if (ptrLoc == AsmFragmentGeneratorLocation.CONSTANT && idxLoc == AsmFragmentGeneratorLocation.REG_X) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_CONST_X, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.builder().build());
+                    ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.CONSTANT && idxLoc == AsmFragmentGeneratorLocation.REG_Y) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_CONST_Y, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.builder().build());
+                    ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_Y) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_ZP_Y, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.builder().build());
+                    ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_X) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_ZP_X, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.builder().build());
+                    ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.MEMORY && idxLoc == AsmFragmentGeneratorLocation.REG_Y) {
             return new AsmFragmentDerefAccess(AsmFragmentGeneratorLocation.DEREF_MEM_Y, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.builder().build());
+                    ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.MEMORY && idxLoc == AsmFragmentGeneratorLocation.REG_A) {
             return new AsmFragmentDerefAccess(AsmFragmentGeneratorLocation.DEREF_MEM_Y, ptrBinding,
                     ptrLoc, idxLoc, idxBinding,
-                    MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y)));
+                    MicroOps.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y)));
         }
         // Index by A: needs TAY preamble, then use IDX_CONST_Y / IDX_ZP_Y
         if (ptrLoc == AsmFragmentGeneratorLocation.CONSTANT && idxLoc == AsmFragmentGeneratorLocation.REG_A) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_CONST_Y, ptrBinding,
                     ptrLoc, idxLoc, idxBinding,
-                    MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y)));
+                    MicroOps.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y)));
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_A) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_ZP_Y, ptrBinding,
                     ptrLoc, idxLoc, idxBinding,
-                    MicroOpSequence.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y)));
+                    MicroOps.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Y)));
         }
         // Index by ZP/MEM/CONST: needs LDY preamble
         if (ptrLoc == AsmFragmentGeneratorLocation.CONSTANT
@@ -88,7 +88,7 @@ final class AsmFragmentOperandResolver
             MicroOp preOp = AsmFragmentIndexedDerefOps.buildLoadYFromLoc(idxLoc, idxBinding);
             if (preOp == null) return null;
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_CONST_Y, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.of(preOp));
+                    ptrLoc, idxLoc, idxBinding, MicroOps.of(preOp));
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE
                 && (idxLoc == AsmFragmentGeneratorLocation.ZEROPAGE
@@ -97,7 +97,7 @@ final class AsmFragmentOperandResolver
             MicroOp preOp = AsmFragmentIndexedDerefOps.buildLoadYFromLoc(idxLoc, idxBinding);
             if (preOp == null) return null;
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_ZP_Y, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.of(preOp));
+                    ptrLoc, idxLoc, idxBinding, MicroOps.of(preOp));
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.MEMORY
                 && (idxLoc == AsmFragmentGeneratorLocation.ZEROPAGE
@@ -106,7 +106,7 @@ final class AsmFragmentOperandResolver
             MicroOp preOp = AsmFragmentIndexedDerefOps.buildLoadYFromLoc(idxLoc, idxBinding);
             if (preOp == null) return null;
             return new AsmFragmentDerefAccess(AsmFragmentGeneratorLocation.DEREF_MEM_Y, ptrBinding,
-                    ptrLoc, idxLoc, idxBinding, MicroOpSequence.of(preOp));
+                    ptrLoc, idxLoc, idxBinding, MicroOps.of(preOp));
         }
         return null;
     }
@@ -120,11 +120,11 @@ final class AsmFragmentOperandResolver
         if (ptr == null) return null;
         if (ptr.location == AsmFragmentGeneratorLocation.ZEROPAGE) {
             return new AsmFragmentDerefAccess(AsmFragmentGeneratorLocation.DEREF_ZP, ptr.binding,
-                    ptr.location, null, null, MicroOpSequence.builder().build());
+                    ptr.location, null, null, MicroOps.builder().build());
         }
         if (ptr.location == AsmFragmentGeneratorLocation.MEMORY) {
             return new AsmFragmentDerefAccess(AsmFragmentGeneratorLocation.DEREF_MEM, ptr.binding,
-                    ptr.location, null, null, MicroOpSequence.builder().build());
+                    ptr.location, null, null, MicroOps.builder().build());
         }
         if (ptr.location == AsmFragmentGeneratorLocation.CONSTANT) {
             // _deref_pbuc1 -> absolute load/store: lda {c1} / sta {c1}

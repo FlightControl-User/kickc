@@ -5,9 +5,7 @@ import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,13 +32,13 @@ public final class FragmentGoal {
     private final Kind kind;
     private final MachineState startState;
     private final MachineState goalState;
-    /** binding-name → true if zero-page, false if absolute/constant */
-    private final Map<String, Boolean> bindings;
+    /** binding-key → true if zero-page, false if absolute/constant */
+    private final Map<MemKey, Boolean> bindings;
     private final ResourceSet resources;
     private final Cpu65xx cpu;
 
     private FragmentGoal(Kind kind, MachineState startState, MachineState goalState,
-                         Map<String, Boolean> bindings, ResourceSet resources, Cpu65xx cpu) {
+                         Map<MemKey, Boolean> bindings, ResourceSet resources, Cpu65xx cpu) {
         this.kind = kind;
         this.startState = startState;
         this.goalState  = goalState;
@@ -56,19 +54,10 @@ public final class FragmentGoal {
     public Kind kind()               { return kind; }
     public MachineState startState() { return startState; }
     public MachineState goalState()  { return goalState; }
-    /** All named bindings and their ZP flag. Constant bindings start with {@code 'c'}. */
-    public Map<String, Boolean> bindings() { return bindings; }
+    /** All named bindings and their ZP flag. Constant bindings have names starting with {@code 'c'}. */
+    public Map<MemKey, Boolean> bindings() { return bindings; }
     public ResourceSet resources()  { return resources; }
     public Cpu65xx cpu()            { return cpu; }
-
-    /**
-     * Returns all binding names referenced anywhere in start- or goal-state value slots.
-     * Used by the edge provider to know which bindings to generate edges for.
-     */
-    public Set<String> allBindings() {
-        Set<String> result = new LinkedHashSet<>(bindings.keySet());
-        return Collections.unmodifiableSet(result);
-    }
 
     // ------------------------------------------------------------------
     // Factory: byte-assign  dst = src
@@ -103,9 +92,9 @@ public final class FragmentGoal {
         // Build start state
         MachineState start = MachineState.empty();
         if (srcNode == ResourceNode.M) {
-            start = start.withMem(srcBinding, srcValue);
+            start = start.withMem(new MemKey.Binding(srcBinding), srcValue);
         } else if (srcNode == ResourceNode.C) {
-            start = start.withMem(srcBinding, srcValue);  // constants also sit in memSlots as read-only
+            start = start.withMem(new MemKey.Binding(srcBinding), srcValue);  // constants also sit in memSlots as read-only
         } else {
             start = start.withRegister(srcNode, srcValue);
         }
@@ -113,16 +102,16 @@ public final class FragmentGoal {
         // Build goal state
         MachineState goal = MachineState.empty();
         if (dstNode == ResourceNode.M) {
-            goal = goal.withMem(dstBinding, srcValue);
+            goal = goal.withMem(new MemKey.Binding(dstBinding), srcValue);
         } else {
             goal = goal.withRegister(dstNode, srcValue);
         }
 
         // Collect bindings
-        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
-        if (srcBinding != null) bindingMap.put(srcBinding, srcBinding.charAt(0) == 'z');
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+        if (srcBinding != null) bindingMap.put(new MemKey.Binding(srcBinding), srcBinding.charAt(0) == 'z');
         if (dstBinding != null && !dstBinding.equals(srcBinding))
-            bindingMap.put(dstBinding, dstBinding.charAt(0) == 'z');
+            bindingMap.put(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
 
         return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
     }
@@ -144,29 +133,31 @@ public final class FragmentGoal {
 
         MachineState start = MachineState.empty();
         MachineState goal = MachineState.empty();
-        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
 
         int copyWidth = Math.min(dstWidth, srcWidth);
         for (int i = 0; i < copyWidth; i++) {
-            String srcByteBinding = FragmentEdgeProvider.bindByteOffset(srcBinding, i);
-            String dstByteBinding = FragmentEdgeProvider.bindByteOffset(dstBinding, i);
-            ValueSlot srcValue = new ValueSlot.Binding(srcByteBinding);
+            MemKey.BindingOff srcKey = new MemKey.BindingOff(srcBinding, i);
+            MemKey.BindingOff dstKey = new MemKey.BindingOff(dstBinding, i);
+            // Use slotName() as the ValueSlot.Binding name so producer-table demand analysis
+            // can correlate value trees back to MemKey identity without legacy string parsing.
+            ValueSlot srcValue = new ValueSlot.Binding(srcKey.slotName());
 
-            start = start.withMem(srcByteBinding, srcValue);
-            goal = goal.withMem(dstByteBinding, srcValue);
+            start = start.withMem(srcKey, srcValue);
+            goal = goal.withMem(dstKey, srcValue);
 
-            bindingMap.put(srcByteBinding, srcConst ? false : srcZp);
-            bindingMap.put(dstByteBinding, dstZp);
+            bindingMap.put(srcKey, srcConst ? false : srcZp);
+            bindingMap.put(dstKey, dstZp);
         }
 
         if (dstWidth > srcWidth) {
             ValueSlot zero = new ValueSlot.Binding("0");
-            start = start.withMem("0", zero);
-            bindingMap.put("0", false);
+            start = start.withMem(new MemKey.Binding("0"), zero);
+            bindingMap.put(new MemKey.Binding("0"), false);
             for (int i = copyWidth; i < dstWidth; i++) {
-                String dstByteBinding = FragmentEdgeProvider.bindByteOffset(dstBinding, i);
-                goal = goal.withMem(dstByteBinding, zero);
-                bindingMap.put(dstByteBinding, dstZp);
+                MemKey.BindingOff dstKey = new MemKey.BindingOff(dstBinding, i);
+                goal = goal.withMem(dstKey, zero);
+                bindingMap.put(dstKey, dstZp);
             }
         }
 
@@ -191,7 +182,7 @@ public final class FragmentGoal {
      * ValueSlot inner = new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Binding("yval"));
      * ValueSlot outer = new ValueSlot.IndexedLoad(new ValueSlot.Binding("c1"), inner);
      * ValueSlot goal  = new ValueSlot.Shifted(ShiftOp.ROL, 6, outer);
-     * Map<String,Boolean> bindings = Map.of("z1", true, "c1", false);
+     * Map<MemKey,Boolean> bindings = Map.of(new MemKey.Binding("z1"), true, new MemKey.Binding("c1"), false);
      * FragmentGoal g = FragmentGoal.byteIndexedLoad(goal, bindings, true, false,
      *                      ResourceNode.A, null, resources, cpu);
      * }</pre>
@@ -207,7 +198,7 @@ public final class FragmentGoal {
      */
     public static FragmentGoal byteIndexedLoad(
             ValueSlot goalValue,
-            Map<String, Boolean> bindingMap,
+            Map<MemKey, Boolean> bindingMap,
             boolean yIsSource,
             boolean xIsSource,
             ResourceNode dstNode, String dstBinding,
@@ -215,18 +206,19 @@ public final class FragmentGoal {
 
         // Build start state: seed all memory/constant bindings and any index registers
         MachineState start = MachineState.empty();
-        for (Map.Entry<String, Boolean> entry : bindingMap.entrySet()) {
-            start = start.withMem(entry.getKey(), new ValueSlot.Binding(entry.getKey()));
+        for (Map.Entry<MemKey, Boolean> entry : bindingMap.entrySet()) {
+            MemKey key = entry.getKey();
+            start = start.withMem(key, new ValueSlot.Binding(key.slotName()));
         }
         if (yIsSource) start = start.withRegister(ResourceNode.Y, new ValueSlot.Binding("yval"));
         if (xIsSource) start = start.withRegister(ResourceNode.X, new ValueSlot.Binding("xval"));
 
         // Build goal state
         MachineState goal = MachineState.empty();
-        Map<String, Boolean> allBindings = new LinkedHashMap<>(bindingMap);
+        Map<MemKey, Boolean> allBindings = new LinkedHashMap<>(bindingMap);
         if (dstNode == ResourceNode.M) {
-            goal = goal.withMem(dstBinding, goalValue);
-            allBindings.put(dstBinding, dstBinding.charAt(0) == 'z');
+            goal = goal.withMem(new MemKey.Binding(dstBinding), goalValue);
+            allBindings.put(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
         } else {
             goal = goal.withRegister(dstNode, goalValue);
         }
@@ -259,13 +251,13 @@ public final class FragmentGoal {
             ResourceSet resources,
             Cpu65xx cpu) {
         MachineState start = MachineState.empty();
-        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
         start = seedInputsForValue(start, srcValue, bindingMap);
 
         MachineState goal = MachineState.empty();
         if (dstNode == ResourceNode.M) {
-            goal = goal.withMem(dstBinding, srcValue);
-            bindingMap.putIfAbsent(dstBinding, dstBinding.charAt(0) == 'z');
+            goal = goal.withMem(new MemKey.Binding(dstBinding), srcValue);
+            bindingMap.putIfAbsent(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
         } else {
             goal = goal.withRegister(dstNode, srcValue);
         }
@@ -311,7 +303,7 @@ public final class FragmentGoal {
         // Build start state
         MachineState start = MachineState.empty();
         if (srcNode == ResourceNode.M || srcNode == ResourceNode.C) {
-            start = start.withMem(srcBinding, srcValue);
+            start = start.withMem(new MemKey.Binding(srcBinding), srcValue);
         } else {
             start = start.withRegister(srcNode, srcValue);
         }
@@ -319,15 +311,15 @@ public final class FragmentGoal {
         // Build goal state
         MachineState goal = MachineState.empty();
         if (dstNode == ResourceNode.M) {
-            goal = goal.withMem(dstBinding, goalValue);
+            goal = goal.withMem(new MemKey.Binding(dstBinding), goalValue);
         } else {
             goal = goal.withRegister(dstNode, goalValue);
         }
 
-        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
-        if (srcBinding != null) bindingMap.put(srcBinding, srcBinding.charAt(0) == 'z');
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+        if (srcBinding != null) bindingMap.put(new MemKey.Binding(srcBinding), srcBinding.charAt(0) == 'z');
         if (dstBinding != null && !dstBinding.equals(srcBinding))
-            bindingMap.put(dstBinding, dstBinding.charAt(0) == 'z');
+            bindingMap.put(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
 
         return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu);
     }
@@ -371,23 +363,20 @@ public final class FragmentGoal {
         // Goal state
         MachineState goal = MachineState.empty();
         if (dstNode == ResourceNode.M) {
-            goal = goal.withMem(dstBinding, resultValue);
+            goal = goal.withMem(new MemKey.Binding(dstBinding), resultValue);
         } else {
             goal = goal.withRegister(dstNode, resultValue);
         }
 
-        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
-        if (leftBinding  != null) bindingMap.put(leftBinding,  leftBinding.charAt(0)  == 'z');
-        if (rightBinding != null) bindingMap.put(rightBinding, rightBinding.charAt(0) == 'z');
-        if (dstBinding   != null && !bindingMap.containsKey(dstBinding))
-            bindingMap.put(dstBinding, dstBinding.charAt(0) == 'z');
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+        if (leftBinding  != null) bindingMap.put(new MemKey.Binding(leftBinding),  leftBinding.charAt(0)  == 'z');
+        if (rightBinding != null) bindingMap.put(new MemKey.Binding(rightBinding), rightBinding.charAt(0) == 'z');
+        if (dstBinding   != null && !bindingMap.containsKey(new MemKey.Binding(dstBinding)))
+            bindingMap.put(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
         // Self-op normalization may produce a "0" goal binding (MINUS/XOR self-op → lda #0)
         if (resultValue instanceof ValueSlot.Binding && ((ValueSlot.Binding) resultValue).name().equals("0")) {
-            bindingMap.put("0", false);
-            // Also seed the start state so getMem("0") returns Binding("0") rather than UNKNOWN.
-            // Without this, the load-immediate edge "lda #0" sets A=UNKNOWN and the goal
-            // A=Binding("0") can never be reached, causing the A* solver to loop forever.
-            start = start.withMem("0", new ValueSlot.Binding("0"));
+            bindingMap.put(new MemKey.Binding("0"), false);
+            start = start.withMem(new MemKey.Binding("0"), new ValueSlot.Binding("0"));
         }
 
         return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
@@ -428,21 +417,21 @@ public final class FragmentGoal {
         ValueSlot resultValue = normalizeResult(aluOp, leftValue, rightValue);
 
         MachineState start = MachineState.empty();
-        Map<String, Boolean> bindingMap = new LinkedHashMap<>();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
         start = seedInputsForValue(start, leftValue, bindingMap);
         start = seedInputsForValue(start, rightValue, bindingMap);
 
         MachineState goal = MachineState.empty();
         if (dstNode == ResourceNode.M) {
-            goal = goal.withMem(dstBinding, resultValue);
-            bindingMap.putIfAbsent(dstBinding, dstBinding.charAt(0) == 'z');
+            goal = goal.withMem(new MemKey.Binding(dstBinding), resultValue);
+            bindingMap.putIfAbsent(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
         } else {
             goal = goal.withRegister(dstNode, resultValue);
         }
 
         if (resultValue instanceof ValueSlot.Binding b && "0".equals(b.name())) {
-            bindingMap.put("0", false);
-            start = start.withMem("0", new ValueSlot.Binding("0"));
+            bindingMap.put(new MemKey.Binding("0"), false);
+            start = start.withMem(new MemKey.Binding("0"), new ValueSlot.Binding("0"));
         }
 
         return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
@@ -469,7 +458,8 @@ public final class FragmentGoal {
 
             @Override
             public ValueSlot visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple e) {
-                return new ValueSlot.DerefLoad(valueSlotFromExpr(e.getPointer()));
+                // Stage 2: simple dereference is normalized to indexed load with constant 0 index.
+                return new ValueSlot.IndexedLoad(valueSlotFromExpr(e.getPointer()), new ValueSlot.Const(0));
             }
 
             @Override
@@ -535,7 +525,7 @@ public final class FragmentGoal {
      * Algebraically normalizes a self-operation result so A* can solve it without
      * needing to understand semantic equivalence at goal-match time.
      * <ul>
-     *   <li>PLUS(v, v)  → Result(PLUS, v, v)  — kept; solved by the {@code asl acc} edge.</li>
+     *   <li>PLUS(v, v)  → Shifted(ASL, 1, v) — equivalent to {@code asl} (multiply by 2).</li>
      *   <li>BAND(v, v)  → v                    — idempotent; start state already satisfies goal.</li>
      *   <li>BOR(v, v)   → v                    — idempotent; start state already satisfies goal.</li>
      *   <li>MINUS(v, v) → Binding("0")         — always zero; solved by {@code lda #0}.</li>
@@ -549,7 +539,8 @@ public final class FragmentGoal {
                 case OR:  return left;           // A | A == A  (no-op)
                 case MINUS: return new ValueSlot.Binding("0"); // A - A == 0
                 case XOR:   return new ValueSlot.Binding("0"); // A ^ A == 0
-                default: break; // PLUS -> keep as Result (solved by asl acc)
+                case PLUS:  return new ValueSlot.Shifted(ShiftOp.ASL, 1, left); // A + A == asl A
+                default: break;
             }
         }
         return new ValueSlot.Result(op, left, right);
@@ -564,7 +555,7 @@ public final class FragmentGoal {
 
     private static MachineState applySourceSlot(MachineState state, ResourceNode node, String binding, ValueSlot value) {
         if (node == ResourceNode.M || node == ResourceNode.C) {
-            return state.withMem(binding, value);
+            return state.withMem(new MemKey.Binding(binding), value);
         }
         return state.withRegister(node, value);
     }
@@ -572,14 +563,14 @@ public final class FragmentGoal {
     private static MachineState seedInputsForValue(
             MachineState state,
             ValueSlot value,
-            Map<String, Boolean> bindingMap) {
+            Map<MemKey, Boolean> bindingMap) {
         if (value instanceof ValueSlot.Binding b) {
             String name = b.name();
             if ("aval".equals(name)) return state.withRegister(ResourceNode.A, b);
             if ("xval".equals(name)) return state.withRegister(ResourceNode.X, b);
             if ("yval".equals(name)) return state.withRegister(ResourceNode.Y, b);
-            bindingMap.putIfAbsent(name, name.charAt(0) == 'z');
-            return state.withMem(name, b);
+            bindingMap.putIfAbsent(new MemKey.Binding(name), name.charAt(0) == 'z');
+            return state.withMem(new MemKey.Binding(name), b);
         }
         if (value instanceof ValueSlot.Result r) {
             state = seedInputsForValue(state, r.left(), bindingMap);
@@ -589,8 +580,13 @@ public final class FragmentGoal {
             state = seedInputsForValue(state, il.ptr(), bindingMap);
             return seedInputsForValue(state, il.idx(), bindingMap);
         }
-        if (value instanceof ValueSlot.DerefLoad dl) {
-            return seedInputsForValue(state, dl.ptr(), bindingMap);
+        if (value instanceof ValueSlot.WordValue w) {
+            state = seedInputsForValue(state, w.lo(), bindingMap);
+            return seedInputsForValue(state, w.hi(), bindingMap);
+        }
+        if (value instanceof ValueSlot.CompareResult c) {
+            state = seedInputsForValue(state, c.left(), bindingMap);
+            return seedInputsForValue(state, c.right(), bindingMap);
         }
         if (value instanceof ValueSlot.Shifted sh) {
             return seedInputsForValue(state, sh.operand(), bindingMap);

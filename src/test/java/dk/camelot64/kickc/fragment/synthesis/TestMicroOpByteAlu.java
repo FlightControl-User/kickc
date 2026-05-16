@@ -5,7 +5,7 @@ import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
 import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502x;
 import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
@@ -247,7 +247,7 @@ class TestMicroOpByteAlu {
                 CONSTANT,
                 MEMORY,
                 "m1",
-                MicroOpSequence.of(new MicroOp.Load(RegisterId.Y, Addr.abs("m1"))));
+                MicroOps.of(new MicroOp.Load(RegisterId.Y, Addr.abs("m1"))));
         String viaGraph = AsmFragmentTableGenerator.generateByteAluBodyViaGraph(
                 AsmFragmentGeneratorAluOp.PLUS, rhs, M6502, TargetCpu.MOS6502);
         assertEquals("ldy {m1}\nclc\nadc {c1},y", viaGraph);
@@ -729,8 +729,8 @@ class TestMicroOpByteAlu {
 
     @Test
     void a_conflict_non_commutative_sequence_regression() {
-        MicroOpSequence loadLeft = MicroOpSequence.of(new MicroOp.Load(RegisterId.A, Addr.abs("m1")));
-        MicroOpSequence seq = AsmFragmentSequencePatterns.buildAConflictNonCommutativeSequence(
+        MicroOps loadLeft = MicroOps.of(new MicroOp.Load(RegisterId.A, Addr.abs("m1")));
+        MicroOps seq = AsmFragmentSequencePatterns.buildAConflictNonCommutativeSequence(
                 loadLeft, AsmFragmentGeneratorAluOp.MINUS);
         assertNotNull(seq);
         String asm = M6502.lowerAll(seq).toAsmBody();

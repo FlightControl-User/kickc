@@ -1,9 +1,10 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.microop.CpuTarget;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
+import dk.camelot64.kickc.fragment.microop.ScratchLayout;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
-import dk.camelot64.kickc.fragment.synthesis.graph.FragmentEdgeProvider;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentSolution;
 import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
@@ -20,10 +21,15 @@ final class AsmFragmentGraphDirectGoals {
     record DirectByteOperand(ResourceNode node, String binding) {
     }
 
+    /** Top ZP address for scratch slots allocated by the A* solver (canonical: $ff). */
+    static final int SOLVER_SCRATCH_TOP = 0xff;
+
     static String solveGoalToAsm(FragmentGoal goal, CpuTarget cpuTarget) {
         FragmentSolution solution = new FragmentAStarSolver().solve(goal);
         if (solution == null) return null;
-        return cpuTarget.lowerAll(solution.sequence()).toAsmBody();
+        MicroOps seq = solution.sequence();
+        ScratchLayout layout = ScratchLayout.fromSequenceTopAddr(seq, SOLVER_SCRATCH_TOP);
+        return cpuTarget.lowerAll(seq, layout).toAsmBody();
     }
 
     static dk.camelot64.kickc.fragment.synthesis.graph.AluOp toGraphAluOp(
@@ -50,13 +56,9 @@ final class AsmFragmentGraphDirectGoals {
                     binding == null ? null : new DirectByteOperand(ResourceNode.M, binding);
             case CONSTANT ->
                     binding == null ? null : new DirectByteOperand(ResourceNode.C, binding);
-            case IDX_CONST_X -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindIdxConstX(binding));
-            case IDX_CONST_Y -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindIdxConstY(binding));
-            case IDX_ZP_X -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindIdxZpX(binding));
-            case IDX_ZP_Y -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindIdxZpY(binding));
-            case DEREF_ZP -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindDerefZp(binding));
-            case DEREF_MEM -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindDerefMem(binding));
-            case DEREF_MEM_Y -> binding == null ? null : encodedByteOperand(FragmentEdgeProvider.bindDerefMemY(binding));
+            // Stage 4: indexed/deref forms are synthesized from structural expressions,
+            // not from legacy encoded string bindings.
+            case IDX_CONST_X, IDX_CONST_Y, IDX_ZP_X, IDX_ZP_Y, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> null;
             default -> null;
         };
     }
@@ -122,9 +124,6 @@ final class AsmFragmentGraphDirectGoals {
         };
     }
 
-    private static DirectByteOperand encodedByteOperand(String encodedBinding) {
-        return new DirectByteOperand(ResourceNode.M, encodedBinding);
-    }
 
     private static AsmFragmentSignatureExpr variableExprForLocation(
             AsmFragmentGeneratorLocation loc,

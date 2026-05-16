@@ -1,7 +1,7 @@
 package dk.camelot64.kickc.fragment.microop;
 
 /**
- * Strategy interface that lowers a {@link MicroOpSequence} to CPU-specific assembly lines.
+ * Strategy interface that lowers a {@link MicroOps} sequence to CPU-specific assembly lines.
  * <p>
  * {@link CpuTargetMos6502} is the semantic oracle (baseline MOS 6502 correctness reference).
  * Other targets subclass it and override only the micro-ops where a better instruction exists:
@@ -31,7 +31,7 @@ public interface CpuTarget {
     AsmLines lower(MicroOp op);
 
     /**
-     * Lower a complete {@link MicroOpSequence} to a flat list of ASM lines.
+     * Lower a complete {@link MicroOps} sequence to a flat list of ASM lines.
      * <p>
      * The default implementation iterates over each op and concatenates the results.
      * Override to apply whole-sequence peephole passes.
@@ -39,7 +39,7 @@ public interface CpuTarget {
      * @param sequence the micro-op sequence
      * @return the lowered ASM lines
      */
-    default AsmLines lowerAll(MicroOpSequence sequence) {
+    default AsmLines lowerAll(MicroOps sequence) {
         AsmLines.Builder out = AsmLines.builder();
         for (MicroOp op : sequence.getOps()) {
             out.addAll(lower(op));
@@ -48,14 +48,13 @@ public interface CpuTarget {
     }
 
     /**
-     * Lower a complete {@link MicroOpSequence} using a resolved scratch layout.
+     * Lower a complete {@link MicroOps} sequence using a resolved scratch layout.
      * <p>
      * Implementations that support {@link Addr.ZpScratch}-family operands should override
-     * this method. The default falls back to {@link #lowerAll(MicroOpSequence)} so callers
+     * this method. The default falls back to {@link #lowerAll(MicroOps)} so callers
      * can adopt the overload incrementally.
      */
-    default AsmLines lowerAll(MicroOpSequence sequence, ScratchLayout scratchLayout) {
+    default AsmLines lowerAll(MicroOps sequence, ScratchLayout scratchLayout) {
         return lowerAll(sequence);
     }
 }
-

@@ -5,7 +5,7 @@ import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.CpuTarget;
 import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.operators.OperatorBinary;
@@ -419,7 +419,7 @@ final class AsmFragmentByteAssignmentGenerator {
             }
             AsmFragmentSemanticAccess srcOp = resolveSemanticAccess(leftExpr);
             if (srcOp == null) return null;
-            MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(srcOp);
+            MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(srcOp);
             if (loadOps == null) return null;
             String loadStr = CpuTargetRegistry.of(targetCpu).lowerAll(loadOps).toAsmBody();
             if (loadStr == null) return null;

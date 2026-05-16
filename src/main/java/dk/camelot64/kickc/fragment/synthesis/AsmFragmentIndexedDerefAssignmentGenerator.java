@@ -74,7 +74,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 if (pLoc == AsmFragmentGeneratorLocation.CONSTANT
                         && iLoc == AsmFragmentGeneratorLocation.REG_A
                         && rLoc == AsmFragmentGeneratorLocation.REG_A) {
-                    var seq = dk.camelot64.kickc.fragment.microop.MicroOpSequence.builder()
+                    var seq = dk.camelot64.kickc.fragment.microop.MicroOps.builder()
                             .add(new MicroOp.Transfer(RegisterId.A, RegisterId.X))
                             .add(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxX(extractBinding(ptrName))))
                             .build();
@@ -112,7 +112,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
             AsmFragmentGeneratorLocation rLoc = AsmFragmentGeneratorLocation.fromSignatureVar(rhsName);
             if (rLoc == null || !isByteVar(rhsName)) return null;
             String rBinding = extractBinding(rhsName);
-            var out = dk.camelot64.kickc.fragment.microop.MicroOpSequence.builder();
+            var out = dk.camelot64.kickc.fragment.microop.MicroOps.builder();
             if (rLoc != AsmFragmentGeneratorLocation.REG_A) {
                 var loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(rLoc, rBinding);
                 if (loadOps == null) return null;

@@ -9,7 +9,7 @@ package dk.camelot64.kickc.fragment.microop;
  * in [FRAG-MICROOP-PHASE-REWORK].
  * <p>
  * When peepholes are active this class will override
- * {@link #lowerAll(MicroOpSequence)} to apply a sliding-window peephole pass
+ * {@link #lowerAll(MicroOps)} to apply a sliding-window peephole pass
  * <em>after</em> the base lowering, with each rule gated behind a per-opcode
  * sub-flag ({@code --mos6502x-stable-only}) to handle silicon variance issues
  * explained in [FRAG-MICROOP-RISKS] item 3.

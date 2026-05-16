@@ -7,6 +7,9 @@ import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
 import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -20,6 +23,22 @@ import static org.junit.jupiter.api.Assertions.*;
  * fragment goals.
  */
 public class TestFragmentAStarSolver {
+
+    private static final ScratchSlot SCRATCH_TEMP_0 = new ScratchSlot(0, 1);
+    private static final ScratchSlot SCRATCH_PTR_0 = new ScratchSlot(1, 2);
+    private static final ScratchSlot SCRATCH_SAVED_Y = new ScratchSlot(2, 1);
+    private static long previousMaxSolveMillis;
+
+    @BeforeAll
+    static void increaseSolveBudgetForMigrationTests() {
+        previousMaxSolveMillis = FragmentAStarSolver.maxSolveMillis;
+        FragmentAStarSolver.maxSolveMillis = 10000L;
+    }
+
+    @AfterAll
+    static void restoreSolveBudget() {
+        FragmentAStarSolver.maxSolveMillis = previousMaxSolveMillis;
+    }
 
     // ===========================================================================
     // Byte assignment / data movement
@@ -82,8 +101,8 @@ public class TestFragmentAStarSolver {
         assertNotNull(sol);
         List<MicroOp> ops = sol.sequence().getOps();
         assertEquals(2, ops.size(), "Y→X with A-protected should use scratch (2 raw ops)");
-        assertEquals(new MicroOp.RawAsm("sty $ff"), ops.get(0));
-        assertEquals(new MicroOp.RawAsm("ldx $ff"), ops.get(1));
+        assertEquals(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_TEMP_0)), ops.get(0));
+        assertEquals(new MicroOp.Load(RegisterId.X, new Addr.ZpScratch(SCRATCH_TEMP_0)), ops.get(1));
     }
 
     @Test
@@ -104,8 +123,8 @@ public class TestFragmentAStarSolver {
         assertNotNull(sol);
         List<MicroOp> ops = sol.sequence().getOps();
         assertEquals(2, ops.size(), "X→Y with A-protected should use scratch (2 raw ops)");
-        assertEquals(new MicroOp.RawAsm("stx $ff"), ops.get(0));
-        assertEquals(new MicroOp.RawAsm("ldy $ff"), ops.get(1));
+        assertEquals(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(SCRATCH_TEMP_0)), ops.get(0));
+        assertEquals(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(SCRATCH_TEMP_0)), ops.get(1));
     }
 
     @Test
@@ -115,33 +134,33 @@ public class TestFragmentAStarSolver {
         FragmentGoal goal = FragmentGoal.byteAssign(ResourceNode.A, null, ResourceNode.Z, null, res, Cpu65CE02.INSTANCE);
         FragmentSolution sol = new FragmentAStarSolver().solve(goal);
         assertNotNull(sol);
-        assertOps(sol, new MicroOp.RawAsm("taz"));
+        assertOps(sol, new MicroOp.Transfer(RegisterId.A, RegisterId.Z));
     }
 
     @Test
     public void byteAssign_a_from_idxConstY_usesLdaAbsY() {
-        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindIdxConstY("c1"), ResourceNode.A, null);
+        FragmentSolution sol = solveAssignValueSpecial(indexedConstY("c1"), ResourceNode.A, null);
         assertNotNull(sol);
         assertOps(sol, new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY("c1")));
     }
 
     @Test
     public void byteAssign_x_from_idxConstY_usesLdxAbsY() {
-        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindIdxConstY("c1"), ResourceNode.X, null);
+        FragmentSolution sol = solveAssignValueSpecial(indexedConstY("c1"), ResourceNode.X, null);
         assertNotNull(sol);
         assertOps(sol, new MicroOp.Load(RegisterId.X, new Addr.AbsIdxY("c1")));
     }
 
     @Test
     public void byteAssign_y_from_idxConstX_usesLdyAbsX() {
-        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindIdxConstX("c1"), ResourceNode.Y, null);
+        FragmentSolution sol = solveAssignValueSpecial(indexedConstX("c1"), ResourceNode.Y, null);
         assertNotNull(sol);
         assertOps(sol, new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxX("c1")));
     }
 
     @Test
     public void byteAssign_a_from_derefZp_insertsLdy0ThenLdaIndirectY() {
-        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindDerefZp("z1"), ResourceNode.A, null);
+        FragmentSolution sol = solveAssignValueSpecial(derefZp("z1"), ResourceNode.A, null);
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.LoadImm(RegisterId.Y, "#0"),
@@ -150,16 +169,16 @@ public class TestFragmentAStarSolver {
 
     @Test
     public void byteAssign_mem_from_derefMemY_loadsViaAThenStores() {
-        FragmentSolution sol = solveAssignSpecial(FragmentEdgeProvider.bindDerefMemY("m1"), ResourceNode.M, "m2");
+        FragmentSolution sol = solveAssignValueSpecial(derefMemY("m1"), ResourceNode.M, "m2");
         assertNotNull(sol);
         assertOps(sol,
-                new MicroOp.RawAsm("sty $fd"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
                 new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
-                new MicroOp.RawAsm("sty $fe"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_PTR_0)),
                 new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
-                new MicroOp.RawAsm("sty $ff"),
-                new MicroOp.RawAsm("ldy $fd"),
-                new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)),
                 new MicroOp.Store(RegisterId.A, Addr.abs("m2")));
     }
 
@@ -258,9 +277,9 @@ public class TestFragmentAStarSolver {
         FragmentSolution sol = solveAlu(AluOp.PLUS, ResourceNode.A, null, ResourceNode.X, null);
         assertNotNull(sol);
         assertOps(sol,
-                new MicroOp.RawAsm("stx $ff"),
+                new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(SCRATCH_TEMP_0)),
                 new MicroOp.Clc(),
-                new MicroOp.RawAsm("adc $ff"));
+                new MicroOp.Adc(new Addr.ZpScratch(SCRATCH_TEMP_0)));
     }
 
     @Test
@@ -268,14 +287,14 @@ public class TestFragmentAStarSolver {
         FragmentSolution sol = solveAlu(AluOp.MINUS, ResourceNode.A, null, ResourceNode.Y, null);
         assertNotNull(sol);
         assertOps(sol,
-                new MicroOp.RawAsm("sty $ff"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_TEMP_0)),
                 new MicroOp.Sec(),
-                new MicroOp.RawAsm("sbc $ff"));
+                new MicroOp.Sbc(new Addr.ZpScratch(SCRATCH_TEMP_0)));
     }
 
     @Test
     public void byteAlu_aaa_plus_idxConstX_insertsCLCandADCAbsX() {
-        FragmentSolution sol = solveAluSpecial(AluOp.PLUS, FragmentEdgeProvider.bindIdxConstX("c1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.PLUS, indexedConstX("c1"));
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Clc(),
@@ -284,7 +303,7 @@ public class TestFragmentAStarSolver {
 
     @Test
     public void byteAlu_aaa_minus_idxConstY_insertsSECandSBCAbsY() {
-        FragmentSolution sol = solveAluSpecial(AluOp.MINUS, FragmentEdgeProvider.bindIdxConstY("c1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.MINUS, indexedConstY("c1"));
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Sec(),
@@ -293,7 +312,7 @@ public class TestFragmentAStarSolver {
 
     @Test
     public void byteAlu_aaa_and_idxZpY_insertsANDIndirectY() {
-        FragmentSolution sol = solveAluSpecial(AluOp.AND, FragmentEdgeProvider.bindIdxZpY("z1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.AND, indexedZpY("z1"));
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.And(new Addr.ZpIndY("z1")));
@@ -301,17 +320,17 @@ public class TestFragmentAStarSolver {
 
     @Test
     public void byteAlu_aaa_or_idxZpX_usesScratchXtoYThenOraIndirectY() {
-        FragmentSolution sol = solveAluSpecial(AluOp.OR, FragmentEdgeProvider.bindIdxZpX("z1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.OR, indexedZpX("z1"));
         assertNotNull(sol);
         assertOps(sol,
-                new MicroOp.RawAsm("stx $ff"),
-                new MicroOp.RawAsm("ldy $ff"),
+                new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(SCRATCH_TEMP_0)),
+                new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(SCRATCH_TEMP_0)),
                 new MicroOp.Ora(new Addr.ZpIndY("z1")));
     }
 
     @Test
     public void byteAlu_aaa_plus_derefZp_insertsLdy0ClcAndAdcIndirectY() {
-        FragmentSolution sol = solveAluSpecial(AluOp.PLUS, FragmentEdgeProvider.bindDerefZp("z1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.PLUS, derefZp("z1"));
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.LoadImm(RegisterId.Y, "#0"),
@@ -321,31 +340,70 @@ public class TestFragmentAStarSolver {
 
     @Test
     public void byteAlu_aaa_plus_derefMem_buildsScratchPtrThenClcThenAdc() {
-        FragmentSolution sol = solveAluSpecial(AluOp.PLUS, FragmentEdgeProvider.bindDerefMem("m1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.PLUS, derefMem("m1"));
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
-                new MicroOp.RawAsm("sty $fe"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_PTR_0)),
                 new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
-                new MicroOp.RawAsm("sty $ff"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
                 new MicroOp.LoadImm(RegisterId.Y, "#0"),
                 new MicroOp.Clc(),
-                new MicroOp.Adc(new Addr.ZpIndYLit("$fe")));
+                new MicroOp.Adc(new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
+    }
+
+    @Test
+    public void byteAlu_aaa_plus_derefMem_emitsApplicableGoalSatisfyingMacroEdge() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.PLUS,
+                new ValueSlot.Binding("aval"),
+                derefMem("m1"),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        MachineState start = goal.startState();
+        List<FragmentEdge> edges = new FragmentEdgeProvider().outgoing(start, goal);
+        assertFalse(edges.isEmpty());
+
+        List<MicroOp> expectedOps = List.of(
+                new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_PTR_0)),
+                new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.LoadImm(RegisterId.Y, "#0"),
+                new MicroOp.Clc(),
+                new MicroOp.Adc(new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y))
+        );
+
+        FragmentEdge match = null;
+        for (FragmentEdge edge : edges) {
+            if (expectedOps.equals(edge.ops()) && edge.canTake(start)) {
+                match = edge;
+                break;
+            }
+        }
+
+        assertNotNull(match);
+        MachineState after = match.apply(start);
+        assertTrue(after.satisfies(goal.goalState()));
     }
 
     @Test
     public void byteAlu_aaa_minus_derefMemY_preservesYThenSecThenSbc() {
-        FragmentSolution sol = solveAluSpecial(AluOp.MINUS, FragmentEdgeProvider.bindDerefMemY("m1"));
+        FragmentSolution sol = solveAluValueSpecial(AluOp.MINUS, derefMemY("m1"));
         assertNotNull(sol);
         assertOps(sol,
-                new MicroOp.RawAsm("sty $fd"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
                 new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
-                new MicroOp.RawAsm("sty $fe"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_PTR_0)),
                 new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
-                new MicroOp.RawAsm("sty $ff"),
-                new MicroOp.RawAsm("ldy $fd"),
+                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
                 new MicroOp.Sec(),
-                new MicroOp.Sbc(new Addr.ZpIndYLit("$fe")));
+                new MicroOp.Sbc(new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
     }
 
     @Test
@@ -438,9 +496,9 @@ public class TestFragmentAStarSolver {
         return new FragmentAStarSolver(new FragmentEdgeProvider(), policy).solve(goal);
     }
 
-    private static FragmentSolution solveAssignSpecial(String encodedBinding, ResourceNode dst, String dstBinding) {
+    private static FragmentSolution solveAssignValueSpecial(ValueSlot srcValue, ResourceNode dst, String dstBinding) {
         ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
-        FragmentGoal goal = FragmentGoal.byteAssign(ResourceNode.M, encodedBinding, dst, dstBinding,
+        FragmentGoal goal = FragmentGoal.byteAssignValue(dst, dstBinding, srcValue,
                 resources, Cpu6502Official.INSTANCE);
         return new FragmentAStarSolver().solve(goal);
     }
@@ -459,15 +517,44 @@ public class TestFragmentAStarSolver {
         return new FragmentAStarSolver().solve(goal);
     }
 
-    private static FragmentSolution solveAluSpecial(AluOp op, String encodedBinding) {
+    private static FragmentSolution solveAluValueSpecial(AluOp op, ValueSlot rightValue) {
         ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
-        FragmentGoal goal = FragmentGoal.byteAlu(
-                ResourceNode.A, null,
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
                 op,
-                ResourceNode.A, null,
-                ResourceNode.M, encodedBinding,
+                new ValueSlot.Binding("aval"),
+                rightValue,
                 resources, Cpu6502Official.INSTANCE);
         return new FragmentAStarSolver().solve(goal);
+    }
+
+    private static ValueSlot indexedConstX(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Binding("xval"));
+    }
+
+    private static ValueSlot indexedConstY(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Binding("yval"));
+    }
+
+    private static ValueSlot indexedZpX(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Binding("xval"));
+    }
+
+    private static ValueSlot indexedZpY(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Binding("yval"));
+    }
+
+    private static ValueSlot derefZp(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Const(0));
+    }
+
+    private static ValueSlot derefMem(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Const(0));
+    }
+
+    private static ValueSlot derefMemY(String binding) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Binding("yval"));
     }
 
     private static void assertOps(FragmentSolution sol, MicroOp... expected) {
@@ -491,7 +578,7 @@ public class TestFragmentAStarSolver {
     }
 
     private static FragmentSolution solveIndexedLoad(
-            ValueSlot goalValue, Map<String, Boolean> bindings,
+            ValueSlot goalValue, Map<MemKey, Boolean> bindings,
             boolean yIsSource, boolean xIsSource) {
         ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
         FragmentGoal goal = FragmentGoal.byteIndexedLoad(

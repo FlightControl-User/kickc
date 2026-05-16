@@ -2,7 +2,8 @@ package dk.camelot64.kickc.fragment.microop;
 
 /**
  * Identifies a CPU register visible to the fragment generator.
- * Intentionally limited to the three registers used by the MOS 6502 CPU family.
+ * Covers the MOS 6502 base registers plus the extended registers present on
+ * the MEGA65 / CSG 4510 (Z accumulator, B base-page register).
  * See [FRAG-MICROOP-IR].
  */
 public enum RegisterId {
@@ -11,6 +12,10 @@ public enum RegisterId {
     /** X index register */
     X,
     /** Y index register */
-    Y
+    Y,
+    /** Z accumulator (MEGA65 / CSG 4510 only) */
+    Z,
+    /** B base-page register (MEGA65 / CSG 4510 only) */
+    B
 }
 

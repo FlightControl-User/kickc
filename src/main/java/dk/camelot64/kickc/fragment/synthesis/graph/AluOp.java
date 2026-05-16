@@ -1,5 +1,8 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
+import dk.camelot64.kickc.fragment.microop.Addr;
+import dk.camelot64.kickc.fragment.microop.MicroOp;
+
 /**
  * ALU operations representable as {@link ValueSlot.Result} nodes in the fragment graph.
  *
@@ -49,5 +52,16 @@ public enum AluOp {
             case XOR:   return "eor";
             default: throw new IllegalStateException("Unknown AluOp: " + this);
         }
+    }
+
+    /** Returns the {@link MicroOp} for this ALU operation applied to the given addressing mode. */
+    public MicroOp toMicroOp(Addr addr) {
+        return switch (this) {
+            case PLUS  -> new MicroOp.Adc(addr);
+            case MINUS -> new MicroOp.Sbc(addr);
+            case AND   -> new MicroOp.And(addr);
+            case OR    -> new MicroOp.Ora(addr);
+            case XOR   -> new MicroOp.Eor(addr);
+        };
     }
 }

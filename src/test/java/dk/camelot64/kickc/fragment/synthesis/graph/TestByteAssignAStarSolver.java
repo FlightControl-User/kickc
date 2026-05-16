@@ -5,6 +5,7 @@ import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
 import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -47,7 +48,7 @@ public class TestByteAssignAStarSolver {
                 ResourceNode.A, null, ResourceNode.Z, null);
         assertNotNull(solution);
         assertEquals(1, solution.sequence().getOps().size());
-        assertEquals(new MicroOp.RawAsm("taz"), solution.sequence().getOps().get(0));
+        assertEquals(new MicroOp.Transfer(RegisterId.A, RegisterId.Z), solution.sequence().getOps().get(0));
     }
 
     @Test
@@ -67,15 +68,17 @@ public class TestByteAssignAStarSolver {
     @Test
     public void yToX_withAProtected_choosesTempStorage() {
         // With A protected (clobber-constraint), A* avoids via-A path
-        // and instead chooses: Y → $ff → X (4 ops: sty, ldy via temp)
+        // and instead chooses: Y → scratch → X (2 typed ops: store + load).
         ByteAssignGraphSolution solution = solveWithPolicy(Cpu6502Official.INSTANCE,
                 ResourceNode.Y, null, ResourceNode.X, null,
                 ByteAssignGraphPolicy.withProtected(ResourceNode.A));
         assertNotNull(solution);
         List<MicroOp> ops = solution.sequence().getOps();
         assertEquals(2, ops.size(), "Y→X with A-protected should use scratch transfer (2 ops each: store + load)");
-        assertEquals(new MicroOp.RawAsm("sty $ff"), ops.get(0));
-        assertEquals(new MicroOp.RawAsm("ldx $ff"), ops.get(1));
+        // Scratch slot: index 0 — resolved to the project-wide $ff at lowering time.
+        ScratchSlot scratch = new ScratchSlot(0, 1);
+        assertEquals(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(scratch)), ops.get(0));
+        assertEquals(new MicroOp.Load(RegisterId.X, new Addr.ZpScratch(scratch)), ops.get(1));
     }
 
     private ByteAssignGraphSolution solve(

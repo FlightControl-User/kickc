@@ -2,7 +2,7 @@ package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -30,9 +30,9 @@ final class AsmFragmentIndexedDerefCopyGenerator {
         if (src == null) return null;
         if (!isCopySourceLocation(src.location)) return null;
 
-        MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src.location, src.binding);
+        MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src.location, src.binding);
         if (loadOps == null) return null;
-        MicroOpSequence storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst.location, dst.binding);
+        MicroOps storeOps = AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst.location, dst.binding);
         if (storeOps == null) return null;
 
         java.util.List<MicroOp> out = new java.util.ArrayList<>();
@@ -57,7 +57,7 @@ final class AsmFragmentIndexedDerefCopyGenerator {
                 out.add(new MicroOp.LoadImm(RegisterId.Y, "#{" + idxBinding + "}"));
                 out.add(new MicroOp.Store(RegisterId.A, new dk.camelot64.kickc.fragment.microop.Addr.ZpIndYLit("$fe")));
             } else if (AsmFragmentIndexedDerefOps.isMemPtrConstIdx(dst)) {
-                MicroOpSequence optimizedStore = AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst);
+                MicroOps optimizedStore = AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst);
                 if (optimizedStore == null) return null;
                 out.addAll(optimizedStore.getOps());
             } else {
@@ -65,7 +65,7 @@ final class AsmFragmentIndexedDerefCopyGenerator {
                 out.addAll(storeOps.getOps());
             }
         }
-        return AsmFragmentSequencePlan.of(MicroOpSequence.builder().addAll(out).build()).toTemplate(sigName, targetCpu);
+        return AsmFragmentSequencePlan.of(MicroOps.builder().addAll(out).build()).toTemplate(sigName, targetCpu);
     }
 
     private static boolean isCopySourceLocation(AsmFragmentGeneratorLocation location) {
@@ -74,7 +74,7 @@ final class AsmFragmentIndexedDerefCopyGenerator {
                 || location == AsmFragmentGeneratorLocation.ZEROPAGE;
     }
 
-    private static boolean preambleTransfersAToY(MicroOpSequence preamble) {
+    private static boolean preambleTransfersAToY(MicroOps preamble) {
         for (MicroOp op : preamble.getOps()) {
             if (op instanceof MicroOp.Transfer transfer
                     && transfer.src() == RegisterId.A

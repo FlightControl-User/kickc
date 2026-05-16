@@ -1,7 +1,7 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
-import dk.camelot64.kickc.fragment.microop.MicroOpSequence;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
 
@@ -41,11 +41,11 @@ final class AsmFragmentIndexedDerefLoadGenerator {
         graphBody = generateByteAssignBodyViaGraph(dstLoc, extractBinding(dstName), src, targetCpu, cpuTarget);
         if (graphBody != null) return new AsmFragmentTemplate(sigName, graphBody, targetCpu);
 
-        MicroOpSequence seq;
+        MicroOps seq;
         if (AsmFragmentIndexedDerefOps.isIndexedDerefLocation(src.location) && !src.preamble.isEmpty()) {
-            MicroOpSequence loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src);
+            MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src);
             if (loadOps == null) return null;
-            MicroOpSequence.Builder pb = MicroOpSequence.builder();
+            MicroOps.Builder pb = MicroOps.builder();
             pb.addAll(loadOps);
             if (dstLoc == AsmFragmentGeneratorLocation.REG_X) pb.add(new dk.camelot64.kickc.fragment.microop.MicroOp.Transfer(dk.camelot64.kickc.fragment.microop.RegisterId.A, dk.camelot64.kickc.fragment.microop.RegisterId.X));
             else if (dstLoc == AsmFragmentGeneratorLocation.REG_Y) pb.add(new dk.camelot64.kickc.fragment.microop.MicroOp.Transfer(dk.camelot64.kickc.fragment.microop.RegisterId.A, dk.camelot64.kickc.fragment.microop.RegisterId.Y));
