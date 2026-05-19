@@ -17,7 +17,6 @@ public sealed interface Addr
                 Addr.AbsIdxX, Addr.AbsIdxY,
                 Addr.AbsIdxXOff, Addr.AbsIdxYOff,
                 Addr.ZpIndY, Addr.ZpInd,
-                Addr.ZpIndYLit,
                 Addr.ZpScratch, Addr.ZpScratchOff, Addr.ZpScratchIndIdx,
                 Addr.Acc {
 
@@ -66,14 +65,6 @@ public sealed interface Addr
     record ZpIndY(String binding) implements Addr {}
 
     /**
-     * Zero-page indirect post-indexed by Y, where the ZP slot is given as a
-     * raw literal address (e.g. {@code "$fe"}) rather than a binding placeholder.
-     * Emits <code>(literal),y</code> with no curly-brace wrapping.
-     * Used by {@code MicroOp.BuildZpPtrFromMem}-prepared scratch pointers.
-     */
-    record ZpIndYLit(String literal) implements Addr {}
-
-    /**
      * Zero-page indirect (65C02+) — emits <code>({binding})</code>.
      * No index register; requires WDC 65C02 or later.
      */
@@ -90,7 +81,7 @@ public sealed interface Addr
      * The concrete ZP address is NOT known at this point — it is assigned by
      * {@link ScratchLayout} after the A* solver selects the optimal path.
      * <p>
-     * {@link CpuTarget#lower} resolves this to the equivalent of {@link Addr.ZpIndYLit}
+     * {@link CpuTarget#lower} resolves this to the equivalent of a concrete ZP indirect operand
      * with the actual address: {@code layout.addressOf(slot)}.
      */
     record ZpScratch(ScratchSlot slot) implements Addr {}

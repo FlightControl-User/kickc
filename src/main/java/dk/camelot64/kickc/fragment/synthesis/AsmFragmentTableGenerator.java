@@ -21,7 +21,9 @@ import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentSolution;
 import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
+import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSet;
 import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSetFactory;
+import dk.camelot64.kickc.fragment.synthesis.graph.ShiftOp;
 
 /**
  * Table-driven ASM fragment generator.
@@ -38,8 +40,33 @@ import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSetFactory;
  */
 public class AsmFragmentTableGenerator {
 
+    /** Graph-first cap for small unsigned constant shifts before specialized 5..7 optimizations take over. */
+    static final int MAX_GRAPH_UNSIGNED_SHIFT_CHAIN = 4;
+
     /** Optional per-fragment timing output. Set to System.err to diagnose generator latency. */
     public static volatile java.io.PrintStream timingOut = null;
+
+    /** Per-thread generation route used by regression diagnostics. */
+    public enum GenerationPath {
+        ASTAR,
+        LEGACY
+    }
+
+    private static final ThreadLocal<GenerationPath> LAST_GENERATION_PATH = new ThreadLocal<>();
+    private static final ThreadLocal<String> LAST_LEGACY_STACK_TRACE = new ThreadLocal<>();
+
+    public static GenerationPath lastGenerationPath() {
+        return LAST_GENERATION_PATH.get();
+    }
+
+    public static String lastLegacyStackTrace() {
+        return LAST_LEGACY_STACK_TRACE.get();
+    }
+
+    public static void resetThreadDiagnostics() {
+        LAST_GENERATION_PATH.remove();
+        LAST_LEGACY_STACK_TRACE.remove();
+    }
 
     // =========================================================================
     // Multi-byte constant and helper (Phase 4.5 / Phases 5a-5e)
@@ -98,6 +125,7 @@ public class AsmFragmentTableGenerator {
     public static AsmFragmentTemplate generate(AsmFragmentSignature signature, TargetCpu targetCpu) {
         if (signature == null) return null;
         long startedNanos = System.nanoTime();
+        resetThreadDiagnostics();
         FragmentAStarSolver.resetThreadDiagnostics();
 
         AsmFragmentTemplate result = null;
@@ -109,6 +137,16 @@ public class AsmFragmentTableGenerator {
             // Phase 3: Conditional jumps
             result = AsmFragmentConditionalJumpGenerator.generate(
                     (AsmFragmentSignature.ConditionalJump) signature, targetCpu);
+        }
+
+        boolean usedAStar = FragmentAStarSolver.lastStats() != null
+                || FragmentAStarSolver.lastSolution() != null;
+        if (usedAStar) {
+            LAST_GENERATION_PATH.set(GenerationPath.ASTAR);
+            LAST_LEGACY_STACK_TRACE.remove();
+        } else {
+            LAST_GENERATION_PATH.set(GenerationPath.LEGACY);
+            LAST_LEGACY_STACK_TRACE.set(stackTraceToString(new Throwable("legacy-generation-stack")));
         }
 
         java.io.PrintStream t = timingOut;
@@ -126,6 +164,14 @@ public class AsmFragmentTableGenerator {
         }
 
         return result;
+    }
+
+    private static String stackTraceToString(Throwable throwable) {
+        java.io.StringWriter sw = new java.io.StringWriter();
+        java.io.PrintWriter pw = new java.io.PrintWriter(sw);
+        throwable.printStackTrace(pw);
+        pw.flush();
+        return sw.toString();
     }
 
     /**
@@ -220,7 +266,165 @@ public class AsmFragmentTableGenerator {
         FragmentSolution solution = new FragmentAStarSolver().solve(goal);
         if (solution == null) return null;
         MicroOps seq = solution.sequence();
-        return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSequenceTopAddr(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+        return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+    }
+
+    /**
+     * Generate byte ALU body through unified fragment graph using explicit left/right expressions.
+     *
+     * <p>Used for signatures like {@code vbuaa=vbuxx_plus_1}, where forcing {@code left=A}
+     * loses profitable register-mutation paths such as {@code inx; txa}.
+     */
+    static String generateByteAluBodyViaGraph(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            CpuTarget cpuTarget,
+            TargetCpu targetCpu) {
+        if (leftExpr == null || rightExpr == null) return null;
+        dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp = AsmFragmentGraphDirectGoals.toGraphAluOp(aluOp);
+        if (graphAluOp == null) return null;
+        FragmentGoal goal = FragmentGoal.byteAluExpr(
+                ResourceNode.A,
+                null,
+                graphAluOp,
+                leftExpr,
+                rightExpr,
+                ResourceSetFactory.from(targetCpu.getCpu65xx()),
+                targetCpu.getCpu65xx());
+        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
+        if (solution == null) return null;
+        MicroOps seq = solution.sequence();
+        return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+    }
+
+    /**
+     * Generate a complete byte ALU template body via the graph solver, targeting the actual
+     * destination location (A/X/Y/M/ZP). This unlocks register-direct idioms like
+     * {@code inx} for {@code vbuxx = vbuxx + 1}, or {@code stx {m1}; inc {m1}} for
+     * {@code vbum1 = vbuxx + 1}, that the A-then-store path cannot find.
+     *
+     * <p>Returns {@code null} if the destination location is not a directly addressable
+     * graph node, or if no solution is found.
+     */
+    static String generateByteAluBodyViaGraphForDst(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            AsmFragmentGeneratorLocation dstLoc,
+            String dstBinding,
+            CpuTarget cpuTarget,
+            TargetCpu targetCpu) {
+        return generateByteAluBodyViaGraphForDst(
+                aluOp,
+                leftExpr,
+                rightExpr,
+                dstLoc,
+                dstBinding,
+                ResourceSetFactory.from(targetCpu.getCpu65xx()),
+                cpuTarget,
+                targetCpu);
+    }
+
+    static String generateByteAluBodyViaGraphForDst(
+            AsmFragmentGeneratorAluOp aluOp,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            AsmFragmentGeneratorLocation dstLoc,
+            String dstBinding,
+            ResourceSet resources,
+            CpuTarget cpuTarget,
+            TargetCpu targetCpu) {
+        if (leftExpr == null || rightExpr == null) return null;
+        ResourceNode dstNode;
+        String goalBinding;
+        switch (dstLoc) {
+            case REG_A -> { dstNode = ResourceNode.A; goalBinding = null; }
+            case REG_X -> { dstNode = ResourceNode.X; goalBinding = null; }
+            case REG_Y -> { dstNode = ResourceNode.Y; goalBinding = null; }
+            case MEMORY, ZEROPAGE -> {
+                if (dstBinding == null) return null;
+                dstNode = ResourceNode.M;
+                goalBinding = dstBinding;
+            }
+            default -> { return null; }
+        }
+        dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp = AsmFragmentGraphDirectGoals.toGraphAluOp(aluOp);
+        if (graphAluOp == null) return null;
+        FragmentGoal goal = FragmentGoal.byteAluExpr(
+                dstNode,
+                goalBinding,
+                graphAluOp,
+                leftExpr,
+                rightExpr,
+                resources,
+                targetCpu.getCpu65xx());
+        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
+        if (solution == null) return null;
+        MicroOps seq = solution.sequence();
+        return cpuTarget.lowerAll(
+                seq,
+                dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(
+                        seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+    }
+
+    /**
+     * Generate a complete byte-shift template body via the graph solver, targeting the actual
+     * destination location for a simple variable source.
+     *
+     * <p>This is used for the small-count unsigned shift family where repeated primitive graph
+     * edges are already optimal and avoids duplicating those cases in manual string synthesis.
+     */
+    static String generateByteShiftBodyViaGraphForDst(
+            AsmFragmentSignatureExpr leftExpr,
+            ShiftOp shiftOp,
+            int count,
+            AsmFragmentGeneratorLocation dstLoc,
+            String dstBinding,
+            TargetCpu targetCpu) {
+        if (leftExpr == null || count < 0) return null;
+
+        ResourceNode dstNode;
+        String goalBinding = null;
+        switch (dstLoc) {
+            case REG_A -> dstNode = ResourceNode.A;
+            case REG_X -> dstNode = ResourceNode.X;
+            case REG_Y -> dstNode = ResourceNode.Y;
+            case MEMORY, ZEROPAGE -> {
+                if (dstBinding == null) return null;
+                dstNode = ResourceNode.M;
+                goalBinding = dstBinding;
+            }
+            default -> {
+                return null;
+            }
+        }
+
+        FragmentGoal goal = FragmentGoal.byteShiftExpr(
+                dstNode,
+                goalBinding,
+                shiftOp,
+                count,
+                leftExpr,
+                ResourceSetFactory.from(targetCpu.getCpu65xx()),
+                targetCpu.getCpu65xx());
+        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
+        if (solution == null) return null;
+        MicroOps seq = solution.sequence();
+        return CpuTargetRegistry.of(targetCpu).lowerAll(
+                seq,
+                dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(
+                        seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+    }
+
+    static String generateByteShiftBodyViaGraphForDst(
+            AsmFragmentSignatureExpr.Variable leftExpr,
+            ShiftOp shiftOp,
+            int count,
+            AsmFragmentGeneratorLocation dstLoc,
+            String dstBinding,
+            TargetCpu targetCpu) {
+        return generateByteShiftBodyViaGraphForDst((AsmFragmentSignatureExpr) leftExpr, shiftOp, count, dstLoc, dstBinding, targetCpu);
     }
 
     static String generateByteAluBodyViaGraph(
@@ -242,7 +446,7 @@ public class AsmFragmentTableGenerator {
             FragmentSolution solution = new FragmentAStarSolver().solve(goal);
             if (solution == null) return null;
             MicroOps seq = solution.sequence();
-            return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSequenceTopAddr(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+            return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
         }
         AsmFragmentGraphDirectGoals.DirectByteOperand directRight = AsmFragmentSequencePatterns.directByteOperand(rightLoc, rightBinding);
         if (directRight != null) {
@@ -255,13 +459,8 @@ public class AsmFragmentTableGenerator {
         }
         AsmFragmentSignatureExpr rightExpr = AsmFragmentSequencePatterns.exprFromLocation(rightLoc, rightBinding, immediateValue);
         if (rightExpr == null) return null;
-        // For indexed/deref patterns, use the fast ops-based path first.
-        // The A* solver is available for these patterns but can exceed the time budget
-        // on a cold JVM (class-loading at first call), whereas the ops path is deterministic.
-        if (isIndexedDerefLocation(rightLoc)) {
-            String opsResult = generateByteAluBodyViaOps(aluOp, rightLoc, rightBinding, immediateValue, cpuTarget);
-            if (opsResult != null) return opsResult;
-        }
+        // Indexed/deref and nested RHS ALU forms are now synthesized structurally through
+        // the unified A* goal path so signed/unsigned expression handling stays in one place.
         return generateByteAluBodyViaGraph(aluOp, rightExpr, cpuTarget, targetCpu);
     }
 
@@ -308,28 +507,13 @@ public class AsmFragmentTableGenerator {
         AsmFragmentSignatureExpr leftExpr = binaryExpr.getLeft();
         AsmFragmentSignatureExpr rightExpr = binaryExpr.getRight();
 
-        // Left operand: Variable, DerefSimple, or DerefIdx
-        AsmFragmentSemanticAccess leftOperand;
-        if (leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar) {
-            String leftName = leftVar.getName();
-            if (!isByteVar(leftName)) return null;
-            leftOperand = resolveSemanticAccess(leftExpr);
-        } else if (leftExpr instanceof AsmFragmentSignatureExpr.DerefSimple
-                || leftExpr instanceof AsmFragmentSignatureExpr.DerefIdx) {
-            leftOperand = resolveSemanticAccess(leftExpr);
-        } else {
-            return null;
-        }
-        if (leftOperand == null) return null;
-        AsmFragmentGeneratorLocation leftLoc = leftOperand.location;
-
         String dstName = dst.getName();
 
         // Dst must be byte-size
         if (!isByteVar(dstName)) return null;
 
         AsmFragmentSemanticAccess dstAccess = resolveSemanticAccess(dst);
-        if (dstAccess == null || leftLoc == null) return null;
+        if (dstAccess == null) return null;
         AsmFragmentGeneratorLocation dstLoc = dstAccess.location;
 
         // Cannot store to a constant; must be a simple assignable location
@@ -337,6 +521,41 @@ public class AsmFragmentTableGenerator {
         if (!isByteAssignLocation(dstLoc)) return null;
 
         CpuTarget cpuTarget = CpuTargetRegistry.of(targetCpu);
+
+        AsmFragmentSemanticAccess leftOperand = null;
+        boolean leftEligible = false;
+        if (leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar) {
+            String leftName = leftVar.getName();
+            if (!isByteVar(leftName)) return null;
+            leftEligible = true;
+            leftOperand = resolveSemanticAccess(leftExpr);
+        } else if (leftExpr instanceof AsmFragmentSignatureExpr.DerefSimple
+                || leftExpr instanceof AsmFragmentSignatureExpr.DerefIdx) {
+            leftEligible = true;
+            leftOperand = resolveSemanticAccess(leftExpr);
+        } else {
+            return null;
+        }
+
+        AsmFragmentSemanticAccess rightOperand = resolveSemanticAccess(rightExpr);
+        boolean earlyDstIsRegister = dstLoc == AsmFragmentGeneratorLocation.REG_A
+                || dstLoc == AsmFragmentGeneratorLocation.REG_X
+                || dstLoc == AsmFragmentGeneratorLocation.REG_Y;
+        boolean earlySelfDestination = leftOperand != null
+                && dstLoc == leftOperand.location
+                && java.util.Objects.equals(dstAccess.binding, leftOperand.binding);
+        boolean needsStructuralGraph = leftOperand == null || rightOperand == null;
+        if (leftEligible && needsStructuralGraph && (earlyDstIsRegister || earlySelfDestination)) {
+            String directGraphBody = generateByteAluBodyViaGraphForDst(
+                    aluOp, leftExpr, rightExpr, dstLoc, dstAccess.binding, cpuTarget, targetCpu);
+            if (directGraphBody != null) {
+                return new AsmFragmentTemplate(sigName, directGraphBody, targetCpu);
+            }
+        }
+
+        if (leftOperand == null) return null;
+        AsmFragmentGeneratorLocation leftLoc = leftOperand.location;
+        if (dstAccess == null || leftLoc == null) return null;
 
         // --- Special case: byte extraction from multi-byte memory variable ---
         // e.g. vbuaa=vbuaa_bor__byte1_vwum1 -> "ora {m1}+1" — only for A=A case
@@ -361,8 +580,6 @@ public class AsmFragmentTableGenerator {
             }
         }
 
-        // Resolve the right operand to a location and binding
-        AsmFragmentSemanticAccess rightOperand = resolveSemanticAccess(rightExpr);
         if (rightOperand == null) return null;
 
         // Right operand must be a supported ALU location
@@ -391,6 +608,17 @@ public class AsmFragmentTableGenerator {
                 }
                 return new AsmFragmentTemplate(sigName, aluBody, targetCpu);
             } else {
+                String directGraphBody = generateByteAluBodyViaGraphForDst(
+                        aluOp, leftExpr, rightExpr, dstLoc, dstAccess.binding, cpuTarget, targetCpu);
+                if (directGraphBody != null) {
+                    return new AsmFragmentTemplate(sigName, directGraphBody, targetCpu);
+                }
+                if (aluOp == AsmFragmentGeneratorAluOp.MINUS && dstIsA) {
+                    String subtractFromABody = generateByteSubtractFromAConflictBody(leftOperand, cpuTarget);
+                    if (subtractFromABody != null) {
+                        return new AsmFragmentTemplate(sigName, subtractFromABody, targetCpu);
+                    }
+                }
                 // Non-commutative (MINUS): canonical scratch-$ff sequence.
                 MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(leftOperand);
                 if (loadOps == null) return null;
@@ -407,6 +635,31 @@ public class AsmFragmentTableGenerator {
         }
 
         // --- Standard path: left is A, or right is not A (no conflict) ---
+
+        // Try a direct dst-aware graph solve first. This finds idioms that the
+        // load-to-A + alu + store-from-A staged path cannot express because the
+        // staged path optimizes only the A-producing core and appends the final
+        // store/transfer afterwards. For cross-register cases the full-register
+        // goal lets A* compose the optimal primitive path itself, eg:
+        //   vbuaa = vbuxx + 1      -> inx; txa
+        //   vbuxx = vbuxx + 1      -> inx
+        //   vbuyy = vbuxx + 1      -> txa; tay; iny
+        //   vbuxx = vbuyy + 1      -> tya; tax; inx
+        // Memory cross-destination forms are still kept conservative unless this
+        // is a true self-update, because those cases intentionally follow older
+        // corpus-aligned templates.
+        boolean dstIsRegister = dstLoc == AsmFragmentGeneratorLocation.REG_A
+                || dstLoc == AsmFragmentGeneratorLocation.REG_X
+                || dstLoc == AsmFragmentGeneratorLocation.REG_Y;
+        boolean isSelfDestination = dstLoc == leftLoc
+                && java.util.Objects.equals(dstAccess.binding, leftOperand.binding);
+        if (dstIsRegister || isSelfDestination) {
+            String directGraphBody = generateByteAluBodyViaGraphForDst(
+                    aluOp, leftExpr, rightExpr, dstLoc, dstAccess.binding, cpuTarget, targetCpu);
+            if (directGraphBody != null) {
+                return new AsmFragmentTemplate(sigName, directGraphBody, targetCpu);
+            }
+        }
 
         // Preamble: load left into A if not already there (includes leftExtraPreamble)
         String leftPreamble = null;
@@ -524,6 +777,29 @@ public class AsmFragmentTableGenerator {
         MicroOps seq = buildByteAluSequence(aluOp, rightOperand);
         if (seq == null) return null;
         return cpuTarget.lowerAll(seq).toAsmBody();
+    }
+
+    private static String generateByteSubtractFromAConflictBody(
+            AsmFragmentSemanticAccess leftOperand,
+            CpuTarget cpuTarget) {
+        if (leftOperand == null) return null;
+
+        MicroOps plusSeq = buildByteAluSequence(AsmFragmentGeneratorAluOp.PLUS, leftOperand);
+        if (plusSeq == null) return null;
+
+        MicroOps.Builder rewritten = MicroOps.builder();
+        rewritten.add(new MicroOp.Eor(Addr.imm("#$ff")));
+        boolean replacedCarry = false;
+        for (MicroOp op : plusSeq.getOps()) {
+            if (!replacedCarry && op instanceof MicroOp.Clc) {
+                rewritten.add(new MicroOp.Sec());
+                replacedCarry = true;
+            } else {
+                rewritten.add(op);
+            }
+        }
+        if (!replacedCarry) return null;
+        return cpuTarget.lowerAll(rewritten.build()).toAsmBody();
     }
 
     /**
@@ -983,9 +1259,9 @@ public class AsmFragmentTableGenerator {
             String leftBinding = extractBinding(leftName);
             Addr leftAddr = (leftLoc == AsmFragmentGeneratorLocation.MEMORY)
                     ? Addr.abs(leftBinding) : Addr.zp(leftBinding);
-            // BuildZpPtrFromMem via A (A not yet used), then lda ($fe),y, cmp left
-            b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A));
-            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")));
+            // BuildZpPtrFromMem via A (A not yet used), then lda (scratch),y, cmp left
+            b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A, LegacyScratchSlots.PTR_0));
+            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
             b.add(new MicroOp.Cmp(RegisterId.A, leftAddr));
             BranchCond bc = (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ)
                     ? BranchCond.EQ : BranchCond.NEQ;
@@ -997,10 +1273,10 @@ public class AsmFragmentTableGenerator {
                 && rightOperand.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y
                 && (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ
                 || cmpBranch == AsmFragmentGeneratorCompareBranch.NEQ)) {
-            b.add(new MicroOp.RawAsm("stx $fd"));
-            b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A));
-            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")));
-            b.add(new MicroOp.RawAsm("cmp $fd"));
+            b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A, LegacyScratchSlots.PTR_0));
+            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
             b.add(new MicroOp.Branch(
                     cmpBranch == AsmFragmentGeneratorCompareBranch.EQ ? BranchCond.EQ : BranchCond.NEQ,
                     "{la1}"));
@@ -1428,6 +1704,14 @@ public class AsmFragmentTableGenerator {
             TargetCpu targetCpu,
             CpuTarget cpuTarget) {
         if (src == null) return null;
+        if (dstLoc == AsmFragmentGeneratorLocation.REG_A
+                && src.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y
+                && src.preamble.isEmpty()) {
+            MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src);
+            if (loadOps != null) {
+                return cpuTarget.lowerAll(loadOps).toAsmBody();
+            }
+        }
         String body = generateByteAssignBodyViaGraph(
                 dstLoc,
                 dstBinding,
@@ -1705,10 +1989,10 @@ public class AsmFragmentTableGenerator {
 
     /**
      * Check if a variable name represents a byte-size value.
-     * Byte variables have prefixes like "vbu" (value byte unsigned), "vbs" (value byte signed).
+     * Byte-sized variables include regular byte values and booleans.
      */
     static boolean isByteVar(String varName) {
-        return varName.startsWith("vbu") || varName.startsWith("vbs");
+        return varName.startsWith("vbu") || varName.startsWith("vbs") || varName.startsWith("vbo");
     }
 
     /**
@@ -1956,6 +2240,15 @@ public class AsmFragmentTableGenerator {
                 if (preStr != null && !preStr.isEmpty()) aluBody = preStr + "\n" + aluBody;
                 return aluBody;
             } else {
+                String directGraphBody = generateByteAluBodyViaGraph(
+                        aluOp, leftExpr, rightExpr, cpuTarget, targetCpu);
+                if (directGraphBody != null) return directGraphBody;
+                if (aluOp == AsmFragmentGeneratorAluOp.MINUS) {
+                    String subtractFromABody = generateByteSubtractFromAConflictBody(
+                            new AsmFragmentDirectAccess(leftLoc, leftBinding, leftExtraPre),
+                            cpuTarget);
+                    if (subtractFromABody != null) return subtractFromABody;
+                }
                 // Non-commutative: canonical scratch-$ff sequence.
                 MicroOps loadOps = buildLoadToAOps(leftLoc, leftBinding);
                 if (loadOps == null) return null;

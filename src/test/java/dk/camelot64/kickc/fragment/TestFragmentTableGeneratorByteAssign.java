@@ -1,8 +1,15 @@
 package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
+import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
+import dk.camelot64.kickc.fragment.microop.ScratchLayout;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentSolution;
+import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
+import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSetFactory;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import org.junit.jupiter.api.Test;
@@ -10,6 +17,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -88,6 +98,26 @@ public class TestFragmentTableGeneratorByteAssign {
     }
 
     @Test
+    public void testRegAFromWideSignedDwordMemUsesAStarLowByte() {
+        assertGenerates("vbuaa=vdsm1", "lda {m1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testRegAFromWideUnsignedDwordMemUsesAStarLowByte() {
+        assertGenerates("vbuaa=vdum1", "lda {m1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testRegAFromWideWordConstUsesAStarLowByte() {
+        assertGenerates("vbuaa=vwuc1", "lda #<{c1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testRegAFromWideWordMemUsesAStarLowByte() {
+        assertGenerates("vbuaa=vwum1", "lda {m1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
     public void testRegAFromIdxConstX() {
         assertGenerates("vbuaa=pbuc1_derefidx_vbuxx", "lda {c1},x");
     }
@@ -100,6 +130,38 @@ public class TestFragmentTableGeneratorByteAssign {
     @Test
     public void testRegAFromDerefMem() {
         assertGenerates("vbuaa=_deref_pbum1", "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nlda ($fe),y");
+    }
+
+    @Test
+    public void testRegAFromNestedDerefIdxKeepsYIndex() {
+        AsmFragmentSignature.Assignment assignment = (AsmFragmentSignature.Assignment)
+                AsmFragmentSignature.parse("vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)");
+        FragmentGoal goal = FragmentGoal.byteAssignExpr(
+                ResourceNode.A,
+                null,
+                assignment.getRValue(),
+                ResourceSetFactory.from(TargetCpu.MOS6502.getCpu65xx()),
+                TargetCpu.MOS6502.getCpu65xx());
+
+        ByteArrayOutputStream traceBuffer = new ByteArrayOutputStream();
+        PrintStream previousVerboseOut = FragmentAStarSolver.verboseOut;
+        FragmentAStarSolver.resetThreadDiagnostics();
+        FragmentSolution solution;
+        try {
+            FragmentAStarSolver.verboseOut = new PrintStream(traceBuffer, true, StandardCharsets.US_ASCII);
+            solution = new FragmentAStarSolver().solve(goal);
+        } finally {
+            FragmentAStarSolver.verboseOut = previousVerboseOut;
+        }
+        assertNotNull(solution,
+                "A* solver returned null for nested dereference Y-index regression\n"
+                        + FragmentAStarSolver.lastStats() + "\n"
+                        + traceBuffer.toString(StandardCharsets.US_ASCII));
+
+        String generated = CpuTargetRegistry.of(TargetCpu.MOS6502)
+                .lowerAll(solution.sequence(), ScratchLayout.fromSolution(solution.sequence(), 0xff))
+                .toAsmBody();
+        assertEquals("lda ({z1}),y\ntay\nlda {c1},y", generated);
     }
 
     @Test
@@ -246,6 +308,19 @@ public class TestFragmentTableGeneratorByteAssign {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGenerates(
+            String signature,
+            String expectedBody,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 
 }

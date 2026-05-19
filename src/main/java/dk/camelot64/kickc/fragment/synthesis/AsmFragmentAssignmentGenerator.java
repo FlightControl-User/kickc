@@ -78,17 +78,19 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
 
         @Override
         public AsmFragmentTemplate visitUnary(AsmFragmentSignatureExpr.Unary unaryExpr) {
-            // Byte extraction must run before generic unary paths.
-            AsmFragmentSequencePlan byteExtractResult = AsmFragmentIndexedDerefOps.tryBuildByteExtractFromIndexedDerefPlan(
-                    lValue, unaryExpr);
-            if (byteExtractResult != null) return byteExtractResult.toTemplate(sigName, targetCpu);
-
             AsmFragmentTemplate multiByteResult = AsmFragmentMultiByteAssignmentGenerator.generateUnary(
                     lValue, unaryExpr, sigName, targetCpu);
             if (multiByteResult != null
                     || AsmFragmentGeneratorMultiByteType.isMultiByteVar(lValue.getName())) return multiByteResult;
             // Phase 4: byte unary
-            return AsmFragmentByteAssignmentGenerator.generateUnary(lValue, unaryExpr, sigName, targetCpu);
+            AsmFragmentTemplate byteUnaryResult = AsmFragmentByteAssignmentGenerator.generateUnary(lValue, unaryExpr, sigName, targetCpu);
+            if (byteUnaryResult != null) return byteUnaryResult;
+
+            AsmFragmentSequencePlan byteExtractResult = AsmFragmentIndexedDerefOps.tryBuildByteExtractFromIndexedDerefPlan(
+                    lValue, unaryExpr);
+            if (byteExtractResult != null) return byteExtractResult.toTemplate(sigName, targetCpu);
+
+            return null;
         }
 
         @Override
@@ -112,7 +114,8 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
             // Phase 5a: route non-byte shapes through dedicated multi-byte assignment path first.
             AsmFragmentTemplate multiByteResult = AsmFragmentMultiByteAssignmentGenerator.generateSimple(
                     assignment, lValue, src, targetCpu);
-            if (multiByteResult != null || !isByteVar(lValue.getName()) || !isByteVar(src.getName())) return multiByteResult;
+            if (multiByteResult != null) return multiByteResult;
+            if (!isByteVar(lValue.getName())) return null;
 
             return AsmFragmentByteAssignmentGenerator.generateSimple(lValue, src, sigName, targetCpu);
         }

@@ -39,12 +39,12 @@ final class AsmFragmentIndexedDerefCopyGenerator {
         if (preambleTransfersAToY(dst.preamble)) {
             // Destination index is the incoming A register. Preserve it while
             // loading the source into A, then restore it to Y before storing.
-            out.add(new MicroOp.RawAsm("sta $fd"));
+            out.add(new MicroOp.Store(RegisterId.A, new dk.camelot64.kickc.fragment.microop.Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
             out.addAll(src.preamble.getOps());
             out.addAll(loadOps.getOps());
-            out.add(new MicroOp.RawAsm("sta $fe"));
-            out.add(new MicroOp.RawAsm("ldy $fd"));
-            out.add(new MicroOp.RawAsm("lda $fe"));
+            out.add(new MicroOp.Store(RegisterId.A, new dk.camelot64.kickc.fragment.microop.Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
+            out.add(new MicroOp.Load(RegisterId.Y, new dk.camelot64.kickc.fragment.microop.Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            out.add(new MicroOp.Load(RegisterId.A, new dk.camelot64.kickc.fragment.microop.Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
             out.addAll(storeOps.getOps());
         } else {
             out.addAll(src.preamble.getOps());
@@ -55,7 +55,7 @@ final class AsmFragmentIndexedDerefCopyGenerator {
                     && java.util.Objects.equals(src.binding, dst.binding)) {
                 String idxBinding = ((AsmFragmentDerefAccess) dst).indexBinding;
                 out.add(new MicroOp.LoadImm(RegisterId.Y, "#{" + idxBinding + "}"));
-                out.add(new MicroOp.Store(RegisterId.A, new dk.camelot64.kickc.fragment.microop.Addr.ZpIndYLit("$fe")));
+                out.add(new MicroOp.Store(RegisterId.A, new dk.camelot64.kickc.fragment.microop.Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
             } else if (AsmFragmentIndexedDerefOps.isMemPtrConstIdx(dst)) {
                 MicroOps optimizedStore = AsmFragmentIndexedDerefOps.buildStoreFromAOps(dst);
                 if (optimizedStore == null) return null;

@@ -360,49 +360,6 @@ final class AsmFragmentMultiByteAssignmentGenerator {
     }
 
     /**
-     * Byte extraction from a multi-byte source: {@code vbuaa = _byte0_vwum1}, etc.
-     * <p>
-     * Operator -> byte offset: BYTE0->0, BYTE1->1, BYTE2->2, BYTE3->3.
-     * Only register destinations are supported in this helper.
-     */
-    static AsmFragmentTemplate generateByteExtractionFromMultiByte(
-            AsmFragmentGeneratorLocation dstLoc,
-            String dstBinding,
-            OperatorUnary op,
-            String srcName,
-            String sigName,
-            TargetCpu targetCpu) {
-
-        int byteOffset = getByteExtractOffset(op);
-        if (byteOffset < 0) return null;
-
-        AsmFragmentGeneratorMultiByteType srcType = AsmFragmentGeneratorMultiByteType.fromVarName(srcName);
-        if (srcType == null) return null;
-        if (byteOffset >= srcType.getByteWidth()) return null;
-
-        AsmFragmentGeneratorLocation srcLoc = AsmFragmentGeneratorLocation.fromSignatureVar(srcName);
-        if (srcLoc != AsmFragmentGeneratorLocation.MEMORY && srcLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
-
-        String ldMnemonic;
-        if (dstLoc == AsmFragmentGeneratorLocation.REG_A) ldMnemonic = "lda";
-        else if (dstLoc == AsmFragmentGeneratorLocation.REG_X) ldMnemonic = "ldx";
-        else if (dstLoc == AsmFragmentGeneratorLocation.REG_Y) ldMnemonic = "ldy";
-        else return null;
-
-        String srcBinding = extractBinding(srcName);
-        return new AsmFragmentTemplate(sigName, ldMnemonic + " " + memRef(srcBinding, byteOffset), targetCpu);
-    }
-
-    /** Returns 0-3 for BYTE0-BYTE3, or -1 if the operator is not a byte-extraction. */
-    private static int getByteExtractOffset(OperatorUnary op) {
-        if (op == Operators.BYTE0) return 0;
-        if (op == Operators.BYTE1) return 1;
-        if (op == Operators.BYTE2) return 2;
-        if (op == Operators.BYTE3) return 3;
-        return -1;
-    }
-
-    /**
      * Multi-byte widening casts and word-extraction from dword.
      */
     static AsmFragmentTemplate generateMultiByteWidenCast(

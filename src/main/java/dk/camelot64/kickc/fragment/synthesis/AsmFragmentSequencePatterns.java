@@ -54,22 +54,22 @@ final class AsmFragmentSequencePatterns {
     }
 
     static void addCopyXToYScratch(MicroOps.Builder b) {
-        b.add(new MicroOp.RawAsm("stx $ff"));
-        b.add(new MicroOp.RawAsm("ldy $ff"));
+        b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+        b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
     }
 
     static boolean addStoreRegisterToScratch(MicroOps.Builder b, AsmFragmentGeneratorLocation regLoc) {
         return switch (regLoc) {
             case REG_X -> {
-                b.add(new MicroOp.RawAsm("stx $ff"));
+                b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
             case REG_Y -> {
-                b.add(new MicroOp.RawAsm("sty $ff"));
+                b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
             case REG_A -> {
-                b.add(new MicroOp.RawAsm("sta $ff"));
+                b.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
             default -> false;
@@ -79,15 +79,15 @@ final class AsmFragmentSequencePatterns {
     static boolean addCompareAgainstScratch(MicroOps.Builder b, AsmFragmentGeneratorLocation leftLoc) {
         return switch (leftLoc) {
             case REG_A -> {
-                b.add(new MicroOp.RawAsm("cmp $ff"));
+                b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
             case REG_X -> {
-                b.add(new MicroOp.RawAsm("cpx $ff"));
+                b.add(new MicroOp.Cmp(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
             case REG_Y -> {
-                b.add(new MicroOp.RawAsm("cpy $ff"));
+                b.add(new MicroOp.Cmp(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
             default -> false;
@@ -98,11 +98,12 @@ final class AsmFragmentSequencePatterns {
             MicroOps loadLeftOps,
             AsmFragmentGeneratorAluOp aluOp) {
         if (loadLeftOps == null || aluOp == null) return null;
-        MicroOps.Builder b = MicroOps.builder().add(new MicroOp.RawAsm("sta $ff")).addAll(loadLeftOps);
-        if (aluOp.getCarrySetup() != null) {
-            b.add(new MicroOp.RawAsm(aluOp.getCarrySetup()));
-        }
-        b.add(new MicroOp.RawAsm(aluOp.getInstruction() + " $ff"));
+        MicroOps.Builder b = MicroOps.builder()
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                .addAll(loadLeftOps);
+        MicroOp carrySetup = carrySetupOp(aluOp);
+        if (carrySetup != null) b.add(carrySetup);
+        b.add(aluDataOp(aluOp, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
         return b.build();
     }
 
@@ -118,17 +119,36 @@ final class AsmFragmentSequencePatterns {
                 yield new Addr.ZpIndY(right.binding);
             }
             case DEREF_MEM -> {
-                b.add(new MicroOp.BuildZpPtrFromMem(right.binding, RegisterId.Y));
+                b.add(new MicroOp.BuildZpPtrFromMem(right.binding, RegisterId.Y, LegacyScratchSlots.PTR_0));
                 b.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
-                yield new Addr.ZpIndYLit("$fe");
+                yield new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y);
             }
             case DEREF_MEM_Y -> {
-                b.add(new MicroOp.RawAsm("sty $fd"));
-                b.add(new MicroOp.BuildZpPtrFromMem(right.binding, RegisterId.Y));
-                b.add(new MicroOp.RawAsm("ldy $fd"));
-                yield new Addr.ZpIndYLit("$fe");
+                b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                b.add(new MicroOp.BuildZpPtrFromMem(right.binding, RegisterId.Y, LegacyScratchSlots.PTR_0));
+                b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                yield new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y);
             }
             default -> null;
+        };
+    }
+
+    private static MicroOp carrySetupOp(AsmFragmentGeneratorAluOp aluOp) {
+        return switch (aluOp) {
+            case PLUS -> new MicroOp.Clc();
+            case MINUS -> new MicroOp.Sec();
+            default -> null;
+        };
+    }
+
+    private static MicroOp aluDataOp(AsmFragmentGeneratorAluOp aluOp, Addr addr) {
+        return switch (aluOp) {
+            case PLUS -> new MicroOp.Adc(addr);
+            case MINUS -> new MicroOp.Sbc(addr);
+            case BAND -> new MicroOp.And(addr);
+            case BOR -> new MicroOp.Ora(addr);
+            case BXOR -> new MicroOp.Eor(addr);
+            default -> throw new IllegalArgumentException("Unsupported scratch ALU op " + aluOp);
         };
     }
 

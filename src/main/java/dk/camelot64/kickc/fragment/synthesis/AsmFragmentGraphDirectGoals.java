@@ -28,7 +28,7 @@ final class AsmFragmentGraphDirectGoals {
         FragmentSolution solution = new FragmentAStarSolver().solve(goal);
         if (solution == null) return null;
         MicroOps seq = solution.sequence();
-        ScratchLayout layout = ScratchLayout.fromSequenceTopAddr(seq, SOLVER_SCRATCH_TOP);
+        ScratchLayout layout = ScratchLayout.fromSolution(seq, SOLVER_SCRATCH_TOP);
         return cpuTarget.lowerAll(seq, layout).toAsmBody();
     }
 

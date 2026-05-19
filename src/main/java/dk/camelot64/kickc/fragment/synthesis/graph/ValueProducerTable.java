@@ -10,6 +10,7 @@ import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.Set;
 
 /**
@@ -26,7 +27,11 @@ public final class ValueProducerTable {
         BINDING,
         CONST,
         RESULT,
-        SHIFTED
+        SHIFTED,
+        /** Unsatisfied sub-term is an {@link ValueSlot.IndexedLoad}. */
+        INDEXED_LOAD,
+        /** An unsatisfied {@link ValueSlot.IndexedLoad} has a computed (non-{@link ValueSlot.Binding}) index. */
+        COMPUTED_INDEX
     }
 
     /** One producer request derived from an unsatisfied sub-term. */
@@ -160,6 +165,7 @@ public final class ValueProducerTable {
             ScratchSlot scratchSavedY,
             List<FragmentEdge> out) {
         String binding = bindingKey.name();
+        emitIndexedLoadByte1Producers(bindingKey, isConst, isZp, resources, cpu, goalState, out);
         if (isConst && resources.contains(ResourceNode.X)) {
             MicroOp ldaAbx = new MicroOp.Load(RegisterId.A, new Addr.AbsIdxX(binding));
             if (ldaAbx.info(cpu) != null) {
@@ -307,6 +313,106 @@ public final class ValueProducerTable {
                         MicroOps.of(cpu, styScratchSaved, ldyAbsLo, styZp, ldyAbsHi, styZpHi, ldyScratchSaved, ldaIzyScratch)));
             }
         }
+    }
+
+    private static void emitIndexedLoadByte1Producers(
+            MemKey.Binding bindingKey,
+            boolean isConst,
+            boolean isZp,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        String binding = bindingKey.name();
+        ValueSlot base = new ValueSlot.Binding(binding);
+
+        if (isConst && resources.contains(ResourceNode.X)) {
+            MicroOp loadAbxOff = new MicroOp.Load(RegisterId.A, new Addr.AbsIdxXOff(binding, 1));
+            if (loadAbxOff.info(cpu) != null) {
+                out.add(new FragmentEdge(
+                        s -> {
+                            ValueSlot idx = s.get(ResourceNode.X);
+                            if (idx instanceof ValueSlot.Unknown) return false;
+                            return goalState.containsSubterm(new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, idx), 1));
+                        },
+                        s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, s.get(ResourceNode.X)), 1)),
+                        loadAbxOff, cpu));
+            }
+        }
+
+        if (isConst && resources.contains(ResourceNode.Y)) {
+            MicroOp loadAbyOff = new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(binding, 1));
+            if (loadAbyOff.info(cpu) != null) {
+                out.add(new FragmentEdge(
+                        s -> {
+                            ValueSlot idx = s.get(ResourceNode.Y);
+                            if (idx instanceof ValueSlot.Unknown) return false;
+                            return goalState.containsSubterm(new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, idx), 1));
+                        },
+                        s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, s.get(ResourceNode.Y)), 1)),
+                        loadAbyOff, cpu));
+            }
+        }
+
+        if (isZp && !isConst && resources.contains(ResourceNode.Y)) {
+            MicroOp ldyOne = new MicroOp.LoadImm(RegisterId.Y, "#1");
+            MicroOp ldaIzy = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding));
+            if (ldyOne.info(cpu) != null && ldaIzy.info(cpu) != null) {
+                out.add(new FragmentEdge(
+                        s -> !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                                && goalState.containsSubterm(new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, new ValueSlot.Const(0)), 1)),
+                        s -> s.withRegister(ResourceNode.Y, new ValueSlot.Const(1))
+                                .withRegister(ResourceNode.A,
+                                        new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, new ValueSlot.Const(0)), 1)),
+                        MicroOps.of(cpu, ldyOne, ldaIzy)));
+            }
+
+            MicroOp iny = new MicroOp.IncReg(RegisterId.Y);
+            if (iny.info(cpu) != null && ldaIzy.info(cpu) != null) {
+                out.add(new FragmentEdge(
+                        s -> {
+                            ValueSlot idx = s.get(ResourceNode.Y);
+                            if (s.getMem(bindingKey) instanceof ValueSlot.Unknown || idx instanceof ValueSlot.Unknown) return false;
+                            return goalState.containsSubterm(new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, idx), 1));
+                        },
+                        s -> s.withRegister(ResourceNode.Y, ValueSlotAlgebra.applyDelta(s.get(ResourceNode.Y), 1))
+                                .withRegister(ResourceNode.A,
+                                        new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, s.get(ResourceNode.Y)), 1)),
+                        MicroOps.of(cpu, iny, ldaIzy)));
+            }
+
+            for (String constIndexBinding : collectRequestedIndexedByteExtractConstBindings(goalState, base, 1)) {
+                MicroOp ldyConstPlusOne = new MicroOp.LoadImm(RegisterId.Y, "#{" + constIndexBinding + "}+1");
+                if (ldyConstPlusOne.info(cpu) == null || ldaIzy.info(cpu) == null) continue;
+                ValueSlot idx = new ValueSlot.Binding(constIndexBinding);
+                out.add(new FragmentEdge(
+                        s -> !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                                && goalState.containsSubterm(new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, idx), 1)),
+                        s -> s.withRegister(ResourceNode.Y,
+                                        new ValueSlot.Result(AluOp.PLUS, idx, new ValueSlot.Const(1)))
+                                .withRegister(ResourceNode.A,
+                                        new ValueSlot.ByteOf(new ValueSlot.IndexedLoad(base, idx), 1)),
+                        MicroOps.of(cpu, ldyConstPlusOne, ldaIzy)));
+            }
+        }
+    }
+
+    private static Set<String> collectRequestedIndexedByteExtractConstBindings(
+            MachineState goalState,
+            ValueSlot base,
+            int byteOffset) {
+        Set<String> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.ByteOf byteOf) || byteOf.byteIndex() != byteOffset) continue;
+            if (!(byteOf.operand() instanceof ValueSlot.IndexedLoad indexedLoad)) continue;
+            if (!indexedLoad.ptr().equals(base)) continue;
+            if (indexedLoad.idx() instanceof ValueSlot.Binding binding && binding.name() != null && !binding.name().isEmpty()) {
+                if (binding.name().charAt(0) == 'c') out.add(binding.name());
+            }
+        }
+        return out;
     }
 
     /**
@@ -510,6 +616,149 @@ public final class ValueProducerTable {
         }
     }
 
+    /**
+     * Producer-table literal-constant emitters used by expression goals with raw numbers.
+     *
+     * <p>This keeps numeric literals in the graph path (no legacy bypass), while avoiding
+     * large detours to synthesize {@link ValueSlot.Const} values indirectly.
+     */
+    public static void emitLiteralConstProducers(
+            Set<ProducerRequest> requests,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            MachineState goalState,
+            boolean allowAlu,
+            List<FragmentEdge> out) {
+        Set<Integer> literals = requestedLiteralConsts(requests);
+        if (literals.isEmpty()) return;
+
+        for (Integer literal : literals) {
+            emitLiteralLoad(RegisterId.A, ResourceNode.A, literal, cpu, out);
+            if (resources.contains(ResourceNode.X)) emitLiteralLoad(RegisterId.X, ResourceNode.X, literal, cpu, out);
+            if (resources.contains(ResourceNode.Y)) emitLiteralLoad(RegisterId.Y, ResourceNode.Y, literal, cpu, out);
+            if (resources.contains(ResourceNode.Z)) emitLiteralLoad(RegisterId.Z, ResourceNode.Z, literal, cpu, out);
+
+            if (!allowAlu) continue;
+            for (AluOp aluOp : AluOp.values()) {
+                CarryState required = aluOp.requiredCarry();
+                MicroOp carryOp = null;
+                if (required == CarryState.CLEAR) {
+                    carryOp = new MicroOp.Clc();
+                    if (carryOp.info(cpu) == null) continue;
+                } else if (required == CarryState.SET) {
+                    carryOp = new MicroOp.Sec();
+                    if (carryOp.info(cpu) == null) continue;
+                }
+
+                ValueSlot right = new ValueSlot.Const(literal);
+                // Use ImmInt (hex format: #$NN) so the emitted instruction matches
+                // hand-written corpus templates (e.g. "eor #$ff" not "eor #255").
+                MicroOp aluOpMicro = aluOp.toMicroOp(Addr.imm(literal));
+                if (aluOpMicro.info(cpu) == null) continue;
+
+                MicroOps.Builder b = MicroOps.builder(cpu);
+                if (carryOp != null) b.add(carryOp);
+                b.add(aluOpMicro);
+                out.add(new FragmentEdge(
+                        s -> {
+                            if (!canApplyAlu(s, right)) return false;
+                            return goalState.containsSubterm(new ValueSlot.Result(aluOp, s.get(ResourceNode.A), right));
+                        },
+                        s -> s.withRegister(ResourceNode.A, new ValueSlot.Result(aluOp, s.get(ResourceNode.A), right))
+                                .withCarry(CarryState.UNKNOWN),
+                        b.build()));
+            }
+        }
+    }
+
+    /**
+     * Producer-table primitive register +/-1 result emitters.
+     *
+     * <p>These emit only one-step {@code inc/dec} edges. Repeated applications are kept in the
+     * graph as primitive transitions, while {@link ValueSlotAlgebra#applyDelta(ValueSlot, int)}
+     * canonicalizes the semantic state so the resulting value still matches flat goals like
+     * {@code Result(PLUS, x, Const(3))} rather than nesting {@code ((x+1)+1)+1}.
+     */
+    public static void emitRegisterIncDecPrimitiveProducers(
+            Set<ProducerRequest> requests,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!needsKind(requests, ProducerKind.RESULT)) return;
+        if (!resources.contains(ResourceNode.X) && !resources.contains(ResourceNode.Y)) return;
+
+        List<ValueSlot> resultTerms = requests.stream()
+                .filter(req -> req.kind() == ProducerKind.RESULT)
+                .map(ProducerRequest::term)
+                .toList();
+        if (resultTerms.isEmpty()) return;
+
+        if (resources.contains(ResourceNode.X)) {
+            emitRegisterIncDecPrimitiveProducer(ResourceNode.X, RegisterId.X, +1, cpu, resultTerms, out);
+            emitRegisterIncDecPrimitiveProducer(ResourceNode.X, RegisterId.X, -1, cpu, resultTerms, out);
+        }
+        if (resources.contains(ResourceNode.Y)) {
+            emitRegisterIncDecPrimitiveProducer(ResourceNode.Y, RegisterId.Y, +1, cpu, resultTerms, out);
+            emitRegisterIncDecPrimitiveProducer(ResourceNode.Y, RegisterId.Y, -1, cpu, resultTerms, out);
+        }
+    }
+
+    private static void emitRegisterIncDecPrimitiveProducer(
+            ResourceNode regNode,
+            RegisterId regId,
+            int signedDelta,
+            Cpu65xx cpu,
+            List<ValueSlot> resultTerms,
+            List<FragmentEdge> out) {
+        MicroOp step = signedDelta > 0 ? new MicroOp.IncReg(regId) : new MicroOp.DecReg(regId);
+        if (step.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot regVal = s.get(regNode);
+                    if (regVal instanceof ValueSlot.Unknown) return false;
+                    for (ValueSlot term : resultTerms) {
+                        OptionalInt remaining = ValueSlotAlgebra.remainingDeltaTo(regVal, term);
+                        if (remaining.isPresent() && Integer.signum(remaining.getAsInt()) == Integer.signum(signedDelta)) {
+                            return remaining.getAsInt() != 0;
+                        }
+                    }
+                    return false;
+                },
+                s -> {
+                    ValueSlot regVal = s.get(regNode);
+                    ValueSlot next = ValueSlotAlgebra.applyDelta(regVal, signedDelta);
+                    return s.withRegister(regNode, next)
+                            .withCarry(CarryState.UNKNOWN);
+                },
+                MicroOps.of(cpu, step)));
+    }
+
+    private static Set<Integer> requestedLiteralConsts(Set<ProducerRequest> requests) {
+        Set<Integer> out = new LinkedHashSet<>();
+        for (ProducerRequest req : requests) {
+            if (req.term() instanceof ValueSlot.Result r && r.right() instanceof ValueSlot.Const c) {
+                out.add(c.value());
+            }
+        }
+        return out;
+    }
+
+    private static void emitLiteralLoad(
+            RegisterId reg,
+            ResourceNode node,
+            int literal,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        MicroOp loadImm = new MicroOp.LoadImm(reg, "#" + literal);
+        if (loadImm.info(cpu) == null) return;
+        out.add(new FragmentEdge(
+                s -> true,
+                s -> s.withRegister(node, new ValueSlot.Const(literal)),
+                loadImm,
+                cpu));
+    }
+
     private static boolean canApplyAlu(MachineState state, ValueSlot right) {
         ValueSlot left = state.get(ResourceNode.A);
         if (left instanceof ValueSlot.Unknown) return false;
@@ -527,6 +776,12 @@ public final class ValueProducerTable {
             if (term instanceof ValueSlot.Const) out.add(new ProducerRequest(ProducerKind.CONST, term));
             if (term instanceof ValueSlot.Result) out.add(new ProducerRequest(ProducerKind.RESULT, term));
             if (term instanceof ValueSlot.Shifted) out.add(new ProducerRequest(ProducerKind.SHIFTED, term));
+            if (term instanceof ValueSlot.IndexedLoad il) {
+                out.add(new ProducerRequest(ProducerKind.INDEXED_LOAD, term));
+                if (!(il.idx() instanceof ValueSlot.Binding)) {
+                    out.add(new ProducerRequest(ProducerKind.COMPUTED_INDEX, term));
+                }
+            }
         }
         return java.util.Collections.unmodifiableSet(out);
     }
@@ -600,6 +855,16 @@ public final class ValueProducerTable {
         return out;
     }
 
+    /** Stage 5 dispatch: whether indexed-load producers should be emitted. */
+    public static boolean shouldEmitIndexedLoadProducer(Set<ProducerRequest> requests) {
+        return needsKind(requests, ProducerKind.INDEXED_LOAD);
+    }
+
+    /** Stage 5 dispatch: whether computed (dynamic) index transfers should be emitted. */
+    public static boolean shouldEmitComputedIndexProducers(Set<ProducerRequest> requests) {
+        return needsKind(requests, ProducerKind.COMPUTED_INDEX);
+    }
+
     private static void collectSubterms(ValueSlot value, Set<ValueSlot> out) {
         out.add(value);
         if (value instanceof ValueSlot.Result r) {
@@ -628,6 +893,12 @@ public final class ValueProducerTable {
         }
         if (value instanceof ValueSlot.ByteOf bo) {
             collectSubterms(bo.operand(), out);
+            return;
+        }
+        if (value instanceof ValueSlot.StoredIndexed si) {
+            collectSubterms(si.ptr(), out);
+            collectSubterms(si.idx(), out);
+            collectSubterms(si.value(), out);
         }
     }
 }

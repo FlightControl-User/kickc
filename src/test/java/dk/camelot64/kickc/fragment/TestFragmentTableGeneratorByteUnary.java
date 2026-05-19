@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
@@ -45,23 +46,77 @@ public class TestFragmentTableGeneratorByteUnary {
     @Test public void testIncXtoMem()  { assertGenerates("vbum1=_inc_vbuxx", "stx {m1}\ninc {m1}"); }
     @Test public void testIncYtoMem()  { assertGenerates("vbum1=_inc_vbuyy", "sty {m1}\ninc {m1}"); }
 
+    @Test public void testIncXUsesAStarPath() {
+        assertGenerates("vbuxx=_inc_vbuxx", "inx", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testDecYUsesAStarPath() {
+        assertGenerates("vbuyy=_dec_vbuyy", "dey", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testIncXtoMemUsesAStarPath() {
+        // After expanding safeGraphDestination + addIncDecMem edge:
+        // ASTAR discovers "stx {m1}; inc {m1}" via store-then-in-place-inc.
+        assertGenerates("vbum1=_inc_vbuxx", "stx {m1}\ninc {m1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testIncMemUsesAStarPath() {
+        // ASTAR discovers "inc {m1}" via the new addIncDecMem in-place edge.
+        assertGenerates("vbum1=_inc_vbum1", "inc {m1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
     // ========================================================
     // Bnot/Neg sanity tests
     // ========================================================
 
     @Test public void testBnotA()      { assertGenerates("vbuaa=_bnot_vbuaa", "eor #$ff"); }
+    @Test public void testBnotX()      { assertGenerates("vbuaa=_bnot_vbuxx", "txa\neor #$ff"); }
+    @Test public void testBnotMem()    { assertGenerates("vbuaa=_bnot_vbum1", "lda {m1}\neor #$ff"); }
+
+    @Test public void testBnotAUsesAStarPath() {
+        // ASTAR: A = A XOR 255 → "eor #$ff" via emitLiteralConstProducers with ImmInt hex format.
+        assertGenerates("vbuaa=_bnot_vbuaa", "eor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testBnotXUsesAStarPath() {
+        // ASTAR: A = X XOR 255 → "txa; eor #$ff"
+        assertGenerates("vbuaa=_bnot_vbuxx", "txa\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testBnotMemUsesAStarPath() {
+        assertGenerates("vbuaa=_bnot_vbum1", "lda {m1}\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testBnotAToMemUsesAStarPath() {
+        // ASTAR: M[m1] = A XOR 255 → "eor #$ff; sta {m1}"
+        assertGenerates("vbum1=_bnot_vbuaa", "eor #$ff\nsta {m1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testBnotByte1WordMemUsesAStarPath() {
+        assertGenerates("vbuaa=_bnot__byte1_vwum1", "lda {m1}+1\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
     @Test public void testNegA()       { assertGenerates("vbuaa=_neg_vbuaa", "eor #$ff\nclc\nadc #$01"); }
     @Test public void testNegX()       { assertGenerates("vbuaa=_neg_vbuxx", "dex\ntxa\neor #$ff"); }
     @Test public void testNegY()       { assertGenerates("vbuaa=_neg_vbuyy", "dey\ntya\neor #$ff"); }
+    @Test public void testNegAUsesAStarPath() { assertGenerates("vbuaa=_neg_vbuaa", "eor #$ff\nclc\nadc #$01", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR); }
+    @Test public void testNegXUsesAStarPath() { assertGenerates("vbuaa=_neg_vbuxx", "dex\ntxa\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR); }
+    @Test public void testNegYUsesAStarPath() { assertGenerates("vbuaa=_neg_vbuyy", "dey\ntya\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR); }
     @Test public void testNegAtoX()    { assertGenerates("vbuxx=_neg_vbuaa", "eor #$ff\ntax\ninx"); }
     @Test public void testNegAtoY()    { assertGenerates("vbuyy=_neg_vbuaa", "eor #$ff\ntay\niny"); }
     @Test public void testSignedNegA() { assertGenerates("vbsaa=_neg_vbsaa", "eor #$ff\nclc\nadc #$01"); }
     /** Cross-type cast negate: _neg_(_sbyte_vbuaa) — CAST_SBYTE is a transparent no-op. */
     @Test public void testNegCastSbyteA() { assertGenerates("vbsaa=_neg__sbyte_vbuaa", "eor #$ff\nclc\nadc #$01"); }
-    /** Unary over byte extraction now goes through the semantic expression loader instead of failing early. */
-    @Test public void testNegByte1WordMem() { assertGenerates("vbuaa=_neg__byte1_vwum1", "lda {m1}+1\neor #$ff\nclc\nadc #$01"); }
-    /** Transparent byte cast wrapped around byte extraction should normalize away before loading. */
-    @Test public void testNegCastByteByte1WordMem() { assertGenerates("vbuaa=_neg__byte__byte1_vwum1", "lda {m1}+1\neor #$ff\nclc\nadc #$01"); }
+    /** Unary over byte extraction is now solved structurally by ASTAR. */
+    @Test public void testNegByte1WordMem() { assertGenerates("vbuaa=_neg__byte1_vwum1", "ldx {m1}+1\ndex\ntxa\neor #$ff"); }
+    /** Transparent byte cast wrapped around byte extraction now normalizes into the same ASTAR solve. */
+    @Test public void testNegCastByteByte1WordMem() { assertGenerates("vbuaa=_neg__byte__byte1_vwum1", "ldx {m1}+1\ndex\ntxa\neor #$ff"); }
+    @Test public void testNegByte1WordMemUsesAStarPath() {
+        assertGenerates("vbuaa=_neg__byte1_vwum1", "ldx {m1}+1\ndex\ntxa\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testNegCastByteByte1WordMemUsesAStarPath() {
+        assertGenerates("vbuaa=_neg__byte__byte1_vwum1", "ldx {m1}+1\ndex\ntxa\neor #$ff", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     // ========================================================
     // Unsigned shift-left (rol) sanity tests
@@ -75,6 +130,21 @@ public class TestFragmentTableGeneratorByteUnary {
     @Test public void testRol6()  { assertGenerates("vbuaa=vbuaa_rol_6", "ror\nror\nror\nand #$c0"); }
     @Test public void testRol7()  { assertGenerates("vbuaa=vbuaa_rol_7", "ror\nror\nand #$80"); }
 
+    @Test public void testRol4UsesAStarPath() {
+        assertGenerates("vbuaa=vbuaa_rol_4", "asl\nasl\nasl\nasl",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testRol5UsesAStarOptimizedPath() {
+        assertGenerates("vbuaa=vbuaa_rol_5", "ror\nror\nror\nand #$e0",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testRol7UsesAStarOptimizedPath() {
+        assertGenerates("vbuaa=vbuaa_rol_7", "ror\nror\nand #$80",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
     // ========================================================
     // Unsigned shift-right (ror) sanity tests
     // ========================================================
@@ -86,6 +156,21 @@ public class TestFragmentTableGeneratorByteUnary {
     @Test public void testRor5()  { assertGenerates("vbuaa=vbuaa_ror_5", "rol\nrol\nrol\nand #$07"); }
     @Test public void testRor6()  { assertGenerates("vbuaa=vbuaa_ror_6", "rol\nrol\nrol\nand #$03"); }
     @Test public void testRor7()  { assertGenerates("vbuaa=vbuaa_ror_7", "rol\nrol\nand #$01"); }
+
+    @Test public void testRor4UsesAStarPath() {
+        assertGenerates("vbuaa=vbuaa_ror_4", "lsr\nlsr\nlsr\nlsr",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testRor5UsesAStarOptimizedPath() {
+        assertGenerates("vbuaa=vbuaa_ror_5", "rol\nrol\nrol\nand #$07",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testRor7UsesAStarOptimizedPath() {
+        assertGenerates("vbuaa=vbuaa_ror_7", "rol\nrol\nand #$01",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     // ========================================================
     // Memory shift sanity tests
@@ -122,15 +207,60 @@ public class TestFragmentTableGeneratorByteUnary {
     /** Load from ZP-indirect-Y, shift right 2. */
     @Test public void testIdxZpYRor2() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_2", "lda ({z1}),y\nlsr\nlsr"); }
 
-    /** Naive shifts used even for count 5 and 6 (carry state unknown after load). */
+    /** Nested computed-index load should go through A* and keep the live Y index before shifting. */
+    @Test public void testNestedIdxRor2UsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_2",
+                "lda ({z1}),y\ntay\nlda {c1},y\nlsr\nlsr",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testNestedIdxRor4UsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_ror_4",
+                "lda ({z1}),y\ntay\nlda {c1},y\nlsr\nlsr\nlsr\nlsr",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testNestedIdxRol6UsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_rol_6",
+                "lda ({z1}),y\ntay\nlda {c1},y\nror\nror\nror\nand #$c0",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testIdxZpYRol3UsesAStarPath() {
+        assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_3", "lda ({z1}),y\nasl\nasl\nasl",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testIdxZpYRor2UsesAStarPath() {
+        assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_2", "lda ({z1}),y\nlsr\nlsr",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    /** Indexed-load 5/6 shifts now use the same optimal A* accumulator macro-edges as plain A-shifts. */
     @Test public void testIdxZpYRol5() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_5",
-            "lda ({z1}),y\nasl\nasl\nasl\nasl\nasl"); }
+            "lda ({z1}),y\nror\nror\nror\nand #$e0"); }
     @Test public void testIdxZpYRol6() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_6",
-            "lda ({z1}),y\nasl\nasl\nasl\nasl\nasl\nasl"); }
+            "lda ({z1}),y\nror\nror\nror\nand #$c0"); }
     @Test public void testIdxZpYRor5() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_5",
-            "lda ({z1}),y\nlsr\nlsr\nlsr\nlsr\nlsr"); }
+            "lda ({z1}),y\nrol\nrol\nrol\nand #$07"); }
     @Test public void testIdxZpYRor6() { assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_6",
-            "lda ({z1}),y\nlsr\nlsr\nlsr\nlsr\nlsr\nlsr"); }
+            "lda ({z1}),y\nrol\nrol\nrol\nand #$03"); }
+
+    @Test public void testIdxZpYRol5UsesAStarPath() {
+        assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_rol_5", "lda ({z1}),y\nror\nror\nror\nand #$e0",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void testIdxZpYRor5UsesAStarPath() {
+        assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_ror_5", "lda ({z1}),y\nrol\nrol\nrol\nand #$07",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     @Test public void testSignedRol2() { assertGenerates("vbsaa=vbsaa_rol_2", "asl\nasl"); }
     @Test public void testSignedRol3() { assertGenerates("vbsaa=vbsaa_rol_3", "asl\nasl\nasl"); }
@@ -261,6 +391,19 @@ public class TestFragmentTableGeneratorByteUnary {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGenerates(
+            String signature,
+            String expectedBody,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 }
 

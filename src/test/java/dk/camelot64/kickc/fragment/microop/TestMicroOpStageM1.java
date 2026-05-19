@@ -263,6 +263,18 @@ class TestMicroOpStageM1 {
     @Test
     void pull_y_wdc65c02_ply()     { assertEmits(WDC65C02, new MicroOp.Pull(RegisterId.Y), "ply"); }
 
+    @Test
+    void push_pull_info_available_on_mos6502() {
+        assertNotNull(new MicroOp.Push(RegisterId.A).info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.Push(RegisterId.X).info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.Push(RegisterId.Y).info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.Pull(RegisterId.A).info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.Pull(RegisterId.X).info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.Pull(RegisterId.Y).info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.PushFlags().info(TargetCpu.MOS6502.getCpu65xx()));
+        assertNotNull(new MicroOp.PullFlags().info(TargetCpu.MOS6502.getCpu65xx()));
+    }
+
     // =========================================================================
     // Flag ops
     // =========================================================================

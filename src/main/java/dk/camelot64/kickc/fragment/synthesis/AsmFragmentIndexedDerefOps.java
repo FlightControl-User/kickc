@@ -53,10 +53,10 @@ final class AsmFragmentIndexedDerefOps {
         return MicroOps.builder()
                 .add(new MicroOp.LoadImm(RegisterId.Y, "#1"))
                 .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(nestedQPointer.binding())))
-                .add(new MicroOp.RawAsm("sta $ff"))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
                 .add(new MicroOp.RawAsm("dey"))
                 .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(nestedQPointer.binding())))
-                .add(new MicroOp.RawAsm("sta $fe"))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
                 .build();
     }
     static AsmFragmentSequencePlan tryBuildNestedQByteStorePlan(
@@ -69,10 +69,10 @@ final class AsmFragmentIndexedDerefOps {
         if (rhsLoadOps == null) return null;
         return AsmFragmentSequencePlan.of(MicroOps.builder()
                 .addAll(rhsLoadOps)
-                .add(new MicroOp.RawAsm("pha"))
+                .add(new MicroOp.Push(RegisterId.A))
                 .addAll(buildNestedQPointerPrep(nestedQPointer))
-                .add(new MicroOp.RawAsm("pla"))
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Pull(RegisterId.A))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .build());
     }
     static AsmFragmentSequencePlan tryBuildNestedQByteLoadPlan(
@@ -82,7 +82,7 @@ final class AsmFragmentIndexedDerefOps {
         if (nestedQPointer == null) return null;
         return AsmFragmentSequencePlan.of(MicroOps.builder()
                 .addAll(buildNestedQPointerPrep(nestedQPointer))
-                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .build());
     }
     static AsmFragmentSequencePlan tryBuildMixedNestedQByteStorePlan(
@@ -113,13 +113,13 @@ final class AsmFragmentIndexedDerefOps {
 
         return AsmFragmentSequencePlan.of(MicroOps.builder()
                 .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(outerPtrBinding)))
-                .add(new MicroOp.RawAsm("sta $fe"))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
                 .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(outerPtrBinding, 1)))
-                .add(new MicroOp.RawAsm("sta $ff"))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
                 .add(new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxX(srcInnerPtrBinding)))
                 .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(srcOuterPtrBinding)))
                 .add(new MicroOp.LoadImm(RegisterId.Y, "#0"))
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .build());
     }
     static AsmFragmentSequencePlan tryBuildNestedQDerefIdxByteStorePlan(
@@ -142,7 +142,7 @@ final class AsmFragmentIndexedDerefOps {
         return AsmFragmentSequencePlan.of(MicroOps.builder()
                 .addAll(rhsLoadOps)
                 .addAll(buildQConstPointerToScratchWithX(ptrBinding))
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .build());
     }
     static AsmFragmentSequencePlan tryBuildNestedQDerefIdxWideStorePlan(
@@ -173,10 +173,10 @@ final class AsmFragmentIndexedDerefOps {
         return AsmFragmentSequencePlan.of(MicroOps.builder()
                 .addAll(buildQConstPointerToScratchWithA(ptrBinding))
                 .addAll(lo)
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .add(new MicroOp.RawAsm("iny"))
                 .addAll(hi)
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .build());
     }
     static AsmFragmentSequencePlan tryBuildNestedQDerefIdxByteRmwPlan(
@@ -204,48 +204,36 @@ final class AsmFragmentIndexedDerefOps {
         AsmFragmentGeneratorLocation rhsIdxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(rhsIdxVar.getName());
         String rhsIdxBinding = extractBinding(rhsIdxVar.getName());
         if (dstIdxLoc == AsmFragmentGeneratorLocation.MEMORY && rhsIdxLoc == AsmFragmentGeneratorLocation.REG_X) {
-            return AsmFragmentSequencePlan.of(MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                    "ldy #0",
-                    "lda (" + formatBinding(ptrBinding) + "),y",
-                    "sta $fe",
-                    "iny",
-                    "lda (" + formatBinding(ptrBinding) + "),y",
-                    "sta $ff",
-                    "ldy " + formatBinding(extractBinding(dstIdxVar.getName())),
-                    "lda ($fe),y",
-                    formatIndexedAluAsm(aluOp, formatBinding(rhsPtrBinding) + ",x"),
-                    "sta ($fe),y"))));
+            MicroOps.Builder out = MicroOps.builder()
+                    .addAll(buildQZpPointerToScratch(ptrBinding))
+                    .add(new MicroOp.Load(RegisterId.Y, Addr.abs(extractBinding(dstIdxVar.getName()))))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            addAluWithOperand(out, aluOp, new Addr.AbsIdxX(rhsPtrBinding));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            return AsmFragmentSequencePlan.of(out.build());
         }
         if (dstIdxLoc == AsmFragmentGeneratorLocation.REG_X && rhsIdxLoc == AsmFragmentGeneratorLocation.MEMORY && rhsIdxBinding != null) {
-            return AsmFragmentSequencePlan.of(MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                    "ldy #0",
-                    "lda (" + formatBinding(ptrBinding) + "),y",
-                    "sta $fe",
-                    "iny",
-                    "lda (" + formatBinding(ptrBinding) + "),y",
-                    "sta $ff",
-                    "txa",
-                    "tay",
-                    "ldx " + formatBinding(rhsIdxBinding),
-                    "lda ($fe),y",
-                    formatIndexedAluAsm(aluOp, formatBinding(rhsPtrBinding) + ",x"),
-                    "sta ($fe),y"))));
+            MicroOps.Builder out = MicroOps.builder()
+                    .addAll(buildQZpPointerToScratch(ptrBinding))
+                    .add(new MicroOp.Transfer(RegisterId.X, RegisterId.A))
+                    .add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y))
+                    .add(new MicroOp.Load(RegisterId.X, Addr.abs(rhsIdxBinding)))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            addAluWithOperand(out, aluOp, new Addr.AbsIdxX(rhsPtrBinding));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            return AsmFragmentSequencePlan.of(out.build());
         }
         if (dstIdxLoc == AsmFragmentGeneratorLocation.REG_X && rhsIdxLoc == AsmFragmentGeneratorLocation.REG_Y) {
-            return AsmFragmentSequencePlan.of(MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                    "sty $fd",
-                    "ldy #0",
-                    "lda (" + formatBinding(ptrBinding) + "),y",
-                    "sta $fe",
-                    "iny",
-                    "lda (" + formatBinding(ptrBinding) + "),y",
-                    "sta $ff",
-                    "txa",
-                    "tay",
-                    "ldx $fd",
-                    "lda ($fe),y",
-                    formatIndexedAluAsm(aluOp, formatBinding(rhsPtrBinding) + ",x"),
-                    "sta ($fe),y"))));
+            MicroOps.Builder out = MicroOps.builder()
+                    .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)))
+                    .addAll(buildQZpPointerToScratch(ptrBinding))
+                    .add(new MicroOp.Transfer(RegisterId.X, RegisterId.A))
+                    .add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y))
+                    .add(new MicroOp.Load(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            addAluWithOperand(out, aluOp, new Addr.AbsIdxX(rhsPtrBinding));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
+            return AsmFragmentSequencePlan.of(out.build());
         }
         return null;
     }
@@ -270,7 +258,7 @@ final class AsmFragmentIndexedDerefOps {
                 .addAll(ptrPrep)
                 .addAll(outerIdxOps)
                 .addAll(rhsLoadOps)
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                 .build());
     }
     static AsmFragmentSequencePlan tryBuildNestedIndexedPointerWideStorePlan(
@@ -295,7 +283,7 @@ final class AsmFragmentIndexedDerefOps {
         for (int i = 0; i < 2; i++) {
             out.addAll(buildLoadToAOpsWithByteOffset(src, i));
             out.addAll(buildLoadYExprOps(outer.getIndex(), i));
-            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
         }
         return AsmFragmentSequencePlan.of(out.build());
     }
@@ -315,9 +303,9 @@ final class AsmFragmentIndexedDerefOps {
         if (isMemPtrConstIdx(src)) {
             AsmFragmentDerefAccess deref = (AsmFragmentDerefAccess) src;
             return MicroOps.builder()
-                    .add(new MicroOp.BuildZpPtrFromMem(src.binding, RegisterId.A))
+                    .add(new MicroOp.BuildZpPtrFromMem(src.binding, RegisterId.A, LegacyScratchSlots.PTR_0))
                     .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}"))
-                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                     .build();
         }
         MicroOps tail = buildLoadToAOps(src.location, src.binding);
@@ -327,10 +315,10 @@ final class AsmFragmentIndexedDerefOps {
     static MicroOps buildStoreFromAOps(AsmFragmentGeneratorLocation dstLoc, String dstBinding) {
         if (dstLoc == AsmFragmentGeneratorLocation.DEREF_MEM_Y) {
             return MicroOps.builder()
-                    .add(new MicroOp.RawAsm("sty $fd"))
-                    .add(new MicroOp.BuildZpPtrFromMem(dstBinding, RegisterId.Y))
-                    .add(new MicroOp.RawAsm("ldy $fd"))
-                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)))
+                    .add(new MicroOp.BuildZpPtrFromMem(dstBinding, RegisterId.Y, LegacyScratchSlots.PTR_0))
+                    .add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                     .build();
         }
         AddrPrep pa = buildIndexedDerefPreambleAndAddr(dstLoc, dstBinding);
@@ -340,9 +328,9 @@ final class AsmFragmentIndexedDerefOps {
     static MicroOps buildStoreFromAOps(AsmFragmentSemanticAccess dst) {
         if (dst instanceof AsmFragmentDerefAccess deref && isMemPtrConstIdx(dst)) {
             return MicroOps.builder()
-                    .add(new MicroOp.BuildZpPtrFromMem(dst.binding, RegisterId.Y))
+                    .add(new MicroOp.BuildZpPtrFromMem(dst.binding, RegisterId.Y, LegacyScratchSlots.PTR_0))
                     .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}"))
-                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                     .build();
         }
         MicroOps tail = buildStoreFromAOps(dst.location, dst.binding);
@@ -363,9 +351,9 @@ final class AsmFragmentIndexedDerefOps {
         }
         if (dst instanceof AsmFragmentDerefAccess deref && isMemPtrConstIdx(dst)) {
             return MicroOps.builder()
-                    .add(new MicroOp.BuildZpPtrFromMem(dst.binding, RegisterId.A))
+                    .add(new MicroOp.BuildZpPtrFromMem(dst.binding, RegisterId.A, LegacyScratchSlots.PTR_0))
                     .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}+" + byteOffset))
-                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                     .build();
         }
         MicroOps tail = buildStoreFromAOpsWithByteOffset(dst.location, dst.binding, byteOffset);
@@ -406,12 +394,12 @@ final class AsmFragmentIndexedDerefOps {
                 pre.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
                 addr = new Addr.ZpIndY(binding); break;
             case DEREF_MEM:
-                pre.add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.Y));
+                pre.add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.Y, LegacyScratchSlots.PTR_0));
                 pre.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
-                addr = new Addr.ZpIndYLit("$fe"); break;
+                addr = new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y); break;
             case DEREF_MEM_Y:
-                pre.add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.A));
-                addr = new Addr.ZpIndYLit("$fe"); break;
+                pre.add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.A, LegacyScratchSlots.PTR_0));
+                addr = new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y); break;
             default:
                 return null;
         }
@@ -425,10 +413,10 @@ final class AsmFragmentIndexedDerefOps {
             String srcBinding = matchMemDerefIdxY(rValue);
             if (srcBinding == null || srcBinding.equals(dstBinding)) return null;
             return AsmFragmentSequencePlan.of(MicroOps.builder()
-                    .add(new MicroOp.BuildZpPtrAt(dstBinding, RegisterId.A, "$fc", "$fd"))
-                    .add(new MicroOp.BuildZpPtrAt(srcBinding, RegisterId.A, "$fe", "$ff"))
-                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
-                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fc")))
+                    .add(new MicroOp.BuildZpPtrFromMem(dstBinding, RegisterId.A, LegacyScratchSlots.PTR_0))
+                    .add(new MicroOp.BuildZpPtrFromMem(srcBinding, RegisterId.A, LegacyScratchSlots.PTR_1))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_1, RegisterId.Y)))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                     .build());
         }
         if (rValue instanceof AsmFragmentSignatureExpr.Binary bin) {
@@ -441,12 +429,12 @@ final class AsmFragmentIndexedDerefOps {
             if (AsmFragmentGeneratorLocation.fromSignatureVar(rhsName) != AsmFragmentGeneratorLocation.CONSTANT) return null;
             String cBinding = extractBinding(rhsName);
             MicroOps.Builder out = MicroOps.builder()
-                    .add(new MicroOp.BuildZpPtrAt(dstBinding, RegisterId.A, "$fe", "$ff"))
-                    .add(new MicroOp.BuildZpPtrAt(srcBinding, RegisterId.A, "$fc", "$fd"))
-                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fc")));
+                    .add(new MicroOp.BuildZpPtrFromMem(dstBinding, RegisterId.A, LegacyScratchSlots.PTR_1))
+                    .add(new MicroOp.BuildZpPtrFromMem(srcBinding, RegisterId.A, LegacyScratchSlots.PTR_0))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
             if (aluOp.getCarrySetup() != null) out.add(aluCarrySetupOpIndexedDeref(aluOp));
             out.add(aluDataOp(aluOp, Addr.imm("#{" + cBinding + "}")))
-                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndYLit("$fe")));
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_1, RegisterId.Y)));
             return AsmFragmentSequencePlan.of(out.build());
         }
         return null;
@@ -515,14 +503,14 @@ final class AsmFragmentIndexedDerefOps {
         MicroOps storeOps = buildStoreFromAOps(dst);
         if (storeOps == null) return null;
         MicroOps.Builder out = MicroOps.builder();
-        if (saveIncomingA) out.add(new MicroOp.RawAsm("sta $fb"));
+        if (saveIncomingA) out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
         out.addAll(loadOps);
         if (!addUnaryAOps(out, unary.getOperator())) return null;
         if (preambleTransfersAToY(dst.preamble)) {
-            out.add(new MicroOp.RawAsm("sta $fa"));
-            out.add(new MicroOp.RawAsm("lda $fb"));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
-            out.add(new MicroOp.RawAsm("lda $fa"));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
         } else {
             out.addAll(dst.preamble);
         }
@@ -562,24 +550,24 @@ final class AsmFragmentIndexedDerefOps {
         MicroOps storeOps = buildStoreFromAOps(dst);
         if (storeOps == null) return null;
         MicroOps.Builder out = MicroOps.builder();
-        if (saveIncomingA) out.add(new MicroOp.RawAsm("sta $fb"));
+        if (saveIncomingA) out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
         out.addAll(loadOps);
         if (rhs.location == AsmFragmentGeneratorLocation.REG_A) {
-            out.add(rawAluWithSavedA(aluOp));
+            addAluWithSavedA(out, aluOp);
         } else if (preambleTransfersAToY(rhs.preamble)) {
-            out.add(new MicroOp.RawAsm("sta $fa"));
-            out.add(new MicroOp.RawAsm("lda $fb"));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
-            out.add(new MicroOp.RawAsm("lda $fa"));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
             out.addAll(aluSeq);
         } else {
             out.addAll(buildByteAluSequence(aluOp, rhs));
         }
         if (preambleTransfersAToY(dst.preamble)) {
-            out.add(new MicroOp.RawAsm("sta $fa"));
-            out.add(new MicroOp.RawAsm("lda $fb"));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
-            out.add(new MicroOp.RawAsm("lda $fa"));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
         } else {
             out.addAll(dst.preamble);
         }
@@ -606,24 +594,24 @@ final class AsmFragmentIndexedDerefOps {
         MicroOps storeOps = buildStoreFromAOps(dst);
         if (storeOps == null) return null;
         MicroOps.Builder out = MicroOps.builder();
-        if (saveIncomingA) out.add(new MicroOp.RawAsm("sta $fb"));
+        if (saveIncomingA) out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
         out.addAll(leftLoadOps);
         if (rightOp.location == AsmFragmentGeneratorLocation.REG_A) {
-            out.add(rawAluWithSavedA(aluOp));
+            addAluWithSavedA(out, aluOp);
         } else if (preambleTransfersAToY(rightOp.preamble)) {
-            out.add(new MicroOp.RawAsm("sta $fa"));
-            out.add(new MicroOp.RawAsm("lda $fb"));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
-            out.add(new MicroOp.RawAsm("lda $fa"));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
             out.addAll(aluSeq);
         } else {
             out.addAll(buildByteAluSequence(aluOp, rightOp));
         }
         if (preambleTransfersAToY(dst.preamble)) {
-            out.add(new MicroOp.RawAsm("sta $fa"));
-            out.add(new MicroOp.RawAsm("lda $fb"));
+            out.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_0)));
             out.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
-            out.add(new MicroOp.RawAsm("lda $fa"));
+            out.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
         } else {
             out.addAll(dst.preamble);
         }
@@ -666,10 +654,10 @@ final class AsmFragmentIndexedDerefOps {
         };
         if (bc == null) return null;
         return AsmFragmentSequencePlan.of(MicroOps.builder()
-                .add(new MicroOp.BuildZpPtrAt(leftBinding, RegisterId.A, "$fc", "$fd"))
-                .add(new MicroOp.BuildZpPtrAt(rightBinding, RegisterId.A, "$fe", "$ff"))
-                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fc")))
-                .add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                .add(new MicroOp.BuildZpPtrFromMem(leftBinding, RegisterId.A, LegacyScratchSlots.PTR_0))
+                .add(new MicroOp.BuildZpPtrFromMem(rightBinding, RegisterId.A, LegacyScratchSlots.PTR_1))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
+                .add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_1, RegisterId.Y)))
                 .add(new MicroOp.Branch(bc, "{la1}"))
                 .build());
     }
@@ -689,11 +677,13 @@ final class AsmFragmentIndexedDerefOps {
         }
         return false;
     }
-    private static MicroOp rawAluWithSavedA(AsmFragmentGeneratorAluOp aluOp) {
-        StringBuilder asm = new StringBuilder();
-        if (aluOp.getCarrySetup() != null) asm.append(aluOp.getCarrySetup()).append('\n');
-        asm.append(aluOp.getInstruction()).append(" $fb");
-        return new MicroOp.RawAsm(asm.toString());
+    private static void addAluWithSavedA(MicroOps.Builder out, AsmFragmentGeneratorAluOp aluOp) {
+        addAluWithOperand(out, aluOp, new Addr.ZpScratch(LegacyScratchSlots.TMP_0));
+    }
+    private static void addAluWithOperand(MicroOps.Builder out, AsmFragmentGeneratorAluOp aluOp, Addr addr) {
+        MicroOp carrySetup = aluCarrySetupOpIndexedDeref(aluOp);
+        if (carrySetup != null) out.add(carrySetup);
+        out.add(aluDataOp(aluOp, addr));
     }
     private static boolean addUnaryAOps(MicroOps.Builder out, OperatorUnary operator) {
         if (operator == Operators.POS || operator == Operators.CAST_BYTE || operator == Operators.CAST_SBYTE) return true;
@@ -757,9 +747,9 @@ final class AsmFragmentIndexedDerefOps {
         }
         if (src instanceof AsmFragmentDerefAccess deref && isMemPtrConstIdx(src)) {
             return MicroOps.builder()
-                    .add(new MicroOp.BuildZpPtrFromMem(src.binding, RegisterId.A))
+                    .add(new MicroOp.BuildZpPtrFromMem(src.binding, RegisterId.A, LegacyScratchSlots.PTR_0))
                     .add(new MicroOp.LoadImm(RegisterId.Y, "#{" + deref.indexBinding + "}+" + byteOffset))
-                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")))
+                    .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
                     .build();
         }
         MicroOps tail = buildLoadToAOpsWithByteOffset(src.location, src.binding, byteOffset);
@@ -792,49 +782,55 @@ final class AsmFragmentIndexedDerefOps {
         }
     }
     private static MicroOps buildQConstPointerToScratchWithX(String binding) {
-        return MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                "ldx " + formatBinding(binding),
-                "stx $fe",
-                "ldx " + formatBinding(binding) + "+1",
-                "stx $ff")));
+        return MicroOps.builder()
+                .add(new MicroOp.Load(RegisterId.X, Addr.abs(binding)))
+                .add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
+                .add(new MicroOp.Load(RegisterId.X, Addr.absOff(binding, 1)))
+                .add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
+                .build();
     }
     private static MicroOps buildQConstPointerToScratchWithA(String binding) {
-        return MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                "lda " + formatBinding(binding),
-                "sta $fe",
-                "lda " + formatBinding(binding) + "+1",
-                "sta $ff")));
+        return MicroOps.builder()
+                .add(new MicroOp.Load(RegisterId.A, Addr.abs(binding)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
+                .add(new MicroOp.Load(RegisterId.A, Addr.absOff(binding, 1)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
+                .build();
     }
     private static MicroOps buildQConstIdxXPointerToScratch(String binding) {
-        return MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                "ldy " + formatBinding(binding) + ",x",
-                "sty $fe",
-                "ldy " + formatBinding(binding) + "+1,x",
-                "sty $ff")));
+        return MicroOps.builder()
+                .add(new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxX(binding)))
+                .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
+                .add(new MicroOp.Load(RegisterId.Y, new Addr.AbsIdxXOff(binding, 1)))
+                .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
+                .build();
     }
     private static MicroOps buildQConstIdxYPointerToScratch(String binding) {
-        return MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                "lda " + formatBinding(binding) + ",y",
-                "sta $fe",
-                "lda " + formatBinding(binding) + "+1,y",
-                "sta $ff")));
+        return MicroOps.builder()
+                .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(binding)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(binding, 1)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
+                .build();
     }
     private static MicroOps buildQZpPointerToScratch(String binding) {
-        return MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                "ldy #0",
-                "lda (" + formatBinding(binding) + "),y",
-                "sta $fe",
-                "iny",
-                "lda (" + formatBinding(binding) + "),y",
-                "sta $ff")));
+        return MicroOps.builder()
+                .add(new MicroOp.LoadImm(RegisterId.Y, "#0"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
+                .add(new MicroOp.RawAsm("iny"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
+                .build();
     }
     private static MicroOps buildQZpIdxYPointerToScratch(String binding) {
-        return MicroOps.of(new MicroOp.RawAsm(String.join("\n",
-                "lda (" + formatBinding(binding) + "),y",
-                "sta $fe",
-                "iny",
-                "lda (" + formatBinding(binding) + "),y",
-                "sta $ff")));
+        return MicroOps.builder()
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.PTR_0)))
+                .add(new MicroOp.RawAsm("iny"))
+                .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding)))
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(LegacyScratchSlots.PTR_0, 1)))
+                .build();
     }
     private static MicroOps buildIndexedPointerToScratch(AsmFragmentSignatureExpr.DerefIdx pointerExpr) {
         if (!(pointerExpr.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
@@ -890,11 +886,5 @@ final class AsmFragmentIndexedDerefOps {
             }
         }
         return null;
-    }
-    private static String formatIndexedAluAsm(AsmFragmentGeneratorAluOp aluOp, String operand) {
-        StringBuilder asm = new StringBuilder();
-        if (aluOp.getCarrySetup() != null) asm.append(aluOp.getCarrySetup()).append('\n');
-        asm.append(aluOp.getInstruction()).append(' ').append(operand);
-        return asm.toString();
     }
 }

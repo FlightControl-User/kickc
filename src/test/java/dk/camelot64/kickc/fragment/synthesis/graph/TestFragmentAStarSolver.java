@@ -7,6 +7,7 @@ import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
 import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
+import dk.camelot64.kickc.fragment.microop.ScratchAllocator;
 import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -25,8 +26,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestFragmentAStarSolver {
 
     private static final ScratchSlot SCRATCH_TEMP_0 = new ScratchSlot(0, 1);
-    private static final ScratchSlot SCRATCH_PTR_0 = new ScratchSlot(1, 2);
-    private static final ScratchSlot SCRATCH_SAVED_Y = new ScratchSlot(2, 1);
+    private static final ScratchSlot SCRATCH_SAVED_Y = new ScratchSlot(1, 1);
+    private static final ScratchSlot SCRATCH_PTR_0 = new ScratchSlot(2, 2);
     private static long previousMaxSolveMillis;
 
     @BeforeAll
@@ -132,7 +133,7 @@ public class TestFragmentAStarSolver {
         // 65CE02 has TAZ
         ResourceSet res = ResourceSetFactory.from(Cpu65CE02.INSTANCE);
         FragmentGoal goal = FragmentGoal.byteAssign(ResourceNode.A, null, ResourceNode.Z, null, res, Cpu65CE02.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal, FragmentGraphPolicy.withProtected(ResourceNode.X));
         assertNotNull(sol);
         assertOps(sol, new MicroOp.Transfer(RegisterId.A, RegisterId.Z));
     }
@@ -243,6 +244,107 @@ public class TestFragmentAStarSolver {
         assertOps(sol,
                 new MicroOp.Clc(),
                 new MicroOp.Adc(Addr.imm("#1")));
+    }
+
+    @Test
+    public void byteAlu_signatureShape_vbuaa_eq_vbuxx_plus_1_isSolverBounded() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.PLUS,
+                new ValueSlot.Binding("xval"),
+                new ValueSlot.Const(1),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        MachineState start = goal.startState();
+        List<FragmentEdge> edges = new FragmentEdgeProvider().outgoing(start, goal, new ScratchAllocator());
+        FragmentEdge inxEdge = null;
+        FragmentEdge txaEdge = null;
+        for (FragmentEdge edge : edges) {
+            if (edge.canTake(start)
+                    && edge.ops().equals(List.of(new MicroOp.IncReg(RegisterId.X)))) {
+                inxEdge = edge;
+            }
+            if (edge.canTake(start)
+                    && edge.ops().equals(List.of(new MicroOp.Transfer(RegisterId.X, RegisterId.A)))) {
+                txaEdge = edge;
+            }
+        }
+        assertNotNull(inxEdge, "Expected primitive INX edge to be emitted for vbuaa=vbuxx_plus_1");
+        assertNotNull(txaEdge, "Expected primitive TXA edge to be emitted for vbuaa=vbuxx_plus_1");
+
+        FragmentAStarSolver.resetThreadDiagnostics();
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
+
+        assertNotNull(sol);
+        assertNotNull(stats, "Expected solve stats for vbuaa=vbuxx_plus_1 shape");
+        assertFalse(stats.timedOut(), "Solver timed out for vbuaa=vbuxx_plus_1 shape");
+        assertTrue(stats.expanded() <= 200,
+                "Unexpectedly high expansion for vbuaa=vbuxx_plus_1 shape: " + stats.expanded());
+
+        List<MicroOp> ops = sol.sequence().getOps();
+        boolean usesInxTxa = ops.equals(List.of(
+                new MicroOp.IncReg(RegisterId.X),
+                new MicroOp.Transfer(RegisterId.X, RegisterId.A)));
+        assertTrue(usesInxTxa,
+                "Expected primitive INX then TXA composition; actual: " + ops);
+    }
+
+    @Test
+    public void byteAlu_signatureShape_vbuaa_eq_vbuyy_plus_2_isSolverBounded() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.PLUS,
+                new ValueSlot.Binding("yval"),
+                new ValueSlot.Const(2),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        FragmentAStarSolver.resetThreadDiagnostics();
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
+
+        assertNotNull(sol);
+        assertNotNull(stats, "Expected solve stats for vbuaa=vbuyy_plus_2 shape");
+        assertFalse(stats.timedOut(), "Solver timed out for vbuaa=vbuyy_plus_2 shape");
+        assertTrue(stats.expanded() <= 250,
+                "Unexpectedly high expansion for vbuaa=vbuyy_plus_2 shape: " + stats.expanded());
+        assertOps(sol,
+                new MicroOp.IncReg(RegisterId.Y),
+                new MicroOp.IncReg(RegisterId.Y),
+                new MicroOp.Transfer(RegisterId.Y, RegisterId.A));
+    }
+
+    @Test
+    public void byteAlu_signatureShape_vbuyy_eq_vbuxx_plus_1_usesPrimitiveComposition() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.Y,
+                null,
+                AluOp.PLUS,
+                new ValueSlot.Binding("xval"),
+                new ValueSlot.Const(1),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        FragmentAStarSolver.resetThreadDiagnostics();
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
+
+        assertNotNull(sol);
+        assertNotNull(stats, "Expected solve stats for vbuyy=vbuxx_plus_1 shape");
+        assertFalse(stats.timedOut(), "Solver timed out for vbuyy=vbuxx_plus_1 shape");
+        assertTrue(stats.expanded() <= 250,
+                "Unexpectedly high expansion for vbuyy=vbuxx_plus_1 shape: " + stats.expanded());
+        assertOps(sol,
+                new MicroOp.Transfer(RegisterId.X, RegisterId.A),
+                new MicroOp.Transfer(RegisterId.A, RegisterId.Y),
+                new MicroOp.IncReg(RegisterId.Y));
     }
 
     @Test
@@ -365,7 +467,7 @@ public class TestFragmentAStarSolver {
                 Cpu6502Official.INSTANCE);
 
         MachineState start = goal.startState();
-        List<FragmentEdge> edges = new FragmentEdgeProvider().outgoing(start, goal);
+        List<FragmentEdge> edges = new FragmentEdgeProvider().outgoing(start, goal, new ScratchAllocator());
         assertFalse(edges.isEmpty());
 
         List<MicroOp> expectedOps = List.of(
@@ -442,6 +544,36 @@ public class TestFragmentAStarSolver {
                 new MicroOp.Sec(),
                 new MicroOp.Sbc(Addr.abs("m2")),
                 new MicroOp.Store(RegisterId.A, Addr.abs("m1")));
+    }
+
+    @Test
+    public void byteStore_nestedQ_pointer_can_preserve_A_via_stack_when_X_unavailable() {
+        ResourceSet resources = ResourceSet.of(ResourceNode.A, ResourceNode.Y);
+        ValueSlot base = new ValueSlot.Binding("z1");
+        ValueSlot ptrWord = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(base, new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(base, new ValueSlot.Const(1)));
+        FragmentGoal goal = FragmentGoal.byteStoreIndirectIndexedViaScratch(
+                SCRATCH_PTR_0,
+                ptrWord,
+                new ValueSlot.Const(0),
+                RegisterId.Y,
+                new ValueSlot.Binding("aval"),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Push(RegisterId.A),
+                new MicroOp.LoadImm(RegisterId.Y, "#1"),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.DecReg(RegisterId.Y),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(SCRATCH_PTR_0)),
+                new MicroOp.Pull(RegisterId.A),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
     }
 
     // ===========================================================================

@@ -15,11 +15,12 @@ import dk.camelot64.kickc.fragment.microop.BranchCond;
  *   <li>{@link CompareResult} - slot holds compare semantics used by conditional goals.</li>
  *   <li>{@link BranchTaken}  - slot models a taken branch goal.</li>
  *   <li>{@link Const}        - slot holds a known integer constant.</li>
+ *   <li>{@link StoredIndexed} - slot records that {@code value} was stored to {@code (ptr),idx}.</li>
  * </ul>
  */
 public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, ValueSlot.Result,
         ValueSlot.Shifted, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
-        ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const {
+        ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const, ValueSlot.StoredIndexed {
 
     /** Singleton unknown / wildcard slot. */
     Unknown UNKNOWN = new Unknown();
@@ -68,6 +69,11 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return a.byteIndex() == b.byteIndex()
                     && a.operand().matches(b.operand());
 
+        if (this instanceof StoredIndexed a && goal instanceof StoredIndexed b)
+            return a.ptr().matches(b.ptr())
+                    && a.idx().matches(b.idx())
+                    && a.value().matches(b.value());
+
         return false;
     }
 
@@ -92,6 +98,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return isSubterm(candidate, c.left()) || isSubterm(candidate, c.right());
         if (tree instanceof ByteOf bo)
             return isSubterm(candidate, bo.operand());
+        if (tree instanceof StoredIndexed si)
+            return isSubterm(candidate, si.ptr()) || isSubterm(candidate, si.idx()) || isSubterm(candidate, si.value());
         return false;
     }
 
@@ -112,6 +120,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsShifted(w.lo()) || containsShifted(w.hi());
         if (tree instanceof CompareResult c)
             return containsShifted(c.left()) || containsShifted(c.right());
+        if (tree instanceof StoredIndexed si)
+            return containsShifted(si.ptr()) || containsShifted(si.idx()) || containsShifted(si.value());
         if (tree instanceof ByteOf bo)    return containsShifted(bo.operand());
         return false;
     }
@@ -132,6 +142,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsIndexedLoad(w.lo()) || containsIndexedLoad(w.hi());
         if (tree instanceof CompareResult c)
             return containsIndexedLoad(c.left()) || containsIndexedLoad(c.right());
+        if (tree instanceof StoredIndexed si)
+            return containsIndexedLoad(si.ptr()) || containsIndexedLoad(si.idx()) || containsIndexedLoad(si.value());
         if (tree instanceof ByteOf bo)   return containsIndexedLoad(bo.operand());
         return false;
     }
@@ -150,7 +162,14 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (tree instanceof IndexedLoad il) { collectBindings(il.ptr(), out); collectBindings(il.idx(), out); return; }
         if (tree instanceof WordValue w)  { collectBindings(w.lo(), out); collectBindings(w.hi(), out); return; }
         if (tree instanceof CompareResult c) { collectBindings(c.left(), out); collectBindings(c.right(), out); return; }
-        if (tree instanceof ByteOf bo)    { collectBindings(bo.operand(), out); }
+        if (tree instanceof StoredIndexed si) { collectBindings(si.ptr(), out); collectBindings(si.idx(), out); collectBindings(si.value(), out); return; }
+        if (tree instanceof ByteOf bo) {
+            if (bo.operand() instanceof Binding b) {
+                out.add(b.name() + "+" + bo.byteIndex());
+                return;
+            }
+            collectBindings(bo.operand(), out);
+        }
     }
 
     // ------------------------------------------------------------------
@@ -255,5 +274,13 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
     record Const(int value) implements ValueSlot {
         @Override
         public String toString() { return "Const(" + value + ")"; }
+    }
+
+    /**
+     * Slot records that {@code value} has been written to the byte addressed by {@code (ptr),idx}.
+     */
+    record StoredIndexed(ValueSlot ptr, ValueSlot idx, ValueSlot value) implements ValueSlot {
+        @Override
+        public String toString() { return "StoredIndexed(" + ptr + ", " + idx + ", " + value + ")"; }
     }
 }

@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
@@ -8,7 +9,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -78,6 +78,61 @@ public class TestFragmentTableGeneratorCast {
     @Test
     public void testByte3FromDwordMem_generated() {
         assertGenerates("vbuaa=_byte3_vdum1", "lda {m1}+3");
+    }
+
+    @Test
+    public void testByte0FromByteAUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vbuaa", "");
+    }
+
+    @Test
+    public void testByte0FromSignedByteAUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vbsaa", "");
+    }
+
+    @Test
+    public void testByte0FromSignedByteXUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vbsxx", "txa");
+    }
+
+    @Test
+    public void testByte0FromSignedByteYUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vbsyy", "tya");
+    }
+
+    @Test
+    public void testByte0FromByteXUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vbuxx", "txa");
+    }
+
+    @Test
+    public void testByte0FromByteYUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vbuyy", "tya");
+    }
+
+    @Test
+    public void testByte0FromSignedDwordMemUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vdsm1", "lda {m1}");
+    }
+
+    @Test
+    public void testByte0FromUnsignedDwordMemUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vdum1", "lda {m1}");
+    }
+
+    @Test
+    public void testByte1FromUnsignedDwordMemUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte1_vdum1", "lda {m1}+1");
+    }
+
+    @Test
+    public void testByte0FromSignedWordMemUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vwsm1", "lda {m1}");
+    }
+
+    @Test
+    public void testByte0FromUnsignedWordMemUsesAStarPath() {
+        assertGeneratesAStar("vbuaa=_byte0_vwum1", "lda {m1}");
     }
 
     // ────────────────────────────────────────────────────────────────────────
@@ -350,6 +405,15 @@ public class TestFragmentTableGeneratorCast {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGeneratesAStar(String signature, String expectedBody) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, TargetCpu.MOS6502);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(AsmFragmentTableGenerator.GenerationPath.ASTAR, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 }
 

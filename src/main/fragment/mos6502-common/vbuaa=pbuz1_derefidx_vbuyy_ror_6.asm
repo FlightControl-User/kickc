@@ -1,7 +1,5 @@
 lda ({z1}),y
-lsr
-lsr
-lsr
-lsr
-lsr
-lsr
+rol
+rol
+rol
+and #$03

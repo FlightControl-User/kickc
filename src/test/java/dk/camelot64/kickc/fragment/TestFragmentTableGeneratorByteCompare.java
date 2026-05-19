@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import org.junit.jupiter.api.Test;
@@ -36,6 +37,9 @@ public class TestFragmentTableGeneratorByteCompare {
     // ========================================================
 
     @Test public void testAEqConst()   { assertGenerates("vbuaa_eq_vbuc1_then_la1", "cmp #{c1}\nbeq {la1}"); }
+    @Test public void testAEqConstUsesAStarPath() {
+        assertGenerates("vbuaa_eq_vbuc1_then_la1", "cmp #{c1}\nbeq {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testANeqConst()  { assertGenerates("vbuaa_neq_vbuc1_then_la1", "cmp #{c1}\nbne {la1}"); }
     @Test public void testALtConst()   { assertGenerates("vbuaa_lt_vbuc1_then_la1", "cmp #{c1}\nbcc {la1}"); }
     @Test public void testAGeConst()   { assertGenerates("vbuaa_ge_vbuc1_then_la1", "cmp #{c1}\nbcs {la1}"); }
@@ -64,10 +68,40 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testAGeIdxY()    { assertGenerates("vbuaa_ge_pbuc1_derefidx_vbuyy_then_la1", "cmp {c1},y\nbcs {la1}"); }
     @Test public void testALtIdxY()    { assertGenerates("vbuaa_lt_pbuc1_derefidx_vbuyy_then_la1", "cmp {c1},y\nbcc {la1}"); }
     @Test public void testANeqIdxY()   { assertGenerates("vbuaa_neq_pbuc1_derefidx_vbuyy_then_la1", "cmp {c1},y\nbne {la1}"); }
+    @Test public void testAGeNestedConstIdxXUsesAStarPath() {
+        assertGenerates("vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1",
+                "ldy {c2},x\ncmp {c1},y\nbcs {la1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testAGeNestedConstIdxYUsesAStarPath() {
+        assertGenerates("vbuaa_ge_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1",
+                "ldx {c2},y\ncmp {c1},x\nbcs {la1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testALtNestedConstIdxXUsesAStarPath() {
+        assertGenerates("vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuxx)_then_la1",
+                "ldy {c2},x\ncmp {c1},y\nbcc {la1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testALtNestedConstIdxYUsesAStarPath() {
+        assertGenerates("vbuaa_lt_pbuc1_derefidx_(pbuc2_derefidx_vbuyy)_then_la1",
+                "ldx {c2},y\ncmp {c1},x\nbcc {la1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testAEqDerefZp() { assertGenerates("vbuaa_eq__deref_pbuz1_then_la1", "ldy #0\ncmp ({z1}),y\nbeq {la1}"); }
     @Test public void testAEqIdxZpY()  { assertGenerates("vbuaa_eq_pbuz1_derefidx_vbuyy_then_la1", "cmp ({z1}),y\nbeq {la1}"); }
+    @Test public void testAEqIdxZpYUsesAStarPath() {
+        assertGenerates("vbuaa_eq_pbuz1_derefidx_vbuyy_then_la1", "cmp ({z1}),y\nbeq {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testALtDerefMem() { assertGenerates("vbuaa_lt__deref_pbum1_then_la1", "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\ncmp ($fe),y\nbcc {la1}"); }
     @Test public void testAEqDerefMemY() { assertGenerates("vbuaa_eq_pbum1_derefidx_vbuyy_then_la1", "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbeq {la1}"); }
+    @Test public void testAEqDerefMemYUsesAStarPath() {
+        assertGenerates("vbuaa_eq_pbum1_derefidx_vbuyy_then_la1", "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbeq {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     // ========================================================
     // Unsigned X comparisons
@@ -89,6 +123,9 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testXNeqMem()    { assertGenerates("vbuxx_neq_vbum1_then_la1", "cpx {m1}\nbne {la1}"); }
     @Test public void testXGtMem()     { assertGenerates("vbuxx_gt_vbum1_then_la1", "cpx {m1}\nbeq !+\nbcs {la1}\n!:"); }
     @Test public void testXLtY()       { assertGenerates("vbuxx_lt_vbuyy_then_la1", "sty $ff\ncpx $ff\nbcc {la1}"); }
+    @Test public void testXLtYUsesAStarPath() {
+        assertGenerates("vbuxx_lt_vbuyy_then_la1", "sty $ff\ncpx $ff\nbcc {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testXGeY()       { assertGenerates("vbuxx_ge_vbuyy_then_la1", "sty $ff\ncpx $ff\nbcs {la1}"); }
     @Test public void testXLtA()       { assertGenerates("vbuxx_lt_vbuaa_then_la1", "sta $ff\ncpx $ff\nbcc {la1}"); }
 
@@ -120,6 +157,9 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testYLtX()       { assertGenerates("vbuyy_lt_vbuxx_then_la1", "stx $ff\ncpy $ff\nbcc {la1}"); }
     @Test public void testYGeX()       { assertGenerates("vbuyy_ge_vbuxx_then_la1", "stx $ff\ncpy $ff\nbcs {la1}"); }
     @Test public void testYGeA()       { assertGenerates("vbuyy_ge_vbuaa_then_la1", "sta $ff\ncpy $ff\nbcs {la1}"); }
+    @Test public void testYGeAUsesAStarPath() {
+        assertGenerates("vbuyy_ge_vbuaa_then_la1", "sta $ff\ncpy $ff\nbcs {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testYLtA()       { assertGenerates("vbuyy_lt_vbuaa_then_la1", "sta $ff\ncpy $ff\nbcc {la1}"); }
 
     // ========================================================
@@ -127,8 +167,17 @@ public class TestFragmentTableGeneratorByteCompare {
     // ========================================================
 
     @Test public void testMemEqZero()  { assertGenerates("vbum1_eq_0_then_la1", "lda {m1}\nbeq {la1}"); }
+    @Test public void testMemEqZeroUsesAStarPath() {
+        assertGenerates("vbum1_eq_0_then_la1", "lda {m1}\nbeq {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testMemNeqZero() { assertGenerates("vbum1_neq_0_then_la1", "lda {m1}\nbne {la1}"); }
+    @Test public void testMemNeqZeroUsesAStarPath() {
+        assertGenerates("vbum1_neq_0_then_la1", "lda {m1}\nbne {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testMemGtZero()  { assertGenerates("vbum1_gt_0_then_la1", "lda {m1}\nbne {la1}"); }
+    @Test public void testMemGtZeroUsesAStarPath() {
+        assertGenerates("vbum1_gt_0_then_la1", "lda {m1}\nbne {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     // ========================================================
     // Signed A comparisons
@@ -142,6 +191,9 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testSALeZero()   { assertGenerates("vbsaa_le_0_then_la1", "cmp #1\nbmi {la1}"); }
 
     @Test public void testSAGeConst()  { assertGenerates("vbsaa_ge_vbsc1_then_la1", "sec\nsbc #{c1}\nbvc !+\neor #$80\n!:\nbpl {la1}"); }
+    @Test public void testSAGeConstUsesAStarPath() {
+        assertGenerates("vbsaa_ge_vbsc1_then_la1", "sec\nsbc #{c1}\nbvc !+\neor #$80\n!:\nbpl {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testSALtConst()  { assertGenerates("vbsaa_lt_vbsc1_then_la1", "sec\nsbc #{c1}\nbvc !+\neor #$80\n!:\nbmi {la1}"); }
     @Test public void testSAGeMem()    { assertGenerates("vbsaa_ge_vbsm1_then_la1", "sec\nsbc {m1}\nbvc !+\neor #$80\n!:\nbpl {la1}"); }
 
@@ -157,6 +209,9 @@ public class TestFragmentTableGeneratorByteCompare {
 
     // Signed X/Y zero
     @Test public void testSXEqZero()   { assertGenerates("vbsxx_eq_0_then_la1", "cpx #0\nbeq {la1}"); }
+    @Test public void testSXEqZeroUsesAStarPath() {
+        assertGenerates("vbsxx_eq_0_then_la1", "cpx #0\nbeq {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
     @Test public void testSXNeqZero()  { assertGenerates("vbsxx_neq_0_then_la1", "cpx #0\nbne {la1}"); }
     @Test public void testSXLtZero()   { assertGenerates("vbsxx_lt_0_then_la1", "cpx #0\nbmi {la1}"); }
     @Test public void testSXGeZero()   { assertGenerates("vbsxx_ge_0_then_la1", "cpx #0\nbpl {la1}"); }
@@ -168,6 +223,9 @@ public class TestFragmentTableGeneratorByteCompare {
 
     // Signed memory LT 0
     @Test public void testSMemLtZero() { assertGenerates("vbsm1_lt_0_then_la1", "lda {m1}\nbmi {la1}"); }
+    @Test public void testSMemLtZeroUsesAStarPath() {
+        assertGenerates("vbsm1_lt_0_then_la1", "lda {m1}\nbmi {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     // ========================================================
     // Parameterized equivalence test against .asm files
@@ -278,6 +336,19 @@ public class TestFragmentTableGeneratorByteCompare {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGenerates(
+            String signature,
+            String expectedBody,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 }
 

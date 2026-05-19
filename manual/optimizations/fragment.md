@@ -1,6 +1,6 @@
 # Fragment Generator — Pure-Primitive Graph A*
 
-> Last updated: 2026-05-16
+> Last updated: 2026-05-19
 
 ---
 
@@ -87,7 +87,7 @@ The entire generator follows three rules. Every architectural choice below is
 a direct consequence of one of them.
 
 1. **Atomic by default, fused only when semantically indivisible.** A
-   `FragmentEdge` carries one CPU instruction by default. It may carry a
+   `FragmentEdge` carries one MicroOp instruction by default. It must carry a
    **macro-edge** — a fixed typed `MicroOp` list — only when the producer
    that emits it can prove that *every* minimum-cost A* path containing
    any one of its instructions also contains all of them. The forbidden
@@ -917,33 +917,526 @@ in `[FRAG-PRODUCERS]`.
 **Goal:** scale the A* search to complex fragments without per-pattern
 hacks.
 
-- [ ] Replace `goalProgress` with admissible
+- [x] Replace `goalProgress` with admissible
       `h(state) = Σ minCostToProduce(unsatisfied subterm)`,
       precomputed per goal from the producer table (primitive + macro).
-- [ ] Add **value-superset dominance pruning** with a coarse
+      **Completed (2026-05-17):** new `SubtermCostEstimator` class computes h
+      per goal at solver startup; `FragmentAStarSolver.Entry` now carries `h`
+      (admissible heuristic) instead of `progress`; priority order is
+      `f = bytes + h` ASC. `MachineState.goalProgress()` removed.
+- [x] Add **value-superset dominance pruning** with a coarse
       register-signature index over `bestCosts`.
-- [ ] Drop `GoalAnalysis` flags (`needsShifts`, `needsIndexedLoads`,
+      **Completed (2026-05-17):** `FragmentAStarSolver` maintains a
+      `dominanceIndex: Map<Integer, List<DomEntry>>` keyed on register-occupancy
+      bit-signature (7 bits, 128 buckets). `isDominated()` enumerates superset
+      signatures via complement-subset iteration. `SolveStats` gained a
+      `dominancePruned` counter. `TestDominancePruning` test class created and
+      green.
+- [x] Drop `GoalAnalysis` flags (`needsShifts`, `needsIndexedLoads`,
       `needsComputedIndex`, `writableMemBindings`,
       `firstUnsatisfiedGoalMemBinding`, `isActiveMultiByteBinding`).
       The sub-goal frontier is now the universal relevance gate.
-- [ ] **Exit criterion:** all existing graph-solver tests green; new
+      **Completed (2026-05-17):** `GoalAnalysis` inner class deleted from
+      `FragmentEdgeProvider`; `outgoing()` now derives all dispatch flags from
+      `producerRequests` + direct `goalState` queries. `ValueProducerTable`
+      gained `INDEXED_LOAD` and `COMPUTED_INDEX` `ProducerKind` enum values with
+      corresponding `shouldEmitIndexedLoadProducer()` /
+      `shouldEmitComputedIndexProducers()` helpers.
+- [x] **Exit criterion:** all existing graph-solver tests green; new
       `TestDominancePruning` test green; per-test runtime ≤ previous
       baseline.
+      **Completed (2026-05-17):** Full focused suite green —
+      `TestFragmentAStarSolver` 38/38, `TestDominancePruning` 14/14,
+      `TestValueProducerTable` 9/9. No regressions.
 
-### Stage 6 — Scratch as first-class `MemKey`
+### Stage 6 — Scratch lifecycle repair (code-level rework)
 
-**Goal:** eliminate every hardcoded `$ff`/`$fe`/`$fd` in generation code.
+**Goal:** close the gap between the `[FRAG-SCRATCH]` design and every
+class that actually uses or emits scratch ZP slots. The design is
+complete on paper (`ScratchSlot`, `ScratchAllocator`, `ScratchLayout`,
+`Addr.ZpScratch*`), but the implementation bypasses it in three distinct
+ways, described in full below.
 
-- [ ] Use `ScratchAllocator.alloc()` lazily inside producers that need
-      ZP staging; emit edges with `Addr.ZpScratch(slot)` /
-      `ZpScratchOff(slot, n)` / `ZpScratchIndIdx(slot, reg)`.
-- [ ] Implement `ScratchLayout.fromSolution(sol, baseAddr)` and wire
-      `CpuTarget.lower()` to resolve `ZpScratch` → `ZpLit` after solve.
-- [ ] Remove the `RawAsm("$f?")` literals from the (now empty) preamble
-      paths.
-- [ ] **Exit criterion:** no `RawAsm("\$f")` regex match in
-      `…fragment.synthesis.graph` or `…fragment.microop`; scratch tests
-      assert typed `Store(Reg(?), ZpScratch(slot))`.
+---
+
+#### 6.0 Code-level assessment — where the design is violated
+
+The `[FRAG-SCRATCH]` lifecycle has four layers:
+
+> **generation time** → `ScratchAllocator.alloc()` → abstract `ScratchSlot`
+> **search time** → `MachineState.Scratch(slot)` / `MemKey.ScratchPtr(slot)` tracking
+> **post-solve** → `ScratchLayout.fromSolution()` → slot → concrete address
+> **lowering** → `CpuTarget.lower(ops, layout)` → `ZpScratch(slot)` → `$XX` literal
+
+Every violation below breaks one or more of these layers.
+
+---
+
+##### Violation A — `ScratchAllocator` exists but is never invoked (Tier 1, architectural)
+
+`ScratchAllocator` was documented as the mandatory factory: *"One
+`ScratchAllocator` instance is passed into each
+`FragmentEdgeProvider#outgoing` call."* In reality, `outgoing()` takes
+no allocator parameter, and the four slots used throughout
+`FragmentEdgeProvider` are **static constants with hardcoded indices**:
+
+```java
+// FragmentEdgeProvider — lines 25-32
+private static final ScratchSlot SCRATCH_TEMP_0  = new ScratchSlot(0, 1);
+private static final ScratchSlot SCRATCH_PTR_0   = new ScratchSlot(1, 2);
+private static final ScratchSlot SCRATCH_SAVED_Y = new ScratchSlot(2, 1);
+private static final ScratchSlot SCRATCH_PTR_1   = new ScratchSlot(3, 2);
+```
+
+The allocator class compiles and ships but is never called. The fixed
+indices only happen to produce the correct ZP addresses because
+`ScratchLayout.fromSequenceTopAddr(seq, 0xff)` was tuned to map index 0
+→ `$ff`, index 1 → `$fe/$ff`, etc. Any future path that needs a
+different scratch layout (e.g. a path that uses only `SCRATCH_PTR_0` but
+not `SCRATCH_TEMP_0`) will compute an incorrect base address, silently
+producing wrong code.
+
+**Manifestation:** the allocator's per-call uniqueness guarantee —
+crucial for paths that compose two pointer loads — is absent. The two
+pointer slots (`SCRATCH_PTR_0` and `SCRATCH_PTR_1`) have fixed indices;
+if a single solve needed two independent 2-byte pointer slots allocated
+by different producer calls, they would alias to the same static objects.
+
+---
+
+##### Violation B — `BuildZpPtrFromMem`/`BuildZpPtrAt` sever the `ScratchLayout` lifecycle (Tier 1, architectural)
+
+`MicroOp.BuildZpPtrFromMem` carries no `ScratchSlot`:
+
+```java
+// MicroOp.java — line 599
+record BuildZpPtrFromMem(String memBinding, RegisterId via) implements MicroOp {}
+```
+
+Its Javadoc explicitly acknowledges the problem:
+> *"The destination ZP slot is currently fixed at `$fe/$ff` (the
+> project's shared scratch). Future cross-pointer support may
+> parameterise this."*
+
+`CpuTargetMos6502.lowerBuildZpPtrFromMem()` hardcodes the addresses
+in the emitted ASM, bypassing `currentScratchLayout` entirely:
+
+```java
+// CpuTargetMos6502.java — lines 337-342
+protected AsmLines lowerBuildZpPtrFromMem(String memBinding, RegisterId via) {
+    return AsmLines.of(
+            load  + " {" + memBinding + "}",
+            store + " $fe",                   // ← hardcoded: no ScratchLayout lookup
+            load  + " {" + memBinding + "}+1",
+            store + " $ff");                  // ← hardcoded: no ScratchLayout lookup
+}
+```
+
+`MicroOp.BuildZpPtrAt` goes further: it accepts the target ZP addresses
+as raw `String` literals (`"$fc"`, `"$fd"`) with no `ScratchSlot`
+involved at all:
+
+```java
+// MicroOp.java — line 614
+record BuildZpPtrAt(String memBinding, RegisterId via,
+                    String slotLow, String slotHigh) implements MicroOp {}
+```
+
+`ScratchLayout.collectSlots()` does not handle either record (the
+dispatch is silent; neither type appears in the `if-instanceof` chain),
+so any scratch slots they *would* use — if they carried them — would
+be invisible to `fromSequenceTopAddr`, making layout computation wrong.
+
+**Consequence**: every call path that goes through `BuildZpPtrFromMem`
+(used in `AsmFragmentTableGenerator` lines 1263, 1277 and
+`AsmFragmentSequencePatterns` line 121, 127) and every legacy path that
+uses `BuildZpPtrAt` (present only in `…DerefOps.java.bak`) is
+completely disconnected from `ScratchLayout`. The `lowerAll` wrapper
+restores `previousLayout` in a `finally` block, but that does not help
+if the lowering ignores the layout.
+
+---
+
+##### Violation C — `RawAsm` with hardcoded ZP literals in generation code (Tier 2, concrete)
+
+`[FRAG-MICROOP]` states: *"No graph edge may ever carry a `RawAsm`"* and
+*"All scratch … goes through `ZpScratch(slot)` — never a hardcoded ZP
+literal."* The following call sites violate both rules simultaneously:
+
+**`AsmFragmentSequencePatterns` (lines 57–106):**
+
+```java
+static void addCopyXToYScratch(MicroOps.Builder b) {
+    b.add(new MicroOp.RawAsm("stx $ff"));  // RawAsm + literal
+    b.add(new MicroOp.RawAsm("ldy $ff"));  // RawAsm + literal
+}
+
+static boolean addStoreRegisterToScratch(MicroOps.Builder b, …) {
+    case REG_X -> { b.add(new MicroOp.RawAsm("stx $ff")); yield true; }
+    case REG_Y -> { b.add(new MicroOp.RawAsm("sty $ff")); yield true; }
+    case REG_A -> { b.add(new MicroOp.RawAsm("sta $ff")); yield true; }
+}
+
+static boolean addCompareAgainstScratch(MicroOps.Builder b, …) {
+    case REG_A -> { b.add(new MicroOp.RawAsm("cmp $ff")); yield true; }
+    case REG_X -> { b.add(new MicroOp.RawAsm("cpx $ff")); yield true; }
+    case REG_Y -> { b.add(new MicroOp.RawAsm("cpy $ff")); yield true; }
+}
+
+static MicroOps buildAConflictNonCommutativeSequence(…) {
+    MicroOps.Builder b = MicroOps.builder()
+        .add(new MicroOp.RawAsm("sta $ff"))    // RawAsm + literal
+        …
+        .add(new MicroOp.RawAsm(opcode + " $ff")); // RawAsm + literal
+}
+```
+
+**`AsmFragmentSequencePatterns.buildCompareIndexedRightAddr` (lines 125–129):**
+
+```java
+case DEREF_MEM_Y -> {
+    b.add(new MicroOp.RawAsm("sty $fd"));     // RawAsm + literal — saves Y
+    b.add(new MicroOp.BuildZpPtrFromMem(…));
+    b.add(new MicroOp.RawAsm("ldy $fd"));     // RawAsm + literal — restores Y
+    yield new Addr.ZpIndYLit("$fe");           // legacy Addr variant + literal
+}
+```
+
+**`AsmFragmentTableGenerator` (lines 1264, 1276–1280):**
+
+```java
+b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A));
+b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")));   // literal
+
+b.add(new MicroOp.RawAsm("stx $fd"));         // RawAsm + literal
+b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A));
+b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndYLit("$fe")));   // literal
+b.add(new MicroOp.RawAsm("cmp $fd"));         // RawAsm + literal
+```
+
+Each of these is a direct double-violation: `RawAsm` is forbidden in
+any `MicroOps` sequence destined for a graph edge (and in some cases
+the builder would throw if cost-resolution were enabled), and the
+baked-in `$fd/fe/ff` addresses are never registered with any
+`ScratchLayout`, so the layout machinery is effectively dead for these
+paths.
+
+---
+
+##### Violation D — `Addr.ZpIndYLit` — a "post-resolution" form used before resolution (Tier 3, structural)
+
+`[FRAG-ADDR]` classifies `ZpLit` / `ZpLitIndIdx` as
+*"post-resolution forms — never appear in `MicroOps` before lowering"*.
+`Addr.ZpIndYLit` is the current name for `ZpLitIndIdx`. It is still
+present in the sealed `Addr` interface and is actively emitted in
+generation code (see Violation C above, line 123 and 129, and
+`AsmFragmentByteAssignmentGenerator`). Generating `ZpIndYLit("$fe")`
+before solve makes the slot invisible to `ScratchLayout` and unnamed
+in any tracker.
+
+---
+
+##### Violation E — `CpuTargetMos6502` carries mutable scratch state on the singleton (Tier 3, structural)
+
+```java
+// CpuTargetMos6502 — line 22
+public static final CpuTargetMos6502 INSTANCE = new CpuTargetMos6502();
+
+private ScratchLayout currentScratchLayout = ScratchLayout.EMPTY;  // mutable!
+```
+
+The `INSTANCE` singleton stores the active `ScratchLayout` as a field,
+protected only by a `try/finally` save-and-restore pattern. This is
+correct for single-threaded sequential use but is fragile in any
+concurrent scenario (e.g. parallel A* explores two solution paths
+simultaneously). The design's `AsmFragmentSolutionLowerer` is supposed
+to be the stateless coordinator that threads `ScratchLayout` through;
+the current approach leaks layout state onto the CPU model abstraction
+rather than keeping it with the solution.
+
+---
+
+##### Violation F — `ScratchLayout` has two factory methods with implicit conventions (Tier 2, structural)
+
+`ScratchLayout` exposes two factories:
+
+- `fromSequence(MicroOps, int baseAddr)` — ascending address assignment
+  from `baseAddr` (used by `AsmFragmentSequencePlan`).
+- `fromSequenceTopAddr(MicroOps, int topAddr)` — descending-index slot
+  ordering, ascending addresses from `topAddr - totalBytes + 1` (used
+  everywhere else with `topAddr = 0xff`).
+
+The design requires a single `fromSolution(FragmentSolution, int
+topAddr)`. The `fromSequenceTopAddr` variant encodes the descending-index
+convention because it was tuned to reproduce the static constant index
+assignments (`SCRATCH_TEMP_0 = index 0 → $ff`, `SCRATCH_PTR_0 = index 1
+→ $fe/$ff`). This convention is a crutch for Violation A; once the
+allocator is properly threaded, the convention disappears naturally
+because allocation order *is* emission order.
+
+---
+
+##### Violation G — `ScratchLayout.collectSlots()` silent gap on composite ops (Tier 3, completeness)
+
+```java
+// ScratchLayout.java — lines 149-166
+private static void collectSlots(MicroOp op, Map<Integer, ScratchSlot> byIndex) {
+    if      (op instanceof MicroOp.Load    o) collectFromAddr(o.addr(), byIndex);
+    // ... 14 more cases ...
+    // Branch, Label, Transfer, Push, Pull, flag ops carry no Addr operands
+}
+```
+
+`BuildZpPtrFromMem`, `BuildZpPtrAt`, and all wide macro-ops
+(`IncWide`, `DecWide`, `LoadWide`, `StoreWide`, `AddWide`, `SubWide`,
+`ShlWide`, `ShrWide`, `ZeroFillRun`) are silently omitted. For
+`BuildZpPtrFromMem` this is "accidental correctness" — the op has no
+slot field, so there is nothing to collect. But it means that after
+Violations B and C are fixed (when those ops gain `ScratchSlot`
+fields), `collectSlots` will silently ignore them unless updated in
+lockstep.
+
+---
+
+#### 6.1 Rework plan — ordered by dependency
+
+**Step 6.1a: Thread `ScratchAllocator` into `outgoing()`**
+
+Change the signature of `FragmentEdgeProvider.outgoing` and all its
+callers to accept a `ScratchAllocator`:
+
+```java
+// Before
+public List<FragmentEdge> outgoing(MachineState state, FragmentGoal goal)
+
+// After
+public List<FragmentEdge> outgoing(MachineState state, FragmentGoal goal,
+                                   ScratchAllocator allocator)
+```
+
+Remove the four `private static final ScratchSlot SCRATCH_*` constants.
+Replace every usage with allocator calls at the call site:
+
+| Old constant | Replacement |
+|---|---|
+| `SCRATCH_TEMP_0` | `allocator.alloc1()` — call once, capture in local |
+| `SCRATCH_PTR_0` | `allocator.alloc2()` |
+| `SCRATCH_SAVED_Y` | `allocator.alloc1()` |
+| `SCRATCH_PTR_1` | `allocator.alloc2()` |
+
+Slots for a single `outgoing()` call must be allocated once per *logical
+role*, not per usage. Capture them in locals at the top of the method.
+The same slot instance must be reused across all producers that share
+it (e.g. a `SCRATCH_TEMP_0` used for staging X in an ALU edge and then
+read in the same edge uses the same object both times).
+
+Callers of `outgoing()` (in `FragmentAStarSolver` and `ByteAssign*`)
+create a fresh `ScratchAllocator` for each call.
+
+**Step 6.1b: Give `BuildZpPtrFromMem` a `ScratchSlot` field**
+
+```java
+// Before
+record BuildZpPtrFromMem(String memBinding, RegisterId via) implements MicroOp {}
+
+// After
+record BuildZpPtrFromMem(String memBinding, RegisterId via,
+                          ScratchSlot ptrSlot) implements MicroOp {}
+```
+
+Update `CpuTargetMos6502.lowerBuildZpPtrFromMem()` to use the layout:
+
+```java
+protected AsmLines lowerBuildZpPtrFromMem(String memBinding, RegisterId via,
+                                           ScratchSlot ptrSlot) {
+    int lo = currentScratchLayout.addressOf(ptrSlot, 0);
+    int hi = currentScratchLayout.addressOf(ptrSlot, 1);
+    String l = loadMnemonic(via), s = storeMnemonic(via);
+    return AsmLines.of(
+            l + " {" + memBinding + "}",
+            s + String.format(" $%02x", lo),
+            l + " {" + memBinding + "}+1",
+            s + String.format(" $%02x", hi));
+}
+```
+
+Update every call site in `AsmFragmentTableGenerator` and
+`AsmFragmentSequencePatterns` to supply the same `ptrSlot` that is used
+in the subsequent `Addr.ZpScratchIndIdx(ptrSlot, …)` or
+`Addr.ZpIndYLit("$fe")` usage, thereby closing the loop with the layout.
+
+**Step 6.1c: Replace all `RawAsm("$f?")` with typed micro-ops**
+
+For each `RawAsm` with a hardcoded ZP literal, replace with the typed
+counterpart using a `ScratchSlot` obtained from the active allocator:
+
+| Pattern | Replacement |
+|---|---|
+| `RawAsm("stx $ff")` | `MicroOp.Store(X, ZpScratch(slot))` |
+| `RawAsm("sty $ff")` | `MicroOp.Store(Y, ZpScratch(slot))` |
+| `RawAsm("sta $ff")` | `MicroOp.Store(A, ZpScratch(slot))` |
+| `RawAsm("cmp $ff")` | `MicroOp.Cmp(A, ZpScratch(slot))` |
+| `RawAsm("cpx $ff")` | `MicroOp.Cmp(X, ZpScratch(slot))` |
+| `RawAsm("cpy $ff")` | `MicroOp.Cmp(Y, ZpScratch(slot))` |
+| `RawAsm("sty $fd")` then `RawAsm("ldy $fd")` (Y save/restore) | `MicroOp.Store(Y, ZpScratch(savedY))` / `MicroOp.Load(Y, ZpScratch(savedY))` |
+
+All eight `RawAsm` / `ZpIndYLit` usages in
+`AsmFragmentSequencePatterns` and `AsmFragmentTableGenerator` must be
+converted. After conversion there must be zero files under
+`…fragment.synthesis` or `…fragment.microop` that contain a
+`RawAsm` string matching `[sdtce][tmxpya][azxy]?\s*\$f[0-9a-f]`.
+
+**Step 6.1d: Replace `Addr.ZpIndYLit` usage with `Addr.ZpScratchIndIdx`**
+
+`Addr.ZpIndYLit("$fe")` at
+`AsmFragmentSequencePatterns` line 123 and 129, and
+`AsmFragmentTableGenerator` line 1264, must become
+`new Addr.ZpScratchIndIdx(ptrSlot, RegisterId.Y)` where `ptrSlot` is
+the slot used by the immediately preceding `BuildZpPtrFromMem`. This
+means the two micro-ops must share the same `ScratchSlot` object —
+guaranteed by capturing the allocator result into a local before
+building both ops.
+
+**Step 6.1e: Extend `ScratchLayout.collectSlots()` for composite ops**
+
+After Step 6.1b, `BuildZpPtrFromMem` carries a `ScratchSlot`. Add
+the case to `collectSlots`:
+
+```java
+else if (op instanceof MicroOp.BuildZpPtrFromMem p)
+    byIndex.putIfAbsent(p.ptrSlot().index(), p.ptrSlot());
+```
+
+Similarly, if `BuildZpPtrAt` is retained (see Step 6.1f), add its case.
+Wide macro-ops (`IncWide`, `LoadWide`, etc.) do not use `ScratchSlot`
+today and need no handler, but the comment in `collectSlots` should
+be updated to mention them explicitly as non-scratch ops.
+
+**Step 6.1f: Eliminate `MicroOp.BuildZpPtrAt` entirely**
+
+`BuildZpPtrAt` uses raw `String` literals for slot addresses and exists
+only in `.bak` files. It has no `ScratchSlot` and cannot participate in
+the layout machinery. The correct replacement is: use two separate
+`BuildZpPtrFromMem` invocations with two distinct 2-byte `ScratchSlot`s
+(one per pointer), allocated by the same `ScratchAllocator` so their
+indices are unique. Remove the record from `MicroOp` sealed interface,
+the dispatch case from `CpuTargetMos6502.lower()`, and any `.bak`
+site that references it.
+
+**Step 6.1g: Unify `ScratchLayout` to one factory — `fromSolution()`**
+
+Replace `fromSequence` and `fromSequenceTopAddr` with a single:
+
+```java
+public static ScratchLayout fromSolution(MicroOps sequence, int topAddr)
+```
+
+This method collects slots and assigns addresses in **slot-index order
+ascending** starting from `topAddr - totalBytes + 1`. Because slots are
+now allocated sequentially by `ScratchAllocator` in the order they are
+first used in a path, the lowest-index slot always gets the lowest
+address. The canonical conventions (`$ff` = 1-byte temp, `$fe/$ff` =
+pointer) arise naturally without explicit reversal logic.
+
+Migrate all call sites of `fromSequenceTopAddr` to `fromSolution`.
+Remove `fromSequence` (used only in `AsmFragmentSequencePlan.java`,
+line 30) — `AsmFragmentSequencePlan` is scheduled for deletion in
+Stage 10.
+
+**Step 6.1h: Make `CpuTarget.lower()` layout-stateless (deferred to Stage 7)**
+
+Removing mutable `currentScratchLayout` from `CpuTargetMos6502` is
+cleanest when `AsmFragmentSolutionLowerer` exists (Stage 7). For now,
+add a note in the class that the `try/finally` save-restore pattern is a
+temporary reentrancy workaround, and document that Stage 7 eliminates it
+as part of the solution-lowering coordinator work.
+
+---
+
+#### 6.2 Checklists
+
+- [x] **6.1a** — Thread `ScratchAllocator` into `FragmentEdgeProvider.outgoing()`;
+      remove all four `SCRATCH_*` static constants; replace with allocator
+      calls. All callers supply a fresh allocator.
+- [x] **6.1b** — Add `ScratchSlot ptrSlot` to `MicroOp.BuildZpPtrFromMem`;
+      update `lowerBuildZpPtrFromMem` to call `currentScratchLayout.addressOf`;
+      update all three call sites in `AsmFragmentTableGenerator` and
+      `AsmFragmentSequencePatterns`.
+- [x] **6.1c** — Replace every `RawAsm("$f?")` in generation code with
+      typed `Store/Load/Cmp(…, ZpScratch(slot))` micro-ops.
+- [x] **6.1d** — Replace every `Addr.ZpIndYLit("$fe"/"$ff"/"$fd")` in
+      generation code with `Addr.ZpScratchIndIdx(slot, reg)`, using the
+      same slot as the preceding `BuildZpPtrFromMem`.
+- [x] **6.1e** — Extend `ScratchLayout.collectSlots()` to handle
+      `BuildZpPtrFromMem.ptrSlot`; update the no-op comment.
+- [x] **6.1f** — Delete `MicroOp.BuildZpPtrAt` from the sealed interface
+      and from `CpuTargetMos6502.lower()`; remove all references.
+- [x] **6.1g** — Replace `fromSequence` + `fromSequenceTopAddr` with
+      `ScratchLayout.fromSolution(MicroOps, int topAddr)`; migrate callers.
+- [x] **6.1h note** — Add Javadoc to `CpuTargetMos6502.currentScratchLayout`
+      marking it as a Stage-7 cleanup target.
+
+#### Stage 6 implementation snapshot (2026-05-19)
+
+Completed in code during this turn:
+
+- `FragmentEdgeProvider.outgoing()` now takes a `ScratchAllocator`, allocates
+  scratch roles per call, and no longer owns any static `SCRATCH_*` slots.
+- `FragmentAStarSolver` and the graph tests now pass a fresh allocator for
+  every `outgoing()` expansion.
+- `MicroOp.BuildZpPtrFromMem` now carries `ScratchSlot ptrSlot`; the lowering
+  path in `CpuTargetMos6502` resolves both pointer bytes through
+  `currentScratchLayout.addressOf(...)`.
+- `ScratchLayout` now has a single factory,
+  `ScratchLayout.fromSolution(MicroOps, int topAddr)`, and it collects
+  scratch slots from `BuildZpPtrFromMem` in addition to `Addr.ZpScratch*`.
+- `Addr.ZpIndYLit` has been deleted; all synthesis-side indirect scratch
+  operands now use `Addr.ZpScratchIndIdx(slot, reg)`.
+- `CpuTarget.lowerAll(MicroOps)` now auto-resolves a canonical scratch layout,
+  so legacy callers cannot silently bypass typed scratch lowering.
+- Legacy direct generators share one `LegacyScratchSlots` definition instead
+  of duplicating private `GRAPH_SCRATCH_*` constants.
+
+Deleted code (not just deprecated):
+
+- `MicroOp.BuildZpPtrAt`
+- `Addr.ZpIndYLit`
+- `ScratchLayout.fromSequence(...)`
+- `ScratchLayout.fromSequenceTopAddr(...)`
+- The four static graph scratch constants formerly in `FragmentEdgeProvider`
+  (`SCRATCH_TEMP_0`, `SCRATCH_PTR_0`, `SCRATCH_SAVED_Y`, `SCRATCH_PTR_1`)
+- Redundant private `GRAPH_SCRATCH_*` constant blocks in:
+  - `AsmFragmentByteAssignmentGenerator`
+  - `AsmFragmentIndexedDerefAssignmentGenerator`
+  - `AsmFragmentIndexedDerefLoadGenerator`
+
+Focused validation executed after the refactor:
+
+- `mvn -q -DskipTests compile`
+- `mvn -q "-Dtest=dk.camelot64.kickc.fragment.synthesis.graph.TestFragmentAStarSolver,dk.camelot64.kickc.fragment.synthesis.graph.TestDominancePruning,dk.camelot64.kickc.fragment.synthesis.graph.TestValueProducerTable,dk.camelot64.kickc.fragment.TestFragmentTableGeneratorIndexed,dk.camelot64.kickc.fragment.TestFragmentTableGeneratorByteAssign" test`
+
+Remaining Stage-6 work:
+
+- Add the dedicated `TestScratchSlotCoherence` architectural test described
+  below, so slot identity reuse is asserted directly instead of only via the
+  current focused regression suite.
+
+#### 6.3 Exit criteria
+
+- `git grep -rn 'RawAsm.*\$f[0-9a-fA-F]' src/main/java` — zero matches.
+- `git grep -rn 'ZpIndYLit\|fromSequence\b' src/main/java` — zero matches.
+- `git grep -rn 'SCRATCH_TEMP_0\|SCRATCH_PTR_0\|SCRATCH_SAVED_Y\|SCRATCH_PTR_1'
+  src/main/java` — zero matches (static constants gone).
+- `git grep -rn 'BuildZpPtrAt' src/main/java` — zero matches
+  (non-`.bak` files).
+- Every `FragmentEdge` whose `ops` list contains a
+  `Store(…, ZpScratch)` emits the same slot object in the
+  matching `Load(…, ZpScratch)` — asserted by a new unit test
+  `TestScratchSlotCoherence` that walks every edge in
+  `FragmentEdgeProvider.outgoing()` and checks store/load slot identity.
+- New `TestScratchSlotCoherence` green; existing graph-solver suite
+  (`TestFragmentAStarSolver`, `TestDominancePruning`,
+  `TestValueProducerTable`) still green.
 
 ### Stage 7 — Solution-lowering coordinator
 
@@ -957,6 +1450,24 @@ class; enforce the no-templates corollary in code.
 - [ ] Rewire `AsmFragmentTemplateSynthesizer` (the cache front-door) to:
       parse signature → goal builder → `FragmentAStarSolver.solve` →
       `ScratchLayout.fromSolution` → `AsmFragmentSolutionLowerer.lower`.
+- [ ] **Eliminate `AsmFragmentSequencePlan.toTemplate()`** — this method
+      currently returns `AsmFragmentTemplate` from a non-coordinator
+      class, violating the corollary directly. `AsmFragmentSequencePlan`
+      is described in its own Javadoc as "the coordinator/generator
+      boundary type"; once `AsmFragmentSolutionLowerer` exists, the
+      `toTemplate()` method must be deleted and all its call-sites must
+      route through the new coordinator instead. Until Stage 7 is
+      complete, `toTemplate()` is a known violation.
+- [ ] **Eliminate all `new AsmFragmentTemplate(…)` outside the
+      coordinator** — the audit (2026-05-19) identified the following
+      additional scattered return sites that Stage 7 must consolidate:
+      `AsmFragmentByteAssignmentGenerator` (≥ 20 call sites),
+      `AsmFragmentTableGenerator` (lines 552, 578, 609, 614, 619, 633,
+      660, 696, 1016, 2178, 2189),
+      `AsmFragmentMultiByteAssignmentGenerator` (lines 171, 225, 320,
+      359, 401, 458),
+      `AsmFragmentIndexedDerefLoadGenerator` (line 58),
+      `AsmFragmentTemplateSynthesisRuleRegex` (line 151).
 - [ ] Add an architectural test (`TestNoTemplateLeaks`) that scans the
       generation packages and fails if any non-allowlisted method
       returns `AsmFragmentTemplate`, `MicroOps`, or `MicroOpSequence`.
@@ -973,6 +1484,19 @@ generator class to keep diffs reviewable.
 - [ ] 8a. `AsmFragmentByteAssignmentGenerator.generateBinary/Unary/Simple/
       ByteUnaryAssignment/ByteShiftAssignment/CompareBoolAssignment` →
       goal builders.
+      **Known `MicroOps`-returning violations inside this class** (audit
+      2026-05-19) that must be deleted when the class is migrated:
+      - `buildComputedIndexedLoadOps` (line 1079) — returns `MicroOps`
+      - `buildOuterIndexValueOps` (line 1094) — returns `MicroOps`
+      - `buildNestedQDerefConstPointerOps` (line 1103) — returns `MicroOps`
+      - `buildNestedQDerefConstLoadOps` (line 1113) — returns `MicroOps`
+      - `toHybridTemplate` (line 1049) — returns `AsmFragmentTemplate`;
+        assembles a "prep body string + tail `MicroOps`" outside the A*
+        path; entire pattern must be replaced by a single `FragmentGoal`.
+      Each is a `build*Sequence`-pattern violation of `[FRAG-PRINCIPLE]`
+      rule 1. The correct fix is a `ValueSlot.IndexedLoad` sub-goal for
+      the nested-indexed load pattern and a macro-edge producer (with
+      invariance argument) for the pointer staging.
 - [ ] 8b. `AsmFragmentMultiByteAssignmentGenerator` → goal builder using
       `WordValue`/`ByteOf`.
 - [ ] 8c. `AsmFragmentConditionalJumpGenerator` → goal builder using
@@ -980,14 +1504,76 @@ generator class to keep diffs reviewable.
 - [ ] 8d. `AsmFragmentIndexedDerefAssignmentGenerator` /
       `IndexedDerefCopyGenerator` / `IndexedDerefLoadGenerator` /
       `IndexedDerefOps` → goal builders using nested `IndexedLoad`.
+      **Known `MicroOps`-returning violations in `AsmFragmentIndexedDerefOps`**
+      (audit 2026-05-19) that must be deleted as part of this migration:
+      - `buildLoadToAOps(AsmFragmentGeneratorLocation, String)` (line 302)
+      - `buildLoadToAOps(AsmFragmentSemanticAccess)` (line 314)
+      - `buildStoreFromAOps(AsmFragmentGeneratorLocation, String)` (line 327)
+      - `buildStoreFromAOps(AsmFragmentSemanticAccess)` (line 340)
+      - `buildStoreFromAOpsWithByteOffset(AsmFragmentSemanticAccess, int)` (line 352)
+      - `buildStoreFromAOpsWithByteOffset(AsmFragmentGeneratorLocation, String, int)` (line 375)
+      - `buildLoadToAOpsWithByteOffset(AsmFragmentSemanticAccess, int)` (line 746)
+      - `buildLoadToAOpsWithByteOffset(AsmFragmentGeneratorLocation, String, int)` (line 769)
+      - `buildNestedQPointerPrep(NestedQPointer)` (line 52) — private;
+        still returns `MicroOps` to its callers inside the file
+      - `buildQConstPointerToScratchWithX(String)` (line 794) — wraps `RawAsm`
+      - `buildQConstPointerToScratchWithA(String)` (line 801) — wraps `RawAsm`
+      - `buildQConstIdxXPointerToScratch(String)` (line 808) — wraps `RawAsm`
+      - `buildQConstIdxYPointerToScratch(String)` (line 815) — wraps `RawAsm`
+      - `buildQZpPointerToScratch(String)` (line 822) — wraps `RawAsm`
+      - `buildQZpIdxYPointerToScratch(String)` (line 831) — wraps `RawAsm`
+      - `buildIndexedPointerToScratch(AsmFragmentSignatureExpr.DerefIdx)` (line 839)
+      - `buildLoadYExprOps(AsmFragmentSignatureExpr, int)` (line 859)
+      The `buildQ*PointerToScratch*` family also violates the
+      `RawAsm` prohibition for graph edges (see `[FRAG-MICROOP]`);
+      the pointer staging must be expressed as typed
+      `Load`/`Store` edges against `Addr.ZpScratch(slot)` emitted
+      by a 2-byte pointer-stage macro-edge producer.
 - [ ] 8e. `AsmFragmentTableGenerator` — delete every `build*Sequence`
       helper (~18) including `scratchTransferSequence`,
       `buildLoadToAOps`, `buildLoadSemanticExprToAOps`. Their callers
       build `FragmentGoal`s instead.
+      **Full enumeration of `MicroOps`-returning helpers in
+      `AsmFragmentTableGenerator`** (audit 2026-05-19):
+      - `buildByteAluSequence(AsmFragmentGeneratorAluOp, AsmFragmentGeneratorLocation, String, String)` (line 823)
+      - `buildByteAluSequence(AsmFragmentGeneratorAluOp, AsmFragmentSemanticAccess)` (line 892)
+      - `buildMultiByteCompareSequence(…)` (line 1047)
+      - `buildMultiByteEqNeqSeq(…)` (line 1065)
+      - `buildMultiByteOrderedSeq(…)` (line 1110)
+      - `buildByteCompareSequence(…)` (line 1210)
+      - `buildUnsignedCompareSequence(…)` (line 1241)
+      - `buildSignedCompareSequence(…)` (line 1381)
+      - `buildSignedRegZeroSequence(…)` (line 1434)
+      - `buildSignedAZeroSequence(…)` (line 1456)
+      - `buildSignedANonZeroSequence(…)` (line 1490)
+      - `buildLoadSemanticExprToAOps(AsmFragmentSemanticExpr)` (line 1556)
+      - `buildByteAssignSequence(…)` (line 1792)
+      - `buildLoadToAOps(…)` (line 2063)
+      The `buildMultiByte*` and `buildSignedCompare*` families map
+      directly onto macro-edge inventory entries in `[FRAG-PRODUCERS]`
+      (`CompareResult` / `BranchTaken` producers and the multi-byte
+      equality short-circuit macro-edge). No new `ValueSlot` variants
+      are needed; the producers already exist or are listed in the
+      macro-edge inventory.
 - [ ] 8f. `AsmFragmentSequencePatterns.buildAConflictNonCommutativeSequence`,
       `AsmFragmentIndexedDerefOps.buildNestedQPointerPrep` — delete;
       composition through nested `IndexedLoad` + the 2-byte pointer
       stage macro-edge replaces them.
+      **Additional `MicroOps`-returning violations in
+      `AsmFragmentSequencePatterns`** (audit 2026-05-19):
+      - `buildAConflictNonCommutativeSequence(MicroOps, AsmFragmentGeneratorAluOp)` (line 97)
+        — returns `MicroOps` to `AsmFragmentTableGenerator`; must be
+        replaced by an A-conflict non-commutative producer rule that
+        emits the `sta $ff; <load-left>; <carry-setup>; <op> $ff`
+        sequence as a macro-edge (or as consecutive primitive edges if
+        A* can prove optimality without fusing them).
+      **`FragmentEdgeProvider.buildAluSequence`** (line 1212, private) —
+      also a `MicroOps`-returning helper, though narrow in scope: its
+      3-line body is called at 4 call sites (lines 1131, 1147, 1168,
+      1188) each of which immediately wraps the result in a single
+      `FragmentEdge`. Inline `buildAluSequence` at its call sites and
+      delete the helper to eliminate the return of `MicroOps` outside
+      a `FragmentEdge`.
 - [ ] 8g. `AsmFragmentAssignmentGenerator.visit*` — keep as the
       goal-builder visitor; remove all `AsmFragmentTemplate` returns.
 - [ ] **Per-sub-stage exit criterion:** the affected `TestFragments`

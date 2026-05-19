@@ -33,28 +33,30 @@ public interface CpuTarget {
     /**
      * Lower a complete {@link MicroOps} sequence to a flat list of ASM lines.
      * <p>
-     * The default implementation iterates over each op and concatenates the results.
+     * The default implementation resolves a canonical scratch layout ending at {@code $ff}
+     * before lowering. This keeps legacy callers that only pass a {@link MicroOps} sequence
+     * on the typed-scratch path instead of silently bypassing {@link ScratchLayout}.
      * Override to apply whole-sequence peephole passes.
      *
      * @param sequence the micro-op sequence
      * @return the lowered ASM lines
      */
     default AsmLines lowerAll(MicroOps sequence) {
-        AsmLines.Builder out = AsmLines.builder();
-        for (MicroOp op : sequence.getOps()) {
-            out.addAll(lower(op));
-        }
-        return out.build();
+        return lowerAll(sequence, ScratchLayout.fromSolution(sequence, 0xff));
     }
 
     /**
      * Lower a complete {@link MicroOps} sequence using a resolved scratch layout.
      * <p>
      * Implementations that support {@link Addr.ZpScratch}-family operands should override
-     * this method. The default falls back to {@link #lowerAll(MicroOps)} so callers
-     * can adopt the overload incrementally.
+     * this method. The default lowers the sequence op-by-op with the provided layout already
+     * resolved by the caller or the canonical {@link #lowerAll(MicroOps)} path.
      */
     default AsmLines lowerAll(MicroOps sequence, ScratchLayout scratchLayout) {
-        return lowerAll(sequence);
+        AsmLines.Builder out = AsmLines.builder();
+        for (MicroOp op : sequence.getOps()) {
+            out.addAll(lower(op));
+        }
+        return out.build();
     }
 }

@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,20 @@ public class TestFragmentTableGeneratorMultiByteIndexed {
         String actual = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(actual, "Generator returned null for signature: " + signature);
         assertEquals(expected, actual, "Signature: " + signature);
+    }
+
+    private static void assertMatchesDiskFragment(
+            String signature,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        String expected = FragmentTestHelper.loadFragmentBody(FRAGMENT_DIR, signature);
+        assertNotNull(expected, ".asm file not found for signature: " + signature);
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String actual = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(actual, "Generator returned null for signature: " + signature);
+        assertEquals(expected, actual, "Signature: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 
     @Test
@@ -125,6 +140,14 @@ public class TestFragmentTableGeneratorMultiByteIndexed {
     @Test
     public void ptrWord_from_qvoz_idxY_generates() {
         assertNotNull(FragmentTestHelper.generateFromTable("pvom1=qvoz2_derefidx_vbuyy", CPU));
+    }
+
+    @Test
+    public void idxConstY_wordDest_from_nestedQDerefIdxY_isAStar() {
+        assertMatchesDiskFragment(
+                "pwuc1_derefidx_vbuyy=(_deref_qwuc2)_derefidx_vbuyy",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     static Stream<String> wideIndexedIndirectMultiByteAssignSignatures() {

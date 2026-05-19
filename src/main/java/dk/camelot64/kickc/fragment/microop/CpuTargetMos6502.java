@@ -19,6 +19,11 @@ public class CpuTargetMos6502 implements CpuTarget {
     /** Singleton instance. */
     public static final CpuTargetMos6502 INSTANCE = new CpuTargetMos6502();
 
+    /**
+     * Temporary Stage-6/Stage-7 bridge: lowering still threads scratch layout through mutable
+     * target state. Stage 7 removes this field by routing all lowering through the dedicated
+     * solution-lowering coordinator.
+     */
     private ScratchLayout currentScratchLayout = ScratchLayout.EMPTY;
 
     protected CpuTargetMos6502() {}
@@ -104,6 +109,8 @@ public class CpuTargetMos6502 implements CpuTarget {
         // ---- Inc / Dec ----
         if (op instanceof MicroOp.Inc i) return lowerInc(i.target());
         if (op instanceof MicroOp.Dec d) return lowerDec(d.target());
+        if (op instanceof MicroOp.IncReg i) return lowerIncReg(i.reg());
+        if (op instanceof MicroOp.DecReg d) return lowerDecReg(d.reg());
 
         // ---- Raw ASM pass-through ----
         if (op instanceof MicroOp.RawAsm r) return AsmLines.of(r.asm());
@@ -120,8 +127,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (op instanceof MicroOp.ZeroFillRun z) return lowerZeroFillRun(z.binding(), z.isZp(), z.startByte(), z.count());
 
         // ---- Mem-to-ZP pointer-prep composite ----
-        if (op instanceof MicroOp.BuildZpPtrFromMem p) return lowerBuildZpPtrFromMem(p.memBinding(), p.via());
-        if (op instanceof MicroOp.BuildZpPtrAt p) return lowerBuildZpPtrAt(p.memBinding(), p.via(), p.slotLow(), p.slotHigh());
+        if (op instanceof MicroOp.BuildZpPtrFromMem p) return lowerBuildZpPtrFromMem(p.memBinding(), p.via(), p.ptrSlot());
 
         throw new UnsupportedOperationException("Unhandled MicroOp: " + op.getClass().getSimpleName() + " — " + op);
     }
@@ -150,7 +156,6 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (addr instanceof Addr.AbsIdxXOff a) return "{" + a.binding() + "}+" + a.offset() + ",x";
         if (addr instanceof Addr.AbsIdxYOff a) return "{" + a.binding() + "}+" + a.offset() + ",y";
         if (addr instanceof Addr.ZpIndY z)  return "({" + z.binding() + "}),y";
-        if (addr instanceof Addr.ZpIndYLit z) return "(" + z.literal() + "),y";
         if (addr instanceof Addr.ZpInd z)   return "({" + z.binding() + "})";  // 65C02+
         if (addr instanceof Addr.ZpScratch z) return formatScratchAddress(currentScratchLayout.addressOf(z.slot()));
         if (addr instanceof Addr.ZpScratchOff z) return formatScratchAddress(currentScratchLayout.addressOf(z.slot(), z.offset()));
@@ -304,33 +309,36 @@ public class CpuTargetMos6502 implements CpuTarget {
         return AsmLines.of("dec " + fmtAddr(target));
     }
 
+    protected AsmLines lowerIncReg(RegisterId reg) {
+        return switch (reg) {
+            case X -> AsmLines.of("inx");
+            case Y -> AsmLines.of("iny");
+            default -> throw new IllegalArgumentException("Unsupported inc register: " + reg);
+        };
+    }
+
+    protected AsmLines lowerDecReg(RegisterId reg) {
+        return switch (reg) {
+            case X -> AsmLines.of("dex");
+            case Y -> AsmLines.of("dey");
+            default -> throw new IllegalArgumentException("Unsupported dec register: " + reg);
+        };
+    }
+
     // =========================================================================
     // Pointer-prep composite lowering
     // =========================================================================
 
     /**
      * Lower {@link MicroOp.BuildZpPtrFromMem}: copy a 2-byte pointer from
-     * absolute memory {@code {m}/{m}+1} into ZP scratch {@code $fe/$ff} using
+     * absolute memory {@code {m}/{m}+1} into the resolved scratch slot using
      * the specified carrier register. See micro-op javadoc for policy.
      */
-    protected AsmLines lowerBuildZpPtrFromMem(String memBinding, RegisterId via) {
+    protected AsmLines lowerBuildZpPtrFromMem(String memBinding, RegisterId via, ScratchSlot ptrSlot) {
         String load  = loadMnemonic(via);
         String store = storeMnemonic(via);
-        return AsmLines.of(
-                load  + " {" + memBinding + "}",
-                store + " $fe",
-                load  + " {" + memBinding + "}+1",
-                store + " $ff");
-    }
-
-    /**
-     * Lower {@link MicroOp.BuildZpPtrAt}: like {@link #lowerBuildZpPtrFromMem} but writes
-     * to explicitly specified ZP slots instead of the fixed {@code $fe/$ff} scratch.
-     */
-    protected AsmLines lowerBuildZpPtrAt(String memBinding, RegisterId via,
-            String slotLow, String slotHigh) {
-        String load  = loadMnemonic(via);
-        String store = storeMnemonic(via);
+        String slotLow = formatScratchAddress(currentScratchLayout.addressOf(ptrSlot, 0));
+        String slotHigh = formatScratchAddress(currentScratchLayout.addressOf(ptrSlot, 1));
         return AsmLines.of(
                 load  + " {" + memBinding + "}",
                 store + " " + slotLow,

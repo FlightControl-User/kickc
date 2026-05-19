@@ -1,11 +1,13 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
 import dk.camelot64.kickc.fragment.microop.ScratchSlot;
+import dk.camelot64.kickc.fragment.microop.RegisterId;
 
 /**
  * Typed key for memory slots tracked inside {@link MachineState}.
  */
-public sealed interface MemKey permits MemKey.Binding, MemKey.BindingOff, MemKey.Scratch, MemKey.ScratchOff {
+public sealed interface MemKey permits MemKey.Binding, MemKey.BindingOff, MemKey.Scratch, MemKey.ScratchOff,
+        MemKey.ScratchPtr, MemKey.ScratchPtrIndexed {
 
     /**
      * Canonical string name for this key, used to correlate {@link ValueSlot.Binding} names
@@ -16,6 +18,8 @@ public sealed interface MemKey permits MemKey.Binding, MemKey.BindingOff, MemKey
      *   <li>{@link BindingOff} → {@code "name+offset"}, e.g. {@code "m1+0"}, {@code "m1+1"}</li>
      *   <li>{@link Scratch}    → {@code "$s<index>"}</li>
      *   <li>{@link ScratchOff} → {@code "$s<index>+<offset>"}</li>
+     *   <li>{@link ScratchPtr} → {@code "$p<index>"}</li>
+     *   <li>{@link ScratchPtrIndexed} → {@code "$p<index>,<reg>"}</li>
      * </ul>
      */
     String slotName();
@@ -63,6 +67,31 @@ public sealed interface MemKey permits MemKey.Binding, MemKey.BindingOff, MemKey
         @Override
         public String slotName() {
             return "$s" + slot.index() + "+" + offset;
+        }
+    }
+
+    record ScratchPtr(ScratchSlot slot) implements MemKey {
+        public ScratchPtr {
+            if (slot == null) throw new IllegalArgumentException("scratch slot must not be null");
+            if (slot.byteSize() < 2) throw new IllegalArgumentException("scratch pointer slot must reserve at least 2 bytes");
+        }
+
+        @Override
+        public String slotName() {
+            return "$p" + slot.index();
+        }
+    }
+
+    record ScratchPtrIndexed(ScratchSlot slot, RegisterId indexReg) implements MemKey {
+        public ScratchPtrIndexed {
+            if (slot == null) throw new IllegalArgumentException("scratch slot must not be null");
+            if (slot.byteSize() < 2) throw new IllegalArgumentException("scratch pointer slot must reserve at least 2 bytes");
+            if (indexReg == null) throw new IllegalArgumentException("index register must not be null");
+        }
+
+        @Override
+        public String slotName() {
+            return "$p" + slot.index() + "," + indexReg.name().toLowerCase();
         }
     }
 }

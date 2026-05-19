@@ -37,6 +37,36 @@ public final class FragmentEdge {
     private final Predicate<MachineState> precondition;
     private final Function<MachineState, MachineState> transition;
     private final MicroOps ops;
+    private final EdgeOrigin origin;
+
+    private static final StackWalker EDGE_ORIGIN_WALKER = StackWalker.getInstance();
+    private static final ThreadLocal<Boolean> CAPTURE_THREAD_ORIGIN = ThreadLocal.withInitial(() -> false);
+    private static final EdgeOrigin UNKNOWN_ORIGIN = new EdgeOrigin("unknown", "unknown", "unknown", -1);
+
+    public record EdgeOrigin(String className, String methodName, String fileName, int lineNumber) {
+        public String sourceFunction() {
+            int lastDot = className.lastIndexOf('.');
+            String simpleClass = lastDot >= 0 ? className.substring(lastDot + 1) : className;
+            return simpleClass + "." + methodName;
+        }
+
+        public String sourceFile() {
+            if (lineNumber > 0) return fileName + ":" + lineNumber;
+            return fileName;
+        }
+    }
+
+    public static boolean isThreadCaptureOriginEnabled() {
+        return Boolean.TRUE.equals(CAPTURE_THREAD_ORIGIN.get());
+    }
+
+    public static void setThreadCaptureOrigin(boolean enabled) {
+        CAPTURE_THREAD_ORIGIN.set(enabled);
+    }
+
+    public static void clearThreadCaptureOrigin() {
+        CAPTURE_THREAD_ORIGIN.remove();
+    }
 
     /**
      * Primary constructor: build an edge from a cost-bearing {@link MicroOps}.
@@ -51,6 +81,7 @@ public final class FragmentEdge {
         this.precondition = precondition;
         this.transition = transition;
         this.ops = ops;
+        this.origin = isThreadCaptureOriginEnabled() ? captureOrigin() : UNKNOWN_ORIGIN;
     }
 
     /**
@@ -80,6 +111,19 @@ public final class FragmentEdge {
     public int bytes()            { return ops.bytes(); }
     public double cycles()        { return ops.cycles(); }
     public CpuClobber clobber()   { return ops.clobber(); }
+    public EdgeOrigin origin()    { return origin; }
+
+    public String identityKey() {
+        return opsToString()
+                + "\u001f" + origin.sourceFunction()
+                + "\u001f" + origin.sourceFile();
+    }
+
+    public String debugSummary() {
+        return "edgeOps=[" + opsToString() + "]"
+                + " | sourceFunction=" + origin.sourceFunction()
+                + " | sourceFile=" + origin.sourceFile();
+    }
 
     /** Compact human-readable description of the emitted micro-ops (used in verbose tracing). */
     public String opsToString() {
@@ -89,5 +133,30 @@ public final class FragmentEdge {
             sb.append(op);
         }
         return sb.toString();
+    }
+
+    private static EdgeOrigin captureOrigin() {
+        return EDGE_ORIGIN_WALKER.walk(frames -> frames
+                .filter(frame -> {
+                    String className = frame.getClassName();
+                    if (className.equals(FragmentEdge.class.getName())) return false;
+                    return className.startsWith("dk.camelot64.kickc.");
+                })
+                .findFirst()
+                .map(frame -> {
+                    String fileName = frame.getFileName();
+                    if (fileName == null || fileName.isBlank()) {
+                        String className = frame.getClassName();
+                        int lastDot = className.lastIndexOf('.');
+                        String simpleClass = lastDot >= 0 ? className.substring(lastDot + 1) : className;
+                        fileName = simpleClass + ".java";
+                    }
+                    return new EdgeOrigin(
+                            frame.getClassName(),
+                            frame.getMethodName(),
+                            fileName,
+                            frame.getLineNumber());
+                })
+                .orElse(UNKNOWN_ORIGIN));
     }
 }

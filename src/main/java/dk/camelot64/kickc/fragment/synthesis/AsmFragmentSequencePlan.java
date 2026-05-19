@@ -24,10 +24,10 @@ record AsmFragmentSequencePlan(MicroOps sequence, Integer scratchBaseAddr) {
 
     String lowerBody(TargetCpu targetCpu) {
         var cpuTarget = CpuTargetRegistry.of(targetCpu);
-        if (scratchBaseAddr == null) {
-            return cpuTarget.lowerAll(sequence).toAsmBody();
-        }
-        ScratchLayout layout = ScratchLayout.fromSequence(sequence, scratchBaseAddr);
+        int scratchTop = scratchBaseAddr == null
+                ? AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP
+                : scratchBaseAddr;
+        ScratchLayout layout = ScratchLayout.fromSolution(sequence, scratchTop);
         return cpuTarget.lowerAll(sequence, layout).toAsmBody();
     }
 

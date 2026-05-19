@@ -1,7 +1,7 @@
 package dk.camelot64.kickc.fragment;
 
-import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
@@ -9,7 +9,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -67,6 +70,60 @@ public class TestFragmentTableGeneratorByteAlu {
     }
 
     @Test
+    public void testPlusOneFromXPrefersIncTransfer() {
+        assertGenerates("vbuaa=vbuxx_plus_1", "inx\ntxa");
+    }
+
+    @Test
+    public void testPlusOneXtoXPrefersInx() {
+        assertGenerates("vbuxx=vbuxx_plus_1", "inx", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testPlusTwoXtoXPrefersDoubleInx() {
+        assertGenerates("vbuxx=vbuxx_plus_2", "inx\ninx", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testPlusTwoYtoYPrefersDoubleIny() {
+        assertGenerates("vbuyy=vbuyy_plus_2", "iny\niny", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testPlusOneXtoYPrefersTransferThenIny() {
+        assertGenerates("vbuyy=vbuxx_plus_1", "txa\ntay\niny", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testPlusOneYtoXPrefersTransferThenInx() {
+        assertGenerates("vbuxx=vbuyy_plus_1", "tya\ntax\ninx", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testPlusOneXtoYVerboseTracingDoesNotFallBack() {
+        ByteArrayOutputStream traceBuffer = new ByteArrayOutputStream();
+        PrintStream previousVerboseOut = FragmentAStarSolver.verboseOut;
+        try {
+            FragmentAStarSolver.verboseOut = new PrintStream(traceBuffer, true, StandardCharsets.US_ASCII);
+            FragmentAStarSolver.resetThreadDiagnostics();
+            AsmFragmentTableGenerator.resetThreadDiagnostics();
+
+            String generated = FragmentTestHelper.generateFromTable("vbuyy=vbuxx_plus_1", TargetCpu.MOS6502);
+
+            assertNotNull(generated, "Table generator returned null for: vbuyy=vbuxx_plus_1");
+            assertEquals("txa\ntay\niny", generated, "Mismatch for: vbuyy=vbuxx_plus_1");
+            assertEquals(0, FragmentAStarSolver.threadTimeoutCount(),
+                    "Verbose tracing caused an avoidable solver timeout:\n"
+                            + traceBuffer.toString(StandardCharsets.US_ASCII));
+            assertEquals(AsmFragmentTableGenerator.GenerationPath.ASTAR,
+                    AsmFragmentTableGenerator.lastGenerationPath(),
+                    "Unexpected generation path for: vbuyy=vbuxx_plus_1");
+        } finally {
+            FragmentAStarSolver.verboseOut = previousVerboseOut;
+        }
+    }
+
+    @Test
     public void testPlusIdxConstX() {
         assertGenerates("vbuaa=vbuaa_plus_pbuc1_derefidx_vbuxx", "clc\nadc {c1},x");
     }
@@ -79,6 +136,15 @@ public class TestFragmentTableGeneratorByteAlu {
     @Test
     public void testPlusIdxZpY() {
         assertGenerates("vbuaa=vbuaa_plus_pbuz1_derefidx_vbuyy", "clc\nadc ({z1}),y");
+    }
+
+    @Test
+    public void testPlusIdxZpYUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=vbuaa_plus_pbuz1_derefidx_vbuyy",
+                "clc\nadc ({z1}),y",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     @Test
@@ -119,8 +185,99 @@ public class TestFragmentTableGeneratorByteAlu {
     }
 
     @Test
+    public void testConstMinusAUsesTwosComplementAddIdentity() {
+        assertGenerates("vbuaa=vbuc1_minus_vbuaa", "eor #$ff\nsec\nadc #{c1}",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMemMinusAUsesTwosComplementAddIdentity() {
+        assertGenerates("vbuaa=vbum1_minus_vbuaa", "eor #$ff\nsec\nadc {m1}",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testXMinusAUsesAStarConflictMinusEdge() {
+        assertGenerates("vbuaa=vbuxx_minus_vbuaa", "sta $ff\ntxa\nsec\nsbc $ff",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testYMinusAUsesAStarConflictMinusEdge() {
+        assertGenerates("vbuaa=vbuyy_minus_vbuaa", "sta $ff\ntya\nsec\nsbc $ff",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testSelfMinusUsesAStarZeroSolve() {
+        assertGenerates("vbuaa=vbuaa_minus_vbuaa", "lda #0",
+                TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
     public void testMinusDerefZp() {
         assertGenerates("vbuaa=vbuaa_minus__deref_pbuz1", "ldy #0\nsec\nsbc ({z1}),y");
+    }
+
+    @Test
+    public void testUnsignedNestedIdxPlusUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuz1_derefidx_vbuyy_plus_pbuz2_derefidx_(pbuz3_derefidx_vbuyy)",
+                "lda ({z1}),y\nsta $ff\nlda ({z3}),y\ntay\nlda ({z2}),y\nclc\nadc $ff",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testDeepUnsignedNestedIdxPlusUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuz1_derefidx_(pbuz2_derefidx_vbuyy)_plus_pbuz3_derefidx_(pbuz4_derefidx_vbuyy)",
+                "lda ({z4}),y\nsta $ff\nlda ({z2}),y\ntay\nlda ({z1}),y\nldy $ff\nclc\nadc ({z3}),y",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testSignedIdxPlusUsesAStarPath() {
+        assertGenerates(
+                "vbsaa=pbsz1_derefidx_vbuyy_plus_pbsz1_derefidx_vbuc1",
+                "lda ({z1}),y\nldy #{c1}\nclc\nadc ({z1}),y",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testSignedIndexedPairPlusUsesAStarPath() {
+        assertGenerates(
+                "vbsaa=pbsc1_derefidx_vbuyy_plus_pbsc2_derefidx_vbuyy",
+                "lda {c1},y\nclc\nadc {c2},y",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMinusOneXtoXPrefersDex() {
+        assertGenerates("vbuxx=vbuxx_minus_1", "dex", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMinusTwoXtoXPrefersDoubleDex() {
+        assertGenerates("vbuxx=vbuxx_minus_2", "dex\ndex", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMinusTwoYtoYPrefersDoubleDey() {
+        assertGenerates("vbuyy=vbuyy_minus_2", "dey\ndey", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMinusOneXtoYPrefersTransferThenDey() {
+        assertGenerates("vbuyy=vbuxx_minus_1", "txa\ntay\ndey", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMinusOneYtoXPrefersTransferThenDex() {
+        assertGenerates("vbuxx=vbuyy_minus_1", "tya\ntax\ndex", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     // --- Band (AND) ---
@@ -132,6 +289,60 @@ public class TestFragmentTableGeneratorByteAlu {
     @Test
     public void testBandMem() {
         assertGenerates("vbuaa=vbuaa_band_vbum1", "and {m1}");
+    }
+
+    @Test
+    public void testNestedIdxBandConstUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuyy)_band_vbuc2",
+                "lda ({z1}),y\ntay\nlda {c1},y\nand #{c2}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testNestedIdxBorAccUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=vbuaa_bor_pbuc1_derefidx_(pbuz1_derefidx_vbuyy)",
+                "sta $ff\nlda ({z1}),y\ntay\nlda {c1},y\nora $ff",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testNestedIdxBorZpLeftUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=vbuz1_bor_pbuc1_derefidx_(pbuz2_derefidx_vbuyy)",
+                "lda ({z2}),y\ntay\nlda {c1},y\nora {z1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testDoubleNestedIdxBorUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=pbuc1_derefidx_(pbuz1_derefidx_vbuc2)_bor_pbuc3_derefidx_(pbuz1_derefidx_vbuc4)",
+                "ldy #{c2}\nlda ({z1}),y\ntay\nlda {c1},y\nsta $ff\nldy #{c4}\nlda ({z1}),y\ntay\nlda {c3},y\nora $ff",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testNestedQDerefBandUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=vbuaa_band__deref_(_deref_qbuc1)",
+                "ldy {c1}\nsty $fe\nldy {c1}+1\nsty $ff\nldy #0\nand ($fe),y",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testNestedQDerefBxorConstUsesAStarPath() {
+        assertGenerates(
+                "vbuaa=_deref_(_deref_qbuc1)_bxor_vbuc2",
+                "ldy {c1}\nsty $fe\nldy {c1}+1\nsty $ff\nldy #0\nlda ($fe),y\neor #{c2}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     @Test
@@ -326,6 +537,19 @@ public class TestFragmentTableGeneratorByteAlu {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGenerates(
+            String signature,
+            String expectedBody,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 }
 

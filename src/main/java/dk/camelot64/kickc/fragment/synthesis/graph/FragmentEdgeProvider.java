@@ -6,8 +6,11 @@ import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
+import dk.camelot64.kickc.fragment.microop.ScratchAllocator;
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 
@@ -21,33 +24,49 @@ import java.util.Map;
  */
 public final class FragmentEdgeProvider {
 
-    private static final dk.camelot64.kickc.fragment.microop.ScratchSlot SCRATCH_TEMP_0 =
-            new dk.camelot64.kickc.fragment.microop.ScratchSlot(0, 1);
-    private static final dk.camelot64.kickc.fragment.microop.ScratchSlot SCRATCH_PTR_0 =
-            new dk.camelot64.kickc.fragment.microop.ScratchSlot(1, 2);
-    private static final dk.camelot64.kickc.fragment.microop.ScratchSlot SCRATCH_SAVED_Y =
-            new dk.camelot64.kickc.fragment.microop.ScratchSlot(2, 1);
-
-    public List<FragmentEdge> outgoing(MachineState state, FragmentGoal goal) {
+    public List<FragmentEdge> outgoing(MachineState state, FragmentGoal goal, ScratchAllocator allocator) {
         Cpu65xx cpu = goal.cpu();
         ResourceSet resources = goal.resources();
         Map<MemKey, Boolean> bindings = goal.bindings();
         boolean isMultiByteAssign = goal.kind() == FragmentGoal.Kind.MULTI_BYTE_ASSIGN;
         boolean allowAlu = goal.kind() == FragmentGoal.Kind.BYTE_ALU;
+        ScratchSlot scratchTemp0 = allocator.alloc1();
+        ScratchSlot scratchSavedY = allocator.alloc1();
+        ScratchSlot scratchPtr0 = allocator.alloc2();
+        ScratchSlot scratchPtr1 = goalNeedsSecondaryScratchPtr(goal.goalState()) ? allocator.alloc2() : null;
 
-        GoalAnalysis analysis = new GoalAnalysis(goal);
+        // Compute producer-request demand flags from unsatisfied sub-terms (state-level).
         final java.util.Set<ValueProducerTable.ProducerRequest> producerRequests =
                 ValueProducerTable.collectRequests(state, goal);
-        final boolean emitResultProducers = ValueProducerTable.shouldEmitResultProducer(producerRequests);
-        final boolean emitShiftProducers = ValueProducerTable.shouldEmitShiftedProducer(producerRequests);
-        final java.util.Set<MemKey> writableBindings =
-                isMultiByteAssign ? goal.goalState().memKeys() : analysis.writableMemBindings;
+        final List<ValueSlot> requestedResults = producerRequests.stream()
+                .filter(req -> req.kind() == ValueProducerTable.ProducerKind.RESULT)
+                .map(ValueProducerTable.ProducerRequest::term)
+                .toList();
+        final EnumSet<AluOp> requestedAluOps = requestedAluOps(requestedResults);
+        final boolean emitResultProducers       = ValueProducerTable.shouldEmitResultProducer(producerRequests);
+        final boolean emitShiftProducers        = ValueProducerTable.shouldEmitShiftedProducer(producerRequests);
+        final boolean emitIndexedLoadProducers  = ValueProducerTable.shouldEmitIndexedLoadProducer(producerRequests);
+        final boolean needsComputedIndex        = ValueProducerTable.shouldEmitComputedIndexProducers(producerRequests);
+
+        // Destination registers: which registers appear as non-Unknown goal slots.
+        MachineState goalState = goal.goalState();
+        final boolean goalNeedsX = !(goalState.get(ResourceNode.X) instanceof ValueSlot.Unknown);
+        final boolean goalNeedsY = !(goalState.get(ResourceNode.Y) instanceof ValueSlot.Unknown);
+        final boolean goalNeedsZ = !(goalState.get(ResourceNode.Z) instanceof ValueSlot.Unknown);
+        final boolean goalNeedsB = !(goalState.get(ResourceNode.B) instanceof ValueSlot.Unknown);
+
+        // Writable memory bindings: all goal destination memory keys.
+        final java.util.Set<MemKey> writableBindings = goalState.memKeys();
+        final List<ScratchSlot> scratchPtrSlots =
+                goalNeedsSecondaryScratchPtr(goalState)
+                        ? List.of(scratchPtr0, scratchPtr1)
+                        : List.of(scratchPtr0);
 
         final MemKey activeGoalKey;
         final ValueSlot activeGoalValue;
         if (isMultiByteAssign) {
-            activeGoalKey = firstUnsatisfiedGoalMemKey(state, goal.goalState());
-            activeGoalValue = activeGoalKey == null ? null : goal.goalState().getMem(activeGoalKey);
+            activeGoalKey = firstUnsatisfiedGoalMemKey(state, goalState);
+            activeGoalValue = activeGoalKey == null ? null : goalState.getMem(activeGoalKey);
         } else {
             activeGoalKey = null;
             activeGoalValue = null;
@@ -56,44 +75,89 @@ public final class FragmentEdgeProvider {
         List<FragmentEdge> out = new ArrayList<>();
 
         if (!isMultiByteAssign) {
-            addTransfer(RegisterId.X, ResourceNode.X, RegisterId.A, ResourceNode.A, cpu, out);
-            addTransfer(RegisterId.Y, ResourceNode.Y, RegisterId.A, ResourceNode.A, cpu, out);
-            if (analysis.goalDestRegisters.contains(ResourceNode.X) || analysis.needsComputedIndex)
-                addTransfer(RegisterId.A, ResourceNode.A, RegisterId.X, ResourceNode.X, cpu, out);
-            if (analysis.goalDestRegisters.contains(ResourceNode.Y) || analysis.needsComputedIndex)
-                addTransfer(RegisterId.A, ResourceNode.A, RegisterId.Y, ResourceNode.Y, cpu, out);
+            if (resources.contains(ResourceNode.X))
+                addTransfer(RegisterId.X, ResourceNode.X, RegisterId.A, ResourceNode.A, cpu, out);
+            if (resources.contains(ResourceNode.Y))
+                addTransfer(RegisterId.Y, ResourceNode.Y, RegisterId.A, ResourceNode.A, cpu, out);
+            boolean preferYComputedIndex = needsComputedIndex
+                    && !goalNeedsX
+                    && !goalNeedsY
+                    && shouldPreferYComputedIndex(state);
+            if (preferYComputedIndex) {
+                if (resources.contains(ResourceNode.Y) && (goalNeedsY || needsComputedIndex))
+                    addTransfer(RegisterId.A, ResourceNode.A, RegisterId.Y, ResourceNode.Y, cpu, out);
+                if (resources.contains(ResourceNode.X) && (goalNeedsX || needsComputedIndex))
+                    addTransfer(RegisterId.A, ResourceNode.A, RegisterId.X, ResourceNode.X, cpu, out);
+            } else {
+                if (resources.contains(ResourceNode.X) && (goalNeedsX || needsComputedIndex))
+                    addTransfer(RegisterId.A, ResourceNode.A, RegisterId.X, ResourceNode.X, cpu, out);
+                if (resources.contains(ResourceNode.Y) && (goalNeedsY || needsComputedIndex))
+                    addTransfer(RegisterId.A, ResourceNode.A, RegisterId.Y, ResourceNode.Y, cpu, out);
+            }
             if (resources.contains(ResourceNode.Z)) {
                 addTransfer(RegisterId.Z, ResourceNode.Z, RegisterId.A, ResourceNode.A, cpu, out);
-                if (analysis.goalDestRegisters.contains(ResourceNode.Z))
+                if (goalNeedsZ)
                     addTransfer(RegisterId.A, ResourceNode.A, RegisterId.Z, ResourceNode.Z, cpu, out);
             }
             if (resources.contains(ResourceNode.B)) {
                 addTransfer(RegisterId.B, ResourceNode.B, RegisterId.A, ResourceNode.A, cpu, out);
-                if (analysis.goalDestRegisters.contains(ResourceNode.B))
+                if (goalNeedsB)
                     addTransfer(RegisterId.A, ResourceNode.A, RegisterId.B, ResourceNode.B, cpu, out);
+            }
+            for (var scratchPtrSlot : scratchPtrSlots) {
+                addScratchIndirectLoadEdge(RegisterId.Y, ResourceNode.Y, scratchPtrSlot, cpu, goalState, out);
+                addScratchIndirectStoreEdge(RegisterId.Y, ResourceNode.Y, scratchPtrSlot, cpu, goalState, out);
             }
         }
 
         if (allowAlu && emitResultProducers) addAslAcc(cpu, out);
+        if (allowAlu && emitResultProducers) {
+            addIncDecAcc(+1, cpu, requestedResults, out);
+            addIncDecAcc(-1, cpu, requestedResults, out);
+            addNegateToAFromA(cpu, goalState, out);
+            if (resources.contains(ResourceNode.X)) addNegateToAFromRegister(ResourceNode.X, RegisterId.X, cpu, goalState, out);
+            if (resources.contains(ResourceNode.Y)) addNegateToAFromRegister(ResourceNode.Y, RegisterId.Y, cpu, goalState, out);
+        }
 
-        if (!isMultiByteAssign && analysis.needsShifts && emitShiftProducers) {
-            MachineState goalState = goal.goalState();
+        if (!isMultiByteAssign && emitShiftProducers) {
             addShiftAcc(ShiftOp.ASL, cpu, goalState, out);
             addShiftAcc(ShiftOp.LSR, cpu, goalState, out);
             addShiftAcc(ShiftOp.ROL, cpu, goalState, out);
             addShiftAcc(ShiftOp.ROR, cpu, goalState, out);
+            addOptimizedAccumulatorShiftMacroEdges(ShiftOp.ASL, cpu, goalState, out);
+            addOptimizedAccumulatorShiftMacroEdges(ShiftOp.LSR, cpu, goalState, out);
         }
 
         if (!isMultiByteAssign && resources.contains(ResourceNode.X) && resources.contains(ResourceNode.Y)) {
-            if (analysis.goalDestRegisters.contains(ResourceNode.Y) || analysis.needsComputedIndex)
-                addScratchTransferMacroEdge(ResourceNode.X, ResourceNode.Y, RegisterId.X, RegisterId.Y, cpu, out);
-            if (analysis.goalDestRegisters.contains(ResourceNode.X) || analysis.needsComputedIndex)
-                addScratchTransferMacroEdge(ResourceNode.Y, ResourceNode.X, RegisterId.Y, RegisterId.X, cpu, out);
+            if (goalNeedsY || needsComputedIndex)
+                addScratchTransferMacroEdge(ResourceNode.X, ResourceNode.Y, RegisterId.X, RegisterId.Y, scratchTemp0, cpu, out);
+            if (goalNeedsX || needsComputedIndex)
+                addScratchTransferMacroEdge(ResourceNode.Y, ResourceNode.X, RegisterId.Y, RegisterId.X, scratchTemp0, cpu, out);
         }
 
         if (allowAlu && emitResultProducers) {
-            if (resources.contains(ResourceNode.X)) addScratchRegisterAluMacroEdges(ResourceNode.X, RegisterId.X, cpu, out);
-            if (resources.contains(ResourceNode.Y)) addScratchRegisterAluMacroEdges(ResourceNode.Y, RegisterId.Y, cpu, out);
+            if (resources.contains(ResourceNode.X)) addScratchRegisterAluMacroEdges(ResourceNode.X, RegisterId.X, requestedAluOps, scratchTemp0, cpu, out);
+            if (resources.contains(ResourceNode.Y)) addScratchRegisterAluMacroEdges(ResourceNode.Y, RegisterId.Y, requestedAluOps, scratchTemp0, cpu, out);
+            if (requestedAluOps.contains(AluOp.MINUS)) {
+                if (resources.contains(ResourceNode.X)) addAConflictMinusRegisterMacroEdge(ResourceNode.X, RegisterId.X, scratchTemp0, cpu, goalState, out);
+                if (resources.contains(ResourceNode.Y)) addAConflictMinusRegisterMacroEdge(ResourceNode.Y, RegisterId.Y, scratchTemp0, cpu, goalState, out);
+            }
+        }
+
+        ValueProducerTable.emitLiteralConstProducers(
+                producerRequests,
+                resources,
+                cpu,
+                goalState,
+                allowAlu && emitResultProducers,
+                out);
+
+        if (allowAlu && emitResultProducers) {
+            ValueProducerTable.emitRegisterIncDecPrimitiveProducers(
+                    producerRequests,
+                    resources,
+                    cpu,
+                    out);
         }
 
         for (Map.Entry<MemKey, Boolean> entry : bindings.entrySet()) {
@@ -104,9 +168,10 @@ public final class FragmentEdgeProvider {
             boolean isWritable = writableBindings.contains(memKey);
             boolean emitBindingProducer = ValueProducerTable.shouldEmitBindingProducer(memKey, isWritable, producerRequests);
             if (memKey instanceof MemKey.BindingOff byteOffsetBinding) {
-                boolean goalRequiresZero = new ValueSlot.Binding("0").equals(goal.goalState().getMem(byteOffsetBinding));
+                boolean goalRequiresZero = new ValueSlot.Binding("0").equals(goalState.getMem(byteOffsetBinding));
                 if (!emitBindingProducer) continue;
-                addByteOffsetEdges(byteOffsetBinding, isZp, resources, cpu, isWritable, goalRequiresZero, isMultiByteAssign, out);
+                addByteOffsetEdges(byteOffsetBinding, isZp, resources, cpu, isWritable, goalRequiresZero,
+                        isMultiByteAssign, allowAlu && emitResultProducers, requestedAluOps, out);
                 continue;
             }
 
@@ -125,36 +190,43 @@ public final class FragmentEdgeProvider {
                 if (!isMultiByteAssign && resources.contains(ResourceNode.Z))
                     addLoadImm(RegisterId.Z, ResourceNode.Z, bindingKey, cpu, out);
                 if (allowAlu && emitResultProducers) {
-                    addAluImm("adc", AluOp.PLUS, bindingKey, cpu, out);
-                    addAluImm("sbc", AluOp.MINUS, bindingKey, cpu, out);
-                    addAluImm("and", AluOp.AND, bindingKey, cpu, out);
-                    addAluImm("ora", AluOp.OR, bindingKey, cpu, out);
-                    addAluImm("eor", AluOp.XOR, bindingKey, cpu, out);
-                    if (!isMultiByteAssign && analysis.needsIndexedLoads)
+                    if (requestedAluOps.contains(AluOp.MINUS)) addMinusAFromConstMacroEdge(bindingKey, cpu, goalState, out);
+                    if (requestedAluOps.contains(AluOp.PLUS)) addAluImm("adc", AluOp.PLUS, bindingKey, cpu, out);
+                    if (requestedAluOps.contains(AluOp.MINUS)) addAluImm("sbc", AluOp.MINUS, bindingKey, cpu, out);
+                    if (requestedAluOps.contains(AluOp.AND)) addAluImm("and", AluOp.AND, bindingKey, cpu, out);
+                    if (requestedAluOps.contains(AluOp.OR)) addAluImm("ora", AluOp.OR, bindingKey, cpu, out);
+                    if (requestedAluOps.contains(AluOp.XOR)) addAluImm("eor", AluOp.XOR, bindingKey, cpu, out);
+                    if (!isMultiByteAssign && emitIndexedLoadProducers)
                         ValueProducerTable.emitIndexedAluProducers(
                                 bindingKey,
                                 true,
                                 false,
                                 resources,
                                 cpu,
-                                goal.goalState(),
-                                SCRATCH_TEMP_0,
-                                SCRATCH_PTR_0,
-                                SCRATCH_SAVED_Y,
+                                goalState,
+                                scratchTemp0,
+                                scratchPtr0,
+                                scratchSavedY,
                                 out);
                 }
-                if (!isMultiByteAssign && analysis.needsIndexedLoads)
+                if (!isMultiByteAssign && emitIndexedLoadProducers)
                     ValueProducerTable.emitIndexedLoadProducers(
                             bindingKey,
                             true,
                             false,
                             resources,
                             cpu,
-                            goal.goalState(),
-                            SCRATCH_TEMP_0,
-                            SCRATCH_PTR_0,
-                            SCRATCH_SAVED_Y,
+                            goalState,
+                            scratchTemp0,
+                            scratchPtr0,
+                            scratchSavedY,
                             out);
+                if (!isMultiByteAssign) {
+                    for (var scratchPtrSlot : scratchPtrSlots) {
+                        addScratchPtrBuildEdges(bindingKey, false, resources, cpu, goalState, scratchPtrSlot, out);
+                        addNestedQConstScratchPtrBuildEdges(bindingKey, resources, cpu, goalState, scratchPtrSlot, out);
+                    }
+                }
             } else {
                 if (!emitBindingProducer) continue;
                 addLoadMem(RegisterId.A, ResourceNode.A, bindingKey, isZp, cpu, out);
@@ -172,50 +244,112 @@ public final class FragmentEdgeProvider {
                         addStoreMem(RegisterId.Y, ResourceNode.Y, bindingKey, isZp, cpu, out);
                     if (!isMultiByteAssign && resources.contains(ResourceNode.Z))
                         addStoreMem(RegisterId.Z, ResourceNode.Z, bindingKey, isZp, cpu, out);
-                    if (new ValueSlot.Binding("0").equals(goal.goalState().getMem(bindingKey)))
+                    if (new ValueSlot.Binding("0").equals(goalState.getMem(bindingKey)))
                         addStoreZeroMem(bindingKey, isZp, cpu, out);
+                    // In-place memory inc/dec edges: "inc {m}" / "dec {m}".
+                    // Only emitted for writable destinations within ALU goals so the
+                    // solver can discover optimal patterns like "stx {m1}; inc {m1}"
+                    // for cross-register-to-memory increment without a load-alu-store round-trip.
+                    if (!isMultiByteAssign && allowAlu && emitResultProducers) {
+                        addIncDecMem(+1, bindingKey, isZp, cpu, requestedResults, out);
+                        addIncDecMem(-1, bindingKey, isZp, cpu, requestedResults, out);
+                    }
                 }
                 if (allowAlu && emitResultProducers) {
-                    addAluMem("adc", AluOp.PLUS, bindingKey, isZp, cpu, out);
-                    addAluMem("sbc", AluOp.MINUS, bindingKey, isZp, cpu, out);
-                    addAluMem("and", AluOp.AND, bindingKey, isZp, cpu, out);
-                    addAluMem("ora", AluOp.OR, bindingKey, isZp, cpu, out);
-                    addAluMem("eor", AluOp.XOR, bindingKey, isZp, cpu, out);
-                    if (!isMultiByteAssign && analysis.needsIndexedLoads)
+                    if (requestedAluOps.contains(AluOp.MINUS)) addMinusAFromMemMacroEdge(bindingKey, isZp, cpu, goalState, out);
+                    if (requestedAluOps.contains(AluOp.PLUS)) addAluMem("adc", AluOp.PLUS, bindingKey, isZp, cpu, out);
+                    if (requestedAluOps.contains(AluOp.MINUS)) addAluMem("sbc", AluOp.MINUS, bindingKey, isZp, cpu, out);
+                    if (requestedAluOps.contains(AluOp.AND)) addAluMem("and", AluOp.AND, bindingKey, isZp, cpu, out);
+                    if (requestedAluOps.contains(AluOp.OR)) addAluMem("ora", AluOp.OR, bindingKey, isZp, cpu, out);
+                    if (requestedAluOps.contains(AluOp.XOR)) addAluMem("eor", AluOp.XOR, bindingKey, isZp, cpu, out);
+                    if (!isMultiByteAssign && emitIndexedLoadProducers)
                         ValueProducerTable.emitIndexedAluProducers(
                                 bindingKey,
                                 false,
                                 isZp,
                                 resources,
                                 cpu,
-                                goal.goalState(),
-                                SCRATCH_TEMP_0,
-                                SCRATCH_PTR_0,
-                                SCRATCH_SAVED_Y,
+                                goalState,
+                                scratchTemp0,
+                                scratchPtr0,
+                                scratchSavedY,
                                 out);
                 }
-                if (!isMultiByteAssign && analysis.needsShifts) {
-                    addShiftMem(ShiftOp.ASL, bindingKey, isZp, cpu, goal.goalState(), out);
-                    addShiftMem(ShiftOp.LSR, bindingKey, isZp, cpu, goal.goalState(), out);
-                    addShiftMem(ShiftOp.ROL, bindingKey, isZp, cpu, goal.goalState(), out);
-                    addShiftMem(ShiftOp.ROR, bindingKey, isZp, cpu, goal.goalState(), out);
+                if (!isMultiByteAssign && emitShiftProducers) {
+                    addShiftMem(ShiftOp.ASL, bindingKey, isZp, cpu, goalState, out);
+                    addShiftMem(ShiftOp.LSR, bindingKey, isZp, cpu, goalState, out);
+                    addShiftMem(ShiftOp.ROL, bindingKey, isZp, cpu, goalState, out);
+                    addShiftMem(ShiftOp.ROR, bindingKey, isZp, cpu, goalState, out);
                 }
-                if (!isMultiByteAssign && analysis.needsIndexedLoads)
+                if (!isMultiByteAssign && emitIndexedLoadProducers)
                     ValueProducerTable.emitIndexedLoadProducers(
                             bindingKey,
                             false,
                             isZp,
                             resources,
                             cpu,
-                            goal.goalState(),
-                            SCRATCH_TEMP_0,
-                            SCRATCH_PTR_0,
-                            SCRATCH_SAVED_Y,
+                            goalState,
+                            scratchTemp0,
+                            scratchPtr0,
+                            scratchSavedY,
                             out);
+                if (!isMultiByteAssign) {
+                    for (var scratchPtrSlot : scratchPtrSlots) {
+                        addScratchPtrBuildEdges(bindingKey, isZp, resources, cpu, goalState, scratchPtrSlot, out);
+                        if (isZp) {
+                            addNestedQScratchPtrBuildEdges(bindingKey, cpu, goalState, scratchPtrSlot, out);
+                        }
+                    }
+                }
             }
         }
 
         return out;
+    }
+
+    private static boolean goalNeedsSecondaryScratchPtr(MachineState goalState) {
+        for (MemKey key : goalState.memKeys()) {
+            if (!(key instanceof MemKey.ScratchPtrIndexed)) continue;
+            ValueSlot goalValue = goalState.getMem(key);
+            if (goalValue instanceof ValueSlot.StoredIndexed si
+                    && containsByteOfPointerIndexedLoad(si.value())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean containsByteOfPointerIndexedLoad(ValueSlot value) {
+        if (value instanceof ValueSlot.IndexedLoad il) {
+            if (isByteOfPointerWord(il.ptr())) return true;
+            return containsByteOfPointerIndexedLoad(il.ptr()) || containsByteOfPointerIndexedLoad(il.idx());
+        }
+        if (value instanceof ValueSlot.Result r)
+            return containsByteOfPointerIndexedLoad(r.left()) || containsByteOfPointerIndexedLoad(r.right());
+        if (value instanceof ValueSlot.Shifted s)
+            return containsByteOfPointerIndexedLoad(s.operand());
+        if (value instanceof ValueSlot.WordValue w)
+            return containsByteOfPointerIndexedLoad(w.lo()) || containsByteOfPointerIndexedLoad(w.hi());
+        if (value instanceof ValueSlot.CompareResult c)
+            return containsByteOfPointerIndexedLoad(c.left()) || containsByteOfPointerIndexedLoad(c.right());
+        if (value instanceof ValueSlot.StoredIndexed si)
+            return containsByteOfPointerIndexedLoad(si.ptr())
+                    || containsByteOfPointerIndexedLoad(si.idx())
+                    || containsByteOfPointerIndexedLoad(si.value());
+        if (value instanceof ValueSlot.ByteOf bo)
+            return containsByteOfPointerIndexedLoad(bo.operand());
+        return false;
+    }
+
+    private static boolean isByteOfPointerWord(ValueSlot value) {
+        if (!(value instanceof ValueSlot.WordValue word)) return false;
+        return isBindingByte(word.lo(), 0) && isBindingByte(word.hi(), 1);
+    }
+
+    private static boolean isBindingByte(ValueSlot value, int byteIndex) {
+        return value instanceof ValueSlot.ByteOf bo
+                && bo.byteIndex() == byteIndex
+                && bo.operand() instanceof ValueSlot.Binding;
     }
 
     private static void addAslAcc(Cpu65xx cpu, List<FragmentEdge> out) {
@@ -227,6 +361,67 @@ public final class FragmentEdgeProvider {
                         new ValueSlot.Result(AluOp.PLUS, s.get(ResourceNode.A), s.get(ResourceNode.A)))
                        .withCarry(CarryState.UNKNOWN),
                 microOp, cpu));
+    }
+
+    private static void addIncDecAcc(int signedDelta, Cpu65xx cpu, List<ValueSlot> requestedResults, List<FragmentEdge> out) {
+        if (requestedResults.isEmpty()) return;
+        MicroOp microOp = signedDelta > 0 ? new MicroOp.Inc(Addr.acc()) : new MicroOp.Dec(Addr.acc());
+        if (microOp.info(cpu) == null) return;
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    if (aVal instanceof ValueSlot.Unknown) return false;
+                    for (ValueSlot result : requestedResults) {
+                        java.util.OptionalInt remaining = ValueSlotAlgebra.remainingDeltaTo(aVal, result);
+                        if (remaining.isPresent() && remaining.getAsInt() == signedDelta) return true;
+                    }
+                    return false;
+                },
+                s -> s.withRegister(ResourceNode.A, ValueSlotAlgebra.applyDelta(s.get(ResourceNode.A), signedDelta))
+                        .withCarry(CarryState.UNKNOWN),
+                microOp, cpu));
+    }
+
+    private static void addNegateToAFromA(Cpu65xx cpu, MachineState goalState, List<FragmentEdge> out) {
+        MicroOp eorFF = new MicroOp.Eor(Addr.imm("#$ff"));
+        MicroOp clc = new MicroOp.Clc();
+        MicroOp adcOne = new MicroOp.Adc(Addr.imm("#$01"));
+        if (eorFF.info(cpu) == null || clc.info(cpu) == null || adcOne.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    return !(aVal instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(new ValueSlot.Result(AluOp.MINUS, new ValueSlot.Const(0), aVal));
+                },
+                s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.Result(AluOp.MINUS, new ValueSlot.Const(0), s.get(ResourceNode.A)))
+                        .withCarry(CarryState.UNKNOWN),
+                MicroOps.of(cpu, eorFF, clc, adcOne)));
+    }
+
+    private static void addNegateToAFromRegister(
+            ResourceNode srcNode,
+            RegisterId srcReg,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        MicroOp decReg = new MicroOp.DecReg(srcReg);
+        MicroOp transfer = new MicroOp.Transfer(srcReg, RegisterId.A);
+        MicroOp eorFF = new MicroOp.Eor(Addr.imm("#$ff"));
+        if (decReg.info(cpu) == null || transfer.info(cpu) == null || eorFF.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot srcVal = s.get(srcNode);
+                    return !(srcVal instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(new ValueSlot.Result(AluOp.MINUS, new ValueSlot.Const(0), srcVal));
+                },
+                s -> s.withRegister(srcNode, ValueSlotAlgebra.applyDelta(s.get(srcNode), -1))
+                        .withRegister(ResourceNode.A,
+                                new ValueSlot.Result(AluOp.MINUS, new ValueSlot.Const(0), s.get(srcNode)))
+                        .withCarry(CarryState.UNKNOWN),
+                MicroOps.of(cpu, decReg, transfer, eorFF)));
     }
 
     private static void addTransfer(
@@ -242,6 +437,18 @@ public final class FragmentEdgeProvider {
     }
 
     /**
+     * Prefer keeping a computed nested index in Y when the accumulator currently holds a value
+     * loaded via the live Y index and the solver only needs an index register for a later step.
+     */
+    private static boolean shouldPreferYComputedIndex(MachineState state) {
+        ValueSlot aVal = state.get(ResourceNode.A);
+        ValueSlot yVal = state.get(ResourceNode.Y);
+        return aVal instanceof ValueSlot.IndexedLoad indexedLoad
+                && !(yVal instanceof ValueSlot.Unknown)
+                && indexedLoad.idx().equals(yVal);
+    }
+
+    /**
      * Macro-edge: scratch transfer between index registers via one scratch slot.
      *
      * <p>Invariance: the store is dead without the matching load and vice versa,
@@ -250,9 +457,10 @@ public final class FragmentEdgeProvider {
     private static void addScratchTransferMacroEdge(
             ResourceNode srcNode, ResourceNode dstNode,
             RegisterId srcReg, RegisterId dstReg,
+            ScratchSlot scratchSlot,
             Cpu65xx cpu, List<FragmentEdge> out) {
-        MicroOp storeOp = new MicroOp.Store(srcReg, new Addr.ZpScratch(SCRATCH_TEMP_0));
-        MicroOp loadOp  = new MicroOp.Load(dstReg, new Addr.ZpScratch(SCRATCH_TEMP_0));
+        MicroOp storeOp = new MicroOp.Store(srcReg, new Addr.ZpScratch(scratchSlot));
+        MicroOp loadOp  = new MicroOp.Load(dstReg, new Addr.ZpScratch(scratchSlot));
         if (storeOp.info(cpu) == null || loadOp.info(cpu) == null) return;
         out.add(new FragmentEdge(
                 s -> !(s.get(srcNode) instanceof ValueSlot.Unknown),
@@ -334,6 +542,8 @@ public final class FragmentEdgeProvider {
             boolean writable,
             boolean goalRequiresZero,
             boolean accumulatorOnly,
+            boolean allowAlu,
+            EnumSet<AluOp> requestedAluOps,
             List<FragmentEdge> out) {
         if (isConstantBinding(binding.name())) {
             addLoadImmOffset(RegisterId.A, ResourceNode.A, binding.name(), binding.offset(), cpu, out);
@@ -343,6 +553,13 @@ public final class FragmentEdgeProvider {
                 addLoadImmOffset(RegisterId.Y, ResourceNode.Y, binding.name(), binding.offset(), cpu, out);
             if (!accumulatorOnly && resources.contains(ResourceNode.Z))
                 addLoadImmOffset(RegisterId.Z, ResourceNode.Z, binding.name(), binding.offset(), cpu, out);
+            if (allowAlu) {
+                if (requestedAluOps.contains(AluOp.PLUS)) addAluImmOffset(AluOp.PLUS, binding.name(), binding.offset(), cpu, out);
+                if (requestedAluOps.contains(AluOp.MINUS)) addAluImmOffset(AluOp.MINUS, binding.name(), binding.offset(), cpu, out);
+                if (requestedAluOps.contains(AluOp.AND)) addAluImmOffset(AluOp.AND, binding.name(), binding.offset(), cpu, out);
+                if (requestedAluOps.contains(AluOp.OR)) addAluImmOffset(AluOp.OR, binding.name(), binding.offset(), cpu, out);
+                if (requestedAluOps.contains(AluOp.XOR)) addAluImmOffset(AluOp.XOR, binding.name(), binding.offset(), cpu, out);
+            }
             return;
         }
 
@@ -364,6 +581,13 @@ public final class FragmentEdgeProvider {
             if (goalRequiresZero) {
                 addStoreZeroMemOffset(binding.name(), binding.offset(), isZp, cpu, out);
             }
+        }
+        if (allowAlu) {
+            if (requestedAluOps.contains(AluOp.PLUS)) addAluMemOffset(AluOp.PLUS, binding.name(), binding.offset(), isZp, cpu, out);
+            if (requestedAluOps.contains(AluOp.MINUS)) addAluMemOffset(AluOp.MINUS, binding.name(), binding.offset(), isZp, cpu, out);
+            if (requestedAluOps.contains(AluOp.AND)) addAluMemOffset(AluOp.AND, binding.name(), binding.offset(), isZp, cpu, out);
+            if (requestedAluOps.contains(AluOp.OR)) addAluMemOffset(AluOp.OR, binding.name(), binding.offset(), isZp, cpu, out);
+            if (requestedAluOps.contains(AluOp.XOR)) addAluMemOffset(AluOp.XOR, binding.name(), binding.offset(), isZp, cpu, out);
         }
     }
 
@@ -425,6 +649,358 @@ public final class FragmentEdgeProvider {
     }
 
     // ======================================================================
+    // In-place memory inc/dec edges
+    // ======================================================================
+
+    /**
+     * In-place memory increment/decrement edge: {@code inc {m}} or {@code dec {m}}.
+     *
+     * <p>This edge modifies M[binding] in place by {@code signedDelta} (+1 or -1),
+     * emitting the native 6502 {@code inc}/{@code dec} instruction.  It is only
+     * emitted inside the {@code isWritable} block so it is never applied to source
+     * bindings that must not be side-effected.
+     *
+     * <p>With this edge the A* solver can discover short patterns such as
+     * <ul>
+     *   <li>{@code inc {m1}} for {@code vbum1 = _inc_vbum1} (self-increment)</li>
+     *   <li>{@code stx {m1}; inc {m1}} for {@code vbum1 = _inc_vbuxx} (cross-register)</li>
+     * </ul>
+     * without a load-ALU-store round-trip.
+     *
+     * @param signedDelta +1 for increment, -1 for decrement
+     * @param memKey      the writable memory binding (e.g. {@code MemKey.Binding("m1")})
+     * @param zp          {@code true} if the binding is in zero page
+     * @param requestedResults the list of currently unsatisfied {@link ValueSlot.Result} goal terms
+     */
+    private static void addIncDecMem(
+            int signedDelta,
+            MemKey.Binding memKey, boolean zp,
+            Cpu65xx cpu,
+            List<ValueSlot> requestedResults,
+            List<FragmentEdge> out) {
+        if (requestedResults.isEmpty()) return;
+        String name = memKey.name();
+        Addr addr = zp ? Addr.zp(name) : Addr.abs(name);
+        MicroOp microOp = signedDelta > 0 ? new MicroOp.Inc(addr) : new MicroOp.Dec(addr);
+        if (microOp.info(cpu) == null) return;
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot memVal = s.getMem(memKey);
+                    if (memVal instanceof ValueSlot.Unknown) return false;
+                    for (ValueSlot result : requestedResults) {
+                        java.util.OptionalInt remaining = ValueSlotAlgebra.remainingDeltaTo(memVal, result);
+                        if (remaining.isPresent() && remaining.getAsInt() == signedDelta) return true;
+                    }
+                    return false;
+                },
+                s -> s.withMem(memKey, ValueSlotAlgebra.applyDelta(s.getMem(memKey), signedDelta)),
+                microOp, cpu));
+    }
+
+    private static void addScratchPtrBuildEdges(
+            MemKey.Binding bindingKey,
+            boolean zp,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        ValueSlot ptrWord = pointerWordValue(bindingKey);
+        if (!goalState.containsSubterm(ptrWord)) return;
+
+        addScratchPtrBuildEdge(bindingKey, zp, ResourceNode.A, RegisterId.A, cpu, goalState, scratchPtr, out);
+        addScratchPtrBuildEdgePreserveA(bindingKey, zp, cpu, goalState, scratchPtr, out);
+        if (resources.contains(ResourceNode.X)) {
+            addScratchPtrBuildEdge(bindingKey, zp, ResourceNode.X, RegisterId.X, cpu, goalState, scratchPtr, out);
+        }
+        if (resources.contains(ResourceNode.Y)) {
+            addScratchPtrBuildEdge(bindingKey, zp, ResourceNode.Y, RegisterId.Y, cpu, goalState, scratchPtr, out);
+        }
+        if (resources.contains(ResourceNode.Z)) {
+            addScratchPtrBuildEdge(bindingKey, zp, ResourceNode.Z, RegisterId.Z, cpu, goalState, scratchPtr, out);
+        }
+    }
+
+    private static void addNestedQConstScratchPtrBuildEdges(
+            MemKey.Binding bindingKey,
+            ResourceSet resources,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        ValueSlot ptrWord = qPointerWordValue(bindingKey);
+        if (!goalState.containsSubterm(ptrWord)) return;
+
+        addNestedQConstScratchPtrBuildEdge(bindingKey, ResourceNode.A, RegisterId.A, cpu, goalState, scratchPtr, out);
+        addNestedQConstScratchPtrBuildEdgePreserveA(bindingKey, cpu, goalState, scratchPtr, out);
+        if (resources.contains(ResourceNode.X)) {
+            addNestedQConstScratchPtrBuildEdge(bindingKey, ResourceNode.X, RegisterId.X, cpu, goalState, scratchPtr, out);
+        }
+        if (resources.contains(ResourceNode.Y)) {
+            addNestedQConstScratchPtrBuildEdge(bindingKey, ResourceNode.Y, RegisterId.Y, cpu, goalState, scratchPtr, out);
+        }
+        if (resources.contains(ResourceNode.Z)) {
+            addNestedQConstScratchPtrBuildEdge(bindingKey, ResourceNode.Z, RegisterId.Z, cpu, goalState, scratchPtr, out);
+        }
+    }
+
+    private static void addNestedQConstScratchPtrBuildEdge(
+            MemKey.Binding bindingKey,
+            ResourceNode carrierNode,
+            RegisterId carrierReg,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        ValueSlot ptrWord = qPointerWordValue(bindingKey);
+        Addr loAddr = Addr.abs(bindingKey.name());
+        Addr hiAddr = Addr.absOff(bindingKey.name(), 1);
+        MicroOp loadLo = new MicroOp.Load(carrierReg, loAddr);
+        MicroOp storeLo = new MicroOp.Store(carrierReg, new Addr.ZpScratch(scratchPtr));
+        MicroOp loadHi = new MicroOp.Load(carrierReg, hiAddr);
+        MicroOp storeHi = new MicroOp.Store(carrierReg, new Addr.ZpScratchOff(scratchPtr, 1));
+        if (loadLo.info(cpu) == null || storeLo.info(cpu) == null || loadHi.info(cpu) == null || storeHi.info(cpu) == null) return;
+
+        ValueSlot hiByte = new ValueSlot.IndexedLoad(new ValueSlot.Binding(bindingKey.name()), new ValueSlot.Const(1));
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        out.add(new FragmentEdge(
+                s -> !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                        && goalState.containsSubterm(ptrWord),
+                s -> s.withMem(scratchPtrKey, ptrWord)
+                        .withRegister(carrierNode, hiByte),
+                MicroOps.of(cpu, loadLo, storeLo, loadHi, storeHi)));
+    }
+
+    private static void addNestedQScratchPtrBuildEdges(
+            MemKey.Binding bindingKey,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        ValueSlot ptrWord = qPointerWordValue(bindingKey);
+        if (!goalState.containsSubterm(ptrWord)) return;
+
+        MicroOp loadYOne = new MicroOp.LoadImm(RegisterId.Y, "#1");
+        MicroOp loadHi = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(bindingKey.name()));
+        MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+        MicroOp decY = new MicroOp.DecReg(RegisterId.Y);
+        MicroOp loadLo = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(bindingKey.name()));
+        MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+        if (loadYOne.info(cpu) == null || loadHi.info(cpu) == null || storeHi.info(cpu) == null
+                || decY.info(cpu) == null || loadLo.info(cpu) == null || storeLo.info(cpu) == null) return;
+
+        ValueSlot loByte = new ValueSlot.IndexedLoad(new ValueSlot.Binding(bindingKey.name()), new ValueSlot.Const(0));
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        out.add(new FragmentEdge(
+                s -> !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                        && goalState.containsSubterm(ptrWord),
+                s -> s.withMem(scratchPtrKey, ptrWord)
+                        .withRegister(ResourceNode.Y, new ValueSlot.Const(0))
+                        .withRegister(ResourceNode.A, loByte),
+                MicroOps.of(cpu, loadYOne, loadHi, storeHi, decY, loadLo, storeLo)));
+
+        addNestedQScratchPtrBuildEdgePreserveA(bindingKey, cpu, goalState, scratchPtr, out);
+    }
+
+    private static void addScratchPtrBuildEdge(
+            MemKey.Binding bindingKey,
+            boolean zp,
+            ResourceNode carrierNode,
+            RegisterId carrierReg,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        Addr loAddr = pointerByteAddr(bindingKey.name(), zp, 0);
+        Addr hiAddr = pointerByteAddr(bindingKey.name(), zp, 1);
+        MicroOp loadLo = new MicroOp.Load(carrierReg, loAddr);
+        MicroOp storeLo = new MicroOp.Store(carrierReg, new Addr.ZpScratch(scratchPtr));
+        MicroOp loadHi = new MicroOp.Load(carrierReg, hiAddr);
+        MicroOp storeHi = new MicroOp.Store(carrierReg, new Addr.ZpScratchOff(scratchPtr, 1));
+        if (loadLo.info(cpu) == null || storeLo.info(cpu) == null || loadHi.info(cpu) == null || storeHi.info(cpu) == null) return;
+
+        ValueSlot ptrWord = pointerWordValue(bindingKey);
+        ValueSlot hiByte = new ValueSlot.ByteOf(new ValueSlot.Binding(bindingKey.name()), 1);
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+
+        out.add(new FragmentEdge(
+                s -> !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                        && goalState.containsSubterm(ptrWord),
+                s -> s.withMem(scratchPtrKey, ptrWord)
+                        .withRegister(carrierNode, hiByte),
+                MicroOps.of(cpu, loadLo, storeLo, loadHi, storeHi)));
+    }
+
+    private static void addScratchPtrBuildEdgePreserveA(
+            MemKey.Binding bindingKey,
+            boolean zp,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        Addr loAddr = pointerByteAddr(bindingKey.name(), zp, 0);
+        Addr hiAddr = pointerByteAddr(bindingKey.name(), zp, 1);
+        MicroOp pushA = new MicroOp.Push(RegisterId.A);
+        MicroOp loadLo = new MicroOp.Load(RegisterId.A, loAddr);
+        MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+        MicroOp loadHi = new MicroOp.Load(RegisterId.A, hiAddr);
+        MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+        MicroOp pullA = new MicroOp.Pull(RegisterId.A);
+        if (pushA.info(cpu) == null || loadLo.info(cpu) == null || storeLo.info(cpu) == null
+                || loadHi.info(cpu) == null || storeHi.info(cpu) == null || pullA.info(cpu) == null) return;
+
+        ValueSlot ptrWord = pointerWordValue(bindingKey);
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    return !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                            && !(aVal instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(ptrWord)
+                            && goalState.containsSubterm(aVal);
+                },
+                s -> s.withMem(scratchPtrKey, ptrWord)
+                        .withRegister(ResourceNode.A, s.get(ResourceNode.A)),
+                MicroOps.of(cpu, pushA, loadLo, storeLo, loadHi, storeHi, pullA)));
+    }
+
+    private static void addNestedQConstScratchPtrBuildEdgePreserveA(
+            MemKey.Binding bindingKey,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        ValueSlot ptrWord = qPointerWordValue(bindingKey);
+        MicroOp pushA = new MicroOp.Push(RegisterId.A);
+        MicroOp loadLo = new MicroOp.Load(RegisterId.A, Addr.abs(bindingKey.name()));
+        MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+        MicroOp loadHi = new MicroOp.Load(RegisterId.A, Addr.absOff(bindingKey.name(), 1));
+        MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+        MicroOp pullA = new MicroOp.Pull(RegisterId.A);
+        if (pushA.info(cpu) == null || loadLo.info(cpu) == null || storeLo.info(cpu) == null
+                || loadHi.info(cpu) == null || storeHi.info(cpu) == null || pullA.info(cpu) == null) return;
+
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    return !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                            && !(aVal instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(ptrWord)
+                            && goalState.containsSubterm(aVal);
+                },
+                s -> s.withMem(scratchPtrKey, ptrWord)
+                        .withRegister(ResourceNode.A, s.get(ResourceNode.A)),
+                MicroOps.of(cpu, pushA, loadLo, storeLo, loadHi, storeHi, pullA)));
+    }
+
+    private static void addNestedQScratchPtrBuildEdgePreserveA(
+            MemKey.Binding bindingKey,
+            Cpu65xx cpu,
+            MachineState goalState,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        ValueSlot ptrWord = qPointerWordValue(bindingKey);
+        MicroOp pushA = new MicroOp.Push(RegisterId.A);
+        MicroOp loadYOne = new MicroOp.LoadImm(RegisterId.Y, "#1");
+        MicroOp loadHi = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(bindingKey.name()));
+        MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+        MicroOp decY = new MicroOp.DecReg(RegisterId.Y);
+        MicroOp loadLo = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(bindingKey.name()));
+        MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+        MicroOp pullA = new MicroOp.Pull(RegisterId.A);
+        if (pushA.info(cpu) == null || loadYOne.info(cpu) == null || loadHi.info(cpu) == null
+                || storeHi.info(cpu) == null || decY.info(cpu) == null || loadLo.info(cpu) == null
+                || storeLo.info(cpu) == null || pullA.info(cpu) == null) return;
+
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    return !(s.getMem(bindingKey) instanceof ValueSlot.Unknown)
+                            && !(aVal instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(ptrWord)
+                            && goalState.containsSubterm(aVal);
+                },
+                s -> s.withMem(scratchPtrKey, ptrWord)
+                        .withRegister(ResourceNode.Y, new ValueSlot.Const(0))
+                        .withRegister(ResourceNode.A, s.get(ResourceNode.A)),
+                MicroOps.of(cpu, pushA, loadYOne, loadHi, storeHi, decY, loadLo, storeLo, pullA)));
+    }
+
+    private static void addScratchIndirectStoreEdge(
+            RegisterId indexReg,
+            ResourceNode indexNode,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        MemKey.ScratchPtrIndexed storeKey = new MemKey.ScratchPtrIndexed(scratchPtr, indexReg);
+        ValueSlot goalStore = goalState.getMem(storeKey);
+        if (goalStore instanceof ValueSlot.Unknown) return;
+
+        MicroOp storeOp = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(scratchPtr, indexReg));
+        if (storeOp.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot ptr = s.getMem(scratchPtrKey);
+                    ValueSlot idx = s.get(indexNode);
+                    ValueSlot value = s.get(ResourceNode.A);
+                    if (ptr instanceof ValueSlot.Unknown || idx instanceof ValueSlot.Unknown || value instanceof ValueSlot.Unknown) return false;
+                    return new ValueSlot.StoredIndexed(ptr, idx, value).matches(goalStore);
+                },
+                s -> s.withMem(storeKey, new ValueSlot.StoredIndexed(
+                        s.getMem(scratchPtrKey),
+                        s.get(indexNode),
+                        s.get(ResourceNode.A))),
+                storeOp, cpu));
+    }
+
+    private static void addScratchIndirectLoadEdge(
+            RegisterId indexReg,
+            ResourceNode indexNode,
+            dk.camelot64.kickc.fragment.microop.ScratchSlot scratchPtr,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        MicroOp loadOp = new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(scratchPtr, indexReg));
+        if (loadOp.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot ptr = s.getMem(scratchPtrKey);
+                    ValueSlot idx = s.get(indexNode);
+                    if (ptr instanceof ValueSlot.Unknown || idx instanceof ValueSlot.Unknown) return false;
+                    return goalState.containsSubterm(new ValueSlot.IndexedLoad(ptr, idx));
+                },
+                s -> s.withRegister(ResourceNode.A, new ValueSlot.IndexedLoad(
+                        s.getMem(scratchPtrKey),
+                        s.get(indexNode))),
+                loadOp, cpu));
+    }
+
+    private static ValueSlot pointerWordValue(MemKey.Binding bindingKey) {
+        ValueSlot base = new ValueSlot.Binding(bindingKey.name());
+        return new ValueSlot.WordValue(
+                new ValueSlot.ByteOf(base, 0),
+                new ValueSlot.ByteOf(base, 1));
+    }
+
+    private static ValueSlot qPointerWordValue(MemKey.Binding bindingKey) {
+        ValueSlot base = new ValueSlot.Binding(bindingKey.name());
+        return new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(base, new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(base, new ValueSlot.Const(1)));
+    }
+
+    private static Addr pointerByteAddr(String binding, boolean zp, int offset) {
+        return zp ? Addr.zpOff(binding, offset) : Addr.absOff(binding, offset);
+    }
+
+    // ======================================================================
     // ALU scratch macro-edges against X/Y
     // ======================================================================
 
@@ -436,12 +1012,14 @@ public final class FragmentEdgeProvider {
      */
     private static void addScratchRegisterAluMacroEdges(
             ResourceNode srcNode, RegisterId srcReg,
+            EnumSet<AluOp> requestedAluOps,
+            ScratchSlot scratchSlot,
             Cpu65xx cpu, List<FragmentEdge> out) {
-        MicroOp storeOp = new MicroOp.Store(srcReg, new Addr.ZpScratch(SCRATCH_TEMP_0));
+        MicroOp storeOp = new MicroOp.Store(srcReg, new Addr.ZpScratch(scratchSlot));
         if (storeOp.info(cpu) == null) return;
 
-        for (AluOp aluOp : AluOp.values()) {
-            MicroOp aluMicroOp = aluOp.toMicroOp(new Addr.ZpScratch(SCRATCH_TEMP_0));
+        for (AluOp aluOp : requestedAluOps) {
+            MicroOp aluMicroOp = aluOp.toMicroOp(new Addr.ZpScratch(scratchSlot));
             if (aluMicroOp.info(cpu) == null) continue;
             CarryState carrySetup = aluOp.requiredCarry();
             MicroOp carryOp = null;
@@ -462,6 +1040,81 @@ public final class FragmentEdgeProvider {
                            .withCarry(CarryState.UNKNOWN),
                     b.build()));
         }
+    }
+
+    private static void addAConflictMinusRegisterMacroEdge(
+            ResourceNode leftNode,
+            RegisterId leftReg,
+            ScratchSlot scratchSlot,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        MicroOp storeA = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchSlot));
+        MicroOp moveLeftToA = new MicroOp.Transfer(leftReg, RegisterId.A);
+        MicroOp sec = new MicroOp.Sec();
+        MicroOp sbcScratch = new MicroOp.Sbc(new Addr.ZpScratch(scratchSlot));
+        if (storeA.info(cpu) == null || moveLeftToA.info(cpu) == null || sec.info(cpu) == null || sbcScratch.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot left = s.get(leftNode);
+                    ValueSlot right = s.get(ResourceNode.A);
+                    if (left instanceof ValueSlot.Unknown || right instanceof ValueSlot.Unknown || right instanceof ValueSlot.Result) return false;
+                    return goalState.containsSubterm(new ValueSlot.Result(AluOp.MINUS, left, right));
+                },
+                s -> {
+                    ValueSlot left = s.get(leftNode);
+                    ValueSlot right = s.get(ResourceNode.A);
+                    return s.withRegister(ResourceNode.A, new ValueSlot.Result(AluOp.MINUS, left, right))
+                            .withCarry(CarryState.UNKNOWN);
+                },
+                MicroOps.of(cpu, storeA, moveLeftToA, sec, sbcScratch)));
+    }
+
+    private static void addMinusAFromConstMacroEdge(
+            MemKey.Binding memKey,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        MicroOp eorFF = new MicroOp.Eor(Addr.imm("#$ff"));
+        MicroOp sec = new MicroOp.Sec();
+        MicroOp adcImm = new MicroOp.Adc(Addr.imm(formatImmediate(memKey.name())));
+        if (eorFF.info(cpu) == null || sec.info(cpu) == null || adcImm.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot left = s.getMem(memKey);
+                    ValueSlot right = s.get(ResourceNode.A);
+                    if (left instanceof ValueSlot.Unknown || right instanceof ValueSlot.Unknown || right instanceof ValueSlot.Result) return false;
+                    return goalState.containsSubterm(new ValueSlot.Result(AluOp.MINUS, left, right));
+                },
+                s -> s.withRegister(ResourceNode.A, new ValueSlot.Result(AluOp.MINUS, s.getMem(memKey), s.get(ResourceNode.A)))
+                        .withCarry(CarryState.UNKNOWN),
+                MicroOps.of(cpu, eorFF, sec, adcImm)));
+    }
+
+    private static void addMinusAFromMemMacroEdge(
+            MemKey.Binding memKey,
+            boolean zp,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        Addr addr = zp ? Addr.zp(memKey.name()) : Addr.abs(memKey.name());
+        MicroOp eorFF = new MicroOp.Eor(Addr.imm("#$ff"));
+        MicroOp sec = new MicroOp.Sec();
+        MicroOp adcMem = new MicroOp.Adc(addr);
+        if (eorFF.info(cpu) == null || sec.info(cpu) == null || adcMem.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot left = s.getMem(memKey);
+                    ValueSlot right = s.get(ResourceNode.A);
+                    if (left instanceof ValueSlot.Unknown || right instanceof ValueSlot.Unknown || right instanceof ValueSlot.Result) return false;
+                    return goalState.containsSubterm(new ValueSlot.Result(AluOp.MINUS, left, right));
+                },
+                s -> s.withRegister(ResourceNode.A, new ValueSlot.Result(AluOp.MINUS, s.getMem(memKey), s.get(ResourceNode.A)))
+                        .withCarry(CarryState.UNKNOWN),
+                MicroOps.of(cpu, eorFF, sec, adcMem)));
     }
 
     // ======================================================================
@@ -499,6 +1152,57 @@ public final class FragmentEdgeProvider {
                                     new ValueSlot.Result(aluOp, s.get(ResourceNode.A), s.getMem(memKey)))
                        .withCarry(CarryState.UNKNOWN),
                 ops));
+    }
+
+    private static void addAluMemOffset(
+            AluOp aluOp,
+            String binding,
+            int offset,
+            boolean zp,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        MemKey.BindingOff memKey = new MemKey.BindingOff(binding, offset);
+        Addr addr = zp ? Addr.zpOff(binding, offset) : Addr.absOff(binding, offset);
+        MicroOp aluMicroOp = aluOp.toMicroOp(addr);
+        if (aluMicroOp.info(cpu) == null) return;
+        MicroOps ops = buildAluSequence(aluOp, aluMicroOp, cpu);
+        if (ops == null) return;
+        out.add(new FragmentEdge(
+                s -> canApplyAlu(s, s.getMem(memKey)),
+                s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.Result(aluOp, s.get(ResourceNode.A), s.getMem(memKey)))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static void addAluImmOffset(
+            AluOp aluOp,
+            String binding,
+            int offset,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        MemKey.BindingOff memKey = new MemKey.BindingOff(binding, offset);
+        Addr addr = Addr.imm(formatImmediateOffset(binding, offset));
+        MicroOp aluMicroOp = aluOp.toMicroOp(addr);
+        if (aluMicroOp.info(cpu) == null) return;
+        MicroOps ops = buildAluSequence(aluOp, aluMicroOp, cpu);
+        if (ops == null) return;
+        out.add(new FragmentEdge(
+                s -> canApplyAlu(s, s.getMem(memKey)),
+                s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.Result(aluOp, s.get(ResourceNode.A), s.getMem(memKey)))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static EnumSet<AluOp> requestedAluOps(List<ValueSlot> requestedResults) {
+        EnumSet<AluOp> ops = EnumSet.noneOf(AluOp.class);
+        for (ValueSlot requestedResult : requestedResults) {
+            if (requestedResult instanceof ValueSlot.Result result) {
+                ops.add(result.op());
+            }
+        }
+        return ops;
     }
 
     /**
@@ -596,20 +1300,78 @@ public final class FragmentEdgeProvider {
                 },
                 s -> {
                     ValueSlot aVal = s.get(ResourceNode.A);
-                    ValueSlot newVal;
-                    if (aVal instanceof ValueSlot.Shifted) {
-                        ValueSlot.Shifted sh = (ValueSlot.Shifted) aVal;
-                        if (sh.op() == shiftOp) {
-                            newVal = new ValueSlot.Shifted(shiftOp, sh.count() + 1, sh.operand());
-                        } else {
-                            newVal = new ValueSlot.Shifted(shiftOp, 1, aVal);
-                        }
-                    } else {
-                        newVal = new ValueSlot.Shifted(shiftOp, 1, aVal);
-                    }
+                    ValueSlot newVal = ValueSlotAlgebra.applyShift(shiftOp, aVal);
                     return s.withRegister(ResourceNode.A, newVal).withCarry(CarryState.UNKNOWN);
                 },
                 microOp, cpu));
+    }
+
+    /**
+     * Optimized accumulator shift macro-edges for unsigned shift counts 5..7.
+     *
+     * <p>Invariance: for exact accumulator goals {@code Shifted(ASL|LSR, 5..7, v)}, the reverse
+     * rotate+mask forms used by the hand-written corpus are never worse in bytes and are strictly
+     * better in cycles than continuing the primitive one-bit shift chain, so keeping them fused
+     * cannot hide a better minimum-cost solution for those goal shapes.
+     */
+    private static void addOptimizedAccumulatorShiftMacroEdges(ShiftOp shiftOp, Cpu65xx cpu,
+                                                               MachineState goalState, List<FragmentEdge> out) {
+        addOptimizedAccumulatorShiftMacroEdge(shiftOp, 5, cpu, goalState, out);
+        addOptimizedAccumulatorShiftMacroEdge(shiftOp, 6, cpu, goalState, out);
+        addOptimizedAccumulatorShiftMacroEdge(shiftOp, 7, cpu, goalState, out);
+    }
+
+    private static void addOptimizedAccumulatorShiftMacroEdge(ShiftOp shiftOp, int count, Cpu65xx cpu,
+                                                              MachineState goalState, List<FragmentEdge> out) {
+        MicroOps ops = optimizedAccumulatorShiftOps(shiftOp, count, cpu);
+        if (ops == null) return;
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    if (aVal instanceof ValueSlot.Unknown) return false;
+                    return goalState.containsSubterm(ValueSlotAlgebra.applyShift(shiftOp, aVal, count));
+                },
+                s -> s.withRegister(ResourceNode.A,
+                                ValueSlotAlgebra.applyShift(shiftOp, s.get(ResourceNode.A), count))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static MicroOps optimizedAccumulatorShiftOps(ShiftOp shiftOp, int count, Cpu65xx cpu) {
+        if (count < 5 || count > 7) return null;
+        final ShiftOp reverseOp;
+        final int reverseCount;
+        final int mask;
+        if (shiftOp == ShiftOp.ASL) {
+            reverseOp = ShiftOp.ROR;
+            reverseCount = count == 7 ? 2 : 3;
+            mask = switch (count) {
+                case 5 -> 0xe0;
+                case 6 -> 0xc0;
+                case 7 -> 0x80;
+                default -> throw new IllegalArgumentException("Unsupported optimized ASL count " + count);
+            };
+        } else if (shiftOp == ShiftOp.LSR) {
+            reverseOp = ShiftOp.ROL;
+            reverseCount = count == 7 ? 2 : 3;
+            mask = switch (count) {
+                case 5 -> 0x07;
+                case 6 -> 0x03;
+                case 7 -> 0x01;
+                default -> throw new IllegalArgumentException("Unsupported optimized LSR count " + count);
+            };
+        } else {
+            return null;
+        }
+
+        MicroOps.Builder builder = MicroOps.builder(cpu);
+        MicroOp reverseMicroOp = shiftMicroOp(reverseOp, Addr.acc());
+        if (reverseMicroOp.info(cpu) == null) return null;
+        for (int i = 0; i < reverseCount; i++) {
+            builder.add(reverseMicroOp);
+        }
+        builder.add(new MicroOp.And(Addr.imm(mask)));
+        return builder.build();
     }
 
     /**
@@ -633,21 +1395,12 @@ public final class FragmentEdgeProvider {
                 },
                 s -> {
                     ValueSlot memVal = s.getMem(memKey);
-                    ValueSlot newVal;
-                    if (memVal instanceof ValueSlot.Shifted) {
-                        ValueSlot.Shifted sh = (ValueSlot.Shifted) memVal;
-                        if (sh.op() == shiftOp) {
-                            newVal = new ValueSlot.Shifted(shiftOp, sh.count() + 1, sh.operand());
-                        } else {
-                            newVal = new ValueSlot.Shifted(shiftOp, 1, memVal);
-                        }
-                    } else {
-                        newVal = new ValueSlot.Shifted(shiftOp, 1, memVal);
-                    }
+                    ValueSlot newVal = ValueSlotAlgebra.applyShift(shiftOp, memVal);
                     return s.withMem(memKey, newVal).withCarry(CarryState.UNKNOWN);
                 },
                 microOp, cpu));
     }
+
 
     /** Builds the correct {@link MicroOp} for a shift/rotate on the given {@link Addr}. */
     private static MicroOp shiftMicroOp(ShiftOp shiftOp, Addr addr) {
@@ -661,114 +1414,6 @@ public final class FragmentEdgeProvider {
     }
 
 
-    // ======================================================================
-    // Goal analysis — pre-computed filtering context
-    // ======================================================================
-
-    /**
-     * Pre-computes filtering properties from a {@link FragmentGoal}'s value tree.
-     *
-     * <p>This analysis is performed <em>once per A* call</em> (inside
-     * {@link #outgoing(MachineState, FragmentGoal)}) rather than per state expansion, so the
-     * same invariant information is not re-derived thousands of times.
-     */
-    private static final class GoalAnalysis {
-
-        /** True if any slot in the goal state contains a {@link ValueSlot.Shifted} node. */
-        final boolean needsShifts;
-
-        /** True if any slot in the goal state contains a {@link ValueSlot.IndexedLoad} node. */
-        final boolean needsIndexedLoads;
-
-        /**
-         * Memory bindings that are destination slots in the goal state.
-         * Only stores to these bindings are permitted; all other bindings are read-only
-         * from the solver's perspective.
-         */
-        final java.util.Set<MemKey> writableMemBindings;
-
-        /**
-         * All {@link ValueSlot.Binding} names referenced anywhere in the goal state's
-         * value trees.
-         */
-        final java.util.Set<String> goalValueBindings;
-
-        /**
-         * Registers that appear as <em>destination</em> slots (non-Unknown values) in the
-         * goal state.
-         */
-        final java.util.Set<ResourceNode> goalDestRegisters;
-
-        /**
-         * True when at least one {@link ValueSlot.IndexedLoad} node in the goal tree has an
-         * {@code idx} that is itself a <em>computed</em> value.
-         */
-        final boolean needsComputedIndex;
-
-        GoalAnalysis(FragmentGoal goal) {
-            boolean hasShifts  = false;
-            boolean hasIndexed = false;
-            java.util.Set<MemKey>         writable  = new java.util.LinkedHashSet<>();
-            java.util.Set<String>         goalNames = new java.util.LinkedHashSet<>();
-            java.util.Set<ResourceNode>   destRegs  = new java.util.HashSet<>();
-
-            MachineState gs = goal.goalState();
-
-            // Scan register-destination slots
-            for (ResourceNode reg : ResourceNode.values()) {
-                ValueSlot v = gs.get(reg);
-                if (!(v instanceof ValueSlot.Unknown)) {
-                    destRegs.add(reg);
-                    hasShifts  |= ValueSlot.containsShifted(v);
-                    hasIndexed |= ValueSlot.containsIndexedLoad(v);
-                    ValueSlot.collectBindings(v, goalNames);
-                }
-            }
-
-            // Scan memory-destination slots — these are the writable bindings
-            for (MemKey key : gs.memKeys()) {
-                ValueSlot v = gs.getMem(key);
-                writable.add(key);
-                hasShifts  |= ValueSlot.containsShifted(v);
-                hasIndexed |= ValueSlot.containsIndexedLoad(v);
-                ValueSlot.collectBindings(v, goalNames);
-            }
-
-            this.needsShifts        = hasShifts;
-            this.needsIndexedLoads  = hasIndexed;
-            this.writableMemBindings = java.util.Collections.unmodifiableSet(writable);
-            this.goalValueBindings  = java.util.Collections.unmodifiableSet(goalNames);
-            this.goalDestRegisters  = java.util.Collections.unmodifiableSet(destRegs);
-
-            boolean computed = false;
-            for (ResourceNode reg : ResourceNode.values()) {
-                ValueSlot v = gs.get(reg);
-                if (!(v instanceof ValueSlot.Unknown)) computed |= hasDynamicIndexedLoad(v);
-            }
-            for (MemKey key : gs.memKeys()) computed |= hasDynamicIndexedLoad(gs.getMem(key));
-            this.needsComputedIndex = computed;
-        }
-
-        /**
-         * Returns true if any {@link ValueSlot.IndexedLoad} anywhere in {@code tree} has an
-         * {@code idx} that is not a plain {@link ValueSlot.Binding}.
-         */
-        private static boolean hasDynamicIndexedLoad(ValueSlot tree) {
-            if (tree instanceof ValueSlot.IndexedLoad il) {
-                if (!(il.idx() instanceof ValueSlot.Binding)) return true;
-                return hasDynamicIndexedLoad(il.ptr()) || hasDynamicIndexedLoad(il.idx());
-            }
-            if (tree instanceof ValueSlot.Shifted s)   return hasDynamicIndexedLoad(s.operand());
-            if (tree instanceof ValueSlot.Result r)
-                return hasDynamicIndexedLoad(r.left()) || hasDynamicIndexedLoad(r.right());
-            if (tree instanceof ValueSlot.WordValue w)
-                return hasDynamicIndexedLoad(w.lo()) || hasDynamicIndexedLoad(w.hi());
-            if (tree instanceof ValueSlot.CompareResult c)
-                return hasDynamicIndexedLoad(c.left()) || hasDynamicIndexedLoad(c.right());
-            if (tree instanceof ValueSlot.ByteOf bo)   return hasDynamicIndexedLoad(bo.operand());
-            return false;
-        }
-    }
 
     private static String formatImmediate(String binding) {
         if (binding != null && !binding.isEmpty() && binding.charAt(0) == 'c') {

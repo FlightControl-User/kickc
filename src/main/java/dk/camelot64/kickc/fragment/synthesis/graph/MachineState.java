@@ -203,21 +203,6 @@ public final class MachineState {
         return carry.matches(goal.carry);
     }
 
-    /**
-     * Returns the number of goal constraints this state already satisfies.
-     * Used as a tiebreaker in A*: states closer to the goal are preferred when
-     * byte costs are equal.
-     */
-    public int goalProgress(MachineState goal) {
-        int count = 0;
-        for (Map.Entry<ResourceNode, ValueSlot> entry : goal.registers.entrySet()) {
-            if (!(entry.getValue() instanceof ValueSlot.Unknown) && get(entry.getKey()).equals(entry.getValue())) count++;
-        }
-        for (Map.Entry<MemKey, ValueSlot> entry : goal.memSlots.entrySet()) {
-            if (!(entry.getValue() instanceof ValueSlot.Unknown) && getMem(entry.getKey()).equals(entry.getValue())) count++;
-        }
-        return count;
-    }
 
     // ------------------------------------------------------------------
     // Object

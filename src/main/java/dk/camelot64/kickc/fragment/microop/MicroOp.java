@@ -38,7 +38,7 @@ public sealed interface MicroOp
         // Branches and labels
         MicroOp.Branch, MicroOp.Label,
         // Inc / Dec (register, memory, or accumulator)
-        MicroOp.Inc, MicroOp.Dec,
+        MicroOp.Inc, MicroOp.Dec, MicroOp.IncReg, MicroOp.DecReg,
         // Raw ASM escape hatch
         MicroOp.RawAsm,
         // Composite / wide macro-ops
@@ -47,8 +47,7 @@ public sealed interface MicroOp
         MicroOp.AddWide, MicroOp.SubWide,
         MicroOp.ShlWide, MicroOp.ShrWide,
         MicroOp.ZeroFillRun,
-        MicroOp.BuildZpPtrFromMem,
-        MicroOp.BuildZpPtrAt {
+        MicroOp.BuildZpPtrFromMem {
 
     /**
      * CPU-resolved cost metadata: byte size, cycle count, and register-clobber mask.
@@ -65,6 +64,58 @@ public sealed interface MicroOp
      * should prefer this over {@link #opcode(Cpu65xx)}.
      */
     default OpcodeInfo info(Cpu65xx cpu) {
+        if (this instanceof Push push) {
+            RegisterId reg = push.reg();
+            if (reg == RegisterId.A) {
+                CpuOpcode pha = cpu.getOpcode("pha", CpuAddressingMode.NON, false);
+                return pha == null ? null : new OpcodeInfo(pha.getBytes(), pha.getCycles(), pha.getClobber());
+            }
+            String nativeMnemonic = pushMnemonic(reg);
+            if (nativeMnemonic != null) {
+                CpuOpcode nativePush = cpu.getOpcode(nativeMnemonic, CpuAddressingMode.NON, false);
+                if (nativePush != null) return new OpcodeInfo(nativePush.getBytes(), nativePush.getCycles(), nativePush.getClobber());
+            }
+            String transferMnemonic = transferMnemonic(reg, RegisterId.A);
+            CpuOpcode transfer = transferMnemonic == null ? null : cpu.getOpcode(transferMnemonic, CpuAddressingMode.NON, false);
+            CpuOpcode pha = cpu.getOpcode("pha", CpuAddressingMode.NON, false);
+            if (transfer != null && pha != null) {
+                return new OpcodeInfo(
+                        transfer.getBytes() + pha.getBytes(),
+                        transfer.getCycles() + pha.getCycles(),
+                        new CpuClobber(transfer.getClobber(), pha.getClobber()));
+            }
+            return null;
+        }
+        if (this instanceof Pull pull) {
+            RegisterId reg = pull.reg();
+            if (reg == RegisterId.A) {
+                CpuOpcode pla = cpu.getOpcode("pla", CpuAddressingMode.NON, false);
+                return pla == null ? null : new OpcodeInfo(pla.getBytes(), pla.getCycles(), pla.getClobber());
+            }
+            String nativeMnemonic = pullMnemonic(reg);
+            if (nativeMnemonic != null) {
+                CpuOpcode nativePull = cpu.getOpcode(nativeMnemonic, CpuAddressingMode.NON, false);
+                if (nativePull != null) return new OpcodeInfo(nativePull.getBytes(), nativePull.getCycles(), nativePull.getClobber());
+            }
+            CpuOpcode pla = cpu.getOpcode("pla", CpuAddressingMode.NON, false);
+            String transferMnemonic = transferMnemonic(RegisterId.A, reg);
+            CpuOpcode transfer = transferMnemonic == null ? null : cpu.getOpcode(transferMnemonic, CpuAddressingMode.NON, false);
+            if (pla != null && transfer != null) {
+                return new OpcodeInfo(
+                        pla.getBytes() + transfer.getBytes(),
+                        pla.getCycles() + transfer.getCycles(),
+                        new CpuClobber(pla.getClobber(), transfer.getClobber()));
+            }
+            return null;
+        }
+        if (this instanceof PushFlags) {
+            CpuOpcode php = cpu.getOpcode("php", CpuAddressingMode.NON, false);
+            return php == null ? null : new OpcodeInfo(php.getBytes(), php.getCycles(), php.getClobber());
+        }
+        if (this instanceof PullFlags) {
+            CpuOpcode plp = cpu.getOpcode("plp", CpuAddressingMode.NON, false);
+            return plp == null ? null : new OpcodeInfo(plp.getBytes(), plp.getCycles(), plp.getClobber());
+        }
         if (this instanceof StoreZero sz) {
             // Prefers stz (WDC65C02 / MEGA65) if available; falls back to lda #0 + sta (NMOS 6502).
             CpuOpcode stz = opcodeForAddressed(cpu, "stz", sz.addr());
@@ -124,10 +175,50 @@ public sealed interface MicroOp
             String mnemonic = transferMnemonic(t.src(), t.dst());
             return mnemonic != null ? cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false) : null;
         }
+        if (this instanceof Push push) {
+            String mnemonic = push.reg() == RegisterId.A ? "pha" : pushMnemonic(push.reg());
+            return mnemonic != null ? cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false) : null;
+        }
+        if (this instanceof Pull pull) {
+            String mnemonic = pull.reg() == RegisterId.A ? "pla" : pullMnemonic(pull.reg());
+            return mnemonic != null ? cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false) : null;
+        }
+        if (this instanceof PushFlags)
+            return cpu.getOpcode("php", CpuAddressingMode.NON, false);
+        if (this instanceof PullFlags)
+            return cpu.getOpcode("plp", CpuAddressingMode.NON, false);
         if (this instanceof Clc)
             return cpu.getOpcode("clc", CpuAddressingMode.NON, false);
         if (this instanceof Sec)
             return cpu.getOpcode("sec", CpuAddressingMode.NON, false);
+        if (this instanceof IncReg incReg) {
+            String mnemonic = switch (incReg.reg()) {
+                case X -> "inx";
+                case Y -> "iny";
+                default -> null;
+            };
+            return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
+        }
+        if (this instanceof DecReg decReg) {
+            String mnemonic = switch (decReg.reg()) {
+                case X -> "dex";
+                case Y -> "dey";
+                default -> null;
+            };
+            return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
+        }
+        // Inc/Dec on absolute/ZP addresses (e.g. "inc {m1}", "dec {z1}").
+        // Accumulator form is WDC65C02-only and returns null on MOS6502.
+        if (this instanceof Inc inc) {
+            if (inc.target() instanceof Addr.Acc)
+                return cpu.getOpcode("inc", CpuAddressingMode.NON, false);
+            return opcodeForAddressed(cpu, "inc", inc.target());
+        }
+        if (this instanceof Dec dec) {
+            if (dec.target() instanceof Addr.Acc)
+                return cpu.getOpcode("dec", CpuAddressingMode.NON, false);
+            return opcodeForAddressed(cpu, "dec", dec.target());
+        }
         return null;
     }
 
@@ -145,6 +236,18 @@ public sealed interface MicroOp
         return null;
     }
 
+    private static String pushMnemonic(RegisterId reg) {
+        if (reg == RegisterId.X) return "phx";
+        if (reg == RegisterId.Y) return "phy";
+        return null;
+    }
+
+    private static String pullMnemonic(RegisterId reg) {
+        if (reg == RegisterId.X) return "plx";
+        if (reg == RegisterId.Y) return "ply";
+        return null;
+    }
+
     private static CpuOpcode opcodeForAddressed(Cpu65xx cpu, String mnemonic, Addr addr) {
         return cpu.getOpcode(mnemonic, modeFor(addr), zpFlagFor(addr));
     }
@@ -158,7 +261,7 @@ public sealed interface MicroOp
             return CpuAddressingMode.ABX;
         if (addr instanceof Addr.AbsIdxY || addr instanceof Addr.AbsIdxYOff)
             return CpuAddressingMode.ABY;
-        if (addr instanceof Addr.ZpIndY || addr instanceof Addr.ZpIndYLit || addr instanceof Addr.ZpScratchIndIdx)
+        if (addr instanceof Addr.ZpIndY || addr instanceof Addr.ZpScratchIndIdx)
             return CpuAddressingMode.IZY;
         if (addr instanceof Addr.ZpInd)
             return CpuAddressingMode.INZ;
@@ -372,6 +475,12 @@ public sealed interface MicroOp
      */
     record Dec(Addr target) implements MicroOp {}
 
+    /** Register increment ({@code inx}/{@code iny}). */
+    record IncReg(RegisterId reg) implements MicroOp {}
+
+    /** Register decrement ({@code dex}/{@code dey}). */
+    record DecReg(RegisterId reg) implements MicroOp {}
+
     // =========================================================================
     // Raw ASM escape hatch
     // =========================================================================
@@ -469,7 +578,7 @@ public sealed interface MicroOp
 
     /**
      * Copy a 2-byte memory pointer ({@code {memBinding}/{memBinding}+1}) into the
-     * fixed ZP scratch slot {@code $fe/$ff}, using {@code via} as the carrier register.
+     * supplied ZP scratch slot, using {@code via} as the carrier register.
      * <p>
      * On 6502 there is no {@code (abs),y} addressing mode — pointers stored in
      * absolute memory must first be copied to a zero-page location before they
@@ -478,31 +587,13 @@ public sealed interface MicroOp
      * <p>
      * Carrier register choice (caller policy):
      * <ul>
-     *   <li>{@link RegisterId#A}: emits {@code lda {m}; sta $fe; lda {m}+1; sta $ff}.
+     *   <li>{@link RegisterId#A}: emits {@code lda {m}; sta scratch; lda {m}+1; sta scratch+1}.
      *       Use when A is dead at the prep point.</li>
-     *   <li>{@link RegisterId#Y}: emits {@code ldy {m}; sty $fe; ldy {m}+1; sty $ff}.
+     *   <li>{@link RegisterId#Y}: emits {@code ldy {m}; sty scratch; ldy {m}+1; sty scratch+1}.
      *       Use when A is live (e.g. holds the value to be stored). Y is clobbered.</li>
      * </ul>
-     * The destination ZP slot is currently fixed at {@code $fe/$ff} (the project's
-     * shared scratch). Future cross-pointer support may parameterise this.
      */
-    record BuildZpPtrFromMem(String memBinding, RegisterId via) implements MicroOp {}
-
-    /**
-     * Copy a 2-byte memory pointer ({@code {memBinding}/{memBinding}+1}) into
-     * explicitly specified ZP scratch slots, using {@code via} as the carrier register.
-     * <p>
-     * This is the parameterised variant of {@link BuildZpPtrFromMem} for cases where
-     * two pointers must be prepared simultaneously into distinct scratch locations
-     * (e.g. {@code $fc/$fd} for left and {@code $fe/$ff} for right in cross-pointer patterns).
-     *
-     * @param memBinding the absolute-memory binding name
-     * @param via        carrier register (A, X, or Y)
-     * @param slotLow    ZP address for the low pointer byte (e.g. {@code "$fc"})
-     * @param slotHigh   ZP address for the high pointer byte (e.g. {@code "$fd"})
-     */
-    record BuildZpPtrAt(String memBinding, RegisterId via,
-                        String slotLow, String slotHigh) implements MicroOp {}
+    record BuildZpPtrFromMem(String memBinding, RegisterId via, ScratchSlot ptrSlot) implements MicroOp {}
 }
 
 
