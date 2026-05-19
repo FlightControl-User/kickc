@@ -65,7 +65,7 @@ final class AsmFragmentIndexedDerefCopyGenerator {
                 out.addAll(storeOps.getOps());
             }
         }
-        return AsmFragmentSequencePlan.of(MicroOps.builder().addAll(out).build()).toTemplate(sigName, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(sigName, MicroOps.builder().addAll(out).build(), targetCpu);
     }
 
     private static boolean isCopySourceLocation(AsmFragmentGeneratorLocation location) {

@@ -1,8 +1,6 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.microop.CpuTarget;
-import dk.camelot64.kickc.fragment.microop.MicroOps;
-import dk.camelot64.kickc.fragment.microop.ScratchLayout;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
@@ -27,9 +25,7 @@ final class AsmFragmentGraphDirectGoals {
     static String solveGoalToAsm(FragmentGoal goal, CpuTarget cpuTarget) {
         FragmentSolution solution = new FragmentAStarSolver().solve(goal);
         if (solution == null) return null;
-        MicroOps seq = solution.sequence();
-        ScratchLayout layout = ScratchLayout.fromSolution(seq, SOLVER_SCRATCH_TOP);
-        return cpuTarget.lowerAll(seq, layout).toAsmBody();
+        return AsmFragmentSolutionLowerer.lowerBody(solution, cpuTarget, SOLVER_SCRATCH_TOP);
     }
 
     static dk.camelot64.kickc.fragment.synthesis.graph.AluOp toGraphAluOp(

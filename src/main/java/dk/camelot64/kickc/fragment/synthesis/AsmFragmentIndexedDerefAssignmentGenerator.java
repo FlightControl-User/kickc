@@ -39,13 +39,13 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQByteStorePlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildNestedQByteStorePlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildMixedNestedQByteStorePlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildMixedNestedQByteStorePlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
@@ -54,8 +54,8 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxByteStorePlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxByteStorePlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
@@ -64,23 +64,23 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxWideStorePlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxWideStorePlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxByteRmwPlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildNestedQDerefIdxByteRmwPlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedIndexedPointerByteStorePlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildNestedIndexedPointerByteStorePlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildNestedIndexedPointerWideStorePlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildNestedIndexedPointerWideStorePlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         {
@@ -97,8 +97,8 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         }
 
         {
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildCrossMemMemYPlan(lValue, rValue);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildCrossMemMemYPlan(lValue, rValue);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         // -------- Special: pbuc1_derefidx_(pbuz1_derefidx_vbuc2) = rhs ----
@@ -110,8 +110,8 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
             if (outerDi.getIndex() instanceof AsmFragmentSignatureExpr.DerefIdx) {
                 AsmFragmentTemplate graphComputedIdxStore = tryGenerateComputedIdxStoreViaGraph(outerDi, rValue, sigName, targetCpu);
                 if (graphComputedIdxStore != null) return graphComputedIdxStore;
-                AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.tryBuildComputedIdxStorePlan(outerDi, rValue);
-                if (plan != null) return plan.toTemplate(sigName, targetCpu);
+                MicroOps plan = AsmFragmentIndexedDerefOps.tryBuildComputedIdxStorePlan(outerDi, rValue);
+                if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
             }
         }
 
@@ -175,7 +175,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 if (body.length() > 0) body.append("\n");
                 body.append(storeBody);
             }
-            return body.isEmpty() ? null : new AsmFragmentTemplate(sigName, body.toString(), targetCpu);
+            return body.isEmpty() ? null : AsmFragmentSolutionLowerer.template(sigName, body.toString(), targetCpu);
         }
 
         // -------- Assign-cross-simple: RHS is another indexed/indirect dereference expression ---
@@ -190,10 +190,10 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
             boolean isInc = un.getOperator() == Operators.INCREMENT;
             boolean isDec = un.getOperator() == Operators.DECREMENT;
             if ((isInc || isDec) && exprsEqual(un.getOperand(), lValue)) {
-                return AsmFragmentIndexedDerefOps.buildIndexedDerefInPlaceIncDecPlan(dst, isInc).toTemplate(sigName, targetCpu);
+                return AsmFragmentSolutionLowerer.lower(sigName, AsmFragmentIndexedDerefOps.buildIndexedDerefInPlaceIncDecPlan(dst, isInc), targetCpu);
             }
-            AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.buildIndexedDerefUnaryPlan(dst, un);
-            if (plan != null) return plan.toTemplate(sigName, targetCpu);
+            MicroOps plan = AsmFragmentIndexedDerefOps.buildIndexedDerefUnaryPlan(dst, un);
+            if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
         }
 
         // -------- RMW: indexed/deref target = same indexed/deref location op RHS -----
@@ -207,19 +207,20 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     String n = ((AsmFragmentSignatureExpr.Number) bin.getRight()).getName();
                     if ("1".equals(n) && (aluOp == AsmFragmentGeneratorAluOp.PLUS
                             || aluOp == AsmFragmentGeneratorAluOp.MINUS)) {
-                        return AsmFragmentIndexedDerefOps.buildIndexedDerefInPlaceIncDecPlan(dst, aluOp == AsmFragmentGeneratorAluOp.PLUS)
-                                .toTemplate(sigName, targetCpu);
+                        return AsmFragmentSolutionLowerer.lower(
+                                sigName,
+                                AsmFragmentIndexedDerefOps.buildIndexedDerefInPlaceIncDecPlan(dst, aluOp == AsmFragmentGeneratorAluOp.PLUS),
+                                targetCpu);
                     }
                 }
                 // General RMW
-                return AsmFragmentIndexedDerefOps.buildIndexedDerefRmwPlan(dst, aluOp, bin.getRight())
-                        .toTemplate(sigName, targetCpu);
+                return AsmFragmentSolutionLowerer.lower(sigName, AsmFragmentIndexedDerefOps.buildIndexedDerefRmwPlan(dst, aluOp, bin.getRight()), targetCpu);
             } else if (aluOp != null) {
                 // Non-RMW: indexed/deref dst = left OP right (dst differs from left operand)
                 // e.g. pbuc1_derefidx_vbuz1 = pbuz2_derefidx_vbuz1 band pbuz3_derefidx_vbuc2
-                AsmFragmentSequencePlan plan = AsmFragmentIndexedDerefOps.buildIndexedDerefBinaryNonRmwPlan(
+                MicroOps plan = AsmFragmentIndexedDerefOps.buildIndexedDerefBinaryNonRmwPlan(
                         dst, aluOp, bin.getLeft(), bin.getRight());
-                if (plan != null) return plan.toTemplate(sigName, targetCpu);
+                if (plan != null) return AsmFragmentSolutionLowerer.lower(sigName, plan, targetCpu);
             }
         }
 
@@ -263,7 +264,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                         .lowerAll(MicroOps.of(targetCpu.getCpu65xx(), tailOps))
                         .toAsmBody();
                 String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-                return new AsmFragmentTemplate(sigName, body, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
             }
         }
 
@@ -287,7 +288,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                         + "txa\n"
                         + "sta {" + outerPtrBinding + "},y";
                 String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-                return new AsmFragmentTemplate(sigName, body, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
             }
         }
 
@@ -314,7 +315,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 String body = prepBody.isEmpty()
                         ? "txa\nsta {" + outerPtrBinding + "},y"
                         : prepBody + "\ntxa\nsta {" + outerPtrBinding + "},y";
-                return new AsmFragmentTemplate(sigName, body, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
             }
         }
 
@@ -339,7 +340,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 String body = prepBody.isEmpty()
                         ? "sta {" + outerPtrBinding + "},x"
                         : prepBody + "\nsta {" + outerPtrBinding + "},x";
-                return new AsmFragmentTemplate(sigName, body, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
             }
         }
 
@@ -381,7 +382,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
         String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
-        return body == null ? null : new AsmFragmentTemplate(sigName, body, targetCpu);
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateNestedQDerefIdxWideStoreViaGraph(
@@ -436,7 +437,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                         tailOps, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP))
                 .toAsmBody();
         String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateCrossMemMemYViaGraph(
@@ -487,7 +488,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
         String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
-        return body == null ? null : new AsmFragmentTemplate(sigName, body, targetCpu);
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateNestedQByteStoreViaGraph(
@@ -518,7 +519,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 targetCpu.getCpu65xx());
         String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
         if (isRegisterA(rValue)) return null;
-        return body == null ? null : new AsmFragmentTemplate(sigName, body, targetCpu);
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateAtomicIndexedByteStoreViaGraph(
@@ -689,7 +690,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
         String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
-        return body == null ? null : new AsmFragmentTemplate(sigName, body, targetCpu);
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateDirectIndexedStoreTailViaGraph(
@@ -723,7 +724,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 .lowerAll(MicroOps.of(targetCpu.getCpu65xx(), tailOps))
                 .toAsmBody();
         String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateARawTailViaGraph(
@@ -741,7 +742,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
         if (prepBody == null) return null;
         String body = prepBody.isEmpty() ? tailAsm : prepBody + "\n" + tailAsm;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateSingleRegisterTailViaGraph(
@@ -764,7 +765,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 .lowerAll(MicroOps.of(targetCpu.getCpu65xx(), tailOps))
                 .toAsmBody();
         String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateSingleRegisterRawTailViaGraph(
@@ -783,7 +784,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
         String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
         if (prepBody == null) return null;
         String body = prepBody.isEmpty() ? tailAsm : prepBody + "\n" + tailAsm;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGeneratePreparedStoreTailViaGraph(
@@ -810,7 +811,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 .lowerAll(MicroOps.of(targetCpu.getCpu65xx(), tailOps))
                 .toAsmBody();
         String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static boolean isSimpleATargetStoreExpr(AsmFragmentSignatureExpr expr) {

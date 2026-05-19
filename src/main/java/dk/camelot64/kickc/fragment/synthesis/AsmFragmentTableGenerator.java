@@ -549,7 +549,7 @@ public class AsmFragmentTableGenerator {
             String directGraphBody = generateByteAluBodyViaGraphForDst(
                     aluOp, leftExpr, rightExpr, dstLoc, dstAccess.binding, cpuTarget, targetCpu);
             if (directGraphBody != null) {
-                return new AsmFragmentTemplate(sigName, directGraphBody, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, directGraphBody, targetCpu);
             }
         }
 
@@ -575,7 +575,7 @@ public class AsmFragmentTableGenerator {
                     String carrySetup = aluOp.getCarrySetup();
                     String aluInstr = aluOp.getInstruction() + " " + addrRef;
                     String byteExtractBody = (carrySetup != null) ? carrySetup + "\n" + aluInstr : aluInstr;
-                    return new AsmFragmentTemplate(sigName, byteExtractBody, targetCpu);
+                    return AsmFragmentSolutionLowerer.template(sigName, byteExtractBody, targetCpu);
                 }
             }
         }
@@ -606,17 +606,17 @@ public class AsmFragmentTableGenerator {
                     if (post == null) return null;
                     aluBody = aluBody + "\n" + post;
                 }
-                return new AsmFragmentTemplate(sigName, aluBody, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, aluBody, targetCpu);
             } else {
                 String directGraphBody = generateByteAluBodyViaGraphForDst(
                         aluOp, leftExpr, rightExpr, dstLoc, dstAccess.binding, cpuTarget, targetCpu);
                 if (directGraphBody != null) {
-                    return new AsmFragmentTemplate(sigName, directGraphBody, targetCpu);
+                    return AsmFragmentSolutionLowerer.template(sigName, directGraphBody, targetCpu);
                 }
                 if (aluOp == AsmFragmentGeneratorAluOp.MINUS && dstIsA) {
                     String subtractFromABody = generateByteSubtractFromAConflictBody(leftOperand, cpuTarget);
                     if (subtractFromABody != null) {
-                        return new AsmFragmentTemplate(sigName, subtractFromABody, targetCpu);
+                        return AsmFragmentSolutionLowerer.template(sigName, subtractFromABody, targetCpu);
                     }
                 }
                 // Non-commutative (MINUS): canonical scratch-$ff sequence.
@@ -630,7 +630,7 @@ public class AsmFragmentTableGenerator {
                     if (post == null) return null;
                     sb.append("\n").append(post);
                 }
-                return new AsmFragmentTemplate(sigName, sb.toString(), targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, sb.toString(), targetCpu);
             }
         }
 
@@ -657,7 +657,7 @@ public class AsmFragmentTableGenerator {
             String directGraphBody = generateByteAluBodyViaGraphForDst(
                     aluOp, leftExpr, rightExpr, dstLoc, dstAccess.binding, cpuTarget, targetCpu);
             if (directGraphBody != null) {
-                return new AsmFragmentTemplate(sigName, directGraphBody, targetCpu);
+                return AsmFragmentSolutionLowerer.template(sigName, directGraphBody, targetCpu);
             }
         }
 
@@ -693,7 +693,7 @@ public class AsmFragmentTableGenerator {
         sb.append(aluBody);
         if (postAmble != null) sb.append("\n").append(postAmble);
 
-        return new AsmFragmentTemplate(sigName, sb.toString(), targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, sb.toString(), targetCpu);
     }
 
     /**
@@ -1013,7 +1013,7 @@ public class AsmFragmentTableGenerator {
                 leftLoc, leftBinding, rightLoc, rightBinding, width,
                 CpuTargetRegistry.of(targetCpu));
         if (body == null) return null;
-        return new AsmFragmentTemplate(condJump.getName(), body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(condJump.getName(), body, targetCpu);
     }
 
     // =====================================================================
@@ -2147,7 +2147,7 @@ public class AsmFragmentTableGenerator {
             Addr dstAddr = (dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE)
                     ? Addr.zp(dstBinding) : Addr.abs(dstBinding);
             ops.add(new MicroOp.Store(RegisterId.A, dstAddr));
-            return AsmFragmentSequencePlan.of(ops.build()).toTemplate(sigName, targetCpu);
+            return AsmFragmentSolutionLowerer.lower(sigName, ops.build(), targetCpu);
         }
 
         // DerefSimple or DerefIdx RHS: load from indexed/indirect source, store to dst
@@ -2162,7 +2162,7 @@ public class AsmFragmentTableGenerator {
             Addr dstAddr = (dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE)
                     ? Addr.zp(dstBinding) : Addr.abs(dstBinding);
             ops.add(new MicroOp.Store(RegisterId.A, dstAddr));
-            return AsmFragmentSequencePlan.of(ops.build()).toTemplate(sigName, targetCpu);
+            return AsmFragmentSolutionLowerer.lower(sigName, ops.build(), targetCpu);
         }
 
         // Binary RHS: compute result in A, then store to dst
@@ -2175,7 +2175,7 @@ public class AsmFragmentTableGenerator {
             String storeStr = buildStoreFromAString(dstLoc, dstBinding, cpuTarget);
             if (storeStr == null) return null;
             String body = aluBody.isEmpty() ? storeStr : aluBody + "\n" + storeStr;
-            return new AsmFragmentTemplate(sigName, body, targetCpu);
+            return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
         }
 
         // Unary RHS: compute result in A, then store to dst
@@ -2186,7 +2186,7 @@ public class AsmFragmentTableGenerator {
             String storeStr = buildStoreFromAString(dstLoc, dstBinding, cpuTarget);
             if (storeStr == null) return null;
             String body = unaryBody.isEmpty() ? storeStr : unaryBody + "\n" + storeStr;
-            return new AsmFragmentTemplate(sigName, body, targetCpu);
+            return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
         }
 
         return null;

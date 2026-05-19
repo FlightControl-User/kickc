@@ -41,8 +41,8 @@ final class AsmFragmentIndexedDerefLoadGenerator {
         AsmFragmentTemplate nestedQIndexedPtrLoadGraph = tryGenerateNestedQIndexedPointerByteLoadViaGraph(lValue, rValue, sigName, targetCpu);
         if (nestedQIndexedPtrLoadGraph != null) return nestedQIndexedPtrLoadGraph;
 
-        AsmFragmentSequencePlan nestedQLoad = AsmFragmentIndexedDerefOps.tryBuildNestedQByteLoadPlan(lValue, rValue);
-        if (nestedQLoad != null) return nestedQLoad.toTemplate(sigName, targetCpu);
+        MicroOps nestedQLoad = AsmFragmentIndexedDerefOps.tryBuildNestedQByteLoadPlan(lValue, rValue);
+        if (nestedQLoad != null) return AsmFragmentSolutionLowerer.lower(sigName, nestedQLoad, targetCpu);
 
         String dstName = lValue.getName();
         if (!isByteVar(dstName)) return null;
@@ -51,7 +51,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
 
         var cpuTarget = dk.camelot64.kickc.fragment.microop.CpuTargetRegistry.of(targetCpu);
         String graphBody = generateByteAssignBodyViaGraph(dstLoc, extractBinding(dstName), rValue, targetCpu, cpuTarget);
-        if (graphBody != null) return new AsmFragmentTemplate(sigName, graphBody, targetCpu);
+        if (graphBody != null) return AsmFragmentSolutionLowerer.template(sigName, graphBody, targetCpu);
 
         AsmFragmentSemanticAccess src = resolveSemanticAccess(rValue);
         if (src == null) return null;
@@ -59,7 +59,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
                 && !src.isMemoryLike()) return null;
 
         graphBody = generateByteAssignBodyViaGraph(dstLoc, extractBinding(dstName), src, targetCpu, cpuTarget);
-        if (graphBody != null) return new AsmFragmentTemplate(sigName, graphBody, targetCpu);
+        if (graphBody != null) return AsmFragmentSolutionLowerer.template(sigName, graphBody, targetCpu);
 
         MicroOps seq;
         if (AsmFragmentIndexedDerefOps.isIndexedDerefLocation(src.location) && !src.preamble.isEmpty()) {
@@ -75,7 +75,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
             if (seq == null) return null;
         }
 
-        return AsmFragmentSequencePlan.of(seq).toTemplate(sigName, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(sigName, seq, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateNestedQByteLoadViaGraph(
@@ -106,7 +106,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
         String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
-        return body == null ? null : new AsmFragmentTemplate(sigName, body, targetCpu);
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateNestedQDerefIdxByteLoadViaGraph(
@@ -141,7 +141,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
         String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
-        return body == null ? null : new AsmFragmentTemplate(sigName, body, targetCpu);
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateNestedQIndexedPointerByteLoadViaGraph(
@@ -213,7 +213,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
         String tailBody = CpuTargetRegistry.of(targetCpu)
                 .lowerAll(tailOps, ScratchLayout.fromSolution(tailOps, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP))
                 .toAsmBody();
-        return new AsmFragmentTemplate(sigName, tailBody, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, tailBody, targetCpu);
     }
 
     private static void recordChosenTailEdge(TargetCpu targetCpu, MicroOp... ops) {

@@ -48,9 +48,9 @@ final class AsmFragmentConditionalJumpGenerator {
                 leftExpr, rightExpr, cmpBranch, condJump.getName(), targetCpu);
         if (crossMemMemGraph != null) return crossMemMemGraph;
 
-        AsmFragmentSequencePlan crossMemMem = AsmFragmentIndexedDerefOps.tryBuildCrossMemMemYCondJumpPlan(
+        MicroOps crossMemMem = AsmFragmentIndexedDerefOps.tryBuildCrossMemMemYCondJumpPlan(
                 leftExpr, rightExpr, cmpBranch);
-        if (crossMemMem != null) return crossMemMem.toTemplate(condJump.getName(), targetCpu);
+        if (crossMemMem != null) return AsmFragmentSolutionLowerer.lower(condJump.getName(), crossMemMem, targetCpu);
 
         // Left must be a simple variable (the test register/memory)
         if (!(leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar)) return null;
@@ -80,7 +80,7 @@ final class AsmFragmentConditionalJumpGenerator {
                     if (leftLoc2 != null && rightLoc2 != null && rightBinding2 != null) {
                         String byteVsWordBody = generateByteVsWordCompare(leftLoc2, leftName, cmpBranch, rightBinding2, rightLoc2);
                         if (byteVsWordBody != null) {
-                            return new AsmFragmentTemplate(condJump.getName(), byteVsWordBody, targetCpu);
+                            return AsmFragmentSolutionLowerer.template(condJump.getName(), byteVsWordBody, targetCpu);
                         }
                     }
                 }
@@ -128,7 +128,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 cmpBranch, rightExpr, CpuTargetRegistry.of(targetCpu));
         if (body == null) return null;
 
-        return new AsmFragmentTemplate(condJump.getName(), body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(condJump.getName(), body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateCrossMemMemYCondJumpViaGraph(
@@ -167,7 +167,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 + "lda {" + rightBinding + "}\nsta $fe\nlda {" + rightBinding + "}+1\nsta $ff\n"
                 + "lda ($fc),y\ncmp ($fe),y\n" + branchAsm + " {la1}";
         String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateRegisterLeftByteCompareViaGraph(
@@ -208,7 +208,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 rightExpr,
                 CpuTargetRegistry.of(targetCpu));
         if (tailBody == null) return null;
-        return new AsmFragmentTemplate(condJump.getName(), tailBody, targetCpu);
+        return AsmFragmentSolutionLowerer.template(condJump.getName(), tailBody, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateMemoryLeftByteCompareViaGraph(
@@ -255,7 +255,7 @@ final class AsmFragmentConditionalJumpGenerator {
             if (tailBody == null) return null;
         }
 
-        return new AsmFragmentTemplate(condJump.getName(), prepBody + "\n" + tailBody, targetCpu);
+        return AsmFragmentSolutionLowerer.template(condJump.getName(), prepBody + "\n" + tailBody, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateNestedConstIndexedCompareJumpViaGraph(
@@ -308,7 +308,7 @@ final class AsmFragmentConditionalJumpGenerator {
         tail.add(new MicroOp.Branch(branchCond, "{la1}"));
 
         String tailBody = CpuTargetRegistry.of(targetCpu).lowerAll(tail.build()).toAsmBody();
-        return new AsmFragmentTemplate(condJump.getName(), tailBody, targetCpu);
+        return AsmFragmentSolutionLowerer.template(condJump.getName(), tailBody, targetCpu);
     }
 
     private static NestedConstIndexedLoad matchNestedConstIndexedLoad(AsmFragmentSignatureExpr expr) {

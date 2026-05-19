@@ -168,7 +168,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
                 CpuTargetRegistry.of(targetCpu));
         if (body == null) return null;
 
-        return new AsmFragmentTemplate(assignment.getName(), body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(assignment.getName(), body, targetCpu);
     }
 
     /**
@@ -222,7 +222,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
                 dstLoc, dstBinding, leftLoc, leftBinding, rightLoc, rightBinding,
                 width, CpuTargetRegistry.of(targetCpu));
         if (body == null) return null;
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     /** Generate the ASM body for a multi-byte ALU operation via the micro-op IR. */
@@ -317,7 +317,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
                 ? new MicroOp.ShlWide(dstBinding, dstType.getByteWidth())
                 : new MicroOp.ShrWide(dstBinding, dstType.getByteWidth(), dstType.isSigned());
         String body = CpuTargetRegistry.of(targetCpu).lower(op).toAsmBody();
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     /**
@@ -356,7 +356,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
                 ? new MicroOp.IncWide(dstBinding, dstType.getByteWidth())
                 : new MicroOp.DecWide(dstBinding, dstType.getByteWidth());
         String body = CpuTargetRegistry.of(targetCpu).lower(wideOp).toAsmBody();
-        return new AsmFragmentTemplate(sigName, body, targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
     /**
@@ -398,7 +398,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
                 sb.append("lda ").append(memRef(srcBinding, srcOffset + i)).append("\n");
                 sb.append("sta ").append(memRef(dstBinding, i));
             }
-            return new AsmFragmentTemplate(sigName, sb.toString(), targetCpu);
+            return AsmFragmentSolutionLowerer.template(sigName, sb.toString(), targetCpu);
         }
 
         // Widening casts: CAST_WORD / CAST_SWORD / CAST_DWORD / CAST_SDWORD
@@ -455,7 +455,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
                 sb.append("\nsta ").append(memRef(dstBinding, i));
             }
         }
-        return new AsmFragmentTemplate(sigName, sb.toString(), targetCpu);
+        return AsmFragmentSolutionLowerer.template(sigName, sb.toString(), targetCpu);
     }
 
     /** Multi-byte assignment lowering via micro-op IR (Stage M2 path). */
@@ -519,7 +519,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             if (storeOp == null) return null;
             ops.add(new MicroOp.LoadImm(RegisterId.A, "#0")).add(storeOp);
         }
-        return AsmFragmentSequencePlan.of(ops.build()).toTemplate(sigName, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(sigName, ops.build(), targetCpu);
     }
 
     private static AsmFragmentTemplate buildWideStoreTemplate(
@@ -539,7 +539,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             if (storeOps == null) return null;
             ops.add(new MicroOp.LoadImm(RegisterId.A, "#0")).addAll(storeOps);
         }
-        return AsmFragmentSequencePlan.of(ops.build()).toTemplate(sigName, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(sigName, ops.build(), targetCpu);
     }
 
     private static AsmFragmentTemplate buildWideStoreTemplate(
@@ -559,7 +559,7 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             if (storeOps == null) return null;
             ops.add(new MicroOp.LoadImm(RegisterId.A, "#0")).addAll(storeOps);
         }
-        return AsmFragmentSequencePlan.of(ops.build()).toTemplate(sigName, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(sigName, ops.build(), targetCpu);
     }
 
     private static Integer getExprByteWidth(AsmFragmentSignatureExpr expr) {

@@ -86,9 +86,9 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
             AsmFragmentTemplate byteUnaryResult = AsmFragmentByteAssignmentGenerator.generateUnary(lValue, unaryExpr, sigName, targetCpu);
             if (byteUnaryResult != null) return byteUnaryResult;
 
-            AsmFragmentSequencePlan byteExtractResult = AsmFragmentIndexedDerefOps.tryBuildByteExtractFromIndexedDerefPlan(
+            var byteExtractResult = AsmFragmentIndexedDerefOps.tryBuildByteExtractFromIndexedDerefPlan(
                     lValue, unaryExpr);
-            if (byteExtractResult != null) return byteExtractResult.toTemplate(sigName, targetCpu);
+            if (byteExtractResult != null) return AsmFragmentSolutionLowerer.lower(sigName, byteExtractResult, targetCpu);
 
             return null;
         }
