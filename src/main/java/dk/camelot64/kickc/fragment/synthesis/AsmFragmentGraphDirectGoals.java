@@ -30,9 +30,13 @@ final class AsmFragmentGraphDirectGoals {
     static final ScratchSlot SOLVER_SCRATCH_PTR_1 = new ScratchSlot(3, 2);
 
     static String solveGoalToAsm(FragmentGoal goal, CpuTarget cpuTarget) {
-        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
+        FragmentSolution solution = FragmentAStarSolver.solveGoal(goal);
         if (solution == null) return null;
         return AsmFragmentSolutionLowerer.lowerBody(solution, cpuTarget, SOLVER_SCRATCH_TOP);
+    }
+
+    static String solveGoalToAsm(FragmentGoal goal, dk.camelot64.kickc.model.TargetCpu targetCpu) {
+        return solveGoalToAsm(goal, dk.camelot64.kickc.fragment.microop.CpuTargetRegistry.of(targetCpu));
     }
 
     static dk.camelot64.kickc.fragment.synthesis.graph.AluOp toGraphAluOp(

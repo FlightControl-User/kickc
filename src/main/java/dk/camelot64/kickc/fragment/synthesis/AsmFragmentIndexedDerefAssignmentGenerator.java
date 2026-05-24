@@ -214,7 +214,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 storedValue,
                 ResourceSet.of(ResourceNode.A, ResourceNode.Y),
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
@@ -251,7 +251,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 storedValue,
                 resources,
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
@@ -352,7 +352,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 storedValue,
                 resources,
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
@@ -391,7 +391,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 new ValueSlot.Binding("yval"),
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
 
         MicroOps tailOps = MicroOps.builder()
@@ -659,7 +659,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     new ValueSlot.Binding("yval"),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
             if (prepBody != null) {
                 MicroOp[] tailOps = new MicroOp[] {
                         new MicroOp.Push(RegisterId.A),
@@ -686,7 +686,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     new ValueSlot.Binding("yval"),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
             if (prepBody != null) {
                 String tailBody = "ldy #{" + srcLoad.indexBinding + "}\n"
                         + "lda ({" + srcLoad.pointerBinding + "}),y\n"
@@ -716,7 +716,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     outerDi.getIndex(),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
             if (prepBody != null) {
                 recordChosenTailEdge(targetCpu,
                         new MicroOp.Transfer(RegisterId.X, RegisterId.A),
@@ -742,7 +742,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     outerDi.getIndex(),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
             if (prepBody != null) {
                 recordChosenTailEdge(targetCpu,
                         new MicroOp.Store(RegisterId.A, new Addr.AbsIdxX(outerPtrBinding)));
@@ -794,7 +794,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     rValue,
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+            String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
             return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
         }
         if (rValue instanceof AsmFragmentSignatureExpr.Binary bin) {
@@ -812,7 +812,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                     rValue,
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+            String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
             return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
         }
         return null;
@@ -985,7 +985,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 storedValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
@@ -1013,7 +1013,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 storedValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
         recordChosenTailEdge(targetCpu, tailOps);
         String tailBody = CpuTargetRegistry.of(targetCpu)
@@ -1035,7 +1035,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 storedValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
         String body = prepBody.isEmpty() ? tailAsm : prepBody + "\n" + tailAsm;
         return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
@@ -1054,7 +1054,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
         recordChosenTailEdge(targetCpu, tailOps);
         String tailBody = CpuTargetRegistry.of(targetCpu)
@@ -1077,7 +1077,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
         String body = prepBody.isEmpty() ? tailAsm : prepBody + "\n" + tailAsm;
         return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
@@ -1099,7 +1099,7 @@ final class AsmFragmentIndexedDerefAssignmentGenerator {
                 indexValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
 
         recordChosenTailEdge(targetCpu, tailOps);

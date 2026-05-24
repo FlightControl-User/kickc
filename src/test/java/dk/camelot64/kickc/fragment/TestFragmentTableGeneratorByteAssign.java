@@ -149,7 +149,7 @@ public class TestFragmentTableGeneratorByteAssign {
         FragmentSolution solution;
         try {
             FragmentAStarSolver.verboseOut = new PrintStream(traceBuffer, true, StandardCharsets.US_ASCII);
-            solution = new FragmentAStarSolver().solve(goal);
+            solution = FragmentAStarSolver.solveGoal(goal);
         } finally {
             FragmentAStarSolver.verboseOut = previousVerboseOut;
         }

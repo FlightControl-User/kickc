@@ -89,7 +89,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
@@ -121,7 +121,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 
@@ -169,7 +169,7 @@ final class AsmFragmentIndexedDerefLoadGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String body = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
     }
 

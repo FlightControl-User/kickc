@@ -142,7 +142,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 new ValueSlot.Binding("yval"),
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
 
         MicroOps seq = MicroOps.builder()
@@ -178,7 +178,7 @@ final class AsmFragmentConditionalJumpGenerator {
                     new ValueSlot.Binding("xval"),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         } else {
             FragmentGoal prepGoal = FragmentGoal.byteAssignValuePair(
                     ResourceNode.A,
@@ -189,7 +189,7 @@ final class AsmFragmentConditionalJumpGenerator {
                     new ValueSlot.Binding("yval"),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         }
         if (prepBody == null || !prepBody.isEmpty()) return null;
 
@@ -235,7 +235,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
         if (prepBody == null) return null;
 
         BranchCond branchCond = cmpBranch == AsmFragmentGeneratorCompareBranch.EQ ? BranchCond.EQ : BranchCond.NEQ;
@@ -281,7 +281,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 new ValueSlot.ByteOf(new ValueSlot.Binding(binding), 0),
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
 
         MicroOps.Builder tail = MicroOps.builder(targetCpu.getCpu65xx());
@@ -321,7 +321,7 @@ final class AsmFragmentConditionalJumpGenerator {
                     FragmentGoal.valueSlotFromExpr(leftExpr),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
             if (prepBody != null && prepBody.isEmpty()) {
                 return;
             }

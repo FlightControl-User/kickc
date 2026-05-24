@@ -265,10 +265,7 @@ public class AsmFragmentTableGenerator {
                 rightExpr,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
-        if (solution == null) return null;
-        MicroOps seq = solution.sequence();
-        return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+        return AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, cpuTarget);
     }
 
     /**
@@ -294,10 +291,7 @@ public class AsmFragmentTableGenerator {
                 rightExpr,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
-        if (solution == null) return null;
-        MicroOps seq = solution.sequence();
-        return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+        return AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, cpuTarget);
     }
 
     /**
@@ -362,13 +356,7 @@ public class AsmFragmentTableGenerator {
                 rightExpr,
                 resources,
                 targetCpu.getCpu65xx());
-        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
-        if (solution == null) return null;
-        MicroOps seq = solution.sequence();
-        return cpuTarget.lowerAll(
-                seq,
-                dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(
-                        seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+        return AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, cpuTarget);
     }
 
     /**
@@ -411,13 +399,7 @@ public class AsmFragmentTableGenerator {
                 leftExpr,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
-        if (solution == null) return null;
-        MicroOps seq = solution.sequence();
-        return CpuTargetRegistry.of(targetCpu).lowerAll(
-                seq,
-                dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(
-                        seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+        return AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, targetCpu);
     }
 
     static String generateByteShiftBodyViaGraphForDst(
@@ -446,10 +428,7 @@ public class AsmFragmentTableGenerator {
                     ResourceNode.A, null,
                     ResourceNode.C, immediateValue,
                     ResourceSetFactory.from(targetCpu.getCpu65xx()), targetCpu.getCpu65xx());
-            FragmentSolution solution = new FragmentAStarSolver().solve(goal);
-            if (solution == null) return null;
-            MicroOps seq = solution.sequence();
-            return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
+            return AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, cpuTarget);
         }
         AsmFragmentGraphDirectGoals.DirectByteOperand directRight = AsmFragmentGraphDirectGoals.directByteOperand(rightLoc, rightBinding);
         if (directRight != null) {
