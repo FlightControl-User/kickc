@@ -4,8 +4,6 @@ import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
-import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
-import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
 
 /**
  * Shared micro-op motifs used across byte assign/ALU/compare generators.
@@ -15,36 +13,13 @@ final class AsmFragmentSequencePatterns {
     private AsmFragmentSequencePatterns() {
     }
 
-    static AsmFragmentSignatureExpr exprFromSemanticAccess(AsmFragmentSemanticAccess access) {
-        if (access == null) return null;
-        return AsmFragmentGraphDirectGoals.exprFromLocation(
-                access.location,
-                access.binding,
-                access.immediateValue);
-    }
-
-    static AsmFragmentSignatureExpr exprFromLocation(
-            AsmFragmentGeneratorLocation loc,
-            String binding,
-            String immediateValue) {
-        return AsmFragmentGraphDirectGoals.exprFromLocation(loc, binding, immediateValue);
-    }
-
-    static AsmFragmentGraphDirectGoals.DirectByteOperand directByteOperand(
-            AsmFragmentGeneratorLocation loc,
-            String binding) {
-        return AsmFragmentGraphDirectGoals.directByteOperand(loc, binding);
-    }
-
-    static ResourceNode toByteAssignTargetNode(AsmFragmentGeneratorLocation loc) {
-        return AsmFragmentGraphDirectGoals.toByteAssignTargetNode(loc);
-    }
 
     static RegisterId registerIdOf(AsmFragmentGeneratorLocation loc) {
         return switch (loc) {
             case REG_A -> RegisterId.A;
             case REG_X -> RegisterId.X;
             case REG_Y -> RegisterId.Y;
+            case REG_Z -> RegisterId.Z;
             default -> null;
         };
     }
@@ -72,6 +47,10 @@ final class AsmFragmentSequencePatterns {
                 b.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
+            case REG_Z -> {
+                b.add(new MicroOp.Store(RegisterId.Z, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+                yield true;
+            }
             default -> false;
         };
     }
@@ -90,21 +69,12 @@ final class AsmFragmentSequencePatterns {
                 b.add(new MicroOp.Cmp(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
                 yield true;
             }
+            case REG_Z -> {
+                b.add(new MicroOp.Cmp(RegisterId.Z, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+                yield true;
+            }
             default -> false;
         };
-    }
-
-    static MicroOps buildAConflictNonCommutativeSequence(
-            MicroOps loadLeftOps,
-            AsmFragmentGeneratorAluOp aluOp) {
-        if (loadLeftOps == null || aluOp == null) return null;
-        MicroOps.Builder b = MicroOps.builder()
-                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
-                .addAll(loadLeftOps);
-        MicroOp carrySetup = carrySetupOp(aluOp);
-        if (carrySetup != null) b.add(carrySetup);
-        b.add(aluDataOp(aluOp, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
-        return b.build();
     }
 
     static Addr buildCompareIndexedRightAddr(
@@ -114,6 +84,7 @@ final class AsmFragmentSequencePatterns {
             case IDX_CONST_X -> new Addr.AbsIdxX(right.binding);
             case IDX_CONST_Y -> new Addr.AbsIdxY(right.binding);
             case IDX_ZP_Y -> new Addr.ZpIndY(right.binding);
+            case IDX_ZP_Z -> new Addr.ZpIndIdx(right.binding, RegisterId.Z);
             case DEREF_ZP -> {
                 b.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
                 yield new Addr.ZpIndY(right.binding);
@@ -133,24 +104,6 @@ final class AsmFragmentSequencePatterns {
         };
     }
 
-    private static MicroOp carrySetupOp(AsmFragmentGeneratorAluOp aluOp) {
-        return switch (aluOp) {
-            case PLUS -> new MicroOp.Clc();
-            case MINUS -> new MicroOp.Sec();
-            default -> null;
-        };
-    }
-
-    private static MicroOp aluDataOp(AsmFragmentGeneratorAluOp aluOp, Addr addr) {
-        return switch (aluOp) {
-            case PLUS -> new MicroOp.Adc(addr);
-            case MINUS -> new MicroOp.Sbc(addr);
-            case BAND -> new MicroOp.And(addr);
-            case BOR -> new MicroOp.Ora(addr);
-            case BXOR -> new MicroOp.Eor(addr);
-            default -> throw new IllegalArgumentException("Unsupported scratch ALU op " + aluOp);
-        };
-    }
 
 }
 

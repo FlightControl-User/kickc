@@ -377,11 +377,15 @@ final class AsmFragmentMultiByteAssignmentGenerator {
 
         OperatorUnary op = unaryExpr.getOperator();
         AsmFragmentSignatureExpr operandExpr = unaryExpr.getOperand();
-        if (!(operandExpr instanceof AsmFragmentSignatureExpr.Variable)) return null;
-        String srcName = ((AsmFragmentSignatureExpr.Variable) operandExpr).getName();
 
         String dstBinding = extractBinding(dstName);
         int dstWidth = dstType.getByteWidth();
+
+        if (!(operandExpr instanceof AsmFragmentSignatureExpr.Variable)) {
+            return generateMultiByteWidenCastFromByteExpr(dstLoc, dstBinding, dstWidth, op, operandExpr, sigName, targetCpu);
+        }
+
+        String srcName = ((AsmFragmentSignatureExpr.Variable) operandExpr).getName();
 
         // WORD0 / WORD1: extract 2-byte word from dword
         if (op == Operators.WORD0 || op == Operators.WORD1) {
@@ -456,6 +460,52 @@ final class AsmFragmentMultiByteAssignmentGenerator {
             }
         }
         return AsmFragmentSolutionLowerer.template(sigName, sb.toString(), targetCpu);
+    }
+
+    private static AsmFragmentTemplate generateMultiByteWidenCastFromByteExpr(
+            AsmFragmentGeneratorLocation dstLoc,
+            String dstBinding,
+            int dstWidth,
+            OperatorUnary op,
+            AsmFragmentSignatureExpr operandExpr,
+            String sigName,
+            TargetCpu targetCpu) {
+        boolean signedCast = (op == Operators.CAST_SWORD || op == Operators.CAST_SDWORD);
+        if (op != Operators.CAST_WORD && op != Operators.CAST_SWORD
+                && op != Operators.CAST_DWORD && op != Operators.CAST_SDWORD) {
+            return null;
+        }
+
+        if (getExprByteWidth(operandExpr) != 1) return null;
+        AsmFragmentSemanticAccess src = resolveSemanticAccess(operandExpr);
+        if (src == null || (!src.isMemoryLike() && !AsmFragmentIndexedDerefOps.isIndexedDerefLocation(src.location))) return null;
+
+        MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(src);
+        if (loadOps == null) return null;
+        MicroOp lowStore = buildMultiByteStoreOp(dstLoc, dstBinding, 0);
+        if (lowStore == null) return null;
+
+        MicroOps.Builder ops = MicroOps.builder();
+        ops.addAll(loadOps)
+                .add(lowStore);
+
+        if (dstWidth > 1) {
+            if (signedCast) {
+                ops.add(new MicroOp.Ora(Addr.imm("#$7f")))
+                        .add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.MINUS, "!+"))
+                        .add(new MicroOp.LoadImm(RegisterId.A, "#0"))
+                        .add(new MicroOp.Label("!:"));
+            } else {
+                ops.add(new MicroOp.LoadImm(RegisterId.A, "#0"));
+            }
+            for (int i = 1; i < dstWidth; i++) {
+                MicroOp store = buildMultiByteStoreOp(dstLoc, dstBinding, i);
+                if (store == null) return null;
+                ops.add(store);
+            }
+        }
+
+        return AsmFragmentSolutionLowerer.lower(sigName, ops.build(), targetCpu);
     }
 
     /** Multi-byte assignment lowering via micro-op IR (Stage M2 path). */

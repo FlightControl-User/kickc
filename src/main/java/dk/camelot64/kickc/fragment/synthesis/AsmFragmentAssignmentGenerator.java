@@ -14,7 +14,13 @@ import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator.*;
  * chain used by {@link AsmFragmentTableGenerator} for assignment signatures.
  * RHS/phase ordering is intentionally kept identical to the previous method.
  */
-final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.BaseVisitor<AsmFragmentTemplate> {
+final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.BaseVisitor<AsmFragmentAssignmentGenerator.AssignmentRoute> {
+
+    @FunctionalInterface
+    interface AssignmentRoute {
+        AsmFragmentTemplate emit();
+    }
+
     private final AsmFragmentSignature.Assignment assignment;
     private final AsmFragmentSignatureExpr rValue;
     private final String sigName;
@@ -28,13 +34,13 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
     }
 
     @Override
-    public AsmFragmentTemplate visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple lValue) {
-        return generateDerefLhsAssignment(lValue);
+    public AssignmentRoute visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple lValue) {
+        return () -> generateDerefLhsAssignment(lValue);
     }
 
     @Override
-    public AsmFragmentTemplate visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx lValue) {
-        return generateDerefLhsAssignment(lValue);
+    public AssignmentRoute visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx lValue) {
+        return () -> generateDerefLhsAssignment(lValue);
     }
 
     private AsmFragmentTemplate generateDerefLhsAssignment(AsmFragmentSignatureExpr lValue) {
@@ -54,12 +60,12 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
     }
 
     @Override
-    public AsmFragmentTemplate visitVariable(AsmFragmentSignatureExpr.Variable lValue) {
+    public AssignmentRoute visitVariable(AsmFragmentSignatureExpr.Variable lValue) {
         return rValue.accept(new RhsAssignmentVisitor(lValue));
     }
 
     /** Visitor for RHS dispatch when LHS is a variable. */
-    private final class RhsAssignmentVisitor extends AsmFragmentSignatureExpr.BaseVisitor<AsmFragmentTemplate> {
+    private final class RhsAssignmentVisitor extends AsmFragmentSignatureExpr.BaseVisitor<AssignmentRoute> {
         private final AsmFragmentSignatureExpr.Variable lValue;
 
         private RhsAssignmentVisitor(AsmFragmentSignatureExpr.Variable lValue) {
@@ -67,57 +73,58 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
         }
 
         @Override
-        public AsmFragmentTemplate visitBinary(AsmFragmentSignatureExpr.Binary binaryExpr) {
+        public AssignmentRoute visitBinary(AsmFragmentSignatureExpr.Binary binaryExpr) {
             // Phase 2 + 4 (shifts) + 5b (multi-byte ALU)
             if (AsmFragmentGeneratorMultiByteType.isMultiByteVar(lValue.getName())) {
-                return AsmFragmentMultiByteAssignmentGenerator.generateBinary(
+                return () -> AsmFragmentMultiByteAssignmentGenerator.generateBinary(
                         lValue, binaryExpr, sigName, targetCpu);
             }
-            return AsmFragmentByteAssignmentGenerator.generateBinary(lValue, binaryExpr, sigName, targetCpu);
+            return () -> AsmFragmentByteAssignmentGenerator.generateBinary(lValue, binaryExpr, sigName, targetCpu);
         }
 
         @Override
-        public AsmFragmentTemplate visitUnary(AsmFragmentSignatureExpr.Unary unaryExpr) {
-            AsmFragmentTemplate multiByteResult = AsmFragmentMultiByteAssignmentGenerator.generateUnary(
-                    lValue, unaryExpr, sigName, targetCpu);
-            if (multiByteResult != null
-                    || AsmFragmentGeneratorMultiByteType.isMultiByteVar(lValue.getName())) return multiByteResult;
-            // Phase 4: byte unary
-            AsmFragmentTemplate byteUnaryResult = AsmFragmentByteAssignmentGenerator.generateUnary(lValue, unaryExpr, sigName, targetCpu);
-            if (byteUnaryResult != null) return byteUnaryResult;
-
-            var byteExtractResult = AsmFragmentIndexedDerefOps.tryBuildByteExtractFromIndexedDerefPlan(
-                    lValue, unaryExpr);
-            if (byteExtractResult != null) return AsmFragmentSolutionLowerer.lower(sigName, byteExtractResult, targetCpu);
-
-            return null;
+        public AssignmentRoute visitUnary(AsmFragmentSignatureExpr.Unary unaryExpr) {
+            return () -> {
+                AsmFragmentTemplate multiByteResult = AsmFragmentMultiByteAssignmentGenerator.generateUnary(
+                        lValue, unaryExpr, sigName, targetCpu);
+                if (multiByteResult != null
+                        || AsmFragmentGeneratorMultiByteType.isMultiByteVar(lValue.getName())) return multiByteResult;
+                // Phase 4: byte unary
+                return AsmFragmentByteAssignmentGenerator.generateUnary(lValue, unaryExpr, sigName, targetCpu);
+            };
         }
 
         @Override
-        public AsmFragmentTemplate visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple rDeref) {
-            AsmFragmentTemplate wideLoad = AsmFragmentMultiByteAssignmentGenerator.generateWideIndexedDerefLoad(
-                    lValue, rDeref, sigName, targetCpu);
-            if (wideLoad != null) return wideLoad;
-            return AsmFragmentIndexedDerefLoadGenerator.generate(lValue, rDeref, sigName, targetCpu);
+        public AssignmentRoute visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple rDeref) {
+            return () -> {
+                AsmFragmentTemplate wideLoad = AsmFragmentMultiByteAssignmentGenerator.generateWideIndexedDerefLoad(
+                        lValue, rDeref, sigName, targetCpu);
+                if (wideLoad != null) return wideLoad;
+                return AsmFragmentIndexedDerefLoadGenerator.generate(lValue, rDeref, sigName, targetCpu);
+            };
         }
 
         @Override
-        public AsmFragmentTemplate visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx rDeref) {
-            AsmFragmentTemplate wideLoad = AsmFragmentMultiByteAssignmentGenerator.generateWideIndexedDerefLoad(
-                    lValue, rDeref, sigName, targetCpu);
-            if (wideLoad != null) return wideLoad;
-            return AsmFragmentIndexedDerefLoadGenerator.generate(lValue, rDeref, sigName, targetCpu);
+        public AssignmentRoute visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx rDeref) {
+            return () -> {
+                AsmFragmentTemplate wideLoad = AsmFragmentMultiByteAssignmentGenerator.generateWideIndexedDerefLoad(
+                        lValue, rDeref, sigName, targetCpu);
+                if (wideLoad != null) return wideLoad;
+                return AsmFragmentIndexedDerefLoadGenerator.generate(lValue, rDeref, sigName, targetCpu);
+            };
         }
 
         @Override
-        public AsmFragmentTemplate visitVariable(AsmFragmentSignatureExpr.Variable src) {
-            // Phase 5a: route non-byte shapes through dedicated multi-byte assignment path first.
-            AsmFragmentTemplate multiByteResult = AsmFragmentMultiByteAssignmentGenerator.generateSimple(
-                    assignment, lValue, src, targetCpu);
-            if (multiByteResult != null) return multiByteResult;
-            if (!isByteVar(lValue.getName())) return null;
+        public AssignmentRoute visitVariable(AsmFragmentSignatureExpr.Variable src) {
+            return () -> {
+                // Phase 5a: route non-byte shapes through dedicated multi-byte assignment path first.
+                AsmFragmentTemplate multiByteResult = AsmFragmentMultiByteAssignmentGenerator.generateSimple(
+                        assignment, lValue, src, targetCpu);
+                if (multiByteResult != null) return multiByteResult;
+                if (!isByteVar(lValue.getName())) return null;
 
-            return AsmFragmentByteAssignmentGenerator.generateSimple(lValue, src, sigName, targetCpu);
+                return AsmFragmentByteAssignmentGenerator.generateSimple(lValue, src, sigName, targetCpu);
+            };
         }
     }
 }

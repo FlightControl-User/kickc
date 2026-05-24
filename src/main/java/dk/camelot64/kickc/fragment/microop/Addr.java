@@ -16,7 +16,7 @@ public sealed interface Addr
                 Addr.ImmStr, Addr.ImmInt,
                 Addr.AbsIdxX, Addr.AbsIdxY,
                 Addr.AbsIdxXOff, Addr.AbsIdxYOff,
-                Addr.ZpIndY, Addr.ZpInd,
+                Addr.ZpIndY, Addr.ZpIndIdx, Addr.ZpInd,
                 Addr.ZpScratch, Addr.ZpScratchOff, Addr.ZpScratchIndIdx,
                 Addr.Acc {
 
@@ -63,6 +63,9 @@ public sealed interface Addr
 
     /** Zero-page indirect post-indexed by Y — emits <code>({binding}),y</code>. */
     record ZpIndY(String binding) implements Addr {}
+
+    /** Zero-page indirect post-indexed by a register — emits <code>({binding}),reg</code>. */
+    record ZpIndIdx(String binding, RegisterId reg) implements Addr {}
 
     /**
      * Zero-page indirect (65C02+) — emits <code>({binding})</code>.

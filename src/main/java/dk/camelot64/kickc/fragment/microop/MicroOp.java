@@ -195,6 +195,7 @@ public sealed interface MicroOp
             String mnemonic = switch (incReg.reg()) {
                 case X -> "inx";
                 case Y -> "iny";
+                case Z -> "inz";
                 default -> null;
             };
             return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
@@ -203,6 +204,7 @@ public sealed interface MicroOp
             String mnemonic = switch (decReg.reg()) {
                 case X -> "dex";
                 case Y -> "dey";
+                case Z -> "dez";
                 default -> null;
             };
             return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
@@ -308,6 +310,7 @@ public sealed interface MicroOp
             case A -> "cmp";
             case X -> "cpx";
             case Y -> "cpy";
+            case Z -> "cpz";
             default -> throw new IllegalArgumentException("Unsupported compare register " + reg);
         };
     }

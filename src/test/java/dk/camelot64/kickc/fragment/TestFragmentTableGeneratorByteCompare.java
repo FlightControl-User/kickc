@@ -178,6 +178,32 @@ public class TestFragmentTableGeneratorByteCompare {
     @Test public void testMemGtZeroUsesAStarPath() {
         assertGenerates("vbum1_gt_0_then_la1", "lda {m1}\nbne {la1}", CPU, AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
+    @Test public void testZeroEqDwordUsesAStarPath() {
+        assertGenerates(
+                "0_eq_vdum1_then_la1",
+                "lda {m1}\nora {m1}+1\nora {m1}+2\nora {m1}+3\nbeq {la1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testZeroNeqDwordUsesAStarPath() {
+        assertGenerates(
+                "0_neq_vdum1_then_la1",
+                "lda {m1}\nora {m1}+1\nora {m1}+2\nora {m1}+3\nbne {la1}",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testZeroNeqNestedQIdxYThenXUsesAStarPath() {
+        assertGeneratedViaPath(
+                "0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+    @Test public void testZeroNeqNestedQIdxYThenMemUsesAStarPath() {
+        assertGeneratedViaPath(
+                "0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbum2_then_la1",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
 
     // ========================================================
     // Signed A comparisons
@@ -347,6 +373,17 @@ public class TestFragmentTableGeneratorByteCompare {
         String generated = FragmentTestHelper.generateFromTable(signature, cpu);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
+    }
+
+    private void assertGeneratedViaPath(
+            String signature,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
                 "Unexpected generation path for: " + signature);
     }

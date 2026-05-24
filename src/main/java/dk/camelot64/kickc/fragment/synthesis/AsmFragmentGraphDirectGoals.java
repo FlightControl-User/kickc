@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.microop.CpuTarget;
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
@@ -21,6 +22,12 @@ final class AsmFragmentGraphDirectGoals {
 
     /** Top ZP address for scratch slots allocated by the A* solver (canonical: $ff). */
     static final int SOLVER_SCRATCH_TOP = 0xff;
+
+    /** Canonical first 2-byte scratch-pointer slot allocated by {@link dk.camelot64.kickc.fragment.microop.ScratchAllocator}. */
+    static final ScratchSlot SOLVER_SCRATCH_PTR_0 = new ScratchSlot(2, 2);
+
+    /** Canonical second 2-byte scratch-pointer slot allocated by {@link dk.camelot64.kickc.fragment.microop.ScratchAllocator}. */
+    static final ScratchSlot SOLVER_SCRATCH_PTR_1 = new ScratchSlot(3, 2);
 
     static String solveGoalToAsm(FragmentGoal goal, CpuTarget cpuTarget) {
         FragmentSolution solution = new FragmentAStarSolver().solve(goal);
@@ -48,6 +55,7 @@ final class AsmFragmentGraphDirectGoals {
             case REG_A -> new DirectByteOperand(ResourceNode.A, null);
             case REG_X -> new DirectByteOperand(ResourceNode.X, null);
             case REG_Y -> new DirectByteOperand(ResourceNode.Y, null);
+            case REG_Z -> new DirectByteOperand(ResourceNode.Z, null);
             case MEMORY, ZEROPAGE ->
                     binding == null ? null : new DirectByteOperand(ResourceNode.M, binding);
             case CONSTANT ->
@@ -65,6 +73,7 @@ final class AsmFragmentGraphDirectGoals {
             case REG_A -> ResourceNode.A;
             case REG_X -> ResourceNode.X;
             case REG_Y -> ResourceNode.Y;
+            case REG_Z -> ResourceNode.Z;
             case ZEROPAGE, MEMORY -> ResourceNode.M;
             default -> null;
         };
@@ -128,6 +137,7 @@ final class AsmFragmentGraphDirectGoals {
             case REG_A -> new AsmFragmentSignatureExpr.Variable("vbuaa", null);
             case REG_X -> new AsmFragmentSignatureExpr.Variable("vbuxx", null);
             case REG_Y -> new AsmFragmentSignatureExpr.Variable("vbuyy", null);
+            case REG_Z -> new AsmFragmentSignatureExpr.Variable("vbuzz", null);
             case MEMORY -> binding == null ? null : new AsmFragmentSignatureExpr.Variable("vbum" + binding.substring(1), null);
             case ZEROPAGE -> binding == null ? null : new AsmFragmentSignatureExpr.Variable("vbuz" + binding.substring(1), null);
             case CONSTANT -> binding == null ? null : new AsmFragmentSignatureExpr.Variable("vbuc" + binding.substring(1), null);

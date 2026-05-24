@@ -24,6 +24,9 @@ public enum AsmFragmentGeneratorLocation {
     /** The Y index register. */
     REG_Y("yy", "tya", "tay", "ldy {v}", "sty {v}", "cpy", null, false, false, false, false),
 
+    /** The Z index/extended register (65CE02 / 45GS02). */
+    REG_Z("zz", "tza", "taz", "ldz {v}", "stz {v}", "cpz", null, false, false, false, false),
+
     // --- Memory ---
 
     /** Zero-page variable (1-byte address). Signature suffix: z1–z6. */
@@ -50,6 +53,9 @@ public enum AsmFragmentGeneratorLocation {
 
     /** Indexed access via ZP pointer + Y. Pattern: pbuz1_derefidx_vbuyy. */
     IDX_ZP_Y("derefidx_zp_y", "lda ({v}),y", "sta ({v}),y", null, null, null, null, false, false, false, false),
+
+    /** Indexed access via ZP pointer + Z. Pattern: pbuz1_derefidx_vbuzz. */
+    IDX_ZP_Z("derefidx_zp_z", "lda ({v}),z", "sta ({v}),z", null, null, "cmp ({v}),z", null, false, false, false, false),
 
     /** Dereference ZP pointer (indirect with Y=0). Pattern: _deref_pbuz1. */
     DEREF_ZP("deref_zp", "ldy #0\nlda ({v}),y", "ldy #0\nsta ({v}),y", null, null, null, null, false, false, true, false),
@@ -153,6 +159,7 @@ public enum AsmFragmentGeneratorLocation {
         if (varName.endsWith("aa")) return REG_A;
         if (varName.endsWith("xx")) return REG_X;
         if (varName.endsWith("yy")) return REG_Y;
+        if (varName.endsWith("zz")) return REG_Z;
         // Memory/ZP/Constant: match suffix pattern z1-z6, m1-m6, c1-c6
         if (varName.length() >= 2) {
             char locChar = varName.charAt(varName.length() - 2);
@@ -184,7 +191,7 @@ public enum AsmFragmentGeneratorLocation {
      * Check if this is a register location (A, X, or Y).
      */
     public boolean isRegister() {
-        return this == REG_A || this == REG_X || this == REG_Y;
+        return this == REG_A || this == REG_X || this == REG_Y || this == REG_Z;
     }
 
 }

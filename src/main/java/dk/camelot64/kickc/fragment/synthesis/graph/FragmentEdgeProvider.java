@@ -142,6 +142,21 @@ public final class FragmentEdgeProvider {
                 if (resources.contains(ResourceNode.X)) addAConflictMinusRegisterMacroEdge(ResourceNode.X, RegisterId.X, scratchTemp0, cpu, goalState, out);
                 if (resources.contains(ResourceNode.Y)) addAConflictMinusRegisterMacroEdge(ResourceNode.Y, RegisterId.Y, scratchTemp0, cpu, goalState, out);
             }
+            if (needsComputedIndex && requestedAluOps.contains(AluOp.PLUS)) {
+                ValueProducerTable.emitNestedIndexedPlusMacroProducers(
+                        producerRequests,
+                        cpu,
+                        goalState,
+                        scratchTemp0,
+                        out);
+            }
+            ValueProducerTable.emitNestedIndexedAluMacroProducers(
+                    producerRequests,
+                    cpu,
+                    goalState,
+                    scratchTemp0,
+                    scratchPtr0,
+                    out);
         }
 
         ValueProducerTable.emitLiteralConstProducers(
@@ -151,6 +166,27 @@ public final class FragmentEdgeProvider {
                 goalState,
                 allowAlu && emitResultProducers,
                 out);
+
+        if (!isMultiByteAssign && emitIndexedLoadProducers) {
+            ValueProducerTable.emitNestedIndexedLoadMacroProducers(
+                    producerRequests,
+                    cpu,
+                    goalState,
+                    scratchTemp0,
+                    scratchPtr0,
+                    out);
+        }
+
+        if (!isMultiByteAssign) {
+            for (var scratchPtrSlot : scratchPtrSlots) {
+                addNestedQIndexedPointerStoreScratchPtrBuildEdges(
+                        scratchTemp0,
+                        scratchPtrSlot,
+                        cpu,
+                        goalState,
+                        out);
+            }
+        }
 
         if (allowAlu && emitResultProducers) {
             ValueProducerTable.emitRegisterIncDecPrimitiveProducers(
@@ -312,45 +348,63 @@ public final class FragmentEdgeProvider {
             if (!(key instanceof MemKey.ScratchPtrIndexed)) continue;
             ValueSlot goalValue = goalState.getMem(key);
             if (goalValue instanceof ValueSlot.StoredIndexed si
-                    && containsByteOfPointerIndexedLoad(si.value())) {
+                    && (containsIndexedLoadFromPointerWord(si.value())
+                    || containsAbsolutePointerIndexedLoad(si.value()))) {
                 return true;
             }
         }
         return false;
     }
 
-    private static boolean containsByteOfPointerIndexedLoad(ValueSlot value) {
+    private static boolean containsIndexedLoadFromPointerWord(ValueSlot value) {
         if (value instanceof ValueSlot.IndexedLoad il) {
-            if (isByteOfPointerWord(il.ptr())) return true;
-            return containsByteOfPointerIndexedLoad(il.ptr()) || containsByteOfPointerIndexedLoad(il.idx());
+            if (il.ptr() instanceof ValueSlot.WordValue) return true;
+            return containsIndexedLoadFromPointerWord(il.ptr()) || containsIndexedLoadFromPointerWord(il.idx());
         }
         if (value instanceof ValueSlot.Result r)
-            return containsByteOfPointerIndexedLoad(r.left()) || containsByteOfPointerIndexedLoad(r.right());
+            return containsIndexedLoadFromPointerWord(r.left()) || containsIndexedLoadFromPointerWord(r.right());
         if (value instanceof ValueSlot.Shifted s)
-            return containsByteOfPointerIndexedLoad(s.operand());
+            return containsIndexedLoadFromPointerWord(s.operand());
         if (value instanceof ValueSlot.WordValue w)
-            return containsByteOfPointerIndexedLoad(w.lo()) || containsByteOfPointerIndexedLoad(w.hi());
+            return containsIndexedLoadFromPointerWord(w.lo()) || containsIndexedLoadFromPointerWord(w.hi());
         if (value instanceof ValueSlot.CompareResult c)
-            return containsByteOfPointerIndexedLoad(c.left()) || containsByteOfPointerIndexedLoad(c.right());
+            return containsIndexedLoadFromPointerWord(c.left()) || containsIndexedLoadFromPointerWord(c.right());
         if (value instanceof ValueSlot.StoredIndexed si)
-            return containsByteOfPointerIndexedLoad(si.ptr())
-                    || containsByteOfPointerIndexedLoad(si.idx())
-                    || containsByteOfPointerIndexedLoad(si.value());
+            return containsIndexedLoadFromPointerWord(si.ptr())
+                    || containsIndexedLoadFromPointerWord(si.idx())
+                    || containsIndexedLoadFromPointerWord(si.value());
         if (value instanceof ValueSlot.ByteOf bo)
-            return containsByteOfPointerIndexedLoad(bo.operand());
+            return containsIndexedLoadFromPointerWord(bo.operand());
         return false;
     }
 
-    private static boolean isByteOfPointerWord(ValueSlot value) {
-        if (!(value instanceof ValueSlot.WordValue word)) return false;
-        return isBindingByte(word.lo(), 0) && isBindingByte(word.hi(), 1);
+    private static boolean containsAbsolutePointerIndexedLoad(ValueSlot value) {
+        if (value instanceof ValueSlot.IndexedLoad il) {
+            if (il.ptr() instanceof ValueSlot.Binding binding
+                    && binding.name() != null
+                    && !binding.name().isEmpty()
+                    && binding.name().charAt(0) == 'm') {
+                return true;
+            }
+            return containsAbsolutePointerIndexedLoad(il.ptr()) || containsAbsolutePointerIndexedLoad(il.idx());
+        }
+        if (value instanceof ValueSlot.Result r)
+            return containsAbsolutePointerIndexedLoad(r.left()) || containsAbsolutePointerIndexedLoad(r.right());
+        if (value instanceof ValueSlot.Shifted s)
+            return containsAbsolutePointerIndexedLoad(s.operand());
+        if (value instanceof ValueSlot.WordValue w)
+            return containsAbsolutePointerIndexedLoad(w.lo()) || containsAbsolutePointerIndexedLoad(w.hi());
+        if (value instanceof ValueSlot.CompareResult c)
+            return containsAbsolutePointerIndexedLoad(c.left()) || containsAbsolutePointerIndexedLoad(c.right());
+        if (value instanceof ValueSlot.StoredIndexed si)
+            return containsAbsolutePointerIndexedLoad(si.ptr())
+                    || containsAbsolutePointerIndexedLoad(si.idx())
+                    || containsAbsolutePointerIndexedLoad(si.value());
+        if (value instanceof ValueSlot.ByteOf bo)
+            return containsAbsolutePointerIndexedLoad(bo.operand());
+        return false;
     }
 
-    private static boolean isBindingByte(ValueSlot value, int byteIndex) {
-        return value instanceof ValueSlot.ByteOf bo
-                && bo.byteIndex() == byteIndex
-                && bo.operand() instanceof ValueSlot.Binding;
-    }
 
     private static void addAslAcc(Cpu65xx cpu, List<FragmentEdge> out) {
         MicroOp microOp = new MicroOp.Asl(Addr.acc());
@@ -802,6 +856,87 @@ public final class FragmentEdgeProvider {
         addNestedQScratchPtrBuildEdgePreserveA(bindingKey, cpu, goalState, scratchPtr, out);
     }
 
+    private static void addNestedQIndexedPointerStoreScratchPtrBuildEdges(
+            ScratchSlot scratchTemp,
+            ScratchSlot scratchPtr,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        MemKey.ScratchPtr scratchPtrKey = new MemKey.ScratchPtr(scratchPtr);
+        for (MemKey key : goalState.memKeys()) {
+            if (!(key instanceof MemKey.ScratchPtrIndexed storeKey)) continue;
+            if (!scratchPtr.equals(storeKey.slot()) || storeKey.indexReg() != RegisterId.Y) continue;
+            ValueSlot goalValue = goalState.getMem(key);
+            if (!(goalValue instanceof ValueSlot.StoredIndexed store)) continue;
+            if (!(store.idx() instanceof ValueSlot.Const idxConst) || idxConst.value() != 0) continue;
+            NestedQIndexedPointerSpec spec = matchNestedQIndexedPointerSpec(store.ptr());
+            if (spec == null) continue;
+
+            MicroOp pushA = new MicroOp.Push(RegisterId.A);
+            MicroOp loadLo = new MicroOp.Load(RegisterId.A, spec.baseZp()
+                    ? new Addr.ZpIndY(spec.baseBinding())
+                    : new Addr.AbsIdxY(spec.baseBinding()));
+            MicroOp pushLo = new MicroOp.Push(RegisterId.A);
+            MicroOp incY = new MicroOp.IncReg(RegisterId.Y);
+            MicroOp loadHi = new MicroOp.Load(RegisterId.A, spec.baseZp()
+                    ? new Addr.ZpIndY(spec.baseBinding())
+                    : new Addr.AbsIdxY(spec.baseBinding()));
+            MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+            MicroOp pullLo = new MicroOp.Pull(RegisterId.A);
+            MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+            MicroOp loadYZero = new MicroOp.LoadImm(RegisterId.Y, "#0");
+            MicroOp pullA = new MicroOp.Pull(RegisterId.A);
+
+            List<MicroOp> ops = new ArrayList<>();
+            ops.add(pushA);
+            switch (spec.indexSource()) {
+                case CONST_ZERO -> ops.add(loadYZero);
+                case X_REG -> {
+                    ops.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(scratchTemp)));
+                    ops.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(scratchTemp)));
+                }
+                case Y_REG -> {
+                }
+                case MEMORY -> ops.add(new MicroOp.Load(RegisterId.Y, Addr.abs(spec.indexBinding())));
+            }
+            ops.add(loadLo);
+            ops.add(pushLo);
+            ops.add(incY);
+            ops.add(loadHi);
+            ops.add(storeHi);
+            ops.add(pullLo);
+            ops.add(storeLo);
+            ops.add(loadYZero);
+            ops.add(pullA);
+
+            boolean supported = true;
+            for (MicroOp op : ops) {
+                if (op.info(cpu) == null) {
+                    supported = false;
+                    break;
+                }
+            }
+            if (!supported) continue;
+
+            out.add(new FragmentEdge(
+                    s -> {
+                        ValueSlot aVal = s.get(ResourceNode.A);
+                        if (aVal instanceof ValueSlot.Unknown) return false;
+                        if (s.getMem(new MemKey.Binding(spec.baseBinding())) instanceof ValueSlot.Unknown) return false;
+                        return switch (spec.indexSource()) {
+                            case CONST_ZERO -> true;
+                            case X_REG -> !(s.get(ResourceNode.X) instanceof ValueSlot.Unknown);
+                            case Y_REG -> !(s.get(ResourceNode.Y) instanceof ValueSlot.Unknown);
+                            case MEMORY -> !(s.getMem(new MemKey.Binding(spec.indexBinding())) instanceof ValueSlot.Unknown);
+                        };
+                    },
+                    s -> s.withMem(scratchPtrKey, spec.pointerWord())
+                            .withRegister(ResourceNode.Y, new ValueSlot.Const(0))
+                            .withRegister(ResourceNode.A, s.get(ResourceNode.A)),
+                    MicroOps.of(cpu, ops.toArray(new MicroOp[0]))));
+        }
+    }
+
     private static void addScratchPtrBuildEdge(
             MemKey.Binding bindingKey,
             boolean zp,
@@ -996,6 +1131,72 @@ public final class FragmentEdgeProvider {
                 new ValueSlot.IndexedLoad(base, new ValueSlot.Const(1)));
     }
 
+    private static NestedQIndexedPointerSpec matchNestedQIndexedPointerSpec(ValueSlot pointerWord) {
+        if (!(pointerWord instanceof ValueSlot.WordValue wordValue)) return null;
+        if (!(wordValue.lo() instanceof ValueSlot.IndexedLoad lo)) return null;
+        if (!(wordValue.hi() instanceof ValueSlot.IndexedLoad hi)) return null;
+        if (!lo.ptr().equals(hi.ptr())) return null;
+        String baseBinding = qPointerWordBinding(lo.ptr());
+        if (baseBinding == null) return null;
+        IndexMatch indexMatch = matchNestedPointerIndex(lo.idx(), hi.idx());
+        if (indexMatch == null) return null;
+        boolean baseZp = !baseBinding.isEmpty() && baseBinding.charAt(0) == 'z';
+        if (!baseZp && (baseBinding.isEmpty() || baseBinding.charAt(0) != 'c')) return null;
+        return new NestedQIndexedPointerSpec(pointerWord, baseBinding, baseZp, indexMatch.source(), indexMatch.binding());
+    }
+
+    private static String qPointerWordBinding(ValueSlot ptr) {
+        if (!(ptr instanceof ValueSlot.WordValue wordValue)) return null;
+        if (!(wordValue.lo() instanceof ValueSlot.IndexedLoad lo)) return null;
+        if (!(wordValue.hi() instanceof ValueSlot.IndexedLoad hi)) return null;
+        if (!(lo.ptr() instanceof ValueSlot.Binding loBase) || !(hi.ptr() instanceof ValueSlot.Binding hiBase)) return null;
+        if (!loBase.equals(hiBase)) return null;
+        if (!(lo.idx() instanceof ValueSlot.Const loIdx) || loIdx.value() != 0) return null;
+        if (!(hi.idx() instanceof ValueSlot.Const hiIdx) || hiIdx.value() != 1) return null;
+        return loBase.name();
+    }
+
+    private static IndexMatch matchNestedPointerIndex(ValueSlot loIdx, ValueSlot hiIdx) {
+        if (loIdx instanceof ValueSlot.Const loConst && loConst.value() == 0
+                && hiIdx instanceof ValueSlot.Const hiConst && hiConst.value() == 1) {
+            return new IndexMatch(NestedQIndexSource.CONST_ZERO, null);
+        }
+        if (loIdx instanceof ValueSlot.Binding binding && isPlusOneOf(hiIdx, loIdx)) {
+            String name = binding.name();
+            if ("xval".equals(name)) return new IndexMatch(NestedQIndexSource.X_REG, null);
+            if ("yval".equals(name)) return new IndexMatch(NestedQIndexSource.Y_REG, null);
+            if (name != null && !name.isEmpty() && name.charAt(0) == 'm') {
+                return new IndexMatch(NestedQIndexSource.MEMORY, name);
+            }
+        }
+        return null;
+    }
+
+    private static boolean isPlusOneOf(ValueSlot candidate, ValueSlot base) {
+        if (candidate instanceof ValueSlot.Const constIdx && base instanceof ValueSlot.Const baseConst) {
+            return constIdx.value() == baseConst.value() + 1;
+        }
+        return ValueSlotAlgebra.canonicalResult(AluOp.PLUS, base, new ValueSlot.Const(1)).equals(candidate);
+    }
+
+    private enum NestedQIndexSource {
+        CONST_ZERO,
+        X_REG,
+        Y_REG,
+        MEMORY
+    }
+
+    private record IndexMatch(NestedQIndexSource source, String binding) {
+    }
+
+    private record NestedQIndexedPointerSpec(
+            ValueSlot pointerWord,
+            String baseBinding,
+            boolean baseZp,
+            NestedQIndexSource indexSource,
+            String indexBinding) {
+    }
+
     private static Addr pointerByteAddr(String binding, boolean zp, int offset) {
         return zp ? Addr.zpOff(binding, offset) : Addr.absOff(binding, offset);
     }
@@ -1128,8 +1329,18 @@ public final class FragmentEdgeProvider {
         Addr addr = zp ? Addr.zp(name) : Addr.abs(name);
         MicroOp aluMicroOp = aluOp.toMicroOp(addr);
         if (aluMicroOp.info(cpu) == null) return;
-        MicroOps ops = buildAluSequence(aluOp, aluMicroOp, cpu);
-        if (ops == null) return;
+        MicroOps.Builder opsBuilder = MicroOps.builder(cpu);
+        CarryState required = aluOp.requiredCarry();
+        if (required == CarryState.CLEAR) {
+            MicroOp clc = new MicroOp.Clc();
+            if (clc.info(cpu) == null) return;
+            opsBuilder.add(clc);
+        } else if (required == CarryState.SET) {
+            MicroOp sec = new MicroOp.Sec();
+            if (sec.info(cpu) == null) return;
+            opsBuilder.add(sec);
+        }
+        MicroOps ops = opsBuilder.add(aluMicroOp).build();
         out.add(new FragmentEdge(
                 s -> canApplyAlu(s, s.getMem(memKey)),
                 s -> s.withRegister(ResourceNode.A,
@@ -1144,8 +1355,18 @@ public final class FragmentEdgeProvider {
         Addr addr = Addr.imm(formatImmediate(memKey.name()));
         MicroOp aluMicroOp = aluOp.toMicroOp(addr);
         if (aluMicroOp.info(cpu) == null) return;
-        MicroOps ops = buildAluSequence(aluOp, aluMicroOp, cpu);
-        if (ops == null) return;
+        MicroOps.Builder opsBuilder = MicroOps.builder(cpu);
+        CarryState required = aluOp.requiredCarry();
+        if (required == CarryState.CLEAR) {
+            MicroOp clc = new MicroOp.Clc();
+            if (clc.info(cpu) == null) return;
+            opsBuilder.add(clc);
+        } else if (required == CarryState.SET) {
+            MicroOp sec = new MicroOp.Sec();
+            if (sec.info(cpu) == null) return;
+            opsBuilder.add(sec);
+        }
+        MicroOps ops = opsBuilder.add(aluMicroOp).build();
         out.add(new FragmentEdge(
                 s -> canApplyAlu(s, s.getMem(memKey)),
                 s -> s.withRegister(ResourceNode.A,
@@ -1165,8 +1386,18 @@ public final class FragmentEdgeProvider {
         Addr addr = zp ? Addr.zpOff(binding, offset) : Addr.absOff(binding, offset);
         MicroOp aluMicroOp = aluOp.toMicroOp(addr);
         if (aluMicroOp.info(cpu) == null) return;
-        MicroOps ops = buildAluSequence(aluOp, aluMicroOp, cpu);
-        if (ops == null) return;
+        MicroOps.Builder opsBuilder = MicroOps.builder(cpu);
+        CarryState required = aluOp.requiredCarry();
+        if (required == CarryState.CLEAR) {
+            MicroOp clc = new MicroOp.Clc();
+            if (clc.info(cpu) == null) return;
+            opsBuilder.add(clc);
+        } else if (required == CarryState.SET) {
+            MicroOp sec = new MicroOp.Sec();
+            if (sec.info(cpu) == null) return;
+            opsBuilder.add(sec);
+        }
+        MicroOps ops = opsBuilder.add(aluMicroOp).build();
         out.add(new FragmentEdge(
                 s -> canApplyAlu(s, s.getMem(memKey)),
                 s -> s.withRegister(ResourceNode.A,
@@ -1185,8 +1416,18 @@ public final class FragmentEdgeProvider {
         Addr addr = Addr.imm(formatImmediateOffset(binding, offset));
         MicroOp aluMicroOp = aluOp.toMicroOp(addr);
         if (aluMicroOp.info(cpu) == null) return;
-        MicroOps ops = buildAluSequence(aluOp, aluMicroOp, cpu);
-        if (ops == null) return;
+        MicroOps.Builder opsBuilder = MicroOps.builder(cpu);
+        CarryState required = aluOp.requiredCarry();
+        if (required == CarryState.CLEAR) {
+            MicroOp clc = new MicroOp.Clc();
+            if (clc.info(cpu) == null) return;
+            opsBuilder.add(clc);
+        } else if (required == CarryState.SET) {
+            MicroOp sec = new MicroOp.Sec();
+            if (sec.info(cpu) == null) return;
+            opsBuilder.add(sec);
+        }
+        MicroOps ops = opsBuilder.add(aluMicroOp).build();
         out.add(new FragmentEdge(
                 s -> canApplyAlu(s, s.getMem(memKey)),
                 s -> s.withRegister(ResourceNode.A,
@@ -1205,25 +1446,6 @@ public final class FragmentEdgeProvider {
         return ops;
     }
 
-    /**
-     * Build the carry-paired ALU micro-op sequence (optional clc/sec + the ALU op).
-     * Returns null if the required carry-setup opcode is unavailable on the CPU.
-     */
-    private static MicroOps buildAluSequence(AluOp aluOp, MicroOp aluMicroOp, Cpu65xx cpu) {
-        MicroOps.Builder b = MicroOps.builder(cpu);
-        CarryState required = aluOp.requiredCarry();
-        if (required == CarryState.CLEAR) {
-            MicroOp clc = new MicroOp.Clc();
-            if (clc.info(cpu) == null) return null;
-            b.add(clc);
-        } else if (required == CarryState.SET) {
-            MicroOp sec = new MicroOp.Sec();
-            if (sec.info(cpu) == null) return null;
-            b.add(sec);
-        }
-        b.add(aluMicroOp);
-        return b.build();
-    }
 
 
     private static boolean canApplyAlu(MachineState state, ValueSlot right) {

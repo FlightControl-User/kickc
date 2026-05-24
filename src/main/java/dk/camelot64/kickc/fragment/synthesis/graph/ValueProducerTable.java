@@ -703,6 +703,443 @@ public final class ValueProducerTable {
         }
     }
 
+    /**
+     * Stage-8d nested-q indexed-load macro-edges.
+     *
+     * <p>These cover the remaining generator-local nested-q load families by expressing them as
+     * direct graph producers for structural {@link ValueSlot.IndexedLoad} goals:
+     * <ul>
+     *   <li>{@code A = ((_deref_qc))[y]}</li>
+     *   <li>{@code A = (qz[y])[m]}</li>
+     *   <li>{@code A = (qz[y])[x]}</li>
+     * </ul>
+     */
+    public static void emitNestedIndexedLoadMacroProducers(
+            Set<ProducerRequest> requests,
+            Cpu65xx cpu,
+            MachineState goalState,
+            ScratchSlot scratchTemp,
+            ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        if (!needsKind(requests, ProducerKind.INDEXED_LOAD)) return;
+
+        for (String binding : collectNestedQConstIndexedLoadBindings(goalState)) {
+            MicroOp loadLo = new MicroOp.Load(RegisterId.A, Addr.abs(binding));
+            MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+            MicroOp loadHi = new MicroOp.Load(RegisterId.A, Addr.absOff(binding, 1));
+            MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+            MicroOp loadFinal = new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(scratchPtr, RegisterId.Y));
+            if (loadLo.info(cpu) == null || storeLo.info(cpu) == null || loadHi.info(cpu) == null
+                    || storeHi.info(cpu) == null || loadFinal.info(cpu) == null) continue;
+
+            ValueSlot ptrWord = qPointerWord(binding);
+            ValueSlot goalValue = new ValueSlot.IndexedLoad(ptrWord, new ValueSlot.Binding("yval"));
+            MemKey.Binding ptrKey = new MemKey.Binding(binding);
+            out.add(new FragmentEdge(
+                    s -> !(s.getMem(ptrKey) instanceof ValueSlot.Unknown)
+                            && !(s.get(ResourceNode.Y) instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(goalValue),
+                    s -> s.withMem(new MemKey.ScratchPtr(scratchPtr), ptrWord)
+                            .withRegister(ResourceNode.A, goalValue),
+                    MicroOps.of(cpu, loadLo, storeLo, loadHi, storeHi, loadFinal)));
+        }
+
+        for (NestedQIndexedPointerLoadSpec spec : collectNestedQIndexedPointerLoadSpecs(goalState)) {
+            MemKey.Binding ptrKey = new MemKey.Binding(spec.pointerBinding());
+            ValueSlot ptrWord = new ValueSlot.WordValue(
+                    new ValueSlot.IndexedLoad(qPointerWord(spec.pointerBinding()), new ValueSlot.Binding("yval")),
+                    new ValueSlot.IndexedLoad(
+                            qPointerWord(spec.pointerBinding()),
+                            ValueSlotAlgebra.canonicalResult(AluOp.PLUS, new ValueSlot.Binding("yval"), new ValueSlot.Const(1))));
+
+            MicroOp loadLo = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.pointerBinding()));
+            MicroOp storeLo = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchPtr));
+            MicroOp incY = new MicroOp.IncReg(RegisterId.Y);
+            MicroOp loadHi = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.pointerBinding()));
+            MicroOp storeHi = new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(scratchPtr, 1));
+            MicroOp loadFinal = new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(scratchPtr, RegisterId.Y));
+            if (loadLo.info(cpu) == null || storeLo.info(cpu) == null || incY.info(cpu) == null
+                    || loadHi.info(cpu) == null || storeHi.info(cpu) == null || loadFinal.info(cpu) == null) {
+                continue;
+            }
+
+            ValueSlot outerIdx = spec.outerIndexBinding().equals("xval")
+                    ? new ValueSlot.Binding("xval")
+                    : new ValueSlot.Binding(spec.outerIndexBinding());
+            ValueSlot goalValue = new ValueSlot.IndexedLoad(ptrWord, outerIdx);
+
+            if (spec.outerIndexBinding().equals("xval")) {
+                MicroOp saveX = new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(scratchTemp));
+                MicroOp restoreY = new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(scratchTemp));
+                if (saveX.info(cpu) == null || restoreY.info(cpu) == null) continue;
+                out.add(new FragmentEdge(
+                        s -> !(s.getMem(ptrKey) instanceof ValueSlot.Unknown)
+                                && !(s.get(ResourceNode.Y) instanceof ValueSlot.Unknown)
+                                && !(s.get(ResourceNode.X) instanceof ValueSlot.Unknown)
+                                && goalState.containsSubterm(goalValue),
+                        s -> s.withMem(new MemKey.Scratch(scratchTemp), s.get(ResourceNode.X))
+                                .withMem(new MemKey.ScratchPtr(scratchPtr), ptrWord)
+                                .withRegister(ResourceNode.Y, s.get(ResourceNode.X))
+                                .withRegister(ResourceNode.A, goalValue),
+                        MicroOps.of(cpu, saveX, loadLo, storeLo, incY, loadHi, storeHi, restoreY, loadFinal)));
+            } else {
+                MemKey.Binding outerIdxKey = new MemKey.Binding(spec.outerIndexBinding());
+                MicroOp loadOuterIdx = new MicroOp.Load(RegisterId.Y, Addr.abs(spec.outerIndexBinding()));
+                if (loadOuterIdx.info(cpu) == null) continue;
+                out.add(new FragmentEdge(
+                        s -> !(s.getMem(ptrKey) instanceof ValueSlot.Unknown)
+                                && !(s.get(ResourceNode.Y) instanceof ValueSlot.Unknown)
+                                && !(s.getMem(outerIdxKey) instanceof ValueSlot.Unknown)
+                                && goalState.containsSubterm(goalValue),
+                        s -> s.withMem(new MemKey.ScratchPtr(scratchPtr), ptrWord)
+                                .withRegister(ResourceNode.Y, s.getMem(outerIdxKey))
+                                .withRegister(ResourceNode.A, goalValue),
+                        MicroOps.of(cpu, loadLo, storeLo, incY, loadHi, storeHi, loadOuterIdx, loadFinal)));
+            }
+        }
+    }
+
+    /**
+     * Stage-8 nested indexed PLUS macro-edges.
+     *
+     * <p>These replace the legacy scripted byte-generator helpers for the two remaining
+     * unsigned nested-indexed PLUS families:
+     * <ul>
+     *   <li>{@code (zp),y + outer[(inner[(zp),y])]}</li>
+     *   <li>{@code outerL[(innerL[(zp),y])] + outerR[(innerR[(zp),y])]}</li>
+     * </ul>
+     * The temporary scratch byte is semantically indivisible from the surrounding loads:
+     * once the first loaded operand or computed index is committed to scratch, the remaining
+     * instructions are forced by the shape of the expression and splitting the sequence cannot
+     * improve the optimal A* path.
+     */
+    public static void emitNestedIndexedPlusMacroProducers(
+            Set<ProducerRequest> requests,
+            Cpu65xx cpu,
+            MachineState goalState,
+            ScratchSlot scratchTemp,
+            List<FragmentEdge> out) {
+        if (!needsKind(requests, ProducerKind.RESULT)) return;
+
+        for (NestedIndexedPlusRightSpec spec : collectNestedIndexedPlusRightSpecs(goalState)) {
+            MemKey.Binding leftKey = new MemKey.Binding(spec.leftBinding());
+            MemKey.Binding rightOuterKey = new MemKey.Binding(spec.rightOuterBinding());
+            MemKey.Binding rightInnerKey = new MemKey.Binding(spec.rightInnerBinding());
+
+            MicroOp loadLeft = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.leftBinding()));
+            MicroOp saveLeft = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchTemp));
+            MicroOp loadRightIndex = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.rightInnerBinding()));
+            MicroOp moveRightIndexToY = new MicroOp.Transfer(RegisterId.A, RegisterId.Y);
+            MicroOp loadRight = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.rightOuterBinding()));
+            MicroOp clc = new MicroOp.Clc();
+            MicroOp addLeft = new MicroOp.Adc(new Addr.ZpScratch(scratchTemp));
+            if (loadLeft.info(cpu) == null || saveLeft.info(cpu) == null
+                    || loadRightIndex.info(cpu) == null || moveRightIndexToY.info(cpu) == null
+                    || loadRight.info(cpu) == null || clc.info(cpu) == null || addLeft.info(cpu) == null) {
+                continue;
+            }
+
+            out.add(new FragmentEdge(
+                    s -> {
+                        ValueSlot y = s.get(ResourceNode.Y);
+                        ValueSlot leftBase = s.getMem(leftKey);
+                        ValueSlot rightOuterBase = s.getMem(rightOuterKey);
+                        ValueSlot rightInnerBase = s.getMem(rightInnerKey);
+                        if (y instanceof ValueSlot.Unknown
+                                || leftBase instanceof ValueSlot.Unknown
+                                || rightOuterBase instanceof ValueSlot.Unknown
+                                || rightInnerBase instanceof ValueSlot.Unknown) {
+                            return false;
+                        }
+                        ValueSlot left = new ValueSlot.IndexedLoad(leftBase, y);
+                        ValueSlot rightInner = new ValueSlot.IndexedLoad(rightInnerBase, y);
+                        ValueSlot right = new ValueSlot.IndexedLoad(rightOuterBase, rightInner);
+                        return goalState.containsSubterm(ValueSlotAlgebra.canonicalResult(AluOp.PLUS, left, right));
+                    },
+                    s -> {
+                        ValueSlot y = s.get(ResourceNode.Y);
+                        ValueSlot left = new ValueSlot.IndexedLoad(s.getMem(leftKey), y);
+                        ValueSlot rightInner = new ValueSlot.IndexedLoad(s.getMem(rightInnerKey), y);
+                        ValueSlot right = new ValueSlot.IndexedLoad(s.getMem(rightOuterKey), rightInner);
+                        return s.withRegister(ResourceNode.Y, rightInner)
+                                .withRegister(ResourceNode.A, ValueSlotAlgebra.canonicalResult(AluOp.PLUS, left, right))
+                                .withCarry(CarryState.UNKNOWN);
+                    },
+                    MicroOps.of(cpu,
+                            loadLeft,
+                            saveLeft,
+                            loadRightIndex,
+                            moveRightIndexToY,
+                            loadRight,
+                            clc,
+                            addLeft)));
+        }
+
+        for (DoubleNestedIndexedPlusSpec spec : collectDoubleNestedIndexedPlusSpecs(goalState)) {
+            MemKey.Binding leftOuterKey = new MemKey.Binding(spec.leftOuterBinding());
+            MemKey.Binding leftInnerKey = new MemKey.Binding(spec.leftInnerBinding());
+            MemKey.Binding rightOuterKey = new MemKey.Binding(spec.rightOuterBinding());
+            MemKey.Binding rightInnerKey = new MemKey.Binding(spec.rightInnerBinding());
+
+            MicroOp loadRightIndex = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.rightInnerBinding()));
+            MicroOp saveRightIndex = new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchTemp));
+            MicroOp loadLeftIndex = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.leftInnerBinding()));
+            MicroOp moveLeftIndexToY = new MicroOp.Transfer(RegisterId.A, RegisterId.Y);
+            MicroOp loadLeft = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.leftOuterBinding()));
+            MicroOp restoreRightIndexToY = new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(scratchTemp));
+            MicroOp clc = new MicroOp.Clc();
+            MicroOp addRight = new MicroOp.Adc(new Addr.ZpIndY(spec.rightOuterBinding()));
+            if (loadRightIndex.info(cpu) == null || saveRightIndex.info(cpu) == null
+                    || loadLeftIndex.info(cpu) == null || moveLeftIndexToY.info(cpu) == null
+                    || loadLeft.info(cpu) == null || restoreRightIndexToY.info(cpu) == null
+                    || clc.info(cpu) == null || addRight.info(cpu) == null) {
+                continue;
+            }
+
+            out.add(new FragmentEdge(
+                    s -> {
+                        ValueSlot y = s.get(ResourceNode.Y);
+                        ValueSlot leftOuterBase = s.getMem(leftOuterKey);
+                        ValueSlot leftInnerBase = s.getMem(leftInnerKey);
+                        ValueSlot rightOuterBase = s.getMem(rightOuterKey);
+                        ValueSlot rightInnerBase = s.getMem(rightInnerKey);
+                        if (y instanceof ValueSlot.Unknown
+                                || leftOuterBase instanceof ValueSlot.Unknown
+                                || leftInnerBase instanceof ValueSlot.Unknown
+                                || rightOuterBase instanceof ValueSlot.Unknown
+                                || rightInnerBase instanceof ValueSlot.Unknown) {
+                            return false;
+                        }
+                        ValueSlot leftInner = new ValueSlot.IndexedLoad(leftInnerBase, y);
+                        ValueSlot left = new ValueSlot.IndexedLoad(leftOuterBase, leftInner);
+                        ValueSlot rightInner = new ValueSlot.IndexedLoad(rightInnerBase, y);
+                        ValueSlot right = new ValueSlot.IndexedLoad(rightOuterBase, rightInner);
+                        return goalState.containsSubterm(ValueSlotAlgebra.canonicalResult(AluOp.PLUS, left, right));
+                    },
+                    s -> {
+                        ValueSlot y = s.get(ResourceNode.Y);
+                        ValueSlot leftInner = new ValueSlot.IndexedLoad(s.getMem(leftInnerKey), y);
+                        ValueSlot left = new ValueSlot.IndexedLoad(s.getMem(leftOuterKey), leftInner);
+                        ValueSlot rightInner = new ValueSlot.IndexedLoad(s.getMem(rightInnerKey), y);
+                        ValueSlot right = new ValueSlot.IndexedLoad(s.getMem(rightOuterKey), rightInner);
+                        return s.withRegister(ResourceNode.Y, rightInner)
+                                .withRegister(ResourceNode.A, ValueSlotAlgebra.canonicalResult(AluOp.PLUS, left, right))
+                                .withCarry(CarryState.UNKNOWN);
+                    },
+                    MicroOps.of(cpu,
+                            loadRightIndex,
+                            saveRightIndex,
+                            loadLeftIndex,
+                            moveLeftIndexToY,
+                            loadLeft,
+                            restoreRightIndexToY,
+                            clc,
+                            addRight)));
+        }
+    }
+
+    /**
+     * Stage-8 macro-edges for the remaining helper-backed nested ALU shapes.
+     */
+    public static void emitNestedIndexedAluMacroProducers(
+            Set<ProducerRequest> requests,
+            Cpu65xx cpu,
+            MachineState goalState,
+            ScratchSlot scratchTemp,
+            ScratchSlot scratchPtr,
+            List<FragmentEdge> out) {
+        if (!needsKind(requests, ProducerKind.RESULT)) return;
+
+        for (ComputedIndexedImmAluSpec spec : collectComputedIndexedImmAluSpecs(goalState)) {
+            MemKey.Binding outerKey = new MemKey.Binding(spec.outerBinding());
+            MemKey.Binding innerPtrKey = new MemKey.Binding(spec.innerPointerBinding());
+            MemKey.Binding immKey = new MemKey.Binding(spec.immBinding());
+
+            MicroOp loadInnerIdx = new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(spec.innerPointerBinding()));
+            MicroOp moveIdxToY = new MicroOp.Transfer(RegisterId.A, RegisterId.Y);
+            MicroOp loadOuter = new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(spec.outerBinding()));
+            MicroOp aluImm = spec.op() == AluOp.AND
+                    ? new MicroOp.And(Addr.imm("#{" + spec.immBinding() + "}"))
+                    : spec.op() == AluOp.XOR
+                    ? new MicroOp.Eor(Addr.imm("#{" + spec.immBinding() + "}"))
+                    : null;
+            if (aluImm == null || loadInnerIdx.info(cpu) == null || moveIdxToY.info(cpu) == null
+                    || loadOuter.info(cpu) == null || aluImm.info(cpu) == null) continue;
+
+            out.add(new FragmentEdge(
+                    s -> !(s.getMem(outerKey) instanceof ValueSlot.Unknown)
+                            && !(s.getMem(innerPtrKey) instanceof ValueSlot.Unknown)
+                            && !(s.getMem(immKey) instanceof ValueSlot.Unknown)
+                            && !(s.get(ResourceNode.Y) instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(new ValueSlot.Result(
+                                    spec.op(),
+                                    new ValueSlot.IndexedLoad(
+                                            new ValueSlot.Binding(spec.outerBinding()),
+                                            new ValueSlot.IndexedLoad(new ValueSlot.Binding(spec.innerPointerBinding()), s.get(ResourceNode.Y))),
+                                    new ValueSlot.Binding(spec.immBinding()))),
+                    s -> {
+                        ValueSlot originalY = s.get(ResourceNode.Y);
+                        ValueSlot computedIdx = new ValueSlot.IndexedLoad(s.getMem(innerPtrKey), originalY);
+                        ValueSlot left = new ValueSlot.IndexedLoad(s.getMem(outerKey), computedIdx);
+                        return s.withRegister(ResourceNode.Y, computedIdx)
+                                .withRegister(ResourceNode.A, new ValueSlot.Result(spec.op(), left, s.getMem(immKey)))
+                                .withCarry(CarryState.UNKNOWN);
+                    },
+                    MicroOps.of(cpu, loadInnerIdx, moveIdxToY, loadOuter, aluImm)));
+        }
+
+        for (NestedQAccAluSpec spec : collectNestedQAccAluSpecs(goalState)) {
+            MemKey.Binding ptrKey = new MemKey.Binding(spec.pointerBinding());
+
+            MicroOp loadLo = new MicroOp.Load(RegisterId.Y, new Addr.Abs(spec.pointerBinding()));
+            MicroOp storeLo = new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(scratchPtr));
+            MicroOp loadHi = new MicroOp.Load(RegisterId.Y, new Addr.AbsOff(spec.pointerBinding(), 1));
+            MicroOp storeHi = new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(scratchPtr, 1));
+            MicroOp loadYZero = new MicroOp.LoadImm(RegisterId.Y, "#0");
+            MicroOp aluScratch = spec.op() == AluOp.AND
+                    ? new MicroOp.And(new Addr.ZpScratchIndIdx(scratchPtr, RegisterId.Y))
+                    : spec.op() == AluOp.OR
+                    ? new MicroOp.Ora(new Addr.ZpScratchIndIdx(scratchPtr, RegisterId.Y))
+                    : null;
+            if (aluScratch == null || loadLo.info(cpu) == null || storeLo.info(cpu) == null
+                    || loadHi.info(cpu) == null || storeHi.info(cpu) == null
+                    || loadYZero.info(cpu) == null || aluScratch.info(cpu) == null) continue;
+
+            ValueSlot ptrWord = qPointerWord(spec.pointerBinding());
+            out.add(new FragmentEdge(
+                    s -> !(s.get(ResourceNode.A) instanceof ValueSlot.Unknown)
+                            && !(s.getMem(ptrKey) instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(new ValueSlot.Result(
+                                    spec.op(),
+                                    s.get(ResourceNode.A),
+                                    new ValueSlot.IndexedLoad(ptrWord, new ValueSlot.Const(0)))),
+                    s -> s.withRegister(ResourceNode.Y, new ValueSlot.Const(0))
+                            .withMem(new MemKey.ScratchPtr(scratchPtr), ptrWord)
+                            .withRegister(ResourceNode.A, new ValueSlot.Result(
+                                    spec.op(),
+                                    s.get(ResourceNode.A),
+                                    new ValueSlot.IndexedLoad(ptrWord, new ValueSlot.Const(0))))
+                            .withCarry(CarryState.UNKNOWN),
+                    MicroOps.of(cpu, loadLo, storeLo, loadHi, storeHi, loadYZero, aluScratch)));
+        }
+
+        for (NestedQLoadImmAluSpec spec : collectNestedQLoadImmAluSpecs(goalState)) {
+            MemKey.Binding ptrKey = new MemKey.Binding(spec.pointerBinding());
+            MemKey.Binding immKey = new MemKey.Binding(spec.immBinding());
+
+            MicroOp loadLo = new MicroOp.Load(RegisterId.Y, new Addr.Abs(spec.pointerBinding()));
+            MicroOp storeLo = new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(scratchPtr));
+            MicroOp loadHi = new MicroOp.Load(RegisterId.Y, new Addr.AbsOff(spec.pointerBinding(), 1));
+            MicroOp storeHi = new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(scratchPtr, 1));
+            MicroOp loadYZero = new MicroOp.LoadImm(RegisterId.Y, "#0");
+            MicroOp loadScratch = new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(scratchPtr, RegisterId.Y));
+            MicroOp aluImm = spec.op() == AluOp.XOR
+                    ? new MicroOp.Eor(Addr.imm("#{" + spec.immBinding() + "}"))
+                    : spec.op() == AluOp.AND
+                    ? new MicroOp.And(Addr.imm("#{" + spec.immBinding() + "}"))
+                    : null;
+            if (aluImm == null || loadLo.info(cpu) == null || storeLo.info(cpu) == null
+                    || loadHi.info(cpu) == null || storeHi.info(cpu) == null
+                    || loadYZero.info(cpu) == null || loadScratch.info(cpu) == null || aluImm.info(cpu) == null) continue;
+
+            ValueSlot ptrWord = qPointerWord(spec.pointerBinding());
+            ValueSlot left = new ValueSlot.IndexedLoad(ptrWord, new ValueSlot.Const(0));
+            out.add(new FragmentEdge(
+                    s -> !(s.getMem(ptrKey) instanceof ValueSlot.Unknown)
+                            && !(s.getMem(immKey) instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(new ValueSlot.Result(spec.op(), left, new ValueSlot.Binding(spec.immBinding()))),
+                    s -> s.withRegister(ResourceNode.Y, new ValueSlot.Const(0))
+                            .withMem(new MemKey.ScratchPtr(scratchPtr), ptrWord)
+                            .withRegister(ResourceNode.A, new ValueSlot.Result(spec.op(), left, s.getMem(immKey)))
+                            .withCarry(CarryState.UNKNOWN),
+                    MicroOps.of(cpu, loadLo, storeLo, loadHi, storeHi, loadYZero, loadScratch, aluImm)));
+        }
+
+        for (AccComputedBorSpec spec : collectAccComputedBorSpecs(goalState)) {
+            MemKey.Binding outerKey = new MemKey.Binding(spec.load().outerBinding());
+            MemKey.Binding innerPtrKey = new MemKey.Binding(spec.load().innerPointerBinding());
+            MemKey scratchKey = new MemKey.Scratch(scratchTemp);
+
+            MicroOps ops = buildComputedIndexedOrScratchOps(cpu, spec.load(), scratchTemp);
+            if (ops == null) continue;
+
+            out.add(new FragmentEdge(
+                    s -> {
+                        ValueSlot left = s.get(ResourceNode.A);
+                        if (left instanceof ValueSlot.Unknown || left instanceof ValueSlot.Result) return false;
+                        if (s.getMem(outerKey) instanceof ValueSlot.Unknown || s.getMem(innerPtrKey) instanceof ValueSlot.Unknown) return false;
+                        ValueSlot right = computedIndexedValue(s, spec.load());
+                        return goalState.containsSubterm(new ValueSlot.Result(AluOp.OR, left, right));
+                    },
+                    s -> {
+                        ValueSlot left = s.get(ResourceNode.A);
+                        ValueSlot rightIdx = computedIndexValue(s, spec.load());
+                        ValueSlot right = new ValueSlot.IndexedLoad(s.getMem(outerKey), rightIdx);
+                        return s.withMem(scratchKey, left)
+                                .withRegister(ResourceNode.Y, rightIdx)
+                                .withRegister(ResourceNode.A, new ValueSlot.Result(AluOp.OR, left, right))
+                                .withCarry(CarryState.UNKNOWN);
+                    },
+                    ops));
+        }
+
+        for (ZpComputedBorSpec spec : collectZpComputedBorSpecs(goalState)) {
+            MemKey.Binding leftKey = new MemKey.Binding(spec.leftBinding());
+            MemKey.Binding outerKey = new MemKey.Binding(spec.load().outerBinding());
+            MemKey.Binding innerPtrKey = new MemKey.Binding(spec.load().innerPointerBinding());
+
+            MicroOps ops = buildComputedIndexedOrZpOps(cpu, spec.load(), spec.leftBinding());
+            if (ops == null) continue;
+
+            out.add(new FragmentEdge(
+                    s -> {
+                        if (s.getMem(leftKey) instanceof ValueSlot.Unknown) return false;
+                        if (s.getMem(outerKey) instanceof ValueSlot.Unknown || s.getMem(innerPtrKey) instanceof ValueSlot.Unknown) return false;
+                        ValueSlot right = computedIndexedValue(s, spec.load());
+                        return goalState.containsSubterm(new ValueSlot.Result(AluOp.OR, s.getMem(leftKey), right));
+                    },
+                    s -> {
+                        ValueSlot left = s.getMem(leftKey);
+                        ValueSlot rightIdx = computedIndexValue(s, spec.load());
+                        ValueSlot right = new ValueSlot.IndexedLoad(s.getMem(outerKey), rightIdx);
+                        return s.withRegister(ResourceNode.Y, rightIdx)
+                                .withRegister(ResourceNode.A, new ValueSlot.Result(AluOp.OR, left, right))
+                                .withCarry(CarryState.UNKNOWN);
+                    },
+                    ops));
+        }
+
+        for (DoubleComputedBorSpec spec : collectDoubleComputedBorSpecs(goalState)) {
+            MemKey.Binding leftOuterKey = new MemKey.Binding(spec.left().outerBinding());
+            MemKey.Binding leftInnerPtrKey = new MemKey.Binding(spec.left().innerPointerBinding());
+            MemKey.Binding rightOuterKey = new MemKey.Binding(spec.right().outerBinding());
+            MemKey.Binding rightInnerPtrKey = new MemKey.Binding(spec.right().innerPointerBinding());
+            MemKey scratchKey = new MemKey.Scratch(scratchTemp);
+
+            MicroOps ops = buildDoubleComputedIndexedOrOps(cpu, spec.left(), spec.right(), scratchTemp);
+            if (ops == null) continue;
+
+            out.add(new FragmentEdge(
+                    s -> {
+                        if (s.getMem(leftOuterKey) instanceof ValueSlot.Unknown || s.getMem(leftInnerPtrKey) instanceof ValueSlot.Unknown) return false;
+                        if (s.getMem(rightOuterKey) instanceof ValueSlot.Unknown || s.getMem(rightInnerPtrKey) instanceof ValueSlot.Unknown) return false;
+                        ValueSlot left = computedIndexedValue(s, spec.left());
+                        ValueSlot right = computedIndexedValue(s, spec.right());
+                        return goalState.containsSubterm(new ValueSlot.Result(AluOp.OR, left, right));
+                    },
+                    s -> {
+                        ValueSlot left = computedIndexedValue(s, spec.left());
+                        ValueSlot rightIdx = computedIndexValue(s, spec.right());
+                        ValueSlot right = new ValueSlot.IndexedLoad(s.getMem(rightOuterKey), rightIdx);
+                        return s.withMem(scratchKey, left)
+                                .withRegister(ResourceNode.Y, rightIdx)
+                                .withRegister(ResourceNode.A, new ValueSlot.Result(AluOp.OR, left, right))
+                                .withCarry(CarryState.UNKNOWN);
+                    },
+                    ops));
+        }
+    }
+
     private static void emitRegisterIncDecPrimitiveProducer(
             ResourceNode regNode,
             RegisterId regId,
@@ -739,6 +1176,35 @@ public final class ValueProducerTable {
         for (ProducerRequest req : requests) {
             if (req.term() instanceof ValueSlot.Result r && r.right() instanceof ValueSlot.Const c) {
                 out.add(c.value());
+            }
+        }
+        return out;
+    }
+
+    private static Set<String> collectNestedQConstIndexedLoadBindings(MachineState goalState) {
+        Set<String> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.IndexedLoad indexed)) continue;
+            if (!(indexed.idx() instanceof ValueSlot.Binding idx) || !"yval".equals(idx.name())) continue;
+            String binding = qPointerWordBinding(indexed.ptr());
+            if (binding != null && !binding.isEmpty() && binding.charAt(0) == 'c') out.add(binding);
+        }
+        return out;
+    }
+
+    private static Set<NestedQIndexedPointerLoadSpec> collectNestedQIndexedPointerLoadSpecs(MachineState goalState) {
+        Set<NestedQIndexedPointerLoadSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.IndexedLoad indexed)) continue;
+            String pointerBinding = nestedQIndexedPointerBinding(indexed.ptr());
+            if (pointerBinding == null) continue;
+            if (indexed.idx() instanceof ValueSlot.Binding idx) {
+                String idxName = idx.name();
+                if ("xval".equals(idxName)) {
+                    out.add(new NestedQIndexedPointerLoadSpec(pointerBinding, idxName));
+                } else if (idxName != null && !idxName.isEmpty() && idxName.charAt(0) == 'm') {
+                    out.add(new NestedQIndexedPointerLoadSpec(pointerBinding, idxName));
+                }
             }
         }
         return out;
@@ -900,6 +1366,282 @@ public final class ValueProducerTable {
             collectSubterms(si.idx(), out);
             collectSubterms(si.value(), out);
         }
+    }
+
+    private static Set<NestedIndexedPlusRightSpec> collectNestedIndexedPlusRightSpecs(MachineState goalState) {
+        Set<NestedIndexedPlusRightSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result) || result.op() != AluOp.PLUS) continue;
+            if (!(result.left() instanceof ValueSlot.IndexedLoad left)) continue;
+            if (!(left.ptr() instanceof ValueSlot.Binding leftBase)) continue;
+            if (!(left.idx() instanceof ValueSlot.Binding leftIdx) || !"yval".equals(leftIdx.name())) continue;
+            if (!(result.right() instanceof ValueSlot.IndexedLoad right)) continue;
+            if (!(right.ptr() instanceof ValueSlot.Binding rightOuterBase)) continue;
+            if (!(right.idx() instanceof ValueSlot.IndexedLoad rightInner)) continue;
+            if (!(rightInner.ptr() instanceof ValueSlot.Binding rightInnerBase)) continue;
+            if (!(rightInner.idx() instanceof ValueSlot.Binding rightInnerIdx) || !"yval".equals(rightInnerIdx.name())) continue;
+            out.add(new NestedIndexedPlusRightSpec(leftBase.name(), rightOuterBase.name(), rightInnerBase.name()));
+        }
+        return out;
+    }
+
+    private static Set<DoubleNestedIndexedPlusSpec> collectDoubleNestedIndexedPlusSpecs(MachineState goalState) {
+        Set<DoubleNestedIndexedPlusSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result) || result.op() != AluOp.PLUS) continue;
+            if (!(result.left() instanceof ValueSlot.IndexedLoad leftOuter)) continue;
+            if (!(leftOuter.ptr() instanceof ValueSlot.Binding leftOuterBase)) continue;
+            if (!(leftOuter.idx() instanceof ValueSlot.IndexedLoad leftInner)) continue;
+            if (!(leftInner.ptr() instanceof ValueSlot.Binding leftInnerBase)) continue;
+            if (!(leftInner.idx() instanceof ValueSlot.Binding leftInnerIdx) || !"yval".equals(leftInnerIdx.name())) continue;
+            if (!(result.right() instanceof ValueSlot.IndexedLoad rightOuter)) continue;
+            if (!(rightOuter.ptr() instanceof ValueSlot.Binding rightOuterBase)) continue;
+            if (!(rightOuter.idx() instanceof ValueSlot.IndexedLoad rightInner)) continue;
+            if (!(rightInner.ptr() instanceof ValueSlot.Binding rightInnerBase)) continue;
+            if (!(rightInner.idx() instanceof ValueSlot.Binding rightInnerIdx) || !"yval".equals(rightInnerIdx.name())) continue;
+            out.add(new DoubleNestedIndexedPlusSpec(
+                    leftOuterBase.name(),
+                    leftInnerBase.name(),
+                    rightOuterBase.name(),
+                    rightInnerBase.name()));
+        }
+        return out;
+    }
+
+    private static Set<ComputedIndexedImmAluSpec> collectComputedIndexedImmAluSpecs(MachineState goalState) {
+        Set<ComputedIndexedImmAluSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result)) continue;
+            if (!(result.op() == AluOp.AND || result.op() == AluOp.XOR)) continue;
+            if (!(result.left() instanceof ValueSlot.IndexedLoad left)) continue;
+            if (!(left.ptr() instanceof ValueSlot.Binding outerBase)) continue;
+            if (!(left.idx() instanceof ValueSlot.IndexedLoad inner)) continue;
+            if (!(inner.ptr() instanceof ValueSlot.Binding innerBase)) continue;
+            if (!(inner.idx() instanceof ValueSlot.Binding innerIdx) || !"yval".equals(innerIdx.name())) continue;
+            if (!(result.right() instanceof ValueSlot.Binding imm) || imm.name().charAt(0) != 'c') continue;
+            out.add(new ComputedIndexedImmAluSpec(result.op(), outerBase.name(), innerBase.name(), imm.name()));
+        }
+        return out;
+    }
+
+    private static Set<NestedQAccAluSpec> collectNestedQAccAluSpecs(MachineState goalState) {
+        Set<NestedQAccAluSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result)) continue;
+            if (!(result.op() == AluOp.AND || result.op() == AluOp.OR)) continue;
+            if (!(result.left() instanceof ValueSlot.Binding left) || !"aval".equals(left.name())) continue;
+            String pointerBinding = nestedQPointerBinding(result.right());
+            if (pointerBinding != null) out.add(new NestedQAccAluSpec(result.op(), pointerBinding));
+        }
+        return out;
+    }
+
+    private static Set<NestedQLoadImmAluSpec> collectNestedQLoadImmAluSpecs(MachineState goalState) {
+        Set<NestedQLoadImmAluSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result)) continue;
+            if (!(result.op() == AluOp.XOR || result.op() == AluOp.AND)) continue;
+            String pointerBinding = nestedQPointerBinding(result.left());
+            if (pointerBinding == null) continue;
+            if (!(result.right() instanceof ValueSlot.Binding imm) || imm.name().charAt(0) != 'c') continue;
+            out.add(new NestedQLoadImmAluSpec(result.op(), pointerBinding, imm.name()));
+        }
+        return out;
+    }
+
+    private static String nestedQPointerBinding(ValueSlot value) {
+        if (!(value instanceof ValueSlot.IndexedLoad outer)) return null;
+        if (!(outer.idx() instanceof ValueSlot.Const idx) || idx.value() != 0) return null;
+        if (!(outer.ptr() instanceof ValueSlot.WordValue word)) return null;
+        if (!(word.lo() instanceof ValueSlot.IndexedLoad lo)) return null;
+        if (!(word.hi() instanceof ValueSlot.IndexedLoad hi)) return null;
+        if (!(lo.ptr() instanceof ValueSlot.Binding base)) return null;
+        if (!(hi.ptr() instanceof ValueSlot.Binding hiBase) || !hiBase.name().equals(base.name())) return null;
+        if (!(lo.idx() instanceof ValueSlot.Const loIdx) || loIdx.value() != 0) return null;
+        if (!(hi.idx() instanceof ValueSlot.Const hiIdx) || hiIdx.value() != 1) return null;
+        return base.name();
+    }
+
+    private static String qPointerWordBinding(ValueSlot value) {
+        if (!(value instanceof ValueSlot.WordValue word)) return null;
+        if (!(word.lo() instanceof ValueSlot.IndexedLoad lo)) return null;
+        if (!(word.hi() instanceof ValueSlot.IndexedLoad hi)) return null;
+        if (!(lo.ptr() instanceof ValueSlot.Binding base)) return null;
+        if (!(hi.ptr() instanceof ValueSlot.Binding hiBase) || !hiBase.name().equals(base.name())) return null;
+        if (!(lo.idx() instanceof ValueSlot.Const loIdx) || loIdx.value() != 0) return null;
+        if (!(hi.idx() instanceof ValueSlot.Const hiIdx) || hiIdx.value() != 1) return null;
+        return base.name();
+    }
+
+    private static String nestedQIndexedPointerBinding(ValueSlot value) {
+        if (!(value instanceof ValueSlot.WordValue word)) return null;
+        if (!(word.lo() instanceof ValueSlot.IndexedLoad lo)) return null;
+        if (!(word.hi() instanceof ValueSlot.IndexedLoad hi)) return null;
+        String baseBinding = qPointerWordBinding(lo.ptr());
+        if (baseBinding == null || !baseBinding.equals(qPointerWordBinding(hi.ptr()))) return null;
+        if (!(lo.idx() instanceof ValueSlot.Binding loIdx) || !"yval".equals(loIdx.name())) return null;
+        if (!(hi.idx() instanceof ValueSlot.Result hiIdx) || hiIdx.op() != AluOp.PLUS) return null;
+        if (!(hiIdx.left() instanceof ValueSlot.Binding hiLeft) || !"yval".equals(hiLeft.name())) return null;
+        if (!(hiIdx.right() instanceof ValueSlot.Const hiRight) || hiRight.value() != 1) return null;
+        return baseBinding;
+    }
+
+    private static ValueSlot qPointerWord(String binding) {
+        return new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding(binding), new ValueSlot.Const(1)));
+    }
+
+    private static Set<AccComputedBorSpec> collectAccComputedBorSpecs(MachineState goalState) {
+        Set<AccComputedBorSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result) || result.op() != AluOp.OR) continue;
+            if (!(result.left() instanceof ValueSlot.Binding left) || !"aval".equals(left.name())) continue;
+            ComputedIndexedValueSpec load = computedIndexedValueSpec(result.right());
+            if (load != null && load.outerIsConst()) out.add(new AccComputedBorSpec(load));
+        }
+        return out;
+    }
+
+    private static Set<ZpComputedBorSpec> collectZpComputedBorSpecs(MachineState goalState) {
+        Set<ZpComputedBorSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result) || result.op() != AluOp.OR) continue;
+            if (!(result.left() instanceof ValueSlot.Binding left) || left.name().charAt(0) != 'z') continue;
+            ComputedIndexedValueSpec load = computedIndexedValueSpec(result.right());
+            if (load != null && load.outerIsConst()) out.add(new ZpComputedBorSpec(left.name(), load));
+        }
+        return out;
+    }
+
+    private static Set<DoubleComputedBorSpec> collectDoubleComputedBorSpecs(MachineState goalState) {
+        Set<DoubleComputedBorSpec> out = new LinkedHashSet<>();
+        for (ValueSlot term : collectUnsatisfiedSubterms(MachineState.empty(), goalState)) {
+            if (!(term instanceof ValueSlot.Result result) || result.op() != AluOp.OR) continue;
+            ComputedIndexedValueSpec left = computedIndexedValueSpec(result.left());
+            ComputedIndexedValueSpec right = computedIndexedValueSpec(result.right());
+            if (left != null && right != null && left.outerIsConst() && right.outerIsConst()) {
+                out.add(new DoubleComputedBorSpec(left, right));
+            }
+        }
+        return out;
+    }
+
+    private static ComputedIndexedValueSpec computedIndexedValueSpec(ValueSlot value) {
+        if (!(value instanceof ValueSlot.IndexedLoad outer)) return null;
+        if (!(outer.ptr() instanceof ValueSlot.Binding outerBinding)) return null;
+        if (!(outer.idx() instanceof ValueSlot.IndexedLoad inner)) return null;
+        if (!(inner.ptr() instanceof ValueSlot.Binding innerPtr)) return null;
+        if (!(inner.idx() instanceof ValueSlot.Binding innerIdx)) return null;
+        String idxName = innerIdx.name();
+        if (!"yval".equals(idxName) && (idxName.isEmpty() || idxName.charAt(0) != 'c')) return null;
+        return new ComputedIndexedValueSpec(
+                outerBinding.name(),
+                outerBinding.name().charAt(0) == 'c',
+                innerPtr.name(),
+                idxName,
+                "yval".equals(idxName));
+    }
+
+    private static ValueSlot computedIndexValue(MachineState state, ComputedIndexedValueSpec spec) {
+        ValueSlot idx = spec.innerIndexIsY()
+                ? state.get(ResourceNode.Y)
+                : new ValueSlot.Binding(spec.innerIndexBinding());
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(spec.innerPointerBinding()), idx);
+    }
+
+    private static ValueSlot computedIndexedValue(MachineState state, ComputedIndexedValueSpec spec) {
+        return new ValueSlot.IndexedLoad(new ValueSlot.Binding(spec.outerBinding()), computedIndexValue(state, spec));
+    }
+
+    private static MicroOps buildComputedIndexedOrScratchOps(Cpu65xx cpu, ComputedIndexedValueSpec load, ScratchSlot scratchTemp) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        b.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchTemp)));
+        appendComputedIndexedLoadOps(b, load);
+        b.add(new MicroOp.Ora(new Addr.ZpScratch(scratchTemp)));
+        return b.build();
+    }
+
+    private static MicroOps buildComputedIndexedOrZpOps(Cpu65xx cpu, ComputedIndexedValueSpec load, String leftBinding) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        appendComputedIndexedLoadOps(b, load);
+        b.add(new MicroOp.Ora(new Addr.Zp(leftBinding)));
+        return b.build();
+    }
+
+    private static MicroOps buildDoubleComputedIndexedOrOps(Cpu65xx cpu, ComputedIndexedValueSpec left, ComputedIndexedValueSpec right, ScratchSlot scratchTemp) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        appendComputedIndexedLoadOps(b, left);
+        b.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(scratchTemp)));
+        appendComputedIndexedLoadOps(b, right);
+        b.add(new MicroOp.Ora(new Addr.ZpScratch(scratchTemp)));
+        return b.build();
+    }
+
+    private static void appendComputedIndexedLoadOps(MicroOps.Builder ops, ComputedIndexedValueSpec load) {
+        if (!load.innerIndexIsY()) {
+            ops.add(new MicroOp.LoadImm(RegisterId.Y, "#{" + load.innerIndexBinding() + "}"));
+        }
+        ops.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(load.innerPointerBinding())));
+        ops.add(new MicroOp.Transfer(RegisterId.A, RegisterId.Y));
+        if (load.outerIsConst()) {
+            ops.add(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY(load.outerBinding())));
+        } else {
+            ops.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(load.outerBinding())));
+        }
+    }
+
+    private record NestedIndexedPlusRightSpec(
+            String leftBinding,
+            String rightOuterBinding,
+            String rightInnerBinding) {
+    }
+
+    private record DoubleNestedIndexedPlusSpec(
+            String leftOuterBinding,
+            String leftInnerBinding,
+            String rightOuterBinding,
+            String rightInnerBinding) {
+    }
+
+    private record ComputedIndexedImmAluSpec(
+            AluOp op,
+            String outerBinding,
+            String innerPointerBinding,
+            String immBinding) {
+    }
+
+    private record NestedQAccAluSpec(
+            AluOp op,
+            String pointerBinding) {
+    }
+
+    private record NestedQLoadImmAluSpec(
+            AluOp op,
+            String pointerBinding,
+            String immBinding) {
+    }
+
+    private record NestedQIndexedPointerLoadSpec(
+            String pointerBinding,
+            String outerIndexBinding) {
+    }
+
+    private record ComputedIndexedValueSpec(
+            String outerBinding,
+            boolean outerIsConst,
+            String innerPointerBinding,
+            String innerIndexBinding,
+            boolean innerIndexIsY) {
+    }
+
+    private record AccComputedBorSpec(ComputedIndexedValueSpec load) {
+    }
+
+    private record ZpComputedBorSpec(String leftBinding, ComputedIndexedValueSpec load) {
+    }
+
+    private record DoubleComputedBorSpec(ComputedIndexedValueSpec left, ComputedIndexedValueSpec right) {
     }
 }
 

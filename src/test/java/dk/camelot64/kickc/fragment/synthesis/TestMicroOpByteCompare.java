@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Stage M2 — byte compare and predicate lowering micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateByteCompareBodyViaOps} produces
+ * Verifies that {@link AsmFragmentConditionalJumpGenerator#generateByteCompareBodyViaOps} produces
  * correct output across every comparison pattern:
  * <ul>
  *   <li>Explicit golden-value assertions for every supported pattern (REG_A/X/Y ×
@@ -239,7 +239,7 @@ class TestMicroOpByteCompare {
             AsmFragmentGeneratorCompareBranch cmpBranch,
             AsmFragmentSignatureExpr rightExpr,
             CpuTarget cpu) {
-        return AsmFragmentTableGenerator.generateByteCompareBodyViaOps(
+        return AsmFragmentConditionalJumpGenerator.generateByteCompareBodyViaOps(
                 isSigned, leftLoc, leftName, cmpBranch, rightExpr, cpu);
     }
 

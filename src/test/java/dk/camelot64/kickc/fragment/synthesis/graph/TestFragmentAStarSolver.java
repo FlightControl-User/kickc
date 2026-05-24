@@ -576,6 +576,78 @@ public class TestFragmentAStarSolver {
                 new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
     }
 
+    @Test
+    public void byteStore_nestedQ_constIndexedPointer_can_build_scratch_ptr_via_astar() {
+        ResourceSet resources = ResourceSet.of(ResourceNode.A, ResourceNode.Y);
+        ValueSlot qPointer = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("c1"), new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("c1"), new ValueSlot.Const(1)));
+        ValueSlot ptrWord = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(qPointer, new ValueSlot.Binding("yval")),
+                new ValueSlot.IndexedLoad(
+                        qPointer,
+                        ValueSlotAlgebra.canonicalResult(AluOp.PLUS, new ValueSlot.Binding("yval"), new ValueSlot.Const(1))));
+        FragmentGoal goal = FragmentGoal.byteStoreIndirectIndexedViaScratch(
+                SCRATCH_PTR_0,
+                ptrWord,
+                new ValueSlot.Const(0),
+                RegisterId.Y,
+                new ValueSlot.Binding("aval"),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Push(RegisterId.A),
+                new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY("c1")),
+                new MicroOp.Push(RegisterId.A),
+                new MicroOp.IncReg(RegisterId.Y),
+                new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY("c1")),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.Pull(RegisterId.A),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(SCRATCH_PTR_0)),
+                new MicroOp.LoadImm(RegisterId.Y, "#0"),
+                new MicroOp.Pull(RegisterId.A),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
+    }
+
+    @Test
+    public void byteStore_nestedQ_zpIndexedPointer_can_build_scratch_ptr_via_astar() {
+        ResourceSet resources = ResourceSet.of(ResourceNode.A, ResourceNode.Y);
+        ValueSlot qPointer = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Const(1)));
+        ValueSlot ptrWord = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(qPointer, new ValueSlot.Binding("yval")),
+                new ValueSlot.IndexedLoad(
+                        qPointer,
+                        ValueSlotAlgebra.canonicalResult(AluOp.PLUS, new ValueSlot.Binding("yval"), new ValueSlot.Const(1))));
+        FragmentGoal goal = FragmentGoal.byteStoreIndirectIndexedViaScratch(
+                SCRATCH_PTR_0,
+                ptrWord,
+                new ValueSlot.Const(0),
+                RegisterId.Y,
+                new ValueSlot.Binding("aval"),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Push(RegisterId.A),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")),
+                new MicroOp.Push(RegisterId.A),
+                new MicroOp.IncReg(RegisterId.Y),
+                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.Pull(RegisterId.A),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(SCRATCH_PTR_0)),
+                new MicroOp.LoadImm(RegisterId.Y, "#0"),
+                new MicroOp.Pull(RegisterId.A),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
+    }
+
     // ===========================================================================
     // Phase 5a: multi-byte assignment via the unified solver
     // ===========================================================================

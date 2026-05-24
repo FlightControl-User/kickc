@@ -730,9 +730,12 @@ class TestMicroOpByteAlu {
     @Test
     void a_conflict_non_commutative_sequence_regression() {
         MicroOps loadLeft = MicroOps.of(new MicroOp.Load(RegisterId.A, Addr.abs("m1")));
-        MicroOps seq = AsmFragmentSequencePatterns.buildAConflictNonCommutativeSequence(
-                loadLeft, AsmFragmentGeneratorAluOp.MINUS);
-        assertNotNull(seq);
+        MicroOps seq = MicroOps.builder()
+                .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                .addAll(loadLeft)
+                .add(new MicroOp.Sec())
+                .add(new MicroOp.Sbc(new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                .build();
         String asm = M6502.lowerAll(seq).toAsmBody();
         assertEquals("sta $ff\nlda {m1}\nsec\nsbc $ff", asm);
     }

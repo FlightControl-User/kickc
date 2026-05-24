@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Stream;
+import java.util.zip.CRC32;
 
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -388,8 +389,8 @@ public class TestHandCodedCorpusReproduction {
     private Path caseFilePath(CaseResult r) {
         String file = String.format(Locale.ROOT, "%05d__%s__%s.md",
                 r.index,
-                sanitizeFilePart(r.cpu),
-                sanitizeFilePart(r.signature));
+                sanitizeFilePart(r.cpu, 20),
+                sanitizeFilePart(r.signature, 72));
         return casesDir.resolve(file);
     }
 
@@ -410,6 +411,7 @@ public class TestHandCodedCorpusReproduction {
     }
 
     private static void writeCaseFile(Path out, CaseResult r) throws IOException {
+        Files.createDirectories(out.getParent());
         Files.writeString(out, buildCasePayload(r, out), StandardCharsets.US_ASCII);
     }
 
@@ -683,6 +685,10 @@ public class TestHandCodedCorpusReproduction {
     }
 
     private static String sanitizeFilePart(String text) {
+        return sanitizeFilePart(text, 120);
+    }
+
+    static String sanitizeFilePart(String text, int maxLen) {
         if (text == null || text.isEmpty()) return "na";
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < text.length(); i++) {
@@ -697,8 +703,20 @@ public class TestHandCodedCorpusReproduction {
             }
         }
         String out = sb.toString();
-        if (out.length() > 120) out = out.substring(0, 120);
+        int effectiveMaxLen = Math.max(8, maxLen);
+        if (out.length() > effectiveMaxLen) {
+            String hash = shortStableSuffix(text);
+            int prefixLen = Math.max(1, effectiveMaxLen - hash.length() - 2);
+            out = out.substring(0, prefixLen) + "__" + hash;
+        }
         return out;
+    }
+
+    private static String shortStableSuffix(String text) {
+        CRC32 crc32 = new CRC32();
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        crc32.update(bytes, 0, bytes.length);
+        return Long.toHexString(crc32.getValue());
     }
 
     private static String toAscii(String in) {

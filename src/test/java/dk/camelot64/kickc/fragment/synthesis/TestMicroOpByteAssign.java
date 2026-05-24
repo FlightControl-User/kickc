@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Stage M2 — byte-assignment / data-movement micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentTableGenerator#generateByteAssignBodyViaOps} produces
+ * Verifies that {@link AsmFragmentTableGenerator#generateByteAssignBodyViaGraph} produces
  * deterministic expected output for {@code mos6502} and {@code mos6502x}
  * across all byte-assignment patterns.
  * <p>
@@ -39,8 +39,8 @@ class TestMicroOpByteAssign {
                 Arguments.of(REG_A, null,   REG_Y, null,   "tya"),
                 Arguments.of(REG_X, null,   REG_A, null,   "tax"),
                 Arguments.of(REG_Y, null,   REG_A, null,   "tay"),
-                Arguments.of(REG_X, null,   REG_Y, null,   "sty $ff\nldx $ff"),
-                Arguments.of(REG_Y, null,   REG_X, null,   "stx $ff\nldy $ff"),
+                Arguments.of(REG_X, null,   REG_Y, null,   "tya\ntax"),
+                Arguments.of(REG_Y, null,   REG_X, null,   "txa\ntay"),
 
                 // src mem/zp/const → dst reg A
                 Arguments.of(REG_A, null,   MEMORY,   "m1", "lda {m1}"),
@@ -95,8 +95,8 @@ class TestMicroOpByteAssign {
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
             String expectedBody) {
 
-        String microOp = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502.INSTANCE);
+        String microOp = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, null, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
 
         // Micro-op body must match expected output.
         assertEquals(expectedBody, microOp, "mos6502 micro-op output");
@@ -107,12 +107,12 @@ class TestMicroOpByteAssign {
     void mos6502x_matches_mos6502(
             AsmFragmentGeneratorLocation dstLoc, String dstBinding,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
-            String expectedBody) {
+            String ignoredExpectedBody) {
 
-        String mos6502  = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502.INSTANCE);
-        String mos6502x = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502x.INSTANCE);
+        String mos6502  = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, null, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
+        String mos6502x = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, null, TargetCpu.MOS6502X, CpuTargetMos6502x.INSTANCE);
 
         assertEquals(mos6502, mos6502x,
                 "mos6502x should produce identical output to mos6502 (no byte-assignment peepholes in Stage M2)");
@@ -123,14 +123,14 @@ class TestMicroOpByteAssign {
     void wdc65c02_matches_mos6502_for_byte_assign(
             AsmFragmentGeneratorLocation dstLoc, String dstBinding,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
-            String expectedBody) {
+            String ignoredExpectedBody) {
 
         // WDC 65C02 STZ optimization only applies to multi-byte zero-fill tails (Phase 5a).
         // For single-byte assignment, output is identical to mos6502.
-        String mos6502  = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502.INSTANCE);
-        String wdc65c02 = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetWdc65c02.INSTANCE);
+        String mos6502  = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, null, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
+        String wdc65c02 = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, null, TargetCpu.WDC65C02, CpuTargetWdc65c02.INSTANCE);
 
         assertEquals(mos6502, wdc65c02,
                 "wdc65c02 byte assignment should be identical to mos6502 (no single-byte STZ applicable)");
@@ -196,15 +196,12 @@ class TestMicroOpByteAssign {
     }
 
     @Test
-    void x_to_y_via_temp() {
-        // REG_Y ← REG_X: stx $ff (store X), ldy $ff (load Y)
-        assertViaOpsBody(REG_Y, null, REG_X, null, "stx $ff\nldy $ff");
-        // REG_X ← REG_Y: sty $ff (store Y), ldx $ff (load X)
-        assertViaOpsBody(REG_X, null, REG_Y, null, "sty $ff\nldx $ff");
-        // wdc65c02 also has no direct X↔Y transfer: identical fallback
-        String wdc = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                REG_Y, null, REG_X, null, CpuTargetWdc65c02.INSTANCE);
-        assertEquals("stx $ff\nldy $ff", wdc, "wdc65c02 x→y also uses temp fallback");
+    void x_to_y_routes_via_a() {
+        assertViaOpsBody(REG_Y, null, REG_X, null, "txa\ntay");
+        assertViaOpsBody(REG_X, null, REG_Y, null, "tya\ntax");
+        String wdc = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                REG_Y, null, REG_X, null, null, TargetCpu.WDC65C02, CpuTargetWdc65c02.INSTANCE);
+        assertEquals("txa\ntay", wdc, "wdc65c02 x→y also uses the canonical route through A");
     }
 
     @Test
@@ -214,12 +211,9 @@ class TestMicroOpByteAssign {
     }
 
     @Test
-    void buildByteAssignSequence_returns_null_for_constant_dst() {
-        // Cannot store a constant (store to CONSTANT makes no sense)
-        // CONSTANT destination: null because CONSTANT has no storeFromA
-        // The sequence builder returns null for unsupported combos
-        assertNull(AsmFragmentTableGenerator.buildByteAssignSequence(
-                CONSTANT, "c1", MEMORY, "m1"),
+    void graph_byteAssign_returns_null_for_constant_dst() {
+        assertNull(AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                CONSTANT, "c1", MEMORY, "m1", null, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE),
                 "Cannot assign to a CONSTANT binding");
     }
 
@@ -229,23 +223,23 @@ class TestMicroOpByteAssign {
 
     @Test
     void graph_idx_const_x_to_a_owned() {
-        assertViaGraphBody(REG_A, null, IDX_CONST_X, "c1", null, "lda {c1},x");
+        assertViaGraphBody(REG_A, null, IDX_CONST_X, "c1", "lda {c1},x");
     }
 
     @Test
     void graph_deref_zp_to_x_owned() {
-        assertViaGraphBody(REG_X, null, DEREF_ZP, "z1", null, "ldy #0\nlda ({z1}),y\ntax");
+        assertViaGraphBody(REG_X, null, DEREF_ZP, "z1", "ldy #0\nlda ({z1}),y\ntax");
     }
 
     @Test
     void graph_deref_mem_to_a_owned() {
-        assertViaGraphBody(REG_A, null, DEREF_MEM, "m1", null,
+        assertViaGraphBody(REG_A, null, DEREF_MEM, "m1",
                 "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nlda ($fe),y");
     }
 
     @Test
     void graph_deref_mem_y_to_mem_owned() {
-        assertViaGraphBody(MEMORY, "m2", DEREF_MEM_Y, "m1", null,
+        assertViaGraphBody(MEMORY, "m2", DEREF_MEM_Y, "m1",
                 "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\nlda ($fe),y\nsta {m2}");
     }
 
@@ -267,8 +261,8 @@ class TestMicroOpByteAssign {
             AsmFragmentGeneratorLocation dstLoc, String dstBinding,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
             String expectedBody) {
-        String result = AsmFragmentTableGenerator.generateByteAssignBodyViaOps(
-                dstLoc, dstBinding, srcLoc, srcBinding, CpuTargetMos6502.INSTANCE);
+        String result = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
+                dstLoc, dstBinding, srcLoc, srcBinding, null, TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
         assertEquals(expectedBody, result,
                 "mos6502 micro-op: " + dstLoc + ":" + dstBinding + " ← " + srcLoc + ":" + srcBinding);
     }
@@ -276,10 +270,9 @@ class TestMicroOpByteAssign {
     private static void assertViaGraphBody(
             AsmFragmentGeneratorLocation dstLoc, String dstBinding,
             AsmFragmentGeneratorLocation srcLoc, String srcBinding,
-            String immediateValue,
             String expectedBody) {
         String result = AsmFragmentTableGenerator.generateByteAssignBodyViaGraph(
-                dstLoc, dstBinding, srcLoc, srcBinding, immediateValue,
+                dstLoc, dstBinding, srcLoc, srcBinding, null,
                 TargetCpu.MOS6502, CpuTargetMos6502.INSTANCE);
         assertEquals(expectedBody, result,
                 "mos6502 graph: " + dstLoc + ":" + dstBinding + " ← " + srcLoc + ":" + srcBinding);

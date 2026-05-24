@@ -4,6 +4,7 @@ import dk.camelot64.cpufamily6502.Cpu65xx;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
+import dk.camelot64.kickc.model.operators.Operators;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -687,6 +688,22 @@ public final class FragmentGoal {
             public ValueSlot visitUnary(AsmFragmentSignatureExpr.Unary e) {
                 String asmOp = e.getOperator().getAsmOperator();
                 ValueSlot operand = valueSlotFromExpr(e.getOperand());
+                if (e.getOperator() == Operators.POS) return operand;
+                if (e.getOperator() == Operators.CAST_BYTE || e.getOperator() == Operators.CAST_SBYTE) {
+                    return new ValueSlot.ByteOf(operand, 0);
+                }
+                if (e.getOperator() == Operators.INCREMENT) {
+                    return normalizeResult(AluOp.PLUS, operand, new ValueSlot.Const(1));
+                }
+                if (e.getOperator() == Operators.DECREMENT) {
+                    return normalizeResult(AluOp.MINUS, operand, new ValueSlot.Const(1));
+                }
+                if (e.getOperator() == Operators.BOOL_NOT) {
+                    return normalizeResult(AluOp.XOR, operand, new ValueSlot.Const(0xff));
+                }
+                if (e.getOperator() == Operators.NEG) {
+                    return normalizeResult(AluOp.MINUS, new ValueSlot.Const(0), operand);
+                }
                 if (asmOp.startsWith("_rol_")) return new ValueSlot.Shifted(ShiftOp.ROL, parseCount(asmOp, "_rol_"), operand);
                 if (asmOp.startsWith("_ror_")) return new ValueSlot.Shifted(ShiftOp.ROR, parseCount(asmOp, "_ror_"), operand);
                 if (asmOp.startsWith("_asl_")) return new ValueSlot.Shifted(ShiftOp.ASL, parseCount(asmOp, "_asl_"), operand);
@@ -724,6 +741,41 @@ public final class FragmentGoal {
         return new ValueSlot.IndexedLoad(ptrWord, new ValueSlot.Const(0));
     }
 
+    /**
+     * Converts a parsed signature expression into a structural pointer-word value.
+     *
+     * <p>This is the shared nested-pointer vocabulary used by indexed/deref goal builders.
+     */
+    public static ValueSlot pointerWordValueFromExpr(AsmFragmentSignatureExpr expr) {
+        if (expr instanceof AsmFragmentSignatureExpr.Variable variable) {
+            ValueSlot base = valueSlotFromExpr(expr);
+            if (base instanceof ValueSlot.Unknown) return null;
+            String name = variable.getName();
+            if (name != null && name.startsWith("q")) {
+                return new ValueSlot.WordValue(
+                        new ValueSlot.IndexedLoad(base, new ValueSlot.Const(0)),
+                        new ValueSlot.IndexedLoad(base, new ValueSlot.Const(1)));
+            }
+            return new ValueSlot.WordValue(new ValueSlot.ByteOf(base, 0), new ValueSlot.ByteOf(base, 1));
+        }
+        if (expr instanceof AsmFragmentSignatureExpr.DerefSimple derefSimple) {
+            ValueSlot basePointer = pointerWordValueFromExpr(derefSimple.getPointer());
+            if (basePointer == null) return null;
+            return new ValueSlot.WordValue(
+                    new ValueSlot.IndexedLoad(basePointer, new ValueSlot.Const(0)),
+                    new ValueSlot.IndexedLoad(basePointer, new ValueSlot.Const(1)));
+        }
+        if (expr instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx) {
+            ValueSlot basePointer = pointerWordValueFromExpr(derefIdx.getPointer());
+            ValueSlot indexValue = valueSlotFromExpr(derefIdx.getIndex());
+            if (basePointer == null || indexValue instanceof ValueSlot.Unknown) return null;
+            return new ValueSlot.WordValue(
+                    new ValueSlot.IndexedLoad(basePointer, indexValue),
+                    new ValueSlot.IndexedLoad(basePointer, plusOne(indexValue)));
+        }
+        return null;
+    }
+
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
@@ -751,6 +803,11 @@ public final class FragmentGoal {
             }
         }
         return ValueSlotAlgebra.canonicalResult(op, left, right);
+    }
+
+    private static ValueSlot plusOne(ValueSlot value) {
+        if (value instanceof ValueSlot.Const c) return new ValueSlot.Const(c.value() + 1);
+        return normalizeResult(AluOp.PLUS, value, new ValueSlot.Const(1));
     }
 
     private static ValueSlot indexValueForRegister(RegisterId indexReg) {

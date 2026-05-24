@@ -23,6 +23,7 @@ final class AsmFragmentOperandResolver
             case REG_A -> new AsmFragmentRegisterAccess(loc, RegisterId.A);
             case REG_X -> new AsmFragmentRegisterAccess(loc, RegisterId.X);
             case REG_Y -> new AsmFragmentRegisterAccess(loc, RegisterId.Y);
+            case REG_Z -> new AsmFragmentRegisterAccess(loc, RegisterId.Z);
             default -> new AsmFragmentDirectAccess(loc, binding);
         };
     }
@@ -54,6 +55,10 @@ final class AsmFragmentOperandResolver
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_Y) {
             return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_ZP_Y, ptrBinding,
+                    ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
+        }
+        if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_Z) {
+            return new AsmFragmentIndexedAccess(AsmFragmentGeneratorLocation.IDX_ZP_Z, ptrBinding,
                     ptrLoc, idxLoc, idxBinding, MicroOps.builder().build());
         }
         if (ptrLoc == AsmFragmentGeneratorLocation.ZEROPAGE && idxLoc == AsmFragmentGeneratorLocation.REG_X) {

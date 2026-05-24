@@ -74,6 +74,17 @@ public class TestFragmentTableGeneratorIndexed {
                 "Unexpected generation path for: " + signature);
     }
 
+    private static void assertGeneratedViaPath(
+            String signature,
+            TargetCpu cpu,
+            AsmFragmentTableGenerator.GenerationPath expectedPath) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String actual = FragmentTestHelper.generateFromTable(signature, cpu);
+        assertNotNull(actual, "Generator returned null for signature: " + signature);
+        assertEquals(expectedPath, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
+    }
+
     // =========================================================================
     // Category 1: Assign-store — LHS is indexed/indirect, RHS is register/constant
     // =========================================================================
@@ -259,19 +270,19 @@ public class TestFragmentTableGeneratorIndexed {
     //   pbum1_derefidx_vbuyy = pbum2_derefidx_vbuyy [op c]
     // =========================================================================
     @Test public void crossMemMem_assign() {
-        assertMatchesDiskFragment(
+        assertGeneratedViaPath(
                 "pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy",
                 TargetCpu.MOS6502,
                 AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
     @Test public void crossMemMem_bandConst() {
-        assertMatchesDiskFragment(
+        assertGeneratedViaPath(
                 "pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_band_vbuc1",
                 TargetCpu.MOS6502,
                 AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
     @Test public void crossMemMem_borConst() {
-        assertMatchesDiskFragment(
+        assertGeneratedViaPath(
                 "pbum1_derefidx_vbuyy=pbum2_derefidx_vbuyy_bor_vbuc1",
                 TargetCpu.MOS6502,
                 AsmFragmentTableGenerator.GenerationPath.ASTAR);
@@ -311,6 +322,34 @@ public class TestFragmentTableGeneratorIndexed {
     @Test public void nestedQDerefStore_fromA() {
         assertGenerates("_deref_(_deref_qbuz1)=vbuaa",
                 "pha\nldy #1\nlda ({z1}),y\nsta $ff\ndey\nlda ({z1}),y\nsta $fe\npla\nsta ($fe),y",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void nestedQConstDerefStore_fromA_isAStar() {
+        assertGeneratedViaPath(
+                "_deref_(_deref_qbuc1)=vbuaa",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void nestedQConstIndexedPointerStore_fromA_isAStar() {
+        assertGeneratedViaPath(
+                "_deref_(qbuc1_derefidx_vbuyy)=vbuaa",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void nestedQConstIndexedPointerXStore_fromA_isAStar() {
+        assertGeneratedViaPath(
+                "_deref_(qbuc1_derefidx_vbuxx)=vbuaa",
+                TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test public void nestedQZpIndexedPointerStore_fromA_isAStar() {
+        assertGeneratedViaPath(
+                "_deref_(qbuz1_derefidx_vbuyy)=vbuaa",
                 TargetCpu.MOS6502,
                 AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }

@@ -156,6 +156,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (addr instanceof Addr.AbsIdxXOff a) return "{" + a.binding() + "}+" + a.offset() + ",x";
         if (addr instanceof Addr.AbsIdxYOff a) return "{" + a.binding() + "}+" + a.offset() + ",y";
         if (addr instanceof Addr.ZpIndY z)  return "({" + z.binding() + "}),y";
+        if (addr instanceof Addr.ZpIndIdx z) return "({" + z.binding() + "})," + z.reg().name().toLowerCase();
         if (addr instanceof Addr.ZpInd z)   return "({" + z.binding() + "})";  // 65C02+
         if (addr instanceof Addr.ZpScratch z) return formatScratchAddress(currentScratchLayout.addressOf(z.slot()));
         if (addr instanceof Addr.ZpScratchOff z) return formatScratchAddress(currentScratchLayout.addressOf(z.slot(), z.offset()));
@@ -178,6 +179,7 @@ public class CpuTargetMos6502 implements CpuTarget {
             case A: return "lda";
             case X: return "ldx";
             case Y: return "ldy";
+            case Z: return "ldz";
             default: throw new IllegalArgumentException("Unknown register: " + reg);
         }
     }
@@ -187,6 +189,7 @@ public class CpuTargetMos6502 implements CpuTarget {
             case A: return "sta";
             case X: return "stx";
             case Y: return "sty";
+            case Z: return "stz";
             default: throw new IllegalArgumentException("Unknown register: " + reg);
         }
     }
@@ -196,6 +199,7 @@ public class CpuTargetMos6502 implements CpuTarget {
             case A: return "cmp";
             case X: return "cpx";
             case Y: return "cpy";
+            case Z: return "cpz";
             default: throw new IllegalArgumentException("Unknown register: " + reg);
         }
     }
@@ -203,8 +207,10 @@ public class CpuTargetMos6502 implements CpuTarget {
     protected String transferMnemonic(RegisterId src, RegisterId dst) {
         if (src == RegisterId.A && dst == RegisterId.X) return "tax";
         if (src == RegisterId.A && dst == RegisterId.Y) return "tay";
+        if (src == RegisterId.A && dst == RegisterId.Z) return "taz";
         if (src == RegisterId.X && dst == RegisterId.A) return "txa";
         if (src == RegisterId.Y && dst == RegisterId.A) return "tya";
+        if (src == RegisterId.Z && dst == RegisterId.A) return "tza";
         throw new IllegalArgumentException("No transfer " + src + "→" + dst + " on mos6502");
     }
 
@@ -313,6 +319,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         return switch (reg) {
             case X -> AsmLines.of("inx");
             case Y -> AsmLines.of("iny");
+            case Z -> AsmLines.of("inz");
             default -> throw new IllegalArgumentException("Unsupported inc register: " + reg);
         };
     }
@@ -321,6 +328,7 @@ public class CpuTargetMos6502 implements CpuTarget {
         return switch (reg) {
             case X -> AsmLines.of("dex");
             case Y -> AsmLines.of("dey");
+            case Z -> AsmLines.of("dez");
             default -> throw new IllegalArgumentException("Unsupported dec register: " + reg);
         };
     }

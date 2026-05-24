@@ -3,6 +3,8 @@ package dk.camelot64.kickc.fragment.synthesis.graph;
 import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
 import dk.camelot64.kickc.fragment.microop.BranchCond;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.ScratchAllocator;
+import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -183,6 +185,178 @@ public class TestValueProducerTable {
         assertTrue(edge.ops().get(2) instanceof MicroOp.Branch);
         assertTrue(edge.ops().get(3) instanceof MicroOp.Load);
         assertTrue(edge.ops().get(4) instanceof MicroOp.Cmp);
+    }
+
+    @Test
+    public void nestedIndexedPlusMacroProducer_emitsApplicableEdge_forDirectLeftComputedRightShape() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.PLUS,
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Binding("yval")),
+                new ValueSlot.IndexedLoad(
+                        new ValueSlot.Binding("z2"),
+                        new ValueSlot.IndexedLoad(new ValueSlot.Binding("z3"), new ValueSlot.Binding("yval"))),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        Set<ValueProducerTable.ProducerRequest> requests =
+                ValueProducerTable.collectRequests(goal.startState(), goal);
+        ArrayList<FragmentEdge> edges = new ArrayList<>();
+        ValueProducerTable.emitNestedIndexedPlusMacroProducers(
+                requests,
+                Cpu6502Official.INSTANCE,
+                goal.goalState(),
+                new ScratchSlot(0, 1),
+                edges);
+
+        assertFalse(edges.isEmpty());
+        assertTrue(edges.stream().anyMatch(edge -> edge.canTake(goal.startState())));
+    }
+
+    @Test
+    public void nestedIndexedLoadMacroProducer_emitsApplicableEdge_forNestedQConstIndexedLoad() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        ValueSlot qPointer = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("c1"), new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("c1"), new ValueSlot.Const(1)));
+        FragmentGoal goal = FragmentGoal.byteAssignValue(
+                ResourceNode.A,
+                null,
+                new ValueSlot.IndexedLoad(qPointer, new ValueSlot.Binding("yval")),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        Set<ValueProducerTable.ProducerRequest> requests =
+                ValueProducerTable.collectRequests(goal.startState(), goal);
+        ArrayList<FragmentEdge> edges = new ArrayList<>();
+        ValueProducerTable.emitNestedIndexedLoadMacroProducers(
+                requests,
+                Cpu6502Official.INSTANCE,
+                goal.goalState(),
+                new ScratchSlot(0, 1),
+                new ScratchSlot(1, 2),
+                edges);
+
+        assertFalse(edges.isEmpty());
+        assertTrue(edges.stream().anyMatch(edge -> edge.canTake(goal.startState())));
+    }
+
+    @Test
+    public void nestedIndexedLoadMacroProducer_emitsApplicableEdge_forNestedQIndexedPointerLoad() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        ValueSlot qPointer = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Const(0)),
+                new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Const(1)));
+        ValueSlot nestedPointer = new ValueSlot.WordValue(
+                new ValueSlot.IndexedLoad(qPointer, new ValueSlot.Binding("yval")),
+                new ValueSlot.IndexedLoad(qPointer, new ValueSlot.Result(AluOp.PLUS, new ValueSlot.Binding("yval"), new ValueSlot.Const(1))));
+        FragmentGoal goal = FragmentGoal.byteAssignValue(
+                ResourceNode.A,
+                null,
+                new ValueSlot.IndexedLoad(nestedPointer, new ValueSlot.Binding("xval")),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        Set<ValueProducerTable.ProducerRequest> requests =
+                ValueProducerTable.collectRequests(goal.startState(), goal);
+        ArrayList<FragmentEdge> edges = new ArrayList<>();
+        ValueProducerTable.emitNestedIndexedLoadMacroProducers(
+                requests,
+                Cpu6502Official.INSTANCE,
+                goal.goalState(),
+                new ScratchSlot(0, 1),
+                new ScratchSlot(1, 2),
+                edges);
+
+        assertFalse(edges.isEmpty());
+        assertTrue(edges.stream().anyMatch(edge -> edge.canTake(goal.startState())));
+    }
+
+    @Test
+    public void nestedIndexedPlusMacroProducer_emitsApplicableEdge_forDoubleComputedShape() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.PLUS,
+                new ValueSlot.IndexedLoad(
+                        new ValueSlot.Binding("z1"),
+                        new ValueSlot.IndexedLoad(new ValueSlot.Binding("z2"), new ValueSlot.Binding("yval"))),
+                new ValueSlot.IndexedLoad(
+                        new ValueSlot.Binding("z3"),
+                        new ValueSlot.IndexedLoad(new ValueSlot.Binding("z4"), new ValueSlot.Binding("yval"))),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        Set<ValueProducerTable.ProducerRequest> requests =
+                ValueProducerTable.collectRequests(goal.startState(), goal);
+        ArrayList<FragmentEdge> edges = new ArrayList<>();
+        ValueProducerTable.emitNestedIndexedPlusMacroProducers(
+                requests,
+                Cpu6502Official.INSTANCE,
+                goal.goalState(),
+                new ScratchSlot(0, 1),
+                edges);
+
+        assertFalse(edges.isEmpty());
+        assertTrue(edges.stream().anyMatch(edge -> edge.canTake(goal.startState())));
+    }
+
+    @Test
+    public void nestedIndexedAluMacroProducer_emitsApplicableEdge_forAccumulatorComputedBorShape() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.OR,
+                new ValueSlot.Binding("aval"),
+                new ValueSlot.IndexedLoad(
+                        new ValueSlot.Binding("c1"),
+                        new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Binding("yval"))),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        Set<ValueProducerTable.ProducerRequest> requests =
+                ValueProducerTable.collectRequests(goal.startState(), goal);
+        ArrayList<FragmentEdge> edges = new ArrayList<>();
+        ValueProducerTable.emitNestedIndexedAluMacroProducers(
+                requests,
+                Cpu6502Official.INSTANCE,
+                goal.goalState(),
+                new ScratchSlot(0, 1),
+                new ScratchSlot(1, 2),
+                edges);
+
+        assertFalse(edges.isEmpty());
+        assertTrue(edges.stream().anyMatch(edge -> edge.canTake(goal.startState())));
+    }
+
+    @Test
+    public void edgeProvider_emitsGoalReachingEdge_forDoubleComputedBorShape() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        FragmentGoal goal = FragmentGoal.byteAluValue(
+                ResourceNode.A,
+                null,
+                AluOp.OR,
+                new ValueSlot.IndexedLoad(
+                        new ValueSlot.Binding("c1"),
+                        new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Binding("c2"))),
+                new ValueSlot.IndexedLoad(
+                        new ValueSlot.Binding("c3"),
+                        new ValueSlot.IndexedLoad(new ValueSlot.Binding("z1"), new ValueSlot.Binding("c4"))),
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        FragmentEdgeProvider provider = new FragmentEdgeProvider();
+        var edges = provider.outgoing(goal.startState(), goal, new ScratchAllocator());
+
+        assertTrue(edges.stream()
+                        .filter(edge -> edge.canTake(goal.startState()))
+                        .map(edge -> edge.apply(goal.startState()))
+                        .anyMatch(state -> state.satisfies(goal.goalState())),
+                "Expected at least one emitted edge to satisfy the double-computed BOR goal in one step");
     }
 }
 
