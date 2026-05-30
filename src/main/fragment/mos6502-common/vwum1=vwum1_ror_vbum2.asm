@@ -1,8 +1,9 @@
 ldy {m2}
+cpy #0
 beq !e+
 !:
-lsr {m1}
-ror {m1}+1
+lsr {m1}+1
+ror {m1}
 dey
 bne !-
 !e:

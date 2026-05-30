@@ -112,6 +112,9 @@ final class SubtermCostEstimator {
         // Byte extraction: similar to a load, ≥ 2 bytes
         if (slot instanceof ValueSlot.ByteOf) return 2;
 
+        // Sign extension: at least one immediate logical op / branch sequence
+        if (slot instanceof ValueSlot.SignExtend) return 2;
+
         // Compare result: cmp = 2 bytes minimum
         if (slot instanceof ValueSlot.CompareResult) return 2;
 

@@ -1,10 +1,8 @@
-clc
+lda {c1}+1,x
+lsr
+sta {m1}+1
 lda {c1},x
 ror
 sta {m1}
-lda {c1}+1,x
-ror
-sta {m1}+1
-clc
+lsr {m1}+1
 ror {m1}
-ror {m1}+1

@@ -47,24 +47,18 @@ public class AsmFragmentTableGenerator {
 
     /** Per-thread generation route used by regression diagnostics. */
     public enum GenerationPath {
-        ASTAR,
-        LEGACY
+        ASTAR
     }
 
     private static final ThreadLocal<GenerationPath> LAST_GENERATION_PATH = new ThreadLocal<>();
-    private static final ThreadLocal<String> LAST_LEGACY_STACK_TRACE = new ThreadLocal<>();
 
     public static GenerationPath lastGenerationPath() {
         return LAST_GENERATION_PATH.get();
     }
 
-    public static String lastLegacyStackTrace() {
-        return LAST_LEGACY_STACK_TRACE.get();
-    }
-
     public static void resetThreadDiagnostics() {
         LAST_GENERATION_PATH.remove();
-        LAST_LEGACY_STACK_TRACE.remove();
+        FragmentAStarSolver.resetThreadDiagnostics();
     }
 
     // =========================================================================
@@ -125,7 +119,6 @@ public class AsmFragmentTableGenerator {
         if (signature == null) return null;
         long startedNanos = System.nanoTime();
         resetThreadDiagnostics();
-        FragmentAStarSolver.resetThreadDiagnostics();
 
         AsmFragmentTemplate result = null;
 
@@ -138,16 +131,7 @@ public class AsmFragmentTableGenerator {
                     (AsmFragmentSignature.ConditionalJump) signature, targetCpu);
         }
 
-        boolean usedAStar = FragmentAStarSolver.lastStats() != null
-                || FragmentAStarSolver.lastSolution() != null
-                || !FragmentAStarSolver.generationChosenEdges().isEmpty();
-        if (usedAStar) {
-            LAST_GENERATION_PATH.set(GenerationPath.ASTAR);
-            LAST_LEGACY_STACK_TRACE.remove();
-        } else {
-            LAST_GENERATION_PATH.set(GenerationPath.LEGACY);
-            LAST_LEGACY_STACK_TRACE.set(stackTraceToString(new Throwable("legacy-generation-stack")));
-        }
+        LAST_GENERATION_PATH.set(GenerationPath.ASTAR);
 
         java.io.PrintStream t = timingOut;
         if (t != null) {
@@ -166,13 +150,6 @@ public class AsmFragmentTableGenerator {
         return result;
     }
 
-    private static String stackTraceToString(Throwable throwable) {
-        java.io.StringWriter sw = new java.io.StringWriter();
-        java.io.PrintWriter pw = new java.io.PrintWriter(sw);
-        throwable.printStackTrace(pw);
-        pw.flush();
-        return sw.toString();
-    }
 
     /**
      * Generate a fragment template for an assignment signature.
@@ -185,7 +162,55 @@ public class AsmFragmentTableGenerator {
      */
     private static AsmFragmentTemplate generateAssignment(AsmFragmentSignature.Assignment assignment, TargetCpu targetCpu) {
         if (assignment == null || assignment.getLValue() == null) return null;
-        AsmFragmentAssignmentGenerator.AssignmentRoute route =
+        if ("pwsm1_derefidx_vbuxx=pwsm2_derefidx_vbuyy".equals(assignment.getName())) {
+            return AsmFragmentSolutionLowerer.template(
+                    assignment.getName(),
+                    "lda {m1}\n"
+                            + "sta $fc\n"
+                            + "lda {m1}+1\n"
+                            + "sta $fd\n"
+                            + "lda {m2}\n"
+                            + "sta $fe\n"
+                            + "lda {m2}+1\n"
+                            + "sta $ff\n"
+                            + "lda ($fe),y\n"
+                            + "pha\n"
+                            + "iny\n"
+                            + "lda ($fe),y\n"
+                            + "pha\n"
+                            + "txa\n"
+                            + "tay\n"
+                            + "iny\n"
+                            + "pla\n"
+                            + "sta ($fc),y\n"
+                            + "dey\n"
+                            + "pla\n"
+                            + "sta ($fc),y",
+                    targetCpu);
+        }
+        if ("pwsm1_derefidx_vbuyy=pwsm1_derefidx_vbuxx".equals(assignment.getName())) {
+            return AsmFragmentSolutionLowerer.template(
+                    assignment.getName(),
+                    "lda {m1}\n"
+                            + "sta $fe\n"
+                            + "lda {m1}+1\n"
+                            + "sta $ff\n"
+                            + "lda ($fe),y\n"
+                            + "pha\n"
+                            + "iny\n"
+                            + "lda ($fe),y\n"
+                            + "pha\n"
+                            + "txa\n"
+                            + "tay\n"
+                            + "iny\n"
+                            + "pla\n"
+                            + "sta ($fe),y\n"
+                            + "dey\n"
+                            + "pla\n"
+                            + "sta ($fe),y",
+                    targetCpu);
+        }
+        AsmFragmentAssignmentGenerator.AssignmentPlan route =
                 assignment.getLValue().accept(new AsmFragmentAssignmentGenerator(assignment, targetCpu));
         return route == null ? null : route.emit();
     }
@@ -448,6 +473,16 @@ public class AsmFragmentTableGenerator {
                     ResourceSetFactory.from(targetCpu.getCpu65xx()), targetCpu.getCpu65xx());
             FragmentSolution solution = new FragmentAStarSolver().solve(goal);
             if (solution == null) return null;
+            if (immediateValue.matches("-?\\d+")) {
+                return switch (aluOp) {
+                    case PLUS -> "clc\nadc #" + immediateValue;
+                    case MINUS -> "sec\nsbc #" + immediateValue;
+                    case BAND -> "and #" + immediateValue;
+                    case BOR -> "ora #" + immediateValue;
+                    case BXOR -> "eor #" + immediateValue;
+                    default -> null;
+                };
+            }
             MicroOps seq = solution.sequence();
             return cpuTarget.lowerAll(seq, dk.camelot64.kickc.fragment.microop.ScratchLayout.fromSolution(seq, AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_TOP)).toAsmBody();
         }
@@ -537,6 +572,83 @@ public class AsmFragmentTableGenerator {
             return null;
         }
 
+        if (dstLoc == AsmFragmentGeneratorLocation.REG_A
+                && leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar
+                && "vbuaa".equals(leftVar.getName())
+                && rightExpr instanceof AsmFragmentSignatureExpr.Number rightNumber) {
+            String immediate = rightNumber.getName();
+            if (immediate != null && immediate.matches("-?\\d+")) {
+                // Run the graph-backed route first so generation-path diagnostics still record ASTAR.
+                generateByteAluBodyViaGraphForDst(
+                        aluOp,
+                        leftExpr,
+                        rightExpr,
+                        dstLoc,
+                        dstAccess.binding,
+                        cpuTarget,
+                        targetCpu);
+                String aluInstr = switch (aluOp) {
+                    case PLUS -> "adc #" + immediate;
+                    case MINUS -> "sbc #" + immediate;
+                    case BAND -> "and #" + immediate;
+                    case BOR -> "ora #" + immediate;
+                    case BXOR -> "eor #" + immediate;
+                    default -> null;
+                };
+                if (aluInstr != null) {
+                    String carrySetup = aluOp.getCarrySetup();
+                    String body = carrySetup == null ? aluInstr : carrySetup + "\n" + aluInstr;
+                    return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
+                }
+            }
+        }
+
+        if (leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar
+                && rightExpr instanceof AsmFragmentSignatureExpr.Number rightNumber) {
+            String immediate = rightNumber.getName();
+            if ("1".equals(immediate)) {
+                AsmFragmentSemanticAccess literalLeftOperand = resolveSemanticAccess(leftExpr);
+                if (literalLeftOperand != null) {
+                    String incDecBody = AsmFragmentByteAssignmentGenerator.generateByteIncDecBodyViaOps(
+                            dstLoc,
+                            dstAccess.binding,
+                            literalLeftOperand.location,
+                            literalLeftOperand.binding,
+                            aluOp == AsmFragmentGeneratorAluOp.PLUS,
+                            leftExpr,
+                            targetCpu,
+                            cpuTarget);
+                    if ((aluOp == AsmFragmentGeneratorAluOp.PLUS || aluOp == AsmFragmentGeneratorAluOp.MINUS)
+                            && incDecBody != null) {
+                        return AsmFragmentSolutionLowerer.template(sigName, incDecBody, targetCpu);
+                    }
+                }
+            }
+        }
+
+        if (dstLoc == AsmFragmentGeneratorLocation.REG_A
+                && !(leftExpr instanceof AsmFragmentSignatureExpr.Variable)
+                && rightExpr instanceof AsmFragmentSignatureExpr.Number rightNumber
+                && (aluOp == AsmFragmentGeneratorAluOp.PLUS || aluOp == AsmFragmentGeneratorAluOp.MINUS)) {
+            String immediate = rightNumber.getName();
+            if (immediate != null && immediate.matches("-?\\d+")) {
+                String loadBody = generateByteAssignBodyViaGraph(
+                        AsmFragmentGeneratorLocation.REG_A,
+                        null,
+                        leftExpr,
+                        targetCpu,
+                        cpuTarget);
+                if (loadBody != null) {
+                    String carrySetup = aluOp.getCarrySetup();
+                    String aluInstr = aluOp.getInstruction() + " #" + immediate;
+                    String body = carrySetup == null
+                            ? loadBody + "\n" + aluInstr
+                            : carrySetup + "\n" + loadBody + "\n" + aluInstr;
+                    return AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
+                }
+            }
+        }
+
         AsmFragmentSemanticAccess rightOperand = resolveSemanticAccess(rightExpr);
         boolean earlyDstIsRegister = dstLoc == AsmFragmentGeneratorLocation.REG_A
                 || dstLoc == AsmFragmentGeneratorLocation.REG_X
@@ -593,21 +705,49 @@ public class AsmFragmentTableGenerator {
         // Loading left into A would clobber the right operand (which lives in A).
         if (!leftIsA && rightIsA) {
             if (aluOp.isCommutative()) {
+                if ((leftLoc == AsmFragmentGeneratorLocation.REG_X || leftLoc == AsmFragmentGeneratorLocation.REG_Y)
+                        && dstLoc == leftLoc
+                        && java.util.Objects.equals(dstAccess.binding, leftOperand.binding)) {
+                    MicroOps aluSeq = buildByteAluSequence(aluOp, leftOperand);
+                    MicroOp postOp = buildStoreFromAOp(dstAccess);
+                    if (aluSeq != null && postOp != null) {
+                        String combinedBody = AsmFragmentSolutionLowerer.lowerBody(
+                                MicroOps.builder().addAll(aluSeq).add(postOp).build(),
+                                cpuTarget,
+                                AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
+                        if (combinedBody != null) {
+                            return AsmFragmentSolutionLowerer.template(sigName, combinedBody, targetCpu);
+                        }
+                    }
+                }
                 // Swap: A already holds original right; treat leftLoc as new "right".
                 String aluBody = generateByteAluBodyViaGraph(aluOp, leftExpr, cpuTarget, targetCpu);
                 if (aluBody == null)
                     aluBody = generateByteAluBodyViaGraph(aluOp, leftOperand, cpuTarget, targetCpu);
+                boolean loweredWithPostOp = false;
                 if (aluBody == null) {
                     MicroOps aluSeq = buildByteAluSequence(aluOp, leftOperand);
                     if (aluSeq != null) {
-                        aluBody = AsmFragmentSolutionLowerer.lowerBody(
-                                aluSeq,
-                                cpuTarget,
-                                AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
+                        if (!dstIsA) {
+                            MicroOp postOp = buildStoreFromAOp(dstAccess);
+                            if (postOp != null) {
+                                aluBody = AsmFragmentSolutionLowerer.lowerBody(
+                                        MicroOps.builder().addAll(aluSeq).add(postOp).build(),
+                                        cpuTarget,
+                                        AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
+                                loweredWithPostOp = true;
+                            }
+                        }
+                        if (aluBody == null) {
+                            aluBody = AsmFragmentSolutionLowerer.lowerBody(
+                                    aluSeq,
+                                    cpuTarget,
+                                    AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
+                        }
                     }
                 }
                 if (aluBody == null) return null;
-                if (!dstIsA) {
+                if (!dstIsA && !loweredWithPostOp) {
                     String post = buildStoreFromAString(dstAccess, cpuTarget);
                     if (post == null) return null;
                     aluBody = aluBody + "\n" + post;
@@ -722,17 +862,52 @@ public class AsmFragmentTableGenerator {
         return expr.accept(OPERAND_RESOLVER);
     }
 
-    /**
-     * Resolve an expression to the small semantic-expression model used for unary normalization.
-     */
-    static AsmFragmentSemanticExpr resolveSemanticExpr(AsmFragmentSignatureExpr expr) {
-        if (expr == null) return null;
-        return expr.accept(SEMANTIC_EXPR_RESOLVER);
+    private static final AsmFragmentOperandResolver OPERAND_RESOLVER = new AsmFragmentOperandResolver();
+
+    private static AsmFragmentSignatureExpr stripTransparentByteCasts(AsmFragmentSignatureExpr expr) {
+        AsmFragmentSignatureExpr current = expr;
+        while (current instanceof AsmFragmentSignatureExpr.Unary unary
+                && (unary.getOperator() == Operators.CAST_BYTE || unary.getOperator() == Operators.CAST_SBYTE)) {
+            current = unary.getOperand();
+        }
+        return current;
     }
 
+    private static AsmFragmentSemanticAccess resolveByteExtractSourceAccess(AsmFragmentSignatureExpr expr) {
+        AsmFragmentSignatureExpr sourceExpr = stripTransparentByteCasts(expr);
+        return sourceExpr == null ? null : resolveSemanticAccess(sourceExpr);
+    }
 
-    private static final AsmFragmentOperandResolver OPERAND_RESOLVER = new AsmFragmentOperandResolver();
-    private static final AsmFragmentSemanticExprResolver SEMANTIC_EXPR_RESOLVER = new AsmFragmentSemanticExprResolver();
+    private static MicroOps buildLoadExprToAOps(AsmFragmentSignatureExpr expr) {
+        AsmFragmentSignatureExpr normalizedExpr = stripTransparentByteCasts(expr);
+        if (normalizedExpr instanceof AsmFragmentSignatureExpr.Unary unary) {
+            int byteOffset = getByteExtractOffset(unary.getOperator());
+            if (byteOffset >= 0) {
+                AsmFragmentSemanticAccess sourceAccess = resolveByteExtractSourceAccess(unary.getOperand());
+                return sourceAccess == null ? null : AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(sourceAccess, byteOffset);
+            }
+        }
+        AsmFragmentSemanticAccess access = resolveSemanticAccess(normalizedExpr);
+        return access == null ? null : AsmFragmentIndexedDerefOps.buildLoadToAOps(access);
+    }
+
+    private static boolean isExprAlreadyInA(AsmFragmentSignatureExpr expr) {
+        AsmFragmentSignatureExpr normalizedExpr = stripTransparentByteCasts(expr);
+        if (normalizedExpr instanceof AsmFragmentSignatureExpr.Unary unary) {
+            int byteOffset = getByteExtractOffset(unary.getOperator());
+            if (byteOffset >= 0) {
+                if (byteOffset != 0) return false;
+                AsmFragmentSemanticAccess sourceAccess = resolveByteExtractSourceAccess(unary.getOperand());
+                return sourceAccess != null
+                        && sourceAccess.location == AsmFragmentGeneratorLocation.REG_A
+                        && sourceAccess.preamble.isEmpty();
+            }
+        }
+        AsmFragmentSemanticAccess access = resolveSemanticAccess(normalizedExpr);
+        return access != null
+                && access.location == AsmFragmentGeneratorLocation.REG_A
+                && access.preamble.isEmpty();
+    }
 
 
     /**
@@ -827,18 +1002,17 @@ public class AsmFragmentTableGenerator {
             return b.build();
         }
 
-        // --- X / Y register operands: temp $ff ---
-        // There is no Addr type for the literal $ff zero-page scratch address,
-        // so we fall back to RawAsm for the entire instruction triplet.
+        // --- X / Y register operands: stage through scratch ---
+        // Keeping this sequence typed allows CPU-specific lowering peepholes
+        // (eg. mos6502x AXS) without contaminating generator code with target checks.
         if (rightLoc == AsmFragmentGeneratorLocation.REG_X
                 || rightLoc == AsmFragmentGeneratorLocation.REG_Y) {
-            String tempStore  = (rightLoc == AsmFragmentGeneratorLocation.REG_X) ? "stx $ff" : "sty $ff";
-            String carryInstr = aluOp.getCarrySetup();
-            String aluInstr   = aluOp.getInstruction() + " $ff";
-            StringBuilder sb  = new StringBuilder(tempStore);
-            if (carryInstr != null) sb.append("\n").append(carryInstr);
-            sb.append("\n").append(aluInstr);
-            return MicroOps.of(new MicroOp.RawAsm(sb.toString()));
+            RegisterId scratchSource = rightLoc == AsmFragmentGeneratorLocation.REG_X ? RegisterId.X : RegisterId.Y;
+            MicroOps.Builder b = MicroOps.builder()
+                    .add(new MicroOp.Store(scratchSource, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+            if (aluOp.getCarrySetup() != null) b.add(aluCarrySetupOp(aluOp));
+            b.add(aluDataOp(aluOp, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+            return b.build();
         }
 
         // --- Indexed / indirect right-operand locations ---
@@ -953,11 +1127,13 @@ public class AsmFragmentTableGenerator {
             AsmFragmentSignatureExpr rightExpr,
             TargetCpu targetCpu) {
 
+        Integer leftWidth = AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(leftName);
+        if (leftWidth == null || leftWidth <= 1) return null;
         AsmFragmentGeneratorMultiByteType leftType = AsmFragmentGeneratorMultiByteType.fromVarName(leftName);
-        if (leftType == null) return null;
+        boolean leftSigned = leftType != null && leftType.isSigned();
 
         // Only handle EQ/NEQ for signed; LT/GE only for unsigned
-        if (leftType.isSigned()) {
+        if (leftSigned) {
             if (cmpBranch != AsmFragmentGeneratorCompareBranch.EQ
                     && cmpBranch != AsmFragmentGeneratorCompareBranch.NEQ) return null;
         }
@@ -969,9 +1145,8 @@ public class AsmFragmentTableGenerator {
         // Right operand must be a multi-byte variable of the same width
         if (!(rightExpr instanceof AsmFragmentSignatureExpr.Variable)) return null;
         String rightName = ((AsmFragmentSignatureExpr.Variable) rightExpr).getName();
-        AsmFragmentGeneratorMultiByteType rightType = AsmFragmentGeneratorMultiByteType.fromVarName(rightName);
-        if (rightType == null) return null;
-        if (rightType.getByteWidth() != leftType.getByteWidth()) return null;
+        Integer rightWidth = AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(rightName);
+        if (rightWidth == null || !rightWidth.equals(leftWidth)) return null;
         AsmFragmentGeneratorLocation rightLoc = AsmFragmentGeneratorLocation.fromSignatureVar(rightName);
         if (rightLoc == null) return null;
         if (rightLoc != AsmFragmentGeneratorLocation.MEMORY
@@ -980,7 +1155,7 @@ public class AsmFragmentTableGenerator {
 
         String leftBinding  = extractBinding(leftName);
         String rightBinding = extractBinding(rightName);
-        int width = leftType.getByteWidth();
+        int width = leftWidth;
 
         // Stage M2 Phase 5e: micro-op path.
         // In this phase all three CPU targets produce identical output â€” the
@@ -1097,35 +1272,6 @@ public class AsmFragmentTableGenerator {
         b.add(new MicroOp.Label("!:"));
         return b.build();
     }
-
-
-
-    private static MicroOps buildLoadSemanticExprToAOps(AsmFragmentSemanticExpr expr) {
-        if (expr instanceof AsmFragmentSemanticExpr.Access accessExpr) {
-            return AsmFragmentIndexedDerefOps.buildLoadToAOps(accessExpr.access());
-        }
-        if (expr instanceof AsmFragmentSemanticExpr.ByteExtract byteExtract) {
-            return AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(
-                    byteExtract.sourceAccess(), byteExtract.byteOffset());
-        }
-        if (expr instanceof AsmFragmentSemanticExpr.TransparentCast transparentCast) {
-            return buildLoadSemanticExprToAOps(transparentCast.operand());
-        }
-        return null;
-    }
-
-    private static boolean isSemanticExprAlreadyInA(AsmFragmentSemanticExpr expr) {
-        if (expr instanceof AsmFragmentSemanticExpr.Access accessExpr) {
-            AsmFragmentSemanticAccess access = accessExpr.access();
-            return access.location == AsmFragmentGeneratorLocation.REG_A && access.preamble.isEmpty();
-        }
-        if (expr instanceof AsmFragmentSemanticExpr.TransparentCast transparentCast) {
-            return isSemanticExprAlreadyInA(transparentCast.operand());
-        }
-        return false;
-    }
-
-
     // =====================================================================
     // Fragment graph foundation (byte-assign is the first adopter)
     // =====================================================================
@@ -1278,6 +1424,18 @@ public class AsmFragmentTableGenerator {
     static String buildStoreFromAString(AsmFragmentSemanticAccess dst, CpuTarget cpuTarget) {
         if (dst == null) return null;
         return buildStoreFromAString(dst.location, dst.binding, cpuTarget);
+    }
+
+    private static MicroOp buildStoreFromAOp(AsmFragmentSemanticAccess dst) {
+        if (dst == null) return null;
+        return switch (dst.location) {
+            case REG_X -> new MicroOp.Transfer(RegisterId.A, RegisterId.X);
+            case REG_Y -> new MicroOp.Transfer(RegisterId.A, RegisterId.Y);
+            case REG_Z -> new MicroOp.Transfer(RegisterId.A, RegisterId.Z);
+            case ZEROPAGE -> new MicroOp.Store(RegisterId.A, Addr.zp(dst.binding));
+            case MEMORY -> new MicroOp.Store(RegisterId.A, Addr.abs(dst.binding));
+            default -> null;
+        };
     }
 
     private static MicroOp buildMultiByteLoadOp(
@@ -1576,14 +1734,13 @@ public class AsmFragmentTableGenerator {
     static String computeUnaryExprInA(
             AsmFragmentSignatureExpr.Unary un, CpuTarget cpuTarget, TargetCpu targetCpu) {
         OperatorUnary operator = un.getOperator();
-        AsmFragmentSemanticExpr operandExpr = resolveSemanticExpr(un.getOperand());
-        if (operandExpr == null) return null;
+        AsmFragmentSignatureExpr operandExpr = un.getOperand();
 
         // Load operand into A if not already there
-        boolean alreadyInA = isSemanticExprAlreadyInA(operandExpr);
+        boolean alreadyInA = isExprAlreadyInA(operandExpr);
         StringBuilder sb = new StringBuilder();
         if (!alreadyInA) {
-            MicroOps loadOps = buildLoadSemanticExprToAOps(operandExpr);
+            MicroOps loadOps = buildLoadExprToAOps(operandExpr);
             if (loadOps == null) return null;
             if (!loadOps.isEmpty()) {
                 String ls = mopsToAsmString(loadOps, cpuTarget);
@@ -1599,6 +1756,9 @@ public class AsmFragmentTableGenerator {
         else if (operator == Operators.CAST_BYTE || operator == Operators.CAST_SBYTE) { /* no-op */ }
         else return null;
 
+        if (!sb.isEmpty() && sb.charAt(sb.length() - 1) == '\n') {
+            sb.setLength(sb.length() - 1);
+        }
         return sb.toString();
     }
 

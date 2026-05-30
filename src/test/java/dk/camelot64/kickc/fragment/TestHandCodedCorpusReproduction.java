@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DynamicContainer;
 import org.junit.jupiter.api.DynamicNode;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestInstance;
 
@@ -36,7 +37,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 import java.util.zip.CRC32;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Stage-12 corpus regression driver.
@@ -75,7 +76,7 @@ public class TestHandCodedCorpusReproduction {
 
     private enum GenerationPath {
         ASTAR,
-        LEGACY
+        NOT_RUN
     }
 
     private record CaseResult(
@@ -95,8 +96,7 @@ public class TestHandCodedCorpusReproduction {
             String mermaid,
             List<String> consideredFragmentEdges,
             List<String> chosenFragmentEdges,
-            String solverTrace,
-            String legacyStackTrace
+            String solverTrace
     ) {
     }
 
@@ -122,7 +122,7 @@ public class TestHandCodedCorpusReproduction {
     @BeforeAll
     public void setUpCorpusRun() throws IOException {
         if (!Files.exists(FRAGMENT_ROOT)) {
-            fail("Missing fragment root " + FRAGMENT_ROOT.toAbsolutePath());
+            raiseTestError("Missing fragment root " + FRAGMENT_ROOT.toAbsolutePath());
             return;
         }
 
@@ -140,7 +140,7 @@ public class TestHandCodedCorpusReproduction {
         }
 
         if (asmFiles.isEmpty()) {
-            fail("No .asm files found under " + FRAGMENT_ROOT.toAbsolutePath());
+            raiseTestError("No .asm files found under " + FRAGMENT_ROOT.toAbsolutePath());
             return;
         }
 
@@ -224,16 +224,21 @@ public class TestHandCodedCorpusReproduction {
         results.add(result);
         emitCaseToIdeOutput(result, caseFile);
         writeCaseFile(caseFile, result);
+        if (result.generationPath == GenerationPath.NOT_RUN) {
+            raiseTestError("NOT_RUN for " + result.cpu + " / " + result.signature + " - " + result.message);
+        }
+        if (result.status == Status.MISSING_SOLVER_OR_EDGE) {
+            raiseTestError("MISSING_SOLVER_OR_EDGE for " + result.cpu + " / " + result.signature + " - " + result.message);
+        }
         if (result.status == Status.ORDER_WARNING) {
             System.err.println("WARNING: equivalent ASM mismatch for " + result.cpu + " / " + result.signature);
             return;
         }
-        if (result.status == Status.PASS && result.generationPath == GenerationPath.LEGACY) {
-            System.err.println("WARNING: legacy generation path used for " + result.cpu + " / " + result.signature);
-            return;
+        if (result.status == Status.ASM_MISMATCH) {
+            fail("ASM_MISMATCH for " + result.cpu + " / " + result.signature + " - " + result.message);
         }
         if (isFatalStatus(result)) {
-            fail(result.status.name() + " for " + result.cpu + " / " + result.signature + " - " + result.message);
+            raiseTestError(result.status.name() + " for " + result.cpu + " / " + result.signature + " - " + result.message);
         }
     }
 
@@ -260,30 +265,30 @@ public class TestHandCodedCorpusReproduction {
         try {
             referenceAsm = normalizeAsm(Files.readString(asmPath));
         } catch (IOException e) {
-            return new CaseResult(index, directory, signature, "unknown", GenerationPath.LEGACY, Status.EXCEPTION,
+            return new CaseResult(index, directory, signature, "unknown", GenerationPath.NOT_RUN, Status.EXCEPTION,
                     0, 0, 0.0, null, "read-error: " + e.getMessage(), "", "", emptyMermaid("READ_ERROR"),
-                    List.of(), List.of(), "", "");
+                    List.of(), List.of(), "");
         }
 
         TargetCpu targetCpu = mapDirectoryToCpu(directory);
         if (targetCpu == null) {
-            return new CaseResult(index, directory, signature, "unknown", GenerationPath.LEGACY, Status.UNSUPPORTED_CPU,
+            return new CaseResult(index, directory, signature, "unknown", GenerationPath.NOT_RUN, Status.UNSUPPORTED_CPU,
                     0, 0, 0.0, null, "unsupported directory/cpu mapping", referenceAsm, "", emptyMermaid("UNSUPPORTED_CPU"),
-                    List.of(), List.of(), "", "");
+                    List.of(), List.of(), "");
         }
 
         AsmFragmentSignature parsed;
         try {
             if (FragmentTestHelper.isKnownUnparsableSignature(signature)) {
-                return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.LEGACY, Status.PARSE_ERROR,
+                return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.NOT_RUN, Status.PARSE_ERROR,
                         0, 0, 0.0, null, "known-unparsable-signature", referenceAsm, "", emptyMermaid("PARSE_ERROR"),
-                        List.of(), List.of(), "", "");
+                        List.of(), List.of(), "");
             }
             parsed = AsmFragmentSignature.parse(signature);
         } catch (Throwable t) {
-            return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.LEGACY, Status.PARSE_ERROR,
+            return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.NOT_RUN, Status.PARSE_ERROR,
                     0, 0, 0.0, null, "parse-error: " + t.getClass().getSimpleName(), referenceAsm, "", emptyMermaid("PARSE_ERROR"),
-                    List.of(), List.of(), "", "");
+                    List.of(), List.of(), "");
         }
 
         try {
@@ -298,14 +303,10 @@ public class TestHandCodedCorpusReproduction {
             AsmFragmentTemplate template;
             FragmentAStarSolver.SolveStats stats;
             List<FragmentEdge> chosenEdges;
-            AsmFragmentTableGenerator.GenerationPath tablePath;
-            String legacyStackTrace;
             try {
                 template = AsmFragmentTableGenerator.generate(parsed, targetCpu);
                 stats = FragmentAStarSolver.generationStats();
                 chosenEdges = FragmentAStarSolver.generationChosenEdges();
-                tablePath = AsmFragmentTableGenerator.lastGenerationPath();
-                legacyStackTrace = AsmFragmentTableGenerator.lastLegacyStackTrace();
             } finally {
                 FragmentAStarSolver.verboseOut = previousVerboseOut;
                 if (previousCaptureOrigin) {
@@ -319,7 +320,7 @@ public class TestHandCodedCorpusReproduction {
             EdgeReport edgeReport = buildEdgeReport(FragmentAStarSolver.generationConsideredEdges(), chosenEdges);
             List<String> consideredFragmentEdges = edgeReport.consideredLines();
             List<String> chosenFragmentEdges = edgeReport.chosenLines();
-            GenerationPath generationPath = mapGenerationPath(tablePath, stats, !chosenEdges.isEmpty());
+            GenerationPath generationPath = GenerationPath.ASTAR;
 
             if (template == null) {
                 return new CaseResult(index, directory, signature, targetCpu.getName(), generationPath, Status.MISSING_SOLVER_OR_EDGE,
@@ -327,8 +328,7 @@ public class TestHandCodedCorpusReproduction {
                         edgeReport.mermaid(),
                         consideredFragmentEdges,
                         chosenFragmentEdges,
-                        solverTrace,
-                        toAscii(legacyStackTrace));
+                        solverTrace);
             }
 
             String generatedAsm = normalizeAsm(template.getBody());
@@ -357,10 +357,9 @@ public class TestHandCodedCorpusReproduction {
                     edgeReport.mermaid(),
                     consideredFragmentEdges,
                     chosenFragmentEdges,
-                    solverTrace,
-                    toAscii(legacyStackTrace));
+                    solverTrace);
         } catch (Throwable t) {
-            return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.LEGACY, Status.EXCEPTION,
+            return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.ASTAR, Status.EXCEPTION,
                     0, 0, 0.0, null,
                     "exception: " + t.getClass().getSimpleName() + ": " + safeMsg(t.getMessage()),
                     referenceAsm,
@@ -368,22 +367,8 @@ public class TestHandCodedCorpusReproduction {
                     emptyMermaid("EXCEPTION"),
                     List.of(),
                     List.of(),
-                    "",
                     toAscii(stackTraceToString(t)));
         }
-    }
-
-    private static GenerationPath mapGenerationPath(
-            AsmFragmentTableGenerator.GenerationPath tablePath,
-            FragmentAStarSolver.SolveStats stats,
-            boolean hasChosenEdges) {
-        if (tablePath == AsmFragmentTableGenerator.GenerationPath.ASTAR) {
-            return GenerationPath.ASTAR;
-        }
-        if (tablePath == AsmFragmentTableGenerator.GenerationPath.LEGACY) {
-            return GenerationPath.LEGACY;
-        }
-        return (stats != null || hasChosenEdges) ? GenerationPath.ASTAR : GenerationPath.LEGACY;
     }
 
     private Path caseFilePath(CaseResult r) {
@@ -429,11 +414,6 @@ public class TestHandCodedCorpusReproduction {
         lines.add("bytes: " + r.bytes);
         lines.add("cycles: " + r.cycles);
         appendAStarSummary(lines, r);
-        if (r.generationPath == GenerationPath.LEGACY) {
-            lines.add("---- legacy_stack_begin ----");
-            lines.add(r.legacyStackTrace == null || r.legacyStackTrace.isBlank() ? "<none>" : r.legacyStackTrace);
-            lines.add("---- legacy_stack_end ----");
-        }
         lines.add("---- considered_fragment_edges_begin ----");
         if (r.consideredFragmentEdges == null || r.consideredFragmentEdges.isEmpty()) {
             lines.add("<none>");
@@ -749,7 +729,13 @@ public class TestHandCodedCorpusReproduction {
     }
 
     private static boolean isFatalStatus(CaseResult result) {
-        return result.status != Status.PASS && result.status != Status.ORDER_WARNING;
+        return result.generationPath != GenerationPath.NOT_RUN
+                && result.status != Status.PASS
+                && result.status != Status.ORDER_WARNING;
+    }
+
+    private static void raiseTestError(String message) {
+        throw new IllegalStateException(message);
     }
 
     static boolean isEquivalentNonFatalMismatch(String signature, String referenceAsm, String generatedAsm) {
@@ -961,6 +947,55 @@ public class TestHandCodedCorpusReproduction {
         double total = 0.0;
         for (FragmentEdge edge : edges) total += edge.cycles();
         return total;
+    }
+
+    @Test
+    void sanitizeFilePart_capsLength_and_keeps_stable_suffix() {
+        String signature = "0_neq_(qbuz1_derefidx_vbuyy)_derefidx_vbuxx_then_la1__very_long_signature_tail_for_windows_path_budget";
+        String sanitized = sanitizeFilePart(signature, 32);
+
+        assertTrue(sanitized.length() <= 32);
+        assertTrue(sanitized.contains("__"));
+        assertEquals(sanitized, sanitizeFilePart(signature, 32));
+    }
+
+    @Test
+    void sanitizeFilePart_replaces_non_filename_chars() {
+        String sanitized = sanitizeFilePart("cpu/name:with*chars?", 24);
+        assertFalse(sanitized.contains("/"));
+        assertFalse(sanitized.contains(":"));
+        assertFalse(sanitized.contains("*"));
+        assertFalse(sanitized.contains("?"));
+    }
+
+    @Test
+    void commutativeBandLoadOrderDifferenceIsAccepted() {
+        assertTrue(
+                isEquivalentNonFatalMismatch(
+                        "vbuaa=vbuc1_band_vbum1",
+                        "lda {m1}\nand #{c1}",
+                        "lda #{c1}\nand {m1}"),
+                "Expected commutative AND load-order swap to be treated as equivalent");
+    }
+
+    @Test
+    void commutativePlusLoadOrderDifferenceIsAccepted() {
+        assertTrue(
+                isEquivalentNonFatalMismatch(
+                        "vbuaa=vbuc1_plus_vbum1",
+                        "lda {m1}\nclc\nadc #{c1}",
+                        "lda #{c1}\nclc\nadc {m1}"),
+                "Expected commutative ADC load-order swap to be treated as equivalent");
+    }
+
+    @Test
+    void nonCommutativeMinusLoadOrderDifferenceIsRejected() {
+        assertFalse(
+                isEquivalentNonFatalMismatch(
+                        "vbuaa=vbuc1_minus_vbum1",
+                        "lda {m1}\nsec\nsbc #{c1}",
+                        "lda #{c1}\nsec\nsbc {m1}"),
+                "Non-commutative subtraction must remain a hard mismatch");
     }
 }
 

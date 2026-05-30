@@ -129,6 +129,9 @@ public sealed interface MicroOp
                         new CpuClobber(ldaImm.getClobber(), sta.getClobber()));
             return null;
         }
+        if (this instanceof Label) {
+            return new OpcodeInfo(0, 0.0, CpuClobber.CLOBBER_NONE);
+        }
         CpuOpcode op = opcode(cpu);
         return op == null ? null : new OpcodeInfo(op.getBytes(), op.getCycles(), op.getClobber());
     }
@@ -263,7 +266,11 @@ public sealed interface MicroOp
             return CpuAddressingMode.ABX;
         if (addr instanceof Addr.AbsIdxY || addr instanceof Addr.AbsIdxYOff)
             return CpuAddressingMode.ABY;
-        if (addr instanceof Addr.ZpIndY || addr instanceof Addr.ZpScratchIndIdx)
+        if (addr instanceof Addr.ZpIndY)
+            return CpuAddressingMode.IZY;
+        if (addr instanceof Addr.ZpIndIdx idx)
+            return idx.reg() == RegisterId.Z ? CpuAddressingMode.IZZ : CpuAddressingMode.IZY;
+        if (addr instanceof Addr.ZpScratchIndIdx)
             return CpuAddressingMode.IZY;
         if (addr instanceof Addr.ZpInd)
             return CpuAddressingMode.INZ;

@@ -150,6 +150,41 @@ public class TestFragmentTableGeneratorMultiByteIndexed {
                 AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
+    @Test
+    public void wordIndexedAlu_bxor_const_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz1_derefidx_vbuyy_bxor_vwuc1");
+    }
+
+    @Test
+    public void wordIndexedAlu_minus_const_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz1_derefidx_vbuyy_minus_vwuc2");
+    }
+
+    @Test
+    public void wordIndexedAlu_minus_mem_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz1_derefidx_vbuyy_minus_vwum2");
+    }
+
+    @Test
+    public void wordIndexedAlu_band_const1_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz2_derefidx_vbuyy_band_vwuc1");
+    }
+
+    @Test
+    public void wordIndexedAlu_band_const2_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz2_derefidx_vbuyy_band_vwuc2");
+    }
+
+    @Test
+    public void wordIndexedAlu_minus_dstZp_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz2_derefidx_vbuyy_minus_vwuz1");
+    }
+
+    @Test
+    public void wordIndexedAlu_minus_otherZp_matchesDisk() {
+        assertMatchesDiskFragment("vwuz1=pwuz2_derefidx_vbuyy_minus_vwuz3");
+    }
+
     static Stream<String> wideIndexedIndirectMultiByteAssignSignatures() {
         return FragmentTestHelper.listWideIndexedIndirectMultiByteAssignmentSignatures(FRAGMENT_DIR).stream();
     }

@@ -14,12 +14,14 @@ import dk.camelot64.kickc.fragment.microop.BranchCond;
  *   <li>{@link WordValue}    - slot holds a composed 2-byte value (lo + hi).</li>
  *   <li>{@link CompareResult} - slot holds compare semantics used by conditional goals.</li>
  *   <li>{@link BranchTaken}  - slot models a taken branch goal.</li>
+ *   <li>{@link SignExtend}   - slot holds the 0x00/0xff fill derived from a source byte's sign bit.</li>
  *   <li>{@link Const}        - slot holds a known integer constant.</li>
  *   <li>{@link StoredIndexed} - slot records that {@code value} was stored to {@code (ptr),idx}.</li>
  * </ul>
  */
 public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, ValueSlot.Result,
         ValueSlot.Shifted, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
+        ValueSlot.SignExtend,
         ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const, ValueSlot.StoredIndexed {
 
     /** Singleton unknown / wildcard slot. */
@@ -62,6 +64,9 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
                     && a.left().matches(b.left())
                     && a.right().matches(b.right());
 
+        if (this instanceof SignExtend a && goal instanceof SignExtend b)
+            return a.operand().matches(b.operand());
+
         if (this instanceof BranchTaken a && goal instanceof BranchTaken b)
             return a.cond() == b.cond();
 
@@ -96,6 +101,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return isSubterm(candidate, w.lo()) || isSubterm(candidate, w.hi());
         if (tree instanceof CompareResult c)
             return isSubterm(candidate, c.left()) || isSubterm(candidate, c.right());
+        if (tree instanceof SignExtend sx)
+            return isSubterm(candidate, sx.operand());
         if (tree instanceof ByteOf bo)
             return isSubterm(candidate, bo.operand());
         if (tree instanceof StoredIndexed si)
@@ -120,6 +127,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsShifted(w.lo()) || containsShifted(w.hi());
         if (tree instanceof CompareResult c)
             return containsShifted(c.left()) || containsShifted(c.right());
+        if (tree instanceof SignExtend sx)
+            return containsShifted(sx.operand());
         if (tree instanceof StoredIndexed si)
             return containsShifted(si.ptr()) || containsShifted(si.idx()) || containsShifted(si.value());
         if (tree instanceof ByteOf bo)    return containsShifted(bo.operand());
@@ -142,6 +151,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsIndexedLoad(w.lo()) || containsIndexedLoad(w.hi());
         if (tree instanceof CompareResult c)
             return containsIndexedLoad(c.left()) || containsIndexedLoad(c.right());
+        if (tree instanceof SignExtend sx)
+            return containsIndexedLoad(sx.operand());
         if (tree instanceof StoredIndexed si)
             return containsIndexedLoad(si.ptr()) || containsIndexedLoad(si.idx()) || containsIndexedLoad(si.value());
         if (tree instanceof ByteOf bo)   return containsIndexedLoad(bo.operand());
@@ -162,6 +173,7 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (tree instanceof IndexedLoad il) { collectBindings(il.ptr(), out); collectBindings(il.idx(), out); return; }
         if (tree instanceof WordValue w)  { collectBindings(w.lo(), out); collectBindings(w.hi(), out); return; }
         if (tree instanceof CompareResult c) { collectBindings(c.left(), out); collectBindings(c.right(), out); return; }
+        if (tree instanceof SignExtend sx) { collectBindings(sx.operand(), out); return; }
         if (tree instanceof StoredIndexed si) { collectBindings(si.ptr(), out); collectBindings(si.idx(), out); collectBindings(si.value(), out); return; }
         if (tree instanceof ByteOf bo) {
             if (bo.operand() instanceof Binding b) {
@@ -244,6 +256,14 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         public String toString() {
             return "CompareResult(" + op + ", " + left + ", " + right + ", signed=" + signed + ")";
         }
+    }
+
+    /**
+     * Slot holds the sign-extension fill byte (0x00 or 0xff) derived from a source byte value.
+     */
+    record SignExtend(ValueSlot operand) implements ValueSlot {
+        @Override
+        public String toString() { return "SignExtend(" + operand + ")"; }
     }
 
     /**

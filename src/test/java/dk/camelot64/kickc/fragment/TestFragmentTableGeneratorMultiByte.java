@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -745,10 +746,22 @@ public class TestFragmentTableGeneratorMultiByte {
     }
 
     @Test
+    public void testWordRightShiftUnsignedByYyInPlace() {
+        assertGenerates("vwum1=vwum1_ror_vbuyy",
+                "cpy #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+    }
+
+    @Test
     public void testWordLeftShiftByMemInPlace() {
         // shift count in m2 (memory counter)
         assertGenerates("vwum1=vwum1_rol_vbum2",
                 "lda {m2}\nbeq !e+\n!:\nasl {m1}\nrol {m1}+1\ndec {m2}\nbne !-\n!e:");
+    }
+
+    @Test
+    public void testWordRightShiftUnsignedByMemInPlace() {
+        assertGenerates("vwum1=vwum1_ror_vbum2",
+                "ldy {m2}\ncpy #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
     }
 
     // ========================================================
@@ -782,6 +795,20 @@ public class TestFragmentTableGeneratorMultiByte {
         assertGenerates("vwsm1=vwsm2_ror_vbuxx",
                 "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1" +
                 "\ncpx #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+    }
+
+    @Test
+    public void testWordRightShiftUnsignedByYyDiffSlot() {
+        assertGenerates("vwum1=vwum2_ror_vbuyy",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1" +
+                "\ncpy #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+    }
+
+    @Test
+    public void testWordRightShiftSignedByYyDiffSlot() {
+        assertGenerates("vwsm1=vwsm2_ror_vbuyy",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1" +
+                "\ncpy #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
     }
 
     // ========================================================
@@ -970,10 +997,10 @@ public class TestFragmentTableGeneratorMultiByte {
 
     @Test
     public void testWordConstIdxXxRightShiftUnsignedBy2() {
-        // Right shift from indexed: copy lo+hi to dst, then 2 in-place ror passes
+        // Right shift from indexed: perform the first cross-byte pass while loading, then finish in place
         assertGenerates("vwum1=pwuc1_derefidx_vbuxx_ror_2",
-                "lda {c1},x\nsta {m1}\nlda {c1}+1,x\nsta {m1}+1" +
-                "\nlsr {m1}+1\nror {m1}\nlsr {m1}+1\nror {m1}");
+                "lda {c1}+1,x\nlsr\nsta {m1}+1\nlda {c1},x\nror\nsta {m1}" +
+                "\nlsr {m1}+1\nror {m1}");
     }
 
     // ========================================================
@@ -1063,6 +1090,37 @@ public class TestFragmentTableGeneratorMultiByte {
         // vo is a 2-byte wide value and follows the same increment carry chain as word
         assertGenerates("pvom1=_inc_pvom1",
                 "inc {m1}\nbne !e+\ninc {m1}+1\n!e:");
+    }
+
+    @Test
+    public void testVoDecrementMem() {
+        // vo is a 2-byte wide value and follows the same decrement borrow chain as word
+        assertGenerates("pvom1=_dec_pvom1",
+                "lda {m1}\nbne !a+\ndec {m1}+1\n!a:\ndec {m1}");
+    }
+
+    @Test
+    public void testPointerAssignConst() {
+        assertGenerates("pvom1=pvoc1",
+                "lda #<{c1}\nsta {m1}\nlda #>{c1}\nsta {m1}+1");
+    }
+
+    @Test
+    public void testPointerPlusSignedWord() {
+        assertGenerates("pvom1=pvom1_plus_vwsm2",
+                "lda {m1}\nclc\nadc {m2}\nsta {m1}\nlda {m1}+1\nadc {m2}+1\nsta {m1}+1");
+    }
+
+    @Test
+    public void testWordFromPointerMem() {
+        assertGenerates("vwum1=_word_pvom2",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1");
+    }
+
+    @Test
+    public void testWord0FromPointerMem() {
+        assertGenerates("vwum1=_word0_pvom2",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1");
     }
 
     // ========================================================
@@ -1321,6 +1379,108 @@ public class TestFragmentTableGeneratorMultiByte {
                 !:""");
     }
 
+    @Test
+    public void migratedWideAluUsesAStar() {
+        assertGeneratesViaAStar("vwum1=vwum1_plus_vwuc1",
+                """
+                lda {m1}
+                clc
+                adc #<{c1}
+                sta {m1}
+                lda {m1}+1
+                adc #>{c1}
+                sta {m1}+1""");
+    }
+
+    @Test
+    public void migratedWideShiftUsesAStar() {
+        assertGeneratesViaAStar("vwsm1=vwsm1_ror_1",
+                "lda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}");
+    }
+
+    @Test
+    public void migratedWideRightShiftCountUsesAStar() {
+        assertGeneratesViaAStar("vwum1=pwuc1_derefidx_vbuxx_ror_2",
+                "lda {c1}+1,x\nlsr\nsta {m1}+1\nlda {c1},x\nror\nsta {m1}"
+                        + "\nlsr {m1}+1\nror {m1}");
+    }
+
+    @Test
+    public void migratedWideRightShiftVarCountUsesAStar() {
+        assertGeneratesViaAStar("vwum1=vwum2_ror_vbuxx",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1"
+                        + "\ncpx #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+    }
+
+    @Test
+    public void migratedWideRightShiftMatrixUsesAStar() {
+        assertGeneratesViaAStar("vwum1=vwum1_ror_2",
+                "lsr {m1}+1\nror {m1}\nlsr {m1}+1\nror {m1}");
+        assertGeneratesViaAStar("vwsm1=vwsm1_ror_2",
+                "lda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}");
+        assertGeneratesViaAStar("vdum1=vdum1_ror_2",
+                "lsr {m1}+3\nror {m1}+2\nror {m1}+1\nror {m1}\nlsr {m1}+3\nror {m1}+2\nror {m1}+1\nror {m1}");
+        assertGeneratesViaAStar("vwum1=pwuc1_derefidx_vbuxx_ror_2",
+                "lda {c1}+1,x\nlsr\nsta {m1}+1\nlda {c1},x\nror\nsta {m1}" +
+                        "\nlsr {m1}+1\nror {m1}");
+        assertGeneratesViaAStar("vwum1=vwum1_ror_vbuxx",
+                "cpx #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwsm1=vwsm1_ror_vbuxx",
+                "cpx #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwum1=vwum2_ror_vbuxx",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\ncpx #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwsm1=vwsm2_ror_vbuxx",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\ncpx #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+        assertGeneratesViaAStar("vdum1=vdum1_ror_vbuxx",
+                "cpx #0\nbeq !e+\n!:\nlsr {m1}+3\nror {m1}+2\nror {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwuz1=vwuz1_ror_vbuyy",
+                "cpy #0\nbeq !e+\n!:\nlsr {z1}+1\nror {z1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwum1=vwum1_ror_vbuyy",
+                "cpy #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwsm1=vwsm1_ror_vbuyy",
+                "cpy #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vdum1=vdum1_ror_vbuyy",
+                "cpy #0\nbeq !e+\n!:\nlsr {m1}+3\nror {m1}+2\nror {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwum1=vwum2_ror_vbuyy",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\ncpy #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwsm1=vwsm2_ror_vbuyy",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\ncpy #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwum1=vwum1_ror_vbum2",
+                "ldy {m2}\ncpy #0\nbeq !e+\n!:\nlsr {m1}+1\nror {m1}\ndey\nbne !-\n!e:");
+        assertGeneratesViaAStar("vwsm1=pwsz2_derefidx_vbuyy_ror_vbuxx",
+                "lda ({z2}),y\nsta {m1}\niny\nlda ({z2}),y\nsta {m1}+1\ncpx #0\nbeq !e+\n!:\nlda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}\ndex\nbne !-\n!e:");
+    }
+
+    @Test
+    public void migratedWideIncDecUsesAStar() {
+        assertGeneratesViaAStar("vtum1=_dec_vtum1",
+                "lda {m1}\nbne !a+\nlda {m1}+1\nbne !b+\ndec {m1}+2\n!b:\ndec {m1}+1\n!a:\ndec {m1}");
+    }
+
+    @Test
+    public void migratedPointerWideIncUsesAStar() {
+        assertGeneratesViaAStar("pvom1=_inc_pvom1",
+                "inc {m1}\nbne !e+\ninc {m1}+1\n!e:");
+    }
+
+    @Test
+    public void migratedPointerWideAssignUsesAStar() {
+        assertGeneratesViaAStar("pvom1=pvoc1",
+                "lda #<{c1}\nsta {m1}\nlda #>{c1}\nsta {m1}+1");
+    }
+
+    @Test
+    public void migratedPointerWideAluUsesAStar() {
+        assertGeneratesViaAStar("pvom1=pvom1_plus_vwsm2",
+                "lda {m1}\nclc\nadc {m2}\nsta {m1}\nlda {m1}+1\nadc {m2}+1\nsta {m1}+1");
+    }
+
+    @Test
+    public void migratedWordFromPointerUsesAStar() {
+        assertGeneratesViaAStar("vwum1=_word0_pvom2",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1");
+    }
+
     // ========================================================
     // Helpers
     // ========================================================
@@ -1329,6 +1489,15 @@ public class TestFragmentTableGeneratorMultiByte {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGeneratesViaAStar(String signature, String expectedBody) {
+        String generated = FragmentTestHelper.generateFromTable(signature, CPU);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+        assertEquals(AsmFragmentTableGenerator.GenerationPath.ASTAR,
+                AsmFragmentTableGenerator.lastGenerationPath(),
+                "Expected A* generation path for: " + signature);
     }
 }
 

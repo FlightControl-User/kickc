@@ -97,17 +97,17 @@ class TestFragmentTableGeneratorCsg65ce02Z {
 
     @Test
     void wordFromIndexedZByte_noLongerFallsBackToNull() {
-        assertGeneratesNonNull("vwum1=_word_pbuz2_derefidx_vbuzz");
+        assertGeneratesViaAStar("vwum1=_word_pbuz2_derefidx_vbuzz");
     }
 
     @Test
     void dwordFromIndexedZByte_noLongerFallsBackToNull() {
-        assertGeneratesNonNull("vdum1=_word_pbuz2_derefidx_vbuzz");
+        assertGeneratesViaAStar("vdum1=_word_pbuz2_derefidx_vbuzz");
     }
 
     @Test
     void signedWordFromIndexedZByte_noLongerFallsBackToNull() {
-        assertGeneratesNonNull("vwsm1=_sword_pbsz2_derefidx_vbuzz");
+        assertGeneratesViaAStar("vwsm1=_sword_pbsz2_derefidx_vbuzz");
     }
 }
 

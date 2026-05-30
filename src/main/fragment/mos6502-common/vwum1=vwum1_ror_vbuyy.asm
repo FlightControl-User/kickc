@@ -1,3 +1,5 @@
+cpy #0
+beq !e+
 !:
 lsr {m1}+1
 ror {m1}

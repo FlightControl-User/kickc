@@ -1,9 +1,8 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
-import dk.camelot64.kickc.fragment.microop.CpuTarget;
-import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
-import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502x;
-import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
+import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
+import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -16,17 +15,15 @@ import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentGeneratorLocation
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Stage M2 — Phase 5b multi-byte ALU micro-op wiring tests.
+ * Phase 5b multi-byte ALU generation tests.
  * <p>
- * Verifies that {@link AsmFragmentMultiByteAssignmentGenerator#generateMultiByteAluBodyViaOps} produces
- * byte-for-byte identical output to the legacy ALU codegen path in
- * {@link AsmFragmentMultiByteAssignmentGenerator#generateMultiByteAluAssignment}
- * for {@code mos6502} across every multi-byte ALU pattern.
+ * Verifies that the live fragment-generation entry point reproduces the expected
+ * wide-ALU bodies for every supported operand pattern without relying on the
+ * removed Phase-M2 helper path.
  * <p>
- * In Stage M2 Phase 5b, no CPU-specific peepholes are applied:
+ * In the current Phase 5b implementation, no CPU-specific peepholes are applied:
  * {@code mos6502x} and {@code wdc65c02} produce the same output as {@code mos6502}.
- * The micro-op IR scaffolding is wired here so future peepholes
- * (e.g. {@code mos6502x ISC/DCP} composite ops) can be added without changing callers.
+ * Future peepholes can therefore be introduced without changing the test surface.
  * <p>
  * Key scenarios:
  * <ul>
@@ -40,9 +37,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class TestMicroOpMultiByteAlu {
 
-    private static final CpuTargetMos6502  M6502  = CpuTargetMos6502.INSTANCE;
-    private static final CpuTargetMos6502x M6502X = CpuTargetMos6502x.INSTANCE;
-    private static final CpuTargetWdc65c02 W65C02 = CpuTargetWdc65c02.INSTANCE;
+    private static final TargetCpu M6502 = TargetCpu.MOS6502;
+    private static final TargetCpu M6502X = TargetCpu.MOS6502X;
+    private static final TargetCpu W65C02 = TargetCpu.WDC65C02;
 
     // =========================================================================
     // PLUS (clc; adc carry-chain) — spot checks
@@ -225,9 +222,41 @@ class TestMicroOpMultiByteAlu {
             AsmFragmentGeneratorLocation dstLoc,   String dstBinding,
             AsmFragmentGeneratorLocation leftLoc,  String leftBinding,
             AsmFragmentGeneratorLocation rightLoc, String rightBinding,
-            int width, CpuTarget cpu) {
-        return AsmFragmentMultiByteAssignmentGenerator.generateMultiByteAluBodyViaOps(
-                aluOp, dstLoc, dstBinding, leftLoc, leftBinding, rightLoc, rightBinding, width, cpu);
+            int width, TargetCpu cpu) {
+        String signature = wideVarName(dstLoc, dstBinding, width)
+                + "="
+                + wideVarName(leftLoc, leftBinding, width)
+                + "_"
+                + aluOpToken(aluOp)
+                + "_"
+                + wideVarName(rightLoc, rightBinding, width);
+        AsmFragmentSignature parsed = AsmFragmentSignature.parse(signature);
+        AsmFragmentTemplate template = AsmFragmentTableGenerator.generate(parsed, cpu);
+        return template == null ? null : template.getBody();
+    }
+
+    private static String wideVarName(AsmFragmentGeneratorLocation loc, String binding, int width) {
+        String widthPrefix = switch (width) {
+            case 2 -> "vwu";
+            case 3 -> "vtu";
+            case 4 -> "vdu";
+            default -> throw new IllegalArgumentException("Unsupported width " + width);
+        };
+        return switch (loc) {
+            case MEMORY, ZEROPAGE, CONSTANT -> widthPrefix + binding;
+            default -> throw new IllegalArgumentException("Unsupported wide ALU test location " + loc);
+        };
+    }
+
+    private static String aluOpToken(AsmFragmentGeneratorAluOp aluOp) {
+        return switch (aluOp) {
+            case PLUS -> "plus";
+            case MINUS -> "minus";
+            case BAND -> "band";
+            case BOR -> "bor";
+            case BXOR -> "bxor";
+            default -> throw new IllegalArgumentException("Unsupported ALU op " + aluOp);
+        };
     }
 
     private static void assertAllCpus(

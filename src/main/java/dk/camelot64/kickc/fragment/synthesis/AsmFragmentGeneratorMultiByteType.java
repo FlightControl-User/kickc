@@ -66,15 +66,6 @@ public enum AsmFragmentGeneratorMultiByteType {
         return null;
     }
 
-    /**
-     * Check if a variable name represents a multi-byte type (word, tword, or dword).
-     *
-     * @param varName The variable name from the fragment signature
-     * @return true if the name starts with a recognized multi-byte prefix
-     */
-    public static boolean isMultiByteVar(String varName) {
-        return fromVarName(varName) != null;
-    }
 
     /**
      * Get the byte width for any multi-byte LHS name, including pointer and quad-pointer types.

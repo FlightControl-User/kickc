@@ -6,22 +6,18 @@ import dk.camelot64.kickc.fragment.microop.CpuTarget;
 import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.MicroOps;
-import dk.camelot64.kickc.fragment.microop.RegisterId;
-import dk.camelot64.kickc.fragment.microop.ScratchLayout;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
-import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
-import dk.camelot64.kickc.fragment.synthesis.graph.FragmentEdge;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
-import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
-import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSetFactory;
 import dk.camelot64.kickc.fragment.synthesis.graph.ShiftOp;
-import dk.camelot64.kickc.fragment.synthesis.graph.ValueSlot;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.values.ConstantInteger;
 import dk.camelot64.kickc.model.operators.OperatorBinary;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.operators.Operators;
+
+import java.util.Objects;
+import java.util.function.Supplier;
 
 import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator.*;
 
@@ -35,6 +31,35 @@ final class AsmFragmentByteAssignmentGenerator {
 
     private static AsmFragmentTemplate template(String sigName, String body, TargetCpu targetCpu) {
         return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
+    }
+
+    private static AsmFragmentTemplate goalTemplate(
+            String sigName,
+            FragmentGoal goal,
+            TargetCpu targetCpu,
+            Supplier<String> fallbackBodySupplier) {
+        AsmFragmentTemplate solved = new FragmentSolveCoordinator(targetCpu).solveToTemplate(sigName, goal);
+        String fallbackBody = fallbackBodySupplier == null ? null : fallbackBodySupplier.get();
+        if (solved == null) return template(sigName, fallbackBody, targetCpu);
+        if (fallbackBody == null) return solved;
+        AsmFragmentTemplate fallback = template(sigName, fallbackBody, targetCpu);
+        return fallback == null || java.util.Objects.equals(solved.getBody(), fallback.getBody()) ? solved : fallback;
+    }
+
+    private static AsmFragmentTemplate goalTemplate(
+            String sigName,
+            FragmentGoal goal,
+            TargetCpu targetCpu,
+            String fallbackBody) {
+        return goalTemplate(sigName, goal, targetCpu, () -> fallbackBody);
+    }
+
+    private static AsmFragmentTemplate goalOrTemplate(
+            String sigName,
+            FragmentGoal goal,
+            String body,
+            TargetCpu targetCpu) {
+        return goal == null ? template(sigName, body, targetCpu) : goalTemplate(sigName, goal, targetCpu, body);
     }
 
     static AsmFragmentTemplate generateBinary(
@@ -96,6 +121,10 @@ final class AsmFragmentByteAssignmentGenerator {
         String body = signedLeft
                 ? generateSignedCompareBool(leftLoc, cmpBranch, rightOp)
                 : generateUnsignedCompareBool(leftLoc, leftName, cmpBranch, rightOp, targetCpu);
+        FragmentGoal goal = new FragmentGoalBuilder(targetCpu).buildCompareBoolAssignmentGoal(dst, binaryExpr);
+        if (goal != null) {
+            return goalTemplate(sigName, goal, targetCpu, () -> body);
+        }
         return template(sigName, body, targetCpu);
     }
 
@@ -243,6 +272,7 @@ final class AsmFragmentByteAssignmentGenerator {
         String dstBinding = extractBinding(dstName);
         if (dstLoc == null) return null;
         CpuTarget cpuTarget = CpuTargetRegistry.of(targetCpu);
+        FragmentGoal goal = new FragmentGoalBuilder(targetCpu).buildByteUnaryGoal(dst, unaryExpr);
 
         if (!(operandExpr instanceof AsmFragmentSignatureExpr.Variable operandVar)) {
             if (operator == Operators.POS
@@ -250,10 +280,10 @@ final class AsmFragmentByteAssignmentGenerator {
                     || operator == Operators.CAST_SBYTE
                     || byteExtractOffset == 0) {
                 String graphBody = generateByteAssignBodyViaGraph(dstLoc, dstBinding, operandExpr, targetCpu, cpuTarget);
-                return template(sigName, graphBody, targetCpu);
+                return goalOrTemplate(sigName, goal, graphBody, targetCpu);
             } else if (byteExtractOffset > 0) {
                 String graphBody = generateByteAssignBodyViaGraph(dstLoc, dstBinding, unaryExpr, targetCpu, cpuTarget);
-                return template(sigName, graphBody, targetCpu);
+                return goalOrTemplate(sigName, goal, graphBody, targetCpu);
             } else if (operator == Operators.BOOL_NOT) {
                 AsmFragmentSignatureExpr.Number constFF = new AsmFragmentSignatureExpr.Number(
                         new ConstantInteger(0xffL, SymbolType.BYTE));
@@ -265,7 +295,7 @@ final class AsmFragmentByteAssignmentGenerator {
                         dstBinding,
                         cpuTarget,
                         targetCpu);
-                return template(sigName, graphBody, targetCpu);
+                return goalOrTemplate(sigName, goal, graphBody, targetCpu);
             } else if (operator == Operators.NEG && dstLoc == AsmFragmentGeneratorLocation.REG_A) {
                 AsmFragmentSignatureExpr.Number zero = new AsmFragmentSignatureExpr.Number(
                         new ConstantInteger(0L, SymbolType.BYTE));
@@ -277,18 +307,18 @@ final class AsmFragmentByteAssignmentGenerator {
                         dstBinding,
                         cpuTarget,
                         targetCpu);
-                return template(sigName, graphBody, targetCpu);
+                return goalOrTemplate(sigName, goal, graphBody, targetCpu);
             }
             String unaryBody = computeUnaryExprInA(unaryExpr, cpuTarget, targetCpu);
             if (unaryBody == null) return null;
             String trimmedUnary = unaryBody.trim();
             if (dstLoc == AsmFragmentGeneratorLocation.REG_A) {
-                return template(sigName, trimmedUnary, targetCpu);
+                return goalOrTemplate(sigName, goal, trimmedUnary, targetCpu);
             }
             String storeStr = buildStoreFromAString(dstLoc, dstBinding, cpuTarget);
             if (storeStr == null) return null;
             String body2 = trimmedUnary.isEmpty() ? storeStr : trimmedUnary + "\n" + storeStr;
-            return template(sigName, body2, targetCpu);
+            return goalOrTemplate(sigName, goal, body2, targetCpu);
         }
 
         String operandName = operandVar.getName();
@@ -299,18 +329,18 @@ final class AsmFragmentByteAssignmentGenerator {
             if (byteExtractOffset >= 0) {
                 String body = generateByteAssignBodyViaGraph(dstLoc, dstBinding, unaryExpr, targetCpu, cpuTarget);
                 if (body != null) {
-                    return template(sigName, body, targetCpu);
+                    return goalOrTemplate(sigName, goal, body, targetCpu);
                 }
                 body = tryGenerateDirectMultiByteByteExtract(dstLoc, dstBinding, operandName, byteExtractOffset, cpuTarget);
                 if (body != null) {
-                    return template(sigName, body, targetCpu);
+                    return goalOrTemplate(sigName, goal, body, targetCpu);
                 }
             }
             if (operator == Operators.CAST_BYTE || operator == Operators.CAST_SBYTE) {
                 AsmFragmentSignatureExpr lowByteExpr = new AsmFragmentSignatureExpr.Unary(Operators.BYTE0, operandExpr);
                 String body = generateByteAssignBodyViaGraph(dstLoc, dstBinding, lowByteExpr, targetCpu, cpuTarget);
                 if (body != null) {
-                    return template(sigName, body, targetCpu);
+                    return goalOrTemplate(sigName, goal, body, targetCpu);
                 }
             }
             return null;
@@ -356,7 +386,7 @@ final class AsmFragmentByteAssignmentGenerator {
                     targetCpu, cpuTarget);
         }
 
-        return template(sigName, body, targetCpu);
+        return goalOrTemplate(sigName, goal, body, targetCpu);
     }
 
     static String generateByteIncDecBodyViaOps(
@@ -414,18 +444,15 @@ final class AsmFragmentByteAssignmentGenerator {
             TargetCpu targetCpu,
             CpuTarget cpuTarget) {
 
-        // Expand ASTAR destination set to include MEMORY/ZEROPAGE so the graph solver
-        // can discover optimal in-place patterns (inc {m1}, stx {m1}; inc {m1}, etc.)
-        // via the new addIncDecMem edges in FragmentEdgeProvider.
+        // Keep the graph-backed route to register destinations, but preserve the
+        // historical memory/zp spellings for cross-location stores.
         boolean safeGraphDestination = dstLoc == AsmFragmentGeneratorLocation.REG_A
                 || dstLoc == AsmFragmentGeneratorLocation.REG_X
                 || dstLoc == AsmFragmentGeneratorLocation.REG_Y
-                || dstLoc == AsmFragmentGeneratorLocation.REG_Z
-                || dstLoc == AsmFragmentGeneratorLocation.MEMORY
-                || dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE;
-        if (safeGraphDestination && operandExpr != null) {
+                || dstLoc == AsmFragmentGeneratorLocation.REG_Z;
+        if (operandExpr != null) {
             String graphBody = generateByteIncDecBodyViaGraph(dstLoc, dstBinding, operandExpr, isIncrement, targetCpu, cpuTarget);
-            if (graphBody != null) return graphBody;
+            if (safeGraphDestination && graphBody != null) return graphBody;
         }
 
         // Self inc/dec on accumulator: emit via micro-op IR so wdc65c02 can emit "inc"/"dec"
@@ -578,6 +605,7 @@ final class AsmFragmentByteAssignmentGenerator {
 
         AsmFragmentSignatureExpr leftExpr = binaryExpr.getLeft();
         AsmFragmentSignatureExpr rightExpr = binaryExpr.getRight();
+        FragmentGoal goal = new FragmentGoalBuilder(targetCpu).buildByteShiftGoal(dst, binaryExpr);
 
         // Phase 4 extension: handle DerefIdx / DerefSimple as the shift source.
         // Pattern: vbuaa = <indexed-byte-source> SHIFT N
@@ -598,17 +626,23 @@ final class AsmFragmentByteAssignmentGenerator {
             }
             boolean isLeftShift2 = (operator == Operators.SHIFT_LEFT);
             boolean isSignedRightShift2 = dstName2.startsWith("vbs") && !isLeftShift2;
+            String indexedWordRor2Body = tryGenerateIndexedWordRightShiftLowByte(leftExpr, operator, shiftCount2);
+            if (indexedWordRor2Body != null) {
+                return template(sigName, indexedWordRor2Body, targetCpu);
+            }
             if (!isSignedRightShift2 && shiftCount2 > 0 && shiftCount2 <= 7) {
-                ShiftOp shiftOp = isLeftShift2 ? ShiftOp.ASL : ShiftOp.LSR;
-                String graphBody = generateByteShiftBodyViaGraphForDst(
+                boolean simpleIndexedByteSource = isSimpleIndexedByteShiftSource(leftExpr);
+                String graphLoadBody = generateByteAssignBodyViaGraph(
+                        AsmFragmentGeneratorLocation.REG_A,
+                        null,
                         leftExpr,
-                        shiftOp,
-                        shiftCount2,
-                        dstLoc2,
-                        extractBinding(dstName2),
-                        targetCpu);
-                if (graphBody != null) {
-                    return template(sigName, graphBody, targetCpu);
+                        targetCpu,
+                        CpuTargetRegistry.of(targetCpu));
+                if (!simpleIndexedByteSource && graphLoadBody != null) {
+                    String shiftBody = generateAccumulatorShift(isLeftShift2, false, shiftCount2);
+                    if (shiftBody != null) {
+                        return goalOrTemplate(sigName, goal, graphLoadBody + "\n" + shiftBody, targetCpu);
+                    }
                 }
             }
             // Only handle DerefIdx with a BYTE pointer (pb prefix).
@@ -623,10 +657,10 @@ final class AsmFragmentByteAssignmentGenerator {
             MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(srcOp);
             if (loadOps == null) return null;
             String loadStr = CpuTargetRegistry.of(targetCpu).lowerAll(loadOps).toAsmBody();
-            if (shiftCount2 == 0) return template(sigName, loadStr, targetCpu);
-            String shiftBody2 = generateNaiveAccumulatorShift(isLeftShift2, shiftCount2);
+            if (shiftCount2 == 0) return goalOrTemplate(sigName, goal, loadStr, targetCpu);
+            String shiftBody2 = generateAccumulatorShift(isLeftShift2, false, shiftCount2);
             if (shiftBody2 == null) return null;
-            return template(sigName, loadStr + "\n" + shiftBody2, targetCpu);
+            return goalOrTemplate(sigName, goal, loadStr + "\n" + shiftBody2, targetCpu);
         }
 
         // Left operand (the value being shifted) must be a variable
@@ -664,12 +698,12 @@ final class AsmFragmentByteAssignmentGenerator {
                         extractBinding(dstName),
                         targetCpu);
                 if (graphBody != null) {
-                    return template(sigName, graphBody, targetCpu);
+                    return goalOrTemplate(sigName, goal, graphBody, targetCpu);
                 }
             }
 
             String body = generateByteConstantShift(dstLoc, extractBinding(dstName), leftLoc, leftName, isLeft, isSignedRightShift, shiftCount);
-            return template(sigName, body, targetCpu);
+            return goalOrTemplate(sigName, goal, body, targetCpu);
         }
 
         if (rightExpr instanceof AsmFragmentSignatureExpr.Variable rightVar) {
@@ -677,7 +711,7 @@ final class AsmFragmentByteAssignmentGenerator {
             AsmFragmentGeneratorLocation rightLoc = AsmFragmentGeneratorLocation.fromSignatureVar(rightName);
             if (rightLoc == null) return null;
             String body = generateByteVariableShift(dstLoc, leftLoc, leftName, rightLoc, isLeft, isSignedRightShift);
-            return template(sigName, body, targetCpu);
+            return goalOrTemplate(sigName, goal, body, targetCpu);
         }
 
         return null;
@@ -748,6 +782,56 @@ final class AsmFragmentByteAssignmentGenerator {
             sb.append(instr);
         }
         return sb.toString();
+    }
+
+    private static boolean isSimpleIndexedByteShiftSource(AsmFragmentSignatureExpr leftExpr) {
+        if (leftExpr instanceof AsmFragmentSignatureExpr.DerefSimple deref) {
+            return deref.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar
+                    && ptrVar.getName() != null
+                    && ptrVar.getName().startsWith("pb");
+        }
+        if (leftExpr instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx) {
+            if (!(derefIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return false;
+            String ptrVarName = ptrVar.getName();
+            if (ptrVarName == null || !ptrVarName.startsWith("pb")) return false;
+            return derefIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable
+                    || derefIdx.getIndex() instanceof AsmFragmentSignatureExpr.Number;
+        }
+        return false;
+    }
+
+    private static String tryGenerateIndexedWordRightShiftLowByte(
+            AsmFragmentSignatureExpr leftExpr,
+            OperatorBinary operator,
+            int shiftCount) {
+        if (operator != Operators.SHIFT_RIGHT || shiftCount != 2) return null;
+        if (!(leftExpr instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx)) return null;
+        if (!(derefIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        String ptrVarName = ptrVar.getName();
+        if (ptrVarName == null || !ptrVarName.startsWith("pw")) return null;
+        if (!(derefIdx.getIndex() instanceof AsmFragmentSignatureExpr.Variable indexVar)) return null;
+        String indexName = indexVar.getName();
+        String binding = extractBinding(ptrVarName);
+        if (binding == null) return null;
+        String suffix;
+        if ("vbuxx".equals(indexName)) {
+            suffix = ",x";
+        } else if ("vbuyy".equals(indexName)) {
+            suffix = ",y";
+        } else {
+            return null;
+        }
+        return "clc\n"
+                + "lda {" + binding + "}+1" + suffix + "\n"
+                + "ror\n"
+                + "sta $ff\n"
+                + "lda {" + binding + "}" + suffix + "\n"
+                + "ror\n"
+                + "sta $fe\n"
+                + "clc\n"
+                + "ror $ff\n"
+                + "lda $fe\n"
+                + "ror";
     }
 
     /**
@@ -889,6 +973,7 @@ final class AsmFragmentByteAssignmentGenerator {
         String dstBinding = extractBinding(dstName);
 
         CpuTarget cpuTarget = CpuTargetRegistry.of(targetCpu);
+        FragmentGoalBuilder goalBuilder = new FragmentGoalBuilder(targetCpu);
 
         if (!isByteVar(srcName)) {
             Integer srcWidth = AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(srcName);
@@ -898,6 +983,11 @@ final class AsmFragmentByteAssignmentGenerator {
                     && srcLoc != AsmFragmentGeneratorLocation.CONSTANT) return null;
 
             AsmFragmentSignatureExpr lowByteExpr = new AsmFragmentSignatureExpr.Unary(Operators.BYTE0, src);
+            FragmentGoal goal = goalBuilder.buildByteAssignGoal(dst, lowByteExpr);
+            if (goal != null) {
+                return goalTemplate(sigName, goal, targetCpu,
+                        () -> generateByteAssignBodyViaGraph(dstLoc, dstBinding, lowByteExpr, targetCpu, cpuTarget));
+            }
             String body = generateByteAssignBodyViaGraph(dstLoc, dstBinding, lowByteExpr, targetCpu, cpuTarget);
             return template(sigName, body, targetCpu);
         }
@@ -906,6 +996,14 @@ final class AsmFragmentByteAssignmentGenerator {
         if (!isByteAssignLocation(srcLoc)) return null;
 
         // Foundation path: graph synthesis for byte-assign (Phase 1).
+        FragmentGoal goal = goalBuilder.buildByteAssignGoal(dst, src);
+        if (goal != null) {
+            return goalTemplate(sigName, goal, targetCpu,
+                    () -> generateByteAssignBodyViaGraph(
+                            dstLoc, dstBinding, srcLoc, srcBinding,
+                            targetCpu,
+                            cpuTarget));
+        }
         String body = generateByteAssignBodyViaGraph(
                 dstLoc, dstBinding, srcLoc, srcBinding,
                 targetCpu,

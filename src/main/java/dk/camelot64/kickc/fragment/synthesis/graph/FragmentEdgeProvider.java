@@ -28,6 +28,16 @@ public final class FragmentEdgeProvider {
         Cpu65xx cpu = goal.cpu();
         ResourceSet resources = goal.resources();
         Map<MemKey, Boolean> bindings = goal.bindings();
+        if (goal.kind() == FragmentGoal.Kind.BYTE_COMPARE_BRANCH) {
+            List<FragmentEdge> out = new ArrayList<>();
+            ValueProducerTable.emitByteCompareBranchMacroProducers(goal.goalState(), cpu, out);
+            return out;
+        }
+        if (goal.kind() == FragmentGoal.Kind.MULTI_BYTE_ALU
+                || goal.kind() == FragmentGoal.Kind.MULTI_BYTE_SHIFT
+                || goal.kind() == FragmentGoal.Kind.MULTI_BYTE_INC_DEC) {
+            return outgoingSpecializedMultiByteGoal(goal, cpu);
+        }
         boolean isMultiByteAssign = goal.kind() == FragmentGoal.Kind.MULTI_BYTE_ASSIGN;
         boolean allowAlu = goal.kind() == FragmentGoal.Kind.BYTE_ALU;
         ScratchSlot scratchTemp0 = allocator.alloc1();
@@ -45,6 +55,7 @@ public final class FragmentEdgeProvider {
         final EnumSet<AluOp> requestedAluOps = requestedAluOps(requestedResults);
         final boolean emitResultProducers       = ValueProducerTable.shouldEmitResultProducer(producerRequests);
         final boolean emitShiftProducers        = ValueProducerTable.shouldEmitShiftedProducer(producerRequests);
+        final boolean emitSignExtendProducers   = ValueProducerTable.shouldEmitSignExtendProducer(producerRequests);
         final boolean emitIndexedLoadProducers  = ValueProducerTable.shouldEmitIndexedLoadProducer(producerRequests);
         final boolean needsComputedIndex        = ValueProducerTable.shouldEmitComputedIndexProducers(producerRequests);
 
@@ -159,6 +170,10 @@ public final class FragmentEdgeProvider {
                     out);
         }
 
+        if (emitSignExtendProducers) {
+            addSignExtendAcc(cpu, goalState, out);
+        }
+
         ValueProducerTable.emitLiteralConstProducers(
                 producerRequests,
                 resources,
@@ -167,7 +182,7 @@ public final class FragmentEdgeProvider {
                 allowAlu && emitResultProducers,
                 out);
 
-        if (!isMultiByteAssign && emitIndexedLoadProducers) {
+        if (emitIndexedLoadProducers) {
             ValueProducerTable.emitNestedIndexedLoadMacroProducers(
                     producerRequests,
                     cpu,
@@ -245,7 +260,7 @@ public final class FragmentEdgeProvider {
                                 scratchSavedY,
                                 out);
                 }
-                if (!isMultiByteAssign && emitIndexedLoadProducers)
+                if (emitIndexedLoadProducers)
                     ValueProducerTable.emitIndexedLoadProducers(
                             bindingKey,
                             true,
@@ -317,7 +332,7 @@ public final class FragmentEdgeProvider {
                     addShiftMem(ShiftOp.ROL, bindingKey, isZp, cpu, goalState, out);
                     addShiftMem(ShiftOp.ROR, bindingKey, isZp, cpu, goalState, out);
                 }
-                if (!isMultiByteAssign && emitIndexedLoadProducers)
+                if (emitIndexedLoadProducers)
                     ValueProducerTable.emitIndexedLoadProducers(
                             bindingKey,
                             false,
@@ -341,6 +356,129 @@ public final class FragmentEdgeProvider {
         }
 
         return out;
+    }
+
+    private static List<FragmentEdge> outgoingSpecializedMultiByteGoal(FragmentGoal goal, Cpu65xx cpu) {
+        List<FragmentEdge> out = new ArrayList<>();
+        MachineState goalState = goal.goalState();
+        switch (goal.kind()) {
+            case MULTI_BYTE_ALU -> {
+                FragmentGoal.MultiByteAluSpec spec = (FragmentGoal.MultiByteAluSpec) goal.goalSpec();
+                out.add(new FragmentEdge(
+                        s -> allWideBytesKnown(s, spec.leftBinding(), spec.width())
+                                && allWideBytesKnown(s, spec.rightBinding(), spec.width()),
+                        s -> applyWideGoalMem(goalState, s),
+                        buildMultiByteAluOps(spec, cpu)));
+            }
+            case MULTI_BYTE_SHIFT -> {
+                FragmentGoal.MultiByteShiftSpec spec = (FragmentGoal.MultiByteShiftSpec) goal.goalSpec();
+                out.add(new FragmentEdge(
+                        s -> allWideBytesKnown(s, spec.binding(), spec.width()),
+                        s -> applyWideGoalMem(goalState, s),
+                        buildMultiByteShiftOps(spec, cpu)));
+            }
+            case MULTI_BYTE_INC_DEC -> {
+                FragmentGoal.MultiByteIncDecSpec spec = (FragmentGoal.MultiByteIncDecSpec) goal.goalSpec();
+                out.add(new FragmentEdge(
+                        s -> allWideBytesKnown(s, spec.binding(), spec.width()),
+                        s -> applyWideGoalMem(goalState, s),
+                        buildMultiByteIncDecOps(spec, cpu)));
+            }
+            default -> throw new IllegalStateException("Unexpected specialized goal kind: " + goal.kind());
+        }
+        return out;
+    }
+
+    private static boolean allWideBytesKnown(MachineState state, String binding, int width) {
+        for (int i = 0; i < width; i++) {
+            if (state.getMem(new MemKey.BindingOff(binding, i)) instanceof ValueSlot.Unknown) return false;
+        }
+        return true;
+    }
+
+    private static MachineState applyWideGoalMem(MachineState goalState, MachineState state) {
+        MachineState next = state;
+        for (MemKey memKey : goalState.memKeys()) {
+            next = next.withMem(memKey, goalState.getMem(memKey));
+        }
+        return next.withCarry(CarryState.UNKNOWN);
+    }
+
+    private static MicroOps buildMultiByteAluOps(FragmentGoal.MultiByteAluSpec spec, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        for (int i = 0; i < spec.width(); i++) {
+            b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.leftBinding(), spec.leftZp(), i)));
+            if (i == 0) {
+                if (spec.aluOp() == AluOp.PLUS) b.add(new MicroOp.Clc());
+                else if (spec.aluOp() == AluOp.MINUS) b.add(new MicroOp.Sec());
+            }
+            b.add(switch (spec.aluOp()) {
+                case PLUS -> new MicroOp.Adc(wideRightAddr(spec, i));
+                case MINUS -> new MicroOp.Sbc(wideRightAddr(spec, i));
+                case AND -> new MicroOp.And(wideRightAddr(spec, i));
+                case OR -> new MicroOp.Ora(wideRightAddr(spec, i));
+                case XOR -> new MicroOp.Eor(wideRightAddr(spec, i));
+            });
+            b.add(new MicroOp.Store(RegisterId.A, wideByteAddr(spec.dstBinding(), spec.dstZp(), i)));
+        }
+        return b.build();
+    }
+
+    private static MicroOps buildMultiByteShiftOps(FragmentGoal.MultiByteShiftSpec spec, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        if (spec.left()) {
+            b.add(new MicroOp.Asl(wideByteAddr(spec.binding(), spec.zp(), 0)));
+            for (int i = 1; i < spec.width(); i++) {
+                b.add(new MicroOp.Rol(wideByteAddr(spec.binding(), spec.zp(), i)));
+            }
+        } else {
+            int hi = spec.width() - 1;
+            if (spec.signed()) {
+                b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.binding(), spec.zp(), hi)));
+                b.add(new MicroOp.Cmp(RegisterId.A, Addr.imm("#$80")));
+                b.add(new MicroOp.Ror(wideByteAddr(spec.binding(), spec.zp(), hi)));
+            } else {
+                b.add(new MicroOp.Lsr(wideByteAddr(spec.binding(), spec.zp(), hi)));
+            }
+            for (int i = hi - 1; i >= 0; i--) {
+                b.add(new MicroOp.Ror(wideByteAddr(spec.binding(), spec.zp(), i)));
+            }
+        }
+        return b.build();
+    }
+
+    private static MicroOps buildMultiByteIncDecOps(FragmentGoal.MultiByteIncDecSpec spec, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        if (spec.increment()) {
+            for (int i = 0; i < spec.width() - 1; i++) {
+                b.add(new MicroOp.Inc(wideByteAddr(spec.binding(), spec.zp(), i)));
+                b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!e+"));
+            }
+            b.add(new MicroOp.Inc(wideByteAddr(spec.binding(), spec.zp(), spec.width() - 1)));
+            b.add(new MicroOp.Label("!e:"));
+        } else {
+            for (int i = 0; i < spec.width() - 1; i++) {
+                char lbl = (char) ('a' + i);
+                b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.binding(), spec.zp(), i)));
+                b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!" + lbl + "+"));
+            }
+            for (int i = spec.width() - 1; i > 0; i--) {
+                b.add(new MicroOp.Dec(wideByteAddr(spec.binding(), spec.zp(), i)));
+                char lbl = (char) ('a' + (i - 1));
+                b.add(new MicroOp.Label("!" + lbl + ":"));
+            }
+            b.add(new MicroOp.Dec(wideByteAddr(spec.binding(), spec.zp(), 0)));
+        }
+        return b.build();
+    }
+
+    private static Addr wideByteAddr(String binding, boolean zp, int byteIndex) {
+        return zp ? Addr.zpOff(binding, byteIndex) : Addr.absOff(binding, byteIndex);
+    }
+
+    private static Addr wideRightAddr(FragmentGoal.MultiByteAluSpec spec, int byteIndex) {
+        if (spec.rightConst()) return Addr.imm(formatImmediateOffset(spec.rightBinding(), byteIndex));
+        return wideByteAddr(spec.rightBinding(), spec.rightZp(), byteIndex);
     }
 
     private static boolean goalNeedsSecondaryScratchPtr(MachineState goalState) {
@@ -369,6 +507,8 @@ public final class FragmentEdgeProvider {
             return containsIndexedLoadFromPointerWord(w.lo()) || containsIndexedLoadFromPointerWord(w.hi());
         if (value instanceof ValueSlot.CompareResult c)
             return containsIndexedLoadFromPointerWord(c.left()) || containsIndexedLoadFromPointerWord(c.right());
+        if (value instanceof ValueSlot.SignExtend sx)
+            return containsIndexedLoadFromPointerWord(sx.operand());
         if (value instanceof ValueSlot.StoredIndexed si)
             return containsIndexedLoadFromPointerWord(si.ptr())
                     || containsIndexedLoadFromPointerWord(si.idx())
@@ -396,6 +536,8 @@ public final class FragmentEdgeProvider {
             return containsAbsolutePointerIndexedLoad(w.lo()) || containsAbsolutePointerIndexedLoad(w.hi());
         if (value instanceof ValueSlot.CompareResult c)
             return containsAbsolutePointerIndexedLoad(c.left()) || containsAbsolutePointerIndexedLoad(c.right());
+        if (value instanceof ValueSlot.SignExtend sx)
+            return containsAbsolutePointerIndexedLoad(sx.operand());
         if (value instanceof ValueSlot.StoredIndexed si)
             return containsAbsolutePointerIndexedLoad(si.ptr())
                     || containsAbsolutePointerIndexedLoad(si.idx())
@@ -476,6 +618,23 @@ public final class FragmentEdgeProvider {
                                 new ValueSlot.Result(AluOp.MINUS, new ValueSlot.Const(0), s.get(srcNode)))
                         .withCarry(CarryState.UNKNOWN),
                 MicroOps.of(cpu, decReg, transfer, eorFF)));
+    }
+
+    private static void addSignExtendAcc(Cpu65xx cpu, MachineState goalState, List<FragmentEdge> out) {
+        MicroOp ora7f = new MicroOp.Ora(Addr.imm("#$7f"));
+        MicroOp branch = new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.MINUS, "!+");
+        MicroOp lda0 = new MicroOp.LoadImm(RegisterId.A, "#0");
+        MicroOp label = new MicroOp.Label("!:");
+        if (ora7f.info(cpu) == null || branch.info(cpu) == null || lda0.info(cpu) == null || label.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    return !(aVal instanceof ValueSlot.Unknown)
+                            && goalState.containsSubterm(new ValueSlot.SignExtend(aVal));
+                },
+                s -> s.withRegister(ResourceNode.A, new ValueSlot.SignExtend(s.get(ResourceNode.A))),
+                MicroOps.of(cpu, ora7f, branch, lda0, label)));
     }
 
     private static void addTransfer(
@@ -1482,7 +1641,10 @@ public final class FragmentEdgeProvider {
         if (activeGoalValue instanceof ValueSlot.Binding vb) {
             return bindingSlotName(binding).equals(vb.name());
         }
-        return false;
+        java.util.Set<String> refs = new java.util.LinkedHashSet<>();
+        ValueSlot.collectBindings(activeGoalValue, refs);
+        return refs.contains(bindingSlotName(binding))
+                || (binding instanceof MemKey.Binding named && refs.contains(named.name()));
     }
 
 
@@ -1650,6 +1812,7 @@ public final class FragmentEdgeProvider {
                 case 0 -> "#<{" + binding + "}";
                 case 1 -> "#>{" + binding + "}";
                 case 2 -> "#<{" + binding + "}>>$10";
+                case 3 -> "#>{" + binding + "}>>$10";
                 default -> "#byte" + offset + "{" + binding + "}";
             };
         }

@@ -183,6 +183,21 @@ public final class FragmentAStarSolver {
         return solution;
     }
 
+    /**
+     * Convenience static helper that constructs a solver and runs it with the default policy.
+     * This centralizes call-sites that previously used `new FragmentAStarSolver().solve(goal)`.
+     */
+    public static FragmentSolution solveGoal(FragmentGoal goal) {
+        return new FragmentAStarSolver().solve(goal);
+    }
+
+    /**
+     * Convenience static helper that constructs a solver and runs it with an explicit policy.
+     */
+    public static FragmentSolution solveGoal(FragmentGoal goal, FragmentGraphPolicy policy) {
+        return new FragmentAStarSolver().solve(goal, policy);
+    }
+
     // ------------------------------------------------------------------
 
     private FragmentSolution run(

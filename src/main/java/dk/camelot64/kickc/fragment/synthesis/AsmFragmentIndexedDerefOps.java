@@ -49,6 +49,9 @@ final class AsmFragmentIndexedDerefOps {
         return MicroOps.builder().addAll(pa.preamble()).add(new MicroOp.Load(RegisterId.A, pa.addr())).build();
     }
     static MicroOps buildLoadToAOps(AsmFragmentSemanticAccess src) {
+        if (src.immediateValue != null) {
+            return MicroOps.of(new MicroOp.LoadImm(RegisterId.A, "#" + src.immediateValue));
+        }
         if (isMemPtrConstIdx(src)) {
             AsmFragmentDerefAccess deref = (AsmFragmentDerefAccess) src;
             return MicroOps.builder()
@@ -117,7 +120,31 @@ final class AsmFragmentIndexedDerefOps {
             case ZEROPAGE -> MicroOps.of(new MicroOp.Store(RegisterId.A, Addr.zpOff(binding, byteOffset)));
             case IDX_CONST_X -> MicroOps.of(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxXOff(binding, byteOffset)));
             case IDX_CONST_Y -> MicroOps.of(new MicroOp.Store(RegisterId.A, new Addr.AbsIdxYOff(binding, byteOffset)));
-            case IDX_ZP_X, IDX_ZP_Y, IDX_ZP_Z, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> {
+            case IDX_ZP_Y -> {
+                MicroOps.Builder ops = MicroOps.builder()
+                        .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                        .add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+                for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.IncReg(RegisterId.Y));
+                yield ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndY(binding))).build();
+            }
+            case DEREF_ZP -> MicroOps.builder()
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#" + byteOffset))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpIndY(binding)))
+                    .build();
+            case DEREF_MEM -> MicroOps.builder()
+                    .add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.Y, LegacyScratchSlots.PTR_0))
+                    .add(new MicroOp.LoadImm(RegisterId.Y, "#" + byteOffset))
+                    .add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
+                    .build();
+            case DEREF_MEM_Y -> {
+                MicroOps.Builder ops = MicroOps.builder()
+                        .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                        .add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.Y, LegacyScratchSlots.PTR_0))
+                        .add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+                for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.IncReg(RegisterId.Y));
+                yield ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y))).build();
+            }
+            case IDX_ZP_X, IDX_ZP_Z -> {
                 AddrPrep pa = buildIndexedDerefPreambleAndAddr(loc, binding);
                 if (pa == null) yield null;
                 MicroOps.Builder ops = MicroOps.builder().addAll(pa.preamble());
@@ -154,6 +181,31 @@ final class AsmFragmentIndexedDerefOps {
                 return null;
         }
         return new AddrPrep(pre.build(), addr);
+    }
+
+    static MicroOps buildCmpAOpsWithByteOffset(AsmFragmentSemanticAccess src, int byteOffset) {
+        if (src == null) return null;
+        if (src.immediateValue != null) {
+            return MicroOps.of(new MicroOp.Cmp(RegisterId.A, Addr.imm(immediateByteImm(src.immediateValue, byteOffset))));
+        }
+        return switch (src.location) {
+            case MEMORY -> MicroOps.of(new MicroOp.Cmp(RegisterId.A, Addr.absOff(src.binding, byteOffset)));
+            case ZEROPAGE -> MicroOps.of(new MicroOp.Cmp(RegisterId.A, Addr.zpOff(src.binding, byteOffset)));
+            case CONSTANT -> MicroOps.of(new MicroOp.Cmp(RegisterId.A, Addr.imm(constByteImm(src.binding, byteOffset))));
+            case IDX_CONST_X -> MicroOps.of(new MicroOp.Cmp(RegisterId.A, new Addr.AbsIdxXOff(src.binding, byteOffset)));
+            case IDX_CONST_Y -> MicroOps.of(new MicroOp.Cmp(RegisterId.A, new Addr.AbsIdxYOff(src.binding, byteOffset)));
+            case IDX_ZP_Z -> byteOffset == 0
+                    ? MicroOps.of(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndIdx(src.binding, RegisterId.Z)))
+                    : null;
+            case IDX_ZP_X, IDX_ZP_Y, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> {
+                AddrPrep pa = buildIndexedDerefPreambleAndAddr(src.location, src.binding);
+                if (pa == null) yield null;
+                MicroOps.Builder ops = MicroOps.builder().addAll(pa.preamble());
+                for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.IncReg(RegisterId.Y));
+                yield ops.add(new MicroOp.Cmp(RegisterId.A, pa.addr())).build();
+            }
+            default -> null;
+        };
     }
     static MicroOps buildIndexedDerefInPlaceIncDecPlan(
             AsmFragmentSemanticAccess dst,
@@ -377,6 +429,9 @@ final class AsmFragmentIndexedDerefOps {
     }
     static MicroOps buildLoadToAOpsWithByteOffset(AsmFragmentSemanticAccess src, int byteOffset) {
         if (byteOffset == 0) return buildLoadToAOps(src);
+        if (src.immediateValue != null) {
+            return MicroOps.of(new MicroOp.LoadImm(RegisterId.A, immediateByteImm(src.immediateValue, byteOffset)));
+        }
         if (src instanceof AsmFragmentIndexedAccess indexed
                 && src.location == AsmFragmentGeneratorLocation.IDX_ZP_Y
                 && indexed.pointerLocation == AsmFragmentGeneratorLocation.ZEROPAGE
@@ -412,7 +467,33 @@ final class AsmFragmentIndexedDerefOps {
                 return MicroOps.of(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxXOff(binding, byteOffset)));
             case IDX_CONST_Y:
                 return MicroOps.of(new MicroOp.Load(RegisterId.A, new Addr.AbsIdxYOff(binding, byteOffset)));
-            case IDX_ZP_X, IDX_ZP_Y, IDX_ZP_Z, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y: {
+            case IDX_ZP_Y: {
+                MicroOps.Builder ops = MicroOps.builder()
+                        .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                        .add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+                for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.IncReg(RegisterId.Y));
+                return ops.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding))).build();
+            }
+            case DEREF_ZP:
+                return MicroOps.builder()
+                        .add(new MicroOp.LoadImm(RegisterId.Y, "#" + byteOffset))
+                        .add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(binding)))
+                        .build();
+            case DEREF_MEM:
+                return MicroOps.builder()
+                        .add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.Y, LegacyScratchSlots.PTR_0))
+                        .add(new MicroOp.LoadImm(RegisterId.Y, "#" + byteOffset))
+                        .add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)))
+                        .build();
+            case DEREF_MEM_Y: {
+                MicroOps.Builder ops = MicroOps.builder()
+                        .add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)))
+                        .add(new MicroOp.BuildZpPtrFromMem(binding, RegisterId.Y, LegacyScratchSlots.PTR_0))
+                        .add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_2)));
+                for (int i = 0; i < byteOffset; i++) ops.add(new MicroOp.IncReg(RegisterId.Y));
+                return ops.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y))).build();
+            }
+            case IDX_ZP_X, IDX_ZP_Z: {
                 AddrPrep pa = buildIndexedDerefPreambleAndAddr(loc, binding);
                 if (pa == null) return null;
                 MicroOps.Builder ops = MicroOps.builder().addAll(pa.preamble());
@@ -422,5 +503,10 @@ final class AsmFragmentIndexedDerefOps {
             default:
                 return null;
         }
+    }
+
+    private static String immediateByteImm(String immediateValue, int byteOffset) {
+        int value = Integer.parseInt(immediateValue);
+        return "#" + ((value >>> (byteOffset * 8)) & 0xff);
     }
 }

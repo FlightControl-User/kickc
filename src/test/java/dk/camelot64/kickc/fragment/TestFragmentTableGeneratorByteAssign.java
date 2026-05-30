@@ -109,7 +109,7 @@ public class TestFragmentTableGeneratorByteAssign {
 
     @Test
     public void testRegAFromWideWordConstUsesAStarLowByte() {
-        assertGenerates("vbuaa=vwuc1", "lda #<{c1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
+        assertGenerates("vbuaa=vwuc1", "lda #{c1}", TargetCpu.MOS6502, AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     @Test
@@ -149,7 +149,7 @@ public class TestFragmentTableGeneratorByteAssign {
         FragmentSolution solution;
         try {
             FragmentAStarSolver.verboseOut = new PrintStream(traceBuffer, true, StandardCharsets.US_ASCII);
-            solution = new FragmentAStarSolver().solve(goal);
+            solution = FragmentAStarSolver.solveGoal(goal);
         } finally {
             FragmentAStarSolver.verboseOut = previousVerboseOut;
         }
@@ -193,6 +193,24 @@ public class TestFragmentTableGeneratorByteAssign {
     @Test
     public void testMemFromRegY() {
         assertGenerates("vbum1=vbuyy", "sty {m1}");
+    }
+
+    @Test
+    public void testMemFromXPlusOneUsesStoreThenInc() {
+        assertGenerates("vbum1=vbuxx_plus_1", "stx {m1}\ninc {m1}", TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testMemFromYPlusOneUsesStoreThenInc() {
+        assertGenerates("vbum1=vbuyy_plus_1", "sty {m1}\ninc {m1}", TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
+    }
+
+    @Test
+    public void testIndexedLoadMinusOneKeepsLegacyImmediateAndCarryOrder() {
+        assertGenerates("vbuaa=pbuz1_derefidx_vbuyy_minus_1", "sec\nlda ({z1}),y\nsbc #1", TargetCpu.MOS6502,
+                AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     @Test

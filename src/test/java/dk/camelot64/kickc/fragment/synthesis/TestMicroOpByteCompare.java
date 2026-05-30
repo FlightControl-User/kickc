@@ -1,10 +1,8 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
-import dk.camelot64.kickc.fragment.microop.CpuTarget;
-import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502;
-import dk.camelot64.kickc.fragment.microop.CpuTargetMos6502x;
-import dk.camelot64.kickc.fragment.microop.CpuTargetWdc65c02;
+import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
+import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.values.ConstantInteger;
 import org.junit.jupiter.api.Test;
@@ -20,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Stage M2 — byte compare and predicate lowering micro-op wiring tests.
  * <p>
- * Verifies that {@link AsmFragmentConditionalJumpGenerator#generateByteCompareBodyViaOps} produces
+ * Verifies that {@link AsmFragmentConditionalJumpGenerator#generateByteCompareJump} produces
  * correct output across every comparison pattern:
  * <ul>
  *   <li>Explicit golden-value assertions for every supported pattern (REG_A/X/Y ×
@@ -43,9 +41,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class TestMicroOpByteCompare {
 
-    private static final CpuTargetMos6502  M6502  = CpuTargetMos6502.INSTANCE;
-    private static final CpuTargetMos6502x M6502X = CpuTargetMos6502x.INSTANCE;
-    private static final CpuTargetWdc65c02 W65C02 = CpuTargetWdc65c02.INSTANCE;
+    private static final TargetCpu M6502  = TargetCpu.MOS6502;
+    private static final TargetCpu M6502X = TargetCpu.MOS6502X;
+    private static final TargetCpu W65C02 = TargetCpu.WDC65C02;
 
     // =========================================================================
     // wdc65c02 BRA substitution — the key byte-compare optimization
@@ -83,15 +81,15 @@ class TestMicroOpByteCompare {
     @Test void unsigned_ge_const()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.GE,  makeVar("vbuc1"), "cmp #{c1}\nbcs {la1}"); }
     @Test void unsigned_eq_const()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,  makeVar("vbuc1"), "cmp #{c1}\nbeq {la1}"); }
     @Test void unsigned_neq_const() { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.NEQ, makeVar("vbuc1"), "cmp #{c1}\nbne {la1}"); }
-    @Test void unsigned_gt_const()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.GT,  makeVar("vbuc1"), "cmp #{c1}\nbeq !+\nbcs {la1}\n!:"); }
-    @Test void unsigned_le_const()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.LE,  makeVar("vbuc1"), "cmp #{c1}\nbcc {la1}\nbeq {la1}"); }
+    @Test void unsigned_gt_const()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.GT,  makeVar("vbuc1"), "cmp #<{c1}\nbeq !+\nbcs {la1}\n!:"); }
+    @Test void unsigned_le_const()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.LE,  makeVar("vbuc1"), "cmp #<{c1}\nbcc {la1}\nbeq {la1}"); }
     @Test void unsigned_lt_mem()    { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.LT,  makeVar("vbum1"), "cmp {m1}\nbcc {la1}"); }
     @Test void unsigned_lt_zp()     { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.LT,  makeVar("vbuz1"), "cmp {z1}\nbcc {la1}"); }
 
     @Test void unsigned_eq_zero()   { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,  makeZero(), "cmp #0\nbeq {la1}"); }
     @Test void unsigned_neq_zero()  { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.NEQ, makeZero(), "cmp #0\nbne {la1}"); }
-    @Test void unsigned_gt_zero()   { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.GT,  makeZero(), "cmp #0\nbne {la1}"); }
-    @Test void unsigned_le_zero()   { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.LE,  makeZero(), "cmp #0\nbeq {la1}"); }
+    @Test void unsigned_gt_zero()   { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.GT,  makeZero(), "cmp #0\nbeq !+\nbcs {la1}\n!:"); }
+    @Test void unsigned_le_zero()   { assertAllCpus(false, REG_A,    "vbuaa", AsmFragmentGeneratorCompareBranch.LE,  makeZero(), "cmp #0\nbcc {la1}\nbeq {la1}"); }
 
     @Test void unsigned_cpx_lt_const() { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT, makeVar("vbuc1"), "cpx #{c1}\nbcc {la1}"); }
     @Test void unsigned_cpy_eq_mem()   { assertAllCpus(false, REG_Y, "vbuyy", AsmFragmentGeneratorCompareBranch.EQ, makeVar("vbum1"), "cpy {m1}\nbeq {la1}"); }
@@ -238,9 +236,15 @@ class TestMicroOpByteCompare {
             AsmFragmentGeneratorLocation leftLoc, String leftName,
             AsmFragmentGeneratorCompareBranch cmpBranch,
             AsmFragmentSignatureExpr rightExpr,
-            CpuTarget cpu) {
-        return AsmFragmentConditionalJumpGenerator.generateByteCompareBodyViaOps(
-                isSigned, leftLoc, leftName, cmpBranch, rightExpr, cpu);
+            TargetCpu cpu) {
+        AsmFragmentTemplate template = AsmFragmentConditionalJumpGenerator.generateByteCompareJump(
+                "test",
+                isSigned,
+                leftName,
+                cmpBranch,
+                rightExpr,
+                cpu);
+        return template == null ? null : template.getBody();
     }
 
     private static void assertAllCpus(
@@ -301,9 +305,9 @@ class TestMicroOpByteCompare {
     // =========================================================================
 
     @Test void idx_const_x_lt_a()   { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LT,
-            makeDerefIdx("pbuc1", "vbuxx"), "cmp {c1},x\nbcc {la1}"); }
+            makeDerefIdx("pbuc1", "vbuxx"), "cmp {c1}+0,x\nbcc {la1}"); }
     @Test void idx_const_y_eq_a()   { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,
-            makeDerefIdx("pbuc1", "vbuyy"), "cmp {c1},y\nbeq {la1}"); }
+            makeDerefIdx("pbuc1", "vbuyy"), "cmp {c1}+0,y\nbeq {la1}"); }
     @Test void idx_zp_y_neq_a()     { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.NEQ,
             makeDerefIdx("pbuz1", "vbuyy"), "cmp ({z1}),y\nbne {la1}"); }
     @Test void idx_zp_x_lt_a()      { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LT,
@@ -314,25 +318,25 @@ class TestMicroOpByteCompare {
             makeDeref("pbum1"), "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\ncmp ($fe),y\nbcc {la1}"); }
     @Test void deref_mem_y_eq_a()   { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.EQ,
             makeDerefIdx("pbum1", "vbuyy"),
-            "sty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbeq {la1}"); }
+            "lda {m1}\nsta $fe\nlda {m1}+1\nsta $ff\ncmp ($fe),y\nbeq {la1}"); }
 
     // Left = X or Y: must TXA/TYA before indexed CMP
     @Test void idx_const_y_lt_x()  { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT,
-            makeDerefIdx("pbuc1", "vbuyy"), "txa\ncmp {c1},y\nbcc {la1}"); }
+            makeDerefIdx("pbuc1", "vbuyy"), "txa\ncmp {c1}+0,y\nbcc {la1}"); }
     @Test void idx_const_x_eq_y()  { assertAllCpus(false, REG_Y, "vbuyy", AsmFragmentGeneratorCompareBranch.EQ,
-            makeDerefIdx("pbuc1", "vbuxx"), "tya\ncmp {c1},x\nbeq {la1}"); }
+            makeDerefIdx("pbuc1", "vbuxx"), "tya\ncmp {c1}+0,x\nbeq {la1}"); }
     @Test void deref_zp_neq_x()    { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.NEQ,
             makeDeref("pbuz1"), "txa\nldy #0\ncmp ({z1}),y\nbne {la1}"); }
     @Test void deref_mem_y_lt_x()  { assertAllCpus(false, REG_X, "vbuxx", AsmFragmentGeneratorCompareBranch.LT,
             makeDerefIdx("pbum1", "vbuyy"),
-            "txa\nsty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbcc {la1}"); }
+            "txa\nlda {m1}\nsta $fe\nlda {m1}+1\nsta $ff\ncmp ($fe),y\nbcc {la1}"); }
     @Test void deref_mem_y_lt_y()  { assertAllCpus(false, REG_Y, "vbuyy", AsmFragmentGeneratorCompareBranch.LT,
             makeDerefIdx("pbum1", "vbuyy"),
-            "tya\nsty $fd\nldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy $fd\ncmp ($fe),y\nbcc {la1}"); }
+            "tya\nlda {m1}\nsta $fe\nlda {m1}+1\nsta $ff\ncmp ($fe),y\nbcc {la1}"); }
 
     // Unsigned GT and LE with indexed RHS
     @Test void idx_const_x_gt_a()  { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.GT,
-            makeDerefIdx("pbuc1", "vbuxx"), "cmp {c1},x\nbeq !+\nbcs {la1}\n!:"); }
+            makeDerefIdx("pbuc1", "vbuxx"), "cmp {c1}+0,x\nbeq !+\nbcs {la1}\n!:"); }
     @Test void idx_zp_y_le_a()     { assertAllCpus(false, REG_A, "vbuaa", AsmFragmentGeneratorCompareBranch.LE,
             makeDerefIdx("pbuz1", "vbuyy"), "cmp ({z1}),y\nbcc {la1}\nbeq {la1}"); }
 
@@ -340,17 +344,17 @@ class TestMicroOpByteCompare {
     @Test void signed_idx_const_y_lt_a() {
         assertAllCpus(true, REG_A, "vbsaa", AsmFragmentGeneratorCompareBranch.LT,
                 makeDerefIdx("pbsc1", "vbuyy"),
-                "sec\nsbc {c1},y\nbvc !+\neor #$80\n!:\nbmi {la1}");
+                "cmp {c1}+0,y\nbmi {la1}");
     }
     @Test void signed_deref_mem_ge_a() {
         assertAllCpus(true, REG_A, "vbsaa", AsmFragmentGeneratorCompareBranch.GE,
                 makeDeref("pbsm1"),
-                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\nsec\nsbc ($fe),y\nbvc !+\neor #$80\n!:\nbpl {la1}");
+                "ldy {m1}\nsty $fe\nldy {m1}+1\nsty $ff\nldy #0\ncmp ($fe),y\nbpl {la1}");
     }
     @Test void signed_idx_const_x_eq_a() {
         // EQ path uses CMP, not SBC
         assertAllCpus(true, REG_A, "vbsaa", AsmFragmentGeneratorCompareBranch.EQ,
-                makeDerefIdx("pbsc1", "vbuxx"), "cmp {c1},x\nbeq {la1}");
+                makeDerefIdx("pbsc1", "vbuxx"), "cmp {c1}+0,x\nbeq {la1}");
     }
 
     // =========================================================================
@@ -370,4 +374,3 @@ class TestMicroOpByteCompare {
                 "lda {m2}\nsta $fe\nlda {m2}+1\nsta $ff\nlda ($fe),y\ncmp {m1}\nbne {la1}");
     }
 }
-

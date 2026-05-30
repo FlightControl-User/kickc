@@ -14,6 +14,7 @@ import java.io.PrintStream;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -33,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestFragmentTableGeneratorByteAlu {
 
     private static final Path FRAGMENT_DIR = FragmentTestHelper.MOS6502_COMMON_DIR;
+    private static final Path UNDOC_DIR = Paths.get("src/main/fragment/mos6502-undoc");
     private static final TargetCpu CPU = TargetCpu.MOS6502X;
 
     // Pattern for byte ALU signatures: vbuaa=vbuaa_{op}_{operand}
@@ -363,6 +365,14 @@ public class TestFragmentTableGeneratorByteAlu {
     @Test
     public void testBandIdxZpY() {
         assertGenerates("vbuaa=vbuaa_band_pbuz1_derefidx_vbuyy", "and ({z1}),y");
+    }
+
+    @Test
+    public void testBandXWithAUsesUndocumentedAxsMatchesDisk() {
+        String signature = "vbuxx=vbuxx_band_vbuaa";
+        String expectedBody = FragmentTestHelper.loadFragmentBody(UNDOC_DIR, signature);
+        assertNotNull(expectedBody, "Expected .asm file body for: " + signature);
+        assertGenerates(signature, expectedBody, TargetCpu.MOS6502X, AsmFragmentTableGenerator.GenerationPath.ASTAR);
     }
 
     @Test

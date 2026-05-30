@@ -28,6 +28,7 @@ public final class ValueProducerTable {
         CONST,
         RESULT,
         SHIFTED,
+        SIGN_EXTEND,
         /** Unsatisfied sub-term is an {@link ValueSlot.IndexedLoad}. */
         INDEXED_LOAD,
         /** An unsatisfied {@link ValueSlot.IndexedLoad} has a computed (non-{@link ValueSlot.Binding}) index. */
@@ -151,6 +152,240 @@ public final class ValueProducerTable {
     }
 
     /**
+     * First graph-backed byte compare/branch producers.
+     *
+     * <p>This migrates the simplest conditional-jump shapes behind CompareResult/BranchTaken goals
+     * while leaving more complex legacy-only cases to higher-level fallback routes for now.
+     */
+    public static void emitByteCompareBranchMacroProducers(
+            MachineState goalState,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!(goalState.get(ResourceNode.B) instanceof ValueSlot.CompareResult compare)) return;
+        if (!(goalState.get(ResourceNode.A) instanceof ValueSlot.BranchTaken branchTaken)) return;
+
+        emitAlwaysTrueUnsignedGeZero(compare, branchTaken.cond(), cpu, out);
+        emitUnsignedDirectRegisterCompare(compare, branchTaken.cond(), cpu, out);
+        emitUnsignedDirectMemoryZeroCompare(compare, branchTaken.cond(), cpu, out);
+        emitSignedZeroRegisterCompare(compare, branchTaken.cond(), cpu, out);
+        emitSignedDirectAccumulatorCompare(compare, branchTaken.cond(), cpu, out);
+        emitSignedMemoryZeroCompare(compare, branchTaken.cond(), cpu, out);
+    }
+
+    private static void emitAlwaysTrueUnsignedGeZero(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (compare.signed() || !"GE".equals(compare.op()) || !isZeroConst(compare.right())) return;
+        MicroOp.Branch branch = new MicroOp.Branch(BranchCond.JUMP, "{la1}");
+        if (branch.info(cpu) == null) return;
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                MicroOps.of(cpu, branch)));
+    }
+
+    private static void emitUnsignedDirectRegisterCompare(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (compare.signed()) return;
+        RegisterId leftReg = registerIdForValue(compare.left());
+        if (leftReg == null) return;
+        Addr rightAddr = directByteCompareAddr(compare.right());
+        if (rightAddr == null) return;
+        if (!supportsDirectUnsignedBranch(compare.op())) return;
+
+        MicroOps ops = switch (compare.op()) {
+            case "EQ" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, rightAddr), new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+            case "NEQ" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, rightAddr), new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+            case "LT" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, rightAddr), new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+            case "GE" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, rightAddr), new MicroOp.Branch(BranchCond.GE_U, "{la1}"));
+            default -> null;
+        };
+        if (ops == null) return;
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()) && stateContainsValue(s, compare.right()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static void emitUnsignedDirectMemoryZeroCompare(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (compare.signed() || !isZeroConst(compare.right())) return;
+        String leftBinding = directMemoryBinding(compare.left());
+        if (leftBinding == null) return;
+        Addr leftAddr = leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding);
+
+        MicroOps ops = switch (compare.op()) {
+            case "EQ" -> compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+            case "NEQ" -> compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+            default -> null;
+        };
+        if (ops == null) return;
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static void emitSignedZeroRegisterCompare(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!compare.signed() || !isZeroConst(compare.right())) return;
+        RegisterId leftReg = registerIdForValue(compare.left());
+        if (leftReg == null) return;
+
+        MicroOps ops = switch (compare.op()) {
+            case "EQ" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, Addr.imm("#0")), new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+            case "NEQ" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, Addr.imm("#0")), new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+            case "LT" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, Addr.imm("#0")), new MicroOp.Branch(BranchCond.MINUS, "{la1}"));
+            case "GE" -> compareBranchOps(cpu, new MicroOp.Cmp(leftReg, Addr.imm("#0")), new MicroOp.Branch(BranchCond.PLUS, "{la1}"));
+            default -> null;
+        };
+        if (ops == null) return;
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static void emitSignedDirectAccumulatorCompare(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!compare.signed()) return;
+        if (!new ValueSlot.Binding("aval").equals(compare.left())) return;
+        Addr rightAddr = directByteCompareAddr(compare.right());
+        if (rightAddr == null) return;
+        if (!("EQ".equals(compare.op()) || "NEQ".equals(compare.op()) || "LT".equals(compare.op()) || "GE".equals(compare.op()))) return;
+
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        if ("EQ".equals(compare.op()) || "NEQ".equals(compare.op())) {
+            b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+            b.add(new MicroOp.Branch("EQ".equals(compare.op()) ? BranchCond.EQ : BranchCond.NEQ, "{la1}"));
+        } else {
+            b.add(new MicroOp.Sec());
+            b.add(new MicroOp.Sbc(rightAddr));
+            b.add(new MicroOp.Branch(BranchCond.V_CLR, "!+"));
+            b.add(new MicroOp.Eor(Addr.imm("#$80")));
+            b.add(new MicroOp.Label("!:"));
+            b.add(new MicroOp.Branch("LT".equals(compare.op()) ? BranchCond.MINUS : BranchCond.PLUS, "{la1}"));
+        }
+        MicroOps ops = b.build();
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()) && stateContainsValue(s, compare.right()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static void emitSignedMemoryZeroCompare(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!compare.signed() || !"LT".equals(compare.op()) || !isZeroConst(compare.right())) return;
+        String leftBinding = directMemoryBinding(compare.left());
+        if (leftBinding == null) return;
+        Addr leftAddr = leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding);
+        MicroOps ops = compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.MINUS, "{la1}"));
+        if (ops == null) return;
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static MicroOps compareBranchOps(Cpu65xx cpu, MicroOp first, MicroOp second) {
+        return first.info(cpu) == null || second.info(cpu) == null ? null : MicroOps.of(cpu, first, second);
+    }
+
+    private static boolean supportsDirectUnsignedBranch(String op) {
+        return "EQ".equals(op) || "NEQ".equals(op) || "LT".equals(op) || "GE".equals(op);
+    }
+
+    private static boolean isZeroConst(ValueSlot value) {
+        return value instanceof ValueSlot.Const c && c.value() == 0;
+    }
+
+    private static RegisterId registerIdForValue(ValueSlot value) {
+        if (!(value instanceof ValueSlot.Binding binding)) return null;
+        return switch (binding.name()) {
+            case "aval" -> RegisterId.A;
+            case "xval" -> RegisterId.X;
+            case "yval" -> RegisterId.Y;
+            case "zval" -> RegisterId.Z;
+            default -> null;
+        };
+    }
+
+    private static String directMemoryBinding(ValueSlot value) {
+        if (!(value instanceof ValueSlot.Binding binding)) return null;
+        String name = binding.name();
+        if (name == null || name.isEmpty()) return null;
+        return (name.charAt(0) == 'm' || name.charAt(0) == 'z') ? name : null;
+    }
+
+    private static Addr directByteCompareAddr(ValueSlot value) {
+        if (value instanceof ValueSlot.Const c) return Addr.imm("#" + c.value());
+        if (!(value instanceof ValueSlot.Binding binding)) return null;
+        String name = binding.name();
+        if (name == null || name.isEmpty()) return null;
+        return switch (name.charAt(0)) {
+            case 'c' -> Addr.imm("#{" + name + "}");
+            case 'm' -> Addr.abs(name);
+            case 'z' -> Addr.zp(name);
+            default -> null;
+        };
+    }
+
+    private static boolean stateContainsValue(MachineState state, ValueSlot value) {
+        RegisterId reg = registerIdForValue(value);
+        if (reg != null) {
+            ResourceNode node = switch (reg) {
+                case A -> ResourceNode.A;
+                case X -> ResourceNode.X;
+                case Y -> ResourceNode.Y;
+                case Z -> ResourceNode.Z;
+                default -> null;
+            };
+            return node != null && state.get(node).matches(value);
+        }
+        if (value instanceof ValueSlot.Const) return true;
+        if (value instanceof ValueSlot.Binding binding) {
+            String name = binding.name();
+            if (name == null || name.isEmpty()) return false;
+            return state.getMem(new MemKey.Binding(name)).matches(value);
+        }
+        return false;
+    }
+
+    /**
      * Producer-table indexed/deref load emitters for one binding.
      */
     public static void emitIndexedLoadProducers(
@@ -271,6 +506,22 @@ public final class ValueProducerTable {
                         s -> s.withRegister(ResourceNode.A,
                                 new ValueSlot.IndexedLoad(s.getMem(bindingKey), new ValueSlot.Const(0))),
                         MicroOps.of(cpu, ldyImm, ldaIzyConst)));
+            }
+        }
+
+        if (isZp && !isConst && resources.contains(ResourceNode.Z)) {
+            MicroOp ldaIzz = new MicroOp.Load(RegisterId.A, new Addr.ZpIndIdx(binding, RegisterId.Z));
+            if (ldaIzz.info(cpu) != null) {
+                out.add(new FragmentEdge(
+                        s -> {
+                            ValueSlot base = s.getMem(bindingKey);
+                            ValueSlot idx = s.get(ResourceNode.Z);
+                            if (base instanceof ValueSlot.Unknown || idx instanceof ValueSlot.Unknown) return false;
+                            return goalState.containsSubterm(new ValueSlot.IndexedLoad(base, idx));
+                        },
+                        s -> s.withRegister(ResourceNode.A,
+                                new ValueSlot.IndexedLoad(s.getMem(bindingKey), s.get(ResourceNode.Z))),
+                        ldaIzz, cpu));
             }
         }
 
@@ -1242,6 +1493,7 @@ public final class ValueProducerTable {
             if (term instanceof ValueSlot.Const) out.add(new ProducerRequest(ProducerKind.CONST, term));
             if (term instanceof ValueSlot.Result) out.add(new ProducerRequest(ProducerKind.RESULT, term));
             if (term instanceof ValueSlot.Shifted) out.add(new ProducerRequest(ProducerKind.SHIFTED, term));
+            if (term instanceof ValueSlot.SignExtend) out.add(new ProducerRequest(ProducerKind.SIGN_EXTEND, term));
             if (term instanceof ValueSlot.IndexedLoad il) {
                 out.add(new ProducerRequest(ProducerKind.INDEXED_LOAD, term));
                 if (!(il.idx() instanceof ValueSlot.Binding)) {
@@ -1302,6 +1554,11 @@ public final class ValueProducerTable {
         return needsKind(requests, ProducerKind.SHIFTED);
     }
 
+    /** Stage 8b dispatch: whether sign-extension producers should be emitted. */
+    public static boolean shouldEmitSignExtendProducer(Set<ProducerRequest> requests) {
+        return needsKind(requests, ProducerKind.SIGN_EXTEND);
+    }
+
     /** Collect all unsatisfied sub-terms in the current goal against current state. */
     public static Set<ValueSlot> collectUnsatisfiedSubterms(MachineState state, MachineState goalState) {
         Set<ValueSlot> out = new LinkedHashSet<>();
@@ -1350,6 +1607,10 @@ public final class ValueProducerTable {
         if (value instanceof ValueSlot.WordValue w) {
             collectSubterms(w.lo(), out);
             collectSubterms(w.hi(), out);
+            return;
+        }
+        if (value instanceof ValueSlot.SignExtend sx) {
+            collectSubterms(sx.operand(), out);
             return;
         }
         if (value instanceof ValueSlot.CompareResult c) {

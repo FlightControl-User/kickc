@@ -133,7 +133,7 @@ public class TestFragmentAStarSolver {
         // 65CE02 has TAZ
         ResourceSet res = ResourceSetFactory.from(Cpu65CE02.INSTANCE);
         FragmentGoal goal = FragmentGoal.byteAssign(ResourceNode.A, null, ResourceNode.Z, null, res, Cpu65CE02.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal, FragmentGraphPolicy.withProtected(ResourceNode.X));
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal, FragmentGraphPolicy.withProtected(ResourceNode.X));
         assertNotNull(sol);
         assertOps(sol, new MicroOp.Transfer(RegisterId.A, RegisterId.Z));
     }
@@ -276,7 +276,7 @@ public class TestFragmentAStarSolver {
         assertNotNull(txaEdge, "Expected primitive TXA edge to be emitted for vbuaa=vbuxx_plus_1");
 
         FragmentAStarSolver.resetThreadDiagnostics();
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
 
         assertNotNull(sol);
@@ -306,7 +306,7 @@ public class TestFragmentAStarSolver {
                 Cpu6502Official.INSTANCE);
 
         FragmentAStarSolver.resetThreadDiagnostics();
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
 
         assertNotNull(sol);
@@ -333,7 +333,7 @@ public class TestFragmentAStarSolver {
                 Cpu6502Official.INSTANCE);
 
         FragmentAStarSolver.resetThreadDiagnostics();
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
 
         assertNotNull(sol);
@@ -518,7 +518,7 @@ public class TestFragmentAStarSolver {
                 ResourceNode.M, "m1",
                 ResourceNode.M, "m2",
                 resources, Cpu6502Official.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Load(RegisterId.A, Addr.abs("m1")),
@@ -537,7 +537,7 @@ public class TestFragmentAStarSolver {
                 ResourceNode.M, "m1",
                 ResourceNode.M, "m2",
                 resources, Cpu6502Official.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Load(RegisterId.A, Addr.abs("m1")),
@@ -562,7 +562,7 @@ public class TestFragmentAStarSolver {
                 resources,
                 Cpu6502Official.INSTANCE);
 
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Push(RegisterId.A),
@@ -596,7 +596,7 @@ public class TestFragmentAStarSolver {
                 resources,
                 Cpu6502Official.INSTANCE);
 
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Push(RegisterId.A),
@@ -632,7 +632,7 @@ public class TestFragmentAStarSolver {
                 resources,
                 Cpu6502Official.INSTANCE);
 
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Push(RegisterId.A),
@@ -659,7 +659,7 @@ public class TestFragmentAStarSolver {
                 "m1", false, 4,
                 "m2", false, false, 2,
                 resources, Cpu6502Official.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         String asm = CpuTargetMos6502.INSTANCE.lowerAll(sol.sequence()).toAsmBody();
         assertEquals(
@@ -674,7 +674,7 @@ public class TestFragmentAStarSolver {
                 "m1", false, 4,
                 "m2", false, false, 2,
                 resources, dk.camelot64.cpufamily6502.cpus.Cpu65C02.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         String asm = CpuTargetWdc65c02.INSTANCE.lowerAll(sol.sequence()).toAsmBody();
         assertEquals(
@@ -704,7 +704,7 @@ public class TestFragmentAStarSolver {
         ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
         FragmentGoal goal = FragmentGoal.byteAssignValue(dst, dstBinding, srcValue,
                 resources, Cpu6502Official.INSTANCE);
-        return new FragmentAStarSolver().solve(goal);
+        return FragmentAStarSolver.solveGoal(goal);
     }
 
     private static FragmentSolution solveAlu(
@@ -718,7 +718,7 @@ public class TestFragmentAStarSolver {
                 leftNode, leftBinding,
                 rightNode, rightBinding,
                 resources, Cpu6502Official.INSTANCE);
-        return new FragmentAStarSolver().solve(goal);
+        return FragmentAStarSolver.solveGoal(goal);
     }
 
     private static FragmentSolution solveAluValueSpecial(AluOp op, ValueSlot rightValue) {
@@ -730,7 +730,7 @@ public class TestFragmentAStarSolver {
                 new ValueSlot.Binding("aval"),
                 rightValue,
                 resources, Cpu6502Official.INSTANCE);
-        return new FragmentAStarSolver().solve(goal);
+        return FragmentAStarSolver.solveGoal(goal);
     }
 
     private static ValueSlot indexedConstX(String binding) {
@@ -778,7 +778,7 @@ public class TestFragmentAStarSolver {
         FragmentGoal goal = FragmentGoal.byteShift(
                 src, srcBinding, shiftOp, count, dst, dstBinding,
                 resources, Cpu6502Official.INSTANCE);
-        return new FragmentAStarSolver().solve(goal);
+        return FragmentAStarSolver.solveGoal(goal);
     }
 
     private static FragmentSolution solveIndexedLoad(
@@ -788,7 +788,7 @@ public class TestFragmentAStarSolver {
         FragmentGoal goal = FragmentGoal.byteIndexedLoad(
                 goalValue, bindings, yIsSource, xIsSource,
                 ResourceNode.A, null, resources, Cpu6502Official.INSTANCE);
-        return new FragmentAStarSolver().solve(goal);
+        return FragmentAStarSolver.solveGoal(goal);
     }
 }
 

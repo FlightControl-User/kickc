@@ -29,10 +29,25 @@ final class AsmFragmentGraphDirectGoals {
     /** Canonical second 2-byte scratch-pointer slot allocated by {@link dk.camelot64.kickc.fragment.microop.ScratchAllocator}. */
     static final ScratchSlot SOLVER_SCRATCH_PTR_1 = new ScratchSlot(3, 2);
 
+    static FragmentSolution solveGoal(FragmentGoal goal) {
+        return FragmentAStarSolver.solveGoal(goal);
+    }
+
+    static dk.camelot64.kickc.fragment.AsmFragmentTemplate solveGoalToTemplate(
+            String signature,
+            FragmentGoal goal,
+            dk.camelot64.kickc.model.TargetCpu targetCpu) {
+        return new FragmentSolveCoordinator(targetCpu, SOLVER_SCRATCH_TOP).solveToTemplate(signature, goal);
+    }
+
     static String solveGoalToAsm(FragmentGoal goal, CpuTarget cpuTarget) {
-        FragmentSolution solution = new FragmentAStarSolver().solve(goal);
+        FragmentSolution solution = solveGoal(goal);
         if (solution == null) return null;
         return AsmFragmentSolutionLowerer.lowerBody(solution, cpuTarget, SOLVER_SCRATCH_TOP);
+    }
+
+    static String solveGoalToAsm(FragmentGoal goal, dk.camelot64.kickc.model.TargetCpu targetCpu) {
+        return new FragmentSolveCoordinator(targetCpu, SOLVER_SCRATCH_TOP).solveToAsmBody(goal);
     }
 
     static dk.camelot64.kickc.fragment.synthesis.graph.AluOp toGraphAluOp(

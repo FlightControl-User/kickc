@@ -97,7 +97,7 @@ public class TestDominancePruning {
         SubtermCostEstimator est = new SubtermCostEstimator(goal);
 
         // Build goal-satisfying state by solving and applying the path
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         MachineState reachedState = replayPath(goal.startState(), sol);
         assertTrue(reachedState.satisfies(goal.goalState()),
@@ -113,7 +113,7 @@ public class TestDominancePruning {
     @Test
     public void correctness_memToA_stillFinds3Bytes() {
         FragmentGoal goal = byteAssignGoal(ResourceNode.M, "m1", ResourceNode.A, null);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         // lda abs = 3 bytes
         assertEquals(3, sol.bytes());
@@ -124,7 +124,7 @@ public class TestDominancePruning {
     @Test
     public void correctness_aToX_stillFinds1Byte() {
         FragmentGoal goal = byteAssignGoal(ResourceNode.A, null, ResourceNode.X, null);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertEquals(1, sol.bytes());
         assertEquals(new MicroOp.Transfer(RegisterId.A, RegisterId.X), sol.sequence().getOps().get(0));
@@ -134,7 +134,7 @@ public class TestDominancePruning {
     public void correctness_aluPlusXandMem_stillSolves() {
         // A = aval + m1 (X holds aval, m1 in memory)
         FragmentGoal goal = byteAluGoal(AluOp.PLUS, ResourceNode.A, null, ResourceNode.M, "m1");
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol, "solver must find solution for A = A_val + m1");
     }
 
@@ -145,7 +145,7 @@ public class TestDominancePruning {
                 ResourceNode.X, null,
                 ResourceSetFactory.from(Cpu6502Official.INSTANCE),
                 Cpu6502Official.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol);
         assertEquals(2, sol.sequence().getOps().size(), "Y→X unconstrained should be 2 ops (Y→A→X)");
     }
@@ -168,8 +168,7 @@ public class TestDominancePruning {
         // Simple goal: A = m1.  The solver must still conclude lda m1 = 3 bytes.
         FragmentGoal goal = byteAssignGoal(ResourceNode.M, "m1", ResourceNode.A, null);
 
-        FragmentAStarSolver solver = new FragmentAStarSolver();
-        FragmentSolution sol = solver.solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol, "must find solution");
         assertEquals(3, sol.bytes(), "optimal = lda abs = 3 bytes");
 
@@ -192,7 +191,7 @@ public class TestDominancePruning {
                 ResourceNode.A, null,
                 ResourceSetFactory.from(Cpu6502Official.INSTANCE),
                 Cpu6502Official.INSTANCE);
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol, "must find solution for rol-6");
         // 1 load (3 bytes) + 6 × asl/rol (1 byte each) = 9 bytes
         assertTrue(sol.sequence().getOps().size() >= 7,
@@ -208,7 +207,7 @@ public class TestDominancePruning {
     @Test
     public void dominancePruning_aluPlus_statsRecorded() {
         FragmentGoal goal = byteAluGoal(AluOp.PLUS, ResourceNode.A, null, ResourceNode.M, "m1");
-        new FragmentAStarSolver().solve(goal);
+        FragmentAStarSolver.solveGoal(goal);
         FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
         assertNotNull(stats);
         // Just verify the field exists and is well-formed (value may be 0 for simple goals)
@@ -224,7 +223,7 @@ public class TestDominancePruning {
         SubtermCostEstimator est = new SubtermCostEstimator(goal);
         int h0 = est.h(goal.startState());
 
-        FragmentSolution sol = new FragmentAStarSolver().solve(goal);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
         assertNotNull(sol, "must find a solution for admissibility check: " + goal);
         int actualCost = sol.bytes();
         assertTrue(h0 <= actualCost,

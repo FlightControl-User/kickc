@@ -237,6 +237,12 @@ public class TestFragmentTableGeneratorCast {
         assertEquivalentToFile("vwum1=_word0_vdum2");
     }
 
+    @Test
+    public void testWord0FromDwordMem_usesAStarPath() {
+        assertGeneratesAStar("vwum1=_word0_vdum2",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1");
+    }
+
     // ────────────────────────────────────────────────────────────────────────
     // Unsigned widening cast to word (CAST_WORD)
     // ────────────────────────────────────────────────────────────────────────
@@ -296,6 +302,12 @@ public class TestFragmentTableGeneratorCast {
     @Test
     public void testDwordFromWordMem_generated() {
         assertGenerates("vdum1=_dword_vwum2",
+                "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\nlda #0\nsta {m1}+2\nsta {m1}+3");
+    }
+
+    @Test
+    public void testDwordFromWordMem_usesAStarPath() {
+        assertGeneratesAStar("vdum1=_dword_vwum2",
                 "lda {m2}\nsta {m1}\nlda {m2}+1\nsta {m1}+1\nlda #0\nsta {m1}+2\nsta {m1}+3");
     }
 

@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment;
 
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.fragment.synthesis.graph.TimingExtension;
 import org.junit.jupiter.api.Test;
@@ -44,6 +45,11 @@ public class TestFragmentTableGeneratorWord {
     }
 
     @Test
+    public void testWordMemFromWordMem_isAStar() {
+        assertGeneratesViaAStar("vwum1=vwum2");
+    }
+
+    @Test
     public void testSignedWordMemFromWordConst() {
         // Signed destination, unsigned-literal constant source — same byte-copy pattern
         assertGenerates("vwsm1=vwuc1",
@@ -75,6 +81,11 @@ public class TestFragmentTableGeneratorWord {
                 "lda {m2}\nsta {m1}\n"
                 + "lda {m2}+1\nsta {m1}+1\n"
                 + "lda #0\nsta {m1}+2\nsta {m1}+3");
+    }
+
+    @Test
+    public void testDwordMemFromWordMemZeroExtend_isAStar() {
+        assertGeneratesViaAStar("vdum1=vwum2");
     }
 
     // ========================================================
@@ -377,6 +388,14 @@ public class TestFragmentTableGeneratorWord {
         String generated = FragmentTestHelper.generateFromTable(signature, CPU);
         assertNotNull(generated, "Table generator returned null for: " + signature);
         assertEquals(expectedBody, generated, "Mismatch for: " + signature);
+    }
+
+    private void assertGeneratesViaAStar(String signature) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        String generated = FragmentTestHelper.generateFromTable(signature, CPU);
+        assertNotNull(generated, "Table generator returned null for: " + signature);
+        assertEquals(AsmFragmentTableGenerator.GenerationPath.ASTAR, AsmFragmentTableGenerator.lastGenerationPath(),
+                "Unexpected generation path for: " + signature);
     }
 }
 

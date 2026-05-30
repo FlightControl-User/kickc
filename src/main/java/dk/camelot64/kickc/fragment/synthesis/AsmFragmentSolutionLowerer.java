@@ -40,12 +40,24 @@ public final class AsmFragmentSolutionLowerer {
         return template(signature, lowerBody(sequence, targetCpu, scratchTop), targetCpu);
     }
 
+    public static AsmFragmentTemplate lower(String signature, String prefixBody, MicroOps sequence, TargetCpu targetCpu) {
+        return lower(signature, prefixBody, sequence, targetCpu, DEFAULT_SCRATCH_TOP);
+    }
+
+    public static AsmFragmentTemplate lower(String signature, String prefixBody, MicroOps sequence, TargetCpu targetCpu, int scratchTop) {
+        return template(signature, lowerBody(prefixBody, sequence, targetCpu, scratchTop), targetCpu);
+    }
+
     public static AsmFragmentTemplate template(String signature, String body, TargetCpu targetCpu) {
         return new AsmFragmentTemplate(signature, body, targetCpu);
     }
 
     public static String lowerBody(FragmentSolution solution, TargetCpu targetCpu, int scratchTop) {
         return lowerBody(solution.sequence(), targetCpu, scratchTop);
+    }
+
+    public static String lowerBody(String prefixBody, MicroOps sequence, TargetCpu targetCpu, int scratchTop) {
+        return joinBodies(prefixBody, lowerBody(sequence, targetCpu, scratchTop));
     }
 
     public static String lowerBody(MicroOps sequence, TargetCpu targetCpu, int scratchTop) {
@@ -56,9 +68,19 @@ public final class AsmFragmentSolutionLowerer {
         return lowerBody(solution.sequence(), cpuTarget, scratchTop);
     }
 
+    public static String lowerBody(String prefixBody, MicroOps sequence, CpuTarget cpuTarget, int scratchTop) {
+        return joinBodies(prefixBody, lowerBody(sequence, cpuTarget, scratchTop));
+    }
+
     public static String lowerBody(MicroOps sequence, CpuTarget cpuTarget, int scratchTop) {
         ScratchLayout layout = ScratchLayout.fromSolution(sequence, scratchTop);
         return cpuTarget.lowerAll(sequence, layout).toAsmBody();
+    }
+
+    private static String joinBodies(String prefixBody, String tailBody) {
+        if (prefixBody == null || prefixBody.isEmpty()) return tailBody;
+        if (tailBody == null || tailBody.isEmpty()) return prefixBody;
+        return prefixBody + "\n" + tailBody;
     }
 }
 

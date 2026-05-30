@@ -1,15 +1,15 @@
 # Fragment Generator — Pure-Primitive Graph A*
 
-> Last updated: 2026-05-21
+> Last updated: 2026-05-30
 
 ---
 
 ## What changed in this revision
 
-This document was rewritten from scratch. The previous revision described two
-parallel realities — a "target" graph design and a "current" template-based
-implementation — held together by a long migration table. That dual framing
-is gone. There is now **one** model: a pure-primitive A* graph.
+This document defines **one** architecture: a pure-primitive A* graph.
+Historical progress notes and per-turn status logs belong in git history, not in
+this spec. The staged section below records only closed architectural milestones
+and remaining work.
 
 **Removed sections** (and the concepts they described, retired unless noted):
 
@@ -20,13 +20,13 @@ is gone. There is now **one** model: a pure-primitive A* graph.
 | `[FRAG-PHASES]` (Phase 1–10 status grid) | Status tracked in git history, not in the spec. |
 | "Current implementation note" / "Indexed/deref migration note" / "Compatibility seams" | The dual reality those described no longer exists. |
 | "Ops-layer return contract" | Replaced by the stricter **no-templates rule** in `[FRAG-PRODUCERS]`. |
-| `EncodedBindingSpec` / `@idx-*` / `@deref-*` / `@byte-off:` string-encoded bindings | Mostly replaced by typed `MemKey`; legacy adapters still parse/emit `@byte-off:*` during Stage 4 closure. |
+| `EncodedBindingSpec` / `@idx-*` / `@deref-*` / `@byte-off:` string-encoded bindings | Replaced by typed `MemKey`; any remaining adapters are migration debt to delete. |
 | String-encoded `*Preamble` fused edges (parallel codepath, bypassed the producer table) | Replaced by **typed macro-edges** that live inside the producer table and carry typed `MicroOp` lists — see `[FRAG-PRINCIPLE]` rule 1. |
-| `AsmFragmentTemplateSynthesisRule*` regex synthesis stack | Compositional template synthesis is gone; A* composes via sub-goals. |
+| `AsmFragmentTemplateSynthesisRule*` regex synthesis stack | Not part of the target architecture; deleted in the retirement stages below. |
 | `MicroOpSequence`, `AsmFragmentSequencePatterns`, `AsmFragmentSequencePlan`, `AsmFragmentGraphDirectGoals`, `AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp` | Folded into `MicroOps` / typed `Addr` / `FragmentGoal`. |
 | All `build*Sequence` helpers (~18 in `AsmFragmentTableGenerator`) | Each pre-baked sequence is now a `ValueSlot` sub-term resolved by A*. |
 | Hardcoded scratch ZP literals (`$ff`, `$fe`, `$fd`) in generation code | Replaced by `MemKey.Scratch(slot)` allocated lazily; addresses materialized post-solve. |
-| Legacy `Addr` variants `Acc`, `AbsIdxX`, `AbsIdxY`, `ZpIndY`, `ZpIndYLit`, `ImmStr` | Replaced by parameterized `Reg`, `AbsIdx`, `ZpIndIdx`, `Imm`. |
+| Legacy `Addr` variants `Acc`, `AbsIdxX`, `AbsIdxY`, `ZpIndY`, `ZpIndYLit`, `ImmStr` | Superseded by parameterized `Reg`, `AbsIdx`, `ZpIndIdx`, `Imm`; remaining callsites are deleted in Stage 10. |
 
 ### Stage 1–7 summary
 
@@ -35,10 +35,10 @@ is gone. There is now **one** model: a pure-primitive A* graph.
 | 1 | Typed `MemKey` replaced string-keyed memory access. | `SCRATCH_*` string constants, `@byte-off:` decoding, legacy `Map<String, ValueSlot>` access |
 | 2 | `ValueSlot` became expressive enough for constants, word composition, compare, and branch goals. | `DerefLoad` folded into `IndexedLoad(ptr, Const(0))` |
 | 3 | `ValueProducerTable` became the single dispatch point for goal-driven production. | ad hoc pattern branching moved behind producer kinds and requests |
-| 4 | Macro-edges replaced string-templated preambles and parallel codepaths. | `*Preamble`, `EncodedBindingSpec`, `AsmFragmentTemplateSynthesisRule*`, many `build*Sequence` helpers |
+| 4 | Macro-edges replaced string-templated preambles and parallel codepaths. | `*Preamble`, `EncodedBindingSpec`, many `build*Sequence` helpers |
 | 5 | A* got an admissible heuristic and dominance pruning. | `goalProgress`, `GoalAnalysis` flags, and other per-pattern search hacks |
 | 6 | Scratch allocation, layout, and lowering were repaired end-to-end. | `BuildZpPtrAt`, `ZpIndYLit`, `fromSequence*`, hardcoded `$ff/$fe/$fd`, static graph scratch constants |
-| 7 | Final template construction and synthesizer entry-point routing were centralized behind coordinator seams. | `AsmFragmentSequencePlan`, `.toTemplate()` call sites, scattered synthesis-package `new AsmFragmentTemplate(...)` construction, direct parse/generate wiring inside `AsmFragmentTemplateSynthesizer` |
+| 7 | Final template construction and synthesizer entry-point routing were reduced to one standard lowerer API. | `AsmFragmentSequencePlan`, `.toTemplate()` call sites, scattered synthesis-package `new AsmFragmentTemplate(...)` construction, non-standard lowerer overloads |
 
 ---
 
@@ -75,7 +75,10 @@ generate(signature: String, cpu: CpuTarget, policy: FragmentGraphPolicy) -> AsmF
 ```
 
 No fallback logic is part of the current architecture. If the A* solver cannot
-find a path, it is a hard compile error.
+find a path, it is a hard compile error. Any compatibility route that keeps a
+fallback ASM body, fallback `MicroOps`, parity wrapper, or alternate template
+path alive is an architectural defect and must be removed rather than
+preserved.
 
 ### [FRAG-COMPLETENESS] Completeness goal
 
@@ -196,21 +199,31 @@ a direct consequence of one of them.
 4. **Solver-result lowering is centralized, generic, and final.** The A*
    solver returns a `FragmentSolution` path structure, not a template.
    Exactly one coordinator may turn that solved path into an
-   `AsmFragmentTemplate`: `AsmFragmentSolutionLowerer`. That lowerer must be
+   `AsmFragmentTemplate`: `AsmFragmentSolutionLowerer`. The **standard public
+   lowering API** is therefore:
+
+   ```
+   AsmFragmentTemplate lower(String signature, FragmentSolution solution, CpuTarget targetCpu)
+   ```
+
+   All other lowerer entry points (`MicroOps`, `prefixBody + MicroOps`, direct
+   `template(...)` construction, or pre-lowered ASM strings) are forbidden and
+   must be deleted. The lowerer must be
    generic over the solver result structure (`FragmentSolution`,
    `ScratchLayout`, `CpuTarget`) and must not reintroduce generator-specific
    template building, ad hoc `build*Sequence` helpers, or alternate lowering
-   paths. If a shape needs special handling, that belongs in the producer
-   table or the macro-edge inventory; the coordinator only assembles the final
+   paths. If a shape needs special handling, that belongs in the producer table
+   or the macro-edge inventory; the coordinator only assembles the final
    template from the solved graph result.
 
 A direct corollary of rules 1–4:
 
 > **No function in the generation pipeline returns `AsmFragmentTemplate`,
 > `MicroOps`, or any `Sequence` type — except the single solution-lowering
-> coordinator `AsmFragmentSolutionLowerer`. The template builder is a pure
-> lowering boundary from solved A* output to final ASM, not a second search
-> engine or a per-generator formatter.**
+> coordinator `AsmFragmentSolutionLowerer`, and its standard API accepts only a
+> solved `FragmentSolution`. The template builder is a pure lowering boundary
+> from solved A* output to final ASM, not a second search engine or a
+> per-generator formatter.**
 
 Macro-edges are not an exception to this corollary. A macro-edge is a typed
 `List<MicroOp>` carried *inside* a single `FragmentEdge` value emitted by a
@@ -231,9 +244,10 @@ Signature string
 AsmFragmentSignatureExpr            parse signature text → typed AST
     │
     ▼
-Goal-builder visitor                 AST → FragmentGoal
+Goal-builder visitor                 AST → exact FragmentGoal
                                      (start MachineState + goal MachineState
-                                      + bindings + cpu)
+                                      + bindings + cpu; signature addressing
+                                      requirements preserved in ValueSlot form)
     │
     ▼
 FragmentEdgeProvider.outgoing        backward-chained enumeration:
@@ -265,9 +279,10 @@ ScratchLayout.fromSolution()         collect ScratchSlots used by winning path;
     ▼
 AsmFragmentSolutionLowerer           SOLE function in the generator that
                                      produces an AsmFragmentTemplate.
-                                     Lowers MicroOps → ASM via CpuTarget.lower,
-                                     resolving ZpScratch → ZpLit through
-                                     ScratchLayout.
+                                     Standard API accepts solved
+                                     FragmentSolution only; lowers MicroOps →
+                                     ASM via CpuTarget.lower, resolving
+                                     ZpScratch → ZpLit through ScratchLayout.
     │
     ▼
 AsmFragmentTemplate                  final result — cacheable
@@ -295,9 +310,17 @@ The goal is exact about the **result** and intentionally silent about the
 - It is exact about **which registers, memory slots, carry/flags, and branch
   outcomes matter**.
 - It is exact about the **semantic value** each constrained location must hold.
+- It is exact about the **signature-implied addressing requirements** encoded by
+  bindings and syntax (`m1` vs `z1` vs `c1`, direct vs deref vs deref-index,
+  X vs Y index, nested pointer structure, width, and signedness).
 - It leaves all unconstrained locations as `Unknown`.
 - It does **not** prescribe instruction order, temporary registers, scratch
   layout, or staging strategy. Those are solver decisions.
+
+The AST visitor is therefore the place where a signature's required semantic
+shape is fixed. The visitor must preserve the exact addressing class encoded by
+the signature; the solver may optimize the legal realization of that shape, but
+it must not reinterpret or weaken the signature's meaning.
 
 Examples of goal constraints:
 
@@ -435,6 +458,15 @@ Notes:
 `ValueSlot.matches(goal)` is structural: an `Unknown` goal matches anything;
 all other variants match by recursive equality of components.
 
+`ValueSlot` and `MicroOp` are complementary, not equivalent:
+
+- `ValueSlot` = semantic goal/state vocabulary (`what` must be true)
+- `MicroOp`   = machine-instruction vocabulary (`how` the CPU makes it true)
+
+This distinction is architectural. Visitors and goal builders work in
+`ValueSlot`/`FragmentGoal`; producers emit `MicroOp` payloads only after the
+goal frontier has been derived.
+
 ---
 
 ## [FRAG-PRODUCERS] ValueProducerTable — the only place patterns live
@@ -470,7 +502,7 @@ by the goal terms currently missing from the active `MachineState`.
 |---|---|---|
 | `Binding(b)` in register | `lda b` / `ldx b` / `ldy b` / `lda #b` (constant) / `lda b+n` (BindingOff) | none |
 | `Binding(b)` in `MemKey.Binding(b)` | `sta b` / `stx b` / `sty b` / `stz b` | `Binding(b)` in some register, *or* the value already at the destination |
-| `Const(0)` in `MemKey.*` | `stz` (if available), else `lda #0; sta` | `Const(0)` in A (for the fallback) |
+| `Const(0)` in `MemKey.*` | `stz` (if available), else `lda #0; sta` | `Const(0)` in A when `stz` is unavailable |
 | `Result(op, l, r)` in A | `adc/sbc/and/ora/eor` (carry-paired for ADC/SBC); self-op `asl A` for `Result(PLUS,a,a)` | `l` in A, `r` in some addressable form (Imm, Abs, Zp, Scratch) |
 | `Shifted(op, k, v)` in A | `asl A` / `lsr A` / `rol A` / `ror A` (k times — A* discovers k via repeated edges; `Shifted.count` accumulates) | `Shifted(op, k-1, v)` in A, *or* `v` in A for `k=1` |
 | `Shifted(op, k, v)` in memory | `asl mem` / `lsr mem` / `rol mem` / `ror mem` | `Shifted(op, k-1, v)` at the same `MemKey`, *or* `v` at it for `k=1` |
@@ -488,6 +520,13 @@ one `MicroOp`. Each entry below earns its place by the
 *any* one of the listed instructions also contains *all* of them, so
 splitting the macro into atomic edges only inflates the search frontier
 without ever changing the chosen path.
+
+This includes fixed 6502-family realization sequences that are required by a
+precisely-specified semantic shape. If a signature-implied `ValueSlot` such as a
+memory-resident word pointer indexed by Y must be realized via pointer staging
+into ZP scratch before `lda (zp),y`, that fixed sequence still belongs in the
+A* inventory as a producer macro-edge. Fixed coding sequences are solver-level
+building blocks, not generator-level scripted bypasses.
 
 | Macro-edge | Ops | Atomic w.r.t. | Replaces (old name) |
 |---|---|---|---|
@@ -602,10 +641,9 @@ Label(LabelRef label)
 RawAsm(String asm)
 ```
 
-`RawAsm` is the **last resort** for non-graph emission paths only (e.g. the
-legacy direct-ASM fragment generators in `AsmFragmentTableGenerator`,
-`AsmFragmentSequencePatterns`, `AsmFragmentIndexedDerefOps`). **No graph
-edge may ever carry a `RawAsm`.** Both `FragmentEdge` and
+`RawAsm` is a legacy escape hatch slated for deletion. It is not part of the
+target architecture, and no new code may depend on it. **No graph edge may ever
+carry a `RawAsm`.** Both `FragmentEdge` and
 `ByteAssignGraphEdge` enforce this structurally:
 
 - The only ways to build a `FragmentEdge` are
@@ -654,8 +692,9 @@ single CPU instruction. It is **not** a storage location; it tells
 | `ZpLit(int addr)` | `$fe` | post-resolution form — never appears in MicroOps before lowering |
 | `ZpLitIndIdx(int addr, RegisterId reg)` | `($fe),y` | post-resolution form |
 
-**Removed legacy variants:** `Acc`, `AbsIdxX`, `AbsIdxY`, `ZpIndY`,
-`ZpIndYLit`, `ImmStr`. The parameterized forms above replace all of them.
+**Target replacement for legacy variants:** `Acc`, `AbsIdxX`, `AbsIdxY`,
+`ZpIndY`, `ZpIndYLit`, `ImmStr` are replaced by the parameterized forms above;
+any remaining live callsite is Stage-10 deletion work.
 
 ---
 
@@ -913,83 +952,52 @@ Every open item below should be read through the operating promises in
 - Open work must call out any remaining violation of the **single central
   `MicroOp` vocabulary** or of the rule that only solved graph output may be
   lowered into final ASM.
-- Completed items should stay documented, but stale blockers must be removed as
-  soon as a current codebase scan proves they are gone.
+- Open work must treat every fallback or parity-preserving compatibility path as
+  deletion work. If a shape does not solve yet, the fix is missing goal/
+  producer coverage — not retaining a fallback implementation.
+- Closed items should remain documented, but stale blockers must be removed as
+  soon as the codebase no longer contains them.
 
 ### Stage 1 — Foundation: typed `MemKey`
 
 **Goal:** eliminate string-encoded memory keys throughout the graph layer.
 
-- [x] Create sealed interface `MemKey` with variants `Binding`,
-      `BindingOff`, `Scratch(ScratchSlot)`, `ScratchOff(ScratchSlot, n)`
-      in `…fragment.synthesis.graph`.
-- [x] Convert `MachineState.memSlots` from `Map<String,ValueSlot>` to
-      `Map<MemKey,ValueSlot>`. Remove the `SCRATCH_0/1/2` string
-      constants and the `@byte-off:` decoder.
-- [x] Update `getMem`, `withMem`, `memSlotKeys`, `satisfies`,
-      `goalProgress`, `containsSubterm`, `containsMatchingShifted` to
-      use `MemKey`.
-- [x] Provide a `MemKey.Binding(name)` adapter at every callsite that
-      currently passes a `String` (one-liner; synthesis internals
-      untouched). Implemented via compatibility adapters on
-      `MachineState.getMem(String)` / `MachineState.withMem(String)` and
-      `MemKey.fromLegacy(...)`.
-- [x] Update `FragmentEdgeProvider`, `FragmentGoal`, `FragmentSolution`,
-      `TestFragmentAStarSolver` to compile against the new type.
-- [x] **Exit criterion:** full build + `mvn test` green; no string keys
-      remain in `MachineState` / `FragmentGoal`.
-      **Current scan (2026-05-21):** the former compatibility seams
-      `MemKey.fromLegacy(...)`, `MachineState.getMem(String)`, and
-      `MachineState.withMem(String)` are no longer present in
-      `src/main/java`.
+**Status:** Closed.
+
+**Now:** `MemKey` is the graph-layer memory identity. `MachineState` and
+`FragmentGoal` use typed `MemKey` values instead of string-encoded memory keys.
+
+**Exit criterion:** no string keys remain in `MachineState` / `FragmentGoal`.
 
 ### Stage 2 — Sub-term grammar extension
 
 **Goal:** add the `ValueSlot` variants needed to express compare/branch
 and multi-byte goals as A* sub-terms.
 
-- [x] Add `Const(int)`, `WordValue(lo, hi)`, `CompareResult(op, l, r,
-      signed)`, `BranchTaken(BranchCond cond)` to `ValueSlot`.
-- [x] Fold `DerefLoad(ptr)` into `IndexedLoad(ptr, Const(0))`; remove
-      the `DerefLoad` variant.
-- [x] Update every `instanceof` / `switch` over `ValueSlot` (in
-      `MachineState`, `FragmentEdgeProvider`, `ValueSlot.matches`,
-      `ValueSlot.collectBindings`, etc.) to handle the new variants.
-- [x] Add unit tests for each new variant's structural matching.
-      **Completed (2026-05-21):** `TestValueSlotMatching` now covers
-      structural `matches()` behavior for `Const`, `WordValue`,
-      `CompareResult`, and `BranchTaken`.
-- [ ] **Exit criterion:** full build + `mvn test` green; the new variants
-      exist but are not yet produced by any edge.
+**Status:** Closed.
+
+**Now:** `ValueSlot` can express constants, word composition, compare results,
+and first-class branch goals. `DerefLoad` is folded into
+`IndexedLoad(ptr, Const(0))`.
+
+**Exit criterion:** all `ValueSlot` switching/matching code handles the extended
+sub-term grammar.
 
 ### Stage 3 — `ValueProducerTable` skeleton + primitive producers
 
 **Goal:** introduce the producer-table dispatch and migrate the easy half
 of the producers from `FragmentEdgeProvider`.
 
-- [x] Create `ValueProducerTable` skeleton keyed on `ValueSlot` demand
-      categories (`Binding`, `Const`, `Result`, `Shifted`) and unsatisfied
-      goal-subterm analysis.
-- [x] Implement primitive producers for `Binding` (loads/stores/imm),
-      `Const`, `Result(op, l, r)` (carry-paired ALU as the first
-      macro-edge), `Shifted(op, k, v)`.
-      **Stage-3 completion note:** producer dispatch is now centralized in
-      `ValueProducerTable` (`ProducerRequest` + `ProducerKind` +
-      `shouldEmit*Producer()`); concrete edge construction still uses the
-      existing helper methods in `FragmentEdgeProvider` as an intentional
-      compatibility seam until Stage 4 extraction.
-- [x] Wire `FragmentEdgeProvider.outgoing(state, goal)` to walk the goal
-      tree, collect unsatisfied sub-terms, and dispatch through the
-      table skeleton for demand-gated emission (now driven by
-      `ProducerRequest` kind checks). Keep the old enumeration path alive
-      for variants not yet migrated (parallel run).
-- [x] Add initial producer-table unit tests (`TestValueProducerTable`) for
-      request extraction and demand flags (`Binding`/`Const`/`Result`/
-      `Shifted`).
-- [x] **Exit criterion:** byte-assign / byte-ALU tests still green; A*
-      now reaches their solutions via the producer-table dispatch layer
-      (with legacy edge builders as the temporary Stage-3 compatibility
-      backend).
+**Status:** Closed.
+
+**Now:** `ValueProducerTable` is the single dispatch point for migrated,
+goal-driven production.
+
+**Next:** delete any residual direct enumeration as later stages migrate the
+remaining shapes.
+
+**Exit criterion:** migrated shapes have no parallel enumeration path outside
+the producer-table dispatch layer.
 
 ### Stage 4 — Atomic-edge purge + macro-edge inventory
 
@@ -997,750 +1005,277 @@ of the producers from `FragmentEdgeProvider`.
 producer table; reintroduce them as typed macro-edges per the inventory
 in `[FRAG-PRODUCERS]`.
 
-- [x] In `FragmentEdgeProvider`, delete `addScratchTransfer`,
-      `addAluScratchRegister`, `addPreambledLoadEdge`,
-      `addPreambledAluEdge`, the `EncodedBindingSpec`/`PreambleOp`/
-      `AddrType`/`LoadClassSpec`/`AluClassSpec` records, all `BIND_*`
-      constants, and `decodeBinding`.
-      **Completed (2026-05-16):** all named legacy emitters, helper records,
-      `BIND_*` constants and `decodeBinding` are gone from `FragmentEdgeProvider`.
-      Scratch-transfer/scratch-ALU and indexed/deref paths emit typed `MicroOp`
-      edges using `Addr.ZpScratch*()`; the old encoded-binding/preamble dispatch
-      path and its support records are removed. Indexed/deref load+ALU emitters
-      are owned by `ValueProducerTable` and invoked from `FragmentEdgeProvider`
-      as producer-table calls. Every edge is built via the cost-aware
-      `MicroOps.builder(cpu)` / `MicroOps.of(cpu, …)` factories — no `RawAsm`,
-      no `ofExplicit`, no legacy 6-arg `FragmentEdge` constructor (all removed,
-      see `[FRAG-MICROOP]` *Escape hatch*). The only remaining seam is binding
-      iteration, which still accepts legacy string keys and normalizes via
-      `MemKey.fromLegacy(...)`; this is now scoped to that single call site
-      and does not affect edge construction.
-- [x] Implement the macro-edges from `[FRAG-PRODUCERS]` (2-byte pointer
-      stage, `(zp),y` with constant index, save-restore via scratch,
-      multi-byte carry-chain step, compare+branch terminator, multi-byte
-      equality short-circuit, index-via-A staging) as producer entries
-      that emit `FragmentEdge` values whose `ops` list has length > 1.
-      **Progress (2026-05-15):** implemented in the
-      `ValueProducerTable` compatibility seam and dispatched from
-      `FragmentEdgeProvider`: pointer-stage + consume,
-      save/restore-Y pointer deref, `(zp),y` constant-index preamble,
-      index-via-transfer staging macro-edges, and a compare+branch
-      terminator macro-edge emitter. Emission is demand-gated by
-      goal binding references to reduce irrelevant special-binding expansion.
-      Completed inventory now also includes multi-byte carry-chain step and
-      multi-byte equality short-circuit emitters in
-      `ValueProducerTable`.
-- [x] Each macro-edge producer carries a Javadoc **invariance argument**
-      explaining why splitting it cannot improve any solution.
-      **Progress (2026-05-15):** completed for all currently implemented
-      Stage-4 macro-edge producers in `FragmentEdgeProvider` and
-      `ValueProducerTable` (scratch transfer/ALU, index-via-transfer,
-      deref pointer-stage load/ALU families).
-- [x] **Exit criterion:** indexed-load / deref tests still green; no
-      `*Preamble` code or string-encoded bindings remain.
-      **Current scan (2026-05-21):** `git grep` for `*Preamble`,
-      `EncodedBindingSpec`, `decodeBinding`, `MemKey.fromLegacy`, legacy
-      `MachineState.getMem(String)` / `withMem(String)`, and related binding
-      adapters now returns zero matches in `src/main/java`.
+**Status:** Closed.
 
-#### Stage 4 verification snapshot (updated 2026-05-21)
+**Now:** macro-edges live in the producer inventory; string-templated preambles
+and encoded-binding bypasses are gone from the active graph path.
 
-- Legacy seam grep no longer matches for the removed string-binding / preamble
-  layer in `src/main/java`.
-- Stage-3 helper cleanup status:
-  - Removed unused `ValueProducerTable.ProducerDemand` / `analyze()` API.
-  - Kept `ProducerRequest` + `shouldEmit*Producer()` as the active demand gate.
-  - `shouldEmitBindingProducer()` now uses MemKey-first dispatch only; legacy
-    string overload removed after callsites/tests migrated to typed
-    `MemKey` (`Binding`/`BindingOff`).
-  - `MicroOp` now exposes CPU-opcode resolution for primitive ops; indexed/branch
-    producer paths in `ValueProducerTable` use `microOp.opcode(cpu)` instead of
-    local mnemonic lookup helpers.
-  - Indexed ALU producers now use dedicated opcode lookup helper
-    `aluOpcode(cpu, aluOp, mode)` to centralize mnemonic mapping.
-  - Fixed indexed ALU applicability checks to validate `canApplyAlu()` against
-    the actual computed right operand (not `A`), and added a deref-mem
-    macro-edge regression test in `TestFragmentAStarSolver`.
-- Focused graph tests were executed:
-  - `mvn "-Dtest=dk.camelot64.kickc.fragment.synthesis.graph.TestValueProducerTable,dk.camelot64.kickc.fragment.synthesis.graph.TestFragmentAStarSolver" test`
-  - Current result: **BUILD SUCCESS** (focused suite green).
+**Exit criterion:** no `*Preamble` code or string-encoded bindings remain in the
+active generation path.
 
 ### Stage 5 — Solver upgrades
 
 **Goal:** scale the A* search to complex fragments without per-pattern
 hacks.
 
-- [x] Replace `goalProgress` with admissible
-      `h(state) = Σ minCostToProduce(unsatisfied subterm)`,
-      precomputed per goal from the producer table (primitive + macro).
-      **Completed (2026-05-17):** new `SubtermCostEstimator` class computes h
-      per goal at solver startup; `FragmentAStarSolver.Entry` now carries `h`
-      (admissible heuristic) instead of `progress`; priority order is
-      `f = bytes + h` ASC. `MachineState.goalProgress()` removed.
-- [x] Add **value-superset dominance pruning** with a coarse
-      register-signature index over `bestCosts`.
-      **Completed (2026-05-17):** `FragmentAStarSolver` maintains a
-      `dominanceIndex: Map<Integer, List<DomEntry>>` keyed on register-occupancy
-      bit-signature (7 bits, 128 buckets). `isDominated()` enumerates superset
-      signatures via complement-subset iteration. `SolveStats` gained a
-      `dominancePruned` counter. `TestDominancePruning` test class created and
-      green.
-- [x] Drop `GoalAnalysis` flags (`needsShifts`, `needsIndexedLoads`,
-      `needsComputedIndex`, `writableMemBindings`,
-      `firstUnsatisfiedGoalMemBinding`, `isActiveMultiByteBinding`).
-      The sub-goal frontier is now the universal relevance gate.
-      **Completed (2026-05-17):** `GoalAnalysis` inner class deleted from
-      `FragmentEdgeProvider`; `outgoing()` now derives all dispatch flags from
-      `producerRequests` + direct `goalState` queries. `ValueProducerTable`
-      gained `INDEXED_LOAD` and `COMPUTED_INDEX` `ProducerKind` enum values with
-      corresponding `shouldEmitIndexedLoadProducer()` /
-      `shouldEmitComputedIndexProducers()` helpers.
-- [x] **Exit criterion:** all existing graph-solver tests green; new
-      `TestDominancePruning` test green; per-test runtime ≤ previous
-      baseline.
-      **Completed (2026-05-17):** Full focused suite green —
-      `TestFragmentAStarSolver` 38/38, `TestDominancePruning` 14/14,
-      `TestValueProducerTable` 9/9. No regressions.
+**Status:** Closed.
+
+**Now:** the solver uses an admissible heuristic and value-superset dominance
+pruning; `GoalAnalysis`-style per-pattern gating is gone.
+
+**Exit criterion:** graph-solver coverage is green without the old per-pattern
+search hacks.
 
 ### Stage 6 — Scratch lifecycle repair (code-level rework)
 
 **Goal:** repair scratch-slot allocation, tracking, layout, and lowering so the
 implementation fully matches `[FRAG-SCRATCH]`.
 
-#### Stage 6 summary
+**Status:** Closed.
 
-Stage 6 is complete.
+**Now:** scratch slots are allocator-driven, lowered through
+`ScratchLayout.fromSolution(...)`, and carried through live synthesis as typed
+scratch operands.
 
-The stage closed the remaining implementation gap between the typed scratch
-design and the live generator/solver path. Scratch slots are now allocator
-driven, pointer-building micro-ops carry their slot identity through lowering,
-layout resolution is unified behind `ScratchLayout.fromSolution(...)`, and the
-old literal / legacy scratch forms are gone from live synthesis code.
+**Boundary:** broader generator migration continues in later stages; scratch is
+no longer on the critical path.
 
-#### Completed in code
-
-- `FragmentEdgeProvider.outgoing()` now uses `ScratchAllocator`, and the old
-  static graph scratch constants are removed.
-- `MicroOp.BuildZpPtrFromMem` now carries a `ScratchSlot`, and
-  `CpuTargetMos6502` lowers it through the active `ScratchLayout`.
-- `ScratchLayout.fromSolution(...)` is the single active scratch-layout factory.
-- `ScratchLayout.collectSlots()` includes composite scratch-carrying ops.
-- Hardcoded scratch-literal generation paths were replaced with typed scratch
-  operands and micro-ops.
-- `BuildZpPtrAt` has been removed.
-- `Addr.ZpIndYLit` has been removed.
-- The old `fromSequence*` scratch-layout paths have been removed.
-- `TestScratchSlotCoherence` was added to assert that repeated references to
-  the same logical scratch role reuse the same `ScratchSlot` object.
-
-#### Focused validation
-
-The following focused tests were run green for this stage:
-
-- `TestScratchSlotCoherence`
-- `TestFragmentAStarSolver`
-- `TestDominancePruning`
-- `TestValueProducerTable`
-
-#### Exit criteria status
-
-- [x] Allocator-driven scratch slot creation is in place.
-- [x] Pointer-building ops participate in scratch-layout resolution.
-- [x] Live synthesis code no longer relies on `BuildZpPtrAt`.
-- [x] Live synthesis code no longer relies on `Addr.ZpIndYLit`.
-- [x] Legacy `fromSequence*` scratch-layout factories are gone.
-- [x] Scratch-slot identity reuse is covered by a dedicated architectural test.
-- [x] Focused graph regression coverage is green.
-
-#### Deferred beyond Stage 6
-
-Broader generator migration and remaining lowering centralization belong to the
-later stages below; they are no longer blockers for Stage 6 itself.
+**Exit criterion:** no hardcoded scratch-literal path or `fromSequence*`
+scratch-layout factory remains in live synthesis code.
 
 ### Stage 7 — Central solution-lowering coordinator
 
 **Goal:** consolidate the generic `FragmentSolution → AsmFragmentTemplate`
 lowering into one central builder; enforce the no-templates corollary in code.
+The only allowed lowering entry point is
+`AsmFragmentSolutionLowerer.lower(signature, solution, targetCpu)`.
 
-**Stage 7 summary:** this stage removed the old “mini-coordinator per generator”
-pattern. Final `AsmFragmentTemplate` construction is now centralized in
-`AsmFragmentSolutionLowerer`; the legacy `AsmFragmentSequencePlan` boundary is
-gone; synthesis-package template construction and `.toTemplate()` lowering calls
-have been removed. What remains for later stages is not lowering centralization,
-but generator migration: expressing every shape as `FragmentGoal` and retiring
-the residual regex/template-generation stack.
+**Status:** Open.
 
-**Stage 7 mismatch audit:** the solver pipeline already returns a solved
-`FragmentSolution`, but the codebase still has multiple places where template
-construction leaks out of the lowering boundary. Stage 7 closes those leaks by
-moving every `AsmFragmentTemplate` construction behind one coordinator and by
-deleting the last non-coordinator template-returning APIs.
+**Rule:** if code is not the central lowering coordinator, it must not assemble
+`AsmFragmentTemplate` at all. The solver returns `FragmentSolution`, and the
+coordinator performs the only final lowering step.
 
-| Where the mismatch is | What is wrong | What must be fixed |
+**Next:**
+
+- delete any remaining generator-side template assembly in
+  `AsmFragmentByteAssignmentGenerator`, `AsmFragmentTableGenerator`, and
+  `AsmFragmentMultiByteAssignmentGenerator`
+- delete any non-standard lowerer overload or helper path that lowers from
+  `MicroOps`, prefix bodies, or already-built ASM strings
+- ensure no active path reaches final template construction through the regex
+  synthesis backend or other non-standard route
+
+**Exit criterion:** only
+`AsmFragmentSolutionLowerer.lower(signature, solution, targetCpu)` produces the
+final template, and no other code assembles or returns it.
+
+
+### Stage 8 — Consolidated generator migration
+
+**Goal:** finish the move from scripted generator interiors to **AST-built
+`FragmentGoal` + producer-table / A* realization + one standard lowering API**.
+Stage 8 is not about deleting individual helper names in isolation; it is about
+removing whole categories of compatibility behavior from the active backend.
+
+**Stage-8 architectural rules:**
+
+1. **Goals are set during AST visitation.** The fragment-signature visitor must
+   construct the exact `FragmentGoal` / `ValueSlot` structure for the signature
+   shape being visited.
+2. **The signature fixes the addressing requirements.** `m1`, `z1`, `c1`,
+   register names, deref/index syntax, nesting, width, and signedness are all
+   semantic facts that must be preserved in the goal. The solver optimizes legal
+   realization of those facts; it does not reinterpret them.
+3. **Fixed 6502 realization sequences still go through A*.** If a signature
+   shape requires a fixed 6502-family sequence (for example staging a memory
+   pointer into ZP scratch before `lda (zp),y`), that sequence belongs in the
+   producer inventory as a macro-edge, not in a generator-local helper.
+4. **Only one lowering API is standard.** The target backend crosses into final
+   template construction only via
+   `AsmFragmentSolutionLowerer.lower(signature, solution, targetCpu)`.
+5. **Static helper bags are migration debt.** Utility classes full of static
+   `build*Sequence()` / `tryGenerate*()` / `solveGoalToAsm()` helpers are not
+   the target architecture; Stage 8 retires them in favor of direct goal
+   builders, producer rules, and a smaller set of operator/coordinator objects.
+
+**Core building blocks to preserve and centralize:**
+
+| Layer | Common building block | Notes |
 |---|---|---|
-| `AsmFragmentSequencePlan.toTemplate()` | A non-coordinator class returns `AsmFragmentTemplate` directly, so lowering is split across the pipeline. | **Fixed:** `AsmFragmentSequencePlan` deleted; all former callers now invoke `AsmFragmentSolutionLowerer.lower(...)`. |
-| `AsmFragmentByteAssignmentGenerator` (`≥ 20` `new AsmFragmentTemplate(...)` sites) | Template assembly still happens inside a generator class instead of from the solved graph result. | **Partially fixed:** direct constructor calls are centralized through `AsmFragmentSolutionLowerer.template(...)`; full goal-builder migration stays in Stage 8. |
-| `AsmFragmentTableGenerator` (`lines 552, 578, 609, 614, 619, 633, 660, 696, 1016, 2178, 2189`) | This class still mixes generator logic with final template construction. | **Partially fixed:** all direct constructor sites now route through `AsmFragmentSolutionLowerer`; the class still returns templates and will be structurally simplified in Stage 8. |
-| `AsmFragmentMultiByteAssignmentGenerator` (`lines 171, 225, 320, 359, 401, 458`) | Multi-byte shapes still emit templates from within the generator instead of expressing the shape as `FragmentGoal`. | **Partially fixed:** direct constructor and sequence-plan lowering removed; remaining generator-side template return signatures move in Stage 8. |
-| `AsmFragmentIndexedDerefLoadGenerator` (`line 58`) | A direct template return bypasses the shared solver-result lowering path. | **Fixed for lowering:** all direct construction now routes through `AsmFragmentSolutionLowerer.template(...)` / `.lower(...)`. |
-| `AsmFragmentTemplateSynthesisRuleRegex` (`line 151`) | The regex synthesis stack is still a parallel template-assembly path. | **Partially fixed:** constructor leakage is centralized through `AsmFragmentSolutionLowerer.template(...)`; full stack deletion remains Stage 9. |
+| Semantic (`ValueSlot`) | `Binding`, `Const`, `ByteOf`, `WordValue` | Core typed data-flow vocabulary. |
+| Semantic (`ValueSlot`) | `IndexedLoad` | Covers direct deref via `Const(0)` and nested deref/index compositions. |
+| Semantic (`ValueSlot`) | `CompareResult`, `BranchTaken` | Makes conditional jumps first-class goals instead of helper sequences. |
+| Producer / macro-edge | 2-byte pointer stage | Fixed 6502 realization for memory-resident pointers; must stay in A*. |
+| Producer / macro-edge | `Cmp + Branch` terminator | Flag-setting + consuming branch are one semantic building block. |
+| Producer / macro-edge | save/restore scratch transfer | Canonical register-preserve motif, not a per-generator helper. |
+| Producer / macro-edge | multi-byte byte walk / short-circuit | Equality and ordered-compare byte chains belong in macro-edge inventory. |
+| Machine (`MicroOp`) | `Load/Store(A, ...)`, `LoadImm(Y,k)`, `IncReg(Y)`, `BuildZpPtrFromMem` | Canonical 6502 instruction motifs reused across many shapes. |
 
-The key rule for this stage is: **if the code is not the central lowering
-coordinator, it must not assemble `AsmFragmentTemplate` at all.** Generators
-must only describe the problem in terms of `FragmentGoal`; the A* solver then
-returns the `FragmentSolution`, and the coordinator turns that result into the
-final template.
+**Planned operator/coordinator replacements for static helper clusters:**
 
-#### Stage 7 implementation snapshot (2026-05-19)
+- `FragmentGoalBuilder` — AST → exact `FragmentGoal`
+- `OperandShapeBuilder` — reusable construction of typed pointer / byte / word
+  `ValueSlot` structures
+- `CompareBranchGoalBuilder` — compare/jump goal normalization using
+  `CompareResult` + `BranchTaken`
+- `IndexedDerefGoalBuilder` — nested pointer / indexed-deref goal formation
+- `FragmentSolveCoordinator` — solve exact goals through A* and return
+  `FragmentSolution`
+- `FragmentLoweringCoordinator` — the existing `AsmFragmentSolutionLowerer`
+  standard API only
 
-Completed in code during this turn:
+These are problem-class seams, not new mini-emitters. Their role is to reduce
+the number of static helper methods while preserving exact goal construction.
 
-- Added `AsmFragmentSolutionLowerer` as the single synthesis-package class that
-  constructs `AsmFragmentTemplate`.
-- Deleted `AsmFragmentSequencePlan` and removed every synthesis-package
-  `toTemplate()` call site.
-- Converted the legacy indexed/deref plan producers in
-  `AsmFragmentIndexedDerefOps` from `AsmFragmentSequencePlan` returns to plain
-  `MicroOps`, so there is no longer a fake coordinator type sitting between the
-  producers and final lowering.
-- Rewired all former sequence-plan consumers (`AsmFragmentAssignmentGenerator`,
-  `AsmFragmentConditionalJumpGenerator`, `AsmFragmentIndexedDerefAssignmentGenerator`,
-  `AsmFragmentIndexedDerefCopyGenerator`, `AsmFragmentIndexedDerefLoadGenerator`,
-  `AsmFragmentMultiByteAssignmentGenerator`, `AsmFragmentTableGenerator`) to call
-  `AsmFragmentSolutionLowerer.lower(...)` directly.
-- Centralized every remaining synthesis-package `new AsmFragmentTemplate(...)`
-  site behind `AsmFragmentSolutionLowerer.template(...)`, including the legacy
-  `AsmFragmentTemplateSynthesisRuleRegex` path.
-- Updated `AsmFragmentGraphDirectGoals.solveGoalToAsm()` to lower solved graph
-  output through the central lowerer instead of duplicating scratch-layout + CPU
-  lowering logic inline.
-- Added architectural test `TestNoTemplateLeaks` to lock in the removal of
-  `AsmFragmentSequencePlan`, `toTemplate()`, and direct template construction
-  outside `AsmFragmentSolutionLowerer`.
+**Status:** Open.
 
-Removed code (deleted, not merely deprecated):
+**Now:** migration moves scripted generator interiors to
+AST-built `FragmentGoal` + producer-table / A* realization + one standard
+lowering API.
 
-- `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSequencePlan.java`
-- the `AsmFragmentSequencePlan.toTemplate()` lowering path
-- the dead `AsmFragmentSequencePlan.withScratch(...)` helper
+**Next:**
 
-Removed legacy patterns from live synthesis code:
-
-- every synthesis-package `new AsmFragmentTemplate(...)` outside
-  `AsmFragmentSolutionLowerer`
-- every synthesis-package `.toTemplate(...)` call
-- every synthesis-package reference to `AsmFragmentSequencePlan`
-
-This is an intentional simplification step: Stage 7 does **not** yet convert all
-generators into goal builders — that is Stage 8 — but it does remove the old
-"mini-coordinator per generator" pattern. The remaining generators may still
-return `AsmFragmentTemplate`, but they now do so only by delegating final
-construction to the central lowerer instead of assembling templates directly.
-
-**Stage 7 executed action plan:**
-
-- [x] **Create `AsmFragmentSolutionLowerer` as the central coordinator.**
-      Signature family implemented for `FragmentSolution`, `MicroOps`, and
-      already-built ASM body strings, with `ScratchLayout` + CPU lowering
-      centralized in one place.
-
-- [x] **Delete the legacy `AsmFragmentSequencePlan` boundary.**
-      `AsmFragmentSequencePlan.java`, its `toTemplate()` path, and the dead
-      `withScratch(...)` helper were removed.
-
-- [x] **Rewire former sequence-plan consumers to the central lowerer.**
-      `AsmFragmentAssignmentGenerator`, `AsmFragmentConditionalJumpGenerator`,
-      `AsmFragmentIndexedDerefAssignmentGenerator`,
-      `AsmFragmentIndexedDerefCopyGenerator`,
-      `AsmFragmentIndexedDerefLoadGenerator`,
-      `AsmFragmentMultiByteAssignmentGenerator`, and
-      `AsmFragmentTableGenerator` now call
-      `AsmFragmentSolutionLowerer.lower(...)` directly.
-
-- [x] **Convert indexed/deref plan producers from `AsmFragmentSequencePlan` to `MicroOps`.**
-      `AsmFragmentIndexedDerefOps` no longer returns a fake coordinator type; it
-      now returns `MicroOps` directly for the legacy non-graph paths that still
-      exist.
-
-- [x] **Centralize synthesis-package template construction.**
-      All synthesis-package `new AsmFragmentTemplate(...)` sites now route through
-      `AsmFragmentSolutionLowerer.template(...)`, including
-      `AsmFragmentTemplateSynthesisRuleRegex`.
-
-- [x] **Remove duplicated graph-result lowering logic.**
-      `AsmFragmentGraphDirectGoals.solveGoalToAsm()` now lowers through the
-      central coordinator instead of duplicating scratch-layout + CPU-lowering
-      mechanics inline.
-
-- [x] **Add `TestNoTemplateLeaks`.**
-      The architectural guard asserts there are no synthesis-package
-      `AsmFragmentSequencePlan` references, `.toTemplate()` calls, or direct
-      `new AsmFragmentTemplate(...)` sites outside `AsmFragmentSolutionLowerer`.
-
-- [x] **Validate the refactor.**
-      The Stage 7 refactor was compiled and the focused graph / fragment
-      regression suite was run green.
-
-- [x] **Rewire `AsmFragmentTemplateSynthesizer` behind a single coordinator seam.**
-      `AsmFragmentTemplateSynthesizer` is now only the public façade. Its entry
-      points all delegate through `AsmFragmentGenerationCoordinator`, which owns
-      the canonical `parse → generate` hand-off and keeps that wiring out of the
-      façade. The remaining generator-by-generator `goal → solve → lower`
-      migration still lives below that seam and continues in Stage 8.
-
-
-### Stage 8 — Generator visitor migration (one shape per turn)
-
-**Goal:** convert every `AsmFragment*Generator` from
-template-emitting to `FragmentGoal`-building. Each sub-stage is one
-generator class to keep diffs reviewable.
-
-**Stage-8 principle:** a generator is not done when it merely routes its final
-body through `AsmFragmentSolutionLowerer`. It is done only when each signature
-shape is expressed as a `FragmentGoal`, the solve emits only the necessary edge
-ingredients for that goal, and the resulting path remains explainable in terms
-of `FragmentGoal` → emitted `FragmentEdge`s → chosen `FragmentSolution`.
-
-**Current scan note (2026-05-21):** after Stage 7, the stale work is no longer
-"remove direct `new AsmFragmentTemplate(...)` construction" or remove
-`AsmFragmentSequencePlan`; that cleanup is already done. Stage 8 is now about
-eliminating the remaining `AsmFragmentSolutionLowerer.template/lower(...)`
-escape hatches, prep-body/tail-body stitching, and `MicroOps` helper families
-that still bypass the selective goal-driven solve.
-
-- [ ] 8a. `AsmFragmentByteAssignmentGenerator.generateBinary/Unary/Simple/
-      ByteUnaryAssignment/ByteShiftAssignment/CompareBoolAssignment` →
-      goal builders.
-      **Current status (scan 2026-05-21):**
-      `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentByteAssignmentGenerator.java`
-      no longer contains the earlier helper fossils `toHybridTemplate()`,
-      `buildComputedIndexedLoadOps()`, `buildOuterIndexValueOps()`,
-      `buildNestedQDerefConstPointerOps()`, or
-      `buildNestedQDerefConstLoadOps()`. However, it still assembles hybrid
-      prep-body/tail-body results through `solveTrivialRegisterPrep(...)`,
-      `lowerHybridTailBody(...)`, `combineHybridBody(...)`, and multiple
-      `AsmFragmentSolutionLowerer.template(...)` exits. Stage 8a is only done
-      when those routes become single `FragmentGoal` solves whose candidate
-      edges are emitted selectively from the goal.
-      **Progress (2026-05-21):** the former unsigned nested-indexed `PLUS`
-      helper slice no longer lives in the byte-assignment generator; the two
-      `pbuz*_derefidx_*_plus_pbuz*_derefidx_(...)` shapes now solve through
-      typed graph macro-edges instead of the old hybrid fallback block.
-      The same is now true for the previously scripted nested `BAND` / `BXOR`
-      shapes backed by computed-index and nested-`q` deref helpers. The
-      remaining computed-index `BOR` helper slice was also removed; its
-      accumulator/zeropage/double-computed forms now solve through graph-side
-      macro-edges instead of a byte-generator fallback.
-- [ ] 8b. `AsmFragmentMultiByteAssignmentGenerator` → goal builder using
-      `WordValue`/`ByteOf`.
-      **Current status (scan 2026-05-21):**
-      `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`
-      no longer has its own local `MicroOps` helper family, but it still exits
-      through `AsmFragmentSolutionLowerer.template/lower(...)` instead of
-      building goals. Anchored coordinators/helpers still to migrate:
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        function `generateMultiByteAssignment()`
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        function `generateMultiByteAluAssignment()`
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        function `generateMultiByteShiftAssignment()`
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        function `generateMultiByteIncDecAssignment()`
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        function `generateMultiByteWidenCast()`
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        function `buildWideLoadTemplate()`
-      - source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java`,
-        functions `buildWideStoreTemplate(AsmFragmentSemanticAccess, int, AsmFragmentGeneratorLocation, String, int, String, TargetCpu)`
-        and `buildWideStoreTemplate(AsmFragmentSemanticAccess, int, AsmFragmentSemanticAccess, int, String, TargetCpu)`
-      Stage 8b therefore still needs both the string-template paths and the
-      `lower(sigName, ops.build(), ...)` wide load/store helpers replaced by
-      `WordValue`/`ByteOf`/multi-byte assign goals.
-- [ ] 8c. `AsmFragmentConditionalJumpGenerator` → goal builder using
-      `CompareResult` + `BranchTaken`.
-      **Current status (scan 2026-05-21):** the conditional-jump coordinator
-      still returns via `AsmFragmentSolutionLowerer.lower/template(...)`, and
-      the compare helper fossil layer now lives directly in
-      `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentConditionalJumpGenerator.java`,
-      including `generateByteCompareBodyViaOps()`,
-      `buildByteCompareSequence()`, `buildUnsignedCompareSequence()`,
-      `buildSignedCompareSequence()`, and `generateByteVsWordCompare()`. The
-      remaining work is to replace those scripted compare/branch bodies with
-      pure `CompareResult` / `BranchTaken` goal solves so the emitted edges stay
-      selective and explainable.
-- [ ] 8d. `AsmFragmentIndexedDerefAssignmentGenerator` /
-      `IndexedDerefCopyGenerator` / `IndexedDerefLoadGenerator` /
-      `IndexedDerefOps` → goal builders using nested `IndexedLoad`.
-      **Current status (scan 2026-05-21):** several obsolete nested-`q` helper
-      plans were deleted in earlier Stage-8d slices, but the migration is **not
-      complete**. Current scan still finds a parallel indexed/deref seam made of:
-      - direct `AsmFragmentSolutionLowerer.template/lower(...)` exits in
-        `AsmFragmentIndexedDerefAssignmentGenerator`,
-        `AsmFragmentIndexedDerefLoadGenerator`, and
-        `AsmFragmentIndexedDerefCopyGenerator`
-      - prep-goal solving through `AsmFragmentGraphDirectGoals.solveGoalToAsm(...)`
-        followed by hand-built tail bodies
-      - a remaining `MicroOps` helper family in
-        `AsmFragmentIndexedDerefOps` (`buildLoadToAOps*`, `buildStoreFromAOps*`,
-        `buildIndexedDerefInPlaceIncDecPlan()`, `buildIndexedDerefUnaryPlan()`,
-        `buildIndexedDerefRmwPlan()`, `buildIndexedDerefBinaryNonRmwPlan()`,
-        `buildLoadToAOpsWithByteOffset(...)`, etc.)
-      Stage 8d is only done when indexed/deref shapes are described entirely as
-      nested `IndexedLoad` / store goals and the emitted edges are those
-      demanded by those goals alone.
-      **Historical note:** earlier Stage-8d slices removed several nested-`q`
-      compatibility helpers, repaired structural pointer-goal modelling, and
-      kept the indexed regression slices green. The open seams listed above are
-      the remaining work that still blocks Stage 8d from closure.
-- [ ] 8e. `AsmFragmentTableGenerator` — delete every `build*Sequence`
-      helper (~16 current `MicroOps` helpers) including
-      `scratchTransferSequence`, `buildLoadToAOps`,
-      `buildLoadSemanticExprToAOps`. Their callers build `FragmentGoal`s
-      instead.
-      **Current status (scan 2026-05-21):** earlier Stage-8e work removed the
-      byte-assign helper fossil layer, but the table generator still contains a
-      scripted helper inventory. Current grep still finds:
-      - `buildByteAluSequence(AsmFragmentGeneratorAluOp, AsmFragmentGeneratorLocation, String, String)`
-        and `buildByteAluSequence(AsmFragmentGeneratorAluOp, AsmFragmentSemanticAccess)`
-      - `buildMultiByteCompareSequence()`, `buildMultiByteEqNeqSeq()`, and
-        `buildMultiByteOrderedSeq()`
-      - `buildLoadSemanticExprToAOps(AsmFragmentSemanticExpr)`
-      - callsites that still depend on `AsmFragmentIndexedDerefOps.buildLoadToAOps*`
-      Current scan also still finds class-level
-      `AsmFragmentSolutionLowerer.template/lower(...)` exits in
-      `generateByteAluAssignment()`, `generateMultiByteCompareJump()`, and other
-      graph-body / string-body branches. Those paths must become direct goal
-      construction so the solve emits only the needed ingredients.
-      The `buildMultiByte*` families map
-      directly onto macro-edge inventory entries in `[FRAG-PRODUCERS]`
-      (`CompareResult` / `BranchTaken` producers and the multi-byte
-      equality short-circuit macro-edge). No new `ValueSlot` variants
-      are needed; the producers already exist or are listed in the
-      macro-edge inventory.
-- [x] 8f. `AsmFragmentSequencePatterns.buildAConflictNonCommutativeSequence`,
-      `AsmFragmentIndexedDerefOps.buildNestedQPointerPrep` — delete;
-      composition through nested `IndexedLoad` + the 2-byte pointer
-      stage macro-edge replaces them.
-      **Executed in the first Stage-8f turn (2026-05-19):**
-      - Source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSequencePatterns.java`,
-        function `buildAConflictNonCommutativeSequence()`, was deleted after
-        its two call sites in
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTableGenerator.java`,
-        function `generateByteAluAssignment()`, were inlined.
-      - Source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentEdgeProvider.java`,
-        function `buildAluSequence()`, was inlined at its four `FragmentEdge`
-        construction sites and deleted.
-      **Executed in the second Stage-8f turn (2026-05-19):**
-      - The nested-`q` byte load/store shapes now rely on their existing
-        graph-goal routes in source files
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefAssignmentGenerator.java`
-        (`tryGenerateNestedQByteStoreViaGraph()`) and
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefLoadGenerator.java`
-        (`tryGenerateNestedQByteLoadViaGraph()`).
-      - The legacy fallback helpers were deleted from
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefOps.java`:
-        `buildNestedQPointerPrep()`, `tryBuildNestedQByteStorePlan()`, and
-        `tryBuildNestedQByteLoadPlan()`.
-      - Source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefAssignmentGenerator.java`,
-        function `tryGenerateNestedQByteStoreViaGraph()`, no longer rejects
-        `rValue == A`, so the canonical graph solve now handles the old
-        stack-preserve-A store case directly instead of bouncing through a
-        legacy `MicroOps` plan path.
-      - Source file
-        `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGraphDirectGoals.java`,
-        constant `SOLVER_SCRATCH_PTR_0`, is now the pointer-slot target used by
-        `AsmFragmentIndexedDerefAssignmentGenerator.tryGenerateNestedQByteStoreViaGraph()`,
-        removing the hidden dependency on `LegacyScratchSlots.PTR_0`.
-      **Status:** complete for the original Stage-8f helper list. Any remaining
-      `AsmFragmentSequencePatterns` / indexed-deref fossil cleanup is tracked in
-      Stages 8d and 10.
-- [x] 8g. `AsmFragmentAssignmentGenerator.visit*` — keep as the
-      goal-builder visitor; remove all `AsmFragmentTemplate` returns.
-      **Completed in the structural Stage-8g slice (2026-05-20):**
-      `AsmFragmentAssignmentGenerator` now returns `AssignmentRoute` rather than
-      `AsmFragmentTemplate`, and `AsmFragmentTableGenerator.generateAssignment()`
-      executes that structural route instead of relying on a
-      template-returning visitor contract.
-- [ ] **Per-sub-stage exit criterion:** the affected `TestFragments`
-      shapes pass; the shape is described as a `FragmentGoal`; no scripted
-      helper remains for that shape; and the solve can explain the emitted edge
-      ingredients that were actually considered.
-
-#### Stage 8 cross-file source compliance audit (2026-05-21)
-
-The following audit records how the currently-live source files align with the
-architecture described in `[FRAG-PURPOSE]`, `[FRAG-PRINCIPLE]`, and the
-"removed / folded away" inventory at the top of this document.
-
-**Validation scope note:** this audit is based on direct source inspection of the
-listed files plus focused diagnostics. An editor-side bulk diagnostics request
-over the full list hit an internal range/offset failure once the two `.bak`
-files under `synthesis/` were included, so the table below is a **source-scan
-compliance record**, not a claim that every listed file was batch-compiled in
-one editor request. The `.java` files scanned were structurally intact; the
-presence of backup files under `src/main/java/` remains an explicit Stage 10
-cleanup item.
-
-**Overall result:** the codebase is still in a **mid-migration** state. The
-public façade and central lowerer now match Stage 7 well, but the generator
-interior still contains multiple scripted / compatibility seams that conflict
-with the pure goal-driven A* model:
-
-- **Best-aligned current seams:** `AsmFragmentGenerationCoordinator`,
-  `AsmFragmentSolutionLowerer`, `AsmFragmentTemplateSynthesizer`.
-- **Primary Stage-8 debt:** `AsmFragmentTableGenerator`,
-  `AsmFragmentByteAssignmentGenerator`,
-  `AsmFragmentConditionalJumpGenerator`,
-  `AsmFragmentMultiByteAssignmentGenerator`, and the indexed/deref generator
-  family still return through `AsmFragmentSolutionLowerer.template/lower(...)`
-  after local scripted prep/tail logic instead of expressing the whole shape as
-  one explainable `FragmentGoal` solve.
-- **Explicit Stage-9 / Stage-10 fossils still present in code:**
-  `AsmFragmentTemplateSynthesisRule*`, `AsmFragmentGraphDirectGoals`,
+- **8a / AST-first goal building.** Replace remaining visitor / generator route
+  objects that still end in scripted template or `MicroOps` emission.
+- **8b / byte + multi-byte assignment migration.** Move
+  `AsmFragmentByteAssignmentGenerator` and
+  `AsmFragmentMultiByteAssignmentGenerator` to direct `FragmentGoal` solves
+  using `Binding` / `ByteOf` / `WordValue`; do not retain fallback/helper routes
+  for uncovered cases.
+- **8c / compare + branch migration.** Move
+  `AsmFragmentConditionalJumpGenerator` to `CompareResult` + `BranchTaken`
+  goals only.
+- **8d / indexed-deref migration.** Move
+  `AsmFragmentIndexedDerefAssignmentGenerator`,
+  `AsmFragmentIndexedDerefCopyGenerator`,
+  `AsmFragmentIndexedDerefLoadGenerator`, and `AsmFragmentIndexedDerefOps` to
+  nested `IndexedLoad` / store goals.
+- **8f / static-helper retirement.** Reduce
+  `AsmFragmentIndexedDerefOps`, `AsmFragmentSequencePatterns`,
+  `AsmFragmentGraphDirectGoals`, and large helper clusters in
+  `AsmFragmentTableGenerator` by moving problem-class logic into goal builders,
+  producers, and a small set of operator objects.
+- **8g / compatibility-layer retirement.** Delete compatibility types once
+  callers are migrated: `AsmFragmentGraphDirectGoals`,
   `AsmFragmentSequencePatterns`, `AsmFragmentGeneratorLocation`,
   `AsmFragmentGeneratorAluOp`, `AsmFragmentSemanticAccess`,
-  `AsmFragmentSemanticExpr`, `AsmFragmentSemanticExprResolver`,
-  `LegacyScratchSlots`, and `.bak` files under `synthesis/`.
+  `AsmFragmentSemanticExpr`, `AsmFragmentSemanticExprResolver`, and
+  `LegacyScratchSlots`.
 
-**Executed cleanup slice (2026-05-21):** the temporary computed-index `BOR`
-graph support no longer has its own separate edge-provider entry point. The
-former `emitNestedIndexedBorMacroProducers(...)` call site in
-`FragmentEdgeProvider` was folded into the shared
-`emitNestedIndexedAluMacroProducers(...)` dispatch, the redundant
-`saveAccumulatorFirst` helper parameter in `ValueProducerTable` was removed,
-and a focused producer-table regression test now locks in the accumulator+
-computed-index `BOR` shape through the shared nested-ALU producer seam. Solver
-stability for the nested-`q` logical shapes was then revalidated with the
-existing specialized heuristic split plus a slightly tighter still-admissible
-lower bound for those nested-`q` logical forms.
-
-**Executed cleanup slice (2026-05-21, indexed/deref loads):**
-`AsmFragmentIndexedDerefLoadGenerator` no longer keeps a separate
-`tryGenerateNestedQByteLoadViaGraph(...)` branch for the plain
-`A = _deref_(_deref_q*)` load shape. That shape now falls through the shared
-structural `tryGenerateNestedPointerByteLoadViaGraph(...)` goal builder, which
-already models nested pointer loads as a `WordValue` + `IndexedLoad` solve.
-The remaining bespoke nested-`q` load helpers stay only for the still-unsolved
-indexed variants (`(_deref_q*)[y]` and `(q*[y])[idx]`), making the active
-hardcoding boundary narrower and better aligned with the Stage-8 cleanup goal.
-
-**Executed cleanup slice (2026-05-21, indexed/deref stores):**
-`AsmFragmentIndexedDerefAssignmentGenerator` no longer keeps a separate
-`tryGenerateNestedPointerByteStoreViaGraph(...)` branch in front of the shared
-structural indirect-store path. Nested indirect stores now fall through the
-existing `tryGenerateStructuralIndirectStoreViaGraph(...)` goal builder, which
-already models the pointer as typed `pointerWordValue(...)` plus indexed store
-goal structure. The still-specialized nested-`q` / computed-index store shapes
-remain, but one duplicate helper seam is gone and the store path owns fewer
-generator-local distinctions.
-
-**Executed cleanup slice (2026-05-21, unary goal mapping):** the indexed/deref
-helper `AsmFragmentIndexedGoalExprs.byteValueSlot(...)` no longer owns its own
-copy of unary byte-expression decoding for `pos`, `inc`, `dec`, `bnot`, `neg`,
-and byte-cast shapes. That AST → `ValueSlot` logic now lives centrally in
-`FragmentGoal.valueSlotFromExpr(...)`, and `AsmFragmentIndexedGoalExprs`
-delegates to the shared structural goal mapper instead of keeping a parallel
-operator table. This reduces one more Stage-8 compatibility seam between the
-indexed/deref helpers and the main graph goal vocabulary.
-
-##### Principle-level findings
-
-| Principle | What the current scan found | Action |
-|---|---|---|
-| **Solved, not scripted** | Graph-first solving is active, but many generators still assemble local prep/tail bodies or direct `MicroOps` plans before lowering. | Continue Stage 8 by moving pattern ownership into `FragmentGoal` builders + producer-table / macro-edge rules. |
-| **Selective, not exhaustive** | Several `tryGenerate*...()` ladders still act as manual pattern enumerators, especially for byte ALU, conditional jumps, and indexed/deref shapes. | Replace top-level special-case towers with typed goal normalization and producer-driven emission. |
-| **One central machine vocabulary** | `MicroOp` / `Addr` / `ValueSlot` are live, but a parallel vocabulary still exists through `AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp`, and the semantic-access compatibility layer. | Retire those compatibility types once callers migrate to direct goal/value modelling. |
-| **Centralized final lowering** | Stage 7 succeeded structurally: direct template construction is centralized in `AsmFragmentSolutionLowerer`. However, many generators still return templates instead of solved goals/solutions. | Treat remaining `AsmFragmentSolutionLowerer.template/lower(...)` exits in generators as Stage-8 migration debt, not finished architecture. |
-
-##### Source-by-source compliance table
-
-Status legend: **Complies** = matches current architecture; **Partial** = useful
-seam but still transitional; **Conflicts** = active architecture debt;
-**Remove** = explicit fossil / cleanup target.
-
-| Source file(s) | Status | Compliance finding | Action / stage |
-|---|---|---|---|
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGenerationCoordinator.java` | **Partial** | Good Stage-7 seam: centralizes `parse → generate`, but still delegates into legacy-heavy `AsmFragmentTableGenerator`. | Keep seam; later retarget coordinator to pure goal-builder / solver pipeline. Stage 8/13. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSolutionLowerer.java` | **Complies** | Matches `[FRAG-PRINCIPLE]` rule 4 best: the only synthesis-package class that constructs `AsmFragmentTemplate`. | Keep as the canonical lowering boundary; do not add new non-coordinator lowering paths. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java` | **Partial** | Public façade now matches `[FRAG-SCOPE]`, but still carries compatibility graph/usage APIs around the migrated core. | Keep façade; continue decoupling from legacy synthesis-graph semantics. Stages 9/13. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentAssignmentGenerator.java` | **Partial** | Structural Stage-8g progress is real (`AssignmentRoute`), but downstream routes still end in template-returning generator code. | Keep visitor seam; finish migrating its routes to goal builders. Stage 8a/8b/8d. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentByteAssignmentGenerator.java` | **Conflicts** | Still mixes graph solves, direct compare bodies, hybrid prep/tail stitching, and multiple template exits. | Continue Stage 8a until each byte shape is one direct `FragmentGoal` solve. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentConditionalJumpGenerator.java` | **Conflicts** | Still contains scripted compare/branch helper families and graph-direct special cases instead of pure `CompareResult` / `BranchTaken` goals. | Finish Stage 8c by deleting compare sequence helpers and expressing all jumps as goals. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentMultiByteAssignmentGenerator.java` | **Conflicts** | Still returns templates from generator functions and contains staged multi-byte helper logic rather than pure `WordValue` / `ByteOf` goals. | Finish Stage 8b. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefAssignmentGenerator.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefCopyGenerator.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefLoadGenerator.java` | **Conflicts** | Migration slices removed some fossils, but the family still relies on direct lowerer exits, prep-goal solving through `AsmFragmentGraphDirectGoals`, and scripted indexed/deref plan assembly. | Finish Stage 8d by expressing indexed/deref shapes entirely as nested `IndexedLoad` / store goals. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefOps.java` | **Conflicts** | Large legacy `MicroOps` helper family still active. This is explicitly a compatibility seam, not the target architecture. | Shrink aggressively during Stage 8d; delete in Stage 10 once remaining callsites are migrated. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedGoalExprs.java` | **Partial** | By role, this is aligned with AST → typed-goal conversion; it is one of the more target-shaped helpers in the indexed/deref area. | Keep if it stays pure goal/value modelling; do not let it grow template or sequence responsibilities. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTableGenerator.java` | **Conflicts** | Still the main scripted helper hub and transition dispatcher; contains remaining `build*Sequence`-style families and many class-level template/lower exits. | Highest-priority Stage-8e shrink target; long-term reduce to a temporary dispatch shell or delete. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGeneratorCompareBranch.java` | **Partial** | Transitional enum/helper mapping compare operators to branch families; still part of the pre-goal compatibility layer. | Replace gradually with direct `CompareResult` / `BranchTaken` modelling. Stage 8c/10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGeneratorMultiByteType.java` | **Partial** | Pure width/type classification remains useful and does not itself violate the architecture. | Keep while purely classificatory; prevent it from accumulating generation logic. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGeneratorMultiByteIncDec.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGeneratorMultiByteShift.java` | **Conflicts** | By role these are staged helper families for patterns that `[FRAG-PRODUCERS]` expects A* / macro-edge composition to own. | Migrate their surviving logic into producers / macro-edge inventory, then delete. Stage 8b/10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGraphDirectGoals.java` | **Remove** | Explicitly listed near the top of this document as folded away into `FragmentGoal`; the remaining class is a compatibility bridge. | Delete after callers switch to direct goal construction. Stage 10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGeneratorLocation.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentGeneratorAluOp.java` | **Remove** | Both are explicitly listed as folded into typed `Addr` / `MicroOps` / `FragmentGoal`; their continued use keeps a parallel vocabulary alive. | Retire after Stage-8 caller migration. Stage 10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentOperandResolver.java` | **Partial** | Better than raw `instanceof` chains, but still routes through the retired semantic-access compatibility layer. | Replace with direct AST → `ValueSlot` / `FragmentGoal` builders as Stage 8 closes. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSemanticAccess.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSemanticExpr.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSemanticExprResolver.java` | **Remove** | The document explicitly says operand decoding is not a separate layer anymore; these survive only as migration scaffolding. | Delete once remaining callsites move to direct goal-building visitors. Stage 10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSequencePatterns.java` | **Remove** | Explicitly named in the removed/folded-away inventory; still carries shared scripted motifs and scratch-preserve patterns. | Continue Stage-8 fossil deletion; remove completely in Stage 10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSynthesis.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSynthesisOption.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSynthesisResult.java` | **Partial** | Compatibility wrappers around the façade and usage tooling; not core architecture, but still part of the public integration seam. | Keep temporarily; avoid letting them dictate backend structure. Review during Stage 13. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateMasterSynthesizer.java` | **Partial** | Transitional manager around the synthesizer façade; likely still carries legacy naming / orchestration. | Audit remaining responsibilities once Stage 9 removes the regex stack. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesisRule.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesisRuleManager.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesisRuleRegex.java`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesisRuleRegexManager.java` | **Remove** | The regex/template-synthesis stack is explicitly retired by the architecture but still exists as a parallel codepath and metadata dependency. | Delete in Stage 9 and remove all downstream references (`AsmFragmentSystemHash`, `AsmFragmentTemplateUsages`, etc.). |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/LegacyScratchSlots.java` | **Remove** | Transitional typed replacement for hardcoded scratch literals, but still preserves a legacy fixed-role scratch seam outside allocator-driven graph ownership. | Delete after remaining non-graph direct paths disappear. Stage 10. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/SynthesisGraphMermaidExporter.java` | **Partial** | Diagnostic tooling is desirable, but current export target still reflects the legacy synthesis-rule graph instead of solved `FragmentSolution` paths. | Retarget during Stage 11. |
-| `src/main/java/dk/camelot64/kickc/fragment/AsmEncodingHelper.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentClobber.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstance.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstanceSpec.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstanceSpecBuilder.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentTemplate.java` | **Complies / Partial** | These outer fragment types are API/value-layer infrastructure rather than the core synthesis architecture; no direct conflict was found in the scan. | Keep; audit only if they begin to encode backend assumptions. |
-| `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentCodeGenerator.java` | **Partial** | The variation loop belongs to caller-side signature selection rather than fragment-generator fallback, but this distinction should remain documented to avoid reintroducing fallback semantics. | Keep; document that variation search is upstream choice, not generator fallback. |
-| `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentSystemHash.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentTemplateCache.java`, `src/main/java/dk/camelot64/kickc/fragment/AsmFragmentTemplateUsages.java` | **Partial** | These files are mostly cache/usage infrastructure, but some remaining references still point into the legacy regex synthesis stack. | Revisit during Stage 9 and align caching with `[FRAG-CACHE]` once the backend is fully graph-only. |
-| `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefOps.corrupted.bak`, `src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentIndexedDerefOps.java.bak` | **Remove** | Backup files under `src/main/java/` are explicit source-tree fossils and also interfere with bulk diagnostics / validation clarity. | Remove in Stage 10. |
-
-##### Ordered action summary from this audit
-
-1. **P0 / immediate architectural debt**
-   - Finish Stage 8a/8c/8d/8e migration on the active generator interior:
-     `AsmFragmentByteAssignmentGenerator`,
-     `AsmFragmentConditionalJumpGenerator`,
-     `AsmFragmentIndexedDeref*`,
-     `AsmFragmentIndexedDerefOps`, and
-     `AsmFragmentTableGenerator`.
-   - Delete the regex/template synthesis stack in Stage 9.
-   - Remove `.bak` files from `src/main/java/` in Stage 10.
-
-2. **P1 / compatibility-layer retirement**
-   - Delete `AsmFragmentGraphDirectGoals`, `AsmFragmentSequencePatterns`,
-     `AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp`,
-     `AsmFragmentSemanticAccess`, `AsmFragmentSemanticExpr`,
-     `AsmFragmentSemanticExprResolver`, and `LegacyScratchSlots` once remaining
-     callsites are gone.
-
-3. **P2 / final architecture lock-in**
-   - Retarget `SynthesisGraphMermaidExporter` to solved A* paths.
-   - Reconcile cache / usage helpers with the final graph-only backend.
-   - Keep `AsmFragmentTemplateSynthesizer` and the outer `fragment/*` API as the
-     stable public façade while removing backend fossils beneath it.
+**Exit criterion:** the affected `TestFragments` / fragment regression shapes
+pass; the shape is described as one exact `FragmentGoal`; no generator-local
+scripted helper remains for that shape; the considered and chosen
+`FragmentEdge`s are explainable; and the only final lowering step is the
+standard `FragmentSolution` → `AsmFragmentTemplate` API.
 
 ### Stage 9 — Retire the legacy regex synthesis stack
 
 **Goal:** delete the parallel template-synthesis codepath entirely.
 
-**Current scan (2026-05-21):** `AsmFragmentTemplateSynthesisRule*` and their
-manager classes still exist, and `AsmFragmentTemplateSynthesisRuleManager` is
-still referenced outside the synthesizer backend by
-`AsmFragmentSystemHash` and `AsmFragmentTemplateUsages`. Retiring the regex
-stack therefore means deleting both the backend and those remaining metadata /
-hashing dependencies.
+**Status:** Open.
 
-- [ ] Delete `AsmFragmentTemplateSynthesisRule`,
-      `AsmFragmentTemplateSynthesisRuleRegex`,
-      `AsmFragmentTemplateSynthesisRuleManager`,
-      `AsmFragmentTemplateSynthesisRuleRegexManager`.
-- [ ] Remove only their wiring from `AsmFragmentTemplateSynthesizer`.
-      The synthesizer façade itself stays: the string signature contract,
-      parsing step, cache boundary, and public lookup API remain integral to the
-      compiler; only the legacy regex/template-synthesis backend is retired.
-- [ ] **Exit criterion:** zero references to those classes; full build
-      + `mvn test` green.
+**Now:** the synthesizer façade stays, but the regex/template backend must be
+deleted.
+
+**Next:**
+
+- delete `AsmFragmentTemplateSynthesisRule`,
+  `AsmFragmentTemplateSynthesisRuleRegex`,
+  `AsmFragmentTemplateSynthesisRuleManager`, and
+  `AsmFragmentTemplateSynthesisRuleRegexManager`
+- remove their wiring from `AsmFragmentTemplateSynthesizer` while keeping the
+  public façade, parse step, and cache boundary
+
+**Exit criterion:** zero references to the regex/template synthesis classes;
+full build + `mvn test` green.
 
 ### Stage 10 — Obsolete-type sweep
 
 **Goal:** delete the fossils that the new architecture has displaced.
 
-**Current scan (2026-05-21):** `MicroOpSequence` and
-`AsmFragmentSequencePlan` are already gone, but the remaining fossil layer is
-still substantial: `AsmFragmentSequencePatterns`, `AsmFragmentGraphDirectGoals`,
-`AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp`, the `String`
-binding seam in `AsmFragmentSemanticAccess`, old `.bak` files under
-`synthesis/`, and legacy `Addr` variants such as `AbsIdxX`, `AbsIdxY`, and
-`ZpIndY` that still appear in `ValueProducerTable`, `FragmentEdgeProvider`,
-`AsmFragmentSequencePatterns`, and `AsmFragmentTableGenerator`.
+**Status:** Open.
 
-- [ ] Delete the remaining obsolete synthesis helper types:
-      `AsmFragmentSequencePatterns`, `AsmFragmentGraphDirectGoals`,
-      `AsmFragmentGeneratorLocation`,
-      `AsmFragmentGeneratorAluOp`.
-- [ ] Delete the `String binding` seam in `AsmFragmentSemanticAccess`;
-      replace by typed `Binding`.
-- [ ] Delete legacy `Addr` variants `Acc`, `AbsIdxX`, `AbsIdxY`,
-      `ZpIndY`, `ZpIndYLit`, `ImmStr`. Migrate any remaining callsite
-      to the parameterized forms.
-- [ ] Remove `.bak` / `.corrupted.bak` files under `synthesis/`.
-- [ ] **Exit criterion:** `git grep` for each deleted symbol returns
-      zero matches; build green.
+**Now:** the remaining fossil layer is compatibility debt, not architecture.
+
+**Next:**
+
+- delete `AsmFragmentSequencePatterns`, `AsmFragmentGraphDirectGoals`,
+  `AsmFragmentGeneratorLocation`, and `AsmFragmentGeneratorAluOp`
+- delete the `String binding` seam in `AsmFragmentSemanticAccess` and replace it
+  with typed `Binding`
+- delete legacy `Addr` variants `Acc`, `AbsIdxX`, `AbsIdxY`, `ZpIndY`,
+  `ZpIndYLit`, `ImmStr`, migrating any remaining callsite to the parameterized
+  forms
+- remove `.bak` / `.corrupted.bak` files under `synthesis/`
+
+**Exit criterion:** `git grep` for each deleted symbol returns zero matches;
+build green.
 
 ### Stage 11 — Per-test verbose Mermaid output
 
 **Goal:** make every generation test emit the three-part
 `signature + asm + mermaid` record described in `[FRAG-VALIDATION]`.
 
-**Current scan (2026-05-21):** `SynthesisGraphMermaidExporter` currently
-renders the legacy synthesis-rule dependency graph, not the winning
-`FragmentSolution` path described in `[FRAG-VALIDATION]`. Separately,
-`TestHandCodedCorpusReproduction` already writes rich per-case reports under
-`src/test/.target/` that include considered/chosen fragment edges and Mermaid.
-Stage 11 is therefore now about extracting a shared per-test record writer and
-retargeting Mermaid export to solved A* paths, not starting reporting from zero.
+**Status:** Open.
 
-- [ ] Implement `AsmFragmentTestRecord.write(signature, solution,
-      layout, lowered)` writing to the test logger and to a snapshot
-      file under `target/test-records/<TestClass>/<testName>.md`.
-- [ ] Implement / extend `SynthesisGraphMermaidExporter` to render a
-      `FragmentSolution` (winning path only) as a `flowchart LR` with
-      one node per `MachineState` and one edge per `FragmentEdge`,
-      labelling each edge with its `MicroOp`(s) and cost.
-- [ ] Wire `TestFragments`, `TestFragmentAStarSolver`,
-      `TestValueProducerTable`, `TestMacroEdges`,
-      `TestDominancePruning`, `TestAnySignatureProperty` to invoke the
-      record writer on every successful solve.
-- [ ] **Exit criterion:** every passing test produces a record; CI
-      collects them as build artefacts.
+**Now:** passing generation tests should emit a common
+`signature + asm + mermaid` record.
+
+**Next:**
+
+- implement `AsmFragmentTestRecord.write(signature, solution, layout, lowered)`
+- extend `SynthesisGraphMermaidExporter` to render the winning
+  `FragmentSolution` path
+- wire `TestFragments`, `TestFragmentAStarSolver`, `TestValueProducerTable`,
+  `TestMacroEdges`, `TestDominancePruning`, and `TestAnySignatureProperty` to
+  emit records on every successful solve
+
+**Exit criterion:** every passing test produces a record; CI collects them as
+build artefacts.
 
 ### Stage 12 — Hand-coded corpus subsumption (drives `[FRAG-COMPLETENESS]`)
 
 **Goal:** prove the generator subsumes every hand-written `.asm`
 fragment in the repository.
 
-**Current scan (2026-05-21):** `TestHandCodedCorpusReproduction` already
-exists and scans the fragment corpus, writes timestamped reports, records
-considered/chosen fragment edges, and includes Mermaid output. Stage 12 is no
-longer about creating the test harness; it is about using that harness to drive
-the remaining migration work to closure.
+**Status:** Open.
 
-- [x] Implement `TestHandCodedCorpusReproduction`: for each `.asm`
-      fragment file, parse its signature, run the generator, diff
-      against the file, and emit a case report with solver trace / edge detail.
-- [ ] Turn the remaining corpus failures into an explicit missing-capability
-      inventory (annotation, manifest, or equivalent) that points to the
-      missing producer rule, missing macro-edge, or remaining legacy path.
-- [ ] Iterate: each turn picks one missing-capability entry, adds the producer
-      or macro-edge that fixes it (with an invariance argument if it is a new
-      macro-edge), and removes the entry from the open inventory.
-- [ ] When every fragment in the corpus is reproduced, the checked-in
-      hand-coded files may be manually retired from their active compiler role
-      by deleting them or relocating them into a read-only oracle/corpus area
-      used solely by `TestHandCodedCorpusReproduction`. That repository-maintenance
-      step is intentionally separate from the implementation turns tracked here.
-- [ ] **Exit criterion:** every checked-in fragment file is treated as
-      oracle/test material rather than active architecture, and the runtime
-      compiler path no longer depends on the hand-coded corpus.
+**Now:** `TestHandCodedCorpusReproduction` exists; the remaining work is to turn
+corpus mismatches into explicit missing capabilities and close them one by one.
+
+**Next:**
+
+- turn remaining corpus failures into an explicit missing-capability inventory
+  pointing to the missing producer, macro-edge, or lingering non-goal-driven
+  helper that still needs deletion
+- iterate until each missing-capability entry is fixed and removed
+- once the corpus is fully reproduced, retire the checked-in hand-coded files
+  from their active compiler role and keep them only as oracle/test material
+
+**Exit criterion:** every checked-in fragment file is treated as oracle/test
+material rather than active architecture, and the runtime compiler path no
+longer depends on the hand-coded corpus.
 
 ### Stage 13 — Documentation and CI gates
 
 **Goal:** lock the architecture in.
 
-- [ ] Update `[FRAG-ACTIONLIST]` to a "Done" record listing the PRs that
-      closed each stage; remove checkboxes.
-- [ ] Add a CI gate that fails if `[FRAG-ACTIONLIST]` retains unchecked
-      items but `git diff` does not touch this file (forces the
-      checklist to stay current).
-- [ ] Add a CI gate that runs `TestNoTemplateLeaks` and
-      `TestHandCodedCorpusReproduction` on every PR.
-- [ ] **Exit criterion:** the architecture is documented, tested, and
-      cannot drift back without explicit, reviewed override.
+**Status:** Open.
+
+**Now:** the architecture needs final documentation and CI enforcement so it
+cannot silently drift back.
+
+**Next:**
+
+- update `[FRAG-ACTIONLIST]` to a final done record and remove the staged
+  checklist form when the migration closes
+- add a CI gate that fails if this action list drifts out of sync
+- add a CI gate that runs `TestNoTemplateLeaks` and
+  `TestHandCodedCorpusReproduction` on every PR
+
+**Exit criterion:** the architecture is documented, tested, and cannot drift
+back without explicit, reviewed override.
 
 ---
 

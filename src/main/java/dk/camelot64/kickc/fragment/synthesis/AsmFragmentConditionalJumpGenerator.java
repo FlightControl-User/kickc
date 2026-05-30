@@ -2,7 +2,6 @@ package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
 import dk.camelot64.kickc.fragment.microop.Addr;
-import dk.camelot64.kickc.fragment.microop.CpuTarget;
 import dk.camelot64.kickc.fragment.microop.CpuTargetRegistry;
 import dk.camelot64.kickc.fragment.microop.BranchCond;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
@@ -43,6 +42,10 @@ final class AsmFragmentConditionalJumpGenerator {
         AsmFragmentSignatureExpr leftExpr = binary.getLeft();
         AsmFragmentSignatureExpr rightExpr = binary.getRight();
 
+        AsmFragmentTemplate goalFirstByteCompare = tryGenerateGoalFirstByteCompareJump(
+                condJump, leftExpr, rightExpr, cmpBranch, targetCpu);
+        if (goalFirstByteCompare != null) return goalFirstByteCompare;
+
         // Item 4: cross-pointer mem-mem conditional jump (DEREF_MEM_Y vs DEREF_MEM_Y).
         // Left is a DerefIdx (not a Variable), so this must run before the Variable check.
         AsmFragmentTemplate crossMemMemGraph = tryGenerateCrossMemMemYCondJumpViaGraph(
@@ -57,6 +60,10 @@ final class AsmFragmentConditionalJumpGenerator {
                 condJump, leftExpr, rightExpr, cmpBranch, targetCpu);
         if (zeroMultiByteGraph != null) return zeroMultiByteGraph;
 
+        AsmFragmentTemplate derefWordCompare = tryGenerateWordDerefCompareJumpViaOps(
+                condJump, leftExpr, rightExpr, cmpBranch, targetCpu);
+        if (derefWordCompare != null) return derefWordCompare;
+
 
         // Left must be a simple variable (the test register/memory)
         if (!(leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar)) return null;
@@ -67,7 +74,10 @@ final class AsmFragmentConditionalJumpGenerator {
         boolean isUnsigned = leftName.startsWith("vbu");
 
         // Phase 5e: Multi-byte comparison - intercept before byte path
-        if (AsmFragmentGeneratorMultiByteType.isMultiByteVar(leftName)) {
+        if (AsmFragmentGeneratorMultiByteType.isAnyMultiByteVar(leftName)) {
+            AsmFragmentTemplate unsignedWordCompare = tryGenerateUnsignedDirectWordCompareJumpViaOps(
+                    condJump, leftName, cmpBranch, rightExpr, targetCpu);
+            if (unsignedWordCompare != null) return unsignedWordCompare;
             return generateMultiByteCompareJump(condJump, leftName, cmpBranch, rightExpr, targetCpu);
         }
 
@@ -77,16 +87,48 @@ final class AsmFragmentConditionalJumpGenerator {
         // EXCEPT for byte-vs-word LT/GE patterns which are handled here.
         if (rightExpr instanceof AsmFragmentSignatureExpr.Variable rightVar) {
             String rightName = rightVar.getName();
-            if (AsmFragmentGeneratorMultiByteType.isMultiByteVar(rightName)) {
+            if (AsmFragmentGeneratorMultiByteType.isAnyMultiByteVar(rightName)) {
                 // Try byte-left vs word-right comparison (LT / GE only, unsigned)
                 if (!isSigned) {
                     AsmFragmentGeneratorLocation leftLoc2 = AsmFragmentGeneratorLocation.fromSignatureVar(leftName);
                     AsmFragmentGeneratorLocation rightLoc2 = AsmFragmentGeneratorLocation.fromSignatureVar(rightName);
                     String rightBinding2 = extractBinding(rightName);
                     if (leftLoc2 != null && rightLoc2 != null && rightBinding2 != null) {
-                        String byteVsWordBody = generateByteVsWordCompare(leftLoc2, leftName, cmpBranch, rightBinding2, rightLoc2);
-                        if (byteVsWordBody != null) {
-                            return AsmFragmentSolutionLowerer.template(condJump.getName(), byteVsWordBody, targetCpu);
+                        MicroOps.Builder b = MicroOps.builder();
+                        if (rightLoc2 == AsmFragmentGeneratorLocation.MEMORY) {
+                            switch (cmpBranch) {
+                                case LT -> {
+                                    if (leftLoc2 == AsmFragmentGeneratorLocation.REG_A) {
+                                        b.add(new MicroOp.Load(RegisterId.X, Addr.absOff(rightBinding2, 1)));
+                                        b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                                        b.add(new MicroOp.Cmp(RegisterId.A, Addr.abs(rightBinding2)));
+                                        b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                                        return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+                                    }
+                                    if (leftLoc2 == AsmFragmentGeneratorLocation.MEMORY || leftLoc2 == AsmFragmentGeneratorLocation.ZEROPAGE) {
+                                        String leftBinding2 = extractBinding(leftName);
+                                        Addr leftAddr = leftLoc2 == AsmFragmentGeneratorLocation.MEMORY ? Addr.abs(leftBinding2) : Addr.zp(leftBinding2);
+                                        b.add(new MicroOp.Load(RegisterId.A, Addr.absOff(rightBinding2, 1)));
+                                        b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                                        b.add(new MicroOp.Load(RegisterId.A, leftAddr));
+                                        b.add(new MicroOp.Cmp(RegisterId.A, Addr.abs(rightBinding2)));
+                                        b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                                        return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+                                    }
+                                }
+                                case GE -> {
+                                    if (leftLoc2 == AsmFragmentGeneratorLocation.REG_A) {
+                                        b.add(new MicroOp.Cmp(RegisterId.A, Addr.abs(rightBinding2)));
+                                        b.add(new MicroOp.Branch(BranchCond.LT_U, "!+"));
+                                        b.add(new MicroOp.Load(RegisterId.A, Addr.absOff(rightBinding2, 1)));
+                                        b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                                        b.add(new MicroOp.Label("!:"));
+                                        return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+                                    }
+                                }
+                                default -> {
+                                }
+                            }
                         }
                     }
                 }
@@ -105,17 +147,61 @@ final class AsmFragmentConditionalJumpGenerator {
                 targetCpu);
         if (nestedConstIndexedCompare != null) return nestedConstIndexedCompare;
 
-        touchDirectCompareGraphPath(leftExpr, leftLoc, isSigned, cmpBranch, rightExpr, targetCpu);
+        ResourceNode directCompareGoalNode = switch (leftLoc) {
+            case REG_A -> ResourceNode.A;
+            case REG_X -> ResourceNode.X;
+            case REG_Y -> ResourceNode.Y;
+            case REG_Z -> ResourceNode.Z;
+            default -> null;
+        };
+        if (directCompareGoalNode != null) {
+            FragmentGoal prepGoal = FragmentGoal.byteAssignValue(
+                    directCompareGoalNode,
+                    null,
+                    FragmentGoal.valueSlotFromExpr(leftExpr),
+                    ResourceSetFactory.from(targetCpu.getCpu65xx()),
+                    targetCpu.getCpu65xx());
+            AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
+        } else if (leftLoc == AsmFragmentGeneratorLocation.MEMORY || leftLoc == AsmFragmentGeneratorLocation.ZEROPAGE) {
+            AsmFragmentSemanticAccess rightOperand = resolveSemanticAccess(rightExpr);
+            boolean isZero = AsmFragmentSequencePatterns.isZeroImmediate(rightOperand);
+            if (isZero
+                    && (!isSigned || cmpBranch == AsmFragmentGeneratorCompareBranch.LT)
+                    && rightOperand.location != AsmFragmentGeneratorLocation.DEREF_MEM_Y) {
+                generateByteAssignBodyViaGraph(
+                        AsmFragmentGeneratorLocation.REG_A,
+                        null,
+                        leftExpr,
+                        targetCpu,
+                        CpuTargetRegistry.of(targetCpu));
+            }
+        }
 
         // Stage M2 Phase 3: micro-op path.
         // The only CPU-specific delta in this phase is that wdc65c02 emits "bra {la1}"
         // for the unconditional-jump case (GE 0 is always true).
         // See [FRAG-MICROOP-PHASE-REWORK] Phase 3 and [FRAG-MICROOP-CPU-OPTIMS-P3].
-        String body = generateByteCompareBodyViaOps(isSigned, leftLoc, leftName,
-                cmpBranch, rightExpr, CpuTargetRegistry.of(targetCpu));
-        if (body == null) return null;
+        return generateByteCompareJump(
+                condJump.getName(),
+                isSigned,
+                leftName,
+                cmpBranch,
+                rightExpr,
+                targetCpu);
+    }
 
-        return AsmFragmentSolutionLowerer.template(condJump.getName(), body, targetCpu);
+    private static AsmFragmentTemplate tryGenerateGoalFirstByteCompareJump(
+            AsmFragmentSignature.ConditionalJump condJump,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            TargetCpu targetCpu) {
+        if (!(leftExpr instanceof AsmFragmentSignatureExpr.Variable leftVar)) return null;
+        String leftName = leftVar.getName();
+        if (leftName == null || (!leftName.startsWith("vbu") && !leftName.startsWith("vbs"))) return null;
+        AsmFragmentGeneratorLocation leftLoc = AsmFragmentGeneratorLocation.fromSignatureVar(leftName);
+        if (leftLoc == null) return null;
+        return generateByteCompareJump(condJump.getName(), leftName.startsWith("vbs"), leftName, cmpBranch, rightExpr, targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateCrossMemMemYCondJumpViaGraph(
@@ -142,7 +228,7 @@ final class AsmFragmentConditionalJumpGenerator {
                 new ValueSlot.Binding("yval"),
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
 
         MicroOps seq = MicroOps.builder()
@@ -178,7 +264,7 @@ final class AsmFragmentConditionalJumpGenerator {
                     new ValueSlot.Binding("xval"),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         } else {
             FragmentGoal prepGoal = FragmentGoal.byteAssignValuePair(
                     ResourceNode.A,
@@ -189,7 +275,7 @@ final class AsmFragmentConditionalJumpGenerator {
                     new ValueSlot.Binding("yval"),
                     ResourceSetFactory.from(targetCpu.getCpu65xx()),
                     targetCpu.getCpu65xx());
-            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+            prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         }
         if (prepBody == null || !prepBody.isEmpty()) return null;
 
@@ -204,8 +290,7 @@ final class AsmFragmentConditionalJumpGenerator {
         }
         tail.add(new MicroOp.Branch(branchCond, "{la1}"));
 
-        String tailBody = CpuTargetRegistry.of(targetCpu).lowerAll(tail.build()).toAsmBody();
-        return AsmFragmentSolutionLowerer.template(condJump.getName(), tailBody, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(condJump.getName(), tail.build(), targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateZeroNestedQIndexedPointerJumpViaGraph(
@@ -226,7 +311,7 @@ final class AsmFragmentConditionalJumpGenerator {
             return null;
         }
 
-        ValueSlot goalValue = matchNestedQIndexedPointerLoad(valueExpr);
+        ValueSlot goalValue = new IndexedDerefGoalBuilder().nestedQIndexedPointerLoad(valueExpr);
         if (goalValue == null) return null;
 
         FragmentGoal goal = FragmentGoal.byteAssignValue(
@@ -235,15 +320,15 @@ final class AsmFragmentConditionalJumpGenerator {
                 goalValue,
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(goal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = new FragmentSolveCoordinator(targetCpu).solveToAsmBody(goal);
         if (prepBody == null) return null;
 
         BranchCond branchCond = cmpBranch == AsmFragmentGeneratorCompareBranch.EQ ? BranchCond.EQ : BranchCond.NEQ;
-        String branchBody = CpuTargetRegistry.of(targetCpu)
-                .lowerAll(MicroOps.of(targetCpu.getCpu65xx(), new MicroOp.Branch(branchCond, "{la1}")))
-                .toAsmBody();
-        String body = prepBody.isEmpty() ? branchBody : prepBody + "\n" + branchBody;
-        return AsmFragmentSolutionLowerer.template(condJump.getName(), body, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(
+                condJump.getName(),
+                prepBody,
+                MicroOps.of(targetCpu.getCpu65xx(), new MicroOp.Branch(branchCond, "{la1}")),
+                targetCpu);
     }
 
     private static AsmFragmentTemplate tryGenerateZeroMultiByteCompareJumpViaGraph(
@@ -266,8 +351,8 @@ final class AsmFragmentConditionalJumpGenerator {
         if (!(valueExpr instanceof AsmFragmentSignatureExpr.Variable valueVar)) return null;
 
         String valueName = valueVar.getName();
-        AsmFragmentGeneratorMultiByteType valueType = AsmFragmentGeneratorMultiByteType.fromVarName(valueName);
-        if (valueType == null || valueType.getByteWidth() <= 1) return null;
+        Integer valueWidth = AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(valueName);
+        if (valueWidth == null || valueWidth <= 1) return null;
 
         AsmFragmentGeneratorLocation valueLoc = AsmFragmentGeneratorLocation.fromSignatureVar(valueName);
         if (valueLoc != AsmFragmentGeneratorLocation.MEMORY && valueLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
@@ -281,11 +366,11 @@ final class AsmFragmentConditionalJumpGenerator {
                 new ValueSlot.ByteOf(new ValueSlot.Binding(binding), 0),
                 ResourceSetFactory.from(targetCpu.getCpu65xx()),
                 targetCpu.getCpu65xx());
-        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
+        String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, targetCpu);
         if (prepBody == null) return null;
 
         MicroOps.Builder tail = MicroOps.builder(targetCpu.getCpu65xx());
-        for (int byteIndex = 1; byteIndex < valueType.getByteWidth(); byteIndex++) {
+        for (int byteIndex = 1; byteIndex < valueWidth; byteIndex++) {
             Addr addr = valueLoc == AsmFragmentGeneratorLocation.ZEROPAGE
                     ? Addr.zpOff(binding, byteIndex)
                     : Addr.absOff(binding, byteIndex);
@@ -295,360 +380,765 @@ final class AsmFragmentConditionalJumpGenerator {
                 cmpBranch == AsmFragmentGeneratorCompareBranch.EQ ? BranchCond.EQ : BranchCond.NEQ,
                 "{la1}"));
 
-        String tailBody = CpuTargetRegistry.of(targetCpu).lowerAll(tail.build()).toAsmBody();
-        String body = prepBody.isEmpty() ? tailBody : prepBody + "\n" + tailBody;
-        return AsmFragmentSolutionLowerer.template(condJump.getName(), body, targetCpu);
+        return AsmFragmentSolutionLowerer.lower(condJump.getName(), prepBody, tail.build(), targetCpu);
     }
 
-    private static void touchDirectCompareGraphPath(
+    private static AsmFragmentTemplate tryGenerateWordDerefCompareJumpViaOps(
+            AsmFragmentSignature.ConditionalJump condJump,
             AsmFragmentSignatureExpr leftExpr,
-            AsmFragmentGeneratorLocation leftLoc,
-            boolean isSigned,
+            AsmFragmentSignatureExpr rightExpr,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            TargetCpu targetCpu) {
+
+        if (!(leftExpr instanceof AsmFragmentSignatureExpr.DerefSimple leftDeref)) return null;
+        Integer leftWidth = derefValueWidth(leftDeref);
+        if (leftWidth == null || leftWidth != 2) return null;
+
+        AsmFragmentSemanticAccess leftAccess = resolveSemanticAccess(leftExpr);
+        if (!(leftAccess instanceof AsmFragmentDerefAccess leftDerefAccess)) return null;
+        if (leftDerefAccess.pointerLocation != AsmFragmentGeneratorLocation.ZEROPAGE
+                && leftDerefAccess.pointerLocation != AsmFragmentGeneratorLocation.MEMORY) return null;
+
+        AsmFragmentSemanticAccess rightAccess = resolveSemanticAccess(rightExpr);
+        boolean rightIsZero = isZeroExpr(rightExpr) || (rightAccess != null && rightAccess.isZeroImmediate());
+        Integer rightWidth = rightIsZero ? 1 : compareOperandWidth(rightExpr);
+        if (!rightIsZero) {
+            if (rightWidth == null || rightWidth > 2) return null;
+            if (rightAccess == null) return null;
+        }
+
+        MicroOps.Builder b = MicroOps.builder();
+        if ((cmpBranch == AsmFragmentGeneratorCompareBranch.EQ || cmpBranch == AsmFragmentGeneratorCompareBranch.NEQ)
+                && rightWidth != null
+                && rightWidth == 2
+                && rightAccess != null
+                && rightAccess.location == AsmFragmentGeneratorLocation.IDX_ZP_Y
+                && (leftDerefAccess.pointerLocation == AsmFragmentGeneratorLocation.ZEROPAGE
+                || leftDerefAccess.pointerLocation == AsmFragmentGeneratorLocation.MEMORY)) {
+            String leftBinding = leftDerefAccess.binding;
+            String rightBinding = rightAccess.binding;
+            if (leftBinding == null || rightBinding == null) return null;
+
+            b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(rightBinding)));
+            b.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
+            b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndY(leftBinding)));
+            if (cmpBranch == AsmFragmentGeneratorCompareBranch.NEQ) {
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(leftBinding)));
+                b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndY(rightBinding)));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+            } else {
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpIndY(leftBinding)));
+                b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndY(rightBinding)));
+                b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+            }
+            return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+        }
+
+        boolean preserveRightY = rightAccess != null && switch (rightAccess.location) {
+            case IDX_CONST_Y, IDX_ZP_Y, IDX_ZP_X, DEREF_ZP, DEREF_MEM, DEREF_MEM_Y -> true;
+            default -> false;
+        };
+        switch (cmpBranch) {
+            case EQ -> {
+                if (rightIsZero) {
+                    AsmFragmentIndexedDerefOps.AddrPrep pa = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.location, leftDerefAccess.binding);
+                    if (pa == null) return null;
+                    b.addAll(pa.preamble());
+                    b.add(new MicroOp.Load(RegisterId.A, pa.addr()));
+                    b.add(new MicroOp.IncReg(RegisterId.Y));
+                    b.add(new MicroOp.Ora(pa.addr()));
+                    b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                    break;
+                }
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep eqLoPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (eqLoPrep == null) return null;
+                b.addAll(eqLoPrep.preamble());
+                b.add(new MicroOp.Load(RegisterId.A, eqLoPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps eqLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                if (eqLoCmp == null) return null;
+                b.addAll(eqLoCmp);
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep eqHiPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (eqHiPrep == null) return null;
+                b.addAll(eqHiPrep.preamble());
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, eqHiPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps eqHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                if (eqHiCmp == null) return null;
+                b.addAll(eqHiCmp);
+                b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+            }
+            case NEQ -> {
+                if (rightIsZero) {
+                    AsmFragmentIndexedDerefOps.AddrPrep pa = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.location, leftDerefAccess.binding);
+                    if (pa == null) return null;
+                    b.addAll(pa.preamble());
+                    b.add(new MicroOp.Load(RegisterId.A, pa.addr()));
+                    b.add(new MicroOp.IncReg(RegisterId.Y));
+                    b.add(new MicroOp.Ora(pa.addr()));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    break;
+                }
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep neqLoPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (neqLoPrep == null) return null;
+                b.addAll(neqLoPrep.preamble());
+                b.add(new MicroOp.Load(RegisterId.A, neqLoPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps neqLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                if (neqLoCmp == null) return null;
+                b.addAll(neqLoCmp);
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep neqHiPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (neqHiPrep == null) return null;
+                b.addAll(neqHiPrep.preamble());
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, neqHiPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps neqHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                if (neqHiCmp == null) return null;
+                b.addAll(neqHiCmp);
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+            }
+            case LT -> {
+                if (rightIsZero) return null;
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep ltHiPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (ltHiPrep == null) return null;
+                b.addAll(ltHiPrep.preamble());
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, ltHiPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps ltHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                if (ltHiCmp == null) return null;
+                b.addAll(ltHiCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep ltLoPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (ltLoPrep == null) return null;
+                b.addAll(ltLoPrep.preamble());
+                b.add(new MicroOp.Load(RegisterId.A, ltLoPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps ltLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                if (ltLoCmp == null) return null;
+                b.addAll(ltLoCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+            }
+            case GE -> {
+                if (rightIsZero) return null;
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep geHiPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (geHiPrep == null) return null;
+                b.addAll(geHiPrep.preamble());
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, geHiPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps geHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                if (geHiCmp == null) return null;
+                b.addAll(geHiCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "!+"));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep geLoPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (geLoPrep == null) return null;
+                b.addAll(geLoPrep.preamble());
+                b.add(new MicroOp.Load(RegisterId.A, geLoPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps geLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                if (geLoCmp == null) return null;
+                b.addAll(geLoCmp);
+                b.add(new MicroOp.Branch(BranchCond.GE_U, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+            }
+            case GT -> {
+                if (rightIsZero) return null;
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep gtHiPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (gtHiPrep == null) return null;
+                b.addAll(gtHiPrep.preamble());
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, gtHiPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps gtHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                if (gtHiCmp == null) return null;
+                b.addAll(gtHiCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "!+"));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep gtLoPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (gtLoPrep == null) return null;
+                b.addAll(gtLoPrep.preamble());
+                b.add(new MicroOp.Load(RegisterId.A, gtLoPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps gtLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                if (gtLoCmp == null) return null;
+                b.addAll(gtLoCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "!+"));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+            }
+            case LE -> {
+                if (rightIsZero) return null;
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep leHiPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (leHiPrep == null) return null;
+                b.addAll(leHiPrep.preamble());
+                b.add(new MicroOp.IncReg(RegisterId.Y));
+                b.add(new MicroOp.Load(RegisterId.A, leHiPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps leHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                if (leHiCmp == null) return null;
+                b.addAll(leHiCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                if (preserveRightY) b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                AsmFragmentIndexedDerefOps.AddrPrep leLoPrep = AsmFragmentIndexedDerefOps.buildIndexedDerefPreambleAndAddr(leftDerefAccess.pointerLocation, leftDerefAccess.binding);
+                if (leLoPrep == null) return null;
+                b.addAll(leLoPrep.preamble());
+                b.add(new MicroOp.Load(RegisterId.A, leLoPrep.addr()));
+                if (preserveRightY) b.add(new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                MicroOps leLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                if (leLoCmp == null) return null;
+                b.addAll(leLoCmp);
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+            }
+            default -> {
+                return null;
+            }
+        }
+
+        return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+    }
+
+    private static AsmFragmentTemplate tryGenerateUnsignedDirectWordCompareJumpViaOps(
+            AsmFragmentSignature.ConditionalJump condJump,
+            String leftName,
             AsmFragmentGeneratorCompareBranch cmpBranch,
             AsmFragmentSignatureExpr rightExpr,
             TargetCpu targetCpu) {
-        ResourceNode goalNode = switch (leftLoc) {
-            case REG_A -> ResourceNode.A;
-            case REG_X -> ResourceNode.X;
-            case REG_Y -> ResourceNode.Y;
-            case REG_Z -> ResourceNode.Z;
+        AsmFragmentGeneratorMultiByteType leftType = AsmFragmentGeneratorMultiByteType.fromVarName(leftName);
+        if (leftType == null || leftType.isSigned()) return null;
+        Integer leftWidth = AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(leftName);
+        if (leftWidth == null || leftWidth != 2) return null;
+
+        AsmFragmentGeneratorLocation leftLoc = AsmFragmentGeneratorLocation.fromSignatureVar(leftName);
+        if (leftLoc != AsmFragmentGeneratorLocation.MEMORY && leftLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        String leftBinding = extractBinding(leftName);
+        if (leftBinding == null) return null;
+
+        Addr lowAddr = switch (leftLoc) {
+            case MEMORY -> Addr.absOff(leftBinding, 0);
+            case ZEROPAGE -> Addr.zpOff(leftBinding, 0);
             default -> null;
         };
-        if (goalNode != null) {
-            FragmentGoal prepGoal = FragmentGoal.byteAssignValue(
-                    goalNode,
-                    null,
-                    FragmentGoal.valueSlotFromExpr(leftExpr),
-                    ResourceSetFactory.from(targetCpu.getCpu65xx()),
-                    targetCpu.getCpu65xx());
-            String prepBody = AsmFragmentGraphDirectGoals.solveGoalToAsm(prepGoal, CpuTargetRegistry.of(targetCpu));
-            if (prepBody != null && prepBody.isEmpty()) {
-                return;
+        Addr highAddr = switch (leftLoc) {
+            case MEMORY -> Addr.absOff(leftBinding, 1);
+            case ZEROPAGE -> Addr.zpOff(leftBinding, 1);
+            default -> null;
+        };
+        if (lowAddr == null || highAddr == null) return null;
+
+        AsmFragmentSemanticAccess rightAccess = resolveSemanticAccess(rightExpr);
+        if (isZeroExpr(rightExpr) || (rightAccess != null && rightAccess.isZeroImmediate())) {
+            MicroOps.Builder b = MicroOps.builder();
+            switch (cmpBranch) {
+                case EQ -> {
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    b.add(new MicroOp.Ora(highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                }
+                case NEQ -> {
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    b.add(new MicroOp.Ora(highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                }
+                case GT -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case LE -> {
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                default -> {
+                    return null;
+                }
             }
+            return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
         }
 
-        if (leftLoc != AsmFragmentGeneratorLocation.MEMORY && leftLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return;
-        AsmFragmentSemanticAccess rightOperand = resolveSemanticAccess(rightExpr);
-        boolean isZero = rightOperand != null && AsmFragmentSequencePatterns.isZeroImmediate(rightOperand);
-        if (!isZero) return;
-        if (isSigned && cmpBranch != AsmFragmentGeneratorCompareBranch.LT) return;
-        if (rightOperand != null && rightOperand.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y) return;
-        generateByteAssignBodyViaGraph(
-                AsmFragmentGeneratorLocation.REG_A,
-                null,
-                leftExpr,
-                targetCpu,
-                CpuTargetRegistry.of(targetCpu));
-    }
+        Integer rightWidth = compareOperandWidth(rightExpr);
+        if (rightWidth == null) return null;
 
-    static String generateByteCompareBodyViaOps(
-            boolean isSigned,
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSignatureExpr rightExpr,
-            CpuTarget cpuTarget) {
-        if (rightExpr == null) return null;
-        AsmFragmentSemanticAccess rightOperand = resolveSemanticAccess(rightExpr);
-        if (rightOperand == null) return null;
-        return generateByteCompareBodyViaOps(isSigned, leftLoc, leftName, cmpBranch, rightOperand, cpuTarget);
-    }
-
-    static String generateByteCompareBodyViaOps(
-            boolean isSigned,
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSemanticAccess rightOperand,
-            CpuTarget cpuTarget) {
-        if (rightOperand == null) return null;
-
-        MicroOps seq = buildByteCompareSequence(isSigned, leftLoc, leftName, cmpBranch, rightOperand);
-        if (seq == null) return null;
-        return AsmFragmentSolutionLowerer.lowerBody(
-                seq,
-                cpuTarget,
-                AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
-    }
-
-    private static MicroOps buildByteCompareSequence(
-            boolean isSigned,
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSemanticAccess rightOperand) {
-        boolean isZero = AsmFragmentSequencePatterns.isZeroImmediate(rightOperand);
-        if (!isSigned) {
-            if (cmpBranch == AsmFragmentGeneratorCompareBranch.GE && isZero) {
-                return MicroOps.of(new MicroOp.Branch(BranchCond.JUMP, "{la1}"));
-            }
-            if (cmpBranch == AsmFragmentGeneratorCompareBranch.GT && isZero) {
-                cmpBranch = AsmFragmentGeneratorCompareBranch.NEQ;
-            }
-            if (cmpBranch == AsmFragmentGeneratorCompareBranch.LE && isZero) {
-                cmpBranch = AsmFragmentGeneratorCompareBranch.EQ;
-            }
-            return buildUnsignedCompareSequence(leftLoc, leftName, cmpBranch, rightOperand, isZero);
-        }
-        return buildSignedCompareSequence(leftLoc, leftName, cmpBranch, rightOperand, isZero);
-    }
-
-    private static MicroOps buildUnsignedCompareSequence(
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSemanticAccess rightOperand, boolean isZero) {
-
-        MicroOps.Builder b = MicroOps.builder();
-        AsmFragmentGeneratorLocation effectiveLoc = leftLoc;
-
-        boolean leftFromMemory = (leftLoc == AsmFragmentGeneratorLocation.MEMORY
-                || leftLoc == AsmFragmentGeneratorLocation.ZEROPAGE);
-        if (leftFromMemory && rightOperand.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y) {
-            if (cmpBranch != AsmFragmentGeneratorCompareBranch.EQ
-                    && cmpBranch != AsmFragmentGeneratorCompareBranch.NEQ) {
-                return null;
-            }
-            String leftBinding = extractBinding(leftName);
-            Addr leftAddr = (leftLoc == AsmFragmentGeneratorLocation.MEMORY)
-                    ? Addr.abs(leftBinding) : Addr.zp(leftBinding);
-            b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A, LegacyScratchSlots.PTR_0));
-            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
-            b.add(new MicroOp.Cmp(RegisterId.A, leftAddr));
-            BranchCond bc = (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ)
-                    ? BranchCond.EQ : BranchCond.NEQ;
-            b.add(new MicroOp.Branch(bc, "{la1}"));
-            return b.build();
-        }
-
-        if (effectiveLoc == AsmFragmentGeneratorLocation.REG_X
-                && rightOperand.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y
-                && (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ
-                || cmpBranch == AsmFragmentGeneratorCompareBranch.NEQ)) {
-            b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
-            b.add(new MicroOp.BuildZpPtrFromMem(rightOperand.binding, RegisterId.A, LegacyScratchSlots.PTR_0));
-            b.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(LegacyScratchSlots.PTR_0, RegisterId.Y)));
-            b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
-            b.add(new MicroOp.Branch(
-                    cmpBranch == AsmFragmentGeneratorCompareBranch.EQ ? BranchCond.EQ : BranchCond.NEQ,
-                    "{la1}"));
-            return b.build();
-        }
-
-        if (leftLoc == AsmFragmentGeneratorLocation.MEMORY
-                || leftLoc == AsmFragmentGeneratorLocation.ZEROPAGE) {
-            String leftBinding = extractBinding(leftName);
-            Addr memAddr = (leftLoc == AsmFragmentGeneratorLocation.MEMORY)
-                    ? Addr.abs(leftBinding) : Addr.zp(leftBinding);
-            b.add(new MicroOp.Load(RegisterId.A, memAddr));
-            effectiveLoc = AsmFragmentGeneratorLocation.REG_A;
-
-            if (isZero && (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ
-                    || cmpBranch == AsmFragmentGeneratorCompareBranch.NEQ)) {
-                BranchCond bc = (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ)
-                        ? BranchCond.EQ : BranchCond.NEQ;
-                b.add(new MicroOp.Branch(bc, "{la1}"));
-                return b.build();
-            }
-        }
-
-        if (rightOperand.location == AsmFragmentGeneratorLocation.REG_X
-                || rightOperand.location == AsmFragmentGeneratorLocation.REG_Y
-                || rightOperand.location == AsmFragmentGeneratorLocation.REG_Z
-                || rightOperand.location == AsmFragmentGeneratorLocation.REG_A) {
-            if (!AsmFragmentSequencePatterns.addStoreRegisterToScratch(b, rightOperand.location)) return null;
-            if (!AsmFragmentSequencePatterns.addCompareAgainstScratch(b, effectiveLoc)) return null;
-            return addUnsignedBranches(b, cmpBranch);
-        }
-
-        if (isIndexedDerefLocation(rightOperand.location)) {
-            if (effectiveLoc == AsmFragmentGeneratorLocation.REG_X) {
-                b.add(new MicroOp.Transfer(RegisterId.X, RegisterId.A));
-                effectiveLoc = AsmFragmentGeneratorLocation.REG_A;
-            } else if (effectiveLoc == AsmFragmentGeneratorLocation.REG_Y) {
-                b.add(new MicroOp.Transfer(RegisterId.Y, RegisterId.A));
-                effectiveLoc = AsmFragmentGeneratorLocation.REG_A;
-            }
-            if (effectiveLoc != AsmFragmentGeneratorLocation.REG_A) return null;
-
-            if (rightOperand.location == AsmFragmentGeneratorLocation.IDX_ZP_X) {
-                AsmFragmentSequencePatterns.addCopyXToYScratch(b);
-                b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndY(rightOperand.binding)));
-                return addUnsignedBranches(b, cmpBranch);
-            }
-
-            Addr addr = AsmFragmentSequencePatterns.buildCompareIndexedRightAddr(rightOperand, b);
-            if (addr == null) return null;
-            b.add(new MicroOp.Cmp(RegisterId.A, addr));
-            return addUnsignedBranches(b, cmpBranch);
-        }
-
-        RegisterId leftReg = AsmFragmentSequencePatterns.registerIdOf(effectiveLoc);
-        if (leftReg == null) return null;
-
-        Addr cmpAddr = buildCmpAddr(rightOperand);
-        if (cmpAddr == null) return null;
-
-        b.add(new MicroOp.Cmp(leftReg, cmpAddr));
-        return addUnsignedBranches(b, cmpBranch);
-    }
-
-    private static MicroOps addUnsignedBranches(
-            MicroOps.Builder b, AsmFragmentGeneratorCompareBranch cmpBranch) {
-        switch (cmpBranch) {
-            case LT:  b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}")); break;
-            case GE:  b.add(new MicroOp.Branch(BranchCond.GE_U, "{la1}")); break;
-            case EQ:  b.add(new MicroOp.Branch(BranchCond.EQ,   "{la1}")); break;
-            case NEQ: b.add(new MicroOp.Branch(BranchCond.NEQ,  "{la1}")); break;
-            case GT:
-                b.add(new MicroOp.Branch(BranchCond.EQ,   "!+"));
-                b.add(new MicroOp.Branch(BranchCond.GE_U, "{la1}"));
-                b.add(new MicroOp.Label("!:"));
-                break;
-            case LE:
-                b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
-                b.add(new MicroOp.Branch(BranchCond.EQ,   "{la1}"));
-                break;
-            default: return null;
-        }
-        return b.build();
-    }
-
-    private static MicroOps buildSignedCompareSequence(
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSemanticAccess rightOperand, boolean isZero) {
-
-        if (leftLoc == AsmFragmentGeneratorLocation.MEMORY
-                || leftLoc == AsmFragmentGeneratorLocation.ZEROPAGE) {
-            if (cmpBranch == AsmFragmentGeneratorCompareBranch.LT && isZero) {
-                String binding = extractBinding(leftName);
-                Addr memAddr = leftLoc == AsmFragmentGeneratorLocation.ZEROPAGE ? Addr.zp(binding) : Addr.abs(binding);
-                return MicroOps.builder()
-                        .add(new MicroOp.Load(RegisterId.A, memAddr))
-                        .add(new MicroOp.Branch(BranchCond.MINUS, "{la1}"))
-                        .build();
-            }
-            return null;
-        }
-
-        if (leftLoc == AsmFragmentGeneratorLocation.REG_X
-                || leftLoc == AsmFragmentGeneratorLocation.REG_Y
-                || leftLoc == AsmFragmentGeneratorLocation.REG_Z) {
-            if (!isZero) return null;
-            RegisterId reg = switch (leftLoc) {
-                case REG_X -> RegisterId.X;
-                case REG_Y -> RegisterId.Y;
-                case REG_Z -> RegisterId.Z;
-                default -> null;
-            };
-            if (reg == null) return null;
-            return buildSignedRegZeroSequence(reg, cmpBranch);
-        }
-
-        if (leftLoc == AsmFragmentGeneratorLocation.REG_A) {
-            if (isZero) {
-                return buildSignedAZeroSequence(cmpBranch);
-            }
+        if (rightWidth == 1) {
+            if (rightExpr instanceof AsmFragmentSignatureExpr.Variable rightVar && rightVar.getName().startsWith("vbs")) return null;
+            if (rightAccess == null) return null;
+            MicroOps.Builder b = MicroOps.builder();
             if (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ
-                    || cmpBranch == AsmFragmentGeneratorCompareBranch.NEQ) {
-                MicroOps.Builder sb = MicroOps.builder();
-                Addr addr = AsmFragmentSequencePatterns.buildCompareIndexedRightAddr(rightOperand, sb);
-                if (addr == null) addr = buildCmpAddr(rightOperand);
-                if (addr == null) return null;
-                BranchCond bc = (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ)
-                        ? BranchCond.EQ : BranchCond.NEQ;
-                return sb.add(new MicroOp.Cmp(RegisterId.A, addr))
-                        .add(new MicroOp.Branch(bc, "{la1}"))
-                        .build();
+                    && rightAccess.location == AsmFragmentGeneratorLocation.REG_A
+                    && rightAccess.preamble.isEmpty()) {
+                b.add(new MicroOp.Cmp(RegisterId.A, lowAddr));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                b.add(new MicroOp.Branch(BranchCond.JUMP, "{la1}"));
+                b.add(new MicroOp.Label("!:"));
+                return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
             }
-            return buildSignedANonZeroSequence(cmpBranch, rightOperand);
+
+            if (cmpBranch == AsmFragmentGeneratorCompareBranch.GT
+                    && rightAccess.location == AsmFragmentGeneratorLocation.REG_A
+                    && rightAccess.preamble.isEmpty()) {
+                b.add(new MicroOp.Load(RegisterId.Y, highAddr));
+                b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                b.add(new MicroOp.Cmp(RegisterId.A, lowAddr));
+                b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+            }
+
+            switch (cmpBranch) {
+                case EQ -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_A && rightAccess.preamble.isEmpty()) return null;
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X) {
+                        b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else if (rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+                        b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else {
+                        Addr rightAddr = buildCmpAddr(rightAccess);
+                        if (rightAddr == null) return null;
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+                    }
+                    b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case NEQ -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_A && rightAccess.preamble.isEmpty()) return null;
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X) {
+                        b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else if (rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+                        b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else {
+                        Addr rightAddr = buildCmpAddr(rightAccess);
+                        if (rightAddr == null) return null;
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+                    }
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                }
+                case LT -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_A && rightAccess.preamble.isEmpty()) return null;
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X) {
+                        b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else if (rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+                        b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else {
+                        Addr rightAddr = buildCmpAddr(rightAccess);
+                        if (rightAddr == null) return null;
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+                    }
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case GE -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_A && rightAccess.preamble.isEmpty()) return null;
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X) {
+                        b.add(new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else if (rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+                        b.add(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, new Addr.ZpScratch(LegacyScratchSlots.TMP_1)));
+                    } else {
+                        Addr rightAddr = buildCmpAddr(rightAccess);
+                        if (rightAddr == null) return null;
+                        b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+                    }
+                    b.add(new MicroOp.Branch(BranchCond.GE_U, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case GT -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    if (rightAccess.location == AsmFragmentGeneratorLocation.REG_A && rightAccess.preamble.isEmpty()) {
+                        b.add(new MicroOp.Cmp(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    } else if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X) {
+                        b.add(new MicroOp.Cmp(RegisterId.X, lowAddr));
+                        b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    } else if (rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+                        b.add(new MicroOp.Cmp(RegisterId.Y, lowAddr));
+                        b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    } else {
+                        MicroOps loadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(rightAccess, 0);
+                        if (loadOps == null) return null;
+                        b.addAll(loadOps);
+                        b.add(new MicroOp.Cmp(RegisterId.A, lowAddr));
+                        b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    }
+                }
+                default -> {
+                    return null;
+                }
+            }
+            return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
+        }
+
+        if (rightWidth == 2 && rightAccess != null) {
+            MicroOps.Builder b = MicroOps.builder();
+            switch (cmpBranch) {
+                case EQ -> {
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    MicroOps eqWordLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                    if (eqWordLoCmp == null) return null;
+                    b.addAll(eqWordLoCmp);
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    MicroOps eqWordHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                    if (eqWordHiCmp == null) return null;
+                    b.addAll(eqWordHiCmp);
+                    b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case NEQ -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    MicroOps neqWordHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                    if (neqWordHiCmp == null) return null;
+                    b.addAll(neqWordHiCmp);
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    MicroOps neqWordLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                    if (neqWordLoCmp == null) return null;
+                    b.addAll(neqWordLoCmp);
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                }
+                case LT -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    MicroOps ltWordHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                    if (ltWordHiCmp == null) return null;
+                    b.addAll(ltWordHiCmp);
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    MicroOps ltWordLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                    if (ltWordLoCmp == null) return null;
+                    b.addAll(ltWordLoCmp);
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case GE -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    MicroOps geWordHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                    if (geWordHiCmp == null) return null;
+                    b.addAll(geWordHiCmp);
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "!+"));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    MicroOps geWordLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                    if (geWordLoCmp == null) return null;
+                    b.addAll(geWordLoCmp);
+                    b.add(new MicroOp.Branch(BranchCond.GE_U, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case GT -> {
+                    MicroOps hiLoadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(rightAccess, 1);
+                    if (hiLoadOps == null) return null;
+                    b.addAll(hiLoadOps);
+                    b.add(new MicroOp.Cmp(RegisterId.A, highAddr));
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    MicroOps loLoadOps = AsmFragmentIndexedDerefOps.buildLoadToAOpsWithByteOffset(rightAccess, 0);
+                    if (loLoadOps == null) return null;
+                    b.addAll(loLoadOps);
+                    b.add(new MicroOp.Cmp(RegisterId.A, lowAddr));
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    b.add(new MicroOp.Label("!:"));
+                }
+                case LE -> {
+                    b.add(new MicroOp.Load(RegisterId.A, highAddr));
+                    MicroOps leWordHiCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 1);
+                    if (leWordHiCmp == null) return null;
+                    b.addAll(leWordHiCmp);
+                    b.add(new MicroOp.Branch(BranchCond.NEQ, "!+"));
+                    b.add(new MicroOp.Load(RegisterId.A, lowAddr));
+                    MicroOps leWordLoCmp = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+                    if (leWordLoCmp == null) return null;
+                    b.addAll(leWordLoCmp);
+                    b.add(new MicroOp.Label("!:"));
+                    b.add(new MicroOp.Branch(BranchCond.LT_U, "{la1}"));
+                    b.add(new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+                }
+                default -> {
+                    return null;
+                }
+            }
+            return AsmFragmentSolutionLowerer.lower(condJump.getName(), b.build(), targetCpu);
         }
 
         return null;
     }
 
-    private static MicroOps buildSignedRegZeroSequence(
-            RegisterId reg, AsmFragmentGeneratorCompareBranch cmpBranch) {
-        if (cmpBranch == AsmFragmentGeneratorCompareBranch.LE) {
-            return MicroOps.builder()
-                    .add(new MicroOp.Cmp(reg, Addr.imm("#1")))
-                    .add(new MicroOp.Branch(BranchCond.MINUS, "{la1}"))
-                    .build();
+    private static Integer compareOperandWidth(AsmFragmentSignatureExpr expr) {
+        if (expr instanceof AsmFragmentSignatureExpr.Number number) {
+            return Math.abs(number.getNumber().getInteger().intValue()) > 255 ? 2 : 1;
         }
-        MicroOps.Builder b = MicroOps.builder();
-        b.add(new MicroOp.Cmp(reg, Addr.imm("#0")));
-        switch (cmpBranch) {
-            case EQ:  b.add(new MicroOp.Branch(BranchCond.EQ,    "{la1}")); break;
-            case NEQ: b.add(new MicroOp.Branch(BranchCond.NEQ,   "{la1}")); break;
-            case LT:  b.add(new MicroOp.Branch(BranchCond.MINUS, "{la1}")); break;
-            case GE:  b.add(new MicroOp.Branch(BranchCond.PLUS,  "{la1}")); break;
-            default:  return null;
+        if (expr instanceof AsmFragmentSignatureExpr.Variable var) {
+            if (AsmFragmentTableGenerator.isByteVar(var.getName())) return 1;
+            return AsmFragmentGeneratorMultiByteType.getByteWidthForAnyName(var.getName());
         }
-        return b.build();
+        if (expr instanceof AsmFragmentSignatureExpr.DerefSimple deref) {
+            return derefValueWidth(deref);
+        }
+        if (expr instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx
+                && derefIdx.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar) {
+            return pointerPointeeWidth(ptrVar.getName());
+        }
+        return null;
     }
 
-    private static MicroOps buildSignedAZeroSequence(
-            AsmFragmentGeneratorCompareBranch cmpBranch) {
-        if (cmpBranch == AsmFragmentGeneratorCompareBranch.LE) {
-            return MicroOps.builder()
-                    .add(new MicroOp.Cmp(RegisterId.A, Addr.imm("#1")))
-                    .add(new MicroOp.Branch(BranchCond.MINUS, "{la1}"))
-                    .build();
-        }
-        MicroOps.Builder b = MicroOps.builder();
-        b.add(new MicroOp.Cmp(RegisterId.A, Addr.imm("#0")));
-        switch (cmpBranch) {
-            case EQ:  b.add(new MicroOp.Branch(BranchCond.EQ,    "{la1}")); break;
-            case NEQ: b.add(new MicroOp.Branch(BranchCond.NEQ,   "{la1}")); break;
-            case LT:  b.add(new MicroOp.Branch(BranchCond.MINUS, "{la1}")); break;
-            case GE:  b.add(new MicroOp.Branch(BranchCond.PLUS,  "{la1}")); break;
-            case GT:
-                b.add(new MicroOp.Branch(BranchCond.EQ,   "!+"));
-                b.add(new MicroOp.Branch(BranchCond.PLUS, "{la1}"));
-                b.add(new MicroOp.Label("!:"));
-                break;
-            default: return null;
-        }
-        return b.build();
+    private static Integer derefValueWidth(AsmFragmentSignatureExpr.DerefSimple deref) {
+        if (!(deref.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
+        return pointerPointeeWidth(ptrVar.getName());
     }
 
-    private static MicroOps buildSignedANonZeroSequence(
+    private static Integer pointerPointeeWidth(String pointerName) {
+        if (pointerName == null || pointerName.length() < 3) return null;
+        String tail = pointerName.substring(1);
+        if (tail.startsWith("vo")) return 2;
+        if (tail.startsWith("bu") || tail.startsWith("bs")) return 1;
+        if (tail.startsWith("wu") || tail.startsWith("ws")) return 2;
+        if (tail.startsWith("tu") || tail.startsWith("ts")) return 3;
+        if (tail.startsWith("du") || tail.startsWith("ds")) return 4;
+        return null;
+    }
+
+
+    static AsmFragmentTemplate generateByteCompareJump(
+            String sigName,
+            boolean isSigned,
+            String leftName,
             AsmFragmentGeneratorCompareBranch cmpBranch,
-            AsmFragmentSemanticAccess rightOperand) {
-        String signedBranch = cmpBranch.getSignedNonZeroBranch();
-        if (signedBranch == null) return null;
+            AsmFragmentSignatureExpr rightExpr,
+            TargetCpu targetCpu) {
+        if (rightExpr == null) return null;
+        AsmFragmentGeneratorLocation leftLoc = AsmFragmentGeneratorLocation.fromSignatureVar(leftName);
+        FragmentGoal goal = new JumpGoalBuilder(targetCpu)
+                .buildByteCompareJumpGoal(isSigned, new AsmFragmentSignatureExpr.Variable(leftName, null), cmpBranch, rightExpr);
+        AsmFragmentTemplate solved = goal == null ? null : new FragmentSolveCoordinator(targetCpu).solveToTemplate(sigName, goal);
+        if (solved != null) return solved;
+        return generateByteCompareJumpDirect(sigName, isSigned, leftLoc, leftName, cmpBranch, rightExpr, targetCpu);
+    }
 
-        MicroOps.Builder b = MicroOps.builder();
-        Addr sbcAddr = AsmFragmentSequencePatterns.buildCompareIndexedRightAddr(rightOperand, b);
-        if (sbcAddr == null) sbcAddr = buildCmpAddr(rightOperand);
-        if (sbcAddr == null) return null;
+    static AsmFragmentTemplate generateByteCompareJump(
+            String sigName,
+            boolean isSigned,
+            AsmFragmentGeneratorLocation leftLoc, String leftName,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSignatureExpr rightExpr,
+            TargetCpu targetCpu) {
+        if (rightExpr == null) return null;
+        FragmentGoal goal = new JumpGoalBuilder(targetCpu)
+                .buildByteCompareJumpGoal(isSigned, new AsmFragmentSignatureExpr.Variable(leftName, null), cmpBranch, rightExpr);
+        AsmFragmentTemplate solved = goal == null ? null : new FragmentSolveCoordinator(targetCpu).solveToTemplate(sigName, goal);
+        if (solved != null) return solved;
+        return generateByteCompareJumpDirect(sigName, isSigned, leftLoc, leftName, cmpBranch, rightExpr, targetCpu);
+    }
 
-        b.add(new MicroOp.Sec());
-        b.add(new MicroOp.Sbc(sbcAddr));
+    private static AsmFragmentTemplate generateByteCompareJumpDirect(
+            String sigName,
+            boolean isSigned,
+            AsmFragmentGeneratorLocation leftLoc,
+            String leftName,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSignatureExpr rightExpr,
+            TargetCpu targetCpu) {
 
-        if (cmpBranch.signedNeedsEqualityCheck()) {
-            if (cmpBranch == AsmFragmentGeneratorCompareBranch.GT) {
-                b.add(new MicroOp.Branch(BranchCond.EQ,    "!e+"));
-                b.add(new MicroOp.Branch(BranchCond.V_CLR, "!+"));
-                b.add(new MicroOp.Eor(Addr.imm("#$80")));
-                b.add(new MicroOp.Label("!:"));
-                b.add(new MicroOp.Branch(BranchCond.PLUS, "{la1}"));
-                b.add(new MicroOp.Label("!e:"));
-            } else {
-                b.add(new MicroOp.Branch(BranchCond.EQ,    "{la1}"));
-                b.add(new MicroOp.Branch(BranchCond.V_CLR, "!+"));
-                b.add(new MicroOp.Eor(Addr.imm("#$80")));
-                b.add(new MicroOp.Label("!:"));
-                b.add(new MicroOp.Branch(BranchCond.MINUS, "{la1}"));
-            }
-        } else {
-            b.add(new MicroOp.Branch(BranchCond.V_CLR, "!+"));
-            b.add(new MicroOp.Eor(Addr.imm("#$80")));
-            b.add(new MicroOp.Label("!:"));
-            if (cmpBranch == AsmFragmentGeneratorCompareBranch.LT)
-                b.add(new MicroOp.Branch(BranchCond.MINUS, "{la1}"));
-            else if (cmpBranch == AsmFragmentGeneratorCompareBranch.GE)
-                b.add(new MicroOp.Branch(BranchCond.PLUS, "{la1}"));
-            else return null;
+        if (leftLoc == null) return null;
+        AsmFragmentSemanticAccess rightAccess = resolveSemanticAccess(rightExpr);
+        if (rightAccess == null) return null;
+
+        String body = switch (leftLoc) {
+            case REG_A -> generateByteCompareBodyFromA(isSigned, cmpBranch, rightAccess, targetCpu);
+            case REG_X, REG_Y -> generateByteCompareBodyFromIndex(leftLoc, isSigned, cmpBranch, rightAccess, targetCpu);
+            case MEMORY, ZEROPAGE -> generateByteCompareBodyFromMemory(leftName, isSigned, cmpBranch, rightAccess, targetCpu);
+            default -> null;
+        };
+        return body == null ? null : AsmFragmentSolutionLowerer.template(sigName, body, targetCpu);
+    }
+
+    private static String generateByteCompareBodyFromA(
+            boolean isSigned,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSemanticAccess rightAccess,
+            TargetCpu targetCpu) {
+
+        String rightOperand = rightAccess.formatAsmOperand();
+        if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X || rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+            String store = rightAccess.location == AsmFragmentGeneratorLocation.REG_X ? "stx $ff" : "sty $ff";
+            return store + "\ncmp $ff" + branchTail(cmpBranch, false);
         }
-        return b.build();
+        if (isSigned) {
+            if (isZeroOperand(rightAccess)) {
+                return switch (cmpBranch) {
+                    case EQ -> "cmp #0\nbeq {la1}";
+                    case NEQ -> "cmp #0\nbne {la1}";
+                    case LT -> "cmp #0\nbmi {la1}";
+                    case GE -> "cmp #0\nbpl {la1}";
+                    case GT -> "cmp #0\nbeq !+\nbpl {la1}\n!:";
+                    case LE -> "cmp #1\nbmi {la1}";
+                };
+            }
+            if (rightOperand != null && (rightAccess.location == AsmFragmentGeneratorLocation.CONSTANT
+                    || rightAccess.location == AsmFragmentGeneratorLocation.MEMORY
+                    || rightAccess.location == AsmFragmentGeneratorLocation.ZEROPAGE)) {
+                return switch (cmpBranch) {
+                    case EQ -> "cmp " + rightOperand + "\nbeq {la1}";
+                    case NEQ -> "cmp " + rightOperand + "\nbne {la1}";
+                    case LT -> "sec\nsbc " + rightOperand + "\nbvc !+\neor #$80\n!:\nbmi {la1}";
+                    case GE -> "sec\nsbc " + rightOperand + "\nbvc !+\neor #$80\n!:\nbpl {la1}";
+                    case GT -> "sec\nsbc " + rightOperand + "\nbeq !e+\nbvc !+\neor #$80\n!:\nbpl {la1}\n!e:";
+                    case LE -> "sec\nsbc " + rightOperand + "\nbeq {la1}\nbvc !+\neor #$80\n!:\nbmi {la1}";
+                };
+            }
+        }
+
+        MicroOps cmpOps = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+        if (cmpOps == null) return null;
+        String cmpBody = CpuTargetRegistry.of(targetCpu).lowerAll(cmpOps).toAsmBody();
+        if (cmpBody == null) return null;
+        return cmpBody + branchTail(cmpBranch, isSigned);
+    }
+
+    private static String generateByteCompareBodyFromIndex(
+            AsmFragmentGeneratorLocation leftLoc,
+            boolean isSigned,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSemanticAccess rightAccess,
+            TargetCpu targetCpu) {
+
+        String leftTransfer = leftLoc == AsmFragmentGeneratorLocation.REG_X ? "txa" : "tya";
+        if (rightAccess.location == AsmFragmentGeneratorLocation.REG_X || rightAccess.location == AsmFragmentGeneratorLocation.REG_Y) {
+            String store = rightAccess.location == AsmFragmentGeneratorLocation.REG_X ? "stx $ff" : "sty $ff";
+            String cmp = leftLoc == AsmFragmentGeneratorLocation.REG_X ? "cpx $ff" : "cpy $ff";
+            return store + "\n" + cmp + branchTail(cmpBranch, isSigned);
+        }
+
+        if (rightAccess.location == AsmFragmentGeneratorLocation.CONSTANT
+                || rightAccess.location == AsmFragmentGeneratorLocation.MEMORY
+                || rightAccess.location == AsmFragmentGeneratorLocation.ZEROPAGE
+                || rightAccess.location == AsmFragmentGeneratorLocation.IDX_CONST_X
+                || rightAccess.location == AsmFragmentGeneratorLocation.IDX_CONST_Y
+                || rightAccess.location == AsmFragmentGeneratorLocation.IDX_ZP_X
+                || rightAccess.location == AsmFragmentGeneratorLocation.IDX_ZP_Y
+                || rightAccess.location == AsmFragmentGeneratorLocation.IDX_ZP_Z
+                || rightAccess.location == AsmFragmentGeneratorLocation.DEREF_ZP
+                || rightAccess.location == AsmFragmentGeneratorLocation.DEREF_MEM
+                || rightAccess.location == AsmFragmentGeneratorLocation.DEREF_MEM_Y) {
+            MicroOps cmpOps = AsmFragmentIndexedDerefOps.buildCmpAOpsWithByteOffset(rightAccess, 0);
+            if (cmpOps == null) return null;
+            String cmpBody = CpuTargetRegistry.of(targetCpu).lowerAll(cmpOps).toAsmBody();
+            if (cmpBody == null) return null;
+            return leftTransfer + "\n" + cmpBody + branchTail(cmpBranch, isSigned);
+        }
+
+        if (rightAccess.location == AsmFragmentGeneratorLocation.REG_A) {
+            return (leftLoc == AsmFragmentGeneratorLocation.REG_X ? "sta $ff\ncpx $ff" : "sta $ff\ncpy $ff") + branchTail(cmpBranch, isSigned);
+        }
+        return null;
+    }
+
+    private static String generateByteCompareBodyFromMemory(
+            String leftName,
+            boolean isSigned,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSemanticAccess rightAccess,
+            TargetCpu targetCpu) {
+
+        String leftBinding = extractBinding(leftName);
+        if (leftBinding == null) return null;
+        String loadLeft = "lda {" + leftBinding + "}";
+
+        if (isZeroOperand(rightAccess)) {
+            return switch (cmpBranch) {
+                case EQ -> loadLeft + "\nbeq {la1}";
+                case NEQ -> loadLeft + "\nbne {la1}";
+                case GT -> loadLeft + "\nbne {la1}";
+                case LT -> loadLeft + "\nbmi {la1}";
+                case GE -> loadLeft + "\nbpl {la1}";
+                case LE -> loadLeft + "\nbeq {la1}";
+            };
+        }
+
+        MicroOps cmpOps = AsmFragmentIndexedDerefOps.buildLoadToAOps(rightAccess);
+        if (cmpOps == null) return null;
+        String rightBody = CpuTargetRegistry.of(targetCpu).lowerAll(cmpOps).toAsmBody();
+        if (rightBody == null) return null;
+        if (cmpBranch != AsmFragmentGeneratorCompareBranch.EQ && cmpBranch != AsmFragmentGeneratorCompareBranch.NEQ) return null;
+        return rightBody + "\ncmp {" + leftBinding + "}" + (cmpBranch == AsmFragmentGeneratorCompareBranch.EQ ? "\nbeq {la1}" : "\nbne {la1}");
+    }
+
+    private static boolean isZeroOperand(AsmFragmentSemanticAccess access) {
+        return access != null && access.isZeroImmediate();
+    }
+
+    private static String branchTail(AsmFragmentGeneratorCompareBranch cmpBranch, boolean signed) {
+        return switch (cmpBranch) {
+            case EQ -> "\nbeq {la1}";
+            case NEQ -> "\nbne {la1}";
+            case LT -> signed ? "\nbmi {la1}" : "\nbcc {la1}";
+            case GE -> signed ? "\nbpl {la1}" : "\nbcs {la1}";
+            case GT -> signed ? "\nbeq !+\nbpl {la1}\n!:" : "\nbeq !+\nbcs {la1}\n!:";
+            case LE -> signed ? "\nbeq {la1}\nbmi {la1}" : "\nbcc {la1}\nbeq {la1}";
+        };
     }
 
     private static Addr buildCmpAddr(AsmFragmentSemanticAccess rightOperand) {
@@ -663,84 +1153,11 @@ final class AsmFragmentConditionalJumpGenerator {
         };
     }
 
-    static String generateByteVsWordCompare(
-            AsmFragmentGeneratorLocation leftLoc, String leftName,
-            AsmFragmentGeneratorCompareBranch cmpBranch,
-            String rightBinding, AsmFragmentGeneratorLocation rightLoc) {
-        // Only support MEMORY right operand (16-bit value in absolute memory)
-        if (rightLoc != AsmFragmentGeneratorLocation.MEMORY) return null;
-        switch (cmpBranch) {
-            case LT: {
-                // byte < word: if word.hi != 0, word > 255 -> always true; else cmp byte vs word.lo
-                if (leftLoc == AsmFragmentGeneratorLocation.REG_A) {
-                    // ldx {m}+1; bne {la1}; cmp {m}; bcc {la1}
-                    return "ldx {" + rightBinding + "}+1\nbne {la1}\ncmp {" + rightBinding + "}\nbcc {la1}";
-                }
-                if (leftLoc == AsmFragmentGeneratorLocation.MEMORY || leftLoc == AsmFragmentGeneratorLocation.ZEROPAGE) {
-                    String leftBinding = extractBinding(leftName);
-                    // lda {right}+1; bne {la1}; lda {left}; cmp {right}; bcc {la1}
-                    return "lda {" + rightBinding + "}+1\nbne {la1}\nlda {" + leftBinding + "}\ncmp {" + rightBinding + "}\nbcc {la1}";
-                }
-                return null;
-            }
-            case GE: {
-                // byte >= word: word.hi must be 0 AND byte >= word.lo
-                if (leftLoc == AsmFragmentGeneratorLocation.REG_A) {
-                    // cmp {m}; bcc !+; lda {m}+1; beq {la1}; !:
-                    return "cmp {" + rightBinding + "}\nbcc !+\nlda {" + rightBinding + "}+1\nbeq {la1}\n!:";
-                }
-                return null;
-            }
-            default:
-                return null;
-        }
-    }
 
     private static boolean isZeroExpr(AsmFragmentSignatureExpr expr) {
         return expr instanceof AsmFragmentSignatureExpr.Number number && "0".equals(number.getName());
     }
 
-    private static ValueSlot matchNestedQIndexedPointerLoad(AsmFragmentSignatureExpr expr) {
-        if (!(expr instanceof AsmFragmentSignatureExpr.DerefIdx outer)) return null;
-        if (!(outer.getPointer() instanceof AsmFragmentSignatureExpr.DerefIdx innerPtr)) return null;
-        if (!(innerPtr.getPointer() instanceof AsmFragmentSignatureExpr.Variable ptrVar)) return null;
-        if (!(innerPtr.getIndex() instanceof AsmFragmentSignatureExpr.Variable innerIdxVar)) return null;
-        if (!(outer.getIndex() instanceof AsmFragmentSignatureExpr.Variable outerIdxVar)) return null;
-
-        String ptrName = ptrVar.getName();
-        String innerIdxName = innerIdxVar.getName();
-        String outerIdxName = outerIdxVar.getName();
-        if (!ptrName.startsWith("qb")) return null;
-        if (AsmFragmentGeneratorLocation.fromSignatureVar(ptrName) != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
-        if (AsmFragmentGeneratorLocation.fromSignatureVar(innerIdxName) != AsmFragmentGeneratorLocation.REG_Y) return null;
-
-        AsmFragmentGeneratorLocation outerIdxLoc = AsmFragmentGeneratorLocation.fromSignatureVar(outerIdxName);
-        if (outerIdxLoc != AsmFragmentGeneratorLocation.MEMORY && outerIdxLoc != AsmFragmentGeneratorLocation.REG_X) return null;
-
-        String ptrBinding = extractBinding(ptrName);
-        String outerIdxBinding = extractBinding(outerIdxName);
-        if (ptrBinding == null || (outerIdxLoc == AsmFragmentGeneratorLocation.MEMORY && outerIdxBinding == null)) return null;
-
-        ValueSlot ptrWord = new ValueSlot.WordValue(
-                new ValueSlot.IndexedLoad(qPointerWord(ptrBinding), new ValueSlot.Binding("yval")),
-                new ValueSlot.IndexedLoad(
-                        qPointerWord(ptrBinding),
-                        new ValueSlot.Result(
-                                dk.camelot64.kickc.fragment.synthesis.graph.AluOp.PLUS,
-                                new ValueSlot.Binding("yval"),
-                                new ValueSlot.Const(1))));
-        ValueSlot outerIdxValue = outerIdxLoc == AsmFragmentGeneratorLocation.REG_X
-                ? new ValueSlot.Binding("xval")
-                : new ValueSlot.Binding(outerIdxBinding);
-        return new ValueSlot.IndexedLoad(ptrWord, outerIdxValue);
-    }
-
-    private static ValueSlot qPointerWord(String binding) {
-        ValueSlot base = new ValueSlot.Binding(binding);
-        return new ValueSlot.WordValue(
-                new ValueSlot.IndexedLoad(base, new ValueSlot.Const(0)),
-                new ValueSlot.IndexedLoad(base, new ValueSlot.Const(1)));
-    }
 
     private static NestedConstIndexedLoad matchNestedConstIndexedLoad(AsmFragmentSignatureExpr expr) {
         if (!(expr instanceof AsmFragmentSignatureExpr.DerefIdx outer)) return null;

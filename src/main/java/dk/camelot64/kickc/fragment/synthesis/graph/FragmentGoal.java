@@ -27,9 +27,33 @@ public final class FragmentGoal {
 
     public enum Kind {
         BYTE_ASSIGN,
+        BYTE_COMPARE_BRANCH,
         BYTE_ALU,
         BYTE_SHIFT,
-        MULTI_BYTE_ASSIGN
+        MULTI_BYTE_ASSIGN,
+        MULTI_BYTE_ALU,
+        MULTI_BYTE_SHIFT,
+        MULTI_BYTE_INC_DEC
+    }
+
+    public sealed interface GoalSpec permits MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec {
+    }
+
+    public record MultiByteAluSpec(
+            String dstBinding, boolean dstZp,
+            String leftBinding, boolean leftZp,
+            String rightBinding, boolean rightZp, boolean rightConst,
+            int width, AluOp aluOp) implements GoalSpec {
+    }
+
+    public record MultiByteShiftSpec(
+            String binding, boolean zp,
+            int width, boolean left, boolean signed) implements GoalSpec {
+    }
+
+    public record MultiByteIncDecSpec(
+            String binding, boolean zp,
+            int width, boolean increment) implements GoalSpec {
     }
 
     private final Kind kind;
@@ -39,15 +63,18 @@ public final class FragmentGoal {
     private final Map<MemKey, Boolean> bindings;
     private final ResourceSet resources;
     private final Cpu65xx cpu;
+    private final GoalSpec goalSpec;
 
     private FragmentGoal(Kind kind, MachineState startState, MachineState goalState,
-                         Map<MemKey, Boolean> bindings, ResourceSet resources, Cpu65xx cpu) {
+                         Map<MemKey, Boolean> bindings, ResourceSet resources, Cpu65xx cpu,
+                         GoalSpec goalSpec) {
         this.kind = kind;
         this.startState = startState;
         this.goalState  = goalState;
         this.bindings   = Collections.unmodifiableMap(new LinkedHashMap<>(bindings));
         this.resources  = resources;
         this.cpu        = cpu;
+        this.goalSpec   = goalSpec;
     }
 
     // ------------------------------------------------------------------
@@ -61,6 +88,11 @@ public final class FragmentGoal {
     public Map<MemKey, Boolean> bindings() { return bindings; }
     public ResourceSet resources()  { return resources; }
     public Cpu65xx cpu()            { return cpu; }
+    public GoalSpec goalSpec()      { return goalSpec; }
+
+    private static ValueSlot.Binding wideGoalPlaceholder(String prefix, String binding, int byteIndex) {
+        return new ValueSlot.Binding(prefix + ":" + binding + ":" + byteIndex);
+    }
 
     // ------------------------------------------------------------------
     // Factory: byte-assign  dst = src
@@ -116,7 +148,7 @@ public final class FragmentGoal {
         if (dstBinding != null && !dstBinding.equals(srcBinding))
             bindingMap.put(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
 
-        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
     }
 
     // ------------------------------------------------------------------
@@ -133,6 +165,19 @@ public final class FragmentGoal {
             String dstBinding, boolean dstZp, int dstWidth,
             String srcBinding, boolean srcZp, boolean srcConst, int srcWidth,
             ResourceSet resources, Cpu65xx cpu) {
+        return multiByteAssign(dstBinding, dstZp, dstWidth, srcBinding, srcZp, srcConst, 0, srcWidth, resources, cpu);
+    }
+
+    /**
+     * Creates a goal for a flat multi-byte assignment using a byte-offset slice of the source.
+     *
+     * <p>This allows structural reuse for word extraction and truncating/widening casts without
+     * reintroducing generator-local scripted copy loops.
+     */
+    public static FragmentGoal multiByteAssign(
+            String dstBinding, boolean dstZp, int dstWidth,
+            String srcBinding, boolean srcZp, boolean srcConst, int srcOffset, int srcWidth,
+            ResourceSet resources, Cpu65xx cpu) {
 
         MachineState start = MachineState.empty();
         MachineState goal = MachineState.empty();
@@ -140,7 +185,7 @@ public final class FragmentGoal {
 
         int copyWidth = Math.min(dstWidth, srcWidth);
         for (int i = 0; i < copyWidth; i++) {
-            MemKey.BindingOff srcKey = new MemKey.BindingOff(srcBinding, i);
+            MemKey.BindingOff srcKey = new MemKey.BindingOff(srcBinding, srcOffset + i);
             MemKey.BindingOff dstKey = new MemKey.BindingOff(dstBinding, i);
             // Use slotName() as the ValueSlot.Binding name so producer-table demand analysis
             // can correlate value trees back to MemKey identity without legacy string parsing.
@@ -164,7 +209,183 @@ public final class FragmentGoal {
             }
         }
 
-        return new FragmentGoal(Kind.MULTI_BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.MULTI_BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
+    }
+
+    /**
+     * Creates a multi-byte widen goal from a byte-valued source.
+     *
+     * <p>The low byte is the source value itself; higher bytes are either zero-filled or
+     * sign-extended from that same byte.
+     */
+    public static FragmentGoal multiByteWidenAssign(
+            String dstBinding, boolean dstZp, int dstWidth,
+            ValueSlot srcValue, boolean signExtend,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+        start = seedInputsForValue(start, srcValue, bindingMap);
+
+        MachineState goal = MachineState.empty();
+        goal = goal.withMem(new MemKey.BindingOff(dstBinding, 0), srcValue);
+        bindingMap.put(new MemKey.BindingOff(dstBinding, 0), dstZp);
+
+        if (dstWidth > 1) {
+            ValueSlot fillValue;
+            if (signExtend) {
+                fillValue = new ValueSlot.SignExtend(srcValue);
+            } else {
+                fillValue = new ValueSlot.Binding("0");
+                start = start.withMem(new MemKey.Binding("0"), fillValue);
+                bindingMap.put(new MemKey.Binding("0"), false);
+            }
+            for (int i = 1; i < dstWidth; i++) {
+                goal = goal.withMem(new MemKey.BindingOff(dstBinding, i), fillValue);
+                bindingMap.put(new MemKey.BindingOff(dstBinding, i), dstZp);
+            }
+        }
+
+        return new FragmentGoal(Kind.MULTI_BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
+    }
+
+    /**
+     * Creates a multi-byte widen goal from a sliced wide binding source.
+     *
+     * <p>Copied bytes are modelled as {@link ValueSlot.ByteOf} terms of the source binding and
+     * the remainder is filled by zero-extension or sign-extension from the highest copied source byte.
+     */
+    public static FragmentGoal multiByteWidenAssign(
+            String dstBinding, boolean dstZp, int dstWidth,
+            String srcBinding, boolean srcZp, boolean srcConst, int srcOffset, int srcWidth,
+            boolean signExtend,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        MachineState goal = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+
+        ValueSlot source = new ValueSlot.Binding(srcBinding);
+        start = start.withMem(new MemKey.Binding(srcBinding), source);
+        bindingMap.put(new MemKey.Binding(srcBinding), srcConst ? false : srcZp);
+
+        int copyWidth = Math.min(dstWidth, srcWidth);
+        for (int i = 0; i < srcWidth; i++) {
+            MemKey.BindingOff srcKey = new MemKey.BindingOff(srcBinding, srcOffset + i);
+            ValueSlot srcByte = new ValueSlot.ByteOf(source, srcOffset + i);
+            start = start.withMem(srcKey, srcByte);
+            bindingMap.put(srcKey, srcConst ? false : srcZp);
+            if (i < copyWidth) {
+                MemKey.BindingOff dstKey = new MemKey.BindingOff(dstBinding, i);
+                goal = goal.withMem(dstKey, srcByte);
+                bindingMap.put(dstKey, dstZp);
+            }
+        }
+
+        if (dstWidth > srcWidth) {
+            ValueSlot fillValue;
+            if (signExtend) {
+                fillValue = new ValueSlot.SignExtend(new ValueSlot.ByteOf(source, srcOffset + srcWidth - 1));
+            } else {
+                fillValue = new ValueSlot.Binding("0");
+                start = start.withMem(new MemKey.Binding("0"), fillValue);
+                bindingMap.put(new MemKey.Binding("0"), false);
+            }
+            for (int i = copyWidth; i < dstWidth; i++) {
+                MemKey.BindingOff dstKey = new MemKey.BindingOff(dstBinding, i);
+                goal = goal.withMem(dstKey, fillValue);
+                bindingMap.put(dstKey, dstZp);
+            }
+        }
+
+        return new FragmentGoal(Kind.MULTI_BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
+    }
+
+    public static FragmentGoal multiByteAlu(
+            String dstBinding, boolean dstZp,
+            String leftBinding, boolean leftZp,
+            String rightBinding, boolean rightZp, boolean rightConst,
+            int width, AluOp aluOp,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        MachineState goal = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+
+        for (int i = 0; i < width; i++) {
+            MemKey.BindingOff leftKey = new MemKey.BindingOff(leftBinding, i);
+            MemKey.BindingOff rightKey = new MemKey.BindingOff(rightBinding, i);
+            MemKey.BindingOff dstKey = new MemKey.BindingOff(dstBinding, i);
+
+            start = start.withMem(leftKey, new ValueSlot.Binding(leftKey.slotName()));
+            start = start.withMem(rightKey, new ValueSlot.Binding(rightKey.slotName()));
+            goal = goal.withMem(dstKey, wideGoalPlaceholder("mbalu", dstBinding, i));
+
+            bindingMap.put(leftKey, leftZp);
+            bindingMap.put(rightKey, rightConst ? false : rightZp);
+            bindingMap.put(dstKey, dstZp);
+        }
+
+        return new FragmentGoal(
+                Kind.MULTI_BYTE_ALU,
+                start,
+                goal,
+                bindingMap,
+                resources,
+                cpu,
+                new MultiByteAluSpec(dstBinding, dstZp, leftBinding, leftZp, rightBinding, rightZp, rightConst, width, aluOp));
+    }
+
+    public static FragmentGoal multiByteShift(
+            String binding, boolean zp, int width,
+            boolean left, boolean signed,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        MachineState goal = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+
+        for (int i = 0; i < width; i++) {
+            MemKey.BindingOff key = new MemKey.BindingOff(binding, i);
+            start = start.withMem(key, new ValueSlot.Binding(key.slotName()));
+            goal = goal.withMem(key, wideGoalPlaceholder("mbshift", binding, i));
+            bindingMap.put(key, zp);
+        }
+
+        return new FragmentGoal(
+                Kind.MULTI_BYTE_SHIFT,
+                start,
+                goal,
+                bindingMap,
+                resources,
+                cpu,
+                new MultiByteShiftSpec(binding, zp, width, left, signed));
+    }
+
+    public static FragmentGoal multiByteIncDec(
+            String binding, boolean zp, int width,
+            boolean increment,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        MachineState goal = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+
+        for (int i = 0; i < width; i++) {
+            MemKey.BindingOff key = new MemKey.BindingOff(binding, i);
+            start = start.withMem(key, new ValueSlot.Binding(key.slotName()));
+            goal = goal.withMem(key, wideGoalPlaceholder("mbincdec", binding, i));
+            bindingMap.put(key, zp);
+        }
+
+        return new FragmentGoal(
+                Kind.MULTI_BYTE_INC_DEC,
+                start,
+                goal,
+                bindingMap,
+                resources,
+                cpu,
+                new MultiByteIncDecSpec(binding, zp, width, increment));
     }
 
     // ------------------------------------------------------------------
@@ -226,7 +447,7 @@ public final class FragmentGoal {
             goal = goal.withRegister(dstNode, goalValue);
         }
 
-        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, allBindings, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, allBindings, resources, cpu, null);
     }
 
     /**
@@ -293,7 +514,7 @@ public final class FragmentGoal {
             goal = goal.withRegister(dstNode, srcValue);
         }
 
-        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
     }
 
     /**
@@ -337,7 +558,46 @@ public final class FragmentGoal {
             start = start.withMem(new MemKey.Binding("0"), new ValueSlot.Binding("0"));
         }
 
-        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
+    }
+
+    /**
+     * Creates a byte compare/branch goal represented through a structural compare term and a taken-branch goal.
+     *
+     * <p>The compare intent is carried in {@link ResourceNode#B} and the control-flow goal is carried
+     * in {@link ResourceNode#A}. This keeps conditional-jump synthesis inside the graph vocabulary
+     * without reintroducing generator-local string lowering.
+     */
+    public static FragmentGoal byteCompareBranch(
+            ValueSlot leftValue,
+            ValueSlot rightValue,
+            String compareOp,
+            boolean signed,
+            dk.camelot64.kickc.fragment.microop.BranchCond cond,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        MachineState start = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+        start = seedInputsForValue(start, leftValue, bindingMap);
+        start = seedInputsForValue(start, rightValue, bindingMap);
+
+        ValueSlot.CompareResult compareResult = new ValueSlot.CompareResult(compareOp, leftValue, rightValue, signed);
+        MachineState goal = MachineState.empty()
+                .withRegister(ResourceNode.B, compareResult)
+                .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond));
+
+        return new FragmentGoal(Kind.BYTE_COMPARE_BRANCH, start, goal, bindingMap, resources, cpu, null);
+    }
+
+    public static FragmentGoal byteCompareBranch(
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentSignatureExpr rightExpr,
+            String compareOp,
+            boolean signed,
+            dk.camelot64.kickc.fragment.microop.BranchCond cond,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        return byteCompareBranch(valueSlotFromExpr(leftExpr), valueSlotFromExpr(rightExpr), compareOp, signed, cond, resources, cpu);
     }
 
     /**
@@ -402,7 +662,7 @@ public final class FragmentGoal {
         MachineState goal = MachineState.empty()
                 .withMem(new MemKey.ScratchPtrIndexed(scratchPtrSlot, indexReg), storeEffect);
 
-        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
     }
 
     // ------------------------------------------------------------------
@@ -461,7 +721,7 @@ public final class FragmentGoal {
         if (dstBinding != null && !dstBinding.equals(srcBinding))
             bindingMap.put(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
 
-        return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu, null);
     }
 
     /**
@@ -510,7 +770,7 @@ public final class FragmentGoal {
             goal = goal.withRegister(dstNode, goalValue);
         }
 
-        return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu, null);
     }
 
     // ------------------------------------------------------------------
@@ -568,7 +828,7 @@ public final class FragmentGoal {
             start = start.withMem(new MemKey.Binding("0"), new ValueSlot.Binding("0"));
         }
 
-        return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu, null);
     }
 
     /**
@@ -623,7 +883,7 @@ public final class FragmentGoal {
             start = start.withMem(new MemKey.Binding("0"), new ValueSlot.Binding("0"));
         }
 
-        return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu);
+        return new FragmentGoal(Kind.BYTE_ALU, start, goal, bindingMap, resources, cpu, null);
     }
 
     // ------------------------------------------------------------------
@@ -664,6 +924,7 @@ public final class FragmentGoal {
                 if (var.endsWith("aa")) return new ValueSlot.Binding("aval");
                 if (var.endsWith("xx")) return new ValueSlot.Binding("xval");
                 if (var.endsWith("yy")) return new ValueSlot.Binding("yval");
+                if (var.endsWith("zz")) return new ValueSlot.Binding("zval");
                 Matcher m = BINDING_SUFFIX.matcher(var);
                 if (m.matches()) return new ValueSlot.Binding(m.group(1));
                 return new ValueSlot.Binding(var);
@@ -851,6 +1112,7 @@ public final class FragmentGoal {
             if ("aval".equals(name)) return state.withRegister(ResourceNode.A, b);
             if ("xval".equals(name)) return state.withRegister(ResourceNode.X, b);
             if ("yval".equals(name)) return state.withRegister(ResourceNode.Y, b);
+            if ("zval".equals(name)) return state.withRegister(ResourceNode.Z, b);
             bindingMap.putIfAbsent(new MemKey.Binding(name), name.charAt(0) == 'z');
             return state.withMem(new MemKey.Binding(name), b);
         }
@@ -865,6 +1127,9 @@ public final class FragmentGoal {
         if (value instanceof ValueSlot.WordValue w) {
             state = seedInputsForValue(state, w.lo(), bindingMap);
             return seedInputsForValue(state, w.hi(), bindingMap);
+        }
+        if (value instanceof ValueSlot.SignExtend sx) {
+            return seedInputsForValue(state, sx.operand(), bindingMap);
         }
         if (value instanceof ValueSlot.CompareResult c) {
             state = seedInputsForValue(state, c.left(), bindingMap);
