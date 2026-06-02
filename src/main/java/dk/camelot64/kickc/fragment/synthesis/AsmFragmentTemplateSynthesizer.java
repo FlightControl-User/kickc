@@ -2,6 +2,7 @@ package dk.camelot64.kickc.fragment.synthesis;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.fragment.*;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.model.TargetCpu;
 
 import java.io.File;
@@ -12,8 +13,8 @@ import java.util.*;
  * Provides fragment templates from their signature.
  * <p>
  * This class is the public facade over the fragment-generation pipeline.
- * It accepts a signature string (or pre-parsed typed signature), delegates to
- * the parse/generate coordinator, and wraps the resulting template in the
+ * It accepts a signature string (or pre-parsed typed signature), performs the
+ * canonical parse -> generate hand-off, and wraps the resulting template in the
  * legacy synthesis-graph/instance APIs. There is no disk loading and no
  * regex-synthesis fallback.
  */
@@ -25,13 +26,13 @@ public class AsmFragmentTemplateSynthesizer {
      */
     private final Map<String, AsmFragmentSynthesis> synthesisGraph;
 
-    /** Shared parse/generate coordinator used by all public entry points. */
-    private final AsmFragmentGenerationCoordinator coordinator;
+    /** Target CPU used by the generation pipeline. */
+    private final TargetCpu targetCpu;
 
     /** Create synthesizer. */
     public AsmFragmentTemplateSynthesizer(TargetCpu targetCpu, Path fragmentCacheFolder, Path baseFragmentFolder, CompileLog log) {
         this.synthesisGraph = new LinkedHashMap<>();
-        this.coordinator = new AsmFragmentGenerationCoordinator(targetCpu);
+        this.targetCpu = targetCpu;
     }
 
     /** No-op — no cache to persist. */
@@ -46,15 +47,15 @@ public class AsmFragmentTemplateSynthesizer {
 
     public AsmFragmentInstance getFragmentInstance(AsmFragmentInstanceSpec instanceSpec, CompileLog log) {
         String signature = instanceSpec.getSignature();
-        AsmFragmentGenerationCoordinator.Generation generation = coordinator.generate(signature, instanceSpec.getTypedSignature());
-        if (generation != null) {
-            AsmFragmentSynthesisResult result = generation.toSynthesisResult();
+        AsmFragmentTemplate template = generateTemplate(signature, instanceSpec.getTypedSignature());
+        if (template != null) {
+            AsmFragmentSynthesisResult result = toSynthesisResult(template);
             AsmFragmentTemplateUsages.incUsage(result);
             return new AsmFragmentInstance(
                     instanceSpec.getProgram(),
                     signature,
                     instanceSpec.getCodeScope(),
-                    result.getFragment(),
+                    template,
                     instanceSpec.getBindings());
         }
         throw new UnknownFragmentException(signature);
@@ -62,7 +63,7 @@ public class AsmFragmentTemplateSynthesizer {
 
     /**
      * Get the best fragment templates for a signature.
-     * Uses the generation coordinator only — no disk loading, no synthesis rules.
+     * Uses only direct parse -> generate handling — no disk loading, no synthesis rules.
      *
      * @param signature The signature string
      * @param log       The compile log
@@ -70,11 +71,11 @@ public class AsmFragmentTemplateSynthesizer {
      *         if the generator does not handle this signature.
      */
     public Collection<AsmFragmentSynthesisResult> getBestTemplates(String signature, CompileLog log) {
-        AsmFragmentGenerationCoordinator.Generation generation = coordinator.generate(signature, null);
-        if (generation != null) {
+        AsmFragmentTemplate template = generateTemplate(signature, null);
+        if (template != null) {
             // Register in synthesis graph for usage-statistics tooling
             getOrCreateSynthesis(signature, log);
-            return Collections.singletonList(generation.toSynthesisResult());
+            return Collections.singletonList(toSynthesisResult(template));
         }
         return Collections.emptyList();
     }
@@ -88,7 +89,7 @@ public class AsmFragmentTemplateSynthesizer {
 
     /**
      * Get (or lazily create) the synthesis node for a signature.
-     * If the generation coordinator can handle the signature, the generated template is
+     * If direct generation can handle the signature, the generated template is
      * registered as the best candidate on the node.
      *
      * @param signature The signature
@@ -102,11 +103,37 @@ public class AsmFragmentTemplateSynthesizer {
         }
         synthesis = new AsmFragmentSynthesis(signature);
         synthesisGraph.put(signature, synthesis);
-        AsmFragmentGenerationCoordinator.Generation generation = coordinator.generate(signature, null);
-        if (generation != null) {
-            synthesis.bestTemplateCandidate(generation.toSynthesisResult());
+        AsmFragmentTemplate template = generateTemplate(signature, null);
+        if (template != null) {
+            synthesis.bestTemplateCandidate(toSynthesisResult(template));
         }
         return synthesis;
+    }
+
+    /**
+     * Shared parse -> generate seam used by facade methods and diagnostics tooling.
+     */
+    AsmFragmentTemplate generateTemplate(String signature, AsmFragmentSignature typedSignature) {
+        AsmFragmentSignature effectiveSignature = typedSignature;
+        if (effectiveSignature == null) {
+            effectiveSignature = parse(signature);
+        }
+        if (effectiveSignature == null) {
+            return null;
+        }
+        return AsmFragmentTableGenerator.generate(effectiveSignature, targetCpu);
+    }
+
+    private static AsmFragmentSynthesisResult toSynthesisResult(AsmFragmentTemplate template) {
+        return new AsmFragmentSynthesisResult(template, false, false, null, new ArrayList<>());
+    }
+
+    private static AsmFragmentSignature parse(String signature) {
+        try {
+            return AsmFragmentSignature.parse(signature);
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     /**

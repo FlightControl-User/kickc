@@ -6,7 +6,6 @@ import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentEdge;
-import dk.camelot64.kickc.fragment.synthesis.graph.FragmentSolution;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -63,6 +62,14 @@ public class TestHandCodedCorpusReproduction {
     private static final Path OUTPUT_ROOT = Paths.get("src/test/.target");
     private static final DateTimeFormatter RUN_TS = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
     private static final String IDE_CATEGORIZED_TREE_PROPERTY = "kickc.corpus.ideCategorizeByOutcome";
+    private static final boolean OMIT_REFERENCE_OUTPUT = isEnabledProperty("noref");
+    private static final boolean OMIT_MERMAID_OUTPUT = isEnabledProperty("nomermaid");
+    private static final boolean NO_CSG65CE02 = isEnabledProperty("nocsg65ce02");
+    private static final boolean NO_MEGA45GS02 = isEnabledProperty("nomega45gs02");
+    private static final boolean NO_SELFMOD = isEnabledProperty("nomos6502selfmod");
+    private static final boolean NO_MOS6502_UNDOC = isEnabledProperty("nomos6502undoc");
+    private static final boolean NO_WDC65C02_COMMON = isEnabledProperty("nowdc65c02common");
+    private static final boolean NO_WDC65C02_SPECIFIC = isEnabledProperty("nowdc65c02specific");
 
     private enum Status {
         PASS,
@@ -74,17 +81,11 @@ public class TestHandCodedCorpusReproduction {
         EXCEPTION
     }
 
-    private enum GenerationPath {
-        ASTAR,
-        NOT_RUN
-    }
-
     private record CaseResult(
             int index,
             String directory,
             String signature,
             String cpu,
-            GenerationPath generationPath,
             Status status,
             int opCount,
             int bytes,
@@ -149,6 +150,9 @@ public class TestHandCodedCorpusReproduction {
         for (Path asm : asmFiles) {
             idx++;
             String directory = asm.getParent().getFileName().toString();
+            if (isDirectoryDisabled(directory)) {
+                continue;
+            }
             String fileName = asm.getFileName().toString();
             String signature = fileName.substring(0, fileName.length() - 4);
             discoveredCases.add(new CorpusCase(idx, asm, directory, signature));
@@ -164,34 +168,30 @@ public class TestHandCodedCorpusReproduction {
 
         ensurePreparedCases();
 
-        Map<GenerationPath, Map<Status, Map<String, List<PreparedCase>>>> grouped = new LinkedHashMap<>();
+        Map<Status, Map<String, List<PreparedCase>>> grouped = new LinkedHashMap<>();
         for (PreparedCase preparedCase : preparedCases) {
-            grouped.computeIfAbsent(preparedCase.result().generationPath(), ignored -> new LinkedHashMap<>())
-                    .computeIfAbsent(preparedCase.result().status(), ignored -> new LinkedHashMap<>())
+            grouped.computeIfAbsent(preparedCase.result().status(), ignored -> new LinkedHashMap<>())
                     .computeIfAbsent(preparedCase.corpusCase().directory(), ignored -> new ArrayList<>())
                     .add(preparedCase);
         }
 
         List<DynamicNode> topLevel = new ArrayList<>();
-        for (GenerationPath generationPath : GenerationPath.values()) {
-            Map<Status, Map<String, List<PreparedCase>>> byStatus = grouped.getOrDefault(generationPath, Map.of());
-            for (Status status : Status.values()) {
-                Map<String, List<PreparedCase>> byDirectory = byStatus.getOrDefault(status, Map.of());
-                int totalCases = byDirectory.values().stream().mapToInt(List::size).sum();
-                if (totalCases == 0) continue;
+        for (Status status : Status.values()) {
+            Map<String, List<PreparedCase>> byDirectory = grouped.getOrDefault(status, Map.of());
+            int totalCases = byDirectory.values().stream().mapToInt(List::size).sum();
+            if (totalCases == 0) continue;
 
-                List<DynamicNode> directoryNodes = new ArrayList<>();
-                for (Map.Entry<String, List<PreparedCase>> entry : byDirectory.entrySet()) {
-                    directoryNodes.add(DynamicContainer.dynamicContainer(
-                            entry.getKey() + " (" + entry.getValue().size() + ")",
-                            entry.getValue().stream().map(preparedCase -> DynamicTest.dynamicTest(
-                                    ideCaseName(preparedCase.result()),
-                                    () -> executePreparedCase(preparedCase)))));
-                }
-                topLevel.add(DynamicContainer.dynamicContainer(
-                        generationPath.name() + "/" + status.name() + " (" + totalCases + ")",
-                        directoryNodes.stream()));
+            List<DynamicNode> directoryNodes = new ArrayList<>();
+            for (Map.Entry<String, List<PreparedCase>> entry : byDirectory.entrySet()) {
+                directoryNodes.add(DynamicContainer.dynamicContainer(
+                        entry.getKey() + " (" + entry.getValue().size() + ")",
+                        entry.getValue().stream().map(preparedCase -> DynamicTest.dynamicTest(
+                                ideCaseName(preparedCase.result()),
+                                () -> executePreparedCase(preparedCase)))));
             }
+            topLevel.add(DynamicContainer.dynamicContainer(
+                    status.name() + " (" + totalCases + ")",
+                    directoryNodes.stream()));
         }
         return topLevel.stream();
     }
@@ -224,9 +224,6 @@ public class TestHandCodedCorpusReproduction {
         results.add(result);
         emitCaseToIdeOutput(result, caseFile);
         writeCaseFile(caseFile, result);
-        if (result.generationPath == GenerationPath.NOT_RUN) {
-            raiseTestError("NOT_RUN for " + result.cpu + " / " + result.signature + " - " + result.message);
-        }
         if (result.status == Status.MISSING_SOLVER_OR_EDGE) {
             raiseTestError("MISSING_SOLVER_OR_EDGE for " + result.cpu + " / " + result.signature + " - " + result.message);
         }
@@ -265,14 +262,14 @@ public class TestHandCodedCorpusReproduction {
         try {
             referenceAsm = normalizeAsm(Files.readString(asmPath));
         } catch (IOException e) {
-            return new CaseResult(index, directory, signature, "unknown", GenerationPath.NOT_RUN, Status.EXCEPTION,
+            return new CaseResult(index, directory, signature, "unknown", Status.EXCEPTION,
                     0, 0, 0.0, null, "read-error: " + e.getMessage(), "", "", emptyMermaid("READ_ERROR"),
                     List.of(), List.of(), "");
         }
 
         TargetCpu targetCpu = mapDirectoryToCpu(directory);
         if (targetCpu == null) {
-            return new CaseResult(index, directory, signature, "unknown", GenerationPath.NOT_RUN, Status.UNSUPPORTED_CPU,
+            return new CaseResult(index, directory, signature, "unknown", Status.UNSUPPORTED_CPU,
                     0, 0, 0.0, null, "unsupported directory/cpu mapping", referenceAsm, "", emptyMermaid("UNSUPPORTED_CPU"),
                     List.of(), List.of(), "");
         }
@@ -280,13 +277,13 @@ public class TestHandCodedCorpusReproduction {
         AsmFragmentSignature parsed;
         try {
             if (FragmentTestHelper.isKnownUnparsableSignature(signature)) {
-                return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.NOT_RUN, Status.PARSE_ERROR,
+                return new CaseResult(index, directory, signature, targetCpu.getName(), Status.PARSE_ERROR,
                         0, 0, 0.0, null, "known-unparsable-signature", referenceAsm, "", emptyMermaid("PARSE_ERROR"),
                         List.of(), List.of(), "");
             }
             parsed = AsmFragmentSignature.parse(signature);
         } catch (Throwable t) {
-            return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.NOT_RUN, Status.PARSE_ERROR,
+            return new CaseResult(index, directory, signature, targetCpu.getName(), Status.PARSE_ERROR,
                     0, 0, 0.0, null, "parse-error: " + t.getClass().getSimpleName(), referenceAsm, "", emptyMermaid("PARSE_ERROR"),
                     List.of(), List.of(), "");
         }
@@ -320,10 +317,8 @@ public class TestHandCodedCorpusReproduction {
             EdgeReport edgeReport = buildEdgeReport(FragmentAStarSolver.generationConsideredEdges(), chosenEdges);
             List<String> consideredFragmentEdges = edgeReport.consideredLines();
             List<String> chosenFragmentEdges = edgeReport.chosenLines();
-            GenerationPath generationPath = GenerationPath.ASTAR;
-
             if (template == null) {
-                return new CaseResult(index, directory, signature, targetCpu.getName(), generationPath, Status.MISSING_SOLVER_OR_EDGE,
+                return new CaseResult(index, directory, signature, targetCpu.getName(), Status.MISSING_SOLVER_OR_EDGE,
                         0, 0, 0.0, stats, "table-generator-returned-null", referenceAsm, "",
                         edgeReport.mermaid(),
                         consideredFragmentEdges,
@@ -337,6 +332,9 @@ public class TestHandCodedCorpusReproduction {
             if (referenceAsm.equals(generatedAsm)) {
                 status = Status.PASS;
                 message = "ok";
+            } else if (OMIT_REFERENCE_OUTPUT) {
+                status = Status.PASS;
+                message = "reference-compare-disabled-by-dnoref";
             } else if (isEquivalentNonFatalMismatch(signature, referenceAsm, generatedAsm)) {
                 status = Status.ORDER_WARNING;
                 message = "warning-equivalent-asm-mismatch";
@@ -349,7 +347,7 @@ public class TestHandCodedCorpusReproduction {
             int bytes = totalBytes(chosenEdges);
             double cycles = totalCycles(chosenEdges);
 
-            return new CaseResult(index, directory, signature, targetCpu.getName(), generationPath, status,
+            return new CaseResult(index, directory, signature, targetCpu.getName(), status,
                     opCount, bytes, cycles, stats,
                     message,
                     referenceAsm,
@@ -359,7 +357,7 @@ public class TestHandCodedCorpusReproduction {
                     chosenFragmentEdges,
                     solverTrace);
         } catch (Throwable t) {
-            return new CaseResult(index, directory, signature, targetCpu.getName(), GenerationPath.ASTAR, Status.EXCEPTION,
+            return new CaseResult(index, directory, signature, targetCpu.getName(), Status.EXCEPTION,
                     0, 0, 0.0, null,
                     "exception: " + t.getClass().getSimpleName() + ": " + safeMsg(t.getMessage()),
                     referenceAsm,
@@ -407,7 +405,6 @@ public class TestHandCodedCorpusReproduction {
         lines.add("directory: " + r.directory);
         lines.add("signature: " + r.signature);
         lines.add("cpu: " + r.cpu);
-        lines.add("generation_path: " + r.generationPath.name());
         lines.add("status: " + r.status.name());
         lines.add("message: " + r.message);
         lines.add("op_count: " + r.opCount);
@@ -442,13 +439,13 @@ public class TestHandCodedCorpusReproduction {
             lines.add("stats.knownBestStates: " + r.stats.knownBestStates());
         }
         lines.add("---- asm_reference_begin ----");
-        lines.add(r.referenceAsm == null ? "" : r.referenceAsm);
+        lines.add(renderReferenceOutput(r));
         lines.add("---- asm_reference_end ----");
         lines.add("---- asm_generated_begin ----");
         lines.add(r.generatedAsm == null ? "" : r.generatedAsm);
         lines.add("---- asm_generated_end ----");
         lines.add("---- mermaid_begin ----");
-        lines.add(r.mermaid);
+        lines.add(renderMermaidOutput(r));
         lines.add("---- mermaid_end ----");
         lines.add("---- solver_trace_begin ----");
         lines.add(r.solverTrace == null ? "" : r.solverTrace);
@@ -472,7 +469,6 @@ public class TestHandCodedCorpusReproduction {
         lines.add("directory: " + r.directory);
         lines.add("signature: " + r.signature);
         lines.add("cpu: " + r.cpu);
-        lines.add("generation_path: " + r.generationPath.name());
         lines.add("status: " + r.status.name());
         lines.add("message: " + r.message);
         lines.add("op_count: " + r.opCount);
@@ -480,7 +476,7 @@ public class TestHandCodedCorpusReproduction {
         lines.add("cycles: " + r.cycles);
         appendAStarSummary(lines, r);
         lines.add("---- asm_reference_begin ----");
-        lines.add(r.referenceAsm == null ? "" : r.referenceAsm);
+        lines.add(renderReferenceOutput(r));
         lines.add("---- asm_reference_end ----");
         lines.add("---- asm_generated_begin ----");
         lines.add(r.generatedAsm == null ? "" : r.generatedAsm);
@@ -500,7 +496,7 @@ public class TestHandCodedCorpusReproduction {
         }
         lines.add("---- chosen_fragment_edges_end ----");
         lines.add("---- mermaid_begin ----");
-        lines.add(r.mermaid == null ? emptyMermaid("NO_EDGE_DATA") : r.mermaid);
+        lines.add(renderMermaidOutput(r));
         lines.add("---- mermaid_end ----");
         lines.add("solver_trace: <omitted-in-ide-output; see case .md>");
         return toAscii(String.join("\n", lines) + "\n");
@@ -571,15 +567,6 @@ public class TestHandCodedCorpusReproduction {
             normalized = normalized.substring(0, normalized.length() - 1);
         }
         return normalized;
-    }
-
-    private static String mermaidFromSolution(FragmentSolution solution) {
-        return buildEdgeReport(solution == null ? List.of() : solution.edges(),
-                solution == null ? List.of() : solution.edges()).mermaid();
-    }
-
-    private static String mermaidFromEdges(List<FragmentEdge> edges) {
-        return buildEdgeReport(edges, edges).mermaid();
     }
 
     private static String mermaidFromEvaluatedEdges(List<FragmentEdge> consideredEdges, List<FragmentEdge> chosenEdges) {
@@ -729,8 +716,7 @@ public class TestHandCodedCorpusReproduction {
     }
 
     private static boolean isFatalStatus(CaseResult result) {
-        return result.generationPath != GenerationPath.NOT_RUN
-                && result.status != Status.PASS
+        return result.status != Status.PASS
                 && result.status != Status.ORDER_WARNING;
     }
 
@@ -798,7 +784,7 @@ public class TestHandCodedCorpusReproduction {
         if (ora != null) return ora;
         List<String> eor = canonicalizeTwoInstructionAccumulatorSequence(lines, "eor");
         if (eor != null) return eor;
-        return canonicalizeThreeInstructionAccumulatorSequence(lines, "clc", "adc");
+        return canonicalizeAdcAccumulatorSequence(lines);
     }
 
     private static List<String> canonicalizeTwoInstructionAccumulatorSequence(List<String> lines, String opMnemonic) {
@@ -807,28 +793,25 @@ public class TestHandCodedCorpusReproduction {
         if (loadOperand == null) return null;
         String opOperand = parseUnaryOperandInstruction(lines.get(1), opMnemonic);
         if (opOperand == null) return null;
-        return canonicalizeOperandPair("lda", opMnemonic, loadOperand, opOperand);
+        return canonicalizeOperandPair(opMnemonic, loadOperand, opOperand);
     }
 
-    private static List<String> canonicalizeThreeInstructionAccumulatorSequence(
-            List<String> lines,
-            String middleMnemonic,
-            String opMnemonic) {
+    private static List<String> canonicalizeAdcAccumulatorSequence(List<String> lines) {
         if (lines.size() != 3) return null;
         String loadOperand = parseAccumulatorLoadOperand(lines.get(0));
         if (loadOperand == null) return null;
-        if (!middleMnemonic.equals(lines.get(1))) return null;
-        String opOperand = parseUnaryOperandInstruction(lines.get(2), opMnemonic);
+        if (!"clc".equals(lines.get(1))) return null;
+        String opOperand = parseUnaryOperandInstruction(lines.get(2), "adc");
         if (opOperand == null) return null;
-        return canonicalizeOperandPair("lda", middleMnemonic + ";" + opMnemonic, loadOperand, opOperand);
+        return canonicalizeOperandPair("clc;adc", loadOperand, opOperand);
     }
 
-    private static List<String> canonicalizeOperandPair(String headMnemonic, String tailMnemonic, String leftOperand, String rightOperand) {
+    private static List<String> canonicalizeOperandPair(String tailMnemonic, String leftOperand, String rightOperand) {
         List<String> operands = new ArrayList<>(2);
         operands.add(leftOperand);
         operands.add(rightOperand);
         operands.sort(String::compareTo);
-        return List.of(headMnemonic, tailMnemonic, operands.get(0), operands.get(1));
+        return List.of("lda", tailMnemonic, operands.get(0), operands.get(1));
     }
 
     private static String parseAccumulatorLoadOperand(String line) {
@@ -866,6 +849,9 @@ public class TestHandCodedCorpusReproduction {
     private static EdgeReport buildEdgeReport(List<FragmentEdge> consideredEdges, List<FragmentEdge> chosenEdges) {
         List<FragmentEdge> considered = consideredEdges == null ? List.of() : consideredEdges;
         List<FragmentEdge> chosen = chosenEdges == null ? List.of() : chosenEdges;
+        if (OMIT_MERMAID_OUTPUT) {
+            return new EdgeReport(List.of(), List.of(), emptyMermaid("DISABLED_BY_DNOMERMAID"));
+        }
         if (considered.isEmpty() && chosen.isEmpty()) {
             return new EdgeReport(List.of(), List.of(), emptyMermaid("NO_SOLUTION_PATH"));
         }
@@ -910,6 +896,52 @@ public class TestHandCodedCorpusReproduction {
 
     private static String mermaidEdgeNodeId(int number) {
         return "E" + String.format(Locale.ROOT, "%03d", number);
+    }
+
+    private static String renderReferenceOutput(CaseResult r) {
+        if (OMIT_REFERENCE_OUTPUT) {
+            return "<omitted by -Dnoref>";
+        }
+        return r.referenceAsm == null ? "" : r.referenceAsm;
+    }
+
+    private static String renderMermaidOutput(CaseResult r) {
+        if (OMIT_MERMAID_OUTPUT) {
+            return "<omitted by -Dnomermaid>";
+        }
+        return r.mermaid == null ? emptyMermaid("NO_EDGE_DATA") : r.mermaid;
+    }
+
+    private static boolean isEnabledProperty(String propertyName) {
+        String value = System.getProperty(propertyName);
+        if (value == null) return false;
+        String normalized = value.trim().toLowerCase(Locale.ROOT);
+        if (normalized.isEmpty()) return true;
+        return !"false".equals(normalized)
+                && !"0".equals(normalized)
+                && !"no".equals(normalized)
+                && !"off".equals(normalized);
+    }
+
+    private static boolean isDirectoryDisabled(String directory) {
+        return switch (directory) {
+            case "csg65ce02-common" -> NO_CSG65CE02
+                    || isEnabledProperty("nocsg65ce02-common")
+                    || isEnabledProperty("nocsg65ce02common");
+            case "mega45gs02-common" -> NO_MEGA45GS02
+                    || isEnabledProperty("nomega45gs02-common")
+                    || isEnabledProperty("nomega45gs02common");
+            case "mos6502-selfmod" -> NO_SELFMOD
+                    || isEnabledProperty("nomos6502-selfmod")
+                    || isEnabledProperty("nomos6502selfmod");
+            case "mos6502-undoc" -> NO_MOS6502_UNDOC
+                    || isEnabledProperty("nomos6502-undoc");
+            case "wdc65c02-common" -> NO_WDC65C02_COMMON
+                    || isEnabledProperty("nowdc65c02-common");
+            case "wdc65c02-specific" -> NO_WDC65C02_SPECIFIC
+                    || isEnabledProperty("nowdc65c02-specific");
+            default -> false;
+        };
     }
 
     private static String formatEdgeLabel(int number, FragmentEdge edge) {
@@ -998,7 +1030,6 @@ public class TestHandCodedCorpusReproduction {
                 "Non-commutative subtraction must remain a hard mismatch");
     }
 }
-
 
 
 

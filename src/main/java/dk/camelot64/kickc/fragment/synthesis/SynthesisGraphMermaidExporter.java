@@ -54,7 +54,7 @@ public class SynthesisGraphMermaidExporter {
             if (node == null) continue;
             int fromId = nodeIds.get(sig);
 
-            for (AsmFragmentSynthesisOption option : node.getSynthesisOptions()) {
+            for (AsmFragmentSynthesis.SynthesisOption option : node.getSynthesisOptions()) {
                 String ruleName = abbreviate(option.getRule().toString(), 35);
                 for (String subSig : option.getSubSignatures()) {
                     if (!nodeIds.containsKey(subSig)) {

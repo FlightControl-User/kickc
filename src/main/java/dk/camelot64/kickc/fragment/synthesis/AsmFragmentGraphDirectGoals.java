@@ -9,6 +9,8 @@ import dk.camelot64.kickc.fragment.synthesis.graph.FragmentSolution;
 import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
 import dk.camelot64.kickc.model.values.ConstantInteger;
 
+import java.util.Objects;
+
 /**
  * Shared canonical direct-goal helpers for graph-backed byte generators.
  */
@@ -30,6 +32,7 @@ final class AsmFragmentGraphDirectGoals {
     static final ScratchSlot SOLVER_SCRATCH_PTR_1 = new ScratchSlot(3, 2);
 
     static FragmentSolution solveGoal(FragmentGoal goal) {
+        Objects.requireNonNull(goal, "FragmentGoal required for edge search (no fallback)");
         return FragmentAStarSolver.solveGoal(goal);
     }
 
@@ -37,17 +40,24 @@ final class AsmFragmentGraphDirectGoals {
             String signature,
             FragmentGoal goal,
             dk.camelot64.kickc.model.TargetCpu targetCpu) {
-        return new FragmentSolveCoordinator(targetCpu, SOLVER_SCRATCH_TOP).solveToTemplate(signature, goal);
+        Objects.requireNonNull(goal, "FragmentGoal required for edge search (no fallback)");
+        FragmentSolution solution = solveGoal(goal);
+        if (solution == null) return null;
+        return AsmFragmentSolutionLowerer.lower(signature, solution, targetCpu, SOLVER_SCRATCH_TOP);
     }
 
     static String solveGoalToAsm(FragmentGoal goal, CpuTarget cpuTarget) {
+        Objects.requireNonNull(goal, "FragmentGoal required for edge search (no fallback)");
         FragmentSolution solution = solveGoal(goal);
         if (solution == null) return null;
         return AsmFragmentSolutionLowerer.lowerBody(solution, cpuTarget, SOLVER_SCRATCH_TOP);
     }
 
     static String solveGoalToAsm(FragmentGoal goal, dk.camelot64.kickc.model.TargetCpu targetCpu) {
-        return new FragmentSolveCoordinator(targetCpu, SOLVER_SCRATCH_TOP).solveToAsmBody(goal);
+        Objects.requireNonNull(goal, "FragmentGoal required for edge search (no fallback)");
+        FragmentSolution solution = solveGoal(goal);
+        if (solution == null) return null;
+        return AsmFragmentSolutionLowerer.lowerBody(solution, targetCpu, SOLVER_SCRATCH_TOP);
     }
 
     static dk.camelot64.kickc.fragment.synthesis.graph.AluOp toGraphAluOp(

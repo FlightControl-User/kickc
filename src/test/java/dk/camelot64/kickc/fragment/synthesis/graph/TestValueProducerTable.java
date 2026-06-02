@@ -12,6 +12,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -143,6 +144,46 @@ public class TestValueProducerTable {
         assertEquals(2, edge.ops().size());
         assertTrue(edge.ops().get(0) instanceof MicroOp.Cmp);
         assertTrue(edge.ops().get(1) instanceof MicroOp.Branch);
+    }
+
+    @Test
+    public void compareBoolProducer_emitsApplicableEdge_forAccumulatorEqConstToMemory() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        ValueSlot.CompareResult compare = new ValueSlot.CompareResult(
+                "EQ",
+                new ValueSlot.Binding("aval"),
+                new ValueSlot.Const(0),
+                false);
+        FragmentGoal goal = FragmentGoal.byteAssignValue(
+                ResourceNode.M,
+                "m1",
+                compare,
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        ArrayList<FragmentEdge> edges = new ArrayList<>();
+        ValueProducerTable.emitCompareBoolProducers(goal.goalState(), Cpu6502Official.INSTANCE, edges);
+
+        assertFalse(edges.isEmpty());
+        assertTrue(edges.stream().anyMatch(edge -> edge.canTake(goal.startState())));
+    }
+
+    @Test
+    public void compareBoolProducer_solvesUnsignedMemoryLessThanConstToMemory() {
+        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
+        ValueSlot.CompareResult compare = new ValueSlot.CompareResult(
+                "LT",
+                new ValueSlot.Binding("m2"),
+                new ValueSlot.Const(7),
+                false);
+        FragmentGoal goal = FragmentGoal.byteAssignValue(
+                ResourceNode.M,
+                "m1",
+                compare,
+                resources,
+                Cpu6502Official.INSTANCE);
+
+        assertNotNull(FragmentAStarSolver.solveGoal(goal));
     }
 
     @Test

@@ -6,55 +6,29 @@ import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
 import dk.camelot64.kickc.model.TargetCpu;
 
-import java.util.Objects;
-import java.util.function.Supplier;
-
-import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator.*;
-
 /**
  * Assignment generator dispatching on the LHS expression shape.
- * <p>
- * This is the visitor-backed replacement for the top-level LHS instanceof
- * chain used by {@link AsmFragmentTableGenerator} for assignment signatures.
- * RHS/phase ordering is intentionally kept identical to the previous method.
  */
 final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.BaseVisitor<AsmFragmentAssignmentGenerator.AssignmentPlan> {
 
     interface AssignmentPlan {
         AsmFragmentTemplate emit();
 
-        static AssignmentPlan deferred(Supplier<AsmFragmentTemplate> templateSupplier) {
-            return new DeferredAssignmentPlan(templateSupplier);
-        }
-
         static AssignmentPlan goal(
                 String signature,
                 FragmentGoal goal,
-                FragmentSolveCoordinator solveCoordinator,
-                Supplier<AsmFragmentTemplate> fallbackSupplier) {
-            return new GoalAssignmentPlan(signature, goal, solveCoordinator, fallbackSupplier);
-        }
-    }
-
-    private record DeferredAssignmentPlan(Supplier<AsmFragmentTemplate> templateSupplier) implements AssignmentPlan {
-        @Override
-        public AsmFragmentTemplate emit() {
-            return templateSupplier.get();
+                TargetCpu targetCpu) {
+            return new GoalAssignmentPlan(signature, goal, targetCpu);
         }
     }
 
     private record GoalAssignmentPlan(
             String signature,
             FragmentGoal goal,
-            FragmentSolveCoordinator solveCoordinator,
-            Supplier<AsmFragmentTemplate> fallbackSupplier) implements AssignmentPlan {
+            TargetCpu targetCpu) implements AssignmentPlan {
         @Override
         public AsmFragmentTemplate emit() {
-            AsmFragmentTemplate fallback = fallbackSupplier == null ? null : fallbackSupplier.get();
-            AsmFragmentTemplate solved = solveCoordinator.solveToTemplate(signature, goal);
-            if (solved == null) return fallback;
-            if (fallback == null) return solved;
-            return Objects.equals(solved.getBody(), fallback.getBody()) ? solved : fallback;
+            return AsmFragmentSolutionLowerer.solveToTemplate(signature, goal, targetCpu);
         }
     }
 
@@ -63,7 +37,6 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
     private final String sigName;
     private final TargetCpu targetCpu;
     private final FragmentGoalBuilder goalBuilder;
-    private final FragmentSolveCoordinator solveCoordinator;
 
     AsmFragmentAssignmentGenerator(AsmFragmentSignature.Assignment assignment, TargetCpu targetCpu) {
         this.assignment = assignment;
@@ -71,42 +44,45 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
         this.sigName = assignment.getName();
         this.targetCpu = targetCpu;
         this.goalBuilder = new FragmentGoalBuilder(targetCpu);
-        this.solveCoordinator = new FragmentSolveCoordinator(targetCpu);
     }
 
     @Override
     public AssignmentPlan visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple lValue) {
-        FragmentGoal goal = goalBuilder.buildIndexedDerefStoreGoal(lValue, rValue);
-        if (goal != null) {
-            return AssignmentPlan.goal(sigName, goal, solveCoordinator, null);
-        }
-        return AssignmentPlan.deferred(() -> generateDerefLhsAssignment(lValue));
+        return indexedMemoryStorePlan(lValue);
     }
 
     @Override
     public AssignmentPlan visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx lValue) {
-        FragmentGoal goal = goalBuilder.buildIndexedDerefStoreGoal(lValue, rValue);
-        if (goal != null) {
-            return AssignmentPlan.goal(sigName, goal, solveCoordinator, null);
-        }
-        return AssignmentPlan.deferred(() -> generateDerefLhsAssignment(lValue));
-    }
-
-    private AsmFragmentTemplate generateDerefLhsAssignment(AsmFragmentSignatureExpr lValue) {
-        AssignmentPlan wideDerefStore = AsmFragmentMultiByteAssignmentGenerator.generateWideDerefStore(
-                lValue, rValue, sigName, targetCpu);
-        if (wideDerefStore != null) return wideDerefStore.emit();
-
-        AsmFragmentSemanticAccess dstResolved = resolveSemanticAccess(lValue);
-        if (dstResolved != null && dstResolved.isMemoryLike()) {
-            return generateAssignmentToMemoryDst(dstResolved, rValue, sigName, targetCpu);
-        }
-        return AsmFragmentIndexedDerefAssignmentGenerator.generate(lValue, rValue, sigName, targetCpu);
+        return indexedMemoryStorePlan(lValue);
     }
 
     @Override
     public AssignmentPlan visitVariable(AsmFragmentSignatureExpr.Variable lValue) {
         return rValue.accept(new RhsAssignmentVisitor(lValue));
+    }
+
+    private AssignmentPlan indexedMemoryStorePlan(AsmFragmentSignatureExpr lValue) {
+        if (rValue instanceof AsmFragmentSignatureExpr.Memcpy memcpyExpr) {
+            FragmentGoal memcpyGoal = goalBuilder.buildMemcpyGoal(lValue, memcpyExpr);
+            if (memcpyGoal != null) return AssignmentPlan.goal(sigName, memcpyGoal, targetCpu);
+            return null;
+        }
+
+        FragmentGoal goal = goalBuilder.buildWideIndexedDerefRmwGoal(lValue, rValue);
+        if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+
+        goal = goalBuilder.buildWideIndexedDerefStoreGoal(lValue, rValue);
+        if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+
+        goal = goalBuilder.buildIndexedDerefRmwGoal(lValue, rValue);
+        if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+
+        goal = goalBuilder.buildIndexedDerefStoreGoal(lValue, rValue);
+        if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+
+        // Future dispatch hooks belong here, still returning graph-backed goals only:
+        // - memcpy/memset side-effect assignments
+        return null;
     }
 
     /** Visitor for RHS dispatch when LHS is a variable. */
@@ -118,139 +94,131 @@ final class AsmFragmentAssignmentGenerator extends AsmFragmentSignatureExpr.Base
         }
 
         @Override
+        public AssignmentPlan visitNumber(AsmFragmentSignatureExpr.Number numberExpr) {
+            FragmentGoal goal = goalBuilder.buildByteLiteralAssignGoal(lValue, numberExpr);
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+            return null;
+        }
+
+        @Override
         public AssignmentPlan visitBinary(AsmFragmentSignatureExpr.Binary binaryExpr) {
             if (AsmFragmentGeneratorMultiByteType.isAnyMultiByteVar(lValue.getName())) {
                 FragmentGoal wideGoal = goalBuilder.buildWideAssignmentGoal(assignment);
-                if (wideGoal != null) {
-                    return AssignmentPlan.goal(
-                            sigName,
-                            wideGoal,
-                            solveCoordinator,
-                            null);
-                }
-                return AsmFragmentMultiByteAssignmentGenerator.generateBinary(
-                        lValue, binaryExpr, sigName, targetCpu);
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                wideGoal = goalBuilder.buildWideBinaryAssignmentGoal(lValue, binaryExpr);
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                wideGoal = goalBuilder.buildWideBinaryIncDecGoal(lValue, binaryExpr);
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                wideGoal = goalBuilder.buildWideShiftGoal(lValue, binaryExpr);
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                wideGoal = goalBuilder.buildWideAluGoal(lValue, binaryExpr);
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                return null;
             }
 
             FragmentGoal compareBoolGoal = goalBuilder.buildCompareBoolAssignmentGoal(lValue, binaryExpr);
-            if (compareBoolGoal != null) {
-                return AssignmentPlan.goal(
-                        sigName,
-                        compareBoolGoal,
-                        solveCoordinator,
-                        null);
-            }
+            if (compareBoolGoal != null) return AssignmentPlan.goal(sigName, compareBoolGoal, targetCpu);
 
             FragmentGoal shiftGoal = goalBuilder.buildByteShiftGoal(lValue, binaryExpr);
-            if (shiftGoal != null) {
-                return AssignmentPlan.goal(
-                        sigName,
-                        shiftGoal,
-                        solveCoordinator,
-                        null);
-            }
+            if (shiftGoal != null) return AssignmentPlan.goal(sigName, shiftGoal, targetCpu);
 
             FragmentGoal goal = goalBuilder.buildByteAluGoal(lValue, binaryExpr);
-            if (goal != null) {
-                return AssignmentPlan.goal(
-                        sigName,
-                        goal,
-                        solveCoordinator,
-                        () -> AsmFragmentByteAssignmentGenerator.generateBinary(lValue, binaryExpr, sigName, targetCpu));
-            }
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
 
-            return AssignmentPlan.deferred(
-                    () -> AsmFragmentByteAssignmentGenerator.generateBinary(lValue, binaryExpr, sigName, targetCpu));
+            return null;
         }
 
         @Override
         public AssignmentPlan visitUnary(AsmFragmentSignatureExpr.Unary unaryExpr) {
             if (AsmFragmentGeneratorMultiByteType.isAnyMultiByteVar(lValue.getName())) {
                 FragmentGoal wideGoal = goalBuilder.buildWideAssignmentGoal(assignment);
-                if (wideGoal != null) {
-                    return AssignmentPlan.goal(
-                            sigName,
-                            wideGoal,
-                            solveCoordinator,
-                            null);
-                }
-                return AssignmentPlan.deferred(() -> {
-                    AssignmentPlan multiByteRoute = AsmFragmentMultiByteAssignmentGenerator.generateUnary(
-                            lValue, unaryExpr, sigName, targetCpu);
-                    return multiByteRoute == null ? null : multiByteRoute.emit();
-                });
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                wideGoal = goalBuilder.buildWideUnaryIncDecGoal(lValue, unaryExpr);
+                if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
+
+                return null;
             }
 
             FragmentGoal goal = goalBuilder.buildByteUnaryGoal(lValue, unaryExpr);
-            if (goal != null) {
-                return AssignmentPlan.goal(
-                        sigName,
-                        goal,
-                        solveCoordinator,
-                        null);
-            }
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
 
-            return AssignmentPlan.deferred(
-                    () -> AsmFragmentByteAssignmentGenerator.generateUnary(lValue, unaryExpr, sigName, targetCpu));
+            return null;
         }
 
         @Override
         public AssignmentPlan visitDerefSimple(AsmFragmentSignatureExpr.DerefSimple rDeref) {
             FragmentGoal goal = goalBuilder.buildIndexedDerefLoadGoal(lValue, rDeref);
-            if (goal != null) {
-                return AssignmentPlan.goal(sigName, goal, solveCoordinator, null);
-            }
-            return AssignmentPlan.deferred(() -> {
-                AssignmentPlan wideLoad = AsmFragmentMultiByteAssignmentGenerator.generateWideIndexedDerefLoad(
-                        lValue, rDeref, sigName, targetCpu);
-                if (wideLoad != null) return wideLoad.emit();
-                return AsmFragmentIndexedDerefAssignmentGenerator.generateLoad(lValue, rDeref, sigName, targetCpu);
-            });
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+            return null;
         }
 
         @Override
         public AssignmentPlan visitDerefIdx(AsmFragmentSignatureExpr.DerefIdx rDeref) {
             FragmentGoal goal = goalBuilder.buildIndexedDerefLoadGoal(lValue, rDeref);
-            if (goal != null) {
-                return AssignmentPlan.goal(sigName, goal, solveCoordinator, null);
-            }
-            return AssignmentPlan.deferred(() -> {
-                AssignmentPlan wideLoad = AsmFragmentMultiByteAssignmentGenerator.generateWideIndexedDerefLoad(
-                        lValue, rDeref, sigName, targetCpu);
-                if (wideLoad != null) return wideLoad.emit();
-                return AsmFragmentIndexedDerefAssignmentGenerator.generateLoad(lValue, rDeref, sigName, targetCpu);
-            });
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+            return null;
         }
 
         @Override
         public AssignmentPlan visitVariable(AsmFragmentSignatureExpr.Variable src) {
             FragmentGoal wideGoal = goalBuilder.buildWideAssignmentGoal(assignment);
-            if (wideGoal != null) {
-                return AssignmentPlan.goal(
-                        sigName,
-                        wideGoal,
-                        solveCoordinator,
-                        null);
-            }
+            if (wideGoal != null) return AssignmentPlan.goal(sigName, wideGoal, targetCpu);
 
             FragmentGoal goal = goalBuilder.buildByteAssignGoal(lValue, src);
-            if (goal != null) {
-                return AssignmentPlan.goal(
-                        sigName,
-                        goal,
-                        solveCoordinator,
-                        null);
-            }
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
 
-            AssignmentPlan multiBytePlan = AsmFragmentMultiByteAssignmentGenerator.generateSimple(
-                    assignment, lValue, src, targetCpu);
-            if (multiBytePlan != null) return multiBytePlan;
 
-            return AssignmentPlan.deferred(() -> {
-                if (!isByteVar(lValue.getName())) return null;
+            return null;
+        }
 
-                return AsmFragmentByteAssignmentGenerator.generateSimple(lValue, src, sigName, targetCpu);
-            });
+        @Override
+        public AssignmentPlan visitMakelong4(AsmFragmentSignatureExpr.Makelong4 expr) {
+            FragmentGoal goal = goalBuilder.buildWideMakelong4Goal(lValue, expr);
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitMemcpy(AsmFragmentSignatureExpr.Memcpy expr) {
+            FragmentGoal goal = goalBuilder.buildMemcpyGoal(lValue, expr);
+            if (goal != null) return AssignmentPlan.goal(sigName, goal, targetCpu);
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitMemset(AsmFragmentSignatureExpr.Memset expr) {
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitStackIdx(AsmFragmentSignatureExpr.StackIdx expr) {
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitStackPull(AsmFragmentSignatureExpr.StackPull expr) {
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitStackPullPadding(AsmFragmentSignatureExpr.StackPullPadding expr) {
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitStackPush(AsmFragmentSignatureExpr.StackPush expr) {
+            return null;
+        }
+
+        @Override
+        public AssignmentPlan visitStackPushPadding(AsmFragmentSignatureExpr.StackPushPadding expr) {
+            return null;
         }
     }
 }

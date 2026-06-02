@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
+import dk.camelot64.kickc.fragment.microop.BranchCond;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
@@ -9,11 +10,13 @@ import dk.camelot64.kickc.fragment.synthesis.graph.ResourceSetFactory;
 import dk.camelot64.kickc.fragment.synthesis.graph.ShiftOp;
 import dk.camelot64.kickc.fragment.synthesis.graph.ValueSlot;
 import dk.camelot64.kickc.model.TargetCpu;
+import dk.camelot64.kickc.model.operators.OperatorCastPtr;
 import dk.camelot64.kickc.model.operators.OperatorBinary;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.operators.Operators;
 
-import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 
 import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator.extractBinding;
 import static dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator.isByteAssignLocation;
@@ -46,6 +49,20 @@ final class FragmentGoalBuilder {
                 destination.node(),
                 destination.binding(),
                 srcExpr,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildByteLiteralAssignGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            AsmFragmentSignatureExpr.Number literalExpr) {
+        if (literalExpr == null) return null;
+        ByteDestination destination = byteDestination(dst);
+        if (destination == null) return null;
+        return FragmentGoal.byteAssignValue(
+                destination.node(),
+                destination.binding(),
+                new ValueSlot.Const(literalExpr.getNumber().getInteger().intValue()),
                 resources,
                 targetCpu.getCpu65xx());
     }
@@ -104,6 +121,22 @@ final class FragmentGoalBuilder {
                     targetCpu.getCpu65xx());
         }
 
+        if (operator == Operators.CAST_BOOL || operator == Operators.LOGIC_NOT) {
+            ValueSlot operand = FragmentGoal.valueSlotFromExpr(unaryExpr.getOperand());
+            if (operand instanceof ValueSlot.Unknown) return null;
+            ValueSlot.CompareResult boolValue = new ValueSlot.CompareResult(
+                    operator == Operators.LOGIC_NOT ? "EQ" : "NEQ",
+                    operand,
+                    new ValueSlot.Const(0),
+                    false);
+            return FragmentGoal.byteAssignValue(
+                    destination.node(),
+                    destination.binding(),
+                    boolValue,
+                    resources,
+                    targetCpu.getCpu65xx());
+        }
+
         return null;
     }
 
@@ -143,14 +176,25 @@ final class FragmentGoalBuilder {
         ByteDestination destination = byteDestination(dst);
         if (destination == null) return null;
 
+        AsmFragmentSignatureExpr leftExpr = binaryExpr.getLeft();
+        AsmFragmentSignatureExpr rightExpr = binaryExpr.getRight();
         AsmFragmentGeneratorCompareBranch cmpBranch = AsmFragmentGeneratorCompareBranch.fromOperator(binaryExpr.getOperator());
         if (cmpBranch == null) return null;
+        if (cmpBranch == AsmFragmentGeneratorCompareBranch.GT) {
+            cmpBranch = AsmFragmentGeneratorCompareBranch.LT;
+            leftExpr = binaryExpr.getRight();
+            rightExpr = binaryExpr.getLeft();
+        } else if (cmpBranch == AsmFragmentGeneratorCompareBranch.LE) {
+            cmpBranch = AsmFragmentGeneratorCompareBranch.GE;
+            leftExpr = binaryExpr.getRight();
+            rightExpr = binaryExpr.getLeft();
+        }
 
-        boolean signed = isSignedCompareOperand(binaryExpr.getLeft());
+        boolean signed = isSignedCompareOperand(leftExpr);
         ValueSlot.CompareResult compareResult = new ValueSlot.CompareResult(
                 cmpBranch.name(),
-                FragmentGoal.valueSlotFromExpr(binaryExpr.getLeft()),
-                FragmentGoal.valueSlotFromExpr(binaryExpr.getRight()),
+                FragmentGoal.valueSlotFromExpr(leftExpr),
+                FragmentGoal.valueSlotFromExpr(rightExpr),
                 signed);
         if (compareResult.left() instanceof ValueSlot.Unknown || compareResult.right() instanceof ValueSlot.Unknown) return null;
 
@@ -162,6 +206,30 @@ final class FragmentGoalBuilder {
                 targetCpu.getCpu65xx());
     }
 
+    FragmentGoal buildByteCompareJumpGoal(
+            boolean isSigned,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSignatureExpr rightExpr) {
+        if (rightExpr == null || leftExpr == null || cmpBranch == null) return null;
+        if (cmpBranch == AsmFragmentGeneratorCompareBranch.GT) {
+            return buildByteCompareJumpGoal(isSigned, rightExpr, AsmFragmentGeneratorCompareBranch.LT, leftExpr);
+        }
+        if (cmpBranch == AsmFragmentGeneratorCompareBranch.LE) {
+            return buildByteCompareJumpGoal(isSigned, rightExpr, AsmFragmentGeneratorCompareBranch.GE, leftExpr);
+        }
+        BranchCond goalBranchCond = goalBranchCond(isSigned, cmpBranch, rightExpr);
+        if (goalBranchCond == null) return null;
+        return FragmentGoal.byteCompareBranch(
+                leftExpr,
+                rightExpr,
+                cmpBranch.name(),
+                isSigned,
+                goalBranchCond,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
     FragmentGoal buildIndexedDerefLoadGoal(
             AsmFragmentSignatureExpr.Variable dst,
             AsmFragmentSignatureExpr srcExpr) {
@@ -169,8 +237,7 @@ final class FragmentGoalBuilder {
         ByteDestination destination = byteDestination(dst);
         if (destination == null) return null;
 
-        IndexedDerefGoalBuilder goalBuilder = new IndexedDerefGoalBuilder();
-        ValueSlot goalValue = goalBuilder.byteValue(srcExpr);
+        ValueSlot goalValue = byteValue(srcExpr);
         if (goalValue == null) return null;
 
         return FragmentGoal.byteAssignValue(
@@ -185,18 +252,17 @@ final class FragmentGoalBuilder {
             AsmFragmentSignatureExpr lValue,
             AsmFragmentSignatureExpr rValue) {
         if (lValue == null || rValue == null) return null;
-        IndexedDerefGoalBuilder goalBuilder = new IndexedDerefGoalBuilder();
-        ValueSlot storedValue = goalBuilder.byteValue(rValue);
+        ValueSlot storedValue = byteValue(rValue);
         if (storedValue == null) return null;
 
         ValueSlot pointerValue;
         ValueSlot indexValue;
         if (lValue instanceof AsmFragmentSignatureExpr.DerefSimple derefSimple) {
-            pointerValue = goalBuilder.pointerWord(derefSimple.getPointer());
+            pointerValue = pointerWord(derefSimple.getPointer());
             indexValue = new ValueSlot.Const(0);
         } else if (lValue instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx) {
-            pointerValue = goalBuilder.pointerWord(derefIdx.getPointer());
-            indexValue = goalBuilder.byteValue(derefIdx.getIndex());
+            pointerValue = pointerWord(derefIdx.getPointer());
+            indexValue = byteValue(derefIdx.getIndex());
         } else {
             return null;
         }
@@ -212,6 +278,151 @@ final class FragmentGoalBuilder {
                 targetCpu.getCpu65xx());
     }
 
+    FragmentGoal buildIndexedDerefRmwGoal(
+            AsmFragmentSignatureExpr lValue,
+            AsmFragmentSignatureExpr rValue) {
+        if (lValue == null || rValue == null) return null;
+        IndexedAddress address = indexedAddress(lValue);
+        if (address == null) return null;
+
+        ValueSlot currentValue = new ValueSlot.IndexedLoad(address.pointerValue(), address.indexValue());
+        ValueSlot storedValue = null;
+
+        if (rValue instanceof AsmFragmentSignatureExpr.Unary unaryExpr) {
+            if (!sameSignatureExpr(lValue, unaryExpr.getOperand())) return null;
+            if (unaryExpr.getOperator() == Operators.INCREMENT) {
+                storedValue = new ValueSlot.Result(dk.camelot64.kickc.fragment.synthesis.graph.AluOp.PLUS, currentValue, new ValueSlot.Const(1));
+            } else if (unaryExpr.getOperator() == Operators.DECREMENT) {
+                storedValue = new ValueSlot.Result(dk.camelot64.kickc.fragment.synthesis.graph.AluOp.MINUS, currentValue, new ValueSlot.Const(1));
+            }
+        } else if (rValue instanceof AsmFragmentSignatureExpr.Binary binaryExpr) {
+            AsmFragmentGeneratorAluOp aluOp = AsmFragmentGeneratorAluOp.fromOperator(binaryExpr.getOperator());
+            dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp = AsmFragmentGraphDirectGoals.toGraphAluOp(aluOp);
+            if (graphAluOp == null) return null;
+
+            if (sameSignatureExpr(lValue, binaryExpr.getLeft())) {
+                ValueSlot rhsValue = byteValue(binaryExpr.getRight());
+                if (rhsValue != null) storedValue = new ValueSlot.Result(graphAluOp, currentValue, rhsValue);
+            } else if (isCommutativeRmwOp(graphAluOp) && sameSignatureExpr(lValue, binaryExpr.getRight())) {
+                ValueSlot rhsValue = byteValue(binaryExpr.getLeft());
+                if (rhsValue != null) storedValue = new ValueSlot.Result(graphAluOp, currentValue, rhsValue);
+            }
+        }
+
+        if (storedValue == null || storedValue instanceof ValueSlot.Unknown) return null;
+        return FragmentGoal.byteStoreIndirectIndexedViaScratch(
+                AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_PTR_0,
+                address.pointerValue(),
+                address.indexValue(),
+                dk.camelot64.kickc.fragment.microop.RegisterId.Y,
+                storedValue,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildWideIndexedDerefStoreGoal(
+            AsmFragmentSignatureExpr lValue,
+            AsmFragmentSignatureExpr rValue) {
+        if (lValue == null || rValue == null) return null;
+        IndexedAddress address = indexedAddress(lValue);
+        if (address == null) return null;
+        Integer width = exprByteWidth(lValue);
+        if (width == null || width <= 1) return null;
+
+        List<ValueSlot> storedBytes = wideByteValues(rValue, width);
+        if (storedBytes == null) return null;
+        return FragmentGoal.wideStoreIndirectIndexedViaScratch(
+                AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_PTR_0,
+                address.pointerValue(),
+                address.indexValue(),
+                dk.camelot64.kickc.fragment.microop.RegisterId.Y,
+                storedBytes,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildWideIndexedDerefRmwGoal(
+            AsmFragmentSignatureExpr lValue,
+            AsmFragmentSignatureExpr rValue) {
+        if (lValue == null || rValue == null) return null;
+        IndexedAddress address = indexedAddress(lValue);
+        if (address == null) return null;
+        Integer width = exprByteWidth(lValue);
+        if (width == null || width <= 1) return null;
+
+        List<ValueSlot> storedBytes = null;
+        if (rValue instanceof AsmFragmentSignatureExpr.Unary unaryExpr) {
+            if (!sameSignatureExpr(lValue, unaryExpr.getOperand())) return null;
+            dk.camelot64.kickc.fragment.synthesis.graph.AluOp op;
+            if (unaryExpr.getOperator() == Operators.INCREMENT) {
+                op = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.PLUS;
+            } else if (unaryExpr.getOperator() == Operators.DECREMENT) {
+                op = dk.camelot64.kickc.fragment.synthesis.graph.AluOp.MINUS;
+            } else {
+                return null;
+            }
+            storedBytes = new ArrayList<>(width);
+            for (int i = 0; i < width; i++) {
+                storedBytes.add(new ValueSlot.Result(
+                        op,
+                        new ValueSlot.IndexedLoad(address.pointerValue(), addIndexOffset(address.indexValue(), i)),
+                        new ValueSlot.Const(i == 0 ? 1 : 0)));
+            }
+        } else if (rValue instanceof AsmFragmentSignatureExpr.Binary binaryExpr) {
+            AsmFragmentGeneratorAluOp aluOp = AsmFragmentGeneratorAluOp.fromOperator(binaryExpr.getOperator());
+            dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp = AsmFragmentGraphDirectGoals.toGraphAluOp(aluOp);
+            if (graphAluOp == null) return null;
+
+            AsmFragmentSignatureExpr rhsExpr = null;
+            if (sameSignatureExpr(lValue, binaryExpr.getLeft())) {
+                rhsExpr = binaryExpr.getRight();
+            } else if (isCommutativeRmwOp(graphAluOp) && sameSignatureExpr(lValue, binaryExpr.getRight())) {
+                rhsExpr = binaryExpr.getLeft();
+            }
+            if (rhsExpr == null) return null;
+            List<ValueSlot> rhsBytes = wideByteValues(rhsExpr, width);
+            if (rhsBytes == null) return null;
+            storedBytes = new ArrayList<>(width);
+            for (int i = 0; i < width; i++) {
+                storedBytes.add(new ValueSlot.Result(
+                        graphAluOp,
+                        new ValueSlot.IndexedLoad(address.pointerValue(), addIndexOffset(address.indexValue(), i)),
+                        rhsBytes.get(i)));
+            }
+        }
+
+        if (storedBytes == null) return null;
+        return FragmentGoal.wideStoreIndirectIndexedViaScratch(
+                AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_PTR_0,
+                address.pointerValue(),
+                address.indexValue(),
+                dk.camelot64.kickc.fragment.microop.RegisterId.Y,
+                storedBytes,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildMemcpyGoal(
+            AsmFragmentSignatureExpr lValue,
+            AsmFragmentSignatureExpr.Memcpy memcpyExpr) {
+        if (lValue == null || memcpyExpr == null) return null;
+        IndexedAddress dstAddress = indexedAddress(lValue);
+        IndexedAddress srcAddress = indexedAddress(memcpyExpr.getSource());
+        ValueSlot countValue = byteValue(memcpyExpr.getSize());
+        if (dstAddress == null || srcAddress == null || countValue == null) return null;
+
+        return FragmentGoal.memcpyIndirectIndexedViaScratch(
+                AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_PTR_0,
+                dk.camelot64.kickc.fragment.microop.RegisterId.Y,
+                dstAddress.pointerValue(),
+                dstAddress.indexValue(),
+                srcAddress.pointerValue(),
+                srcAddress.indexValue(),
+                countValue,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
     FragmentGoal buildWideAssignmentGoal(AsmFragmentSignature.Assignment assignment) {
         if (assignment == null) return null;
         if (!(assignment.getLValue() instanceof AsmFragmentSignatureExpr.Variable dstVar)) return null;
@@ -223,7 +434,19 @@ final class FragmentGoalBuilder {
         AsmFragmentSignatureExpr rValue = assignment.getRValue();
         if (rValue instanceof AsmFragmentSignatureExpr.Variable srcVar) {
             Integer srcWidth = exprByteWidth(srcVar);
-            if (srcWidth == null || srcWidth <= 1) return null;
+            if (srcWidth == null) return null;
+            if (srcWidth == 1) {
+                ValueSlot srcValue = FragmentGoal.valueSlotFromExpr(srcVar);
+                if (srcValue instanceof ValueSlot.Unknown) return null;
+                return FragmentGoal.multiByteWidenAssign(
+                        extractBinding(dstName),
+                        AsmFragmentGeneratorLocation.fromSignatureVar(dstName) == AsmFragmentGeneratorLocation.ZEROPAGE,
+                        dstWidth,
+                        srcValue,
+                        isSignedByteExpr(srcVar),
+                        resources,
+                        targetCpu.getCpu65xx());
+            }
 
             AsmFragmentGeneratorLocation dstLoc = AsmFragmentGeneratorLocation.fromSignatureVar(dstName);
             AsmFragmentGeneratorLocation srcLoc = AsmFragmentGeneratorLocation.fromSignatureVar(srcVar.getName());
@@ -247,6 +470,24 @@ final class FragmentGoalBuilder {
 
         if (rValue instanceof AsmFragmentSignatureExpr.Unary unaryExpr) {
             OperatorUnary operator = unaryExpr.getOperator();
+            if (operator == Operators.WORD0 || operator == Operators.WORD1) {
+                int srcOffset = operator == Operators.WORD0 ? 0 : 2;
+                ValueSlot srcValue = FragmentGoal.valueSlotFromExpr(unaryExpr.getOperand());
+                if (srcValue instanceof ValueSlot.Unknown) return null;
+                return buildWideByteVectorGoal(dstVar, List.of(
+                        new ValueSlot.ByteOf(srcValue, srcOffset),
+                        new ValueSlot.ByteOf(srcValue, srcOffset + 1)));
+            }
+            if (operator == Operators.ADDRESS_OF && unaryExpr.getOperand() instanceof AsmFragmentSignatureExpr.DerefSimple derefSimple) {
+                ValueSlot pointer = FragmentGoal.pointerWordValueFromExpr(derefSimple.getPointer());
+                if (pointer == null || pointer instanceof ValueSlot.Unknown) return null;
+                return buildWideByteVectorGoal(dstVar, lowBytes(pointer, 2));
+            }
+            if (operator instanceof OperatorCastPtr) {
+                ValueSlot srcValue = FragmentGoal.valueSlotFromExpr(unaryExpr.getOperand());
+                if (srcValue instanceof ValueSlot.Unknown) return null;
+                return buildWideByteVectorGoal(dstVar, lowBytes(srcValue, 2));
+            }
             if (operator == Operators.CAST_WORD || operator == Operators.CAST_SWORD
                     || operator == Operators.CAST_DWORD || operator == Operators.CAST_SDWORD) {
                 ValueSlot srcValue = FragmentGoal.valueSlotFromExpr(unaryExpr.getOperand());
@@ -266,71 +507,231 @@ final class FragmentGoalBuilder {
         return null;
     }
 
-    FragmentGoal buildWideUnaryGoal(
+    private static List<ValueSlot> lowBytes(ValueSlot value, int count) {
+        if (value instanceof ValueSlot.WordValue word && count == 2) {
+            return List.of(word.lo(), word.hi());
+        }
+        List<ValueSlot> bytes = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            bytes.add(new ValueSlot.ByteOf(value, i));
+        }
+        return bytes;
+    }
+
+    FragmentGoal buildWideMakelong4Goal(
             AsmFragmentSignatureExpr.Variable dst,
-            AsmFragmentSignatureExpr.Unary unaryExpr) {
-        if (dst == null || unaryExpr == null) return null;
+            AsmFragmentSignatureExpr.Makelong4 makelong4Expr) {
+        if (dst == null || makelong4Expr == null) return null;
+        return buildWideByteVectorGoal(dst, List.of(
+                byteValue(makelong4Expr.getByte0()),
+                byteValue(makelong4Expr.getByte1()),
+                byteValue(makelong4Expr.getByte2()),
+                byteValue(makelong4Expr.getByte3())));
+    }
 
-        String dstName = dst.getName();
-        Integer dstWidth = exprByteWidth(dst);
-        if (dstWidth == null || dstWidth <= 1) return null;
-        AsmFragmentGeneratorLocation dstLoc = AsmFragmentGeneratorLocation.fromSignatureVar(dstName);
-        if (dstLoc != AsmFragmentGeneratorLocation.MEMORY && dstLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+    FragmentGoal buildWideBinaryAssignmentGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            AsmFragmentSignatureExpr.Binary binaryExpr) {
+        if (dst == null || binaryExpr == null) return null;
+        OperatorBinary operator = binaryExpr.getOperator();
 
-        OperatorUnary operator = unaryExpr.getOperator();
-        if (operator == Operators.INCREMENT || operator == Operators.DECREMENT) {
-            if (!(unaryExpr.getOperand() instanceof AsmFragmentSignatureExpr.Variable operandVar)) return null;
-            String dstBinding = extractBinding(dstName);
-            String operandBinding = extractBinding(operandVar.getName());
-            if (operandBinding == null || !Objects.equals(dstBinding, operandBinding)) return null;
-            boolean increment = operator == Operators.INCREMENT;
-            return FragmentGoal.multiByteIncDec(
-                    dstBinding,
-                    dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE,
-                    dstWidth,
-                    increment,
-                    resources,
-                    targetCpu.getCpu65xx());
+        if (operator == Operators.WORD) {
+            ValueSlot hi = byteValue(binaryExpr.getLeft());
+            ValueSlot lo = byteValue(binaryExpr.getRight());
+            return buildWideByteVectorGoal(dst, List.of(lo, hi));
         }
 
-        if (operator == Operators.CAST_WORD || operator == Operators.CAST_SWORD
-                || operator == Operators.CAST_DWORD || operator == Operators.CAST_SDWORD) {
-            ValueSlot srcValue = FragmentGoal.valueSlotFromExpr(unaryExpr.getOperand());
-            if (srcValue instanceof ValueSlot.Unknown) return null;
-            boolean signExtend = operator == Operators.CAST_SWORD || operator == Operators.CAST_SDWORD;
-            return FragmentGoal.multiByteWidenAssign(
-                    extractBinding(dstName),
-                    dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE,
-                    dstWidth,
-                    srcValue,
-                    signExtend,
-                    resources,
-                    targetCpu.getCpu65xx());
+        if (operator == Operators.DWORD) {
+            ValueSlot hi = byteValue(binaryExpr.getLeft());
+            ValueSlot lo = byteValue(binaryExpr.getRight());
+            return buildWideByteVectorGoal(dst, List.of(
+                    new ValueSlot.ByteOf(lo, 0),
+                    new ValueSlot.ByteOf(lo, 1),
+                    new ValueSlot.ByteOf(hi, 0),
+                    new ValueSlot.ByteOf(hi, 1)));
         }
 
-        if (operator == Operators.WORD0 || operator == Operators.WORD1) {
-            if (dstWidth != 2 || !(unaryExpr.getOperand() instanceof AsmFragmentSignatureExpr.Variable srcVar)) return null;
-            Integer srcWidth = exprByteWidth(srcVar);
-            if (srcWidth == null || (operator == Operators.WORD1 ? srcWidth < 4 : srcWidth < 2)) return null;
-            AsmFragmentGeneratorLocation srcLoc = AsmFragmentGeneratorLocation.fromSignatureVar(srcVar.getName());
-            if (srcLoc != AsmFragmentGeneratorLocation.MEMORY && srcLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
-            String srcBinding = extractBinding(srcVar.getName());
-            if (srcBinding == null) return null;
-            int srcOffset = operator == Operators.WORD1 ? 2 : 0;
-            return FragmentGoal.multiByteAssign(
-                    extractBinding(dstName),
-                    dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE,
-                    dstWidth,
-                    srcBinding,
-                    srcLoc == AsmFragmentGeneratorLocation.ZEROPAGE,
-                    false,
-                    srcOffset,
-                    2,
-                    resources,
-                    targetCpu.getCpu65xx());
+        Integer setByte = setByteIndex(operator);
+        if (setByte != null) {
+            ValueSlot base = FragmentGoal.valueSlotFromExpr(binaryExpr.getLeft());
+            ValueSlot replacement = byteValue(binaryExpr.getRight());
+            if (base instanceof ValueSlot.Unknown || replacement == null) return null;
+            Integer width = exprByteWidth(dst);
+            if (width == null || setByte < 0 || setByte >= width) return null;
+            List<ValueSlot> bytes = new ArrayList<>(width);
+            for (int i = 0; i < width; i++) {
+                bytes.add(i == setByte ? replacement : new ValueSlot.ByteOf(base, i));
+            }
+            return buildWideByteVectorGoal(dst, bytes);
+        }
+
+        Integer setWord = setWordIndex(operator);
+        if (setWord != null) {
+            ValueSlot base = FragmentGoal.valueSlotFromExpr(binaryExpr.getLeft());
+            ValueSlot replacement = FragmentGoal.valueSlotFromExpr(binaryExpr.getRight());
+            if (base instanceof ValueSlot.Unknown || replacement instanceof ValueSlot.Unknown) return null;
+            Integer width = exprByteWidth(dst);
+            int firstByte = setWord * 2;
+            if (width == null || firstByte < 0 || firstByte + 1 >= width) return null;
+            List<ValueSlot> bytes = new ArrayList<>(width);
+            for (int i = 0; i < width; i++) {
+                if (i == firstByte) {
+                    bytes.add(new ValueSlot.ByteOf(replacement, 0));
+                } else if (i == firstByte + 1) {
+                    bytes.add(new ValueSlot.ByteOf(replacement, 1));
+                } else {
+                    bytes.add(new ValueSlot.ByteOf(base, i));
+                }
+            }
+            return buildWideByteVectorGoal(dst, bytes);
         }
 
         return null;
+    }
+
+    FragmentGoal buildWideAluGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            AsmFragmentSignatureExpr.Binary binaryExpr) {
+        if (dst == null || binaryExpr == null) return null;
+        WideDestination destination = wideDestination(dst);
+        if (destination == null) return null;
+
+        AsmFragmentGeneratorAluOp aluOp = AsmFragmentGeneratorAluOp.fromOperator(binaryExpr.getOperator());
+        if (aluOp == null) return null;
+        dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp = AsmFragmentGraphDirectGoals.toGraphAluOp(aluOp);
+        if (graphAluOp == null) return null;
+
+        WideOperand left = wideOperand(binaryExpr.getLeft(), null);
+        WideOperand right = wideOperand(binaryExpr.getRight(), destination.width());
+        if (left == null || right == null) return null;
+        if (left.constant()) return null;
+        if (left.width() != destination.width() || right.width() != destination.width()) return null;
+
+        return FragmentGoal.multiByteAlu(
+                destination.binding(),
+                destination.zp(),
+                left.binding(),
+                left.zp(),
+                right.binding(),
+                right.zp(),
+                right.constant(),
+                destination.width(),
+                graphAluOp,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildWideBinaryIncDecGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            AsmFragmentSignatureExpr.Binary binaryExpr) {
+        if (dst == null || binaryExpr == null) return null;
+        WideDestination destination = wideDestination(dst);
+        if (destination == null) return null;
+
+        boolean increment;
+        AsmFragmentSignatureExpr sourceExpr;
+        if (binaryExpr.getOperator() == Operators.PLUS && isLiteralOne(binaryExpr.getRight())) {
+            increment = true;
+            sourceExpr = binaryExpr.getLeft();
+        } else if (binaryExpr.getOperator() == Operators.PLUS && isLiteralOne(binaryExpr.getLeft())) {
+            increment = true;
+            sourceExpr = binaryExpr.getRight();
+        } else if (binaryExpr.getOperator() == Operators.MINUS && isLiteralOne(binaryExpr.getRight())) {
+            increment = false;
+            sourceExpr = binaryExpr.getLeft();
+        } else {
+            return null;
+        }
+
+        WideOperand source = wideOperand(sourceExpr, null);
+        if (source == null || source.constant() || source.width() != destination.width()) return null;
+        return FragmentGoal.multiByteIncDec(
+                destination.binding(),
+                destination.zp(),
+                source.binding(),
+                source.zp(),
+                destination.width(),
+                increment,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildWideShiftGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            AsmFragmentSignatureExpr.Binary binaryExpr) {
+        if (dst == null || binaryExpr == null) return null;
+        WideDestination destination = wideDestination(dst);
+        if (destination == null) return null;
+
+        boolean shiftLeft;
+        if (binaryExpr.getOperator() == Operators.SHIFT_LEFT) {
+            shiftLeft = true;
+        } else if (binaryExpr.getOperator() == Operators.SHIFT_RIGHT) {
+            shiftLeft = false;
+        } else {
+            return null;
+        }
+
+        if (!(binaryExpr.getRight() instanceof AsmFragmentSignatureExpr.Number number)) return null;
+        int count = number.getNumber().getInteger().intValue();
+        if (count < 0) return null;
+
+        WideOperand source = wideOperand(binaryExpr.getLeft(), null);
+        if (source == null || source.constant() || source.width() != destination.width()) return null;
+
+        if (count == 0) {
+            return FragmentGoal.multiByteAssign(
+                    destination.binding(),
+                    destination.zp(),
+                    destination.width(),
+                    source.binding(),
+                    source.zp(),
+                    false,
+                    source.width(),
+                    resources,
+                    targetCpu.getCpu65xx());
+        }
+
+        return FragmentGoal.multiByteShift(
+                destination.binding(),
+                destination.zp(),
+                source.binding(),
+                source.zp(),
+                destination.width(),
+                count,
+                shiftLeft,
+                isSignedWideExpr(binaryExpr.getLeft()),
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    FragmentGoal buildWideUnaryIncDecGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            AsmFragmentSignatureExpr.Unary unaryExpr) {
+        if (dst == null || unaryExpr == null) return null;
+        WideDestination destination = wideDestination(dst);
+        if (destination == null) return null;
+
+        boolean increment;
+        if (unaryExpr.getOperator() == Operators.INCREMENT) {
+            increment = true;
+        } else if (unaryExpr.getOperator() == Operators.DECREMENT) {
+            increment = false;
+        } else {
+            return null;
+        }
+
+        WideOperand source = wideOperand(unaryExpr.getOperand(), null);
+        if (source == null || source.constant() || source.width() != destination.width()) return null;
+        return FragmentGoal.multiByteIncDec(
+                destination.binding(),
+                destination.zp(),
+                source.binding(),
+                source.zp(),
+                destination.width(),
+                increment,
+                resources,
+                targetCpu.getCpu65xx());
     }
 
     FragmentGoal buildByteAluGoal(
@@ -343,8 +744,6 @@ final class FragmentGoalBuilder {
         if (aluOp == null) return null;
         dk.camelot64.kickc.fragment.synthesis.graph.AluOp graphAluOp = AsmFragmentGraphDirectGoals.toGraphAluOp(aluOp);
         if (graphAluOp == null) return null;
-        if (destination.node() == ResourceNode.M) return null;
-        if (destination.node() == ResourceNode.A && binaryExpr.getRight() instanceof AsmFragmentSignatureExpr.Number) return null;
         return FragmentGoal.byteAluExpr(
                 destination.node(),
                 destination.binding(),
@@ -369,11 +768,183 @@ final class FragmentGoalBuilder {
         return new ByteDestination(node, binding);
     }
 
+    private static ValueSlot byteValue(AsmFragmentSignatureExpr expr) {
+        ValueSlot slot = FragmentGoal.valueSlotFromExpr(expr);
+        return slot instanceof ValueSlot.Unknown ? null : slot;
+    }
+
+    private FragmentGoal buildWideByteVectorGoal(
+            AsmFragmentSignatureExpr.Variable dst,
+            List<ValueSlot> byteValues) {
+        if (dst == null || byteValues == null || byteValues.isEmpty()) return null;
+        for (ValueSlot byteValue : byteValues) {
+            if (byteValue == null || byteValue instanceof ValueSlot.Unknown) return null;
+        }
+        WideDestination destination = wideDestination(dst);
+        if (destination == null || byteValues.size() > destination.width()) return null;
+        List<ValueSlot> padded = new ArrayList<>(byteValues);
+        while (padded.size() < destination.width()) {
+            padded.add(new ValueSlot.Const(0));
+        }
+        return FragmentGoal.multiByteAssignValues(
+                destination.binding(),
+                destination.zp(),
+                padded,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    private static Integer setByteIndex(OperatorBinary operator) {
+        if (operator == Operators.SET_BYTE0) return 0;
+        if (operator == Operators.SET_BYTE1) return 1;
+        if (operator == Operators.SET_BYTE2) return 2;
+        if (operator == Operators.SET_BYTE3) return 3;
+        return null;
+    }
+
+    private static Integer setWordIndex(OperatorBinary operator) {
+        if (operator == Operators.SET_WORD0) return 0;
+        if (operator == Operators.SET_WORD1) return 1;
+        return null;
+    }
+
+    private static boolean isLiteralOne(AsmFragmentSignatureExpr expr) {
+        return expr instanceof AsmFragmentSignatureExpr.Number number
+                && number.getNumber().getInteger().intValue() == 1;
+    }
+
+    private static List<ValueSlot> wideByteValues(AsmFragmentSignatureExpr expr, int width) {
+        if (expr == null || width <= 0) return null;
+        if (expr instanceof AsmFragmentSignatureExpr.Number number) {
+            int literal = number.getNumber().getInteger().intValue();
+            List<ValueSlot> bytes = new ArrayList<>(width);
+            for (int i = 0; i < width; i++) bytes.add(new ValueSlot.Const((literal >> (8 * i)) & 0xff));
+            return bytes;
+        }
+        if (expr instanceof AsmFragmentSignatureExpr.Variable variable) {
+            Integer srcWidth = exprByteWidth(variable);
+            if (srcWidth == null || srcWidth > width) return null;
+            String binding = extractBinding(variable.getName());
+            ValueSlot base = new ValueSlot.Binding(binding);
+            List<ValueSlot> bytes = new ArrayList<>(width);
+            for (int i = 0; i < srcWidth; i++) bytes.add(new ValueSlot.ByteOf(base, i));
+            while (bytes.size() < width) bytes.add(new ValueSlot.Const(0));
+            return bytes;
+        }
+        IndexedAddress address = indexedAddress(expr);
+        if (address != null) {
+            Integer srcWidth = exprByteWidth(expr);
+            if (srcWidth == null || srcWidth != width) return null;
+            List<ValueSlot> bytes = new ArrayList<>(width);
+            for (int i = 0; i < width; i++) {
+                bytes.add(new ValueSlot.IndexedLoad(address.pointerValue(), addIndexOffset(address.indexValue(), i)));
+            }
+            return bytes;
+        }
+        ValueSlot value = FragmentGoal.valueSlotFromExpr(expr);
+        if (value instanceof ValueSlot.Unknown) return null;
+        List<ValueSlot> bytes = new ArrayList<>(width);
+        for (int i = 0; i < width; i++) bytes.add(new ValueSlot.ByteOf(value, i));
+        return bytes;
+    }
+
+    private static ValueSlot addIndexOffset(ValueSlot index, int offset) {
+        if (offset == 0) return index;
+        if (index instanceof ValueSlot.Const c) return new ValueSlot.Const(c.value() + offset);
+        return new ValueSlot.Result(
+                dk.camelot64.kickc.fragment.synthesis.graph.AluOp.PLUS,
+                index,
+                new ValueSlot.Const(offset));
+    }
+
+    private static WideOperand wideOperand(AsmFragmentSignatureExpr expr, Integer literalWidth) {
+        if (expr instanceof AsmFragmentSignatureExpr.Number number) {
+            if (literalWidth == null || literalWidth <= 1) return null;
+            return new WideOperand(number.getName(), false, true, literalWidth);
+        }
+        if (!(expr instanceof AsmFragmentSignatureExpr.Variable variable)) return null;
+        Integer width = exprByteWidth(variable);
+        if (width == null || width <= 1) return null;
+        AsmFragmentGeneratorLocation loc = AsmFragmentGeneratorLocation.fromSignatureVar(variable.getName());
+        if (loc == null) return null;
+        if (loc != AsmFragmentGeneratorLocation.MEMORY
+                && loc != AsmFragmentGeneratorLocation.ZEROPAGE
+                && loc != AsmFragmentGeneratorLocation.CONSTANT) return null;
+        return new WideOperand(
+                extractBinding(variable.getName()),
+                loc == AsmFragmentGeneratorLocation.ZEROPAGE,
+                loc == AsmFragmentGeneratorLocation.CONSTANT,
+                width);
+    }
+
+    private static boolean isSignedWideExpr(AsmFragmentSignatureExpr expr) {
+        if (!(expr instanceof AsmFragmentSignatureExpr.Variable variable)) return false;
+        AsmFragmentGeneratorMultiByteType type = AsmFragmentGeneratorMultiByteType.fromVarName(variable.getName());
+        return type != null && type.isSigned();
+    }
+
+    private static boolean isSignedByteExpr(AsmFragmentSignatureExpr expr) {
+        return expr instanceof AsmFragmentSignatureExpr.Variable variable
+                && variable.getName() != null
+                && variable.getName().startsWith("vbs");
+    }
+
+    private static ValueSlot pointerWord(AsmFragmentSignatureExpr expr) {
+        return FragmentGoal.pointerWordValueFromExpr(expr);
+    }
+
+    private static IndexedAddress indexedAddress(AsmFragmentSignatureExpr lValue) {
+        ValueSlot pointerValue;
+        ValueSlot indexValue;
+        if (lValue instanceof AsmFragmentSignatureExpr.DerefSimple derefSimple) {
+            pointerValue = pointerWord(derefSimple.getPointer());
+            indexValue = new ValueSlot.Const(0);
+        } else if (lValue instanceof AsmFragmentSignatureExpr.DerefIdx derefIdx) {
+            pointerValue = pointerWord(derefIdx.getPointer());
+            indexValue = byteValue(derefIdx.getIndex());
+        } else {
+            return null;
+        }
+        if (pointerValue == null || indexValue == null) return null;
+        return new IndexedAddress(pointerValue, indexValue);
+    }
+
+    private static boolean sameSignatureExpr(AsmFragmentSignatureExpr left, AsmFragmentSignatureExpr right) {
+        return left != null && right != null && left.getName().equals(right.getName());
+    }
+
+    private static boolean isCommutativeRmwOp(dk.camelot64.kickc.fragment.synthesis.graph.AluOp op) {
+        return op == dk.camelot64.kickc.fragment.synthesis.graph.AluOp.PLUS
+                || op == dk.camelot64.kickc.fragment.synthesis.graph.AluOp.AND
+                || op == dk.camelot64.kickc.fragment.synthesis.graph.AluOp.OR
+                || op == dk.camelot64.kickc.fragment.synthesis.graph.AluOp.XOR;
+    }
+
     private static boolean isSignedCompareOperand(AsmFragmentSignatureExpr expr) {
         if (expr instanceof AsmFragmentSignatureExpr.Variable var) {
             return var.getName() != null && var.getName().startsWith("vbs");
         }
         return false;
+    }
+
+    private static BranchCond goalBranchCond(
+            boolean isSigned,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSignatureExpr rightExpr) {
+        if (!isSigned && cmpBranch == AsmFragmentGeneratorCompareBranch.GE && isZeroExpr(rightExpr)) {
+            return BranchCond.JUMP;
+        }
+        return switch (cmpBranch) {
+            case EQ -> BranchCond.EQ;
+            case NEQ -> BranchCond.NEQ;
+            case LT -> isSigned ? BranchCond.MINUS : BranchCond.LT_U;
+            case GE -> isSigned ? BranchCond.PLUS : BranchCond.GE_U;
+            default -> null;
+        };
+    }
+
+    private static boolean isZeroExpr(AsmFragmentSignatureExpr expr) {
+        return expr instanceof AsmFragmentSignatureExpr.Number number && "0".equals(number.getName());
     }
 
     private static Integer exprByteWidth(AsmFragmentSignatureExpr expr) {
@@ -389,7 +960,8 @@ final class FragmentGoalBuilder {
             return pointerByteWidth(derefIdx.getPointer());
         }
         if (expr instanceof AsmFragmentSignatureExpr.Unary unary) {
-            if (unary.getOperator() == Operators.CAST_WORD || unary.getOperator() == Operators.CAST_SWORD) return 2;
+            if (unary.getOperator() == Operators.CAST_WORD || unary.getOperator() == Operators.CAST_SWORD
+                    || unary.getOperator() instanceof OperatorCastPtr) return 2;
             if (unary.getOperator() == Operators.CAST_DWORD || unary.getOperator() == Operators.CAST_SDWORD) return 4;
             if (unary.getOperator() == Operators.BYTE0 || unary.getOperator() == Operators.BYTE1
                     || unary.getOperator() == Operators.BYTE2 || unary.getOperator() == Operators.BYTE3
@@ -413,6 +985,25 @@ final class FragmentGoalBuilder {
     }
 
     private record ByteDestination(ResourceNode node, String binding) {
+    }
+
+    private static WideDestination wideDestination(AsmFragmentSignatureExpr.Variable dst) {
+        if (dst == null) return null;
+        String dstName = dst.getName();
+        Integer width = exprByteWidth(dst);
+        if (width == null || width <= 1) return null;
+        AsmFragmentGeneratorLocation dstLoc = AsmFragmentGeneratorLocation.fromSignatureVar(dstName);
+        if (dstLoc != AsmFragmentGeneratorLocation.MEMORY && dstLoc != AsmFragmentGeneratorLocation.ZEROPAGE) return null;
+        return new WideDestination(extractBinding(dstName), dstLoc == AsmFragmentGeneratorLocation.ZEROPAGE, width);
+    }
+
+    private record WideDestination(String binding, boolean zp, int width) {
+    }
+
+    private record WideOperand(String binding, boolean zp, boolean constant, int width) {
+    }
+
+    private record IndexedAddress(ValueSlot pointerValue, ValueSlot indexValue) {
     }
 }
 

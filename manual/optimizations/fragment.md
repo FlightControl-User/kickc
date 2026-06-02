@@ -74,6 +74,24 @@ time is the implementation *behind* that façade, not the façade itself.
 generate(signature: String, cpu: CpuTarget, policy: FragmentGraphPolicy) -> AsmFragmentTemplate
 ```
 
+### Universal solve standard (mandatory for every fragment shape)
+
+Every fragment synthesis solve in this subsystem must follow exactly this chain:
+
+```
+FragmentGoal (required) -> FragmentAStarSolver.solve(goal) ->
+AsmFragmentSolutionLowerer.lower(signature, solution, targetCpu)
+```
+
+Hard requirements:
+
+1. **No goal, no solve.** If a `FragmentGoal` cannot be built for the shape, edge
+   search must fail immediately. Passing `null` into edge search is forbidden.
+2. **No fallback route.** There is no fallback ASM body, no fallback `MicroOps`,
+   and no alternate template-emission path when goal construction fails.
+3. **One final lowering boundary.** Final `AsmFragmentTemplate` construction is
+   done only by `AsmFragmentSolutionLowerer` from solved graph output.
+
 No fallback logic is part of the current architecture. If the A* solver cannot
 find a path, it is a hard compile error. Any compatibility route that keeps a
 fallback ASM body, fallback `MicroOps`, parity wrapper, or alternate template
@@ -200,11 +218,20 @@ a direct consequence of one of them.
    solver returns a `FragmentSolution` path structure, not a template.
    Exactly one coordinator may turn that solved path into an
    `AsmFragmentTemplate`: `AsmFragmentSolutionLowerer`. The **standard public
-   lowering API** is therefore:
+   lowering API** for solved paths is therefore:
 
    ```
    AsmFragmentTemplate lower(String signature, FragmentSolution solution, CpuTarget targetCpu)
    ```
+
+   The solve-side standard is equally strict:
+
+   ```
+   FragmentSolution solve(FragmentGoal goal)
+   ```
+
+   `goal == null` is invalid input and must fail immediately (no edge-search
+   fallback, no alternate synthesis path).
 
    All other lowerer entry points (`MicroOps`, `prefixBody + MicroOps`, direct
    `template(...)` construction, or pre-lowered ASM strings) are forbidden and

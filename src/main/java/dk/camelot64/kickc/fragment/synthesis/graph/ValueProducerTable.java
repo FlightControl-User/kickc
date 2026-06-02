@@ -325,6 +325,171 @@ public final class ValueProducerTable {
         return first.info(cpu) == null || second.info(cpu) == null ? null : MicroOps.of(cpu, first, second);
     }
 
+    /**
+     * Graph-backed compare-to-bool materialization producers.
+     *
+     * <p>The compare flags are consumed inside one macro-edge and the final byte value is modelled
+     * structurally as the requested {@link ValueSlot.CompareResult}. This keeps boolean assignment
+     * routes graph-first without exposing transient flag states to A*.
+     */
+    public static void emitCompareBoolProducers(
+            MachineState goalState,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        for (ResourceNode node : List.of(ResourceNode.A, ResourceNode.X, ResourceNode.Y, ResourceNode.Z)) {
+            if (goalState.get(node) instanceof ValueSlot.CompareResult compare) {
+                emitCompareBoolProducer(node, null, false, compare, cpu, out);
+            }
+        }
+        for (MemKey key : goalState.memKeys()) {
+            if (key instanceof MemKey.Binding binding && goalState.getMem(key) instanceof ValueSlot.CompareResult compare) {
+                emitCompareBoolProducer(ResourceNode.M, binding.name(), binding.name().charAt(0) == 'z', compare, cpu, out);
+            }
+        }
+    }
+
+    private static void emitCompareBoolProducer(
+            ResourceNode dstNode,
+            String dstBinding,
+            boolean dstZp,
+            ValueSlot.CompareResult compare,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        CompareBoolPlan plan = compareBoolPlan(compare, cpu);
+        if (plan == null) return;
+        MicroOps ops = compareBoolOps(plan.prefix(), plan.trueCond(), dstNode, dstBinding, dstZp, cpu);
+        if (ops == null) return;
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()) && stateContainsValue(s, compare.right()),
+                s -> applyCompareBoolDestination(s.withRegister(ResourceNode.A, compare), dstNode, dstBinding, compare)
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static MachineState applyCompareBoolDestination(
+            MachineState state,
+            ResourceNode dstNode,
+            String dstBinding,
+            ValueSlot.CompareResult compare) {
+        if (dstNode == ResourceNode.M) return state.withMem(new MemKey.Binding(dstBinding), compare);
+        return state.withRegister(dstNode, compare);
+    }
+
+    private record CompareBoolPlan(List<MicroOp> prefix, BranchCond trueCond) {
+    }
+
+    private static CompareBoolPlan compareBoolPlan(ValueSlot.CompareResult compare, Cpu65xx cpu) {
+        if (!supportsDirectUnsignedBranch(compare.op())) return null;
+        BranchCond trueCond = compareTrueCond(compare);
+        if (trueCond == null) return null;
+
+        if (compare.signed() && ("LT".equals(compare.op()) || "GE".equals(compare.op()))) {
+            if (isZeroConst(compare.right())) {
+                RegisterId leftReg = registerIdForValue(compare.left());
+                if (leftReg != null) {
+                    MicroOp.Cmp cmp = new MicroOp.Cmp(leftReg, Addr.imm("#0"));
+                    return cmp.info(cpu) == null ? null : new CompareBoolPlan(List.of(cmp), trueCond);
+                }
+                String leftBinding = directMemoryBinding(compare.left());
+                if (leftBinding != null) {
+                    MicroOp.Load load = new MicroOp.Load(RegisterId.A, leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding));
+                    return load.info(cpu) == null ? null : new CompareBoolPlan(List.of(load), trueCond);
+                }
+            }
+
+            Addr rightAddr = directByteCompareAddr(compare.right());
+            if (rightAddr == null) return null;
+            MicroOps.Builder b = MicroOps.builder(cpu);
+            if (!new ValueSlot.Binding("aval").equals(compare.left())) {
+                String leftBinding = directMemoryBinding(compare.left());
+                if (leftBinding == null) return null;
+                b.add(new MicroOp.Load(RegisterId.A, leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding)));
+            }
+            b.add(new MicroOp.Sec());
+            b.add(new MicroOp.Sbc(rightAddr));
+            b.add(new MicroOp.Branch(BranchCond.V_CLR, "!+"));
+            b.add(new MicroOp.Eor(Addr.imm("#$80")));
+            b.add(new MicroOp.Label("!:"));
+            return new CompareBoolPlan(List.copyOf(b.build().getOps()), trueCond);
+        }
+
+        Addr rightAddr = directByteCompareAddr(compare.right());
+        if (rightAddr == null) return null;
+        RegisterId leftReg = registerIdForValue(compare.left());
+        if (leftReg != null) {
+            MicroOp.Cmp cmp = new MicroOp.Cmp(leftReg, rightAddr);
+            return cmp.info(cpu) == null ? null : new CompareBoolPlan(List.of(cmp), trueCond);
+        }
+        String leftBinding = directMemoryBinding(compare.left());
+        if (leftBinding == null) return null;
+        MicroOp.Load load = new MicroOp.Load(RegisterId.A, leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding));
+        MicroOp.Cmp cmp = new MicroOp.Cmp(RegisterId.A, rightAddr);
+        if (load.info(cpu) == null || cmp.info(cpu) == null) return null;
+        return new CompareBoolPlan(List.of(load, cmp), trueCond);
+    }
+
+    private static BranchCond compareTrueCond(ValueSlot.CompareResult compare) {
+        return switch (compare.op()) {
+            case "EQ" -> BranchCond.EQ;
+            case "NEQ" -> BranchCond.NEQ;
+            case "LT" -> compare.signed() ? BranchCond.MINUS : BranchCond.LT_U;
+            case "GE" -> compare.signed() ? BranchCond.PLUS : BranchCond.GE_U;
+            default -> null;
+        };
+    }
+
+    private static MicroOps compareBoolOps(
+            List<MicroOp> prefix,
+            BranchCond trueCond,
+            ResourceNode dstNode,
+            String dstBinding,
+            boolean dstZp,
+            Cpu65xx cpu) {
+        try {
+            MicroOps.Builder b = MicroOps.builder(cpu);
+            for (MicroOp op : prefix) b.add(op);
+            b.add(new MicroOp.Branch(invertBranch(trueCond), "!+"));
+            b.add(new MicroOp.LoadImm(RegisterId.A, "#1"));
+            b.add(new MicroOp.Branch(BranchCond.NEQ, "!++"));
+            b.add(new MicroOp.Label("!:"));
+            b.add(new MicroOp.LoadImm(RegisterId.A, "#0"));
+            b.add(new MicroOp.Label("!:"));
+            if (dstNode == ResourceNode.M) {
+                b.add(new MicroOp.Store(RegisterId.A, dstZp ? Addr.zp(dstBinding) : Addr.abs(dstBinding)));
+            } else {
+                RegisterId dstReg = registerIdForNode(dstNode);
+                if (dstReg == null) return null;
+                if (dstReg != RegisterId.A) b.add(new MicroOp.Transfer(RegisterId.A, dstReg));
+            }
+            return b.build();
+        } catch (IllegalArgumentException ignored) {
+            return null;
+        }
+    }
+
+    private static BranchCond invertBranch(BranchCond cond) {
+        return switch (cond) {
+            case EQ -> BranchCond.NEQ;
+            case NEQ -> BranchCond.EQ;
+            case LT_U -> BranchCond.GE_U;
+            case GE_U -> BranchCond.LT_U;
+            case MINUS, LT_S -> BranchCond.PLUS;
+            case PLUS, GE_S -> BranchCond.MINUS;
+            default -> throw new IllegalArgumentException("Cannot invert branch condition " + cond);
+        };
+    }
+
+    private static RegisterId registerIdForNode(ResourceNode node) {
+        return switch (node) {
+            case A -> RegisterId.A;
+            case X -> RegisterId.X;
+            case Y -> RegisterId.Y;
+            case Z -> RegisterId.Z;
+            default -> null;
+        };
+    }
+
     private static boolean supportsDirectUnsignedBranch(String op) {
         return "EQ".equals(op) || "NEQ".equals(op) || "LT".equals(op) || "GE".equals(op);
     }
@@ -1425,6 +1590,9 @@ public final class ValueProducerTable {
     private static Set<Integer> requestedLiteralConsts(Set<ProducerRequest> requests) {
         Set<Integer> out = new LinkedHashSet<>();
         for (ProducerRequest req : requests) {
+            if (req.term() instanceof ValueSlot.Const c) {
+                out.add(c.value());
+            }
             if (req.term() instanceof ValueSlot.Result r && r.right() instanceof ValueSlot.Const c) {
                 out.add(c.value());
             }

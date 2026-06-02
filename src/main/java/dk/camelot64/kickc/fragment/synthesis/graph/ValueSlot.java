@@ -17,12 +17,15 @@ import dk.camelot64.kickc.fragment.microop.BranchCond;
  *   <li>{@link SignExtend}   - slot holds the 0x00/0xff fill derived from a source byte's sign bit.</li>
  *   <li>{@link Const}        - slot holds a known integer constant.</li>
  *   <li>{@link StoredIndexed} - slot records that {@code value} was stored to {@code (ptr),idx}.</li>
+ *   <li>{@link StoredIndexedWide} - slot records that consecutive bytes were stored to {@code (ptr),idx}.</li>
+ *   <li>{@link CopiedMemory} - slot records that {@code count} bytes were copied between indexed addresses.</li>
  * </ul>
  */
 public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, ValueSlot.Result,
         ValueSlot.Shifted, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
         ValueSlot.SignExtend,
-        ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const, ValueSlot.StoredIndexed {
+        ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const, ValueSlot.StoredIndexed,
+        ValueSlot.StoredIndexedWide, ValueSlot.CopiedMemory {
 
     /** Singleton unknown / wildcard slot. */
     Unknown UNKNOWN = new Unknown();
@@ -79,6 +82,21 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
                     && a.idx().matches(b.idx())
                     && a.value().matches(b.value());
 
+        if (this instanceof StoredIndexedWide a && goal instanceof StoredIndexedWide b) {
+            if (!a.ptr().matches(b.ptr()) || !a.idx().matches(b.idx()) || a.values().size() != b.values().size()) return false;
+            for (int i = 0; i < a.values().size(); i++) {
+                if (!a.values().get(i).matches(b.values().get(i))) return false;
+            }
+            return true;
+        }
+
+        if (this instanceof CopiedMemory a && goal instanceof CopiedMemory b)
+            return a.dstPtr().matches(b.dstPtr())
+                    && a.dstIdx().matches(b.dstIdx())
+                    && a.srcPtr().matches(b.srcPtr())
+                    && a.srcIdx().matches(b.srcIdx())
+                    && a.count().matches(b.count());
+
         return false;
     }
 
@@ -107,6 +125,14 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return isSubterm(candidate, bo.operand());
         if (tree instanceof StoredIndexed si)
             return isSubterm(candidate, si.ptr()) || isSubterm(candidate, si.idx()) || isSubterm(candidate, si.value());
+        if (tree instanceof StoredIndexedWide si) {
+            if (isSubterm(candidate, si.ptr()) || isSubterm(candidate, si.idx())) return true;
+            for (ValueSlot value : si.values()) if (isSubterm(candidate, value)) return true;
+        }
+        if (tree instanceof CopiedMemory cm)
+            return isSubterm(candidate, cm.dstPtr()) || isSubterm(candidate, cm.dstIdx())
+                    || isSubterm(candidate, cm.srcPtr()) || isSubterm(candidate, cm.srcIdx())
+                    || isSubterm(candidate, cm.count());
         return false;
     }
 
@@ -131,6 +157,14 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsShifted(sx.operand());
         if (tree instanceof StoredIndexed si)
             return containsShifted(si.ptr()) || containsShifted(si.idx()) || containsShifted(si.value());
+        if (tree instanceof StoredIndexedWide si) {
+            if (containsShifted(si.ptr()) || containsShifted(si.idx())) return true;
+            for (ValueSlot value : si.values()) if (containsShifted(value)) return true;
+        }
+        if (tree instanceof CopiedMemory cm)
+            return containsShifted(cm.dstPtr()) || containsShifted(cm.dstIdx())
+                    || containsShifted(cm.srcPtr()) || containsShifted(cm.srcIdx())
+                    || containsShifted(cm.count());
         if (tree instanceof ByteOf bo)    return containsShifted(bo.operand());
         return false;
     }
@@ -155,6 +189,14 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return containsIndexedLoad(sx.operand());
         if (tree instanceof StoredIndexed si)
             return containsIndexedLoad(si.ptr()) || containsIndexedLoad(si.idx()) || containsIndexedLoad(si.value());
+        if (tree instanceof StoredIndexedWide si) {
+            if (containsIndexedLoad(si.ptr()) || containsIndexedLoad(si.idx())) return true;
+            for (ValueSlot value : si.values()) if (containsIndexedLoad(value)) return true;
+        }
+        if (tree instanceof CopiedMemory cm)
+            return containsIndexedLoad(cm.dstPtr()) || containsIndexedLoad(cm.dstIdx())
+                    || containsIndexedLoad(cm.srcPtr()) || containsIndexedLoad(cm.srcIdx())
+                    || containsIndexedLoad(cm.count());
         if (tree instanceof ByteOf bo)   return containsIndexedLoad(bo.operand());
         return false;
     }
@@ -175,6 +217,20 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (tree instanceof CompareResult c) { collectBindings(c.left(), out); collectBindings(c.right(), out); return; }
         if (tree instanceof SignExtend sx) { collectBindings(sx.operand(), out); return; }
         if (tree instanceof StoredIndexed si) { collectBindings(si.ptr(), out); collectBindings(si.idx(), out); collectBindings(si.value(), out); return; }
+        if (tree instanceof StoredIndexedWide si) {
+            collectBindings(si.ptr(), out);
+            collectBindings(si.idx(), out);
+            for (ValueSlot value : si.values()) collectBindings(value, out);
+            return;
+        }
+        if (tree instanceof CopiedMemory cm) {
+            collectBindings(cm.dstPtr(), out);
+            collectBindings(cm.dstIdx(), out);
+            collectBindings(cm.srcPtr(), out);
+            collectBindings(cm.srcIdx(), out);
+            collectBindings(cm.count(), out);
+            return;
+        }
         if (tree instanceof ByteOf bo) {
             if (bo.operand() instanceof Binding b) {
                 out.add(b.name() + "+" + bo.byteIndex());
@@ -302,5 +358,27 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
     record StoredIndexed(ValueSlot ptr, ValueSlot idx, ValueSlot value) implements ValueSlot {
         @Override
         public String toString() { return "StoredIndexed(" + ptr + ", " + idx + ", " + value + ")"; }
+    }
+
+    /**
+     * Slot records that consecutive bytes have been written starting at {@code (ptr),idx}.
+     */
+    record StoredIndexedWide(ValueSlot ptr, ValueSlot idx, java.util.List<ValueSlot> values) implements ValueSlot {
+        public StoredIndexedWide {
+            values = java.util.List.copyOf(values);
+        }
+
+        @Override
+        public String toString() { return "StoredIndexedWide(" + ptr + ", " + idx + ", " + values + ")"; }
+    }
+
+    /**
+     * Slot records that {@code count} bytes have been copied from {@code srcPtr+srcIdx} to {@code dstPtr+dstIdx}.
+     */
+    record CopiedMemory(ValueSlot dstPtr, ValueSlot dstIdx, ValueSlot srcPtr, ValueSlot srcIdx, ValueSlot count) implements ValueSlot {
+        @Override
+        public String toString() {
+            return "CopiedMemory(" + dstPtr + ", " + dstIdx + ", " + srcPtr + ", " + srcIdx + ", " + count + ")";
+        }
     }
 }

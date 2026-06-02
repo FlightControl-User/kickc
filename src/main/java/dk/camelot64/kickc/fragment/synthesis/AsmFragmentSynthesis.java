@@ -12,6 +12,50 @@ import java.util.*;
 public class AsmFragmentSynthesis {
 
     /**
+     * Option for synthesizing a fragment template from sub-templates with a specific rule.
+     * Represents an edge in the synthesis graph.
+     */
+    static final class SynthesisOption {
+
+        private final String signature;
+        private final List<String> subSignatures;
+        private final AsmFragmentTemplateSynthesisRule rule;
+
+        SynthesisOption(String signature, AsmFragmentTemplateSynthesisRule rule) {
+            this.signature = signature.intern();
+            this.rule = rule;
+            this.subSignatures = rule.getSubSignatures(signature).stream().map(String::intern).toList();
+        }
+
+        String getSignature() {
+            return signature;
+        }
+
+        List<String> getSubSignatures() {
+            return subSignatures;
+        }
+
+        AsmFragmentTemplateSynthesisRule getRule() {
+            return rule;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            SynthesisOption that = (SynthesisOption) o;
+            return Objects.equals(signature, that.signature)
+                    && Objects.equals(subSignatures, that.subSignatures)
+                    && Objects.equals(rule, that.rule);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(signature, subSignatures, rule);
+        }
+    }
+
+    /**
      * The signature of the fragment template being synthesized.
      */
     private final String signature;
@@ -24,12 +68,12 @@ public class AsmFragmentSynthesis {
     /**
      * Options for synthesizing the template from sub-fragments using a specific synthesis rule. Forward edges in the synthesis graph.
      */
-    private final List<AsmFragmentSynthesisOption> synthesisOptions;
+    private final List<SynthesisOption> synthesisOptions;
 
     /**
      * Options for synthesizing the other templates from this template using a specific synthesis rule. Backward edges in the synthesis graph.
      */
-    private final List<AsmFragmentSynthesisOption> parentOptions;
+    private final List<SynthesisOption> parentOptions;
 
     /**
      * The templates loaded from a file. Empty if no file exists for the signature.
@@ -55,7 +99,7 @@ public class AsmFragmentSynthesis {
      *
      * @param synthesisOption The option to add
      */
-    void addSynthesisOption(AsmFragmentSynthesisOption synthesisOption) {
+    void addSynthesisOption(SynthesisOption synthesisOption) {
         this.synthesisOptions.add(synthesisOption);
     }
 
@@ -64,7 +108,7 @@ public class AsmFragmentSynthesis {
      *
      * @return The options
      */
-    Collection<AsmFragmentSynthesisOption> getSynthesisOptions() {
+    Collection<SynthesisOption> getSynthesisOptions() {
         return synthesisOptions;
     }
 
@@ -73,7 +117,7 @@ public class AsmFragmentSynthesis {
      *
      * @param synthesisOption Thew parent option to add
      */
-    void addParentOption(AsmFragmentSynthesisOption synthesisOption) {
+    void addParentOption(SynthesisOption synthesisOption) {
         this.parentOptions.add(synthesisOption);
     }
 
@@ -149,7 +193,7 @@ public class AsmFragmentSynthesis {
      *
      * @return The parent options.
      */
-    List<AsmFragmentSynthesisOption> getParentOptions() {
+    List<SynthesisOption> getParentOptions() {
         return parentOptions;
     }
 

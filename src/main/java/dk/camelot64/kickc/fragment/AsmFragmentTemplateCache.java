@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.CompileLog;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSolutionLowerer;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -60,7 +61,7 @@ public class AsmFragmentTemplateCache {
    }
 
    /** Special singleton representing that the fragment can not be synthesized or loaded. */
-   public static AsmFragmentTemplate NO_SYNTHESIS = new AsmFragmentTemplate("NO_SYNTHESIS", "NO_SYNTHESIS", null);
+   public static AsmFragmentTemplate NO_SYNTHESIS = AsmFragmentSolutionLowerer.template("NO_SYNTHESIS", "NO_SYNTHESIS", null);
 
    /** Prefix for the fragment hash file header. */
    public static final String HASH_HEADER = "//KICKC FRAGMENT CACHE ";
@@ -200,7 +201,7 @@ public class AsmFragmentTemplateCache {
          cache.put(signature.intern(), NO_SYNTHESIS);
       } else {
          CharStream fragmentCharStream = CharStreams.fromString(bodyString);
-         AsmFragmentTemplate template = new AsmFragmentTemplate(signature, AsmFragmentTemplateSynthesizer.fixNewlines(fragmentCharStream.toString()), targetCpu);
+         AsmFragmentTemplate template = AsmFragmentSolutionLowerer.template(signature, AsmFragmentTemplateSynthesizer.fixNewlines(fragmentCharStream.toString()), targetCpu);
          cache.put(signature.intern(), template);
       }
    }

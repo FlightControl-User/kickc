@@ -373,14 +373,14 @@ public final class FragmentEdgeProvider {
             case MULTI_BYTE_SHIFT -> {
                 FragmentGoal.MultiByteShiftSpec spec = (FragmentGoal.MultiByteShiftSpec) goal.goalSpec();
                 out.add(new FragmentEdge(
-                        s -> allWideBytesKnown(s, spec.binding(), spec.width()),
+                        s -> allWideBytesKnown(s, spec.srcBinding(), spec.width()),
                         s -> applyWideGoalMem(goalState, s),
                         buildMultiByteShiftOps(spec, cpu)));
             }
             case MULTI_BYTE_INC_DEC -> {
                 FragmentGoal.MultiByteIncDecSpec spec = (FragmentGoal.MultiByteIncDecSpec) goal.goalSpec();
                 out.add(new FragmentEdge(
-                        s -> allWideBytesKnown(s, spec.binding(), spec.width()),
+                        s -> allWideBytesKnown(s, spec.srcBinding(), spec.width()),
                         s -> applyWideGoalMem(goalState, s),
                         buildMultiByteIncDecOps(spec, cpu)));
             }
@@ -426,22 +426,25 @@ public final class FragmentEdgeProvider {
 
     private static MicroOps buildMultiByteShiftOps(FragmentGoal.MultiByteShiftSpec spec, Cpu65xx cpu) {
         MicroOps.Builder b = MicroOps.builder(cpu);
-        if (spec.left()) {
-            b.add(new MicroOp.Asl(wideByteAddr(spec.binding(), spec.zp(), 0)));
-            for (int i = 1; i < spec.width(); i++) {
-                b.add(new MicroOp.Rol(wideByteAddr(spec.binding(), spec.zp(), i)));
-            }
-        } else {
-            int hi = spec.width() - 1;
-            if (spec.signed()) {
-                b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.binding(), spec.zp(), hi)));
-                b.add(new MicroOp.Cmp(RegisterId.A, Addr.imm("#$80")));
-                b.add(new MicroOp.Ror(wideByteAddr(spec.binding(), spec.zp(), hi)));
+        addWideCopyIfNeeded(b, spec.srcBinding(), spec.srcZp(), spec.dstBinding(), spec.dstZp(), spec.width());
+        for (int step = 0; step < spec.count(); step++) {
+            if (spec.left()) {
+                b.add(new MicroOp.Asl(wideByteAddr(spec.dstBinding(), spec.dstZp(), 0)));
+                for (int i = 1; i < spec.width(); i++) {
+                    b.add(new MicroOp.Rol(wideByteAddr(spec.dstBinding(), spec.dstZp(), i)));
+                }
             } else {
-                b.add(new MicroOp.Lsr(wideByteAddr(spec.binding(), spec.zp(), hi)));
-            }
-            for (int i = hi - 1; i >= 0; i--) {
-                b.add(new MicroOp.Ror(wideByteAddr(spec.binding(), spec.zp(), i)));
+                int hi = spec.width() - 1;
+                if (spec.signed()) {
+                    b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.dstBinding(), spec.dstZp(), hi)));
+                    b.add(new MicroOp.Cmp(RegisterId.A, Addr.imm("#$80")));
+                    b.add(new MicroOp.Ror(wideByteAddr(spec.dstBinding(), spec.dstZp(), hi)));
+                } else {
+                    b.add(new MicroOp.Lsr(wideByteAddr(spec.dstBinding(), spec.dstZp(), hi)));
+                }
+                for (int i = hi - 1; i >= 0; i--) {
+                    b.add(new MicroOp.Ror(wideByteAddr(spec.dstBinding(), spec.dstZp(), i)));
+                }
             }
         }
         return b.build();
@@ -449,27 +452,36 @@ public final class FragmentEdgeProvider {
 
     private static MicroOps buildMultiByteIncDecOps(FragmentGoal.MultiByteIncDecSpec spec, Cpu65xx cpu) {
         MicroOps.Builder b = MicroOps.builder(cpu);
+        addWideCopyIfNeeded(b, spec.srcBinding(), spec.srcZp(), spec.dstBinding(), spec.dstZp(), spec.width());
         if (spec.increment()) {
             for (int i = 0; i < spec.width() - 1; i++) {
-                b.add(new MicroOp.Inc(wideByteAddr(spec.binding(), spec.zp(), i)));
+                b.add(new MicroOp.Inc(wideByteAddr(spec.dstBinding(), spec.dstZp(), i)));
                 b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!e+"));
             }
-            b.add(new MicroOp.Inc(wideByteAddr(spec.binding(), spec.zp(), spec.width() - 1)));
+            b.add(new MicroOp.Inc(wideByteAddr(spec.dstBinding(), spec.dstZp(), spec.width() - 1)));
             b.add(new MicroOp.Label("!e:"));
         } else {
             for (int i = 0; i < spec.width() - 1; i++) {
                 char lbl = (char) ('a' + i);
-                b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.binding(), spec.zp(), i)));
+                b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.dstBinding(), spec.dstZp(), i)));
                 b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!" + lbl + "+"));
             }
             for (int i = spec.width() - 1; i > 0; i--) {
-                b.add(new MicroOp.Dec(wideByteAddr(spec.binding(), spec.zp(), i)));
+                b.add(new MicroOp.Dec(wideByteAddr(spec.dstBinding(), spec.dstZp(), i)));
                 char lbl = (char) ('a' + (i - 1));
                 b.add(new MicroOp.Label("!" + lbl + ":"));
             }
-            b.add(new MicroOp.Dec(wideByteAddr(spec.binding(), spec.zp(), 0)));
+            b.add(new MicroOp.Dec(wideByteAddr(spec.dstBinding(), spec.dstZp(), 0)));
         }
         return b.build();
+    }
+
+    private static void addWideCopyIfNeeded(MicroOps.Builder b, String srcBinding, boolean srcZp, String dstBinding, boolean dstZp, int width) {
+        if (srcBinding.equals(dstBinding) && srcZp == dstZp) return;
+        for (int i = 0; i < width; i++) {
+            b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(srcBinding, srcZp, i)));
+            b.add(new MicroOp.Store(RegisterId.A, wideByteAddr(dstBinding, dstZp, i)));
+        }
     }
 
     private static Addr wideByteAddr(String binding, boolean zp, int byteIndex) {

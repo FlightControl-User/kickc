@@ -4,6 +4,7 @@ import dk.camelot64.cpufamily6502.CpuAddressingMode;
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.asm.*;
 import dk.camelot64.kickc.fragment.*;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSolutionLowerer;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
@@ -1199,7 +1200,7 @@ public class Pass4CodeGeneration {
             } else if (statement instanceof StatementAsm) {
                 StatementAsm statementAsm = (StatementAsm) statement;
                 HashMap<String, Value> bindings = new HashMap<>();
-                AsmFragmentInstance asmFragmentInstance = new AsmFragmentInstance(program, "inline", block.getScope(), new AsmFragmentTemplate(statementAsm.getAsmLines(), program.getTargetCpu()), bindings);
+                AsmFragmentInstance asmFragmentInstance = new AsmFragmentInstance(program, "inline", block.getScope(), AsmFragmentSolutionLowerer.inlineAsm(statementAsm.getAsmLines(), program.getTargetCpu()), bindings);
                 asmFragmentInstance.generate(asm);
                 AsmChunk currentChunk = asm.getCurrentChunk();
 

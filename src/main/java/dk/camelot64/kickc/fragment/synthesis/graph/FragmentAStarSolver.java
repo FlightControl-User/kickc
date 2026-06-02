@@ -36,7 +36,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class FragmentAStarSolver {
 
     /** Hard per-solve time budget in milliseconds. */
-    public static volatile long maxSolveMillis = 300L;
+    public static volatile long maxSolveMillis = 2_000L;
 
     /** Minimum effective solve budget while verbose tracing is enabled. */
     private static final long VERBOSE_TRACE_MIN_SOLVE_MILLIS = 1_500L;
@@ -55,6 +55,7 @@ public final class FragmentAStarSolver {
     public static volatile PrintStream verboseOut = null;
 
     private static final ThreadLocal<SolveStats> LAST_STATS = new ThreadLocal<>();
+    private static final ThreadLocal<FragmentGoal> LAST_GOAL = new ThreadLocal<>();
     private static final ThreadLocal<FragmentSolution> LAST_SOLUTION = new ThreadLocal<>();
     private static final ThreadLocal<LinkedHashMap<String, FragmentEdge>> LAST_CONSIDERED_EDGES = new ThreadLocal<>();
     private static final ThreadLocal<LinkedHashMap<String, FragmentEdge>> GENERATION_CONSIDERED_EDGES = new ThreadLocal<>();
@@ -80,6 +81,11 @@ public final class FragmentAStarSolver {
 
     public static SolveStats lastStats() {
         return LAST_STATS.get();
+    }
+
+    /** Last goal solved on the current thread, or {@code null} if no solve has been attempted. */
+    public static FragmentGoal lastGoal() {
+        return LAST_GOAL.get();
     }
 
     /** Last reconstructed solution for the current thread, or {@code null} if the last solve failed. */
@@ -123,6 +129,7 @@ public final class FragmentAStarSolver {
     /** Reset thread-local solver diagnostics before a higher-level generation pass. */
     public static void resetThreadDiagnostics() {
         LAST_STATS.remove();
+        LAST_GOAL.remove();
         LAST_SOLUTION.remove();
         LAST_CONSIDERED_EDGES.remove();
         GENERATION_CONSIDERED_EDGES.remove();
@@ -163,6 +170,7 @@ public final class FragmentAStarSolver {
      * @return the optimal {@link FragmentSolution}, or {@code null} if no solution exists
      */
     public FragmentSolution solve(FragmentGoal goal, FragmentGraphPolicy effectivePolicy) {
+        LAST_GOAL.set(goal);
         LAST_SOLUTION.remove();
         LAST_CONSIDERED_EDGES.set(new LinkedHashMap<>());
         // Trivial case: start state already satisfies the goal (no-op sequence)
