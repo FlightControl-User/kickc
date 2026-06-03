@@ -22,7 +22,7 @@ import dk.camelot64.kickc.fragment.microop.BranchCond;
  * </ul>
  */
 public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, ValueSlot.Result,
-        ValueSlot.Shifted, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
+        ValueSlot.Shifted, ValueSlot.ShiftedBy, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
         ValueSlot.SignExtend,
         ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const, ValueSlot.StoredIndexed,
         ValueSlot.StoredIndexedWide, ValueSlot.CopiedMemory {
@@ -51,6 +51,11 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (this instanceof Shifted a && goal instanceof Shifted b)
             return a.op() == b.op()
                     && a.count() == b.count()
+                    && a.operand().matches(b.operand());
+
+        if (this instanceof ShiftedBy a && goal instanceof ShiftedBy b)
+            return a.op() == b.op()
+                    && a.count().matches(b.count())
                     && a.operand().matches(b.operand());
 
         if (this instanceof IndexedLoad a && goal instanceof IndexedLoad b)
@@ -113,6 +118,8 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             return isSubterm(candidate, r.left()) || isSubterm(candidate, r.right());
         if (tree instanceof Shifted s)
             return isSubterm(candidate, s.operand());
+        if (tree instanceof ShiftedBy sb)
+            return isSubterm(candidate, sb.count()) || isSubterm(candidate, sb.operand());
         if (tree instanceof IndexedLoad il)
             return isSubterm(candidate, il.ptr()) || isSubterm(candidate, il.idx());
         if (tree instanceof WordValue w)
@@ -145,6 +152,7 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
      */
     static boolean containsShifted(ValueSlot tree) {
         if (tree instanceof Shifted) return true;
+        if (tree instanceof ShiftedBy) return true;
         if (tree instanceof Result r)
             return containsShifted(r.left()) || containsShifted(r.right());
         if (tree instanceof IndexedLoad il)
@@ -212,6 +220,7 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         if (tree instanceof Binding b)    { out.add(b.name()); return; }
         if (tree instanceof Result r)     { collectBindings(r.left(), out); collectBindings(r.right(), out); return; }
         if (tree instanceof Shifted s)    { collectBindings(s.operand(), out); return; }
+        if (tree instanceof ShiftedBy s)   { collectBindings(s.count(), out); collectBindings(s.operand(), out); return; }
         if (tree instanceof IndexedLoad il) { collectBindings(il.ptr(), out); collectBindings(il.idx(), out); return; }
         if (tree instanceof WordValue w)  { collectBindings(w.lo(), out); collectBindings(w.hi(), out); return; }
         if (tree instanceof CompareResult c) { collectBindings(c.left(), out); collectBindings(c.right(), out); return; }
@@ -283,6 +292,17 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
     record Shifted(ShiftOp op, int count, ValueSlot operand) implements ValueSlot {
         @Override
         public String toString() { return "Shifted(" + op + ", " + count + ", " + operand + ")"; }
+    }
+
+    /**
+     * Slot holds the result of shifting/rotating an operand by a runtime count value.
+     *
+     * <p>Used for register-counted byte shifts such as {@code vbuaa=vbuaa_rol_vbuyy}, where the
+     * shift amount is carried by a structural value slot instead of a compile-time literal.
+     */
+    record ShiftedBy(ShiftOp op, ValueSlot count, ValueSlot operand) implements ValueSlot {
+        @Override
+        public String toString() { return "ShiftedBy(" + op + ", " + count + ", " + operand + ")"; }
     }
 
     /**

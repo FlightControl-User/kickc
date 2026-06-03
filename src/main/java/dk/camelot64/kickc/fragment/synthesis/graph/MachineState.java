@@ -105,6 +105,9 @@ public final class MachineState {
     private static boolean containsMatchingShiftedSubterm(ShiftOp op, ValueSlot operand, ValueSlot tree) {
         if (tree instanceof ValueSlot.Shifted s && s.op() == op && s.operand().equals(operand))
             return true;
+        if (tree instanceof ValueSlot.ShiftedBy sb && sb.op() == op)
+            return containsMatchingShiftedSubterm(op, operand, sb.count())
+                    || containsMatchingShiftedSubterm(op, operand, sb.operand());
         if (tree instanceof ValueSlot.Result r)
             return containsMatchingShiftedSubterm(op, operand, r.left())
                     || containsMatchingShiftedSubterm(op, operand, r.right());

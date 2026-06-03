@@ -164,12 +164,49 @@ public final class ValueProducerTable {
         if (!(goalState.get(ResourceNode.B) instanceof ValueSlot.CompareResult compare)) return;
         if (!(goalState.get(ResourceNode.A) instanceof ValueSlot.BranchTaken branchTaken)) return;
 
+        emitIndirectIndexedCompareBranch(goalState, compare, branchTaken.cond(), cpu, out);
         emitAlwaysTrueUnsignedGeZero(compare, branchTaken.cond(), cpu, out);
         emitUnsignedDirectRegisterCompare(compare, branchTaken.cond(), cpu, out);
         emitUnsignedDirectMemoryZeroCompare(compare, branchTaken.cond(), cpu, out);
         emitSignedZeroRegisterCompare(compare, branchTaken.cond(), cpu, out);
         emitSignedDirectAccumulatorCompare(compare, branchTaken.cond(), cpu, out);
         emitSignedMemoryZeroCompare(compare, branchTaken.cond(), cpu, out);
+    }
+
+    private static void emitIndirectIndexedCompareBranch(
+            MachineState goalState,
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        IndirectIndexedCompareSpec spec = indirectIndexedCompareSpec(compare);
+        if (spec == null) return;
+        if (!(compare.op().equals("EQ") || compare.op().equals("NEQ"))) return;
+
+        MicroOp.LoadImm loadYZero = new MicroOp.LoadImm(RegisterId.Y, "#0");
+        MicroOp.Cmp cmp = new MicroOp.Cmp(RegisterId.A, new Addr.ZpIndY(spec.pointerBinding()));
+        MicroOp.Branch branch = new MicroOp.Branch(compareTrueCond(compare), "{la1}");
+        if (loadYZero.info(cpu) == null || cmp.info(cpu) == null || branch.info(cpu) == null) return;
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()) && goalState.containsSubterm(compare.right()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.Y, new ValueSlot.Const(0))
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                MicroOps.of(cpu, loadYZero, cmp, branch)));
+    }
+
+    private record IndirectIndexedCompareSpec(String pointerBinding) {}
+
+    private static IndirectIndexedCompareSpec indirectIndexedCompareSpec(ValueSlot.CompareResult compare) {
+        if (!new ValueSlot.Binding("aval").equals(compare.left())) return null;
+        if (!(compare.right() instanceof ValueSlot.IndexedLoad il)) return null;
+        if (!(il.ptr() instanceof ValueSlot.Binding ptr)) return null;
+        if (!(il.idx() instanceof ValueSlot.Const idx) || idx.value() != 0) return null;
+        String pointerBinding = ptr.name();
+        if (pointerBinding == null || pointerBinding.isEmpty() || pointerBinding.charAt(0) != 'z') return null;
+        return new IndirectIndexedCompareSpec(pointerBinding);
     }
 
     private static void emitAlwaysTrueUnsignedGeZero(

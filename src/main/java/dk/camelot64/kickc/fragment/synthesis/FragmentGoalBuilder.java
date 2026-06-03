@@ -148,22 +148,44 @@ final class FragmentGoalBuilder {
         if (destination == null) return null;
 
         OperatorBinary operator = binaryExpr.getOperator();
-        ShiftOp shiftOp = operator == Operators.SHIFT_LEFT ? ShiftOp.ASL : operator == Operators.SHIFT_RIGHT ? ShiftOp.LSR : null;
+        String asmOp = operator.getAsmOperator();
+        ShiftOp shiftOp = switch (asmOp) {
+            case "_rol_" -> ShiftOp.ROL;
+            case "_ror_" -> ShiftOp.ROR;
+            case "_asl_" -> ShiftOp.ASL;
+            case "_lsr_" -> ShiftOp.LSR;
+            default -> null;
+        };
         if (shiftOp == null) return null;
-        if (!(binaryExpr.getRight() instanceof AsmFragmentSignatureExpr.Number number)) return null;
-        int count;
-        try {
-            count = Integer.parseInt(number.getName());
-        } catch (NumberFormatException ex) {
-            return null;
-        }
-        if (count < 0) return null;
+        if (binaryExpr.getRight() instanceof AsmFragmentSignatureExpr.Number number) {
+            int count;
+            try {
+                count = Integer.parseInt(number.getName());
+            } catch (NumberFormatException ex) {
+                return null;
+            }
+            if (count < 0) return null;
 
-        return FragmentGoal.byteShiftExpr(
+            return FragmentGoal.byteShiftExpr(
+                    destination.node(),
+                    destination.binding(),
+                    shiftOp,
+                    count,
+                    binaryExpr.getLeft(),
+                    resources,
+                    targetCpu.getCpu65xx());
+        }
+
+        if (destination.node() != ResourceNode.A) return null;
+        if (!(binaryExpr.getRight() instanceof AsmFragmentSignatureExpr.Variable countVar)) return null;
+        AsmFragmentGeneratorLocation countLoc = AsmFragmentGeneratorLocation.fromSignatureVar(countVar.getName());
+        if (countLoc != AsmFragmentGeneratorLocation.REG_X && countLoc != AsmFragmentGeneratorLocation.REG_Y) return null;
+
+        return FragmentGoal.byteShiftByExpr(
                 destination.node(),
                 destination.binding(),
                 shiftOp,
-                count,
+                countVar,
                 binaryExpr.getLeft(),
                 resources,
                 targetCpu.getCpu65xx());
@@ -223,6 +245,52 @@ final class FragmentGoalBuilder {
         return FragmentGoal.byteCompareBranch(
                 leftExpr,
                 rightExpr,
+                cmpBranch.name(),
+                isSigned,
+                goalBranchCond,
+                resources,
+                targetCpu.getCpu65xx());
+    }
+
+    /**
+     * Creates a multi-byte compare/branch goal for wide operands (word, 3-byte, dword).
+     *
+     * <p>GT and LE are normalized to LT and GE by swapping operands, matching the
+     * byte-level compare normalization in {@link #buildByteCompareJumpGoal}.
+     *
+     * <p>For EQ/NEQ, signedness does not matter — the same byte-by-byte short-circuit
+     * chain works for both signed and unsigned equality.
+     */
+    FragmentGoal buildMultiByteCompareJumpGoal(
+            boolean isSigned,
+            AsmFragmentSignatureExpr leftExpr,
+            AsmFragmentGeneratorCompareBranch cmpBranch,
+            AsmFragmentSignatureExpr rightExpr) {
+        if (rightExpr == null || leftExpr == null || cmpBranch == null) return null;
+        if (cmpBranch == AsmFragmentGeneratorCompareBranch.GT) {
+            return buildMultiByteCompareJumpGoal(isSigned, rightExpr, AsmFragmentGeneratorCompareBranch.LT, leftExpr);
+        }
+        if (cmpBranch == AsmFragmentGeneratorCompareBranch.LE) {
+            return buildMultiByteCompareJumpGoal(isSigned, rightExpr, AsmFragmentGeneratorCompareBranch.GE, leftExpr);
+        }
+
+        Integer leftWidth = exprByteWidth(leftExpr);
+        Integer rightWidth = exprByteWidth(rightExpr);
+        if (leftWidth == null || rightWidth == null) return null;
+        int width = Math.max(leftWidth, rightWidth);
+        if (width < 2) return null;
+
+        WideOperand leftOp = wideOperand(leftExpr, width);
+        WideOperand rightOp = wideOperand(rightExpr, width);
+        if (leftOp == null || rightOp == null) return null;
+
+        BranchCond goalBranchCond = goalBranchCond(isSigned, cmpBranch, rightExpr);
+        if (goalBranchCond == null) return null;
+
+        return FragmentGoal.multiByteCompareBranch(
+                leftOp.binding(), leftOp.zp(),
+                rightOp.binding(), rightOp.zp(), rightOp.constant(),
+                width,
                 cmpBranch.name(),
                 isSigned,
                 goalBranchCond,

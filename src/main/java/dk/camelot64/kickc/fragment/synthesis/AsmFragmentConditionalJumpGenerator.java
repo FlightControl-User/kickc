@@ -27,8 +27,24 @@ final class AsmFragmentConditionalJumpGenerator {
         AsmFragmentGeneratorCompareBranch cmpBranch = AsmFragmentGeneratorCompareBranch.fromOperator(operator);
         if (cmpBranch == null) return null;
 
-        boolean isSigned = isSignedCompareOperand(binary.getLeft());
-        FragmentGoal goal = new FragmentGoalBuilder(targetCpu).buildByteCompareJumpGoal(
+        boolean isSigned = isSignedCompareOperand(binary.getLeft()) || isSignedWideOperand(binary.getLeft());
+        FragmentGoalBuilder builder = new FragmentGoalBuilder(targetCpu);
+
+        // Try multi-byte compare first if either operand is wide
+        if (isWideCompareOperand(binary.getLeft()) || isWideCompareOperand(binary.getRight())) {
+            FragmentGoal wideGoal = builder.buildMultiByteCompareJumpGoal(
+                    isSigned,
+                    binary.getLeft(),
+                    cmpBranch,
+                    binary.getRight());
+            if (wideGoal != null) {
+                AsmFragmentTemplate result = AsmFragmentSolutionLowerer.solveToTemplate(condJump.getName(), wideGoal, targetCpu);
+                if (result != null) return result;
+            }
+        }
+
+        // Fall back to byte compare
+        FragmentGoal goal = builder.buildByteCompareJumpGoal(
                 isSigned,
                 binary.getLeft(),
                 cmpBranch,
@@ -40,6 +56,23 @@ final class AsmFragmentConditionalJumpGenerator {
         return expr instanceof AsmFragmentSignatureExpr.Variable var
                 && var.getName() != null
                 && var.getName().startsWith("vbs");
+    }
+
+    private static boolean isSignedWideOperand(AsmFragmentSignatureExpr expr) {
+        if (!(expr instanceof AsmFragmentSignatureExpr.Variable var)) return false;
+        String name = var.getName();
+        return name != null && name.length() >= 3
+                && (name.startsWith("vws") || name.startsWith("vts") || name.startsWith("vds"));
+    }
+
+    private static boolean isWideCompareOperand(AsmFragmentSignatureExpr expr) {
+        if (!(expr instanceof AsmFragmentSignatureExpr.Variable var)) return false;
+        String name = var.getName();
+        if (name == null || name.length() < 3) return false;
+        String tp = name.substring(1, 3);
+        return "wu".equals(tp) || "ws".equals(tp)
+                || "tu".equals(tp) || "ts".equals(tp)
+                || "du".equals(tp) || "ds".equals(tp);
     }
 }
 

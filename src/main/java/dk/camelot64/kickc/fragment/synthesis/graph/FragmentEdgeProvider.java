@@ -33,6 +33,14 @@ public final class FragmentEdgeProvider {
             ValueProducerTable.emitByteCompareBranchMacroProducers(goal.goalState(), cpu, out);
             return out;
         }
+        if (goal.kind() == FragmentGoal.Kind.BYTE_SHIFT && goal.goalSpec() instanceof FragmentGoal.ByteShiftBySpec shiftBySpec) {
+            List<FragmentEdge> out = new ArrayList<>();
+            addByteShiftByRegisterMacroEdge(shiftBySpec, cpu, goal.goalState(), out);
+            return out;
+        }
+        if (goal.kind() == FragmentGoal.Kind.MULTI_BYTE_COMPARE_BRANCH) {
+            return outgoingSpecializedMultiByteGoal(goal, cpu);
+        }
         if (goal.kind() == FragmentGoal.Kind.MULTI_BYTE_ALU
                 || goal.kind() == FragmentGoal.Kind.MULTI_BYTE_SHIFT
                 || goal.kind() == FragmentGoal.Kind.MULTI_BYTE_INC_DEC) {
@@ -384,6 +392,18 @@ public final class FragmentEdgeProvider {
                         s -> applyWideGoalMem(goalState, s),
                         buildMultiByteIncDecOps(spec, cpu)));
             }
+            case MULTI_BYTE_COMPARE_BRANCH -> {
+                FragmentGoal.MultiByteCompareBranchSpec spec = (FragmentGoal.MultiByteCompareBranchSpec) goal.goalSpec();
+                MicroOps ops = buildMultiByteCompareBranchOps(spec, cpu);
+                if (ops != null) {
+                    out.add(new FragmentEdge(
+                            s -> allWideBytesKnown(s, spec.leftBinding(), spec.width())
+                                    && allWideBytesKnown(s, spec.rightBinding(), spec.width()),
+                            s -> s.withRegister(ResourceNode.A, goalState.get(ResourceNode.A))
+                                    .withCarry(CarryState.UNKNOWN),
+                            ops));
+                }
+            }
             default -> throw new IllegalStateException("Unexpected specialized goal kind: " + goal.kind());
         }
         return out;
@@ -450,6 +470,72 @@ public final class FragmentEdgeProvider {
         return b.build();
     }
 
+    private static void addByteShiftByRegisterMacroEdge(
+            FragmentGoal.ByteShiftBySpec spec,
+            Cpu65xx cpu,
+            MachineState goalState,
+            List<FragmentEdge> out) {
+        if (spec.dstNode() != ResourceNode.A) return;
+        if (spec.shiftOp() != ShiftOp.ASL && spec.shiftOp() != ShiftOp.LSR
+                && spec.shiftOp() != ShiftOp.ROL && spec.shiftOp() != ShiftOp.ROR) return;
+
+        RegisterId countReg = registerIdForCountValue(spec.countValue());
+        ResourceNode countNode = resourceNodeForRegisterId(countReg);
+        if (countNode == null) return;
+
+        MicroOps ops = buildByteShiftByRegisterOps(spec.shiftOp(), countReg, cpu);
+        if (ops == null) return;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    ValueSlot aVal = s.get(ResourceNode.A);
+                    ValueSlot countVal = s.get(countNode);
+                    if (aVal instanceof ValueSlot.Unknown || countVal instanceof ValueSlot.Unknown) return false;
+                    return goalState.containsSubterm(new ValueSlot.ShiftedBy(spec.shiftOp(), countVal, aVal));
+                },
+                s -> s.withRegister(ResourceNode.A, new ValueSlot.ShiftedBy(spec.shiftOp(), s.get(countNode), s.get(ResourceNode.A)))
+                        .withRegister(countNode, new ValueSlot.Const(0))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    private static MicroOps buildByteShiftByRegisterOps(ShiftOp shiftOp, RegisterId countReg, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        MicroOp cmpZero = new MicroOp.Cmp(countReg, Addr.imm("#0"));
+        MicroOp branchDone = new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.EQ, "!e+");
+        MicroOp shift = shiftMicroOp(shiftOp, Addr.acc());
+        MicroOp decCount = new MicroOp.DecReg(countReg);
+        MicroOp branchLoop = new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!-");
+        if (cmpZero.info(cpu) == null || branchDone.info(cpu) == null || shift.info(cpu) == null
+                || decCount.info(cpu) == null || branchLoop.info(cpu) == null) return null;
+
+        b.add(cmpZero);
+        b.add(branchDone);
+        b.add(new MicroOp.Label("!:"));
+        b.add(shift);
+        b.add(decCount);
+        b.add(branchLoop);
+        b.add(new MicroOp.Label("!e:"));
+        return b.build();
+    }
+
+    private static RegisterId registerIdForCountValue(ValueSlot countValue) {
+        if (!(countValue instanceof ValueSlot.Binding binding)) return null;
+        return switch (binding.name()) {
+            case "xval" -> RegisterId.X;
+            case "yval" -> RegisterId.Y;
+            default -> null;
+        };
+    }
+
+    private static ResourceNode resourceNodeForRegisterId(RegisterId reg) {
+        return switch (reg) {
+            case X -> ResourceNode.X;
+            case Y -> ResourceNode.Y;
+            default -> null;
+        };
+    }
+
     private static MicroOps buildMultiByteIncDecOps(FragmentGoal.MultiByteIncDecSpec spec, Cpu65xx cpu) {
         MicroOps.Builder b = MicroOps.builder(cpu);
         addWideCopyIfNeeded(b, spec.srcBinding(), spec.srcZp(), spec.dstBinding(), spec.dstZp(), spec.width());
@@ -472,6 +558,167 @@ public final class FragmentEdgeProvider {
                 b.add(new MicroOp.Label("!" + lbl + ":"));
             }
             b.add(new MicroOp.Dec(wideByteAddr(spec.dstBinding(), spec.dstZp(), 0)));
+        }
+        return b.build();
+    }
+
+    /**
+     * Builds the micro-op sequence for a multi-byte compare/branch.
+     *
+     * <p>Supported shapes:
+     * <ul>
+     *   <li><b>EQ/NEQ</b> — byte-by-byte {@code lda+cmp+bne} short-circuit chain (same for signed/unsigned)</li>
+     *   <li><b>Unsigned LT</b> — high-to-low byte comparison: compare MSB first, branch if unequal,
+     *       fall through to next lower byte; final byte uses {@code bcc} for LT</li>
+     *   <li><b>Unsigned GE</b> — same structure as LT but final branch uses {@code bcs}</li>
+     *   <li><b>Signed LT/GE</b> — XOR MSBs to check sign difference, then unsigned compare on remaining bytes.
+     *       Uses the {@code sec; sbc; bvc !+; eor #$80; !:} signed comparison pattern on the MSB,
+     *       then unsigned high-to-low on lower bytes.</li>
+     * </ul>
+     */
+    private static MicroOps buildMultiByteCompareBranchOps(FragmentGoal.MultiByteCompareBranchSpec spec, Cpu65xx cpu) {
+        String op = spec.compareOp();
+        if ("EQ".equals(op) || "NEQ".equals(op)) {
+            return buildMultiByteEqNeqOps(spec, cpu);
+        }
+        if ("LT".equals(op) || "GE".equals(op)) {
+            if (spec.signed()) {
+                return buildMultiByteSignedLtGeOps(spec, cpu);
+            } else {
+                return buildMultiByteUnsignedLtGeOps(spec, cpu);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * EQ/NEQ: byte-by-byte compare from low to high with short-circuit on mismatch.
+     * For EQ: all bytes must match → branch to label on final beq.
+     * For NEQ: any mismatch → branch to label on any bne.
+     */
+    private static MicroOps buildMultiByteEqNeqOps(FragmentGoal.MultiByteCompareBranchSpec spec, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        Addr rightAddr;
+        for (int i = 0; i < spec.width(); i++) {
+            b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.leftBinding(), spec.leftZp(), i)));
+            rightAddr = spec.rightConst()
+                    ? Addr.imm(formatImmediateOffset(spec.rightBinding(), i))
+                    : wideByteAddr(spec.rightBinding(), spec.rightZp(), i);
+            b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+            if (i < spec.width() - 1) {
+                // Short-circuit: if any byte differs, skip to done label for NEQ,
+                // or skip to "not equal" for EQ
+                b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!e+"));
+            }
+        }
+        // Final branch: the last cmp sets Z flag
+        if ("EQ".equals(spec.compareOp())) {
+            b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.EQ, "{la1}"));
+        } else {
+            b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "{la1}"));
+        }
+        b.add(new MicroOp.Label("!e:"));
+        return b.build();
+    }
+
+    /**
+     * Unsigned LT/GE: high-to-low byte comparison.
+     *
+     * <p>Compare MSB first. If MSB differs, the carry flag after {@code cmp} tells us
+     * the ordering. If equal, fall through to the next lower byte. The final byte's
+     * carry determines the result.
+     *
+     * <p>For LT: branch taken when C=0 ({@code bcc}).
+     * For GE: branch taken when C=1 ({@code bcs}).
+     */
+    private static MicroOps buildMultiByteUnsignedLtGeOps(FragmentGoal.MultiByteCompareBranchSpec spec, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        dk.camelot64.kickc.fragment.microop.BranchCond trueCond =
+                "LT".equals(spec.compareOp())
+                        ? dk.camelot64.kickc.fragment.microop.BranchCond.LT_U
+                        : dk.camelot64.kickc.fragment.microop.BranchCond.GE_U;
+        dk.camelot64.kickc.fragment.microop.BranchCond falseCond =
+                "LT".equals(spec.compareOp())
+                        ? dk.camelot64.kickc.fragment.microop.BranchCond.GE_U
+                        : dk.camelot64.kickc.fragment.microop.BranchCond.LT_U;
+
+        for (int i = spec.width() - 1; i >= 0; i--) {
+            b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.leftBinding(), spec.leftZp(), i)));
+            Addr rightAddr = spec.rightConst()
+                    ? Addr.imm(formatImmediateOffset(spec.rightBinding(), i))
+                    : wideByteAddr(spec.rightBinding(), spec.rightZp(), i);
+            b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+            if (i > 0) {
+                // If this byte shows definite ordering, branch immediately
+                b.add(new MicroOp.Branch(trueCond, "{la1}"));
+                b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!e+"));
+            }
+        }
+        // Final byte: just branch on the condition
+        b.add(new MicroOp.Branch(trueCond, "{la1}"));
+        b.add(new MicroOp.Label("!e:"));
+        return b.build();
+    }
+
+    /**
+     * Signed LT/GE: sign-aware MSB comparison + unsigned lower bytes.
+     *
+     * <p>Strategy: compare MSB using the signed comparison pattern
+     * ({@code sec; lda left_msb; sbc right_msb; bvc !+; eor #$80; !:})
+     * which leaves N flag reflecting the true signed ordering of the MSBs.
+     * If MSBs are equal (Z=1 after the sbc), fall through to unsigned
+     * comparison of the remaining bytes from high to low.
+     *
+     * <p>For signed LT: branch taken when N=1 ({@code bmi}).
+     * For signed GE: branch taken when N=0 ({@code bpl}).
+     */
+    private static MicroOps buildMultiByteSignedLtGeOps(FragmentGoal.MultiByteCompareBranchSpec spec, Cpu65xx cpu) {
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        int msb = spec.width() - 1;
+        dk.camelot64.kickc.fragment.microop.BranchCond signedTrueCond =
+                "LT".equals(spec.compareOp())
+                        ? dk.camelot64.kickc.fragment.microop.BranchCond.MINUS
+                        : dk.camelot64.kickc.fragment.microop.BranchCond.PLUS;
+
+        // Signed MSB comparison: sec; lda left_msb; sbc right_msb; bvc !+; eor #$80; !:
+        b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.leftBinding(), spec.leftZp(), msb)));
+        b.add(new MicroOp.Sec());
+        Addr rightMsbAddr = spec.rightConst()
+                ? Addr.imm(formatImmediateOffset(spec.rightBinding(), msb))
+                : wideByteAddr(spec.rightBinding(), spec.rightZp(), msb);
+        b.add(new MicroOp.Sbc(rightMsbAddr));
+        b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.V_CLR, "!msb+"));
+        b.add(new MicroOp.Eor(Addr.imm("#$80")));
+        b.add(new MicroOp.Label("!msb:"));
+
+        if (spec.width() == 1) {
+            // Single byte signed — just branch on sign
+            b.add(new MicroOp.Branch(signedTrueCond, "{la1}"));
+        } else {
+            // If MSBs differ (N set or clear after signed subtract), branch on sign
+            b.add(new MicroOp.Branch(signedTrueCond, "{la1}"));
+            // If MSBs are not equal, the comparison is decided — skip lower bytes
+            b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!e+"));
+
+            // Unsigned comparison of remaining bytes (high to low)
+            dk.camelot64.kickc.fragment.microop.BranchCond unsignedTrueCond =
+                    "LT".equals(spec.compareOp())
+                            ? dk.camelot64.kickc.fragment.microop.BranchCond.LT_U
+                            : dk.camelot64.kickc.fragment.microop.BranchCond.GE_U;
+
+            for (int i = msb - 1; i >= 0; i--) {
+                b.add(new MicroOp.Load(RegisterId.A, wideByteAddr(spec.leftBinding(), spec.leftZp(), i)));
+                Addr rightAddr = spec.rightConst()
+                        ? Addr.imm(formatImmediateOffset(spec.rightBinding(), i))
+                        : wideByteAddr(spec.rightBinding(), spec.rightZp(), i);
+                b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+                if (i > 0) {
+                    b.add(new MicroOp.Branch(unsignedTrueCond, "{la1}"));
+                    b.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!e+"));
+                }
+            }
+            b.add(new MicroOp.Branch(unsignedTrueCond, "{la1}"));
+            b.add(new MicroOp.Label("!e:"));
         }
         return b.build();
     }

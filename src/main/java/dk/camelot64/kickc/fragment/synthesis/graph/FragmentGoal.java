@@ -35,10 +35,11 @@ public final class FragmentGoal {
         MULTI_BYTE_ASSIGN,
         MULTI_BYTE_ALU,
         MULTI_BYTE_SHIFT,
-        MULTI_BYTE_INC_DEC
+        MULTI_BYTE_INC_DEC,
+        MULTI_BYTE_COMPARE_BRANCH
     }
 
-    public sealed interface GoalSpec permits MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec {
+    public sealed interface GoalSpec permits MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec, ByteShiftBySpec, MultiByteCompareBranchSpec {
     }
 
     public record MultiByteAluSpec(
@@ -58,6 +59,32 @@ public final class FragmentGoal {
             String dstBinding, boolean dstZp,
             String srcBinding, boolean srcZp,
             int width, boolean increment) implements GoalSpec {
+    }
+
+    public record ByteShiftBySpec(
+            ResourceNode dstNode,
+            String dstBinding,
+            ShiftOp shiftOp,
+            ValueSlot countValue,
+            ValueSlot srcValue) implements GoalSpec {
+    }
+
+    /**
+     * Spec for multi-byte compare/branch goals.
+     *
+     * @param leftBinding  binding name for the left operand
+     * @param leftZp       true if left operand is in zero page
+     * @param rightBinding binding name for the right operand
+     * @param rightZp      true if right operand is in zero page
+     * @param rightConst   true if right operand is a constant
+     * @param width        byte width of the comparison (2, 3, or 4)
+     * @param compareOp    comparison operation name (EQ, NEQ, LT, GE)
+     * @param signed       true for signed comparison
+     */
+    public record MultiByteCompareBranchSpec(
+            String leftBinding, boolean leftZp,
+            String rightBinding, boolean rightZp, boolean rightConst,
+            int width, String compareOp, boolean signed) implements GoalSpec {
     }
 
     private final Kind kind;
@@ -448,6 +475,62 @@ public final class FragmentGoal {
                 resources,
                 cpu,
                 new MultiByteIncDecSpec(dstBinding, dstZp, srcBinding, srcZp, width, increment));
+    }
+
+    // ------------------------------------------------------------------
+    // Factory: multi-byte compare/branch
+    // ------------------------------------------------------------------
+
+    /**
+     * Creates a multi-byte compare/branch goal.
+     *
+     * <p>The goal seeds both operands as wide bindings in the start state and places
+     * a {@link ValueSlot.BranchTaken} in register A of the goal state. The actual
+     * compare/branch micro-op sequence is emitted by the specialized edge provider
+     * using the attached {@link MultiByteCompareBranchSpec}.
+     *
+     * @param leftBinding  binding name for the left operand (e.g. "z1")
+     * @param leftZp       true if left operand is in zero page
+     * @param rightBinding binding name for the right operand (e.g. "z2")
+     * @param rightZp      true if right operand is in zero page
+     * @param rightConst   true if right operand is a constant
+     * @param width        byte width (2, 3, or 4)
+     * @param compareOp    comparison operation name (EQ, NEQ, LT, GE)
+     * @param signed       true for signed comparison
+     * @param cond         the branch condition to take when the comparison is true
+     * @param resources    active resource set
+     * @param cpu          target CPU
+     */
+    public static FragmentGoal multiByteCompareBranch(
+            String leftBinding, boolean leftZp,
+            String rightBinding, boolean rightZp, boolean rightConst,
+            int width, String compareOp, boolean signed,
+            dk.camelot64.kickc.fragment.microop.BranchCond cond,
+            ResourceSet resources, Cpu65xx cpu) {
+
+        MachineState start = MachineState.empty();
+        MachineState goal = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+
+        for (int i = 0; i < width; i++) {
+            MemKey.BindingOff leftKey = new MemKey.BindingOff(leftBinding, i);
+            MemKey.BindingOff rightKey = new MemKey.BindingOff(rightBinding, i);
+            start = start.withMem(leftKey, new ValueSlot.Binding(leftKey.slotName()));
+            start = start.withMem(rightKey, new ValueSlot.Binding(rightKey.slotName()));
+            bindingMap.put(leftKey, leftZp);
+            bindingMap.put(rightKey, rightConst ? false : rightZp);
+        }
+
+        goal = goal.withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond));
+
+        return new FragmentGoal(
+                Kind.MULTI_BYTE_COMPARE_BRANCH,
+                start,
+                goal,
+                bindingMap,
+                resources,
+                cpu,
+                new MultiByteCompareBranchSpec(leftBinding, leftZp, rightBinding, rightZp, rightConst, width, compareOp, signed));
     }
 
     // ------------------------------------------------------------------
@@ -887,6 +970,57 @@ public final class FragmentGoal {
         return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu, null);
     }
 
+    /**
+     * Creates a byte-shift goal whose shift count is provided by a runtime value slot.
+     */
+    public static FragmentGoal byteShiftByValue(
+            ResourceNode dstNode,
+            String dstBinding,
+            ShiftOp shiftOp,
+            ValueSlot countValue,
+            ValueSlot srcValue,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        ValueSlot goalValue = new ValueSlot.ShiftedBy(shiftOp, countValue, srcValue);
+
+        MachineState start = MachineState.empty();
+        Map<MemKey, Boolean> bindingMap = new LinkedHashMap<>();
+        start = seedInputsForValue(start, countValue, bindingMap);
+        start = seedInputsForValue(start, srcValue, bindingMap);
+
+        MachineState goal = MachineState.empty();
+        if (dstNode == ResourceNode.M) {
+            goal = goal.withMem(new MemKey.Binding(dstBinding), goalValue);
+            bindingMap.putIfAbsent(new MemKey.Binding(dstBinding), dstBinding.charAt(0) == 'z');
+        } else {
+            goal = goal.withRegister(dstNode, goalValue);
+        }
+
+        return new FragmentGoal(Kind.BYTE_SHIFT, start, goal, bindingMap, resources, cpu,
+                new ByteShiftBySpec(dstNode, dstBinding, shiftOp, countValue, srcValue));
+    }
+
+    /**
+     * Creates a byte-shift goal from a parsed runtime-count expression.
+     */
+    public static FragmentGoal byteShiftByExpr(
+            ResourceNode dstNode,
+            String dstBinding,
+            ShiftOp shiftOp,
+            AsmFragmentSignatureExpr countExpr,
+            AsmFragmentSignatureExpr srcExpr,
+            ResourceSet resources,
+            Cpu65xx cpu) {
+        return byteShiftByValue(
+                dstNode,
+                dstBinding,
+                shiftOp,
+                valueSlotFromExpr(countExpr),
+                valueSlotFromExpr(srcExpr),
+                resources,
+                cpu);
+    }
+
     // ------------------------------------------------------------------
     // Factory: byte ALU   dst = left OP right
     // ------------------------------------------------------------------
@@ -1263,6 +1397,10 @@ public final class FragmentGoal {
             return seedInputsForValue(state, c.right(), bindingMap);
         }
         if (value instanceof ValueSlot.Shifted sh) {
+            return seedInputsForValue(state, sh.operand(), bindingMap);
+        }
+        if (value instanceof ValueSlot.ShiftedBy sh) {
+            state = seedInputsForValue(state, sh.count(), bindingMap);
             return seedInputsForValue(state, sh.operand(), bindingMap);
         }
         if (value instanceof ValueSlot.ByteOf bo) {

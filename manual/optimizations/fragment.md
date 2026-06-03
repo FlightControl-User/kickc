@@ -1,6 +1,6 @@
 # Fragment Generator — Pure-Primitive Graph A*
 
-> Last updated: 2026-05-30
+> Last updated: 2026-06-03
 
 ---
 
@@ -465,11 +465,17 @@ sealed ValueSlot =
   | Const(int value)                      // known integer constant
   | Result(AluOp op, ValueSlot l, ValueSlot r)   // ALU result
   | Shifted(ShiftOp op, int count, ValueSlot v)  // count applications of shift
+  | ShiftedBy(ShiftOp op, ValueSlot count, ValueSlot v)  // runtime-counted shift
   | IndexedLoad(ValueSlot ptr, ValueSlot idx)    // *(ptr + idx)
   | ByteOf(ValueSlot v, int byteIndex)           // byte n of a wider value
   | WordValue(ValueSlot lo, ValueSlot hi)        // composed multi-byte value
+  | SignExtend(ValueSlot operand)                // 0x00/0xff fill from sign bit
   | CompareResult(CmpOp op, ValueSlot l, ValueSlot r, boolean signed)
   | BranchTaken(BranchCond cond)                 // first-class jump goal
+  | StoredIndexed(ValueSlot ptr, ValueSlot idx, ValueSlot value)
+  | StoredIndexedWide(ValueSlot ptr, ValueSlot idx, List<ValueSlot> values)
+  | CopiedMemory(ValueSlot dstPtr, ValueSlot dstIdx,
+                  ValueSlot srcPtr, ValueSlot srcIdx, ValueSlot count)
 ```
 
 Notes:
@@ -481,6 +487,16 @@ Notes:
 - `CompareResult` + `BranchTaken` make conditional jumps and signed/unsigned
   comparisons first-class A* goals — the previous `build*CompareSequence`
   helpers (~10 of them) collapse into producers for these two variants.
+- `SignExtend` models the 0x00/0xff fill byte derived from a source byte's
+  sign bit, used for signed widening assignments (e.g. byte → word).
+- `ShiftedBy` models runtime-counted shifts where the count is a `ValueSlot`
+  rather than a compile-time literal (e.g. `vbuaa=vbuaa_rol_vbuyy`).
+- `StoredIndexed` records that a byte value was written to `*(ptr + idx)`;
+  used as a goal effect for indexed-deref store fragments.
+- `StoredIndexedWide` records that consecutive bytes were written starting
+  at `*(ptr + idx)`; used for wide indexed-deref store fragments.
+- `CopiedMemory` records that `count` bytes were copied between two
+  indexed addresses; used for `memcpy`-style fragment goals.
 
 `ValueSlot.matches(goal)` is structural: an `Unknown` goal matches anything;
 all other variants match by recursive equality of components.
@@ -536,8 +552,13 @@ by the goal terms currently missing from the active `MachineState`.
 | `IndexedLoad(ptr, idx)` in A | `lda b,X` / `lda b,Y` / `lda (zp),Y` | `ptr` available in the matching `MemKey` (`Binding` for absolute-indexed, `Scratch`/`ZpBinding` for `(zp),Y`); `idx` in X or Y |
 | `ByteOf(v, n)` in register | `lda b+n` / `lda scratch+n` | `v` materialized at the source `MemKey` so that byte `n` is addressable |
 | `WordValue(lo, hi)` at `MemKey.Binding(b)` | composes `Binding(b)` ← `lo` and `BindingOff(b,1)` ← `hi` as two sub-goals | `lo` and `hi` producible |
+| `SignExtend(v)` in A | `ora #0; bpl !+; lda #$ff; !:` (sign-test + fill) | `v` in A (sign bit tested via `ora #0`) |
+| `ShiftedBy(op, count, v)` in A | loop: `asl/lsr/rol/ror A; dex/dey; bne loop` | `v` in A, `count` in X or Y |
 | `CompareResult(op, l, r, signed)` in flags | `cmp r` (unsigned) / `sec; sbc r` (signed) plus per-op `eor #$80` for signed ordering | `l` in A (or X/Y for `cmp`), `r` in some addressable form |
 | `BranchTaken(cond)` (control-flow goal) | `bne` / `beq` / `bcc` / `bcs` / `bpl` / `bmi` / `bvc` / `bvs` | the corresponding `CompareResult` or `Result` was the most recent flag-setting op |
+| `StoredIndexed(ptr, idx, v)` at `MemKey` | `sta (zp),y` / `sta abs,x` / `sta abs,y` | `v` in A, `ptr` staged in scratch or ZP binding, `idx` in X or Y |
+| `StoredIndexedWide(ptr, idx, vs)` at `MemKey` | per-byte `lda v[n]; sta (zp),y; iny` chain | `ptr` staged, `idx` in Y, each `vs[n]` producible |
+| `CopiedMemory(dp, di, sp, si, cnt)` at `MemKey` | `lda (src),y; sta (dst),y; iny; dex; bne loop` | both pointers staged in scratch, index in Y, count in X |
 
 ### Macro-edge inventory
 
