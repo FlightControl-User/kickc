@@ -481,6 +481,7 @@ final class FragmentGoalBuilder {
 
         return FragmentGoal.memcpyIndirectIndexedViaScratch(
                 AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_PTR_0,
+                AsmFragmentGraphDirectGoals.SOLVER_SCRATCH_PTR_1,
                 dk.camelot64.kickc.fragment.microop.RegisterId.Y,
                 dstAddress.pointerValue(),
                 dstAddress.indexValue(),

@@ -39,7 +39,7 @@ public final class FragmentGoal {
         MULTI_BYTE_COMPARE_BRANCH
     }
 
-    public sealed interface GoalSpec permits MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec, ByteShiftBySpec, MultiByteCompareBranchSpec {
+    public sealed interface GoalSpec permits MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec, ByteShiftBySpec, MultiByteCompareBranchSpec, MemcpySpec {
     }
 
     public record MultiByteAluSpec(
@@ -841,7 +841,8 @@ public final class FragmentGoal {
      * loop instructions only make sense as a unit for this fragment family.
      */
     public static FragmentGoal memcpyIndirectIndexedViaScratch(
-            ScratchSlot scratchPtrSlot,
+            ScratchSlot dstScratchPtrSlot,
+            ScratchSlot srcScratchPtrSlot,
             RegisterId indexReg,
             ValueSlot dstPointerValue,
             ValueSlot dstIndexValue,
@@ -857,10 +858,14 @@ public final class FragmentGoal {
         start = seedInputsForValue(start, copyEffect, bindingMap);
 
         MachineState goal = MachineState.empty()
-                .withMem(new MemKey.ScratchPtrIndexed(scratchPtrSlot, indexReg), copyEffect);
+                .withMem(new MemKey.ScratchPtrIndexed(dstScratchPtrSlot, indexReg), copyEffect);
 
-        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu, null);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, start, goal, bindingMap, resources, cpu,
+                new MemcpySpec(dstScratchPtrSlot, srcScratchPtrSlot, indexReg));
     }
+
+    /** Spec record carrying memcpy-specific scratch pointer allocation for the edge emitter. */
+    public record MemcpySpec(ScratchSlot dstScratchPtr, ScratchSlot srcScratchPtr, RegisterId indexReg) implements GoalSpec {}
 
     // ------------------------------------------------------------------
     // Factory: byte shift/rotate   dst = src SHIFTOP count

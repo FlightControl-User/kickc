@@ -211,6 +211,11 @@ public final class FragmentEdgeProvider {
             }
         }
 
+        // CopiedMemory macro-edge: emits the complete memcpy loop as one atomic edge.
+        if (goal.goalSpec() instanceof FragmentGoal.MemcpySpec memcpySpec) {
+            addCopiedMemoryMacroEdge(memcpySpec, goal, cpu, out);
+        }
+
         if (allowAlu && emitResultProducers) {
             ValueProducerTable.emitRegisterIncDecPrimitiveProducers(
                     producerRequests,
@@ -1533,6 +1538,125 @@ public final class FragmentEdgeProvider {
                         s.getMem(scratchPtrKey),
                         s.get(indexNode))),
                 loadOp, cpu));
+    }
+
+    /**
+     * Emits a complete memcpy loop as a single macro-edge.
+     *
+     * <p>Pattern: stage dst pointer into dstScratch, src pointer into srcScratch,
+     * load count into X, then: {@code ldy #0; !: lda (src),y; sta (dst),y; iny; dex; bne !-}
+     *
+     * <p>Precondition: both pointer bindings and the count binding must be known in the start state.
+     * The edge produces the {@link ValueSlot.CopiedMemory} effect at the goal's
+     * {@link MemKey.ScratchPtrIndexed} key.
+     */
+    private static void addCopiedMemoryMacroEdge(
+            FragmentGoal.MemcpySpec memcpySpec,
+            FragmentGoal goal,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        MachineState goalState = goal.goalState();
+        ScratchSlot dstScratch = memcpySpec.dstScratchPtr();
+        ScratchSlot srcScratch = memcpySpec.srcScratchPtr();
+
+        // Find the CopiedMemory goal value
+        MemKey.ScratchPtrIndexed goalKey = new MemKey.ScratchPtrIndexed(dstScratch, memcpySpec.indexReg());
+        ValueSlot goalValue = goalState.getMem(goalKey);
+        if (!(goalValue instanceof ValueSlot.CopiedMemory cm)) return;
+
+        // Extract pointer bindings — both must be zp pointer WordValues
+        String dstPtrBinding = extractPointerBinding(cm.dstPtr());
+        String srcPtrBinding = extractPointerBinding(cm.srcPtr());
+        if (dstPtrBinding == null || srcPtrBinding == null) return;
+        boolean dstZp = dstPtrBinding.charAt(0) == 'z';
+        boolean srcZp = srcPtrBinding.charAt(0) == 'z';
+
+        // Extract count binding
+        String countBinding = null;
+        Addr countAddr = null;
+        if (cm.count() instanceof ValueSlot.Binding countBind) {
+            countBinding = countBind.name();
+            boolean countZp = countBinding.charAt(0) == 'z';
+            countAddr = countZp ? Addr.zp(countBinding) : Addr.abs(countBinding);
+        } else if (cm.count() instanceof ValueSlot.Const) {
+            // Constant count — use immediate
+            countAddr = Addr.imm("#" + ((ValueSlot.Const) cm.count()).value());
+        }
+        if (countAddr == null) return;
+
+        // Only support Const(0) index for now (standard memcpy pattern)
+        if (!(cm.dstIdx() instanceof ValueSlot.Const dstIdxConst) || dstIdxConst.value() != 0) return;
+        if (!(cm.srcIdx() instanceof ValueSlot.Const srcIdxConst) || srcIdxConst.value() != 0) return;
+
+        // Build the micro-op sequence
+        List<MicroOp> ops = new ArrayList<>();
+
+        // Stage dst pointer: lda dstPtr; sta dstScratch; lda dstPtr+1; sta dstScratch+1
+        Addr dstLoAddr = pointerByteAddr(dstPtrBinding, dstZp, 0);
+        Addr dstHiAddr = pointerByteAddr(dstPtrBinding, dstZp, 1);
+        ops.add(new MicroOp.Load(RegisterId.A, dstLoAddr));
+        ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(dstScratch)));
+        ops.add(new MicroOp.Load(RegisterId.A, dstHiAddr));
+        ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(dstScratch, 1)));
+
+        // Stage src pointer: lda srcPtr; sta srcScratch; lda srcPtr+1; sta srcScratch+1
+        Addr srcLoAddr = pointerByteAddr(srcPtrBinding, srcZp, 0);
+        Addr srcHiAddr = pointerByteAddr(srcPtrBinding, srcZp, 1);
+        ops.add(new MicroOp.Load(RegisterId.A, srcLoAddr));
+        ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(srcScratch)));
+        ops.add(new MicroOp.Load(RegisterId.A, srcHiAddr));
+        ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(srcScratch, 1)));
+
+        // Load count into X
+        ops.add(new MicroOp.Load(RegisterId.X, countAddr));
+
+        // ldy #0
+        ops.add(new MicroOp.LoadImm(RegisterId.Y, "#0"));
+
+        // Copy loop: !: lda (srcScratch),y; sta (dstScratch),y; iny; dex; bne !-
+        ops.add(new MicroOp.Label("!:"));
+        ops.add(new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(srcScratch, RegisterId.Y)));
+        ops.add(new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(dstScratch, RegisterId.Y)));
+        ops.add(new MicroOp.IncReg(RegisterId.Y));
+        ops.add(new MicroOp.DecReg(RegisterId.X));
+        ops.add(new MicroOp.Branch(dk.camelot64.kickc.fragment.microop.BranchCond.NEQ, "!-"));
+
+        // Verify all ops are supported
+        for (MicroOp op : ops) {
+            if (op.info(cpu) == null) return;
+        }
+
+        // Collect precondition bindings
+        MemKey.Binding dstPtrKey = new MemKey.Binding(dstPtrBinding);
+        MemKey.Binding srcPtrKey = new MemKey.Binding(srcPtrBinding);
+        final String finalCountBinding = countBinding;
+
+        out.add(new FragmentEdge(
+                s -> {
+                    if (s.getMem(dstPtrKey) instanceof ValueSlot.Unknown) return false;
+                    if (s.getMem(srcPtrKey) instanceof ValueSlot.Unknown) return false;
+                    if (finalCountBinding != null && s.getMem(new MemKey.Binding(finalCountBinding)) instanceof ValueSlot.Unknown) return false;
+                    return true;
+                },
+                s -> s.withMem(goalKey, goalValue)
+                        .withRegister(ResourceNode.A, new ValueSlot.Unknown())
+                        .withRegister(ResourceNode.X, new ValueSlot.Unknown())
+                        .withRegister(ResourceNode.Y, new ValueSlot.Unknown()),
+                MicroOps.of(cpu, ops.toArray(new MicroOp[0]))));
+    }
+
+    /**
+     * Extracts the binding name from a pointer WordValue.
+     * Expects {@code WordValue(ByteOf(Binding(name), 0), ByteOf(Binding(name), 1))}.
+     */
+    private static String extractPointerBinding(ValueSlot ptrValue) {
+        if (!(ptrValue instanceof ValueSlot.WordValue w)) return null;
+        if (!(w.lo() instanceof ValueSlot.ByteOf loOf) || loOf.byteIndex() != 0) return null;
+        if (!(w.hi() instanceof ValueSlot.ByteOf hiOf) || hiOf.byteIndex() != 1) return null;
+        if (!(loOf.operand() instanceof ValueSlot.Binding loBinding)) return null;
+        if (!(hiOf.operand() instanceof ValueSlot.Binding hiBinding)) return null;
+        if (!loBinding.name().equals(hiBinding.name())) return null;
+        return loBinding.name();
     }
 
     private static ValueSlot pointerWordValue(MemKey.Binding bindingKey) {

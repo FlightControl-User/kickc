@@ -32,7 +32,17 @@ public final class ValueProducerTable {
         /** Unsatisfied sub-term is an {@link ValueSlot.IndexedLoad}. */
         INDEXED_LOAD,
         /** An unsatisfied {@link ValueSlot.IndexedLoad} has a computed (non-{@link ValueSlot.Binding}) index. */
-        COMPUTED_INDEX
+        COMPUTED_INDEX,
+        /** Unsatisfied sub-term is a {@link ValueSlot.WordValue}. */
+        WORD_VALUE,
+        /** Unsatisfied sub-term is a {@link ValueSlot.ByteOf}. */
+        BYTE_OF,
+        /** Unsatisfied sub-term is a {@link ValueSlot.StoredIndexed}. */
+        STORED_INDEXED,
+        /** Unsatisfied sub-term is a {@link ValueSlot.StoredIndexedWide}. */
+        STORED_INDEXED_WIDE,
+        /** Unsatisfied sub-term is a {@link ValueSlot.CopiedMemory}. */
+        COPIED_MEMORY
     }
 
     /** One producer request derived from an unsatisfied sub-term. */
@@ -171,6 +181,7 @@ public final class ValueProducerTable {
         emitSignedZeroRegisterCompare(compare, branchTaken.cond(), cpu, out);
         emitSignedDirectAccumulatorCompare(compare, branchTaken.cond(), cpu, out);
         emitSignedMemoryZeroCompare(compare, branchTaken.cond(), cpu, out);
+        emitSignedDirectMemoryCompare(compare, branchTaken.cond(), cpu, out);
     }
 
     private static void emitIndirectIndexedCompareBranch(
@@ -343,15 +354,71 @@ public final class ValueProducerTable {
             BranchCond cond,
             Cpu65xx cpu,
             List<FragmentEdge> out) {
-        if (!compare.signed() || !"LT".equals(compare.op()) || !isZeroConst(compare.right())) return;
+        if (!compare.signed() || !isZeroConst(compare.right())) return;
         String leftBinding = directMemoryBinding(compare.left());
         if (leftBinding == null) return;
         Addr leftAddr = leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding);
-        MicroOps ops = compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.MINUS, "{la1}"));
+
+        // For signed compare against zero:
+        // EQ/NEQ: load + beq/bne (zero flag from load)
+        // LT: load + bmi (sign bit = negative)
+        // GE: load + bpl (sign bit = non-negative)
+        MicroOps ops = switch (compare.op()) {
+            case "EQ" -> compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.EQ, "{la1}"));
+            case "NEQ" -> compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.NEQ, "{la1}"));
+            case "LT" -> compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.MINUS, "{la1}"));
+            case "GE" -> compareBranchOps(cpu, new MicroOp.Load(RegisterId.A, leftAddr), new MicroOp.Branch(BranchCond.PLUS, "{la1}"));
+            default -> null;
+        };
         if (ops == null) return;
 
         out.add(new FragmentEdge(
                 s -> stateContainsValue(s, compare.left()),
+                s -> s.withRegister(ResourceNode.B, compare)
+                        .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
+                        .withCarry(CarryState.UNKNOWN),
+                ops));
+    }
+
+    /**
+     * Signed compare between a memory-resident left operand and a non-zero memory-resident right operand.
+     * Loads left into A, then uses sec;sbc;bvc;eor#$80 pattern for signed LT/GE ordering.
+     * EQ/NEQ use simple cmp since sign doesn't affect equality.
+     */
+    private static void emitSignedDirectMemoryCompare(
+            ValueSlot.CompareResult compare,
+            BranchCond cond,
+            Cpu65xx cpu,
+            List<FragmentEdge> out) {
+        if (!compare.signed()) return;
+        String leftBinding = directMemoryBinding(compare.left());
+        if (leftBinding == null) return;
+        Addr rightAddr = directByteCompareAddr(compare.right());
+        if (rightAddr == null) return;
+        // Skip zero-right — already handled by emitSignedMemoryZeroCompare
+        if (isZeroConst(compare.right())) return;
+
+        Addr leftAddr = leftBinding.charAt(0) == 'z' ? Addr.zp(leftBinding) : Addr.abs(leftBinding);
+
+        MicroOps.Builder b = MicroOps.builder(cpu);
+        b.add(new MicroOp.Load(RegisterId.A, leftAddr));
+        if ("EQ".equals(compare.op()) || "NEQ".equals(compare.op())) {
+            b.add(new MicroOp.Cmp(RegisterId.A, rightAddr));
+            b.add(new MicroOp.Branch("EQ".equals(compare.op()) ? BranchCond.EQ : BranchCond.NEQ, "{la1}"));
+        } else if ("LT".equals(compare.op()) || "GE".equals(compare.op())) {
+            b.add(new MicroOp.Sec());
+            b.add(new MicroOp.Sbc(rightAddr));
+            b.add(new MicroOp.Branch(BranchCond.V_CLR, "!+"));
+            b.add(new MicroOp.Eor(Addr.imm("#$80")));
+            b.add(new MicroOp.Label("!:"));
+            b.add(new MicroOp.Branch("LT".equals(compare.op()) ? BranchCond.MINUS : BranchCond.PLUS, "{la1}"));
+        } else {
+            return;
+        }
+        MicroOps ops = b.build();
+
+        out.add(new FragmentEdge(
+                s -> stateContainsValue(s, compare.left()) && stateContainsValue(s, compare.right()),
                 s -> s.withRegister(ResourceNode.B, compare)
                         .withRegister(ResourceNode.A, new ValueSlot.BranchTaken(cond))
                         .withCarry(CarryState.UNKNOWN),
@@ -1705,6 +1772,11 @@ public final class ValueProducerTable {
                     out.add(new ProducerRequest(ProducerKind.COMPUTED_INDEX, term));
                 }
             }
+            if (term instanceof ValueSlot.WordValue) out.add(new ProducerRequest(ProducerKind.WORD_VALUE, term));
+            if (term instanceof ValueSlot.ByteOf) out.add(new ProducerRequest(ProducerKind.BYTE_OF, term));
+            if (term instanceof ValueSlot.StoredIndexed) out.add(new ProducerRequest(ProducerKind.STORED_INDEXED, term));
+            if (term instanceof ValueSlot.StoredIndexedWide) out.add(new ProducerRequest(ProducerKind.STORED_INDEXED_WIDE, term));
+            if (term instanceof ValueSlot.CopiedMemory) out.add(new ProducerRequest(ProducerKind.COPIED_MEMORY, term));
         }
         return java.util.Collections.unmodifiableSet(out);
     }

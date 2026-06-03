@@ -584,7 +584,12 @@ building blocks, not generator-level scripted bypasses.
 | Save-restore via ZP scratch | `stx zps; …; ldx zps` (X↔Y, or A spill) | the matching reload is dead code without the matching save | `scratchTransferSequence` |
 | Multi-byte carry-chain ALU step | `lda b+n; adc r+n; sta d+n` | once byte 0 is committed, byte n is forced by carry-chain integrity (one macro per byte beyond the first) | per-byte expansion inside `buildByteAluSequence` |
 | Compare + branch terminator | `cmp r; b{cc,cs,eq,ne}` (signed: `sec; sbc r; bvc/bvs; b{pl,mi}`) | flag-set must immediately precede the branch consuming it | `addUnsignedBranches`, `buildSignedCompareSequence` |
-| Multi-byte equality short-circuit | `lda b; cmp r; bne done; lda b+1; cmp r+1; bne done; …` | every byte-compare past the first is dead unless its predecessor matched | `buildMultiByteEqNeqSeq` |
+| Signed memory-zero compare | `lda m; bmi/bpl/beq/bne` | load sets N+Z flags consumed by the immediately following branch | `emitSignedMemoryZeroCompare` (EQ/NEQ/LT/GE) |
+| Signed memory-vs-memory compare | `lda m1; sec; sbc m2; bvc !+; eor #$80; !:; bmi/bpl` (LT/GE) or `lda m1; cmp m2; beq/bne` (EQ/NEQ) | load+compare flags consumed by the immediately following branch | `emitSignedDirectMemoryCompare` |
+| Memcpy loop | `lda s; sta d; lda s+1; sta d+1; lda p; sta p2; lda p+1; sta p2+1; ldx n; ldy #0; !: lda (p2),y; sta (d),y; iny; dex; bne !-` | pointer staging + copy loop are one semantic unit; individual ops are dead without the complete sequence | `addCopiedMemoryMacroEdge` |
+| Multi-byte equality short-circuit | `lda b; cmp r; bne done; lda b+1; cmp r+1; bne done; …` | every byte-compare past the first is dead unless its predecessor matched | `buildMultiByteEqNeqSeq` → `buildMultiByteEqNeqOps` |
+| Multi-byte unsigned LT/GE | `lda b+n; cmp r+n; bcc/bcs taken; bne done; …` (MSB-first) | high-to-low byte comparison; once any byte differs the carry decides ordering; equal bytes must fall through | `buildMultiByteUnsignedLtGeOps` |
+| Multi-byte signed LT/GE | `lda b+msb; sec; sbc r+msb; bvc !+; eor #$80; !:; bmi/bpl taken; bne done; lda b+n; cmp r+n; …` | MSB sign-aware subtract + unsigned lower bytes; the `bvc;eor` pair is provably co-occurring with the `sbc` | `buildMultiByteSignedLtGeOps` |
 | Index-via-A staging | `txa` / `tya` followed by the consuming load (when no direct path exists) | the transfer is dead unless its consumer runs in the same edge | scratch-XY transfer pattern |
 
 Macro-edges are emitted by producers like primitive edges — they sit in
@@ -1158,6 +1163,12 @@ removing whole categories of compatibility behavior from the active backend.
 | Producer / macro-edge | `Cmp + Branch` terminator | Flag-setting + consuming branch are one semantic building block. |
 | Producer / macro-edge | save/restore scratch transfer | Canonical register-preserve motif, not a per-generator helper. |
 | Producer / macro-edge | multi-byte byte walk / short-circuit | Equality and ordered-compare byte chains belong in macro-edge inventory. |
+| Producer / macro-edge | multi-byte unsigned LT/GE | High-to-low byte `cmp` chain with carry-based ordering; `MULTI_BYTE_COMPARE_BRANCH` goal kind. |
+| Producer / macro-edge | multi-byte signed LT/GE | MSB sign-aware `sec;sbc;bvc;eor#$80` + unsigned lower bytes; `MULTI_BYTE_COMPARE_BRANCH` goal kind. |
+| Producer / macro-edge | signed memory-zero compare | `lda m; bmi/bpl/beq/bne` — all four ops (EQ/NEQ/LT/GE) for signed byte vs zero. |
+| Producer / macro-edge | signed memory-vs-memory compare | `lda m1; sec; sbc m2; bvc !+; eor #$80; bmi/bpl` (LT/GE) or `lda m1; cmp m2; beq/bne` (EQ/NEQ). |
+| Producer / macro-edge | memcpy loop | Stage both pointers into scratch, `ldx n; ldy #0; !: lda(src),y; sta(dst),y; iny; dex; bne !-`. |
+| Demand-gating (`ProducerKind`) | `WORD_VALUE`, `BYTE_OF`, `STORED_INDEXED`, `STORED_INDEXED_WIDE`, `COPIED_MEMORY` | Demand-analysis entries in `collectRequests` for conditional edge emission. |
 | Machine (`MicroOp`) | `Load/Store(A, ...)`, `LoadImm(Y,k)`, `IncReg(Y)`, `BuildZpPtrFromMem` | Canonical 6502 instruction motifs reused across many shapes. |
 
 **Planned operator/coordinator replacements for static helper clusters:**
@@ -1193,7 +1204,26 @@ lowering API.
   for uncovered cases.
 - **8c / compare + branch migration.** Move
   `AsmFragmentConditionalJumpGenerator` to `CompareResult` + `BranchTaken`
-  goals only.
+  goals only. **Multi-byte compare/branch is implemented:** `MULTI_BYTE_COMPARE_BRANCH`
+  goal kind with `MultiByteCompareBranchSpec` covers unsigned EQ/NEQ/LT/GE and
+  signed EQ/NEQ/LT/GE for word/3-byte/dword widths. GT/LE are normalized to
+  LT/GE by operand swap. Edge builders: `buildMultiByteEqNeqOps`,
+  `buildMultiByteUnsignedLtGeOps`, `buildMultiByteSignedLtGeOps` in
+  `FragmentEdgeProvider`. Wired via `AsmFragmentConditionalJumpGenerator` which
+  detects wide operands and delegates to `FragmentGoalBuilder.buildMultiByteCompareJumpGoal`.
+  **Signed byte-level compare gaps closed:** `emitSignedMemoryZeroCompare` now
+  handles all four ops (EQ/NEQ/LT/GE). New `emitSignedDirectMemoryCompare`
+  handles signed memory-vs-nonzero-memory comparisons using the
+  `sec;sbc;bvc;eor#$80` pattern for LT/GE and simple `cmp` for EQ/NEQ.
+  **CopiedMemory macro-edge implemented:** `addCopiedMemoryMacroEdge` in
+  `FragmentEdgeProvider` emits the complete memcpy loop (stage both pointers
+  into scratch, load count into X, `ldy #0; !: lda(src),y; sta(dst),y; iny;
+  dex; bne !-`). `MemcpySpec` GoalSpec record carries scratch pointer
+  allocation. `FragmentGoal.memcpyIndirectIndexedViaScratch` now takes two
+  scratch pointer slots (dst + src).
+  **ProducerKind demand-gating entries added:** `WORD_VALUE`, `BYTE_OF`,
+  `STORED_INDEXED`, `STORED_INDEXED_WIDE`, `COPIED_MEMORY` in
+  `ValueProducerTable.ProducerKind` with classification in `collectRequests`.
 - **8d / indexed-deref migration.** Move
   `AsmFragmentIndexedDerefAssignmentGenerator`,
   `AsmFragmentIndexedDerefCopyGenerator`,
