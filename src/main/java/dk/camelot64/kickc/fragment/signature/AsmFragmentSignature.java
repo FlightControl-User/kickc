@@ -68,6 +68,10 @@ public interface AsmFragmentSignature {
 
         final private AsmFragmentSignatureExpr procedure;
 
+        public AsmFragmentSignatureExpr getProcedure() {
+            return procedure;
+        }
+
         public Call(AsmFragmentSignatureExpr procedure) {
             this.procedure = procedure;
         }
@@ -85,9 +89,21 @@ public interface AsmFragmentSignature {
 
         final private String callingConvention;
 
+        public String getCallingConvention() {
+            return callingConvention;
+        }
+
         final private String callingDistance;
 
+        public String getCallingDistance() {
+            return callingDistance;
+        }
+
         final private String toBankArea;
+
+        public String getToBankArea() {
+            return toBankArea;
+        }
 
         public CallBanked(String callingConvention, String callingDistance, String toBankArea) {
             this.callingConvention = callingConvention;
@@ -135,6 +151,10 @@ public interface AsmFragmentSignature {
 
         final private AsmFragmentSignatureExpr expr;
 
+        public AsmFragmentSignatureExpr getExpr() {
+            return expr;
+        }
+
         public ExprSideEffect(AsmFragmentSignatureExpr expr) {
             this.expr = expr;
         }
@@ -150,12 +170,20 @@ public interface AsmFragmentSignature {
 
         final private String interruptType;
 
+        public String getInterruptType() {
+            return interruptType;
+        }
+
         public enum EntryExit {
             Entry,
             Exit
         }
 
         final private EntryExit entryExit;
+
+        public EntryExit getEntryExit() {
+            return entryExit;
+        }
 
         public Isr(String interruptType, EntryExit entryExit) {
             this.interruptType = interruptType;

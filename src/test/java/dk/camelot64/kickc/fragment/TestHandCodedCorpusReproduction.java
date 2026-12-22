@@ -4,6 +4,7 @@ import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.parser.AsmParser;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator;
+import dk.camelot64.kickc.fragment.synthesis.FragmentEdgeRelevanceProbe;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import dk.camelot64.kickc.fragment.synthesis.graph.FragmentEdge;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -63,7 +64,6 @@ public class TestHandCodedCorpusReproduction {
     private static final DateTimeFormatter RUN_TS = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
     private static final String IDE_CATEGORIZED_TREE_PROPERTY = "kickc.corpus.ideCategorizeByOutcome";
     private static final boolean OMIT_REFERENCE_OUTPUT = isEnabledProperty("noref");
-    private static final boolean OMIT_MERMAID_OUTPUT = isEnabledProperty("nomermaid");
     private static final boolean NO_CSG65CE02 = isEnabledProperty("nocsg65ce02");
     private static final boolean NO_MEGA45GS02 = isEnabledProperty("nomega45gs02");
     private static final boolean NO_SELFMOD = isEnabledProperty("nomos6502selfmod");
@@ -94,9 +94,9 @@ public class TestHandCodedCorpusReproduction {
             String message,
             String referenceAsm,
             String generatedAsm,
-            String mermaid,
             List<String> consideredFragmentEdges,
             List<String> chosenFragmentEdges,
+            List<String> edgeRelevanceLines,
             String solverTrace
     ) {
     }
@@ -109,8 +109,7 @@ public class TestHandCodedCorpusReproduction {
 
     private record EdgeReport(
             List<String> consideredLines,
-            List<String> chosenLines,
-            String mermaid
+            List<String> chosenLines
     ) {
     }
 
@@ -146,6 +145,7 @@ public class TestHandCodedCorpusReproduction {
         }
 
         discoveredCases = new ArrayList<>(asmFiles.size());
+        var temporary = new TemporaryFragments();
         int idx = 0;
         for (Path asm : asmFiles) {
             idx++;
@@ -155,9 +155,10 @@ public class TestHandCodedCorpusReproduction {
             }
             String fileName = asm.getFileName().toString();
             String signature = fileName.substring(0, fileName.length() - 4);
+            if (temporary.exclude(signature)) continue;
             discoveredCases.add(new CorpusCase(idx, asm, directory, signature));
         }
-
+        temporary.write(runDir);
     }
 
     @TestFactory
@@ -263,29 +264,29 @@ public class TestHandCodedCorpusReproduction {
             referenceAsm = normalizeAsm(Files.readString(asmPath));
         } catch (IOException e) {
             return new CaseResult(index, directory, signature, "unknown", Status.EXCEPTION,
-                    0, 0, 0.0, null, "read-error: " + e.getMessage(), "", "", emptyMermaid("READ_ERROR"),
-                    List.of(), List.of(), "");
+                    0, 0, 0.0, null, "read-error: " + e.getMessage(), "", "",
+                    List.of(), List.of(), List.of(), "");
         }
 
         TargetCpu targetCpu = mapDirectoryToCpu(directory);
         if (targetCpu == null) {
             return new CaseResult(index, directory, signature, "unknown", Status.UNSUPPORTED_CPU,
-                    0, 0, 0.0, null, "unsupported directory/cpu mapping", referenceAsm, "", emptyMermaid("UNSUPPORTED_CPU"),
-                    List.of(), List.of(), "");
+                    0, 0, 0.0, null, "unsupported directory/cpu mapping", referenceAsm, "",
+                    List.of(), List.of(), List.of(), "");
         }
 
         AsmFragmentSignature parsed;
         try {
             if (FragmentTestHelper.isKnownUnparsableSignature(signature)) {
                 return new CaseResult(index, directory, signature, targetCpu.getName(), Status.PARSE_ERROR,
-                        0, 0, 0.0, null, "known-unparsable-signature", referenceAsm, "", emptyMermaid("PARSE_ERROR"),
-                        List.of(), List.of(), "");
+                        0, 0, 0.0, null, "known-unparsable-signature", referenceAsm, "",
+                        List.of(), List.of(), List.of(), "");
             }
             parsed = AsmFragmentSignature.parse(signature);
         } catch (Throwable t) {
             return new CaseResult(index, directory, signature, targetCpu.getName(), Status.PARSE_ERROR,
-                    0, 0, 0.0, null, "parse-error: " + t.getClass().getSimpleName(), referenceAsm, "", emptyMermaid("PARSE_ERROR"),
-                    List.of(), List.of(), "");
+                    0, 0, 0.0, null, "parse-error: " + t.getClass().getSimpleName(), referenceAsm, "",
+                    List.of(), List.of(), List.of(), "");
         }
 
         try {
@@ -314,15 +315,18 @@ public class TestHandCodedCorpusReproduction {
             }
 
             String solverTrace = toAscii(traceBuffer.toString(StandardCharsets.US_ASCII));
-            EdgeReport edgeReport = buildEdgeReport(FragmentAStarSolver.generationConsideredEdges(), chosenEdges);
+            List<FragmentEdge> consideredEdges = FragmentAStarSolver.generationConsideredEdges();
+            EdgeReport edgeReport = buildEdgeReport(consideredEdges, chosenEdges);
             List<String> consideredFragmentEdges = edgeReport.consideredLines();
             List<String> chosenFragmentEdges = edgeReport.chosenLines();
+            List<String> edgeRelevanceLines = FragmentEdgeRelevanceProbe.renderEdgeRelevanceLines(
+                    signature, consideredEdges, chosenEdges, stats, false);
             if (template == null) {
                 return new CaseResult(index, directory, signature, targetCpu.getName(), Status.MISSING_SOLVER_OR_EDGE,
                         0, 0, 0.0, stats, "table-generator-returned-null", referenceAsm, "",
-                        edgeReport.mermaid(),
                         consideredFragmentEdges,
                         chosenFragmentEdges,
+                        edgeRelevanceLines,
                         solverTrace);
             }
 
@@ -352,9 +356,9 @@ public class TestHandCodedCorpusReproduction {
                     message,
                     referenceAsm,
                     generatedAsm,
-                    edgeReport.mermaid(),
                     consideredFragmentEdges,
                     chosenFragmentEdges,
+                    edgeRelevanceLines,
                     solverTrace);
         } catch (Throwable t) {
             return new CaseResult(index, directory, signature, targetCpu.getName(), Status.EXCEPTION,
@@ -362,7 +366,7 @@ public class TestHandCodedCorpusReproduction {
                     "exception: " + t.getClass().getSimpleName() + ": " + safeMsg(t.getMessage()),
                     referenceAsm,
                     "",
-                    emptyMermaid("EXCEPTION"),
+                    List.of(),
                     List.of(),
                     List.of(),
                     toAscii(stackTraceToString(t)));
@@ -425,10 +429,17 @@ public class TestHandCodedCorpusReproduction {
             lines.addAll(r.chosenFragmentEdges);
         }
         lines.add("---- chosen_fragment_edges_end ----");
+        lines.add("---- edge_relevance_begin ----");
+        if (r.edgeRelevanceLines == null || r.edgeRelevanceLines.isEmpty()) {
+            lines.add("<none>");
+        } else {
+            lines.addAll(r.edgeRelevanceLines);
+        }
+        lines.add("---- edge_relevance_end ----");
         if (r.stats != null) {
             lines.add("stats.kind: " + r.stats.kind());
             lines.add("stats.durationMillis: " + r.stats.durationMillis());
-            lines.add("stats.timedOut: " + r.stats.timedOut());
+            lines.add("stats.budgetExhausted: " + r.stats.budgetExhausted());
             lines.add("stats.iterations: " + r.stats.iterations());
             lines.add("stats.expanded: " + r.stats.expanded());
             lines.add("stats.pruned: " + r.stats.pruned());
@@ -444,9 +455,6 @@ public class TestHandCodedCorpusReproduction {
         lines.add("---- asm_generated_begin ----");
         lines.add(r.generatedAsm == null ? "" : r.generatedAsm);
         lines.add("---- asm_generated_end ----");
-        lines.add("---- mermaid_begin ----");
-        lines.add(renderMermaidOutput(r));
-        lines.add("---- mermaid_end ----");
         lines.add("---- solver_trace_begin ----");
         lines.add(r.solverTrace == null ? "" : r.solverTrace);
         lines.add("---- solver_trace_end ----");
@@ -495,9 +503,13 @@ public class TestHandCodedCorpusReproduction {
             lines.addAll(r.chosenFragmentEdges);
         }
         lines.add("---- chosen_fragment_edges_end ----");
-        lines.add("---- mermaid_begin ----");
-        lines.add(renderMermaidOutput(r));
-        lines.add("---- mermaid_end ----");
+        lines.add("---- edge_relevance_begin ----");
+        if (r.edgeRelevanceLines == null || r.edgeRelevanceLines.isEmpty()) {
+            lines.add("<none>");
+        } else {
+            lines.addAll(r.edgeRelevanceLines);
+        }
+        lines.add("---- edge_relevance_end ----");
         lines.add("solver_trace: <omitted-in-ide-output; see case .md>");
         return toAscii(String.join("\n", lines) + "\n");
     }
@@ -567,88 +579,6 @@ public class TestHandCodedCorpusReproduction {
             normalized = normalized.substring(0, normalized.length() - 1);
         }
         return normalized;
-    }
-
-    private static String mermaidFromEvaluatedEdges(List<FragmentEdge> consideredEdges, List<FragmentEdge> chosenEdges) {
-        if ((consideredEdges == null || consideredEdges.isEmpty()) && (chosenEdges == null || chosenEdges.isEmpty())) {
-            return emptyMermaid("NO_SOLUTION_PATH");
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append("```mermaid\n");
-        sb.append("flowchart TB\n");
-        sb.append("    ROOT[\"Evaluated Fragment Edges\"]\n");
-
-        Map<String, Integer> edgeNumbers = new LinkedHashMap<>();
-        List<FragmentEdge> orderedEdges = new ArrayList<>();
-        if (consideredEdges != null) {
-            for (FragmentEdge edge : consideredEdges) {
-                String key = edge.identityKey();
-                if (edgeNumbers.containsKey(key)) continue;
-                edgeNumbers.put(key, edgeNumbers.size() + 1);
-                orderedEdges.add(edge);
-            }
-        }
-        if (chosenEdges != null) {
-            for (FragmentEdge edge : chosenEdges) {
-                String key = edge.identityKey();
-                if (edgeNumbers.containsKey(key)) continue;
-                edgeNumbers.put(key, edgeNumbers.size() + 1);
-                orderedEdges.add(edge);
-            }
-        }
-
-        Map<String, String> sourceNodes = new LinkedHashMap<>();
-        for (FragmentEdge edge : orderedEdges) {
-            String sourceFunction = edge.origin().sourceFunction();
-            String sourceNode = sourceNodes.computeIfAbsent(sourceFunction, fn -> "SRC" + sourceNodes.size());
-            if (sourceNodes.get(sourceFunction).equals(sourceNode)) {
-                sb.append("    ").append(sourceNode).append("[\"")
-                        .append(escapeMermaidLabel(sourceFunction))
-                        .append("\"]\n");
-                sb.append("    ROOT --> ").append(sourceNode).append("\n");
-            }
-            String edgeNode = mermaidEdgeNodeId(edgeNumbers.get(edge.identityKey()));
-            sb.append("    ").append(edgeNode).append("[\"")
-                    .append(escapeMermaidLabel(formatEdgeLabel(edgeNumbers.get(edge.identityKey()), edge)))
-                    .append("\"]\n");
-            sb.append("    ").append(sourceNode).append(" --> ").append(edgeNode).append("\n");
-        }
-
-        if (chosenEdges != null && !chosenEdges.isEmpty()) {
-            sb.append("    CHOSEN[\"Chosen Flow\"]\n");
-            String firstChosenNode = null;
-            String previousChosenNode = null;
-            for (FragmentEdge edge : chosenEdges) {
-                Integer number = edgeNumbers.get(edge.identityKey());
-                if (number == null) continue;
-                String edgeNode = mermaidEdgeNodeId(number);
-                if (firstChosenNode == null) firstChosenNode = edgeNode;
-                if (previousChosenNode != null) {
-                    sb.append("    ").append(previousChosenNode).append(" ==> ").append(edgeNode).append("\n");
-                }
-                previousChosenNode = edgeNode;
-            }
-            if (firstChosenNode != null) {
-                sb.append("    CHOSEN ==> ").append(firstChosenNode).append("\n");
-            }
-            sb.append("    classDef chosen stroke:#0a0,stroke-width:3px,fill:#eaffea;\n");
-            for (FragmentEdge edge : chosenEdges) {
-                Integer number = edgeNumbers.get(edge.identityKey());
-                if (number != null) {
-                    sb.append("    class ").append(mermaidEdgeNodeId(number)).append(" chosen;\n");
-                }
-            }
-        }
-
-        sb.append("```\n");
-        return toAscii(sb.toString());
-    }
-
-    private static String emptyMermaid(String reason) {
-        return "```mermaid\n"
-                + "flowchart LR\n"
-                + "    S0[\"" + reason + "\"]\n"
-                + "```\n";
     }
 
     private static String sanitizeFilePart(String text) {
@@ -849,12 +779,7 @@ public class TestHandCodedCorpusReproduction {
     private static EdgeReport buildEdgeReport(List<FragmentEdge> consideredEdges, List<FragmentEdge> chosenEdges) {
         List<FragmentEdge> considered = consideredEdges == null ? List.of() : consideredEdges;
         List<FragmentEdge> chosen = chosenEdges == null ? List.of() : chosenEdges;
-        if (OMIT_MERMAID_OUTPUT) {
-            return new EdgeReport(List.of(), List.of(), emptyMermaid("DISABLED_BY_DNOMERMAID"));
-        }
-        if (considered.isEmpty() && chosen.isEmpty()) {
-            return new EdgeReport(List.of(), List.of(), emptyMermaid("NO_SOLUTION_PATH"));
-        }
+        if (considered.isEmpty() && chosen.isEmpty()) return new EdgeReport(List.of(), List.of());
 
         LinkedHashMap<String, Integer> numberByKey = new LinkedHashMap<>();
         List<FragmentEdge> numberedConsidered = new ArrayList<>();
@@ -888,14 +813,7 @@ public class TestHandCodedCorpusReproduction {
                     edge.debugSummary()));
         }
 
-        return new EdgeReport(
-                consideredLines,
-                chosenLines,
-                mermaidFromEvaluatedEdges(numberedConsidered, chosen));
-    }
-
-    private static String mermaidEdgeNodeId(int number) {
-        return "E" + String.format(Locale.ROOT, "%03d", number);
+        return new EdgeReport(consideredLines, chosenLines);
     }
 
     private static String renderReferenceOutput(CaseResult r) {
@@ -903,13 +821,6 @@ public class TestHandCodedCorpusReproduction {
             return "<omitted by -Dnoref>";
         }
         return r.referenceAsm == null ? "" : r.referenceAsm;
-    }
-
-    private static String renderMermaidOutput(CaseResult r) {
-        if (OMIT_MERMAID_OUTPUT) {
-            return "<omitted by -Dnomermaid>";
-        }
-        return r.mermaid == null ? emptyMermaid("NO_EDGE_DATA") : r.mermaid;
     }
 
     private static boolean isEnabledProperty(String propertyName) {
@@ -942,22 +853,6 @@ public class TestHandCodedCorpusReproduction {
                     || isEnabledProperty("nowdc65c02-specific");
             default -> false;
         };
-    }
-
-    private static String formatEdgeLabel(int number, FragmentEdge edge) {
-        return "#" + String.format(Locale.ROOT, "%03d", number)
-                + " " + edge.opsToString()
-                + " [" + edge.bytes() + "B/" + edge.cycles() + "cy]"
-                + " | " + edge.origin().sourceFunction();
-    }
-
-    private static String escapeMermaidLabel(String text) {
-        if (text == null) return "";
-        String normalized = text.replace("\"", "'").replace("`", "'");
-        if (normalized.length() > 140) {
-            normalized = normalized.substring(0, 137) + "...";
-        }
-        return normalized;
     }
 
     private static int totalOpCount(List<FragmentEdge> edges) {

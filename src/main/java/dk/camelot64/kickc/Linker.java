@@ -79,30 +79,42 @@ public class Linker {
     }
 
     /**
-     * Allocates zero-page memory for global variables and reserved zero page memory.
+     * Relocate each object's globals, keeping coalesced aliases at the same address.
+     * Procedure locals can share these slots when the compiler has elided a copy.
      */
-    private void allocateGlobalVariablesZeroPages() {
+    private Map<LinkLibrary, Map<Integer, Integer>> allocateGlobalVariablesZeroPages() {
+        Map<LinkLibrary, Map<Integer, Integer>> globals = new HashMap<>();
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
-            // Allocated the zero-page global variables from each library.
+            Map<Integer, Integer> relocated = new HashMap<>();
+            globals.put(linkLibrary, relocated);
             for (LinkZpVariable zpGlobalVariable : linkLibrary.getLinkGlobalsZpVariables()) {
-                if (!zpGlobalVariable.isHardcoded())
+                if (zpGlobalVariable.isHardcoded()) continue;
+                int oldAddress = zpGlobalVariable.getAddress();
+                if (relocated.containsKey(oldAddress)) {
+                    zpGlobalVariable.setAddress(relocated.get(oldAddress));
+                } else {
                     allocateZeroPageVariable(zpGlobalVariable);
+                    for (int i = 0; i < zpGlobalVariable.getSize(); i++)
+                        relocated.put(oldAddress + i, zpGlobalVariable.getAddress() + i);
+                }
             }
         }
+        return globals;
     }
 
     /**
      * Allocates zero-page memory for procedures, considering call graph levels.
      *
      * @param levels the call graph levels of procedures
+     * @param globals object-relative addresses already relocated for global variables
      */
-    private void allocateProceduresZeroPages(List<LinkProcedures> levels) {
+    private void allocateProceduresZeroPages(List<LinkProcedures> levels, Map<LinkLibrary, Map<Integer, Integer>> globals) {
         // Process levels in reverse order
         Collections.reverse(levels);
 
         Map<LinkLibrary, Map<Integer, Integer>> allZeroPageAllocations = new HashMap<>();
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
-            allZeroPageAllocations.put(linkLibrary, new HashMap<>());
+            allZeroPageAllocations.put(linkLibrary, new HashMap<>(globals.get(linkLibrary)));
         }
 
         int currentLevel = levels.size() - 1;
@@ -429,16 +441,35 @@ public class Linker {
      * @return the number of linked zero-page bytes, or {@code null} if no linked ZP variables exist
      */
     public Integer getLinkedZpBytes() {
+        // Preserve the existing metric across all procedures in the object files.
+        Set<Integer> usedBytes = collectZpAddresses(false);
+        return usedBytes.isEmpty() ? null : usedBytes.size();
+    }
+
+    /**
+     * Exact post-link addresses of zero-page variables, including all bytes of
+     * overlapping allocations. Reserved but unallocated addresses are excluded.
+     */
+    public Set<Integer> getLinkedZpAddresses() {
+        return Set.copyOf(collectZpAddresses(true));
+    }
+
+    private Set<Integer> collectZpAddresses(boolean emittedOnly) {
         Set<Integer> usedBytes = new HashSet<>();
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             addZpUsage(usedBytes, linkLibrary.getLinkGlobalsZpVariables());
             LinkProcedures procedures = linkLibrary.getLinkProcedures();
             if (procedures == null) continue;
             for (LinkProcedure procedure : procedures.getLinkProcedures()) {
+                if (emittedOnly && !isEmitted(procedure)) continue;
                 addZpUsage(usedBytes, procedure.getZpVariables().getLinkZpVariables().values());
             }
         }
-        return usedBytes.isEmpty() ? null : usedBytes.size();
+        return usedBytes;
+    }
+
+    private boolean isEmitted(LinkProcedure procedure) {
+        return isExportLibrary() || procedure.isCalled() || procedure.isInterrupt();
     }
 
     private static int maxZp(Collection<LinkZpVariable> zpVariables) {
@@ -611,7 +642,7 @@ public class Linker {
         // Allocate the zero-page addresses.
         allocateReservedZeroPages(); // Reserved zero page (using #pragma zp_reserve).
         allocateHardcodedZeroPages(); // Any variable on zero page that have hardcoded addresses (using __address directive).
-        allocateGlobalVariablesZeroPages(); // All global variables on zero page.
+        var relocatedGlobals = allocateGlobalVariablesZeroPages();
 
         // Log the allocated zero-page addresses.
         logGlobalZeroPageUsage();
@@ -621,7 +652,7 @@ public class Linker {
         // Iterate through the levelled call graphs for each root procedure, and allocate zero page properly.
         for (List<LinkProcedures> levelledCallGraph : levelledCallGraphs.values()) {
             getLog().append("Allocating zero page for root procedure : " + levelledCallGraph.size());
-            allocateProceduresZeroPages(levelledCallGraph);
+            allocateProceduresZeroPages(levelledCallGraph, relocatedGlobals);
             logProcedureZeroPageUsagePerCallLevel(levelledCallGraph, true);
         }
 
@@ -669,7 +700,7 @@ public class Linker {
             for (LinkProcedure linkProcedure : procedures.getLinkProcedures()) {
 
                 // Here we decide, whether to include the procedure assembler code.
-                if (isExportLibrary() ||  linkProcedure.isCalled() || linkProcedure.isInterrupt()) {
+                if (isEmitted(linkProcedure)) {
                     asm.addInlinedKickAsm(linkProcedure.getAsmBegin(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(linkProcedure.getAsmConstants(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(linkProcedure.getAsmVariables(), 0L, 0L, CpuClobber.CLOBBER_ALL);

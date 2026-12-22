@@ -1,67 +1,84 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
+import dk.camelot64.cpufamily6502.Cpu65xx;
 import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.MicroOps;
+import dk.camelot64.kickc.model.operators.OperatorBinary;
+import dk.camelot64.kickc.model.operators.Operators;
 
-/**
- * ALU operations representable as {@link ValueSlot.Result} nodes in the fragment graph.
- *
- * <p>Maps directly to 6502 accumulator instructions:
- * {@link #PLUS} → {@code ADC}, {@link #MINUS} → {@code SBC},
- * {@link #AND} → {@code AND}, {@link #OR} → {@code ORA}, {@link #XOR} → {@code EOR}.
- */
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
+
+/** Scalar accumulator operations in edge generation order. */
 public enum AluOp {
-    PLUS,
-    MINUS,
-    AND,
-    OR,
-    XOR;
+    PLUS (true,  CarryState.CLEAR, MicroOp.Adc::new, v -> new ValueSlot.Shifted(ShiftOp.ASL, 1, v), Operators.PLUS),
+    MINUS(false, CarryState.SET,   MicroOp.Sbc::new, AluOp::zero, Operators.MINUS),
+    AND  (true,  null,             MicroOp.And::new, UnaryOperator.identity(), Operators.BOOL_AND, Operators.LOGIC_AND),
+    OR   (true,  null,             MicroOp.Ora::new, UnaryOperator.identity(), Operators.BOOL_OR, Operators.LOGIC_OR),
+    XOR  (true,  null,             MicroOp.Eor::new, AluOp::zero, Operators.BOOL_XOR);
 
-    /**
-     * Returns the carry state that must be established immediately before performing this operation,
-     * or {@code null} for ALU operations that have no carry-setup step.
-     */
+    private final boolean commutative;
+    private final CarryState requiredCarry;
+    private final Function<Addr, MicroOp> operation;
+    private final UnaryOperator<ValueSlot> equalOperands;
+    private final OperatorBinary[] operators;
+
+    AluOp(boolean commutative, CarryState requiredCarry, Function<Addr, MicroOp> operation,
+          UnaryOperator<ValueSlot> equalOperands, OperatorBinary... operators) {
+        this.commutative = commutative;
+        this.requiredCarry = requiredCarry;
+        this.operation = operation;
+        this.equalOperands = equalOperands;
+        this.operators = operators;
+    }
+
+    private static ValueSlot zero(ValueSlot ignored) { return new ValueSlot.Binding("0"); }
+
+    /** Normalize identical operands at goal construction, before selecting any instructions. */
+    ValueSlot goal(ValueSlot left, ValueSlot right) {
+        return left.equals(right) ? equalOperands.apply(left) : ValueSlotAlgebra.canonicalResult(this, left, right);
+    }
+
+    MicroOp carrySetup() {
+        if (requiredCarry == null) return null;
+        return requiredCarry == CarryState.CLEAR ? new MicroOp.Clc() : new MicroOp.Sec();
+    }
+
+    /** Return null for operators without an accumulator instruction. */
+    public static AluOp fromOperator(OperatorBinary operator) {
+        for (AluOp op : values()) {
+            for (OperatorBinary candidate : op.operators) {
+                if (candidate == operator) return op;
+            }
+        }
+        return null;
+    }
+
+    public boolean isCommutative() {
+        return commutative;
+    }
+
+    /** Null for operations that do not consume carry. */
     public CarryState requiredCarry() {
-        switch (this) {
-            case PLUS:  return CarryState.CLEAR;
-            case MINUS: return CarryState.SET;
-            default:    return null;
-        }
+        return requiredCarry;
     }
 
-    /**
-     * Returns the canonical carry-setup mnemonic for this operation, or {@code null} if none required.
-     * In graph/A*-solved byte ALU fragments this setup is fused into the consuming ALU edge so it
-     * cannot float earlier than unrelated load or pointer/index preamble work.
-     */
-    public String carrySetupMnemonic() {
-        switch (this) {
-            case PLUS:  return "clc";
-            case MINUS: return "sec";
-            default:    return null;
-        }
-    }
-
-    /** Returns the 6502 mnemonic for this ALU operation on the accumulator. */
-    public String instruction() {
-        switch (this) {
-            case PLUS:  return "adc";
-            case MINUS: return "sbc";
-            case AND:   return "and";
-            case OR:    return "ora";
-            case XOR:   return "eor";
-            default: throw new IllegalStateException("Unknown AluOp: " + this);
-        }
-    }
-
-    /** Returns the {@link MicroOp} for this ALU operation applied to the given addressing mode. */
+    /** The instruction alone, for example when propagating carry between bytes. */
     public MicroOp toMicroOp(Addr addr) {
-        return switch (this) {
-            case PLUS  -> new MicroOp.Adc(addr);
-            case MINUS -> new MicroOp.Sbc(addr);
-            case AND   -> new MicroOp.And(addr);
-            case OR    -> new MicroOp.Ora(addr);
-            case XOR   -> new MicroOp.Eor(addr);
-        };
+        return operation.apply(addr);
+    }
+
+    /** Append a scalar operation with its carry setup, leaving the builder unchanged if unsupported. */
+    boolean appendTo(MicroOps.Builder builder, Addr addr, Cpu65xx cpu) {
+        MicroOp op = toMicroOp(addr);
+        if (op.info(cpu) == null) return false;
+        MicroOp setup = carrySetup();
+        if (setup != null) {
+            if (setup.info(cpu) == null) return false;
+            builder.add(setup);
+        }
+        builder.add(op);
+        return true;
     }
 }

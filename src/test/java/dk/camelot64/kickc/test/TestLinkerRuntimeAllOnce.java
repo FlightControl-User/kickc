@@ -61,6 +61,14 @@ public class TestLinkerRuntimeAllOnce extends TestLinker {
 
     private String activeCaseId;
 
+    /** These variants are checked against one another by crossValidateAllCases(). */
+    @Override
+    protected void checkReference(String baseFileName, String actual,
+            java.util.List<dk.camelot64.kickc.runtime.RuntimeTestResult.Observation> checks) throws java.io.IOException {
+        if (runtimeRefFile(baseFileName, "result").isFile())
+            super.checkReference(baseFileName, actual, checks);
+    }
+
     // ── Suite lifecycle ───────────────────────────────────────────────────────
 
     @BeforeAll
@@ -245,4 +253,3 @@ public class TestLinkerRuntimeAllOnce extends TestLinker {
         return Stream.of(buildCaseNode("life"));
     }
 }
-

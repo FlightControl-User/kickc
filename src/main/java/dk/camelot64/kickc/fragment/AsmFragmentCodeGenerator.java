@@ -17,22 +17,26 @@ public class AsmFragmentCodeGenerator {
        AsmEncodingHelper.ensureEncoding(asm, fragmentInstanceSpec);
        String initialSignature = fragmentInstanceSpec.getSignature();
        AsmFragmentInstance fragmentInstance = null;
+       AsmFragmentTemplateSynthesizer.SearchLimitException limit = null;
        StringBuilder fragmentVariationsTried = new StringBuilder();
        while(fragmentInstance == null) {
           try {
              final AsmFragmentTemplateSynthesizer cpuSynthesizer = program.getAsmFragmentMasterSynthesizer().getSynthesizer(program.getTargetCpu());
-             fragmentInstance = cpuSynthesizer.getFragmentInstance(fragmentInstanceSpec, program.getLog());
-          } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
-             // Unknown fragment - keep looking through alternative ASM fragment instance specs until we have tried them all
+             fragmentInstance = cpuSynthesizer.getFragmentInstance(fragmentInstanceSpec, program.getLog(),
+                   asm.getCurrentChunk().getStatementIdx());
+          } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException | AsmFragmentTemplateSynthesizer.SearchLimitException e) {
+             // A later variation may still work. Keep an incomplete search distinct from a missing rule.
+             if(e instanceof AsmFragmentTemplateSynthesizer.SearchLimitException exhausted)
+                limit = exhausted;
              String signature = fragmentInstanceSpec.getSignature();
              fragmentVariationsTried.append(signature).append(" ");
              if(fragmentInstanceSpec.hasNextVariation()) {
                 fragmentInstanceSpec.nextVariation();
                 if(program.getLog().isVerboseFragmentLog()) {
-                   program.getLog().append("Fragment not found " + signature + ". Attempting another variation " + fragmentInstanceSpec.getSignature());
+                   program.getLog().append(e.getMessage() + ". Attempting another variation " + fragmentInstanceSpec.getSignature());
                 }
              } else {
-                // No more variations available - fail with an error
+                if(limit != null) throw limit;
                 throw new AsmFragmentTemplateSynthesizer.UnknownFragmentException("Fragment not found " + initialSignature + ". Attempted variations " + fragmentVariationsTried);
              }
           }

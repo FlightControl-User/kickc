@@ -524,6 +524,10 @@ public class VariableBuilder {
             // TODO: Add statement source
             throw new CompileError("Error! Unknown register " + registerDirective.name);
          }
+         // Named registers bypass the normal one-byte eligibility check during register uplift.
+         if(register instanceof Registers.RegisterCpuByte && type != null && type.getSizeBytes() > register.getBytes())
+            throw new CompileError("Variable " + varName + " requires " + type.getSizeBytes()
+                  + " bytes and cannot fit in register " + registerDirective.name);
          return register;
       }
 

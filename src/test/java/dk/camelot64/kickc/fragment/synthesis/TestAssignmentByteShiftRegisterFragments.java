@@ -12,22 +12,22 @@ public class TestAssignmentByteShiftRegisterFragments {
 
     @Test
     public void accumulatorShiftByYUsesCountdownLoop() {
-        assertEquals("cpy #0\nbeq !e+\n!:\nrol\ndey\nbne !-\n!e:", generate("vbuaa=vbuaa_rol_vbuyy"));
+        assertEquals("cpy #0\nbeq !e+\n!:\nasl\ndey\nbne !-\n!e:", generate("vbuaa=vbuaa_rol_vbuyy"));
     }
 
     @Test
     public void accumulatorShiftByXUsesCountdownLoop() {
-        assertEquals("cpx #0\nbeq !e+\n!:\nrol\ndex\nbne !-\n!e:", generate("vbuaa=vbuaa_rol_vbuxx"));
+        assertEquals("cpx #0\nbeq !e+\n!:\nasl\ndex\nbne !-\n!e:", generate("vbuaa=vbuaa_rol_vbuxx"));
     }
 
     @Test
-    public void accumulatorRotateRightByYUsesCountdownLoop() {
-        assertEquals("cpy #0\nbeq !e+\n!:\nror\ndey\nbne !-\n!e:", generate("vbuaa=vbuaa_ror_vbuyy"));
+    public void accumulatorShiftRightByYUsesCountdownLoop() {
+        assertEquals("cpy #0\nbeq !e+\n!:\nlsr\ndey\nbne !-\n!e:", generate("vbuaa=vbuaa_ror_vbuyy"));
     }
 
     @Test
-    public void accumulatorRotateRightByXUsesCountdownLoop() {
-        assertEquals("cpx #0\nbeq !e+\n!:\nror\ndex\nbne !-\n!e:", generate("vbuaa=vbuaa_ror_vbuxx"));
+    public void accumulatorShiftRightByXUsesCountdownLoop() {
+        assertEquals("cpx #0\nbeq !e+\n!:\nlsr\ndex\nbne !-\n!e:", generate("vbuaa=vbuaa_ror_vbuxx"));
     }
 
     private static String generate(String signatureText) {

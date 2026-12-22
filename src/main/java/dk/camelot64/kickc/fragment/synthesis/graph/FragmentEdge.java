@@ -27,8 +27,7 @@ import java.util.function.Predicate;
  * <p>The {@link MicroOps} payload <em>must</em> carry cost metadata
  * ({@link MicroOps#hasCost()} {@code == true}); otherwise edge ranking is undefined.
  *
- * <p>{@link MicroOp.RawAsm} ops are never allowed in an edge payload — see {@code fragment.md}
- * "no RawAsm in the graph". Use typed micro-ops and the {@link MicroOps#builder(Cpu65xx)} or
+ * <p>Use typed micro-ops and the {@link MicroOps#builder(Cpu65xx)} or
  * {@link MicroOps#of(Cpu65xx, MicroOp...)} factories so cost is derived from each op's
  * {@link MicroOp#info(Cpu65xx)}.
  */
@@ -38,6 +37,7 @@ public final class FragmentEdge {
     private final Function<MachineState, MachineState> transition;
     private final MicroOps ops;
     private final EdgeOrigin origin;
+    private final String ruleName;
 
     private static final StackWalker EDGE_ORIGIN_WALKER = StackWalker.getInstance();
     private static final ThreadLocal<Boolean> CAPTURE_THREAD_ORIGIN = ThreadLocal.withInitial(() -> false);
@@ -75,6 +75,11 @@ public final class FragmentEdge {
             Predicate<MachineState> precondition,
             Function<MachineState, MachineState> transition,
             MicroOps ops) {
+        this("unregistered", precondition, transition, ops);
+    }
+
+    FragmentEdge(String ruleName, Predicate<MachineState> precondition,
+                 Function<MachineState, MachineState> transition, MicroOps ops) {
         if (!ops.hasCost()) {
             throw new IllegalArgumentException("FragmentEdge requires MicroOps with cost metadata");
         }
@@ -82,6 +87,12 @@ public final class FragmentEdge {
         this.transition = transition;
         this.ops = ops;
         this.origin = isThreadCaptureOriginEnabled() ? captureOrigin() : UNKNOWN_ORIGIN;
+        this.ruleName = ruleName;
+    }
+
+    /** Stable registry identifier, available even with source-location tracing disabled. */
+    public String ruleName() {
+        return ruleName;
     }
 
     /**
@@ -102,7 +113,7 @@ public final class FragmentEdge {
 
     /** Applies the edge transition to produce the successor state. */
     public MachineState apply(MachineState state) {
-        return transition.apply(state);
+        return FlagEffects.apply(state, transition.apply(state), ops);
     }
 
     /** The cost-bearing {@link MicroOps} payload of this edge. */
@@ -114,13 +125,13 @@ public final class FragmentEdge {
     public EdgeOrigin origin()    { return origin; }
 
     public String identityKey() {
-        return opsToString()
+        return ruleName + "\u001f" + opsToString()
                 + "\u001f" + origin.sourceFunction()
                 + "\u001f" + origin.sourceFile();
     }
 
     public String debugSummary() {
-        return "edgeOps=[" + opsToString() + "]"
+        return "rule=" + ruleName + " | edgeOps=[" + opsToString() + "]"
                 + " | sourceFunction=" + origin.sourceFunction()
                 + " | sourceFile=" + origin.sourceFile();
     }

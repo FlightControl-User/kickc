@@ -23,6 +23,22 @@ public interface AsmFragmentSignatureExpr {
     /** Accept a visitor. */
     <T> T accept(Visitor<T> visitor);
 
+    /**
+     * Recursively peel any {@link Par} wrapper(s) from an expression, returning the innermost
+     * non-Par node. Returns {@code expr} unchanged when it is not a {@link Par}.
+     *
+     * <p>This helper is the standard way for {@code instanceof}-based consumers of the signature
+     * AST to remain transparent to explicit parenthesisation. Visitor-based consumers that
+     * extend {@link BaseVisitor} get the same transparent unwrap for free via
+     * {@link BaseVisitor#visitPar(Par)}.
+     */
+    static AsmFragmentSignatureExpr unwrapPar(AsmFragmentSignatureExpr expr) {
+        while (expr instanceof Par par) {
+            expr = par.getInner();
+        }
+        return expr;
+    }
+
     /** Visitor for all expression node shapes. */
     interface Visitor<T> {
         T visitBinary(Binary expr);
@@ -38,6 +54,8 @@ public interface AsmFragmentSignatureExpr {
         T visitMemset(Memset expr);
 
         T visitNumber(Number expr);
+
+        T visitPar(Par expr);
 
         T visitStackIdx(StackIdx expr);
 
@@ -93,6 +111,18 @@ public interface AsmFragmentSignatureExpr {
         @Override
         public T visitNumber(Number expr) {
             return defaultVisit(expr);
+        }
+
+        /**
+         * Default behaviour for {@link Par} nodes: transparently delegate to the inner expression.
+         *
+         * <p>Visitor-based consumers thus see the same node they would have seen if the source
+         * had been written without parentheses. Consumers that want to act on explicit
+         * parenthesisation (e.g. to dispatch a sub-fragment A* solve) must override this method.
+         */
+        @Override
+        public T visitPar(Par expr) {
+            return expr.getInner().accept(this);
         }
 
         @Override
@@ -192,12 +222,16 @@ public interface AsmFragmentSignatureExpr {
 
         @Override
         public String getName() {
-            final boolean pointerHasDeref = hasDeref(pointer);
-            final boolean indexHasDeref = hasDeref(index);
+            // Render via the unwrapped child so that an explicit Par wrapper does not produce
+            // double parentheses (the auto-paren logic below already adds them when needed).
+            final AsmFragmentSignatureExpr ptr = unwrapPar(pointer);
+            final AsmFragmentSignatureExpr idx = unwrapPar(index);
+            final boolean pointerHasDeref = hasDeref(ptr);
+            final boolean indexHasDeref = hasDeref(idx);
 
-            return (pointerHasDeref ? "(" : "") + pointer.getName() + (pointerHasDeref ? ")" : "")
+            return (pointerHasDeref ? "(" : "") + ptr.getName() + (pointerHasDeref ? ")" : "")
                     + "_derefidx_"
-                    + (indexHasDeref ? "(" : "") + index.getName() + (indexHasDeref ? ")" : "");
+                    + (indexHasDeref ? "(" : "") + idx.getName() + (indexHasDeref ? ")" : "");
         }
 
         @Override
@@ -223,10 +257,13 @@ public interface AsmFragmentSignatureExpr {
 
         @Override
         public String getName() {
-            if (hasDeref(pointer)) {
-                return "_deref_(" + pointer.getName() + ")";
+            // Render via the unwrapped child so that an explicit Par wrapper does not produce
+            // double parentheses (the auto-paren logic below already adds them when needed).
+            final AsmFragmentSignatureExpr ptr = unwrapPar(pointer);
+            if (hasDeref(ptr)) {
+                return "_deref_(" + ptr.getName() + ")";
             }
-            return "_deref_" + pointer.getName();
+            return "_deref_" + ptr.getName();
         }
 
         @Override
@@ -369,6 +406,46 @@ public interface AsmFragmentSignatureExpr {
         @Override
         public <T> T accept(Visitor<T> visitor) {
             return visitor.visitNumber(this);
+        }
+    }
+
+    /**
+     * An explicit parenthesisation marker around a sub-expression, corresponding to the
+     * {@code '(' expr ')' #par} alternative in the fragment-signature grammar.
+     *
+     * <p>The {@code Par} node preserves the information that the user wrote parentheses in the
+     * source signature. This marker enables the fragment-graph layer to identify sub-expressions
+     * that should be compiled as isolated A* problems, with their results composed via a scratch
+     * slot (see the AST-hierarchy / sub-fragment composition design).
+     *
+     * <p>For all consumers that do not opt in to sub-fragment dispatch, the node is transparent:
+     * <ul>
+     *   <li>{@link #getName()} preserves the parentheses in the rendered signature name,</li>
+     *   <li>{@link BaseVisitor#visitPar(Par)} delegates to the inner expression,</li>
+     *   <li>{@link #unwrapPar(AsmFragmentSignatureExpr)} peels the wrapper for
+     *       {@code instanceof}-based consumers.</li>
+     * </ul>
+     */
+    class Par implements AsmFragmentSignatureExpr {
+
+        private final AsmFragmentSignatureExpr inner;
+
+        public Par(AsmFragmentSignatureExpr inner) {
+            this.inner = inner;
+        }
+
+        public AsmFragmentSignatureExpr getInner() {
+            return inner;
+        }
+
+        @Override
+        public String getName() {
+            return "(" + inner.getName() + ")";
+        }
+
+        @Override
+        public <T> T accept(Visitor<T> visitor) {
+            return visitor.visitPar(this);
         }
     }
 

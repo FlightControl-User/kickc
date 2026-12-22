@@ -201,7 +201,7 @@ public class LinkObjectFile extends LinkBase {
      * Builds a JSON array of field binding objects for all allocated (non-constant) variables
      * in the given scope. [AOT-FORMAT-01] / [AOT-ABI-DESCRIPTOR-01]
      * <p>
-     * Format per entry: { "name", "type", "register", "size" [, "zp_addr" | "mem_ref"] }
+     * Format per entry: { "name", "type", "register", "size" [, "zp_addr" [, "zp_fixed"] | "mem_ref"] }
      *
      * @param scopeRef the scope to enumerate variables from
      * @return a JSON array builder with binding objects
@@ -246,6 +246,8 @@ public class LinkObjectFile extends LinkBase {
                 if (!program.getReservedZps().contains(zpReg.getZp())) {
                     bindingBuilder.add("register", "ZP");
                     bindingBuilder.add("zp_addr", zpReg.getZp());
+                    // __address bindings must survive the linker's zero-page relocation.
+                    if (zpReg.isAddressHardcoded()) bindingBuilder.add("zp_fixed", true);
                     bindingBuilder.add("size", zpReg.getBytes());
                 } else {
                     continue; // skip reserved ZP
@@ -825,7 +827,8 @@ public class LinkObjectFile extends LinkBase {
                 String name    = field.getString("name", null);
                 int    zpAddr  = field.getInt("zp_addr", 0);
                 int    size    = field.getInt("size", 1);
-                linkZpVariables.addLinkZpVariable(name, new LinkZpVariable(linkLibrary, name, zpAddr, size, false));
+                boolean fixed  = field.getBoolean("zp_fixed", false);
+                linkZpVariables.addLinkZpVariable(name, new LinkZpVariable(linkLibrary, name, zpAddr, size, fixed));
             }
         }
         return linkZpVariables;

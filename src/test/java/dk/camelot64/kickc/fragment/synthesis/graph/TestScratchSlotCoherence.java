@@ -102,22 +102,7 @@ public class TestScratchSlotCoherence {
 
     private static List<ScratchSlot> referencedScratchSlots(MicroOp op) {
         List<ScratchSlot> slots = new ArrayList<>();
-        if      (op instanceof MicroOp.Load o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Store o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.StoreZero o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Adc o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Sbc o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.And o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Ora o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Eor o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Asl o) addAddrSlot(o.target(), slots);
-        else if (op instanceof MicroOp.Lsr o) addAddrSlot(o.target(), slots);
-        else if (op instanceof MicroOp.Rol o) addAddrSlot(o.target(), slots);
-        else if (op instanceof MicroOp.Ror o) addAddrSlot(o.target(), slots);
-        else if (op instanceof MicroOp.Cmp o) addAddrSlot(o.addr(), slots);
-        else if (op instanceof MicroOp.Inc o) addAddrSlot(o.target(), slots);
-        else if (op instanceof MicroOp.Dec o) addAddrSlot(o.target(), slots);
-        else if (op instanceof MicroOp.BuildZpPtrFromMem o) slots.add(o.ptrSlot());
+        addAddrSlot(op.addr(), slots);
         return slots;
     }
 

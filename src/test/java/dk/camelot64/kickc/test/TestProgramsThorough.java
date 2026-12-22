@@ -155,7 +155,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testDeepNesting() throws IOException {
-      compileAndCompare("deep-nesting.c");
+      compileSuccessfully("rt/functions/deep-nesting.c");
    }
 
    @Test

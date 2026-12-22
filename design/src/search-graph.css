@@ -1,0 +1,61 @@
+/* Paths in the recorded A* search. Node dimensions and positions come from search-graph.js. */
+#searchGraph {
+  --expanded: #275b96;
+  --ring: #7950b5;
+  margin: .85rem 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  padding: .8rem;
+}
+@media (prefers-color-scheme: dark) {
+  #searchGraph { --expanded: #8dbef7; --ring: #c4a4fd }
+}
+#graphIntro, .graphTools, .graphKey, .graphTools > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem;
+}
+#graphIntro { margin-top: .5rem }
+#graphIntro small { flex: 1 1 12rem }
+.graphTools { margin-top: .45rem; font-size: .88rem }
+.graphTools > div { gap: .25rem; margin-left: auto }
+#searchGraph button:not(.graphNode), #graphView { font-size: .9rem; padding: .32rem .55rem }
+#graphRejected { accent-color: var(--accent) }
+#graphViewport {
+  position: relative; overflow: auto; margin: .6rem 0;
+  max-height: min(29rem, 56vh);
+  border: 1px solid var(--line); border-radius: .35rem;
+  background: radial-gradient(circle, var(--line) .8px, transparent .9px) 0 0 / 16px 16px var(--panel);
+  scroll-padding: .6rem; overflow-anchor: none;
+}
+#graphSpace { position: relative; margin-inline: auto; overflow: hidden }
+#graphTree { position: absolute; top: 0; left: 0; transform-origin: top left }
+#graphLinks { position: absolute; inset: 0; pointer-events: none; fill: none; stroke: var(--muted); stroke-width: 1.6 }
+#graphLinks .stopped { stroke: var(--warn); stroke-dasharray: 4 4 }
+#graphLinks .route { stroke: var(--ring); stroke-width: 2.8 }
+#graphLinks .won { stroke: var(--accent); stroke-width: 3.8; stroke-dasharray: none }
+#searchGraph .graphNode {
+  position: absolute; text-align: left; padding: 5px 9px;
+  color: var(--ink); background: var(--paper); border: 1.5px solid var(--muted);
+  border-radius: 7px; line-height: 1.2;
+}
+.graphNode strong, .graphNode span {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.graphNode strong { font: 600 13px/1.35 var(--mono) }
+.graphNode span { font-size: 12px; margin-top: 2px }
+#searchGraph .expanded { color: var(--expanded); border-color: var(--expanded) }
+#searchGraph .stopped { color: var(--warn); border-style: dashed; border-color: var(--warn) }
+#searchGraph .won { color: var(--accent); border: 2px solid var(--accent); background: var(--mark) }
+#searchGraph .graphKey span { border: 0; background: none }
+#searchGraph .graphNode:hover, #searchGraph .graphNode[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink) }
+#searchGraph .graphNode[aria-current] { outline: 2.5px solid var(--ring); outline-offset: 3px }
+#searchGraph .graphNode:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.graphKey { font-size: .82rem; font-weight: 600; gap: .3rem .85rem }
+#graphHint { display: block; font-size: .84rem; margin-top: .3rem }
+#graphInspect { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .65rem; overflow-wrap: anywhere }
+#graphRoute { display: block; max-height: 8rem; overflow: auto; margin-top: .4rem; white-space: pre-wrap }
+#graphReason { margin: .4rem 0; font-size: .93rem }
+@media (max-width: 560px) {
+  #searchGraph { padding: .55rem }
+  .graphTools > div { margin-left: 0 }
+}

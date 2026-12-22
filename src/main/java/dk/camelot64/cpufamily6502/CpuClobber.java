@@ -121,6 +121,16 @@ public class CpuClobber {
       );
    }
 
+   /** Whether two sets of modified registers and status bits overlap. */
+   public boolean intersects(CpuClobber other) {
+      return registerA && other.registerA || registerX && other.registerX
+            || registerY && other.registerY || registerZ && other.registerZ
+            || flagC && other.flagC || flagN && other.flagN || flagZ && other.flagZ
+            || flagV && other.flagV || flagI && other.flagI || flagD && other.flagD
+            || flagE && other.flagE || registerPC && other.registerPC
+            || registerSP && other.registerSP || registerBP && other.registerBP;
+   }
+
    public String toClobberString() {
       return
             (registerA ? "A" : "") +

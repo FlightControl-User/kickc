@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestWideIndexedMemoryFragments {
 
     @Test
-    public void wideIndexedAndIndirectStoresAndRmwSolve() {
+    public void wideIndexedAndIndirectStoresAndRmwSolve() throws java.io.IOException {
         List<String> signatures = List.of(
                 "_deref_pwuz1=vwum2",
                 "pwuz1_derefidx_vbuyy=vwum2",
@@ -23,15 +23,11 @@ public class TestWideIndexedMemoryFragments {
                 "pwuz1_derefidx_vbuyy=_inc_pwuz1_derefidx_vbuyy",
                 "pwuz1_derefidx_vbuyy=_dec_pwuz1_derefidx_vbuyy");
 
-        for (String signatureText : signatures) {
-            AsmFragmentTemplate template = AsmFragmentTableGenerator.generate(
-                    AsmFragmentSignature.parse(signatureText),
-                    TargetCpu.MOS6502);
-            assertNotNull(template, signatureText);
-            String asm = template.getBody();
-            assertTrue(asm.contains("sta ({z1}),y"), signatureText + "\n" + asm);
-            assertFalse(asm.contains("sta $fe"), signatureText + "\n" + asm);
-            assertFalse(asm.contains("sty $fd"), signatureText + "\n" + asm);
+        Mos6502CorpusVerifier.verifyGenerated(signatures,
+                java.nio.file.Path.of("target/fragment-verification/indexed-rmw"));
+        for (String name : signatures) {
+            String asm = generate(name);
+            assertTrue(asm.lines().filter(line -> line.startsWith("sta (") && line.endsWith("),y")).count() == 2, asm);
         }
     }
 
@@ -43,24 +39,25 @@ public class TestWideIndexedMemoryFragments {
         assertTrue(plusAsm.contains("adc {m2}+1"), plusAsm);
 
         String incAsm = generate("pwuz1_derefidx_vbuyy=_inc_pwuz1_derefidx_vbuyy");
-        assertTrue(incAsm.contains("adc #$01"), incAsm);
-        assertTrue(incAsm.contains("adc #$00"), incAsm);
+        assertTrue(incAsm.contains("adc #1"), incAsm);
+        assertTrue(incAsm.contains("adc #0"), incAsm);
 
         String decAsm = generate("pwuz1_derefidx_vbuyy=_dec_pwuz1_derefidx_vbuyy");
         assertTrue(decAsm.contains("sec"), decAsm);
-        assertTrue(decAsm.contains("sbc #$01"), decAsm);
-        assertTrue(decAsm.contains("sbc #$00"), decAsm);
+        assertTrue(decAsm.contains("sbc #1"), decAsm);
+        assertTrue(decAsm.contains("sbc #0"), decAsm);
         assertFalse(decAsm.contains("sty $fd"), decAsm);
     }
 
     @Test
-    public void wideIndexedCopyUsesDirectIndirectY() {
-        String copyAsm = generate("pwuz1_derefidx_vbuyy=pwuz2_derefidx_vbuyy");
-        assertTrue(copyAsm.contains("lda ({z2}),y"), copyAsm);
-        assertTrue(copyAsm.contains("sta ({z1}),y"), copyAsm);
-        assertFalse(copyAsm.contains("$fc"), copyAsm);
-        assertFalse(copyAsm.contains("$fe"), copyAsm);
-        assertFalse(copyAsm.contains("$fd"), copyAsm);
+    public void wideIndexedCopyPropagatesPageCarryForEachPointer() {
+        String body = generate("pwuz1_derefidx_vbuyy=pwuz2_derefidx_vbuyy");
+        assertTrue(body.contains("adc {z1}"), body);
+        assertTrue(body.contains("adc {z2}"), body);
+        assertTrue(body.lines().filter(line -> line.equals("adc #$00") || line.equals("adc #0")).count() == 2, body);
+        // Both pointer values are already safe in scratch. Store the low byte immediately.
+        assertTrue(body.indexOf("lda (") < body.indexOf("sta (")
+                && body.indexOf("sta (") < body.lastIndexOf("lda ("), body);
     }
 
     private static String generate(String signatureText) {

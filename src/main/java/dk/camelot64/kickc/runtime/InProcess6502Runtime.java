@@ -47,6 +47,15 @@ public class InProcess6502Runtime {
     * Disabled by default to avoid overhead.  Enable with {@link #setTraceEnabled(boolean)}.
     */
    private boolean traceEnabled = false;
+   private RuntimeMemoryMonitor memoryMonitor;
+   private int instructionPc;
+
+   /** Attach a fresh policy after reset, loading and host-side input initialization. */
+   public void setMemoryMonitor(RuntimeMemoryMonitor monitor) {
+      if (monitor != null && sp != 0xff)
+         throw new IllegalStateException("Start monitoring with an empty stack");
+      memoryMonitor = monitor;
+   }
 
    /**
     * Accumulated rich instruction trace lines.
@@ -219,6 +228,7 @@ public class InProcess6502Runtime {
    }
 
    public void resetTo(int startAddress) {
+      memoryMonitor = null;
       pc = startAddress & 0xffff;
       sp = 0xff;
       a = 0;
@@ -239,24 +249,8 @@ public class InProcess6502Runtime {
         final long runStartNanos = (clockSpeedKhz > 0) ? System.nanoTime() : 0L;
 
         while(executed < maxInstructions) {
-            int opcode = memory[pc & 0xffff] & 0xff;  // direct — not through read8() / trace hook
-            if(breakStopsExecution && opcode == 0x00) {
-                cycles += 7;
-                pc = (pc + 1) & 0xffff;
-                return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, null);
-            }
-            try {
-                // Resolve mnemonic before stepping (null = unrecognised opcode, step() will throw)
-                CpuOpcode opcodeEntry = OFFICIAL_OPCODES[opcode & 0xff];
-                String mnemonic = (opcodeEntry != null) ? opcodeEntry.getMnemonic() : null;
-                step();
-                // After step, check for RTS unwinding the stack to its initial position
-                if("rts".equalsIgnoreCase(mnemonic) && sp == 0xff) {
-                    return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, "RTS unwound stack to initial position");
-                }
-            } catch(UnsupportedOperationException e) {
-                return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, pc, sp, cycles, e.getMessage());
-            }
+            ExecutionResult stop = stepUntilStop(executed);
+            if(stop != null) return stop;
             executed++;
 
             // Cycle-exact wall-clock throttling (only when a speed limit is configured)
@@ -285,22 +279,8 @@ public class InProcess6502Runtime {
          if(cycles >= absoluteMaxCycles) {
             return new ExecutionResult(StopReason.CYCLE_BUDGET, executed, pc, sp, cycles, null);
          }
-         int opcode = memory[pc & 0xffff] & 0xff;  // direct — not through read8() / trace hook
-         if(breakStopsExecution && opcode == 0x00) {
-            cycles += 7;
-            pc = (pc + 1) & 0xffff;
-            return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, null);
-         }
-         try {
-            CpuOpcode opcodeEntry = OFFICIAL_OPCODES[opcode & 0xff];
-            String mnemonic = (opcodeEntry != null) ? opcodeEntry.getMnemonic() : null;
-            step();
-            if("rts".equalsIgnoreCase(mnemonic) && sp == 0xff) {
-               return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, "RTS unwound stack to initial position");
-            }
-         } catch(UnsupportedOperationException e) {
-            return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, pc, sp, cycles, e.getMessage());
-         }
+         ExecutionResult stop = stepUntilStop(executed);
+         if(stop != null) return stop;
          executed++;
          // No per-instruction throttle — the caller paces via Thread.sleep between frames.
       }
@@ -342,8 +322,43 @@ public class InProcess6502Runtime {
       }
    }
 
+   /** Execute one instruction, returning a snapshot only if execution stops. */
+   private ExecutionResult stepUntilStop(int executed) {
+      try {
+         return stepChecked(executed);
+      } catch (RuntimeMemoryMonitor.Fault fault) {
+         currentMemAccesses = null;
+         pc = fault.violation().pc();
+         return new ExecutionResult(StopReason.MEMORY_VIOLATION, executed, pc, sp, cycles, fault.getMessage());
+      }
+   }
+
+   private ExecutionResult stepChecked(int executed) {
+      // Interrupts can redirect execution before the next instruction is fetched.
+      servicePendingInterrupts();
+      int opcode = memory[pc & 0xffff] & 0xff;
+      if(breakStopsExecution && opcode == 0x00) {
+         cycles += 7;
+         pc = (pc + 1) & 0xffff;
+         return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, null);
+      }
+      try {
+         executeInstruction();
+      } catch(UnsupportedOperationException e) {
+         return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, pc, sp, cycles, e.getMessage());
+      }
+      if(opcode == 0x60 && sp == 0xff) {
+         return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, "RTS unwound stack to initial position", true);
+      }
+      return null;
+   }
+
    public void step() {
-       servicePendingInterrupts();
+      servicePendingInterrupts();
+      executeInstruction();
+   }
+
+   private void executeInstruction() {
 
        // Read opcode byte directly — bypasses the trace hook so the fetch itself is
        // not recorded as a data-memory access (it is shown as the raw instruction byte instead).
@@ -356,7 +371,8 @@ public class InProcess6502Runtime {
 
        // Decode the human-readable operand string BEFORE enabling the memory-access
        // collector — those read8() peek calls are instruction-byte reads, not data reads.
-       String operandStr = decodeOperandString(opcode, instrPc);
+       instructionPc = instrPc;
+       String operandStr = traceEnabled ? decodeOperandString(opcode, instrPc) : null;
 
        // ── Start per-instruction trace (only cycle counter needed for delta) ─
        if(traceEnabled) {
@@ -431,6 +447,7 @@ public class InProcess6502Runtime {
     }
 
    private void servicePendingInterrupts() {
+      instructionPc = pc & 0xffff;
       if(pendingNmi) {
          pendingNmi = false;
          serviceInterrupt(C64MemoryMap.VECTOR_NMI, false, true);
@@ -639,6 +656,7 @@ public class InProcess6502Runtime {
             setZN(a);
             return;
          case "txs":
+            if (memoryMonitor != null) memoryMonitor.changeStackPointer(instructionPc);
             sp = x & 0xff;
             return;
 
@@ -756,6 +774,7 @@ public class InProcess6502Runtime {
             return;
          // las: SP = A = X = mem AND SP
          case "las": {
+            if (memoryMonitor != null) memoryMonitor.changeStackPointer(instructionPc);
             int val = read8(resolveAddress(mode).address()) & sp;
             sp = val; a = val; x = val;
             setZN(a);
@@ -763,10 +782,12 @@ public class InProcess6502Runtime {
          }
          // tas: SP = A & X; store (A & X & (addr_hi+1))
          case "tas":
+            if (memoryMonitor != null) memoryMonitor.changeStackPointer(instructionPc);
             sp = (a & x) & 0xff;
             return;
          // shy/shx/ahx: unstable stores — skip
          case "shy": case "shx": case "ahx":
+            if (memoryMonitor != null) throw new UnsupportedOperationException("Unmodeled store " + mnemonic);
             return;
 
          default:
@@ -1046,7 +1067,14 @@ public class InProcess6502Runtime {
    }
 
    private void write8(int addr, int value) {
+      write8(addr, value, false, false);
+   }
+
+   private void write8(int addr, int value, boolean push, boolean returnByte) {
       int effAddr = addr & 0xffff;
+      if (memoryMonitor != null)
+         memoryMonitor.write(instructionPc, memory[instructionPc] & 0xff, effAddr,
+               memory[effAddr] & 0xff, value & 0xff, push, returnByte);
       if(currentMemAccesses != null) {
          int before = memory[effAddr] & 0xff;
          memory[effAddr] = (byte)(value & 0xff);
@@ -1057,25 +1085,35 @@ public class InProcess6502Runtime {
    }
 
    private void push8(int value) {
+      push8(value, false);
+   }
+
+   private void push8(int value, boolean returnByte) {
       // Route through write8() so stack writes appear in the trace.
-      write8(C64MemoryMap.STACK_START + (sp & 0xff), value);
+      write8(C64MemoryMap.STACK_START + (sp & 0xff), value, true, returnByte);
       sp = (sp - 1) & 0xff;
    }
 
    private void push16(int value) {
-      push8((value >> 8) & 0xff);
-      push8(value & 0xff);
+      push8((value >> 8) & 0xff, true);
+      push8(value & 0xff, true);
    }
 
    private int pop8() {
+      return pop8(false);
+   }
+
+   private int pop8(boolean returnByte) {
       // Route through read8() so stack reads appear in the trace.
+      if (memoryMonitor != null)
+         memoryMonitor.pop(instructionPc, C64MemoryMap.STACK_START + ((sp + 1) & 0xff), returnByte);
       sp = (sp + 1) & 0xff;
       return read8(C64MemoryMap.STACK_START + (sp & 0xff));
    }
 
    private int pop16() {
-      int lo = pop8();
-      int hi = pop8();
+      int lo = pop8(true);
+      int hi = pop8(true);
       return lo | (hi << 8);
    }
 
@@ -1245,6 +1283,7 @@ public class InProcess6502Runtime {
       BRK,
       TIMEOUT,
       UNSUPPORTED_OPCODE,
+      MEMORY_VIOLATION,
       /**
        * The per-frame cycle budget was exhausted.
        * Used internally by the interactive runner; never returned to end-user callers.
@@ -1252,7 +1291,18 @@ public class InProcess6502Runtime {
       CYCLE_BUDGET
    }
 
-   public record ExecutionResult(StopReason stopReason, int executedInstructions, int programCounter, int stackPointer, long cycles, String detail) {
+   /** BRK historically also denotes a top-level RTS. The flag distinguishes these without parsing the diagnostic. */
+   public record ExecutionResult(StopReason stopReason, int executedInstructions, int programCounter, int stackPointer,
+                                 long cycles, String detail, boolean returnedByRts) {
+      public ExecutionResult(StopReason stopReason, int executedInstructions, int programCounter, int stackPointer,
+                             long cycles, String detail) {
+         this(stopReason, executedInstructions, programCounter, stackPointer, cycles, detail, false);
+      }
+
+      /** True only when RTS returned to the expected entry-stub address with the reset stack restored. */
+      public boolean returnedTo(int expectedPc) {
+         return stopReason == StopReason.BRK && returnedByRts && programCounter == expectedPc && stackPointer == 0xff;
+      }
    }
 }
 

@@ -1,50 +1,31 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
-import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.model.TargetCpu;
 
 import java.nio.file.Path;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
-/**
- * The master synthesizer handles the {@link AsmFragmentTemplateSynthesizer} for each used CPU
- */
+/** Shares a synthesizer for each platform and CPU used during compilation. */
 public class AsmFragmentTemplateMasterSynthesizer {
-
-   /** Fragment cache folder. Null if a memory cache is used. */
-   private final Path cacheFragmentFolder;
-   /** Fragment base folder. */
    private final Path baseFragmentFolder;
-   /** Compile Log. */
-   private CompileLog log;
+   private final Supplier<String> platform;
+   private record Target(String platform, TargetCpu cpu) {}
+   private final Map<Target, AsmFragmentTemplateSynthesizer> synthesizers = new HashMap<>();
 
-   /** Synthesizers for all (used) CPU's */
-   private Map<TargetCpu, AsmFragmentTemplateSynthesizer> synthesizers;
+   public AsmFragmentTemplateMasterSynthesizer(Path baseFragmentFolder) {
+      this(baseFragmentFolder, () -> null);
+   }
 
-   /** Create master synthesizer. */
-   public AsmFragmentTemplateMasterSynthesizer(Path cacheFragmentFolder, Path baseFragmentFolder, CompileLog log) {
-      this.cacheFragmentFolder = cacheFragmentFolder;
+   /** A source pragma can select a different platform after pipeline initialization. */
+   public AsmFragmentTemplateMasterSynthesizer(Path baseFragmentFolder, Supplier<String> platform) {
       this.baseFragmentFolder = baseFragmentFolder;
-      this.log = log;
-      this.synthesizers = new LinkedHashMap<>();
+      this.platform = platform;
    }
 
    public AsmFragmentTemplateSynthesizer getSynthesizer(TargetCpu targetCpu) {
-      AsmFragmentTemplateSynthesizer synthesizer = synthesizers.get(targetCpu);
-      if(synthesizer==null) {
-         synthesizer = new AsmFragmentTemplateSynthesizer(targetCpu, cacheFragmentFolder, baseFragmentFolder, log);
-         synthesizers.put(targetCpu, synthesizer);
-      }
-      return synthesizer;
+      return synthesizers.computeIfAbsent(new Target(platform.get(), targetCpu), key ->
+            new AsmFragmentTemplateSynthesizer(key.cpu(), baseFragmentFolder, key.platform()));
    }
-
-   /** Finalize the master fragment template synthesizer. */
-   public void finalize(CompileLog log) {
-      for(AsmFragmentTemplateSynthesizer synthesizer : synthesizers.values()) {
-         synthesizer.finalize(log);
-      }
-   }
-
-
 }

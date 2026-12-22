@@ -1,0 +1,316 @@
+{
+  "signature": {
+    "Assignment": ["<code>vbuxx=vbuyy</code>","Evaluate the right expression and place its value in the left destination. Here X receives Y."],
+    "ConditionalJump": ["<code>vbuaa_lt_vbuc1_then_la1</code>","Branch to the bound label if unsigned A is less than the byte constant. Otherwise continue at the next instruction."],
+    "Call": ["<code>call_vprc1</code><br><code>call__deref_pprm1</code>","Call a procedure directly or through a pointer. The second case needs an indirect call sequence on the original 6502."],
+    "CallBanked": ["<code>call_phi_close_cx16_ram</code>","Identify the calling convention, distance and optional bank area. The actual bank number and procedure label arrive as bindings."],
+    "Isr": ["<code>isr_hardware_none_exit</code>","Generate interrupt entry or exit for the named handler type. The <code>EntryExit</code> choice here requests the exit, which emits <code>RTI</code>."],
+    "ExprSideEffect": ["<code>_stackpullpadding_3</code>","Perform an effect with no assigned result. This example discards three stack bytes."]
+  },
+  "bindings": {
+    "Depth": ["Value, pointer, pointer to pointer. The binding builder rejects deeper pointer chains."],
+    "Integer base type": ["One, two or four bytes. The second letter distinguishes unsigned and signed. A pointer to a DWORD still occupies two bytes on these targets."],
+    "Other base type": ["Boolean, void, struct, procedure. The size of a struct transfer comes from a separate count. <code>pvom1</code> denotes a void pointer in memory."],
+    "Storage": ["Zero page and main memory share a numbering sequence. The binder can reuse a suffix for the same allocation. <code>z1</code> identifies a slot whose actual address might be $20."],
+    "Constant": ["Constants have their own numbering. <code>vbuc1</code> supplies a byte. <code>pbuc1</code> supplies an address. Dereferencing the latter reads the byte at that address."],
+    "Register": ["A, X, Y and, where available, Z. The suffix <code>zz</code> means a CPU register. A digit after <code>z</code> denotes zero-page storage."]
+  },
+  "expression": {
+    "Variable": ["<code>vbum1</code>","Refer to the byte bound to main-memory slot 1. Constant bindings and registers also use this class."],
+    "Number": ["<code>1</code>","A literal known during generation. The ordinary <code>NUM</code> token has one or two decimal digits. A shift by <code>1</code> can have a different implementation from a shift by <code>vbuc1</code>."],
+    "Par": ["<code>(qprc1_derefidx_vbuyy)</code>","Keep explicit grouping in the rendered name. Consumers can call <code>unwrapPar</code> to inspect the inner expression."],
+    "DerefSimple": ["<code>_deref_pbuz1</code>","Access the byte pointed to by the pointer in zero page. On the left of an assignment this identifies a store destination."],
+    "DerefIdx": ["<code>pwuc1_derefidx_vbuyy</code>","Access a word starting at the constant address plus Y. A word read includes the next byte even when Y is $FF."],
+    "Memcpy": ["<code>_deref_pvoc2_memcpy_vbuxx</code>","Copy X bytes from the indicated range to the assignment destination."],
+    "Memset": ["<code>_memset_vbuyy</code>","Fill Y bytes of the assignment destination with zero. This form carries only a size."],
+    "Unary": ["<code>_neg_vbuaa</code>","Apply a unary operator to one expression. This one negates the byte in A."],
+    "Binary": ["<code>vbuxx_plus_1</code>","Combine two expressions. The operator and grouping determine the order in which the values are combined."],
+    "Makelong4": ["<code>_makelong4_(vbuaa)_(vbuxx)_(vbuyy)_(vbuc1)</code>","Construct a DWORD from four byte expressions in low-to-high order."]
+  },
+  "unary": {
+    "inc,dec": ["<code>_inc_pvom2</code>","Add or subtract one. The assignment destination decides whether this updates the source in place."],
+    "neg,bnot": ["<code>_bnot_vbuaa</code>","Negation computes zero minus the value. Bitwise complement inverts every bit. For an eight-bit input of $05 the results are $FB and $FA respectively."],
+    "addr": ["<code>_addr__deref_pvoc1</code>","Take the address of the referenced object. The builder recognizes the address of a simple dereference and can reuse the pointer value."],
+    "byte,sbyte,word,sword,dword,sdword,ptr": ["<code>_sword_vbsaa</code>","Cast to the named type. Here a signed byte $80 widens to $FF80. An unsigned source $80 widens to $0080. A pointer cast uses a two-byte width."],
+    "byte0,byte1,byte2,byte3,word0,word1": ["<code>_byte2_vdum1</code>","Extract a field. For $12345678, byte0 is $78, byte1 is $56, byte2 is $34 and byte3 is $12. Word 0 is $5678 and word 1 is $1234."]
+  },
+  "binary": {
+    "plus,minus": ["Add or subtract","Addition may exchange the operands to use a value already in A. The order of subtraction matters, and the low byte determines the borrow."],
+    "band,bor,bxor": ["Bitwise AND, OR, XOR","Each output byte depends only on the corresponding input bytes. Check memory overlap before reversing the order."],
+    "and,or": ["Logical AND, OR","For Boolean values already normalized to 0 or 1, bitwise operations produce the Boolean answers. <code>AluOp</code> maps these operations to the same instruction families. This alone would not normalize arbitrary integers."],
+    "rol,ror": ["Shift left, shift right","These historical names denote shifts in signatures. <code>vbsaa_ror_1</code> preserves the sign. A 6502 rotate instruction may pass a bit between adjacent bytes as part of the implementation."],
+    "eq,neq,lt,le,gt,ge": ["Equal, unequal, less, at most, greater, at least","The surrounding form determines whether to branch or produce a Boolean value. Signed and unsigned ordering can disagree even when the operand bits match."],
+    "word,dword": ["Join two bytes or two words","The left operand supplies the high half. The builder reverses the pair for little-endian placement. In prefix position these same names are casts."],
+    "setbyte0,setbyte1,setbyte2,setbyte3,setword0,setword1": ["Replace one field of the left operand with the right operand","Check whether the field fits the destination. For a replacement in place, unchanged bytes can be omitted. With a different destination, the other fields still need copying."]
+  },
+  "expression.stack": {
+    "StackPush": ["<code>_stackpushstruct_3_=vssm1</code>","Push three bytes from a struct. The same <code>StackPush</code> class carries a struct type and a size expression."],
+    "StackPull": ["<code>vssm1=_stackpullstruct_vbuc1_</code>","Pull the number of bytes given by constant binding 1 into the struct."],
+    "StackIdx": ["<code>_stackidxstruct_vbuc1_vbuc2=vssm1</code>","The first operand gives the struct size, the second the offset. Putting this expression on the right reads the frame instead."],
+    "StackPushPadding": ["<code>_stackpushpadding_19</code>","<code>StackPushPadding</code> reserves 19 bytes without promising their contents."],
+    "StackPullPadding": ["<code>_stackpullpadding_$13</code>","<code>StackPullPadding</code> discards 19 bytes. The parser accepts decimal or hexadecimal padding counts. The current generator requires 1 through 255."]
+  },
+  "operation.move": {
+    "Load": ["<code>LDA, LDX, LDY, LDZ</code>","Fetch a byte into the chosen register. The address supplies the mode. <code>LDY m1</code> can free A for another input and leaves carry intact."],
+    "LoadImm": ["<code>lda #&lt;{c1}</code>","Use the same load mnemonics with an immediate template expression that already contains <code>#</code>. This example loads the low byte of the constant itself."],
+    "Store": ["<code>STA, STX, STY, STZ</code>","Write a register to memory. <code>Store(Z, …)</code> requires a Z register. Ordinary stores preserve status, which lets a branch use a preceding calculation."],
+    "StoreZero": ["<code>stz m1</code> or <code>lda #0</code> then <code>sta m1</code>","Write a constant zero. Only a CPU whose STZ means “store zero” can use the single instruction. The longer form changes A, N and the zero flag."],
+    "Transfer": ["<code>TAX, TAY, TXA, TYA, TXY, TYX, TAZ, TZA, TAB, TBA</code>","Copy the source register into the destination. The source survives. Each direction needs CPU support. The <a href=\"#demand\">Y to X example</a> shows how two transfers can bridge a missing direction."],
+    "Clear": ["<code>CLA, CLX, CLY</code>","On HuC6280, clear one register while keeping flags. A zero load would establish new N and Z facts. A subsequent equality branch can distinguish the two implementations."],
+    "Swap": ["<code>SAX, SAY, SXY</code>","HuC6280 exchanges two registers and preserves flags. The order of the pair is immaterial. The implied <code>SAX</code> differs from the addressed NMOS instruction below."]
+  },
+  "operation.alu": {
+    "Adc": ["<code>adc m1</code>","A receives A + M + C. Start a fresh sum with carry clear. Retain the outgoing carry to add the next byte."],
+    "Sbc": ["<code>sbc #1</code>","A receives A − M − (1 − C). Set carry for the first subtraction. Clear carry after subtraction indicates a borrow."],
+    "And,Ora,Eor": ["<code>and #$0f</code>, <code>ora #$80</code>, <code>eor #$ff</code>","Mask, set or toggle bits in A. The examples keep the low nibble, set bit 7 and invert all bits respectively. These operations preserve carry."],
+    "Tsb,Trb": ["<code>tsb m1</code>, <code>trb m1</code>","Set or clear the memory bits selected by A. The 65C02 zero test uses A AND the original memory byte. With A = $04 and M = $01, TSB writes $05 and the original intersection is zero. On HuC6280 the generator instead tests the new value for zero and takes N and V from the old value."],
+    "Neg": ["<code>neg</code>","Negate A on a supporting CPU. For example, $03 becomes $FD. An explicit multi-instruction negation has its own cost and flag effects."],
+    "Cmp": ["<code>CMP, CPX, CPY, CPZ</code>","Compare a register with M without replacing the register. Z reports equality, C reports unsigned greater than or equal, and N gives the sign bit of the wrapped difference. See <a href=\"#compare\">signed comparisons</a> for overflow handling."]
+  },
+  "operation.shift": {
+    "Asl,Lsr": ["<code>asl</code>, <code>lsr m1</code>","Shift left or right, inserting zero. The bit leaving the byte becomes C. <code>Addr.Acc</code> selects A. A memory target is updated in place."],
+    "Rol,Ror": ["<code>rol m1+1</code>, <code>ror</code>","Rotate through carry. The incoming C fills the vacated bit, and the outgoing bit replaces C. An ASL of the low byte followed by ROL of the high byte shifts a word."],
+    "Asr": ["<code>asr</code>","Shift A right and repeat its sign bit. The typed form selects the implied accumulator instruction. $81 becomes $C0 with carry set."],
+    "Asw,Row": ["<code>asw m1</code>, <code>row m1</code>","Shift or rotate a 16-bit word left in memory. ASW inserts zero, ROW inserts C. Both use absolute encoding even for a low address. The operand must accommodate two bytes."],
+    "Inc,Dec": ["<code>inc m1</code>, <code>dec</code>","Add or subtract one from memory or, where supported, A. N and Z reflect the updated byte. Carry survives, so an overflow to zero can be tested using BEQ."],
+    "IncReg,DecReg": ["<code>INX, INY, INZ, DEX, DEY, DEZ</code>","Step an index register. The generator can replace a new immediate index load when the next access is one byte away. Accumulator updates use Inc or Dec."],
+    "Inw,Dew": ["<code>inw {z1}</code>, <code>dew {z1}</code>","Increment or decrement an entire zero-page word. $00FF becomes $0100 in a single increment. A fixed start at $FE fits, a start at $FF fails the width check."]
+  },
+  "operation.status": {
+    "Tsx,Txs": ["<code>TSX, TXS</code>","Copy SP into X or X into SP. TSX sets N and Z from the transferred byte. TXS can discard stack space without loading every discarded byte."],
+    "Push,Pull": ["<code>PHA, PHX, PHY, PHZ</code> and <code>PLA, PLX, PLY, PLZ</code>","Save or recover a register. A native push preserves the register. A transfer through A can have additional effects. For example, <code>Pull(Y)</code> expands to <code>PLA</code> then <code>TAY</code> on the original 6502."],
+    "PushFlags,PullFlags": ["<code>PHP, PLP</code>","Save or restore processor status. A balanced pair can preserve a comparison across operations that change flags, provided the saved byte stays intact."],
+    "Clc,Sec": ["<code>CLC, SEC</code>","Clear or set carry. A producer can omit setup if the state already proves the required bit."],
+    "Cld,Sed": ["<code>CLD, SED</code>","Clear or set decimal mode. Arithmetic rules based on ordinary binary addition need to account for the decimal flag."],
+    "Cli,Sei": ["<code>CLI, SEI</code>","Clear or set the interrupt-disable flag. Setting it masks ordinary interrupt requests."],
+    "Clv": ["<code>CLV</code>","Clear overflow. A later branch on overflow can no longer use the preceding arithmetic's V."],
+    "Cle,See": ["<code>CLE, SEE</code>","Clear or set the E flag on processors with extended stack support. When the stack width might change, <code>FlagEffects</code> drops the tracked stack."]
+  },
+  "branch": {
+    "EQ,NEQ": ["<code>BEQ, BNE</code>","Z is set or clear respectively. After CMP these mean equal and unequal."],
+    "LT_U,GE_U": ["<code>BCC, BCS</code>","C is clear or set. After an unsigned comparison these mean below and at least."],
+    "MINUS,PLUS": ["<code>BMI, BPL</code>","N is set or clear. PLUS includes zero."],
+    "LT_S,GE_S": ["<code>BMI, BPL</code>","The prepared signed result is negative or nonnegative. Correct for overflow before relying on N as the sign of a signed difference."],
+    "V_SET,V_CLR": ["<code>BVS, BVC</code>","V is set or clear. A signed comparison can use BVC to skip sign correction."],
+    "JUMP": ["<code>JMP</code> or <code>BRA</code>","Always. Local labels can use relative BRA where supported. Other label targets use a full absolute jump."]
+  },
+  "operation.nmos": {
+    "Axs": ["<code>axs #1</code>","X receives (A AND X) − 1. This immediate subtraction uses no incoming borrow. With A = $FF it decrements X. It updates carry, unlike DEX."],
+    "Anc": ["<code>anc #$80</code>","AND A with the immediate mask and copy bit 7 of the result to carry. A subsequent ROL can move that bit into bit 0."],
+    "Lax": ["<code>lax $20</code>","Load the same memory byte into A and X. KickC rejects the unstable immediate form."],
+    "Sax": ["<code>sax $20</code>","Write A AND X to memory, retaining both operands. This requires an addressed destination. HuC6280's exchange uses <code>Swap</code>."]
+  },
+  "quad": {
+    "LDQ,STQ": ["<code>ldq m2</code>, <code>stq m1</code>","Transfer four bytes between Q and memory. <code>WideFlagEffects</code> models LDQ's N and Z from the full value. For STQ it models N and Z from A after the two prefixes."],
+    "ADCQ,SBCQ": ["<code>adcq m2</code>","Add or subtract a four-byte operand with the same carry convention as ADC or SBC. The carry result describes the entire width."],
+    "ANDQ,ORQ,EORQ": ["<code>orq m2</code>","Apply a bitwise operation to Q and a memory operand, replacing Q."],
+    "CPQ,BITQ": ["<code>cpq m2</code>, <code>bitq m2</code>","Compare Q against memory or test bits without writing Q. BITQ tests whether Q AND the operand is zero and derives N and V from the memory operand."],
+    "ASLQ,LSRQ,ASRQ": ["<code>aslq</code>, <code>asrq {z1}</code>","Logical left, logical right or signed right shift. ASRQ lacks a plain absolute encoding in the current CPU table. The other shifts support it."],
+    "ROLQ,RORQ": ["<code>rorq</code>","Rotate 32 bits through carry. The incoming bit enters at bit 0 or bit 31 respectively."],
+    "INQ,DEQ": ["<code>inq m1</code>, <code>deq</code>","Increment or decrement four bytes in memory or Q. A memory update need not borrow all four registers."]
+  },
+  "address.immediate": {
+    "ImmInt": ["<code>ImmInt(15)</code> → <code>ldy #$0f</code>","Load the number 15. <code>Addr.imm(15)</code> retains a number that the producer can inspect, for example to find successive Y values."],
+    "ImmStr": ["<code>ImmStr(\"#&gt;{c1}\")</code> → <code>adc #&gt;{c1}</code>","Add the high byte of the constant plus carry. For <code>c1 = $3456</code> the immediate byte is <code>$34</code>. The renderer keeps the supplied expression including <code>#</code>."],
+    "Acc": ["<code>Acc()</code> → <code>rol</code>","Rotate A through carry. The instruction implies its operand. For a supported Q operation on 45GS02, this form selects the implicit Q register."]
+  },
+  "address.direct": {
+    "Abs": ["<code>Abs(\"m1\")</code> → <code>lda {m1}</code>","Read the byte at the bound address. The operation requests absolute addressing."],
+    "AbsOff": ["<code>AbsOff(\"m1\", 1)</code> → <code>sta {m1}+1</code>","Write A one byte beyond the base. This is the high byte of a little-endian word."],
+    "Zp": ["<code>Zp(\"z1\")</code> → <code>lda {z1}</code>","Read the zero-page byte itself. If <code>z1</code> holds a pointer, this reads its low byte."],
+    "ZpOff": ["<code>ZpOff(\"z1\", 1)</code> → <code>sta {z1}+1</code>","Write within a zero-page allocation. The base and offset must keep the accessed byte in that allocation."],
+    "Fixed": ["<code>Fixed(0xff6e)</code> → <code>jsr $ff6e</code>","The CX16 far-call routine has an address supplied by the calling convention. The record accepts values from 0 through 65,535."],
+    "Symbol": ["<code>Symbol(\"isr_vsync\")</code> → <code>jmp (isr_vsync)</code>","The assembler resolves this CX16 vector. The indirect jump reads its destination from that location. The jump operation adds the parentheses."]
+  },
+  "address.indexed": {
+    "AbsIdxX": ["<code>AbsIdxX(\"c1\")</code> → <code>lda.a {c1},x</code>","Base plus X. The explicit absolute width prevents a possible zero-page wrap."],
+    "AbsIdxY": ["<code>AbsIdxY(\"c1\")</code> → <code>lda {c1},y</code>","Base plus Y. MOS 6502 has no zero-page,Y form of LDA, so the width is unambiguous."],
+    "AbsIdxXOff": ["<code>AbsIdxXOff(\"c1\", 1)</code> → <code>ldy.a {c1}+1,x</code>","Base plus 1 plus X. Read the next byte into Y while preserving A and carry, as in the <a href=\"#carry\">high-input schedule</a>."],
+    "AbsIdxYOff": ["<code>AbsIdxYOff(\"c1\", 2)</code> → <code>lda {c1}+2,y</code>","Base plus 2 plus Y. Select byte 2 of a DWORD without fetching the lower bytes."],
+    "StackPageX": ["<code>StackPageX()</code> → <code>lda $100,x</code>","Read from page one. <code>StackAccess</code> positions X at a frame offset first. This read leaves the hardware stack pointer alone."]
+  },
+  "address.pointer": {
+    "ZpIndY": ["<code>ZpIndY(\"z1\")</code> → <code>lda ({z1}),y</code>","Fetch a pointer from zero page, add Y and read the byte there. An offset of zero still requires Y to hold zero."],
+    "ZpIndIdx": ["<code>ZpIndIdx(\"z1\", Z)</code> → <code>ldq ({z1}),z</code>","The 45GS02 example reads four bytes using the Z index. This descriptor accepts Y or Z in opcode selection. Y requests the same mode as <code>ZpIndY</code>."],
+    "ZpInd": ["<code>ZpInd(\"z1\")</code> → <code>lda ({z1})</code>","On WDC 65C02 this reads through the pointer without an index. The earlier MOS 6502 can use the Y form with Y set to zero."]
+  },
+  "address.scratch": {
+    "ZpScratch": ["<code>ZpScratch(p)</code> → <code>sta $fe</code>","Save the pointer's low byte at the start of the slot."],
+    "ZpScratchOff": ["<code>ZpScratchOff(p, 1)</code> → <code>sta $ff</code>","Save the high byte in the same slot. <code>ScratchLayout.addressOf</code> checks the offset against the allocation size."],
+    "ZpScratchIndIdx": ["<code>ZpScratchIndIdx(p, Y)</code> → <code>lda ($fe),y</code>","Use the stored pointer plus Y as the address of the source byte. A supported Z-indexed operation can use the same slot with Z."]
+  },
+  "requested": {
+    "NON": ["Implied operations such as a transfer or flag change, or <code>Acc</code> for an accumulator operation."],
+    "IMM": ["<code>ImmInt</code>, <code>ImmStr</code> or an immediate load. The operation must support an immediate operand."],
+    "ZP": ["<code>Zp</code>, <code>ZpOff</code>, <code>ZpScratch</code>, <code>ZpScratchOff</code> or a fixed data address below $0100."],
+    "ABS": ["<code>Abs</code>, <code>AbsOff</code>, <code>Symbol</code> or a higher fixed data address. Direct calls and jumps explicitly request the full address."],
+    "ABX,ABY": ["<code>AbsIdxX</code> or <code>AbsIdxY</code> and their offset forms. <code>StackPageX</code> also uses ABX, with a fixed base of $0100."],
+    "INZ": ["<code>ZpInd</code> requests an unindexed pointer read or write. Here INZ is a mode name. The instruction <code>inz</code> that increments Z uses NON."],
+    "IZY,IZZ": ["<code>ZpIndY</code> uses Y. <code>ZpIndIdx</code> and <code>ZpScratchIndIdx</code> distinguish Y from Z. The CPU and mnemonic determine availability."],
+    "IND,REL": ["An indirect <code>Jump</code> requests IND. Conditional branches request REL. A local unconditional branch can use BRA when available, otherwise an absolute jump is possible."]
+  },
+  "mode.simple": {
+    "NON": ["<code>clc</code> or <code>asl</code>","Implied or accumulator. CLC clears carry. ASL without a memory operand shifts A. The opcode itself selects the operand."],
+    "IMM": ["<code>lda #$20</code>","Immediate byte. A receives $20 regardless of the contents of memory location $20."],
+    "IMW": ["<code>phw #$1234</code>","Immediate word. The 65CE02 form takes two bytes of literal data and pushes a word. The encoded immediate is $34 then $12."]
+  },
+  "mode.direct": {
+    "ZP": ["<code>lda.z $20</code>","Zero page. Read M[$0020] on MOS 6502. A one-byte address saves a byte over absolute encoding."],
+    "ZPX": ["<code>lda.z $f0,x</code>","Add X within the page. X = $20 reaches $0010."],
+    "ZPY": ["<code>ldx.z $f0,y</code>","Add Y within the page. Y = $20 reaches $0010. On MOS 6502, LDX and STX have this form. LDA does not."],
+    "ABS": ["<code>lda $1234</code>","Use the address supplied in the instruction. The assembler encodes the address as $34 $12. A direct JMP uses that address as its destination."],
+    "ABX": ["<code>lda.a $00f0,x</code>","Add X to the whole address. X = $20 reaches $0110. The explicit width prevents a change to ZPX."],
+    "ABY": ["<code>lda $20f0,y</code>","Add Y to the whole address. Y = $20 reaches $2110. An indexed load may cost an extra cycle when the index changes the page."]
+  },
+  "mode.pointer": {
+    "IZX": ["<code>lda ($20,x)</code>","Indexed indirect. Add X to the pointer slot modulo 256, then fetch the pointer and read the byte it addresses."],
+    "IZY": ["<code>lda ($20),y</code>","Indirect indexed. Fetch the pointer from $20 and $21, then add Y."],
+    "INZ": ["<code>lda ($20)</code>","Indirect without an index. On 65C02, read M[zpWord($20)] without preparing Y. Availability depends on the mnemonic as well as the CPU."],
+    "IZZ": ["<code>lda ($20),z</code>","On a target with Z, fetch the base-page pointer and add Z. Reusing the 65C02 encoding for an unindexed read would require Z to be zero."],
+    "IND": ["<code>jmp ($1234)</code>","Jump to the word stored at $1234. The original 6502 has a page-end quirk when the pointer slot ends in $FF. See <a href=\"#abi\">indirect calls</a>."],
+    "IAX": ["<code>jmp ($4000,x)</code>","Absolute indexed indirect. On 65C02, X = 6 picks the pointer at $4006 and $4007. Useful for a jump table."],
+    "ISY": ["<code>lda ($04,sp),y</code>","On 65CE02, the displacement selects a pointer relative to the stack pointer. Y then selects the byte relative to that pointer."],
+    "LIN": ["<code>stq (($20))</code>","The 45GS02 long indirect form reads a 32-bit pointer from base-page storage. STQ writes the four bytes of Q there. The operand names the pointer slot."],
+    "LIZ": ["<code>lda (($20)),z</code>","Read a 32-bit pointer and add Z. LDA here transfers one byte. Pointer width and data width are independent."]
+  },
+  "mode.branch": {
+    "REL": ["<code>bne loop</code>","Signed byte displacement from the next instruction. For a branch at $1000 targeting $0FFC the displacement is −6, encoded as $FA. The range is −128 through +127."],
+    "REW": ["<code>lbne loop</code>","Long relative branch with a signed word displacement. A 65CE02 long branch can reach a target outside the short branch's range."],
+    "REZ": ["<code>bbr0 $20,loop</code>","One zero-page operand plus a relative displacement. Test bit 0 of the byte at $20 and branch if clear. BBS0 tests for set."]
+  },
+  "mode.hudson": {
+    "IZP": ["<code>tst.z #$80,$20</code>","Use an immediate mask and a direct-page address. The zero flag reports whether the masked bits are all clear."],
+    "IAB": ["<code>tst #$80,$4000</code>","Same mask test at an absolute address. The mask remains one byte."],
+    "IZPX": ["<code>tst.z #$80,$20,x</code>","Keep the mask fixed and select the direct-page byte with X."],
+    "IABX": ["<code>tst #$80,$4000,x</code>","Keep the mask fixed and add X to the absolute address."],
+    "ABS3": ["<code>tii $4000,$5000,$0010</code>","Three words encode source, destination and count. This example copies 16 bytes, advancing both addresses. The mnemonic determines how the addresses change."]
+  },
+  "goal": {
+    "BYTE_ASSIGN": ["Copy Y to X or load A from an address. The target state can request multiple destinations. Block effects also use this family. <code>MemcpySpec</code> can record destination and source scratch pointers and an index register for a copy."],
+    "BYTE_ALU": ["Produce a byte such as <code>A + X</code>. A <code>Result</code> names both inputs so producers can try direct arithmetic, an equivalent instruction or a temporary."],
+    "BYTE_SHIFT": ["Shift one byte. A literal count can live in <code>Shifted</code>. A variable count uses <code>ByteShiftBySpec</code> to retain the counter, source, destination and operation."],
+    "BYTE_COMPARE_BRANCH": ["Branch on a relation between two bytes. The target carries the comparison in slot B and a <code>BranchTaken</code> marker in slot A. These are graph bookkeeping for the effect, so the hardware does not have to load a Boolean into A."],
+    "MULTI_BYTE_ASSIGN": ["Copy or convert a value using per-byte destination facts. An eligible four-byte transfer may also use a Q instruction pair."],
+    "MULTI_BYTE_COMPOSE": ["Build a value from parts or replace a field. In <code>MultiByteComposeSpec</code>, offset −1 concatenates fields from low to high. A nonnegative offset places the replacement inside the first operand."],
+    "MULTI_BYTE_ALU": ["Add, subtract or combine corresponding bytes. <code>MultiByteAluSpec</code> retains both original widths and signedness through its operands. This makes the unsigned high-byte shortcut conditional on the actual inputs."],
+    "MULTI_BYTE_SHIFT": ["Move bits across a value. <code>MultiByteShiftSpec</code> keeps the count and operation with the source and destination, so a copy may absorb the first shift."],
+    "MULTI_BYTE_INC_DEC": ["Increment or decrement, possibly while copying. <code>MultiByteIncDecSpec</code> names the two operands and the direction. An in-place increment can stop when a byte does not wrap."],
+    "MULTI_BYTE_COMPARE_BRANCH": ["Compare wide operands. <code>MultiByteCompareBranchSpec</code> keeps the operator, uses the wider input width and recognizes the case where both inputs are signed. Mixed signs need their own checks."]
+  },
+  "value": {
+    "Unknown": ["No specific value has been established here, or the goal imposes no condition on this slot."],
+    "Binding": ["A named input. <code>xval</code> keeps the original X value identifiable after X changes. <code>c1</code> gets its value from a binding."],
+    "Const": ["A known integer. <code>Const(1)</code> permits an increment shortcut even when a general named constant would require a load."],
+    "Result": ["A binary result. <code>Result(MINUS, x, y)</code> keeps the minuend first even if the instructions fetch y first."],
+    "Shifted": ["Operation, fixed count and input. Repeated shifts can accumulate a count in one term."],
+    "ShiftedBy": ["The count itself is a symbolic input, for example the original Y. A loop must allow Y = 0."],
+    "IndexedLoad": ["The byte at a base plus an index. A plain dereference can be represented with index zero."],
+    "WordValue": ["Two values in low, high order. A pointer read from memory can be prepared as a unit for a subsequent load."],
+    "ByteOf": ["A projection. Byte 1 of $1234 is $12. Preserving the offset lets a producer read just that byte."],
+    "SignExtend": ["The fill byte above a signed value. $80 produces $FF, while $7F produces $00."],
+    "CompareResult": ["A relation with two operands and signedness. The same bytes $FF and $01 compare differently under signed and unsigned ordering."],
+    "BranchTaken": ["Records the requested conditional transfer. Whether the jump occurs at run time still depends on the inputs."],
+    "StoredIndexed": ["An effect. A particular value has been stored through the specified base and index."],
+    "FilledMemory": ["A zero-filled range described by destination pointer, offset and count."],
+    "CopiedMemory": ["A transferred range. Source and destination each retain their own pointer and offset, with one shared byte count."]
+  },
+  "memory": {
+    "Binding": ["The named location <code>m1</code>. Its current contents can change while the initial input value keeps its identity."],
+    "BindingOff": ["A particular byte such as <code>m1+1</code> of a wider binding."],
+    "Indirect": ["A logical indexed destination plus byte offset, such as the high byte of a word at a computed address. Changing the temporary used to reach it leaves this key unchanged."],
+    "Scratch": ["The temporary storage identified by a scratch slot, such as the byte used to save X."],
+    "ScratchOff": ["One byte at an offset within a temporary. Offset 1 can name the high byte of a saved pointer."],
+    "ScratchPtr": ["The pointer value assembled in a scratch slot of at least two bytes. It can supply a base for an indirect read."],
+    "ScratchPtrIndexed": ["The access through a scratch pointer and a particular index register. An indexed store can record its effect here."]
+  },
+  "rule.move": {
+    "register.transfer": ["ScalarRules","Move a known value between registers. A transfer through A needs two edges when the target has no direct X-to-Y instruction."],
+    "register.scratch": ["ScalarRules","Copy between X and Y through a zero-page temporary when preserving A is valuable."],
+    "register.swap": ["ScalarRules","Exchange two HuC6280 registers. Unlike a one-way move, this also changes the source register."],
+    "literal.load": ["ScalarRules","Put a known integer into an eligible register."],
+    "binding.load": ["BindingRules","Read a named binding. The location determines whether to use immediate, zero-page or absolute addressing."],
+    "binding.store": ["BindingRules","Store a known register value to a writable binding. A value still marked unknown cannot establish the required fact."],
+    "binding.clear": ["BindingRules","Write zero with STZ where that mnemonic clears memory, or with a zero load and a store."],
+    "binding.sax": ["BindingRules","Write the bitwise AND of A and X directly to memory using the undocumented NMOS SAX form where available."],
+    "binding.update-bits": ["BindingRules","Use TSB to set masked bits or invert an AND mask and use TRB to clear its complement."]
+  },
+  "rule.scalar": {
+    "literal.alu": ["ScalarRules","Combine the accumulator with a known literal. A producer can inspect the literal when choosing a shortcut."],
+    "binding.alu": ["BindingRules","Combine A with a direct memory or immediate binding using the requested ALU operation."],
+    "alu.scratch": ["ScalarRules","Save an index register in scratch so that an accumulator instruction can read it as a memory operand."],
+    "alu.double": ["ScalarRules","Recognize equal addends and offer a shift for the doubled value."],
+    "alu.adjust": ["ProducerRegistry","Look for a one-step change to the accumulator, such as a native accumulator increment."],
+    "index.adjust": ["ProducerRegistry","Apply a one-step change to an index register, such as INX."],
+    "binding.adjust": ["ProducerRegistry","Apply a one-step change directly to a writable memory binding, such as DEC m1."],
+    "alu.negate": ["ScalarRules","Form zero minus a register value. Native NEG can compete with a sequence on targets that support it."],
+    "alu.axs": ["ScalarRules","Use the MOS6502X immediate subtraction from A AND X. If A and X hold the same value the AND reproduces that value."],
+    "binding.subtract": ["BindingRules","For memory minus A, complement A, set carry and add the memory value in binary mode."],
+    "alu.subtract-register": ["ScalarRules","Compute an index register minus A using temporary storage. Reversing the inputs would change the sign."],
+    "alu.subtract-indexed": ["ScalarRules","Use the indexed source as the minuend. The producer checks that A still holds the subtrahend."],
+    "sign.extend": ["ScalarRules","Generate the fill byte $00 or $FF from the input sign for a wider destination."],
+    "shift.accumulator": ["ShiftRules","Shift the byte in A, including shortcuts for particular constant counts."],
+    "binding.shift": ["ShiftRules","Apply a shift to a writable memory operand directly."],
+    "shift.count": ["ShiftRules","Use the runtime count from a byte shift specification. The zero-count case must leave the value unchanged."],
+    "shift.word-to-byte": ["ShiftRules","Preserve bits crossing from the discarded byte into the retained byte during a narrowing shift."],
+    "shift.word-to-byte.reverse": ["ShiftRules","Rotate left by the complementary distance and keep the high byte. Preserve input read order unless ordinary storage is proven."]
+  },
+  "rule.index": {
+    "pointer.direct-load": ["PointerRules","Load through an address the CPU can already use. Avoid preparing another copy of the pointer."],
+    "pointer.direct-store": ["PointerRules","Store through a ready address while the required index and value are still available."],
+    "pointer.prepare": ["PointerRules","Build the pointer from the bytes of a binding, making a scratch pointer available for a later edge."],
+    "pointer.fetch": ["IndexedAddressRules","Read a pointer as a low and high pair, for example from an indexed table of pointers."],
+    "pointer.load": ["PointerRules","Load A through the prepared scratch pointer with Y as offset."],
+    "pointer.store": ["PointerRules","Use the prepared scratch pointer and Y to perform a requested indirect write."],
+    "indexed.load": ["IndexedAddressRules","Supply an indexed byte including any necessary address setup."],
+    "indexed.byte": ["IndexedAddressRules","Project a particular byte from an indexed value, preserving its displacement."],
+    "indexed.alu": ["IndexedAddressRules","Use an indexed address as the arithmetic operand when the accumulator already holds the other input."],
+    "alu.computed-index": ["ComputedIndexRules","Choose an order for arithmetic whose addresses themselves require loads. Save the original index or a partially computed value when necessary."]
+  },
+  "rule.compare": {
+    "branch.byte": ["CompareRules","Offer a conditional branch using the ordinary byte comparison order."],
+    "branch.reversed": ["CompareRules","Try exchanged operands with the corresponding comparison logic, for example to use an input already in a register."],
+    "branch.indexed": ["CompareRules","Compare with an indexed source and branch, preserving the needed operands while forming the address."],
+    "compare.prepare": ["CompareRules","Establish flag facts for a branch goal. A later edge can use the facts."],
+    "branch.flags": ["CompareRules","Use an existing flag relation to branch without repeating the comparison."],
+    "compare.prepare-boolean": ["CompareRules","Establish a comparison for a Boolean value goal where the result will have to be materialized."],
+    "compare.boolean": ["CompareRules","Turn the comparison into the requested zero or one, for example by rotating carry into A."],
+    "status.compare": ["CompareRules","Establish requested symbolic flag relations by comparing the underlying values."],
+    "status.set": ["ProducerRegistry","Set or clear a requested status bit directly where an instruction exists, for example SEC for carry set."]
+  },
+  "rule.wide": {
+    "wide.compose": ["CompositionRules","Place fields and projections into the destination, dropping unchanged bytes and deferring hazardous writes."],
+    "wide.alu": ["WideRules","Build the general sequence for a wide arithmetic or bitwise operation, including extension and temporary storage."],
+    "wide.alu.stream": ["WideRules","Write each result immediately in an eligible indexed in-place operation. Every pending operand must be safe."],
+    "wide.alu.index-x": ["WideIndexRules","Move an in-place indexed update to X when it enables absolute indexed INC or DEC for the remaining high bytes."],
+    "wide.alu.preload-index": ["WideIndexRules","Preload a memory index into a free X so Y can remain available for other operands or live values."],
+    "wide.alu.high-input": ["WideIndexRules","Read the high byte before a store can change its memory index. Adjust it only on carry or borrow."],
+    "wide.alu.signed-byte": ["WideIndexRules","Keep the sign fill of a short operand in an index register so the low byte need only be read once."],
+    "wide.alu.carry": ["WideRules","Propagate a carry or borrow into the higher bytes only when required. Also considers a shift for eligible equal addends."],
+    "wide.alu.conditional": ["WideIndexRules","For an in-place addition or subtraction indexed by Y, skip the high bytes when there is no carry or borrow. For example, <code>BCC</code> can skip <code>LDA base+1,Y / ADC #0 / STA base+1,Y</code>. This needs ordinary memory and no required output flags."],
+    "wide.inc-dec": ["WideRules","Update a multi-byte value, propagating wraparound into subsequent bytes."],
+    "wide.shift": ["WideRules","Shift the full value in carry order."],
+    "wide.shift.copy": ["WideRules","Combine the first shift with moving the input into its destination."],
+    "wide.shift.accumulator": ["WideRules","Try a shift plan that uses A to hold work in progress."],
+    "wide.word.shift": ["WideRules","Use a supported word instruction to move bits across two bytes."],
+    "wide.compare": ["WideCompareRules","Compare wide operands, accounting for width, sign and the required branch or Boolean result."],
+    "wide.compare.zero": ["WideCompareRules","Exploit a known zero operand to test only the facts needed for the comparison."],
+    "wide.compare.promoted": ["WideCompareRules","Compare operands of different widths by using known extension bytes to settle some outcomes."],
+    "wide.q.copy": ["WideRules","Offer a four-byte transfer through Q on 45GS02."],
+    "wide.q.alu": ["WideRules","Use Q for four-byte arithmetic or bitwise logic. Check all affected registers."],
+    "wide.q.inc-dec": ["WideRules","Offer native four-byte increment or decrement operations."],
+    "wide.q.shift": ["WideRules","Offer native four-byte shift or rotate operations."],
+    "wide.q.compare": ["WideRules","Use a native Q comparison when its flags implement the requested test."],
+    "memory.copy": ["IndirectMemoryRules","Implement a range copy from the source to the destination with the requested offsets and count."],
+    "memory.fill": ["IndirectMemoryRules","Fill the requested range with zero, preserving any pointer or counter that will still be needed."]
+  },
+  "operation.flow": {
+    "Branch": ["<code>bcc !+</code>","Use a flag relation or transfer control unconditionally. Local branches can carry a probability for a single optional instruction."],
+    "Label": ["<code>!:</code>","Mark a branch destination without emitting an instruction."],
+    "Jsr": ["<code>jsr {la1}</code>","Call a subroutine using a full target address."],
+    "Jump": ["<code>jmp ({m1})</code>","Jump to an address directly or through an indirect pointer."],
+    "Rti": ["<code>rti</code>","Restore interrupt status and resume execution."],
+    "Tagged": ["<code>Tagged(Push(A), CLOB_A)</code>","Attach metadata to the emitted instruction or expansion for the caller's control flow or register preservation."],
+    "DataByte": ["<code>.byte &lt;{la1}</code>","Embed one byte of data such as the low byte of a destination address."],
+    "QOp": ["<code>ldq {m1}</code>","Use a 45GS02 quad instruction with its addressing operand. See the table of Q instructions below."]
+  }
+}

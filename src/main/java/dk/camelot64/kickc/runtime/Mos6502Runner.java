@@ -22,7 +22,7 @@ import java.util.concurrent.Callable;
  *
  * <pre>
  *   java -jar mos6502runner.jar myprogram.prg
- *   java -jar mos6502runner.jar --max-instructions 200000 --out target/ myprogram.prg
+ *   java -jar mos6502runner.jar --json --dump "Output=2000:2003" --out target/ myprogram.prg
  * </pre>
  */
 @Command(
@@ -64,9 +64,13 @@ public class Mos6502Runner implements Callable<Integer> {
    private String startAddressSpec;
 
    @Option(names = {"-o", "--out"},
-         description = "Directory to write output files (.runtime.state, .runtime.result, .runtime.png). " +
+         description = "Directory to write output files (.runtime.state, .runtime.result, .runtime.json, .runtime.png). " +
                        "Defaults to the directory of the PRG file.")
    private File outDir;
+
+   @Option(names = "--json",
+         description = "Also write execution metrics, dump regions and screen bytes to <name>.runtime.json.")
+   private boolean saveJson;
 
    @Option(names = {"--png"},
          description = "Also save a PNG screen-shot (requires AWT). Default: ${DEFAULT-VALUE}.",
@@ -152,7 +156,7 @@ public class Mos6502Runner implements Callable<Integer> {
       }
 
       // Resolve output directory
-      Path outPath = (outDir != null) ? outDir.toPath() : prgFile.getParentFile().toPath();
+      Path outPath = (outDir != null) ? outDir.toPath() : prgFile.toPath().toAbsolutePath().getParent();
       Files.createDirectories(outPath);
       String baseName = stripExtension(prgFile.getName());
 
@@ -246,6 +250,22 @@ public class Mos6502Runner implements Callable<Integer> {
       Files.writeString(outFile, runtimeOutput);
       System.out.println("Wrote  " + outFile);
 
+      if(saveJson) {
+         List<RuntimeTestResult.Observation> observations = new ArrayList<>();
+         byte[] ram = runtime.getMemory();
+         for(RuntimeReport.NamedRegion region : regions) {
+            observations.add(RuntimeTestResult.Observation.memory(region.title(), region.start(), ram,
+                  region.end() - region.start() + 1));
+         }
+         observations.add(RuntimeTestResult.Observation.memory("Screen", C64MemoryMap.SCREEN_RAM_START, ram,
+               C64MemoryMap.SCREEN_RAM_END - C64MemoryMap.SCREEN_RAM_START + 1));
+         RuntimeTestResult report = new RuntimeTestResult(prgFile.getName(), "cli", result,
+               loaded.payloadSize(), null, null, observations);
+         Path jsonFile = outPath.resolve(baseName + ".runtime.json");
+         Files.writeString(jsonFile, report.toJson().toString());
+         System.out.println("Wrote  " + jsonFile);
+      }
+
       // ── Instruction trace ─────────────────────────────────────────────────
       java.util.List<String> traceLines = runtime.getTraceLog();
       if(!traceLines.isEmpty()) {
@@ -280,7 +300,7 @@ public class Mos6502Runner implements Callable<Integer> {
             System.err.println("Warning: execution timed out after " + maxInstructions + " instructions.");
             yield 1;
          }
-         case UNSUPPORTED_OPCODE -> {
+         case UNSUPPORTED_OPCODE, MEMORY_VIOLATION -> {
             System.err.println("Error: " + result.detail());
             yield 3;
          }

@@ -4,6 +4,7 @@ import dk.camelot64.cpufamily6502.CpuAddressingMode;
 import dk.camelot64.cpufamily6502.CpuOpcode;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.asm.*;
+import dk.camelot64.kickc.fragment.synthesis.FragmentGlobalAliases;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.symbols.Label;
@@ -80,8 +81,16 @@ public class AsmFragmentInstance {
       if(boundValue instanceof Variable && ((Variable) boundValue).isVariable()) {
          Variable boundVar = (Variable) boundValue;
          Registers.Register register = boundVar.getAllocation();
-         if(register instanceof Registers.RegisterZpMem) {
-            return new AsmParameter(AsmFormat.getAsmSymbolName(program, boundVar, codeScopeRef), true);
+         if(register instanceof Registers.RegisterZpMem zp) {
+            // Only a bare compiler-assigned SSA byte is private. Address-taken
+            // variables use load/store storage and must remain visible to pointers.
+            boolean privateByte = zp.getBytes() == 1 && !zp.isAddressHardcoded()
+                  && (boundVar.isKindPhiVersion() || boundVar.isKindIntermediate())
+                  && !boundVar.isVolatile() && boundVar.getMemoryAddress() == null
+                  && !boundVar.isExport() && !boundVar.isDeclarationOnly()
+                  && !boundVar.isAsmLibraryExport() && !boundVar.isAsmLibraryImport();
+            VariableRef global = FragmentGlobalAliases.ordinary(boundVar) ? boundVar.getVariableRef() : null;
+            return new AsmParameter(AsmFormat.getAsmSymbolName(program, boundVar, codeScopeRef), true, privateByte, global);
          } else if(register instanceof Registers.RegisterMainMem) {
             return new AsmParameter(AsmFormat.getAsmSymbolName(program, boundVar, codeScopeRef), false);
          } else {
@@ -172,10 +181,18 @@ public class AsmFragmentInstance {
 
       private final String param;
       private final boolean zp;
+      private final boolean privateByte;
+      private final VariableRef global;
 
       public AsmParameter(String param, boolean zp) {
+         this(param, zp, false, null);
+      }
+
+      private AsmParameter(String param, boolean zp, boolean privateByte, VariableRef global) {
          this.param = param;
          this.zp = zp;
+         this.privateByte = privateByte;
+         this.global = global;
       }
 
       public String getParam() {
@@ -389,6 +406,9 @@ public class AsmFragmentInstance {
             KickCParser.AsmExprContext operand3Ctx,
             CpuAddressingMode addressingMode) {
          String mnemonic = instructionCtx.ASM_MNEMONIC().getSymbol().getText();
+         boolean absolute = mnemonic.endsWith(".a");
+         if(absolute)
+            mnemonic = mnemonic.substring(0, mnemonic.length() - 2);
          AsmParameter param1 = operand1Ctx == null ? null : (AsmParameter) this.visit(operand1Ctx);
          AsmParameter param2 = operand2Ctx == null ? null : (AsmParameter) this.visit(operand2Ctx);
          AsmParameter param3 = operand3Ctx == null ? null : (AsmParameter) this.visit(operand3Ctx);
@@ -402,8 +422,8 @@ public class AsmFragmentInstance {
             isZp = param2 != null && param2.isZp();
          }
 
-         CpuOpcode cpuOpcode = this.getAsmProgram().getTargetCpu().getCpu65xx().getOpcode(mnemonic, addressingMode, isZp);
-         if(!isZp && cpuOpcode==null) {
+         CpuOpcode cpuOpcode = this.getAsmProgram().getTargetCpu().getCpu65xx().getOpcode(mnemonic, addressingMode, !absolute && isZp);
+         if(!absolute && !isZp && cpuOpcode==null) {
             // Fallback to ZP-addressing
             cpuOpcode = this.getAsmProgram().getTargetCpu().getCpu65xx().getOpcode(mnemonic, addressingMode, true);
          }
@@ -416,7 +436,14 @@ public class AsmFragmentInstance {
          }
 
 
-         return new AsmInstruction(cpuOpcode, operand1, operand2, operand3);
+         AsmInstruction instruction = new AsmInstruction(cpuOpcode, operand1, operand2, operand3);
+         if(param1 != null && param1.privateByte && cpuOpcode.getAddressingMode() == CpuAddressingMode.ZP)
+            instruction.markPrivateByte();
+         if(param1 != null && param1.global != null)
+            instruction.setGlobal(param1.global);
+         if(absolute)
+            instruction.getTags().add("absolute");
+         return instruction;
       }
 
       @Override

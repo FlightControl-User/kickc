@@ -39,7 +39,7 @@ public class Cpu65C02 extends Cpu65xx {
       addOpcode(0x4F,"bbr4", CpuAddressingMode.REZ,5,"");
       addOpcode(0x52,"eor", CpuAddressingMode.INZ,5,"Anz");
       addOpcode(0x57,"rmb5", CpuAddressingMode.ZP,5,"");
-      addOpcode(0x5A,"phy", CpuAddressingMode.NON,3,"");
+      addOpcode(0x5A,"phy", CpuAddressingMode.NON,3,"S");
       addOpcode(0x5F,"bbr5", CpuAddressingMode.REZ,5,"");
       addOpcode(0x64,"stz", CpuAddressingMode.ZP,3,"");
       addOpcode(0x67,"rmb6", CpuAddressingMode.ZP,5,"");
@@ -47,10 +47,10 @@ public class Cpu65C02 extends Cpu65xx {
       addOpcode(0x72,"adc", CpuAddressingMode.INZ,5,"Acvnz");
       addOpcode(0x74,"stz", CpuAddressingMode.ZPX,4,"");
       addOpcode(0x77,"rmb7", CpuAddressingMode.ZP,5,"");
-      addOpcode(0x7A,"ply", CpuAddressingMode.NON,4,"Ynz");
+      addOpcode(0x7A,"ply", CpuAddressingMode.NON,4,"YnzS");
       addOpcode(0x7C,"jmp", CpuAddressingMode.IAX,6,"");
       addOpcode(0x7F,"bbr7", CpuAddressingMode.REZ,5,"");
-      addOpcode(0x80,"bra", CpuAddressingMode.REL,3,"");
+      addOpcode(0x80,"bra", CpuAddressingMode.REL,3,"P");
       addOpcode(0x87,"smb0", CpuAddressingMode.ZP,5,"");
       addOpcode(0x89,"bit", CpuAddressingMode.IMM,2,"z");
       addOpcode(0x8F,"bbs0", CpuAddressingMode.REZ,5,"");
@@ -68,13 +68,13 @@ public class Cpu65C02 extends Cpu65xx {
       addOpcode(0xCF,"bbs4", CpuAddressingMode.REZ,5,"");
       addOpcode(0xD2,"cmp", CpuAddressingMode.INZ,5,"cnz");
       addOpcode(0xD7,"smb5", CpuAddressingMode.ZP,5,"");
-      addOpcode(0xDA,"phx", CpuAddressingMode.NON,3,"");
+      addOpcode(0xDA,"phx", CpuAddressingMode.NON,3,"S");
       addOpcode(0xDF,"bbs5", CpuAddressingMode.REZ,5,"");
       addOpcode(0xE7,"smb6", CpuAddressingMode.ZP,5,"");
       addOpcode(0xEF,"bbs6", CpuAddressingMode.REZ,5,"");
       addOpcode(0xF2,"sbc", CpuAddressingMode.INZ,5,"Acvnz");
       addOpcode(0xF7,"smb7", CpuAddressingMode.ZP,5,"");
-      addOpcode(0xFA,"plx", CpuAddressingMode.NON,4,"Xnz");
+      addOpcode(0xFA,"plx", CpuAddressingMode.NON,4,"XnzS");
       addOpcode(0xFF,"bbs7", CpuAddressingMode.REZ,5,"");
 
       // TODO: Cycle differences for ASL LSR ROL ROR abs,X - http://6502.org/tutorials/65c02opcodes.html

@@ -263,6 +263,7 @@
                                 <includes>
                                     <include>dk.camelot64.kickc:kickc</include>
                                     <include>info.picocli:picocli</include>
+                                    <include>org.glassfish:javax.json</include>
                                 </includes>
                             </artifactSet>
                         </configuration>

@@ -4,8 +4,6 @@ import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
 import dk.camelot64.kickc.fragment.microop.Addr;
 import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -24,19 +22,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * </ol>
  */
 public class TestDominancePruning {
-
-    private static long previousMaxSolveMillis;
-
-    @BeforeAll
-    static void increaseBudget() {
-        previousMaxSolveMillis = FragmentAStarSolver.maxSolveMillis;
-        FragmentAStarSolver.maxSolveMillis = 10_000L;
-    }
-
-    @AfterAll
-    static void restoreBudget() {
-        FragmentAStarSolver.maxSolveMillis = previousMaxSolveMillis;
-    }
 
     // -----------------------------------------------------------------------
     // 1. Admissibility: h(start) ≤ actual_solution_cost
@@ -176,7 +161,7 @@ public class TestDominancePruning {
         assertNotNull(stats);
         assertTrue(stats.dominancePruned() >= 0,
                 "dominancePruned must be non-negative");
-        assertFalse(stats.timedOut(), "solver must not time out");
+        assertFalse(stats.budgetExhausted(), "solver must stay within the expansion budget");
     }
 
     /**
@@ -198,7 +183,7 @@ public class TestDominancePruning {
                 "at least 7 ops: 1 load + 6 shifts");
         FragmentAStarSolver.SolveStats stats = FragmentAStarSolver.lastStats();
         assertNotNull(stats);
-        assertFalse(stats.timedOut());
+        assertFalse(stats.budgetExhausted());
     }
 
     /**
@@ -212,7 +197,7 @@ public class TestDominancePruning {
         assertNotNull(stats);
         // Just verify the field exists and is well-formed (value may be 0 for simple goals)
         assertTrue(stats.dominancePruned() >= 0);
-        assertFalse(stats.timedOut());
+        assertFalse(stats.budgetExhausted());
     }
 
     // -----------------------------------------------------------------------

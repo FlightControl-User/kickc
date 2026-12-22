@@ -10,6 +10,11 @@ public enum ResourceNode {
     Z,
     B,
     M,
-    C
+    C;
+
+    /** Symbol used for an incoming register value in the fragment graph. */
+    public String inputBinding() {
+        return name().toLowerCase(java.util.Locale.ROOT) + "val";
+    }
 }
 

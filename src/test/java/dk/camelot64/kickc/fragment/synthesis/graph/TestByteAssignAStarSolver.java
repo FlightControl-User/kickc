@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
+import dk.camelot64.cpufamily6502.Cpu65xx;
 import dk.camelot64.cpufamily6502.cpus.Cpu65CE02;
 import dk.camelot64.cpufamily6502.cpus.Cpu6502Official;
 import dk.camelot64.kickc.fragment.microop.Addr;
@@ -11,112 +12,80 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Verify the size and register effects of byte moves selected by the unified solver. */
 public class TestByteAssignAStarSolver {
-
-    private final ByteAssignAStarSolver solver = new ByteAssignAStarSolver();
 
     @Test
     public void memoryToAccumulator_usesLoad() {
-        ByteAssignGraphSolution solution = solve(Cpu6502Official.INSTANCE,
+        FragmentSolution solution = solve(Cpu6502Official.INSTANCE,
                 ResourceNode.M, "m1", ResourceNode.A, null);
-        assertOnlyOps(solution, new MicroOp.Load(RegisterId.A, Addr.abs("m1")));
+        assertEquals(3, solution.bytes());
+        assertEquals(List.of(new MicroOp.Load(RegisterId.A, Addr.abs("m1"))), solution.sequence().getOps());
     }
 
     @Test
     public void constantToX_usesImmediateLoad() {
-        ByteAssignGraphSolution solution = solve(Cpu6502Official.INSTANCE,
+        FragmentSolution solution = solve(Cpu6502Official.INSTANCE,
                 ResourceNode.C, "c1", ResourceNode.X, null);
-        assertOnlyOps(solution, new MicroOp.LoadImm(RegisterId.X, "#{c1}"));
+        assertEquals(2, solution.bytes());
+        assertEquals(List.of(new MicroOp.LoadImm(RegisterId.X, "#{c1}")), solution.sequence().getOps());
     }
 
     @Test
     public void memoryToMemory_twoHopPath() {
-        ByteAssignGraphSolution solution = solve(Cpu6502Official.INSTANCE,
+        FragmentSolution solution = solve(Cpu6502Official.INSTANCE,
                 ResourceNode.M, "m2", ResourceNode.M, "m1");
-        assertNotNull(solution);
-        assertEquals(2, solution.sequence().getOps().size());
-        assertTrue(solution.sequence().getOps().get(0) instanceof MicroOp.Load);
-        assertTrue(solution.sequence().getOps().get(1) instanceof MicroOp.Store);
+        assertEquals(6, solution.bytes());
+        List<MicroOp> ops = solution.sequence().getOps();
+        assertEquals(2, ops.size());
+        MicroOp.Load load = assertInstanceOf(MicroOp.Load.class, ops.get(0));
+        assertEquals(Addr.abs("m2"), load.addr());
+        assertEquals(new MicroOp.Store(load.reg(), Addr.abs("m1")), ops.get(1));
     }
 
     @Test
     public void c65ce02_aToZ_usesTaz() {
-        ByteAssignGraphSolution solution = solve(Cpu65CE02.INSTANCE,
+        FragmentSolution solution = solve(Cpu65CE02.INSTANCE,
                 ResourceNode.A, null, ResourceNode.Z, null);
-        assertNotNull(solution);
-        assertEquals(1, solution.sequence().getOps().size());
-        assertEquals(new MicroOp.Transfer(RegisterId.A, RegisterId.Z), solution.sequence().getOps().get(0));
+        assertEquals(1, solution.bytes());
+        assertEquals(List.of(new MicroOp.Transfer(RegisterId.A, RegisterId.Z)), solution.sequence().getOps());
     }
 
     @Test
     public void yToX_unconstrained_choosesCheaperViaAccumulator() {
-        // Without clobber constraint, A* picks cheaper path: Y → A → X (2 ops)
-        // vs Y → $ff → X (4 ops via temp storage)
-        ByteAssignGraphSolution solution = solveWithPolicy(Cpu6502Official.INSTANCE,
-                ResourceNode.Y, null, ResourceNode.X, null,
-                ByteAssignGraphPolicy.defaultPolicy());
-        assertNotNull(solution);
-        List<MicroOp> ops = solution.sequence().getOps();
-        assertEquals(2, ops.size(), "Y→X unconstrained should take 2-op path via A");
-        assertEquals(new MicroOp.Transfer(RegisterId.Y, RegisterId.A), ops.get(0));
-        assertEquals(new MicroOp.Transfer(RegisterId.A, RegisterId.X), ops.get(1));
+        FragmentSolution solution = solve(Cpu6502Official.INSTANCE,
+                ResourceNode.Y, null, ResourceNode.X, null);
+        assertEquals(2, solution.bytes());
+        assertTrue(solution.clobber().isRegisterA());
+        assertEquals(List.of(new MicroOp.Transfer(RegisterId.Y, RegisterId.A),
+                new MicroOp.Transfer(RegisterId.A, RegisterId.X)), solution.sequence().getOps());
     }
 
     @Test
     public void yToX_withAProtected_choosesTempStorage() {
-        // With A protected (clobber-constraint), A* avoids via-A path
-        // and instead chooses: Y → scratch → X (2 typed ops: store + load).
-        ByteAssignGraphSolution solution = solveWithPolicy(Cpu6502Official.INSTANCE,
-                ResourceNode.Y, null, ResourceNode.X, null,
-                ByteAssignGraphPolicy.withProtected(ResourceNode.A));
+        FragmentSolution solution = solve(Cpu6502Official.INSTANCE,
+                ResourceNode.Y, null, ResourceNode.X, null, ResourceNode.A);
+        assertEquals(4, solution.bytes());
+        assertFalse(solution.clobber().isRegisterA());
+        Addr scratch = new Addr.ZpScratch(new ScratchSlot(0, 1));
+        assertEquals(List.of(new MicroOp.Store(RegisterId.Y, scratch),
+                new MicroOp.Load(RegisterId.X, scratch)), solution.sequence().getOps());
+    }
+
+    private static FragmentSolution solve(Cpu65xx cpu, ResourceNode source, String sourceBinding,
+                                          ResourceNode target, String targetBinding, ResourceNode... protectedRegisters) {
+        FragmentGoal goal = FragmentGoal.byteAssign(source, sourceBinding, target, targetBinding,
+                ResourceSetFactory.from(cpu), cpu);
+        FragmentGraphPolicy policy = protectedRegisters.length == 0 ? FragmentGraphPolicy.defaultPolicy()
+                : FragmentGraphPolicy.withProtected(protectedRegisters);
+        FragmentSolution solution = FragmentAStarSolver.solveGoal(goal, policy);
         assertNotNull(solution);
-        List<MicroOp> ops = solution.sequence().getOps();
-        assertEquals(2, ops.size(), "Y→X with A-protected should use scratch transfer (2 ops each: store + load)");
-        // Scratch slot: index 0 — resolved to the project-wide $ff at lowering time.
-        ScratchSlot scratch = new ScratchSlot(0, 1);
-        assertEquals(new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(scratch)), ops.get(0));
-        assertEquals(new MicroOp.Load(RegisterId.X, new Addr.ZpScratch(scratch)), ops.get(1));
-    }
-
-    private ByteAssignGraphSolution solve(
-            dk.camelot64.cpufamily6502.Cpu65xx cpu,
-            ResourceNode sourceNode,
-            String sourceBinding,
-            ResourceNode targetNode,
-            String targetBinding) {
-        return solveWithPolicy(cpu, sourceNode, sourceBinding, targetNode, targetBinding,
-                ByteAssignGraphPolicy.defaultPolicy());
-    }
-
-    private ByteAssignGraphSolution solveWithPolicy(
-            dk.camelot64.cpufamily6502.Cpu65xx cpu,
-            ResourceNode sourceNode,
-            String sourceBinding,
-            ResourceNode targetNode,
-            String targetBinding,
-            ByteAssignGraphPolicy policy) {
-        ByteAssignAStarSolver policySolver = new ByteAssignAStarSolver(
-                new ByteAssignGraphEdgeProvider(),
-                policy);
-        return policySolver.solve(new ByteAssignGraphProblem(
-                sourceNode,
-                sourceBinding,
-                targetNode,
-                targetBinding,
-                ResourceSetFactory.from(cpu),
-                cpu));
-    }
-
-    private static void assertOnlyOps(ByteAssignGraphSolution solution, MicroOp... expected) {
-        assertNotNull(solution);
-        List<MicroOp> ops = solution.sequence().getOps();
-        assertEquals(expected.length, ops.size());
-        for (int i = 0; i < expected.length; i++) {
-            assertEquals(expected[i], ops.get(i));
-        }
+        return solution;
     }
 }
 

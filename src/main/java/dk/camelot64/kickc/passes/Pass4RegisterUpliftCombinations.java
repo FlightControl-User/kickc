@@ -295,7 +295,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       long codeGenerationNanos;
       try {
          program.clearPhiTransitions();
-         Pass4CodeGeneration codeGeneration = new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing());
+         Pass4CodeGeneration codeGeneration = Pass4CodeGeneration.forAllocationTrial(program);
          if(scope != null && !ScopeRef.ROOT.equals(scope)) {
             // Phase 5: generate only affected procedure scopes (the changed scope + direct callers).
             codeGeneration.setScopeFilter(getAffectedScopes(program, scope));
@@ -379,7 +379,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       long codeGenerationNanos;
       try {
          program.clearPhiTransitions();
-         Pass4CodeGeneration codeGeneration = new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing());
+         Pass4CodeGeneration codeGeneration = Pass4CodeGeneration.forAllocationTrial(program);
          AsmProgram deltaAsm = codeGeneration.generateDelta(program.getAsmExportLibraryName(), changedScopes);
          mergeBaselineWithDelta(program, baseline.getBaselineAsm(), deltaAsm, changedScopes);
          codeGenerationNanos = System.nanoTime() - codeGenerationStartNanos;

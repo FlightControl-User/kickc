@@ -21,10 +21,6 @@ import java.util.List;
  *       {@link MicroOp#info(Cpu65xx)}).</li>
  * </ul>
  *
- * <p>{@link MicroOp.RawAsm} ops are not permitted in the cost-resolving factories
- * — they have no native {@code info(cpu)} and the graph layer must use typed
- * micro-ops only (see {@code fragment.md} — "no RawAsm in the graph").
- *
  * <p>Bindings (e.g., {@code "m1"}, {@code "z1"}) are embedded directly inside
  * each {@link Addr} instance, so the sequence is self-contained.
  *
@@ -33,13 +29,18 @@ import java.util.List;
 public final class MicroOps {
 
     private final List<MicroOp> ops;
+    private final Cpu65xx cpu;
     private final boolean hasCost;
     private final int bytes;
     private final double cycles;
     private final CpuClobber clobber;
 
-    private MicroOps(List<MicroOp> ops, boolean hasCost, int bytes, double cycles, CpuClobber clobber) {
+    /** Target used to resolve native and expanded instruction effects for an edge. */
+    public Cpu65xx cpu() { return cpu; }
+
+    private MicroOps(List<MicroOp> ops, Cpu65xx cpu, boolean hasCost, int bytes, double cycles, CpuClobber clobber) {
         this.ops = Collections.unmodifiableList(new ArrayList<>(ops));
+        this.cpu = cpu;
         this.hasCost = hasCost;
         this.bytes = bytes;
         this.cycles = cycles;
@@ -100,7 +101,7 @@ public final class MicroOps {
 
     /** Convenience factory for a single-op sequence (no cost metadata). */
     public static MicroOps of(MicroOp op) {
-        return new MicroOps(List.of(op), false, 0, 0.0, CpuClobber.CLOBBER_NONE);
+        return new MicroOps(List.of(op), null, false, 0, 0.0, CpuClobber.CLOBBER_NONE);
     }
 
     /** Builder producing a cost-less {@link MicroOps}. */
@@ -115,12 +116,18 @@ public final class MicroOps {
     /**
      * Build a {@link MicroOps} aggregating each op's {@link MicroOp#info(Cpu65xx)}.
      *
-     * @throws IllegalArgumentException if any op has no native opcode on {@code cpu}
-     *         (e.g. {@link MicroOp.RawAsm} or an unsupported composite).
+     * @throws IllegalArgumentException if any op cannot be emitted on this CPU
      */
     public static MicroOps of(Cpu65xx cpu, MicroOp... ops) {
         Builder b = new Builder(cpu);
         for (MicroOp op : ops) b.add(op);
+        return b.build();
+    }
+
+    /** Resolve legality and aggregate costs in one pass. Unsupported candidates return null. */
+    public static MicroOps tryOf(Cpu65xx cpu, MicroOp... ops) {
+        Builder b = new Builder(java.util.Objects.requireNonNull(cpu));
+        for (MicroOp op : ops) if (!b.tryAdd(op)) return null;
         return b.build();
     }
 
@@ -142,7 +149,11 @@ public final class MicroOps {
         int totalBytes = 0;
         double totalCycles = 0.0;
         CpuClobber totalClobber = CpuClobber.CLOBBER_NONE;
+        Cpu65xx target = null;
         for (MicroOps part : parts) {
+            if (target == null) target = part.cpu;
+            else if (part.cpu != null && target != part.cpu)
+                throw new IllegalArgumentException("Cannot combine instructions for different CPUs");
             if (!part.hasCost()) {
                 throw new IllegalArgumentException(
                         "MicroOps.concat requires all inputs to carry cost metadata");
@@ -152,7 +163,7 @@ public final class MicroOps {
             totalCycles += part.cycles;
             totalClobber = new CpuClobber(totalClobber, part.clobber);
         }
-        return new MicroOps(all, true, totalBytes, totalCycles, totalClobber);
+        return new MicroOps(all, target, true, totalBytes, totalCycles, totalClobber);
     }
 
     // -------------------------------------------------------------------------
@@ -166,6 +177,8 @@ public final class MicroOps {
         private int bytes;
         private double cycles;
         private CpuClobber clobber = CpuClobber.CLOBBER_NONE;
+        private double optionalStart;
+        private Double fallThroughRate;
 
         private Builder(Cpu65xx cpu) {
             this.cpu = cpu;
@@ -173,19 +186,40 @@ public final class MicroOps {
 
         /** Append one micro-op. */
         public Builder add(MicroOp op) {
-            ops.add(op);
+            if (!tryAdd(op))
+                throw new IllegalArgumentException("Unsupported micro-op on " + cpu.getName() + ": " + op);
+            return this;
+        }
+
+        /** Append only if this CPU can emit the operation. Rejection leaves the builder unchanged. */
+        public boolean tryAdd(MicroOp op) {
             if (cpu != null) {
                 MicroOp.OpcodeInfo info = op.info(cpu);
-                if (info == null) {
-                    throw new IllegalArgumentException(
-                            "MicroOp has no native opcode on " + cpu + ": " + op
-                                    + " (RawAsm and unresolved composites are not allowed in cost-resolving MicroOps)");
-                }
+                if (info == null) return false;
                 bytes += info.bytes();
                 cycles += info.cycles();
+                if (op instanceof MicroOp.Branch branch) {
+                    fallThroughRate = branch.fallThroughRate();
+                    optionalStart = cycles;
+                } else if (fallThroughRate != null) {
+                    // Price only a complete, straight-line conditional update. Bytes
+                    // and register effects still include every instruction. The CPU
+                    // tables assume 50% taken and ignore unknown page placement.
+                    if (op instanceof MicroOp.Label join && join.name().equals("!:")) {
+                        double taken = 1 - fallThroughRate;
+                        cycles += taken - 0.5 - taken * (cycles - optionalStart);
+                        fallThroughRate = null;
+                    } else if (!(op instanceof MicroOp.Load || op instanceof MicroOp.Store
+                            || op instanceof MicroOp.Adc || op instanceof MicroOp.Sbc
+                            || op instanceof MicroOp.Inc || op instanceof MicroOp.Dec
+                            || op instanceof MicroOp.IncReg || op instanceof MicroOp.DecReg)) {
+                        fallThroughRate = null;
+                    }
+                }
                 clobber = new CpuClobber(clobber, info.clobber());
             }
-            return this;
+            ops.add(op);
+            return true;
         }
 
         /** Append all micro-ops from an iterable. */
@@ -200,7 +234,7 @@ public final class MicroOps {
         }
 
         public MicroOps build() {
-            return new MicroOps(ops, cpu != null, bytes, cycles, clobber);
+            return new MicroOps(ops, cpu, cpu != null, bytes, cycles, clobber);
         }
     }
 }

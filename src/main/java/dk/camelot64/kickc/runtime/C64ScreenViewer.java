@@ -236,7 +236,7 @@ public class C64ScreenViewer {
                   // Real stop: BRK / TIMEOUT / UNSUPPORTED_OPCODE
                   finalResult = new InProcess6502Runtime.ExecutionResult(
                         r.stopReason(), totalExecuted,
-                        r.programCounter(), r.stackPointer(), r.cycles(), r.detail());
+                        r.programCounter(), r.stackPointer(), r.cycles(), r.detail(), r.returnedByRts());
                   break;
                }
                if(maxInstructions - totalExecuted <= 0) {

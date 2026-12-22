@@ -20,6 +20,7 @@ import java.util.Comparator;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestInProcess6502Runtime {
@@ -66,7 +67,8 @@ public class TestInProcess6502Runtime {
             assertEquals(40, rows[row].length(), "Row " + row + " must be 40 characters");
          }
 
-         String expectedRow0 = "HELLO" + ".".repeat(35);
+         // screenRows uses the PETSCII lowercase character set for $41..$5A.
+         String expectedRow0 = "hello" + ".".repeat(35);
          assertEquals(expectedRow0, rows[0], "Unexpected full row-0 screen content");
          String expectedEmptyRow = ".".repeat(40);
          for(int row = 1; row < rows.length; row++) {
@@ -318,6 +320,35 @@ public class TestInProcess6502Runtime {
 
       runtime.step();
       assertEquals(0x1001, runtime.getProgramCounter(), "RTI must return to the interrupted instruction after NMI");
+   }
+
+   @Test
+   public void testReturnToEntryStub() {
+      InProcess6502Runtime runtime = new InProcess6502Runtime();
+      byte[] memory = runtime.getMemory();
+      memory[0x0801] = 0x20; // JSR $1000
+      poke16(memory, 0x0802, 0x1000);
+      memory[0x1000] = 0x60; // RTS
+      runtime.resetTo(0x0801);
+
+      var result = runtime.runUntilStop(2);
+      assertTrue(result.returnedTo(0x0804), result::toString);
+      assertFalse(result.returnedTo(0x0805));
+
+      runtime.resetTo(0x0801);
+      assertEquals(InProcess6502Runtime.StopReason.CYCLE_BUDGET, runtime.runUntilStopOrCycles(2, 6).stopReason());
+      assertTrue(runtime.runUntilStopOrCycles(1, 12).returnedTo(0x0804));
+   }
+
+   @Test
+   public void testBrkAtMatchingPcWithCleanStackIsNotAReturn() {
+      InProcess6502Runtime runtime = new InProcess6502Runtime();
+      runtime.resetTo(0x0803);
+      runtime.getMemory()[0x0803] = 0x00;
+      var result = runtime.runUntilStop(1);
+      assertEquals(0x0804, result.programCounter());
+      assertEquals(0xff, result.stackPointer());
+      assertFalse(result.returnedTo(0x0804));
    }
 
    @Test

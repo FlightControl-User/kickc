@@ -292,7 +292,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
         // generator so that only the affected procedures are (re-)generated.
         try {
             program.clearPhiTransitions();
-            Pass4CodeGeneration codeGen = new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing());
+            Pass4CodeGeneration codeGen = Pass4CodeGeneration.forAllocationTrial(program);
             if (!changedScopes.isEmpty()) {
                 // OPT-6B: only regenerate ASM for the affected scopes.
                 codeGen.setScopeFilter(changedScopes);

@@ -124,7 +124,7 @@ public final class FragmentSolveDiagnostics {
         out.println("solveStats:");
         out.println("  goalKind: " + stats.kind());
         out.printf(Locale.ROOT, "  solverReportedSeconds: %.6f%n", stats.durationMillis() / 1000.0);
-        out.println("  timedOut: " + stats.timedOut());
+        out.println("  budgetExhausted: " + stats.budgetExhausted());
         out.println("  iterations: " + stats.iterations());
         out.println("  expanded: " + stats.expanded());
         out.println("  pruned: " + stats.pruned());

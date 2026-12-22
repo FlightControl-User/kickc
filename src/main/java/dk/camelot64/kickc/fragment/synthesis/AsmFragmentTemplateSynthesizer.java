@@ -3,6 +3,12 @@ package dk.camelot64.kickc.fragment.synthesis;
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.fragment.*;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAStarSolver;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentAddresses;
+import dk.camelot64.kickc.fragment.synthesis.graph.ConsumerRequirement;
+import dk.camelot64.kickc.fragment.synthesis.graph.ResourceNode;
+import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.TargetCpu;
 
 import java.io.File;
@@ -13,44 +19,44 @@ import java.util.*;
  * Provides fragment templates from their signature.
  * <p>
  * This class is the public facade over the fragment-generation pipeline.
- * It accepts a signature string (or pre-parsed typed signature), performs the
- * canonical parse -> generate hand-off, and wraps the resulting template in the
- * legacy synthesis-graph/instance APIs. There is no disk loading and no
- * regex-synthesis fallback.
+ * An exact platform and CPU override wins. Every other request uses typed generation.
  */
 public class AsmFragmentTemplateSynthesizer {
 
-    /**
-     * Lightweight synthesis graph — populated lazily when
-     * {@link #getOrCreateSynthesis} is called (used by usage-statistics tooling).
-     */
-    private final Map<String, AsmFragmentSynthesis> synthesisGraph;
+    /** Signature-only queries can reuse the result without reparsing. Bound instances may need different schedules. */
+    private final Map<String, AsmFragmentSynthesisResult> lookups = new HashMap<>();
+
+    /** Successful templates are shared only for the same shape and proven address facts. */
+    private final Map<TemplateKey, AsmFragmentTemplate> generated = new HashMap<>();
 
     /** Target CPU used by the generation pipeline. */
     private final TargetCpu targetCpu;
+    private final FragmentOverrides overrides;
 
-    /** Create synthesizer. */
-    public AsmFragmentTemplateSynthesizer(TargetCpu targetCpu, Path fragmentCacheFolder, Path baseFragmentFolder, CompileLog log) {
-        this.synthesisGraph = new LinkedHashMap<>();
+    public AsmFragmentTemplateSynthesizer(TargetCpu targetCpu, Path baseFragmentFolder) {
+        this(targetCpu, baseFragmentFolder, null);
+    }
+
+    AsmFragmentTemplateSynthesizer(TargetCpu targetCpu, Path baseFragmentFolder, String platform) {
+        this.overrides = FragmentOverrides.load(baseFragmentFolder, platform, targetCpu);
         this.targetCpu = targetCpu;
     }
 
-    /** No-op — no cache to persist. */
-    void finalize(CompileLog log) { }
-
-    /**
-     * Get the number of signatures that have been looked up so far.
-     */
+    /** Number of successful signature-only lookups cached for diagnostics. */
     public int getSize() {
-        return synthesisGraph.size();
+        return lookups.size();
     }
 
     public AsmFragmentInstance getFragmentInstance(AsmFragmentInstanceSpec instanceSpec, CompileLog log) {
+        return getFragmentInstance(instanceSpec, log, null);
+    }
+
+    /** Existing statement liveness can select a register-preserving arithmetic schedule. */
+    public AsmFragmentInstance getFragmentInstance(AsmFragmentInstanceSpec instanceSpec, CompileLog log,
+                                                   Integer statementIndex) {
         String signature = instanceSpec.getSignature();
-        AsmFragmentTemplate template = generateTemplate(signature, instanceSpec.getTypedSignature());
+        AsmFragmentTemplate template = generateTemplate(signature, instanceSpec.getTypedSignature(), instanceSpec, statementIndex);
         if (template != null) {
-            AsmFragmentSynthesisResult result = toSynthesisResult(template);
-            AsmFragmentTemplateUsages.incUsage(result);
             return new AsmFragmentInstance(
                     instanceSpec.getProgram(),
                     signature,
@@ -58,74 +64,97 @@ public class AsmFragmentTemplateSynthesizer {
                     template,
                     instanceSpec.getBindings());
         }
+        var stats = FragmentAStarSolver.generationStats();
+        if (stats != null && stats.budgetExhausted())
+            throw new SearchLimitException(signature, stats.expanded());
         throw new UnknownFragmentException(signature);
     }
 
-    /**
-     * Get the best fragment templates for a signature.
-     * Uses only direct parse -> generate handling — no disk loading, no synthesis rules.
-     *
-     * @param signature The signature string
-     * @param log       The compile log
-     * @return A single-element list with the generated template, or an empty list
-     *         if the generator does not handle this signature.
-     */
+    /** The selected override or generated template, if one exists. Failed searches remain retryable. */
     public Collection<AsmFragmentSynthesisResult> getBestTemplates(String signature, CompileLog log) {
+        var result = lookups.get(signature);
+        if (result != null && !FragmentAStarSolver.detailedDiagnosticsEnabled()) {
+            AsmFragmentTableGenerator.resetThreadDiagnostics();
+            return List.of(result);
+        }
         AsmFragmentTemplate template = generateTemplate(signature, null);
-        if (template != null) {
-            // Register in synthesis graph for usage-statistics tooling
-            getOrCreateSynthesis(signature, log);
-            return Collections.singletonList(toSynthesisResult(template));
-        }
-        return Collections.emptyList();
-    }
-
-    /**
-     * Get the entire synthesis graph. Called by usage statistics.
-     */
-    public Map<String, AsmFragmentSynthesis> getSynthesisGraph() {
-        return synthesisGraph;
-    }
-
-    /**
-     * Get (or lazily create) the synthesis node for a signature.
-     * If direct generation can handle the signature, the generated template is
-     * registered as the best candidate on the node.
-     *
-     * @param signature The signature
-     * @param log       The compile log
-     * @return The synthesis node (never null)
-     */
-    public AsmFragmentSynthesis getOrCreateSynthesis(String signature, CompileLog log) {
-        AsmFragmentSynthesis synthesis = synthesisGraph.get(signature);
-        if (synthesis != null) {
-            return synthesis;
-        }
-        synthesis = new AsmFragmentSynthesis(signature);
-        synthesisGraph.put(signature, synthesis);
-        AsmFragmentTemplate template = generateTemplate(signature, null);
-        if (template != null) {
-            synthesis.bestTemplateCandidate(toSynthesisResult(template));
-        }
-        return synthesis;
+        if (template == null) return List.of();
+        result = new AsmFragmentSynthesisResult(template, overrides.entries().containsKey(signature));
+        lookups.put(signature, result);
+        return List.of(result);
     }
 
     /**
      * Shared parse -> generate seam used by facade methods and diagnostics tooling.
      */
     AsmFragmentTemplate generateTemplate(String signature, AsmFragmentSignature typedSignature) {
-        AsmFragmentSignature effectiveSignature = typedSignature;
-        if (effectiveSignature == null) {
-            effectiveSignature = parse(signature);
-        }
-        if (effectiveSignature == null) {
-            return null;
-        }
-        return AsmFragmentTableGenerator.generate(effectiveSignature, targetCpu);
+        return generateTemplate(signature, typedSignature, null, null);
     }
 
-    private static AsmFragmentSynthesisResult toSynthesisResult(AsmFragmentTemplate template) {
-        return new AsmFragmentSynthesisResult(template, false, false, null, new ArrayList<>());
+    private AsmFragmentTemplate generateTemplate(String signature, AsmFragmentSignature typedSignature,
+                                                  AsmFragmentInstanceSpec instance, Integer statementIndex) {
+        AsmFragmentTableGenerator.resetThreadDiagnostics();
+        var entry = overrides.entries().get(signature);
+        if (entry != null) return entry.template();
+        AsmFragmentSignature effective = typedSignature != null && signature.equals(typedSignature.getName())
+                ? typedSignature : parse(signature);
+        if (effective == null) return null;
+        var facts = instance != null && effective instanceof AsmFragmentSignature.Assignment
+                ? FragmentBindingAddresses.resolve(instance) : FragmentAddresses.UNKNOWN;
+        var addresses = FragmentIndexRanges.forSignature(effective, facts);
+        boolean trace = FragmentAStarSolver.detailedDiagnosticsEnabled();
+        var next = effective instanceof AsmFragmentSignature.Assignment a
+                && AsmFragmentSignatureExpr.unwrapPar(a.getLValue()) instanceof AsmFragmentSignatureExpr.Variable
+                ? FragmentRegisterPressure.consumer(instance, statementIndex) : null;
+        var key = TemplateKey.of(signature, effective, addresses, next);
+        // computeIfAbsent leaves failures (including incomplete searches) eligible for retry.
+        var normal = trace ? AsmFragmentTableGenerator.generate(effective, targetCpu, addresses, next)
+                : generated.computeIfAbsent(key, k -> AsmFragmentTableGenerator.generate(effective, targetCpu, addresses, next));
+        if (normal == null || statementIndex == null || !(effective instanceof AsmFragmentSignature.Assignment assignment)
+                || next == null && !(AsmFragmentSignatureExpr.unwrapPar(assignment.getRValue()) instanceof AsmFragmentSignatureExpr.Binary))
+            return normal;
+
+        var live = FragmentRegisterPressure.conflicts(instance, statementIndex, normal);
+        if (live.isEmpty()) return normal;
+        var preferred = trace ? AsmFragmentTableGenerator.generateAssignment(assignment, targetCpu, addresses, live, next)
+                : generated.computeIfAbsent(key.preserving(live),
+                        k -> AsmFragmentTableGenerator.generateAssignment(assignment, targetCpu, addresses, live, next));
+        // When the pressure cannot be relieved, keep the original clobber visible
+        // to the allocator, which can reject that register allocation as before.
+        return preferred == null ? normal : preferred;
+    }
+
+    /** A rendered binary expression can omit grouping. Keep the typed tree shape as well. */
+    private record TemplateKey(String signature, Object left, Object right, FragmentAddresses addresses,
+                               ConsumerRequirement next, Set<ResourceNode> live) {
+        TemplateKey preserving(Set<ResourceNode> registers) {
+            return new TemplateKey(signature, left, right, addresses, next, registers);
+        }
+
+        static TemplateKey of(String name, AsmFragmentSignature sig, FragmentAddresses addresses, ConsumerRequirement next) {
+            if (sig instanceof AsmFragmentSignature.Assignment a)
+                return new TemplateKey(name, shape(a.getLValue()), shape(a.getRValue()), addresses, next, Set.of());
+            if (sig instanceof AsmFragmentSignature.ConditionalJump j)
+                return new TemplateKey(name, shape(j.getCondition()), shape(j.getLabel()), addresses, next, Set.of());
+            return new TemplateKey(name, sig.getClass(), null, addresses, next, Set.of());
+        }
+
+        private record Branch(Class<?> type, Object first, Object second) {}
+
+        private static Object shape(AsmFragmentSignatureExpr expr) {
+            if (expr == null) return null;
+            if (expr instanceof AsmFragmentSignatureExpr.Binary b)
+                return new Branch(b.getClass(), shape(b.getLeft()), shape(b.getRight()));
+            if (expr instanceof AsmFragmentSignatureExpr.Unary u)
+                return new Branch(u.getClass(), shape(u.getOperand()), null);
+            if (expr instanceof AsmFragmentSignatureExpr.DerefIdx i)
+                return new Branch(i.getClass(), shape(i.getPointer()), shape(i.getIndex()));
+            if (expr instanceof AsmFragmentSignatureExpr.DerefSimple d)
+                return new Branch(d.getClass(), shape(d.getPointer()), null);
+            if (expr instanceof AsmFragmentSignatureExpr.Par p)
+                return new Branch(p.getClass(), shape(p.getInner()), null);
+            return expr.getClass();
+        }
     }
 
     private static AsmFragmentSignature parse(String signature) {
@@ -136,12 +165,9 @@ public class AsmFragmentTemplateSynthesizer {
         }
     }
 
-    /**
-     * Returns an empty array — disk fragment files are no longer used.
-     * Kept for API compatibility with {@link AsmFragmentTemplateUsages}.
-     */
+    /** Only explicitly selected templates are part of the production file inventory. */
     public File[] allFragmentFiles() {
-        return new File[0];
+        return overrides.entries().values().stream().map(entry -> entry.path().toFile()).sorted().toArray(File[]::new);
     }
 
     /**
@@ -158,6 +184,14 @@ public class AsmFragmentTemplateSynthesizer {
             body = body.substring(0, body.length() - 1);
         }
         return body;
+    }
+
+    /** An incomplete search must never be memoized as an unsupported register allocation. */
+    public static class SearchLimitException extends CompileError {
+        SearchLimitException(String signature, int expanded) {
+            super("A* fragment search reached the expansion limit for " + signature
+                    + " (" + expanded + " expanded states)");
+        }
     }
 
     public static class UnknownFragmentException extends RuntimeException {

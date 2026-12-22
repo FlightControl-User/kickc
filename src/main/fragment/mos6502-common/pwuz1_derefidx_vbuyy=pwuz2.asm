@@ -1,11 +1,9 @@
-sty $ff
-ldy #1
-lda ({z2}),y
-pha
-dey
-lda ({z2}),y
-ldy $ff
-sta ({z1}),y
+lda {z1}
+sta $fe
+lda {z1}+1
+sta $ff
+lda {z2}
+sta ($fe),y
 iny
-pla
-sta ({z1}),y
+lda {z2}+1
+sta ($fe),y

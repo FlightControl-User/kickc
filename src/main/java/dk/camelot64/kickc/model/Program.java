@@ -76,7 +76,7 @@ public class Program {
      */
     private Path asmFragmentBaseFolder;
     /**
-     * The ASM fragment synthesizer responsible for loading/synthesizing ASM fragments. Depends on the target CPU. (STATIC)
+     * Selects the fragment synthesizer for the current platform and CPU.
      */
     private AsmFragmentTemplateMasterSynthesizer asmFragmentMasterSynthesizer;
 
@@ -427,8 +427,9 @@ public class Program {
         return asmFragmentMasterSynthesizer;
     }
 
-    public void initAsmFragmentMasterSynthesizer(Path asmFragmentCacheFolder) {
-        this.asmFragmentMasterSynthesizer = new AsmFragmentTemplateMasterSynthesizer(asmFragmentCacheFolder, asmFragmentBaseFolder, getLog());
+    public void initAsmFragmentMasterSynthesizer() {
+        this.asmFragmentMasterSynthesizer = new AsmFragmentTemplateMasterSynthesizer(
+                asmFragmentBaseFolder, () -> targetPlatform == null ? null : targetPlatform.getName());
     }
 
     public TargetPlatform getTargetPlatform() {

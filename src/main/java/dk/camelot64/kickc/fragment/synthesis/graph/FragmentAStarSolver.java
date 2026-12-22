@@ -6,6 +6,7 @@ import java.io.PrintStream;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -13,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.PriorityQueue;
-import java.util.concurrent.atomic.AtomicBoolean;
 /**
  * Unified A* solver for fragment code generation.
  *
@@ -21,13 +21,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * {@link FragmentEdgeProvider}.  The search terminates when a state satisfies the goal
  * ({@link MachineState#satisfies(MachineState)}).
  *
- * <p>Primary cost metric: byte count (minimised first).  Secondary: cycle count.  Tertiary:
- * FIFO insertion order — preserves the edge-generation order from {@link FragmentEdgeProvider},
- * which lists A-register operations before X/Y and loads before STZ, giving a canonical
- * left-to-right, A-first output when costs are equal.
- *
- * <p>Closed-set pruning: a state is pruned if a previously reached occurrence had equal or
- * fewer bytes.
+ * <p>The policy orders both the frontier and repeated visits to a state.
+ * Equal costs retain producer order. Dominance pruning requires a state that
+ * is at least as informative and no worse in either dimension.
  *
  * <p><b>Verbose tracing:</b> set {@link #verboseOut} to a {@link PrintStream} (e.g.
  * {@code System.err}) to enable step-by-step A* trace output.  Set to {@code null} to
@@ -35,14 +31,20 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class FragmentAStarSolver {
 
-    /** Hard per-solve time budget in milliseconds. */
-    public static volatile long maxSolveMillis = 2_000L;
+    /** Each goal gets the same expansion budget regardless of JVM warmup or tracing. */
+    private static final ThreadLocal<Integer> EXPANSION_LIMIT = ThreadLocal.withInitial(() -> 20_000);
 
-    /** Minimum effective solve budget while verbose tracing is enabled. */
-    private static final long VERBOSE_TRACE_MIN_SOLVE_MILLIS = 1_500L;
-
-    /** One-time larger budget used for an immediate retry after the first cold-start timeout. */
-    private static final long COLD_START_RETRY_SOLVE_MILLIS = 1_500L;
+    /** Scope a different search budget to one caller without affecting concurrent compilations. */
+    public static void withExpansionLimit(int limit, Runnable action) {
+        if (limit < 0) throw new IllegalArgumentException("Negative expansion limit");
+        int previous = EXPANSION_LIMIT.get();
+        try {
+            EXPANSION_LIMIT.set(limit);
+            action.run();
+        } finally {
+            EXPANSION_LIMIT.set(previous);
+        }
+    }
 
     /** Emit a progress line every N expanded states when verbose tracing is enabled. */
     public static volatile int progressExpandInterval = 200;
@@ -61,14 +63,12 @@ public final class FragmentAStarSolver {
     private static final ThreadLocal<LinkedHashMap<String, FragmentEdge>> GENERATION_CONSIDERED_EDGES = new ThreadLocal<>();
     private static final ThreadLocal<List<FragmentEdge>> GENERATION_CHOSEN_EDGES = new ThreadLocal<>();
     private static final ThreadLocal<SolveStatsAccumulator> GENERATION_STATS = new ThreadLocal<>();
-    private static final ThreadLocal<Integer> THREAD_TIMEOUT_COUNT = ThreadLocal.withInitial(() -> 0);
-    private static final AtomicBoolean NON_TRIVIAL_SOLVER_WARMED = new AtomicBoolean(false);
 
     /** Immutable diagnostics from the most recent solve() call on the current thread. */
     public record SolveStats(
             FragmentGoal.Kind kind,
             long durationMillis,
-            boolean timedOut,
+            boolean budgetExhausted,
             int iterations,
             int expanded,
             int pruned,
@@ -93,7 +93,12 @@ public final class FragmentAStarSolver {
         return LAST_SOLUTION.get();
     }
 
-    /** Unique fragment edges considered during the most recent solve() call on the current thread. */
+    /** Only tracing and origin probes need formatted edge identities and complete edge lists. */
+    public static boolean detailedDiagnosticsEnabled() {
+        return verboseOut != null || FragmentEdge.isThreadCaptureOriginEnabled();
+    }
+
+    /** Unique fragment edges considered during the most recent solve, when diagnostics were enabled. */
     public static List<FragmentEdge> lastConsideredEdges() {
         LinkedHashMap<String, FragmentEdge> considered = LAST_CONSIDERED_EDGES.get();
         if (considered == null || considered.isEmpty()) return List.of();
@@ -120,12 +125,6 @@ public final class FragmentAStarSolver {
         return acc == null ? null : acc.toSolveStats();
     }
 
-    /** Record a non-graph but graph-backed chosen edge for diagnostics in hybrid generators. */
-    public static void recordChosenDiagnosticEdge(FragmentEdge edge) {
-        if (edge == null) return;
-        generationChosenEdgesMutable().add(edge);
-    }
-
     /** Reset thread-local solver diagnostics before a higher-level generation pass. */
     public static void resetThreadDiagnostics() {
         LAST_STATS.remove();
@@ -135,12 +134,6 @@ public final class FragmentAStarSolver {
         GENERATION_CONSIDERED_EDGES.remove();
         GENERATION_CHOSEN_EDGES.remove();
         GENERATION_STATS.remove();
-        THREAD_TIMEOUT_COUNT.set(0);
-    }
-
-    /** Number of capped solves on the current thread since last reset. */
-    public static int threadTimeoutCount() {
-        return THREAD_TIMEOUT_COUNT.get();
     }
 
     private final FragmentEdgeProvider edgeProvider;
@@ -158,7 +151,7 @@ public final class FragmentAStarSolver {
     /**
      * Solves the given fragment goal under the default policy.
      *
-     * @return the optimal {@link FragmentSolution}, or {@code null} if no solution exists
+     * @return the optimal {@link FragmentSolution}, or {@code null} if the frontier empties or the expansion budget is exhausted (see {@link #lastStats()})
      */
     public FragmentSolution solve(FragmentGoal goal) {
         return solve(goal, policy);
@@ -167,12 +160,30 @@ public final class FragmentAStarSolver {
     /**
      * Solves the given fragment goal under an explicit policy.
      *
-     * @return the optimal {@link FragmentSolution}, or {@code null} if no solution exists
+     * @return the optimal {@link FragmentSolution}, or {@code null} if the frontier empties or the expansion budget is exhausted (see {@link #lastStats()})
      */
     public FragmentSolution solve(FragmentGoal goal, FragmentGraphPolicy effectivePolicy) {
+        return solve(goal, effectivePolicy, null);
+    }
+
+    enum Poll { EXPAND, GOAL, STALE }
+    enum Rejection { POLICY, PRECONDITION, NO_CHANGE, CLOSED, DOMINATED }
+
+    /**
+     * Optional observer for a single search. Each expansion is followed by one
+     * queue or rejection event per candidate. An expansion limit leaves the
+     * unexpanded entry in the reported frontier, as in {@link SolveStats}.
+     */
+    interface Trace {
+        void queued(Entry entry);
+        void polled(Entry entry, Poll result);
+        void rejected(FragmentEdge edge, Rejection reason);
+    }
+
+    FragmentSolution solve(FragmentGoal goal, FragmentGraphPolicy effectivePolicy, Trace trace) {
         LAST_GOAL.set(goal);
         LAST_SOLUTION.remove();
-        LAST_CONSIDERED_EDGES.set(new LinkedHashMap<>());
+        LAST_CONSIDERED_EDGES.set(detailedDiagnosticsEnabled() ? new LinkedHashMap<>() : null);
         // Trivial case: start state already satisfies the goal (no-op sequence)
         long started = System.nanoTime();
         if (goal.startState().satisfies(goal.goalState())) {
@@ -185,10 +196,7 @@ public final class FragmentAStarSolver {
             rememberGenerationSolve(stats, trivial, LAST_CONSIDERED_EDGES.get());
             return trivial;
         }
-        boolean allowColdStartRetry = !NON_TRIVIAL_SOLVER_WARMED.get();
-        FragmentSolution solution = run(goal, effectivePolicy, started, maxSolveMillis, allowColdStartRetry);
-        NON_TRIVIAL_SOLVER_WARMED.set(true);
-        return solution;
+        return run(goal, effectivePolicy, started, EXPANSION_LIMIT.get(), trace);
     }
 
     /**
@@ -208,30 +216,39 @@ public final class FragmentAStarSolver {
 
     // ------------------------------------------------------------------
 
+    static Comparator<Entry> queueOrder(FragmentGraphPolicy.Objective objective) {
+        return (left, right) -> {
+            int order = objective.compare(left.bytes + left.h, left.cycles, right.bytes + right.h, right.cycles);
+            return order != 0 ? order : Long.compare(left.seq, right.seq);
+        };
+    }
+
     private FragmentSolution run(
             FragmentGoal goal,
             FragmentGraphPolicy effectivePolicy,
             long startedNanos,
-            long solveBudgetMillis,
-            boolean allowColdStartRetry) {
+            int expansionLimit,
+            Trace trace) {
         final PrintStream v = verboseOut;   // snapshot once to avoid repeated volatile reads
-        PriorityQueue<Entry> open     = new PriorityQueue<>();
+        var considered = LAST_CONSIDERED_EDGES.get();
+        var objective = effectivePolicy.objective();
+        PriorityQueue<Entry> open = new PriorityQueue<>(queueOrder(objective));
         Map<MachineState, Cost> bestCosts = new HashMap<>();
+        // Per solve, so neither CPU, scratch allocation nor diagnostic origin escapes this goal.
+        Map<FragmentEdgeProvider.Demand, List<FragmentEdge>> candidates = new HashMap<>();
         // Dominance-pruning index: regSig → list of (state, bytes, cycles) entries.
         // A state Y is dominated when some entry X satisfies X.values ⊇ Y.values and cost(X) ≤ cost(Y).
         Map<Integer, List<DomEntry>> dominanceIndex = new HashMap<>();
         MachineState goalState = goal.goalState();
-        SubtermCostEstimator estimator = new SubtermCostEstimator(goal);
-        long effectiveSolveMillis = verboseOut == null
-                ? solveBudgetMillis
-                : Math.max(solveBudgetMillis, VERBOSE_TRACE_MIN_SOLVE_MILLIS);
-        long deadlineNanos = startedNanos + effectiveSolveMillis * 1_000_000L;
+        // The estimator supplies byte bounds only. Use uniform cost for speed.
+        java.util.function.ToIntFunction<MachineState> estimate = objective == FragmentGraphPolicy.Objective.SIZE
+                ? new SubtermCostEstimator(goal)::h : state -> 0;
         long lastProgressNanos = startedNanos;
         long seq = 0;
 
         if (v != null) {
             v.println("╔══════════════════════════════════════════════════════════════");
-            v.println("║ A* SOLVE  kind=" + goal.kind());
+            v.println("║ A* SOLVE  kind=" + goal.kind() + " objective=" + objective);
             v.println("║  start : " + goal.startState());
             v.println("║  goal  : " + goalState);
             v.println("║  bind  : " + goal.bindings());
@@ -239,10 +256,12 @@ public final class FragmentAStarSolver {
         }
 
         // Seed the start state so any cycle back to it is recognised and pruned.
-        int startH = estimator.h(goal.startState());
+        int startH = estimate.applyAsInt(goal.startState());
         bestCosts.put(goal.startState(), new Cost(0, 0.0));
-        addToDominanceIndex(dominanceIndex, goal.startState(), 0, 0.0);
-        open.add(new Entry(goal.startState(), 0, 0.0, startH, seq++, null, null));
+        addToDominanceIndex(objective, dominanceIndex, goal.startState(), 0, 0.0);
+        Entry start = new Entry(goal.startState(), 0, 0.0, startH, seq++, null, null);
+        open.add(start);
+        if (trace != null) trace.queued(start);
 
         int expandCount  = 0;
         int pruneCount   = 0;
@@ -252,55 +271,13 @@ public final class FragmentAStarSolver {
         int edgeAccepted = 0;
 
         while (!open.isEmpty()) {
-            long now = System.nanoTime();
-            if (now > deadlineNanos) {
-                if (allowColdStartRetry) {
-                    if (v != null) {
-                        v.println("  ⏱ COLD-START RETRY after " + elapsedMillis(startedNanos)
-                                + " ms  retryBudget=" + Math.max(maxSolveMillis, COLD_START_RETRY_SOLVE_MILLIS) + " ms");
-                    }
-                    LAST_CONSIDERED_EDGES.set(new LinkedHashMap<>());
-                    return run(
-                            goal,
-                            effectivePolicy,
-                            System.nanoTime(),
-                            Math.max(maxSolveMillis, COLD_START_RETRY_SOLVE_MILLIS),
-                            false);
-                }
-                long duration = elapsedMillis(startedNanos);
-                if (v != null) {
-                    v.println("  ⏱ TIMEOUT after " + duration + " ms"
-                            + "  stats: expanded=" + expandCount
-                            + "  pruned=" + pruneCount
-                            + "  domPruned=" + domPruned
-                            + "  edgesEvaluated=" + edgeCount
-                            + "  openRemaining=" + open.size()
-                            + "  bestStates=" + bestCosts.size());
-                }
-                SolveStats stats = new SolveStats(
-                        goal.kind(),
-                        duration,
-                        true,
-                        iterationCount,
-                        expandCount,
-                        pruneCount,
-                        domPruned,
-                        edgeCount,
-                        edgeAccepted,
-                        open.size(),
-                        bestCosts.size());
-                LAST_STATS.set(stats);
-                LAST_SOLUTION.remove();
-                rememberGenerationSolve(stats, null, LAST_CONSIDERED_EDGES.get());
-                THREAD_TIMEOUT_COUNT.set(THREAD_TIMEOUT_COUNT.get() + 1);
-                return null;
-            }
             Entry current = open.poll();
             if (current == null) continue;
             iterationCount++;
 
             // ---- Goal check ----
             if (current.parent != null && current.state.satisfies(goalState)) {
+                if (trace != null) trace.polled(current, Poll.GOAL);
                 FragmentSolution sol = reconstruct(current);
                 if (v != null) {
                     v.println("  ★ GOAL at " + current.bytes + "B / " + current.cycles + " cy  seq=" + current.seq);
@@ -330,7 +307,8 @@ public final class FragmentAStarSolver {
             // ---- Closed-set pruning ----
             if (current.parent != null) {
                 Cost best = bestCosts.get(current.state);
-                if (best != null && isWorse(current.bytes, current.cycles, best)) {
+                if (best != null && objective.compare(current.bytes, current.cycles, best.bytes, best.cycles) > 0) {
+                    if (trace != null) trace.polled(current, Poll.STALE);
                     pruneCount++;
                     if (v != null) {
                         v.println("  ✗ PRUNE stale  bytes=" + current.bytes + " cycles=" + current.cycles
@@ -341,8 +319,21 @@ public final class FragmentAStarSolver {
                 }
             }
 
+            // A goal queued by the last allowed expansion still wins. Stale entries cost no expansions.
+            if (expandCount >= expansionLimit) {
+                if (v != null) v.println("  EXPANSION LIMIT reached: expanded=" + expandCount
+                        + "  edgesEvaluated=" + edgeCount + "  openRemaining=" + (open.size() + 1));
+                SolveStats stats = new SolveStats(goal.kind(), elapsedMillis(startedNanos), true,
+                        iterationCount, expandCount, pruneCount, domPruned, edgeCount, edgeAccepted,
+                        open.size() + 1, bestCosts.size());
+                LAST_STATS.set(stats);
+                rememberGenerationSolve(stats, null, considered);
+                return null;
+            }
             expandCount++;
+            if (trace != null) trace.polled(current, Poll.EXPAND);
             if (v != null) {
+                long now = System.nanoTime();
                 long progressAgeNanos = now - lastProgressNanos;
                 boolean emitInterval = progressExpandInterval > 0 && (expandCount % progressExpandInterval == 0);
                 boolean emitTime = progressAgeNanos >= 50_000_000L;
@@ -359,27 +350,41 @@ public final class FragmentAStarSolver {
                 String edgeLabel = current.edgeFromParent == null ? "<start>"
                         : current.edgeFromParent.opsToString();
                 v.println("  ► EXPAND bytes=" + current.bytes + "  h=" + current.h
-                        + "  f=" + (current.bytes + current.h)
+                        + "  estimatedBytes=" + (current.bytes + current.h)
                         + "  seq=" + current.seq + "  via=[" + edgeLabel + "]");
                 v.println("          state=" + current.state);
             }
 
             // ---- Expand ----
-            List<FragmentEdge> edges = edgeProvider.outgoing(current.state, goal, new ScratchAllocator());
+            var demand = FragmentEdgeProvider.Demand.from(current.state, goal);
+            List<FragmentEdge> edges = candidates.computeIfAbsent(demand, key -> {
+                List<FragmentEdge> generated = edgeProvider.candidates(key, goal, new ScratchAllocator());
+                if (considered != null) {
+                    for (FragmentEdge edge : generated) considered.putIfAbsent(edge.identityKey(), edge);
+                }
+                // Equal combined costs use insertion order. Offer the cheaper sibling
+                // first so a predicted reload saving must pay for a larger fragment.
+                if (goal.consumer() != null && generated.size() > 1)
+                    return generated.stream().sorted((a, b) ->
+                            objective.compare(a.bytes(), a.cycles(), b.bytes(), b.cycles())).toList();
+                return generated;
+            });
             for (FragmentEdge edge : edges) {
-                rememberConsideredEdge(edge);
                 edgeCount++;
                 if (!effectivePolicy.allow(edge)) {
+                    if (trace != null) trace.rejected(edge, Rejection.POLICY);
                     if (v != null) v.println("    · policy-block  edge=" + edge.opsToString());
                     continue;
                 }
                 if (!edge.canTake(current.state)) {
+                    if (trace != null) trace.rejected(edge, Rejection.PRECONDITION);
                     if (v != null) v.println("    · precond-fail  edge=" + edge.opsToString());
                     continue;
                 }
 
                 MachineState next     = edge.apply(current.state);
                 if (next.equals(current.state)) {
+                    if (trace != null) trace.rejected(edge, Rejection.NO_CHANGE);
                     if (v != null) {
                         v.println("    · no-op-skip  edge=" + edge.opsToString());
                     }
@@ -388,9 +393,20 @@ public final class FragmentAStarSolver {
                 int          newBytes  = current.bytes + edge.bytes();
                 double       newCycles = current.cycles + edge.cycles();
 
+                // Charge the immediate use before merging equivalent terminal states.
+                // Reconstructed solutions still report only the instructions they emit.
+                if (goal.consumer() != null && next.satisfies(goalState)) {
+                    var use = goal.consumer().cost(edge, goal.cpu());
+                    if (use != null) {
+                        newBytes += use.bytes();
+                        newCycles += use.cycles();
+                    }
+                }
+
                 // ---- Closed-set check ----
                 Cost prev = bestCosts.get(next);
-                if (prev != null && !isBetter(newBytes, newCycles, prev)) {
+                if (prev != null && objective.compare(newBytes, newCycles, prev.bytes, prev.cycles) >= 0) {
+                    if (trace != null) trace.rejected(edge, Rejection.CLOSED);
                     if (v != null) {
                         v.println("    · closed-skip  edge=" + edge.opsToString()
                                 + "  newBytes=" + newBytes + "  newCycles=" + newCycles + " best=" + prev);
@@ -400,6 +416,7 @@ public final class FragmentAStarSolver {
 
                 // ---- Value-superset dominance pruning ----
                 if (isDominated(next, newBytes, newCycles, dominanceIndex)) {
+                    if (trace != null) trace.rejected(edge, Rejection.DOMINATED);
                     domPruned++;
                     if (v != null) {
                         v.println("    · dom-prune  edge=" + edge.opsToString()
@@ -409,9 +426,9 @@ public final class FragmentAStarSolver {
                 }
 
                 bestCosts.put(next, new Cost(newBytes, newCycles));
-                addToDominanceIndex(dominanceIndex, next, newBytes, newCycles);
+                addToDominanceIndex(objective, dominanceIndex, next, newBytes, newCycles);
 
-                int nextH = estimator.h(next);
+                int nextH = estimate.applyAsInt(next);
                 if (v != null) {
                     v.println("    + ADD  edge=" + edge.opsToString()
                             + "  bytes=" + newBytes + "  h=" + nextH
@@ -419,14 +436,9 @@ public final class FragmentAStarSolver {
                 }
 
                 edgeAccepted++;
-                open.add(new Entry(
-                        next,
-                        newBytes,
-                        newCycles,
-                        nextH,
-                        seq++,
-                        current,
-                        edge));
+                Entry child = new Entry(next, newBytes, newCycles, nextH, seq++, current, edge);
+                open.add(child);
+                if (trace != null) trace.queued(child);
             }
         }
 
@@ -453,15 +465,6 @@ public final class FragmentAStarSolver {
         return null; // no solution
     }
 
-    private static void rememberConsideredEdge(FragmentEdge edge) {
-        LinkedHashMap<String, FragmentEdge> considered = LAST_CONSIDERED_EDGES.get();
-        if (considered == null) {
-            considered = new LinkedHashMap<>();
-            LAST_CONSIDERED_EDGES.set(considered);
-        }
-        considered.putIfAbsent(edge.identityKey(), edge);
-    }
-
     private static void rememberGenerationSolve(
             SolveStats stats,
             FragmentSolution solution,
@@ -474,11 +477,9 @@ public final class FragmentAStarSolver {
             }
             acc.add(stats);
         }
-        if (consideredEdges != null && !consideredEdges.isEmpty()) {
-            LinkedHashMap<String, FragmentEdge> generationConsidered = generationConsideredEdgesMutable();
-            for (FragmentEdge edge : consideredEdges.values()) {
-                generationConsidered.putIfAbsent(edge.identityKey(), edge);
-            }
+        if (consideredEdges == null) return;
+        if (!consideredEdges.isEmpty()) {
+            consideredEdges.forEach(generationConsideredEdgesMutable()::putIfAbsent);
         }
         if (solution != null && !solution.edges().isEmpty()) {
             generationChosenEdgesMutable().addAll(solution.edges());
@@ -506,7 +507,7 @@ public final class FragmentAStarSolver {
     private static final class SolveStatsAccumulator {
         private FragmentGoal.Kind kind;
         private long durationMillis;
-        private boolean timedOut;
+        private boolean budgetExhausted;
         private int iterations;
         private int expanded;
         private int pruned;
@@ -520,7 +521,7 @@ public final class FragmentAStarSolver {
             if (stats == null) return;
             this.kind = stats.kind();
             this.durationMillis += stats.durationMillis();
-            this.timedOut |= stats.timedOut();
+            this.budgetExhausted |= stats.budgetExhausted();
             this.iterations += stats.iterations();
             this.expanded += stats.expanded();
             this.pruned += stats.pruned();
@@ -536,7 +537,7 @@ public final class FragmentAStarSolver {
             return new SolveStats(
                     kind,
                     durationMillis,
-                    timedOut,
+                    budgetExhausted,
                     iterations,
                     expanded,
                     pruned,
@@ -546,14 +547,6 @@ public final class FragmentAStarSolver {
                     openRemaining,
                     knownBestStates);
         }
-    }
-
-    private static boolean isWorse(int bytes, double cycles, Cost best) {
-        return bytes > best.bytes || (bytes == best.bytes && Double.compare(cycles, best.cycles) > 0);
-    }
-
-    private static boolean isBetter(int bytes, double cycles, Cost best) {
-        return bytes < best.bytes || (bytes == best.bytes && Double.compare(cycles, best.cycles) < 0);
     }
 
     private static long elapsedMillis(long startedNanos) {
@@ -585,6 +578,7 @@ public final class FragmentAStarSolver {
      * The index is keyed on a register-occupancy signature (which register slots are non-Unknown).
      */
     private static void addToDominanceIndex(
+            FragmentGraphPolicy.Objective objective,
             Map<Integer, List<DomEntry>> index, MachineState state, int bytes, double cycles) {
         int sig = regSignature(state);
         List<DomEntry> bucket = index.computeIfAbsent(sig, k -> new ArrayList<>(DOMINANCE_BUCKET_CAP));
@@ -593,11 +587,14 @@ public final class FragmentAStarSolver {
         } else {
             // Replace the most expensive existing entry when the new entry is cheaper.
             int worstIdx   = -1;
-            int worstBytes = bytes; // only replace if we find a strictly more expensive entry
+            int worstBytes = bytes;
+            double worstCycles = cycles;
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket.get(i).bytes() > worstBytes) {
-                    worstBytes = bucket.get(i).bytes();
-                    worstIdx   = i;
+                DomEntry entry = bucket.get(i);
+                if (objective.compare(entry.bytes(), entry.cycles(), worstBytes, worstCycles) > 0) {
+                    worstIdx = i;
+                    worstBytes = entry.bytes();
+                    worstCycles = entry.cycles();
                 }
             }
             if (worstIdx >= 0) bucket.set(worstIdx, new DomEntry(state, bytes, cycles));
@@ -612,7 +609,7 @@ public final class FragmentAStarSolver {
      * <ol>
      *   <li>For every non-Unknown value in Y's registers, X holds the same value.</li>
      *   <li>For every non-Unknown value in Y's memory slots, X holds the same value.</li>
-     *   <li>Y.carry is UNKNOWN, or X.carry == Y.carry.</li>
+     *   <li>Every known status fact in Y also holds in X.</li>
      *   <li>cost(X) ≤ cost(Y).</li>
      * </ol>
      *
@@ -652,9 +649,7 @@ public final class FragmentAStarSolver {
             if (yVal instanceof ValueSlot.Unknown) continue;
             if (!yVal.equals(x.getMem(key))) return false;
         }
-        // Carry: X must match Y unless Y's carry is UNKNOWN
-        if (y.carry() != CarryState.UNKNOWN && x.carry() != y.carry()) return false;
-        return true;
+        return x.flags().satisfies(y.flags()) && java.util.Objects.equals(x.stack(), y.stack());
     }
 
     /** Cached ResourceNode array to avoid defensive-copy allocation on each call. */
@@ -681,11 +676,11 @@ public final class FragmentAStarSolver {
         }
     }
 
-    private static final class Entry implements Comparable<Entry> {
+    static final class Entry {
         final MachineState state;
         final int          bytes;
         final double       cycles;
-        /** Admissible heuristic: h(state) = Σ minCostToProduce(unsatisfied subterm). */
+        /** Lower bound on remaining bytes for SIZE, zero for SPEED. */
         final int          h;
         final long         seq;        // insertion order — last tiebreaker for determinism
         final Entry        parent;
@@ -700,19 +695,6 @@ public final class FragmentAStarSolver {
             this.seq            = seq;
             this.parent         = parent;
             this.edgeFromParent = edgeFromParent;
-        }
-
-        @Override
-        public int compareTo(Entry other) {
-            // Primary: f = bytes + h  (A* order: minimise estimated total cost)
-            int cmp = Integer.compare(this.bytes + this.h, other.bytes + other.h);
-            if (cmp != 0) return cmp;
-            // Secondary: raw cycle count
-            cmp = Double.compare(this.cycles, other.cycles);
-            if (cmp != 0) return cmp;
-            // Tertiary: FIFO insertion order — preserves canonical A-first output
-            // (edge-generation order: A-register ops are listed before X/Y/STZ)
-            return Long.compare(this.seq, other.seq);
         }
     }
 }

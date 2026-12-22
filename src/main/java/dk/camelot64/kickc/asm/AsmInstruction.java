@@ -3,6 +3,7 @@ package dk.camelot64.kickc.asm;
 import dk.camelot64.cpufamily6502.CpuAddressingMode;
 import dk.camelot64.cpufamily6502.CpuOpcode;
 import dk.camelot64.kickc.model.InternalError;
+import dk.camelot64.kickc.model.values.VariableRef;
 
 /** A specific assembler instruction line (opcode, addressing mode and specific parameter value) */
 public class AsmInstruction extends AsmLine {
@@ -12,6 +13,12 @@ public class AsmInstruction extends AsmLine {
 
    /** The ASM opcode parameter. Null if the opcode addressing mode is Implied/A/None {@link CpuAddressingMode#NON} - eg. DEX */
    private String operand1;
+
+   /** The direct operand names a compiler-allocated, non-addressable SSA byte. */
+   private boolean privateByte;
+
+   /** Typed identity of a bare, compiler-allocated global operand. */
+   private VariableRef global;
 
    /** The second ASM opcode parameter. Null if not used. Used for addressing modes with 2+ parameters such as {@link CpuAddressingMode#REZ} - eg. `BBR0 $12,label` */
    private String operand2;
@@ -32,6 +39,24 @@ public class AsmInstruction extends AsmLine {
 
    public void setOperand1(String operand1) {
       this.operand1 = operand1;
+      this.privateByte = false;
+      this.global = null;
+   }
+
+   public VariableRef getGlobal() {
+      return global;
+   }
+
+   public void setGlobal(VariableRef global) {
+      this.global = global;
+   }
+
+   public boolean isPrivateByte() {
+      return privateByte;
+   }
+
+   public void markPrivateByte() {
+      this.privateByte = true;
    }
 
    public String getOperand2() {
@@ -70,6 +95,8 @@ public class AsmInstruction extends AsmLine {
 
    @Override
    public String getAsm() {
+      if(getTags().has("absolute"))
+         return cpuOpcode.getAddressingMode().getAsm(cpuOpcode.getMnemonic() + ".a", operand1, operand2, operand3);
       return cpuOpcode.getAsm(operand1, operand2, operand3);
    }
 

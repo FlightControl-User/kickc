@@ -9,12 +9,9 @@ import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.RegisterId;
 import dk.camelot64.kickc.fragment.microop.ScratchAllocator;
 import dk.camelot64.kickc.fragment.microop.ScratchSlot;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,22 +25,63 @@ public class TestFragmentAStarSolver {
     private static final ScratchSlot SCRATCH_TEMP_0 = new ScratchSlot(0, 1);
     private static final ScratchSlot SCRATCH_SAVED_Y = new ScratchSlot(1, 1);
     private static final ScratchSlot SCRATCH_PTR_0 = new ScratchSlot(2, 2);
-    private static long previousMaxSolveMillis;
-
-    @BeforeAll
-    static void increaseSolveBudgetForMigrationTests() {
-        previousMaxSolveMillis = FragmentAStarSolver.maxSolveMillis;
-        FragmentAStarSolver.maxSolveMillis = 10000L;
-    }
-
-    @AfterAll
-    static void restoreSolveBudget() {
-        FragmentAStarSolver.maxSolveMillis = previousMaxSolveMillis;
-    }
 
     // ===========================================================================
     // Byte assignment / data movement
     // ===========================================================================
+
+    @Test
+    void expansionLimitCountsWorkAndStillAcceptsAQueuedGoal() {
+        FragmentAStarSolver.resetThreadDiagnostics();
+        FragmentAStarSolver.withExpansionLimit(0, () -> {
+            assertNotNull(solveAssign(ResourceNode.A, null, ResourceNode.A, null));
+            assertFalse(FragmentAStarSolver.lastStats().budgetExhausted());
+        });
+        FragmentAStarSolver.withExpansionLimit(1, () -> {
+            assertNull(solveAssign(ResourceNode.M, "m2", ResourceNode.M, "m1"));
+            var stopped = FragmentAStarSolver.lastStats();
+            assertTrue(stopped.budgetExhausted());
+            assertEquals(1, stopped.expanded());
+            assertTrue(stopped.openRemaining() > 0);
+
+            assertNotNull(solveAssign(ResourceNode.M, "m1", ResourceNode.A, null));
+            assertEquals(1, FragmentAStarSolver.lastStats().expanded());
+            assertFalse(FragmentAStarSolver.lastStats().budgetExhausted());
+            assertTrue(FragmentAStarSolver.generationStats().budgetExhausted());
+        });
+        FragmentAStarSolver.resetThreadDiagnostics();
+    }
+
+    @Test
+    void emptyFrontierIsNotBudgetExhaustion() {
+        var policy = FragmentGraphPolicy.withProtected(ResourceNode.A, ResourceNode.X, ResourceNode.Y);
+        assertNull(solveAssignWithPolicy(ResourceNode.M, "m1", ResourceNode.A, null, policy));
+        assertEquals(0, FragmentAStarSolver.lastStats().openRemaining());
+        assertFalse(FragmentAStarSolver.lastStats().budgetExhausted());
+    }
+
+    @Test
+    public void stateUpdatesShareUnchangedValuesAndPreserveSnapshots() {
+        MachineState empty = MachineState.empty();
+        var first = new MemKey.Binding("m2");
+        var second = new MemKey.Binding("m1");
+        var value = new ValueSlot.Const(3);
+        var state = empty.withMem(first, value).withMem(second, value);
+        int originalHash = state.hashCode();
+        var changed = state.withRegister(ResourceNode.A, value).withCarry(CarryState.SET);
+        assertSame(state, state.withMem(first, new ValueSlot.Const(3)));
+        assertSame(changed, changed.withRegister(ResourceNode.A, value).withCarry(CarryState.SET));
+        assertSame(state.memKeys(), changed.memKeys());
+        assertThrows(UnsupportedOperationException.class, () -> changed.memKeys().remove(first));
+        assertEquals(List.of(first, second), changed.memKeys().stream().filter(MemKey.Binding.class::isInstance).toList());
+        assertEquals(ValueSlot.UNKNOWN, state.get(ResourceNode.A));
+        assertEquals(CarryState.UNKNOWN, state.carry());
+        assertEquals(originalHash, state.hashCode());
+        var restored = changed.withCarry(CarryState.UNKNOWN).withRegister(ResourceNode.A, ValueSlot.UNKNOWN)
+                .withMem(first, ValueSlot.UNKNOWN).withMem(second, ValueSlot.UNKNOWN);
+        assertEquals(empty, restored);
+        assertEquals(empty.hashCode(), restored.hashCode());
+    }
 
     @Test
     public void byteAssign_memToA_usesLoad() {
@@ -173,12 +211,10 @@ public class TestFragmentAStarSolver {
         FragmentSolution sol = solveAssignValueSpecial(derefMemY("m1"), ResourceNode.M, "m2");
         assertNotNull(sol);
         assertOps(sol,
-                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
-                new MicroOp.Load(RegisterId.Y, Addr.abs("m1")),
-                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_PTR_0)),
-                new MicroOp.Load(RegisterId.Y, Addr.absOff("m1", 1)),
-                new MicroOp.Store(RegisterId.Y, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
-                new MicroOp.Load(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
+                new MicroOp.Load(RegisterId.A, Addr.abs("m1")),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(SCRATCH_PTR_0)),
+                new MicroOp.Load(RegisterId.A, Addr.absOff("m1", 1)),
+                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
                 new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)),
                 new MicroOp.Store(RegisterId.A, Addr.abs("m2")));
     }
@@ -281,7 +317,7 @@ public class TestFragmentAStarSolver {
 
         assertNotNull(sol);
         assertNotNull(stats, "Expected solve stats for vbuaa=vbuxx_plus_1 shape");
-        assertFalse(stats.timedOut(), "Solver timed out for vbuaa=vbuxx_plus_1 shape");
+        assertFalse(stats.budgetExhausted(), "Expansion budget exhausted for vbuaa=vbuxx_plus_1 shape");
         assertTrue(stats.expanded() <= 200,
                 "Unexpectedly high expansion for vbuaa=vbuxx_plus_1 shape: " + stats.expanded());
 
@@ -311,7 +347,7 @@ public class TestFragmentAStarSolver {
 
         assertNotNull(sol);
         assertNotNull(stats, "Expected solve stats for vbuaa=vbuyy_plus_2 shape");
-        assertFalse(stats.timedOut(), "Solver timed out for vbuaa=vbuyy_plus_2 shape");
+        assertFalse(stats.budgetExhausted(), "Expansion budget exhausted for vbuaa=vbuyy_plus_2 shape");
         assertTrue(stats.expanded() <= 250,
                 "Unexpectedly high expansion for vbuaa=vbuyy_plus_2 shape: " + stats.expanded());
         assertOps(sol,
@@ -338,7 +374,7 @@ public class TestFragmentAStarSolver {
 
         assertNotNull(sol);
         assertNotNull(stats, "Expected solve stats for vbuyy=vbuxx_plus_1 shape");
-        assertFalse(stats.timedOut(), "Solver timed out for vbuyy=vbuxx_plus_1 shape");
+        assertFalse(stats.budgetExhausted(), "Expansion budget exhausted for vbuyy=vbuxx_plus_1 shape");
         assertTrue(stats.expanded() <= 250,
                 "Unexpectedly high expansion for vbuyy=vbuxx_plus_1 shape: " + stats.expanded());
         assertOps(sol,
@@ -494,8 +530,24 @@ public class TestFragmentAStarSolver {
     }
 
     @Test
-    public void byteAlu_aaa_minus_derefMemY_preservesYThenSecThenSbc() {
+    public void byteAlu_aaa_minus_derefMemY_stagesPointerWithX() {
         FragmentSolution sol = solveAluValueSpecial(AluOp.MINUS, derefMemY("m1"));
+        assertNotNull(sol);
+        assertOps(sol,
+                new MicroOp.Load(RegisterId.X, Addr.abs("m1")),
+                new MicroOp.Store(RegisterId.X, new Addr.ZpScratch(SCRATCH_PTR_0)),
+                new MicroOp.Load(RegisterId.X, Addr.absOff("m1", 1)),
+                new MicroOp.Store(RegisterId.X, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
+                new MicroOp.Sec(),
+                new MicroOp.Sbc(new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
+    }
+
+    @Test
+    public void byteAlu_aaa_minus_derefMemY_spillsYWhenXIsProtected() {
+        var cpu = Cpu6502Official.INSTANCE;
+        FragmentGoal goal = FragmentGoal.byteAluValue(ResourceNode.A, null, AluOp.MINUS,
+                new ValueSlot.Binding("aval"), derefMemY("m1"), ResourceSetFactory.from(cpu), cpu);
+        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal, FragmentGraphPolicy.withProtected(ResourceNode.X));
         assertNotNull(sol);
         assertOps(sol,
                 new MicroOp.Store(RegisterId.Y, new Addr.ZpScratch(SCRATCH_SAVED_Y)),
@@ -596,20 +648,7 @@ public class TestFragmentAStarSolver {
                 resources,
                 Cpu6502Official.INSTANCE);
 
-        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
-        assertNotNull(sol);
-        assertOps(sol,
-                new MicroOp.Push(RegisterId.A),
-                new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY("c1")),
-                new MicroOp.Push(RegisterId.A),
-                new MicroOp.IncReg(RegisterId.Y),
-                new MicroOp.Load(RegisterId.A, new Addr.AbsIdxY("c1")),
-                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
-                new MicroOp.Pull(RegisterId.A),
-                new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(SCRATCH_PTR_0)),
-                new MicroOp.LoadImm(RegisterId.Y, "#0"),
-                new MicroOp.Pull(RegisterId.A),
-                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
+        assertNestedStore(goal, qPointer, ptrWord);
     }
 
     @Test
@@ -632,20 +671,32 @@ public class TestFragmentAStarSolver {
                 resources,
                 Cpu6502Official.INSTANCE);
 
-        FragmentSolution sol = FragmentAStarSolver.solveGoal(goal);
-        assertNotNull(sol);
-        assertOps(sol,
-                new MicroOp.Push(RegisterId.A),
-                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")),
-                new MicroOp.Push(RegisterId.A),
-                new MicroOp.IncReg(RegisterId.Y),
-                new MicroOp.Load(RegisterId.A, new Addr.ZpIndY("z1")),
-                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchOff(SCRATCH_PTR_0, 1)),
-                new MicroOp.Pull(RegisterId.A),
-                new MicroOp.Store(RegisterId.A, new Addr.ZpScratch(SCRATCH_PTR_0)),
-                new MicroOp.LoadImm(RegisterId.Y, "#0"),
-                new MicroOp.Pull(RegisterId.A),
-                new MicroOp.Store(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)));
+        assertNestedStore(goal, qPointer, ptrWord);
+    }
+
+    /** The indexed word is read through the first pointer, including the high byte when Y wraps. */
+    private static void assertNestedStore(FragmentGoal goal, ValueSlot inner, ValueSlot outer) {
+        FragmentSolution solution = FragmentAStarSolver.solveGoal(goal);
+        assertNotNull(solution);
+        MachineState state = goal.startState();
+        MemKey.ScratchPtr pointer = new MemKey.ScratchPtr(SCRATCH_PTR_0);
+        boolean followed = false;
+        for (FragmentEdge edge : solution.edges()) {
+            assertTrue(edge.canTake(state));
+            MachineState next = edge.apply(state);
+            if (outer.equals(next.getMem(pointer)) && !outer.equals(state.getMem(pointer))) {
+                assertEquals(inner, state.getMem(pointer));
+                assertEquals(new ValueSlot.Binding("yval"), state.get(ResourceNode.Y));
+                assertEquals(2, edge.ops().stream().filter(op -> op.equals(
+                        new MicroOp.Load(RegisterId.A, new Addr.ZpScratchIndIdx(SCRATCH_PTR_0, RegisterId.Y)))).count());
+                assertTrue(edge.ops().contains(new MicroOp.Inc(new Addr.ZpScratchOff(SCRATCH_PTR_0, 1))));
+                followed = true;
+            }
+            state = next;
+        }
+        assertTrue(followed);
+        assertTrue(state.satisfies(goal.goalState()));
+        assertEquals(new ValueSlot.Binding("aval"), state.get(ResourceNode.A));
     }
 
     // ===========================================================================
@@ -780,16 +831,4 @@ public class TestFragmentAStarSolver {
                 resources, Cpu6502Official.INSTANCE);
         return FragmentAStarSolver.solveGoal(goal);
     }
-
-    private static FragmentSolution solveIndexedLoad(
-            ValueSlot goalValue, Map<MemKey, Boolean> bindings,
-            boolean yIsSource, boolean xIsSource) {
-        ResourceSet resources = ResourceSetFactory.from(Cpu6502Official.INSTANCE);
-        FragmentGoal goal = FragmentGoal.byteIndexedLoad(
-                goalValue, bindings, yIsSource, xIsSource,
-                ResourceNode.A, null, resources, Cpu6502Official.INSTANCE);
-        return FragmentAStarSolver.solveGoal(goal);
-    }
 }
-
-

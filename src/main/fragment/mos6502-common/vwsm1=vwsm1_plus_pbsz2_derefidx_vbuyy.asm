@@ -1,8 +1,9 @@
-clc
 lda ({z2}),y
+pha
+clc
 adc {m1}
 sta {m1}
-lda ({z2}),y
+pla
 ora #$7f
 bmi !+
 lda #0

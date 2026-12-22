@@ -1,7 +1,6 @@
 package dk.camelot64.kickc;
 
 import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateCache;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateUsages;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSynthesisResult;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
@@ -83,7 +82,7 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-L", "-libdir"}, description = "Path to a library folder, where the compiler looks for library (.c) or object (.o) files. This option can be repeated to add multiple library folders.")
    private List<Path> libDir = null;
 
-   @CommandLine.Option(names = {"-F", "-fragmentdir"}, description = "Path to the ASM fragment folder, where the compiler looks for ASM fragments.")
+   @CommandLine.Option(names = {"-F", "-fragmentdir"}, description = "Path to the ASM fragment folder containing the optional overrides.txt manifest.")
    private Path fragmentDir = null;
 
    @CommandLine.Option(names = {"-P", "-platformdir", "-targetdir"}, description = "Path to a target platform folder, where the compiler looks for target platform files. This option can be repeated to add multiple target platform folders.")
@@ -110,8 +109,10 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-Onoloophead"}, description = "Optimization Option. Disabled experimental loop-head constant pass which identifies loops where the condition is constant on the first iteration.")
    private boolean optimizeNoLoopHeadConstant = false;
 
-   @CommandLine.Option(names = {"-Onocache"}, description = "Optimization Option. Disables the fragment synthesis cache. The cache is enabled by default.")
-   private boolean optimizeNoFragmentCache = false;
+   /** Accepted for older build scripts. The fragment generator no longer uses a disk cache. */
+   @Deprecated
+   @CommandLine.Option(names = {"-Onocache"}, hidden = true)
+   private boolean ignoredNoCache;
 
    @CommandLine.Option(names = {"-Oliverangecallpath"}, description = "Optimization Option. Enables live ranges per call path optimization, which limits memory usage and code, but takes a lot of compile time.")
    private boolean optimizeLiveRangeCallPath = false;
@@ -182,7 +183,7 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-Warraytype"}, description = "Warning Option. Non-standard array syntax produces a warning instead of an error.")
    private boolean warnArrayType = false;
 
-   @CommandLine.Option(names = {"-fragment"}, description = "Print the ASM code for a named fragment. The fragment is loaded/synthesized and the ASM variations are written to the output.")
+   @CommandLine.Option(names = {"-fragment"}, description = "Print the selected ASM template, clobbered registers and cycle count for a fragment signature.")
    private String fragment = null;
 
    @CommandLine.Option(names = {"-S", "-Sc"}, description = "Interleave comments with C source code in the generated ASM.")
@@ -307,9 +308,7 @@ public class KickC implements Callable<Integer> {
 
       configVerbosity(compiler);
 
-      // Initialize the master ASM fragment synthesizer
-      final Path asmFragmentCacheFolder = optimizeNoFragmentCache ? null : program.getAsmFragmentBaseFolder().resolve(AsmFragmentTemplateCache.CACHE_FOLDER_NAME);
-      program.initAsmFragmentMasterSynthesizer(asmFragmentCacheFolder);
+      program.initAsmFragmentMasterSynthesizer();
 
       if (fragment != null) {
          if (verbose) {
@@ -323,7 +322,7 @@ public class KickC implements Callable<Integer> {
             for (AsmFragmentSynthesisResult fragmentTemplate : fragmentTemplates) {
                AsmFragmentTemplateUsages.logTemplate(compiler.getLog(), fragmentTemplate, "");
             }
-            if (fragmentTemplates.size() == 0) {
+            if (fragmentTemplates.isEmpty()) {
                compiler.getLog().append("Cannot create " + fragment);
                return COMPILE_ERROR;
             }
@@ -439,8 +438,6 @@ public class KickC implements Callable<Integer> {
                   } catch (IOException e) {
                      throw new RuntimeException("Error writing intermediary ASM file " + asmObjectPath, e);
                   }
-                  // Persist fragment synthesizer cache entries found during this compile.
-                  result.compiler().getAsmFragmentMasterSynthesizer().finalize(result.compiler().getLog());
                   // Copy resource files referenced by this compiled source.
                   result.program().copyResourceFiles();
                })

@@ -18,6 +18,16 @@ public class CpuHuc6280 extends Cpu65xx {
 
     public CpuHuc6280() {
         super(NAME, Cpu65C02.INSTANCE, false);
+        // HuC6280 TSB/TRB copy N and V from the original byte and set Z from the byte written.
+        // https://github-wiki-see.page/m/uli/huc/wiki/HuC6280-Instruction-Set
+        removeOpcode("tsb", CpuAddressingMode.ZP);
+        removeOpcode("tsb", CpuAddressingMode.ABS);
+        removeOpcode("trb", CpuAddressingMode.ZP);
+        removeOpcode("trb", CpuAddressingMode.ABS);
+        addOpcode(0x04,"tsb", CpuAddressingMode.ZP,6,"vnz");
+        addOpcode(0x0c,"tsb", CpuAddressingMode.ABS,7,"vnz");
+        addOpcode(0x14,"trb", CpuAddressingMode.ZP,6,"vnz");
+        addOpcode(0x1c,"trb", CpuAddressingMode.ABS,7,"vnz");
         addOpcode(0x02,"sxy", CpuAddressingMode.NON,3,"XY");
         addOpcode(0x03,"st0", CpuAddressingMode.IMM,4,"");
         addOpcode(0x13,"st1", CpuAddressingMode.IMM,4,"");

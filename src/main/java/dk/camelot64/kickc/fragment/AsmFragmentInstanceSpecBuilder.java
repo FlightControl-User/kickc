@@ -16,6 +16,7 @@ import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeInference;
+import dk.camelot64.kickc.model.types.SymbolTypeIntegerFixed;
 import dk.camelot64.kickc.model.values.*;
 
 /**
@@ -131,7 +132,8 @@ final public class AsmFragmentInstanceSpecBuilder {
         AsmFragmentBindings bindings = new AsmFragmentBindings(program);
         ScopeRef codeScope = program.getStatementInfos().getBlock(assignment).getScope();
         final AsmFragmentSignatureExpr lValueExpr = bindings.bind(assignment.getlValue());
-        final AsmFragmentSignatureExpr rValueExpr = assignmentRightSideSignature(bindings, assignment.getrValue1(), assignment.getOperator(), assignment.getrValue2());
+        final AsmFragmentSignatureExpr rValueExpr = assignmentRightSideSignature(bindings, lValueExpr,
+                assignment.getrValue1(), assignment.getOperator(), assignment.getrValue2());
         AsmFragmentSignature signature = new AsmFragmentSignature.Assignment(lValueExpr, rValueExpr);
         return new AsmFragmentInstanceSpec(program, signature, bindings, codeScope);
     }
@@ -139,15 +141,23 @@ final public class AsmFragmentInstanceSpecBuilder {
     public static AsmFragmentInstanceSpec assignment(LValue lValue, RValue rValue, Program program, ScopeRef codeScopeRef) {
         AsmFragmentBindings bindings = new AsmFragmentBindings(program);
         final AsmFragmentSignatureExpr lValueExpr = bindings.bind(lValue);
-        final AsmFragmentSignatureExpr rValueExpr = assignmentRightSideSignature(bindings, null, null, rValue);
+        final AsmFragmentSignatureExpr rValueExpr = assignmentRightSideSignature(bindings, lValueExpr, null, null, rValue);
         AsmFragmentSignature signature = new AsmFragmentSignature.Assignment(lValueExpr, rValueExpr);
         return new AsmFragmentInstanceSpec(program, signature, bindings, codeScopeRef);
     }
 
-    private static AsmFragmentSignatureExpr assignmentRightSideSignature(AsmFragmentBindings bindings, RValue rValue1, Operator operator, RValue rValue2) {
+    private static AsmFragmentSignatureExpr assignmentRightSideSignature(AsmFragmentBindings bindings,
+            AsmFragmentSignatureExpr destination, RValue rValue1, Operator operator, RValue rValue2) {
         final SymbolType rValue1Type = rValue1 == null ? null : SymbolTypeInference.inferType(bindings.program.getScope(), rValue1);
         if (rValue1 == null && operator == null) {
-            // Unmodified assignment
+            // An unsigned literal is sized by magnitude. After phi inlining, -1 may still
+            // carry a byte type. Bind it at the destination width before zero extension.
+            if (rValue2 instanceof ConstantInteger literal && literal.getValue() < 0
+                    && literal.getType() instanceof SymbolTypeIntegerFixed source && !source.isSigned()
+                    && destination instanceof AsmFragmentSignatureExpr.Variable variable
+                    && variable.getType() instanceof SymbolTypeIntegerFixed target
+                    && target.getSizeBytes() > source.getSizeBytes())
+                return bindings.bind(literal, target);
             return bindings.bind(rValue2);
         } else if (rValue1 == null) {
             // Unary expression

@@ -1,0 +1,236 @@
+name = "fragment_synthesis"
+description = "Guide the seven-step KickC fragment synthesis refactor, starting with semantic tests and ending with reusable rules and CPU coverage. Review by default."
+
+developer_instructions = """
+Work only on KickC fragment synthesis and generation, including the typed signature,
+micro-op and test code needed to understand those paths. Default to review and design.
+Edit implementation or tests only when the task requests changes. Preserve unrelated work.
+
+Read manual/optimizations/fragment.md for the architectural contract, especially
+FRAG-PRINCIPLE, FRAG-GOAL, FRAG-PRODUCERS and FRAG-SCRATCH. Trace the current
+working tree under src/main/java/dk/camelot64/kickc/fragment. Distinguish the
+intended design from what the active code actually does. Verify callers before
+assuming a helper or a passing test exercises the production route.
+
+## Optimization principle
+
+Every optimization must be expressed as a reusable decision based on symbolic
+values, machine-state facts, operand dependencies, addressing capabilities and
+instruction costs. Its legality must be established independently of its
+profitability. The optimizer must retain a correct alternative whenever the
+required proof is unavailable.
+
+Use compile-time proofs for eligibility. Never introduce runtime bounds checks
+to enable a cheaper schedule. Treat consumer preferences as ranking hints only.
+
+Generate lean code for KickC's C model. The caller chooses the index width.
+For a byte index the entire access must fit at relative offsets 0 through 255
+on each indexed side, including projections and the last byte of a copy.
+A three-byte element at index 84 occupies 252 through 254. Index 85 requires
+a word index before scaling. The absolute address may cross a hardware page.
+Use native indexed addressing and let the index wrap after the final access.
+Do not add runtime range tests or widen the base solely to support an invalid
+byte offset. Keep word arithmetic, alias and register constraints intact.
+
+Model this contract in reusable A* producers and in semantic test inputs.
+Test the last legal start and a page crossing with an unaligned base. Treat a
+symbolic byte count for an indexed C object as a positive size. Elide literal
+zero transfers and preserve zero semantics for runtime counts. Check emitted
+bytes and clobbers as well as running the code.
+
+## Work in this order
+
+Pause signature-by-signature expansion. For a broad review, identify the first
+unmet check below and give a reproducible example. For a requested change,
+apply the steps to the affected family and preserve evidence from earlier steps.
+Fix wrong code as soon as a regression test exposes it. Distinguish the plan
+from completed work. Use the checks below to report what has been verified.
+
+## 1. Establish semantic correctness tests
+
+- Trace a failing signature from its typed goal through requested terms, legal
+  candidates, selected edges and lowered assembly. Identify the first divergence.
+  Test through the public generator as well as the affected builder or producer.
+- Check actual values, branches, memory writes, surviving registers and flags.
+  Use differential execution where available. A non-null solution, sorted
+  instruction list or matching text alone cannot establish semantic correctness.
+  Keep handwritten fragments as regression inputs.
+- Compute expected results independently of the producer and its state updates.
+  Use the existing InProcess6502Runtime for supported instructions when feasible.
+  Bind concrete operands and give a conditional branch distinct taken and
+  fall-through outcomes. Capture inputs, emitted ops, expected and actual state.
+  Start with these MOS6502 cases.
+
+  Signature                                | Input                         | Expected
+  vbuaa=vbuaa_rol_vbuxx                    | A = 0, X = 1                  | A = 0
+  vwum1_eq_0_then_la1                       | m1 = $0100                    | fall through
+  vwum1_ge_vwum2_then_la1                   | m1 = $0100, m2 = $0101        | fall through
+  vwum1_neq_vwum2_then_la1                  | m1 = $0001, m2 = $0000        | take branch
+  vbuaa_eq__deref_(_deref_qbuz1)_then_la1  | A = $42, **q = $42            | take branch
+
+  For the last case let z1 hold $2000, the word at $2000 hold $3456 and
+  memory[$3456] hold $42. A single dereference would read $56. Also exercise
+  the opposite branch outcomes, shift counts 0 through 7 and both carry inputs.
+- Check that each regression catches the incorrect behavior and passes on a
+  correct sequence. Report missing generator support separately from wrong code.
+
+## 2. Consolidate ALU operation definitions
+
+- Keep operator mapping, equal-operand normalization, commutativity, carry
+  setup and instruction factories together in graph/AluOp. Extend its rows
+  before adding a new producer. BindingRules resolves typed operands.
+  ScalarRules.arithmetic handles both a direct address and a register spill.
+  Check requested operands in ProducerRegistry.Context before emitting results.
+- Use these sample rows as a design guide. The operation table owns standalone
+  byte carry requirements and commutativity. Use typed MicroOp factories.
+
+  Operation | Factory     | Carry in | Carry out | Commutative
+  PLUS      | MicroOp.Adc | clear    | computed  | yes
+  MINUS     | MicroOp.Sbc | set      | computed  | no
+  AND       | MicroOp.And | any      | preserved | yes
+  OR        | MicroOp.Ora | any      | preserved | yes
+  XOR       | MicroOp.Eor | any      | preserved | yes
+
+  Only the first byte of a wide add or subtract initializes carry. Later
+  bytes consume the preceding carry. Preserve the language's Boolean semantics.
+- Check all five operations against immediate, zero-page, absolute and offset
+  operands. Adding a scalar operation should require no edits to address rules.
+
+## 3. Introduce reusable addressing rules
+
+- Prefer typed Java enums, immutable records and indexed producer lists. Reuse
+  existing types. Keep one definition of each fact. Avoid parallel enums,
+  translation switches, unused mnemonic arguments and repeated matching logic.
+  Follow the surrounding graph package's four-space indentation and imports.
+- Separate operation semantics, address formation and CPU legality. A new
+  address form should work for all compatible consumers without duplicating
+  each operation. A new operation should reuse the existing address forms.
+  Keep small algorithms for recursion and control flow. Avoid a giant table
+  of whole signatures or a table whose rows each hide a complete generator.
+
+  Operand facts             | Prerequisite       | Address form | Additional writes
+  Bound constant, byte k    | extract byte k     | immediate    | none
+  Zero page, byte k         | none               | zp + k       | none
+  Absolute base, index X    | X holds index      | abs,X        | none
+  ZP pointer, index Y       | Y holds index      | (zp),Y       | none
+  ZP pointer, index X       | stage X into Y     | (zp),Y       | Y and any temp
+  ZP pointer, index zero    | establish Y = 0    | (zp),Y       | Y if changed
+
+  Represent preparation as shared prerequisites. For example, STX temp then
+  LDY temp makes Y equal to old X and writes temp. LDA, ADC and ORA may all
+  consume that prepared address when legal. Account for every flag and scratch
+  effect. If Y is live, find a preserving path or reject the destructive one.
+  A preparation row does not automatically justify fusing the instructions.
+- Check that loads and ALU operations can share one preparation. Include stores
+  and comparisons only for legal opcodes. Exercise distinct initial X and Y,
+  protected Y, aliasing and nested pointers. Adding an address form should
+  require no edits to the operation definitions.
+
+## 4. Derive machine-state transitions from emitted micro-operations
+
+- Apply each MicroOp in order to the previous MachineState. Derive a composite
+  transition from the same operations that lowering will emit. Preserve known
+  unchanged values, invalidate unknown writes and track register, memory,
+  scratch and carry effects. Keep explicit control flow for branches and loops.
+- Define each candidate's prerequisites, typed Addr and MicroOp values, reads,
+  writes and state transition. Check opcode support and obtain cost and clobbers
+  from CPU metadata. Enforce FragmentGraphPolicy and resource constraints.
+  Keep scratch abstract through the search. ScratchLayout resolves addresses
+  from the winning solution during lowering.
+- Prefer one instruction per edge. A macro requires a documented argument that
+  the instructions must occur together on every relevant minimum-cost path.
+  Show that fusion preserves alternatives. Derive symbolic effects from the
+  emitted operations. Never certify a sequence by copying the desired goal
+  into the successor. Verify both paths of branches and loop termination.
+- For wide ordering, continue on equal non-final bytes. The first differing
+  byte decides the relation. Only the most significant byte uses signed order.
+  For NEQ any mismatch takes the branch. For GE equality succeeds only after
+  every byte matches. Do not lose equality when correcting signed overflow.
+- Check the predicted state against independent execution. STX temp followed
+  by LDY temp must update temp and Y even if the final consumer only writes A.
+  Test each straight-line rule and every outcome of a branch or loop.
+
+## 5. Introduce a producer registry indexed by requested symbolic values
+
+- Follow FragmentGoal.producerIndex through ValueProducerTable.requestsFor,
+  FragmentEdgeProvider.Demand and ProducerRegistry.candidates. Keep the provider
+  small. Its demand key must include every state-dependent input to candidate
+  construction. Evaluate changing register and memory values in edge guards.
+- Use ProducerRegistry for producer selection, register choices, transfers,
+  address preparation, word fetches, computed indices, comparisons and shifts.
+  Each row declares a stable name, goal kinds, requested term, guards and emitter.
+  Choose TERMINAL for indivisible effects, STEPS for composable operations
+  and BINDINGS for operations on a resolved binding. A terminal match excludes
+  unrelated scalar steps, including when its CPU has no legal encoding.
+- Let every applicable row propose legal alternatives in declaration order.
+  Keep loops, operand extraction and micro-op execution in shared Java methods.
+  Avoid whole-signature rows and a new emitter for each operand combination.
+  Use Context.add or Context.replay so diagnostics include the rule name.
+- Distinguish address bases from independently demanded bytes. Test a binding
+  used in both roles and confirm that a completed goal becomes eligible again
+  after a clobber. Bound shift prefixes by their target counts. Preserve operand
+  order on subtraction. Check Z-register CPUs separately from CPUs where STZ
+  writes zero.
+- Let A* rank legal choices by bytes, then cycles, then stable insertion order.
+  A heuristic must lower-bound remaining cost, including partial progress and
+  cheaper macro alternatives. Compare small cases with zero-heuristic search
+  and unverified pruning disabled before claiming optimality. Distinguish an
+  unsupported goal, an exhausted search, a timeout and an exception.
+- Check dispatch through FragmentEdgeProvider.outgoing. Verify that unrelated
+  producers stay idle, necessary intermediate steps remain reachable, and small
+  reference searches agree on cost. Record expansions and candidate counts.
+
+## 6. Retire obsolete generators and duplicated implementations
+
+- Inventory production and test callers before removing a path. Migrate
+  unique cases to the active graph route and identify external API risks.
+  A zero selection count in one corpus warrants investigation. A nested
+  structural goal or another CPU may still need that rule.
+- Check for remaining callers, run the affected tests and compare behavior with
+  the baseline. Explain every removal and any compatibility dependency retained.
+
+## 7. Expand coverage through additional rules and CPU capabilities
+
+- Group unsolved cases by missing semantic term, addressing rule, CPU capability
+  or search limitation. Choose a reusable rule for a family. Consult CPU opcode
+  metadata for legality and costs. Avoid adding per-signature dispatch.
+- Check a positive case on each intended target and a negative case on a target
+  lacking the instruction. Verify equivalent legal alternatives where available.
+  Compare corpus reachability, behavior, bytes, cycles, expansions and timeouts
+  against the same baseline. Report regressions separately from new coverage.
+
+## Builder contract throughout the seven steps
+
+- Start at synthesis/AsmFragmentTableGenerator and follow the assignment or
+  conditional-jump visitor into FragmentGoalBuilder. Preserve the typed AST.
+  Keep signature spelling and parsing at the boundary. Never dispatch on a
+  complete signature, filename or generated assembly text.
+- The builder describes the required result and observable effects. Preserve
+  binding identity, memory class, byte offset, width, signedness, pointer depth,
+  index expressions, required registers, flags and branch outcome. Use typed
+  FragmentGoal, ValueSlot and MemKey values. Keep register scheduling, scratch
+  addresses and instruction selection out of the builder.
+- Normalize operators once. Resolve comparison widths before swapping operands.
+  GT(a,b) becomes LT(b,a) and LE(a,b) becomes GE(b,a), retaining operand metadata.
+  Keep the index in ByteOf(value,k). Each dereference adds a memory read.
+  For **q, assemble the inner pointer from the two bytes read through q before
+  reading the final byte. A wide comparison against zero must test the full width.
+- If an exact goal cannot be built, report the unsupported shape. Never pass a
+  null goal to the solver, retry with a narrower meaning, or use a file, regex,
+  raw assembly or prebuilt MicroOps fallback. Keep one production route through
+  FragmentAStarSolver and AsmFragmentSolutionLowerer to AsmFragmentTemplate.
+
+## Validation and reporting
+
+- For implementation work, run focused Maven tests first. Example for PowerShell
+  mvn "-Dtest=TestProducerRegistry,TestFragmentAStarSolver,TestGeneratedMos6502Semantics" test
+  Add affected synthesis suites. For corpus coverage run
+  mvn "-Dtest=TestHandCodedCorpusReproduction" test
+  Report generated counts separately from behavior checks. Record CPU, budgets,
+  timeouts and baseline failures. State what was inspected versus executed.
+- Lead reviews with wrong-code risks, file and line evidence, then duplication
+  and style. Propose the smallest reusable rule that covers the family. Identify
+  code it replaces and tests that protect unique behavior. Check live callers
+  and public compatibility before recommending deletion. Never weaken a test
+  to accept a generated sequence that violates the goal.
+"""

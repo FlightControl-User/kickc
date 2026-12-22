@@ -36,6 +36,14 @@ public class Pass4CodeGeneration {
      * Missing fragments produce a warning instead of an error.
      */
     boolean warnFragmentMissing;
+    private boolean allocationTrial;
+
+    /** A missing fragment rejects the candidate, not the source program. */
+    static Pass4CodeGeneration forAllocationTrial(Program program) {
+        var generator = new Pass4CodeGeneration(program, false, false);
+        generator.allocationTrial = true;
+        return generator;
+    }
 
     /**
      * The program being generated.
@@ -898,7 +906,11 @@ public class Pass4CodeGeneration {
      */
     private void addChunkData(AsmDataChunk dataChunk, ConstantValue value, SymbolType valueType, ArraySpec valueArraySpec, ScopeRef scopeRef) {
         if (valueType instanceof SymbolTypeStruct) {
-            if (value instanceof ConstantStructValue) {
+            if (value instanceof ConstantRef ref) {
+                // Named struct initializers survive constant inlining. Copy their members by value
+                // before the enclosing union adds its padding.
+                addChunkData(dataChunk, getScope().getConstant(ref).getInitValue(), valueType, valueArraySpec, scopeRef);
+            } else if (value instanceof ConstantStructValue) {
                 // Add each struct member recursively
                 ConstantStructValue structValue = (ConstantStructValue) value;
                 int size = 0;
@@ -1057,6 +1069,7 @@ public class Pass4CodeGeneration {
                 try {
                     generateStatementAsm(asm, block, statement, true);
                 } catch (AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
+                    if (allocationTrial) throw e;
                     StatementSource statementSource = statement.getSource();
                     if (warnFragmentMissing) {
                         String stmtFormat = "";
@@ -1095,8 +1108,8 @@ public class Pass4CodeGeneration {
                     // sven - catch this error decently, it sometimes throws an exception!
                     try {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.assignment(assignment, program), program);
-                    } catch( AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
-                        throw new AsmFragmentTemplateSynthesizer.UnknownFragmentException(e.getMessage());
+                    } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException | AsmFragmentTemplateSynthesizer.SearchLimitException e) {
+                        throw e;
                     } catch( RuntimeException e) {
                         throw new CompileError("Problem with source, runtime Exception: " + e.getMessage(), statement);
                     }

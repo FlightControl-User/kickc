@@ -92,6 +92,20 @@ public class AsmFormat {
     */
    private static String getAsmConstantBinary(Program program, ConstantValue left, OperatorBinary operator, ConstantValue right, ScopeRef codeScope) {
 
+      if(Operators.DIVIDE.equals(operator)) {
+         // KickAssembler keeps fractional quotients. In C the division must
+         // truncate before any surrounding arithmetic, e.g. 6 * (14 / 3).
+         try {
+            if(left.calculateLiteral(program.getScope()) instanceof ConstantInteger dividend &&
+                  right.calculateLiteral(program.getScope()) instanceof ConstantInteger divisor &&
+                  divisor.getInteger() != 0 && dividend.getInteger() % divisor.getInteger() != 0) {
+               return getAsmNumber(dividend.getInteger() / divisor.getInteger());
+            }
+         } catch(ConstantNotLiteral ignored) {
+            // Addresses may be unavailable until assembly.
+         }
+      }
+
       if(Operators.MODULO.equals(operator)) {
          // Remainder operator % not supported by KickAss - use modulo function instead
          return "mod(" +

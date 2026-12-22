@@ -40,7 +40,7 @@ public class Cpu6502Official extends Cpu65xx {
       addOpcode(0x24, "bit", CpuAddressingMode.ZP, 3.0, "vnz");
       addOpcode(0x25, "and", CpuAddressingMode.ZP, 3.0, "Anz");
       addOpcode(0x26, "rol", CpuAddressingMode.ZP, 5.0, "cnz");
-      addOpcode(0x28, "plp", CpuAddressingMode.NON, 4.0, "cvnzS");
+      addOpcode(0x28, "plp", CpuAddressingMode.NON, 4.0, "cvnzidS");
       addOpcode(0x29, "and", CpuAddressingMode.IMM, 2.0, "Anz");
       addOpcode(0x2a, "rol", CpuAddressingMode.NON, 2.0, "Acnz");
       addOpcode(0x2c, "bit", CpuAddressingMode.ABS, 4.0, "vnz");
@@ -54,7 +54,7 @@ public class Cpu6502Official extends Cpu65xx {
       addOpcode(0x39, "and", CpuAddressingMode.ABY, 4.5, "Anz");
       addOpcode(0x3d, "and", CpuAddressingMode.ABX, 4.5, "Anz");
       addOpcode(0x3e, "rol", CpuAddressingMode.ABX, 7.0, "cnz");
-      addOpcode(0x40, "rti", CpuAddressingMode.NON, 6.0, "cvnzPS");
+      addOpcode(0x40, "rti", CpuAddressingMode.NON, 6.0, "cvnzidPS");
       addOpcode(0x41, "eor", CpuAddressingMode.IZX, 6.0, "Anz");
       addOpcode(0x45, "eor", CpuAddressingMode.ZP, 3.0, "Anz");
       addOpcode(0x46, "lsr", CpuAddressingMode.ZP, 5.0, "cnz");

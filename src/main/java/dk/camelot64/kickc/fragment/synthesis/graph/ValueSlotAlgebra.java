@@ -31,18 +31,14 @@ final class ValueSlotAlgebra {
     }
 
     static ValueSlot applyShift(ShiftOp shiftOp, ValueSlot current) {
-        if (current instanceof ValueSlot.Shifted sh && sh.op() == shiftOp) {
-            return new ValueSlot.Shifted(shiftOp, sh.count() + 1, sh.operand());
-        }
-        return new ValueSlot.Shifted(shiftOp, 1, current);
+        return applyShift(shiftOp, current, 1);
     }
 
     static ValueSlot applyShift(ShiftOp shiftOp, ValueSlot current, int count) {
-        ValueSlot shifted = current;
-        for (int i = 0; i < count; i++) {
-            shifted = applyShift(shiftOp, shifted);
-        }
-        return shifted;
+        if (count <= 0) return current;
+        if (current instanceof ValueSlot.Shifted sh && sh.op() == shiftOp)
+            return new ValueSlot.Shifted(shiftOp, sh.count() + count, sh.operand());
+        return new ValueSlot.Shifted(shiftOp, count, current);
     }
 
     private static DeltaForm toDeltaForm(ValueSlot value) {
@@ -71,6 +67,3 @@ final class ValueSlotAlgebra {
     private record DeltaForm(ValueSlot base, int delta) {
     }
 }
-
-
-

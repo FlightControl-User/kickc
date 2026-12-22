@@ -5,23 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit tests for Stage M1 micro-op infrastructure.
- * <p>
- * Verifies that:
- * <ul>
- *   <li>Every {@link MicroOp} type lowers without throwing on {@link CpuTargetMos6502}.</li>
- *   <li>{@link CpuTargetWdc65c02} produces shorter code for the key overridden micro-ops.</li>
- *   <li>{@link CpuTargetMos6502x} produces code identical to the mos6502 baseline (no peepholes yet).</li>
- *   <li>{@link CpuTargetRegistry} resolves each {@link TargetCpu} to the correct implementation.</li>
- *   <li>{@link MicroOps} builder chains correctly and produces ordered output.</li>
- *   <li>{@link AsmLines} joins lines with {@code \n} and strips blanks.</li>
- * </ul>
- * Stage M1 does not wire the IR into {@link dk.camelot64.kickc.fragment.synthesis.AsmFragmentTableGenerator};
- * these tests exercise the micro-op types in isolation.
- * <p>
- * See [FRAG-MICROOP-MIGRATION] step 1 and per-phase acceptance criteria in [FRAG-MICROOP-PHASE-REWORK].
- */
+/** Rendering and registry tests for the fragment instruction layer. */
 class TestMicroOpStageM1 {
 
     private static final CpuTargetMos6502   MOS6502   = CpuTargetMos6502.INSTANCE;
@@ -312,11 +296,15 @@ class TestMicroOpStageM1 {
     // =========================================================================
 
     @Test
-    void inc_acc_mos6502_clc_adc()     { assertEmitsBody(MOS6502,  new MicroOp.Inc(Addr.acc()), "clc\nadc #1"); }
+    void inc_acc_mos6502_requires_explicit_carry_pair() {
+        assertThrows(IllegalArgumentException.class, () -> MOS6502.lower(new MicroOp.Inc(Addr.acc())));
+    }
     @Test
     void inc_acc_wdc65c02_inc()        { assertEmits(WDC65C02, new MicroOp.Inc(Addr.acc()), "inc"); }
     @Test
-    void dec_acc_mos6502_sec_sbc()     { assertEmitsBody(MOS6502,  new MicroOp.Dec(Addr.acc()), "sec\nsbc #1"); }
+    void dec_acc_mos6502_requires_explicit_carry_pair() {
+        assertThrows(IllegalArgumentException.class, () -> MOS6502.lower(new MicroOp.Dec(Addr.acc())));
+    }
     @Test
     void dec_acc_wdc65c02_dec()        { assertEmits(WDC65C02, new MicroOp.Dec(Addr.acc()), "dec"); }
     @Test
@@ -327,114 +315,7 @@ class TestMicroOpStageM1 {
     void dec_mem_zp()                  { assertEmits(MOS6502, new MicroOp.Dec(Addr.zp("z1")),    "dec {z1}"); }
 
     // =========================================================================
-    // Raw ASM pass-through
-    // =========================================================================
-
-    @Test
-    void rawAsm_passthrough() {
-        assertEmits(MOS6502, new MicroOp.RawAsm("nop"), "nop");
-    }
-
-    // =========================================================================
-    // Composite wide macro-ops
-    // =========================================================================
-
-    @Test
-    void incWide_word() {
-        // word inc: inc {m1}; bne !e+; inc {m1}+1; !e:
-        assertEmitsBody(MOS6502, new MicroOp.IncWide("m1", 2),
-                "inc {m1}\nbne !e+\ninc {m1}+1\n!e:");
-    }
-
-    @Test
-    void incWide_dword() {
-        String body = MOS6502.lower(new MicroOp.IncWide("m1", 4)).toAsmBody();
-        // Should contain 3 bne !e+ and 1 final !e:
-        assertEquals(3, countOccurrences(body, "bne !e+"), "Expected 3 bne !e+ for dword inc");
-        assertTrue(body.endsWith("!e:"), "Should end with !e: label");
-    }
-
-    @Test
-    void decWide_word() {
-        // word dec: lda {m1}; bne !a+; dec {m1}+1; !a:; dec {m1}
-        assertEmitsBody(MOS6502, new MicroOp.DecWide("m1", 2),
-                "lda {m1}\nbne !a+\ndec {m1}+1\n!a:\ndec {m1}");
-    }
-
-    @Test
-    void decWide_tword_has_correct_labels() {
-        String body = MOS6502.lower(new MicroOp.DecWide("m1", 3)).toAsmBody();
-        assertTrue(body.contains("!a+"), "tword dec should use !a+ label");
-        assertTrue(body.contains("!b+"), "tword dec should use !b+ label");
-        assertTrue(body.contains("!a:"), "tword dec should define !a: label");
-        assertTrue(body.contains("!b:"), "tword dec should define !b: label");
-    }
-
-    @Test
-    void loadWide_zero_fill_mos6502() {
-        // Zero-fill word: lda #0; sta {m1}; lda #0; sta {m1}+1
-        assertEmitsBody(MOS6502, new MicroOp.LoadWide("m1", null, 2),
-                "lda #0\nsta {m1}\nlda #0\nsta {m1}+1");
-    }
-
-    @Test
-    void loadWide_zero_fill_wdc65c02_uses_stz() {
-        // WDC 65C02 zero-fill: stz {m1}; stz {m1}+1
-        assertEmitsBody(WDC65C02, new MicroOp.LoadWide("m1", null, 2),
-                "stz {m1}\nstz {m1}+1");
-    }
-
-    @Test
-    void loadWide_copy() {
-        assertEmitsBody(MOS6502, new MicroOp.LoadWide("m2", "m1", 2),
-                "lda {m1}\nsta {m2}\nlda {m1}+1\nsta {m2}+1");
-    }
-
-    @Test
-    void storeWide_const_word() {
-        assertEmitsBody(MOS6502, new MicroOp.StoreWide("m1", "c1", 2),
-                "lda #<{c1}\nsta {m1}\nlda #>{c1}\nsta {m1}+1");
-    }
-
-    @Test
-    void addWide_word() {
-        assertEmitsBody(MOS6502, new MicroOp.AddWide("m1", "m2", 2),
-                "clc\nlda {m1}\nadc {m2}\nsta {m1}\nlda {m1}+1\nadc {m2}+1\nsta {m1}+1");
-    }
-
-    @Test
-    void subWide_word() {
-        assertEmitsBody(MOS6502, new MicroOp.SubWide("m1", "m2", 2),
-                "sec\nlda {m1}\nsbc {m2}\nsta {m1}\nlda {m1}+1\nsbc {m2}+1\nsta {m1}+1");
-    }
-
-    @Test
-    void shlWide_word() {
-        assertEmitsBody(MOS6502, new MicroOp.ShlWide("m1", 2),
-                "asl {m1}\nrol {m1}+1");
-    }
-
-    @Test
-    void shlWide_dword() {
-        String body = MOS6502.lower(new MicroOp.ShlWide("m1", 4)).toAsmBody();
-        assertTrue(body.startsWith("asl {m1}"), "dword shl should start with asl");
-        assertEquals(3, countOccurrences(body, "rol"), "dword shl should have 3 rol");
-    }
-
-    @Test
-    void shrWide_word_unsigned() {
-        assertEmitsBody(MOS6502, new MicroOp.ShrWide("m1", 2, false),
-                "lsr {m1}+1\nror {m1}");
-    }
-
-    @Test
-    void shrWide_word_signed() {
-        assertEmitsBody(MOS6502, new MicroOp.ShrWide("m1", 2, true),
-                "lda {m1}+1\ncmp #$80\nror {m1}+1\nror {m1}");
-    }
-
-    // =========================================================================
-    // mos6502x produces same output as mos6502 in Stage M1 (no peepholes yet)
+    // Common instructions use the same encoding on the MOS 6502 and MOS 6502X.
     // =========================================================================
 
     @Test
@@ -450,8 +331,6 @@ class TestMicroOpStageM1 {
                 new MicroOp.Branch(BranchCond.EQ, "{la1}"),
                 new MicroOp.Inc(Addr.abs("m1")),
                 new MicroOp.Dec(Addr.abs("m1")),
-                new MicroOp.IncWide("m1", 2),
-                new MicroOp.DecWide("m1", 2),
         };
         for (MicroOp op : ops) {
             assertEquals(
@@ -480,16 +359,6 @@ class TestMicroOpStageM1 {
         String actual = target.lower(op).toAsmBody();
         assertEquals(expected, actual,
                 target.getId() + " lowering of " + op.getClass().getSimpleName());
-    }
-
-    private static int countOccurrences(String haystack, String needle) {
-        int count = 0;
-        int idx = 0;
-        while ((idx = haystack.indexOf(needle, idx)) != -1) {
-            count++;
-            idx += needle.length();
-        }
-        return count;
     }
 }
 

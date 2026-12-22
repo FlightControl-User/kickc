@@ -2,6 +2,11 @@ package dk.camelot64.kickc.test;
 
 import dk.camelot64.kickc.FileNameUtils;
 import dk.camelot64.kickc.MetricsFile;
+import dk.camelot64.kickc.runtime.RuntimeTestResult;
+import dk.camelot64.kickc.runtime.RuntimeMemoryMonitor;
+import dk.camelot64.kickc.runtime.PrgLoader;
+import dk.camelot64.kickc.runtime.RuntimeTestResult.Observation;
+import java.nio.file.Files;
 
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
@@ -50,7 +55,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
             long runtimeMillis,
             long runtimeCpuNanos,
             long runtimeInstructions,
-            long runtimeCycles) {
+            long runtimeCycles, RuntimeTestResult report) {
     }
 
     protected record CompiledRuntimeProgram(
@@ -66,6 +71,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
             Integer linkZpMaxRegister,
             List<CompileSectionMetrics> compileSections,
             LinkSectionMetrics linkSection,
+            java.util.Set<Integer> linkedZeroPage,
             boolean runnable) {
     }
 
@@ -151,7 +157,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
     public java.io.File getBinFile(String fileName, String extension) {
         String routedPrefix = null;
         String mode = runtimeArtifactTag();
-        if (runtimeExt("state").equals(extension)
+        if (runtimeExt("json").equals(extension) || runtimeExt("state").equals(extension)
                 || runtimeExt("result").equals(extension)
                 || runtimeExt("png").equals(extension)
                 || runtimeExt("trace").equals(extension)) {
@@ -230,6 +236,19 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
      * </pre>
      */
     public static class RuntimeOptions {
+
+        private RuntimeExpectations expectations;
+        private boolean saveScreen = true;
+
+        RuntimeOptions skipScreenImage() {
+            saveScreen = false;
+            return this;
+        }
+
+        RuntimeOptions expect(RuntimeExpectations expectations) {
+            this.expectations = java.util.Objects.requireNonNull(expectations);
+            return this;
+        }
 
         private boolean illegalOpcodes  = dk.camelot64.kickc.runtime.RuntimeOptionsDefaults.ILLEGAL_OPCODES;
         private int     clockSpeedKhz   = dk.camelot64.kickc.runtime.RuntimeOptionsDefaults.CLOCK_SPEED_KHZ;
@@ -388,79 +407,21 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
      * @param cFile   source file name (relative, looked up via the test include path)
      * @param options run-time configuration; use {@code new RuntimeOptions()} for all defaults
      */
-    protected void compileAndRuntime(String cFile, RuntimeOptions options) throws Exception {
+    public void compileAndRuntime(String cFile, RuntimeOptions options) throws Exception {
         RuntimeArtifacts artifacts = compileAndRunArtifacts(cFile, options);
         compareRuntimeArtifacts(cFile, artifacts);
     }
 
     protected void compareRuntimeArtifacts(String cFile, RuntimeArtifacts artifacts) throws Exception {
 
-        if (artifacts == null) {
-            return;
-        }
-
-        String baseFileName = artifacts.baseFileName();
-        java.io.File runtimePngFile = artifacts.runtimePngFile();
-        java.io.File runtimeStateFile = artifacts.runtimeStateFile();
-        String runtimeState = artifacts.runtimeState();
-        java.io.File runtimeResultFile = artifacts.runtimeResultFile();
-        String runtimeResult = artifacts.runtimeResult();
-
-        // PNG comparison is informational only; strict correctness is enforced by the .state comparison below.
-        java.io.File refPngFile = runtimeRefFile(baseFileName, "png");
-        if (!runtimePngFile.exists())
-            failWithMessageOnly("Generated PNG does not exist for " + cFile);
-        if (refPngFile.exists()) {
-            byte[] pngBytes    = java.nio.file.Files.readAllBytes(runtimePngFile.toPath());
-            byte[] refPngBytes = java.nio.file.Files.readAllBytes(refPngFile.toPath());
-            if (!java.util.Arrays.equals(pngBytes, refPngBytes)) {
-                verbose("Differing", FileNameUtils.clickablePath(runtimePngFile) + " (PNG diff ignored)");
-            } else {
-                verbose("Equal", FileNameUtils.clickablePath(runtimePngFile));
+        for (Observation observation : artifacts.report().observations()) {
+            if (!observation.matches()) {
+                String where = observation.address() == null ? "" : " at $%04X".formatted(observation.address());
+                failWithMessageOnly(cFile + " [" + runtimeArtifactTag() + "] " + observation.name() + where
+                        + " expected " + observation.expected() + ", got " + observation.actual());
             }
-        } else {
-            verbose("Skipping", FileNameUtils.clickablePath(refPngFile) + " (missing reference)");
         }
-
-        // Compare strict result output against reference in src/test/ref/
-        java.io.File refResultFile = runtimeRefFile(baseFileName, "result");
-        if (!runtimeResultFile.exists())
-            failWithMessageOnly("Generated result does not exist for " + cFile);
-        if (refResultFile.exists()) {
-            String refResult = new String(java.nio.file.Files.readAllBytes(refResultFile.toPath()));
-            String diff = computeDiff(refResultFile.getPath(), runtimeResultFile.getPath(),
-                    refResult, runtimeResult);
-            if (!diff.isEmpty()) {
-                verbose("Differing", FileNameUtils.clickablePath(runtimeResultFile));
-                failWithMessageOnly(
-                        "Runtime result does not match reference for " + cFile + "\n" + diff);
-            } else {
-                verbose("Equal", FileNameUtils.clickablePath(runtimeResultFile));
-            }
-        } else {
-            verbose("Skipping", FileNameUtils.clickablePath(refResultFile) + " (missing reference)");
-        }
-
-        // Compare state (ZP / stack / exec stats + screen) against reference in src/test/ref/
-        // State is diagnostic and should warn on mismatch, but not fail the test.
-        java.io.File refStateFile = runtimeRefFile(baseFileName, "state");
-        if (refStateFile.exists()) {
-            String refState = new String(java.nio.file.Files.readAllBytes(refStateFile.toPath()));
-            String diff = computeDiff(refStateFile.getPath(), runtimeStateFile.getPath(),
-                    refState, runtimeState);
-            if (!diff.isEmpty()) {
-                verbose("Differing", FileNameUtils.clickablePath(runtimeStateFile));
-                System.err.println(
-                        "WARNING: Runtime state does not match reference for " + cFile + "\n" + diff);
-            } else {
-                verbose("Equal", FileNameUtils.clickablePath(runtimeStateFile));
-            }
-        } else {
-            verbose("Skipping", FileNameUtils.clickablePath(refStateFile) + " (missing reference)");
-        }
-
     }
-
     private void logRuntimeModeFoldersVerbose() {
         java.io.File targetCompileModeDir = new java.io.File(getBinDir(), "compile/" + runtimeArtifactTag());
         java.io.File targetLinkModeDir = new java.io.File(getBinDir(), "link/" + runtimeArtifactTag());
@@ -482,9 +443,6 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
 
     protected RuntimeArtifacts compileAndRunArtifacts(String cFile, RuntimeOptions options) throws Exception {
         CompiledRuntimeProgram compiled = compileRuntimeProgram(cFile, options);
-        if (compiled == null) {
-            return null;
-        }
         return runRuntimeProgram(compiled, options);
     }
 
@@ -501,19 +459,15 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
                 dk.camelot64.kickc.parser.CTargetPlatformParser.parseTargetPlatformFile(
                         platformName, tgtFile, makeFiles.get(0), List.of("src/main/kc/target"));
         long compileStartNs = System.nanoTime();
-        testFile(null, makeFiles, null, null, null, true, rtPlatform);
+        testFile(null, makeFiles, Map.of("__KICKC__", "1"), null, null, true, rtPlatform);
         long compileMillis = (System.nanoTime() - compileStartNs) / 1_000_000L;
 
         String baseFileName = cFile.substring(0, cFile.lastIndexOf('.'));
-        CompileZpMetrics compileZpMetrics = readCompileZpMetrics(baseFileName);
+        ZpUsageMetrics zp = getLastCompiledSourceZpMetrics(cFile);
+        CompileZpMetrics compileZpMetrics = zp == null ? readCompileZpMetrics(baseFileName)
+                : new CompileZpMetrics(zp.maxRegister(), zp.bytes());
         LinkZpMetrics linkZpMetrics = readLinkZpMetrics(baseFileName);
         java.io.File prgFile = getLinkArtifactFile(baseFileName, ".prg");
-        if (!prgFile.exists() || prgFile.length() == 0) {
-            java.io.File fallbackPrgFile = super.getLinkArtifactFile(baseFileName, ".prg");
-            if (fallbackPrgFile.exists() && fallbackPrgFile.length() > 0) {
-                prgFile = fallbackPrgFile;
-            }
-        }
         updateCompileAndLinkMetrics(cFile, baseFileName, compileMillis, compileZpMetrics, prgFile);
         boolean runnable = prgFile.exists() && prgFile.length() > 0;
         return new CompiledRuntimeProgram(
@@ -536,7 +490,33 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
                         linkZpMetrics.linkMillis() == null ? 0L : linkZpMetrics.linkMillis(),
                         linkZpMetrics.maxRegister(),
                         linkZpMetrics.bytes()),
+                getLastBuildResult().linker().getLinkedZpAddresses(),
                 runnable);
+    }
+
+    private static RuntimeMemoryMonitor monitorProgram(PrgLoader.LoadedPrg prg, ParsedKickAsmSegments map,
+                                                        java.util.Set<Integer> zeroPage, RuntimeExpectations fixture,
+                                                        List<MemoryRegion> result) {
+        RuntimeMemoryMonitor monitor = new RuntimeMemoryMonitor();
+        // All other locations start read-only. Only the linked storage and this
+        // fixture's outputs may be written. Protect code even if a fixture overlaps it.
+        for (String type : List.of("ENTRY", "CODE", "DATA")) {
+            List<SegmentRange> ranges = segmentsOfType(map, type);
+            if (ranges.isEmpty() && !type.equals("DATA"))
+                throw new AssertionError("Missing linked " + type + " range in the KickAssembler memory map");
+            for (SegmentRange range : ranges) {
+                if (range.start() < prg.startAddress() || range.end() > prg.endAddress())
+                    throw new AssertionError("Segment outside PRG: " + range);
+                int size = range.end() - range.start() + 1;
+                if (type.equals("DATA")) monitor.allow(range.start(), size);
+                else monitor.protectCode(range.start(), size);
+            }
+        }
+        for (int address : zeroPage)
+            monitor.allow(address, 1);
+        monitor.allowFragmentScratch();
+        fixture.configure(monitor, result);
+        return monitor;
     }
 
     protected RuntimeArtifacts runRuntimeProgram(CompiledRuntimeProgram compiled, RuntimeOptions options) throws Exception {
@@ -547,11 +527,8 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
         Integer compileZpMaxRegister = compiled.compileZpMaxRegister();
         Integer compileZpRootBytes = compiled.compileZpRootBytes();
 
-        if (!compiled.runnable()) {
-            System.err.println("Skipping runtime test for " + FileNameUtils.clickablePath(prgFile) + ": .prg not found or empty.");
-            return null;
-        }
-
+        if (!compiled.runnable() || !prgFile.isFile() || prgFile.length() < 3)
+            failWithMessageOnly("Missing or incomplete PRG for " + cFile + " at " + prgFile);
         verbose("Executing", FileNameUtils.clickablePath(prgFile) + " (program.prg)");
 
         // Load .prg into emulator memory and run
@@ -561,7 +538,28 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
         dk.camelot64.kickc.runtime.PrgLoader.LoadedPrg loadedPrg =
                 dk.camelot64.kickc.runtime.PrgLoader.loadToMemory(prg, runtime.getMemory());
         runtime.resetTo(loadedPrg.startAddress());
+        ParsedKickAsmSegments parsedSegments = parseSegmentsFromAsmLog(baseFileName);
+        List<MemoryRegion> ranges = segmentsOfType(parsedSegments, "RESULT").stream()
+                .map(s -> new MemoryRegion(s.start(), s.end(), s.label())).toList();
         writeBootScreen(runtime.getMemory());
+        RuntimeExpectations expectations = options.expectations == null ? null
+                : options.expectations.resolve(getLinkArtifactFile(baseFileName, ".sym"));
+        RuntimeMemoryMonitor monitor = null;
+        if (expectations != null) {
+            expectations.seed(runtime.getMemory());
+            monitor = monitorProgram(loadedPrg, parsedSegments, compiled.linkedZeroPage(), expectations, ranges);
+            for (SegmentRange segment : parsedSegments.segments()) {
+                if (!segment.type().equals("CODE") && !segment.type().equals("ENTRY")) continue;
+                int start = segment.start();
+                int offset = 2 + start - loadedPrg.startAddress();
+                int mismatch = java.util.Arrays.mismatch(runtime.getMemory(), start, segment.end() + 1,
+                        prg, offset, offset + segment.end() - start + 1);
+                if (mismatch >= 0)
+                    failWithMessageOnly("%s fixture overwrote code at $%04X".formatted(cFile, start + mismatch));
+            }
+            runtime.setMemoryMonitor(monitor);
+        }
+        byte[] before = runtime.getMemory().clone();
         if (options.getClockSpeedKhz() > 0)
             runtime.setClockSpeedKhz(options.getClockSpeedKhz());
         if (options.isTraceInstructions())
@@ -602,26 +600,13 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
             }
         }
 
-        // Verify stop reason
-        dk.camelot64.kickc.runtime.InProcess6502Runtime.StopReason stopReason = result.stopReason();
-        if (stopReason == dk.camelot64.kickc.runtime.InProcess6502Runtime.StopReason.UNSUPPORTED_OPCODE) {
-            failWithMessageOnly(
-                    "Unsupported opcode at PC=$" + Integer.toHexString(result.programCounter())
-                    + " for " + cFile + ": " + result.detail());
-        }
-        if (stopReason != dk.camelot64.kickc.runtime.InProcess6502Runtime.StopReason.BRK
-         && stopReason != dk.camelot64.kickc.runtime.InProcess6502Runtime.StopReason.TIMEOUT) {
-            failWithMessageOnly(
-                    "Emulator did not stop as expected for " + cFile + ": " + stopReason);
-        }
-
         // Write screen PNG to bin dir BEFORE comparison
         java.io.File runtimePngFile = getBinFile(baseFileName, runtimeExt("png"));
-        dk.camelot64.kickc.runtime.C64ScreenViewer.saveScreenPng(
-                runtime.getMemory(), runtimePngFile.toPath());
-        System.out.println("Writing     " + FileNameUtils.clickablePath(runtimePngFile) + " - (runtime screen png)");
-
-        ParsedKickAsmSegments parsedSegments = parseSegmentsFromAsmLog(baseFileName);
+        if (options.saveScreen) {
+            dk.camelot64.kickc.runtime.C64ScreenViewer.saveScreenPng(
+                    runtime.getMemory(), runtimePngFile.toPath());
+            System.out.println("Writing     " + FileNameUtils.clickablePath(runtimePngFile) + " - (runtime screen png)");
+        }
 
         // ── Build & write memory-state dump ──────────────────────────────────
         String runtimeState = buildRuntimeState(result, runtime.getMemory(), options.getExtraRegions(), parsedSegments);
@@ -677,6 +662,33 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
                     + " - (instruction trace, " + traceLines.size() + " instructions)");
         }
 
+        // rt.ld starts with JSR entry, followed by the return sentinel.
+        int returnPc = loadedPrg.startAddress() + 3;
+        List<Observation> checks = new ArrayList<>();
+        RuntimeMemoryMonitor.Summary memory = monitor == null ? null : monitor.summary();
+        if (memory != null) {
+            checks.add(new Observation("memory protection", memory.fault() == null ? null : memory.fault().address(),
+                    "clean", memory.violation() == null ? "clean" : memory.violation()));
+        }
+        String expectedExit = "RTS to $%04X with SP=$FF".formatted(returnPc);
+        checks.add(new Observation("exit", null, expectedExit, result.returnedTo(returnPc) ? expectedExit : result.toString()));
+        if (expectations != null) {
+            checks.add(new Observation("final stack depth", null, "0", Integer.toString(memory.stackDepth())));
+            checks.add(new Observation("missing output writes", memory.firstMissingWrite(), "0",
+                    Integer.toString(memory.missingBytes())));
+            checks.addAll(expectations.evaluate(before, runtime.getMemory(), ranges));
+        } else {
+            checkReference(baseFileName, runtimeResult, checks);
+        }
+        List<SegmentRange> code = segmentsOfType(parsedSegments, "CODE");
+        Integer codeBytes = code.isEmpty() ? null : code.stream().mapToInt(s -> s.end() - s.start() + 1).sum();
+        RuntimeTestResult report = new RuntimeTestResult(cFile, runtimeArtifactTag(), result,
+                loadedPrg.payloadSize(), codeBytes,
+                compiled.linkZpBytes() != null ? compiled.linkZpBytes() : compileZpRootBytes, checks, memory);
+        java.io.File json = getBinFile(baseFileName, runtimeExt("json"));
+        Files.writeString(json.toPath(), report.toJson().toString());
+        System.out.println("Writing     " + FileNameUtils.clickablePath(json) + " - (runtime checks)");
+
         String[] screenRows = dk.camelot64.kickc.runtime.C64MemoryMap.screenRows(runtime.getMemory());
         return new RuntimeArtifacts(
                 cFile,
@@ -692,7 +704,15 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
                 runtimeMillis,
                 runtimeCpuNanos,
                 runtimeInstructions,
-                result.cycles());
+                result.cycles(), report);
+    }
+
+    /** Legacy cases require a reference unless a suite explicitly verifies other variants. */
+    protected void checkReference(String baseFileName, String actual, List<Observation> checks) throws java.io.IOException {
+        java.io.File ref = runtimeRefFile(baseFileName, "result");
+        String outcome = ref.isFile() ? computeDiff(ref.toString(), baseFileName, Files.readString(ref.toPath()), actual)
+                : "Missing reference " + ref;
+        checks.add(new Observation("reference", null, "match", outcome.isEmpty() ? "match" : outcome));
     }
 
     /**
@@ -1039,4 +1059,3 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
     }
 
 }
-

@@ -403,8 +403,7 @@ public class FragmentTestHelper {
     }
 
     public static boolean isKnownUnparsableSignature(String sig) {
-        if (sig == null || hasWhitespace(sig)) return true;
-        return sig.contains("stackidxbool") || sig.contains("stackpullbool");
+        return sig == null || hasWhitespace(sig);
     }
 
     private static boolean hasWhitespace(String text) {

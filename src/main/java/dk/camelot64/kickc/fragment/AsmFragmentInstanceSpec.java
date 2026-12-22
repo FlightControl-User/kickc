@@ -2,12 +2,19 @@ package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.fragment.signature.AsmFragmentBindings;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
+import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr.*;
 import dk.camelot64.kickc.model.ConstantNotLiteral;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeIntegerFixed;
-import dk.camelot64.kickc.model.values.*;
+import dk.camelot64.kickc.model.values.ConstantChar;
+import dk.camelot64.kickc.model.values.ConstantInteger;
+import dk.camelot64.kickc.model.values.ConstantLiteral;
+import dk.camelot64.kickc.model.values.ConstantValue;
+import dk.camelot64.kickc.model.values.ScopeRef;
+import dk.camelot64.kickc.model.values.Value;
 
 import java.util.*;
 
@@ -83,17 +90,11 @@ public class AsmFragmentInstanceSpec {
       return codeScopeRef;
    }
 
-   /** When iterating variations this is the constant value we are generating variations of. */
-   private ConstantValue variationConstant;
-
    /** When iterating variations this is iterates the potential types for the constant value. */
    private Iterator<SymbolTypeIntegerFixed> variationIterator;
 
    /** The name of the current variation in the bindings. */
    private String variationCurrentName;
-
-   /** The current variation value. */
-   private SymbolType variationCurrentValue;
 
    /**
     * Does any more variations of the ASM fragment instance specification exist?
@@ -126,13 +127,10 @@ public class AsmFragmentInstanceSpec {
                   if(constIntValue != null) {
                      List<SymbolTypeIntegerFixed> types = getVariationTypes(constIntValue);
                      if(types.size() > 1) {
-                        // Found constant value with multiple types
-                        variationConstant = (ConstantValue) value;
+                        // The original type need not be the narrowest type.
+                        types.removeIf(type -> name.startsWith(AsmFragmentBindings.getTypePrefix(type)));
                         variationIterator = types.iterator();
-                        // Current name
                         variationCurrentName = name;
-                        // Current value is the first value
-                        variationCurrentValue = variationIterator.next();
                      }
                   }
                }
@@ -178,13 +176,47 @@ public class AsmFragmentInstanceSpec {
          Value constValue = bindings.get(variationCurrentName);
          bindings.remove(variationCurrentName);
          bindings.put(variationNextName, constValue);
-         // Update signature
-         this.signature = signature.replace(variationCurrentName, variationNextName);
+         // Binary.getName() omits grouping, so parsing a renamed string can change the expression.
+         var replacement = new Variable(variationNextName, nextVariationValue);
+         typedSignature = new ConstantVariation(variationCurrentName, replacement).apply(typedSignature);
+         signature = typedSignature.getName();
          variationCurrentName = variationNextName;
-         variationCurrentValue = nextVariationValue;
       } else {
+         this.typedSignature = null;
          this.signature = "no-more-variations";
          this.bindings = new LinkedHashMap<>();
+      }
+   }
+
+   /** Retype the constant wherever it occurs, retaining the original operators and grouping. */
+   private record ConstantVariation(String name, Variable replacement) {
+      AsmFragmentSignature apply(AsmFragmentSignature sig) {
+         if(sig instanceof AsmFragmentSignature.Assignment a)
+            return new AsmFragmentSignature.Assignment(rewrite(a.getLValue()), rewrite(a.getRValue()));
+         if(sig instanceof AsmFragmentSignature.ConditionalJump j)
+            return new AsmFragmentSignature.ConditionalJump(rewrite(j.getCondition()), j.getLabel());
+         if(sig instanceof AsmFragmentSignature.Call c)
+            return new AsmFragmentSignature.Call(rewrite(c.getProcedure()));
+         if(sig instanceof AsmFragmentSignature.ExprSideEffect e)
+            return new AsmFragmentSignature.ExprSideEffect(rewrite(e.getExpr()));
+         return sig;
+      }
+
+      private AsmFragmentSignatureExpr rewrite(AsmFragmentSignatureExpr expr) {
+         if(expr instanceof Variable v && name.equals(v.getName())) return replacement;
+         if(expr instanceof Binary b) return new Binary(b.getOperator(), rewrite(b.getLeft()), rewrite(b.getRight()));
+         if(expr instanceof Unary u) return new Unary(u.getOperator(), rewrite(u.getOperand()));
+         if(expr instanceof Par p) return new Par(rewrite(p.getInner()));
+         if(expr instanceof DerefIdx i) return new DerefIdx(rewrite(i.getPointer()), rewrite(i.getIndex()));
+         if(expr instanceof DerefSimple d) return new DerefSimple(rewrite(d.getPointer()));
+         if(expr instanceof Memcpy c) return new Memcpy(rewrite(c.getSource()), rewrite(c.getSize()));
+         if(expr instanceof Memset m) return new Memset(rewrite(m.getSize()));
+         if(expr instanceof Makelong4 m)
+            return new Makelong4(rewrite(m.getByte0()), rewrite(m.getByte1()), rewrite(m.getByte2()), rewrite(m.getByte3()));
+         if(expr instanceof StackIdx i) return new StackIdx(i.getType(), rewrite(i.getStructTypeSize()), rewrite(i.getOffset()));
+         if(expr instanceof StackPush p) return new StackPush(p.getType(), rewrite(p.getStructTypeSize()));
+         if(expr instanceof StackPull p) return new StackPull(p.getType(), rewrite(p.getStructTypeSize()));
+         return expr;
       }
    }
 

@@ -9,6 +9,7 @@ import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.values.LValue;
 import dk.camelot64.kickc.model.values.LabelRef;
+import dk.camelot64.kickc.model.values.VariableRef;
 
 import java.util.*;
 
@@ -47,6 +48,7 @@ public class Pass3PhiLifting {
          Map<LabelRef, LabelRef> newBlocks = new HashMap<>();
          if(block.hasPhiBlock()) {
             StatementPhiBlock phiBlock = block.getPhiBlock();
+            Map<StatementPhiBlock.PhiRValue, StatementAssignment> saves = preserveSources(phiBlock);
             for(StatementPhiBlock.PhiVariable phiVariable : phiBlock.getPhiVariables()) {
                for(StatementPhiBlock.PhiRValue phiRValue : phiVariable.getValues()) {
                   if(!(phiRValue.getrValue() instanceof ConstantValue)) {
@@ -56,7 +58,7 @@ public class Pass3PhiLifting {
                         // Look for the predecessor in the entire graph
                         predecessorBlock = program.getGraph().getBlock(predecessorRef);
                      }
-                     //VariableRef rValVarRef = (VariableRef) phiRValue.getrValue();
+                     StatementAssignment save = saves.get(phiRValue);
                      Variable newVar;
                      if(phiVariable.getVariable().isVersion()) {
                         Symbol phiLValue = programScope.getSymbol(phiVariable.getVariable());
@@ -100,17 +102,17 @@ public class Pass3PhiLifting {
                         } else {
                            newBlock = getBlock(liftedBlocks, newBlockRef);
                         }
-                        List<Statement> newBlockStatements = newBlock.getStatements();
-                        newBlockStatements.add(newAssignment);
-                        phiRValue.setrValue(newVar.getRef());
+                        predecessorBlock = newBlock;
                         phiRValue.setPredecessor(newBlock.getLabel());
-                     } else if(block.getLabel().equals(predecessorBlock.getCallSuccessor())) {
-                        predecessorBlock.addStatementBeforeCall(newAssignment);
-                        phiRValue.setrValue(newVar.getRef());
-                     } else {
-                        predecessorBlock.addStatement(newAssignment);
-                        phiRValue.setrValue(newVar.getRef());
                      }
+                     if(block.getLabel().equals(predecessorBlock.getCallSuccessor())) {
+                        if(save != null) predecessorBlock.addStatementBeforeCall(save);
+                        predecessorBlock.addStatementBeforeCall(newAssignment);
+                     } else {
+                        if(save != null) predecessorBlock.addStatement(save);
+                        predecessorBlock.addStatement(newAssignment);
+                     }
+                     phiRValue.setrValue(newVar.getRef());
                   }
                }
             }
@@ -135,6 +137,38 @@ public class Pass3PhiLifting {
       // Update the procedure with the PHI-lifted blocks
       procedureCompilation.setGraph(new ControlFlowGraph(liftedBlocks));
 
+   }
+
+   /**
+    * The inputs on each edge are parallel copies. A lifted input shares storage with
+    * its phi output after coalescing. If a later copy needs the old output, save it
+    * before the first write, e.g. (a,b) = (b,a) becomes tmp=a, a=b, b=tmp.
+    */
+   private Map<StatementPhiBlock.PhiRValue, StatementAssignment> preserveSources(StatementPhiBlock phiBlock) {
+      record Destination(LabelRef edge, VariableRef variable) {}
+      Map<Destination, StatementPhiBlock.PhiRValue> writes = new HashMap<>();
+      // The inputs are mutable and two distinct copies may have equal inputs.
+      Map<StatementPhiBlock.PhiRValue, StatementAssignment> saves = new IdentityHashMap<>();
+      for(StatementPhiBlock.PhiVariable variable : phiBlock.getPhiVariables()) {
+         for(StatementPhiBlock.PhiRValue input : variable.getValues()) {
+            if(!(input.getrValue() instanceof VariableRef source)) continue;
+            LabelRef edge = input.getPredecessor();
+            var write = writes.get(new Destination(edge, source));
+            if(write != null) {
+               StatementAssignment save = saves.computeIfAbsent(write, ignored -> {
+                  Variable old = program.getScope().getVariable(source);
+                  Graph.Block predecessor = program.getGraph().getBlock(edge);
+                  Scope scope = program.getScope().getScope(predecessor.getScope());
+                  Variable temp = VariableBuilder.createIntermediate(scope, old.getType(), program);
+                  return new StatementAssignment(temp.getVariableRef(), source, false, phiBlock.getSource(), Comment.NO_COMMENTS);
+               });
+               input.setrValue((VariableRef) save.getlValue());
+            }
+            if(!source.equals(variable.getVariable()))
+               writes.put(new Destination(edge, variable.getVariable()), input);
+         }
+      }
+      return saves;
    }
 
    private Graph.Block getBlock(List<Graph.Block> blocks, LabelRef blockRef) {

@@ -1,5 +1,9 @@
 # Fragment Generator — Pure-Primitive Graph A*
 
+For a walkthrough of the current implementation, open the [fragment generator design guide](../../design/fragment-generator.html).
+It traces a signature through search and lowering, shows how the generator handles overlapping operands, and links each decision to code and tests.
+The specification below also describes architectural targets. The current generator has dedicated stack and calling-convention rules and supports explicit platform overrides.
+
 > Last updated: 2026-06-03
 
 ---
@@ -22,7 +26,7 @@ and remaining work.
 | "Ops-layer return contract" | Replaced by the stricter **no-templates rule** in `[FRAG-PRODUCERS]`. |
 | `EncodedBindingSpec` / `@idx-*` / `@deref-*` / `@byte-off:` string-encoded bindings | Replaced by typed `MemKey`; any remaining adapters are migration debt to delete. |
 | String-encoded `*Preamble` fused edges (parallel codepath, bypassed the producer table) | Replaced by **typed macro-edges** that live inside the producer table and carry typed `MicroOp` lists — see `[FRAG-PRINCIPLE]` rule 1. |
-| `AsmFragmentTemplateSynthesisRule*` regex synthesis stack | Not part of the target architecture; deleted in the retirement stages below. |
+| Legacy regex synthesis | Retired. Exact overrides and typed generation select templates. |
 | `MicroOpSequence`, `AsmFragmentSequencePatterns`, `AsmFragmentSequencePlan`, `AsmFragmentGraphDirectGoals`, `AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp` | Folded into `MicroOps` / typed `Addr` / `FragmentGoal`. |
 | All `build*Sequence` helpers (~18 in `AsmFragmentTableGenerator`) | Each pre-baked sequence is now a `ValueSlot` sub-term resolved by A*. |
 | Hardcoded scratch ZP literals (`$ff`, `$fe`, `$fd`) in generation code | Replaced by `MemKey.Scratch(slot)` allocated lazily; addresses materialized post-solve. |
@@ -172,6 +176,23 @@ explainable, and policy-aware**.
 
 ## [FRAG-PRINCIPLE] Four rules — no exceptions
 
+These rules operate within KickC's C indexing contract. Use lean native addressing.
+For each byte-indexed access the caller guarantees that the byte offset plus
+the full extent is at most 256. A three-byte struct has a maximum byte-indexed
+element number of 84. Use a word index before scaling for element 85 and above.
+An effective address may cross a hardware page. Avoid runtime bounds checks
+and address widening solely to handle an out-of-range byte offset. Keep required
+carry propagation for word operations and respect aliasing and register constraints.
+An indexed C object's symbolic byte size is positive. Literal zero transfers need
+no code and a runtime count of zero still skips the transfer.
+See the [indexed copy example](../../design/fragment-generator.html#byte-index-contract).
+
+**Word boundaries.** The programmer keeps source and destination accesses on
+word boundaries. Two words may be the same word or occupy disjoint storage.
+They never share just one byte. A word copy can therefore load and store the
+low byte, then load and store the high byte, even through a pointer. No stack
+save is needed for this case. See the [word copy example](../../design/fragment-generator.html#word-boundaries).
+
 The entire generator follows four rules. Every architectural choice below is
 a direct consequence of one of them.
 
@@ -179,12 +200,9 @@ a direct consequence of one of them.
    `FragmentEdge` carries one MicroOp instruction by default. It must carry a
    **macro-edge** — a fixed typed `MicroOp` list — only when the producer
    that emits it can prove that *every* minimum-cost A* path containing
-   any one of its instructions also contains all of them. The forbidden
-   thing is not multi-instruction edges; the forbidden thing is
-   **string-encoded, parallel-codepath, AST-bypassing templates** of the
-   old `AsmFragmentTemplateSynthesisRule` / `derefMemPreamble` kind. See
-   `[FRAG-PRODUCERS]` for the macro-edge inventory; each entry earns its
-   place by the provable-invariance criterion, not by historical accident.
+   any one of its instructions also contains all of them. Keep instruction
+   sequences typed and preserve the expression tree. See
+   `[FRAG-PRODUCERS]` for the macro-edge inventory.
 
    Macro-edges exist because pure atomic-only enumeration explodes the
    state space on complex fragments (multi-byte ALU, pointer-deref copies,
@@ -584,6 +602,8 @@ building blocks, not generator-level scripted bypasses.
 | Save-restore via ZP scratch | `stx zps; …; ldx zps` (X↔Y, or A spill) | the matching reload is dead code without the matching save | `scratchTransferSequence` |
 | Multi-byte carry-chain ALU step | `lda b+n; adc r+n; sta d+n` | once byte 0 is committed, byte n is forced by carry-chain integrity (one macro per byte beyond the first) | per-byte expansion inside `buildByteAluSequence` |
 | Compare + branch terminator | `cmp r; b{cc,cs,eq,ne}` (signed: `sec; sbc r; bvc/bvs; b{pl,mi}`) | flag-set must immediately precede the branch consuming it | `addUnsignedBranches`, `buildSignedCompareSequence` |
+| Indirect indexed compare (all ops) | `ldy #0; cmp (zp),y; b{cc,cs,eq,ne}` (signed: `ldy #0; sec; sbc (zp),y; bvc !+; eor #$80; !:; bmi/bpl`) | index load + compare + branch are one semantic unit; all four ops (EQ/NEQ/LT/GE) for unsigned and signed | `emitIndirectIndexedCompareBranch` |
+| Nested deref compare via scratch | `ldy ptr; sty scratch; ldy ptr+1; sty scratch+1; ldy #0; cmp (scratch),y; b{cc,cs,eq,ne}` (signed variant uses `sec;sbc;bvc;eor#$80`) | pointer staging preserves A (uses Y for staging); compare uses `(scratch),y` addressing | `emitNestedDerefCompareBranch` |
 | Signed memory-zero compare | `lda m; bmi/bpl/beq/bne` | load sets N+Z flags consumed by the immediately following branch | `emitSignedMemoryZeroCompare` (EQ/NEQ/LT/GE) |
 | Signed memory-vs-memory compare | `lda m1; sec; sbc m2; bvc !+; eor #$80; !:; bmi/bpl` (LT/GE) or `lda m1; cmp m2; beq/bne` (EQ/NEQ) | load+compare flags consumed by the immediately following branch | `emitSignedDirectMemoryCompare` |
 | Memcpy loop | `lda s; sta d; lda s+1; sta d+1; lda p; sta p2; lda p+1; sta p2+1; ldx n; ldy #0; !: lda (p2),y; sta (d),y; iny; dex; bne !-` | pointer staging + copy loop are one semantic unit; individual ops are dead without the complete sequence | `addCopiedMemoryMacroEdge` |
@@ -622,101 +642,62 @@ Every deleted helper maps onto either a producer entry or a macro-edge
 
 ---
 
-## [FRAG-MICROOP] MicroOp — one atomic CPU instruction
+## [FRAG-MICROOP] Instructions, cost and effects
 
-`MicroOp` is a sealed interface. Each variant represents exactly one CPU
-instruction after `CpuTarget.lower()`. **No raw `String` operands. No
-register names hardcoded into type names. No "primitive vs wide" split.**
+A `ValueSlot` describes the desired result. A producer offers one or more
+`FragmentEdge` candidates carrying typed `MicroOps`. The solver ranks legal
+candidates by bytes, then estimated cycles, with stable insertion order
+breaking ties. A multi-instruction producer pays for every instruction.
 
-### Load / Store
+### Native instructions and expansions
 
-```
-Load(RegisterId reg, Addr src, int byteWidth)
-Store(RegisterId reg, Addr dst, int byteWidth)
-StoreZero(Addr dst, int byteWidth)
-```
+`MicroOp.opcode(cpu)` selects a native opcode from the target CPU table.
+`MicroOp.info(cpu)` and the renderer use this same selection. If no native
+opcode exists, the shared expansion describes the two instructions needed
+for a register push, pull or store of zero. For example, 6502 `Push(X)`
+expands to `TXA` followed by `PHA`. Its cost includes both instructions
+and its effects include A, N, Z and the stack pointer. On the 65C02 the
+same request uses `PHX`. On CPUs with a Z register, `STZ` stores Z.
 
-### ALU (A ← A op src)
+`MicroOps.tryOf(cpu, ...)` rejects an unsupported candidate and returns
+null. `MicroOps.of(cpu, ...)` throws for an unsupported instruction.
+`FragmentEdge` accepts only sequences with cost metadata. Labels cost
+nothing, inline data contributes one byte, and tags preserve the underlying
+instruction effects. Scratch addresses remain symbolic until the selected
+solution is rendered with a per-call `ScratchLayout`. Immediate expressions
+and labels can still contain assembler text.
 
-```
-Adc(Addr src, int byteWidth)
-Sbc(Addr src, int byteWidth)
-And(Addr src, int byteWidth)
-Ora(Addr src, int byteWidth)
-Eor(Addr src, int byteWidth)
-```
+### CPU-dependent producers
 
-### Shift / Rotate
+| Candidate | Required behavior |
+|---|---|
+| `AXS #0` | X receives A AND X. A and scratch remain unchanged. Carry is set. |
+| `SAX addr` | Store A AND X without changing either register or the flags. The HuC6280 register swap is a different instruction. |
+| `LAX addr` | Load both A and X. The unstable immediate form is excluded. |
+| `TSB` and `TRB` | Update the selected memory bits. A complemented AND mask uses `EOR #$ff` before `TRB`. Flag effects depend on the target. |
+| `INW` and `DEW` | Update a zero-page word on the 65CE02 and 45GS02. |
 
-```
-Asl(Addr target, int byteWidth)
-Lsr(Addr target, int byteWidth)
-Rol(Addr target, int byteWidth)
-Ror(Addr target, int byteWidth)
-```
+`FragmentGraphPolicy.preserving(CpuClobber)` rejects a candidate if any
+written register or flag intersects the protected mask. Ordinary byte
+producers can replay their instructions through `FragmentTransitions`.
+Control-flow producers explicitly describe the result at the join and
+invalidate tracked values using the sequence clobbers. The graph tracks
+carry across edges. For other flags, keep the producing instruction and
+consumer together in one edge.
 
-`target = Reg(A)` ⇒ accumulator form.
+### Comparison and shift alternatives
 
-### Inc / Dec
+Unsigned byte comparisons can materialize carry with `LDA #0` and
+`ROL`, followed by `EOR #1` for less-than. Direct equality to zero can
+OR the bytes together. A signed test against zero only needs the sign byte.
+These direct operands assume ordinary RAM. The signature has no volatility
+metadata. Indirect reads keep the original schedule.
 
-```
-Inc(Addr target, int byteWidth)
-Dec(Addr target, int byteWidth)
-```
-
-`target = Reg(X)` ⇒ `inx/dex`; `Reg(Y)` ⇒ `iny/dey`; `Reg(A)` ⇒
-`clc; adc #1` carry pair.
-
-### Compare
-
-```
-Cmp(RegisterId reg, Addr src, int byteWidth)
-```
-
-### Transfer / Stack / Flags
-
-```
-Transfer(RegisterId src, RegisterId dst)
-Push(RegisterId reg)   Pull(RegisterId reg)   PushFlags()   PullFlags()
-Clc()  Sec()  Cld()  Sed()  Cli()  Sei()  Clv()
-```
-
-### Control flow
-
-```
-Branch(BranchCond cond, LabelRef label)
-Label(LabelRef label)
-```
-
-### Escape hatch
-
-```
-RawAsm(String asm)
-```
-
-`RawAsm` is a legacy escape hatch slated for deletion. It is not part of the
-target architecture, and no new code may depend on it. **No graph edge may ever
-carry a `RawAsm`.** Both `FragmentEdge` and
-`ByteAssignGraphEdge` enforce this structurally:
-
-- The only ways to build a `FragmentEdge` are
-  `new FragmentEdge(pre, trans, MicroOps)` and
-  `new FragmentEdge(pre, trans, MicroOp, Cpu65xx)` — both require a
-  cost-bearing `MicroOps`, and cost is derived from each op's
-  `MicroOp.info(cpu)`. `RawAsm.info(cpu)` returns `null`, so a `RawAsm`
-  cannot be added to a `MicroOps.builder(cpu)` / `MicroOps.of(cpu, …)` —
-  the builder throws `IllegalArgumentException`.
-- The legacy `FragmentEdge(pre, trans, List<MicroOp>, bytes, cycles, clobber)`
-  constructor and the `MicroOps.ofExplicit(…)` escape hatch have been
-  **removed**. To flatten a solver path of cost-bearing edge payloads,
-  use `MicroOps.concat(Iterable<MicroOps>)` — it sums already-known costs
-  without per-op CPU lookup.
-- All scratch in the graph layer goes through `ZpScratch(slot)` — never a
-  hardcoded ZP literal (`$ff`, `$fe`, `$fd`).
-
-Z/B register paths (extended MEGA65 / CSG 4510 registers) use typed
-`MicroOp.Load(Z, …)`, `MicroOp.Store(Z, …)`, `MicroOp.Transfer(A, Z)`,
-etc., resolved on the active CPU just like A/X/Y.
+For constant shifts by 5 to 7, the solver can displace the value by a byte
+and propagate carry back in the opposite direction. The producer preserves
+the discarded bits needed by later steps. It can reuse a high destination
+byte for unsigned widening. The conventional sequence remains available
+when the alternate path would clobber a protected register.
 
 ---
 
@@ -855,17 +836,32 @@ prefers cheaper ones.
 
 ## [FRAG-CACHE] Caching
 
-```
-Result cache:  (signature, cpu, policy)  →  AsmFragmentTemplate
-```
+`AsmFragmentTemplateSynthesizer` owns the in-memory cache for one CPU and
+platform. Exact overrides take precedence. The generated-template key includes
+the signature, expression shape, proven address facts, consumer preference
+and registers to preserve. A rendered name can omit binary grouping.
+Constant variation retries preserve the typed tree. Bindings, programs
+and scopes belong to individual instances. Failed searches remain eligible
+for retry.
 
-```java
-record CacheKey(String signature, CpuTarget cpu, FragmentGraphPolicy policy) {}
-```
+Signature-only queries cache a single successful result per name, including
+whether the template came from an override. Bound requests use the full key.
+The compiler does not persist templates or retain global usage counters.
 
-There is no separate "graph cache" stage; the producer table is purely
-functional and rebuilt per solve. Caching one solved template per
-`(signature, cpu, policy)` covers the vast majority of repeated work.
+Each A* search can expand up to 20,000 states by default. Checking a queued
+goal and discarding stale entries do not consume expansions. JVM startup,
+system load and tracing affect recorded duration only. If another expansion
+is needed, `SolveStats.budgetExhausted()` marks the search as incomplete.
+The compiler tries remaining signature variations and reports the expansion
+limit if none succeeds. Register allocation cannot cache this as a missing
+fragment. An optional register-preserving search can still fall back to the
+ordinary template.
+
+The facade uses the default search policy and scratch layout. Explicit
+policy solves bypass the template cache. Verbose A* tracing and edge-origin
+capture force a fresh solve with detailed diagnostics. Ordinary solves keep
+summary counters and skip construction of diagnostic edge keys. A cache
+hit clears previous search diagnostics.
 
 ---
 
@@ -901,56 +897,12 @@ more constraint in the producer rules.
 
 ## [FRAG-VALIDATION] Test strategy
 
-### Per-test verbose output (mandatory)
+### Corpus diagnostics
 
-**Every test case in the generation test suite emits, on success,
-a three-part verbose record to the test log:**
-
-1. **Signature string** — the exact input the generator was asked to
-   produce, e.g. `vbuaa=vbuxx_plus_vbuyy`.
-2. **Resulting assembler** — the lowered `AsmFragmentTemplate` body, exactly
-   as it would appear in the compiled output, with `ZpScratch(slot)`
-   already resolved to concrete ZP addresses.
-3. **Mermaid graph** — a `mermaid` code block visualising the winning
-   `FragmentSolution`. Nodes are `MachineState` snapshots along the path;
-   edges are `FragmentEdge`s labelled with their `MicroOp` (primitive) or
-   bracketed `MicroOp` list (macro-edge), plus their `bytes`/`cycles`
-   cost. The graph is the full path from start state to goal-satisfying
-   state, not the entire explored frontier — that keeps it readable while
-   still showing exactly which macro-edges and which primitives composed
-   the solution.
-
-Example skeleton (one test record):
-
-```
-=== TEST: vbuaa=vbuxx_plus_vbuyy ===
-signature: vbuaa=vbuxx_plus_vbuyy
-asm:
-    txa
-    sty $fc
-    clc
-    adc $fc
-mermaid:
-```mermaid
-flowchart LR
-    S0["A=?, X=xval, Y=yval, C=?"] --"Transfer(X→A) [1B/2cy]"--> S1
-    S1["A=xval, X=xval, Y=yval"]   --"Store(Y, ZpScratch(s0)) [2B/3cy]"--> S2
-    S2["A=xval, …, mem[s0]=yval"]  --"⟨Clc; Adc(ZpScratch(s0))⟩ [3B/5cy] (macro: carry-paired ALU)"--> S3
-    S3["A=Result(PLUS,xval,yval)"]
-```
-=== END ===
-```
-
-The Mermaid output makes design regressions visible at a glance: a
-suddenly longer path, a macro-edge that no longer fires, or a producer
-that picked an unexpected route all show up in diff against the
-checked-in test-record snapshot.
-
-**Implementation:** `SynthesisGraphMermaidExporter` (existing class)
-emits the graph; tests that use the generator pass through a small helper
-(`AsmFragmentTestRecord.write(signature, solution, layout, lowered)`) so
-that the three-part record format is consistent across every test
-class.
+`TestHandCodedCorpusReproduction` writes a summary and individual case
+reports under `src/test/.target`. The text reports include the signature,
+generated assembly, search statistics and the edges considered and chosen
+when available.
 
 ### Test classes
 
@@ -1168,6 +1120,8 @@ removing whole categories of compatibility behavior from the active backend.
 | Producer / macro-edge | signed memory-zero compare | `lda m; bmi/bpl/beq/bne` — all four ops (EQ/NEQ/LT/GE) for signed byte vs zero. |
 | Producer / macro-edge | signed memory-vs-memory compare | `lda m1; sec; sbc m2; bvc !+; eor #$80; bmi/bpl` (LT/GE) or `lda m1; cmp m2; beq/bne` (EQ/NEQ). |
 | Producer / macro-edge | memcpy loop | Stage both pointers into scratch, `ldx n; ldy #0; !: lda(src),y; sta(dst),y; iny; dex; bne !-`. |
+| Producer / macro-edge | indirect indexed compare (all ops) | `ldy #0; cmp (zp),y` (unsigned) or `sec;sbc (zp),y;bvc;eor#$80` (signed LT/GE) — all four ops for `(zp),y` right operand. |
+| Producer / macro-edge | nested deref compare via scratch | Y-based pointer staging preserves A; `cmp (scratch),y` or signed variant; covers `CompareResult(op, aval, IndexedLoad(WordValue(...), Const(0)))`. |
 | Demand-gating (`ProducerKind`) | `WORD_VALUE`, `BYTE_OF`, `STORED_INDEXED`, `STORED_INDEXED_WIDE`, `COPIED_MEMORY` | Demand-analysis entries in `collectRequests` for conditional edge emission. |
 | Machine (`MicroOp`) | `Load/Store(A, ...)`, `LoadImm(Y,k)`, `IncReg(Y)`, `BuildZpPtrFromMem` | Canonical 6502 instruction motifs reused across many shapes. |
 
@@ -1224,6 +1178,19 @@ lowering API.
   **ProducerKind demand-gating entries added:** `WORD_VALUE`, `BYTE_OF`,
   `STORED_INDEXED`, `STORED_INDEXED_WIDE`, `COPIED_MEMORY` in
   `ValueProducerTable.ProducerKind` with classification in `collectRequests`.
+  **Indirect indexed compare extended to all ops:** `emitIndirectIndexedCompareBranch`
+  now handles EQ/NEQ/LT/GE for both unsigned and signed comparisons against
+  `(zp),y`. Unsigned uses `cmp (zp),y + branch`; signed LT/GE uses
+  `sec; sbc (zp),y; bvc !+; eor #$80; !:; bmi/bpl`.
+  **Nested deref compare implemented:** `emitNestedDerefCompareBranch` stages
+  a nested pointer (q-pointer or z-pointer `WordValue`) into scratch using
+  Y-based staging (preserving A), then compares via `cmp (scratch),y` or the
+  signed `sec;sbc;bvc;eor#$80` pattern. Covers `CompareResult(op, aval,
+  IndexedLoad(WordValue(...), Const(0)))` — the "compare on nested deref" gap.
+  **Remaining P3 nesting notes:** ALU on wide indexed load byte extraction
+  (`Result(op, ByteOf(IndexedLoad(...), n), ...)`) is rare in practice and
+  covered by legacy fallback. Store of complex ALU to deref works for ≤2
+  scratch slots; higher scratch pressure is an inherent 6502 register limit.
 - **8d / indexed-deref migration.** Move
   `AsmFragmentIndexedDerefAssignmentGenerator`,
   `AsmFragmentIndexedDerefCopyGenerator`,
@@ -1249,24 +1216,9 @@ standard `FragmentSolution` → `AsmFragmentTemplate` API.
 
 ### Stage 9 — Retire the legacy regex synthesis stack
 
-**Goal:** delete the parallel template-synthesis codepath entirely.
-
-**Status:** Open.
-
-**Now:** the synthesizer façade stays, but the regex/template backend must be
-deleted.
-
-**Next:**
-
-- delete `AsmFragmentTemplateSynthesisRule`,
-  `AsmFragmentTemplateSynthesisRuleRegex`,
-  `AsmFragmentTemplateSynthesisRuleManager`, and
-  `AsmFragmentTemplateSynthesisRuleRegexManager`
-- remove their wiring from `AsmFragmentTemplateSynthesizer` while keeping the
-  public façade, parse step, and cache boundary
-
-**Exit criterion:** zero references to the regex/template synthesis classes;
-full build + `mvn test` green.
+**Status** — Implemented. The typed generator and exact overrides supply
+templates. Signature queries expose the selected result directly. The old
+synthesis graph, usage counters and disk cache have been removed.
 
 ### Stage 10 — Obsolete-type sweep
 
@@ -1290,27 +1242,10 @@ full build + `mvn test` green.
 **Exit criterion:** `git grep` for each deleted symbol returns zero matches;
 build green.
 
-### Stage 11 — Per-test verbose Mermaid output
+### Stage 11 — Corpus diagnostics
 
-**Goal:** make every generation test emit the three-part
-`signature + asm + mermaid` record described in `[FRAG-VALIDATION]`.
-
-**Status:** Open.
-
-**Now:** passing generation tests should emit a common
-`signature + asm + mermaid` record.
-
-**Next:**
-
-- implement `AsmFragmentTestRecord.write(signature, solution, layout, lowered)`
-- extend `SynthesisGraphMermaidExporter` to render the winning
-  `FragmentSolution` path
-- wire `TestFragments`, `TestFragmentAStarSolver`, `TestValueProducerTable`,
-  `TestMacroEdges`, `TestDominancePruning`, and `TestAnySignatureProperty` to
-  emit records on every successful solve
-
-**Exit criterion:** every passing test produces a record; CI collects them as
-build artefacts.
+Text reports retain the assembly and A* diagnostics described in
+`[FRAG-VALIDATION]`. The diagram exporter has been retired.
 
 ### Stage 12 — Hand-coded corpus subsumption (drives `[FRAG-COMPLETENESS]`)
 

@@ -11,10 +11,10 @@ package dk.camelot64.kickc.fragment.microop;
  * See [FRAG-MICROOP-IR] for addressing-mode notation.
  */
 public sealed interface Addr
-        permits Addr.Abs, Addr.AbsOff,
+        permits Addr.Abs, Addr.AbsOff, Addr.Fixed, Addr.Symbol,
                 Addr.Zp, Addr.ZpOff,
                 Addr.ImmStr, Addr.ImmInt,
-                Addr.AbsIdxX, Addr.AbsIdxY,
+                Addr.AbsIdxX, Addr.AbsIdxY, Addr.StackPageX,
                 Addr.AbsIdxXOff, Addr.AbsIdxYOff,
                 Addr.ZpIndY, Addr.ZpIndIdx, Addr.ZpInd,
                 Addr.ZpScratch, Addr.ZpScratchOff, Addr.ZpScratchIndIdx,
@@ -26,6 +26,16 @@ public sealed interface Addr
 
     /** Absolute memory address via binding — emits <code>{binding}</code>. */
     record Abs(String binding) implements Addr {}
+
+    /** A machine address supplied by the target ABI. */
+    record Fixed(int address) implements Addr {
+        public Fixed {
+            if (address < 0 || address > 0xffff) throw new IllegalArgumentException("Invalid address " + address);
+        }
+    }
+
+    /** A target ABI symbol resolved by the assembler. */
+    record Symbol(String name) implements Addr {}
 
     /** Absolute memory address at byte offset — emits <code>{binding}+N</code>. */
     record AbsOff(String binding, int offset) implements Addr {}
@@ -51,6 +61,9 @@ public sealed interface Addr
 
     /** Absolute indexed by X — emits <code>{binding},x</code>. */
     record AbsIdxX(String binding) implements Addr {}
+
+    /** Absolute indexed access to the 6502 hardware stack at $0100+X. */
+    record StackPageX() implements Addr {}
 
     /** Absolute indexed by Y — emits <code>{binding},y</code>. */
     record AbsIdxY(String binding) implements Addr {}

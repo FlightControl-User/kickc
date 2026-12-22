@@ -26,7 +26,7 @@ public enum BranchCond {
     MINUS,
     /** N=0 — {@code bpl} (positive / clear) */
     PLUS,
-    /** Unconditional — {@code jmp} */
+    /** Unconditional jump. Local labels can use BRA on CPUs supporting it. */
     JUMP
 }
 

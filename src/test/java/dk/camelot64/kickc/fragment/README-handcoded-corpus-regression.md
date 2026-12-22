@@ -13,7 +13,6 @@ fragment signature is logged as its own test case in the IDE test tree.
 - Runs table/A* generation.
 - Compares generated ASM to on-disk ASM.
 - Writes ASCII-only timestamped reports under `src/test/.target/`.
-- Writes Mermaid (Option A: winning path only) for every case.
 - Groups dynamic tests by fragment directory / CPU subtree.
 
 ## Pass/fail policy
@@ -44,11 +43,11 @@ Each detailed case log records this explicit procedure:
 - `summary.md` - compact totals and one-line status per signature.
 - `cases/*.md` - detailed per-signature record, including:
   - procedure block
-  - considered micro-op list (derived from A* trace edge emissions)
-  - chosen micro-op list (winning path)
+  - numbered fragment edges considered by A*
+  - chosen edges in execution order
+  - edge relevance
   - solver stats
   - ASM reference/generated blocks
-  - Mermaid block
   - raw solver trace block
 
 ## Run

@@ -6,17 +6,8 @@ import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.cpufamily6502.CpuOpcode;
 
 /**
- * A single semantic step in a micro-op IR sequence.
- * <p>
- * All subtypes are sealed records grouped by operation class. Micro-ops model
- * <em>what</em> the fragment generator wants to do; {@link CpuTarget} lowering
- * decides <em>how</em> a specific CPU expresses it.
- * <p>
- * Composite macro-ops ({@link IncWide}, {@link DecWide}, etc.) represent common
- * N-byte idioms; each {@link CpuTarget} implementation is responsible for
- * expanding them into primitive micro-ops (or native wide instructions where available).
- * <p>
- * See [FRAG-MICROOP-IR] for the full vocabulary and rationale.
+ * Typed fragment instruction. The graph and the renderer use the same opcode
+ * lookup and, where required, the same expansion into native instructions.
  */
 public sealed interface MicroOp
         permits
@@ -24,132 +15,119 @@ public sealed interface MicroOp
         MicroOp.Load, MicroOp.LoadImm, MicroOp.Store, MicroOp.StoreZero,
         // ALU (accumulator-targeted)
         MicroOp.Adc, MicroOp.Sbc, MicroOp.And, MicroOp.Ora, MicroOp.Eor,
+        MicroOp.Tsb, MicroOp.Trb, MicroOp.Neg,
         // Shifts / rotates
-        MicroOp.Asl, MicroOp.Lsr, MicroOp.Rol, MicroOp.Ror,
+        MicroOp.Asl, MicroOp.Lsr, MicroOp.Asr, MicroOp.Rol, MicroOp.Ror, MicroOp.Asw, MicroOp.Row,
+        // 45GS02 quad instructions
+        MicroOp.QOp,
         // Register transfer
-        MicroOp.Transfer,
+        MicroOp.Transfer, MicroOp.Tsx, MicroOp.Txs, MicroOp.Clear, MicroOp.Swap,
         // Stack
         MicroOp.Push, MicroOp.Pull, MicroOp.PushFlags, MicroOp.PullFlags,
         // Flag-only ops
         MicroOp.Clc, MicroOp.Sec, MicroOp.Cld, MicroOp.Sed,
-        MicroOp.Cli, MicroOp.Sei, MicroOp.Clv,
+        MicroOp.Cli, MicroOp.Sei, MicroOp.Clv, MicroOp.Cle, MicroOp.See,
         // Compare
         MicroOp.Cmp,
         // Branches and labels
-        MicroOp.Branch, MicroOp.Label,
+        MicroOp.Branch, MicroOp.Label, MicroOp.Jsr, MicroOp.Jump, MicroOp.Rti,
+        MicroOp.Tagged, MicroOp.DataByte,
         // Inc / Dec (register, memory, or accumulator)
         MicroOp.Inc, MicroOp.Dec, MicroOp.IncReg, MicroOp.DecReg,
-        // Raw ASM escape hatch
-        MicroOp.RawAsm,
-        // Composite / wide macro-ops
-        MicroOp.IncWide, MicroOp.DecWide,
-        MicroOp.LoadWide, MicroOp.StoreWide,
-        MicroOp.AddWide, MicroOp.SubWide,
-        MicroOp.ShlWide, MicroOp.ShrWide,
-        MicroOp.ZeroFillRun,
-        MicroOp.BuildZpPtrFromMem {
+        MicroOp.Inw, MicroOp.Dew,
+        // Stable undocumented MOS 6502 instructions
+        MicroOp.Axs, MicroOp.Lax, MicroOp.Sax, MicroOp.Anc {
 
-    /**
-     * CPU-resolved cost metadata: byte size, cycle count, and register-clobber mask.
-     * Returned by {@link #info(Cpu65xx)} as a CPU-abstract alternative to {@link CpuOpcode}.
-     */
-    record OpcodeInfo(int bytes, double cycles, CpuClobber clobber) {}
-
-    /**
-     * Resolve cost metadata for this micro-op on the given CPU.
-     *
-     * <p>Returns {@code null} when this op has no 1:1 native opcode on the target CPU
-     * (e.g. composite/virtual ops such as {@link RawAsm}, wide macros).
-     * This is the CPU-abstract entry point; callers that only need bytes/cycles/clobber
-     * should prefer this over {@link #opcode(Cpu65xx)}.
-     */
-    default OpcodeInfo info(Cpu65xx cpu) {
-        if (this instanceof Push push) {
-            RegisterId reg = push.reg();
-            if (reg == RegisterId.A) {
-                CpuOpcode pha = cpu.getOpcode("pha", CpuAddressingMode.NON, false);
-                return pha == null ? null : new OpcodeInfo(pha.getBytes(), pha.getCycles(), pha.getClobber());
-            }
-            String nativeMnemonic = pushMnemonic(reg);
-            if (nativeMnemonic != null) {
-                CpuOpcode nativePush = cpu.getOpcode(nativeMnemonic, CpuAddressingMode.NON, false);
-                if (nativePush != null) return new OpcodeInfo(nativePush.getBytes(), nativePush.getCycles(), nativePush.getClobber());
-            }
-            String transferMnemonic = transferMnemonic(reg, RegisterId.A);
-            CpuOpcode transfer = transferMnemonic == null ? null : cpu.getOpcode(transferMnemonic, CpuAddressingMode.NON, false);
-            CpuOpcode pha = cpu.getOpcode("pha", CpuAddressingMode.NON, false);
-            if (transfer != null && pha != null) {
-                return new OpcodeInfo(
-                        transfer.getBytes() + pha.getBytes(),
-                        transfer.getCycles() + pha.getCycles(),
-                        new CpuClobber(transfer.getClobber(), pha.getClobber()));
-            }
-            return null;
+    /** Size, estimated cycle count and clobbers of the emitted instructions. */
+    record OpcodeInfo(int bytes, double cycles, CpuClobber clobber) {
+        static OpcodeInfo of(CpuOpcode op) {
+            return new OpcodeInfo(op.getBytes(), op.getCycles(), op.getClobber());
         }
-        if (this instanceof Pull pull) {
-            RegisterId reg = pull.reg();
-            if (reg == RegisterId.A) {
-                CpuOpcode pla = cpu.getOpcode("pla", CpuAddressingMode.NON, false);
-                return pla == null ? null : new OpcodeInfo(pla.getBytes(), pla.getCycles(), pla.getClobber());
-            }
-            String nativeMnemonic = pullMnemonic(reg);
-            if (nativeMnemonic != null) {
-                CpuOpcode nativePull = cpu.getOpcode(nativeMnemonic, CpuAddressingMode.NON, false);
-                if (nativePull != null) return new OpcodeInfo(nativePull.getBytes(), nativePull.getCycles(), nativePull.getClobber());
-            }
-            CpuOpcode pla = cpu.getOpcode("pla", CpuAddressingMode.NON, false);
-            String transferMnemonic = transferMnemonic(RegisterId.A, reg);
-            CpuOpcode transfer = transferMnemonic == null ? null : cpu.getOpcode(transferMnemonic, CpuAddressingMode.NON, false);
-            if (pla != null && transfer != null) {
-                return new OpcodeInfo(
-                        pla.getBytes() + transfer.getBytes(),
-                        pla.getCycles() + transfer.getCycles(),
-                        new CpuClobber(pla.getClobber(), transfer.getClobber()));
-            }
-            return null;
-        }
-        if (this instanceof PushFlags) {
-            CpuOpcode php = cpu.getOpcode("php", CpuAddressingMode.NON, false);
-            return php == null ? null : new OpcodeInfo(php.getBytes(), php.getCycles(), php.getClobber());
-        }
-        if (this instanceof PullFlags) {
-            CpuOpcode plp = cpu.getOpcode("plp", CpuAddressingMode.NON, false);
-            return plp == null ? null : new OpcodeInfo(plp.getBytes(), plp.getCycles(), plp.getClobber());
-        }
-        if (this instanceof StoreZero sz) {
-            // Prefers stz (WDC65C02 / MEGA65) if available; falls back to lda #0 + sta (NMOS 6502).
-            CpuOpcode stz = opcodeForAddressed(cpu, "stz", sz.addr());
-            if (stz != null) return new OpcodeInfo(stz.getBytes(), stz.getCycles(), stz.getClobber());
-            CpuOpcode ldaImm = cpu.getOpcode("lda", CpuAddressingMode.IMM, false);
-            CpuOpcode sta    = opcodeForAddressed(cpu, "sta", sz.addr());
-            if (ldaImm != null && sta != null)
-                return new OpcodeInfo(
-                        ldaImm.getBytes() + sta.getBytes(),
-                        ldaImm.getCycles() + sta.getCycles(),
-                        new CpuClobber(ldaImm.getClobber(), sta.getClobber()));
-            return null;
-        }
-        if (this instanceof Label) {
-            return new OpcodeInfo(0, 0.0, CpuClobber.CLOBBER_NONE);
-        }
-        CpuOpcode op = opcode(cpu);
-        return op == null ? null : new OpcodeInfo(op.getBytes(), op.getCycles(), op.getClobber());
     }
 
-    /**
-     * Resolve this micro-op to the concrete CPU opcode metadata when supported.
-     *
-     * <p>Returns {@code null} for composite/virtual ops that do not map 1:1 to a
-     * concrete instruction (eg. {@link StoreZero}, {@link RawAsm}, wide macros).
-     * Prefer {@link #info(Cpu65xx)} when only bytes/cycles/clobber are needed.
-     */
+    /** The operand, if present. Records with an addr component supply it directly. */
+    default Addr addr() {
+        if (this instanceof Tagged tagged) return tagged.op().addr();
+        if (this instanceof Jump jump) return jump.target();
+        if (this instanceof Jsr call) return call.target();
+        if (this instanceof Asl shift) return shift.target();
+        if (this instanceof Lsr shift) return shift.target();
+        if (this instanceof Rol shift) return shift.target();
+        if (this instanceof Ror shift) return shift.target();
+        if (this instanceof Inc inc) return inc.target();
+        if (this instanceof Dec dec) return dec.target();
+        return null;
+    }
+
+    /** Returns null when this operation cannot be emitted on the specified CPU. */
+    default OpcodeInfo info(Cpu65xx cpu) {
+        if (this instanceof Tagged tagged) return tagged.op().info(cpu);
+        if (this instanceof DataByte) return new OpcodeInfo(1, 0, CpuClobber.CLOBBER_NONE);
+        if (this instanceof Label) return new OpcodeInfo(0, 0, CpuClobber.CLOBBER_NONE);
+        CpuOpcode nativeOp = opcode(cpu);
+        if (nativeOp != null) return OpcodeInfo.of(nativeOp);
+        Expansion expansion = fallback();
+        return expansion == null ? null : expansion.info(cpu);
+    }
+
+    /** A two-instruction alternative when no single native instruction is available. */
+    record Expansion(MicroOp first, MicroOp second) {
+        OpcodeInfo info(Cpu65xx cpu) {
+            CpuOpcode a = first.opcode(cpu);
+            CpuOpcode b = second.opcode(cpu);
+            if (a == null || b == null) return null;
+            return new OpcodeInfo(a.getBytes() + b.getBytes(), a.getCycles() + b.getCycles(),
+                    new CpuClobber(a.getClobber(), b.getClobber()));
+        }
+    }
+
+    default Expansion fallback() {
+        if (this instanceof Push p && p.reg() != RegisterId.A)
+            return new Expansion(new Transfer(p.reg(), RegisterId.A), new Push(RegisterId.A));
+        if (this instanceof Pull p && p.reg() != RegisterId.A)
+            return new Expansion(new Pull(RegisterId.A), new Transfer(RegisterId.A, p.reg()));
+        if (this instanceof StoreZero zero)
+            return new Expansion(new LoadImm(RegisterId.A, "#0"), new Store(RegisterId.A, zero.addr()));
+        return null;
+    }
+
+    /** Returns the native opcode, or null when no single instruction represents this operation. */
     default CpuOpcode opcode(Cpu65xx cpu) {
+        if (this instanceof Tagged tagged) return tagged.op().opcode(cpu);
+        if (this instanceof Jsr call)
+            return plainAddress(call.target()) ? cpu.getOpcode("jsr", CpuAddressingMode.ABS, false) : null;
+        if (this instanceof Jump jump) {
+            if (!plainAddress(jump.target())) return null;
+            return cpu.getOpcode("jmp", jump.indirect() ? CpuAddressingMode.IND : CpuAddressingMode.ABS, false);
+        }
+        if (this instanceof Rti) return cpu.getOpcode("rti", CpuAddressingMode.NON, false);
         if (this instanceof Load load)
             return opcodeForAddressed(cpu, loadMnemonic(load.reg()), load.addr());
-        if (this instanceof LoadImm loadImm)
-            return cpu.getOpcode(loadMnemonic(loadImm.reg()), CpuAddressingMode.IMM, false);
-        if (this instanceof Store store)
+        if (this instanceof LoadImm loadImm) {
+            String mnemonic = loadMnemonic(loadImm.reg());
+            return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.IMM, false);
+        }
+        // On 65CE02 and its descendants STZ writes Z, not a constant.
+        if (this instanceof Store store) {
+            if (store.reg() == RegisterId.Z && !cpu.hasRegisterZ()) return null;
             return opcodeForAddressed(cpu, storeMnemonic(store.reg()), store.addr());
+        }
+        if (this instanceof StoreZero zero)
+            return cpu.hasRegisterZ() ? null : opcodeForAddressed(cpu, "stz", zero.addr());
+        if (this instanceof Axs axs) return opcodeForAddressed(cpu, "axs", axs.addr());
+        if (this instanceof Anc anc) return opcodeForAddressed(cpu, "anc", anc.addr());
+        if (this instanceof Neg) return cpu.getOpcode("neg", CpuAddressingMode.NON, false);
+        if (this instanceof Asr) return cpu.getOpcode("asr", CpuAddressingMode.NON, false);
+        // The implied HuC6280 SAX is a Swap, distinct from the addressed NMOS store.
+        if (this instanceof Sax sax)
+            return sax.addr() instanceof Addr.Acc ? null : opcodeForAddressed(cpu, "sax", sax.addr());
+        if (this instanceof Lax lax) {
+            // The immediate form is unstable on real NMOS chips.
+            if (lax.addr() instanceof Addr.ImmInt || lax.addr() instanceof Addr.ImmStr) return null;
+            return opcodeForAddressed(cpu, "lax", lax.addr());
+        }
+        if (this instanceof Tsb tsb) return opcodeForAddressed(cpu, "tsb", tsb.addr());
+        if (this instanceof Trb trb) return opcodeForAddressed(cpu, "trb", trb.addr());
         if (this instanceof Adc adc)
             return opcodeForAddressed(cpu, "adc", adc.addr());
         if (this instanceof Sbc sbc)
@@ -168,11 +146,42 @@ public sealed interface MicroOp
             return opcodeForAddressed(cpu, "rol", rol.target());
         if (this instanceof Ror ror)
             return opcodeForAddressed(cpu, "ror", ror.target());
+        if (this instanceof Asw || this instanceof Row) {
+            // These have only an absolute encoding, even for an address below $100.
+            if (!plainAddress(addr()) || !fitsStorage(addr(), 2)) return null;
+            return cpu.getOpcode(this instanceof Asw ? "asw" : "row", CpuAddressingMode.ABS, false);
+        }
+        if (this instanceof QOp q) {
+            if (!fitsStorage(q.addr(), 4)) return null;
+            return opcodeForAddressed(cpu, q.instruction().mnemonic, q.addr());
+        }
         if (this instanceof Cmp cmp)
             return opcodeForAddressed(cpu, cmpMnemonic(cmp.reg()), cmp.addr());
         if (this instanceof Branch branch) {
+            // Only fragment-local labels are in short-branch range by construction.
+            if (branch.cond() == BranchCond.JUMP && branch.label().startsWith("!")) {
+                CpuOpcode bra = cpu.getOpcode("bra", CpuAddressingMode.REL, false);
+                if (bra != null) return bra;
+            }
             CpuAddressingMode mode = branch.cond() == BranchCond.JUMP ? CpuAddressingMode.ABS : CpuAddressingMode.REL;
             return cpu.getOpcode(branchMnemonic(branch.cond()), mode, false);
+        }
+        if (this instanceof Tsx) return cpu.getOpcode("tsx", CpuAddressingMode.NON, false);
+        if (this instanceof Txs) return cpu.getOpcode("txs", CpuAddressingMode.NON, false);
+        if (this instanceof Clear clear) {
+            String mnemonic = switch (clear.reg()) {
+                case A -> "cla";
+                case X -> "clx";
+                case Y -> "cly";
+                default -> null;
+            };
+            return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
+        }
+        if (this instanceof Swap swap) {
+            String mnemonic = swap.pair(RegisterId.A, RegisterId.X) ? "sax"
+                    : swap.pair(RegisterId.A, RegisterId.Y) ? "say"
+                    : swap.pair(RegisterId.X, RegisterId.Y) ? "sxy" : null;
+            return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
         }
         if (this instanceof Transfer t) {
             String mnemonic = transferMnemonic(t.src(), t.dst());
@@ -194,6 +203,13 @@ public sealed interface MicroOp
             return cpu.getOpcode("clc", CpuAddressingMode.NON, false);
         if (this instanceof Sec)
             return cpu.getOpcode("sec", CpuAddressingMode.NON, false);
+        if (this instanceof Cld) return cpu.getOpcode("cld", CpuAddressingMode.NON, false);
+        if (this instanceof Sed) return cpu.getOpcode("sed", CpuAddressingMode.NON, false);
+        if (this instanceof Cli) return cpu.getOpcode("cli", CpuAddressingMode.NON, false);
+        if (this instanceof Sei) return cpu.getOpcode("sei", CpuAddressingMode.NON, false);
+        if (this instanceof Cle) return cpu.getOpcode("cle", CpuAddressingMode.NON, false);
+        if (this instanceof See) return cpu.getOpcode("see", CpuAddressingMode.NON, false);
+        if (this instanceof Clv) return cpu.getOpcode("clv", CpuAddressingMode.NON, false);
         if (this instanceof IncReg incReg) {
             String mnemonic = switch (incReg.reg()) {
                 case X -> "inx";
@@ -212,19 +228,32 @@ public sealed interface MicroOp
             };
             return mnemonic == null ? null : cpu.getOpcode(mnemonic, CpuAddressingMode.NON, false);
         }
-        // Inc/Dec on absolute/ZP addresses (e.g. "inc {m1}", "dec {z1}").
-        // Accumulator form is WDC65C02-only and returns null on MOS6502.
-        if (this instanceof Inc inc) {
-            if (inc.target() instanceof Addr.Acc)
-                return cpu.getOpcode("inc", CpuAddressingMode.NON, false);
-            return opcodeForAddressed(cpu, "inc", inc.target());
-        }
-        if (this instanceof Dec dec) {
-            if (dec.target() instanceof Addr.Acc)
-                return cpu.getOpcode("dec", CpuAddressingMode.NON, false);
-            return opcodeForAddressed(cpu, "dec", dec.target());
+        if (this instanceof Inc inc) return opcodeForAddressed(cpu, "inc", inc.target());
+        if (this instanceof Dec dec) return opcodeForAddressed(cpu, "dec", dec.target());
+        if (this instanceof Inw || this instanceof Dew) {
+            // A word must fit entirely inside its zero-page allocation.
+            Addr operand = addr();
+            if (operand instanceof Addr.Fixed a && a.address() >= 0xff) return null;
+            if (!fitsStorage(operand, 2)) return null;
+            return opcodeForAddressed(cpu, this instanceof Inw ? "inw" : "dew", operand);
         }
         return null;
+    }
+
+    /** A direct wide operand needs the full storage width. An indirect slot holds a pointer. */
+    private static boolean fitsStorage(Addr addr, int bytes) {
+        if (addr instanceof Addr.Fixed fixed) return fixed.address() <= 0x10000 - bytes;
+        if (addr instanceof Addr.ZpScratch a) return a.slot().byteSize() >= bytes;
+        if (addr instanceof Addr.ZpScratchOff a)
+            return a.offset() >= 0 && a.offset() <= a.slot().byteSize() - bytes;
+        if (addr instanceof Addr.ZpScratchIndIdx a) return a.slot().byteSize() >= 2;
+        return true;
+    }
+
+    /** JSR and JMP targets are complete addresses even if the value is below $100. */
+    private static boolean plainAddress(Addr target) {
+        CpuAddressingMode mode = modeFor(target);
+        return mode == CpuAddressingMode.ABS || mode == CpuAddressingMode.ZP;
     }
 
     private static String transferMnemonic(RegisterId src, RegisterId dst) {
@@ -242,36 +271,40 @@ public sealed interface MicroOp
     }
 
     private static String pushMnemonic(RegisterId reg) {
+        if (reg == RegisterId.Z) return "phz";
         if (reg == RegisterId.X) return "phx";
         if (reg == RegisterId.Y) return "phy";
         return null;
     }
 
     private static String pullMnemonic(RegisterId reg) {
+        if (reg == RegisterId.Z) return "plz";
         if (reg == RegisterId.X) return "plx";
         if (reg == RegisterId.Y) return "ply";
         return null;
     }
 
     private static CpuOpcode opcodeForAddressed(Cpu65xx cpu, String mnemonic, Addr addr) {
-        return cpu.getOpcode(mnemonic, modeFor(addr), zpFlagFor(addr));
+        if (mnemonic == null) return null;
+        CpuAddressingMode mode = modeFor(addr);
+        return mode == null ? null : cpu.getOpcode(mnemonic, mode, zpFlagFor(addr));
     }
 
     private static CpuAddressingMode modeFor(Addr addr) {
+        if (addr instanceof Addr.Fixed fixed) return fixed.address() <= 255 ? CpuAddressingMode.ZP : CpuAddressingMode.ABS;
+        if (addr instanceof Addr.Symbol) return CpuAddressingMode.ABS;
         if (addr instanceof Addr.Abs || addr instanceof Addr.AbsOff || addr instanceof Addr.Zp || addr instanceof Addr.ZpOff)
             return CpuAddressingMode.ABS;
         if (addr instanceof Addr.ImmStr || addr instanceof Addr.ImmInt)
             return CpuAddressingMode.IMM;
-        if (addr instanceof Addr.AbsIdxX || addr instanceof Addr.AbsIdxXOff)
+        if (addr instanceof Addr.AbsIdxX || addr instanceof Addr.AbsIdxXOff || addr instanceof Addr.StackPageX)
             return CpuAddressingMode.ABX;
         if (addr instanceof Addr.AbsIdxY || addr instanceof Addr.AbsIdxYOff)
             return CpuAddressingMode.ABY;
         if (addr instanceof Addr.ZpIndY)
             return CpuAddressingMode.IZY;
-        if (addr instanceof Addr.ZpIndIdx idx)
-            return idx.reg() == RegisterId.Z ? CpuAddressingMode.IZZ : CpuAddressingMode.IZY;
-        if (addr instanceof Addr.ZpScratchIndIdx)
-            return CpuAddressingMode.IZY;
+        if (addr instanceof Addr.ZpIndIdx idx) return indirectMode(idx.reg());
+        if (addr instanceof Addr.ZpScratchIndIdx idx) return indirectMode(idx.reg());
         if (addr instanceof Addr.ZpInd)
             return CpuAddressingMode.INZ;
         if (addr instanceof Addr.ZpScratch || addr instanceof Addr.ZpScratchOff)
@@ -279,6 +312,14 @@ public sealed interface MicroOp
         if (addr instanceof Addr.Acc)
             return CpuAddressingMode.NON;
         throw new IllegalArgumentException("Unsupported Addr for opcode lookup: " + addr);
+    }
+
+    private static CpuAddressingMode indirectMode(RegisterId index) {
+        return switch (index) {
+            case Y -> CpuAddressingMode.IZY;
+            case Z -> CpuAddressingMode.IZZ;
+            default -> null;
+        };
     }
 
     private static boolean zpFlagFor(Addr addr) {
@@ -294,7 +335,7 @@ public sealed interface MicroOp
             case X -> "ldx";
             case Y -> "ldy";
             case Z -> "ldz";
-            default -> throw new IllegalArgumentException("Unsupported load register " + reg);
+            default -> null;
         };
     }
 
@@ -303,12 +344,8 @@ public sealed interface MicroOp
             case A -> "sta";
             case X -> "stx";
             case Y -> "sty";
-            // Note: on CSG 4510 / MEGA65 the "stz" mnemonic stores the Z register.
-            // On wdc65c02 the same mnemonic stores the immediate constant zero — that
-            // CPU does not expose the Z register, so {@link MicroOp.Store} with
-            // reg == Z is never constructed there.
             case Z -> "stz";
-            default -> throw new IllegalArgumentException("Unsupported store register " + reg);
+            default -> null;
         };
     }
 
@@ -318,7 +355,7 @@ public sealed interface MicroOp
             case X -> "cpx";
             case Y -> "cpy";
             case Z -> "cpz";
-            default -> throw new IllegalArgumentException("Unsupported compare register " + reg);
+            default -> null;
         };
     }
 
@@ -354,13 +391,26 @@ public sealed interface MicroOp
     /** {@code sta/stx/sty addr} */
     record Store(RegisterId reg, Addr addr) implements MicroOp {}
 
-    /**
-     * Store zero to memory.
-     * On {@code mos6502} lowers to {@code lda #0; sta addr}.
-     * On {@code wdc65c02} lowers to {@code stz addr} (saves 2 bytes).
-     * See [FRAG-MICROOP-PEEPHOLES] wdc65c02 table.
-     */
+    /** Store zero with STZ when available, otherwise load zero into A and store A. */
     record StoreZero(Addr addr) implements MicroOp {}
+
+    /** Set memory bits selected by A and test the original byte against A. */
+    record Tsb(Addr addr) implements MicroOp {}
+
+    /** Clear memory bits selected by A and test the original byte against A. */
+    record Trb(Addr addr) implements MicroOp {}
+
+    /** X receives (A AND X) minus an immediate operand. */
+    record Axs(Addr addr) implements MicroOp {}
+
+    /** NMOS AND immediate, copying the resulting sign bit to carry. */
+    record Anc(Addr addr) implements MicroOp {}
+
+    /** Load A and X from the same memory byte. */
+    record Lax(Addr addr) implements MicroOp {}
+
+    /** Write A AND X to memory. */
+    record Sax(Addr addr) implements MicroOp {}
 
     // =========================================================================
     // ALU operations — always {@code A ← A op addr}
@@ -397,6 +447,25 @@ public sealed interface MicroOp
     /** {@code ror} (accumulator) or {@code ror addr} */
     record Ror(Addr target) implements MicroOp {}
 
+    /** 65CE02 signed accumulator operations. */
+    record Asr() implements MicroOp {}
+    record Neg() implements MicroOp {}
+
+    /** 65CE02 word shifts write the addressed word and update carry, N and Z. */
+    record Asw(Addr addr) implements MicroOp {}
+    record Row(Addr addr) implements MicroOp {}
+
+    /** Native 45GS02 instructions with the Q prefix. */
+    enum QInstruction {
+        LDQ, STQ, ADCQ, SBCQ, ANDQ, ORQ, EORQ, CPQ, BITQ,
+        ASLQ, LSRQ, ASRQ, ROLQ, RORQ, INQ, DEQ;
+
+        private final String mnemonic = name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** Addr.Acc selects the implicit Q register (A, X, Y, Z in low-to-high order). */
+    record QOp(QInstruction instruction, Addr addr) implements MicroOp {}
+
     // =========================================================================
     // Register transfer
     // =========================================================================
@@ -407,6 +476,17 @@ public sealed interface MicroOp
      * (Transfers between X and Y are not available on NMOS 6502.)
      */
     record Transfer(RegisterId src, RegisterId dst) implements MicroOp {}
+
+    /** HuC6280 register clear and exchange preserve flags. */
+    record Clear(RegisterId reg) implements MicroOp {}
+    record Swap(RegisterId first, RegisterId second) implements MicroOp {
+        private boolean pair(RegisterId a, RegisterId b) {
+            return first == a && second == b || first == b && second == a;
+        }
+    }
+
+    record Tsx() implements MicroOp {}
+    record Txs() implements MicroOp {}
 
     // =========================================================================
     // Stack operations
@@ -443,6 +523,8 @@ public sealed interface MicroOp
     record Cli() implements MicroOp {}
     record Sei() implements MicroOp {}
     record Clv() implements MicroOp {}
+    record Cle() implements MicroOp {}
+    record See() implements MicroOp {}
 
     // =========================================================================
     // Compare — sets N/Z/C; does not modify the register
@@ -456,33 +538,46 @@ public sealed interface MicroOp
     // =========================================================================
 
     /** Conditional or unconditional branch/jump. */
-    record Branch(BranchCond cond, String label) implements MicroOp {}
+    record Branch(BranchCond cond, String label, Double fallThroughRate) implements MicroOp {
+        /** General branches have no estimate for the instructions at the fall-through site. */
+        public Branch(BranchCond cond, String label) { this(cond, label, null); }
+
+        public Branch {
+            if (fallThroughRate != null && (!(fallThroughRate >= 0 && fallThroughRate <= 1)
+                    || cond == BranchCond.JUMP || !"!+".equals(label)))
+                throw new IllegalArgumentException("Invalid fall-through rate " + fallThroughRate);
+        }
+
+        /** A local branch around the next straight-line block, ending at an anonymous label. */
+        public static Branch skipNext(BranchCond condition, double fallThroughRate) {
+            return new Branch(condition, "!+", fallThroughRate);
+        }
+    }
 
     /** Emits a label line (e.g. {@code "!e:"} or {@code "!a:"}). */
     record Label(String name) implements MicroOp {}
+
+    /** Calls and non-local jumps always use a complete 16-bit address. */
+    record Jsr(Addr target) implements MicroOp {}
+    record Jump(Addr target, boolean indirect) implements MicroOp {}
+    record Rti() implements MicroOp {}
+
+    /** Compiler tags apply to every physical instruction produced by this operation. */
+    enum Tag { CLOB_NONE, CLOB_A, CLOB_X, CLOB_Y, CLOB_Z, OUTSIDE_FLOW }
+    record Tagged(MicroOp op, Tag tag) implements MicroOp {}
+
+    /** An inline byte following a call to a routine that consumes its arguments from code. */
+    enum Part { BYTE, LOW, HIGH }
+    record DataByte(String binding, Part part) implements MicroOp {}
 
     // =========================================================================
     // Increment / Decrement
     // =========================================================================
 
-    /**
-     * Increment target by 1.
-     * <ul>
-     *   <li>{@code mos6502}: accumulator → {@code clc; adc #1}; mem → {@code inc addr};
-     *       X → {@code inx}; Y → {@code iny}.</li>
-     *   <li>{@code wdc65c02}: accumulator → {@code inc} (1 byte!).</li>
-     * </ul>
-     */
+    /** Native increment. A CLC/ADC sequence has different flag effects and must be explicit. */
     record Inc(Addr target) implements MicroOp {}
 
-    /**
-     * Decrement target by 1.
-     * <ul>
-     *   <li>{@code mos6502}: accumulator → {@code sec; sbc #1}; mem → {@code dec addr};
-     *       X → {@code dex}; Y → {@code dey}.</li>
-     *   <li>{@code wdc65c02}: accumulator → {@code dec} (1 byte!).</li>
-     * </ul>
-     */
+    /** Native decrement. A SEC/SBC sequence has different flag effects and must be explicit. */
     record Dec(Addr target) implements MicroOp {}
 
     /** Register increment ({@code inx}/{@code iny}). */
@@ -491,119 +586,11 @@ public sealed interface MicroOp
     /** Register decrement ({@code dex}/{@code dey}). */
     record DecReg(RegisterId reg) implements MicroOp {}
 
-    // =========================================================================
-    // Raw ASM escape hatch
-    // =========================================================================
+    /** 65CE02 increment of a 16-bit word in zero page. */
+    record Inw(Addr addr) implements MicroOp {}
 
-    /**
-     * Emit a verbatim ASM line (or multi-line string with embedded {@code \n}).
-     * Use sparingly; prefer structured micro-ops so the selector can optimise.
-     * This is a fallback for idioms not yet modelled in the IR.
-     */
-    record RawAsm(String asm) implements MicroOp {}
-
-    // =========================================================================
-    // Composite / wide macro-ops (expanded by CpuTarget.lower())
-    // =========================================================================
-
-    /**
-     * N-byte increment-in-place using Z-flag chain.
-     * {@code inc {b}; bne !e+; inc {b}+1; [bne !e+; …]; !e:}
-     */
-    record IncWide(String binding, int byteWidth) implements MicroOp {}
-
-    /**
-     * N-byte decrement-in-place using Z-flag chain.
-     * Checks each low byte (lo→hi), then decrements each high byte (hi→lo),
-     * with sequential {@code !a:} / {@code !b:} labels.
-     */
-    record DecWide(String binding, int byteWidth) implements MicroOp {}
-
-    /**
-     * N-byte copy: {@code lda {src}+i; sta {dst}+i} for i in 0..byteWidth-1.
-     * When {@code src == null}, emits {@code lda #0; sta {dst}+i} (zero-fill);
-     * on {@code wdc65c02} zero-fill bytes use {@code stz {dst}+i} instead.
-     */
-    record LoadWide(String dst, String src, int byteWidth) implements MicroOp {}
-
-    /**
-     * Store a constant's bytes to memory (lo→hi).
-     * Each byte uses the appropriate constant-byte-immediate template
-     * ({@code #<{c}}, {@code #>{c}}, {@code #<{c}>>$10}, {@code #>{c}>>$10}).
-     */
-    record StoreWide(String dst, String constBinding, int byteWidth) implements MicroOp {}
-
-    /**
-     * N-byte addition with carry propagation.
-     * {@code clc; lda {dst}; adc {rhs}; sta {dst}; lda {dst}+1; adc {rhs}+1; …}
-     */
-    record AddWide(String dst, String rhs, int byteWidth) implements MicroOp {}
-
-    /**
-     * N-byte subtraction with borrow propagation.
-     * {@code sec; lda {dst}; sbc {rhs}; sta {dst}; …}
-     */
-    record SubWide(String dst, String rhs, int byteWidth) implements MicroOp {}
-
-    /**
-     * N-byte logical left shift.
-     * {@code asl {m}; rol {m}+1; …; rol {m}+N-1}
-     */
-    record ShlWide(String binding, int byteWidth) implements MicroOp {}
-
-    /**
-     * N-byte right shift.
-     *
-     * @param signed If {@code true}, arithmetic shift preserving sign bit (MSB preserved);
-     *               if {@code false}, logical shift (zero-fill from MSB).
-     */
-    record ShrWide(String binding, int byteWidth, boolean signed) implements MicroOp {}
-
-    // -------------------------------------------------------------------------
-
-    /**
-     * Fill {@code count} consecutive memory bytes with zero, starting at
-     * {@code {binding}+startByte}.
-     * <p>
-     * This is the key multi-byte optimization hook:
-     * <ul>
-     *   <li>{@code mos6502}: {@code lda #0; sta {b}+startByte; sta {b}+startByte+1; …}
-     *       (one load, {@code count} stores — matches the hand-optimized pattern).</li>
-     *   <li>{@code wdc65c02}: {@code stz {b}+startByte; stz {b}+startByte+1; …}
-     *       (one STZ per byte — no A-register needed, saves {@code count} bytes).</li>
-     * </ul>
-     * Use this instead of a {@link LoadImm}/{@link Store} pair for zero-fill tails in
-     * multi-byte zero-extension (Phase 5a).
-     *
-     * @param binding   the destination binding name (e.g. {@code "m1"}, {@code "z1"})
-     * @param isZp      {@code true} if the binding is a zero-page slot ({@code z*})
-     * @param startByte byte offset of the first zero byte (0 = no previous copy bytes)
-     * @param count     number of consecutive bytes to fill with zero (≥ 1)
-     */
-    record ZeroFillRun(String binding, boolean isZp, int startByte, int count) implements MicroOp {}
-
-    // -------------------------------------------------------------------------
-    // Indexed/indirect dereference pointer-prep composite
-    // -------------------------------------------------------------------------
-
-    /**
-     * Copy a 2-byte memory pointer ({@code {memBinding}/{memBinding}+1}) into the
-     * supplied ZP scratch slot, using {@code via} as the carrier register.
-     * <p>
-     * On 6502 there is no {@code (abs),y} addressing mode — pointers stored in
-     * absolute memory must first be copied to a zero-page location before they
-     * can be dereferenced via {@code (zp),y}. This composite encapsulates that
-     * unavoidable preamble for {@code DEREF_MEM} / {@code DEREF_MEM_Y}.
-     * <p>
-     * Carrier register choice (caller policy):
-     * <ul>
-     *   <li>{@link RegisterId#A}: emits {@code lda {m}; sta scratch; lda {m}+1; sta scratch+1}.
-     *       Use when A is dead at the prep point.</li>
-     *   <li>{@link RegisterId#Y}: emits {@code ldy {m}; sty scratch; ldy {m}+1; sty scratch+1}.
-     *       Use when A is live (e.g. holds the value to be stored). Y is clobbered.</li>
-     * </ul>
-     */
-    record BuildZpPtrFromMem(String memBinding, RegisterId via, ScratchSlot ptrSlot) implements MicroOp {}
+    /** 65CE02 decrement of a 16-bit word in zero page. */
+    record Dew(Addr addr) implements MicroOp {}
 }
 
 

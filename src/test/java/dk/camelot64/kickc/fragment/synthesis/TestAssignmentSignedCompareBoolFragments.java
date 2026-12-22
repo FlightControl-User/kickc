@@ -13,8 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestAssignmentSignedCompareBoolFragments {
 
     @Test
-    public void signedAccumulatorCompareToBoolUsesDirectCompareForEquality() {
-        assertEquals("cmp #{c1}\nbne !+\nlda #1\nbne !++\n!:\nlda #0\n!:", generate("vboaa=vbsaa_eq_vbsc1"));
+    public void signedAccumulatorCompareToBoolUsesXorForEquality() {
+        assertEquals("eor #{c1}\nbeq !+\nlda #1\n!:\neor #1", generate("vboaa=vbsaa_eq_vbsc1"));
     }
 
     @Test
@@ -29,9 +29,9 @@ public class TestAssignmentSignedCompareBoolFragments {
     }
 
     @Test
-    public void signedRegisterCompareToZeroMaterializesBool() {
-        assertEquals("cpx #0\nbmi !+\nlda #1\nbne !++\n!:\nlda #0\n!:\ntax", generate("vboxx=vbsxx_ge_0"));
-        assertEquals("cpy #0\nbpl !+\nlda #1\nbne !++\n!:\nlda #0\n!:\ntay", generate("vboyy=vbsyy_lt_0"));
+    public void signedRegisterCompareToZeroReusesTransferFlags() {
+        assertEquals("txa\nbmi !+\nlda #1\nbne !++\n!:\nlda #0\n!:\ntax", generate("vboxx=vbsxx_ge_0"));
+        assertEquals("tya\nbpl !+\nlda #1\nbne !++\n!:\nlda #0\n!:\ntay", generate("vboyy=vbsyy_lt_0"));
     }
 
     @Test

@@ -166,13 +166,6 @@ public abstract class TestLinker extends TestRuntimeAll {
             mainSource.replace("../", "").replace("..\\", ""));
 
         File prgFile = getLinkArtifactFile(baseFileName, ".prg");
-        if (!prgFile.exists() || prgFile.length() == 0) {
-            File fallbackPrgFile = super.getLinkArtifactFile(baseFileName, ".prg");
-            if (fallbackPrgFile.exists() && fallbackPrgFile.length() > 0) {
-                prgFile = fallbackPrgFile;
-            }
-        }
-
         boolean runnable = prgFile.exists() && prgFile.length() > 0;
         List<CompileSectionMetrics> compileSections = new ArrayList<>();
         long perSourceMillis = Math.max(1L, compileMillis / Math.max(1, activeSourceFiles.size()));
@@ -207,6 +200,7 @@ public abstract class TestLinker extends TestRuntimeAll {
                 linkZpMaxRegister,
                 Collections.unmodifiableList(compileSections),
                 new LinkSectionMetrics(0L, linkZpMaxRegister, linkZpBytes),
+                buildResult.linker().getLinkedZpAddresses(),
                 runnable);
     }
 
@@ -216,6 +210,3 @@ public abstract class TestLinker extends TestRuntimeAll {
         return Math.max(left, right);
     }
 }
-
-
-

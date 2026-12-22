@@ -63,7 +63,7 @@ public abstract class TestRuntimeAll extends TestRuntimeBase {
     }
 
     /** Ordered list of all four modes executed per test case. */
-    private static final List<RuntimeTestMode> ALL_MODES = List.of(
+    static final List<RuntimeTestMode> ALL_MODES = List.of(
             new RuntimeTestMode() {
                 @Override public void configureCompiler(Compiler c)  { TestRuntimeNone.configureNoneCompiler(c); }
                 @Override public String compilerModeDescription()     { return "[" + suiteModePrefix() + "/none] uplift disabled, coalesce disabled"; }
@@ -142,7 +142,7 @@ public abstract class TestRuntimeAll extends TestRuntimeBase {
      * A failure in any mode is reported immediately (fail-fast per mode).
      */
     @Override
-    protected void compileAndRuntime(String cFile, RuntimeOptions options) throws Exception {
+    public void compileAndRuntime(String cFile, RuntimeOptions options) throws Exception {
         Map<String, ModeMetrics> sourceMetrics = sourceMetricsFor(cFile);
         List<String> modeFailures = new ArrayList<>();
         Map<String, RuntimeArtifacts> latestArtifactsByMode = new LinkedHashMap<>();
@@ -154,9 +154,6 @@ public abstract class TestRuntimeAll extends TestRuntimeBase {
                 ModeMetrics sourceModeMetrics = sourceMetrics.get(runtimeArtifactTag());
                 try {
                     CompiledRuntimeProgram compiled = compileRuntimeProgram(cFile, options);
-                    if (compiled == null) {
-                        continue;
-                    }
                     Map<String, ItemModeDetails> sourceDetails = sourceDetailsFor(cFile);
                     sourceDetails.put(runtimeArtifactTag(), ItemModeDetails.fromCompiled(compiled));
                     if (metrics != null) {
@@ -176,9 +173,6 @@ public abstract class TestRuntimeAll extends TestRuntimeBase {
                     for (int run = 1; run <= runtimeRunsPerMode(); run++) {
                         activeRunIndex = run;
                         RuntimeArtifacts artifacts = runRuntimeProgram(compiled, options);
-                        if (artifacts == null) {
-                            continue;
-                        }
                         if (metrics != null) {
                             metrics.addRuntime(artifacts);
                         }
@@ -743,4 +737,3 @@ public abstract class TestRuntimeAll extends TestRuntimeBase {
         return value == null ? "n/a" : String.valueOf(value.longValue());
     }
 }
-

@@ -754,7 +754,9 @@ public class Compiler {
       getLog().append(program.getScope().toStringVars(program, true, false));
 
       new Pass4LiveRangeEquivalenceClassesFinalize(program).allocate();
-      new Pass4RegistersFinalize(program).allocate(true, false);
+      // Score register candidates with real addressing modes. Spills to main
+      // memory can require different fragments and clobber another register.
+      new Pass4RegistersFinalize(program).allocate(true, true);
 
       // Initial Code generation
       new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());

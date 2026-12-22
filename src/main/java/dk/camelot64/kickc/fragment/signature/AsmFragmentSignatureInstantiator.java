@@ -47,6 +47,14 @@ class AsmFragmentSignatureInstantiator extends AsmFragmentSignatureBaseVisitor {
     }
 
     @Override
+    public AsmFragmentSignature visitCallBanked(AsmFragmentSignatureParser.CallBankedContext ctx) {
+        List<String> names = ctx.NAME().stream().map(ParseTree::getText).toList();
+        if (names.size() < 2) return null;
+        String area = names.size() == 2 ? null : String.join("_", names.subList(2, names.size()));
+        return new AsmFragmentSignature.CallBanked(names.get(0), names.get(1), area);
+    }
+
+    @Override
     public AsmFragmentSignature visitIsrRoutine(AsmFragmentSignatureParser.IsrRoutineContext ctx) {
         final String type = ctx.NAME().stream().map(ParseTree::getText).collect(Collectors.joining("_"));
         final String entryExitText = ctx.getChild(ctx.getChildCount() - 1).getText();
@@ -75,7 +83,11 @@ class AsmFragmentSignatureInstantiator extends AsmFragmentSignatureBaseVisitor {
 
     @Override
     public AsmFragmentSignatureExpr visitPar(AsmFragmentSignatureParser.ParContext ctx) {
-        return this.visitExpr(ctx.expr());
+        // Preserve the explicit parenthesisation in the AST via a Par wrapper, so downstream
+        // consumers can identify sub-expressions the user marked with parens. Visitor consumers
+        // and instanceof-based consumers that route through AsmFragmentSignatureExpr.unwrapPar()
+        // continue to see the inner expression transparently.
+        return new AsmFragmentSignatureExpr.Par(this.visitExpr(ctx.expr()));
     }
 
     @Override
@@ -126,20 +138,28 @@ class AsmFragmentSignatureInstantiator extends AsmFragmentSignatureBaseVisitor {
         return new AsmFragmentSignatureExpr.Memcpy(visitExpr(ctx.expr(0)), visitExpr(ctx.expr(1)));
     }
 
+    /** Stack sizes round-trip through ConstantInteger, which prints hexadecimal above nine. */
+    private static ConstantInteger padding(String text) {
+        return new ConstantInteger(text.startsWith("$")
+                ? Long.parseLong(text.substring(1), 16) : Long.parseLong(text));
+    }
+
     @Override
     public AsmFragmentSignatureExpr visitStackPushPadding(AsmFragmentSignatureParser.StackPushPaddingContext ctx) {
-        final ConstantInteger bytes = new ConstantInteger((long) Integer.parseInt(ctx.NUM().getText()));
+        final ConstantInteger bytes = padding(ctx.getChild(1).getText());
         return new AsmFragmentSignatureExpr.StackPushPadding(bytes);
     }
 
     @Override
     public AsmFragmentSignatureExpr visitStackPullPadding(AsmFragmentSignatureParser.StackPullPaddingContext ctx) {
-        final ConstantInteger bytes = new ConstantInteger((long) Integer.parseInt(ctx.NUM().getText()));
+        final ConstantInteger bytes = padding(ctx.getChild(1).getText());
         return new AsmFragmentSignatureExpr.StackPullPadding(bytes);
     }
 
     private SymbolType parseSymbolType(String typeText) {
         switch (typeText) {
+            case "bool":
+                return SymbolType.BOOLEAN;
             case "ptr":
                 return new SymbolTypePointer(SymbolType.VOID);
             case "byte":

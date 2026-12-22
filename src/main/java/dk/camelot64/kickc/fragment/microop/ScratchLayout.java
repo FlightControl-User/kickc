@@ -47,7 +47,7 @@ public final class ScratchLayout {
     public static ScratchLayout fromSolution(MicroOps sequence, int topAddr) {
         Map<Integer, ScratchSlot> byIndex = new TreeMap<>();
         for (MicroOp op : sequence.getOps()) {
-            collectSlots(op, byIndex);
+            collectFromAddr(op.addr(), byIndex);
         }
         if (byIndex.isEmpty()) return EMPTY;
 
@@ -108,26 +108,6 @@ public final class ScratchLayout {
     // -------------------------------------------------------------------------
     // Internal: extract ScratchSlots from a MicroOp (Java 17 instanceof patterns)
     // -------------------------------------------------------------------------
-
-    private static void collectSlots(MicroOp op, Map<Integer, ScratchSlot> byIndex) {
-        if      (op instanceof MicroOp.Load    o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.Store   o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.StoreZero o) collectFromAddr(o.addr(), byIndex);
-        else if (op instanceof MicroOp.Adc     o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.Sbc     o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.And     o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.Ora     o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.Eor     o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.Asl     o) collectFromAddr(o.target(), byIndex);
-        else if (op instanceof MicroOp.Lsr     o) collectFromAddr(o.target(), byIndex);
-        else if (op instanceof MicroOp.Rol     o) collectFromAddr(o.target(), byIndex);
-        else if (op instanceof MicroOp.Ror     o) collectFromAddr(o.target(), byIndex);
-        else if (op instanceof MicroOp.Cmp     o) collectFromAddr(o.addr(),   byIndex);
-        else if (op instanceof MicroOp.Inc     o) collectFromAddr(o.target(), byIndex);
-        else if (op instanceof MicroOp.Dec     o) collectFromAddr(o.target(), byIndex);
-        else if (op instanceof MicroOp.BuildZpPtrFromMem o) byIndex.putIfAbsent(o.ptrSlot().index(), o.ptrSlot());
-        // Branch, Label, Transfer, Push, Pull, flag ops and current wide macros carry no ScratchSlot operands.
-    }
 
     private static void collectFromAddr(Addr addr, Map<Integer, ScratchSlot> byIndex) {
         if      (addr instanceof Addr.ZpScratch      a) byIndex.putIfAbsent(a.slot().index(), a.slot());

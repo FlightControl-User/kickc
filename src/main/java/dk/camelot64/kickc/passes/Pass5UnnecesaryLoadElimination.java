@@ -6,23 +6,48 @@ import dk.camelot64.kickc.asm.AsmChunk;
 import dk.camelot64.kickc.asm.AsmInstruction;
 import dk.camelot64.kickc.asm.AsmLine;
 import dk.camelot64.kickc.asm.AsmProgramStaticRegisterValues;
+import dk.camelot64.kickc.asm.AsmProgramStaticRegisterValues.AsmRegisterValues;
+import dk.camelot64.kickc.fragment.microop.MicroOp;
+import dk.camelot64.kickc.fragment.microop.RegisterId;
+import dk.camelot64.kickc.fragment.synthesis.FragmentGlobalAliases;
 import dk.camelot64.kickc.model.Program;
 
 import java.util.List;
 import java.util.ListIterator;
+import java.util.function.Function;
 
 /**
  * Maps out register values entering all instructions. Removes unnecessary loads / clears / sets
  */
 public class Pass5UnnecesaryLoadElimination extends Pass5AsmOptimization {
 
+   /** One row per load. Prefer the register itself, then a native transfer in table order. */
+   private record LoadRule(String mnemonic, RegisterId reg,
+                           Function<AsmRegisterValues, String> immediate,
+                           Function<AsmRegisterValues, String> memory) {
+      boolean matches(AsmRegisterValues values, String operand, CpuAddressingMode mode) {
+         if(mode == CpuAddressingMode.IMM)
+            return AsmProgramStaticRegisterValues.matchImm(immediate.apply(values), operand);
+         return operand != null && operand.equals(memory.apply(values));
+      }
+   }
+
+   private static final List<LoadRule> LOADS = List.of(
+         new LoadRule("lda", RegisterId.A, AsmRegisterValues::getA, AsmRegisterValues::getaMem),
+         new LoadRule("ldx", RegisterId.X, AsmRegisterValues::getX, AsmRegisterValues::getxMem),
+         new LoadRule("ldy", RegisterId.Y, AsmRegisterValues::getY, AsmRegisterValues::getyMem),
+         new LoadRule("ldz", RegisterId.Z, AsmRegisterValues::getZ, AsmRegisterValues::getzMem));
+
+   private final FragmentGlobalAliases aliases;
+
    public Pass5UnnecesaryLoadElimination(Program program) {
       super(program);
+      this.aliases = new FragmentGlobalAliases(program);
    }
 
    @Override
    public boolean optimize() {
-      AsmProgramStaticRegisterValues staticValues = new AsmProgramStaticRegisterValues(getAsmProgram());
+      AsmProgramStaticRegisterValues staticValues = new AsmProgramStaticRegisterValues(getAsmProgram(), aliases);
       boolean modified = false;
 
       for(AsmChunk chunk : getAsmProgram().getChunks()) {
@@ -37,126 +62,69 @@ public class Pass5UnnecesaryLoadElimination extends Pass5AsmOptimization {
                }
                CpuOpcode cpuOpcode = instruction.getCpuOpcode();
 
-               if(cpuOpcode.getMnemonic().equals("lda") && cpuOpcode.getAddressingMode().equals(CpuAddressingMode.IMM)) {
-                  String immValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getA(), immValue)) {
-                     modified = remove(lineIt);
-                  } else if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getX(), immValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TXA");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("txa", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  } else if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getY(), immValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TYA");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tya", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  } else if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getZ(), immValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TZA");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tza", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  }
+               AsmRegisterValues values = staticValues.getValues(instruction);
+               String mnemonic = cpuOpcode.getMnemonic();
+               if(("clc".equals(mnemonic) && Boolean.FALSE.equals(values.getFlagC()))
+                     || ("sec".equals(mnemonic) && Boolean.TRUE.equals(values.getFlagC()))) {
+                  modified |= remove(lineIt);
+                  continue;
                }
-               if(cpuOpcode.getMnemonic().equals("lda") && (cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ZP) || cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ABS))) {
-                  String memValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(instructionValues.getaMem() != null && instructionValues.getaMem().equals(memValue)) {
-                     modified = remove(lineIt);
-                  } else if(instructionValues.getxMem() != null && instructionValues.getxMem().equals(memValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TXA");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("txa", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  } else if(instructionValues.getyMem() != null && instructionValues.getyMem().equals(memValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TYA");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tya", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  } else if(instructionValues.getzMem() != null && instructionValues.getzMem().equals(memValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TZA");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tza", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
+
+               CpuAddressingMode mode = cpuOpcode.getAddressingMode();
+               if(mode != CpuAddressingMode.IMM && mode != CpuAddressingMode.ZP && mode != CpuAddressingMode.ABS)
+                  continue;
+               for(LoadRule load : LOADS) {
+                  if(!load.mnemonic().equals(mnemonic)) continue;
+                  String operand = instruction.getOperand1();
+                  if(load.matches(values, operand, mode)) {
+                     // A matching register can still have stale flags, e.g. after INC
+                     // on a different byte between STA tmp and LDA tmp / BEQ.
+                     if(readsLoadFlags(lines, lineIt.nextIndex())) break;
+                     // A reload also sets N/Z. Only extend elimination across a proven
+                     // indirect store if both flags are overwritten before observation.
+                     if(mode == CpuAddressingMode.ZP && values.reusedGlobal(instruction)) {
+                        if(!lineIt.hasNext() || !(lines.get(lineIt.nextIndex()) instanceof AsmInstruction next)) break;
+                        var effects = next.getCpuOpcode().getClobber();
+                        if(!effects.isFlagN() || !effects.isFlagZ()) break;
+                     }
+                     modified |= remove(lineIt);
+                     break;
                   }
-               }
-               if(cpuOpcode.getMnemonic().equals("ldx") && cpuOpcode.getAddressingMode().equals(CpuAddressingMode.IMM)) {
-                  String immValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getX(), immValue)) {
-                     modified = remove(lineIt);
-                  } else if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getA(), immValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TAX");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tax", CpuAddressingMode.NON, false));
+                  for(LoadRule source : LOADS) {
+                     if(source == load || !source.matches(values, operand, mode)) continue;
+                     var transfer = new MicroOp.Transfer(source.reg(), load.reg())
+                           .opcode(getAsmProgram().getTargetCpu().getCpu65xx());
+                     if(transfer == null) continue;
+                     getLog().append("Replacing instruction " + instruction + " with " + transfer.getMnemonic());
+                     instruction.setCpuOpcode(transfer);
                      instruction.setOperand1(null);
+                     modified = true;
+                     break;
                   }
-               }
-               if(cpuOpcode.getMnemonic().equals("ldx") && (cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ZP) || cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ABS))) {
-                  String memValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(instructionValues.getxMem() != null && instructionValues.getxMem().equals(memValue)) {
-                     modified = remove(lineIt);
-                  } else if(instructionValues.getaMem() != null && instructionValues.getaMem().equals(memValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TAX");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tax", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  }
-               }
-               if(cpuOpcode.getMnemonic().equals("ldy") && cpuOpcode.getAddressingMode().equals(CpuAddressingMode.IMM)) {
-                  String immValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getY(), immValue)) {
-                     modified = remove(lineIt);
-                  } else if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getA(), immValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TAY");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tay", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  }
-               }
-               if(cpuOpcode.getMnemonic().equals("ldy") && (cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ZP) || cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ABS))) {
-                  String memValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(instructionValues.getyMem() != null && instructionValues.getyMem().equals(memValue)) {
-                     modified = remove(lineIt);
-                  } else if(instructionValues.getaMem() != null && instructionValues.getaMem().equals(memValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TAY");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("tay", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  }
-               }
-               if(cpuOpcode.getMnemonic().equals("ldz") && cpuOpcode.getAddressingMode().equals(CpuAddressingMode.IMM)) {
-                  String immValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getZ(), immValue)) {
-                     modified = remove(lineIt);
-                  } else if(AsmProgramStaticRegisterValues.matchImm(instructionValues.getA(), immValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TAZ");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("taz", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  }
-               }
-               if(cpuOpcode.getMnemonic().equals("ldz") && (cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ZP) || cpuOpcode.getAddressingMode().equals(CpuAddressingMode.ABS))) {
-                  String memValue = instruction.getOperand1();
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(instructionValues.getzMem() != null && instructionValues.getzMem().equals(memValue)) {
-                     modified = remove(lineIt);
-                  } else if(instructionValues.getaMem() != null && instructionValues.getaMem().equals(memValue)) {
-                     getLog().append("Replacing instruction " + instruction + " with TAZ");
-                     instruction.setCpuOpcode(getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("taz", CpuAddressingMode.NON, false));
-                     instruction.setOperand1(null);
-                  }
-               }
-               if(cpuOpcode.getMnemonic().equals("clc")) {
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(Boolean.FALSE.equals(instructionValues.getFlagC())) {
-                     modified = remove(lineIt);
-                  }
-               }
-               if(cpuOpcode.getMnemonic().equals("sec")) {
-                  AsmProgramStaticRegisterValues.AsmRegisterValues instructionValues = staticValues.getValues(instruction);
-                  if(Boolean.TRUE.equals(instructionValues.getFlagC())) {
-                     modified = remove(lineIt);
-                  }
+                  break;
                }
             }
          }
       }
       return modified;
+   }
+
+   /** A fragment may use just the N/Z side effects of a load to test a value. */
+   private static boolean readsLoadFlags(List<AsmLine> lines, int start) {
+      boolean negative = true;
+      boolean zero = true;
+      for(int i = start; i < lines.size() && (negative || zero); i++) {
+         if(!(lines.get(i) instanceof AsmInstruction next)) continue;
+         CpuOpcode opcode = next.getCpuOpcode();
+         switch(opcode.getMnemonic()) {
+            case "beq", "bne", "lbeq", "lbne" -> { if(zero) return true; }
+            case "bmi", "bpl", "lbmi", "lbpl" -> { if(negative) return true; }
+            case "php" -> { return true; }
+         }
+         negative &= !opcode.getClobber().isFlagN();
+         zero &= !opcode.getClobber().isFlagZ();
+      }
+      return false;
    }
 
 }

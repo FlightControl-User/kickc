@@ -10,6 +10,7 @@ signature
     : expr '=' expr #assignment
     | expr 'then' LABEL #conditionalJump
     | 'call' expr #call
+    | 'call' NAME NAME NAME* #callBanked
     | 'isr' NAME* ( 'entry'|'exit') #isrRoutine
     | expr #exprSideEffect
     ;
@@ -33,11 +34,11 @@ expr
     | expr ( 'setbyte0' | 'setbyte1' | 'setbyte2' | 'setbyte3' | 'setword0' | 'setword1' ) expr #binary
     | expr 'memcpy' expr #memcpy
     | 'memset' expr #memset
-    | 'stackpushpadding' NUM #stackPushPadding
-    | 'stackpullpadding' NUM #stackPullPadding
-    | ( 'stackidxbyte' | 'stackidxsbyte' | 'stackidxword' | 'stackidxsword' | 'stackidxdword' | 'stackidxsdword' | 'stackidxptr') expr #stackIdx
-    | ( 'stackpushbyte' | 'stackpushsbyte' | 'stackpushword' | 'stackpushsword' | 'stackpushdword' | 'stackpushsdword' | 'stackpushptr') #stackPush
-    | ( 'stackpullbyte' | 'stackpullsbyte' | 'stackpullword' | 'stackpullsword' | 'stackpulldword' | 'stackpullsdword' | 'stackpullptr') #stackPull
+    | 'stackpushpadding' (NUM | PADDING) #stackPushPadding
+    | 'stackpullpadding' (NUM | PADDING) #stackPullPadding
+    | ( 'stackidxbool' | 'stackidxbyte' | 'stackidxsbyte' | 'stackidxword' | 'stackidxsword' | 'stackidxdword' | 'stackidxsdword' | 'stackidxptr') expr #stackIdx
+    | ( 'stackpushbool' | 'stackpushbyte' | 'stackpushsbyte' | 'stackpushword' | 'stackpushsword' | 'stackpushdword' | 'stackpushsdword' | 'stackpushptr') #stackPush
+    | ( 'stackpullbool' | 'stackpullbyte' | 'stackpullsbyte' | 'stackpullword' | 'stackpullsword' | 'stackpulldword' | 'stackpullsdword' | 'stackpullptr') #stackPull
     | 'stackidxstruct' expr expr #stackIdxStruct
     | 'stackpushstruct' expr #stackPushStruct
     | 'stackpullstruct' expr #stackPullStruct
@@ -47,6 +48,7 @@ expr
     ;
 
 NUM     : [0-9][0-9]?;
+PADDING : '$' [a-fA-F0-9]+ | [0-9][0-9][0-9]+;
 VAR     : [vpq][bwdpstv][usor][czmaxy][0-9axyz] ;
 LABEL   : [l][a][0-9] ;
 NAME    : [a-z][a-z0-9]+ ;
