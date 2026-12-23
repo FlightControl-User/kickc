@@ -1,4 +1,4 @@
-#include "bacteria.t"
+#include "bacteria-typedefs.h"
 
 // Define the memory array starting at 0x8000
 unsigned char *memory = (unsigned char *)SCREEN_START;

@@ -85,30 +85,46 @@ class TestCallingConventionRules {
 
     @Test
     void directAndIndirectCallsReturnOnceAcrossPageBoundaries() throws IOException {
-        for (String signature : List.of("call_vprc1", "call__deref_pprc1", "call__deref_pprm1", "call__deref_pprz1",
-                "call__deref_(qprc1_derefidx_vbuyy)", "call__deref_(qprz1_derefidx_vbuyy)")) {
-            boolean indexed = signature.contains("derefidx");
-            String code = body(MOS6502, signature).replace("{c1}", indexed ? "$34f0" : "$2000")
-                    .replace("{m1}", "$32ff").replace("{z1}", "$20").replace("{la1}", "indirect");
+        var signatures = new java.util.ArrayList<>(List.of("call_vprc1", "call__deref_pprc1",
+                "call__deref_pprm1", "call__deref_pprz1"));
+        for (String base : List.of("c1", "z1", "m1")) {
+            signatures.add("call__deref_(_deref_qpr" + base + ")");
+            for (String index : List.of("aa", "xx", "yy", "c2", "z2", "m2"))
+                signatures.add("call__deref_(qpr" + base + "_derefidx_vbu" + index + ")");
+        }
+        for (String signature : signatures) {
+            boolean indexed = signature.contains("qpr");
+            String code = body(MOS6502, signature).replace("{c1}", indexed ? "$34ef" : "$2000")
+                    .replace("{m1}", "$32ff").replace("{z1}", "$20").replace("{la1}", "indirect")
+                    .replace("{m2}", "$3400").replace("{z2}", "$22").replace("{c2}", "$10");
             // KickC stashes the annotated trampoline outside the caller's fallthrough path.
             String caller = code.lines().filter(l -> !l.contains("@outside_flow")).collect(Collectors.joining("\n"));
             String trampoline = code.lines().filter(l -> l.contains("@outside_flow"))
                     .map(l -> l.replace("@outside_flow", "")).collect(Collectors.joining("\n"));
             byte[] binary = assemble(MOS6502, signature, caller + "\nbrk\n" + trampoline + "\n*=$2000\ninc $40\nrts");
-            for (int index : new int[]{0, 0x10, 0xff}) {
+            for (int index : new int[]{0, 0x10, 0xfe, 0xff}) {
                 InProcess6502Runtime cpu = new InProcess6502Runtime();
                 cpu.resetTo(PrgLoader.loadToMemory(binary, cpu.getMemory()).startAddress());
-                cpu.setAccumulator(0xa6);
-                cpu.setY(index);
-                writeWord(cpu, 0x32ff, 0x2000);
-                writeWord(cpu, 0x20, indexed ? 0x34f0 : 0x2000);
-                cpu.getMemory()[0x34f0] = 0x55;
-                writeWord(cpu, 0x34f0 + index, 0x2000);
+                int a = signature.contains("vbuaa") ? index : 0xa6;
+                int x = signature.contains("vbuxx") ? index : 0x56;
+                int y = signature.contains("vbuyy") ? index : 0x65;
+                cpu.setAccumulator(a);
+                cpu.setX(x);
+                cpu.setY(y);
+                cpu.getMemory()[0x22] = (byte) index;
+                cpu.getMemory()[0x3400] = (byte) index;
+                // Offset $10 splits the callee address across $34ff and $3500.
+                writeWord(cpu, 0x32ff, indexed ? 0x34ef : 0x2000);
+                writeWord(cpu, 0x20, indexed ? 0x34ef : 0x2000);
+                cpu.getMemory()[0x34ef] = 0x55;
+                int offset = signature.contains("_deref_qpr") ? 0 : signature.contains("vbuc2") ? 0x10 : index;
+                writeWord(cpu, 0x34ef + offset, 0x2000);
                 assertEquals(InProcess6502Runtime.StopReason.BRK, cpu.runUntilStop(64).stopReason(), signature);
                 assertEquals(1, cpu.getMemory()[0x40], signature);
                 assertEquals(0xff, cpu.getStackPointer(), signature);
-                assertEquals(0xa6, cpu.getAccumulator(), signature);
-                assertEquals(index, cpu.getY(), signature);
+                assertEquals(a, cpu.getAccumulator(), signature);
+                assertEquals(x, cpu.getX(), signature);
+                assertEquals(y, cpu.getY(), signature);
             }
         }
     }
@@ -143,6 +159,25 @@ class TestCallingConventionRules {
             assertArrayEquals(new byte[]{0x20, 0x6e, (byte) 0xff, 0x23, (byte) 0xa1, 0x42},
                     Arrays.copyOfRange(binary, 2, binary.length));
         }
+    }
+
+    @Test
+    void petEditorIrqRestoresTheRegistersSavedByRom() throws IOException {
+        String program = body(MOS6502, "isr_rom_min_pet_entry") + "\n" + body(MOS6502, "isr_rom_min_pet_exit");
+        var machine = new ExtendedFragmentCpu(MOS6502, assemble(MOS6502, "pet-editor", program + "\nbrk\nbrk"));
+        machine.reset(0);
+        machine.setStackPointer(0xf9);
+        machine.write(0x1fa, 1, 0x78);
+        machine.write(0x1fb, 1, 0x56);
+        machine.write(0x1fc, 1, 0x34);
+        machine.write(0x1fd, 1, 0x61);
+        machine.write(0x1fe, 2, ExtendedFragmentCpu.START + machine.size());
+        assertFalse(machine.execute());
+        assertEquals(0xff, machine.getStackPointer());
+        assertEquals(0x61, machine.getStatus());
+        assertEquals(0x34, machine.getAccumulator());
+        assertEquals(0x56, machine.getX());
+        assertEquals(0x78, machine.getY());
     }
 
     @Test

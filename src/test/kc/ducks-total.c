@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <conio.h>
 #include <peekpoke.h>
 #include <stdlib.h>
 #include <division.h>

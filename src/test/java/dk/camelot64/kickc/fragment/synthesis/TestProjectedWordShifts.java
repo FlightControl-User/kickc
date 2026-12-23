@@ -4,7 +4,6 @@ import dk.camelot64.kickc.fragment.microop.*;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.synthesis.graph.*;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -18,6 +17,8 @@ import static dk.camelot64.kickc.model.TargetCpu.MOS6502;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TestProjectedWordShifts {
+    // KickAssembler can retain its last input file past JUnit's per-test cleanup on Windows.
+    private static final Path OUTPUT = Path.of("target/fragment-verification/projected-word-shifts");
     private static final String SEVEN = "vbuaa=vwuz1_ror_7";
     private static final String REVERSE = "shift.word-to-byte.reverse";
     private static final FragmentAddresses ALLOCATED = new FragmentAddresses(
@@ -76,18 +77,18 @@ class TestProjectedWordShifts {
     }
 
     @Test
-    void selectedShiftsConsumeTheWholeWord(@TempDir Path output) throws IOException {
+    void selectedShiftsConsumeTheWholeWord() throws IOException {
         var names = new ArrayList<String>();
         for (String source : List.of("vwuz1", "vwsm1"))
             for (int count = 1; count <= 16; count++) names.add("vbuaa=" + source + "_ror_" + count);
         for (String source : List.of("pwuc1_derefidx_vbuxx", "pwsc1_derefidx_vbuyy",
                 "pwuc1_derefidx_vbuaa", "pwuz1_derefidx_vbuyy", "pwum1_derefidx_vbuxx", "vwuc1"))
             for (int count : new int[]{5, 6, 7}) names.add("vbuaa=" + source + "_ror_" + count);
-        Mos6502CorpusVerifier.verifyGenerated(names, output);
+        Mos6502CorpusVerifier.verifyGenerated(names, OUTPUT.resolve("selected"));
     }
 
     @Test
-    void bothDirectionsWorkForEverySplitAndBothIncomingCarries(@TempDir Path output) throws IOException {
+    void bothDirectionsWorkForEverySplitAndBothIncomingCarries() throws IOException {
         var cases = new LinkedHashMap<String, CorpusMismatch.Bodies>();
         for (String source : List.of("vwuz1", "vwsm1")) {
             for (int bits = 1; bits < Byte.SIZE; bits++) {
@@ -100,6 +101,6 @@ class TestProjectedWordShifts {
                 cases.put(name, new CorpusMismatch.Bodies(reverse.getBody(), reference.getBody()));
             }
         }
-        Mos6502CorpusVerifier.replay(cases, output, input -> {});
+        Mos6502CorpusVerifier.replay(cases, OUTPUT.resolve("directions"), input -> {});
     }
 }

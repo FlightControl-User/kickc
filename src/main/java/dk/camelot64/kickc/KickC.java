@@ -58,6 +58,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-a"}, description = "Assemble the output file using KickAssembler. Produces a binary file.")
    private boolean assemble = false;
 
+   @CommandLine.Option(names = {"-g"}, description = "Assemble with C source lines and variable locations for KickCIQ.")
+   private boolean debugInfo;
+
    @CommandLine.Option(names = {"-Xassembler"}, description = "Passes the next option to the assembler. The option should generally be quoted. This option can be repeated to pass multiple options.")
    private List<String> assemblerOptions = null;
 
@@ -229,6 +232,7 @@ public class KickC implements Callable<Integer> {
 
    @Override
    public Integer call() throws Exception {
+      if(debugInfo) assemble = true;
       System.out.println("//--------------------------------------------------");
       System.out.println("//   " + getVersion() + " by Jesper Gravgaard   ");
       System.out.println("//--------------------------------------------------");
@@ -423,6 +427,7 @@ public class KickC implements Callable<Integer> {
          };
 
          Build build = new Build(program, compiler, resolver)
+               .withDebugInfo(debugInfo)
                .onFileCompiled(result -> {
                   // Write the per-file intermediary .asm object file.
                   Path asmObjectPath = result.program().getOutputFileManager().getAsmObjectFile();
@@ -555,7 +560,7 @@ public class KickC implements Callable<Integer> {
             }
             // The program names used by VICE emulators
             List<String> viceEmus = Arrays.asList("x64", "x64sc", "x128", "x64dtv", "xcbm2", "xcbm5x0", "xpet", "xplus4", "xscpu64", "xvic");
-            if (viceEmus.contains(emulator)) {
+            if (viceEmus.contains(emulatorCommand.get(0))) {
                Path viceSymbolsPath = program.getOutputFileManager().getOutputFile("vs");
                emulatorCommand.add("-moncommands");
                emulatorCommand.add(viceSymbolsPath.toAbsolutePath().toString());

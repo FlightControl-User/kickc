@@ -48,7 +48,17 @@ public abstract class Pass2SsaOptimization extends Pass1Base implements PassStep
     * @param aliases Variables that have alias values.
     */
    public void replaceVariables(final Map<? extends SymbolRef, ? extends RValue> aliases) {
-      ProgramValueIterator.execute(getProgram(), new AliasReplacer(aliases));
+      AliasReplacer replacer = new AliasReplacer(aliases);
+      // Transfer names to the same final SSA value as the optimized uses, before deleting aliases.
+      for(SymbolRef from : aliases.keySet()) {
+         if(from instanceof VariableRef original && replacer.getReplacement(from) instanceof VariableRef target) {
+            var oldVariable = getProgramScope().getVariable(original);
+            var newVariable = getProgramScope().getVariable(target);
+            if(oldVariable != null && newVariable != null)
+               newVariable.inheritInlineNames(oldVariable);
+         }
+      }
+      ProgramValueIterator.execute(getProgram(), replacer);
    }
 
    /**

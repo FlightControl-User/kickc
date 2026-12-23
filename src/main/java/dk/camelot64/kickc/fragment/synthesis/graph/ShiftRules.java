@@ -229,44 +229,22 @@ final class ShiftRules {
                 sequence);
     }
 
-    static void byRegister(Context ctx) {
-        if (!(ctx.goal().goalSpec() instanceof FragmentGoal.ByteShiftBySpec spec)
-                || !(spec.countValue() instanceof ValueSlot.Binding binding)) return;
-        Addr countAddress = binding.name().startsWith("z") ? BindingRules.direct(binding.name()) : null;
-        if (spec.dstNode() != ResourceNode.A && countAddress == null) return;
-        RegisterId input = WideAccess.reg(spec.srcValue());
-        boolean countInA = WideAccess.reg(binding) == RegisterId.A;
-        RegisterId counter = countInA || countAddress != null
-                ? (input == RegisterId.X ? RegisterId.Y : RegisterId.X)
-                : ProducerRegistry.shiftCounter(binding.name());
-        if (counter == null || !ctx.available(counter)) return;
-        List<MicroOp> ops = new ArrayList<>();
-        if (countInA) ops.add(new MicroOp.Transfer(RegisterId.A, counter));
-        if (input != null) {
-            if (!ctx.available(input)) return;
-            if (input != RegisterId.A) ops.add(new MicroOp.Transfer(input, RegisterId.A));
-        } else {
-            Addr source = spec.srcValue() instanceof ValueSlot.Binding b ? BindingRules.direct(b.name())
-                    : spec.srcValue() instanceof ValueSlot.Const c ? Addr.imm(c.value()) : null;
-            if (source == null) return;
-            ops.add(new MicroOp.Load(RegisterId.A, source));
-        }
-        // Keep the original loop variable intact.
-        if (countAddress != null) ops.add(new MicroOp.Load(counter, countAddress));
+    /** Only the loop is indivisible. A zero count skips the entire body and joins
+     * with the same counter value (zero). Ordinary producers supply both inputs
+     * and route A to the requested register or memory after that join. */
+    static void byRegister(Context ctx, ValueSlot.ShiftedBy result) {
         List<MicroOp> step = new ArrayList<>();
-        shiftAccumulator(ctx, step, spec.shiftOp());
-        counted(ops, counter, step);
-        var result = new ValueSlot.ShiftedBy(spec.shiftOp(), spec.countValue(), spec.srcValue());
-        // A runtime-counted shift is a single producer, including the final store.
-        var target = spec.dstNode() == ResourceNode.M ? new MemKey.Binding(spec.dstBinding()) : null;
-        if (target != null) ops.add(new MicroOp.Store(RegisterId.A, Addr.zp(target.name())));
-        ctx.add(s -> s.satisfies(ctx.goal().startState()),
-                s -> {
-                    var next = s.withRegister(ResourceNode.A, result)
-                            .withRegister(FragmentTransitions.node(counter), new ValueSlot.Const(0)).withCarry(CarryState.UNKNOWN);
-                    return target == null ? next : next.withMem(target, result);
-                },
-                ops.toArray(MicroOp[]::new));
+        shiftAccumulator(ctx, step, result.op());
+        for (RegisterId counter : List.of(RegisterId.X, RegisterId.Y, RegisterId.Z)) {
+            if (!ctx.available(counter)) continue;
+            var node = FragmentTransitions.node(counter);
+            List<MicroOp> ops = new ArrayList<>();
+            counted(ops, counter, step);
+            ctx.add(s -> result.operand().equals(s.get(ResourceNode.A)) && result.count().equals(s.get(node)),
+                    s -> s.withRegister(ResourceNode.A, result).withRegister(node, new ValueSlot.Const(0))
+                            .withCarry(CarryState.UNKNOWN),
+                    ops.toArray(MicroOp[]::new));
+        }
     }
 
     /** Copying the input may change Z. Always test the counter before executing a step. */

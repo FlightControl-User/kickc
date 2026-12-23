@@ -134,10 +134,10 @@ final class IndexedAddressRules {
             }
             return;
         }
-        if (!zp || !ctx.goal().resources().contains(ResourceNode.Y)) return;
+        if (!ctx.goal().resources().contains(ResourceNode.Y)) return;
 
         List<MicroOp> ops = new ArrayList<>();
-        if (ctx.goal().addresses().indexFits(load.idx(), offset + 1)) {
+        if (zp && ctx.goal().addresses().indexFits(load.idx(), offset + 1)) {
             ValueSlot projected = ValueSlotAlgebra.applyDelta(load.idx(), offset);
             boolean immediate;
             if (projected instanceof ValueSlot.Const fixed) {
@@ -160,7 +160,7 @@ final class IndexedAddressRules {
         // temporary INC of that binding changes the value observed through it.
         // Add the displacement to a private 16-bit base, leaving the index intact.
         ops.add(new MicroOp.Load(A, Addr.imm(offset)));
-        addIndex(ops, Addr.zp(base.name()), Addr.zpOff(base.name(), 1), ctx.pointer());
+        addIndex(ops, BindingRules.address(base.name(), zp, 0), BindingRules.address(base.name(), zp, 1), ctx.pointer());
         ops.add(new MicroOp.Load(A, new Addr.ZpScratchIndIdx(ctx.pointer(), Y)));
         if (ops.stream().anyMatch(op -> op.info(cpu) == null)) return;
         MicroOps sequence = MicroOps.builder(cpu).addAll(ops).build();

@@ -6,7 +6,7 @@
 
 #pragma calling(__phicall)
 
-#include "plot-lib.p"
+#include "plot-lib.i"
 
 #define SCREEN_WIDTH 40
 #define SCREEN_HEIGHT 25

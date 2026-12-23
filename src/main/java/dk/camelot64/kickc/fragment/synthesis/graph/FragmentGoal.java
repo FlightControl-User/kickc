@@ -41,7 +41,7 @@ public final class FragmentGoal {
         MULTI_BYTE_COMPARE_BRANCH
     }
 
-    public sealed interface GoalSpec permits MultiByteComposeSpec, MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec, ByteShiftBySpec, MultiByteCompareBranchSpec, MemcpySpec {
+    public sealed interface GoalSpec permits MultiByteComposeSpec, MultiByteAluSpec, MultiByteShiftSpec, MultiByteIncDecSpec, MultiByteCompareBranchSpec, MemcpySpec {
     }
 
     /** Parts in low-to-high order. A nonnegative offset replaces a slice of the first input. */
@@ -62,14 +62,6 @@ public final class FragmentGoal {
                                      ShiftOp shift) implements GoalSpec {}
 
     public record MultiByteIncDecSpec(WideOperand dst, WideOperand source, boolean increment) implements GoalSpec {}
-
-    public record ByteShiftBySpec(
-            ResourceNode dstNode,
-            String dstBinding,
-            ShiftOp shiftOp,
-            ValueSlot countValue,
-            ValueSlot srcValue) implements GoalSpec {
-    }
 
     public record MultiByteCompareBranchSpec(WideOperand left, WideOperand right, String compareOp)
             implements GoalSpec {
@@ -373,6 +365,18 @@ public final class FragmentGoal {
                 resources, cpu, new MultiByteCompareBranchSpec(left, right, compareOp));
     }
 
+    /** A scalar Boolean result with the same per-operand width and signedness as a wide branch. */
+    public static FragmentGoal multiByteCompareValue(ResourceNode dst, String binding, WideOperand left,
+            WideOperand right, String compareOp, ResourceSet resources, Cpu65xx cpu) {
+        Inputs inputs = new Inputs();
+        inputs.wide(left);
+        inputs.wide(right);
+        var spec = new MultiByteCompareBranchSpec(left, right, compareOp);
+        var value = new ValueSlot.CompareResult(compareOp, left.value(), right.value(), spec.signed());
+        var target = setDestination(MachineState.empty(), inputs.bindings, dst, binding, value);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, inputs.start, target, inputs.bindings, resources, cpu, spec);
+    }
+
     /**
      * Creates a byte-assign goal from a parsed signature expression.
      *
@@ -559,6 +563,8 @@ public final class FragmentGoal {
             ValueSlot srcValue,
             ResourceSet resources,
             Cpu65xx cpu) {
+        if (count < 0 || unresolved(srcValue)) return null;
+        if (count == 0) return byteAssignValue(dstNode, dstBinding, srcValue, resources, cpu);
         ValueSlot shift = new ValueSlot.Shifted(shiftOp, count, srcValue);
         return scalar(Kind.BYTE_SHIFT, dstNode, dstBinding, shift, resources, cpu, null, srcValue);
     }
@@ -574,9 +580,14 @@ public final class FragmentGoal {
             ValueSlot srcValue,
             ResourceSet resources,
             Cpu65xx cpu) {
+        if (unresolved(srcValue) || unresolved(countValue)) return null;
         ValueSlot shift = new ValueSlot.ShiftedBy(shiftOp, countValue, srcValue);
-        return scalar(Kind.BYTE_SHIFT, dstNode, dstBinding, shift, resources, cpu,
-                new ByteShiftBySpec(dstNode, dstBinding, shiftOp, countValue, srcValue), countValue, srcValue);
+        return scalar(Kind.BYTE_SHIFT, dstNode, dstBinding, shift, resources, cpu, null, countValue, srcValue);
+    }
+
+    /** Unknown matches an unconstrained machine slot. It can never supply an input to a shift. */
+    private static boolean unresolved(ValueSlot input) {
+        return input == null || ValueSlot.isSubterm(ValueSlot.UNKNOWN, input);
     }
 
     /**
@@ -867,6 +878,13 @@ public final class FragmentGoal {
         if (kind == Kind.BYTE_ALU && result instanceof ValueSlot.Binding b && b.name().equals("0"))
             inputs.walk(b, null);
         return new FragmentGoal(kind, inputs.start, target, inputs.bindings, resources, cpu, spec);
+    }
+
+    public static FragmentGoal stackTransfer(ValueSlot.StackTransfer transfer, Cpu65xx cpu) {
+        Inputs inputs = new Inputs(transfer);
+        MachineState target = MachineState.empty().withMem(MemKey.StackFrame.INSTANCE, transfer);
+        return new FragmentGoal(Kind.BYTE_ASSIGN, inputs.start, target, inputs.bindings,
+                ResourceSetFactory.from(cpu), cpu, null);
     }
 
     private static FragmentGoal memoryEffect(ScratchSlot pointer, RegisterId index, ValueSlot effect,

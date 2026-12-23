@@ -2,6 +2,7 @@
 // Print a bunch of different stuff using printf
 
 #include <printf.h>
+#include <conio.h>
 
 void main() {
     clrscr();

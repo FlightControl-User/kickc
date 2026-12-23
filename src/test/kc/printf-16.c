@@ -2,6 +2,7 @@
 // Test parameter field syntax %2$d
 
 #include <printf.h>
+#include <conio.h>
 
 void main() {
     clrscr();

@@ -1,5 +1,6 @@
 // Tests the speed of printf()
 #include <stdio.h>
+#include <conio.h>
 #include <c64-tod.h>
 
 void main() {

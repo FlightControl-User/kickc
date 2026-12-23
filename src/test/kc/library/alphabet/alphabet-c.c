@@ -1,5 +1,5 @@
-#include <alphabet-a.p>
-#include <alphabet-b.p>
+#include <alphabet-a.i>
+#include <alphabet-b.i>
 
 #pragma calling(__varcall)
 #pragma lib_configure

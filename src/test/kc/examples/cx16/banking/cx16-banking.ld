@@ -1,3 +1,4 @@
+// Commander X16 program and two RAM bank images.
 .file                               [name="%O", type="prg", segments="Program"]
 .file                               [name="BANK1.BIN", type="bin", segments="Bank1"]
 .file                               [name="BANK2.BIN", type="bin", segments="Bank2"]

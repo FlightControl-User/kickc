@@ -1,5 +1,5 @@
 #include "deploy_model.h"
-#include "calc-lib.p"
+#include "calc-lib.i"
 
 #pragma calling(__phicall)
 

@@ -28,8 +28,7 @@
 
 #pragma calling(__phicall)
 
-// The generated conio library function prototypes from the output folder.
-#include <conio-lib.p>
+#include <conio.h>
 
 #define LRU_CACHE_MAX 24
 #define LRU_CACHE_SIZE 32

@@ -139,7 +139,18 @@ final class PointerRules {
     static void store(ProducerRegistry.Context ctx) {
         MemKey.ScratchPtrIndexed dst = new MemKey.ScratchPtrIndexed(ctx.pointer(), Y);
         ValueSlot wanted = ctx.goal().goalState().getMem(dst);
-        if (!(wanted instanceof ValueSlot.StoredIndexed)) return;
+        if (!(wanted instanceof ValueSlot.StoredIndexed store)) return;
+        // Two independent byte accesses can both require (zp),Y. Offer the
+        // original destination index as an input even after a source read
+        // reuses Y. The graph only pays for saving it if both steps are used.
+        if (WideAccess.reg(store.idx()) == Y && ValueSlot.containsIndexedLoad(store.value())) {
+            var saved = new MemKey.Scratch(ctx.savedY());
+            Addr slot = new Addr.ZpScratch(ctx.savedY());
+            ctx.replay(s -> store.idx().equals(s.get(ResourceNode.Y)) && !store.idx().equals(s.getMem(saved)),
+                    new MicroOp.Store(Y, slot));
+            ctx.replay(s -> store.idx().equals(s.getMem(saved)) && !store.idx().equals(s.get(ResourceNode.Y)),
+                    new MicroOp.Load(Y, slot));
+        }
         MemKey.ScratchPtr ptr = new MemKey.ScratchPtr(ctx.pointer());
         MicroOp op = new MicroOp.Store(A, new Addr.ZpScratchIndIdx(ctx.pointer(), Y));
         ctx.add(s -> knownAddress(s, ptr) && !(s.get(ResourceNode.A) instanceof ValueSlot.Unknown)

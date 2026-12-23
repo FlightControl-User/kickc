@@ -1,5 +1,5 @@
 /// @file
-/// Provides provide simple horisontal/vertical lines routines on top of conio.h
+/// Draw horizontal and vertical lines using the public console API.
 ///
 /// For compatibility with CC65 https://github.com/cc65/cc65/blob/master/include/conio.h
 

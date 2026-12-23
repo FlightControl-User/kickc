@@ -527,12 +527,11 @@ which can come from a constant binding.</p>
 but the destination has only bytes 0 and 1. <code>AssignmentField.fits</code> prevents the
 builder from writing into the next object. Changing the destination and base to
 <code>vdum1</code> makes byte 2 a valid field. The composition test exercises this boundary.</p>
-<p>The same distinction applies to named conventions. The grammar accepts a pair of names
-after <code>call</code> and optional area components. <code>CallingConventionRules</code>
-allows near, close and far for <code>phi</code>, near and close for <code>stack</code>,
-and near for <code>var</code>. A near call omits the area. A close or far call needs
-a recognized bank area. These constraints belong where the generator knows how to implement
-the effect.</p>
+<p>Names describe the requested ABI. The compiler selects a hand-maintained assembly
+fragment for that convention, distance and bank area. The library includes near,
+close and far calls for <code>phi</code>, near and close for <code>stack</code>
+and near for <code>var</code>. A missing frame is an error. For example, a far
+call cannot safely use a near frame.</p>
 </section>
 
 <section id="pipeline">
@@ -540,7 +539,7 @@ the effect.</p>
   <p><strong>Where this path applies.</strong> The synthesizer checks explicit platform and CPU
   overrides first. For example, a C64 manifest can select a file for <code>vbuaa=vbuxx</code>
   (copy X to A). Merely placing that file in the library leaves generation in charge.
-  Stack operations and calling conventions have dedicated rules for their external effects.
+  A stack transfer is a typed value goal. IRQ and call frames come from target assembly.
   The examples below follow the graph used for ordinary value operations and comparisons.</p>
   <p class="refs">Entry points · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTableGenerator.java">AsmFragmentTableGenerator</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentOverrides.java">TestFragmentOverrides</a></p>
 <h3 id="walkthrough">Step through the A* search graph</h3>
@@ -2619,9 +2618,12 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
 <section id="abi">
   <h2><span>24 / Encoding and emission</span>Honor the caller's stack and control flow</h2>
   <p>The calling convention defines which bytes a callee will see and where execution
-  resumes. A correct value in A alone says little about either. Dedicated rules
-  match these contracts and send typed operations through the same CPU checks and
-  lowerer used for searched code.</p>
+  resumes. Keep the machine-specific entry and exit sequences in
+  <a href="../src/main/fragment/mos6502-common/">hand-maintained assembly</a>.
+  Two machines sharing a CPU can have different IRQ vectors, ROM handlers and
+  RAM or ROM bank registers. The signature selects the ABI and the CPU features
+  select a compatible frame. Exact machine overrides take precedence.
+  The generator can still compute a callee address and transfer stack objects.</p>
 
   <h3>Push high first so the callee can pull low first</h3>
   <p>Push <code>$a781</code> with the stack pointer at <code>$ff</code>.
@@ -2641,15 +2643,16 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
 
   <h3>Make an indirect call return exactly once</h3>
   <p>The original 6502 can jump through a pointer but lacks an equivalent indirect
-  subroutine call. <code>CallingConventionRules.indirectCall</code> calls a small
-  helper that jumps to the real destination. Its label and jump carry
-  <code>OUTSIDE_FLOW</code> so the instance places them away from the return path.</p>
+  subroutine call. The <a href="../src/main/fragment/mos6502-common/call__deref_pprz1.asm">indirect call fragment</a>
+  calls a helper that jumps to the real destination. Its label and jump carry
+  <code>@outside_flow</code> so the instance places them away from the return path.
+  An indexed procedure table uses the same frame after computing the address.</p>
   <pre>Caller       JSR helper  →  helper    JMP (pointer)  →  callee
              resume      ←──────────────────────────────  RTS</pre>
   <p>For a pointer stored at <code>$20ff</code>, the original processor's indirect
   jump would fetch the high byte from <code>$2000</code> instead of <code>$2100</code>.
-  The rule copies a main-memory pointer into a two-byte scratch slot before the
-  jump and preserves A around the copy.</p>
+  The <a href="../src/main/fragment/mos6502-common/call__deref_pprm1.asm">main-memory call fragment</a>
+  copies the pointer into a two-byte scratch slot before the jump and preserves A around the copy.</p>
 
   <h3>Choose storage that survives a call</h3>
   <p>For a close CX16 bank switch using the phi convention, A can hold an argument
@@ -2661,7 +2664,7 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
   <h3>Preserve hidden dependencies in an interrupt frame</h3>
   <p>An interrupt handler may only modify X. On the MOS 6502, saving X still
   borrows A through <code>txa</code>. Removing the A save would corrupt the interrupted
-  program. The frame rules tag the A save and restore so they remain when needed,
+  program. The assembly fragments tag the A save and restore so they remain when needed,
   even after unused register saves are pruned. The execution test simulates the
   hardware frame and checks registers, status and stack pointer after <code>RTI</code>.</p>
   <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CallingConventionRules.java">CallingConventionRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestCallingConventionRules.java">TestCallingConventionRules</a></p>

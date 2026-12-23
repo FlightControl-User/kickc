@@ -1,4 +1,4 @@
-#include <alphabet-d.p>
+#include <alphabet-d.i>
 
 #pragma calling(__varcall)
 #pragma lib_configure

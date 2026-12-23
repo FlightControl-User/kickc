@@ -1,28 +1,3 @@
-// Commodore Plus/4 / 16 / 116 conio.h implementation
-#include <conio.h>
-#include <plus4.h>
-
-// The screen width
-#define CONIO_WIDTH 40
-// The screen height
-#define CONIO_HEIGHT 25
-// The text screen address
-#ifndef CONIO_SCREEN_TEXT
-#define CONIO_SCREEN_TEXT DEFAULT_SCREEN
-#endif
-// The color screen address
-#ifndef CONIO_SCREEN_COLORS
-#define CONIO_SCREEN_COLORS DEFAULT_COLORRAM
-#endif
-// The default text color
-#ifndef CONIO_TEXTCOLOR_DEFAULT
-#define CONIO_TEXTCOLOR_DEFAULT 0
-#endif
-
-// Use the shared CMB flat memory implementation
-#include "conio-cbm-shared.c"
-
-// Initializer for conio.h on PLUS4
 #pragma constructor_for(conio_plus4_init, cputc, clrscr, cscroll)
 
 // Set initial cursor position

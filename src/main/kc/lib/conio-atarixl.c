@@ -2,13 +2,6 @@
 // Created by Mark Fisher @mark.j.fisher @fenrock https://atariage.com/forums/profile/73491-fenrock/
 // https://gitlab.com/mark.j.fisher/kickc/-/tree/conio-atari
 #include <string.h>
-#include <conio.h>
-#include <atari-xl.h>
-
-// The screen width
-#define CONIO_WIDTH 40
-// The screen height
-#define CONIO_HEIGHT 24
 
 // The current reverse value indicator. Values 0 or 0x80 for reverse text
 __ma char conio_reverse_value = 0;
@@ -233,8 +226,8 @@ inline unsigned char convertToScreenCode(unsigned char* v) {
 char rawmap[0x100] = kickasm {{
 	.var ht = Hashtable().put(0,64, 1,0, 2,32, 3,96) // the table for converting bit 6,7 into ora value
 	.for(var i=0; i<256; i++) {
-		.var idx = (i & 0x60) / 32
-		.var mask = i & 0x9f
+		.var idx = (i & $60) / 32
+		.var mask = i & $9f
 		.byte mask | ht.get(idx)
 	}
 }};

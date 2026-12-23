@@ -1,6 +1,6 @@
 #include "deploy_model.h"
 
-#include "calc-lib.p"
+#include "calc-lib.i"
 
 __export char* screen = (char*)0x0400;
 

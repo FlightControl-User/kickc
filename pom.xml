@@ -9,6 +9,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <argLine>-Xmx2048m</argLine>
+        <!-- The debugger reactor only needs the compiler JAR, not the distribution archives. -->
+        <kickc.assembly.phase>package</kickc.assembly.phase>
     </properties>
 
     <repositories>
@@ -107,6 +109,23 @@
                     <include>**/*.asm</include>
                 </includes>
             </resource>
+            <!-- The target ABI is part of the compiler, including in the standalone JAR.
+                 Keep reference value fragments and self-modifying examples out. -->
+            <resource>
+                <directory>src/main/fragment</directory>
+                <targetPath>dk/camelot64/kickc/fragment/abi</targetPath>
+                <includes>
+                    <include>*/isr_*.asm</include>
+                    <include>*/call_*_near.asm</include>
+                    <include>*/call_*_close_*.asm</include>
+                    <include>*/call_*_far_*.asm</include>
+                    <include>*/call_vprc1.asm</include>
+                    <include>*/call__deref_ppr*.asm</include>
+                </includes>
+                <excludes>
+                    <exclude>mos6502-selfmod/**</exclude>
+                </excludes>
+            </resource>
         </resources>
 
         <testResources>
@@ -127,6 +146,23 @@
         </testResources>
 
         <plugins>
+            <!-- The shared RT includes compiler-facing metadata emitters. Compile it
+                 alongside KickC, keeping machine-specific runtimes in their own modules. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>runtime-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>add-source</goal></goals>
+                        <configuration>
+                            <sources><source>${project.basedir}/rt/src/main/java</source></sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr4-maven-plugin</artifactId>
@@ -283,7 +319,7 @@
                 <executions>
                     <execution>
                         <id>make-assembly</id> <!-- this is used for inheritance merges -->
-                        <phase>package</phase> <!-- bind to the packaging phase -->
+                        <phase>${kickc.assembly.phase}</phase>
                         <goals>
                             <goal>single</goal>
                         </goals>

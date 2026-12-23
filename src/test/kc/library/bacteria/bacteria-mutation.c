@@ -1,5 +1,5 @@
 #include "bacteria-typedefs.h"
-#include <bacteria-rand.p>
+#include <bacteria-rand.i>
 
 #pragma calling(__varcall)
 #pragma lib_configure

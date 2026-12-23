@@ -459,6 +459,11 @@ public class TestPrograms {
         Build build = new Build(program, compiler, resolver);
         build.onFileCompiled(result -> {
             requireOutput(result.objectFile().toFile());
+            // A makefile can put generated .i headers in a nested artifact directory.
+            if (makeFile != null && result.program().getAsmExportLibrary() != null) {
+                String includeDir = resolver.resolve(result.sourceFile(), ".i").getParent().toString();
+                if (!program.getIncludePaths().contains(includeDir)) program.addIncludePath(includeDir);
+            }
             ZpUsageMetrics zpUsageMetrics = captureCompileZpMetrics(result.program(), result.objectFile());
             String rawKey = normalizeSourceMetricKey(result.sourceFile());
             String normalizedKey = normalizeResolvedSourceMetricKey(result.sourceFile().toString());
@@ -498,8 +503,11 @@ public class TestPrograms {
         ReferenceHelper helper = new ReferenceHelperFolder(refPath);
         ReferenceHelper.OutputComparison asmComparison = helper.compareOutput(
                 baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
+        // Keep timings and the ranking of slow scopes in the full build log only.
+        String snapshotLog = program.getLog().toString()
+                .replaceAll("(?m)^REGISTER UPLIFT PROFILE\\n(?:[^\\n]+\\n)++\\n", "");
         ReferenceHelper.OutputComparison logComparison = helper.compareOutput(
-                baseFileName, ".log", program.getLog().toString());
+                baseFileName, ".log", snapshotLog);
         if (!asmComparison.matches() || !logComparison.matches()) {
             StringBuilder message = new StringBuilder("Output does not match reference!");
             appendDiff(message, asmComparison.diff());

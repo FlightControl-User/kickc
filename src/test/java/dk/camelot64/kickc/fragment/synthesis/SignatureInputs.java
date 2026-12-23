@@ -263,6 +263,10 @@ final class SignatureInputs {
 
     /** Random wide reads almost never match each other or zero. Deliberately include equality. */
     private void comparisonInputs(AsmFragmentSignatureExpr expr) {
+        if (unwrapPar(expr) instanceof Unary unary
+                && (unary.getOperator().getAsmOperator().equals("_bool_")
+                || unary.getOperator().getAsmOperator().equals("_not_")))
+            expr = unary.getOperand();
         if (!(unwrapPar(expr) instanceof Binary b)) {
             if (sample < VALUES.length) seedRead(unwrapPar(expr), VALUES[sample]);
             return;
@@ -273,7 +277,9 @@ final class SignatureInputs {
             seedRead(left, VALUES[sample]);
             seedRead(right, VALUES[(sample + 3) % VALUES.length]);
         } else if (sample >= 32) {
-            if (indirect(left)) seedRead(left, promoted(right));
+            // Copy into the wider location so a forced match survives promotion.
+            if (indirect(left) && (!indirect(right) || width(type(left)) >= width(type(right))))
+                seedRead(left, promoted(right));
             else if (indirect(right)) seedRead(right, promoted(left));
         }
     }

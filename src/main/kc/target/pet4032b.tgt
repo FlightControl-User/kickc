@@ -1,0 +1,14 @@
+{
+    "description": "Commodore PET 4032B PRG executable file.",
+    "extension": "prg",
+    "link": "pet8032.ld",
+    "start_address": "0x040d",
+    "cpu": "MOS6502X",
+    "interrupt": "rom_min_pet",
+    "zp_reserve": [ "0x00..0x01", "0x8d..0xff" ],
+    "emulator": "xpet -model 4032B",
+    "defines": {
+        "__PET__": 1,
+        "__PET4032B__": 1
+    }
+}

@@ -12,7 +12,7 @@
     #include <conio.h>
 #endif
 
-#include <kernal.h>
+#include <cbm.h>
 
 volatile FILE __stdio_file;
 volatile unsigned char __stdio_filecount = 0;

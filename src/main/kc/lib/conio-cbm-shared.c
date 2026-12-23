@@ -1,9 +1,9 @@
-// Shared implementation for Commodore machines using memory mapped screen and color map (VIC, VIC-II, TED)
+// Shared implementation for memory-mapped text screens, including monochrome PET.
 // This requires the following constants to be defined
 // - CONIO_WIDTH - The screen width
 // - CONIO_HEIGHT - The screen height
 // - CONIO_SCREEN_TEXT - The text screen address
-// - CONIO_SCREEN_COLORS - The color screen address
+// - CONIO_SCREEN_COLORS - Optional color screen address
 // - CONIO_TEXTCOLOR_DEFAULT - The default text color
 
 #include <string.h>
@@ -18,7 +18,7 @@ char conio_cursor_y = 0;
 // The current text cursor line start
 char *conio_line_text = CONIO_SCREEN_TEXT;
 
-#ifndef __PET8032__
+#ifdef CONIO_SCREEN_COLORS
 // The current color cursor line start
 char *conio_line_color = CONIO_SCREEN_COLORS;
 #endif
@@ -33,26 +33,30 @@ char conio_scroll_enable = 1;
 
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 void clrscr(void) {
+#ifdef CONIO_RT_CLRSCR
+    cbm_k_clrscr(conio_textcolor);
+#else
     char* line_text = CONIO_SCREEN_TEXT;
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
     char* line_cols = CONIO_SCREEN_COLORS;
     #endif
     for( char l=0;l<CONIO_HEIGHT; l++ ) {
         for( char c=0;c<CONIO_WIDTH; c++ ) {
             line_text[c] = ' ';
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
             line_cols[c] = conio_textcolor;
     #endif
         }
         line_text += CONIO_WIDTH;
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
         line_cols += CONIO_WIDTH;
     #endif
     }
+#endif
     conio_cursor_x = 0;
     conio_cursor_y = 0;
     conio_line_text = CONIO_SCREEN_TEXT;
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
     conio_line_color = CONIO_SCREEN_COLORS;
     #endif
 }
@@ -65,7 +69,7 @@ void gotoxy(unsigned char x, unsigned char y) {
     conio_cursor_y = y;
     unsigned int line_offset = (unsigned int)y*CONIO_WIDTH;
     conio_line_text = CONIO_SCREEN_TEXT + line_offset;
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
     conio_line_color = CONIO_SCREEN_COLORS + line_offset;
     #endif
 }
@@ -103,7 +107,7 @@ void cputc(char c) {
         cputln();
     } else {
         conio_line_text[conio_cursor_x] = c;
-        #ifndef __PET8032__
+        #ifdef CONIO_SCREEN_COLORS
         conio_line_color[conio_cursor_x] = conio_textcolor;
         #endif
         if(++conio_cursor_x==CONIO_WIDTH)
@@ -114,7 +118,7 @@ void cputc(char c) {
 // Print a newline
 void cputln() {
     conio_line_text +=  CONIO_WIDTH;
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
     conio_line_color += CONIO_WIDTH;
     #endif
     conio_cursor_x = 0;
@@ -127,15 +131,15 @@ void cscroll() {
     if(conio_cursor_y==CONIO_HEIGHT) {
         if(conio_scroll_enable) {
             memcpy(CONIO_SCREEN_TEXT, CONIO_SCREEN_TEXT+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH);
-            #ifndef __PET8032__
+            #ifdef CONIO_SCREEN_COLORS
             memcpy(CONIO_SCREEN_COLORS, CONIO_SCREEN_COLORS+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH);
             #endif
             memset(CONIO_SCREEN_TEXT+CONIO_BYTES-CONIO_WIDTH, ' ', CONIO_WIDTH);
-            #ifndef __PET8032__
+            #ifdef CONIO_SCREEN_COLORS
             memset(CONIO_SCREEN_COLORS+CONIO_BYTES-CONIO_WIDTH, conio_textcolor, CONIO_WIDTH);
             #endif
             conio_line_text -= CONIO_WIDTH;
-            #ifndef __PET8032__
+            #ifdef CONIO_SCREEN_COLORS
             conio_line_color -= CONIO_WIDTH;
             #endif
             conio_cursor_y--;
@@ -169,7 +173,7 @@ void cputsxy(unsigned char x, unsigned char y, const char* s) {
 
 // Set the color for text output. The old color setting is returned.
 unsigned char textcolor(unsigned char color) {
-    #ifndef __PET8032__
+    #ifdef CONIO_SCREEN_COLORS
     char old = conio_textcolor;
     conio_textcolor = color;
     return old;

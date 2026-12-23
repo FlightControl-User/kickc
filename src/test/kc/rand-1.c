@@ -4,6 +4,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <conio.h>
 #include <c64.h>
 
 void main() {

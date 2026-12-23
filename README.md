@@ -18,6 +18,12 @@ KickC uses the very versatile [Kick Assembler](http://theweb.dk/KickAssembler). 
 
 ## Resources
 
+* [Debug C and 6502 assembly in KickCIQ](kickciq/README.md) with the in-process runtime.
+* [Build the shared 6502 runtime and boot the PAL C64 emulator](rt/README.md).
+
+* [Compare CBM KERNAL calls, PET targets and ROM references](manual/cbm-kernal.md).
+* [Use CBM KERNAL calls and virtual devices in RT](manual/rt-kernal.md).
+
 * [Download](https://gitlab.com/camelot/kickc/-/releases) the newest Release 
 
 * [Download](https://s3.sto3.safedc.net/kickc-nightly/kickc-release.zip) a nightly build 

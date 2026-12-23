@@ -102,10 +102,9 @@
 
 #pragma encoding(petscii_mixed)
 #pragma var_model(zp)
-#pragma target(C128)
+#pragma target(c128)
 
 #include <conio.h>
-#include <kernal.h>
 #include <printf.h>
 
 #include <mos6569.h>

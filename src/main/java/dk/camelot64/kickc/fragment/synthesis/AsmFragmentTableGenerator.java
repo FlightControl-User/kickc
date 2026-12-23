@@ -13,8 +13,8 @@ import dk.camelot64.kickc.model.TargetCpu;
 
 import java.util.Set;
 
-/** Scalar and wide values use graph search. Stack and calling conventions
- * have fixed external effects and use dedicated typed rule tables. */
+/** Value and stack transfer goals use graph search. Calls and interrupts
+ * select the target's hand-maintained ABI fragments. */
 public class AsmFragmentTableGenerator {
 
     public static void resetThreadDiagnostics() {

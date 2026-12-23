@@ -6,7 +6,6 @@ import dk.camelot64.kickc.fragment.microop.MicroOp;
 import dk.camelot64.kickc.fragment.microop.MicroOp.QInstruction;
 import dk.camelot64.kickc.fragment.microop.MicroOp.QOp;
 import dk.camelot64.kickc.fragment.microop.MicroOps;
-import dk.camelot64.kickc.fragment.microop.ScratchSlot;
 import dk.camelot64.kickc.fragment.synthesis.graph.ProducerRegistry.Context;
 import dk.camelot64.kickc.fragment.synthesis.graph.WideAccess.Read;
 
@@ -413,12 +412,23 @@ final class WideRules {
         List<Read> src = spec.dst().indexed() ? plan.destination(spec.dst()) : plan.bytes(spec.source(), width);
         if (src == null) return;
         IntFunction<Addr> dst = memory(spec.dst());
-        if (spec.dst().indexed()) {
-            // The 6502 has no indirect read-modify-write shift. Use an addressable work area.
-            ScratchSlot work = plan.scratch(width);
-            dst = i -> i == 0 ? new Addr.ZpScratch(work) : new Addr.ZpScratchOff(work, i);
-        }
         int count = spec.count() instanceof ValueSlot.Const c ? c.value() : 0;
+        if (spec.dst().indexed()) {
+            // The 6502 has no indirect read-modify-write shift. Reuse dead
+            // index storage after the effective address has been staged.
+            var work = plan.shiftWork(width);
+            if (work.size() < width) {
+                if (!runtime) {
+                    // An indirect dword leaves only two scratch bytes. Use the same
+                    // register loop for literals, saturating once all bits have shifted out.
+                    plan.ops.add(new MicroOp.Load(X, Addr.imm(Math.min(width * Byte.SIZE, count))));
+                    counter = new WideAccess.Counter(X, false);
+                }
+                if (plan.shiftIndirectDword(counter, spec.shift(), src, work)) terminal(ctx, plan);
+                return;
+            }
+            dst = work::get;
+        }
         var def = ProducerRegistry.SHIFTS.get(spec.shift());
         int whole = Math.min(width, count / Byte.SIZE);
         int kept = width - whole;

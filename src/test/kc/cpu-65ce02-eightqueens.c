@@ -7,6 +7,7 @@
 #pragma cpu(csg65ce02)
 
 #include<stdio.h>
+#include <conio.h>
 
 #define QUEENS 8
 #define PRINT_SOLUTIONS

@@ -18,7 +18,7 @@
 #endif
 
 #include <cx16.h>
-#include <kernal.h>
+#include <cbm.h>
 // #include <stdlib.h>
 #include <cx16-vera.h>
 

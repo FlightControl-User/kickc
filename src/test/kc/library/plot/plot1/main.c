@@ -3,7 +3,7 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include "plot_lib.p"
+#include "plot_lib.i"
 
 #define SCREEN_BASE (char*)0x0400
 

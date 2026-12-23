@@ -1,19 +1,7 @@
 // Conio.h implementation for NES
 // No support for colors so far
 // Scrolling is done by moving all chars in the PPU memory - very slowly!
-#include <conio.h>
-#include <nes.h>
-
-// The screen width
-#define CONIO_WIDTH 32
-// The screen height
-#define CONIO_HEIGHT 30
-// The number of bytes on the screen
 #define CONIO_BYTES CONIO_HEIGHT*CONIO_WIDTH
-// The text screen address
-#ifndef CONIO_SCREEN_TEXT
-#define CONIO_SCREEN_TEXT PPU_NAME_TABLE_0
-#endif
 
 // Return true if there's any key pressed, return false if not
 unsigned char kbhit (void) {

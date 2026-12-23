@@ -2,6 +2,7 @@
 // A few strings with newlines
 
 #include <printf.h>
+#include <conio.h>
 
 void main() {
     clrscr();

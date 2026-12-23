@@ -53,7 +53,8 @@ final class CompareRules {
     private static void indexedPlans(Context ctx, ValueSlot.CompareResult cmp,
                                      java.util.function.Consumer<Plan> emit) {
         boolean word = cmp.left() instanceof ValueSlot.WordValue || cmp.right() instanceof ValueSlot.WordValue;
-        if (!word && !(cmp.left() instanceof ValueSlot.IndexedLoad || cmp.right() instanceof ValueSlot.IndexedLoad)) return;
+        if (!word && !(cmp.left() instanceof ValueSlot.IndexedLoad || cmp.right() instanceof ValueSlot.IndexedLoad
+                || cmp.left() instanceof ValueSlot.ByteOf || cmp.right() instanceof ValueSlot.ByteOf)) return;
         WideOperand left = source(cmp.left());
         WideOperand right = source(cmp.right());
         Condition test = ProducerRegistry.COMPARISONS.get(cmp.op());
@@ -116,7 +117,7 @@ final class CompareRules {
         RegisterId index = input == null ? null : ProducerRegistry.OTHER_INDEX.get(input);
         if (index == null || !ctx.available(index) || !ctx.available(input)) return null;
         ops.add(new MicroOp.Load(index, IndexedAddressRules.absoluteOffset(base.name(), input, 0)));
-        return IndexedAddressRules.absoluteOffset(((ValueSlot.Binding) outer.ptr()).name(), index, 0);
+        return IndexedAddressRules.absoluteOffset(((ValueSlot.Binding) outer.ptr()).name(), index, indexed.offset());
     }
 
     private static WideOperand source(ValueSlot value) {
@@ -124,14 +125,20 @@ final class CompareRules {
             if (!(word.hi() instanceof ValueSlot.SignExtend sign) || !sign.operand().equals(word.lo()))
                 return ScalarRules.wordSource(word);
             var low = source(word.lo());
-            return low == null || low.width() != 1 ? null : new WideOperand(low.value(), 1, true, 0);
+            return low == null || low.width() != 1 ? null : new WideOperand(low.value(), 1, true, low.offset());
         }
         if (value instanceof ValueSlot.Const c) return WideOperand.binding(Integer.toString(c.value()), 1, false);
+        int offset = 0;
+        if (value instanceof ValueSlot.ByteOf part) {
+            offset = part.byteIndex();
+            value = part.operand();
+            if (offset < 0 || offset > 3 || offset != 0 && WideAccess.reg(value) != null) return null;
+        }
         if (value instanceof ValueSlot.IndexedLoad read) {
             if (read.ptr() instanceof ValueSlot.Binding b
                     && !ProducerRegistry.WIDE_POINTERS.containsKey(b.name().charAt(0))) return null;
         } else if (!(value instanceof ValueSlot.Binding)) return null;
-        return new WideOperand(value, 1, false, 0);
+        return new WideOperand(value, 1, false, offset);
     }
 
     record Reversed(boolean includeEquality, BranchCond unsignedZero) {}
@@ -268,6 +275,11 @@ final class CompareRules {
     }
 
     private static void materialize(Context ctx, ValueSlot.CompareResult cmp, RegisterId dst, MemKey.Binding memory) {
+        if (ctx.goal().goalSpec() instanceof FragmentGoal.MultiByteCompareBranchSpec spec) {
+            Plan wide = WideCompareRules.booleanFlags(ctx, spec);
+            if (wide != null) materialize(ctx, cmp, dst, memory, wide);
+            return;
+        }
         Plan plan = plan(ctx, cmp, false);
         if (plan != null) materialize(ctx, cmp, dst, memory, plan);
         else indexedPlans(ctx, cmp, candidate -> materialize(ctx, cmp, dst, memory, candidate));

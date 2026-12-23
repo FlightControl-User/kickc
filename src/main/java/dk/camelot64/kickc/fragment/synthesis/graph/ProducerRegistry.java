@@ -183,11 +183,6 @@ final class ProducerRegistry {
     static final Map<String, RegisterId> INPUT_REGISTERS = Map.of(
             "aval", A, "xval", X, "yval", Y, "zval", Z, "bval", B);
 
-    static RegisterId shiftCounter(String name) {
-        RegisterId reg = INPUT_REGISTERS.get(name);
-        return reg != null && INDEXES.contains(reg) ? reg : null;
-    }
-
     private record Transfer(RegisterId src, RegisterId dst, boolean scratch) {}
     private static final List<Transfer> TRANSFERS = List.of(
             new Transfer(X, A, false), new Transfer(Y, A, false),
@@ -197,7 +192,7 @@ final class ProducerRegistry {
             new Transfer(X, Y, true), new Transfer(Y, X, true));
 
     private enum Guard {
-        REGISTER_COUNT((c, b) -> c.goal().goalSpec() instanceof FragmentGoal.ByteShiftBySpec),
+        WIDE_COMPARE((c, b) -> c.goal().goalSpec() instanceof FragmentGoal.MultiByteCompareBranchSpec),
         DOUBLE((c, b) -> c.results().stream().anyMatch(r -> r.op() == AluOp.PLUS && r.left().equals(r.right()))),
         NEGATE((c, b) -> c.results().stream().anyMatch(r -> r.op() == AluOp.MINUS
                 && r.left() instanceof ValueSlot.Const zero && zero.value() == 0)),
@@ -246,7 +241,6 @@ final class ProducerRegistry {
             rule("compare.prepare", Set.of(BYTE_COMPARE_BRANCH), COMPARE,
                     c -> c.eachTerm(COMPARE, ValueSlot.CompareResult.class, CompareRules::prepareFlags)),
             rule("branch.reversed", Set.of(BYTE_COMPARE_BRANCH), COMPARE, c -> CompareRules.branch(c, true)),
-            rule("shift.count", Set.of(BYTE_SHIFT), null, ShiftRules::byRegister, Guard.REGISTER_COUNT),
             rule("wide.compose", Set.of(MULTI_BYTE_COMPOSE), null, CompositionRules::compose),
             rule("wide.q.alu", Set.of(MULTI_BYTE_ALU), null, WideRules::qAlu),
             rule("wide.q.inc-dec", Set.of(MULTI_BYTE_INC_DEC), null, WideRules::qIncDec),
@@ -268,10 +262,15 @@ final class ProducerRegistry {
             rule("wide.compare.zero", Set.of(MULTI_BYTE_COMPARE_BRANCH), null, WideCompareRules::compareZero),
             rule("wide.compare.promoted", Set.of(MULTI_BYTE_COMPARE_BRANCH), null, WideCompareRules::promoted),
             rule("wide.compare", Set.of(MULTI_BYTE_COMPARE_BRANCH), null, WideCompareRules::compare),
+            rule("wide.compare.boolean", Set.of(BYTE_ASSIGN), COMPARE, CompareRules::bool, Guard.WIDE_COMPARE),
             rule("memory.copy", Set.of(BYTE_ASSIGN), COPIED_MEMORY, IndirectMemoryRules::emit),
+            rule("stack.transfer", Set.of(BYTE_ASSIGN), STACK_TRANSFER,
+                    c -> c.eachTerm(STACK_TRANSFER, ValueSlot.StackTransfer.class, StackAccess::emit)),
             rule("memory.fill", Set.of(BYTE_ASSIGN), FILLED_MEMORY, IndirectMemoryRules::emit));
 
     private static final List<Row> STEPS = List.of(
+            rule("shift.count", SCALAR, SHIFTED_BY,
+                    c -> c.eachTerm(SHIFTED_BY, ValueSlot.ShiftedBy.class, ShiftRules::byRegister)),
             rule("wide.q.copy", Set.of(MULTI_BYTE_ASSIGN), null, WideRules::qCopy),
             rule("register.transfer", SCALAR, null, c -> transfers(c, false)),
             rule("register.swap", SCALAR, null, ScalarRules::swap),
@@ -328,7 +327,8 @@ final class ProducerRegistry {
             RegisterId dst = row.dst();
             if (swap && row.src() == A && INDEXES.contains(dst)) dst = OTHER_INDEX.get(dst);
             if (!ctx.available(row.src()) || !ctx.available(dst)) continue;
-            if (dst != A && !ctx.destination(dst) && !(ctx.has(COMPUTED_INDEX) && INDEXES.contains(dst))) continue;
+            if (dst != A && !ctx.destination(dst) && !(INDEXES.contains(dst)
+                    && (ctx.has(COMPUTED_INDEX) || ctx.has(SHIFTED_BY)))) continue;
             ScalarRules.transfer(ctx, row.src(), dst, scratch);
         }
     }

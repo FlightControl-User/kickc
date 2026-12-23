@@ -1,5 +1,5 @@
 #include "bacteria-typedefs.h"
-#include <bacteria-rand.p>
+#include <bacteria-rand.i>
 
 #pragma lib_configure
 #pragma lib_export(environmental_influence)

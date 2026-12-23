@@ -64,6 +64,25 @@ class TestFragmentOverrides {
         assertFalse(master.getSynthesizer(TargetCpu.MOS6502).getBestTemplates(NAME, null).iterator().next().isFile());
     }
 
+    @Test
+    void twoMachinesOnTheSameCpuCanSupplyDifferentFrames() throws IOException {
+        String call = "call_phi_near";
+        String entry = "isr_rom_min_c64_entry";
+        for (String machine : java.util.List.of("c64", "vic20")) {
+            var dir = Files.createDirectories(base.resolve(machine).resolve("mos6502-common"));
+            Files.writeString(dir.resolve(call + ".asm"), machine.equals("c64") ? "pha\njsr {la1}\npla" : "jsr {la1}");
+        }
+        Files.writeString(base.resolve("c64/mos6502-common/" + entry + ".asm"), "");
+        var c64 = select("c64 mos6502 c64/mos6502-common/" + call + ".asm\n"
+                + "vic20 mos6502 vic20/mos6502-common/" + call + ".asm\n"
+                + "c64 mos6502 c64/mos6502-common/" + entry + ".asm");
+        var vic = new AsmFragmentTemplateSynthesizer(TargetCpu.MOS6502, base, "vic20");
+        assertEquals("pha\njsr {la1}\npla", c64.generateTemplate(call, null).getBody());
+        assertEquals("jsr {la1}", vic.generateTemplate(call, null).getBody());
+        assertEquals("", c64.generateTemplate(entry, null).getBody());
+        assertThrows(CompileError.class, () -> select("c64 mos6502 vic20/mos6502-common/" + call + ".asm"));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"mos6502-common/vbuaa=vbuxx_temp.asm", "../vbuaa=vbuxx.asm",
             "mos6502-undoc/vbuaa=vbuxx.asm", "mos6502-common/vbuaa=vbuxx.asm", "bad row"})

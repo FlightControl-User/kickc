@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.fragment.synthesis.graph;
 
+import dk.camelot64.kickc.fragment.microop.RegisterId;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -15,6 +17,7 @@ public final class ValueProducerTable {
         CONST(ValueSlot.Const.class),
         RESULT(ValueSlot.Result.class),
         SHIFTED(ValueSlot.Shifted.class),
+        SHIFTED_BY(ValueSlot.ShiftedBy.class),
         SIGN_EXTEND(ValueSlot.SignExtend.class),
         COMPARE(ValueSlot.CompareResult.class),
         INDEXED_LOAD(ValueSlot.IndexedLoad.class),
@@ -23,6 +26,7 @@ public final class ValueProducerTable {
         BYTE_OF(ValueSlot.ByteOf.class),
         STORED_INDEXED(ValueSlot.StoredIndexed.class),
         COPIED_MEMORY(ValueSlot.CopiedMemory.class),
+        STACK_TRANSFER(ValueSlot.StackTransfer.class),
         FILLED_MEMORY(ValueSlot.FilledMemory.class);
 
         private final Class<? extends ValueSlot> type;
@@ -93,8 +97,13 @@ public final class ValueProducerTable {
     };
 
     private static boolean needsIndexTransfer(ValueSlot pointer, ValueSlot index) {
-        if (index instanceof ValueSlot.Binding binding)
-            return "aval".equals(binding.name()) || pointer instanceof ValueSlot.WordValue && "xval".equals(binding.name());
+        if (index instanceof ValueSlot.Binding) {
+            // Only Y can address every pointer class. Z can index (zp),Z but
+            // still needs a transfer to X or Y for an absolute table.
+            var reg = WideAccess.reg(index);
+            return reg != null && reg != RegisterId.Y && (reg != RegisterId.X
+                    || !(pointer instanceof ValueSlot.Binding base && base.name().startsWith("c")));
+        }
         return true;
     }
 

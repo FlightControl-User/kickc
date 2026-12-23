@@ -1,4 +1,4 @@
-#include "calc-lib.p"
+#include "calc-lib.i"
 
 volatile __address(0x00) unsigned char BRAM = 0;
 volatile __address(0x01) unsigned char BROM = 4;

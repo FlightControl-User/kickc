@@ -28,6 +28,34 @@ public class StatementSource {
    /** The index of the last char of the source in the file. */
    private int stopIndex;
 
+   /** A source line can belong to several expansions of the same inline procedure. */
+   public record InlineSite(String caller, String procedure, int serial, InlineSite nested) {
+      /** An inline body may itself contain a previously expanded call. */
+      public InlineSite withNested(InlineSite inner) {
+         return inner == null ? this : new InlineSite(caller, procedure, serial, inner);
+      }
+   }
+
+   private InlineSite inlineSite;
+
+   public InlineSite getInlineSite() {
+      return inlineSite;
+   }
+
+   public String getInlineProcedure() {
+      if(inlineSite == null) return null;
+      InlineSite site = inlineSite;
+      while(site.nested() != null) site = site.nested();
+      return site.procedure();
+   }
+
+   /** Keep the original file and position while distinguishing individual call sites. */
+   public StatementSource inlinedAt(InlineSite site) {
+      StatementSource copy = new StatementSource(fileName, lineNumber, charPosInLine, code, startIndex, stopIndex);
+      copy.inlineSite = site.withNested(inlineSite);
+      return copy;
+   }
+
    public StatementSource(String fileName, Integer lineNumber, Integer charPosInLine, String code, int startIndex, int stopIndex) {
       this.fileName = fileName;
       this.lineNumber = lineNumber;

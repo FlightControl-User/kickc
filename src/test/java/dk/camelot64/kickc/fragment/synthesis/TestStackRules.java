@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.fragment.synthesis;
 
+import dk.camelot64.kickc.TmpDirManager;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.model.TargetCpu;
@@ -9,6 +10,10 @@ import dk.camelot64.kickc.parser.AsmParser;
 import dk.camelot64.kickc.runtime.InProcess6502Runtime;
 import kickass.KickAssembler65CE02;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,10 +27,35 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** The stack ABI is the oracle. No reference fragments or archived reports are needed. */
 class TestStackRules {
+    private static final Path OUTPUT = Path.of("target/fragment-verification/stack");
     private static final int MEMORY = 0x600, POINTER = 0x6000, OFFSET = 254;
     private static final int[] DATA = {0x81, 0xa7, 0x44, 0xb6};
+    private static final int[] STACK_POINTERS = {0, 1, 0x7d, 0xfe, 0xff};
 
-    private record Sample(String signature, int bytes, int valueBytes, TargetCpu cpu) {
+    @ParameterizedTest
+    @ValueSource(ints = {10, 11})
+    void classicStructStackCalls(int number, @TempDir Path output) throws IOException {
+        if (TmpDirManager.MANAGER == null) TmpDirManager.init(Files.createDirectories(OUTPUT));
+        Path source = Path.of("src/test/kc/procedure-callingconvention-stack-" + number + ".c");
+        var program = FragmentCompilation.compile(output, source, "c64", true);
+        assertFalse(program.isWarnFragmentMissing());
+
+        // Check the returned struct and the by-value argument to print(), including the nested Point.
+        byte[] ram = FragmentCompilation.run(output.resolve("rt"), source, null);
+        int pos = 0x400;
+        for (int i = 0; i < 5; i++) {
+            assertEquals(i, ram[pos++]);
+            assertEquals(i / 2, ram[pos++]);
+            if (number == 11) {
+                assertEquals(i + 1, ram[pos++]);
+                assertEquals(i * 2, ram[pos++]);
+                assertEquals(' ', ram[pos++]);
+            }
+        }
+    }
+
+    private record Sample(String signature, int bytes, int valueBytes, TargetCpu cpu, int offset) {
+        Sample(String signature, int bytes, int valueBytes, TargetCpu cpu) { this(signature, bytes, valueBytes, cpu, OFFSET); }
         Sample(String signature, int bytes, int valueBytes) { this(signature, bytes, valueBytes, MOS6502); }
         Sample(String signature, int bytes) { this(signature, bytes, bytes); }
 
@@ -33,6 +63,10 @@ class TestStackRules {
         boolean pull() { return signature.contains("_stackpull"); }
         boolean store() { return signature.startsWith("_stackidx"); }
         boolean padding() { return signature.contains("padding"); }
+        boolean indexedValue() { return signature.contains("derefidx"); }
+
+        // Distinct bytes across an entire stack page expose reversed or repeated chunks.
+        int data(int i) { return signature.contains("struct") ? (0x81 + 37 * i) & 255 : DATA[i % DATA.length]; }
 
         String assembly() {
             var parsed = AsmFragmentSignature.parse(signature);
@@ -41,58 +75,82 @@ class TestStackRules {
             assertNotNull(template, signature);
             String body = template.getBody();
             AsmParser.parseAsm(body, new StatementSource(signature, 1, 1, body, -1, -1));
-            String c1 = signature.contains("struct") && signature.contains("struct_vbuc") ? Integer.toString(bytes)
-                    : signature.contains("derefidx") ? "$6000" : !push() ? Integer.toString(OFFSET)
+            String c1 = signature.contains("struct_vbuc1") ? Integer.toString(bytes)
+                    : signature.contains("c1_derefidx") ? "$6000" : !push() ? Integer.toString(offset)
                     : signature.endsWith("vbsc1") ? "-127" : "$b644a781";
-            String c2 = signature.endsWith("vdsc2") ? "$b644a781" : Integer.toString(OFFSET);
+            String c2 = signature.endsWith("vdsc2") ? "$b644a781" : Integer.toString(offset);
             return body.replace("{m1}", "$600").replace("{z1}", "$20")
+                    .replace("{m2}", "$500").replace("{z2}", "$10")
                     .replace("{c1}", c1).replace("{c2}", c2);
         }
 
         void execute(InProcess6502Runtime cpu, int address, int sp) {
-            cpu.resetTo(address);
+            if (cpu instanceof ExtendedFragmentCpu extended) {
+                extended.reset(0x21);
+                extended.z = bytes;
+            } else cpu.resetTo(address);
             cpu.setStackPointer(sp);
             cpu.setStatus(0x21);
-            cpu.setAccumulator(DATA[0]);
+            cpu.setAccumulator(signature.contains("derefidx_vbuaa") ? 255 : signature.contains("struct_vbuaa") ? bytes : DATA[0]);
+            cpu.setX(signature.contains("derefidx_vbuxx") ? 255 : signature.contains("struct_vbuxx") ? bytes : 0x4a);
             cpu.setY(signature.endsWith("vboyy") ? DATA[0] : signature.contains("struct_vbuyy") ? bytes : 255);
             byte[] ram = cpu.getMemory();
             Arrays.fill(ram, 0, 0x800, (byte) 0x5a);
-            int first = push() ? sp - bytes + 1 : pull() ? sp + 1 : sp + 3 + OFFSET;
-            int base = signature.contains("derefidx") ? POINTER + 255 : signature.endsWith("vbuz1") ? 0x20 : MEMORY;
-            if (signature.endsWith("derefidx_vbum1")) ram[MEMORY] = (byte) 255;
-            for (int i = 0; i < valueBytes; i++) ram[base + i] = (byte) DATA[i % DATA.length];
+            if (signature.contains("struct_vbuz2")) ram[0x10] = (byte) bytes;
+            if (signature.contains("struct_vbum2")) ram[0x500] = (byte) bytes;
+            int first = push() ? sp - bytes + 1 : pull() ? sp + 1 : sp + 3 + offset;
+            int base = indexedValue() ? POINTER + 255
+                    : signature.endsWith("vbuz1") || signature.contains("vssz1") ? 0x20 : MEMORY;
+            if (indexedValue()) {
+                if (!signature.contains("c1_derefidx")) {
+                    int pointer = signature.contains("z1_derefidx") ? 0x20 : MEMORY;
+                    ram[pointer] = (byte) POINTER;
+                    ram[pointer + 1] = (byte) (POINTER >>> 8);
+                }
+                if (signature.contains("derefidx_vbum1")) ram[MEMORY] = (byte) 255;
+                if (signature.contains("derefidx_vbum2")) ram[0x500] = (byte) 255;
+                if (signature.contains("derefidx_vbuz2")) ram[0x10] = (byte) 255;
+            }
+            for (int i = 0; i < valueBytes; i++) ram[base + i] = (byte) data(i);
             // Poison the bytes above a narrow source. Widening must not read them.
             ram[base + valueBytes] = 0x55;
             if (!push() && !store() && !padding()) {
-                for (int i = 0; i < bytes; i++) ram[0x100 + ((first + i) & 255)] = (byte) DATA[i % DATA.length];
-                Arrays.fill(ram, MEMORY, MEMORY + valueBytes, (byte) 0xcc);
+                for (int i = 0; i < bytes; i++) ram[0x100 + ((first + i) & 255)] = (byte) data(i);
+                Arrays.fill(ram, base, base + valueBytes, (byte) 0xcc);
             }
-            byte[] expected = Arrays.copyOf(ram, 0x800);
+            byte[] expected = indexedValue() ? ram.clone() : Arrays.copyOf(ram, 0x800);
             if (!padding()) {
                 boolean negative = signature.endsWith("vbsc1") || signature.endsWith("_stackpullsbyte_");
                 for (int i = 0; i < Math.max(bytes, valueBytes); i++) {
-                    int data = i < Math.min(bytes, valueBytes) ? DATA[i % DATA.length] : negative ? 255 : 0;
+                    int data = i < Math.min(bytes, valueBytes) ? data(i) : negative ? 255 : 0;
                     if (push() || store()) expected[0x100 + ((first + i) & 255)] = (byte) data;
-                    else if (signature.contains("m1=")) expected[MEMORY + i] = (byte) data;
+                    else if (indexedValue() || signature.contains("m1=") || signature.startsWith("vssz1="))
+                        expected[base + i] = (byte) data;
                 }
             }
-            assertEquals(InProcess6502Runtime.StopReason.BRK, cpu.runUntilStop(5000).stopReason(), signature);
+            if (cpu instanceof ExtendedFragmentCpu extended) assertFalse(extended.execute(), signature);
+            else assertEquals(InProcess6502Runtime.StopReason.BRK, cpu.runUntilStop(5000).stopReason(), signature);
             int delta = push() ? -bytes : pull() ? bytes : 0;
             assertEquals((sp + delta) & 255, cpu.getStackPointer(), signature);
-            if (signature.contains("aa=")) assertEquals(DATA[0], cpu.getAccumulator(), signature);
-            if (signature.contains("yy=")) assertEquals(DATA[0], cpu.getY(), signature);
+            if (!indexedValue() && signature.contains("aa=")) assertEquals(DATA[0], cpu.getAccumulator(), signature);
+            if (!indexedValue() && signature.contains("yy=")) assertEquals(DATA[0], cpu.getY(), signature);
             if (push() && padding()) {
                 for (int i = 0; i < bytes; i++) {
                     int slot = 0x100 + ((first + i) & 255);
                     expected[slot] = ram[slot]; // Reserved bytes have no specified contents.
                 }
             }
-            assertArrayEquals(expected, Arrays.copyOf(ram, expected.length), signature + " SP=" + sp);
+            // Only ABI scratch may change while preserving an address or runtime byte count.
+            if (indexedValue() || signature.matches(".*struct_vbu(aa|xx|yy|zz|z2|m2)_.*"))
+                System.arraycopy(ram, 0xfc, expected, 0xfc, 4);
+            assertArrayEquals(expected, indexedValue() ? ram : Arrays.copyOf(ram, expected.length),
+                    signature + " size=" + bytes + " offset=" + offset + " SP=" + sp);
         }
     }
 
     private static void transfers(List<Sample> samples, String type, String variable, int width) {
-        String slot = "_stackidx" + type + "_vbuc1";
+        boolean firstConstantBound = type.equals("struct_vbuc1") || variable.contains("c1_derefidx");
+        String slot = "_stackidx" + type + (firstConstantBound ? "_vbuc2" : "_vbuc1");
         samples.add(new Sample(slot + "=" + variable, width));
         samples.add(new Sample(variable + "=" + slot, width));
         samples.add(new Sample(variable + "=_stackpull" + type + "_", width));
@@ -108,7 +166,6 @@ class TestStackRules {
 
     @Test
     void stackCorpus() throws IOException {
-        Path out = Files.createDirectories(Path.of("target/fragment-verification/stack")).toAbsolutePath();
         var samples = new ArrayList<Sample>();
         transfers(samples, "byte", "vbuaa", 1);
         transfers(samples, "sbyte", "vbsaa", 1);
@@ -149,19 +206,78 @@ class TestStackRules {
         sizedStructures(samples, 255);
         samples.add(new Sample("vwsm1=_stackpullsbyte_", 1, 2));
         samples.add(new Sample("_stackpushpadding_19", 19));
+        runSamples("stack", samples);
+    }
+
+    @Test
+    void indexedStackTransfersCrossPage() throws IOException {
+        var samples = new ArrayList<Sample>();
+        // The byte index is 255. Byte 1 must land at $6100, without wrapping to $6000.
+        for (String pointer : List.of("pssz1", "pssm1", "pssc1"))
+            for (String index : List.of("vbuaa", "vbuxx", "vbuyy", "vbuz2", "vbum2"))
+                transfers(samples, "struct_7", pointer + "_derefidx_" + index, 7);
+        // Address calculation consumes A before the count is needed in the copy loop.
+        transfers(samples, "struct_vbuaa", "pssm1_derefidx_vbuxx", 9);
+        samples.add(new Sample("pwuz1_derefidx_vbuxx=_stackpullword_", 2));
+        samples.add(new Sample("_stackidxword_vbuc1=pwum1_derefidx_vbuz2", 2, 2, MOS6502, 7));
+        runSamples("stack-indexed", samples);
+    }
+
+    @Test
+    void structSizesAndStorage() throws IOException {
+        var samples = new ArrayList<Sample>();
+        for (String value : List.of("vssz1", "vssm1")) {
+            // Keep the entire zero-page object below scratch at $fc..$ff.
+            int largeSize = value.equals("vssz1") ? 193 : 255;
+            for (int size : new int[]{1, 2, 3, 4, 5, 17, 99, 100, largeSize})
+                transfers(samples, "struct_" + size, value, size);
+            for (String count : List.of("vbuc1", "vbuaa", "vbuxx", "vbuyy", "vbuz2", "vbum2"))
+                for (int size : new int[]{0, 7, largeSize})
+                    transfers(samples, "struct_" + count, value, size);
+        }
+        // SP+3+254 wraps to SP+1, the same address as a pull. Check other frame slots too.
+        for (Sample sample : List.copyOf(samples)) {
+            if (sample.push() || sample.pull()) continue;
+            int offset = sample.bytes <= 4 ? 0 : 7;
+            samples.add(new Sample(sample.signature, sample.bytes, sample.valueBytes, sample.cpu, offset));
+        }
+        runSamples("struct", samples);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = TargetCpu.class, names = {"CSG65CE02", "MEGA45GS02"})
+    void structSizeInZ(TargetCpu target) throws IOException {
+        var samples = new ArrayList<Sample>();
+        for (String value : List.of("vssz1", "vssm1"))
+            transfers(samples, "struct_vbuzz", value, 7);
+        for (Sample sample : samples) {
+            var nativeSample = new Sample(sample.signature, sample.bytes, sample.valueBytes, target, 7);
+            String asm = ".cpu " + target.getAsmName() + "\n*=$1000\n" + nativeSample.assembly() + "\nbrk\nbrk\n";
+            byte[] binary = assemble(target.getName() + "-" + sample.signature, asm);
+            var cpu = new ExtendedFragmentCpu(target, binary);
+            for (int sp : STACK_POINTERS) nativeSample.execute(cpu, ExtendedFragmentCpu.START, sp);
+        }
+    }
+
+    private static byte[] assemble(String name, String asm) throws IOException {
+        Path out = Files.createDirectories(OUTPUT).toAbsolutePath();
+        Path source = Files.writeString(out.resolve(name + ".asm"), asm);
+        Path output = out.resolve(name + ".prg");
+        assertEquals(0, KickAssembler65CE02.main2(new String[]{source.toString(), "-o", output.toString()}), name);
+        return Files.readAllBytes(output);
+    }
+
+    private static void runSamples(String name, List<Sample> samples) throws IOException {
         StringBuilder text = new StringBuilder("*=$1000\n");
         for (int i = 0; i < samples.size(); i++) text.append(".word f").append(i).append('\n');
         for (int i = 0; i < samples.size(); i++)
             text.append("f").append(i).append(": {\n").append(samples.get(i).assembly()).append("\nbrk\n}\n");
-        Path source = Files.writeString(out.resolve("stack.asm"), text);
-        Path output = out.resolve("stack.prg");
-        assertEquals(0, KickAssembler65CE02.main2(new String[]{source.toString(), "-o", output.toString()}));
-        byte[] binary = Files.readAllBytes(output);
+        byte[] binary = assemble(name, text.toString());
         var cpu = new InProcess6502Runtime();
         System.arraycopy(binary, 2, cpu.getMemory(), 0x1000, binary.length - 2);
         for (int i = 0; i < samples.size(); i++) {
             int entry = (binary[2 + 2 * i] & 255) | ((binary[3 + 2 * i] & 255) << 8);
-            for (int sp : new int[]{0, 1, 0x7d, 0xfe, 0xff}) samples.get(i).execute(cpu, entry, sp);
+            for (int sp : STACK_POINTERS) samples.get(i).execute(cpu, entry, sp);
         }
     }
 
@@ -169,7 +285,9 @@ class TestStackRules {
     void rejectIncompatibleAccesses() {
         for (String name : List.of("_stackidxbyte_vbum1=vbuaa", "_stackpushbyte_=vwum1",
                 "_stackpushstruct_2_=vwum1", "vbuaa=_stackpullword_", "vbuc1=_stackpullbyte_",
-                "_stackpushpadding_0"))
+                "_stackpushstruct_1_=vssaa", "vssxx=_stackpullstruct_2_", "_stackpushpadding_0",
+                "_stackpushstruct_256_=vssm1", "vssz1=_stackpullstruct_256_",
+                "_stackidxstruct_256_vbuc1=vssm1", "vssz1=_stackidxstruct_256_vbuc1"))
             assertNull(AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(name), MOS6502), name);
         assertNull(AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse("_stackpullpadding_256"), MOS6502));
         var oversized = new AsmFragmentSignature.ExprSideEffect(

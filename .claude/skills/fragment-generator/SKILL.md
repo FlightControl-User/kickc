@@ -12,9 +12,18 @@ Authoritative source: `manual/optimizations/fragment.md`.
 
 ## Target architecture
 
-The fragment generator has one architecture: **pure-primitive A* graph synthesis**.
+Use **pure-primitive A* graph synthesis** for value operations.
 
-Required pipeline:
+**Keep calling conventions and interrupts manual** under rule 5 of `[FRAG-PRINCIPLE]`.
+Maintain hand-written assembly for IRQ entry and exit, handlers, RAM and ROM
+bank switching and the pre-call and post-call sequences of near, close and
+far frames. Machine and ROM details belong in those files. Never infer them
+from the CPU or encode their addresses in Java. Reject unsupported frames.
+The generator can compute a callee address or transfer a stack object.
+The selected assembly owns the call and return protocol. Verify both sides
+with `TestCallingConventionRules`.
+
+Generated value operations follow this pipeline.
 
 ```text
 signature string
@@ -177,4 +186,3 @@ Before committing a change, verify:
 - [ ] Final `AsmFragmentTemplate` construction goes through the standard solution lowerer.
 - [ ] Obsolete helper/test code touched by the change was deleted instead of kept alive.
 - [ ] Relevant Maven compile/test commands were run.
-

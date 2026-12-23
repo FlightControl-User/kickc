@@ -8,14 +8,9 @@
 //
 // This is an iterative solution.
 
-// The import of the function prototypes of the generated conio library.
-#include <conio_lib.p>
-
+// KickC binds the public console declarations to the precompiled library.
+#include <conio.h>
 #include <stdio.h>
-
-// Note that the imported functions in the conio.c source file will NOT be compiled,
-// when the conio_var.p is included for those protyped library functions.
-// #include <conio.h>
 
 #define QUEENS 8
 #define PRINT_SOLUTIONS

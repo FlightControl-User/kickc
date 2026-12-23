@@ -1,0 +1,14 @@
+{
+    "description": "Commodore PET 3008 PRG executable file.",
+    "extension": "prg",
+    "link": "pet8k.ld",
+    "start_address": "0x040d",
+    "cpu": "MOS6502X",
+    "interrupt": "rom_min_pet",
+    "zp_reserve": [ "0x00..0x01", "0x8d..0xff" ],
+    "emulator": "xpet -model 3008",
+    "defines": {
+        "__PET__": 1,
+        "__PET3008__": 1
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "description": "KickC runtime for the MOS 6502.",
+    "extension": "prg",
+    "link": "rt.ld",
+    "start_address": "0x0801",
+    "cpu": "MOS6502",
+    "interrupt": "hardware_all",
+    "zp_reserve": [ "0x00..0x01", "0xfc..0xff" ],
+    "emulator": "runtime",
+    "defines": {
+        "__RT__": 1
+    }
+}

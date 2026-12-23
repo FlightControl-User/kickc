@@ -4,6 +4,7 @@ import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.linker.AbiRegistry;
 import dk.camelot64.kickc.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.runtime.DebugInfoEmitter;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -33,6 +34,12 @@ public class Build {
     private final ArtifactResolver resolver;
     private Consumer<CompiledFileResult> onFileCompiled = result -> {};
     private Consumer<Linker> linkerConfigurer = linker -> {};
+    private boolean debugInfo;
+
+    public Build withDebugInfo(boolean enabled) {
+        this.debugInfo = enabled;
+        return this;
+    }
 
     // ── Supporting types ──────────────────────────────────────────────────────
 
@@ -133,6 +140,7 @@ public class Build {
         }
         boolean compiled = compiler.compile(List.of(sourceFile), defines);
         if (compiled) {
+            if (debugInfo) DebugInfoEmitter.annotate(program);
             System.out.println("Writing     " + FileNameUtils.clickablePath(objectFilePath) + " - (object file)");
             new LinkObjectFile(program, objectFilePath).generateObjectFile(program.getAsm());
             AbiRegistry reg = program.getAbiRegistry();

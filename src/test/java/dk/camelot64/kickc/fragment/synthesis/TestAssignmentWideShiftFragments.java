@@ -4,11 +4,22 @@ import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.IOException;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class TestAssignmentWideShiftFragments {
+
+    @Test
+    void compile32BitRolsInStrictMode(@TempDir Path output) throws IOException {
+        var program = FragmentCompilation.compile(output, Path.of("src/test/kc/32bit-rols.c"), "c64", false);
+        assertFalse(program.isWarnFragmentMissing());
+    }
 
     @Test
     public void zeroCountWideShiftRoutesAsCopy() {

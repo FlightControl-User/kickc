@@ -1,6 +1,6 @@
 #pragma target(cx16)
 #include <cx16.h>
-#include <kernal.h>
+#include <conio.h>
 #include <stdio.h>
 
 // Find the value of a keypress as returned by conio kbhit()

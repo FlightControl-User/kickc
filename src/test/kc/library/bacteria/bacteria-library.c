@@ -1,9 +1,9 @@
 #include "bacteria-typedefs.h"
-#include <bacteria-survival.p>
-#include <bacteria-environmental.p>
-#include <bacteria-mutation.p>
-#include <bacteria-reproduction.p>
-#include <bacteria-rand.p>
+#include <bacteria-survival.i>
+#include <bacteria-environmental.i>
+#include <bacteria-mutation.i>
+#include <bacteria-reproduction.i>
+#include <bacteria-rand.i>
 
 #pragma calling(__phicall)
 

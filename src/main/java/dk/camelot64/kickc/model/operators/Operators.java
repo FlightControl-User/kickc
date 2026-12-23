@@ -236,6 +236,8 @@ public class Operators {
             return WORD1;
          case "addr":
             return ADDRESS_OF;
+         case "bool":
+            return CAST_BOOL;
          case "byte":
             return getCastUnary(SymbolType.BYTE);
          case "sbyte":

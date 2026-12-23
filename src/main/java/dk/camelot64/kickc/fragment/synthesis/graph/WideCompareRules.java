@@ -114,21 +114,59 @@ final class WideCompareRules {
         List<MicroOp> ops = plan.ops;
         var pair = plan.pair(spec.left(), spec.right(), spec.width());
         if (pair == null) return;
-        var left = pair.left();
-        var right = pair.right();
         boolean ordering = test.ordering();
         boolean needsEnd = test.unsignedBranch() == BranchCond.EQ;
         if (ordering && spec.left().signed() != spec.right().signed()) {
             // A negative signed operand is always smaller than the unsigned operand.
             // Otherwise their unsigned order is the mathematical order.
-            int high = spec.width() - 1;
-            plan.load((spec.left().signed() ? left : right).get(high));
+            plan.load(pair.signByte(spec.left().signed()));
             boolean taken = spec.left().signed() ? test.unsignedBranch() == BranchCond.LT_U
                     : test.unsignedBranch() == BranchCond.GE_U;
             ops.add(new MicroOp.Branch(BranchCond.MINUS, taken ? "{la1}" : "!e+"));
             needsEnd = !taken;
         }
+        compareBytes(spec, test, plan, pair, test.mismatchTarget());
+        ops.add(new MicroOp.Branch(test.branch(spec.signed()), "{la1}"));
+        if (needsEnd) ops.add(new MicroOp.Label("!e:"));
+        terminal(ctx, plan);
+    }
+
+    /** The borrow chain and short-circuit paths must agree on one flag at the join.
+     * Only then can the ordinary byte Boolean rules turn that flag into zero or one. */
+    static CompareRules.Plan booleanFlags(Context ctx, FragmentGoal.MultiByteCompareBranchSpec spec) {
+        var test = ProducerRegistry.COMPARISONS.get(spec.compareOp());
+        if (test == null) return null;
+        var plan = new WideAccess(ctx, spec.left(), spec.right());
+        var pair = plan.pair(spec.left(), spec.right(), spec.width());
+        if (pair == null) return null;
+        boolean mixed = test.ordering() && spec.left().signed() != spec.right().signed();
+        if (mixed) {
+            // A negative signed value is below every unsigned value. Set C to the
+            // corresponding unsigned comparison result and skip the subtraction.
+            boolean signedLeft = spec.left().signed();
+            plan.load(pair.signByte(signedLeft));
+            plan.ops.add(new MicroOp.Branch(BranchCond.PLUS, "!+"));
+            plan.ops.add(signedLeft ? new MicroOp.Clc() : new MicroOp.Sec());
+            plan.ops.add(new MicroOp.Branch(signedLeft ? BranchCond.LT_U : BranchCond.GE_U, "!cmp+"));
+            plan.ops.add(new MicroOp.Label("!:"));
+        }
+        compareBytes(spec, test, plan, pair, "!cmp+");
+        // Earlier mismatches arrive here with Z clear. Keep the join explicit
+        // so single-CMP optimizations cannot replace the final comparison.
+        if (mixed || !test.ordering()) plan.ops.add(new MicroOp.Label("!cmp:"));
+        if (!plan.legal()) return null;
+        return new CompareRules.Plan(test, plan.ops, s -> s.satisfies(ctx.goal().startState()),
+                java.util.function.UnaryOperator.identity());
+    }
+
+    private static void compareBytes(FragmentGoal.MultiByteCompareBranchSpec spec, CompareRules.Condition test,
+                                     WideAccess plan, WideAccess.Pair pair, String mismatchTarget) {
+        var left = pair.left();
+        var right = pair.right();
+        var ops = plan.ops;
+        boolean ordering = test.ordering();
         for (int i = 0; i < spec.width(); i++) {
+            pair.extend(plan, i);
             // LDA supplies Z for a zero lane, including the high bytes of a promoted byte.
             // CMP is still required on the first lane of a borrow chain.
             if (!ordering && Addr.imm("#0").equals(left.get(i).address())) plan.load(right.get(i));
@@ -139,11 +177,8 @@ final class WideCompareRules {
                 else if (ordering || !Addr.imm("#0").equals(rhs)) ops.add(new MicroOp.Cmp(A, rhs));
             }
             if (!ordering && i + 1 < spec.width())
-                ops.add(new MicroOp.Branch(BranchCond.NEQ, test.mismatchTarget()));
+                ops.add(new MicroOp.Branch(BranchCond.NEQ, mismatchTarget));
         }
         if (ordering && spec.signed()) ops.addAll(CompareRules.SIGN_CORRECTION);
-        ops.add(new MicroOp.Branch(test.branch(spec.signed()), "{la1}"));
-        if (needsEnd) ops.add(new MicroOp.Label("!e:"));
-        terminal(ctx, plan);
     }
 }

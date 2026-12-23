@@ -3,6 +3,7 @@ package dk.camelot64.kickc.fragment.synthesis.graph;
 import dk.camelot64.cpufamily6502.Cpu65xx;
 import dk.camelot64.kickc.fragment.microop.*;
 
+import java.util.ArrayList;
 import java.util.function.IntFunction;
 
 import static dk.camelot64.kickc.fragment.microop.RegisterId.*;
@@ -22,6 +23,42 @@ public enum StackAccess {
 
     public boolean toStack() { return toStack; }
     public boolean indexed() { return indexed; }
+
+    public sealed interface Field permits Scalar, Structure {}
+    public record Scalar(int width, boolean signed, WideOperand operand) implements Field {}
+    public record Structure(WideOperand size, ValueSlot address) implements Field {}
+
+    /** A caller-visible transfer cannot be split across producers. An intermediate
+     * SP or a partially written return slot is not a valid ABI result. For short
+     * fixed fields offer both the byte walk and the loop to the cost model. */
+    static void emit(ProducerRegistry.Context ctx, ValueSlot.StackTransfer transfer) {
+        StackAccess mode = transfer.access();
+        WideOperand offset = transfer.offset();
+        if (transfer.field() instanceof Scalar field) {
+            WideOperand operand = field.operand();
+            if (operand.register() != null && !ctx.available(operand.register())) return;
+            MicroOps sequence = operand.indexed() ? mode.indexedOperand(ctx, offset, field)
+                    : mode.transfer(ctx.cpu(), offset, field.width(), field.signed(), operand);
+            offer(ctx, transfer, sequence);
+        } else if (transfer.field() instanceof Structure block) {
+            WideOperand size = block.size();
+            if (size.register() != null && !ctx.available(size.register())) return;
+            if (size.storage() == IMMEDIATE && !size.binding().startsWith("c")) {
+                int width = Integer.parseInt(size.binding());
+                if (width < 1 || width > 255) return;
+                if (width <= 4 && block.address() instanceof ValueSlot.Binding direct)
+                    offer(ctx, transfer, mode.transfer(ctx.cpu(), offset, width, false,
+                            WideOperand.binding(direct.name(), width, false)));
+            }
+            offer(ctx, transfer, mode.structure(ctx, offset, block));
+        }
+    }
+
+    private static void offer(ProducerRegistry.Context ctx, ValueSlot.StackTransfer transfer, MicroOps ops) {
+        if (ops == null) return;
+        ctx.add(s -> s.satisfies(ctx.goal().startState()),
+                s -> FragmentTransitions.invalidate(s, ops.clobber()).withMem(MemKey.StackFrame.INSTANCE, transfer), ops);
+    }
 
     /** The next free byte and the two return-address bytes precede the frame.
      * Add the displacement in eight bits, then increment X between bytes so $1ff wraps to $100. */
@@ -69,13 +106,12 @@ public enum StackAccess {
     public MicroOps transfer(Cpu65xx cpu, WideOperand offset, int width, boolean signed, WideOperand value) {
         var ops = MicroOps.builder(cpu);
         RegisterId reg = value.register();
-        if (reg == Z) return null;
         if (toStack) {
-            IntFunction<Addr> source = source(ops, value);
+            IntFunction<Addr> source = source(value);
             if (reg == null && source == null) return null;
             // Keep a register byte live across frame setup or a high-first push of extension bytes.
             if (reg != null && reg != Y && (indexed || width > 1)) {
-                if (reg == X) ops.add(new MicroOp.Transfer(X, A));
+                if (reg != A) ops.add(new MicroOp.Transfer(reg, A));
                 ops.add(new MicroOp.Transfer(A, Y));
                 reg = Y;
             }
@@ -116,53 +152,114 @@ public enum StackAccess {
         else if (reg != A) ops.add(new MicroOp.Transfer(reg, A));
     }
 
-    private IntFunction<Addr> source(MicroOps.Builder ops, WideOperand value) {
+    private static IntFunction<Addr> source(WideOperand value) {
         String name = value.binding();
         return switch (value.storage()) {
             case ZERO_PAGE, MEMORY -> i -> BindingRules.address(name, value.zp(), value.offset() + i);
             case IMMEDIATE -> i -> name.startsWith("c")
                     ? Addr.imm(BindingRules.formatImmediateOffset(name, value.offset() + i))
                     : Addr.imm((int) (Long.parseLong(name) >>> (8 * i)) & 255);
-            case ABSOLUTE_INDEXED -> {
-                var address = indexed ? null : absolute(ops, (ValueSlot.IndexedLoad) value.value());
-                yield address == null ? null : i -> address.apply(value.offset() + i);
-            }
             default -> null;
         };
     }
 
-    private static IntFunction<Addr> absolute(MicroOps.Builder ops, ValueSlot.IndexedLoad load) {
-        String base = ((ValueSlot.Binding) load.ptr()).name();
-        if (load.idx() instanceof ValueSlot.Const c) return i -> Addr.absOff(base, c.value() + i);
-        RegisterId reg = WideAccess.reg(load.idx());
-        if (reg == null && load.idx() instanceof ValueSlot.Binding b) {
-            Addr index = BindingRules.direct(b.name());
-            if (index == null) return null;
-            ops.add(new MicroOp.Load(Y, index));
-        } else if (reg != X && reg != Y) return null;
-        return i -> IndexedAddressRules.absoluteOffset(base, reg == null ? Y : reg, i);
+    /** Resolve pointers and preserve any register index before TSX takes X.
+     * WideAccess pins multi-byte indirect destinations before the first write. */
+    private MicroOps indexedOperand(ProducerRegistry.Context ctx, WideOperand offset, Scalar field) {
+        WideOperand value = field.operand();
+        var ops = MicroOps.builder(ctx.cpu());
+        if (indexed && value.storage() == ABSOLUTE_INDEXED && value.value() instanceof ValueSlot.IndexedLoad load
+                && WideAccess.reg(load.idx()) == X) {
+            ops.add(new MicroOp.Transfer(X, A)).add(new MicroOp.Transfer(A, Y));
+            value = new WideOperand(new ValueSlot.IndexedLoad(load.ptr(), ProducerRegistry.WORD_INDICES.get(Y)),
+                    value.width(), value.signed(), value.offset());
+        }
+        var plan = new WideAccess(ctx, value);
+        var bytes = toStack ? plan.bytes(value, field.width()) : plan.destination(value);
+        if (bytes == null || !plan.legal()) return null;
+        ops.addAll(plan.ops);
+        plan.ops.clear();
+        position(ops, offset);
+        for (int n = 0; n < bytes.size(); n++) {
+            if (indexed && n > 0 && n < field.width()) ops.add(new MicroOp.IncReg(X));
+            var part = bytes.get(this == PUSH ? bytes.size() - 1 - n : n);
+            Addr address = plan.address(part);
+            ops.addAll(plan.ops);
+            plan.ops.clear();
+            if (toStack) ops.add(new MicroOp.Load(A, address));
+            if (n < field.width()) access(ops);
+            else if (n == field.width()) extend(ops, field.signed());
+            if (!toStack) ops.add(new MicroOp.Store(A, address));
+        }
+        return ops.build();
     }
 
-    public MicroOps structure(Cpu65xx cpu, WideOperand offset, WideOperand size, String binding) {
-        if (size.storage() != IMMEDIATE && !(this == PUSH && size.register() == Y)) return null;
-        if (size.storage() == IMMEDIATE && !size.binding().startsWith("c")) {
-            int width = Integer.parseInt(size.binding());
-            if (width == 0) return null;
-            if (width <= 4) return transfer(cpu, offset, width, false, WideOperand.binding(binding, width, false));
+    /** Hold the full address across all iterations. In particular index 255
+     * selects base+255, then base+256, even if a store aliases the pointer. */
+    private static Addr blockAddress(ProducerRegistry.Context ctx, MicroOps.Builder ops, ValueSlot address) {
+        if (address instanceof ValueSlot.Binding direct) return new Addr.AbsIdxY(direct.name());
+        if (!(address instanceof ValueSlot.IndexedLoad load) || !(load.ptr() instanceof ValueSlot.Binding base))
+            return null;
+        String name = base.name();
+        boolean absolute = name.startsWith("c");
+        var setup = new ArrayList<MicroOp>();
+        if (load.idx() instanceof ValueSlot.Const index && index.value() == 0) {
+            if (absolute) return new Addr.AbsIdxY(name);
+            PointerRules.stage(setup, ctx.pointer(), name, name.startsWith("z"), A);
+        } else {
+            RegisterId reg = WideAccess.reg(load.idx());
+            if (reg != null) {
+                if (!ctx.available(reg)) return null;
+                if (reg != A) setup.add(new MicroOp.Transfer(reg, A));
+            } else {
+                Addr index = load.idx() instanceof ValueSlot.Const n ? Addr.imm(n.value())
+                        : load.idx() instanceof ValueSlot.Binding b ? BindingRules.direct(b.name()) : null;
+                if (index == null) return null;
+                setup.add(new MicroOp.Load(A, index));
+            }
+            IndexedAddressRules.addIndex(setup,
+                    absolute ? Addr.imm(BindingRules.formatImmediateOffset(name, 0)) : BindingRules.address(name, name.startsWith("z"), 0),
+                    absolute ? Addr.imm(BindingRules.formatImmediateOffset(name, 1)) : BindingRules.address(name, name.startsWith("z"), 1),
+                    ctx.pointer());
         }
-        var ops = MicroOps.builder(cpu);
-        position(ops, offset);
+        ops.addAll(setup);
+        return new Addr.ZpScratchIndIdx(ctx.pointer(), Y);
+    }
+
+    private MicroOps structure(ProducerRegistry.Context ctx, WideOperand offset, Structure block) {
+        var ops = MicroOps.builder(ctx.cpu());
         boolean reverse = this == PUSH;
-        Addr count = size.register() == Y ? null : BindingRules.direct(size.binding());
-        if (size.register() != Y && count == null) count = Addr.imm(Integer.parseInt(size.binding()));
-        if (reverse) {
-            if (count != null) ops.add(new MicroOp.Load(Y, count));
-            count = Addr.imm(0);
-        } else ops.add(new MicroOp.Load(Y, Addr.imm(0)));
+        WideOperand size = block.size();
+        RegisterId input = size.register();
+        Addr count = BindingRules.direct(size.binding());
+        // Capture a register length before address setup can overwrite it.
+        boolean liveCount = reverse && input != null && block.address() instanceof ValueSlot.Binding;
+        if (input != null && !liveCount) {
+            count = new Addr.ZpScratch(ctx.temp());
+            ops.add(new MicroOp.Store(input, count));
+        } else if (size.storage() == IMMEDIATE && count == null) {
+            count = Addr.imm(Integer.parseInt(size.binding()));
+        }
+        Addr memory = blockAddress(ctx, ops, block.address());
+        if (memory == null) return null;
+        if (liveCount) {
+            if (input != Y) {
+                if (input != A) ops.add(new MicroOp.Transfer(input, A));
+                ops.add(new MicroOp.Transfer(A, Y));
+            }
+        } else if (reverse) ops.add(new MicroOp.Load(Y, count));
+        else if (input == null && size.storage() != IMMEDIATE) {
+            // A pull or load can overwrite the variable holding the length.
+            Addr saved = new Addr.ZpScratch(ctx.temp());
+            ops.add(new MicroOp.Load(A, count)).add(new MicroOp.Store(A, saved));
+            count = saved;
+        }
+        position(ops, offset);
+        if (reverse) count = Addr.imm(0);
+        else ops.add(new MicroOp.Load(Y, Addr.imm(0)));
         // A zero-size block performs no access, even if its length is bound at assembly time.
         ops.add(new MicroOp.Cmp(Y, count)).add(new MicroOp.Branch(BranchCond.EQ, "!e+")).add(new MicroOp.Label("!:"));
         if (reverse) ops.add(new MicroOp.DecReg(Y));
-        Addr memory = new Addr.AbsIdxY(binding);
         if (toStack) ops.add(new MicroOp.Load(A, memory));
         access(ops);
         if (!toStack) ops.add(new MicroOp.Store(A, memory));

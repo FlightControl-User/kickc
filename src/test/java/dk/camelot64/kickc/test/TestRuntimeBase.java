@@ -538,6 +538,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
         dk.camelot64.kickc.runtime.PrgLoader.LoadedPrg loadedPrg =
                 dk.camelot64.kickc.runtime.PrgLoader.loadToMemory(prg, runtime.getMemory());
         runtime.resetTo(loadedPrg.startAddress());
+        runtime.enableCbmKernal();
         ParsedKickAsmSegments parsedSegments = parseSegmentsFromAsmLog(baseFileName);
         List<MemoryRegion> ranges = segmentsOfType(parsedSegments, "RESULT").stream()
                 .map(s -> new MemoryRegion(s.start(), s.end(), s.label())).toList();

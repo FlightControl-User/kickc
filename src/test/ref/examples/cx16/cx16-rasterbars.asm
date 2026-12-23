@@ -88,11 +88,11 @@ memset: {
   // memset::@1
 __b1:
   // [60] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
-  lda.z dst+1
-  cmp #>end
-  bne __b2
   lda.z dst
   cmp #<end
+  bne __b2
+  lda.z dst+1
+  cmp #>end
   bne __b2
   // memset::@return
   // [61] return 
@@ -101,13 +101,12 @@ __b1:
 __b2:
   // [62] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
   lda #c
-  ldy #0
-  sta (dst),y
+  sta (dst)
   // [63] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
   inc.z dst
-  bne !+
+  bne !e+
   inc.z dst+1
-!:
+!e:
   // [59] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
   // [59] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
   jmp __b1
@@ -248,10 +247,10 @@ __b13:
   // irq_line::@14
 __b14:
   // [34] irq_line::bar#0 = BARS + SIN[irq_line::idx#2] -- pbuz1=pbuc1_plus_pbuc2_derefidx_vbuz2 
+  lda #<BARS
   ldy.z idx
-  lda SIN,y
   clc
-  adc #<BARS
+  adc SIN,y
   sta.z bar
   lda #>BARS
   adc #0
@@ -266,9 +265,9 @@ __b16:
   bcc __b17
   // irq_line::@18
   // [37] irq_line::idx#1 = irq_line::idx#2 + $d -- vbuz1=vbuz1_plus_vbuc1 
-  lda #$d
+  lda.z idx
   clc
-  adc.z idx
+  adc #$d
   sta.z idx
   // [38] irq_line::b#1 = ++ irq_line::b#2 -- vbuxx=_inc_vbuxx 
   inx
@@ -289,7 +288,7 @@ __b17:
   // irq_line::@3
 __b3:
   // [41] *VERA_DC_BORDER = BARS[irq_line::l#2] -- _deref_pbuc1=pbuc2_derefidx_vbuxx 
-  lda BARS,x
+  lda.a BARS,x
   sta VERA_DC_BORDER
   // [42] phi from irq_line::@3 to irq_line::@5 [phi:irq_line::@3->irq_line::@5]
   // [42] phi irq_line::i#2 = 0 [phi:irq_line::@3->irq_line::@5#0] -- vbuaa=vbuc1 

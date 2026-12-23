@@ -3,20 +3,30 @@ Setting inferred volatile on symbol affected by address-of: memcpy_vram_bram::po
 Setting inferred volatile on symbol affected by address-of: memcpy_vram_bram::len in asm { ldypos ldxlen inx ldaptr sta!ptr++1 ldaptr+1 sta!ptr++2 !ptr: lda$ffff,y staVERA_DATA0 iny dex bne!ptr-  }
 Setting inferred volatile on symbol affected by address-of: memcpy_vram_bram::ptr in asm { ldypos ldxlen inx ldaptr sta!ptr++1 ldaptr+1 sta!ptr++2 !ptr: lda$ffff,y staVERA_DATA0 iny dex bne!ptr-  }
 Setting inferred volatile on symbol affected by address-of: memcpy_vram_bram::num in asm { ldy#0 ldxnum inx ldaptr sta!ptr++1 ldaptr+1 sta!ptr++2 !ptr: lda$ffff,y staVERA_DATA0 iny dex bne!ptr-  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_chkin::channel in asm { ldxchannel jsrCBM_CHKIN bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_chkin::status in asm { ldxchannel jsrCBM_CHKIN bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_chkout::channel in asm { ldxchannel jsrCBM_CHKOUT bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_chkout::status in asm { ldxchannel jsrCBM_CHKOUT bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_chrin::ch in asm { jsrCBM_CHRIN stach  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_chrout::ch in asm { ldach jsrCBM_CHROUT  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_getin::ch in asm { jsrCBM_GETIN stach  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_screen::size in asm { jsrCBM_SCREEN stxsize+1 stysize  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_stop::pressed in asm { jsrCBM_STOP beq!pressed+ lda#0 jmp!done+ !pressed: lda#1 !done: stapressed  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_setlfs::device in asm { ldxdevice ldachannel ldycommand jsrCBM_SETLFS  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_setlfs::channel in asm { ldxdevice ldachannel ldycommand jsrCBM_SETLFS  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_setlfs::command in asm { ldxdevice ldachannel ldycommand jsrCBM_SETLFS  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_setnam::filename_len in asm { ldafilename_len ldxfilename ldyfilename+1 jsrCBM_SETNAM  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_setnam::filename in asm { ldafilename_len ldxfilename ldyfilename+1 jsrCBM_SETNAM  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_close::channel in asm { ldachannel jsrCBM_CLOSE  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_chkin::channel in asm { ldxchannel jsrCBM_CHKIN stastatus  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_chkin::status in asm { ldxchannel jsrCBM_CHKIN stastatus  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_chrin::ch in asm { jsrCBM_CHRIN stach  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_getin::ch in asm { jsrCBM_GETIN stach  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_open::status in asm { jsrCBM_OPEN bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_close::channel in asm { ldachannel clc jsrCBM_CLOSE  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_readst::status in asm { jsrCBM_READST stastatus  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_load::address in asm { .byte$db ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcs!error+ lda#$ff !error: stastatus  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_load::verify in asm { .byte$db ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcs!error+ lda#$ff !error: stastatus  }
-Setting inferred volatile on symbol affected by address-of: cbm_k_load::status in asm { .byte$db ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcs!error+ lda#$ff !error: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_setmsg::flags in asm { ldaflags jsrCBM_SETMSG  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_load::addr in asm { ldxaddr ldyaddr+1 ldaflag jsrCBM_LOAD bcc!done+ ldx#0 ldy#0 !done: stxend styend+1  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_load::flag in asm { ldxaddr ldyaddr+1 ldaflag jsrCBM_LOAD bcc!done+ ldx#0 ldy#0 !done: stxend styend+1  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_load::end in asm { ldxaddr ldyaddr+1 ldaflag jsrCBM_LOAD bcc!done+ ldx#0 ldy#0 !done: stxend styend+1  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_save::first in asm { lda#first ldxend ldyend+1 jsrCBM_SAVE bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_save::end in asm { lda#first ldxend ldyend+1 jsrCBM_SAVE bcs!done+ lda#0 !done: stastatus  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_save::status in asm { lda#first ldxend ldyend+1 jsrCBM_SAVE bcs!done+ lda#0 !done: stastatus  }
 Setting inferred volatile on symbol affected by address-of: cbm_k_plot_get::x in kickasm( uses cbm_k_plot_get::x uses cbm_k_plot_get::y uses CBM_PLOT) {{ sec
         jsr CBM_PLOT
         stx y
@@ -37,12 +47,22 @@ Setting inferred volatile on symbol affected by address-of: cbm_k_plot_set::y in
         clc
         jsr CBM_PLOT
      }}
-Setting inferred volatile on symbol affected by address-of: cbm_k_chrout::ch in asm { ldach jsrCBM_CHROUT  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_screen_get_mode::mode in asm { sec jsrCX16_SCREEN_MODE stamode stxx styy  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_rdtim::timer in asm { jsrCBM_RDTIM statimer stxtimer+1 stytimer+2 lda#0 statimer+3  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_settim::timer in asm { ldatimer ldxtimer+1 ldytimer+2 jsrCBM_SETTIM  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_acptr::value in asm { jsr$ffa5 stavalue  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_ciout::c in asm { ldac jsr$ffa8  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_iobase::base in asm { jsr$fff3 stxbase stybase+1  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_listen::dev in asm { ldadev jsr$ffb1  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_second::addr in asm { ldaaddr jsr$ff93  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_talk::dev in asm { ldadev jsr$ffb4  }
+Setting inferred volatile on symbol affected by address-of: cbm_k_tksa::addr in asm { ldaaddr jsr$ff96  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_get_mode::mode in asm { sec jsrCX16_SCREEN_MODE stamode stxwidth styheight  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_get_mode::width in asm { sec jsrCX16_SCREEN_MODE stamode stxwidth styheight  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_get_mode::height in asm { sec jsrCX16_SCREEN_MODE stamode stxwidth styheight  }
 Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_mode::mode in asm { clc ldamode jsrCX16_SCREEN_MODE rolerror  }
 Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_mode::error in asm { clc ldamode jsrCX16_SCREEN_MODE rolerror  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::charset in asm { ldacharset ldx<offset ldy>offset jsrCX16_SCREEN_SET_CHARSET  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::offset in asm { ldacharset ldx<offset ldy>offset jsrCX16_SCREEN_SET_CHARSET  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::charset in asm { ldacharset ldxoffset ldyoffset+1 jsrCX16_SCREEN_SET_CHARSET  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::offset in asm { ldacharset ldxoffset ldyoffset+1 jsrCX16_SCREEN_SET_CHARSET  }
 Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::bytes in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
 Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::buffer in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
 Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::bytes_read in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
@@ -917,7 +937,7 @@ Statement [53] *KERNEL_IRQ = &irq_line [ ] ( main:8 [ ] { }  ) always clobbers r
 Statement [54] *VERA_IEN = VERA_LINE [ ] ( main:8 [ ] { }  ) always clobbers reg byte a 
 Statement [55] *VERA_IRQLINE_L = 5 [ ] ( main:8 [ ] { }  ) always clobbers reg byte a 
 Statement [60] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:27 [ sin_idx memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [62] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:27 [ sin_idx memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [62] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:27 [ sin_idx memset::dst#2 ] { }  ) always clobbers reg byte a
 Statement [1] hstart = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] hstop = (char)$280/4 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] vstart = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -943,7 +963,7 @@ Statement [53] *KERNEL_IRQ = &irq_line [ ] ( main:8 [ ] { }  ) always clobbers r
 Statement [54] *VERA_IEN = VERA_LINE [ ] ( main:8 [ ] { }  ) always clobbers reg byte a 
 Statement [55] *VERA_IRQLINE_L = 5 [ ] ( main:8 [ ] { }  ) always clobbers reg byte a 
 Statement [60] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( memset:27 [ sin_idx memset::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [62] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:27 [ sin_idx memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [62] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( memset:27 [ sin_idx memset::dst#2 ] { }  ) always clobbers reg byte a
 Potential registers zp[1]:040 (0x28) [ irq_line::l#2 irq_line::l#1 ] : zp[1]:040 (0x28) , reg byte x , reg byte y , 
 Potential registers zp[1]:039 (0x27) [ irq_line::b#2 irq_line::b#1 ] : zp[1]:039 (0x27) , reg byte x , reg byte y , 
 Potential registers zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ] : zp[1]:043 (0x2b) , reg byte x , reg byte y , 
@@ -960,42 +980,37 @@ Potential registers zp[1]:049 (0x31) [ sin_idx ] : zp[1]:049 (0x31) ,
 Potential registers zp[2]:041 (0x29) [ irq_line::bar#0 ] : zp[2]:041 (0x29) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [irq_line] 370.33: zp[1]:034 (0x22) [ irq_line::i2#2 irq_line::i2#1 ] 353.5: zp[1]:035 (0x23) [ irq_line::i#2 irq_line::i#1 ] 353.5: zp[1]:036 (0x24) [ irq_line::i1#2 irq_line::i1#1 ] 26.12: zp[1]:039 (0x27) [ irq_line::b#2 irq_line::b#1 ] 26: zp[1]:040 (0x28) [ irq_line::l#2 irq_line::l#1 ] 22.4: zp[2]:041 (0x29) [ irq_line::bar#0 ] 18: zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ] 
 Uplift Scope [memset] 336.67: zp[2]:037 (0x25) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [irq_line] 370.33: zp[1]:034 (0x22) [ irq_line::i2#2 irq_line::i2#1 ] 353.5: zp[1]:035 (0x23) [ irq_line::i#2 irq_line::i#1 ] 353.5: zp[1]:036 (0x24) [ irq_line::i1#2 irq_line::i1#1 ] 26.12: zp[1]:039 (0x27) [ irq_line::b#2 irq_line::b#1 ] 26: zp[1]:040 (0x28) [ irq_line::l#2 irq_line::l#1 ] 22.4: zp[2]:041 (0x29) [ irq_line::bar#0 ] 18: zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ]
 Uplift Scope [] 0.53: zp[1]:044 (0x2c) [ cnt ] 0.45: zp[1]:045 (0x2d) [ hstart ] 0.35: zp[1]:046 (0x2e) [ hstop ] 0.33: zp[1]:047 (0x2f) [ vstart ] 0.32: zp[1]:048 (0x30) [ vstop ] 0.28: zp[1]:049 (0x31) [ sin_idx ] 
-Uplift Scope [MOS6522_VIA] 
-Uplift Scope [$0] 
-Uplift Scope [RADIX] 
-Uplift Scope [VERA_SPRITE] 
 Uplift Scope [main] 
+Uplift Scope [VERA_SPRITE]
 Uplift Scope [__start] 
+Uplift Scope [$0]
+Uplift Scope [RADIX]
+Uplift Scope [MOS6522_VIA]
 
-Uplifting [irq_line] best 8201 combination reg byte y [ irq_line::i2#2 irq_line::i2#1 ] reg byte a [ irq_line::i#2 irq_line::i#1 ] reg byte a [ irq_line::i1#2 irq_line::i1#1 ] reg byte x [ irq_line::b#2 irq_line::b#1 ] zp[1]:040 (0x28) [ irq_line::l#2 irq_line::l#1 ] zp[2]:041 (0x29) [ irq_line::bar#0 ] zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ] 
+Uplift baseline captured
+Uplift baseline score: 11261
+Uplifting [irq_line] best 8171 combination reg byte y [ irq_line::i2#2 irq_line::i2#1 ] reg byte a [ irq_line::i#2 irq_line::i#1 ] reg byte a [ irq_line::i1#2 irq_line::i1#1 ] reg byte x [ irq_line::b#2 irq_line::b#1 ] zp[1]:040 (0x28) [ irq_line::l#2 irq_line::l#1 ] zp[2]:041 (0x29) [ irq_line::bar#0 ] zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ]
 Limited combination testing to 100 combinations of 1296 possible.
-Uplifting [memset] best 8201 combination zp[2]:037 (0x25) [ memset::dst#2 memset::dst#1 ] 
-Uplifting [] best 8201 combination zp[1]:044 (0x2c) [ cnt ] zp[1]:045 (0x2d) [ hstart ] zp[1]:046 (0x2e) [ hstop ] zp[1]:047 (0x2f) [ vstart ] zp[1]:048 (0x30) [ vstop ] zp[1]:049 (0x31) [ sin_idx ] 
-Uplifting [MOS6522_VIA] best 8201 combination 
-Uplifting [$0] best 8201 combination 
-Uplifting [RADIX] best 8201 combination 
-Uplifting [VERA_SPRITE] best 8201 combination 
-Uplifting [main] best 8201 combination 
-Uplifting [__start] best 8201 combination 
+Uplifting [] best 8171 combination zp[1]:044 (0x2c) [ cnt ] zp[1]:045 (0x2d) [ hstart ] zp[1]:046 (0x2e) [ hstop ] zp[1]:047 (0x2f) [ vstart ] zp[1]:048 (0x30) [ vstop ] zp[1]:049 (0x31) [ sin_idx ]
 Attempting to uplift remaining variables inzp[1]:040 (0x28) [ irq_line::l#2 irq_line::l#1 ]
-Uplifting [irq_line] best 8081 combination reg byte x [ irq_line::l#2 irq_line::l#1 ] 
+Uplifting [irq_line] best 8051 combination reg byte x [ irq_line::l#2 irq_line::l#1 ]
 Attempting to uplift remaining variables inzp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ]
-Uplifting [irq_line] best 8081 combination zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ] 
+Uplifting [irq_line] best 8051 combination zp[1]:043 (0x2b) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ]
 Attempting to uplift remaining variables inzp[1]:044 (0x2c) [ cnt ]
-Uplifting [] best 8081 combination zp[1]:044 (0x2c) [ cnt ] 
+Uplifting [] best 8051 combination zp[1]:044 (0x2c) [ cnt ]
 Attempting to uplift remaining variables inzp[1]:045 (0x2d) [ hstart ]
-Uplifting [] best 8081 combination zp[1]:045 (0x2d) [ hstart ] 
+Uplifting [] best 8051 combination zp[1]:045 (0x2d) [ hstart ]
 Attempting to uplift remaining variables inzp[1]:046 (0x2e) [ hstop ]
-Uplifting [] best 8081 combination zp[1]:046 (0x2e) [ hstop ] 
+Uplifting [] best 8051 combination zp[1]:046 (0x2e) [ hstop ]
 Attempting to uplift remaining variables inzp[1]:047 (0x2f) [ vstart ]
-Uplifting [] best 8081 combination zp[1]:047 (0x2f) [ vstart ] 
+Uplifting [] best 8051 combination zp[1]:047 (0x2f) [ vstart ]
 Attempting to uplift remaining variables inzp[1]:048 (0x30) [ vstop ]
-Uplifting [] best 8081 combination zp[1]:048 (0x30) [ vstop ] 
+Uplifting [] best 8051 combination zp[1]:048 (0x30) [ vstop ]
 Attempting to uplift remaining variables inzp[1]:049 (0x31) [ sin_idx ]
-Uplifting [] best 8081 combination zp[1]:049 (0x31) [ sin_idx ] 
+Uplifting [] best 8051 combination zp[1]:049 (0x31) [ sin_idx ]
 Coalescing zero page register [ zp[2]:041 (0x29) [ irq_line::bar#0 ] ] with [ zp[2]:037 (0x25) [ memset::dst#2 memset::dst#1 ] ]
 Re-allocated zp[2]:041 (0x29) to zp[2]:034 (0x22) [ irq_line::bar#0 memset::dst#2 memset::dst#1 ] // 359.06666666666666
 Re-allocated zp[1]:043 (0x2b) to zp[1]:036 (0x24) [ irq_line::idx#2 irq_line::idx#1 irq_line::idx#0 ] // 18.0
@@ -1243,10 +1258,10 @@ irq_line: {
     // irq_line::@14
   __b14:
     // [34] irq_line::bar#0 = BARS + SIN[irq_line::idx#2] -- pbuz1=pbuc1_plus_pbuc2_derefidx_vbuz2 
+    lda #<BARS
     ldy.z idx
-    lda SIN,y
     clc
-    adc #<BARS
+    adc SIN,y
     sta.z bar
     lda #>BARS
     adc #0
@@ -1265,9 +1280,9 @@ irq_line: {
     // irq_line::@18
   __b18:
     // [37] irq_line::idx#1 = irq_line::idx#2 + $d -- vbuz1=vbuz1_plus_vbuc1 
-    lda #$d
+    lda.z idx
     clc
-    adc.z idx
+    adc #$d
     sta.z idx
     // [38] irq_line::b#1 = ++ irq_line::b#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -1290,7 +1305,7 @@ irq_line: {
     // irq_line::@3
   __b3:
     // [41] *VERA_DC_BORDER = BARS[irq_line::l#2] -- _deref_pbuc1=pbuc2_derefidx_vbuxx 
-    lda BARS,x
+    lda.a BARS,x
     sta VERA_DC_BORDER
     // [42] phi from irq_line::@3 to irq_line::@5 [phi:irq_line::@3->irq_line::@5]
   __b5_from___b3:
@@ -1414,11 +1429,11 @@ memset: {
     // memset::@1
   __b1:
     // [60] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
-    lda.z dst+1
-    cmp #>end
-    bne __b2
     lda.z dst
     cmp #<end
+    bne __b2
+    lda.z dst+1
+    cmp #>end
     bne __b2
     jmp __breturn
     // memset::@return
@@ -1429,13 +1444,12 @@ memset: {
   __b2:
     // [62] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
     lda #c
-    ldy #0
-    sta (dst),y
+    sta (dst)
     // [63] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
-    bne !+
+    bne !e+
     inc.z dst+1
-  !:
+  !e:
     // [59] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
   __b1_from___b2:
     // [59] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
@@ -1593,7 +1607,7 @@ __loadstore volatile char vstop // zp[1]:041 (0x29) 0.32
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 5784
+Score: 5754
 
   // Upstart
 .cpu _65c02
@@ -1828,10 +1842,10 @@ irq_line: {
   __b14:
     // char * bar = BARS + SIN[idx]
     // [34] irq_line::bar#0 = BARS + SIN[irq_line::idx#2] -- pbuz1=pbuc1_plus_pbuc2_derefidx_vbuz2 
+    lda #<BARS
     ldy.z idx
-    lda SIN,y
     clc
-    adc #<BARS
+    adc SIN,y
     sta.z bar
     lda #>BARS
     adc #0
@@ -1848,9 +1862,9 @@ irq_line: {
     // irq_line::@18
     // idx += 13
     // [37] irq_line::idx#1 = irq_line::idx#2 + $d -- vbuz1=vbuz1_plus_vbuc1 
-    lda #$d
+    lda.z idx
     clc
-    adc.z idx
+    adc #$d
     sta.z idx
     // for(char b=0;b<8;b++)
     // [38] irq_line::b#1 = ++ irq_line::b#2 -- vbuxx=_inc_vbuxx 
@@ -1875,7 +1889,7 @@ irq_line: {
   __b3:
     // *VERA_DC_BORDER = BARS[l]
     // [41] *VERA_DC_BORDER = BARS[irq_line::l#2] -- _deref_pbuc1=pbuc2_derefidx_vbuxx 
-    lda BARS,x
+    lda.a BARS,x
     sta VERA_DC_BORDER
     // [42] phi from irq_line::@3 to irq_line::@5 [phi:irq_line::@3->irq_line::@5]
     // [42] phi irq_line::i#2 = 0 [phi:irq_line::@3->irq_line::@5#0] -- vbuaa=vbuc1 
@@ -1989,11 +2003,11 @@ memset: {
   __b1:
     // for(char* dst = str; dst!=end; dst++)
     // [60] if(memset::dst#2!=memset::end#0) goto memset::@2 -- pbuz1_neq_pbuc1_then_la1 
-    lda.z dst+1
-    cmp #>end
-    bne __b2
     lda.z dst
     cmp #<end
+    bne __b2
+    lda.z dst+1
+    cmp #>end
     bne __b2
     // memset::@return
     // }
@@ -2004,14 +2018,13 @@ memset: {
     // *dst = c
     // [62] *memset::dst#2 = memset::c#0 -- _deref_pbuz1=vbuc1 
     lda #c
-    ldy #0
-    sta (dst),y
+    sta (dst)
     // for(char* dst = str; dst!=end; dst++)
     // [63] memset::dst#1 = ++ memset::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
-    bne !+
+    bne !e+
     inc.z dst+1
-  !:
+  !e:
     // [59] phi from memset::@2 to memset::@1 [phi:memset::@2->memset::@1]
     // [59] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1

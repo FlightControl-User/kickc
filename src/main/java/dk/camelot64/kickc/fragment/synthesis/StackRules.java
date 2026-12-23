@@ -5,6 +5,8 @@ import dk.camelot64.kickc.fragment.microop.MicroOps;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
 import dk.camelot64.kickc.fragment.synthesis.graph.StackAccess;
+import dk.camelot64.kickc.fragment.synthesis.graph.FragmentGoal;
+import dk.camelot64.kickc.fragment.synthesis.graph.ValueSlot;
 import dk.camelot64.kickc.fragment.synthesis.graph.WideOperand;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.operators.Operators;
@@ -29,31 +31,39 @@ final class StackRules {
             if (expr instanceof StackPushPadding pad)
                 ops = PUSH.padding(target.getCpu65xx(), pad.getBytes().getInteger());
         } else if (signature instanceof AsmFragmentSignature.Assignment assign) {
+            FragmentGoal goal;
             var dst = unwrapPar(assign.getLValue());
             var src = unwrapPar(assign.getRValue());
             if (dst instanceof StackPush push)
-                ops = transfer(target, PUSH, push.getType(), push.getStructTypeSize(), null, src);
+                goal = transfer(target, PUSH, push.getType(), push.getStructTypeSize(), null, src);
             else if (src instanceof StackPull pull)
-                ops = transfer(target, PULL, pull.getType(), pull.getStructTypeSize(), null, dst);
+                goal = transfer(target, PULL, pull.getType(), pull.getStructTypeSize(), null, dst);
             else if (dst instanceof StackIdx slot)
-                ops = transfer(target, STORE, slot.getType(), slot.getStructTypeSize(), slot.getOffset(), src);
+                goal = transfer(target, STORE, slot.getType(), slot.getStructTypeSize(), slot.getOffset(), src);
             else if (src instanceof StackIdx slot)
-                ops = transfer(target, LOAD, slot.getType(), slot.getStructTypeSize(), slot.getOffset(), dst);
+                goal = transfer(target, LOAD, slot.getType(), slot.getStructTypeSize(), slot.getOffset(), dst);
+            else return null;
+            return goal == null ? null : AsmFragmentSolutionLowerer.solveToTemplate(signature.getName(), goal, target);
         }
         return ops == null ? null : AsmFragmentSolutionLowerer.lower(signature.getName(), ops, target);
     }
 
-    private static MicroOps transfer(TargetCpu target, StackAccess mode, SymbolType type,
+    private static FragmentGoal transfer(TargetCpu target, StackAccess mode, SymbolType type,
                                      AsmFragmentSignatureExpr size, AsmFragmentSignatureExpr offset,
                                      AsmFragmentSignatureExpr value) {
         WideOperand index = byteCount(offset);
         if (mode.indexed() && (index == null || index.storage() != WideOperand.Storage.IMMEDIATE)) return null;
         if (type instanceof SymbolTypeStruct) {
             WideOperand count = byteCount(size);
-            if (count == null || !(value instanceof Variable var) || !var.getName().startsWith("vss")
-                    || AsmFragmentGeneratorLocation.fromSignatureVar(var.getName()) != AsmFragmentGeneratorLocation.MEMORY)
-                return null;
-            return mode.structure(target.getCpu65xx(), index, count, AsmFragmentTableGenerator.extractBinding(var.getName()));
+            if (count == null) return null;
+            if (value instanceof Variable var && var.getName().startsWith("vss")) {
+                var location = AsmFragmentGeneratorLocation.fromSignatureVar(var.getName());
+                if (location != AsmFragmentGeneratorLocation.MEMORY && location != AsmFragmentGeneratorLocation.ZEROPAGE)
+                    return null;
+            } else if (!"ss".equals(FragmentGoalBuilder.dereferencedType(value))
+                    || !FragmentGoalBuilder.validAddress(value)) return null;
+            var block = new Structure(count, FragmentGoal.valueSlotFromExpr(value));
+            return FragmentGoal.stackTransfer(new ValueSlot.StackTransfer(mode, index, block), target.getCpu65xx());
         }
         if (size != null || !(type instanceof SymbolTypeIntegerFixed || type instanceof SymbolTypePointer
                 || SymbolType.BOOLEAN.equals(type))) return null;
@@ -64,10 +74,12 @@ final class StackRules {
             if (value instanceof Unary cast && (width == 2 && (cast.getOperator() == Operators.CAST_WORD
                     || cast.getOperator() == Operators.CAST_SWORD) || width == 4 && (cast.getOperator() == Operators.CAST_DWORD
                     || cast.getOperator() == Operators.CAST_SDWORD))) value = cast.getOperand();
-        } else if (!(value instanceof Variable)) return null;
+        } else if (!(value instanceof Variable || value instanceof DerefIdx || value instanceof DerefSimple)) return null;
         var operand = FragmentGoalBuilder.wideOperand(value, mode.toStack() ? width : 4, signed);
-        if (operand == null || !mode.toStack() && operand.width() < width) return null;
-        return mode.transfer(target.getCpu65xx(), index, width, signed, operand);
+        if (operand == null || !mode.toStack() && (operand.width() < width
+                || operand.storage() == WideOperand.Storage.IMMEDIATE)) return null;
+        return FragmentGoal.stackTransfer(new ValueSlot.StackTransfer(mode, index,
+                new Scalar(width, signed, operand)), target.getCpu65xx());
     }
 
     private static WideOperand byteCount(AsmFragmentSignatureExpr expr) {

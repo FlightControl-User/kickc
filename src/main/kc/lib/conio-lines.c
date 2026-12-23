@@ -1,4 +1,4 @@
-// Provides provide simple horisontal/vertical lines routines on top of conio.h
+// Draw horizontal and vertical lines using the public console API.
 // For compatibility with CC65 https://github.com/cc65/cc65/blob/master/include/conio.h
 #include <conio-lines.h>
 
@@ -10,8 +10,8 @@ void chline(unsigned char length) {
 
 // Output a vertical line with the given length at the current cursor position.
 void cvline(unsigned char length) {
-    char x = conio_cursor_x;
-    char y = conio_cursor_y;
+    char x = wherex();
+    char y = wherey();
     for(char i=0;i<length;i++) {
         cputc(CH_VLINE);
         gotoxy(x, ++y);

@@ -25,7 +25,10 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
         ValueSlot.Shifted, ValueSlot.ShiftedBy, ValueSlot.IndexedLoad, ValueSlot.WordValue, ValueSlot.CompareResult,
         ValueSlot.SignExtend,
         ValueSlot.BranchTaken, ValueSlot.ByteOf, ValueSlot.Const, ValueSlot.StoredIndexed,
-        ValueSlot.CopiedMemory, ValueSlot.FilledMemory {
+        ValueSlot.CopiedMemory, ValueSlot.FilledMemory, ValueSlot.StackTransfer {
+
+    /** The caller and callee agree on a complete field, its byte order and its stack position. */
+    record StackTransfer(StackAccess access, WideOperand offset, StackAccess.Field field) implements ValueSlot {}
 
     /** Singleton unknown / wildcard slot. */
     Unknown UNKNOWN = new Unknown();
@@ -37,6 +40,7 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
     default boolean matches(ValueSlot goal) {
         if (goal instanceof Unknown) return true;
         if (this instanceof Unknown) return false;
+        if (this instanceof StackTransfer) return equals(goal);
 
         if (this instanceof Binding a && goal instanceof Binding b)
             return a.name().equals(b.name());
@@ -121,6 +125,12 @@ public sealed interface ValueSlot permits ValueSlot.Unknown, ValueSlot.Binding, 
             if (value instanceof WordValue w) return walk(w.lo(), context) || walk(w.hi(), context);
             if (value instanceof CompareResult c) return walk(c.left(), context) || walk(c.right(), context);
             if (value instanceof SignExtend s) return walk(s.operand(), context);
+            if (value instanceof StackTransfer s) {
+                if (s.offset() != null && walk(s.offset().value(), context)) return true;
+                if (s.field() instanceof StackAccess.Structure block)
+                    return walk(block.size().value(), context) || walk(block.address(), context);
+                return walk(((StackAccess.Scalar) s.field()).operand().value(), context);
+            }
             if (value instanceof ByteOf b) return walk(b.operand(), context);
             if (value instanceof StoredIndexed s)
                 return walk(s.ptr(), context) || walk(s.idx(), context) || walk(s.value(), context);

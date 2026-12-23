@@ -19,7 +19,8 @@ import java.util.*;
  * Provides fragment templates from their signature.
  * <p>
  * This class is the public facade over the fragment-generation pipeline.
- * An exact platform and CPU override wins. Every other request uses typed generation.
+ * Exact platform and CPU overrides win. The compiler supplies packaged ABI
+ * assembly for calls and interrupts and synthesizes value operations.
  */
 public class AsmFragmentTemplateSynthesizer {
 

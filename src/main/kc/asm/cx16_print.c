@@ -10,7 +10,7 @@
 #pragma lib_export(screensize, screensizex, screensizey, cputln )
 #pragma lib_export(cputcxy, cputs, cputsxy, textcolor, bgcolor, bordercolor )
 #pragma lib_export(kbhit, cursor, scroll )
-#pragma lib_export(screenlayer1, screenlayer2)
+#pragma lib_export(screenlayer0, screenlayer1)
 #pragma lib_export(cpeekc, cpeekcxy)
 
 #pragma calling(__varcall)

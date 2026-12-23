@@ -3,7 +3,7 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include "plot_lib.p"
+#include "plot_lib.i"
 
 void main() {
     cbm_clear();

@@ -128,7 +128,11 @@ final class FragmentGoalBuilder {
         }
 
         if (operator == Operators.CAST_BOOL || operator == Operators.LOGIC_NOT) {
-            if (isWideOperand(unaryExpr.getOperand())) return null;
+            if (isWideOperand(unaryExpr.getOperand())) {
+                var test = operator == Operators.LOGIC_NOT
+                        ? AsmFragmentGeneratorCompareBranch.EQ : AsmFragmentGeneratorCompareBranch.NEQ;
+                return wideTruth(unaryExpr.getOperand(), test, destination);
+            }
             ValueSlot operand = FragmentGoal.valueSlotFromExpr(unaryExpr.getOperand());
             if (operand instanceof ValueSlot.Unknown) return null;
             ValueSlot.CompareResult boolValue = new ValueSlot.CompareResult(
@@ -176,43 +180,19 @@ final class FragmentGoalBuilder {
         } else {
             return null;
         }
-        if (AsmFragmentSignatureExpr.unwrapPar(binaryExpr.getRight()) instanceof AsmFragmentSignatureExpr.Number number) {
-            int count = number.getNumber().getInteger().intValue();
-            if (count < 0) return null;
-            if (count == 0) return buildByteAssignGoal(dst, binaryExpr.getLeft());
+        // Keep nested shifts structural, just as when the result goes to an indexed store.
+        ValueSlot source = byteValue(binaryExpr.getLeft());
+        if (source == null) return null;
+        var countExpr = AsmFragmentSignatureExpr.unwrapPar(binaryExpr.getRight());
+        if (countExpr instanceof AsmFragmentSignatureExpr.Number number)
+            return FragmentGoal.byteShiftValue(destination.node(), destination.binding(), shiftOp,
+                    number.getNumber().getInteger().intValue(), source, resources, targetCpu.getCpu65xx());
 
-            return FragmentGoal.byteShiftExpr(
-                    destination.node(),
-                    destination.binding(),
-                    shiftOp,
-                    count,
-                    binaryExpr.getLeft(),
-                    resources,
-                    targetCpu.getCpu65xx());
-        }
-
-        if (!(AsmFragmentSignatureExpr.unwrapPar(binaryExpr.getRight()) instanceof AsmFragmentSignatureExpr.Variable countVar)) return null;
-        AsmFragmentGeneratorLocation countLoc = AsmFragmentGeneratorLocation.fromSignatureVar(countVar.getName());
-        if (countLoc == AsmFragmentGeneratorLocation.ZEROPAGE) {
-            // Before register allocation both the loop counter and the shift result may live in ZP.
-            if (shiftOp != ShiftOp.ASL
-                    || !(AsmFragmentSignatureExpr.unwrapPar(binaryExpr.getLeft()) instanceof AsmFragmentSignatureExpr.Variable source)
-                    || AsmFragmentGeneratorLocation.fromSignatureVar(source.getName()) != AsmFragmentGeneratorLocation.CONSTANT
-                    || destination.node() != ResourceNode.A
-                    && AsmFragmentGeneratorLocation.fromSignatureVar(dst.getName()) != AsmFragmentGeneratorLocation.ZEROPAGE)
-                return null;
-        } else if (destination.node() != ResourceNode.A || countLoc != AsmFragmentGeneratorLocation.REG_X
-                && countLoc != AsmFragmentGeneratorLocation.REG_Y && countLoc != AsmFragmentGeneratorLocation.REG_A)
+        if (operandWidth(countExpr) != 1 || !(countExpr instanceof AsmFragmentSignatureExpr.Variable || validAddress(countExpr)))
             return null;
-
-        return FragmentGoal.byteShiftByExpr(
-                destination.node(),
-                destination.binding(),
-                shiftOp,
-                countVar,
-                binaryExpr.getLeft(),
-                resources,
-                targetCpu.getCpu65xx());
+        ValueSlot count = byteValue(countExpr);
+        return FragmentGoal.byteShiftByValue(destination.node(), destination.binding(), shiftOp,
+                count, source, resources, targetCpu.getCpu65xx());
     }
 
     /** Swap only the operands. Signedness is determined from the original expression. */
@@ -244,13 +224,6 @@ final class FragmentGoalBuilder {
         return operandWidth(expr) == 2 && wideOperand(expr, 2, false) != null ? FragmentGoal.addressWord(expr) : null;
     }
 
-    private static ValueSlot equalityOperand(AsmFragmentSignatureExpr expr) {
-        if (isWideOperand(expr)) return wordValue(expr);
-        ValueSlot low = byteValue(expr);
-        if (low == null || !isSignedByteExpr(expr)) return low;
-        return new ValueSlot.WordValue(low, new ValueSlot.SignExtend(low));
-    }
-
     FragmentGoal buildCompareBoolAssignmentGoal(
             AsmFragmentSignatureExpr.Variable dst,
             AsmFragmentSignatureExpr.Binary binaryExpr) {
@@ -261,21 +234,41 @@ final class FragmentGoalBuilder {
         AsmFragmentSignatureExpr right = binaryExpr.getRight();
         Comparison cmp = Comparison.normalize(left, AsmFragmentGeneratorCompareBranch.fromOperator(binaryExpr.getOperator()), right);
         if (cmp == null) return null;
-        boolean wide = isWideOperand(left) || isWideOperand(right);
-        if (wide && cmp.op() != AsmFragmentGeneratorCompareBranch.EQ
-                && cmp.op() != AsmFragmentGeneratorCompareBranch.NEQ) return null;
-        ValueSlot lhs = wide ? equalityOperand(cmp.left()) : byteValue(cmp.left());
-        ValueSlot rhs = wide ? equalityOperand(cmp.right()) : byteValue(cmp.right());
+        if (isWideOperand(left) || isWideOperand(right)) {
+            int width = Math.max(operandWidth(left), operandWidth(right));
+            boolean signed = isSignedComparison(left, right);
+            WideOperand lhs = wideOperand(cmp.left(), width, signed);
+            WideOperand rhs = wideOperand(cmp.right(), width, signed);
+            if (lhs == null || rhs == null) return null;
+            return FragmentGoal.multiByteCompareValue(destination.node(), destination.binding(),
+                    lhs, rhs, cmp.op().name(), resources, targetCpu.getCpu65xx());
+        }
+        ValueSlot lhs = byteValue(cmp.left());
+        ValueSlot rhs = byteValue(cmp.right());
         if (lhs == null || rhs == null) return null;
         ValueSlot result = new ValueSlot.CompareResult(cmp.op().name(), lhs, rhs, isSignedComparison(left, right));
         return FragmentGoal.byteAssignValue(destination.node(), destination.binding(), result, resources, targetCpu.getCpu65xx());
     }
 
     FragmentGoal buildTruthJumpGoal(AsmFragmentSignatureExpr condition) {
+        if (isWideOperand(condition)) return wideTruth(condition, AsmFragmentGeneratorCompareBranch.NEQ, null);
         if (operandWidth(condition) != 1) return null;
         ValueSlot value = byteValue(condition);
         return value == null ? null : FragmentGoal.byteCompareBranch(value, new ValueSlot.Const(0),
                 AsmFragmentGeneratorCompareBranch.NEQ.name(), false, BranchCond.NEQ, resources, targetCpu.getCpu65xx());
+    }
+
+    /** A cast, logical negation and conditional jump test exactly the same bytes. */
+    private FragmentGoal wideTruth(AsmFragmentSignatureExpr expr, AsmFragmentGeneratorCompareBranch test,
+                                   ByteDestination destination) {
+        WideOperand value = wideOperand(expr, operandWidth(expr), false);
+        if (value == null) return null;
+        WideOperand zero = WideOperand.binding("0", value.width(), value.signed());
+        if (destination == null)
+            return FragmentGoal.multiByteCompareBranch(value, zero, test.name(), BranchCond.NEQ,
+                    resources, targetCpu.getCpu65xx());
+        return FragmentGoal.multiByteCompareValue(destination.node(), destination.binding(),
+                value, zero, test.name(), resources, targetCpu.getCpu65xx());
     }
 
     FragmentGoal buildByteCompareJumpGoal(
@@ -673,8 +666,10 @@ final class FragmentGoalBuilder {
         WideOperand source = wideOperand(expr.getLeft(), destination.width(), false);
         if (source == null) return null;
         AsmFragmentSignatureExpr countExpr = AsmFragmentSignatureExpr.unwrapPar(expr.getRight());
-        if (!(countExpr instanceof AsmFragmentSignatureExpr.Number)
-                && !(countExpr instanceof AsmFragmentSignatureExpr.Variable && operandWidth(countExpr) == 1)) return null;
+        if (!(countExpr instanceof AsmFragmentSignatureExpr.Number)) {
+            if (operandWidth(countExpr) != 1) return null;
+            if (!(countExpr instanceof AsmFragmentSignatureExpr.Variable) && !validAddress(countExpr)) return null;
+        }
         ValueSlot count = FragmentGoal.valueSlotFromExpr(countExpr);
         if (count instanceof ValueSlot.Unknown || count instanceof ValueSlot.Const c && c.value() < 0) return null;
         ShiftOp op = expr.getOperator() == Operators.SHIFT_LEFT ? ShiftOp.ASL : source.signed() ? ShiftOp.ASR : ShiftOp.LSR;
@@ -710,8 +705,23 @@ final class FragmentGoalBuilder {
     }
 
     private static ValueSlot byteValue(AsmFragmentSignatureExpr expr) {
+        if (AsmFragmentSignatureExpr.unwrapPar(expr) instanceof AsmFragmentSignatureExpr.Binary shift
+                && (shift.getOperator() == Operators.SHIFT_LEFT || shift.getOperator() == Operators.SHIFT_RIGHT)) {
+            if (operandWidth(shift.getLeft()) != 1) return null;
+            ValueSlot source = byteValue(shift.getLeft());
+            ValueSlot count = byteValue(shift.getRight());
+            if (source == null || count == null) return null;
+            ShiftOp op = shift.getOperator() == Operators.SHIFT_LEFT ? ShiftOp.ASL
+                    : isSignedByteExpr(shift.getLeft()) ? ShiftOp.ASR : ShiftOp.LSR;
+            if (count instanceof ValueSlot.Const bits)
+                return bits.value() == 0 ? source : new ValueSlot.Shifted(op, bits.value(), source);
+            return operandWidth(shift.getRight()) == 1 ? new ValueSlot.ShiftedBy(op, count, source) : null;
+        }
         ValueSlot slot = FragmentGoal.valueSlotFromExpr(expr);
-        return slot instanceof ValueSlot.Unknown ? null : slot;
+        // A byte load at a little-endian address already selects the low byte.
+        if (slot instanceof ValueSlot.ByteOf part && part.byteIndex() == 0
+                && part.operand() instanceof ValueSlot.IndexedLoad) return part.operand();
+        return ValueSlot.isSubterm(ValueSlot.UNKNOWN, slot) ? null : slot;
     }
 
     private FragmentGoal buildWideByteVectorGoal(
@@ -776,7 +786,7 @@ final class FragmentGoalBuilder {
         return new WideOperand(value, size, isSignedByteExpr(expr) || isSignedWideExpr(expr), 0);
     }
 
-    private static boolean validAddress(AsmFragmentSignatureExpr expr) {
+    static boolean validAddress(AsmFragmentSignatureExpr expr) {
         AsmFragmentSignatureExpr base = pointerOf(expr);
         if (base == null) return false;
         if (expr instanceof AsmFragmentSignatureExpr.DerefIdx indexed) {
@@ -800,6 +810,9 @@ final class FragmentGoalBuilder {
 
     private static boolean isSignedByteExpr(AsmFragmentSignatureExpr expr) {
         expr = AsmFragmentSignatureExpr.unwrapPar(expr);
+        if (expr instanceof AsmFragmentSignatureExpr.Binary shift
+                && (shift.getOperator() == Operators.SHIFT_LEFT || shift.getOperator() == Operators.SHIFT_RIGHT))
+            return isSignedByteExpr(shift.getLeft());
         if (expr instanceof AsmFragmentSignatureExpr.Variable variable)
             return variable.getName() != null && variable.getName().startsWith("vbs");
         if (expr instanceof AsmFragmentSignatureExpr.Unary unary) return unary.getOperator() == Operators.CAST_SBYTE;

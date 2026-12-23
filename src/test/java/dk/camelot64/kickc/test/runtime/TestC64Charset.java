@@ -33,7 +33,7 @@ public class TestC64Charset {
             (byte) 0x3C, (byte) 0x66, (byte) 0x6E, (byte) 0x6E,
             (byte) 0x60, (byte) 0x62, (byte) 0x3C, (byte) 0x00
       }, glyph0);
-      assertEquals("builtin:c64-uppercase-rom", C64Charset.getActiveCharsetSource());
+      assertEquals("builtin:c64-us-upper-rom", C64Charset.getActiveCharsetSource());
    }
 
    @Test

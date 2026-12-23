@@ -3,8 +3,8 @@
 // Use the typedef and defines for the library prototypes.
 #include "lru-cache-lib-typedef.h"
 
-#include <conio-lib.p>
-#include <lru-cache-lib.p>
+#include <conio.h>
+#include <lru-cache-lib.i>
 
 #include <stdio.h>
 #include <string.h>

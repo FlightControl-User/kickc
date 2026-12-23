@@ -76,8 +76,9 @@ public class Pass1ProcedureInline extends Pass1Base {
       statementsIt.remove();
       // Find call serial number (handles when multiple calls to the same procedure is made in the call scope)
       int serial = nextSerial(procedure, callScope);
+      var site = new StatementSource.InlineSite(callScope.getFullName(), procedure.getFullName(), serial, null);
       // Copy all procedure symbols
-      inlineSymbols(procedure, callScope, serial);
+      inlineSymbols(procedure, callScope, site);
       // Generate parameter assignments
       inlineParameterAssignments(statementsIt, call, procedure, callScope, serial);
       // Create a new block label for the rest of the calling block
@@ -99,6 +100,8 @@ public class Pass1ProcedureInline extends Pass1Base {
          for(Statement procStatement : procedureBlock.getStatements()) {
             Statement inlinedStatement = inlineStatement(procStatement, procedure, callScope, serial);
             if(inlinedStatement != null) {
+               if(procStatement.getSource() != null)
+                  inlinedStatement.setSource(procStatement.getSource().inlinedAt(site));
                inlineBlock.addStatement(inlinedStatement);
             }
          }
@@ -293,9 +296,10 @@ public class Pass1ProcedureInline extends Pass1Base {
     *
     * @param procedure The procedure being inlined
     * @param callScope The calling scope
-    * @param serial The serial number (counted up for each inlined call to the same function within the called calling scope).
+    * @param site The particular expansion of the inline procedure in the caller.
     */
-   private void inlineSymbols(Procedure procedure, Scope callScope, int serial) {
+   private void inlineSymbols(Procedure procedure, Scope callScope, StatementSource.InlineSite site) {
+      int serial = site.serial();
       // Add a label for the produre itself
       callScope.addLabel(procedure.getLocalName() + serial);
       // And copy all procedure symbols
@@ -303,6 +307,7 @@ public class Pass1ProcedureInline extends Pass1Base {
          if(procSymbol instanceof Variable procVar) {
             String inlineVarName = getInlineSymbolName(procedure, procSymbol, serial);
             Variable inlineVar = Variable.createCopy(inlineVarName, callScope, procVar);
+            inlineVar.setInlineOrigin(procVar, site);
             callScope.add(inlineVar);
          } else if(procSymbol instanceof Label) {
             String inlineLabelName = getInlineSymbolName(procedure, procSymbol, serial);

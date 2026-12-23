@@ -1,9 +1,9 @@
 #include "alphabet.t"
-#include <alphabet-a.p>
-#include <alphabet-b.p>
-#include <alphabet-c.p>
-#include <alphabet-d.p>
-#include <alphabet-e.p>
+#include <alphabet-a.i>
+#include <alphabet-b.i>
+#include <alphabet-c.i>
+#include <alphabet-d.i>
+#include <alphabet-e.i>
 
 #pragma calling(__varcall)
 

@@ -3,6 +3,7 @@ package dk.camelot64.kickc.model.symbols;
 import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
+import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.types.SymbolTypeStruct;
@@ -45,6 +46,53 @@ public class Variable implements Symbol {
 
    /** Full name of variable including scope (scope::name or name) [ALL] */
    private String fullName;
+
+   /** Original C declaration, independent of the internal SSA and assembler names. */
+   public record DebugName(String owner, String name, boolean parameter, String block, int depth,
+                           StatementSource.InlineSite site) {
+      public boolean inlined() {
+         return site != null;
+      }
+   }
+
+   // Immutable and shared by SSA versions. Aliasing only changes the surviving version.
+   private List<DebugName> debugNames;
+
+   private List<DebugName> declarations() {
+      if(debugNames != null) return debugNames;
+      if(isKindIntermediate()) return List.of();
+      Procedure procedure = getContainingProcedure();
+      String owner = procedure == null ? "" : procedure.getFullName().replace("::", ".");
+      String local = (procedure == null ? fullName.replace("::", ".") : name).split("#", 2)[0];
+      boolean parameter = procedure != null && scope == procedure && procedure.getParameterNames() != null
+            && procedure.getParameterNames().contains(local);
+      int depth = procedure == null ? 0 : scope.getScopeDepth() - procedure.getScopeDepth();
+      return List.of(new DebugName(owner, local, parameter, scope.getFullName(), depth, null));
+   }
+
+   /** Only expose an inline parameter on instructions belonging to its own call site. */
+   public List<DebugName> getDebugNames(StatementSource source) {
+      if(debugNames == null) return declarations();
+      return debugNames.stream().filter(n -> !n.inlined() || source != null && n.site().equals(source.getInlineSite())).toList();
+   }
+
+   /** Capture the declaration before the inliner renames it into the caller's scope. */
+   public void setInlineOrigin(Variable original, StatementSource.InlineSite site) {
+      debugNames = original.declarations().stream()
+            .map(n -> new DebugName(n.owner(), n.name(), n.parameter(), n.block(), n.depth(), site.withNested(n.site())))
+            .toList();
+   }
+
+   /** An inline argument often shares the caller's SSA value after copy propagation. */
+   public void inheritInlineNames(Variable eliminated) {
+      if(eliminated.debugNames == null && debugNames == null) return;
+      boolean inlineTarget = debugNames != null && !debugNames.isEmpty() && debugNames.stream().allMatch(DebugName::inlined);
+      if(!inlineTarget && (eliminated.debugNames == null || eliminated.debugNames.stream().noneMatch(DebugName::inlined))) return;
+      List<DebugName> names = new ArrayList<>(declarations());
+      for(DebugName alias : eliminated.declarations())
+         if((inlineTarget || alias.inlined()) && !names.contains(alias)) names.add(alias);
+      debugNames = List.copyOf(names);
+   }
 
    /** A short name used for the variable in ASM code. If possible variable names of variables are shortened in ASM code. This is possible, when several versions of the var use the same register. [ALL] */
    private String asmName;
@@ -173,6 +221,7 @@ public class Variable implements Symbol {
       version.setStructUnwind(phiMaster.isStructUnwind());
       version.asmImportLibrary = phiMaster.asmImportLibrary;
       version.asmExportLibrary = phiMaster.asmExportLibrary;
+      version.debugNames = phiMaster.debugNames;
       return version;
    }
 
@@ -217,6 +266,7 @@ public class Variable implements Symbol {
       constVar.setComments(variable.getComments());
       constVar.setStructUnwind(variable.isStructUnwind());
       constVar.setAsmImportLibrary(variable.getImportAsmLibraryName());
+      constVar.debugNames = variable.debugNames;
 //      constVar.setAsmExportLibrary(variable.getExportAsmLibrary());
       return constVar;
    }
@@ -240,6 +290,7 @@ public class Variable implements Symbol {
       copy.setStructUnwind(original.isStructUnwind());
       copy.asmImportLibrary = original.asmImportLibrary;
       copy.asmExportLibrary = original.asmExportLibrary;
+      copy.debugNames = original.scope instanceof BlockScope ? original.declarations() : original.debugNames;
       return copy;
    }
 

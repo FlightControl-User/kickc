@@ -15,6 +15,7 @@
 #pragma var_model(mem)
 
 #include <cx16.h>
+#include <cbm.h>
 #include <conio.h>
 #include <printf.h>
 
@@ -120,7 +121,7 @@ void load_bank(char bank, char *file) {
     bank_set_bram(bank);
     cbm_k_setnam(file);
     cbm_k_setlfs(1,8,2);
-    cbm_k_load((char*)0xA000, 0);
+    cbm_k_load(0, (char*)0xA000);
     cbm_k_close(1);
 } 
 

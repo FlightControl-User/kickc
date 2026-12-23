@@ -2,6 +2,7 @@
 // Format a string
 
 #include <printf.h>
+#include <conio.h>
 
 void main() {
 

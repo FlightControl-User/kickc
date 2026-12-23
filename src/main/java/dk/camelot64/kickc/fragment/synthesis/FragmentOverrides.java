@@ -30,22 +30,28 @@ record FragmentOverrides(Map<String, Entry> entries) {
                 String row = raw.strip();
                 if (row.isEmpty() || row.startsWith("#")) continue;
                 String[] fields = row.split("\\s+");
-                if (fields.length != 3 || !fields[2].matches("[a-z0-9-]+/[A-Za-z0-9_()=]+\\.asm"))
-                    throw new IOException("Expected platform cpu feature/signature.asm");
+                if (fields.length != 3 || !fields[2].matches("(?:[a-z0-9_-]+/)?[a-z0-9-]+/[A-Za-z0-9_()=]+\\.asm"))
+                    throw new IOException("Expected platform cpu [platform/]feature/signature.asm");
                 if (!fields[0].equals(platform)) continue;
                 if (Arrays.stream(TargetCpu.values()).noneMatch(c -> c.getName().equals(fields[1])))
                     throw new IOException("Unknown CPU " + fields[1]);
                 if (!fields[1].equals(cpu.getName())) continue;
                 String[] parts = fields[2].split("/");
-                if (cpu.getFeatures().stream().noneMatch(f -> f.getName().equals(parts[0])))
-                    throw new IOException("Unsupported feature " + parts[0] + " on " + fields[1]);
-                String signature = parts[1].substring(0, parts[1].length() - 4);
+                if (parts.length == 3 && !parts[0].equals(platform))
+                    throw new IOException("Wrong platform directory " + parts[0] + " for " + platform);
+                String feature = parts[parts.length - 2];
+                if (cpu.getFeatures().stream().noneMatch(f -> f.getName().equals(feature)))
+                    throw new IOException("Unsupported feature " + feature + " on " + fields[1]);
+                String filename = parts[parts.length - 1];
+                String signature = filename.substring(0, filename.length() - 4);
                 if (signature.toLowerCase(Locale.ROOT).endsWith("_temp") || entries.containsKey(signature))
                     throw new IOException("Temporary or duplicate override " + signature);
                 Path path = root.resolve(fields[2]);
                 if (!path.toRealPath().equals(path)) throw new IOException("Redirected override " + path);
                 String body = AsmFragmentTemplateSynthesizer.fixNewlines(Files.readString(path));
-                if (body.isBlank()) throw new IOException("Empty override " + path);
+                // ROM handlers may already have saved the entire frame.
+                if (body.isBlank() && !(signature.startsWith("isr_") && signature.endsWith("_entry")))
+                    throw new IOException("Empty override " + path);
                 AsmFragmentTemplate template = new AsmFragmentTemplate(signature, body, cpu);
                 template.getClobber(); // Validate the selected file against this target before use.
                 entries.put(signature, new Entry(path, template));

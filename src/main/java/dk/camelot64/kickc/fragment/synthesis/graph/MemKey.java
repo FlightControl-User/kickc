@@ -7,7 +7,7 @@ import dk.camelot64.kickc.fragment.microop.RegisterId;
  * Typed key for memory slots tracked inside {@link MachineState}.
  */
 public sealed interface MemKey permits MemKey.Binding, MemKey.BindingOff, MemKey.Scratch, MemKey.ScratchOff,
-        MemKey.ScratchPtr, MemKey.ScratchPtrIndexed, MemKey.Indirect {
+        MemKey.ScratchPtr, MemKey.ScratchPtrIndexed, MemKey.Indirect, MemKey.StackFrame {
 
     /**
      * Canonical string name for this key, used to correlate {@link ValueSlot.Binding} names
@@ -23,6 +23,12 @@ public sealed interface MemKey permits MemKey.Binding, MemKey.BindingOff, MemKey
      * </ul>
      */
     String slotName();
+
+    /** A completed ABI transfer, including its effect on SP. */
+    enum StackFrame implements MemKey {
+        INSTANCE;
+        @Override public String slotName() { return "stack"; }
+    }
 
     /** A byte at a logical destination address, independent of temporary register allocation. */
     record Indirect(ValueSlot.IndexedLoad address, int offset) implements MemKey {

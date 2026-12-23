@@ -31,6 +31,10 @@ public class AliasReplacer implements ProgramValueHandler {
       return replaced;
    }
 
+   public RValue getReplacement(Value value) {
+      return getReplacement(value, aliases, 0);
+   }
+
    /**
     * Execute alias replacement on a value
     *
@@ -39,7 +43,7 @@ public class AliasReplacer implements ProgramValueHandler {
    @Override
    public void execute(ProgramValue programValue, Statement currentStmt, ListIterator<Statement> stmtIt, Graph.Block currentBlock) {
       if(programValue.get() != null) {
-         Value replacement = getReplacement(programValue.get(), aliases, 0);
+         Value replacement = getReplacement(programValue.get());
          if(replacement != null) {
             // System.out.println("Replacing "+programValue.get() + " with " +replacement + " in " +currentStmt);
             programValue.set(replacement);

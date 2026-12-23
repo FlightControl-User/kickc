@@ -3,7 +3,7 @@
 #pragma encoding(screencode_mixed)
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
 
-#include <printf-lib.p>
+#include <conio.h>
 #include <printf.h>
 
 char char_test = 'T';

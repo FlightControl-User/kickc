@@ -15,8 +15,8 @@ import java.util.function.IntFunction;
 
 import static dk.camelot64.kickc.fragment.microop.RegisterId.*;
 
-/** Plan all address arithmetic and sign fills before the first byte consumes carry.
- * Between bytes the only permitted address setup is a load of Y, which preserves A and C. */
+/** Plan address arithmetic before the first byte consumes carry. Loading Y and
+ * extending a sign into a dead pointer are safe between bytes since both preserve C. */
 final class WideAccess {
     record Read(Addr address, Addr y) {
         Read(Addr address) { this(address, null); }
@@ -48,6 +48,7 @@ final class WideAccess {
     private final WideOperand singleY;
     private BoundedY traversal;
     private int scratchBytes;
+    private ScratchSlot releasedPointer;
     // A prepared pointer denotes an address, independent of signedness or projection.
     private final Map<ValueSlot, IntFunction<Read>> pinned = new LinkedHashMap<>();
     private int firstSave = -1;
@@ -60,9 +61,12 @@ final class WideAccess {
         // another operand needs a different Y, fold it into memory pointers
         // instead of spending a fifth scratch byte on a saved index.
         boolean shared = true;
+        boolean computedIndex = false;
         int indexed = 0;
         WideOperand only = null;
         for (WideOperand src : sources) {
+            if (src.value() instanceof ValueSlot.IndexedLoad load && load.idx() instanceof ValueSlot.IndexedLoad)
+                computedIndex = true;
             if (needsY(src) || usesInputY(src)) {
                 indexed++;
                 only = src;
@@ -71,16 +75,46 @@ final class WideAccess {
         }
         singleY = indexed == 1 ? only : null;
         this.shareInputY = shared;
+        // Two indirect addresses (or one address, a saved index and a sign byte)
+        // can consume all four scratch bytes. Use A for pointer addition before any load.
+        if (ctx.goal().goalSpec() instanceof FragmentGoal.MultiByteCompareBranchSpec
+                && sources.length == 2 && canConsumeA(sources[0]) && canConsumeA(sources[1])) {
+            boolean both = accumulatorIndex(sources[0]) && accumulatorIndex(sources[1])
+                    && !sources[0].value().equals(sources[1].value());
+            if (both) ops.add(new MicroOp.Push(A));
+            for (WideOperand src : sources) {
+                if (!accumulatorIndex(src) || pinned.containsKey(src.value())) continue;
+                if (!pinned.isEmpty()) ops.add(new MicroOp.Pull(A));
+                var load = (ValueSlot.IndexedLoad) src.value();
+                pinSum(src, scratch(2), ((ValueSlot.Binding) load.ptr()).name());
+            }
+        }
         // A may be overwritten while preparing a pointer. Capture register operands first.
         for (WideOperand src : sources) if (src.register() != null) save(src.register());
         for (WideOperand src : sources) {
-            if (!(src.value() instanceof ValueSlot.IndexedLoad load)) continue;
-            if (reg(load.idx()) == A) save(A);
+            if (!(src.value() instanceof ValueSlot.IndexedLoad load) || pinned.containsKey(src.value())) continue;
+            // Preparing a computed index can consume both A and Y before
+            // the other operand is addressed. Capture their incoming bytes.
+            ValueSlot index = load.idx();
+            while (index instanceof ValueSlot.IndexedLoad inner) index = inner.idx();
+            if (reg(index) == A) save(A);
+            if (computedIndex && indexed > 1 && reg(index) == Y) save(Y);
             if (load.ptr() instanceof ValueSlot.WordValue pair && pair.lo() instanceof ValueSlot.IndexedLoad inner
                     && reg(inner.idx()) == A) save(A);
             // Only reads that still use the original Y after address preparation need a spill.
             if (!shareInputY && usesInputY(src) && src.storage() != Storage.MEMORY_POINTER) save(Y);
         }
+    }
+
+    /** Absolute indexed reads still need their input index during the comparison. */
+    private static boolean canConsumeA(WideOperand operand) {
+        return operand.value() instanceof ValueSlot.IndexedLoad load && load.ptr() instanceof ValueSlot.Binding
+                && (load.idx() instanceof ValueSlot.Binding || load.idx() instanceof ValueSlot.Const)
+                && (operand.storage() != Storage.ABSOLUTE_INDEXED || reg(load.idx()) != A);
+    }
+
+    private static boolean accumulatorIndex(WideOperand operand) {
+        return operand.value() instanceof ValueSlot.IndexedLoad load && reg(load.idx()) == A;
     }
 
     private static boolean usesInputY(WideOperand src) {
@@ -106,6 +140,11 @@ final class WideAccess {
     }
 
     ScratchSlot scratch(int bytes) {
+        if (bytes == 2 && releasedPointer != null) {
+            var slot = releasedPointer;
+            releasedPointer = null;
+            return slot;
+        }
         scratchBytes += bytes;
         return ctx.temporary(bytes);
     }
@@ -144,13 +183,44 @@ final class WideAccess {
         return ProducerRegistry.WIDE_ACCESS.get(src.storage()).read().prepare(this, src);
     }
 
-    record Pair(List<Read> left, List<Read> right) {}
+    record Pair(List<Read> left, List<Read> right, int fillLane, Read sign) {
+        Pair(List<Read> left, List<Read> right) { this(left, right, -1, null); }
+
+        Read signByte(boolean signedLeft) {
+            if (sign != null) return sign;
+            var bytes = signedLeft ? left : right;
+            return bytes.get(bytes.size() - 1);
+        }
+
+        /** The short operand's pointer dies at the first extension byte. SIGN_FILL
+         * preserves the borrow from the preceding byte, as do the load and store. */
+        void extend(WideAccess plan, int lane) {
+            if (lane != fillLane) return;
+            plan.load(sign);
+            plan.ops.addAll(ScalarRules.SIGN_FILL);
+            plan.ops.add(new MicroOp.Store(A, new Addr.ZpScratch(((Addr.ZpScratchIndIdx) sign.address()).slot())));
+        }
+    }
 
     /** Resolve both addresses before a sign read can overwrite the other operand's input Y. */
     Pair pair(WideOperand left, WideOperand right, int width) {
         var lhs = prepare(left);
         var rhs = prepare(right);
         if (lhs == null || rhs == null) return null;
+        if (ctx.goal().goalSpec() instanceof FragmentGoal.MultiByteCompareBranchSpec
+                && scratchBytes == 4 && left.width() != right.width() && !left.value().equals(right.value())) {
+            boolean leftNarrow = left.width() < right.width();
+            var narrow = leftNarrow ? left : right;
+            var sign = (leftNarrow ? lhs : rhs).apply(narrow.offset() + narrow.width() - 1);
+            if (narrow.signed() && sign.address() instanceof Addr.ZpScratchIndIdx ptr) {
+                var a = bytes(left, left.width(), lhs);
+                var b = bytes(right, right.width(), rhs);
+                var promoted = leftNarrow ? a : b;
+                var fill = new Read(new Addr.ZpScratch(ptr.slot()));
+                while (promoted.size() < width) promoted.add(fill);
+                return new Pair(a, b, narrow.width(), sign);
+            }
+        }
         return new Pair(bytes(left, width, lhs), bytes(right, width, rhs));
     }
 
@@ -205,17 +275,8 @@ final class WideAccess {
         RegisterId index = reg(load.idx());
         if (index == X || load.idx().equals(indexInX))
             return i -> new Read(IndexedAddressRules.absoluteOffset(name, X, i));
-        Addr initial = index == Y ? saved.get(Y) : scalar(load.idx());
-        if (load.idx() instanceof ValueSlot.IndexedLoad inner) {
-            // A computed byte index is materialized before the carry chain. Keep the
-            // original Y available for the other operand's address preparation.
-            if (!(inner.ptr() instanceof ValueSlot.Binding base) || !base.name().startsWith("c")
-                    || reg(inner.idx()) != X && reg(inner.idx()) != Y) return null;
-            ops.add(new MicroOp.Load(A, IndexedAddressRules.absoluteOffset(base.name(), reg(inner.idx()), 0)));
-            Addr temp = new Addr.ZpScratch(scratch(1));
-            ops.add(new MicroOp.Store(A, temp));
-            return i -> new Read(IndexedAddressRules.absoluteOffset(name, Y, i), temp);
-        }
+        if (index == Z && ctx.available(Z)) save(Z);
+        Addr initial = indexOperand(load.idx());
         if (initial == null && index != Y) return null;
         return i -> new Read(IndexedAddressRules.absoluteOffset(name, Y, i), initial);
     }
@@ -230,7 +291,7 @@ final class WideAccess {
             return i -> new Read(new Addr.ZpIndY(name), saved.get(Y));
         if (directByte(src) && reg(load.idx()) == Z && ctx.available(Z))
             return i -> new Read(new Addr.ZpIndIdx(name, Z));
-        Addr index = scalar(load.idx());
+        Addr index = directByte(src) ? indexOperand(load.idx()) : scalar(load.idx());
         if (directByte(src) && index != null && !(load.idx() instanceof ValueSlot.Const))
             return i -> new Read(new Addr.ZpIndY(name), index);
         // Retain the fully staged plan. A second schedule can substitute the
@@ -254,6 +315,15 @@ final class WideAccess {
         var load = (ValueSlot.IndexedLoad) src.value();
         String name = ((ValueSlot.Binding) load.ptr()).name();
         boolean zp = name.startsWith("z");
+        if (load.idx() instanceof ValueSlot.IndexedLoad inner) {
+            // A computed byte is consumed by the full address addition before
+            // any later byte walk. Its private pointer can then hold the sum.
+            Read index = readIndex(inner);
+            if (index == null) return null;
+            ScratchSlot ptr = index.address() instanceof Addr.ZpScratchIndIdx in ? in.slot() : scratch(2);
+            IndexedAddressRules.addIndex(ops, BindingRules.address(name, zp, 0), BindingRules.address(name, zp, 1), ptr);
+            return pin(src, ptr);
+        }
         ScratchSlot ptr = scratch(2);
         // For one byte the processor adds Y to the full staged pointer, including
         // a carry across the page boundary. Subsequent offsets still need pinning.
@@ -317,16 +387,21 @@ final class WideAccess {
     private IntFunction<Read> indexedPointer(WideOperand src, ValueSlot index, ScratchSlot ptr, String name) {
         int first = ops.size();
         if (!indexToA(index)) return null;
+        var result = pinSum(src, ptr, name);
+        if (canWalk(src)) {
+            var setup = new ArrayList<MicroOp>();
+            if (name != null) PointerRules.stage(setup, ptr, name, name.startsWith("z"), A);
+            var indirect = new Addr.ZpScratchIndIdx(ptr, Y);
+            traversal = new BoundedY(first, ops.size(), indirect, indirect, src.offset() + src.width(), setup);
+        }
+        return result;
+    }
+
+    private IntFunction<Read> pinSum(WideOperand src, ScratchSlot ptr, String name) {
         boolean zp = name != null && name.startsWith("z");
         Addr low = name == null ? new Addr.ZpScratch(ptr) : BindingRules.address(name, zp, 0);
         Addr high = name == null ? new Addr.ZpScratchOff(ptr, 1) : BindingRules.address(name, zp, 1);
         IndexedAddressRules.addIndex(ops, low, high, ptr);
-        if (canWalk(src)) {
-            var setup = new ArrayList<MicroOp>();
-            if (name != null) PointerRules.stage(setup, ptr, name, zp, A);
-            var indirect = new Addr.ZpScratchIndIdx(ptr, Y);
-            traversal = new BoundedY(first, ops.size(), indirect, indirect, src.offset() + src.width(), setup);
-        }
         return pin(src, ptr);
     }
 
@@ -346,6 +421,33 @@ final class WideAccess {
         return reg(value) == null ? BindingRules.direct(b.name()) : saved.get(reg(value));
     }
 
+    /** A nested byte lookup uses the same typed addressing rules as an ordinary
+     * source. Keep its result stable while Y is reused by the other operand. */
+    private Addr indexOperand(ValueSlot value) {
+        if (!(value instanceof ValueSlot.IndexedLoad inner)) return scalar(value);
+        Read read = readIndex(inner);
+        if (read == null) return null;
+        Addr temp = new Addr.ZpScratch(read.address() instanceof Addr.ZpScratchIndIdx in ? in.slot() : scratch(1));
+        ops.add(new MicroOp.Store(A, temp));
+        return temp;
+    }
+
+    private Read readIndex(ValueSlot.IndexedLoad inner) {
+        if (!(inner.ptr() instanceof ValueSlot.Binding base)
+                || !ProducerRegistry.WIDE_POINTERS.containsKey(base.name().charAt(0))) return null;
+        // Use a private supplier. A cached pointer belonging to another operand
+        // must never be recycled as storage for the computed byte.
+        var src = new WideOperand(inner, 1, false, 0);
+        var previous = pinned.remove(inner);
+        var reads = bytes(src, 1);
+        pinned.remove(inner);
+        if (previous != null) pinned.put(inner, previous);
+        if (reads == null) return null;
+        Read read = reads.get(0);
+        load(read);
+        return read;
+    }
+
     private boolean indexToA(ValueSlot index) {
         RegisterId reg = reg(index);
         Addr operand = scalar(index);
@@ -361,6 +463,43 @@ final class WideAccess {
     record Counter(RegisterId register, boolean stacked) {}
 
     Counter counter(FragmentGoal.MultiByteShiftSpec spec) {
+        if (spec.count() instanceof ValueSlot.IndexedLoad load) {
+            // Read the table before the copy can overwrite the index or count.
+            // LDX abs,Y and LDY abs,X leave the index in its original register.
+            if (!ctx.available(X) || !ctx.available(Y)) return null;
+            var count = new WideOperand(load, 1, false, 0);
+            if (reg(load.idx()) == A) save(A);
+            if (spec.source().value() instanceof ValueSlot.IndexedLoad source) {
+                if (!(source.ptr() instanceof ValueSlot.Binding) || source.idx() instanceof ValueSlot.IndexedLoad
+                        || load.idx() instanceof ValueSlot.IndexedLoad) return null;
+                // The count lookup may change Y. The constructor already captured
+                // an incoming A index, and the lookup itself leaves X untouched.
+                if (reg(source.idx()) == Y) save(Y);
+                var read = readIndex(load);
+                if (read == null) return null;
+                // This private pointer dies when the count reaches A. Its two
+                // scratch bytes can now hold the source address during the copy.
+                if (read.address() instanceof Addr.ZpScratchIndIdx ptr) releasedPointer = ptr.slot();
+                if (reg(source.idx()) == X) {
+                    ops.add(new MicroOp.Push(A));
+                    // Absolute stores still use X after the loop. Indirect stores
+                    // use the staged pointer and no longer need the original X.
+                    return new Counter(spec.dst().storage() == Storage.ABSOLUTE_INDEXED ? Y : X, true);
+                }
+                ops.add(new MicroOp.Transfer(A, X));
+                return new Counter(X, false);
+            }
+            if (count.storage() != Storage.ABSOLUTE_INDEXED) {
+                if (readIndex(load) == null) return null;
+                ops.add(new MicroOp.Transfer(A, X));
+                return new Counter(X, false);
+            }
+            var table = absolute(count);
+            if (table == null) return null;
+            RegisterId counter = reg(load.idx()) == X ? Y : X;
+            ops.add(new MicroOp.Load(counter, address(table.apply(0))));
+            return new Counter(counter, false);
+        }
         RegisterId input = reg(spec.count());
         if (input != null && !ctx.available(input)) return null;
         RegisterId live = null;
@@ -390,13 +529,81 @@ final class WideAccess {
         return new Counter(live == X ? Y : X, true);
     }
 
-    void counted(Counter counter, List<MicroOp> step) {
+    private void restoreCounter(Counter counter) {
         if (counter.stacked()) {
             ops.add(new MicroOp.Pull(A));
             ops.add(new MicroOp.Transfer(A, counter.register()));
         }
+    }
+
+    void counted(Counter counter, List<MicroOp> step) {
+        restoreCounter(counter);
         ShiftRules.counted(ops, counter.register(), step);
         if (counter.register() == Y) currentY = null;
+    }
+
+    /** After staging an in-place address the saved indices are dead. For an
+     * absolute address the first read loads Y before reusing its saved byte,
+     * and the counter occupies the other register through the last store. */
+    List<Addr> shiftWork(int width) {
+        var work = new ArrayList<>(saved.values());
+        if (releasedPointer != null) {
+            work.add(new Addr.ZpScratch(releasedPointer));
+            work.add(new Addr.ZpScratchOff(releasedPointer, 1));
+            releasedPointer = null;
+        }
+        while (work.size() < width && scratchBytes < 4) work.add(new Addr.ZpScratch(scratch(1)));
+        return work;
+    }
+
+    /** A live indirect pointer leaves two work bytes. Keep the low byte in A
+     * and the high byte in Y during the loop. Switching A and Y via the stack
+     * preserves carry. Each indexed byte is read and written exactly once. */
+    boolean shiftIndirectDword(Counter counter, ShiftOp shift, List<Read> target, List<Addr> work) {
+        if (target.size() != 4 || work.size() != 2 || counter.register() != X
+                || !(target.get(0).address() instanceof Addr.ZpScratchIndIdx)) return false;
+        restoreCounter(counter);
+        load(target.get(0));
+        ops.add(new MicroOp.Push(A));
+        for (int i = 0; i < 2; i++) {
+            load(target.get(i + 1));
+            ops.add(new MicroOp.Store(A, work.get(i)));
+        }
+        load(target.get(3));
+        ops.add(new MicroOp.Transfer(A, Y));
+        ops.add(new MicroOp.Pull(A));
+        currentY = null;
+
+        var step = new ArrayList<MicroOp>();
+        var def = ProducerRegistry.SHIFTS.get(shift);
+        for (int n = 0; n < 4; n++) {
+            int i = def.stride() > 0 ? n : 3 - n;
+            if (i == 3) {
+                step.add(new MicroOp.Push(A));
+                step.add(new MicroOp.Transfer(Y, A));
+            }
+            Addr lane = i == 0 || i == 3 ? Addr.acc() : work.get(i - 1);
+            if (n == 0) def.start(step, lane);
+            else step.add(def.following().apply(lane));
+            if (i == 3) {
+                step.add(new MicroOp.Transfer(A, Y));
+                step.add(new MicroOp.Pull(A));
+            }
+        }
+        ShiftRules.counted(ops, X, step);
+        // The exhausted counter can now hold the high byte while Y addresses the stores.
+        ops.add(new MicroOp.Push(A));
+        ops.add(new MicroOp.Transfer(Y, A));
+        ops.add(new MicroOp.Transfer(A, X));
+        ops.add(new MicroOp.Pull(A));
+        ops.add(new MicroOp.Store(A, address(target.get(0))));
+        for (int i = 0; i < 2; i++) {
+            ops.add(new MicroOp.Load(A, work.get(i)));
+            ops.add(new MicroOp.Store(A, address(target.get(i + 1))));
+        }
+        ops.add(new MicroOp.Transfer(X, A));
+        ops.add(new MicroOp.Store(A, address(target.get(3))));
+        return true;
     }
 
     Addr address(Read read) {

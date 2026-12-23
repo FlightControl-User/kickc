@@ -1,8 +1,5 @@
-#include <cx16.h>
+/// Compatibility include. Use <conio.h> for the X16 console.
+#ifndef __CX16__
+#error "Target platform must be CX16"
+#endif
 #include <conio.h>
-
-void screenlayer0();
-void screenlayer1();
-
-unsigned char cpeekc();
-unsigned char cpeekcxy(unsigned char x, unsigned char y);

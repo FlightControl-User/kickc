@@ -1,9 +1,9 @@
-// Test the #define for the default platform
+// Both RT targets identify as RT, independent of the C64 target.
 
 char* const SCREEN = (char*)0x0400;
 
 void main() {
-    #ifdef __C64__
+    #if defined(__RT__) && !defined(__C64__)
     SCREEN[0] = 'a';
     #else
     SCREEN[0] = 'b';
