@@ -1,0 +1,59 @@
+package kickc.asm;
+
+import kickc.FileNameUtils;
+import kickc.model.CompileError;
+import kickc.model.Program;
+import kickc.model.symbols.Procedure;
+
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.nio.file.Path;
+
+public class AsmExportLibrary extends AsmLibrary {
+
+    private boolean exportAll;
+
+    public AsmExportLibrary(String name, boolean exportAll) {
+        super(name);
+        this.exportAll = exportAll;
+    }
+
+    public boolean isExportAll() {
+        return exportAll;
+    }
+
+    public void setExportAll(boolean exportAll) {
+        this.exportAll = exportAll;
+    }
+
+    public boolean isExportAll(Procedure procedure) {
+        Path path = Path.of(procedure.getDefinitionSource().getFileName());
+        String base = FileNameUtils.removeExtension(path.getFileName().getName(0).toString());
+        return exportAll && base.equals(getAsmLibraryName());
+    }
+
+    /**
+     * Write the plain prototype header file ({@code .i}) containing plain C function prototypes
+     * without binding annotations. This is the ABI-first bridge header for consumers.
+     *
+     * <p>The generated content contains only plain C function prototypes — no {@code __lib_import},
+     * no {@code __register}, no {@code __zp}, no calling-convention directives. See [AOT-I-FILE-01].
+     *
+     * @param program          The program after pass 5.
+     * @param outputHeaderPath The path to the {@code .i} file to write.
+     */
+    public void writePlainPrototypes(Program program, Path outputHeaderPath) {
+        try {
+            String headers = generateExternHeaders(program);
+            System.out.println("Writing     " + FileNameUtils.adjustPath(outputHeaderPath.toString()) + " - (AOT plain prototype header .i)");
+            FileOutputStream os = new FileOutputStream(outputHeaderPath.toFile());
+            OutputStreamWriter writer = new OutputStreamWriter(os);
+            writer.write(headers);
+            writer.close();
+            os.close();
+        } catch (IOException e) {
+            throw new CompileError("output error");
+        }
+    }
+}

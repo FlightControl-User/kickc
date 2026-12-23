@@ -1,0 +1,42 @@
+package kickc.passes;
+
+import kickc.model.CompileError;
+import kickc.model.Graph;
+import kickc.model.Program;
+import kickc.model.statements.StatementPhiBlock;
+import kickc.model.values.LabelRef;
+
+import java.util.List;
+
+/** Asserts that the program does not contain any predecessors in Phi-blocks that are not true predecessors */
+public class Pass2AssertPhiPredecessors extends Pass2SsaAssertion {
+
+   public Pass2AssertPhiPredecessors(Program program) {
+      super(program);
+   }
+
+   @Override
+   public void check() throws AssertionFailed {
+      // We cannot do this assertion if the output is an assembler library,
+      // since an asm library does not contain a main function ...
+      if(this.getProgram().getAsmExportLibraryName() == null) {
+         for (var block : getGraph().getAllBlocks()) {
+            if (block.hasPhiBlock()) {
+               StatementPhiBlock phiBlock = block.getPhiBlock();
+               List<Graph.Block> phiPredecessors = Pass1GenerateSingleStaticAssignmentForm.getPhiPredecessors(block, getProgram());
+               List<LabelRef> predecessors =
+                       phiPredecessors.stream().map(Graph.Block::getLabel).toList();
+               for (StatementPhiBlock.PhiVariable phiVariable : phiBlock.getPhiVariables()) {
+                  for (StatementPhiBlock.PhiRValue phiRValue : phiVariable.getValues()) {
+                     if (!predecessors.contains(phiRValue.getPredecessor())) {
+                        throw new CompileError("INTERNAL ERROR! Block " + block.getLabel() + " phi references non-predecessor block " + phiRValue.getPredecessor() +
+                                "\n  " + phiBlock.toString(getProgram(), false));
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+
+}

@@ -6,34 +6,34 @@ variables:
   MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
   MAVEN_OPTS: "-Dhttps.protocols=TLSv1.2 -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
 
-cache:
-  paths:
-    - .m2/repository/
-    - target/fragment-cache/
+default:
+  image: maven:3-eclipse-temurin-25
+  cache:
+    paths:
+      - .m2/repository/
+      - compiler/target/fragment-cache/
 
 test:
   stage: build_and_test
-  image: maven:3-openjdk-17
   script:
-    - mvn $MAVEN_CLI_OPTS clean compile test
+    - mvn $MAVEN_CLI_OPTS clean test
   artifacts:
     name: test
     paths:
-      - target/site/jacoco/
-      - target/fragment-cache/
+      - compiler/target/site/jacoco/
+      - compiler/target/fragment-cache/
 
 release:
   stage: package
-  image: maven:3-openjdk-17
   script:
-  - mvn $MAVEN_CLI_OPTS -e package -DskipTests
-  - mkdir target/release
-  - ls target
-  - tar -C target/release -xzvf target/kickc-release.tgz
-  - mv target/release/kickc/jar/kickc-release.jar target/release/kickc/jar/kickc-${CI_COMMIT_REF_NAME}.jar
-  - mkdir ./kickc
-  - mv target/release/kickc/* ./kickc/
-  - touch ./kickc/fragment/cache/*
+    - mvn $MAVEN_CLI_OPTS package -DskipTests
+    - tar -xzf build/target/kickc-release.tgz
+    - |
+      compiler_version=$(printf '%s' "$CI_COMMIT_REF_NAME" | tr '/' '-')
+      if [ "$compiler_version" != release ]; then
+        mv kickc/jar/KickC-Compiler-release.jar "kickc/jar/KickC-Compiler-${compiler_version}.jar"
+      fi
+    - if [ -d kickc/fragment/cache ]; then find kickc/fragment/cache -type f -exec touch {} +; fi
   artifacts:
     name: kickc_${CI_COMMIT_REF_NAME}
     paths:
@@ -53,12 +53,9 @@ doxygen:
   image: alpine
   script:
     - apk update && apk add doxygen graphviz ttf-freefont
-    - pwd
-    - ls -l
-    - mkdir -p target
-    - mkdir target/doxygen
-    - doxygen src/main/doxygen/doxygen.conf
-    - mv target/doxygen/html/ public/
+    - mkdir -p compiler/target/doxygen
+    - (cd compiler && doxygen src/main/doxygen/doxygen.conf)
+    - mv compiler/target/doxygen/html/ public/
   artifacts:
     paths:
       - public

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# Resolve ./repo from the build directory, independent of the caller's working directory.
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." || exit 1
+
+# Prepare by making the "official" metadata local
+cp ./repo/se/triad/kickass/kickass-cruncher-plugins/maven-metadata.xml ./repo/se/triad/kickass/kickass-cruncher-plugins/maven-metadata-local.xml
+
+mvn install:install-file -Dmaven.repo.local=./repo/ -Dfile=/Users/jespergravgaard/Downloads/kickass-cruncher-plugins-2.1.jar -DgroupId=se.triad.kickass -DartifactId=kickass-cruncher-plugins -Dpackaging=jar -DgeneratePom=true -DcreateChecksum=true -Dversion=2.1
+
+# Finalize by making the local metadata official
+pushd ./repo/se/triad/kickass/kickass-cruncher-plugins/
+mv maven-metadata-local.xml maven-metadata.xml
+mv maven-metadata-local.xml.md5 maven-metadata.xml.md5
+mv maven-metadata-local.xml.sha1 maven-metadata.xml.sha1
+popd
+
+# Remove stuff that Maven adds, that we don't need
+rm -rf ./repo/classworlds
+rm -rf ./repo/junit
+rm -rf ./repo/org

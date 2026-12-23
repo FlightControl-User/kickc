@@ -1,6 +1,6 @@
 .project
 .tmpdirs
-/gen
+/compiler/gen/
 */*.mon
 */*.vs
 */*.brk
@@ -10,18 +10,18 @@
 */bin/
 **/.DS_Store
 kickc.iml
+/KickC-Parent.iml
 /.idea/*
 /.vscode/*
 **/.vscode/*
 **/.vscode/*.log
 **/target/*
-!/src/main/kc/target/*.tgt
-!/src/main/kc/target/*.ld
+!/compiler/src/main/kc/target/*.tgt
+!/compiler/src/main/kc/target/*.ld
 **/.target/*
-/src/test/.target/
+/compiler/src/test/.target/
 */workspace.xml
-/gen/*
 **/fragment/cache/*
-/src/test/kc/library/.target/
-/src/test/kc/library/lib (will be deleted)/.target/
+/compiler/src/test/kc/library/.target/
+/compiler/src/test/kc/library/lib (will be deleted)/.target/
 /.junie/*

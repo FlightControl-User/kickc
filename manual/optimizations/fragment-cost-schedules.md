@@ -86,7 +86,7 @@ The local audit files are under `target/fragment-verification/optimization-419`.
 Given a matching strict report in `$run`, a test classpath in `$cp` and a fresh output directory in `$out`, these PowerShell commands regenerate semantic results for its mismatches.
 
 ```powershell
-$package = 'dk.camelot64.kickc.fragment.synthesis'
+$package = 'kickc.fragment.synthesis'
 java -cp $cp "$package.Mos6502MismatchAudit" current $run "$out/ordinary"
 java -cp $cp "$package.Mos6502MismatchAudit" current-alias $run "$out/overlap"
 java -cp $cp "$package.Mos6502AbiAudit" "$run/summary.md" "$out/special.csv" current

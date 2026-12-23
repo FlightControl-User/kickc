@@ -8,7 +8,7 @@ Edit implementation or tests only when the task requests changes. Preserve unrel
 
 Read manual/optimizations/fragment.md for the architectural contract, especially
 FRAG-PRINCIPLE, FRAG-GOAL, FRAG-PRODUCERS and FRAG-SCRATCH. Trace the current
-working tree under src/main/java/dk/camelot64/kickc/fragment. Distinguish the
+working tree under compiler/src/main/java/kickc/fragment. Distinguish the
 intended design from what the active code actually does. Verify callers before
 assuming a helper or a passing test exercises the production route.
 
@@ -223,9 +223,9 @@ from completed work. Use the checks below to report what has been verified.
 ## Validation and reporting
 
 - For implementation work, run focused Maven tests first. Example for PowerShell
-  mvn "-Dtest=TestProducerRegistry,TestFragmentAStarSolver,TestGeneratedMos6502Semantics" test
+  mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=TestProducerRegistry,TestFragmentAStarSolver,TestGeneratedMos6502Semantics" test
   Add affected synthesis suites. For corpus coverage run
-  mvn "-Dtest=TestHandCodedCorpusReproduction" test
+  mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=TestHandCodedCorpusReproduction" test
   Report generated counts separately from behavior checks. Record CPU, budgets,
   timeouts and baseline failures. State what was inspected versus executed.
 - Lead reviews with wrong-code risks, file and line evidence, then duplication

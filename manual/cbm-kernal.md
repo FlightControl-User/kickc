@@ -1,6 +1,6 @@
 # CBM KERNAL compatibility
 
-Include [`<cbm.h>`](../src/main/kc/include/cbm.h) for the KERNAL and [`<conio.h>`](../src/main/kc/include/conio.h) for console functions. Both headers select the machine from KickC's target defines. For example, `-target pet4032` selects a 40-column PET with BASIC 4.
+Include [`<cbm.h>`](../compiler/src/main/kc/include/cbm.h) for the KERNAL and [`<conio.h>`](../compiler/src/main/kc/include/conio.h) for console functions. Both headers select the machine from KickC's target defines. For example, `-target pet4032` selects a 40-column PET with BASIC 4.
 
 ## How the headers fit together
 
@@ -8,9 +8,9 @@ Each public header selects one platform header. KickC loads the matching library
 
 | API | Header selection |
 |---|---|
-| KERNAL | [cbm-channels.h](../src/main/kc/include/cbm-channels.h) declares the operations shared with PET. [cbm-standard.h](../src/main/kc/include/cbm-standard.h) adds file, clock and cursor functions. [cbm-native.h](../src/main/kc/include/cbm-native.h) adds hardware services. |
-| Machine extensions | [cbm-c128.h](../src/main/kc/include/cbm-c128.h) and [cbm-mega65.h](../src/main/kc/include/cbm-mega65.h) share the bank-selection API. [cbm-rt.h](../src/main/kc/include/cbm-rt.h) adds the two host calls to the standard interface. |
-| Console | [conio-common.h](../src/main/kc/include/conio-common.h) declares the common console API. Memory-mapped displays share [conio-cbm-shared.h](../src/main/kc/include/conio-cbm-shared.h). The platform headers set the screen dimensions and defaults. |
+| KERNAL | [cbm-channels.h](../compiler/src/main/kc/include/cbm-channels.h) declares the operations shared with PET. [cbm-standard.h](../compiler/src/main/kc/include/cbm-standard.h) adds file, clock and cursor functions. [cbm-native.h](../compiler/src/main/kc/include/cbm-native.h) adds hardware services. |
+| Machine extensions | [cbm-c128.h](../compiler/src/main/kc/include/cbm-c128.h) and [cbm-mega65.h](../compiler/src/main/kc/include/cbm-mega65.h) share the bank-selection API. [cbm-rt.h](../compiler/src/main/kc/include/cbm-rt.h) adds the two host calls to the standard interface. |
+| Console | [conio-common.h](../compiler/src/main/kc/include/conio-common.h) declares the common console API. Memory-mapped displays share [conio-cbm-shared.h](../compiler/src/main/kc/include/conio-cbm-shared.h). The platform headers set the screen dimensions and defaults. |
 | Console extensions | PET adds `getch()`, Atari XL adds `revers()` and `clrkb()`, and X16 adds `screenlayer0()`, `screenlayer1()`, `cpeekc()`, `cpeekcxy()` and `hscroll()`. Include `<conio-lines.h>` separately for line drawing. |
 
 The older X16 includes `<cx16-kernal.h>` and `<cx16-conio.h>` forward to the public headers.
@@ -53,10 +53,10 @@ All PET targets define `__PET__` and their own model symbol. For example, `pet30
 
 | KickC targets | BASIC | Screen at $8000 | STOP check | Implementation |
 |---|---|---|---|---|
-| `pet2001` | 1 | 40×25 | [$F32A](https://www.zimmers.net/anonftp/pub/cbm/src/pet/rom-1.html) | [cbm-pet2001.c](../src/main/kc/lib/cbm-pet2001.c) |
-| `pet3008`, `pet3016`, `pet3032`, `pet3032b` | 2 (also called ROM 3) | 40×25 | [$F301](https://www.masswerk.at/pet/manuals/Commodore_PET_ROM_Listing_Version_BASIC_3.00.pdf#page=86) | [cbm-pet3032.c](../src/main/kc/lib/cbm-pet3032.c) |
-| `pet4016`, `pet4032`, `pet4032b` | 4 | 40×25 | [$F335](https://www.zimmers.net/anonftp/pub/cbm/src/pet/pet_rom4_disassembly.txt) | [cbm-pet4032.c](../src/main/kc/lib/cbm-pet4032.c) |
-| `pet8032`, `pet8096`, `pet8296`, `superpet` | 4 | 80×25 | [$F335](https://www.zimmers.net/anonftp/pub/cbm/src/pet/pet_rom4_disassembly.txt) | [cbm-pet8032.c](../src/main/kc/lib/cbm-pet8032.c) |
+| `pet2001` | 1 | 40×25 | [$F32A](https://www.zimmers.net/anonftp/pub/cbm/src/pet/rom-1.html) | [cbm-pet2001.c](../compiler/src/main/kc/lib/cbm-pet2001.c) |
+| `pet3008`, `pet3016`, `pet3032`, `pet3032b` | 2 (also called ROM 3) | 40×25 | [$F301](https://www.masswerk.at/pet/manuals/Commodore_PET_ROM_Listing_Version_BASIC_3.00.pdf#page=86) | [cbm-pet3032.c](../compiler/src/main/kc/lib/cbm-pet3032.c) |
+| `pet4016`, `pet4032`, `pet4032b` | 4 | 40×25 | [$F335](https://www.zimmers.net/anonftp/pub/cbm/src/pet/pet_rom4_disassembly.txt) | [cbm-pet4032.c](../compiler/src/main/kc/lib/cbm-pet4032.c) |
+| `pet8032`, `pet8096`, `pet8296`, `superpet` | 4 | 80×25 | [$F335](https://www.zimmers.net/anonftp/pub/cbm/src/pet/pet_rom4_disassembly.txt) | [cbm-pet8032.c](../compiler/src/main/kc/lib/cbm-pet8032.c) |
 
 The [PET jump table](https://www.pagetable.com/158) supports CHKIN, CHKOUT, CLRCHN, CHRIN, CHROUT, GETIN, CLALL and UDTIM. Channel errors can transfer control to BASIC. The PET file entries parse BASIC statements. $FFDB and $FFDE are VERIFY and SYS. The header omits the later register-based file, clock and PLOT APIs on PET. KickC supplies the display size and uses the returning STOP test because the PET $FFE1 entry can exit to BASIC. Native `kbhit()` reads the ROM keyboard count without consuming a key.
 

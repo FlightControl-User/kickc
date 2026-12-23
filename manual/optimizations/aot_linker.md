@@ -842,9 +842,9 @@ ABI-first `.o` import path.
 ### Validated Baseline (2026-03-31)
 
 This section is validated against the current Java sources:
-- `src/main/java/dk/camelot64/kickc/linker/LinkObjectFile.java`
-- `src/main/java/dk/camelot64/kickc/Linker.java`
-- `src/main/java/dk/camelot64/kickc/KickC.java`
+- `compiler/src/main/java/kickc/linker/LinkObjectFile.java`
+- `compiler/src/main/java/kickc/Linker.java`
+- `compiler/src/main/java/kickc/KickC.java`
 
 What is present now:
 - `LinkObjectFile.generateObjectFile()` writes the current `.o` sections:
@@ -917,8 +917,8 @@ Tests:
 - Assert `register=ZP` binding has `zp_addr` and no `mem_ref`.
 - Assert `register=MEM` binding has `mem_ref` and no numeric address field.
 - Transitional compatibility test(s) only for the supported migration window.
-- Fixture integration begins from `src/test/kc/aotlinker/` (starting with
-  `src/test/kc/aotlinker/test1-export-2-functions/`).
+- Fixture integration begins from `compiler/src/test/kc/aotlinker/` (starting with
+  `compiler/src/test/kc/aotlinker/test1-export-2-functions/`).
 
 Implementation note (current progress):
 - Parser-level validation coverage is implemented in `TestAotObjectSchema`.
@@ -941,7 +941,7 @@ Tests:
 - Compile-fail: param count/type mismatch.
 - Compile-pass: exact prototype match with generated `.i` header.
 - Compile-pass fixture: multi-source consumer+library case from
-  `src/test/kc/aotlinker/test1-export-2-functions/`.
+  `compiler/src/test/kc/aotlinker/test1-export-2-functions/`.
 
 #### AOT3 - Pass4 ABI accommodation (register uplift + coalescing guards)
 
@@ -958,7 +958,7 @@ Tests:
 - Golden ASM tests for ABI-constrained imported-function call sites.
 - Regression tests for existing uplift/coalescing suites.
 - Include ABI call-shape assertions derived from
-  `src/test/kc/aotlinker/test1-export-2-functions/` variants.
+  `compiler/src/test/kc/aotlinker/test1-export-2-functions/` variants.
 
 #### AOT4 - Link-time ABI mapping and unresolved imported-function validation
 
@@ -977,7 +977,7 @@ Tests:
 - Link-fail: unresolved imported function ambiguous.
 - Link-pass: remapped ABI `zp_addr` appears correctly in linked ASM output.
 - Link-pass: `MEM` binding `mem_ref` passes through unchanged to linked ASM.
-- Link-pass fixture coverage from `src/test/kc/aotlinker/` to validate multi-object
+- Link-pass fixture coverage from `compiler/src/test/kc/aotlinker/` to validate multi-object
   selective inclusion and ABI ZP address remapping.
 
 #### AOT5 - Transition artifacts: `.i` plain-prototype generation and dual-path support
@@ -994,7 +994,7 @@ Exit criteria:
 Tests:
 - End-to-end compile+link test without `.p` include.
 - Compatibility test still using existing `.p` path.
-- End-to-end fixture: `src/test/kc/aotlinker/test1-export-2-functions/` using
+- End-to-end fixture: `compiler/src/test/kc/aotlinker/test1-export-2-functions/` using
   generated `.i` and multiple source files.
 
 #### AOT6 - Deprecation and removal phases
@@ -1100,9 +1100,9 @@ introduced together with each change set.
 
 | Change Set | Automatable Tests | Test Harness / Location |
 |---|---|---|
-| AOT0 | Fixture structure validation (folders, `.c`, `.i`, `deploy_model.h`, per-variant `.m`) | `TestAotLinkerSources` + `src/test/kc/aotlinker/*` |
-| AOT1 | Object schema round-trip (`abi`, `unresolved_externs`), migration-window parse compatibility | Add dedicated linker/object tests (eg. `TestAotObjectSchema`) under `src/test/java/dk/camelot64/kickc/test/` |
-| AOT2 | Compile-time negative diagnostics: missing export, ambiguous export, signature mismatch; positive compile with generated `.i` | `TestProgramsFast` / new focused AOT compile tests + fixtures in `src/test/kc/aotlinker/` |
+| AOT0 | Fixture structure validation (folders, `.c`, `.i`, `deploy_model.h`, per-variant `.m`) | `TestAotLinkerSources` + `compiler/src/test/kc/aotlinker/*` |
+| AOT1 | Object schema round-trip (`abi`, `unresolved_externs`), migration-window parse compatibility | Add dedicated linker/object tests (eg. `TestAotObjectSchema`) under `compiler/src/test/java/kickc/test/` |
+| AOT2 | Compile-time negative diagnostics: missing export, ambiguous export, signature mismatch; positive compile with generated `.i` | `TestProgramsFast` / new focused AOT compile tests + fixtures in `compiler/src/test/kc/aotlinker/` |
 | AOT3 | ASM golden checks for ABI-preferred register use and coalescing safety | `TestPrograms` compare-output flow (`.asm`/`.log`) + AOT fixture variants |
 | AOT4 | Link integration pass/fail: unresolved imported function missing/ambiguous, deterministic ABI ZP mapping, selective inclusion | AOT integration tests using multi-source `.m` fixtures (`TestAotLinker` harness) |
 | AOT5 | Generated `.i` presence/content checks, dual-path transition checks (`.i` preferred, `.p` still transitional) | `TestAotLinkerSources` + new header-content tests (eg. `TestAotHeaderGeneration`) |
@@ -1113,10 +1113,10 @@ introduced together with each change set.
 All AOT integration phases should use the fixture folders below, each across
 `mem-stackcall`, `mem-varcall`, `zp-stackcall`, `zp-varcall`:
 
-- `src/test/kc/aotlinker/test1-export-2-functions/`
-- `src/test/kc/aotlinker/test2-internal-function/`
-- `src/test/kc/aotlinker/test3-different-types/`
-- `src/test/kc/aotlinker/snake/`
+- `compiler/src/test/kc/aotlinker/test1-export-2-functions/`
+- `compiler/src/test/kc/aotlinker/test2-internal-function/`
+- `compiler/src/test/kc/aotlinker/test3-different-types/`
+- `compiler/src/test/kc/aotlinker/snake/`
 
 `TestAotLinker` is the multi-source harness for these cases and should remain the common
 entry point for `.m`-driven AOT fixture execution.
@@ -1249,7 +1249,7 @@ test cases it covers. Tests are listed in AOT phase order.
 
 ### `TestAotLinkerSources` — AOT0 fixture structure guard
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** AOT0  
 **Purpose:** Fast guard that validates the AOT fixture source tree exists and is complete.
 No compilation is performed; the test simply checks that the expected files are present on disk.
@@ -1262,7 +1262,7 @@ No compilation is performed; the test simply checks that the expected files are 
 
 ### `TestAotObjectSchema` — AOT1 object schema unit tests
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** AOT1  
 **Purpose:** Validates parsing of the `.o` JSON schema — specifically the `abi`,
 `unresolved_externs`, `local`, and `calling_convention` sections — using hand-crafted inline
@@ -1270,7 +1270,7 @@ JSON fixtures loaded via `LinkObjectFile`. No pre-built `.o` files on disk are n
 
 | Test case | What it checks |
 |---|---|
-| `testAotFixtureFolderExists` | Smoke test: `src/test/kc/aotlinker` root folder exists |
+| `testAotFixtureFolderExists` | Smoke test: `compiler/src/test/kc/aotlinker` root folder exists |
 | `testParseAbiAndUnresolvedExternsFromObjectJson` | Full round-trip: `plus(vbu,vbu):vbu` with ZP + CPU-register params and two `unresolved_externs`; verifies extern count, ABI param fields, register kinds, `zp_addr` |
 | `testVoidProcedureOmitsReturns` | Void exported procedure parses with `getReturns() == null` |
 | `testMemBindingHasMemRefAndNoZpAddr` | `MEM` param binding carries `mem_ref` and has no `zp_addr` |
@@ -1281,7 +1281,7 @@ JSON fixtures loaded via `LinkObjectFile`. No pre-built `.o` files on disk are n
 
 ### `TestAotAbiValidator` — AOT2 ABI parse and signature validation
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** AOT2  
 **Purpose:** Unit tests for `AotAbiValidator` (signature validation) and
 `AotLinkObjectFile.parseExportedAbis()` (ABI parse), using hand-crafted JSON fixtures in temp files.
@@ -1305,7 +1305,7 @@ JSON fixtures loaded via `LinkObjectFile`. No pre-built `.o` files on disk are n
 
 ### `TestAotExternResolution` — AOT2 extern-resolution pass integration tests
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** AOT2  
 **Purpose:** Integration tests for `Pass1AotExternResolution`. Each test builds a minimal program
 state, populates `AotAbiRegistry` from an inline `.o` JSON fixture, runs the pass, and checks
@@ -1325,7 +1325,7 @@ post-conditions. No source files on disk are compiled.
 
 ### `TestAotPass4Accommodation` — AOT3 ABI-aware pass4 accommodation *(renamed → `TestLinkerPass4Accommodation`)*
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** AOT3 *(superseded)*
 **Purpose:** Original AOT3 pass4 accommodation test class. **Renamed to `TestLinkerPass4Accommodation`**
 as part of the Linker track migration. The `findAotAbiRegister()` utility test methods were also
@@ -1349,7 +1349,7 @@ See `TestLinkerPass4Accommodation` in the [Linker Track Test Suite Reference](#l
 
 ### `TestAotCoalesceGuard` — AOT3 coalescing guard direct tests *(renamed → `TestLinkerCoalesceGuard`)*
 
-**Package:** `dk.camelot64.kickc.passes`
+**Package:** `kickc.passes`
 **Phase:** AOT3 *(superseded)*
 **Purpose:** Original AOT3 coalescing guard test class. **Renamed to `TestLinkerCoalesceGuard`**
 as part of the Linker track migration. The four guard tests are unchanged in behaviour.
@@ -1367,11 +1367,11 @@ See `TestLinkerCoalesceGuard` in the [Linker Track Test Suite Reference](#linker
 
 ### `TestAotLinkerLink` — AOT4 link-time unit tests
 
-**Package:** `dk.camelot64.kickc`  
+**Package:** `kickc`<br>
 **Phase:** AOT4  
 **Purpose:** Unit tests for the two core AOT4 link-time mechanisms: ABI ZP address remap
 (`LinkProcedure.ProcedureAbi.withRemappedZpBindings`) and unresolved extern validation
-(`Linker.validateUnresolvedExternsImpl`). Located in the root `dk.camelot64.kickc` package
+(`Linker.validateUnresolvedExternsImpl`). Located in the root `kickc` package
 to access the package-private `validateUnresolvedExternsImpl` helper directly.
 
 | Test case | What it checks |
@@ -1391,7 +1391,7 @@ to access the package-private `validateUnresolvedExternsImpl` helper directly.
 
 ### `TestAotLinkerZpRemap` — AOT4 ZP remap and extern validation (extended suite)
 
-**Package:** `dk.camelot64.kickc`  
+**Package:** `kickc`<br>
 **Phase:** AOT4  
 **Purpose:** Extended unit tests for the same two AOT4 mechanisms as `TestAotLinkerLink`,
 with additional edge-case coverage, symmetry checks, and the `withZpAddr()` copy-helper test.
@@ -1417,7 +1417,7 @@ with additional edge-case coverage, symmetry checks, and the `withZpAddr()` copy
 
 ### `TestAotHeaderGeneration` — AOT5 `.i` header generation gate
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** AOT5  
 **Purpose:** Validates that AOT5 plain-prototype `.i` headers are generated correctly.
 Two fast tests check committed fixture snapshots on disk; the integration test compiles each
@@ -1443,7 +1443,7 @@ Expected fixture prototypes:
 
 ### `TestAotLinkerRuntimeFixture` — AOT future runtime fixture (disabled)
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** Future (disabled until full linker migration)  
 **Purpose:** End-to-end runtime harness for multi-source fixture execution.
 Disabled with `@Disabled` until the full linker migration phases land.
@@ -1461,7 +1461,7 @@ Each test runs all 4 deployment variants (`mem-stackcall`, `mem-varcall`,
 
 ### `TestAotLinker` — abstract multi-source runtime harness
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** Shared infrastructure (no `@Test` methods)  
 **Purpose:** Abstract base class for AOT multi-source runtime tests. Extends `TestRuntimeAllOnce`.
 Concrete AOT runtime test classes extend this class.
@@ -1478,7 +1478,7 @@ Key methods:
 
 ### `TestAotRuntimeAllOnce` — AOT alphabet fixture batch suite (once per mode)
 
-**Package:** `dk.camelot64.kickc.test`  
+**Package:** `kickc.test`<br>
 **Phase:** AOT end-to-end  
 **Purpose:** Concrete AOT runtime batch suite that compiles the `alphabet` multi-source
 fixture across all four deployment variants × all four optimization modes, producing
@@ -1524,7 +1524,7 @@ track unless a behavioural difference is noted.
 
 ### `TestLinkerSources` — Linker0 fixture structure guard
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker0
 **Purpose:** Mirrors `TestAotLinkerSources`. Fast guard that validates the AOT fixture
 source tree exists and is complete. No compilation is performed.
@@ -1537,14 +1537,14 @@ source tree exists and is complete. No compilation is performed.
 
 ### `TestLinkerObjectSchema` — Linker1 object schema unit tests
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker1
 **Purpose:** Mirrors `TestAotObjectSchema`. Validates parsing of the `.o` JSON schema —
 `abi`, `unresolved_externs`, `local`, `calling_convention` — using `LinkObjectFile`.
 
 | Test case | What it checks |
 |---|---|
-| `testLinkerFixtureFolderExists` | Smoke test: `src/test/kc/aotlinker` root folder exists |
+| `testLinkerFixtureFolderExists` | Smoke test: `compiler/src/test/kc/aotlinker` root folder exists |
 | `testParseAbiAndUnresolvedExternsFromObjectJson` | Full round-trip: `plus(vbu,vbu):vbu` with ZP + CPU-register params and `unresolved_externs`; verifies extern count, ABI param fields, register kinds, `zp_addr` |
 | `testVoidProcedureOmitsReturns` | Void exported procedure parses with `getReturns() == null` |
 | `testMemBindingHasMemRefAndNoZpAddr` | `MEM` param binding carries `mem_ref` and has no `zp_addr` |
@@ -1555,7 +1555,7 @@ source tree exists and is complete. No compilation is performed.
 
 ### `TestLinkerAbiValidator` — Linker2 ABI parse and signature validation
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker2
 **Purpose:** Mirrors `TestAotAbiValidator`. Unit tests for `ProcedureAbiValidator` and
 `LinkObjectFile.parseExportedAbis()`.
@@ -1584,7 +1584,7 @@ The AOT track (`testRegistryDuplicateExportThrows`) uses strict throw semantics.
 
 ### `TestLinkerExternResolution` — Linker2 extern-resolution pass integration tests
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker2
 **Purpose:** Mirrors `TestAotExternResolution`. Integration tests for `Pass1LinkerExternResolution`.
 Builds a minimal program state, populates registry from inline `.o` JSON, runs the pass,
@@ -1604,7 +1604,7 @@ checks post-conditions. No source files on disk are compiled.
 
 ### `TestLinkerPass4Accommodation` — Linker3 ABI-aware pass4 accommodation
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker3
 **Purpose:** Mirrors `TestAotPass4Accommodation`. Unit tests verifying that `Pass1LinkerExternResolution`
 correctly marks ABI-bound parameter/return variables with `isAsmLibraryImport()` (required by the
@@ -1628,7 +1628,7 @@ Uses the shared `findAbiRegister()` (no `Aot` prefix) from `Pass4RegisterUpliftP
 
 ### `TestLinkerCoalesceGuard` — Linker3 coalescing guard direct tests
 
-**Package:** `dk.camelot64.kickc.passes`
+**Package:** `kickc.passes`
 **Phase:** Linker3
 **Purpose:** Mirrors `TestAotCoalesceGuard`. Direct package-private tests of
 `Pass4MemoryCoalesce.canCoalesceImport()` and `canCoalesceCompatible()`.
@@ -1645,7 +1645,7 @@ References `Pass1LinkerExternResolution` for context on how the import-library f
 
 ### `TestLinkerHeaderGeneration` — Linker5 `.i` header generation gate
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker5
 **Purpose:** Mirrors `TestAotHeaderGeneration`. Validates that Linker5 plain-prototype `.i` headers
 are generated correctly. Two fast tests check committed fixture snapshots; the integration test
@@ -1663,7 +1663,7 @@ Expected fixture prototypes are identical to those listed in `TestAotHeaderGener
 
 ### `TestLinkerRuntimeFixture` — Linker future runtime fixture (disabled)
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Future (disabled until full linker migration)
 **Purpose:** Mirrors `TestAotLinkerRuntimeFixture`. End-to-end runtime harness for
 multi-source fixture execution. Disabled with `@Disabled` until the full linker migration phases land.
@@ -1679,7 +1679,7 @@ multi-source fixture execution. Disabled with `@Disabled` until the full linker 
 
 ### `TestLinker` — abstract multi-source Linker runtime harness
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Shared infrastructure (no `@Test` methods)
 **Purpose:** Mirrors `TestAotLinker`. Abstract base class for Linker multi-source runtime tests.
 Extends `TestRuntimeAll` (not `TestRuntimeAllOnce`, so it does not inherit standard RT `@Test` methods).
@@ -1691,7 +1691,7 @@ same pass.
 
 ### `TestLinkerRuntimeAllOnce` — Linker alphabet fixture batch suite (once per mode)
 
-**Package:** `dk.camelot64.kickc.test`
+**Package:** `kickc.test`
 **Phase:** Linker end-to-end
 **Purpose:** Mirrors `TestAotRuntimeAllOnce`. Concrete Linker runtime batch suite that compiles
 the `alphabet` multi-source fixture across all four deployment variants × four optimization modes,

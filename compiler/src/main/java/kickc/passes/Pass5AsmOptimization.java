@@ -1,0 +1,65 @@
+package kickc.passes;
+
+import kickc.CompileLog;
+import kickc.asm.AsmChunk;
+import kickc.asm.AsmLine;
+import kickc.asm.AsmProgram;
+import kickc.model.Program;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+
+/**
+ * Optimization performed on Assembler Code (Asm Code).
+ * Optimizations are performed repeatedly until none of them yield any result
+ **/
+public abstract class Pass5AsmOptimization {
+
+   private Program program;
+
+   public Pass5AsmOptimization(Program program) {
+      this.program = program;
+   }
+
+   /**
+    * Attempt to perform optimization.
+    *
+    * @return true if an optimization was performed. false if no optimization was possible.
+    */
+   public abstract boolean optimize();
+
+   public Program getProgram() {
+      return program;
+   }
+
+   public AsmProgram getAsmProgram() {
+      return program.getAsm();
+   }
+
+   public CompileLog getLog() {
+      return program.getLog();
+   }
+
+   public void remove(List<AsmLine> remove) {
+      Collection<AsmChunk> chunks = getAsmProgram().getChunks();
+      for(AsmChunk chunk : chunks) {
+         for(Iterator<AsmLine> iterator = chunk.getLines().iterator(); iterator.hasNext(); ) {
+            AsmLine line = iterator.next();
+            if(remove.contains(line)) {
+               getLog().append("Removing instruction " + line.getAsm());
+               iterator.remove();
+            }
+         }
+      }
+   }
+
+   public boolean remove(ListIterator<AsmLine> lineIt) {
+      getLog().append("Removing instruction " + lineIt.previous());
+      lineIt.remove();
+      return true;
+   }
+
+
+}

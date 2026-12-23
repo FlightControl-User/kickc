@@ -48,7 +48,7 @@ sta {m1}+1
 
 ## Measurements before applying the word boundary rule
 
-The [reproduction instructions and frozen input](../../src/test/resources/fragment/synthesis/README.md) describe the four fixture modes. `IndexedArithmeticAudit` regenerates each case and checks the handwritten baseline. The symbolic fixture models bounded, separate allocations where their measured layouts permit it. The relative fixture supplies offsets in one relocatable image. Neither provides final base addresses to the solver. Those represent available proofs in controlled tests. Their success rate is not a prediction of how often real programs provide such evidence.
+The [reproduction instructions and frozen input](../../compiler/src/test/resources/fragment/synthesis/README.md) describe the four fixture modes. `IndexedArithmeticAudit` regenerates each case and checks the handwritten baseline. The symbolic fixture models bounded, separate allocations where their measured layouts permit it. The relative fixture supplies offsets in one relocatable image. Neither provides final base addresses to the solver. Those represent available proofs in controlled tests. Their success rate is not a prediction of how often real programs provide such evidence.
 
 | Mode | Bytes | Executed cycles | Improved vs earlier generator | Ties with handwritten |
 | --- | ---: | ---: | ---: | ---: |

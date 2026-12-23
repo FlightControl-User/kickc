@@ -1,14 +1,14 @@
 # CBM KERNAL calls in RT
 
-The `rt` and `rtx` targets share the same KERNAL interface in the normal runner and [KickCIQ](../kickciq/README.md#rt-display-and-keyboard). All entry points are in page `$FF`. RT handles each service at its address and returns through the caller's stack. No ROM image, KERNAL vectors, zero-page workspace or memory-mapped status bytes are installed. Bare Java CPU instances opt in with `enableCbmKernal()`.
+The `rt` and `rtx` targets share the same KERNAL interface in the normal runner and [KickC-Debug](../debugger/README.md#rt-display-and-keyboard). All entry points are in page `$FF`. RT handles each service at its address and returns through the caller's stack. No ROM image, KERNAL vectors, zero-page workspace or memory-mapped status bytes are installed. Bare Java CPU instances opt in with `enableCbmKernal()`.
 
 ## C interface
 
 `-target rt` defines only `__RT__` as its platform symbol. The `rtx` variant also defines `__RTX__`. Neither defines `__C64__`. Use `#ifdef __RT__` for RT-only calls.
 
-[cbm.h](../src/main/kc/include/cbm.h) selects [cbm-rt.h](../src/main/kc/include/cbm-rt.h) and [conio.h](../src/main/kc/include/conio.h) selects [conio-rt.h](../src/main/kc/include/conio-rt.h). See [CBM KERNAL compatibility](cbm-kernal.md) for the shared APIs and native targets.
+[cbm.h](../compiler/src/main/kc/include/cbm.h) selects [cbm-rt.h](../compiler/src/main/kc/include/cbm-rt.h) and [conio.h](../compiler/src/main/kc/include/conio.h) selects [conio-rt.h](../compiler/src/main/kc/include/conio-rt.h). See [CBM KERNAL compatibility](cbm-kernal.md) for the shared APIs and native targets.
 
-Include [cbm.h](../src/main/kc/include/cbm.h) on both native and RT targets. `cbm_k_open()` returns zero on success or a KERNAL error code. `cbm_k_load(flag, address)` returns a pointer just beyond the loaded or verified bytes, or null on error. Use flag 0 to load and 1 to verify.
+Include [cbm.h](../compiler/src/main/kc/include/cbm.h) on both native and RT targets. `cbm_k_open()` returns zero on success or a KERNAL error code. `cbm_k_load(flag, address)` returns a pointer just beyond the loaded or verified bytes, or null on error. Use flag 0 to load and 1 to verify.
 
 When migrating from the former `kernal.h`, change the include to `<cbm.h>`, put the flag first and check the returned pointer for null. A successful load used to return the status byte `$FF`.
 
@@ -43,7 +43,7 @@ Use `<conio.h>` for `kbhit()` and `clrscr()`. The normal RT screen and colour bu
 | `$FFED` | SCREEN | Return X = 40 columns and Y = 25 rows. |
 | `$FFF0` | PLOT | Clear carry to set or set carry to read the cursor. X = row, Y = column. |
 
-File operations signal errors with carry set and the error code in A. The keyboard queue accepts PETSCII via `enqueueKey(int)` in Java or through the focused display in KickCIQ and the runner's `--show-screen` window. A headless run waiting at CHRIN returns `WAITING_FOR_INPUT` and can resume after the caller queues a line ending in `$0D`.
+File operations signal errors with carry set and the error code in A. The keyboard queue accepts PETSCII via `enqueueKey(int)` in Java or through the focused display in KickC-Debug and the runner's `--show-screen` window. A headless run waiting at CHRIN returns `WAITING_FOR_INPUT` and can resume after the caller queues a line ending in `$0D`.
 
 ## Virtual devices
 
@@ -57,4 +57,4 @@ File operations signal errors with carry set and the error code in A. The keyboa
 | 6–7 | Plotters with independent byte output |
 | 8–30 | Independent in-memory disks. Use `,R`, `,W` or `,A` for read, write or append. |
 
-These assignments are RT defaults. On a real [IEC bus](https://www.pagetable.com/?p=1031), address 31 is reserved for UNLISTEN and UNTALK. A reset clears the virtual devices. Seed a file in Java with `mountFile(device, name, bytes)` and retrieve printer or plotter bytes with `deviceOutput(device)`. Guest programs can populate files with SAVE or by writing to an open channel. See the [C example](../src/test/kc/rt/kernal-io.c). No host filesystem, IEC bus, drive command interpreter or physical device timing is involved.
+These assignments are RT defaults. On a real [IEC bus](https://www.pagetable.com/?p=1031), address 31 is reserved for UNLISTEN and UNTALK. A reset clears the virtual devices. Seed a file in Java with `mountFile(device, name, bytes)` and retrieve printer or plotter bytes with `deviceOutput(device)`. Guest programs can populate files with SAVE or by writing to an open channel. See the [C example](../compiler/src/test/kc/rt/kernal-io.c). No host filesystem, IEC bus, drive command interpreter or physical device timing is involved.

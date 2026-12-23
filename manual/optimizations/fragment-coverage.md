@@ -24,7 +24,7 @@ audit.
 
 ## What changed
 
-| Missing family | Count | Programs under `src/test/kc` | Rule or frame |
+| Missing family | Count | Programs under `compiler/src/test/kc` | Rule or frame |
 |---|---:|---|---|
 | Struct push, pull, frame load and frame store at sizes 2 and 4 | 8 | `procedure-callingconvention-stack-10.c`, `procedure-callingconvention-stack-11.c` | `StackRules` builds a typed stack transfer. `StackAccess` offers a counted walk and, for short direct objects, an unrolled alternative. |
 | Signed variable right shift | 1 | `cordic-atan2.c` | A counted arithmetic shift seeds carry from the sign before each step. A zero count leaves the value intact. |
@@ -69,14 +69,14 @@ extension must survive the address calculations.
 ## Reproduce the checks
 
 Run each command from the repository root. The audit writes `summary.tsv`
-and `gaps.tsv` to `target/fragment-verification/frames` on each invocation.
+and `gaps.tsv` to `compiler/target/fragment-verification/frames` on each invocation.
 The default pair is MOS6502 and CSG65CE02. The archive contains Z-register
 signatures, so select a CPU with Z for that run.
 
 ```powershell
-mvn '-Dtest=FragmentFrameAudit' '-Dkickc.fragment.cpus=all' test
-mvn '-Dtest=FragmentFrameAudit' '-Dkickc.fragment.cpus=CSG65CE02' '-Dkickc.fragment.corpus=src/test/java/dk/camelot64/kickc/parsing/fragments/fragment_signatures.txt' test
-mvn '-Dtest=TestStackRules,TestComputedIndexedFrames,TestAssignmentByteShiftRegisterFragments,TestAssignmentWideShiftFragments,TestWideValueSchedules,TestWideBooleanResults,TestCallingConventionRules,TestFragmentOverrides' test
+mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" '-Dtest=FragmentFrameAudit' '-Dkickc.fragment.cpus=all' test
+mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" '-Dtest=FragmentFrameAudit' '-Dkickc.fragment.cpus=CSG65CE02' '-Dkickc.fragment.corpus=src/test/java/kickc/parsing/fragments/fragment_signatures.txt' test
+mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" '-Dtest=TestStackRules,TestComputedIndexedFrames,TestAssignmentByteShiftRegisterFragments,TestAssignmentWideShiftFragments,TestWideValueSchedules,TestWideBooleanResults,TestCallingConventionRules,TestFragmentOverrides' test
 ```
 
 ## Limits

@@ -383,7 +383,7 @@ The grammar also has a <code>signatures</code> repetition rule. The normal entry
 the singular form. <code>AsmFragmentSignatureInstantiator</code> turns that parse into Java
 objects. For banked calls it joins the remaining name components into the area. For interrupts
 it joins the components between <code>isr</code> and <code>entry</code> or <code>exit</code>.</p>
-<p class="refs">Syntax · <a href="../src/main/antlr4/dk/camelot64/kickc/asm/fragment/signature/AsmFragmentSignature.g4">AsmFragmentSignature.g4</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/signature/AsmFragmentSignature.java">AsmFragmentSignature</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/signature/AsmFragmentSignatureInstantiator.java">AsmFragmentSignatureInstantiator</a></p>
+<p class="refs">Syntax · <a href="../compiler/src/main/antlr4/kickc/asm/fragment/signature/AsmFragmentSignature.g4">AsmFragmentSignature.g4</a> · <a href="../compiler/src/main/java/kickc/fragment/signature/AsmFragmentSignature.java">AsmFragmentSignature</a> · <a href="../compiler/src/main/java/kickc/fragment/signature/AsmFragmentSignatureInstantiator.java">AsmFragmentSignatureInstantiator</a></p>
 
 <h3>Five characters describe an operand</h3>
 <pre>q wu z2     A pointer to a pointer to an unsigned word, in zero page
@@ -410,7 +410,7 @@ The lexer accepts a wider set of five-character <code>VAR</code> tokens than the
 For example, the letter <code>t</code> fits the lexical pattern, but the binder has no three-byte
 integer base type. A variable reconstructed from text initially carries <code>SymbolType.VOID</code>
 in <code>visitVar</code>. A consumer of parsed signatures must still decode the name.</p>
-<p class="refs">Construction · <a href="../src/main/java/dk/camelot64/kickc/fragment/signature/AsmFragmentBindings.java">AsmFragmentBindings</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/signature/AsmFragmentSignatureExpr.java">AsmFragmentSignatureExpr</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentSignatureConstruction.java">TestFragmentSignatureConstruction</a></p>
+<p class="refs">Construction · <a href="../compiler/src/main/java/kickc/fragment/signature/AsmFragmentBindings.java">AsmFragmentBindings</a> · <a href="../compiler/src/main/java/kickc/fragment/signature/AsmFragmentSignatureExpr.java">AsmFragmentSignatureExpr</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentSignatureConstruction.java">TestFragmentSignatureConstruction</a></p>
 
 <h3>Expression forms and operators</h3>
 <p>Underscores and newlines separate tokens and are skipped by the lexer. This explains
@@ -445,6 +445,7 @@ have different lifetimes.</p>
   <tbody>
     <tr><td><code>inc</code><br><code>dec</code></td><td><code>_inc_pvom2</code></td><td>Add or subtract one. The assignment destination decides whether this updates the source in place.</td></tr>
     <tr><td><code>neg</code><br><code>bnot</code></td><td><code>_bnot_vbuaa</code></td><td>Negation computes zero minus the value. Bitwise complement inverts every bit. For an eight-bit input of $05 the results are $FB and $FA respectively.</td></tr>
+    <tr><td><code>bool</code><br><code>not</code></td><td><code>_bool_vdum1</code><br><code>_not_vwuz2</code></td><td>Test the entire value. A Boolean cast returns 1 for a nonzero input. Logical negation returns 1 for zero. For $0100 the results are 1 and 0 respectively.</td></tr>
     <tr><td><code>addr</code></td><td><code>_addr__deref_pvoc1</code></td><td>Take the address of the referenced object. The builder recognizes the address of a simple dereference and can reuse the pointer value.</td></tr>
     <tr><td><code>byte</code><br><code>sbyte</code><br><code>word</code><br><code>sword</code><br><code>dword</code><br><code>sdword</code><br><code>ptr</code></td><td><code>_sword_vbsaa</code></td><td>Cast to the named type. Here a signed byte $80 widens to $FF80. An unsigned source $80 widens to $0080. A pointer cast uses a two-byte width.</td></tr>
     <tr><td><code>byte0</code><br><code>byte1</code><br><code>byte2</code><br><code>byte3</code><br><code>word0</code><br><code>word1</code></td><td><code>_byte2_vdum1</code></td><td>Extract a field. For $12345678, byte0 is $78, byte1 is $56, byte2 is $34 and byte3 is $12. Word 0 is $5678 and word 1 is $1234.</td></tr>
@@ -477,7 +478,7 @@ All three become a composition goal whose sources are ordered by destination add
 When diagnosing a nested expression, inspect its children. The fragment grammar has its own
 precedence rules, and <code>Binary.getName()</code> concatenates children without automatically
 adding parentheses. A rendered name alone can hide a difference in the original grouping.</p>
-<p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/model/operators/Operators.java">Operators</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/AluOp.java">AluOp</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestCompositionRules.java">TestCompositionRules</a></p>
+<p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/model/operators/Operators.java">Operators</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/AluOp.java">AluOp</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestCompositionRules.java">TestCompositionRules</a></p>
 
 <h3>Stack expressions and their positions</h3>
 <p>In an assignment, <code>StackRules</code> looks for a <code>StackPush</code> on the left,
@@ -520,18 +521,19 @@ which can come from a constant binding.</p>
     <tr><td><code>StackPullPadding</code><span class="schema"><code>bytes</code></span></td><td><code>_stackpullpadding_$13</code></td><td><code>StackPullPadding</code> discards 19 bytes. The parser accepts decimal or hexadecimal padding counts. The current generator requires 1 through 255.</td></tr>
   </tbody>
 </table>
-<p class="refs">Stack and calls · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/StackRules.java">StackRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/StackAccess.java">StackAccess</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestStackRules.java">TestStackRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestCallingConventionRules.java">TestCallingConventionRules</a></p>
+<p class="refs">Stack and calls · <a href="../compiler/src/main/java/kickc/fragment/synthesis/StackRules.java">StackRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/StackAccess.java">StackAccess</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestStackRules.java">TestStackRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestCallingConventionRules.java">TestCallingConventionRules</a></p>
 
 <h3>Why a valid spelling can still fail</h3>
 <p>Consider <code>vwum1=vwum1_setbyte2_vbuaa</code>. The parser recognizes a field update,
 but the destination has only bytes 0 and 1. <code>AssignmentField.fits</code> prevents the
 builder from writing into the next object. Changing the destination and base to
 <code>vdum1</code> makes byte 2 a valid field. The composition test exercises this boundary.</p>
-<p>Names describe the requested ABI. The compiler selects a hand-maintained assembly
-fragment for that convention, distance and bank area. The library includes near,
-close and far calls for <code>phi</code>, near and close for <code>stack</code>
-and near for <code>var</code>. A missing frame is an error. For example, a far
-call cannot safely use a near frame.</p>
+<p>The same distinction applies to named conventions. The grammar accepts a pair of names
+after <code>call</code> and optional area components. <code>CallingConventionRules</code>
+allows near, close and far for <code>phi</code>, near and close for <code>stack</code>,
+and near for <code>var</code>. A near call omits the area. A close or far call needs
+a recognized bank area. These constraints belong where the generator knows how to implement
+the effect.</p>
 </section>
 
 <section id="pipeline">
@@ -539,9 +541,9 @@ call cannot safely use a near frame.</p>
   <p><strong>Where this path applies.</strong> The synthesizer checks explicit platform and CPU
   overrides first. For example, a C64 manifest can select a file for <code>vbuaa=vbuxx</code>
   (copy X to A). Merely placing that file in the library leaves generation in charge.
-  A stack transfer is a typed value goal. IRQ and call frames come from target assembly.
+  Stack operations and calling conventions have dedicated rules for their external effects.
   The examples below follow the graph used for ordinary value operations and comparisons.</p>
-  <p class="refs">Entry points · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTableGenerator.java">AsmFragmentTableGenerator</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentOverrides.java">TestFragmentOverrides</a></p>
+  <p class="refs">Entry points · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentTableGenerator.java">AsmFragmentTableGenerator</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentOverrides.java">TestFragmentOverrides</a></p>
 <h3 id="walkthrough">Step through the A* search graph</h3>
 <p>How can you copy Y into X on a CPU with no direct instruction for it?
 Follow <code>vbuxx=vbuyy</code> from the parser to the assembly template.
@@ -684,10 +686,10 @@ The recorded MOS 6502 example below also works offline.</p>
   edge independently. Final scratch addresses are assigned across the whole winning path.</figcaption>
 </figure>
 <noscript><p>Enable JavaScript to replay the search or see the <a href="#demand">two paths in the graph</a>.</p></noscript>
-<p class="refs">Follow the code · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentAssignmentGenerator.java">Assignment visitor</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentAStarSolver.java">A* solver</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSolutionLowerer.java">Lowerer</a> ·
-<a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentWalkthrough.java">Replay data</a></p>
+<p class="refs">Follow the code · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentAssignmentGenerator.java">Assignment visitor</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentAStarSolver.java">A* solver</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentSolutionLowerer.java">Lowerer</a> ·
+<a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/FragmentWalkthrough.java">Replay data</a></p>
 <h3>What each representation buys us in the word addition</h3>
 <ol class="journey">
   <li><strong>Instance specification.</strong> <code>AsmFragmentInstanceSpecBuilder</code> binds
@@ -709,8 +711,8 @@ The recorded MOS 6502 example below also works offline.</p>
   the caller's scope and emits assembly. A different statement may share the same template
   while binding a different table, provided every assumption used in selection still holds.</li>
 </ol>
-<p class="refs">Follow the request · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstanceSpecBuilder.java">AsmFragmentInstanceSpecBuilder</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstanceSpec.java">AsmFragmentInstanceSpec</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a></p>
+<p class="refs">Follow the request · <a href="../compiler/src/main/java/kickc/fragment/AsmFragmentInstanceSpecBuilder.java">AsmFragmentInstanceSpecBuilder</a> · <a href="../compiler/src/main/java/kickc/fragment/AsmFragmentInstanceSpec.java">AsmFragmentInstanceSpec</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> · <a href="../compiler/src/main/java/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a></p>
 </section>
 
 <section id="goals">
@@ -734,7 +736,7 @@ vbuxx           X = Const(1)                    none
 vbuz6           MemKey.Binding("z6") = Const(1) zero page</pre>
   <p>The byte builder rejects a constant destination and a word destination. Generating one byte of a
   word assignment would silently leave the other byte unspecified.</p>
-  <p class="refs">From syntax to goals · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentAssignmentGenerator.java">AsmFragmentAssignmentGenerator</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestAssignmentGoalDispatch.java">TestAssignmentGoalDispatch</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a></p>
+  <p class="refs">From syntax to goals · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentAssignmentGenerator.java">AsmFragmentAssignmentGenerator</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestAssignmentGoalDispatch.java">TestAssignmentGoalDispatch</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a></p>
 
   <h3>Separate a location from the value it holds</h3>
   <p>A <code>MachineState</code> is an immutable snapshot. It maps registers and memory locations to
@@ -755,7 +757,7 @@ vbuz6           MemKey.Binding("z6") = Const(1) zero page</pre>
   bindings and address facts. Its <code>Kind</code> directs production. A <code>GoalSpec</code>
   carries extra structure when a rule needs it. For instance, a composition rule can inspect the
   original parts, replacement offset and width to decide which bytes can safely move first.</p>
-  <p class="refs">State model · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/MachineState.java">MachineState</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/MemKey.java">MemKey</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ValueSlot.java">ValueSlot</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestValueSlotMatching.java">TestValueSlotMatching</a></p>
+  <p class="refs">State model · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/MachineState.java">MachineState</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/MemKey.java">MemKey</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ValueSlot.java">ValueSlot</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestValueSlotMatching.java">TestValueSlotMatching</a></p>
 </section>
 
 <section id="graph-forms">
@@ -800,7 +802,7 @@ They can have a null specification while still having a complete goal.</p>
     <tr><td><code>MULTI_BYTE_COMPARE_BRANCH</code></td><td>Compare wide operands. <code>MultiByteCompareBranchSpec</code> keeps the operator, uses the wider input width and recognizes the case where both inputs are signed. Mixed signs need their own checks.</td></tr>
   </tbody>
 </table>
-<p class="refs">Definitions · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestAssignmentGoalDispatch.java">TestAssignmentGoalDispatch</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestFragmentGoalInputs.java">TestFragmentGoalInputs</a></p>
+<p class="refs">Definitions · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestAssignmentGoalDispatch.java">TestAssignmentGoalDispatch</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestFragmentGoalInputs.java">TestFragmentGoalInputs</a></p>
 
 <h3>Symbolic values and producer requests</h3>
 <p>The left column names a <code>ValueSlot</code> record. The middle column gives the
@@ -817,7 +819,7 @@ addressing mode consumes as a base, avoiding a pointless load of the base into a
     <tr><td><code>Const</code></td><td><code>CONST</code></td><td>A known integer. <code>Const(1)</code> permits an increment shortcut even when a general named constant would require a load.</td></tr>
     <tr><td><code>Result</code></td><td><code>RESULT</code></td><td>A binary result. <code>Result(MINUS, x, y)</code> keeps the minuend first even if the instructions fetch y first.</td></tr>
     <tr><td><code>Shifted</code></td><td><code>SHIFTED</code></td><td>Operation, fixed count and input. Repeated shifts can accumulate a count in one term.</td></tr>
-    <tr><td><code>ShiftedBy</code></td><td>No direct request</td><td>The count itself is a symbolic input, for example the original Y. A loop must allow Y = 0.</td></tr>
+    <tr><td><code>ShiftedBy</code></td><td><code>SHIFTED_BY</code></td><td>The count itself is a symbolic input, for example the original Y. A loop must allow Y = 0.</td></tr>
     <tr><td><code>IndexedLoad</code></td><td><code>INDEXED_LOAD</code></td><td>The byte at a base plus an index. A plain dereference can be represented with index zero.</td></tr>
     <tr><td><code>WordValue</code></td><td><code>WORD_VALUE</code></td><td>Two values in low, high order. A pointer read from memory can be prepared as a unit for a subsequent load.</td></tr>
     <tr><td><code>ByteOf</code></td><td><code>BYTE_OF</code></td><td>A projection. Byte 1 of $1234 is $12. Preserving the offset lets a producer read just that byte.</td></tr>
@@ -825,6 +827,7 @@ addressing mode consumes as a base, avoiding a pointless load of the base into a
     <tr><td><code>CompareResult</code></td><td><code>COMPARE</code></td><td>A relation with two operands and signedness. The same bytes $FF and $01 compare differently under signed and unsigned ordering.</td></tr>
     <tr><td><code>BranchTaken</code></td><td>No direct request</td><td>Records the requested conditional transfer. Whether the jump occurs at run time still depends on the inputs.</td></tr>
     <tr><td><code>StoredIndexed</code></td><td><code>STORED_INDEXED</code></td><td>An effect. A particular value has been stored through the specified base and index.</td></tr>
+    <tr><td><code>StackTransfer</code></td><td><code>STACK_TRANSFER</code></td><td>A push, pull, frame load or frame store. The field describes a scalar or struct. A frame load or store also specifies a byte offset.</td></tr>
     <tr><td><code>FilledMemory</code></td><td><code>FILLED_MEMORY</code></td><td>A zero-filled range described by destination pointer, offset and count.</td></tr>
     <tr><td><code>CopiedMemory</code></td><td><code>COPIED_MEMORY</code></td><td>A transferred range. Source and destination each retain their own pointer and offset, with one shared byte count.</td></tr>
   </tbody>
@@ -860,7 +863,7 @@ carry when relevant and the width in bits. Here is how to read those predicates.
   <code>SUB_NEGATIVE</code> test the arithmetic result. <code>ROL_ZERO</code> and
   <code>ROR_ZERO</code> also need the incoming carry to know whether a rotate produced zero.</li>
 </ul>
-<p class="refs">Values and facts · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ValueSlot.java">ValueSlot</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ValueSlotAlgebra.java">ValueSlotAlgebra</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ValueProducerTable.java">ValueProducerTable</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/AluOp.java">AluOp</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftOp.java">ShiftOp</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FlagState.java">FlagState</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestSymbolicFlagArithmetic.java">TestSymbolicFlagArithmetic</a></p>
+<p class="refs">Values and facts · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ValueSlot.java">ValueSlot</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ValueSlotAlgebra.java">ValueSlotAlgebra</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ValueProducerTable.java">ValueProducerTable</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/AluOp.java">AluOp</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftOp.java">ShiftOp</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FlagState.java">FlagState</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestSymbolicFlagArithmetic.java">TestSymbolicFlagArithmetic</a></p>
 
 <h3>Memory identity and machine resources</h3>
 <p><code>MemKey</code> answers which location a fact describes. With a temporary pointer at
@@ -874,6 +877,7 @@ already read a byte it had never touched.</p>
     <tr><td><code>Binding</code><span class="schema"><code>String name</code></span></td><td>The named location <code>m1</code>. Its current contents can change while the initial input value keeps its identity.</td></tr>
     <tr><td><code>BindingOff</code><span class="schema"><code>String name</code>, <code>int offset</code></span></td><td>A particular byte such as <code>m1+1</code> of a wider binding.</td></tr>
     <tr><td><code>Indirect</code><span class="schema"><code>IndexedLoad address</code>, <code>int offset</code></span></td><td>A logical indexed destination plus byte offset, such as the high byte of a word at a computed address. Changing the temporary used to reach it leaves this key unchanged.</td></tr>
+    <tr><td><code>StackFrame</code></td><td>The <code>stack</code> key records a completed <code>StackTransfer</code>, including its effect on the stack pointer.</td></tr>
     <tr><td><code>Scratch</code><span class="schema"><code>ScratchSlot slot</code></span></td><td>The temporary storage identified by a scratch slot, such as the byte used to save X.</td></tr>
     <tr><td><code>ScratchOff</code><span class="schema"><code>ScratchSlot slot</code>, <code>int offset</code></span></td><td>One byte at an offset within a temporary. Offset 1 can name the high byte of a saved pointer.</td></tr>
     <tr><td><code>ScratchPtr</code><span class="schema"><code>ScratchSlot slot</code></span></td><td>The pointer value assembled in a scratch slot of at least two bytes. It can supply a base for an indirect read.</td></tr>
@@ -885,7 +889,7 @@ the CPU advertises that register, and B when the target supplies TAB and TBA. A 
 present on the CPU and still be unavailable to a schedule because an input is live or the caller
 protects it. The comparison marker in slot B above is an internal convention and does not
 require physical B on MOS 6502.</p>
-<p class="refs">Locations · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/MemKey.java">MemKey</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/MachineState.java">MachineState</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ResourceNode.java">ResourceNode</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ResourceSetFactory.java">ResourceSetFactory</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestScratchSlotCoherence.java">TestScratchSlotCoherence</a></p>
+<p class="refs">Locations · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/MemKey.java">MemKey</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/MachineState.java">MachineState</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ResourceNode.java">ResourceNode</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ResourceSetFactory.java">ResourceSetFactory</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestScratchSlotCoherence.java">TestScratchSlotCoherence</a></p>
 </section>
 
 <section id="demand">
@@ -978,7 +982,7 @@ unknown          unknown          indexed read and 7
   <a href="#carry">word addition with a local branch</a>. Search sees the cost and effects of the whole
   sequence. It cannot insert another instruction halfway through. A different interleaving needs
   its own candidate or a decomposition into independently usable edges.</p>
-  <p class="refs">Candidate generation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ValueProducerTable.java">ValueProducerTable</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentEdgeProvider.java">FragmentEdgeProvider</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentEdge.java">FragmentEdge</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentTransitions.java">FragmentTransitions</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestProducerRegistry.java">TestProducerRegistry</a></p>
+  <p class="refs">Candidate generation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ValueProducerTable.java">ValueProducerTable</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentEdgeProvider.java">FragmentEdgeProvider</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentEdge.java">FragmentEdge</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentTransitions.java">FragmentTransitions</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestProducerRegistry.java">TestProducerRegistry</a></p>
 </section>
 
 <section id="flags">
@@ -999,7 +1003,7 @@ bcc smaller  // still tests original A &lt; m1</pre>
   edges. When the incoming state already proves the required relation, the branch can stand alone.
   The same principle removes a redundant <code>CLC</code> when an addition starts with carry
   known clear. The producer must check that fact for this state.</p>
-  <p class="refs">Status facts · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FlagState.java">FlagState</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FlagEffects.java">FlagEffects</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestFlagReuse.java">TestFlagReuse</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideHighInput.java">TestWideHighInput</a></p>
+  <p class="refs">Status facts · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FlagState.java">FlagState</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FlagEffects.java">FlagEffects</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestFlagReuse.java">TestFlagReuse</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideHighInput.java">TestWideHighInput</a></p>
 
   <h3>Keep a fact only when every reachable path agrees</h3>
   <p>Reading a sequence from top to bottom fails when a branch skips an instruction.
@@ -1024,7 +1028,7 @@ clc
   branches, refines facts on each path and combines incoming states with <code>MachineState.join</code>.
   If a loop changes what is known at its header, the analysis revisits that instruction. All reachable
   exits meet in one final state. A fact confined to one exit cannot justify a later shortcut.</p>
-  <p class="refs">Control flow · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FlagControlFlow.java">FlagControlFlow</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestFlagControlFlow.java">TestFlagControlFlow</a></p>
+  <p class="refs">Control flow · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FlagControlFlow.java">FlagControlFlow</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestFlagControlFlow.java">TestFlagControlFlow</a></p>
 </section>
 
 <section id="policy">
@@ -1042,7 +1046,7 @@ var solution = FragmentAStarSolver.solveGoal(goal, policy);</pre>
   <p>The process default is size first. Set <code>-Dkickc.fragment.cost=speed</code> at JVM startup
   to reverse the priorities. The selected default remains fixed for the lifetime of the loaded policy
   class. Estimated cycles guide selection. Actual branch frequencies and page crossings affect execution.</p>
-  <p class="refs">Policy and example · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentGraphPolicy.java">FragmentGraphPolicy</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideCarryScheduling.java">TestWideCarryScheduling</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a></p>
+  <p class="refs">Policy and example · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentGraphPolicy.java">FragmentGraphPolicy</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideCarryScheduling.java">TestWideCarryScheduling</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a></p>
 
   <h3>Estimate the work left without counting it twice</h3>
   <p>A* keeps a priority queue of partial paths. Size mode sorts first by bytes already emitted plus
@@ -1059,7 +1063,7 @@ var solution = FragmentAStarSolver.solveGoal(goal, policy);</pre>
   needs. A native wide copy can cap the write bound. Some complete wide schedules even leave bytes
   unchanged, so the estimator skips destination counting for those goal kinds. The estimator tests
   compare small cases against an independent search ordered by actual byte cost.</p>
-  <p class="refs">Bounds · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/SubtermCostEstimator.java">SubtermCostEstimator</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestSubtermCostEstimator.java">TestSubtermCostEstimator</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestNativeWideRules.java">TestNativeWideRules</a></p>
+  <p class="refs">Bounds · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/SubtermCostEstimator.java">SubtermCostEstimator</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestSubtermCostEstimator.java">TestSubtermCostEstimator</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestNativeWideRules.java">TestNativeWideRules</a></p>
 
   <h3 id="shift-bound">Let the shortest legal producer set the ceiling on the estimate</h3>
   <p>For <code>byte(word &gt;&gt; 8)</code>, a single <code>LDA z1+1</code> costs two bytes.
@@ -1089,7 +1093,7 @@ var solution = FragmentAStarSolver.solveGoal(goal, policy);</pre>
   set. The default limit is 20,000 expansions per goal. Stale entries and goal checks are free.
   Elapsed time is recorded for diagnostics only. Verbose tracing distinguishes
   <code>policy-block</code>, <code>precond-fail</code> and <code>dom-prune</code>.</aside>
-  <p class="refs">Search loop · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentAStarSolver.java">FragmentAStarSolver</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentSolution.java">FragmentSolution</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestFragmentAStarSolver.java">TestFragmentAStarSolver</a></p>
+  <p class="refs">Search loop · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentAStarSolver.java">FragmentAStarSolver</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentSolution.java">FragmentSolution</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestFragmentAStarSolver.java">TestFragmentAStarSolver</a></p>
 </section>
 
 <section id="rule-index">
@@ -1105,7 +1109,7 @@ location. Status requests have a separate dispatch in the same registry. The gro
 follow what the rules accomplish, independent of registration order. Expand a rule's
 <strong>Selection criteria</strong> to inspect its registered goal kinds, input and guards.
 The producer and the edge can impose further checks.</p>
-<p class="refs">Dispatch and stable names · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestProducerRegistry.java">TestProducerRegistry</a> · <a href="#diagnose">Capture a trace</a></p>
+<p class="refs">Dispatch and stable names · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestProducerRegistry.java">TestProducerRegistry</a> · <a href="#diagnose">Capture a trace</a></p>
 <h3>Read the guards before debugging the instruction sequence</h3>
 <p>A guard is an inexpensive first check. For example, <code>DELTA</code> recognizes an
 addition or subtraction with a constant on the right. Seeing it pass for <code>X + 7</code>
@@ -1130,100 +1134,102 @@ specific change. The edge must also pass the current-state and policy checks.</p
   <caption>Register and memory moves</caption>
   <thead><tr><th>Rule</th><th>What the producer tries</th></tr></thead>
   <tbody>
-    <tr><td><code>register.transfer</code></td><td>Move a known value between registers. A transfer through A needs two edges when the target has no direct X-to-Y instruction. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>register.scratch</code></td><td>Copy between X and Y through a zero-page temporary when preserving A is valuable. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>register.swap</code></td><td>Exchange two HuC6280 registers. Unlike a one-way move, this also changes the source register. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>literal.load</code></td><td>Put a known integer into an eligible register. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>CONST</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>binding.load</code></td><td>Read a named binding. The location determines whether to use immediate, zero-page or absolute addressing. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · <code>SCALAR_INPUT</code></details></td></tr>
-    <tr><td><code>binding.store</code></td><td>Store a known register value to a writable binding. A value still marked unknown cannot establish the required fact. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · <code>WRITABLE</code></details></td></tr>
-    <tr><td><code>binding.clear</code></td><td>Write zero with STZ where that mnemonic clears memory, or with a zero load and a store. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · <code>ZERO</code></details></td></tr>
-    <tr><td><code>binding.sax</code></td><td>Write the bitwise AND of A and X directly to memory using the undocumented NMOS SAX form where available. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>WRITABLE</code></details></td></tr>
-    <tr><td><code>binding.update-bits</code></td><td>Use TSB to set masked bits or invert an AND mask and use TRB to clear its complement. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>WRITABLE</code></details></td></tr>
+    <tr><td><code>register.transfer</code></td><td>Move a known value between registers. A transfer through A needs two edges when the target has no direct X-to-Y instruction. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>register.scratch</code></td><td>Copy between X and Y through a zero-page temporary when preserving A is valuable. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>register.swap</code></td><td>Exchange two HuC6280 registers. Unlike a one-way move, this also changes the source register. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>literal.load</code></td><td>Put a known integer into an eligible register. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>CONST</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>binding.load</code></td><td>Read a named binding. The location determines whether to use immediate, zero-page or absolute addressing. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · <code>SCALAR_INPUT</code></details></td></tr>
+    <tr><td><code>binding.store</code></td><td>Store a known register value to a writable binding. A value still marked unknown cannot establish the required fact. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · <code>WRITABLE</code></details></td></tr>
+    <tr><td><code>binding.clear</code></td><td>Write zero with STZ where that mnemonic clears memory, or with a zero load and a store. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · <code>ZERO</code></details></td></tr>
+    <tr><td><code>binding.sax</code></td><td>Write the bitwise AND of A and X directly to memory using the undocumented NMOS SAX form where available. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>WRITABLE</code></details></td></tr>
+    <tr><td><code>binding.update-bits</code></td><td>Use TSB to set masked bits or invert an AND mask and use TRB to clear its complement. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>WRITABLE</code></details></td></tr>
   </tbody>
 </table>
 <table class="reference producers">
   <caption>Scalar arithmetic and shifts</caption>
   <thead><tr><th>Rule</th><th>What the producer tries</th></tr></thead>
   <tbody>
-    <tr><td><code>literal.alu</code></td><td>Combine the accumulator with a known literal. A producer can inspect the literal when choosing a shortcut. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>RESULT</code><br>Row guards · <code>EXPRESSION</code></details></td></tr>
-    <tr><td><code>binding.alu</code></td><td>Combine A with a direct memory or immediate binding using the requested ALU operation. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SCALAR_INPUT</code></details></td></tr>
-    <tr><td><code>alu.scratch</code></td><td>Save an index register in scratch so that an accumulator instruction can read it as a memory operand. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>alu.double</code></td><td>Recognize equal addends and offer a shift for the doubled value. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>DOUBLE</code></details></td></tr>
-    <tr><td><code>alu.adjust</code></td><td>Look for a one-step change to the accumulator, such as a native accumulator increment. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>DELTA</code></details></td></tr>
-    <tr><td><code>index.adjust</code></td><td>Apply a one-step change to an index register, such as INX. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>RESULT</code><br>Row guards · <code>EXPRESSION</code>, <code>DELTA</code></details></td></tr>
-    <tr><td><code>binding.adjust</code></td><td>Apply a one-step change directly to a writable memory binding, such as DEC m1. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>DELTA</code>, <code>WHOLE_BINDING</code>, <code>WRITABLE</code></details></td></tr>
-    <tr><td><code>alu.negate</code></td><td>Form zero minus a register value. Native NEG can compete with a sequence on targets that support it. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>NEGATE</code></details></td></tr>
-    <tr><td><code>alu.axs</code></td><td>Use the MOS6502X immediate subtraction from A AND X. If A and X hold the same value the AND reproduces that value. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>binding.subtract</code></td><td>For memory minus A, complement A, set carry and add the memory value in binary mode. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SCALAR_INPUT</code>, <code>WHOLE_BINDING</code>, <code>SUBTRACT</code></details></td></tr>
-    <tr><td><code>alu.subtract-register</code></td><td>Compute an index register minus A using temporary storage. Reversing the inputs would change the sign. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SUBTRACT</code></details></td></tr>
-    <tr><td><code>alu.subtract-indexed</code></td><td>Use the indexed source as the minuend. The producer checks that A still holds the subtrahend. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SUBTRACT</code></details></td></tr>
-    <tr><td><code>sign.extend</code></td><td>Generate the fill byte $00 or $FF from the input sign for a wider destination. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>SIGN_EXTEND</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>shift.accumulator</code></td><td>Shift the byte in A, including shortcuts for particular constant counts. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>binding.shift</code></td><td>Apply a shift to a writable memory operand directly. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · <code>WHOLE_BINDING</code>, <code>WRITABLE</code></details></td></tr>
-    <tr><td><code>shift.count</code></td><td>Use the runtime count from a byte shift specification. The zero-count case must leave the value unchanged. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_SHIFT</code><br>Required input · none<br>Row guards · <code>REGISTER_COUNT</code></details></td></tr>
-    <tr><td><code>shift.word-to-byte</code></td><td>Preserve bits crossing from the discarded byte into the retained byte during a narrowing shift. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>shift.word-to-byte.reverse</code></td><td>Rotate left by the complementary distance and keep the high byte. Preserve input read order unless ordinary storage is proven. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>literal.alu</code></td><td>Combine the accumulator with a known literal. A producer can inspect the literal when choosing a shortcut. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>RESULT</code><br>Row guards · <code>EXPRESSION</code></details></td></tr>
+    <tr><td><code>binding.alu</code></td><td>Combine A with a direct memory or immediate binding using the requested ALU operation. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SCALAR_INPUT</code></details></td></tr>
+    <tr><td><code>alu.scratch</code></td><td>Save an index register in scratch so that an accumulator instruction can read it as a memory operand. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>alu.double</code></td><td>Recognize equal addends and offer a shift for the doubled value. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>DOUBLE</code></details></td></tr>
+    <tr><td><code>alu.adjust</code></td><td>Look for a one-step change to the accumulator, such as a native accumulator increment. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>DELTA</code></details></td></tr>
+    <tr><td><code>index.adjust</code></td><td>Apply a one-step change to an index register, such as INX. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>RESULT</code><br>Row guards · <code>EXPRESSION</code>, <code>DELTA</code></details></td></tr>
+    <tr><td><code>binding.adjust</code></td><td>Apply a one-step change directly to a writable memory binding, such as DEC m1. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>DELTA</code>, <code>WHOLE_BINDING</code>, <code>WRITABLE</code></details></td></tr>
+    <tr><td><code>alu.negate</code></td><td>Form zero minus a register value. Native NEG can compete with a sequence on targets that support it. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>NEGATE</code></details></td></tr>
+    <tr><td><code>alu.axs</code></td><td>Use the MOS6502X immediate subtraction from A AND X. If A and X hold the same value the AND reproduces that value. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>binding.subtract</code></td><td>For memory minus A, complement A, set carry and add the memory value in binary mode. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SCALAR_INPUT</code>, <code>WHOLE_BINDING</code>, <code>SUBTRACT</code></details></td></tr>
+    <tr><td><code>alu.subtract-register</code></td><td>Compute an index register minus A using temporary storage. Reversing the inputs would change the sign. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SUBTRACT</code></details></td></tr>
+    <tr><td><code>alu.subtract-indexed</code></td><td>Use the indexed source as the minuend. The producer checks that A still holds the subtrahend. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · <code>SUBTRACT</code></details></td></tr>
+    <tr><td><code>sign.extend</code></td><td>Generate the fill byte $00 or $FF from the input sign for a wider destination. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ScalarRules.java">ScalarRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>SIGN_EXTEND</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>shift.accumulator</code></td><td>Shift the byte in A, including shortcuts for particular constant counts. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>binding.shift</code></td><td>Apply a shift to a writable memory operand directly. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · <code>WHOLE_BINDING</code>, <code>WRITABLE</code></details></td></tr>
+    <tr><td><code>shift.count</code></td><td>Use the runtime count from a byte shift specification. The zero-count case must leave the value unchanged. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED_BY</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>shift.word-to-byte</code></td><td>Preserve bits crossing from the discarded byte into the retained byte during a narrowing shift. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>shift.word-to-byte.reverse</code></td><td>Rotate left by the complementary distance and keep the high byte. Preserve input read order unless ordinary storage is proven. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_SHIFT</code><br>Required input · <code>SHIFTED</code><br>Row guards · none</details></td></tr>
   </tbody>
 </table>
 <table class="reference producers">
   <caption>Indexed and indirect access</caption>
   <thead><tr><th>Rule</th><th>What the producer tries</th></tr></thead>
   <tbody>
-    <tr><td><code>pointer.direct-load</code></td><td>Load through an address the CPU can already use. Avoid preparing another copy of the pointer. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>INDEXED_LOAD</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>pointer.direct-store</code></td><td>Store through a ready address while the required index and value are still available. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>STORED_INDEXED</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>pointer.prepare</code></td><td>Build the pointer from the bytes of a binding, making a scratch pointer available for a later edge. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>WORD_VALUE</code><br>Row guards · <code>WHOLE_BINDING</code></details></td></tr>
-    <tr><td><code>pointer.fetch</code></td><td>Read a pointer as a low and high pair, for example from an indexed table of pointers. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>WORD_VALUE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>pointer.load</code></td><td>Load A through the prepared scratch pointer with Y as offset. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>INDEXED_LOAD</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>pointer.store</code></td><td>Use the prepared scratch pointer and Y to perform a requested indirect write. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>STORED_INDEXED</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>indexed.load</code></td><td>Supply an indexed byte including any necessary address setup. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>INDEXED_LOAD</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>indexed.byte</code></td><td>Project a particular byte from an indexed value, preserving its displacement. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>BYTE_OF</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>indexed.alu</code></td><td>Use an indexed address as the arithmetic operand when the accumulator already holds the other input. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>RESULT</code><br>Row guards · <code>EXPRESSION</code></details></td></tr>
-    <tr><td><code>alu.computed-index</code></td><td>Choose an order for arithmetic whose addresses themselves require loads. Save the original index or a partially computed value when necessary. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ComputedIndexRules.java">ComputedIndexRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>pointer.direct-load</code></td><td>Load through an address the CPU can already use. Avoid preparing another copy of the pointer. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>INDEXED_LOAD</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>pointer.direct-store</code></td><td>Store through a ready address while the required index and value are still available. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>STORED_INDEXED</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>pointer.prepare</code></td><td>Build the pointer from the bytes of a binding, making a scratch pointer available for a later edge. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>bindings</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>WORD_VALUE</code><br>Row guards · <code>WHOLE_BINDING</code></details></td></tr>
+    <tr><td><code>pointer.fetch</code></td><td>Read a pointer as a low and high pair, for example from an indexed table of pointers. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>WORD_VALUE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>pointer.load</code></td><td>Load A through the prepared scratch pointer with Y as offset. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>INDEXED_LOAD</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>pointer.store</code></td><td>Use the prepared scratch pointer and Y to perform a requested indirect write. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>STORED_INDEXED</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>indexed.load</code></td><td>Supply an indexed byte including any necessary address setup. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>INDEXED_LOAD</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>indexed.byte</code></td><td>Project a particular byte from an indexed value, preserving its displacement. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>BYTE_OF</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>indexed.alu</code></td><td>Use an indexed address as the arithmetic operand when the accumulator already holds the other input. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code><br>Required input · <code>RESULT</code><br>Row guards · <code>EXPRESSION</code></details></td></tr>
+    <tr><td><code>alu.computed-index</code></td><td>Choose an order for arithmetic whose addresses themselves require loads. Save the original index or a partially computed value when necessary. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ComputedIndexRules.java">ComputedIndexRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ALU</code><br>Required input · <code>RESULT</code><br>Row guards · none</details></td></tr>
   </tbody>
 </table>
 <table class="reference producers">
   <caption>Conditions and status</caption>
   <thead><tr><th>Rule</th><th>What the producer tries</th></tr></thead>
   <tbody>
-    <tr><td><code>branch.byte</code></td><td>Offer a conditional branch using the ordinary byte comparison order. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>branch.reversed</code></td><td>Try exchanged operands with the corresponding comparison logic, for example to use an input already in a register. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>branch.indexed</code></td><td>Compare with an indexed source and branch, preserving the needed operands while forming the address. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>compare.prepare</code></td><td>Establish flag facts for a branch goal. A later edge can use the facts. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>branch.flags</code></td><td>Use an existing flag relation to branch without repeating the comparison. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>compare.prepare-boolean</code></td><td>Establish a comparison for a Boolean value goal where the result will have to be materialized. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>compare.boolean</code></td><td>Turn the comparison into the requested zero or one, for example by rotating carry into A. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>status.compare</code></td><td>Establish requested symbolic flag relations by comparing the underlying values. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>status</code><br>Goal kinds · all<br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>status.set</code></td><td>Set or clear a requested status bit directly where an instruction exists, for example SEC for carry set. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>status</code><br>Goal kinds · all<br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>branch.byte</code></td><td>Offer a conditional branch using the ordinary byte comparison order. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>branch.reversed</code></td><td>Try exchanged operands with the corresponding comparison logic, for example to use an input already in a register. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>branch.indexed</code></td><td>Compare with an indexed source and branch, preserving the needed operands while forming the address. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>compare.prepare</code></td><td>Establish flag facts for a branch goal. A later edge can use the facts. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>branch.flags</code></td><td>Use an existing flag relation to branch without repeating the comparison. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_COMPARE_BRANCH</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>compare.prepare-boolean</code></td><td>Establish a comparison for a Boolean value goal where the result will have to be materialized. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>compare.boolean</code></td><td>Turn the comparison into the requested zero or one, for example by rotating carry into A. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>BYTE_ASSIGN</code>, <code>BYTE_ALU</code>, <code>BYTE_SHIFT</code>, <code>MULTI_BYTE_ASSIGN</code><br>Required input · <code>COMPARE</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>status.compare</code></td><td>Establish requested symbolic flag relations by comparing the underlying values. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>status</code><br>Goal kinds · all<br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>status.set</code></td><td>Set or clear a requested status bit directly where an instruction exists, for example SEC for carry set. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><details><summary>Selection criteria</summary>Group · <code>status</code><br>Goal kinds · all<br>Required input · none<br>Row guards · none</details></td></tr>
   </tbody>
 </table>
 <table class="reference producers">
   <caption>Wide operations and ranges</caption>
   <thead><tr><th>Rule</th><th>What the producer tries</th></tr></thead>
   <tbody>
-    <tr><td><code>wide.compose</code></td><td>Place fields and projections into the destination, dropping unchanged bytes and deferring hazardous writes. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompositionRules.java">CompositionRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPOSE</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu</code></td><td>Build the general sequence for a wide arithmetic or bitwise operation, including extension and temporary storage. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.stream</code></td><td>Write each result immediately in an eligible indexed in-place operation. Every pending operand must be safe. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.index-x</code></td><td>Move an in-place indexed update to X when it enables absolute indexed INC or DEC for the remaining high bytes. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.preload-index</code></td><td>Preload a memory index into a free X so Y can remain available for other operands or live values. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.high-input</code></td><td>Read the high byte before a store can change its memory index. Adjust it only on carry or borrow. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.signed-byte</code></td><td>Keep the sign fill of a short operand in an index register so the low byte need only be read once. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.carry</code></td><td>Propagate a carry or borrow into the higher bytes only when required. Also considers a shift for eligible equal addends. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.alu.conditional</code></td><td>For an in-place addition or subtraction indexed by Y, skip the high bytes when there is no carry or borrow. For example, <code>BCC</code> can skip <code>LDA base+1,Y / ADC #0 / STA base+1,Y</code>. This needs ordinary memory and no required output flags. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.inc-dec</code></td><td>Update a multi-byte value, propagating wraparound into subsequent bytes. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_INC_DEC</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.shift</code></td><td>Shift the full value in carry order. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.shift.copy</code></td><td>Combine the first shift with moving the input into its destination. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.shift.accumulator</code></td><td>Try a shift plan that uses A to hold work in progress. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.word.shift</code></td><td>Use a supported word instruction to move bits across two bytes. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.compare</code></td><td>Compare wide operands, accounting for width, sign and the required branch or Boolean result. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.compare.zero</code></td><td>Exploit a known zero operand to test only the facts needed for the comparison. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.compare.promoted</code></td><td>Compare operands of different widths by using known extension bytes to settle some outcomes. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.q.copy</code></td><td>Offer a four-byte transfer through Q on 45GS02. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.q.alu</code></td><td>Use Q for four-byte arithmetic or bitwise logic. Check all affected registers. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.q.inc-dec</code></td><td>Offer native four-byte increment or decrement operations. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_INC_DEC</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.q.shift</code></td><td>Offer native four-byte shift or rotate operations. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>wide.q.compare</code></td><td>Use a native Q comparison when its flags implement the requested test. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
-    <tr><td><code>memory.copy</code></td><td>Implement a range copy from the source to the destination with the requested offsets and count. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndirectMemoryRules.java">IndirectMemoryRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_ASSIGN</code><br>Required input · <code>COPIED_MEMORY</code><br>Row guards · none</details></td></tr>
-    <tr><td><code>memory.fill</code></td><td>Fill the requested range with zero, preserving any pointer or counter that will still be needed. <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndirectMemoryRules.java">IndirectMemoryRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_ASSIGN</code><br>Required input · <code>FILLED_MEMORY</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.compose</code></td><td>Place fields and projections into the destination, dropping unchanged bytes and deferring hazardous writes. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompositionRules.java">CompositionRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPOSE</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu</code></td><td>Build the general sequence for a wide arithmetic or bitwise operation, including extension and temporary storage. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.stream</code></td><td>Write each result immediately in an eligible indexed in-place operation. Every pending operand must be safe. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.index-x</code></td><td>Move an in-place indexed update to X when it enables absolute indexed INC or DEC for the remaining high bytes. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.preload-index</code></td><td>Preload a memory index into a free X so Y can remain available for other operands or live values. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.high-input</code></td><td>Read the high byte before a store can change its memory index. Adjust it only on carry or borrow. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.signed-byte</code></td><td>Keep the sign fill of a short operand in an index register so the low byte need only be read once. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.carry</code></td><td>Propagate a carry or borrow into the higher bytes only when required. Also considers a shift for eligible equal addends. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.alu.conditional</code></td><td>For an in-place addition or subtraction indexed by Y, skip the high bytes when there is no carry or borrow. For example, <code>BCC</code> can skip <code>LDA base+1,Y / ADC #0 / STA base+1,Y</code>. This needs ordinary memory and no required output flags. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.inc-dec</code></td><td>Update a multi-byte value, propagating wraparound into subsequent bytes. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_INC_DEC</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.shift</code></td><td>Shift the full value in carry order. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.shift.copy</code></td><td>Combine the first shift with moving the input into its destination. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.shift.accumulator</code></td><td>Try a shift plan that uses A to hold work in progress. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.word.shift</code></td><td>Use a supported word instruction to move bits across two bytes. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.compare</code></td><td>Compare wide operands, accounting for width, sign and the required branch or Boolean result. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.compare.zero</code></td><td>Exploit a known zero operand to test only the facts needed for the comparison. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.compare.promoted</code></td><td>Compare operands of different widths by using known extension bytes to settle some outcomes. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.compare.boolean</code></td><td>Write 0 or 1 to the requested register or memory binding. For <code>vboaa=vdum1_eq_vduz2</code>, A receives 1 only if all four byte pairs match. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_ASSIGN</code><br>Required input · <code>COMPARE</code><br>Row guards · <code>WIDE_COMPARE</code></details></td></tr>
+    <tr><td><code>wide.q.copy</code></td><td>Offer a four-byte transfer through Q on 45GS02. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>steps</code><br>Goal kinds · <code>MULTI_BYTE_ASSIGN</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.q.alu</code></td><td>Use Q for four-byte arithmetic or bitwise logic. Check all affected registers. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_ALU</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.q.inc-dec</code></td><td>Offer native four-byte increment or decrement operations. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_INC_DEC</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.q.shift</code></td><td>Offer native four-byte shift or rotate operations. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_SHIFT</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>wide.q.compare</code></td><td>Use a native Q comparison when its flags implement the requested test. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>MULTI_BYTE_COMPARE_BRANCH</code><br>Required input · none<br>Row guards · none</details></td></tr>
+    <tr><td><code>stack.transfer</code></td><td>Push or pull a field, or access it in the current frame. An indexed access skips the next free byte and the two return address bytes before applying the field offset. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/StackAccess.java">StackAccess</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_ASSIGN</code><br>Required input · <code>STACK_TRANSFER</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>memory.copy</code></td><td>Implement a range copy from the source to the destination with the requested offsets and count. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndirectMemoryRules.java">IndirectMemoryRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_ASSIGN</code><br>Required input · <code>COPIED_MEMORY</code><br>Row guards · none</details></td></tr>
+    <tr><td><code>memory.fill</code></td><td>Fill the requested range with zero, preserving any pointer or counter that will still be needed. <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndirectMemoryRules.java">IndirectMemoryRules</a><details><summary>Selection criteria</summary>Group · <code>terminal</code><br>Goal kinds · <code>BYTE_ASSIGN</code><br>Required input · <code>FILLED_MEMORY</code><br>Row guards · none</details></td></tr>
   </tbody>
 </table>
 </section>
@@ -1266,8 +1272,8 @@ bcc less      // high was zero, use the saved C</pre>
   <code>$7fff</code>. The sign flag alone would give the wrong answer for −32768 &lt; 1.
   <code>SIGN_CORRECTION</code> flips bit 7 when overflow is set, so a sign branch observes
   N exclusive OR V. Mixed signedness has a separate negative-operand check.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><br>
-  Tests · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestCompareRules.java">TestCompareRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestMultiByteCompareBranch.java">TestMultiByteCompareBranch</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestAssignmentSignedCompareBoolFragments.java">TestAssignmentSignedCompareBoolFragments</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideCompareRules.java">WideCompareRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><br>
+  Tests · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestCompareRules.java">TestCompareRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestMultiByteCompareBranch.java">TestMultiByteCompareBranch</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestAssignmentSignedCompareBoolFragments.java">TestAssignmentSignedCompareBoolFragments</a></p>
 </section>
 
 <section id="index">
@@ -1311,8 +1317,8 @@ bcc less</pre>
   <code>DIRECT</code>. The rule can exchange operands for a commutative operation such as
   addition. Subtraction keeps its operand order. The plan replays its instructions through
   <code>FragmentTransitions.step</code> so subsequent edges see the actual register changes.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ComputedIndexRules.java">ComputedIndexRules</a><br>
-  Tests · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestIndexedScalarArithmetic.java">TestIndexedScalarArithmetic</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestPointerRules.java">TestPointerRules</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/PointerRules.java">PointerRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompareRules.java">CompareRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ComputedIndexRules.java">ComputedIndexRules</a><br>
+  Tests · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestIndexedScalarArithmetic.java">TestIndexedScalarArithmetic</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestPointerRules.java">TestPointerRules</a></p>
 </section>
 
 <section id="shifts">
@@ -1377,7 +1383,7 @@ rol</pre>
   7 bytes and 12 cycles. Protecting both X and Y leaves a scratch alternative at 10 bytes
   and 16 cycles. The producer table offers all legal choices to the same solver.</p>
   <p class="refs">See <a href="#shift-bound">the lower bound</a> and
-  <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestProjectedWordShifts.java">the execution tests</a>.</p>
+  <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestProjectedWordShifts.java">the execution tests</a>.</p>
   <h3>Exploit a constant distance or guard an unknown one</h3>
   <p>The accumulator and carry together form a nine-bit rotation. To compute an unsigned
   <code>A &gt;&gt; 7</code>, two left rotates bring the old bit 7 into bit 0. <code>AND #1</code>
@@ -1387,8 +1393,8 @@ rol</pre>
   the counter with zero before the loop. Loading the value to shift may already have changed Z.
   With a nonzero value and a zero count, testing the load's Z flag could accidentally execute
   256 shifts as the counter wraps.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><br>
-  Tests · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestShiftAndWideRules.java">TestShiftAndWideRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestAssignmentByteShiftRegisterFragments.java">TestAssignmentByteShiftRegisterFragments</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestAssignmentWideShiftFragments.java">TestAssignmentWideShiftFragments</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ShiftRules.java">ShiftRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a><br>
+  Tests · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestShiftAndWideRules.java">TestShiftAndWideRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestAssignmentByteShiftRegisterFragments.java">TestAssignmentByteShiftRegisterFragments</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestAssignmentWideShiftFragments.java">TestAssignmentWideShiftFragments</a></p>
 </section>
 
 <section id="copy">
@@ -1461,8 +1467,8 @@ loop:
   private pointers, then restores the count for the final three bytes. An exact page
   multiple must skip the tail. The resulting graph state invalidates the high bytes of
   advanced pointers so later operations cannot reuse the original addresses by mistake.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndirectMemoryRules.java">IndirectMemoryRules</a><br>
-  Tests · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestBlockMemorySemantics.java">TestBlockMemorySemantics</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestPointerRules.java">TestPointerRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestMemcpyAssignmentFragments.java">TestMemcpyAssignmentFragments</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentGoalBuilder.java">FragmentGoalBuilder</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentGoal.java">FragmentGoal</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndirectMemoryRules.java">IndirectMemoryRules</a><br>
+  Tests · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestBlockMemorySemantics.java">TestBlockMemorySemantics</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestPointerRules.java">TestPointerRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestMemcpyAssignmentFragments.java">TestMemcpyAssignmentFragments</a></p>
 </section>
 
 <section id="overlap">
@@ -1510,8 +1516,8 @@ as a base, a byte displacement and an optional index. For ordinary address compa
 <p>Unknown indices can cover the full unsigned byte range, 0 through 255. The overlap check also
 asks whether the store could change an index held in memory. Knowing that the element is safe
 does little good if the next instruction will fetch its index from a location just overwritten.</p>
-<p class="refs">Address proof · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentBindingAddresses.java">FragmentBindingAddresses</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentAddresses.java">FragmentAddresses</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><br>
-Boundaries · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestFragmentAddresses.java">TestFragmentAddresses</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestSymbolicBindings.java">TestSymbolicBindings</a></p>
+<p class="refs">Address proof · <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentBindingAddresses.java">FragmentBindingAddresses</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentAddresses.java">FragmentAddresses</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a><br>
+Boundaries · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestFragmentAddresses.java">TestFragmentAddresses</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestSymbolicBindings.java">TestSymbolicBindings</a></p>
 
 <h3 id="bounded-y">Step through a word with Y</h3>
 <p>For <code>vwum1=pwuz2_derefidx_vbuyy</code>, Y already holds a byte offset.
@@ -1552,7 +1558,7 @@ it can copy the pointer into a two-byte temporary before either write. Its <code
 map lets several views of the same prepared address reuse that copy. For a single final store with
 a representable index the original pointer can suffice. A known location for a pointer variable
 only identifies where its bytes live.</p>
-<p class="refs">Address preparation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideAccess.java">TestWideAccess</a></p>
+<p class="refs">Address preparation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideAccess.java">TestWideAccess</a></p>
 </section>
 
 <section id="swap">
@@ -1650,8 +1656,8 @@ register's availability, the initial state and the clobbers of the instructions 
 the final deferred store. <code>forwardInputs</code> addresses the opposite problem. A register
 saved to scratch and read back once during setup can sometimes feed its consumer directly.
 It stops at intervening work that could make the substitution unsafe.</p>
-<p class="refs">Layout and emission · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompositionRules.java">CompositionRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideSchedule.java">WideSchedule</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a><br>
-Check · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideSchedule.java">TestWideSchedule</a> · <code>swappingTheMiddleBytesLeavesBothEndsFreeToStream</code>
+<p class="refs">Layout and emission · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompositionRules.java">CompositionRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideSchedule.java">WideSchedule</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a><br>
+Check · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideSchedule.java">TestWideSchedule</a> · <code>swappingTheMiddleBytesLeavesBothEndsFreeToStream</code>
 checks the early store, absence of pushes and final destination while allowing a choice of register.</p>
 </section>
 
@@ -1708,8 +1714,8 @@ A signed byte such as <code>$FF</code> extends to <code>$FFFF</code> and cannot 
 zero and the only remaining value is carry. With A loaded with zero, <code>ROL A</code> moves
 the carry into bit 0 and clears the outgoing carry. For <code>$FE + $05</code> the low result
 is <code>$03</code> and the high result becomes <code>$01</code>.</p>
-<p class="refs">Ordering and identities · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CompositionRules.java">CompositionRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/AluOp.java">AluOp</a><br>
-Checks · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideSchedule.java">TestWideSchedule</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestWideOperandSemantics.java">TestWideOperandSemantics</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestCompositionRules.java">TestCompositionRules</a></p>
+<p class="refs">Ordering and identities · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CompositionRules.java">CompositionRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/AluOp.java">AluOp</a><br>
+Checks · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideSchedule.java">TestWideSchedule</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestWideOperandSemantics.java">TestWideOperandSemantics</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestCompositionRules.java">TestCompositionRules</a></p>
 </section>
 
 <section id="carry">
@@ -1838,8 +1844,8 @@ from the local <code>symbolic-73/search</code> comparison under <code>target/fra
 and <code>after/results.csv</code> records the selected costs. A clean build can remove those files.
 The first five cases in <code>indexedWordAndPointerArithmeticRespectWordBoundaries</code> identify the
 signatures. The test checks behavior, so future instruction improvements can change the figures.</p>
-<p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOp.java">MicroOp</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOps.java">MicroOps</a><br>
-Checks · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideHighInput.java">TestWideHighInput</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestWideIndexRules.java">TestWideIndexRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestIndexedArithmeticAliasing.java">TestIndexedArithmeticAliasing</a></p>
+<p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideIndexRules.java">WideIndexRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ProducerRegistry.java">ProducerRegistry</a> · <a href="../compiler/src/main/java/kickc/fragment/microop/MicroOp.java">MicroOp</a> · <a href="../compiler/src/main/java/kickc/fragment/microop/MicroOps.java">MicroOps</a><br>
+Checks · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideHighInput.java">TestWideHighInput</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestWideIndexRules.java">TestWideIndexRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestIndexedArithmeticAliasing.java">TestIndexedArithmeticAliasing</a></p>
 </section>
 
 <section id="op-forms">
@@ -2029,17 +2035,17 @@ An immediate Q operand is rejected. Indirect forms also vary by instruction.
 <code>ADCQ ({z1})</code> take an unindexed pointer. Exchanging these addressing forms
 fails opcode lookup. A direct scratch destination needs four bytes. A scratch pointer
 needs two bytes because it stores the address of the four-byte value.</p>
-<p class="refs">Operation definitions · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOp.java">MicroOp</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOps.java">MicroOps</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/RegisterId.java">RegisterId</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/BranchCond.java">BranchCond</a><br>
-Effects and emission · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FlagEffects.java">FlagEffects</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideFlagEffects.java">WideFlagEffects</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/CpuTargetMos6502.java">CpuTargetMos6502</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/passes/Pass4InterruptClobberFix.java">Pass4InterruptClobberFix</a><br>
-Checks · <a href="../src/test/java/dk/camelot64/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a> ·
-<a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideFlagEffects.java">TestWideFlagEffects</a> ·
-<a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestHudsonRules.java">TestHudsonRules</a></p>
+<p class="refs">Operation definitions · <a href="../compiler/src/main/java/kickc/fragment/microop/MicroOp.java">MicroOp</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/microop/MicroOps.java">MicroOps</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/microop/RegisterId.java">RegisterId</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/microop/BranchCond.java">BranchCond</a><br>
+Effects and emission · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FlagEffects.java">FlagEffects</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideFlagEffects.java">WideFlagEffects</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/microop/CpuTargetMos6502.java">CpuTargetMos6502</a> ·
+<a href="../compiler/src/main/java/kickc/passes/Pass4InterruptClobberFix.java">Pass4InterruptClobberFix</a><br>
+Checks · <a href="../compiler/src/test/java/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a> ·
+<a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideFlagEffects.java">TestWideFlagEffects</a> ·
+<a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestHudsonRules.java">TestHudsonRules</a></p>
 </section>
 
 <section id="address-forms">
@@ -2174,19 +2180,19 @@ For <code>NESTED</code>, the inner read first supplies the pointer for the outer
 The producer checks the actual access width, register needs and possible overlap before
 selecting a sequence.</p>
 <p class="refs">Operand definitions ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/Addr.java">Addr</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a><br>
+<a href="../compiler/src/main/java/kickc/fragment/microop/Addr.java">Addr</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideOperand.java">WideOperand</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/BindingRules.java">BindingRules</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/IndexedAddressRules.java">IndexedAddressRules</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideAccess.java">WideAccess</a><br>
 Resolution ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOp.java">MicroOp</a> ·
-<a href="../src/main/java/dk/camelot64/cpufamily6502/Cpu65xx.java">Cpu65xx</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/CpuTargetMos6502.java">CpuTargetMos6502</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/fragment/microop/ScratchLayout.java">ScratchLayout</a><br>
-Checks · <a href="../src/test/java/dk/camelot64/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a> ·
-<a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestProducerRegistry.java">TestProducerRegistry</a> ·
-<a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideAccess.java">TestWideAccess</a></p>
+<a href="../compiler/src/main/java/kickc/fragment/microop/MicroOp.java">MicroOp</a> ·
+<a href="../cpu/src/main/java/kickc/cpu/Cpu65xx.java">Cpu65xx</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/microop/CpuTargetMos6502.java">CpuTargetMos6502</a> ·
+<a href="../compiler/src/main/java/kickc/fragment/microop/ScratchLayout.java">ScratchLayout</a><br>
+Checks · <a href="../compiler/src/test/java/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a> ·
+<a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestProducerRegistry.java">TestProducerRegistry</a> ·
+<a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideAccess.java">TestWideAccess</a></p>
 </section>
 
 <section id="modes">
@@ -2345,11 +2351,11 @@ form. The assembler also chooses widths, which is why the <a href="#cpu">explici
 matters. A generator candidate must preserve the address calculation after binding, pass the
 CPU check and meet the register policy. Having an opcode with the right spelling settles
 only part of that question.</p>
-<p class="refs">Encoding definitions · <a href="../src/main/java/dk/camelot64/cpufamily6502/CpuAddressingMode.java">CpuAddressingMode</a> ·
-<a href="../src/main/java/dk/camelot64/cpufamily6502/CpuOpcode.java">CpuOpcode</a> ·
-<a href="../src/main/java/dk/camelot64/cpufamily6502/Cpu65xx.java">Cpu65xx</a> ·
-<a href="../src/main/java/dk/camelot64/kickc/model/TargetCpu.java">TargetCpu</a><br>
-Data for the lookup · <a href="../src/main/java/dk/camelot64/cpufamily6502/cpus/">CPU tables</a>.
+<p class="refs">Encoding definitions · <a href="../cpu/src/main/java/kickc/cpu/CpuAddressingMode.java">CpuAddressingMode</a> ·
+<a href="../cpu/src/main/java/kickc/cpu/CpuOpcode.java">CpuOpcode</a> ·
+<a href="../cpu/src/main/java/kickc/cpu/Cpu65xx.java">Cpu65xx</a> ·
+<a href="../compiler/src/main/java/kickc/model/TargetCpu.java">TargetCpu</a><br>
+Data for the lookup · <a href="../cpu/src/main/java/kickc/cpu/cpus/">CPU tables</a>.
 For each distinct target table, the lookup lists the mnemonic and mode pairs in
 <code>getAllOpcodes()</code> that resolve to the same entry via <code>getOpcode(mnemonic, mode, false)</code>.
 The <a href="README.md">guide build</a> refreshes these entries from the compiled Java definitions.</p>
@@ -2387,7 +2393,7 @@ pha</pre></div>
   can expand to <code>lda #0</code> followed by <code>sta</code>. Even the WDC processor
   needs an alternative for absolute addressing indexed by Y, where it lacks an
   <code>stz</code> encoding.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOp.java">MicroOp</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/MicroOps.java">MicroOps</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/Addr.java">Addr</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/microop/MicroOp.java">MicroOp</a> · <a href="../compiler/src/main/java/kickc/fragment/microop/MicroOps.java">MicroOps</a> · <a href="../compiler/src/main/java/kickc/fragment/microop/Addr.java">Addr</a> · <a href="../compiler/src/test/java/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a></p>
 
   <h3>Keep absolute indexing absolute</h3>
   <p>Suppose the linker places an array at <code>$00d0</code> and X holds
@@ -2406,7 +2412,7 @@ pha</pre></div>
   parsing, binding and final printing. The regression test inspects the final
   instructions after substituting low addresses, where a test of the template alone
   would miss the problem.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/CpuTargetMos6502.java">CpuTargetMos6502</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/microop/CpuTargetMos6502.java">CpuTargetMos6502</a> · <a href="../compiler/src/main/java/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a></p>
 
   <h3>Offer a wide instruction alongside the byte sequence</h3>
   <p>The 45GS02 can add four bytes at once. For <code>m1 = m2 + m1</code> the
@@ -2415,7 +2421,7 @@ pha</pre></div>
   uses A, X, Y and Z together. Protect Z and the solver must find a sequence
   that leaves it alone. The target-specific rule participates in the same choice
   as ordinary byte operations, so callers can impose the same constraints on both.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestNativeWideRules.java">TestNativeWideRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestNativeCpuInstructions.java">TestNativeCpuInstructions</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/WideRules.java">WideRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestNativeWideRules.java">TestNativeWideRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestNativeCpuInstructions.java">TestNativeCpuInstructions</a></p>
 </section>
 
 <section id="scratch">
@@ -2457,7 +2463,7 @@ sta {m1}</pre></div>
   selected CPU renderer with a layout local to this invocation. Both references
   move together. The destination placeholder remains for the fragment instance
   to bind. The test switches the top back to <code>$ff</code> to catch stale state.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/ScratchAllocator.java">ScratchAllocator</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/microop/ScratchLayout.java">ScratchLayout</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentSolutionLowerer.java">AsmFragmentSolutionLowerer</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/microop/ScratchAllocator.java">ScratchAllocator</a> · <a href="../compiler/src/main/java/kickc/fragment/microop/ScratchLayout.java">ScratchLayout</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentSolutionLowerer.java">AsmFragmentSolutionLowerer</a> · <a href="../compiler/src/test/java/kickc/fragment/microop/TestMicroOpResolution.java">TestMicroOpResolution</a></p>
 </section>
 
 <section id="cache">
@@ -2505,10 +2511,10 @@ lda temp            txa</pre>
   <p><code>WideSchedule</code> can defer one store while keeping the read and carry order.
   Existing alias and register protections take precedence. No flag, register value or
   prepared pointer is assumed to survive into the following goal.</p>
-  <p class="refs"><a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/ConsumerRequirement.java">ConsumerRequirement</a>
-  &middot; <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestConsumerCost.java">Cost tests</a>
-  &middot; <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestConsumerRequirements.java">Index and pointer tests</a>
-  &middot; <a href="../src/main/java/dk/camelot64/kickc/asm/AsmProgramStaticRegisterValues.java">Memory facts</a></p>
+  <p class="refs"><a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/ConsumerRequirement.java">ConsumerRequirement</a>
+  &middot; <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestConsumerCost.java">Cost tests</a>
+  &middot; <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestConsumerRequirements.java">Index and pointer tests</a>
+  &middot; <a href="../compiler/src/main/java/kickc/asm/AsmProgramStaticRegisterValues.java">Memory facts</a></p>
 
   <h3 id="phase-results">What changed in compiled programs</h3>
   <p>These measurements compare the first two optimization phases with the compiler
@@ -2573,11 +2579,11 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
       <tr><td>Cycles</td><td>6,149,490</td><td>6,125,844</td><td>23,646</td></tr>
     </tbody>
   </table>
-  <p class="refs"><a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentGlobalAliases.java">Global eligibility</a>
-  &middot; <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentPointerBounds.java">Pointer bounds</a>
-  &middot; <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentCounterFlow.java">Control flow</a>
-  &middot; <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentStorageOrigins.java">Write origins</a>
-  &middot; <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestGlobalStoreAliases.java">Execution tests</a></p>
+  <p class="refs"><a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentGlobalAliases.java">Global eligibility</a>
+  &middot; <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentPointerBounds.java">Pointer bounds</a>
+  &middot; <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentCounterFlow.java">Control flow</a>
+  &middot; <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentStorageOrigins.java">Write origins</a>
+  &middot; <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestGlobalStoreAliases.java">Execution tests</a></p>
 
   <h3>Preserve grouping when changing a constant's width</h3>
   <p>A constant such as 200 fits in an unsigned byte even when the first request
@@ -2598,7 +2604,7 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
   that the first template is still available.</p>
   <p>Only successful generation populates the cache. An incomplete search can be retried.
   Detailed diagnostics bypass the cache so the trace describes an actual search.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstanceSpec.java">AsmFragmentInstanceSpec</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/AsmFragmentInstanceSpec.java">AsmFragmentInstanceSpec</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentTemplateSynthesizer.java">AsmFragmentTemplateSynthesizer</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a></p>
 
   <h3>Consider the surrounding statement</h3>
   <p>The <a href="#swap">byte swap</a> illustrates the value of a spare index
@@ -2612,18 +2618,15 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
   template still reports its actual clobbers so the register allocator can reject
   the conflicting allocation. This retry depends on statement and liveness data.
   A signature-only lookup has neither.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/FragmentRegisterPressure.java">FragmentRegisterPressure</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/AsmFragmentTableGenerator.java">AsmFragmentTableGenerator</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/FragmentRegisterPressure.java">FragmentRegisterPressure</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/AsmFragmentTableGenerator.java">AsmFragmentTableGenerator</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a></p>
 </section>
 
 <section id="abi">
   <h2><span>24 / Encoding and emission</span>Honor the caller's stack and control flow</h2>
   <p>The calling convention defines which bytes a callee will see and where execution
-  resumes. Keep the machine-specific entry and exit sequences in
-  <a href="../src/main/fragment/mos6502-common/">hand-maintained assembly</a>.
-  Two machines sharing a CPU can have different IRQ vectors, ROM handlers and
-  RAM or ROM bank registers. The signature selects the ABI and the CPU features
-  select a compatible frame. Exact machine overrides take precedence.
-  The generator can still compute a callee address and transfer stack objects.</p>
+  resumes. A correct value in A alone says little about either. Dedicated rules
+  match these contracts and send typed operations through the same CPU checks and
+  lowerer used for searched code.</p>
 
   <h3>Push high first so the callee can pull low first</h3>
   <p>Push <code>$a781</code> with the stack pointer at <code>$ff</code>.
@@ -2639,20 +2642,19 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
   <code>tsx → txa → axs #$fd → txs</code> adds three modulo 256 to the stack
   pointer in 5 bytes and 8 cycles. It also uses X. <code>StackAccess.padding</code>
   compares both costs with the configured size or speed objective.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/StackRules.java">StackRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/StackAccess.java">StackAccess</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestStackRules.java">TestStackRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/StackRules.java">StackRules</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/StackAccess.java">StackAccess</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestStackRules.java">TestStackRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentCostSchedules.java">TestFragmentCostSchedules</a></p>
 
   <h3>Make an indirect call return exactly once</h3>
   <p>The original 6502 can jump through a pointer but lacks an equivalent indirect
-  subroutine call. The <a href="../src/main/fragment/mos6502-common/call__deref_pprz1.asm">indirect call fragment</a>
-  calls a helper that jumps to the real destination. Its label and jump carry
-  <code>@outside_flow</code> so the instance places them away from the return path.
-  An indexed procedure table uses the same frame after computing the address.</p>
+  subroutine call. <code>CallingConventionRules.indirectCall</code> calls a small
+  helper that jumps to the real destination. Its label and jump carry
+  <code>OUTSIDE_FLOW</code> so the instance places them away from the return path.</p>
   <pre>Caller       JSR helper  →  helper    JMP (pointer)  →  callee
              resume      ←──────────────────────────────  RTS</pre>
   <p>For a pointer stored at <code>$20ff</code>, the original processor's indirect
   jump would fetch the high byte from <code>$2000</code> instead of <code>$2100</code>.
-  The <a href="../src/main/fragment/mos6502-common/call__deref_pprm1.asm">main-memory call fragment</a>
-  copies the pointer into a two-byte scratch slot before the jump and preserves A around the copy.</p>
+  The rule copies a main-memory pointer into a two-byte scratch slot before the
+  jump and preserves A around the copy.</p>
 
   <h3>Choose storage that survives a call</h3>
   <p>For a close CX16 bank switch using the phi convention, A can hold an argument
@@ -2664,10 +2666,10 @@ sta (conio_line_color),y       sta (conio_line_color),y</pre>
   <h3>Preserve hidden dependencies in an interrupt frame</h3>
   <p>An interrupt handler may only modify X. On the MOS 6502, saving X still
   borrows A through <code>txa</code>. Removing the A save would corrupt the interrupted
-  program. The assembly fragments tag the A save and restore so they remain when needed,
+  program. The frame rules tag the A save and restore so they remain when needed,
   even after unused register saves are pruned. The execution test simulates the
   hardware frame and checks registers, status and stack pointer after <code>RTI</code>.</p>
-  <p class="refs">Implementation · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/CallingConventionRules.java">CallingConventionRules</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestCallingConventionRules.java">TestCallingConventionRules</a></p>
+  <p class="refs">Implementation · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/CallingConventionRules.java">CallingConventionRules</a> · <a href="../compiler/src/main/java/kickc/fragment/AsmFragmentInstance.java">AsmFragmentInstance</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestCallingConventionRules.java">TestCallingConventionRules</a></p>
 </section>
 
 <section id="diagnose">
@@ -2719,7 +2721,7 @@ so isolate the run and restore the previous stream. A normal cache hit can leave
   addressing mode, a reused scratch slot or a wrong label can change behavior after selection.
   Compare machine state on a failing input before comparing instruction text.</li>
 </ol>
-<p class="refs">Diagnostics · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentAStarSolver.java">FragmentAStarSolver</a> · <a href="../src/main/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentEdge.java">FragmentEdge</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/MissingFragmentAnalysis.java">MissingFragmentAnalysis</a></p>
+<p class="refs">Diagnostics · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentAStarSolver.java">FragmentAStarSolver</a> · <a href="../compiler/src/main/java/kickc/fragment/synthesis/graph/FragmentEdge.java">FragmentEdge</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestFragmentGenerationCache.java">TestFragmentGenerationCache</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/MissingFragmentAnalysis.java">MissingFragmentAnalysis</a></p>
 </section>
 
 <section id="extend">
@@ -2757,7 +2759,7 @@ it leaves. At execution level, verify the answer and protected resources indepen
 An assertion on the exact text is useful when the instruction or encoding itself is the requirement.
 For the swap, checking the position of the stores and absence of pushes permits another equally
 good register choice.</p>
-<p class="refs">Examples to adapt · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideHighInput.java">TestWideHighInput</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestWideSchedule.java">TestWideSchedule</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestWideIndexRules.java">TestWideIndexRules</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestSubtermCostEstimator.java">TestSubtermCostEstimator</a></p>
+<p class="refs">Examples to adapt · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideHighInput.java">TestWideHighInput</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestWideSchedule.java">TestWideSchedule</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/TestWideIndexRules.java">TestWideIndexRules</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/graph/TestSubtermCostEstimator.java">TestSubtermCostEstimator</a></p>
 
 <h3>Verify at three levels</h3>
 <ol>
@@ -2770,13 +2772,13 @@ good register choice.</p>
   Keep generated failures, rejected fixtures, reference failures and textual differences separate.
   A shorter fragment that clobbers a live register can increase the surrounding program's cost.</li>
 </ol>
-<pre>mvn "-Dtest=TestWideSchedule,TestWideAccess,TestFragmentAddresses,TestWideHighInput,TestWideIndexRules" test</pre>
+<pre>mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=TestWideSchedule,TestWideAccess,TestFragmentAddresses,TestWideHighInput,TestWideIndexRules" test</pre>
 <p>The MOS 6502 verifier measures cycles over executed samples. Extended CPU checks cover a subset of
 instructions and use timing metadata. The tests cannot establish equivalence for all inputs, arbitrary
 memory-mapped devices, interrupts at every instruction or unmodelled firmware behavior.
-The <a href="../src/test/resources/fragment/synthesis/README.md">semantic corpus instructions</a>
+The <a href="../compiler/src/test/resources/fragment/synthesis/README.md">semantic corpus instructions</a>
 describe classpaths, manifests, exclusions and how to run a new list of signatures.</p>
-<p class="refs">Evidence · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/SignatureInputs.java">SignatureInputs</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/SignatureArithmetic.java">SignatureArithmetic</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/Mos6502CorpusVerifier.java">Mos6502CorpusVerifier</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/synthesis/ExtendedFragmentCpu.java">ExtendedFragmentCpu</a> · <a href="../src/test/java/dk/camelot64/kickc/fragment/TestHandCodedCorpusReproduction.java">TestHandCodedCorpusReproduction</a></p>
+<p class="refs">Evidence · <a href="../compiler/src/test/java/kickc/fragment/synthesis/SignatureInputs.java">SignatureInputs</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/SignatureArithmetic.java">SignatureArithmetic</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/Mos6502CorpusVerifier.java">Mos6502CorpusVerifier</a> · <a href="../compiler/src/test/java/kickc/fragment/synthesis/ExtendedFragmentCpu.java">ExtendedFragmentCpu</a> · <a href="../compiler/src/test/java/kickc/fragment/TestHandCodedCorpusReproduction.java">TestHandCodedCorpusReproduction</a></p>
 </section>
 
 <footer id="evidence">

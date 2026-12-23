@@ -257,7 +257,7 @@ Rules 1–4 govern synthesized operations. Rule 5 defines which operations the t
    determine those choices. Keep entry and exit code, register saves and
    restores, and all code before and after the call together with the
    corresponding ABI. Maintain separate near, close and far frames for each
-   supported convention and bank area in `src/main/fragment/`. Target and CPU
+   supported convention and bank area in `compiler/src/main/fragment/`. Target and CPU
    overrides take precedence. An unknown handler or unsupported call must
    fail compilation. Never guess a ROM address or substitute a near call.
 
@@ -269,7 +269,7 @@ Rules 1–4 govern synthesized operations. Rule 5 defines which operations the t
    both sides of each frame, including register preservation and stack balance.
 
    Maven packages the default frames from the CPU feature directories in the
-   compiler JAR. Run `mvn process-resources` after editing assembly when using
+   compiler JAR. Run `mvn -pl :KickC-Compiler -am process-resources` after editing assembly when using
    an existing classes directory. A release can select a local frame without
    rebuilding by listing it in `overrides.txt` under the fragment root. Each
    row names the platform, CPU and either `feature/signature.asm` or
@@ -923,7 +923,7 @@ The [fragment coverage audit](fragment-coverage.md) describes the storage
 combinations, the strict C regressions and the limits of generation checks.
 
 `TestHandCodedCorpusReproduction` writes a summary and individual case
-reports under `src/test/.target`. The text reports include the signature,
+reports under `compiler/src/test/.target`. The text reports include the signature,
 generated assembly, search statistics and the edges considered and chosen
 when available.
 

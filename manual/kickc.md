@@ -2483,7 +2483,7 @@ to be fully optimized when used within your library assembler code!
 The test folder structure of KickC provides some good examples how libraries are defined and used.
 Learn by example and doing, it is the fastest way to learn how libraries work and its use cases.
 
-The folder structure can be found here: `kickc/src/test/kc/library`.
+The folder structure can be found here: `compiler/src/test/kc/library`.
 Use the examples, examine the source code and try it out.
 
 I've tried to keep the target platforms generic, like the Commodore 64 or the PET8032.

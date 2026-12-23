@@ -25,7 +25,7 @@ Scroll to pan, use the minus and plus buttons to zoom, and select the percentage
 
 ## Solve a signature interactively
 
-From the repository root with Java 17 and Maven, run the following in PowerShell.
+From the repository root with JDK 25 or newer and Maven, run the following in PowerShell.
 
 ```powershell
 .\design\serve.ps1
@@ -40,12 +40,12 @@ assembly template. **Guided example** brings back the annotated copy from Y to X
 Stop the server with Ctrl+C. The script runs the guide tests and uses their Java classpath.
 Use `-NoBuild` to reuse compiled classes after a successful build, or `-Port 8766` if
 the default port is busy. In an IDE, run
-[`FragmentDesignServer.main`](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentDesignServer.java)
-with the test classpath and the repository root as the working directory.
+[`FragmentDesignServer.main`](../compiler/src/test/java/kickc/fragment/synthesis/graph/FragmentDesignServer.java)
+with the compiler test classpath and `compiler/` as the working directory.
 
 The server listens only on 127.0.0.1. It serves the generated HTML and accepts JSON at
 `POST /solve`. Open the file directly for links to local Java source files.
-The [parser](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentDesignParser.java)
+The [parser](../compiler/src/test/java/kickc/fragment/synthesis/graph/FragmentDesignParser.java)
 requires one complete signature. The generator builds the goal using default address
 information, then the recorder solves that goal under the selected objective. A signature
 alone lacks the caller's known addresses, live values and platform overrides. Dedicated
@@ -64,8 +64,8 @@ rendered content changes. With the `CI` environment variable set, it checks the 
 and fails on differences. Use either command from the repository root to choose explicitly.
 
 ```sh
-mvn "-Dtest=TestFragmentDesign" "-Dkickc.design=update" "-Djacoco.skip=true" test
-mvn "-Dtest=TestFragmentDesign" "-Dkickc.design=check" "-Djacoco.skip=true" test
+mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=TestFragmentDesign" "-Dkickc.design=update" "-Djacoco.skip=true" test
+mvn -pl :KickC-Compiler -am "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=TestFragmentDesign" "-Dkickc.design=check" "-Djacoco.skip=true" test
 ```
 
 These focused commands skip the project coverage report. The regular test suite keeps its
@@ -90,16 +90,16 @@ test classes skip this step. No Java installation is needed to read the generate
   its placeholder inside a table body and grouping the corresponding notes under that key.
 * Timing measurements from past experiments and worked examples remain authored evidence.
   Re-run the relevant experiment before updating a measured result.
-* [FragmentWalkthrough](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentWalkthrough.java)
+* [FragmentWalkthrough](../compiler/src/test/java/kickc/fragment/synthesis/graph/FragmentWalkthrough.java)
   parses the signature and obtains its goal through normal table dispatch. It records two
   size-first solves with a per-solve observer and lowers both solutions. The open queue is
   reconstructed with the solver's comparator and checked against each poll. The page embeds
   the decisions, costs and assembly as JSON. If the example changes, review the explanations
   in the template alongside the regenerated trace.
 
-The [generator](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/FragmentDesign.java)
-uses compiled types, producer metadata, [parser and binder probes](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/SignatureReference.java)
-and [CPU tables](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/InstructionReference.java).
-The [test](../src/test/java/dk/camelot64/kickc/fragment/synthesis/graph/TestFragmentDesign.java)
+The [generator](../compiler/src/test/java/kickc/fragment/synthesis/graph/FragmentDesign.java)
+uses compiled types, producer metadata, [parser and binder probes](../compiler/src/test/java/kickc/fragment/synthesis/graph/SignatureReference.java)
+and [CPU tables](../compiler/src/test/java/kickc/fragment/synthesis/graph/InstructionReference.java).
+The [test](../compiler/src/test/java/kickc/fragment/synthesis/graph/TestFragmentDesign.java)
 checks local links and freshness. A change to the meaning of an existing form can still require
 a human review of its prose.

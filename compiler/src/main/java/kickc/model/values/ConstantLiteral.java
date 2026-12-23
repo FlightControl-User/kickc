@@ -1,0 +1,14 @@
+package kickc.model.values;
+
+import kickc.model.symbols.ProgramScope;
+
+/** A literal constant value */
+public interface ConstantLiteral<T> extends ConstantValue {
+
+   T getValue();
+
+   @Override
+   default ConstantLiteral calculateLiteral(ProgramScope scope) {
+      return this;
+   }
+}

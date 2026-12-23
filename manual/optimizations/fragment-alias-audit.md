@@ -88,7 +88,7 @@ The sum of their maximum assembled sizes fell from 4,650 to 4,352 bytes.
 The emulator ran 44,256 standard inputs and 25,344 additional alias inputs without a failure.
 These are fragment measurements. A program's savings depend on which templates it uses.
 
-[TestWordBoundaries](../../src/test/java/dk/camelot64/kickc/fragment/synthesis/TestWordBoundaries.java)
+[TestWordBoundaries](../../compiler/src/test/java/kickc/fragment/synthesis/TestWordBoundaries.java)
 checks the four handwritten changes against the same evaluator as generated code.
 The indexed subtraction writes each byte directly. Both right shifts by eight read the
 source high byte before clearing the destination high byte. The indexed pointer assignment
@@ -96,13 +96,13 @@ copies the pointer value and preserves the destination address in scratch.
 
 ## Reproducing the original measurements
 
-Build the Java 17 test classes and put them, the compiler classes and test dependencies on the classpath. Run from the repository root with a strict reproduction archive that includes both assembly sections. The commands assume the Maven test dependency classpath is saved in `target/test.classpath.txt`. They use the original run and an output path under `target`. The two snapshot commands deliberately preserve the original defects. The alias snapshot reports a failing exit code after writing its CSV.
+Build the [compiler test classpath](../../compiler/src/test/resources/fragment/synthesis/README.md#running-the-checks) with JDK 25 or newer. Run the following in `compiler/` with a strict reproduction archive that includes both assembly sections and the Maven test dependency classpath in `target/test.classpath.txt`. They use the original run and an output path under `target`. The two snapshot commands deliberately preserve the original defects. The alias snapshot reports a failing exit code after writing its CSV.
 
 ```powershell
 $archive = 'src/test/.target/20261221-205539'
 $output = 'target/fragment-verification/alias-audit'
 $cp = 'target/test-classes;target/classes;' + (Get-Content 'target/test.classpath.txt' -Raw).Trim()
-$pkg = 'dk.camelot64.kickc.fragment.synthesis'
+$pkg = 'kickc.fragment.synthesis'
 java -cp $cp "$pkg.Mos6502MismatchAudit" snapshot $archive "$output/snapshot"
 java -cp $cp "$pkg.Mos6502MismatchAudit" snapshot-alias $archive "$output/snapshot-alias"
 java -cp $cp "$pkg.Mos6502MismatchAudit" current $archive "$output/current"

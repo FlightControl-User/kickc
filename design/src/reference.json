@@ -30,6 +30,7 @@
   "unary": {
     "inc,dec": ["<code>_inc_pvom2</code>","Add or subtract one. The assignment destination decides whether this updates the source in place."],
     "neg,bnot": ["<code>_bnot_vbuaa</code>","Negation computes zero minus the value. Bitwise complement inverts every bit. For an eight-bit input of $05 the results are $FB and $FA respectively."],
+    "bool,not": ["<code>_bool_vdum1</code><br><code>_not_vwuz2</code>","Test the entire value. A Boolean cast returns 1 for a nonzero input. Logical negation returns 1 for zero. For $0100 the results are 1 and 0 respectively."],
     "addr": ["<code>_addr__deref_pvoc1</code>","Take the address of the referenced object. The builder recognizes the address of a simple dereference and can reuse the pointer value."],
     "byte,sbyte,word,sword,dword,sdword,ptr": ["<code>_sword_vbsaa</code>","Cast to the named type. Here a signed byte $80 widens to $FF80. An unsigned source $80 widens to $0080. A pointer cast uses a two-byte width."],
     "byte0,byte1,byte2,byte3,word0,word1": ["<code>_byte2_vdum1</code>","Extract a field. For $12345678, byte0 is $78, byte1 is $56, byte2 is $34 and byte3 is $12. Word 0 is $5678 and word 1 is $1234."]
@@ -211,6 +212,7 @@
     "CompareResult": ["A relation with two operands and signedness. The same bytes $FF and $01 compare differently under signed and unsigned ordering."],
     "BranchTaken": ["Records the requested conditional transfer. Whether the jump occurs at run time still depends on the inputs."],
     "StoredIndexed": ["An effect. A particular value has been stored through the specified base and index."],
+    "StackTransfer": ["A push, pull, frame load or frame store. The field describes a scalar or struct. A frame load or store also specifies a byte offset."],
     "FilledMemory": ["A zero-filled range described by destination pointer, offset and count."],
     "CopiedMemory": ["A transferred range. Source and destination each retain their own pointer and offset, with one shared byte count."]
   },
@@ -218,6 +220,7 @@
     "Binding": ["The named location <code>m1</code>. Its current contents can change while the initial input value keeps its identity."],
     "BindingOff": ["A particular byte such as <code>m1+1</code> of a wider binding."],
     "Indirect": ["A logical indexed destination plus byte offset, such as the high byte of a word at a computed address. Changing the temporary used to reach it leaves this key unchanged."],
+    "StackFrame": ["The <code>stack</code> key records a completed <code>StackTransfer</code>, including its effect on the stack pointer."],
     "Scratch": ["The temporary storage identified by a scratch slot, such as the byte used to save X."],
     "ScratchOff": ["One byte at an offset within a temporary. Offset 1 can name the high byte of a saved pointer."],
     "ScratchPtr": ["The pointer value assembled in a scratch slot of at least two bytes. It can supply a base for an indirect read."],
@@ -295,11 +298,13 @@
     "wide.compare": ["WideCompareRules","Compare wide operands, accounting for width, sign and the required branch or Boolean result."],
     "wide.compare.zero": ["WideCompareRules","Exploit a known zero operand to test only the facts needed for the comparison."],
     "wide.compare.promoted": ["WideCompareRules","Compare operands of different widths by using known extension bytes to settle some outcomes."],
+    "wide.compare.boolean": ["CompareRules","Write 0 or 1 to the requested register or memory binding. For <code>vboaa=vdum1_eq_vduz2</code>, A receives 1 only if all four byte pairs match."],
     "wide.q.copy": ["WideRules","Offer a four-byte transfer through Q on 45GS02."],
     "wide.q.alu": ["WideRules","Use Q for four-byte arithmetic or bitwise logic. Check all affected registers."],
     "wide.q.inc-dec": ["WideRules","Offer native four-byte increment or decrement operations."],
     "wide.q.shift": ["WideRules","Offer native four-byte shift or rotate operations."],
     "wide.q.compare": ["WideRules","Use a native Q comparison when its flags implement the requested test."],
+    "stack.transfer": ["StackAccess","Push or pull a field, or access it in the current frame. An indexed access skips the next free byte and the two return address bytes before applying the field offset."],
     "memory.copy": ["IndirectMemoryRules","Implement a range copy from the source to the destination with the requested offsets and count."],
     "memory.fill": ["IndirectMemoryRules","Fill the requested range with zero, preserving any pointer or counter that will still be needed."]
   },

@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Runtime-RT" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="kickc.runtime.Mos6502Runner" />
+    <module name="KickC-Runtime-Core" />
+    <option name="PROGRAM_PARAMETERS" value="--show-screen &quot;$FilePrompt$&quot;" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

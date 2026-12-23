@@ -5,6 +5,6 @@ test:
 clean:
 	mvn clean
 doxygen:
-	mkdir -p target
-	doxygen src/main/doxygen/doxygen.conf
+	mkdir -p compiler/target/doxygen
+	cd compiler && doxygen src/main/doxygen/doxygen.conf
 
