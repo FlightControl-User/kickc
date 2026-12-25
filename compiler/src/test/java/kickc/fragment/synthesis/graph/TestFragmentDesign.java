@@ -49,7 +49,11 @@ class TestFragmentDesign {
         var free = example.getJsonObject("free");
         var protectedA = example.getJsonObject("protected");
         checkSearch(free, "tya\ntax", 2, 4);
-        checkSearch(protectedA, "sty $ff\nldx $ff", 4, 6);
+        checkSearch(protectedA, "sty {s1}\nldx {s1}", 4, 6);
+        assertTrue(protectedA.getJsonArray("events").getValuesAs(JsonObject.class).stream()
+                .filter(e -> e.containsKey("edge")).map(e -> e.getJsonObject("edge"))
+                .anyMatch(edge -> edge.getString("rule").equals("register.scratch")
+                        && edge.getString("asm").equalsIgnoreCase(protectedA.getString("assembly"))));
         var entries = free.getJsonArray("entries");
         var events = free.getJsonArray("events").getValuesAs(JsonObject.class);
         var firstGoal = events.stream().filter(e -> e.getString("action").equals("QUEUE")

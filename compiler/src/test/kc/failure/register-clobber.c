@@ -1,3 +1,4 @@
+#pragma target(rt)
 void main() {
     byte* SCREEN  = (byte*)$400;
     for( register(X) byte x: 0..100 ) {

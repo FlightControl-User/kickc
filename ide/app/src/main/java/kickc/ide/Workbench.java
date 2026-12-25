@@ -4,8 +4,10 @@ import kickc.ide.compiler.KickCCompiler;
 import kickc.ide.compiler.MachineFile;
 import kickc.ide.machine.MachineProperties;
 import kickc.ide.language.KickCLanguage.Document;
+import kickc.ide.language.KickCLanguage.Kind;
 import kickc.ide.language.KickCLanguage.Symbol;
 import kickc.ide.ui.Docking;
+import kickc.ide.ui.ToolRow;
 import kickc.ide.ui.Ui;
 
 import javax.swing.*;
@@ -40,7 +42,12 @@ final class Workbench extends JPanel {
    private final Action saveAll = Ui.action("Save all", "ctrl shift S", () -> save(true));
    private final Action close = Ui.action("Close tab", "ctrl W", () -> closeTab());
    private final Action build = Ui.action("Build", "ctrl B", () -> build(false));
+   private final Action useEntryTarget = Ui.action("Use entry target", null, () -> changeTarget(""));
    private final Action properties = Ui.action("Machine properties…", "ctrl alt M", this::machineProperties);
+   private final Action configureDebug = Ui.action("Debug configuration…", null, () -> {
+      target.configureDebug();
+      update();
+   });
    private final Action debug = Ui.action("Debug", "F5", () -> build(true));
    private final Action cancel = Ui.action("Cancel build", "shift F5", this::cancel);
    private final Editors editors = new Editors(create, open, this::active, this::error);
@@ -62,14 +69,19 @@ final class Workbench extends JPanel {
       docks.addView("Build", Docking.Slot.INSPECT, output);
       menus();
       entry.setName("Entry file");
-      entry.addActionListener(e -> update());
-      target.addActionListener(e -> changeTarget());
+      entry.addActionListener(e -> {
+         followEntryTarget();
+         update();
+      });
+      target.addActionListener(e -> changeTarget(target.id()));
       add(toolbar(), BorderLayout.NORTH);
       add(docks);
       JPanel footer = new JPanel(new BorderLayout(16, 0));
       footer.setBorder(new EmptyBorder(6, 12, 6, 12));
-      state.setFont(FONT.deriveFont(Font.BOLD, 12f));
-      position.setFont(MONO.deriveFont(12f));
+      Ui.onChange(footer, () -> {
+         state.setFont(FONT.deriveFont(Font.BOLD));
+         position.setFont(FONT);
+      });
       footer.add(state, BorderLayout.WEST);
       footer.add(status);
       footer.add(position, BorderLayout.EAST);
@@ -102,25 +114,41 @@ final class Workbench extends JPanel {
       edit.add(command("Quick information", "ctrl Q", e -> e.getActionMap().get("ctrl Q").actionPerformed(null)));
       edit.add(command("Go to definition", "F12", e -> e.symbol().ifPresent(this::definition)));
       JMenu run = menu.add(new JMenu("Build"));
+      run.add(useEntryTarget);
       run.add(properties);
+      run.add(configureDebug);
       run.addSeparator();
       run.add(build);
       run.add(debug);
       run.add(cancel);
+      var firmware = KickCIQ.FIRMWARE.stream().filter(model -> Debugger.supports(model.id())).toList();
+      if(!firmware.isEmpty()) run.addSeparator();
+      for(var model : firmware) {
+         run.add(Ui.action("Debug " + model.label() + "…", null, () -> debugMachine(model.id(), null)));
+      }
       menu.add(docks.menu());
       JMenu view = menu.add(new JMenu("View"));
-      view.add(Ui.action("Dark", null, () -> Ui.light(false)));
-      view.add(Ui.action("Light", null, () -> Ui.light(true)));
+      Ui.addAppearanceItems(view, this);
       menu.add(new JMenu("Help")).add(Ui.action("Using KickC-IQ", "F1", () ->
             JOptionPane.showMessageDialog(this, """
                   New project lists machines from KickC .tgt files. The toolbar saves your target for this project.
                   Ctrl+Alt+M edits machine properties for the current project.
                   Double-click a project file to open it. Choose the .c entry file in the toolbar.
                   Ctrl+Space completes code. Hover or press Ctrl+Q for information. F12 opens a declaration.
+                  Right-click #include or #import and choose Open include file, or press F12.
                   Ctrl+B saves all tabs and builds. Double-click a problem to jump to its source.
-                  F5 builds and opens KickC-Debug for RT, RTX or C64. C64 requires ROMs.
+                  F5 builds and starts the runtime or emulator selected in Build → Debug configuration.
                   Drag view tabs to rearrange them. Reopen hidden views from Window.
                   """, KickCIQ.PRODUCT, JOptionPane.PLAIN_MESSAGE)));
+   }
+
+   void debugMachine(String id, Path program) {
+      try {
+         if(program == null) Debugger.boot(id);
+         else Debugger.open(program, id);
+      } catch(IOException ex) {
+         error(ex.getMessage());
+      }
    }
 
    private Action command(String name, String key, Consumer<Editor> task) {
@@ -131,19 +159,19 @@ final class Workbench extends JPanel {
    }
 
    private JPanel toolbar() {
-      JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 6));
+      JPanel bar = new ToolRow(4, 6);
       JLabel brand = label(KickCIQ.PRODUCT, TEXT);
       brand.setIcon(new ImageIcon(mark().getScaledInstance(26, 26, Image.SCALE_SMOOTH)));
-      brand.setFont(FONT.deriveFont(Font.BOLD, 19f));
+      Ui.onChange(brand, () -> brand.setFont(FONT.deriveFont(Font.BOLD, FONT.getSize2D() + 6)));
       brand.setBorder(new EmptyBorder(0, 7, 0, 10));
       bar.add(brand);
       bar.add(button(open));
       bar.add(button(save));
       bar.add(label("   Entry ", DIM));
-      entry.setPreferredSize(new Dimension(164, 28));
+      entry.setPrototypeDisplayValue(Path.of("src", "main-program.c"));
       bar.add(entry);
       bar.add(label("   Target ", DIM));
-      target.setPreferredSize(new Dimension(152, 28));
+      target.setPrototypeDisplayValue("atari2600-cartridge");
       bar.add(target);
       JButton configure = button(properties);
       configure.setText("");
@@ -171,12 +199,15 @@ final class Workbench extends JPanel {
    }
 
    private JScrollPane outline() {
-      outline.setFont(MONO.deriveFont(13f));
+      outline.setName("Outline");
+      Ui.onChange(outline, () -> outline.setFont(FONT));
       outline.setBackground(BG);
       outline.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
       outline.setCellRenderer((list, symbol, i, selected, focused) -> {
-         JLabel row = label(symbol.name() + "   " + symbol.line(), switch(symbol.kind()) {
+         String name = symbol.kind() == Kind.FUNCTION ? symbol.name() + "()" : symbol.name();
+         JLabel row = label(name + "   " + symbol.line(), switch(symbol.kind()) {
             case FUNCTION -> GOLD;
+            case DIRECTIVE -> PURPLE;
             case TYPE -> BLUE;
             default -> MINT;
          });
@@ -201,7 +232,9 @@ final class Workbench extends JPanel {
       Document next = tab == null ? null : tab.snapshot();
       if(outlined != next) {
          outlined = next;
-         outline.setListData(next == null ? new Symbol[0] : next.symbols().toArray(Symbol[]::new));
+         outline.setListData(next == null ? new Symbol[0] : next.outline().toArray(Symbol[]::new));
+         if(next != null && project != null && entry.getSelectedItem() instanceof Path file
+               && next.path().equals(project.root().resolve(file))) followEntryTarget();
       }
       if(tab == null) position.setText("");
       else {
@@ -226,22 +259,44 @@ final class Workbench extends JPanel {
       entry.setEnabled(ready);
       entry.setToolTipText(entry.getSelectedItem() == null ? "Choose a .c file" : entry.getSelectedItem().toString());
       target.setEnabled(ready);
+      useEntryTarget.setEnabled(ready && project.overrideTarget());
       properties.setEnabled(ready && target.available());
+      configureDebug.setEnabled(properties.isEnabled());
       build.setEnabled(ready && entry.getSelectedItem() != null && target.available());
       debug.setEnabled(build.isEnabled() && target.canDebug());
       cancel.setEnabled(output.busy());
    }
 
-   private void changeTarget() {
-      if(project == null || scan != null || project.target().equals(target.id())) return;
+   private String entryTarget() {
+      if(!project.overrideTarget() && entry.getSelectedItem() instanceof Path file) {
+         try {
+            return editors.document(project.root().resolve(file)).target().orElse(Project.DEFAULT_TARGET);
+         } catch(IOException ex) {
+            status.setText(ex.getMessage());
+         }
+      }
+      return project.target();
+   }
+
+   private void followEntryTarget() {
+      if(project == null || scan != null || output.busy() || project.overrideTarget()) return;
+      String name = entryTarget();
+      if(!name.equals(target.id())) {
+         target.select(name);
+         machineChanged();
+      }
+   }
+
+   private void changeTarget(String name) {
+      if(project == null || scan != null || project.savedTarget().equals(name)) return;
       try {
-         project = project.withTarget(target.id());
-         target.describe();
+         project = project.withTarget(name);
+         target.select(entryTarget());
          machineChanged();
          Editor settings = editors.find(project.root().resolve(Project.SETTINGS));
          if(settings != null) settings.reload();
       } catch(IOException ex) {
-         target.getModel().setSelectedItem(project.target());
+         target.select(entryTarget());
          error("Could not save the project target. " + ex.getMessage());
       }
    }
@@ -257,7 +312,7 @@ final class Workbench extends JPanel {
    private void machineProperties() {
       try {
          Path root = project.root();
-         var file = MachineFile.load(root, compiler.targetDirectory(), project.target());
+         var file = MachineFile.load(root, compiler.targetDirectory(), target.id());
          Editor tab = editors.find(file.destination());
          if(tab != null && tab.dirty()) {
             error("Save or close the edited " + file.destination().getFileName() + " before changing machine properties.");
@@ -349,7 +404,6 @@ final class Workbench extends JPanel {
                   if(requested == null) selected = null;
                }
                project = next;
-               target.load(machines, project.target());
                tree.showProject(next);
                entry.setModel(new DefaultComboBoxModel<>(next.entries().toArray(Path[]::new)));
                if(next.entries().contains(selected)) entry.setSelectedItem(selected);
@@ -357,10 +411,12 @@ final class Workbench extends JPanel {
                   if(requested != null) edit(requested);
                   else if(entry.getSelectedItem() instanceof Path file) edit(root.resolve(file));
                }
+               target.load(machines, entryTarget());
                if(index != null) index.cancel(true);
                status.setText(root + "   ·   Indexing…");
                index = new ProjectIndex(project, compiler.includeDirectory(), files -> {
                   editors.indexed(files);
+                  followEntryTarget();
                   status.setText(target.available() ? root + "   ·   " + files.size() + " files indexed" : target.getToolTipText());
                }, status::setText);
                index.execute();
@@ -386,7 +442,8 @@ final class Workbench extends JPanel {
    private void navigate(Path path, int line, int column) {
       try {
          docks.showView("Source");
-         Editor editor = editors.open(path);
+         Editor editor = editors.open(path, literal ->
+               compiler.resolveInclude(project.root(), (Path)entry.getSelectedItem(), path, literal), this::definition);
          editor.setEditable(path.startsWith(project.root()) && !path.equals(project.root().resolve(Project.SETTINGS)));
          if(line > 0) editor.jump(line, column);
          active(editor);
@@ -404,15 +461,21 @@ final class Workbench extends JPanel {
    }
 
    private void save(boolean all) { editors.save(all); }
-   private void closeTab() { editors.close(false); }
+   private void closeTab() {
+      editors.close(false);
+      followEntryTarget();
+   }
    private void cancel() { output.cancel(); }
 
    private void build(boolean launch) {
-      if(!(launch ? debug : build).isEnabled() || !editors.save(true)) return;
+      if(!editors.save(true)) return;
+      followEntryTarget();
+      if(!(launch ? debug : build).isEnabled()) return;
       docks.showView("Build");
       state.setText("BUILDING");
       state.setForeground(GOLD);
-      output.build(compiler, project.root(), (Path)entry.getSelectedItem(), project.target(), launch);
+      output.build(compiler, project.root(), (Path)entry.getSelectedItem(), target.id(),
+            launch ? target.configuration() : null, project.overrideTarget());
       update();
    }
 

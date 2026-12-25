@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Report the missing KickAssembler import even when the program also requires a long branch.
 
 __export char PROBLEM[1] = kickasm {{

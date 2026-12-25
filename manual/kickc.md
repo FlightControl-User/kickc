@@ -95,6 +95,7 @@ The KickC-compiler includes all necessary linker and header files to makes it ea
 following 6502-based platforms out-of-the-box:
 
 - Commodore VIC 20
+- [Commodore CBM-II](cbm-kernal.md#cbm-ii) 510, 610, 620, 710 and 720
 - Commodore 64
 - Commodore Plus/4 ( also usable for Commodore 16 and Commodore 116)
 - Atari 2600
@@ -2342,7 +2343,13 @@ byte. This means that {c1} is effectively an address in main memory.
 vwuz1_gt_vbsc1_then_la1, for example, means [if] variable word unsigned zero-page value {z1} is greater than variable
 byte signed constant {c1}, then [goto] label {la1}.
 
-Fragments can use $ff as temporary storage (and $fe if 2 addresses are needed).
+Declare temporary zero-page storage on the first line of a handwritten fragment.
+For example, `// @scratch 2 1` requests a consecutive pair `{s1}`, `{s1}+1` for a
+pointer and a separate byte `{s2}`. Use `({s1}),y` to read through that pointer.
+The compiler binds each slot at the statement that uses the fragment. It can reuse
+a dead local or allocate relocatable storage for that execution context. No fixed
+addresses are reserved for scratch. Use `#pragma zp_reserve(...)` for zero-page
+addresses that must remain private to platform code or inline assembly.
 
 Use `-fragment` to see the selected assembly. This example loads a byte from the table at
 `{c1}` using the index in `{z2}` and stores it in `{z1}`.

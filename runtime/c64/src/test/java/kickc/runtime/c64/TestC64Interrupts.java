@@ -1,5 +1,6 @@
 package kickc.runtime.c64;
 
+import kickc.ic.C64VicII;
 import org.junit.jupiter.api.Test;
 
 import static kickc.runtime.InProcess6502Runtime.StopReason.CYCLE_BUDGET;
@@ -26,6 +27,9 @@ class TestC64Interrupts {
    private void runTo(long cycles) {
       var result = machine.runUntilStopOrCycles(10000, cycles);
       assertEquals(CYCLE_BUDGET, result.stopReason(), result::toString);
+      assertEquals(cycles, machine.getCycles());
+      // Inspect a settled PC and patch code only after the current instruction.
+      if(!machine.atInstructionBoundary()) machine.step();
    }
 
    private void oneShotTimerA(int cia) {
@@ -99,9 +103,10 @@ class TestC64Interrupts {
       long start = machine.getCycles();
       for(int i = 0; i < 6300; i++)
          machine.step(); // Each JMP consumes three CPU cycles
-      int elapsed = 6300 * 3 + 25 * 40;
+      // BA holds the all-read JMP stream from cycle 12. AEC takes over for cycles 15–54.
+      int elapsed = 6300 * 3 + 25 * 43;
       assertEquals(start + elapsed, machine.getCycles());
       assertEquals(1, machine.vic().frames());
-      assertEquals(0xffff - elapsed, machine.read(0xdc04) | machine.read(0xdc05) << 8);
+      assertEquals(0xffff - (elapsed - 3), machine.read(0xdc04) | machine.read(0xdc05) << 8);
    }
 }

@@ -52,7 +52,7 @@ record FragmentOverrides(Map<String, Entry> entries) {
                 // ROM handlers may already have saved the entire frame.
                 if (body.isBlank() && !(signature.startsWith("isr_") && signature.endsWith("_entry")))
                     throw new IOException("Empty override " + path);
-                AsmFragmentTemplate template = new AsmFragmentTemplate(signature, body, cpu);
+                AsmFragmentTemplate template = FragmentAssembly.template(signature, body, cpu);
                 template.getClobber(); // Validate the selected file against this target before use.
                 entries.put(signature, new Entry(path, template));
             }

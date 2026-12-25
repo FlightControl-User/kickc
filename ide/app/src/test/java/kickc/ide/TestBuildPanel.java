@@ -22,6 +22,20 @@ class TestBuildPanel {
    private record Completion(boolean success, boolean onEdt) {}
 
    @Test
+   void externalEmulatorEnablesLaunchWithoutAnInstalledRuntime() {
+      var compiler = new KickCCompiler();
+      var nes = compiler.targets(null).get("nes");
+      var emulator = new DebugConfiguration(nes.emulator(), nes.extension());
+      assertFalse(new DebugConfiguration("", nes.extension()).canLaunch("nes"));
+      assertTrue(emulator.canLaunch("nes"));
+      assertTrue(emulator.external());
+      assertEquals(project.resolve("build/game.nes"),
+            compiler.program(project, Path.of("game.c"), emulator.extension()));
+      assertTrue(new DebugConfiguration("", "prg").canLaunch("c64"));
+      assertFalse(new DebugConfiguration("", "bin").canLaunch("c64"));
+   }
+
+   @Test
    void rawBinaryNamedPrgBuildsButCannotLaunch() throws Exception {
       var compiler = new KickCCompiler();
       var finished = new LinkedBlockingQueue<Boolean>();
@@ -31,7 +45,7 @@ class TestBuildPanel {
 
       SwingUtilities.invokeAndWait(() -> {
          panel = new BuildPanel(problem -> {}, finished::add);
-         panel.build(compiler, project, source, "rt", true);
+         panel.build(compiler, project, source, "rt", new DebugConfiguration("", "prg"), false);
       });
       assertEquals(Boolean.FALSE, finished.poll(120, TimeUnit.SECONDS));
       assertTrue(Files.isRegularFile(compiler.program(project, source)));
@@ -39,7 +53,7 @@ class TestBuildPanel {
          String log = find(panel, JTextPane.class).getText();
          assertTrue(log.contains("Cannot debug main.prg in bin format"), log);
          assertTrue(log.contains("prg in Layout"), log);
-         panel.build(compiler, project, source, "rt", false);
+         panel.build(compiler, project, source, "rt", null, false);
       });
       assertEquals(Boolean.TRUE, finished.poll(120, TimeUnit.SECONDS));
    }
@@ -52,13 +66,13 @@ class TestBuildPanel {
       SwingUtilities.invokeAndWait(() -> {
          panel = new BuildPanel(problem -> selected = problem,
                success -> finished.add(new Completion(success, SwingUtilities.isEventDispatchThread())));
-         panel.build(compiler, project, source, "rt", false);
+         panel.build(compiler, project, source, "rt", null, false);
          assertTrue(panel.busy());
          panel.cancel();
       });
       assertEquals(new Completion(false, true), finished.poll(30, TimeUnit.SECONDS));
 
-      SwingUtilities.invokeAndWait(() -> panel.build(compiler, project, source, "rt", false));
+      SwingUtilities.invokeAndWait(() -> panel.build(compiler, project, source, "rt", null, false));
       assertEquals(new Completion(false, true), finished.poll(120, TimeUnit.SECONDS));
       SwingUtilities.invokeAndWait(() -> {
          assertFalse(panel.busy());
@@ -74,7 +88,7 @@ class TestBuildPanel {
       });
 
       Files.writeString(source, "void main() { *(char*)0x0400 = 1; }\n");
-      SwingUtilities.invokeAndWait(() -> panel.build(compiler, project, source, "rt", false));
+      SwingUtilities.invokeAndWait(() -> panel.build(compiler, project, source, "rt", null, false));
       assertEquals(new Completion(true, true), finished.poll(120, TimeUnit.SECONDS));
       assertTrue(Files.isRegularFile(compiler.program(project, source)));
    }

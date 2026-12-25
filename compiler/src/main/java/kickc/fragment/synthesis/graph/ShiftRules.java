@@ -221,7 +221,6 @@ final class ShiftRules {
     }
 
     private static void finish(Context ctx, WideAccess plan, ValueSlot.Shifted shift) {
-        if (!plan.fitsScratch()) return;
         MicroOps sequence = MicroOps.tryOf(ctx.cpu(), plan.ops.toArray(MicroOp[]::new));
         if (sequence == null || sequence.clobber().isRegisterY() && !ctx.available(RegisterId.Y)) return;
         ctx.add(s -> s.satisfies(ctx.goal().startState()),

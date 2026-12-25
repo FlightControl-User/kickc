@@ -46,7 +46,7 @@ public final class MachineProperties extends JPanel {
             Arrays.stream(TargetCpu.values()).map(Enum::name).toList());
       text(general, "start_address", "Start address", "For example 0x0801. Used by %P in the layout script.");
       text(general, "extension", "Output extension", "File extension without a leading dot, for example prg");
-      text(general, "emulator", "Emulator", "KickC emulator command. F5 uses KickC-Debug.");
+      text(general, "emulator", "Emulator", "KickC emulator command. Suggested in Build → Debug configuration.");
 
       linker = new LinkerEditor(machine, scripts, source.getString("link", ""), fields.get("start_address"), tables::reservedAddresses);
       fields.put("link", linker::name);
@@ -73,7 +73,9 @@ public final class MachineProperties extends JPanel {
    }
 
    private void text(JPanel form, String key, String title, String hint) {
-      JTextField input = field(hint, 26);
+      JTextField input = new JTextField(26);
+      onChange(input, () -> input.setFont(EDITOR));
+      input.setToolTipText(hint);
       input.setText(source.getString(key, ""));
       input.setCaretPosition(0);
       row(form, key, title, input, input::getText);
@@ -81,7 +83,7 @@ public final class MachineProperties extends JPanel {
 
    private void choice(JPanel form, String key, String title, String hint, List<String> options) {
       JComboBox<String> box = new JComboBox<>();
-      box.setFont(MONO);
+      onChange(box, () -> box.setFont(EDITOR));
       box.setToolTipText(hint);
       if(!key.equals("cpu")) box.addItem("");
       options.forEach(box::addItem);

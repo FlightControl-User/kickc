@@ -19,7 +19,7 @@ class TestWideProgramScheduling {
     @Test
     void followingProjectionReusesTheCopiedLowByte() throws IOException {
         byte[] source = {0x12, 0x34, (byte)0xab, (byte)0xcd};
-        byte[] ram = FragmentCompilation.run(temp, Path.of("src/test/kc/rt/arrays/word-array-0.c"),
+        byte[] ram = FragmentCompilation.run(temp, Path.of("src/test/kc/compiler/arrays/word-array-0.c"),
                 mem -> System.arraycopy(source, 0, mem, 0x402, source.length));
         assertArrayEquals(source, Arrays.copyOfRange(ram, 0x4f0, 0x4f4));
     }

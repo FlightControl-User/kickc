@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Debug-C128-80" type="Application" factoryName="Application" folderName="KickC Debug">
+    <option name="MAIN_CLASS_NAME" value="kickc.debugger.KickCIQ" />
+    <module name="KickC-Debug-C64" />
+    <option name="PROGRAM_PARAMETERS" value="--runtime c128-80" />
+    <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED -Dkickc.ic.path=debugger/c64/target/ic" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="false" />
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="-pl :KickC-Debug-C64 -am -DskipTests package" />
+    </method>
+  </configuration>
+</component>

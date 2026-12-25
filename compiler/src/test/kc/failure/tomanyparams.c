@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject the second call to plot() because it supplies three arguments instead of two.
 void main() {
     plot(5,5);

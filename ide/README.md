@@ -1,5 +1,7 @@
 # KickC-IQ
 
+Choose `cbm510`, `cbm610`, `cbm620`, `cbm710` or `cbm720` when creating a [CBM-II project](../manual/cbm-kernal.md#cbm-ii). The starter writes the alphabet to bank 15. Use F5 to build and debug it, or pass `--debug cbm610` to boot the machine without a project.
+
 Build the IDE from the repository root with JDK 25 and Maven.
 
 ```sh
@@ -13,26 +15,58 @@ You can pass a project directory or a C file to the launcher. Try the debugger e
 java -jar ide/app/target/KickC-IQ.jar debugger/examples/counter.c
 ```
 
-To move the IDE, keep the generated `kc/` and `fragment/` directories beside `KickC-IQ.jar`. The application includes the compiler, assembler, debugger and RT and C64 runtimes. C64 ROMs are separate.
+To move the IDE, keep the generated `kc/` and `fragment/` directories beside `KickC-IQ.jar`. The application includes the compiler, assembler, debugger and RT, VIC-20, C64, C128, Plus/4, C16 and PET runtimes. Machine ROMs are separate.
 
-In IntelliJ IDEA, import the root Maven project with JDK 25. The shared configurations under [`.run/`](../.run/) start **KickC-IQ**, **KickC-Debug**, **KickC-Runtime-RT** (select a PRG) and **KickC-Runtime-C64** (boot to BASIC).
+In IntelliJ IDEA, import the root Maven project with JDK 25. The shared configurations under [`.run/`](../.run/) start **KickC-IQ**, **KickC-Debug**, **KickC-Runtime-RT** (opens an idle window), **KickC-Runtime-C64** and [**KickC-Runtime-PET**](../runtime/README.md#boot-a-pet) (boot to BASIC).
 
 ## A first project
 
 1. Choose **New project**, enter a new folder name and select a **Target machine**. The dialog shows the machine description, CPU, layout script, output extension and debugger availability. RT is preselected.
 2. Double-click a file in **Project** to edit it. Use **New file** or **New folder** in the selected directory. **Ctrl+R** rescans the folder after external additions.
 3. Choose the entry C file in the toolbar. **Ctrl+B** saves all tabs and builds with debug information into `build/`. Double-click a problem to jump to its source. **Shift+F5** cancels a running build.
-4. **F5** saves, rebuilds and opens [KickC-Debug](../debugger/README.md) in another window. Use **F10** to step over a source line or click the gutter to set a breakpoint. RT and RTX use the RT backend. For C64, [install the ROMs](../runtime/README.md#boot-the-c64) or choose their folder in the debugger's Runtime menu. Other targets support compilation.
+4. **F5** saves, rebuilds and launches your configured debugger or emulator. By default, RT, RTX, VIC-20, C64, C128, Plus/4, C16 and PET targets open [KickC-Debug](../debugger/README.md). Use **F10** to step over a source line or click the gutter to set a breakpoint. For VIC-20, C64, C128, Plus/4, C16 or PET, install the machine's ROMs or choose their folder in the debugger's Runtime menu.
 
-The starter contains `src/main.c`, `include/screen.h` and an empty `lib/`. It writes A through Z to screen memory on RT, RTX and C64, and to an ordinary buffer on other computers. NES and Atari 2600 start with a cartridge loop.
+The starter contains `src/main.c`, `include/screen.h` and an empty `lib/`. It writes A through Z to screen memory at $0400 on RT, RTX and C64, $1E00 or $1000 on VIC-20, $0C00 on Plus/4 and C16 or $8000 on PET. Other computers use an ordinary buffer. NES and Atari 2600 start with a cartridge loop.
 
 ## Project target
 
-The toolbar's **Target** selector saves changes to `kickc-iq.properties` in the project root. For example, `target=pet3032` selects `pet3032.tgt`. Commit that file to share the choice. **Ctrl+K** opens an existing project. Folders without settings start on RT, and opening them creates no files.
+Open a folder or C file with **Ctrl+K**. Unless the project has a saved machine, the toolbar follows the selected entry file's `#pragma target` and defaults to RT when the file has none. Place the directive before platform-specific includes, for example `#pragma target(c64)`. Opening a folder or switching entries creates no settings files.
+
+Choose a **Target** in the toolbar to override the source for the whole project, including when you explicitly choose RT. The IDE saves the choice in `kickc-iq.properties` in the project root. For example, `target=pet3032` selects `pet3032.tgt`. Choose **Build → Use entry target** to clear the override.
 
 KickC-IQ discovers machines from the compiler's [target directory](../compiler/src/main/kc/target/). An open project can supply its own `.tgt` and `.ld` files. KickC searches the project root, its `target/` directory and the SDK in that order. Press **Ctrl+R** to rescan. If the saved definition is missing or unreadable, builds stay disabled until you restore it or choose another machine.
 
-The selected machine is passed to KickC with `-p`. Its definition supplies compiler settings, platform macros, layout script and output filename extension. For example, NES produces `build/main.nes`. A source-level `#pragma target` can override the project selection. If the resulting object names another machine, the IDE reports the mismatch and skips debugger launch.
+The selected machine supplies compiler settings, platform macros, layout script and output filename extension. For example, NES produces `build/main.nes`. The toolbar reads directives directly in the entry file without evaluating conditional compilation or included headers. If the resulting object names another machine, the IDE reports the mismatch and skips debugger launch.
+
+### Debug configuration
+
+Use **Build → Debug configuration** to choose how **F5** launches the selected machine. This choice is saved locally per target across projects. It leaves the compiler target and project settings unchanged.
+
+* **KickC-Debug** uses the matching runtime for PRG output. RT and RTX share the RT runtime. VIC-20, C64, C128, Plus/4, C16 and PET targets boot their own firmware. Machines without a compatible runtime start in **Build only** mode.
+* **External emulator** runs a command you review and save. The initial suggestion comes from the machine’s `emulator` setting. Enter the executable and any options, such as `xvic -memory 8k`. Quote paths containing spaces. The IDE appends the newly built file and passes the symbol file to VICE and C64Debugger. Use the emulator’s own debugging controls.
+
+[Debug a VIC-20 program](../debugger/README.md#debug-a-vic-20-program) with **F5** on `vic20`, `vic20_3k` or `vic20_8k`. Use **Build > Debug VIC-20** or [KickC-IQ-VIC20](../.run/KickC-IQ-VIC20.run.xml) to boot directly. Select other expansions under **Runtime > VIC-20**.
+
+[Debug a Plus/4 or C16 program](../debugger/README.md#debug-a-plus4-or-c16-program) by selecting `plus4` or `c16` and pressing **F5**. Both use the same [PAL firmware directory](../runtime/README.md#boot-the-plus4-or-c16). The C16 target limits code and data to $3FFF.
+
+To boot without building a project, choose **Build → Debug Plus/4…** or **Build → Debug C16…**. The IntelliJ presets **KickC-IQ-Plus4** and **KickC-IQ-C16** do the same. From the repository root, append a PRG path to either command to debug an existing file.
+
+```sh
+java -jar ide/app/target/KickC-IQ.jar --debug plus4
+java -jar ide/app/target/KickC-IQ.jar --debug c16
+```
+
+[Debug a C128 program](../debugger/README.md#debug-a-c128-program) by selecting the `c128` target. F5 opens the 40-column profile. Select **Runtime → C128 → C128 · 80 columns** to restart with the VDC selected. Both live displays are available under **Window**.
+
+For [C64 compatibility mode](../debugger/README.md#debug-c64-compatibility-mode), build with the `c64` target and choose **C128 · C64 mode** in the debugger.
+
+The [C128 Z80 and CP/M profiles](../debugger/README.md#debug-z80-and-cpm-software) open D64, COM and BIN files in the assembly debugger. Select a CP/M profile in the debugger toolbar before opening the file.
+
+[Debug a PET program](../debugger/README.md#debug-a-pet-program) by selecting `pet2001`, `pet3008`, `pet3016`, `pet3032`, `pet3032b`, `pet4016`, `pet4032`, `pet4032b`, `pet8032`, `pet8096`, `pet8296` or `superpet`. F5 passes the model to the debugger. Choose **Runtime → PET → PET ROM directory…** in KickC-Debug to locate the firmware, then reload the PRG.
+
+For [SuperPET 6809 debugging](../debugger/README.md#debug-the-superpet-6809), select **Build → Debug SuperPET 6809…** even with no project open. Use **File → Open native program…** in the debugger to load machine code. KickC compiles `superpet` C projects for the 6502, so the 6809 command skips the C build. IntelliJ's **KickC-IQ-SuperPET-6809** preset starts the IDE and debugger together. From the repository root, try `java -jar ide/app/target/KickC-IQ.jar --debug superpet-6809 runtime/pet/examples/superpet-6809.s19`.
+
+For example, open a C128 source with `#pragma target(c128)`, choose **External emulator**, and save `x128` if it is on your path. Press **F5** to build for C128 and start VICE. Choose **Build only** to disable the emulator again.
 
 ### Machine properties
 
@@ -65,7 +99,7 @@ Switching machines keeps each definition separate. If the project already has a 
 
 **Load SDK defaults** fills the form with the current SDK settings. When a project script shadows the default SDK script, this also stages the SDK script text in **Layout**. Check the destination before saving, especially for shared project scripts. Choose **Save** to store changes locally or **Cancel** to discard them. A local copy continues to take precedence after SDK upgrades. To inherit future SDK changes automatically, move the local overrides out of the search path and press **Ctrl+R**.
 
-The emulator command is a KickC setting. **F5** uses KickC-Debug and requires a supported target producing a PRG.
+The emulator command in Machine properties also applies to the compiler’s `-e` option. Editing it leaves a previously saved F5 command unchanged.
 
 ### Layout
 
@@ -91,13 +125,21 @@ An active `#pragma link("other.ld")` can select another script. `#pragma code_se
 
 ### Opening compiler tests
 
-Use **Ctrl+K** to open a `.c` file under [compiler/src/test/kc](../compiler/src/test/kc/). Check **Target** before building. IQ defaults to RT in an unconfigured folder. The compiler's general test harness usually selects C64, runtime tests can use RT or RTX, and some sources are built for several machines. Choosing another target saves a setting for the folder. To keep test sources clean, copy the example and its supporting files to a separate project before saving settings.
+Use **Ctrl+K** to open a `.c` file in the [compiler test categories](../compiler/src/test/kc/compiler/README.md). Each entry declares its machine with `#pragma target(...)`. The IDE and category tests follow that directive. Choose **Target** in the toolbar to override the machine, then **Build → Use entry target** to follow the source again. Files without a target still default to RT in the IDE.
 
-For example, select **asm6502** for [examples/rom/rom.c](../compiler/src/test/kc/examples/rom/rom.c). Its pragmas select the adjacent `rom.ld`, a start address of `$F000` and the `.bin` extension. Building a single entry does not reproduce extra include paths, runtime checks or expected errors supplied by the Java test harness.
+The shared IntelliJ **KickC Compiler** group runs all categories or one category at a time. The runtime suites separately execute programs with RT or RTX checks. Some cross-platform tests deliberately build one entry for several machines.
+
+For example, [examples/rom/rom.c](../compiler/src/test/kc/examples/rom/rom.c) selects **asm6502**, the adjacent `rom.ld`, a start address of `$F000` and the `.bin` extension. Building a single entry does not reproduce extra include paths, runtime checks or expected errors supplied by the Java test harness.
 
 ### Source and library lookup
 
-The first `main.c` is preferred. The compiler searches the entry file's directory, `include/`, `src/`, the project root and SDK for headers. It uses KickC's normal library discovery in `lib/`, `src/`, the root and SDK. It builds from the chosen entry file. Extra C files in the tree are available as separate entry points.
+The first `main.c` is preferred. For quoted headers, KickC checks the directory of the file containing the directive first. Both quoted and angle-bracket headers then use the entry file's directory, `include/`, `src/`, the project root and SDK in order. It uses KickC's normal library discovery in `lib/`, `src/`, the root and SDK. It builds from the chosen entry file. Extra C files in the tree are available as separate entry points.
+
+## Appearance
+
+Open **View → Appearance… → Fonts** to choose typefaces and sizes. The editor and debugger use fixed-width fonts. The editor font also applies to line numbers, code completion and layout scripts. The information font covers the project tree, outline, build messages and status bar.
+
+In **Panels**, customize colors separately for **Dark** and **Light**. Padding applies to both modes. Check the preview and click **Save** to apply your choices across projects. The IDE, debugger and standalone runtime windows share these preferences. Use **View → Dark** or **View → Light** to switch modes.
 
 ## Editing
 
@@ -107,18 +149,21 @@ The first `main.c` is preferred. The compiler searches the entry file's director
 | Accept a suggestion | Tab or Enter |
 | Show information | Hover or Ctrl+Q |
 | Open a declaration | F12 |
+| Open a header | Right-click the `#include` or `#import` directive or filename and choose **Open include file**, or press F12 |
 | Find in this tab | Ctrl+F |
 | Undo or redo | Ctrl+Z or Ctrl+Y |
 | Save tab or save all | Ctrl+S or Ctrl+Shift+S |
 | Close tab | Ctrl+W |
 
-The outline jumps to declarations on double-click. Drag pane tabs to rearrange the workspace. The Window menu restores closed panes and resets the layout.
+The outline lists procedures, other declarations and preprocessor directives in source order. Double-click an entry or select it and press **Enter** to jump to its line. Drag pane tabs to rearrange the workspace. The Window menu restores closed panes and resets the layout.
+
+In editable tabs, suggestions appear as you type. Try typing `SC` in the starter project or `#include <con` for header names. Use the arrow keys to select a suggestion or **Esc** to dismiss the list. Inside a call, the editor can show the function signature.
 
 The editor reads UTF-8 text up to 4 MiB per file. Headers outside the project open read-only. Completion uses the KickC lexer and an index of project and SDK declarations, including unsaved edits. The index tolerates incomplete statements and does not evaluate conditional preprocessing, so inactive branches can contribute suggestions. Build for compiler diagnostics.
 
 ## Modules and tests
 
-`ide/core` provides the shared Swing theme, code font, docking system and debugger service interface. KickC-Debug consumes this module and supplies the debugger service. `ide/app` contains the editor, language services and build integration. It loads the debugger at runtime.
+`ide/core` provides shared Swing appearance settings, the docking system and the debugger service interface. KickC-Debug consumes this module and supplies the debugger service. `ide/app` contains the editor, language services and build integration. It loads the debugger at runtime.
 
 ```sh
 mvn -pl :KickC-IQ-App -am "-Dtest=kickc.ide.**.*Test*,kickc.debugger.*Test" "-Dsurefire.failIfNoSpecifiedTests=false" test

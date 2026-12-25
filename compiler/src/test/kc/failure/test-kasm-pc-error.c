@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Reject the unsupported pc directive in inline KickAssembler code.
 
 char* const TABLE = 0x2000;

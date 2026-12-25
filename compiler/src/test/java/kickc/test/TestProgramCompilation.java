@@ -1,19 +1,66 @@
 package kickc.test;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Compilation and assembly must work independently of snapshot comparisons. */
 class TestProgramCompilation extends TestPrograms {
     @Test
+    void entrySourcesDeclareTheirMachine() throws IOException {
+        Path root = Path.of(testPath);
+        try (var files = Files.walk(root)) {
+            var problems = files.filter(Files::isRegularFile)
+                    .filter(path -> path.toString().endsWith(".c") && !path.startsWith(root.resolve("build")))
+                    .filter(path -> path.getParent().equals(root)
+                            || (CompilerTestSources.target(path) == null && CompilerTestSources.hasMain(path)))
+                    .map(root::relativize).sorted().toList();
+            assertTrue(problems.isEmpty(), "Unclassified or untagged test entries " + problems);
+        }
+    }
+
+    @Test
+    void runtimeSelectionUsesTheEntryDirective(@TempDir Path temp) throws IOException {
+        Path source = temp.resolve("example.c");
+        Files.writeString(source, """
+                // #pragma target(rt)
+                /* #pragma target(rtx) */
+                char message[] = "#pragma target(rt)";
+                """);
+        assertNull(CompilerTestSources.target(source));
+        assertFalse(CompilerTestSources.hasMain(source));
+        assertFalse(CompilerTestSources.isRuntime(null));
+
+        Files.writeString(source, "#pragma target(c64)\n");
+        assertEquals("c64", CompilerTestSources.target(source));
+        assertFalse(CompilerTestSources.isRuntime("c64"));
+        Files.writeString(source, "// Program header\n#pragma target(rt)\nvoid main() {}\n");
+        assertEquals("rt", CompilerTestSources.target(source));
+        assertTrue(CompilerTestSources.hasMain(source));
+        assertTrue(CompilerTestSources.isRuntime(CompilerTestSources.target(source)));
+        Files.writeString(source, "#pragma target vic20\n#pragma constructor_for init main\n");
+        assertEquals("vic20", CompilerTestSources.target(source));
+        Files.writeString(source, "#pragma target(rtx)\n");
+        assertEquals("rtx", CompilerTestSources.target(source));
+        assertTrue(CompilerTestSources.isRuntime("rtx"));
+
+        Files.writeString(source, "#pragma target(rt\n");
+        assertNull(CompilerTestSources.target(source));
+        Files.writeString(source, "#pragma target\nrt\n");
+        assertNull(CompilerTestSources.target(source));
+    }
+
+    @Test
     void buildsExecutableWithoutSnapshots() {
-        compileSuccessfully("rt/loops/variants/loophead-problem-2.c");
-        assertTrue(getLinkArtifactFile("rt/loops/variants/loophead-problem-2", ".prg").length() > 2);
+        String program = CompilerTestSources.DIRECTORY + "loops/variants/loophead-problem-2";
+        compileSuccessfully(program + ".c");
+        assertTrue(getLinkArtifactFile(program, ".prg").length() > 2);
     }
 
     @Test

@@ -20,6 +20,7 @@ import java.lang.management.ThreadMXBean;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -814,12 +815,19 @@ public class Compiler {
             new Pass4MemoryCoalesceExhaustive(program).coalesce();
          }
       }
-      new Pass4RegistersFinalize(program).allocate(true, true);
-      new Pass4AssertZeropageAllocation(program).check();
-
-      // Final ASM code generation before optimization
-      program.clearPhiTransitions();
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
+      // Changing a variable to main memory can change the selected fragment. Rebind
+      // after each change. Each retry holds at least one more byte for scratch.
+      var held = new BitSet();
+      var allocator = new Pass4RegistersFinalize(program);
+      while (true) {
+         allocator.allocate(true, true);
+         new Pass4AssertZeropageAllocation(program).check();
+         program.clearPhiTransitions();
+         new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmExportLibraryName());
+         if (program.getAsm().getScratch().tryResolve(program)) break;
+         allocator = new Pass4RegistersFinalize(program);
+         allocator.makeRoomForScratch(held);
+      }
       new Pass4AssertNoCpuClobber(program).check();
 
       // Remove unnecessary register savings from interrupts {@link InterruptType#HARDWARE_NOCLOBBER}

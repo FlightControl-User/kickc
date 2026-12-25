@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject an unknown var_model pragma parameter.
 #pragma var_model(qweasd)
 

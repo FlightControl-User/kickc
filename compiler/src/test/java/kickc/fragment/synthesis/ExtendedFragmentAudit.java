@@ -52,7 +52,7 @@ public final class ExtendedFragmentAudit {
                 try {
                     var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), cpu);
                     if (template == null) throw new IllegalStateException("No generated template");
-                    String fresh = template.getBody();
+                    String fresh = template.render(0xff);
                     identical = canonical(fresh).equals(archived);
                     gen = check(cpu, signature, id + "-generated", fresh, output, template.getClobber());
                 } catch (RuntimeException | AssertionError ex) {

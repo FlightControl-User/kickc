@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Tests that ranged for()-loops must have an iterator variable
 
 void main() {

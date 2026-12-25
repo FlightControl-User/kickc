@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Tests printf function call rewriting
 // Non-string format parameter
 

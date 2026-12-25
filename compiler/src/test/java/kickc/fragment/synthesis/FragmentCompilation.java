@@ -9,6 +9,7 @@ import kickc.model.TargetPlatform;
 import kickc.parser.CParser;
 import kickc.runtime.InProcess6502Runtime;
 import kickc.runtime.PrgLoader;
+import kickc.runtime.RuntimeCpu;
 import kickass.KickAssembler65CE02;
 import kickass.nonasm.c64.CharToPetsciiConverter;
 
@@ -28,7 +29,7 @@ public final class FragmentCompilation {
     public static Program compile(Path dir, String source) throws IOException {
         Files.createDirectories(dir);
         Path file = Files.writeString(Files.createTempFile(dir, "fragment-", ".c"), source);
-        return compile(dir, file, "c64", false);
+        return compile(dir, file, null, false);
     }
 
     static Program compile(Path dir, Path file, String platformName, boolean assemble) throws IOException {
@@ -47,7 +48,10 @@ public final class FragmentCompilation {
         program.addTargetPlatformPath("src/main/kc/target");
         compiler.setAsmFragmentBaseFolder(Path.of("src/main/fragment"));
         program.initAsmFragmentMasterSynthesizer();
-        TargetPlatform platform = CParser.loadPlatformFile(platformName, Path.of("."), program.getTargetPlatformPaths());
+        // An explicit machine is part of the test. Source-only calls follow #pragma target.
+        program.setIgnoreTargetPragmas(platformName != null);
+        TargetPlatform platform = CParser.loadPlatformFile(platformName != null ? platformName : TargetPlatform.DEFAULT_NAME,
+                Path.of("."), program.getTargetPlatformPaths());
         program.setTargetPlatform(platform);
         program.addReservedZps(platform.getReservedZps());
         program.getOutputFileManager().setBinaryExtension(platform.getOutFileExtension());
@@ -80,7 +84,7 @@ public final class FragmentCompilation {
         if (withSymbols != null) args.add("-symbolfile");
         assertEquals(0, KickAssembler65CE02.main2(args.toArray(String[]::new)), name);
 
-        var cpu = new InProcess6502Runtime();
+        var cpu = new InProcess6502Runtime(RuntimeCpu.parse(program.getTargetCpu().getName()));
         byte[] ram = cpu.getMemory();
         int start = PrgLoader.loadToMemory(Files.readAllBytes(prg), ram).startAddress();
         if (initialize != null) initialize.accept(ram);

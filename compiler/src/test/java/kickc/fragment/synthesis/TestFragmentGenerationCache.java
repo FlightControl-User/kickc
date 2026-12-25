@@ -57,7 +57,7 @@ class TestFragmentGenerationCache {
 
     @Test
     void consumerPreferenceIsLocalToTheRequestAndBothTemplatesAreReusable() throws IOException {
-        var program = FragmentCompilation.compile(base, Files.readString(Path.of("src/test/kc/rt/byte-word-operations/operator-word1.c")));
+        var program = FragmentCompilation.compile(base, Files.readString(Path.of("src/test/kc/compiler/byte-word-operations/operator-word1.c")));
         var projection = program.getGraph().getAllStatements().stream()
                 .filter(StatementAssignment.class::isInstance).map(StatementAssignment.class::cast)
                 .filter(a -> a.getOperator() == Operators.WORD1)

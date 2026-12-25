@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that forward-referencing an uninitialized variable inside a method fails.
 
 void main() {

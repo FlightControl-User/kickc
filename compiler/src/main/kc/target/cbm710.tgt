@@ -1,0 +1,16 @@
+{
+    "description": "Commodore CBM 710 BASIC 4 banked executable",
+    "extension": "prg",
+    "link": "cbm2.ld",
+    "start_address": "0x0400",
+    "cpu": "MOS6502X",
+    "interrupt": "hardware_all",
+    "zp_reserve": [ "0x00..0x07" ],
+    "emulator": "xcbm2 -model 710",
+    "defines": {
+        "__CBM2__": 1,
+        "__CBM710__": 1,
+        "__CBM2_RAM_KB__": 128,
+        "__CBM2_BANK__": 1
+    }
+}

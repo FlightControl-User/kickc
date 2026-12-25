@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Tests that unsigned void produces an error
 
 void main() {

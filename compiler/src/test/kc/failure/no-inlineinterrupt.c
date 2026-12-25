@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Test that inline interrupts not allowed
 
 byte* SCREEN = (char*)$400;

@@ -34,15 +34,13 @@ final class EightQueensViews {
    }
 
    private static void fonts(Workbench ui) {
-      assertEquals(13, ui.menu().getMenu(0).getFont().getSize());
+      assertEquals(Ui.FONT, ui.menu().getMenu(0).getFont());
       var listings = components(ui).filter(CodeView.class::isInstance).map(CodeView.class::cast).toList();
       assertEquals(2, listings.size());
       for(CodeView listing : listings) {
          var code = components(listing).filter(JList.class::isInstance).findFirst().orElseThrow();
-         assertEquals(14, code.getFont().getSize());
-         if(Ui.class.getResource("/fonts/JetBrainsMono-Regular.ttf") != null)
-            assertEquals("JetBrains Mono", code.getFont().getFamily());
-         assertEquals(code.getFont().deriveFont(13f), table(ui, "Watch").getFont());
+         assertEquals(Ui.MONO, code.getFont());
+         assertEquals(Ui.MONO, table(ui, "Watch").getFont());
       }
    }
 
@@ -126,7 +124,8 @@ final class EightQueensViews {
       visible(ui, map);
       Dimension size = map.getSize();
       map.setSize(map.getPreferredSize());
-      var screen = click(map, 125, 48, 1);
+      var grid = map.grid();
+      var screen = click(map, grid.x + grid.width * 9 / 32, grid.y + grid.height / 32, 1);
       assertTrue(map.getToolTipText(screen).contains("Screen"));
       map.dispatchEvent(screen);
       map.setSize(size);

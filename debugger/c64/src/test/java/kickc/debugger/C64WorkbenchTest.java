@@ -1,6 +1,9 @@
 package kickc.debugger;
 
 import kickc.ide.ui.Ui;
+import kickc.runtime.JoystickBridge;
+import kickc.runtime.KeyboardBridge;
+import kickc.runtime.KeyboardLayout;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -19,6 +22,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
+import java.util.prefs.Preferences;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -91,6 +95,115 @@ class C64WorkbenchTest {
       assertEquals(1, profiles.stream().filter(profile -> "c64".equals(profile.id)).count());
    }
 
+   private KeyboardBridge keyboard(String display) {
+      return components(ui).filter(component -> display.equals(component.getName()))
+            .flatMap(component -> Stream.of(component.getKeyListeners()))
+            .filter(KeyboardBridge.class::isInstance).map(KeyboardBridge.class::cast).findFirst().orElseThrow();
+   }
+
+   private long joystickMenus() {
+      return Stream.of(ui.menu().getMenu(1).getMenuComponents())
+            .filter(item -> item instanceof JMenu menu && "Joysticks".equals(menu.getText())).count();
+   }
+
+   @Test void joystickMenuAndControllerFollowTheActiveDisplay() throws Exception {
+      edt(() -> {
+         Ui.theme();
+         ui = new Workbench(KickCIQ.profiles(RuntimeProfile.RT, null), () -> {});
+         assertEquals(0, joystickMenus());
+         ui.selectRuntime("c64");
+         assertEquals(1, joystickMenus());
+         var previous = keyboard("C64 display");
+         assertNotNull(previous.joysticks());
+         ui.selectRuntime("rt");
+         assertNull(previous.joysticks());
+         assertEquals(0, joystickMenus());
+         ui.selectRuntime("c64");
+         assertEquals(1, joystickMenus());
+         var current = keyboard("C64 display");
+         ui.close();
+         ui = null;
+         assertNull(current.joysticks());
+         return null;
+      });
+   }
+
+   @Test void keyboardJoystickSwapReachesTheCiaAndInstructionHistory() throws Exception {
+      assumeTrue(Files.isRegularFile(Path.of("../../runtime/c64/roms/kernal-901227-03.bin"))
+            || Files.isRegularFile(Path.of("runtime/c64/roms/kernal-901227-03.bin")));
+      // SYS 2061, SEI, configure both CIA1 ports as inputs, loop reading joystick 2 into A and 1 into X.
+      Path program = Files.write(temp.resolve("joystick.prg"), HexFormat.of().parseHex(
+            "01080b080a009e32303631000000" + "78a9008d02dc8d03dcad00dcae01dc4c1608"));
+      edt(() -> {
+         Ui.theme();
+         ui = new Workbench(KickCIQ.profiles(RuntimeProfile.RT, null), () -> {});
+         ui.selectRuntime("c64");
+         ui.open(program, null);
+         return null;
+      });
+      assertEquals(0x080d, stopped().pc());
+      edt(() -> {
+         var keys = keyboard("C64 display");
+         keys.joysticks().setSource(1, JoystickBridge.Source.NONE);
+         keys.joysticks().setSource(2, JoystickBridge.Source.ARROWS);
+         keys.keyPressed(new KeyEvent(ui, KeyEvent.KEY_PRESSED, 0, 0, KeyEvent.VK_LEFT, KeyEvent.CHAR_UNDEFINED));
+         keys.keyPressed(new KeyEvent(ui, KeyEvent.KEY_PRESSED, 0, 0, KeyEvent.VK_SPACE, ' '));
+         ui.toggle(List.of(0x081c));
+         menu(ui, "Continue");
+         return null;
+      });
+      var first = stopped();
+      assertEquals(0x081c, first.pc());
+      assertEquals(0xeb, first.a()); // left + fire, active low
+      assertEquals(0xff, first.x());
+      edt(() -> {
+         var keys = keyboard("C64 display");
+         keys.focusLost(null);
+         keys.joysticks().swap();
+         keys.keyPressed(new KeyEvent(ui, KeyEvent.KEY_PRESSED, 0, 0, KeyEvent.VK_UP, KeyEvent.CHAR_UNDEFINED));
+         menu(ui, "Continue");
+         return null;
+      });
+      var swapped = stopped();
+      assertEquals(0x081c, swapped.pc());
+      assertEquals(0xff, swapped.a());
+      assertEquals(0xfe, swapped.x());
+      edt(() -> { menu(ui, "Back one instruction"); return null; });
+      var restored = stopped();
+      assertEquals(0x0819, restored.pc());
+      assertEquals(0xfe, restored.peek(0xdc01));
+   }
+
+   @Test void keyboardLayoutFollowsTheActiveDisplay() throws Exception {
+      edt(() -> {
+         Ui.theme();
+         ui = new Workbench(KickCIQ.profiles(RuntimeProfile.RT, null), () -> {});
+         JMenu runtime = ui.menu().getMenu(1);
+         JMenu layouts = Stream.of(runtime.getMenuComponents()).filter(JMenu.class::isInstance)
+               .map(JMenu.class::cast).filter(item -> "Keyboard layout".equals(item.getText())).findFirst().orElseThrow();
+         int selected = layouts.getItem(0).isSelected() ? 0 : 1;
+         var initial = KeyboardLayout.preferred();
+         var other = initial == KeyboardLayout.US ? KeyboardLayout.BE : KeyboardLayout.US;
+         var prefs = Preferences.userNodeForPackage(KeyboardLayout.class);
+         String saved = prefs.get("keyboardLayout", null);
+         try {
+            assertEquals(initial, keyboard("RT display").layout());
+            layouts.getItem(1 - selected).doClick(0);
+            assertEquals(other, keyboard("RT display").layout());
+            ui.selectRuntime("c64");
+            assertEquals(other, keyboard("C64 display").layout());
+            layouts.getItem(selected).doClick(0);
+            assertEquals(initial, keyboard("C64 display").layout());
+            ui.selectRuntime("rt");
+            assertEquals(initial, keyboard("RT display").layout());
+         } finally {
+            if(saved == null) prefs.remove("keyboardLayout");
+            else prefs.put("keyboardLayout", saved);
+         }
+         return null;
+      });
+   }
+
    @Test void switchesBothWaysAndRestoresWorkspaceAndKeyboard() throws Exception {
       assumeTrue(Files.isRegularFile(Path.of("../../runtime/c64/roms/kernal-901227-03.bin"))
             || Files.isRegularFile(Path.of("runtime/c64/roms/kernal-901227-03.bin")));
@@ -149,7 +262,7 @@ class C64WorkbenchTest {
          RuntimeProfile missing = new RuntimeProfile("failed", "Unavailable", (file, entry, map, vars) -> {
             throw new IOException("Missing ROM");
          });
-         ui = new Workbench(List.of(new RuntimeProfile("rt", "RT", RtBackend::new), missing), null, () -> {});
+         ui = new Workbench(List.of(new RuntimeProfile("rt", "RT", RtBackend::new), missing), () -> {});
          ui.open(program, null);
          return null;
       });

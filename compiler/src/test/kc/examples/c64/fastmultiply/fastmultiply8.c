@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Seriously fast multiply 8-bit version (8bit*8bit=8bit)
 // Multiplies two signed 8-bit numbers and results in an 8-bit number
 // C=A*B, A in [-64;64], B in [-96;95], C in [-96;95] - 64 acts a 1 (X*64=X)

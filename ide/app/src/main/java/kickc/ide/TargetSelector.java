@@ -12,6 +12,7 @@ import static kickc.ide.ui.Ui.*;
 /** The same .tgt names and descriptions are available at creation and in the project toolbar. */
 final class TargetSelector extends JComboBox<String> {
    private Map<String, Machine> machines = Map.of();
+   private DebugConfiguration configuration;
 
    TargetSelector() {
       setName("Target");
@@ -30,6 +31,11 @@ final class TargetSelector extends JComboBox<String> {
 
    void load(Map<String, Machine> machines, String id) {
       this.machines = machines;
+      select(id);
+   }
+
+   /** Replace the model so following a source directive never triggers a user selection. */
+   void select(String id) {
       var model = new DefaultComboBoxModel<>(machines.keySet().toArray(String[]::new));
       // Keep a missing project target visible. Never silently build for the first available machine.
       model.setSelectedItem(id);
@@ -41,17 +47,27 @@ final class TargetSelector extends JComboBox<String> {
    boolean available() { return id() != null && machines.containsKey(id()); }
 
    boolean canDebug() {
-      return available() && Debugger.supports(id()) && "prg".equals(machines.get(id()).extension());
+      return available() && configuration.canLaunch(id());
+   }
+
+   DebugConfiguration configuration() {
+      return configuration;
+   }
+
+   void configureDebug() {
+      configuration().edit(this, id(), machines.get(id()));
+      describe();
    }
 
    void describe() {
+      configuration = available() ? DebugConfiguration.load(id(), machines.get(id())) : null;
       if(!available()) {
          setToolTipText("Missing or invalid " + id() + ".tgt · Choose another target or refresh the project");
          return;
       }
       Machine machine = machines.get(id());
       setToolTipText(machine.description() + "   ·   " + machine.cpu() + "   ·   " + machine.link()
-            + "   ·   ." + machine.extension() + (canDebug() ? "   ·   Debug available" : "   ·   Build only"));
+            + "   ·   ." + machine.extension() + "   ·   " + configuration.description(id()));
    }
 
    JPanel details() {
@@ -73,7 +89,7 @@ final class TargetSelector extends JComboBox<String> {
          Machine machine = machines.get(id());
          info.setText(machine.description() + "\n\nCPU   " + machine.cpu() + "\nLayout   " + machine.link()
                + "\nOutput   ." + machine.extension() + "\n\n"
-               + (canDebug() ? "KickC-Debug available" : "Build only"));
+               + configuration.description(id()));
       };
       addActionListener(e -> update.run());
       update.run();

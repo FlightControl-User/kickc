@@ -1,3 +1,4 @@
+#pragma target(c64)
 
 // Export the C64 console functions used by the library example.
 

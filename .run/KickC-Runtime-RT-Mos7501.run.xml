@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Runtime-RT-Mos7501" type="Application" factoryName="Application" folderName="KickC Runtime CPUs">
+    <option name="MAIN_CLASS_NAME" value="kickc.runtime.RunRT" />
+    <module name="KickC-Runtime-Core" />
+    <option name="PROGRAM_PARAMETERS" value="--cpu mos7501 --show-screen --screen-scale 2 --out runtime/core/target/rt" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

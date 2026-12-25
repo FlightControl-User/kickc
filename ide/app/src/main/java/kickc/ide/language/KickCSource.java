@@ -24,6 +24,8 @@ final class KickCSource {
    private final List<Span> spans = new ArrayList<>();
    private final List<Lexeme> code = new ArrayList<>();
    private final List<Symbol> symbols = new ArrayList<>();
+   private final List<Symbol> macros = new ArrayList<>();
+   private final List<Symbol> outline = new ArrayList<>();
    private final List<Local> locals = new ArrayList<>();
    private final Map<String, List<Symbol>> members = new HashMap<>();
    private final Set<String> includes = new HashSet<>();
@@ -46,9 +48,13 @@ final class KickCSource {
             spans.set(token.span(), new Span(token.start(), token.end(), kind));
          }
       }
+      // Show each macro once as its #define line, but complete it by name.
+      outline.addAll(symbols);
+      outline.sort(Comparator.comparingInt(Symbol::line));
+      symbols.addAll(macros);
       symbols.sort(Comparator.comparingInt(Symbol::line));
       members.replaceAll((key, fields) -> List.copyOf(fields));
-      return new Document(path, text, List.copyOf(spans), List.copyOf(symbols), List.copyOf(locals),
+      return new Document(path, text, List.copyOf(spans), List.copyOf(symbols), List.copyOf(outline), List.copyOf(locals),
             Map.copyOf(members), Set.copyOf(includes));
    }
 
@@ -61,7 +67,7 @@ final class KickCSource {
       Deque<Integer> braces = new ArrayDeque<>(), parentheses = new ArrayDeque<>(), brackets = new ArrayDeque<>();
       StringBuilder documentation = new StringBuilder();
       int position = 0, codePoint = 0, directiveLine = -1;
-      Lexeme define = null;
+      Symbol define = null;
       for(Token token = lexer.nextToken(); token.getType() != Token.EOF; token = lexer.nextToken()) {
          // ANTLR counts code points, editor offsets count UTF-16 code units.
          int start = text.offsetByCodePoints(position, token.getStartIndex() - codePoint);
@@ -87,9 +93,17 @@ final class KickCSource {
          }
          Lexeme current = new Lexeme(type, start, position, token.getLine(), value, documentation.toString(), spans.size() - 1);
          documentation.setLength(0);
+         if(type == DEFINE_CONTINUE) {
+            directiveLine = token.getLine() + 1;
+            continue;
+         }
          if(type >= IMPORT && type <= ERROR) {
-            directiveLine = token.getLine() + (type == DEFINE_CONTINUE ? 1 : 0);
-            define = type == DEFINE ? current : null;
+            directiveLine = token.getLine();
+            int eol = text.indexOf('\n', position);
+            String line = text.substring(start, eol < 0 ? text.length() : eol).stripTrailing();
+            Symbol directive = new Symbol(line, line, current.doc(), path, directiveLine, Kind.DIRECTIVE);
+            outline.add(directive);
+            define = type == DEFINE ? directive : null;
          }
          if(type == IMPORT || type == INCLUDE) {
             // Until the closing delimiter is typed, IMPORT_MODE would consume subsequent lines.
@@ -109,10 +123,8 @@ final class KickCSource {
          }
          if(token.getLine() == directiveLine) {
             if(define != null && type == NAME) {
-               int eol = text.indexOf('\n', position);
-               String signature = text.substring(define.start(), eol < 0 ? text.length() : eol).strip();
                Kind macro = text.startsWith("(", position) ? Kind.FUNCTION : Kind.CONSTANT;
-               symbols.add(new Symbol(value, signature, define.doc(), path, current.line(), macro));
+               macros.add(new Symbol(value, define.signature(), define.documentation(), path, define.line(), macro));
                names.put(value, macro);
                spans.set(current.span(), new Span(start, position, macro));
                define = null;
@@ -206,6 +218,10 @@ final class KickCSource {
       }
    }
 
+   private static boolean qualifier(int token) {
+      return token >= CONST && token <= ASM_EXPORT;
+   }
+
    /** Recognize declarators, including KickC storage directives on either side of the type. */
    private int declaration(int start, int scopeEnd, String owner) {
       int i = start;
@@ -213,7 +229,7 @@ final class KickCSource {
       if(alias) i++;
       while(i < code.size()) {
          int token = type(i);
-         if(token >= CONST && token <= ASM_EXPORT) {
+         if(qualifier(token)) {
             if(token == CONST) constant = true;
             i++;
             if(type(i) == PAR_BEGIN && closing.containsKey(i)) i = closing.get(i) + 1;
@@ -223,7 +239,7 @@ final class KickCSource {
          } else if((token == STRUCT || token == UNION || token == ENUM) && type(i + 1) == NAME) {
             typed = true;
             i += 2;
-         } else if(token == NAME && !typed && (type(i + 1) == NAME || type(i + 1) == CONST
+         } else if(token == NAME && !typed && (type(i + 1) == NAME || qualifier(type(i + 1))
                || type(i + 1) == ASTERISK && (names.get(code.get(i).text()) == Kind.TYPE || scopeEnd == -1))) {
             typed = true;
             i++;

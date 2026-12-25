@@ -1,6 +1,7 @@
 package kickc.passes;
 
 import kickc.model.*;
+import kickc.fragment.synthesis.FragmentScratchAvailability;
 import kickc.model.symbols.*;
 import kickc.model.types.SymbolType;
 import kickc.model.types.SymbolTypePointer;
@@ -46,6 +47,19 @@ public class Pass4RegistersFinalize extends Pass2Base {
             }
          }
       }
+   }
+
+   /** Keep the observed scratch demand out of variable placement during this allocation only. */
+   public void makeRoomForScratch(BitSet held) {
+      var allocatable = new BitSet();
+      allocatable.set(currentZp, 256);
+      reservedZp.forEach(allocatable::clear);
+      FragmentScratchAvailability.reservations(getProgram()).forEach(allocatable::clear);
+      var request = getProgram().getAsm().getScratch().requiredSpace(allocatable);
+      request.andNot(held);
+      if (request.isEmpty()) throw new CompileError("Cannot satisfy fragment scratch requirements on zero page");
+      held.or(request);
+      held.stream().forEach(reservedZp::add);
    }
 
    public void allocate(boolean reallocateZp, boolean overflowToMainMem) {

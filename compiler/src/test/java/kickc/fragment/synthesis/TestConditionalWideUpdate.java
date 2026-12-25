@@ -120,8 +120,8 @@ class TestConditionalWideUpdate {
             assertNotNull(skip, name);
             assertTrue(KEEP_X.allow(skip));
             var compact = FragmentAStarSolver.solveGoal(goal, KEEP_X.optimizing(SIZE));
-            var body = AsmFragmentSolutionLowerer.lower(name, skip.microOps(), MOS6502).getBody();
-            var reference = AsmFragmentSolutionLowerer.lower(name, compact, MOS6502).getBody();
+            var body = AsmFragmentSolutionLowerer.lower(name, skip.microOps(), MOS6502).render(0xff);
+            var reference = AsmFragmentSolutionLowerer.lower(name, compact, MOS6502).render(0xff);
             pairs.put(name, new CorpusMismatch.Bodies(body, reference));
         }
         Mos6502CorpusVerifier.replay(pairs, output, input -> {});

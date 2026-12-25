@@ -141,7 +141,7 @@ class TestNativeCpuInstructions {
                     cpu.setAccumulator(left);
                     cpu.setX(left >>> 8);
                     cpu.setY(left >>> 16);
-                    cpu.z = left >>> 24;
+                    cpu.setZ(left >>> 24);
                     cpu.write(M2, 4, right);
                     int flags = cpu.getStatus(), carry = flags & 1;
                     int result = switch (opcode) {
@@ -227,7 +227,7 @@ class TestNativeCpuInstructions {
     }
 
     private static int quad(ExtendedFragmentCpu cpu) {
-        return cpu.getAccumulator() | cpu.getX() << 8 | cpu.getY() << 16 | cpu.z << 24;
+        return cpu.getAccumulator() | cpu.getX() << 8 | cpu.getY() << 16 | cpu.getZ() << 24;
     }
 
     private void execute(ExtendedFragmentCpu cpu, boolean branch, int start, int count) {
@@ -250,7 +250,7 @@ class TestNativeCpuInstructions {
     private ExtendedFragmentCpu assemble(TargetCpu target, String signature, String sequence) throws IOException {
         var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), target);
         assertNotNull(template, signature);
-        String body = template.getBody().replaceAll(" @clob_[a-z]+", "")
+        String body = template.render(0xff).replaceAll(" @clob_[a-z]+", "")
                 .replace("{m1}", Integer.toString(M1)).replace("{m2}", Integer.toString(M2))
                 .replace("{m3}", Integer.toString(M3)).replace("{z1}", Integer.toString(Z1))
                 .replace("{la1}", "taken");

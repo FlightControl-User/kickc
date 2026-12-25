@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test of simple enum error - name already used
 
 enum State {

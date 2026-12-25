@@ -46,9 +46,16 @@ kickc/
 │   ├── src/main/kc/                     C headers, libraries and target definitions
 │   ├── src/test/                        Java tests, C programs, examples and reference output
 │   └── gen/                             Generated ANTLR sources under main/ and test/
+├── ic/
+│   ├── api/src/main/java/kickc/ic/      Chip interfaces and discovery
+│   ├── engines/                         Shared CPU and VIC-II implementations
+│   ├── mos6502/, mos6510/, …            One module per CPU
+│   ├── pla/, vic-ii/, vic-iie/, mmu/, vdc/, cia/, sid/
+│   └── stock/                           Test and packaging dependencies
 ├── runtime/
 │   ├── pom.xml                          KickC-Runtime parent
 │   ├── core/src/main/java/kickc/runtime/
+│   ├── pet/src/main/java/kickc/runtime/pet/
 │   └── c64/src/main/java/kickc/runtime/c64/
 ├── ide/
 │   ├── pom.xml                          KickC-IDE parent
@@ -57,7 +64,10 @@ kickc/
 ├── debugger/
 │   ├── pom.xml                          KickC-Debug parent
 │   ├── core/src/main/java/kickc/debugger/
+│   ├── pal/src/main/java/kickc/debugger/c64/
+│   ├── c128/src/main/java/kickc/debugger/c128/
 │   ├── c64/src/main/java/kickc/debugger/c64/
+│   ├── pet/src/main/java/kickc/debugger/pet/
 │   └── examples/
 ├── design/                              Interactive fragment generator reference
 ├── manual/                              Compiler manual and platform guides
@@ -70,7 +80,7 @@ kickc/
 
 ### Module boundaries
 
-In the IntelliJ Maven view, expand `KickC-Parent` to see the modules. `KickC-CPU`, `KickC-Compiler` and `KickC-Distribution` correspond to `cpu/`, `compiler/` and `build/`. Expand `KickC-Runtime` or `KickC-Debug` to find its `Core` and `C64` modules. Each product parent has `pom` packaging and groups its two children. To build a runnable product, select the C64 child with `-am`, for example `mvn -pl :KickC-Debug-C64 -am package`.
+In the IntelliJ Maven view, expand `KickC-Parent` to see the modules. `KickC-CPU`, `KickC-Compiler` and `KickC-Distribution` correspond to `cpu/`, `compiler/` and `build/`. Expand `KickC-IC` for the [chip API and individual providers](ic/README.md). Expand `KickC-Runtime` or `KickC-Debug` to find its `Core`, `C64`, `C128` and `PET` modules. To build the complete debugger, run `mvn -pl :KickC-Debug-C64 -am package`.
 
 The core modules use `kickc.runtime` and `kickc.debugger` as their Java packages. For example, [Mos6502Runner.java](runtime/core/src/main/java/kickc/runtime/Mos6502Runner.java) belongs to `kickc.runtime`.
 
@@ -79,15 +89,26 @@ The core modules use `kickc.runtime` and `kickc.debugger` as their Java packages
 | [Root](pom.xml) | `:KickC-Parent` | Parent POM | None |
 | [cpu](cpu/pom.xml) | `:KickC-CPU` | `kickc.cpu` | None |
 | [compiler](compiler/pom.xml) | `:KickC-Compiler` | `kickc` | `KickC-CPU`, `KickC-Runtime-Core` |
+| [ic](ic/pom.xml) | `:KickC-IC` | Parent POM | None |
+| [ic/api](ic/api/pom.xml) | `:KickC-IC-Api` | `kickc.ic` | `KickC-CPU` |
+| [ic/mos6510](ic/mos6510/pom.xml) | `:KickC-IC-Mos6510` | `kickc.ic.mos6510` | `KickC-IC-Engine-6510` |
+| [ic/mos8502](ic/mos8502/pom.xml) | `:KickC-IC-Mos8502` | `kickc.ic.mos8502` | `KickC-IC-Engine-6510` |
+| [ic/z80](ic/z80/pom.xml) | `:KickC-IC-Z80` | `kickc.ic.z80` | `Z80.Module` with memory and I/O buses |
+| [ic/stock](ic/stock/pom.xml) | `:KickC-IC-Stock` | Dependency POM | Stock chip providers for tests and packaging |
 | [runtime](runtime/pom.xml) | `:KickC-Runtime` | Parent POM | None |
-| [runtime/core](runtime/core/pom.xml) | `:KickC-Runtime-Core` | `kickc.runtime` | `KickC-CPU` |
+| [runtime/core](runtime/core/pom.xml) | `:KickC-Runtime-Core` | `kickc.runtime` | `KickC-IC-Api`, `KickC-IQ-Core` |
 | [runtime/c64](runtime/c64/pom.xml) | `:KickC-Runtime-C64` | `kickc.runtime.c64` | `KickC-Runtime-Core` |
+| [runtime/c128](runtime/c128/pom.xml) | `:KickC-Runtime-C128` | `kickc.runtime.c128` | `KickC-Runtime-Core` |
+| [runtime/pet](runtime/pet/pom.xml) | `:KickC-Runtime-PET` | `kickc.runtime.pet` | `KickC-Runtime-Core` |
 | [ide](ide/pom.xml) | `:KickC-IDE` | Parent POM | None |
 | [ide/core](ide/core/pom.xml) | `:KickC-IQ-Core` | `kickc.ide`, `kickc.ide.ui` | None |
 | [ide/app](ide/app/pom.xml) | `:KickC-IQ-App` | `kickc.ide` | `KickC-IQ-Core`, `KickC-Compiler`, `KickC-Debug-C64` at runtime |
 | [debugger](debugger/pom.xml) | `:KickC-Debug` | Parent POM | None |
 | [debugger/core](debugger/core/pom.xml) | `:KickC-Debug-Core` | `kickc.debugger` | `KickC-IQ-Core`, `KickC-CPU`, `KickC-Runtime-Core` |
-| [debugger/c64](debugger/c64/pom.xml) | `:KickC-Debug-C64` | `kickc.debugger.c64` | `KickC-Debug-Core`, `KickC-Runtime-Core`, `KickC-Runtime-C64` |
+| [debugger/pal](debugger/pal/pom.xml) | `:KickC-Debug-PAL` | `kickc.debugger.c64` | `KickC-Debug-Core` |
+| [debugger/c128](debugger/c128/pom.xml) | `:KickC-Debug-C128` | `kickc.debugger.c128` | `KickC-Debug-PAL`, `KickC-Runtime-C128` |
+| [debugger/c64](debugger/c64/pom.xml) | `:KickC-Debug-C64` | `kickc.debugger.c64` | `KickC-Debug-PAL`, `KickC-Runtime-Core`, `KickC-Runtime-C64`, `KickC-Debug-C128` and `KickC-Debug-PET` at runtime |
+| [debugger/pet](debugger/pet/pom.xml) | `:KickC-Debug-PET` | `kickc.debugger.pet` | `KickC-Debug-Core`, `KickC-Runtime-PET` |
 | [build](build/pom.xml) | `:KickC-Distribution` | Assembly only | `KickC-Compiler` |
 
 ### Where compiler changes belong
@@ -111,10 +132,14 @@ For an instruction-set change, start in [`kickc.cpu.cpus`](cpu/src/main/java/kic
 
 * **[KickC-IQ](ide/README.md)** uses the compiler lexer to index sources. Build it with `mvn -pl :KickC-IQ-App -am package`. Shared Swing controls, themes and docking belong in [ide/core](ide/core/src/main/java/kickc/ide/ui/). The debugger consumes this module and registers a service that the IDE loads at runtime.
 
-* **Shared runtime** — [`kickc.runtime`](runtime/core/src/main/java/kickc/runtime/) provides instruction execution, PRG loading, runtime metadata formats, reporting and shared screen utilities. The compiler uses these metadata formats when it writes program information. The runtime can run independently of the compiler.
-* **C64 runtime** — [`kickc.runtime.c64`](runtime/c64/src/main/java/kickc/runtime/c64/) implements the 6510 and machine devices such as the VIC-II, CIA and SID. Put chip behaviour here. The [runtime guide](runtime/README.md) covers ROM setup and both runners.
+* **Shared runtime** — [`kickc.runtime`](runtime/core/src/main/java/kickc/runtime/) loads CPU modules and provides the machine bus, PRG loading, runtime metadata formats, reporting and shared screen utilities. The CPU engine executes instructions. The compiler uses the metadata formats when it writes program information. The runtime can run independently of the compiler.
+* **C64 runtime** — [`kickc.runtime.c64`](runtime/c64/src/main/java/kickc/runtime/c64/) connects the 6510 to machine devices such as the VIC-II, CIA and SID.
+* **C128 runtime** — [`kickc.runtime.c128`](runtime/c128/src/main/java/kickc/runtime/c128/) wires the MMU, two RAM banks and VDC to the shared [C64Board](runtime/core/src/main/java/kickc/runtime/c64/C64Board.java) in RT-Core. Both PAL runtimes use [C64Roms](runtime/core/src/main/java/kickc/runtime/c64/C64Roms.java) for C64 firmware. See [Boot the C128](runtime/README.md#boot-the-c128).
+* **PET runtime** — [`kickc.runtime.pet`](runtime/pet/src/main/java/kickc/runtime/pet/) defines the PET models, memory maps and peripherals. The [runtime guide](runtime/README.md) covers ROM setup and launch options.
 * **Debugger workbench** — [`kickc.debugger`](debugger/core/src/main/java/kickc/debugger/) contains `KickCIQ`, the Swing workbench, breakpoints, source views, sessions and the RT backend. Core can open an RT session on its own.
-* **C64 debugger** — [`kickc.debugger.c64`](debugger/c64/src/main/java/kickc/debugger/c64/) connects the workbench to the C64 runtime. Put a new chip inspector here. [C64ProfileProvider](debugger/c64/src/main/java/kickc/debugger/c64/C64ProfileProvider.java) registers the profile through a [Java service provider file](debugger/c64/src/main/resources/META-INF/services/kickc.debugger.RuntimeProfile$Provider). The [debugger guide](debugger/README.md) covers running and testing the workbench.
+* **PET debugger** — [`kickc.debugger.pet`](debugger/pet/src/main/java/kickc/debugger/pet/) registers one profile per PET model through [PetProfileProvider](debugger/pet/src/main/java/kickc/debugger/pet/PetProfileProvider.java). The profiles share the PET display, device inspectors and ROM directory.
+* **C128 debugger** — [C128ProfileProvider](debugger/c128/src/main/java/kickc/debugger/c128/C128ProfileProvider.java) registers both 40/80 DISPLAY settings, Z80 and C64 mode. The shared [C64Banks](debugger/pal/src/main/java/kickc/debugger/c64/C64Banks.java) inspector follows the installed PLA. The [PAL debugger module](debugger/pal/src/main/java/kickc/debugger/c64/) shares the SYS target, keyboard routing, SID playback and VIC-II, SID and CIA views with the C64.
+* **C64 debugger** — [`kickc.debugger.c64`](debugger/c64/src/main/java/kickc/debugger/c64/) connects the workbench to the C64 runtime. Keep C64-only inspectors here. [C64ProfileProvider](debugger/c64/src/main/java/kickc/debugger/c64/C64ProfileProvider.java) registers the profile through a [Java service provider file](debugger/c64/src/main/resources/META-INF/services/kickc.debugger.RuntimeProfile$Provider). The [debugger guide](debugger/README.md) covers running and testing the workbench.
 
 ### Entry points and build outputs
 
@@ -124,7 +149,9 @@ For an instruction-set change, start in [`kickc.cpu.cpus`](cpu/src/main/java/kic
 | KickC-Compiler | `kickc.KickC` | `compiler/target/KickC-Compiler-release.jar`, launched through the distribution scripts |
 | KickC-Runtime Core (RT) | `kickc.runtime.Mos6502Runner` | `runtime/core/target/KickC-Runtime-Core.jar` |
 | KickC-Runtime C64 | `kickc.runtime.c64.C64Runner` | `runtime/c64/target/KickC-Runtime-C64.jar` |
-| KickC-Debug with RT and C64 | `kickc.debugger.KickCIQ` | `debugger/c64/target/KickC-Debug.jar` |
+| KickC-Runtime C128 | `kickc.runtime.c128.C128Runner` | `runtime/c128/target/KickC-Runtime-C128.jar` |
+| KickC-Runtime PET | `kickc.runtime.pet.PetRunner` | `runtime/pet/target/KickC-Runtime-PET.jar` |
+| KickC-Debug with RT, C64, C128 and PET | `kickc.debugger.KickCIQ` | `debugger/c64/target/KickC-Debug.jar` |
 | KickC-IQ | `kickc.ide.KickCIQ` | `ide/app/target/KickC-IQ.jar` alongside `kc/` and `fragment/` |
 
 The [distribution descriptor](build/assembly.xml) places `KickC-Compiler-release.jar`, `KickC-CPU-release.jar` and the other dependencies in `kickc/jar/`. The archives also include the RT runner, launchers, headers, libraries, target files, fragments and examples. The C64 runner and KickC-Debug are separate applications.

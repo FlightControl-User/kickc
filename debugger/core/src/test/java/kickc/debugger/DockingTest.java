@@ -112,10 +112,9 @@ class DockingTest {
          JLabel inactive = title(w.docks, "Variables");
          assertNotNull(title);
          assertNotNull(inactive);
-         int initial = Ui.BG.getRGB();
-         Ui.light(false);
-         boolean wasLight = initial != Ui.BG.getRGB();
+         boolean wasLight = Ui.isLight();
          try {
+            Ui.light(false);
             int dark = background(title);
             assertEquals(Ui.ACTIVE_TAB.getRGB(), dark);
             assertEquals(Ui.HEADER.getRGB(), background(inactive));

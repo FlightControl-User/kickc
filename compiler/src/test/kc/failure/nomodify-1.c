@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that modifying a nomodify-variable causes an error
 
 const volatile char i = 7;

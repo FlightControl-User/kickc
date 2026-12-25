@@ -15,6 +15,13 @@
     <dependencies>
         <dependency>
             <groupId>kickc</groupId>
+            <artifactId>KickC-IC-Stock</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
             <artifactId>KickC-IQ-Core</artifactId>
             <version>${project.version}</version>
         </dependency>

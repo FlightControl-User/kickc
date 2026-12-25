@@ -32,8 +32,10 @@ final class ProjectPanel extends JPanel {
       bar.add(tools, BorderLayout.EAST);
       add(bar, BorderLayout.NORTH);
       programs.setBackground(BG);
-      programs.setFont(MONO.deriveFont(13f));
-      programs.setFixedCellHeight(24);
+      onChange(programs, () -> {
+         programs.setFont(MONO.deriveFont(MONO.getSize2D() - 1));
+         programs.setFixedCellHeight(Math.max(24, programs.getFontMetrics(programs.getFont()).getHeight() + 6));
+      });
       programs.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
       programs.addListSelectionListener(event -> update());
       programs.addMouseListener(new MouseAdapter() {

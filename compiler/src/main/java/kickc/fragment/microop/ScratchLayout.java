@@ -1,33 +1,54 @@
 package kickc.fragment.microop;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 /**
- * Maps each {@link ScratchSlot} used by a winning A* path to a concrete ZP address.
- * <p>
- * Created once per FragmentSolution by
- * {@link #fromSolution(MicroOps, int)}. The layout is then passed to
- * {@code CpuTarget.lower(MicroOps, ScratchLayout)} so that
- * {@link Addr.ZpScratch}, {@link Addr.ZpScratchOff}, and
- * {@link Addr.ZpScratchIndIdx} operands can be resolved to concrete ZP addresses.
- * <p>
- * ZP addresses are assigned in slot-index order starting from the lowest byte that
- * keeps the used scratch region contiguous and ending at {@code topAddr};
- * multi-byte slots ({@link ScratchSlot#byteSize()} &gt; 1) consume consecutive bytes.
- * <p>
- * See [FRAG-SCRATCH] in fragment.md for the full lifecycle.
+ * Dense, ordered slot names for the winning path. Cached templates keep these
+ * names until statement placement. Standalone tools can request explicit addresses.
  */
 public final class ScratchLayout {
 
     /** Shared empty layout for fragments that need no scratch ZP space. */
-    public static final ScratchLayout EMPTY = new ScratchLayout(Map.of());
+    public static final ScratchLayout EMPTY = new ScratchLayout(List.of(), Map.of());
 
     /** slot -> base ZP address */
     private final Map<ScratchSlot, Integer> addresses;
 
-    private ScratchLayout(Map<ScratchSlot, Integer> addresses) {
+    private final List<ScratchSlot> slots;
+
+    private ScratchLayout(List<ScratchSlot> slots, Map<ScratchSlot, Integer> addresses) {
+        this.slots = List.copyOf(slots);
         this.addresses = Map.copyOf(addresses);
+    }
+
+    public List<ScratchSlot> slots() {
+        return slots;
+    }
+
+    public static ScratchLayout symbolic(int... widths) {
+        var slots = new java.util.ArrayList<ScratchSlot>();
+        for (int width : widths) slots.add(new ScratchSlot(slots.size(), width));
+        return new ScratchLayout(slots, Map.of());
+    }
+
+    public static ScratchLayout symbolic(MicroOps sequence) {
+        Map<Integer, ScratchSlot> byIndex = new TreeMap<>();
+        for (MicroOp op : sequence.getOps()) collectFromAddr(op.addr(), byIndex);
+        return byIndex.isEmpty() ? EMPTY : new ScratchLayout(List.copyOf(byIndex.values()), Map.of());
+    }
+
+    public String placeholder(ScratchSlot slot) {
+        int index = slots.indexOf(slot);
+        if (index < 0) throw new IllegalArgumentException("Unknown scratch slot " + slot);
+        return "{s" + (index + 1) + "}";
+    }
+
+    String operand(ScratchSlot slot, int offset) {
+        if (offset < 0 || offset >= slot.byteSize()) throw new IllegalArgumentException("Invalid offset " + offset);
+        if (!addresses.isEmpty()) return String.format("$%02x", addressOf(slot, offset));
+        return placeholder(slot) + (offset == 0 ? "" : "+" + offset);
     }
 
     // -------------------------------------------------------------------------
@@ -35,33 +56,32 @@ public final class ScratchLayout {
     // -------------------------------------------------------------------------
 
     /**
-     * Walk {@code sequence} and collect all {@link ScratchSlot}s referenced by
-     * {@link Addr.ZpScratch}, {@link Addr.ZpScratchOff}, or
-     * {@link Addr.ZpScratchIndIdx} operands. Assign consecutive ZP addresses
-     * starting from {@code baseAddr} in slot-index order.
+     * Standalone rendering with a caller-provided contiguous region. Production
+     * templates use {@link #symbolic(MicroOps)} for per-statement placement.
      *
      * @param sequence the winning MicroOps from the solver
      * @param topAddr highest ZP byte available for scratch (e.g. {@code 0xff})
      * @return a fully resolved layout, or {@link #EMPTY} if no scratch slots appear
      */
     public static ScratchLayout fromSolution(MicroOps sequence, int topAddr) {
-        Map<Integer, ScratchSlot> byIndex = new TreeMap<>();
-        for (MicroOp op : sequence.getOps()) {
-            collectFromAddr(op.addr(), byIndex);
-        }
-        if (byIndex.isEmpty()) return EMPTY;
+        return symbolic(sequence).endingAt(topAddr);
+    }
+
+    public ScratchLayout endingAt(int topAddr) {
+        if (isEmpty()) return EMPTY;
 
         int totalBytes = 0;
-        for (ScratchSlot slot : byIndex.values()) totalBytes += slot.byteSize();
+        for (ScratchSlot slot : slots) totalBytes += slot.byteSize();
         int baseAddr = topAddr - totalBytes + 1;
+        if (baseAddr < 0 || topAddr > 255) throw new IllegalArgumentException("Scratch outside zero page");
 
         LinkedHashMap<ScratchSlot, Integer> addresses = new LinkedHashMap<>();
         int nextAddr = baseAddr;
-        for (ScratchSlot slot : byIndex.values()) {
+        for (ScratchSlot slot : slots) {
             addresses.put(slot, nextAddr);
             nextAddr += slot.byteSize();
         }
-        return new ScratchLayout(addresses);
+        return new ScratchLayout(slots, addresses);
     }
 
     // -------------------------------------------------------------------------
@@ -97,7 +117,7 @@ public final class ScratchLayout {
 
     /** {@code true} if no scratch slots are used. */
     public boolean isEmpty() {
-        return addresses.isEmpty();
+        return slots.isEmpty();
     }
 
     @Override

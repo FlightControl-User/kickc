@@ -1,3 +1,4 @@
+#pragma target(c64)
 
 // Create a library of important conio functions.
 

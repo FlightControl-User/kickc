@@ -152,9 +152,8 @@ final class RuntimeProgramsD {
         cases.put("pointers/word-pointer-math-0.c", wordInput());
         cases.put("pointers/word-pointer-math-1.c", screen().expectWord(SCREEN, 0x140 / 2));
         cases.put("zero-page/zeropage-detect-advanced.c", bytes(0x78));
-        // The counters must spill to memory without using the reserved zero page.
-        // $FC..$FF remain the fragment scratch area.
-        cases.put("zero-page/zeropage-exhausted.c", wordSeries(10, i -> i).guard(0x02, 0xfa));
+        // Protect the complete ranges declared by #pragma zp_reserve.
+        cases.put("zero-page/zeropage-exhausted.c", wordSeries(10, i -> i).guard(0x02, 0xfd));
         cases.put("zero-page/zeropage-overflow.c", wordSeries(10, i -> 3 * i + 2).guard(0x02, 0xf5));
         cases.put("zero-page/zpparammin.c", sequence(11, i -> 3 * i + 3)
                 .expectBytes(0x428, generate(11, i -> 3 * i + 3)));

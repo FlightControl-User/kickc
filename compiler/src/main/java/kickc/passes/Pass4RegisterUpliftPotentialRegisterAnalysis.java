@@ -205,6 +205,7 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
          instrumentation.recordStatementMemoMiss();
          // Generate ASM
          AsmProgram asm = new AsmProgram(getProgram().getTargetCpu());
+         asm.getScratch().scoreOnly();
          asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(getProgram(), false));
          try {
             (new Pass4CodeGeneration(getProgram(), false, false)).generateStatementAsm(asm, block, statement, false);

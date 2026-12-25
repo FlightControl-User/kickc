@@ -108,17 +108,14 @@ public class CpuTargetMos6502 implements CpuTarget {
         if (addr instanceof Addr.ZpIndY z)  return "({" + z.binding() + "}),y";
         if (addr instanceof Addr.ZpIndIdx z) return "({" + z.binding() + "})," + z.reg().name().toLowerCase(Locale.ROOT);
         if (addr instanceof Addr.ZpInd z)   return "({" + z.binding() + "})";  // 65C02+
-        if (addr instanceof Addr.ZpScratch z) return formatScratchAddress(layout.addressOf(z.slot()));
-        if (addr instanceof Addr.ZpScratchOff z) return formatScratchAddress(layout.addressOf(z.slot(), z.offset()));
+        if (addr instanceof Addr.ZpScratch z) return layout.operand(z.slot(), 0);
+        if (addr instanceof Addr.ZpScratchOff z) return layout.operand(z.slot(), z.offset());
         if (addr instanceof Addr.ZpScratchIndIdx z)
-            return "(" + formatScratchAddress(layout.addressOf(z.slot())) + ")," + z.reg().name().toLowerCase(Locale.ROOT);
+            return "(" + layout.operand(z.slot(), 0) + ")," + z.reg().name().toLowerCase(Locale.ROOT);
         if (addr instanceof Addr.Acc)       return "a";
         throw new UnsupportedOperationException("Unknown Addr type: " + addr.getClass().getSimpleName());
     }
 
-    private String formatScratchAddress(int addr) {
-        return String.format("$%02x", addr & 0xff);
-    }
 }
 
 

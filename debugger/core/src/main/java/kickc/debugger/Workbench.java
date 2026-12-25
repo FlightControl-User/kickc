@@ -1,7 +1,10 @@
 package kickc.debugger;
 
 import kickc.ide.ui.Docking;
+import kickc.ide.ui.ToolRow;
 import kickc.ide.ui.Ui;
+import kickc.runtime.RuntimeCpu;
+import kickc.runtime.RuntimeCpuMenu;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -29,6 +32,8 @@ final class Workbench extends JPanel implements AutoCloseable {
    private final List<RuntimeProfile> profiles;
    private final JComboBox<RuntimeProfile> selector = new JComboBox<>();
    private final Map<RuntimeProfile, JRadioButtonMenuItem> runtimeItems = new LinkedHashMap<>();
+   private RuntimeCpu rtCpu = RuntimeCpu.preferred();
+   private final RuntimeCpuMenu cpuMenu = new RuntimeCpuMenu("RT CPU", () -> rtCpu, cpu -> select(RuntimeProfile.RT, cpu));
    private final JMenu windows = new JMenu("Window");
    private RuntimeProfile active;
    private Properties pendingLayout;
@@ -36,10 +41,7 @@ final class Workbench extends JPanel implements AutoCloseable {
    private final Queue<Consumer<DebugBackend>> keyboard = new ConcurrentLinkedQueue<>();
    private record Frame(BufferedImage image, DebugBackend.Devices devices) {}
    private final AtomicReference<Frame> frames = new AtomicReference<>();
-   private final javax.swing.Timer refresh = new javax.swing.Timer(40, e -> {
-      Frame frame = frames.getAndSet(null);
-      if(frame != null) displayFrame(frame);
-   });
+   private long nextInspection;
    private final Docking docks = new Docking(KickCIQ.PRODUCT);
    private final Inspection inspection = new Inspection(docks, this::navigate, this::toggle);
    private final CodeView source = new CodeView(false, this::toggle, inspection::tooltip, inspection::addWatch, () -> activate(false));
@@ -56,9 +58,6 @@ final class Workbench extends JPanel implements AutoCloseable {
    private final JMenuBar menu = new JMenuBar();
    private final Map<String, Action> actions = new LinkedHashMap<>();
    private final KeyEventDispatcher debugKeys = this::dispatchDebugKey;
-   private final JRadioButtonMenuItem dark = new JRadioButtonMenuItem("Dark");
-   private final JRadioButtonMenuItem light = new JRadioButtonMenuItem("Light");
-   private final Preferences preferences;
    private volatile boolean pause;
    private boolean asmActive, busy, running, closed, keepSettings, closingProject;
    // Owned by the serial worker, including when opening a project while another is attached.
@@ -72,13 +71,12 @@ final class Workbench extends JPanel implements AutoCloseable {
                          DebugBackend.Devices devices) {}
 
    Workbench(DebugBackend.Factory factory, Preferences preferences, Runnable quit) {
-      this(KickCIQ.profiles(factory, preferences), preferences, quit);
+      this(KickCIQ.profiles(factory, preferences), quit);
    }
 
-   Workbench(List<RuntimeProfile> profiles, Preferences preferences, Runnable quit) {
+   Workbench(List<RuntimeProfile> profiles, Runnable quit) {
       super(new BorderLayout());
       this.profiles = profiles;
-      this.preferences = preferences;
       docks.addView("C source", Docking.Slot.SOURCE, source);
       docks.addView("Assembly", Docking.Slot.ASM, assembly);
       docks.addView("History", Docking.Slot.INSPECT, history);
@@ -87,22 +85,24 @@ final class Workbench extends JPanel implements AutoCloseable {
       source.load(DebugMap.empty());
       assembly.load(DebugMap.empty());
       createMenus(quit);
-      profiles.forEach(selector::addItem);
+      profiles.stream().filter(p -> p.subgroup() == null).forEach(selector::addItem);
+      selector.setMaximumRowCount(Math.min(selector.getItemCount(), 24));
       selector.setName("Runtime");
       selector.setToolTipText("Switching runtime reloads the current program");
       selector.getAccessibleContext().setAccessibleName("Runtime");
       install(profiles.get(0));
-      selector.addActionListener(e -> select((RuntimeProfile)selector.getSelectedItem()));
-      setLight(preferences != null && preferences.getBoolean("light", false));
+      selector.addActionListener(e -> select((RuntimeProfile)selector.getSelectedItem(), rtCpu));
       add(toolbar(), BorderLayout.NORTH);
       add(docks);
       JPanel footer = new JPanel(new BorderLayout(16, 0));
       footer.setBorder(new EmptyBorder(6, 12, 6, 12));
-      indicator.setFont(FONT.deriveFont(Font.BOLD, 12f));
-      position.setFont(MONO.deriveFont(12f));
+      onChange(footer, () -> {
+         indicator.setFont(FONT.deriveFont(Font.BOLD, FONT.getSize2D() - 1));
+         position.setFont(MONO.deriveFont(MONO.getSize2D() - 2));
+         stepping.setFont(FONT.deriveFont(Font.BOLD));
+      });
       JPanel mode = new JPanel(new BorderLayout(16, 0));
       mode.add(indicator, BorderLayout.WEST);
-      stepping.setFont(FONT.deriveFont(Font.BOLD));
       stepping.setToolTipText("Focus C source or Assembly to change how F10, F11 and Shift+F10 step");
       mode.add(stepping);
       footer.add(mode, BorderLayout.WEST);
@@ -149,27 +149,64 @@ final class Workbench extends JPanel implements AutoCloseable {
    DebugBackend.Stop state() { return state; }
    boolean busy() { return busy; }
    private DebugBackend backend() { return attached; }
-   private void displayFrame(Frame frame) {
-      inspection.frame(frame.image);
-      active.update(frame.devices);
+   /** Keep at most one frame on the event queue. Publish video at the machine's cadence,
+    * but limit register tables, memory views and other live inspectors to 10 Hz. */
+   private void publishFrame(BufferedImage image) {
+      if(frames.get() != null) return;
+      long now = System.nanoTime();
+      boolean inspect = now - nextInspection >= 0;
+      if(inspect) nextInspection = now + 100_000_000L;
+      frames.set(new Frame(image, backend().devices(image, inspect)));
+      SwingUtilities.invokeLater(() -> {
+         Frame frame = frames.getAndSet(null);
+         if(frame == null || closed) return;
+         inspection.frame(frame.image);
+         if(frame.devices != null) updateDevices(frame.devices);
+      });
+   }
+
+   private void updateDevices(DebugBackend.Devices devices) {
+      String display = active.displayTransition(devices);
+      active.update(devices);
+      if(display != null) docks.showView(display);
    }
 
    String runtime() { return active.id; }
+   boolean bootsFirmware() { return active.bootsFirmware(); }
 
    void selectRuntime(String id) {
+      selectRuntime(id, rtCpu);
+   }
+
+   void selectRuntime(String id, RuntimeCpu cpu) {
       for(var profile : profiles) {
          if(profile.id.equals(id)) {
-            select(profile);
+            select(profile, cpu);
             return;
          }
       }
       throw new IllegalArgumentException("Unknown runtime " + id);
    }
 
-   private void select(RuntimeProfile profile) {
-      if(busy || profile == active) return;
-      if(loaded == null) install(profile);
-      else open(loaded.path, loaded.entry, profile);
+   private void select(RuntimeProfile profile, RuntimeCpu cpu) {
+      if(busy || profile == active && (profile != RuntimeProfile.RT || cpu == rtCpu)) return;
+      // Do not feed a 6502 PRG to the other processor, or vice versa.
+      if(loaded != null && (active.nativePrograms() != profile.nativePrograms()
+            || active.nativePrograms() && !active.nativeExtensions().equals(profile.nativeExtensions())
+            || loaded.path == null && !profile.bootsFirmware())) {
+         if(profile.bootsFirmware()) {
+            open(null, null, profile, cpu);
+            return;
+         }
+         clearProgram();
+      }
+      if(loaded == null) {
+         if(profile == RuntimeProfile.RT) rtCpu = cpu;
+         install(profile);
+         updateActions();
+         if(profile.bootsFirmware()) status.setText("Choose File → Boot firmware or open a program");
+         else status.setText("Open a PRG or project folder to begin");
+      } else open(loaded.path, loaded.entry, profile, cpu);
    }
 
    private void install(RuntimeProfile profile) {
@@ -179,19 +216,24 @@ final class Workbench extends JPanel implements AutoCloseable {
             for(var view : active.views()) docks.removeView(view.name());
          }
          active = profile;
+         inspection.keyboard(profile, profile.keyboard(keyboard::add));
+         // Detaching the old controller can enqueue release events for its former target.
          keyboard.clear();
-         inspection.keyboard(profile.displayName(), profile.keyboard(keyboard::add));
          docks.displayName("RT display", profile.displayName());
          for(var view : profile.views()) docks.addView(view.name(), view.slot(), view.content());
          docks.populate(windows);
       }
-      selector.setSelectedItem(active);
+      // An advanced configuration selected from a submenu can be outside the preset list.
+      selector.getModel().setSelectedItem(active);
       runtimeItems.get(active).setSelected(true);
+      cpuMenu.setEnabled(!busy && active == RuntimeProfile.RT);
+      if(active == RuntimeProfile.RT) cpuMenu.refresh();
    }
 
    private void createMenus(Runnable quit) {
       JMenu files = section("File");
       add(files, "Open PRG…", "ctrl O", this::choose);
+      add(files, "Boot firmware", null, () -> open(null, null));
       add(files, "Open project folder…", "ctrl K", this::chooseProject);
       add(files, "Reload", "ctrl R", () -> open(loaded.path, loaded.entry));
       add(files, "Close project", "ctrl shift W", this::closeProject);
@@ -202,14 +244,35 @@ final class Workbench extends JPanel implements AutoCloseable {
       add(files, "Exit", null, quit);
       JMenu runtime = section("Runtime");
       ButtonGroup choices = new ButtonGroup();
+      Map<String, JMenu> families = new LinkedHashMap<>();
+      Map<JMenu, Map<String, JMenu>> subgroups = new LinkedHashMap<>();
       for(var profile : profiles) {
          var item = new JRadioButtonMenuItem(profile.title);
          choices.add(item);
-         runtime.add(item);
+         JMenu group = profile.family() == null ? runtime : families.computeIfAbsent(profile.family(), name -> {
+            JMenu submenu = new JMenu(name);
+            runtime.add(submenu);
+            return submenu;
+         });
+         if(profile.subgroup() == null) group.add(item);
+         else subgroups.computeIfAbsent(group, parent -> new LinkedHashMap<>())
+               .computeIfAbsent(profile.subgroup(), name -> {
+                  JMenu submenu = new JMenu(name);
+                  group.add(submenu);
+                  return submenu;
+               }).add(item);
          runtimeItems.put(profile, item);
-         item.addActionListener(e -> select(profile));
+         item.addActionListener(e -> select(profile, rtCpu));
       }
-      for(var profile : profiles) profile.configure(runtime);
+      if(profiles.contains(RuntimeProfile.RT)) runtime.add(cpuMenu);
+      inspection.addInputMenus(runtime);
+      for(var profile : profiles) {
+         if(profile.family() == null) profile.configure(runtime);
+         else {
+            JMenu group = families.remove(profile.family());
+            if(group != null) profile.configure(group);
+         }
+      }
       JMenu debug = section("Debug");
       add(debug, "Continue", "F5", () -> run(CONTINUE, false));
       add(debug, "Pause", "F6", () -> pause = true);
@@ -238,26 +301,26 @@ final class Workbench extends JPanel implements AutoCloseable {
       add(view, "Execution history", "ctrl H", () -> docks.showView("History"));
       add(view, "Memory map", "ctrl M", () -> docks.showView("Memory map"));
       view.addSeparator();
-      ButtonGroup themes = new ButtonGroup();
-      for(var item : List.of(dark, light)) {
-         themes.add(item);
-         view.add(item);
-         item.addActionListener(e -> setLight(item == light));
-      }
+      Ui.addAppearanceItems(view, this);
       menu.add(windows);
       add(section("Help"), "Using " + KickCIQ.PRODUCT, "F1", () -> JOptionPane.showMessageDialog(this,
-            "Choose a machine in Runtime. Build with kickc -g -target " + active.id + " for the current machine.\n"
+            (active.nativePrograms()
+            ? "File → Boot firmware pauses at reset. F5 runs the firmware.\n"
+            + "File → Open native program loads " + String.join(", ", active.nativeExtensions()) + ".\n"
+            + "Click a gutter to break. Watch registers with %PC, %A or %SP.\n"
+            + "Machine-specific inspectors are available from Window.\n\n"
+            : "Choose a machine in Runtime. Build with kickc -g -target " + active.compilerTarget() + " for the current machine.\n"
             + "Machine-specific inspectors are available from Window.\n"
             + "Keep the .asm, .dbg, .vs and C sources available.\n\n"
             + "Click a gutter to break. Double-click a C identifier to watch it.\n"
             + "Locals and Parameters follow the current procedure. Added watches stay pinned.\n"
-            + "Open and Restart pause at the first mapped statement in main when available.\n"
+            + "Open and Restart pause at the first mapped statement in main when available.\n")
             + "Focus C source for line steps or Assembly for instructions. F10 steps over, F11 steps into.\n"
             + "Use F5 to run, F6 to pause and F7 for one instruction in either view.\n"
             + "Shift+F10 steps back. Select History to inspect and restore recorded states.\n\n"
             + "Drag a tab to another pane or double-click to detach. Right-click for more options.\n"
             + "Reopen views from Window. Save the layout and watches from File.",
-            KickCIQ.PRODUCT + "   ·   6502 debugger", JOptionPane.PLAIN_MESSAGE));
+            KickCIQ.PRODUCT + "   ·   " + active.title, JOptionPane.PLAIN_MESSAGE));
    }
 
    private JMenu section(String name) {
@@ -273,11 +336,10 @@ final class Workbench extends JPanel implements AutoCloseable {
    }
 
    private JPanel toolbar() {
-      JPanel bar = new JPanel(new BorderLayout());
-      JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 6));
+      JPanel controls = new ToolRow(4, 6);
       JLabel brand = label(KickCIQ.PRODUCT, TEXT);
       brand.setIcon(new ImageIcon(mark().getScaledInstance(26, 26, Image.SCALE_SMOOTH)));
-      brand.setFont(FONT.deriveFont(Font.BOLD, 19f));
+      onChange(brand, () -> brand.setFont(FONT.deriveFont(Font.BOLD, FONT.getSize2D() + 6)));
       brand.setBorder(new EmptyBorder(0, 7, 0, 10));
       controls.add(brand);
       controls.add(selector);
@@ -309,11 +371,9 @@ final class Workbench extends JPanel implements AutoCloseable {
          g.drawLine(16, 3, 16, 15);
       }), "Instruction");
       control(controls, "Toggle breakpoint", icon(RED, g -> g.fillOval(3, 3, 12, 12)), "");
-      bar.add(controls, BorderLayout.WEST);
-      file.setHorizontalAlignment(SwingConstants.RIGHT);
       file.setBorder(new EmptyBorder(0, 4, 0, 14));
-      bar.add(file);
-      return bar;
+      controls.add(file);
+      return controls;
    }
 
    private Icon arrow(boolean up) {
@@ -337,12 +397,15 @@ final class Workbench extends JPanel implements AutoCloseable {
    private void updateActions() {
       selector.setEnabled(!busy);
       runtimeItems.values().forEach(item -> item.setEnabled(!busy));
+      cpuMenu.setEnabled(!busy && active == RuntimeProfile.RT);
       boolean ready = !busy && state != null;
       boolean canRun = ready && !state.halted();
       for(String name : List.of("Continue", "Step over", "Step into", "Instruction", "Run to cursor"))
          actions.get(name).setEnabled(canRun);
       actions.get("Step out").setEnabled(canRun && !state.callStack().isEmpty());
       actions.get("Pause").setEnabled(running);
+      actions.get("Boot firmware").setEnabled(!busy && bootsFirmware());
+      actions.get("Open PRG…").putValue(Action.NAME, active.nativePrograms() ? "Open native program…" : "Open PRG…");
       project.setBusy(busy);
       actions.get("Close project").setEnabled((!busy || running) && (loaded != null || project.root() != null));
       actions.get("Stop debugging").setEnabled((!busy || running) && loaded != null);
@@ -357,9 +420,24 @@ final class Workbench extends JPanel implements AutoCloseable {
    }
 
    private void choose() {
-      JFileChooser chooser = chooser("KickC program", "prg");
-      if(chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION)
-         open(chooser.getSelectedFile().toPath(), null);
+      JFileChooser chooser = active.nativePrograms() ? chooser() : chooser("KickC program", "prg");
+      if(active.nativePrograms()) chooser.setFileFilter(new FileNameExtensionFilter(
+            "Native program (*." + String.join(", *.", active.nativeExtensions()) + ")",
+            active.nativeExtensions().toArray(String[]::new)));
+      if(chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+      Path path = chooser.getSelectedFile().toPath();
+      Integer entry = null;
+      if(active.nativePrograms() && path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".bin")) {
+         String address = JOptionPane.showInputDialog(this, "Binary load and entry address in hex", "1000");
+         if(address == null) return;
+         try {
+            entry = Inspection.parseAddress(address);
+         } catch(IllegalArgumentException ex) {
+            notice(ex.getMessage());
+            return;
+         }
+      }
+      open(path, entry);
    }
 
    private JFileChooser chooser(String type, String suffix) {
@@ -370,7 +448,7 @@ final class Workbench extends JPanel implements AutoCloseable {
 
    private JFileChooser chooser() {
       if(project.root() != null) return new JFileChooser(project.root().toFile());
-      return new JFileChooser(loaded == null ? null : loaded.path.toFile().getParentFile());
+      return new JFileChooser(loaded == null || loaded.path == null ? null : loaded.path.toFile().getParentFile());
    }
 
    private void chooseProject() {
@@ -439,28 +517,33 @@ final class Workbench extends JPanel implements AutoCloseable {
       file.setText("No program");
       file.setToolTipText(null);
       position.setText("");
-      status.setText("Open a PRG or project folder to begin");
+      status.setText(bootsFirmware() ? "Choose File → Boot firmware or open a program" :
+            "Open a PRG or project folder to begin");
       status.setToolTipText(null);
       updateActions();
    }
 
    void open(Path path, Integer entry) {
-      open(path, entry, active);
+      open(path, entry, active, rtCpu);
    }
 
-   private void open(Path path, Integer entry, RuntimeProfile profile) {
+   private void open(Path path, Integer entry, RuntimeProfile profile, RuntimeCpu cpu) {
       if(busy) return;
-      Path absolute = path.toAbsolutePath().normalize();
+      Path absolute = path == null ? null : path.toAbsolutePath().normalize();
       start(false);
-      status.setText("Opening " + absolute.getFileName() + " on " + profile.title);
+      status.setText(absolute == null ? "Booting " + profile.title : "Opening " + absolute.getFileName() + " on " + profile.title);
       worker.execute(() -> {
          DebugBackend next = null;
          try {
-            DebugMap map = DebugMap.load(absolute);
-            Variables variables = Variables.load(absolute, map);
-            next = profile.factory.open(absolute, entry, map, variables);
+            boolean firmware = absolute == null || profile.nativePrograms();
+            DebugMap map = firmware ? DebugMap.empty() : DebugMap.load(absolute);
+            Variables variables = firmware ? Variables.empty() : Variables.load(absolute, map);
+            next = profile == RuntimeProfile.RT
+                  ? new RtBackend(absolute, entry, map, variables, cpu == null ? RuntimeCpu.defaultCpu() : cpu)
+                  : profile.factory.open(absolute, entry, map, variables);
+            var initial = next.initial();
             Result result = new Result(new Loaded(absolute, entry, map, variables, next.entryNames(), profile),
-                  next.initial(), next.history(), next.devices());
+                  initial, next.history(), next.devices(initial.display(), true));
             detach();
             attached = next;
             SwingUtilities.invokeLater(() -> finish(result));
@@ -490,8 +573,7 @@ final class Workbench extends JPanel implements AutoCloseable {
          points.addAll(selected);
       }
       var conditions = rules.conditions();
-      command(() -> backend().execute(mode, Set.copyOf(points), conditions, this::pollInput,
-            image -> frames.set(new Frame(image, backend().devices()))), true);
+      command(() -> backend().execute(mode, Set.copyOf(points), conditions, this::pollInput, this::publishFrame), true);
    }
 
    private boolean pollInput() {
@@ -506,7 +588,8 @@ final class Workbench extends JPanel implements AutoCloseable {
       start(run);
       worker.execute(() -> {
          try {
-            var result = new Result(loaded, task.call(), backend().history(), backend().devices());
+            var snapshot = task.call();
+            var result = new Result(loaded, snapshot, backend().history(), backend().devices(snapshot.display(), true));
             SwingUtilities.invokeLater(() -> finish(result));
          } catch(Exception e) { SwingUtilities.invokeLater(() -> failed(e)); }
       });
@@ -518,14 +601,13 @@ final class Workbench extends JPanel implements AutoCloseable {
       running = run;
       if(!run) keyboard.clear();
       if(run) {
-         refresh.start();
+         nextInspection = System.nanoTime();
          status.setText("F6 to pause   ·   Source and watches show the last stop");
       }
       updateActions();
    }
 
    private void stop() {
-      refresh.stop();
       frames.set(null);
       running = busy = false;
    }
@@ -546,34 +628,35 @@ final class Workbench extends JPanel implements AutoCloseable {
       if(closingProject) { clearProgram(); return; }
       boolean opening = loaded != result.program;
       if(opening) {
+         if(result.program.runtime == RuntimeProfile.RT) rtCpu = result.snapshot.cpu();
          install(result.program.runtime);
          if(pendingLayout != null) {
             docks.restore(pendingLayout);
             pendingLayout = null;
          }
-         boolean same = keepSettings || loaded != null && result.program.path.equals(loaded.path);
+         boolean same = keepSettings || loaded != null && Objects.equals(result.program.path, loaded.path);
          keepSettings = false;
          if(!same) {
             stops.clear();
             rules.clear();
          }
          loaded = result.program;
-         if(project.root() != null && !loaded.path.startsWith(project.root())) project.showProject(null, null);
+         if(project.root() != null && (loaded.path == null || !loaded.path.startsWith(project.root()))) project.showProject(null, null);
          source.load(loaded.map);
          assembly.entryNames(loaded.entryNames);
          assembly.load(loaded.map);
          inspection.load(loaded.variables, loaded.map, same);
-         file.setText(loaded.path.getFileName().toString());
-         file.setToolTipText(loaded.path.toString());
+         file.setText(loaded.path == null ? "Firmware" : loaded.path.getFileName().toString());
+         file.setToolTipText(loaded.path == null ? active.title : loaded.path.toString());
       }
       state = result.snapshot;
       traces = result.traces;
       inspection.refresh(state);
-      active.update(result.devices);
+      updateDevices(result.devices);
       history.refresh(traces, loaded.map);
       showStops();
-      source.refresh(state.pc(), state.memory(), stops);
-      assembly.refresh(state.pc(), state.memory(), stops);
+      source.refresh(state, stops);
+      assembly.refresh(state, stops);
       var loc = loaded.map.source(state.pc());
       if(opening) (loc == null ? assembly : source).focusCode();
       position.setText((loc == null ? "" : loc.file().getFileName() + ":" + loc.line() + "     ")
@@ -626,13 +709,6 @@ final class Workbench extends JPanel implements AutoCloseable {
       inspection.log(text);
    }
 
-   private void setLight(boolean enabled) {
-      Ui.light(enabled);
-      (enabled ? light : dark).setSelected(true);
-      if(preferences != null) preferences.putBoolean("light", enabled);
-      repaint();
-   }
-
    private void settingsDialog(boolean save) {
       var chooser = chooser(KickCIQ.PRODUCT + " settings", "kiq");
       int choice = save ? chooser.showSaveDialog(this) : chooser.showOpenDialog(this);
@@ -651,9 +727,10 @@ final class Workbench extends JPanel implements AutoCloseable {
 
    void save(Path path) throws IOException {
       var watches = inspection.watchSelection();
-      Properties settings = Settings.capture(SwingUtilities.getWindowAncestor(this), docks, light.isSelected(),
+      Properties settings = Settings.capture(SwingUtilities.getWindowAncestor(this), docks, Ui.isLight(),
             watches.pinned(), stops, rules.conditions());
       settings.setProperty("runtime", active.id);
+      if(active == RuntimeProfile.RT && rtCpu != null) settings.setProperty("rt.cpu", rtCpu.id());
       settings.setProperty("watch.locals", Boolean.toString(watches.locals()));
       settings.setProperty("watch.parameters", Boolean.toString(watches.parameters()));
       Settings.save(path, settings);
@@ -661,9 +738,14 @@ final class Workbench extends JPanel implements AutoCloseable {
 
    void restore(Path path) throws IOException {
       Settings settings = Settings.load(path);
-      setLight(settings.light());
+      Ui.light(settings.light());
       Ui.restoreBounds(SwingUtilities.getWindowAncestor(this), settings.properties().getProperty("bounds"));
-      selectRuntime(settings.properties().getProperty("runtime", active.id));
+      String runtime = settings.properties().getProperty("runtime", active.id);
+      RuntimeCpu cpu = rtCpu;
+      String cpuName = settings.properties().getProperty("rt.cpu");
+      if(runtime.equals("rt") && profiles.contains(RuntimeProfile.RT) && cpuName != null)
+         cpu = RuntimeCpu.parse(cpuName);
+      selectRuntime(runtime, cpu);
       if(busy) pendingLayout = settings.properties();
       else docks.restore(settings.properties());
       inspection.setWatches(settings.watches(),
@@ -679,7 +761,9 @@ final class Workbench extends JPanel implements AutoCloseable {
    @Override public void close() {
       closed = true;
       pause = true;
-      refresh.stop();
+      frames.set(null);
+      inspection.detachKeyboard();
+      keyboard.clear();
       worker.execute(this::detach);
       worker.shutdown();
    }

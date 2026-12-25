@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Tests printf function call rewriting
 // Reject a numbered placeholder after an unnumbered placeholder.
 

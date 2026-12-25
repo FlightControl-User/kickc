@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Incompatible struct assignment
 
 struct Point1 {

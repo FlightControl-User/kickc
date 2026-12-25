@@ -1,5 +1,6 @@
 package kickc.ide;
 
+import kickc.ide.ui.ToolRow;
 import kickc.ide.ui.Ui;
 
 import javax.swing.*;
@@ -17,7 +18,7 @@ import static kickc.ide.ui.Ui.*;
 /** Displays the last project scan. Expanding a folder never touches the file system. */
 final class ProjectTree extends JPanel {
    private final JTree tree = new JTree((TreeModel)null);
-   private final JPanel tools = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 3));
+   private final JPanel tools = new ToolRow(2, 3);
    private Path root;
 
    ProjectTree(Consumer<Path> open, Runnable refresh, Runnable newFile, Runnable newFolder) {
@@ -27,8 +28,10 @@ final class ProjectTree extends JPanel {
       tools.add(button(Ui.action("Refresh", null, refresh)));
       add(tools, BorderLayout.NORTH);
       tree.setBackground(BG);
-      tree.setFont(FONT);
-      tree.setRowHeight(24);
+      Ui.onChange(tree, () -> {
+         tree.setFont(FONT);
+         tree.setRowHeight(Math.max(24, tree.getFontMetrics(FONT).getHeight() + 6));
+      });
       tree.setShowsRootHandles(true);
       tree.putClientProperty("JTree.lineStyle", "None");
       tree.getSelectionModel().setSelectionMode(TreeSelectionModel.SINGLE_TREE_SELECTION);

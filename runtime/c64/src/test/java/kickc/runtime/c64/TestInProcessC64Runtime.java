@@ -1,13 +1,18 @@
 package kickc.runtime.c64;
 
+import kickc.ic.C64VicII;
 import kickc.runtime.C64MemoryMap;
+import kickc.runtime.KeyboardLayout;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.awt.Canvas;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static java.awt.event.KeyEvent.*;
 import static kickc.runtime.InProcess6502Runtime.StopReason.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -76,6 +81,47 @@ class TestInProcessC64Runtime {
       runFrames(machine, 8);
       assertEquals(3, machine.peek(0xd020) & 15);
       assertEquals(0, machine.peek(0xc6));
+   }
+
+   @Test
+   void bothHostLayoutsCanTypeAndRunBasicThroughTheCia() throws IOException {
+      var boot = stockMachine();
+      for(int i = 0; i < 10; i++) runFrames(boot, 20);
+      for(var layout : KeyboardLayout.values()) {
+         var machine = boot.fork();
+         var keyboard = new C64Keyboard(machine);
+         keyboard.setJoysticks(null);
+         keyboard.setLayout(layout);
+         boolean belgian = layout == KeyboardLayout.BE;
+         // Type ?"q@1" without touching the KERNAL input buffer.
+         type(machine, keyboard, belgian ? VK_COMMA : VK_SLASH, SHIFT_DOWN_MASK);
+         type(machine, keyboard, belgian ? VK_3 : VK_QUOTE, belgian ? 0 : SHIFT_DOWN_MASK);
+         type(machine, keyboard, VK_Q, 0);
+         type(machine, keyboard, VK_2, belgian ? ALT_GRAPH_DOWN_MASK : SHIFT_DOWN_MASK);
+         type(machine, keyboard, VK_1, belgian ? SHIFT_DOWN_MASK : 0);
+         type(machine, keyboard, belgian ? VK_3 : VK_QUOTE, belgian ? 0 : SHIFT_DOWN_MASK);
+         type(machine, keyboard, VK_ENTER, 0);
+         runFrames(machine, 5);
+         // The result starts in column zero. An ASCII screen dump can hide the @ (screen code 0).
+         byte[] ram = machine.getMemory();
+         boolean printed = false;
+         for(int row = 0; row < 25; row++) {
+            int pos = 0x0400 + row * 40;
+            if(ram[pos] == 17 && ram[pos + 1] == 0 && ram[pos + 2] == '1') printed = true;
+         }
+         assertTrue(printed, () -> layout + "\n" + String.join("\n", C64MemoryMap.screenRows(ram)));
+      }
+   }
+
+   private void type(InProcessC64Runtime machine, C64Keyboard keyboard, int key, int modifiers) {
+      var source = new Canvas();
+      int modifier = modifiers == SHIFT_DOWN_MASK ? VK_SHIFT : VK_ALT_GRAPH;
+      if(modifiers != 0) keyboard.keyPressed(new KeyEvent(source, KEY_PRESSED, 0, modifiers, modifier, CHAR_UNDEFINED));
+      keyboard.keyPressed(new KeyEvent(source, KEY_PRESSED, 0, modifiers, key, CHAR_UNDEFINED));
+      runFrames(machine, 3);
+      keyboard.keyReleased(new KeyEvent(source, KEY_RELEASED, 0, modifiers, key, CHAR_UNDEFINED));
+      if(modifiers != 0) keyboard.keyReleased(new KeyEvent(source, KEY_RELEASED, 0, 0, modifier, CHAR_UNDEFINED));
+      runFrames(machine, 3);
    }
 
    private void runFrames(InProcessC64Runtime machine, int frames) {

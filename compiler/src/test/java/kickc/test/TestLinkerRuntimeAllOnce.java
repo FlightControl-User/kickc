@@ -32,8 +32,7 @@ import java.util.stream.Stream;
  * {@code target/bin/runtime/testlinkerruntimeallonce-overview.txt}.
  *
  * <p>Extends {@link TestLinker} for multi-source makefile support.
- * Does <em>not</em> extend {@link TestRuntimeAllTests}, so the standard
- * {@code rt/} test battery is not inherited.
+ * The single-source cases in {@link TestRuntimeAllTests} run separately.
  */
 public class TestLinkerRuntimeAllOnce extends TestLinker {
 

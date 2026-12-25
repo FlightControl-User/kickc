@@ -42,13 +42,15 @@ class MemoryMapPanelTest {
          AtomicInteger selected = new AtomicInteger(-1);
          MemoryMapPanel panel = new MemoryMapPanel(selected::set);
          panel.setSize(520, 280);
-         MouseEvent code = click(panel, 215, 48);
+         var grid = panel.grid();
+         int y = grid.y + grid.height / 32;
+         MouseEvent code = click(panel, grid.x + grid.width * 17 / 32, y);
          panel.refresh(stop(new byte[65536]), map);
          assertTrue(panel.getToolTipText(code).contains("Code + data   PC $0801"));
-         assertTrue(panel.getToolTipText(click(panel, 240, 48)).contains("Data"));
-         assertTrue(panel.getToolTipText(click(panel, 31, 48)).contains("Zero page"));
-         assertTrue(panel.getToolTipText(click(panel, 54, 48)).contains("Stack"));
-         assertTrue(panel.getToolTipText(click(panel, 125, 48)).contains("Screen"));
+         assertTrue(panel.getToolTipText(click(panel, grid.x + grid.width * 19 / 32, y)).contains("Data"));
+         assertTrue(panel.getToolTipText(click(panel, grid.x + grid.width / 32, y)).contains("Zero page"));
+         assertTrue(panel.getToolTipText(click(panel, grid.x + grid.width * 3 / 32, y)).contains("Stack"));
+         assertTrue(panel.getToolTipText(click(panel, grid.x + grid.width * 9 / 32, y)).contains("Screen"));
          byte[] ram = new byte[65536];
          ram[0x0803] = 2;
          panel.refresh(stop(ram), map);
@@ -77,8 +79,8 @@ class MemoryMapPanelTest {
             selected.set(-1);
             panel.dispatchEvent(click(panel, width - 10, 70));
             assertEquals(-1, selected.get());
-            int x = width - (width < 360 ? 98 : 129);
-            panel.dispatchEvent(click(panel, x, panel.getHeight() - 13));
+            var grid = panel.grid();
+            panel.dispatchEvent(click(panel, grid.x + grid.width - 1, grid.y + grid.height - 1));
             assertEquals(0xff00, selected.get());
          }
       });

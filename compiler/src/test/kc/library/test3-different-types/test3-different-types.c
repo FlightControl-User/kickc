@@ -1,3 +1,5 @@
+#pragma target(c64)
+
 #include "deploy_model.h"
 #include "calc-lib.i"
 

@@ -39,6 +39,35 @@ class TestKickCLanguage {
    }
 
    @Test
+   void outlineShowsProceduresAndDirectivesInSourceOrder() {
+      Document input = analyze(Path.of("paint.c"), """
+            #pragma target(cx16)
+            #include <cx16.h>
+            #import "gfx.h"
+            typedef byte Color;
+            Color __bank(cx16_ram, 1) paint(Color ink);
+            #define INK(c) \\
+                ((c) & 15)
+            __interrupt(hardware_clobber) void irq() {
+               #ifdef ENABLE
+               byte local = paint(INK(1));
+               #endif
+            }
+            // #error ignored
+            """);
+      List<Symbol> outline = input.outline();
+      assertEquals(List.of("#pragma target(cx16)", "#include <cx16.h>", "#import \"gfx.h\"", "Color",
+            "paint", "#define INK(c) \\", "irq", "#ifdef ENABLE", "#endif"), outline.stream().map(Symbol::name).toList());
+      assertEquals(List.of(1, 2, 3, 4, 5, 6, 8, 9, 11), outline.stream().map(Symbol::line).toList());
+      assertEquals(Kind.FUNCTION, outline.get(4).kind());
+      assertEquals("Color __bank(cx16_ram, 1) paint(Color ink)", outline.get(4).signature());
+      assertEquals(Kind.DIRECTIVE, outline.get(5).kind());
+      assertEquals(Kind.FUNCTION, outline.get(6).kind());
+      assertEquals(List.of("Color", "paint", "INK", "irq"), input.symbols().stream().map(Symbol::name).toList());
+      assertEquals(List.of("INK"), suggest("INK", input));
+   }
+
+   @Test
    void declarationsAcrossFilesAndNestedCalls() {
       Document header = analyze(Path.of("gfx.h"), """
             /// Paint a pixel.
@@ -97,6 +126,18 @@ class TestKickCLanguage {
       String partial = "#import \"gfx/sprite.";
       assertEquals("sprite.", partial.substring(prefixStart(partial, partial.length())));
       assertEquals(List.of("sprite.h"), suggest(partial, analyze(Path.of("gfx/sprite.h"), "")));
+   }
+
+   @Test
+   void navigationRequiresACompleteIncludeOrImport() {
+      Document input = source("  #include <gfx/draw.h> // note\n#import \"my header.h\"");
+      assertEquals("<gfx/draw.h>", includeAt(input, 3).orElseThrow());
+      assertEquals("<gfx/draw.h>", includeAt(input, 15).orElseThrow());
+      assertEquals("\"my header.h\"", includeAt(input, input.text().length()).orElseThrow());
+      assertTrue(includeAt(input, input.text().indexOf("note")).isEmpty());
+      assertTrue(includeAt(source("/*\n#include <draw.h>\n*/"), 14).isEmpty());
+      assertTrue(includeAt(source("#include <draw.h"), 13).isEmpty());
+      assertTrue(includeAt(source("puts(\"draw.h\");"), 8).isEmpty());
    }
 
    @Test

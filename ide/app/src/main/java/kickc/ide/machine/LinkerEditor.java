@@ -52,7 +52,7 @@ final class LinkerEditor extends JPanel {
       setBorder(new EmptyBorder(10, 12, 6, 12));
       selector = new JComboBox<>(scripts.toArray(String[]::new));
       selector.setName("link");
-      selector.setFont(MONO);
+      Ui.onChange(selector, () -> selector.setFont(EDITOR));
       selector.setEditable(true);
       selector.setPrototypeDisplayValue("my-project-layout.ld");
       selector.setToolTipText("Choose a script or enter a project-relative .ld path and press Enter");
@@ -93,7 +93,7 @@ final class LinkerEditor extends JPanel {
 
    private JPanel sourceView() {
       source.setName("Layout source");
-      source.setFont(MONO.deriveFont(13f));
+      Ui.onChange(source, () -> source.setFont(EDITOR));
       source.setBackground(BG);
       source.setCaretColor(MINT);
       source.setTabSize(4);

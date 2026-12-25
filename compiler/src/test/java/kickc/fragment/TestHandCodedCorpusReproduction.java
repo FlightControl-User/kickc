@@ -4,6 +4,7 @@ import kickc.model.statements.StatementSource;
 import kickc.parser.AsmParser;
 import kickc.fragment.signature.AsmFragmentSignature;
 import kickc.fragment.synthesis.AsmFragmentTableGenerator;
+import kickc.fragment.synthesis.FragmentAssembly;
 import kickc.fragment.synthesis.FragmentEdgeRelevanceProbe;
 import kickc.fragment.synthesis.graph.FragmentAStarSolver;
 import kickc.fragment.synthesis.graph.FragmentEdge;
@@ -330,7 +331,8 @@ public class TestHandCodedCorpusReproduction {
                         solverTrace);
             }
 
-            String generatedAsm = normalizeAsm(template.getBody());
+            referenceAsm = FragmentAssembly.template(signature, referenceAsm, targetCpu).render(0xff);
+            String generatedAsm = normalizeAsm(template.render(0xff));
             Status status;
             String message;
             if (referenceAsm.equals(generatedAsm)) {
@@ -925,7 +927,6 @@ public class TestHandCodedCorpusReproduction {
                 "Non-commutative subtraction must remain a hard mismatch");
     }
 }
-
 
 
 

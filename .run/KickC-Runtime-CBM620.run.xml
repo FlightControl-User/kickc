@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Runtime-CBM620" type="Application" factoryName="Application" folderName="KickC Runtime">
+    <option name="MAIN_CLASS_NAME" value="kickc.runtime.cbm2.Cbm2Runner" />
+    <module name="KickC-Runtime-CBM2" />
+    <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED -Dkickc.ic.path=runtime/cbm2/target/ic" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="PROGRAM_PARAMETERS" value="--model cbm620" />
+    <method v="2">
+      <option name="Make" enabled="false" />
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="-pl :KickC-Runtime-CBM2 -am -DskipTests package" />
+    </method>
+  </configuration>
+</component>

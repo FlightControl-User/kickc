@@ -402,6 +402,8 @@ public class CParser {
      * @param currentPath  The current path
      */
     public void updateTargetPlatform(String platformName, Path currentPath) {
+        if (program.isIgnoreTargetPragmas())
+            return;
 
         final TargetPlatform targetPlatform = loadPlatformFile(platformName, currentPath, program.getTargetPlatformPaths());
 

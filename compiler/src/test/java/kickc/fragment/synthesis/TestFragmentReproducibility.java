@@ -16,17 +16,21 @@ import static org.junit.jupiter.api.Assertions.*;
 class TestFragmentReproducibility {
     @Test
     void coldAndWarmCompilationsProduceIdenticalBinaries(@TempDir Path temp) throws Exception {
-        String multiply = "test-multiply-16bit";
-        String array = "word-array-1";
+        String multiply = "arithmetic/test-multiply-16bit";
+        String array = "arrays/word-array-1";
         Path forward = Files.createDirectory(temp.resolve("forward"));
         Path reverse = Files.createDirectory(temp.resolve("reverse"));
         compileInFreshJvm(forward, multiply, array);
         compileInFreshJvm(reverse, array, multiply);
         for (String name : List.of(multiply, array)) {
-            byte[] binary = Files.readAllBytes(forward.resolve(name + ".prg"));
+            byte[] binary = Files.readAllBytes(output(forward, name, ".prg"));
             assertTrue(binary.length > 2, name + " has no payload");
-            assertArrayEquals(binary, Files.readAllBytes(reverse.resolve(name + ".prg")), name);
+            assertArrayEquals(binary, Files.readAllBytes(output(reverse, name, ".prg")), name);
         }
+    }
+
+    private static Path output(Path dir, String source, String extension) {
+        return dir.resolve(Path.of(source).getFileName() + extension);
     }
 
     private static void compileInFreshJvm(Path dir, String first, String second) throws Exception {
@@ -45,12 +49,12 @@ class TestFragmentReproducibility {
 
     /** Each source gets its own compiler, so only JVM warmup and process-wide state carry over. */
     public static void main(String[] args) throws Exception {
-        Path dir = Path.of(args[0]);
+        Path dir = Path.of(args[0]).toAbsolutePath();
         TmpDirManager.init(dir);
         for (String name : List.of(args[1], args[2])) {
-            var program = FragmentCompilation.compile(dir, Path.of("src/test/kc", name + ".c"), "rt", true);
-            Path asm = dir.resolve(name + ".asm");
-            Path prg = dir.resolve(name + ".prg");
+            var program = FragmentCompilation.compile(dir, Path.of("src/test/kc/compiler", name + ".c"), null, true);
+            Path asm = output(dir, name, ".asm");
+            Path prg = output(dir, name, ".prg");
             Files.writeString(asm, program.getAsm().toString(new AsmProgram.AsmPrintState(false), program));
             CharToPetsciiConverter.setCurrentEncoding("screencode_mixed");
             assertEquals(0, KickAssembler65CE02.main2(new String[]{asm.toString(), "-o", prg.toString()}), name);

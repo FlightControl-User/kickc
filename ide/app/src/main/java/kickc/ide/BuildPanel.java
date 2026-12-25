@@ -39,14 +39,14 @@ final class BuildPanel extends JPanel {
       super(new BorderLayout());
       this.finished = finished;
       console.setEditable(false);
-      console.setFont(MONO.deriveFont(13f));
+      Ui.onChange(console, () -> console.setFont(FONT));
       console.setBackground(BG);
       console.setSelectionColor(SELECT);
       console.setSelectedTextColor(TEXT);
       console.setBorder(new EmptyBorder(6, 10, 6, 10));
 
       list.setBackground(BG);
-      list.setFont(console.getFont());
+      Ui.onChange(list, () -> list.setFont(FONT));
       list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
       list.setCellRenderer((rows, problem, index, selected, focused) -> {
          String location = problem.file().getFileName() + ":" + problem.line() + ":" + problem.column();
@@ -127,25 +127,25 @@ final class BuildPanel extends JPanel {
       running.cancel();
    }
 
-   void build(KickCCompiler compiler, Path root, Path entry, String target, boolean debug) {
+   void build(KickCCompiler compiler, Path root, Path entry, String target, DebugConfiguration debug, boolean overrideTarget) {
       if(busy()) return;
       cancelled = false;
       running = compiler;
       clearOutput();
       append("Building " + entry + " for " + target, BLUE);
-      Path program = compiler.program(root, entry);
+      Path program = compiler.program(root, entry, debug == null ? "prg" : debug.extension());
       worker = new SwingWorker<>() {
          @Override protected Integer doInBackground() throws Exception {
             if(cancelled) return -1;
-            // A custom linker script can leave an older PRG in the output folder.
-            var previous = debug && Files.exists(program) ? Files.getLastModifiedTime(program) : null;
-            var result = compiler.build(root, entry, target,
+            // A custom linker script can leave an older binary in the output folder.
+            var previous = debug != null && Files.exists(program) ? Files.getLastModifiedTime(program) : null;
+            var result = compiler.build(root, entry, target, overrideTarget,
                   line -> publish(() -> append(line, line.contains(" error:") ? RED : TEXT)),
                   problem -> publish(() -> addProblem(problem)));
-            if(debug && result.exitCode() == 0) {
+            if(debug != null && result.exitCode() == 0) {
                if(!Files.isRegularFile(program) || Files.getLastModifiedTime(program).equals(previous))
                   throw new IOException("Build succeeded but produced no new " + program.getFileName() + " to debug.");
-               String type = LinkerScript.nonPrgType(result.upstart(), program);
+               String type = debug.external() ? "" : LinkerScript.nonPrgType(result.upstart(), program);
                if(!type.isEmpty())
                   throw new IOException("Build succeeded. Cannot debug " + program.getFileName() + " in " + type
                         + " format. Set its output format to prg in Layout.");
@@ -170,7 +170,7 @@ final class BuildPanel extends JPanel {
                   return;
                }
                append("Build succeeded. Output in " + root.resolve("build"), MINT);
-               if(debug) Debugger.open(program, target);
+               if(debug != null) debug.launch(program, target);
                success = true;
             } catch(InterruptedException ex) {
                Thread.currentThread().interrupt();

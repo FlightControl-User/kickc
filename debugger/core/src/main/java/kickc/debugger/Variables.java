@@ -47,7 +47,7 @@ public final class Variables {
       }
 
       boolean register() {
-         return location.equals("A") || location.equals("X") || location.equals("Y");
+         return location.equals("A") || location.equals("X") || location.equals("Y") || location.equals("Z");
       }
 
       boolean active(String procedure) {
@@ -57,6 +57,13 @@ public final class Variables {
    private record Scope(int start, Map<String, Binding> bindings) {}
    private static final Scope EMPTY = new Scope(-1, Map.of());
    private static final String MARKER = "// @kickc ";
+   private static final WatchType WORD = RuntimeWatchFile.parseType("uint");
+   // Rules are validated before the first DebugState is available. The processor
+   // determines whether a register is present and how wide it is at each stop.
+   private static final Set<String> REGISTERS = Set.of(
+         "PC", "SP", "P", "A", "X", "Y", "Z", "B", "D", "U", "S", "DP", "CC",
+         "F", "C", "E", "H", "L", "AF", "BC", "DE", "HL", "IX", "IY", "AF2", "BC2", "DE2", "HL2",
+         "I", "R", "IM", "IFF1", "IFF2", "HALT");
    private static final Pattern INDEX = Pattern.compile("(.+?)\\s*\\[\\s*([0-9]+)\\s*]");
    private static final Pattern ADDRESS = Pattern.compile("(?:\\$|0[xX])[a-fA-F0-9]+|[0-9]+");
    private static final HexFormat HEX = HexFormat.of().withUpperCase();
@@ -293,9 +300,9 @@ public final class Variables {
          Binding binding;
          if(key.startsWith("%")) {
             String reg = key.substring(1).toUpperCase(Locale.ROOT);
-            if(!List.of("PC", "SP", "P", "A", "X", "Y").contains(reg))
+            if(!REGISTERS.contains(reg))
                throw new IllegalArgumentException("Unknown register");
-            binding = new Binding("%" + reg, reg.equals("PC") ? RuntimeWatchFile.parseType("uint") : WatchType.UCHAR,
+            binding = new Binding("%" + reg, reg.equals("PC") ? WORD : WatchType.UCHAR,
                   "CPU register");
          } else if(ADDRESS.matcher(key).matches()) {
             parseUnsigned(key);
@@ -337,12 +344,14 @@ public final class Variables {
          if(scoped && index >= 0) validateIndex(binding);
          if(loc.startsWith("%")) {
             String reg = loc.substring(1);
-            return new Reading(type, reg, -1, register(target, reg), decl);
+            var value = target.processor().register(target, reg);
+            return new Reading(value.word() ? WORD : WatchType.UCHAR,
+                  reg, -1, value.value(), decl);
          }
          if(binding.register()) {
             if(index >= 0 || type.byteSize() != 1) throw new IllegalArgumentException("Invalid register type");
             if(!preserved(target, scope.start(), target.pc(), loc)) return null;
-            return new Reading(type, loc, -1, register(target, loc), decl);
+            return new Reading(type, loc, -1, target.processor().register(target, loc).value(), decl);
          }
          boolean literal = loc.startsWith("=");
          long base = literal ? Long.parseLong(loc.substring(1)) : address(loc);
@@ -404,29 +413,18 @@ public final class Variables {
       return new Value(name, binding.type().keyword(), "", reason, binding.declaration());
    }
 
-   private static int register(DebugState target, String name) {
-      return switch(name) {
-         case "A" -> target.a();
-         case "X" -> target.x();
-         case "Y" -> target.y();
-         case "SP" -> target.sp();
-         case "PC" -> target.pc();
-         case "P" -> target.flags();
-         default -> throw new IllegalArgumentException("Unknown register");
-      };
-   }
-
    /** Register locations describe chunk inputs. Never attribute subsequent writes to the input. */
    private static boolean preserved(DebugState state, int start, int pc, String register) {
       if(start < 0 || start > pc) return false;
       while(start < pc) {
-         CpuOpcode op = Disassembler.opcode((byte)state.peek(start));
+         CpuOpcode op = state.cpu().decode(start, state::peek);
          if(op == null || op.isJump()) return false;
          var clobber = op.getClobber();
          if(switch(register) {
             case "A" -> clobber.isRegisterA();
             case "X" -> clobber.isRegisterX();
             case "Y" -> clobber.isRegisterY();
+            case "Z" -> clobber.isRegisterZ();
             default -> true;
          }) return false;
          start += op.getBytes();
@@ -451,7 +449,7 @@ public final class Variables {
    private static long read(DebugState state, int address, int bytes) {
       long value = 0;
       for(int i = bytes - 1; i >= 0; i--)
-         value = (value << 8) | state.peek(address + i);
+         value = (value << 8) | state.peek(address + (state.processor().bigEndian() ? bytes - 1 - i : i));
       return value;
    }
 

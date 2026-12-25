@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Runtime-PET-8096" type="Application" factoryName="Application" folderName="KickC Runtime PET">
+    <option name="MAIN_CLASS_NAME" value="kickc.runtime.pet.PetRunner" />
+    <module name="KickC-Runtime-PET" />
+    <option name="PROGRAM_PARAMETERS" value="--model pet8096" />
+    <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED -Dkickc.ic.path=runtime/pet/target/ic" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="false" />
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="-pl :KickC-Runtime-PET -am -DskipTests package" />
+    </method>
+  </configuration>
+</component>

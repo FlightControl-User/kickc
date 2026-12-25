@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test declarations of variables
 // Redefinition
 

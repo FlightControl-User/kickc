@@ -6,7 +6,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 
 /** A directory is a project. No metadata is required to open existing sources. */
-record Project(Path root, List<Path> paths, List<Path> entries, Set<Path> directories, String target) {
+record Project(Path root, List<Path> paths, List<Path> entries, Set<Path> directories, String savedTarget) {
    static final String DEFAULT_TARGET = "rt";
    static final String SETTINGS = "kickc-iq.properties";
    private static final Set<String> SKIP = Set.of(".git", ".svn", ".hg", ".idea");
@@ -46,9 +46,13 @@ record Project(Path root, List<Path> paths, List<Path> entries, Set<Path> direct
       paths.sort(Comparator.comparing((Path path) -> !directories.contains(path)).thenComparing(Comparator.naturalOrder()));
       entries.sort(Comparator.comparing((Path path) -> !path.getFileName().toString().equals("main.c"))
             .thenComparingInt(Path::getNameCount).thenComparing(Comparator.naturalOrder()));
-      String target = settings(root).getProperty("target", DEFAULT_TARGET).strip();
+      String target = settings(root).getProperty("target", "").strip();
       return new Project(root, paths, entries, directories, target);
    }
+
+   boolean overrideTarget() { return !savedTarget.isEmpty(); }
+
+   String target() { return overrideTarget() ? savedTarget : DEFAULT_TARGET; }
 
    private static Properties settings(Path root) throws IOException {
       Properties properties = new Properties();
@@ -65,7 +69,8 @@ record Project(Path root, List<Path> paths, List<Path> entries, Set<Path> direct
 
    Project withTarget(String name) throws IOException {
       Properties properties = settings(root);
-      properties.setProperty("target", name);
+      if(name.isEmpty()) properties.remove("target");
+      else properties.setProperty("target", name);
       try(var writer = Files.newBufferedWriter(root.resolve(SETTINGS), StandardOpenOption.CREATE,
             StandardOpenOption.TRUNCATE_EXISTING, LinkOption.NOFOLLOW_LINKS)) {
          properties.store(writer, "KickC-IQ");
@@ -88,6 +93,17 @@ record Project(Path root, List<Path> paths, List<Path> entries, Set<Path> direct
             #if defined(__RT__) || defined(__C64__)
             // Screen memory shared by RT and C64.
             char * const SCREEN = (char*)0x0400;
+            #elif defined(__CBM2__)
+            #include <cbm2.h>
+            #elif defined(__VIC20__)
+            #include <vic20.h>
+            #define SCREEN DEFAULT_SCREEN
+            #elif defined(__PLUS4__) || defined(__C16__)
+            // TED displays character codes here on both the Plus/4 and the C16.
+            char * const SCREEN = (char*)0x0c00;
+            #elif defined(__PET__)
+            // Both the 40- and 80-column PETs have video RAM here.
+            char * const SCREEN = (char*)0x8000;
             #else
             // Use an ordinary buffer on machines with different display hardware.
             volatile char SCREEN[26];
@@ -105,7 +121,11 @@ record Project(Path root, List<Path> paths, List<Path> entries, Set<Path> direct
             #else
                 // Write the alphabet to the screen buffer.
                 for (char i = 0; i < 26; i++) {
+            #ifdef __CBM2__
+                    cbm2_poke(15, CBM2_SCREEN + i, i + 1);
+            #else
                     SCREEN[i] = i + 1;
+            #endif
                 }
             #endif
             }

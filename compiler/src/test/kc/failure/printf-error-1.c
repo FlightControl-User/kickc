@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Tests printf function call rewriting
 // Reject an intrinsic printf call when the required output helper is missing.
 

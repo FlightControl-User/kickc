@@ -1,5 +1,6 @@
 package kickc.runtime;
 
+import kickc.ic.C64Palette;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -8,11 +9,12 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 import java.lang.reflect.InvocationTargetException;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -62,26 +64,17 @@ public class C64ScreenViewer {
    }
 
    public void open(String title) {
-      open(title, null);
+      open(title, null, null);
    }
 
-   private void open(String title, CbmKeyboard keyboard) {
+   private void open(String title, CbmKeyboard keyboard, Consumer<JFrame> configure) {
       if(frame != null) {
          return;
       }
       Runnable create = () -> {
-         frame = new JFrame(title);
          panel = new ScreenPanel();
-         if(keyboard != null) {
-            panel.setFocusable(true);
-            panel.addKeyListener(keyboard);
-            panel.addFocusListener(keyboard);
-         }
-         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-         frame.setResizable(false);
-         frame.setContentPane(panel);
-         frame.pack();
-         frame.setLocationByPlatform(true);
+         frame = RuntimeWindow.create(title, panel, keyboard);
+         if(configure != null) configure.accept(frame);
          frame.setVisible(true);
          if(keyboard != null) panel.requestFocusInWindow();
       };
@@ -188,19 +181,28 @@ public class C64ScreenViewer {
       ImageIO.write(image, "png", outputFile.toFile());
    }
 
-   /**
-    * Runs CPU execution while continuously repainting the C64 screen.
-    *
-    * <p><b>Throttled mode</b> ({@code runtime.getClockSpeedKhz() > 0}):
-    * Uses frame-based execution — one "frame" of cycles is executed on the calling thread,
-    * then {@link #repaint()} is posted and the thread sleeps for the remainder of the frame
-    * period.  The {@link Thread#sleep} call acts as a Java Memory Model barrier so the EDT
-    * is guaranteed to see every memory write made during that frame before it paints.
-    *
-    * <p><b>Unlimited mode</b> ({@code clockSpeedKhz == 0}):
-    * The emulator runs at full speed on a background thread; the calling thread repaints
-    * every {@code frameMillis} ms until execution finishes.
-    */
+   /** Display the initialized screen without executing instructions. Only the caller waits. */
+   static void showIdle(InProcess6502Runtime runtime, int scale, KeyboardLayout layout) throws InterruptedException {
+      var viewer = new C64ScreenViewer(runtime.getMemory(), scale);
+      var closed = new CountDownLatch(1);
+      viewer.open("KickC-Runtime - Idle", new CbmKeyboard(runtime::enqueueKey, runtime::setStopPressed, layout), frame -> {
+         frame.getJMenuBar().add(new RuntimeCpuMenu("CPU", runtime::getCpu, runtime::setCpu));
+         frame.addWindowListener(new WindowAdapter() {
+            @Override public void windowClosed(WindowEvent event) {
+               closed.countDown();
+            }
+         });
+      });
+      try {
+         long autoCloseMs = Long.getLong("kickc.runtime.interactive.autoclose.ms", 0L);
+         if(autoCloseMs > 0) closed.await(autoCloseMs, TimeUnit.MILLISECONDS);
+         else closed.await();
+      } finally {
+         viewer.close();
+      }
+   }
+
+   /** Runs on the caller's thread. The Swing thread only requests CPU changes. */
    public static InProcess6502Runtime.ExecutionResult runInteractive(
          InProcess6502Runtime runtime,
          int maxInstructions,
@@ -209,140 +211,110 @@ public class C64ScreenViewer {
          int autoCloseMs,
          String title
    ) throws InterruptedException {
+      return runInteractive(runtime, maxInstructions, frameMillis, viewerScale, autoCloseMs, title, KeyboardLayout.preferred());
+   }
 
-      C64ScreenViewer viewer = new C64ScreenViewer(runtime.getMemory(), viewerScale);
-      viewer.open(title, new CbmKeyboard(runtime::enqueueKey, runtime::setStopPressed));
-
-      int savedClockSpeed = runtime.getClockSpeedKhz();
-
+   public static InProcess6502Runtime.ExecutionResult runInteractive(
+         InProcess6502Runtime runtime, int maxInstructions, int frameMillis, int viewerScale,
+         int autoCloseMs, String title, KeyboardLayout layout
+   ) throws InterruptedException {
+      var viewer = new C64ScreenViewer(runtime.getMemory(), viewerScale);
+      var run = new InteractiveRun(runtime, maxInstructions);
+      int clock = runtime.getClockSpeedKhz();
+      long frameNanos = TimeUnit.MILLISECONDS.toNanos(Math.max(1, frameMillis));
+      // Bound unlimited runs too, so that closing the window or choosing another CPU
+      // does not have to wait for the full instruction budget to expire.
+      long frameCycles = clock > 0 ? (long) clock * Math.max(1, frameMillis) : 100_000;
+      long closeAfter = TimeUnit.MILLISECONDS.toNanos(
+            Long.getLong("kickc.runtime.interactive.autoclose.ms", autoCloseMs));
+      viewer.open(title, new CbmKeyboard(runtime::enqueueKey, runtime::setStopPressed, layout), frame -> {
+         if(run.initial != null) frame.getJMenuBar().add(run.cpuMenu());
+      });
       try {
-         if(savedClockSpeed > 0) {
-            // ── Frame-based execution (throttled) ─────────────────────────────
-            // Disable the per-instruction busy-spin throttle; we pace ourselves
-            // by sleeping between frames, which also creates the JMM happens-before
-            // relationship needed so the EDT sees fresh memory on every repaint.
-            runtime.setClockSpeedKhz(0);
-
-            // cycles to execute per frame, e.g. 10 KHz × 20 ms = 200 cycles/frame
-            long cyclesPerFrame = (long) savedClockSpeed * frameMillis;
-
-            int totalExecuted  = 0;
-            InProcess6502Runtime.ExecutionResult finalResult = null;
-
-            while(viewer.isOpen()) {
-               long frameStart    = System.nanoTime();
-               long frameEndCycles = runtime.getCycles() + cyclesPerFrame;
-
-               // Execute this frame's allocation of cycles (no throttle inside)
-               InProcess6502Runtime.ExecutionResult r =
-                     runtime.runUntilStopOrCycles(maxInstructions - totalExecuted, frameEndCycles);
-               totalExecuted += r.executedInstructions();
-
-               // Paint synchronously — invokeAndWait ensures the EDT sees all
-               // memory writes from this frame before paintComponent reads them.
-               viewer.repaintNow();
-
-               if(r.stopReason() != InProcess6502Runtime.StopReason.CYCLE_BUDGET &&
-                     r.stopReason() != InProcess6502Runtime.StopReason.WAITING_FOR_INPUT) {
-                  // Real stop: BRK / TIMEOUT / UNSUPPORTED_OPCODE
-                  finalResult = new InProcess6502Runtime.ExecutionResult(
-                        r.stopReason(), totalExecuted,
-                        r.programCounter(), r.stackPointer(), r.cycles(), r.detail(), r.returnedByRts());
-                  break;
-               }
-               if(maxInstructions - totalExecuted <= 0) {
-                  finalResult = new InProcess6502Runtime.ExecutionResult(
-                        InProcess6502Runtime.StopReason.TIMEOUT, totalExecuted,
-                        runtime.getProgramCounter(), runtime.getStackPointer(),
-                        runtime.getCycles(), "Instruction budget exceeded");
-                  break;
-               }
-
-               // Sleep for the rest of the frame (nanosecond precision so sub-ms
-               // remainders don't collapse to sleep(0) which may not yield).
-               long elapsed    = System.nanoTime() - frameStart;
-               long frameNanos = (long) frameMillis * 1_000_000L;
-               long remaining  = frameNanos - elapsed;
-               if(remaining > 0) {
-                  Thread.sleep(remaining / 1_000_000L, (int)(remaining % 1_000_000L));
-               }
-            }
-
-            // Window closed by user before program ended
-            if(finalResult == null) {
-               finalResult = new InProcess6502Runtime.ExecutionResult(
-                     InProcess6502Runtime.StopReason.TIMEOUT, totalExecuted,
-                     runtime.getProgramCounter(), runtime.getStackPointer(),
-                     runtime.getCycles(), "Window closed by user");
-            }
-
-            return postExecutionWindow(viewer, finalResult, autoCloseMs);
-
-         } else {
-            // ── Unlimited speed: background-thread approach ────────────────────
-            ExecutorService executor = Executors.newSingleThreadExecutor();
-            Future<InProcess6502Runtime.ExecutionResult> future = executor.submit(() -> {
-               int total = 0;
-               while(true) {
-                  var result = runtime.runUntilStop(maxInstructions - total);
-                  total += result.executedInstructions();
-                  if(result.stopReason() != InProcess6502Runtime.StopReason.WAITING_FOR_INPUT || !viewer.isOpen())
-                     return new InProcess6502Runtime.ExecutionResult(result.stopReason(), total, result.programCounter(),
-                           result.stackPointer(), result.cycles(), result.detail(), result.returnedByRts());
-                  Thread.sleep(Math.max(1, frameMillis));
-               }
-            });
-            try {
-               while(!future.isDone() && viewer.isOpen()) {
+         long lastPaint = System.nanoTime();
+         while(viewer.isOpen()) {
+            long start = System.nanoTime();
+            var reason = run.execute(frameCycles);
+            if(clock == 0 && reason == InProcess6502Runtime.StopReason.CYCLE_BUDGET) {
+               if(start - lastPaint >= frameNanos) {
                   viewer.repaint();
-                  Thread.sleep(Math.max(1, frameMillis));
+                  lastPaint = start;
                }
-               while(!future.isDone()) {
-                  Thread.sleep(Math.max(1, frameMillis));
+               continue;
+            }
+
+            viewer.repaintNow();
+            if(run.stopped != null) {
+               // Even a short PRG can be rerun from the CPU menu after it has stopped.
+               long stoppedAt = System.nanoTime();
+               while(viewer.isOpen() && !run.cpuChanged()) {
+                  if(closeAfter > 0 && System.nanoTime() - stoppedAt >= closeAfter)
+                     return run.stopped;
+                  Thread.sleep(25);
                }
-               return postExecutionWindow(viewer, future.get(), autoCloseMs);
-            } catch(ExecutionException e) {
-               throw new RuntimeException("Interactive runtime execution failed", e.getCause());
-            } finally {
-               executor.shutdownNow();
+            } else {
+               // Pace a throttled frame, or wait for keyboard input without spinning.
+               TimeUnit.NANOSECONDS.sleep(frameNanos - (System.nanoTime() - start));
             }
          }
+         return run.result();
       } finally {
-         runtime.setClockSpeedKhz(savedClockSpeed);
+         viewer.close();
       }
    }
 
-   /**
-    * After execution finishes, does a final repaint and then either keeps the window open
-    * until the user closes it, or auto-closes after {@code autoCloseMs} milliseconds.
-    * The system property {@code kickc.runtime.interactive.autoclose.ms} overrides the
-    * programmatic value when set.  {@code autoCloseMs == 0} means wait for user to close.
-    */
-   private static InProcess6502Runtime.ExecutionResult postExecutionWindow(
-         C64ScreenViewer viewer,
-         InProcess6502Runtime.ExecutionResult result,
-         int autoCloseMs) throws InterruptedException {
-      if(viewer.isOpen()) {
-         viewer.repaint();
-         Thread.sleep(120);
-         // System property overrides the programmatic value when set
-         String autoCloseProperty = System.getProperty("kickc.runtime.interactive.autoclose.ms");
-         long closeAfterMs = autoCloseMs;
-         if(autoCloseProperty != null && !autoCloseProperty.isBlank()) {
-            closeAfterMs = Math.max(0L, Long.parseLong(autoCloseProperty));
-         }
-         if(closeAfterMs == 0) {
-            // Wait indefinitely for the user to close the window
-            while(viewer.isOpen()) {
-               viewer.repaint();
-               Thread.sleep(100);
-            }
-         } else {
-            Thread.sleep(closeAfterMs);
-            viewer.close();
-         }
+   static final class InteractiveRun {
+      private final InProcess6502Runtime runtime;
+      private final InProcess6502Runtime initial;
+      private final int maxInstructions;
+      private volatile RuntimeCpu selected;
+      private int executed;
+      private InProcess6502Runtime.ExecutionResult stopped;
+
+      InteractiveRun(InProcess6502Runtime runtime, int maxInstructions) {
+         this.runtime = runtime;
+         this.maxInstructions = maxInstructions;
+         selected = runtime.getCpu();
+         // A monitored compiler test has a single-use write policy and a fixed CPU.
+         initial = runtime.hasMemoryMonitor() ? null : new InProcess6502Runtime(selected);
+         if(initial != null) initial.copyCpuStateFrom(runtime);
       }
-      return result;
+
+      RuntimeCpuMenu cpuMenu() {
+         return new RuntimeCpuMenu("CPU", () -> selected, cpu -> selected = cpu);
+      }
+
+      private boolean cpuChanged() {
+         return selected != runtime.getCpu();
+      }
+
+      InProcess6502Runtime.StopReason execute(long cycles) {
+         RuntimeCpu cpu = selected;
+         if(cpu != runtime.getCpu()) {
+            runtime.setCpu(cpu);
+            runtime.resetTo(initial.getProgramCounter());
+            System.arraycopy(initial.getMemory(), 0, runtime.getMemory(), 0, runtime.getMemory().length);
+            runtime.copyKernalStateFrom(initial);
+            runtime.clearTrace();
+            executed = 0;
+            stopped = null;
+         }
+         if(stopped != null) return stopped.stopReason();
+         var result = runtime.runUntilStopOrCycles(maxInstructions - executed, runtime.getCycles() + cycles);
+         executed += result.executedInstructions();
+         if(result.stopReason() != InProcess6502Runtime.StopReason.CYCLE_BUDGET &&
+               result.stopReason() != InProcess6502Runtime.StopReason.WAITING_FOR_INPUT) {
+            stopped = new InProcess6502Runtime.ExecutionResult(result.stopReason(), executed,
+                  result.programCounter(), result.stackPointer(), result.cycles(), result.detail(), result.returnedByRts());
+         }
+         return result.stopReason();
+      }
+
+      InProcess6502Runtime.ExecutionResult result() {
+         if(stopped != null) return stopped;
+         return new InProcess6502Runtime.ExecutionResult(InProcess6502Runtime.StopReason.TIMEOUT, executed,
+               runtime.getProgramCounter(), runtime.getStackPointer(), runtime.getCycles(), "Window closed by user");
+      }
    }
 
    private class ScreenPanel extends JPanel {

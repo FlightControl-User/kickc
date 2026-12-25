@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Example of error using initializer on struct*
 
 struct Person {

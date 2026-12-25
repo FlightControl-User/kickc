@@ -1,3 +1,4 @@
+#pragma target(rt)
 // An illegal call on an integer results in an exception
 
 void main() {

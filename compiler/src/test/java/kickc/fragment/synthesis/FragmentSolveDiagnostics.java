@@ -103,7 +103,7 @@ public final class FragmentSolveDiagnostics {
 
         if (template != null) {
             out.println("fragmentAsm:");
-            printIndented(template.getBody(), out);
+            printIndented(FragmentAssembly.source(template), out);
         } else {
             out.println("fragmentAsm: <no template generated>");
         }
@@ -234,5 +234,4 @@ public final class FragmentSolveDiagnostics {
         }
     }
 }
-
 

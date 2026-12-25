@@ -48,6 +48,7 @@ class TestRuntimeMemoryMonitor {
    void rejectsAnUnlistedWriteEvenWhenTheValueIsUnchanged() {
       monitor.allow(0x400, 1);
       load(0x8d, 0x01, 0x04);  // STA $0401
+      cpu.setAccumulator(0x20); // Same as the initial space at $0401.
       assertViolation(cpu.runUntilStop(1), START);
    }
 
@@ -77,6 +78,7 @@ class TestRuntimeMemoryMonitor {
    void requiredWritesDistinguishSameValueStoresFromMissingOutput() {
       monitor.requireWrites(0x400, 2);
       load(0x8d, 0x00, 0x04, 0x00);  // STA $0400, BRK
+      cpu.setAccumulator(0x20);
       assertEquals(StopReason.BRK, cpu.runUntilStop(2).stopReason());
       assertEquals(2, monitor.summary().requiredBytes());
       assertEquals(1, monitor.summary().missingBytes());
@@ -84,39 +86,42 @@ class TestRuntimeMemoryMonitor {
    }
 
    @Test
-   void scratchSpillPermissionDoesNotAllowIndirectStoresToReservedZeroPage() {
-      monitor.protectCode(START, 6).allowFragmentScratch();
+   void zeroPagePermissionDoesNotAllowIndirectStoresToOtherBytes() {
+      monitor.protectCode(START, 6).allow(0x42, 1);
       ram[0x20] = (byte) 0xff;
       load(0xa2, 0x42,  // LDX #$42
-           0x86, 0xff,  // STX $FF
+           0x86, 0x42,  // STX $42
            0x91, 0x20); // STA ($20),Y
       assertViolation(cpu.runUntilStop(3), START + 4);
-      assertEquals(0x42, ram[0xff]);
-      assertEquals(1, monitor.writeCount(0xff));
+      assertEquals(0x42, ram[0x42]);
+      assertEquals(0xff, monitor.summary().fault().address());
+      assertEquals(0, monitor.writeCount(0xff));
    }
 
    @Test
-   void directFragmentStoresStayWithinThePermittedScratchBytes() {
-      monitor.protectCode(START, 12).allowFragmentScratch();
-      load(0x85, 0xfc, 0x85, 0xfd, 0x85, 0xfe, 0x85, 0xff,  // STA scratch
-           0x86, 0xfe,  // STX $FE
-           0x85, 0xfb); // STA outside scratch
-      assertViolation(cpu.runUntilStop(6), START + 10);
-      assertEquals(5, monitor.summary().writes());
-      assertEquals(0xfb, monitor.summary().fault().address());
+   void directStoresFromLinkedCodeNeedPermissionForEveryZeroPageByte() {
+      for (int addr = 0xfc; addr <= 0xff; addr++) {
+         load(0x85, addr); // STA zp
+         var protection = new RuntimeMemoryMonitor().protectCode(START, 2);
+         cpu.setMemoryMonitor(protection);
+         assertEquals(StopReason.MEMORY_VIOLATION, cpu.runUntilStop(1).stopReason());
+         assertEquals(addr, protection.summary().fault().address());
+         assertEquals(0, protection.writeCount(addr));
+      }
    }
 
    @Test
-   void pageFillCanOnlyAdvanceAnInitializedScratchPointer() {
-      monitor.protectCode(START, 8).allowFragmentScratch();
-      load(0x85, 0xfe, 0x85, 0xff, 0xe6, 0xff, 0xe6, 0xfe);
+   void pageFillCanAdvanceTheAllocatedPointerOnly() {
+      monitor.protectCode(START, 8).allow(0x36, 2);
+      load(0x85, 0x36, 0x85, 0x37, 0xe6, 0x37, 0xe6, 0x38);
       assertViolation(cpu.runUntilStop(4), START + 6);
-      assertEquals(1, ram[0xff]);
+      assertEquals(1, ram[0x37]);
+      assertEquals(0x38, monitor.summary().fault().address());
    }
 
    @Test
-   void guardOverridesFragmentSpill() {
-      monitor.protectCode(START, 2).allowFragmentScratch().guard(0xfe, 1);
+   void guardOverridesAnAllocatedZeroPageByte() {
+      monitor.protectCode(START, 2).allow(0xfe, 1).guard(0xfe, 1);
       load(0x85, 0xfe);
       assertViolation(cpu.runUntilStop(1), START);
       assertEquals(0, monitor.summary().writes());

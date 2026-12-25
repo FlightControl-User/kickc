@@ -143,8 +143,9 @@ public final class Mos6502CorpusVerifier {
             CorpusMismatch.Bodies pair = pairs.get(name);
             if (pair == null) {
                 var template = AsmFragmentTableGenerator.generate(parsed, TargetCpu.MOS6502);
-                pair = new CorpusMismatch.Bodies(template == null ? null : template.getBody(),
-                        compareReference ? Files.readString(ROOT.resolve(name + ".asm")) : null);
+                String referenceAsm = compareReference ? FragmentAssembly.template(name,
+                        Files.readString(ROOT.resolve(name + ".asm")), TargetCpu.MOS6502).render(0xff) : null;
+                pair = new CorpusMismatch.Bodies(template == null ? null : template.render(0xff), referenceAsm);
             }
             var offsets = FragmentIndexRanges.scaledOffsets(parsed);
             for (int p = 0; p < SignatureInputs.profiles(name); p++) {

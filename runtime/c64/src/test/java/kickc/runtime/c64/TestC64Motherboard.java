@@ -1,10 +1,12 @@
 package kickc.runtime.c64;
 
-import kickc.runtime.C64Palette;
+import kickc.ic.C64Cia;
+import kickc.ic.C64Palette;
+import kickc.ic.IcModules;
 import kickc.runtime.C64ScreenViewer;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class TestC64Motherboard {
    private final InProcessC64Runtime machine = new InProcessC64Runtime(roms());
@@ -21,6 +23,31 @@ class TestC64Motherboard {
       byte[] program = {(byte) 0xa9, 0x4f, (byte) 0x8d, (byte) 0xf8, (byte) 0xd7}; // LDA #$4f / STA $d7f8
       System.arraycopy(program, 0, kernal, 0, program.length);
       return new C64Roms(basic, kernal, chargen);
+   }
+
+   @Test
+   void machineWiresTheSelectedSocketsAndRetainsThemAcrossForks() {
+      var installed = C64Chips.pal(IcModules.discover());
+      assertEquals("mos6510", installed.cpu().id());
+      var second = new C64Cia.Module() {
+         int count;
+         @Override public String id() { return "second"; }
+         @Override public C64Cia create(int clockHz, int mainsHz) {
+            count++;
+            return installed.cia2().create(clockHz, mainsHz);
+         }
+      };
+      var selected = new C64Chips(installed.cpu(), installed.vic(), installed.cia1(),
+            second, installed.sid(), installed.pla());
+      var board = new InProcessC64Runtime(roms(), selected);
+      assertSame(installed.cpu(), board.getCpu());
+      assertNotSame(board.cia1(), board.cia2());
+      assertEquals(1, second.count);
+      var copy = board.fork();
+      assertEquals(2, second.count);
+      assertNotSame(board.cia2(), copy.cia2());
+      assertNotSame(board.sid(), copy.sid());
+      assertNotSame(board.vic(), copy.vic());
    }
 
    @Test

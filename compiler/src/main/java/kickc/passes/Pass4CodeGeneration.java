@@ -142,6 +142,7 @@ public class Pass4CodeGeneration {
 
     public void generate(String asmLibraryName) {
         AsmProgram asm = new AsmProgram(program.getTargetCpu());
+        if (allocationTrial) asm.getScratch().scoreOnly();
 
         ScopeRef currentScope = ScopeRef.ROOT;
 

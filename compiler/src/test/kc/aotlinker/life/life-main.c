@@ -1,3 +1,5 @@
+#pragma target(rt)
+
 #include "deploy_model.h"
 #include "life.t"
 #include "life-seed.i"

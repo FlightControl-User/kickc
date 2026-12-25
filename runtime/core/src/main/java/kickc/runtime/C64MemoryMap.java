@@ -39,7 +39,8 @@ public final class C64MemoryMap {
       int start = SCREEN_RAM_START + (row * SCREEN_WIDTH);
       StringBuilder line = new StringBuilder(SCREEN_WIDTH);
       for(int i = 0; i < SCREEN_WIDTH; i++) {
-         int value = memory[(start + i) & 0xffff] & 0xff;
+         // Screen RAM bit 7 selects reverse video, including the DOS directory title.
+         int value = memory[(start + i) & 0xffff] & 0x7f;
          char c = decodePetsciiLowCaps(value);
          line.append(c == 0 ? '.' : c);
       }

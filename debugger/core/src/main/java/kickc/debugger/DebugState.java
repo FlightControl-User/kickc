@@ -1,11 +1,16 @@
 package kickc.debugger;
 
-/** Side-effect-free inspection of a stopped 6502 machine. */
+import kickc.runtime.RuntimeCpu;
+
+/** Side-effect-free inspection of a stopped machine. */
 public interface DebugState {
    int pc();
    int a();
    int x();
    int y();
+   default int z() { return 0; }
+   default RuntimeCpu cpu() { return RuntimeCpu.defaultCpu(); }
+   default DebugProcessor processor() { return DebugProcessor.MOS; }
    int sp();
    int flags();
    long cycles();

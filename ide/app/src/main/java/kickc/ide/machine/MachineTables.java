@@ -67,11 +67,18 @@ final class MachineTables {
          }
       });
       table.setName(name);
-      style(table);
+      styleInfo(table);
       table.setPreferredScrollableViewportSize(new Dimension(430, 175));
       table.putClientProperty("terminateEditOnFocusLost", true);
-      table.setDefaultEditor(Object.class, new DefaultCellEditor(field("Edit value", 12)));
+      table.setDefaultEditor(Object.class, valueEditor());
       return table;
+   }
+
+   static DefaultCellEditor valueEditor() {
+      var input = new JTextField(12);
+      input.setToolTipText("Edit value");
+      onChange(input, () -> input.setFont(FONT));
+      return new DefaultCellEditor(input);
    }
 
    private static DefaultTableModel model(JTable table) {

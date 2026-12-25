@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Demonstrates Library Constructor Functionality
 // Init procedure not found
 

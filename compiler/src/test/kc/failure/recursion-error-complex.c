@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that a complex recursion results in a CompileError
 
 void main() {

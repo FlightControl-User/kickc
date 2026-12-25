@@ -1,3 +1,4 @@
+#pragma target(c64)
 // A simple SID music player using RASTER IRQ
 #include <c64.h>
 

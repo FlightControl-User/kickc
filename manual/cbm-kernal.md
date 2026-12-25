@@ -2,6 +2,26 @@
 
 Include [`<cbm.h>`](../compiler/src/main/kc/include/cbm.h) for the KERNAL and [`<conio.h>`](../compiler/src/main/kc/include/conio.h) for console functions. Both headers select the machine from KickC's target defines. For example, `-target pet4032` selects a 40-column PET with BASIC 4.
 
+## CBM-II
+
+Use `-target cbm510` for the P500, `cbm610` or `cbm620` for the low-profile business machines and `cbm710` or `cbm720` for the high-profile machines. Use `RUN` on the generated PRG. The [upstart](../compiler/src/main/kc/target/cbm2.ld) loads at $0003, installs a bank switch in low system RAM and calls it with SYS 256. Code starts at $0400 in bank 0 on the 510 and bank 1 on the other machines. The linker resolves `%{__CBM2_BANK__}` from the target's defines.
+
+The 6509 uses $00 for the execution bank and $01 for indirect indexed LDA and STA. Leave these set to the program bank during ordinary C code. The targets reserve $00–$07. The startup code also uses the bottom of the stack page and page 2. Firmware interrupt service is enabled during KERNAL calls and when returning to BASIC. Code that needs its own IRQ handlers must provide vectors in the execution bank.
+
+Use [cbm2.h](../compiler/src/main/kc/include/cbm2.h) for banked memory and device addresses. A direct pointer to $D000 addresses program RAM. The display lives at $D000 in bank 15. The P500 uses 40 columns and color RAM at $D400. The CRTC machines have 80 monochrome columns.
+
+```c
+#include <conio.h>
+
+void main() {
+    clrscr();
+    cputs("hello");
+    cbm2_poke(CBM2_SYSTEM_BANK, CBM2_SCREEN + CBM2_COLUMNS, 1);
+}
+```
+
+`<cbm.h>` provides the channel API, screen dimensions and UDTIM via the system bank. The IEEE-488 drives are accessible to BASIC and the firmware. The later VIC-20 file setup API is unavailable on these targets.
+
 ## How the headers fit together
 
 Each public header selects one platform header. KickC loads the matching library source automatically and includes each file once per translation unit. Applications can include either public header first.

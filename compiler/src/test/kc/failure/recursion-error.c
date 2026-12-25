@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that recursion results in a CompileError, as it is not supported
 
 void main() {

@@ -1,3 +1,5 @@
+#pragma target(rt)
+
 #include "alphabet.t"
 #include "alphabet-a.i"
 #include "alphabet-b.i"

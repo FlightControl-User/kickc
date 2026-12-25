@@ -1,3 +1,4 @@
+#pragma target(cx16)
 /**
  * @file call-banked-stack-case-5-far-0.c
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be), 
@@ -27,7 +28,7 @@
  * 
  */
 
-#pragma link("../call-banked-stack.ld")
+#pragma link("../compiler/banking/call-banked-stack.ld")
 
 char* const SCREEN = (char*)0x0400;
 

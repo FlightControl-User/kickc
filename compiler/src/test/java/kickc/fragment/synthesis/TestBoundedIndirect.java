@@ -1,5 +1,6 @@
 package kickc.fragment.synthesis;
 
+import kickc.asm.AsmFormat;
 import kickc.asm.AsmProgram;
 import kickc.fragment.AsmFragmentInstanceSpecBuilder;
 import kickc.fragment.signature.AsmFragmentSignature;
@@ -42,7 +43,7 @@ class TestBoundedIndirect {
     private static String body(String signature, FragmentAddresses facts) {
         var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), TargetCpu.MOS6502, facts);
         assertNotNull(template, signature);
-        return template.getBody();
+        return template.render(0xff);
     }
 
     @Test
@@ -51,7 +52,7 @@ class TestBoundedIndirect {
         var signature = AsmFragmentSignature.parse(store);
         var template = AsmFragmentTableGenerator.generate(signature, TargetCpu.MOS6502);
         assertNotNull(template);
-        String compact = template.getBody();
+        String compact = template.render(0xff);
         assertTrue(compact.contains("iny") && !compact.contains("adc") && !compact.contains("ldy"), compact);
         assertEquals(19, FragmentAStarSolver.lastSolution().bytes(), compact);
         assertEquals(compact, body(store, facts("yval", 254)));
@@ -132,13 +133,19 @@ class TestBoundedIndirect {
         var proof = FragmentBindingAddresses.resolve(spec);
         assertTrue(proof.ranges().containsValue(new IndexRange(0, 14)), proof::toString);
         String asm = program.getAsm().toString(new AsmProgram.AsmPrintState(false), program);
-        assertTrue(asm.contains("iny") && asm.contains("),y") && !asm.contains("($fe),y"), asm);
         // Even when the result and pointer use one slot, the pointer's
         // qualifiers and placement must participate in the read proof.
         var binding = spec.getBindings().entrySet().stream().filter(e -> e.getKey().startsWith("pwuz"))
                 .findFirst().orElseThrow();
         var slot = binding.getKey().substring(3);
         var pointer = (Variable) binding.getValue();
+        // The short operand uses the first binding of a coalesced slot, which
+        // may carry the destination's name. It must still be the same allocation.
+        var emitted = (Variable) spec.getBindings().entrySet().stream()
+                .filter(e -> e.getKey().endsWith(slot)).findFirst().orElseThrow().getValue();
+        assertEquals(pointer.getAllocation(), emitted.getAllocation());
+        String symbol = AsmFormat.getAsmSymbolName(program, emitted, spec.getCodeScope());
+        assertTrue(asm.contains("iny") && asm.contains("(" + symbol + "),y"), asm);
         assertTrue(proof.symbols().containsKey(slot));
         var type = pointer.getType();
         pointer.setType(type.getQualified(true, false));

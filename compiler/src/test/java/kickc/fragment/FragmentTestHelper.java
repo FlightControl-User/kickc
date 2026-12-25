@@ -4,6 +4,7 @@ import kickc.fragment.signature.AsmFragmentSignature;
 import kickc.fragment.signature.AsmFragmentSignatureExpr;
 import kickc.fragment.synthesis.AsmFragmentGeneratorLocation;
 import kickc.fragment.synthesis.AsmFragmentTableGenerator;
+import kickc.fragment.synthesis.FragmentAssembly;
 import kickc.model.TargetCpu;
 import kickc.model.operators.OperatorBinary;
 import kickc.model.operators.Operators;
@@ -42,7 +43,7 @@ public class FragmentTestHelper {
             while (body.endsWith("\n")) {
                 body = body.substring(0, body.length() - 1);
             }
-            return body;
+            return FragmentAssembly.template(signature, body, TargetCpu.MOS6502).render(0xff);
         } catch (IOException e) {
             throw new RuntimeException("Error reading fragment file: " + file, e);
         }
@@ -59,7 +60,7 @@ public class FragmentTestHelper {
     public static String generateFromTable(String signatureStr, TargetCpu targetCpu) {
         AsmFragmentSignature sig = AsmFragmentSignature.parse(signatureStr);
         AsmFragmentTemplate template = AsmFragmentTableGenerator.generate(sig, targetCpu);
-        return template != null ? template.getBody() : null;
+        return template != null ? template.render(0xff) : null;
     }
 
     /**
@@ -477,4 +478,3 @@ public class FragmentTestHelper {
         return null;
     }
 }
-

@@ -1,7 +1,9 @@
 package kickc.fragment.synthesis;
 
+import kickc.CompileLog;
 import kickc.asm.AsmProgram;
 import kickc.fragment.AsmFragmentInstanceSpec;
+import kickc.fragment.AsmFragmentTemplateUsages;
 import kickc.fragment.signature.AsmFragmentBindings;
 import kickc.fragment.signature.AsmFragmentSignature;
 import kickc.model.CompileError;
@@ -91,6 +93,38 @@ class TestFragmentOverrides {
         Files.writeString(Files.createDirectories(base.resolve("mos6502-common")).resolve(NAME + "_temp.asm"), "txa");
         Files.writeString(Files.createDirectories(base.resolve("mos6502-undoc")).resolve(NAME + ".asm"), "txa");
         assertThrows(CompileError.class, () -> select("c64 mos6502 " + path));
+    }
+
+    @Test
+    void printedFragmentIncludesTheWidthsNeededToReloadIt() throws IOException {
+        String call = "call__deref_(qprm1_derefidx_vbuaa)";
+        var selected = select("").getBestTemplates(call, null).iterator().next();
+        var log = new CompileLog();
+        AsmFragmentTemplateUsages.logTemplate(log, selected, "");
+        String printed = log.toString().split("\n", 2)[1].stripTrailing();
+        assertTrue(printed.startsWith("  // @scratch 2 1\n"), printed);
+        var reloaded = FragmentAssembly.template(call, printed, TargetCpu.MOS6502);
+        assertEquals(selected.getFragment().render(0x67), reloaded.render(0x67).stripIndent());
+        assertEquals("txa", FragmentAssembly.source(select("").generateTemplate(NAME, null)));
+    }
+
+    @Test
+    void declaredScratchIsPartOfTheSelectedTemplate() throws IOException {
+        var file = Files.createDirectories(base.resolve("mos6502-common")).resolve(NAME + ".asm");
+        Files.writeString(file, "// @scratch 2 1\r\nstx {s2}\r\nlda {s2}\r\nsta {s1}+1");
+        var selected = select(ROW).generateTemplate(NAME, null);
+        assertEquals("stx {s2}\nlda {s2}\nsta {s1}+1", selected.getBody());
+        assertEquals("stx $52\nlda $52\nsta $51", selected.render(0x52));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"stx {s1}", "// @scratch 2\nstx {s2}", "// @scratch 1\nstx {s1}+1",
+            "// @scratch 0\nstx {s1}", "// @scratch 257\nstx {s1}",
+            "// @scratch 1\nlda ({s1}),y", "// @scratch 2 1\nstx {s1}"})
+    void invalidScratchDeclarationsAreRejected(String body) throws IOException {
+        var file = Files.createDirectories(base.resolve("mos6502-common")).resolve(NAME + ".asm");
+        Files.writeString(file, body);
+        assertThrows(CompileError.class, () -> select(ROW));
     }
 
     @Test

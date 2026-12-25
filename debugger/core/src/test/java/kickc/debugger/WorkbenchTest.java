@@ -1,6 +1,7 @@
 package kickc.debugger;
 
 import kickc.ide.ui.Ui;
+import kickc.runtime.RuntimeCpu;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -19,6 +20,74 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WorkbenchTest {
    private Workbench ui;
+
+   @Test
+   void rtCpuMenuReloadsProgramAndRestoresSelectionFromWorkspace(@TempDir Path temp) throws Exception {
+      Path prg = Files.write(temp.resolve("z.prg"), new byte[]{1, 8, (byte)0xa3, 42, 0}); // LDZ #42
+      Path workspace = temp.resolve("z.kiq");
+      var available = RuntimeCpu.available();
+      var ce02 = RuntimeCpu.parse("csg65ce02");
+      try {
+         JMenu cpus = edt(() -> {
+            Ui.theme();
+            ui = new Workbench(List.of(RuntimeProfile.RT), () -> {});
+            JMenu runtime = ui.menu().getMenu(1);
+            JMenu menu = (JMenu)runtime.getItem(1);
+            assertEquals("RT CPU", menu.getText());
+            assertEquals("Load CPU JAR…", menu.getItem(available.size() + 1).getText());
+            ui.open(prg, null);
+            assertFalse(menu.isEnabled());
+            return menu;
+         });
+         assertEquals(RuntimeCpu.defaultCpu(), waitForStop().cpu());
+         edt(() -> {
+            assertTrue(cpus.isEnabled());
+            cpus.getItem(available.indexOf(ce02)).doClick(0);
+            return null;
+         });
+         assertEquals(ce02, waitForStop().cpu());
+         assertEquals(42, click("Instruction").z());
+         edt(() -> {
+            ui.save(workspace);
+            cpus.getItem(available.indexOf(RuntimeCpu.defaultCpu())).doClick(0);
+            return null;
+         });
+         assertEquals(RuntimeCpu.defaultCpu(), waitForStop().cpu());
+         edt(() -> { ui.restore(workspace); return null; });
+         assertEquals(ce02, waitForStop().cpu());
+         assertEquals(42, click("Instruction").z());
+      } finally { close(); }
+   }
+
+   @Test
+   void appearanceTracksSharedModeAndWorkspace(@TempDir Path temp) throws Exception {
+      edt(() -> {
+         Ui.theme();
+         boolean initial = Ui.isLight();
+         Path settings = temp.resolve("theme.kiq");
+         try(var workbench = new Workbench(RtBackend::new, null, () -> {})) {
+            var view = java.util.Arrays.stream(workbench.menu().getComponents())
+                  .filter(JMenu.class::isInstance).map(JMenu.class::cast)
+                  .filter(menu -> "View".equals(menu.getText())).findFirst().orElseThrow();
+            var items = java.util.Arrays.stream(view.getMenuComponents())
+                  .filter(JMenuItem.class::isInstance).map(JMenuItem.class::cast).toList();
+            assertTrue(items.stream().anyMatch(item -> "Appearance…".equals(item.getText()) && item.getAction() != null));
+            var light = items.stream().filter(item -> "Light".equals(item.getText())).findFirst().orElseThrow();
+            assertEquals(initial, light.isSelected());
+            Ui.light(!initial);
+            assertEquals(!initial, light.isSelected());
+            workbench.save(settings);
+            SwingTestSupport.menu(workbench, initial ? "Light" : "Dark");
+            assertEquals(initial, Ui.isLight());
+            workbench.restore(settings);
+            assertEquals(!initial, Ui.isLight());
+            assertEquals(!initial, light.isSelected());
+         } finally {
+            Ui.light(initial);
+         }
+         return null;
+      });
+   }
 
    @Test
    void displayForwardsKeysToRunningProgram(@TempDir Path temp) throws Exception {
@@ -179,8 +248,13 @@ class WorkbenchTest {
             layout(ui);
             var gutter = components(ui).filter(c -> c.getClass().getSimpleName().equals("Gutter"))
                   .min(java.util.Comparator.comparingInt(Component::getWidth)).orElseThrow();
-            int row = ((JList<?>)((JScrollPane)SwingUtilities.getAncestorOfClass(JScrollPane.class, gutter))
-                  .getViewport().getView()).getFixedCellHeight();
+            var listing = (JList<?>)((JScrollPane)SwingUtilities.getAncestorOfClass(JScrollPane.class, gutter))
+                  .getViewport().getView();
+            assertEquals(Ui.MONO, listing.getFont());
+            assertEquals(Ui.MONO, table("Watch").getFont());
+            int row = listing.getFixedCellHeight();
+            assertTrue(row >= listing.getFontMetrics(Ui.MONO).getHeight());
+            assertEquals(row * listing.getModel().getSize(), gutter.getPreferredSize().height);
             int y = row + row / 2;
             gutter.dispatchEvent(new java.awt.event.MouseEvent(gutter, java.awt.event.MouseEvent.MOUSE_PRESSED,
                   System.currentTimeMillis(), 0, 8, y, 1, false, java.awt.event.MouseEvent.BUTTON1));
@@ -266,10 +340,15 @@ class WorkbenchTest {
             assertEquals(3, table("Watch").getRowCount());
             assertEquals("main.i", table("Watch").getValueAt(2, 0));
             assertEquals("Local", table("Watch").getValueAt(2, 5));
-            screenshot("dark");
-            menu("Light");
-            screenshot("light");
-            menu("Dark");
+            boolean initial = Ui.isLight();
+            try {
+               menu("Dark");
+               screenshot("dark");
+               menu("Light");
+               screenshot("light");
+            } finally {
+               Ui.light(initial);
+            }
             menu("Clear breakpoints");
             return null;
          });

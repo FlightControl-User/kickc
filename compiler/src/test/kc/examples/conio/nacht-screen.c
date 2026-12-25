@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Show a nice screen using conio.h
 // From CC65 sample "Eine kleine Nachtmusik" by Ullrich von Bassewitz
 // https://github.com/cc65/cc65/blob/master/samples/nachtm.c

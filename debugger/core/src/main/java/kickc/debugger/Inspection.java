@@ -1,6 +1,8 @@
 package kickc.debugger;
 
 import kickc.ide.ui.Docking;
+import kickc.ide.ui.ToolRow;
+import kickc.runtime.KeyboardBridge;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -44,7 +46,8 @@ final class Inspection {
    private final JTable bytes = new JTable(memory);
    private final MemoryMapPanel memoryMap;
    private final JTextArea output = new JTextArea();
-   private final Screen screen = new Screen();
+   private final DebugDisplay screen = new DebugDisplay("RT display", 1);
+   private final List<DebugDisplay> displays = new ArrayList<>();
    private Variables symbols = Variables.empty();
    private DebugMap map = DebugMap.empty();
    private DebugBackend.Stop state;
@@ -95,9 +98,14 @@ final class Inspection {
       });
       style(bytes);
       bytes.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-      for(int col = 0; col <= 8; col++) bytes.getColumnModel().getColumn(col).setPreferredWidth(col == 0 ? 72 : 39);
+      onChange(bytes, () -> {
+         int cell = bytes.getFontMetrics(bytes.getFont()).charWidth('0');
+         int addressWidth = Math.max(72, Math.max(cell * 5, bytes.getFontMetrics(FONT).stringWidth("Address")) + 16);
+         for(int col = 0; col <= 8; col++)
+            bytes.getColumnModel().getColumn(col).setPreferredWidth(col == 0 ? addressWidth : Math.max(39, cell * 2 + 16));
+      });
       JPanel ram = pane(bytes);
-      JPanel go = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      JPanel go = new ToolRow(5, 5);
       address.setText("$0400");
       go.add(label("Address", DIM));
       go.add(address);
@@ -119,19 +127,25 @@ final class Inspection {
       docks.addView("Memory map", INSPECT, memoryMap);
       output.setEditable(false);
       output.setBackground(BG);
-      output.setFont(MONO.deriveFont(12f));
+      onChange(output, () -> output.setFont(MONO.deriveFont(MONO.getSize2D() - 2)));
       output.setBorder(new EmptyBorder(8, 8, 8, 8));
       output.setLineWrap(true);
       output.setWrapStyleWord(true);
       docks.addView("Output", INSPECT, scroll(output));
 
-      stack.getColumnModel().getColumn(0).setMaxWidth(75);
-      breaks.getColumnModel().getColumn(0).setMaxWidth(75);
+      for(var table : List.of(stack, breaks)) {
+         onChange(table, () -> {
+            int width = Math.max(75, table.getFontMetrics(table.getFont()).stringWidth("$FFFF") + 16);
+            var pcColumn = table.getColumnModel().getColumn(0);
+            pcColumn.setMaxWidth(width);
+            pcColumn.setPreferredWidth(width);
+         });
+      }
       doubleClick(stack, addr -> navigate.accept(parseAddress(addr)));
       doubleClick(breaks, addr -> navigate.accept(parseAddress(addr)));
       docks.addView("Call stack", STACK, pane(stack));
       JPanel points = pane(breaks);
-      JPanel edit = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
+      JPanel edit = new ToolRow(4, 4);
       pc.setText("$0801");
       edit.add(pc);
       pc.addActionListener(e -> {
@@ -148,13 +162,11 @@ final class Inspection {
       docks.addView("Breakpoints", STACK, points);
       JPanel cpu = pane(registers);
       JPanel status = new JPanel(new BorderLayout());
-      flags.setFont(MONO.deriveFont(13f));
-      flags.setToolTipText("Negative, overflow, unused, break, decimal, interrupt disable, zero, carry. Uppercase means set.");
+      onChange(flags, () -> flags.setFont(MONO.deriveFont(MONO.getSize2D() - 1)));
       status.setBorder(new EmptyBorder(6, 9, 6, 9));
       status.add(flags);
       status.add(cycles, BorderLayout.EAST);
       cpu.add(status, BorderLayout.SOUTH);
-      registers.setRowHeight(22);
       docks.addView("CPU", CPU, cpu);
    }
 
@@ -282,22 +294,58 @@ final class Inspection {
    }
 
    private KeyAdapter input;
+   private JMenu runtimeMenu, joystickMenu;
+   private int joystickIndex;
 
-   void keyboard(String name, KeyAdapter keyboard) {
-      if(input != null) {
-         screen.removeKeyListener(input);
-         if(input instanceof FocusListener listener) screen.removeFocusListener(listener);
+   void addInputMenus(JMenu runtime) {
+      runtimeMenu = runtime;
+      runtime.add(KeyboardBridge.layoutMenu(layout -> {
+         if(input instanceof KeyboardBridge keyboard) keyboard.setLayout(layout);
+      }));
+      joystickIndex = runtime.getItemCount();
+   }
+
+   void detachKeyboard() {
+      if(input == null) return;
+      for(var display : displays) {
+         display.removeKeyListener(input);
+         if(input instanceof FocusListener listener) display.removeFocusListener(listener);
       }
+      displays.clear();
+      if(input instanceof KeyboardBridge bridge) bridge.setJoysticks(null);
+      if(joystickMenu != null) {
+         runtimeMenu.remove(joystickMenu);
+         joystickMenu = null;
+      }
+      input = null;
+   }
+
+   void keyboard(RuntimeProfile profile, KeyAdapter keyboard) {
+      detachKeyboard();
       input = keyboard;
-      screen.setName(name);
-      screen.addKeyListener(keyboard);
-      if(keyboard instanceof FocusListener listener) screen.addFocusListener(listener);
+      screen.setName(profile.displayName());
+      screen.pixelHeight = profile.displayPixelHeight();
+      displays.add(screen);
+      for(var view : profile.views())
+         if(view.content() instanceof DebugDisplay display) displays.add(display);
+      for(var display : displays) {
+         display.setToolTipText(profile.keyboardHint());
+         display.setFocusTraversalKeysEnabled(!profile.capturesTab());
+         display.addKeyListener(keyboard);
+         if(keyboard instanceof FocusListener listener) {
+            display.addFocusListener(listener);
+            if(display.isFocusOwner()) listener.focusGained(new FocusEvent(display, FocusEvent.FOCUS_GAINED));
+         }
+      }
+      if(keyboard instanceof KeyboardBridge bridge && bridge.joysticks() != null) {
+         joystickMenu = bridge.joysticks().menu();
+         runtimeMenu.insert(joystickMenu, joystickIndex);
+      }
    }
 
    void frame(BufferedImage image) {
       if(state == null && image != null) return;
-      screen.image = image;
-      screen.repaint();
+      screen.frame(image);
    }
 
    void refresh(DebugBackend.Stop snapshot) {
@@ -315,16 +363,15 @@ final class Inspection {
       model.addRow(new Object[]{hex(state.pc()), describe(state.pc())});
       for(int pc : state.callStack()) model.addRow(new Object[]{hex(pc), describe(pc)});
       model = clear(registers);
-      int[] values = {state.pc(), state.a(), state.x(), state.y(), state.sp(), state.flags()};
-      String[] names = {"PC", "A", "X", "Y", "SP", "P"};
-      for(int i = 0; i < values.length; i++)
-         model.addRow(new Object[]{names[i], i == 0 ? hex(values[i]) : "$%02X".formatted(values[i]), values[i]});
+      for(var reg : state.processor().registers(state))
+         model.addRow(new Object[]{reg.name(), reg.word() ? hex(reg.value()) : "$%02X".formatted(reg.value()), reg.value()});
       StringBuilder bits = new StringBuilder();
       for(int i = 0; i < 8; i++) {
-         char flag = "NV-BDIZC".charAt(i);
+         char flag = state.processor().flagNames().charAt(i);
          bits.append((state.flags() & (128 >> i)) == 0 ? Character.toLowerCase(flag) : flag).append(' ');
       }
       flags.setText(bits.toString());
+      flags.setToolTipText(state.processor().flagDescription() + " Uppercase means set.");
       cycles.setText("%,d cycles".formatted(state.cycles()));
    }
 
@@ -337,7 +384,7 @@ final class Inspection {
       var loc = map.source(pc);
       if(loc != null) return loc.file().getFileName() + ":" + loc.line();
       String label = symbols.label(pc);
-      return label != null ? label : state == null ? "" : Disassembler.decode(state.memory(), pc);
+      return label != null ? label : state == null ? "" : Disassembler.decode(state, pc).text();
    }
 
    private void refreshWatches() {
@@ -397,41 +444,6 @@ final class Inspection {
       public Object getValueAt(int row, int col) {
          if(col == 0) return hex(row * 8);
          return state == null ? "–" : "%02X".formatted(state.memory()[row * 8 + col - 1]);
-      }
-   }
-
-   private static class Screen extends JPanel {
-      BufferedImage image;
-      Screen() {
-         setName("RT display");
-         setToolTipText("Click to send keys to the program. Hold Escape for RUN/STOP.");
-         setFocusable(true);
-         addMouseListener(new MouseAdapter() {
-            @Override public void mousePressed(MouseEvent e) { requestFocusInWindow(); }
-         });
-         addFocusListener(new FocusAdapter() {
-            @Override public void focusGained(FocusEvent e) { repaint(); }
-            @Override public void focusLost(FocusEvent e) { repaint(); }
-         });
-         setBackground(new Color(0x090D14));
-         setForeground(new Color(0xABBDD5));
-      }
-      @Override protected void paintComponent(Graphics g) {
-         super.paintComponent(g);
-         if(image == null) {
-            textAntialiasing(g);
-            String message = "Waiting for program";
-            g.drawString(message, (getWidth() - g.getFontMetrics().stringWidth(message)) / 2, getHeight() / 2);
-            return;
-         }
-         double scale = Math.min((double)getWidth() / image.getWidth(), (double)getHeight() / image.getHeight());
-         int w = (int)(image.getWidth() * scale), h = (int)(image.getHeight() * scale);
-         ((Graphics2D)g).setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-         g.drawImage(image, (getWidth() - w) / 2, (getHeight() - h) / 2, w, h, null);
-         if(isFocusOwner()) {
-            g.setColor(MINT);
-            g.drawRect(0, 0, getWidth() - 1, getHeight() - 1);
-         }
       }
    }
 }

@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject conflicting return types in two declarations of f().
 
 char f(char a);

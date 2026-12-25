@@ -1,7 +1,7 @@
 package kickc.debugger;
 
 /**
- * Instruction-level interface for 6502 runtimes. The session owns the target.
+ * Instruction-level interface for runtimes. The session owns the target.
  * Inspect it while paused or from the execution thread, never concurrently.
  */
 public interface DebugTarget extends DebugState {
@@ -12,8 +12,17 @@ public interface DebugTarget extends DebugState {
    /** Execute one instruction, including the target's usual termination checks. */
    Step step();
 
+   /** Optional identity of the return-address slot, sampled after a call and
+    * before a return. A negative value selects ordinary call-depth tracking. */
+   default int returnSlot() { return -1; }
+
    /** Stable RAM for history diffs. Banked machines can omit volatile I/O reads. */
    default byte[] historyMemory() { return memory(); }
+
+   /** Label an offset within the target's physical history image. */
+   default String historyAddress(int offset) {
+      return "$" + java.util.HexFormat.of().withUpperCase().toHexDigits((short)offset);
+   }
 
    /** Independent machine for deterministic replay, or null for targets without history. */
    default DebugTarget fork() { return null; }

@@ -39,7 +39,7 @@ class TestWideExtendedOperands {
                 for (int word : words) {
                     for (int carry = 0; carry <= 1; carry++) {
                         cpu.reset(carry);
-                        cpu.z = z;
+                        cpu.setZ(z);
                         cpu.write(pointer, 2, BASE);
                         cpu.write(BASE + cpu.getY(), 1, ~value);
                         cpu.write(BASE + z, 1, value);
@@ -70,7 +70,7 @@ class TestWideExtendedOperands {
                 for (int data : new int[]{a, a ^ 255}) {
                     for (int carry = 0; carry <= 1; carry++) {
                         cpu.reset(carry);
-                        cpu.z = z;
+                        cpu.setZ(z);
                         cpu.setAccumulator(a);
                         cpu.write(Z2, 2, BASE);
                         cpu.write(BASE + cpu.getY(), 1, ~data);
@@ -88,7 +88,7 @@ class TestWideExtendedOperands {
     private static ExtendedFragmentCpu assemble(String signature) throws IOException {
         var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), TARGET);
         assertNotNull(template, signature);
-        String body = template.getBody()
+        String body = template.render(0xff)
                 .replace("{m1}", Integer.toString(M1)).replace("{m2}", Integer.toString(M2))
                 .replace("{la1}", "taken").replace("{z1}", Integer.toString(Z2))
                 .replace("{z2}", Integer.toString(Z2)).replace("{z3}", Integer.toString(Z3));

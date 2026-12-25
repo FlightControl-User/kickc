@@ -9,8 +9,8 @@ package kickc.fragment.microop;
  * obtain an abstract slot handle and embed it in their {@link Addr.ZpScratch} /
  * {@link Addr.ZpScratchIndIdx} operands.
  * <p>
- * <strong>No concrete ZP address is assigned here.</strong> Addresses are resolved
- * by {@link ScratchLayout} after the A* solver picks the winning path.
+ * {@link ScratchLayout} names the slots on the winning path. The compiler
+ * binds these names to zero-page storage separately at each statement.
  * <p>
  * See [FRAG-SCRATCH] in fragment.md for the full lifecycle.
  */

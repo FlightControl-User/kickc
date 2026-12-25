@@ -24,7 +24,9 @@ public class Linker {
     private LinkUpstart linkUpstart;
     private final LinkJson linkJson;
 
-    private static final int ZP_START = 0;
+    // Match Pass4RegistersFinalize for relocatable variables and scratch.
+    // Explicit bindings may still target $00 or $01.
+    private static final int ZP_START = 2;
     private static final int ZP_END = 255;
     private final Set<Integer> allocatedZps;
 
@@ -272,7 +274,7 @@ public class Linker {
                 return address;
             }
         }
-        throw new RuntimeException("Insufficient zero-page memory available for allocation.");
+        throw new CompileError("Insufficient zero-page memory for " + requiredBytes + " consecutive bytes at link time.");
     }
 
     /**

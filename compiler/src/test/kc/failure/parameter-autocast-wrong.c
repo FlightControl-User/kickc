@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Illustrates problem with wrong type of parameters
 
 char message[] = "CHAO0029 OPERATING SYSTEM STARTING...";

@@ -1,3 +1,4 @@
+#pragma target(c64)
 #pragma var_model(mem)
 
 // Use the typedef and defines for the library prototypes.

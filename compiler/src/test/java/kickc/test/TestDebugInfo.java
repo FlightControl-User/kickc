@@ -130,8 +130,9 @@ class TestDebugInfo {
       try(var reader = Json.createReader(new StringReader(globals.substring("// @kickc ".length())))) {
          assertEquals(3, reader.readObject().getJsonArray("letter").size());
       }
-      int marker = lines.indexOf("// " + EXAMPLE.toAbsolutePath() + ":" + screenLine);
-      assertTrue(marker > 0);
+      String location = "// " + EXAMPLE.toAbsolutePath().normalize() + ":" + screenLine;
+      int marker = lines.indexOf(location);
+      assertTrue(marker > 0, "Missing source location " + location);
       String json = lines.get(marker - 1).substring("// @kickc ".length());
       try(var reader = Json.createReader(new StringReader(json))) {
          var binding = reader.readObject().getJsonArray("main.i");

@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Build for C64 with -g. Watch the VIC-II sprite, SID and raster in KickC-Debug.
 volatile char* const vic = (char*)0xd000;
 volatile char* const sid = (char*)0xd400;

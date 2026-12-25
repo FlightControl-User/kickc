@@ -1,4 +1,5 @@
 // Machine-code channels shared by PET and later KERNALs.
+#ifndef __CBM2__
 unsigned char cbm_k_getin(void)
 {
     __mem unsigned char ch;
@@ -38,3 +39,4 @@ void cbm_k_clall(void) {
         jsr CBM_CLALL
     }
 }
+#endif

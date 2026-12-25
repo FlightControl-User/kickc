@@ -15,7 +15,49 @@
     <dependencies>
         <dependency>
             <groupId>kickc</groupId>
-            <artifactId>KickC-CPU</artifactId>
+            <artifactId>KickC-Runtime-C1571</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-Runtime-C1581</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-Runtime-C1541</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-IC-Stock</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Z80</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-VicI</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-VicII</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-VicIIe</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Mmu</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Vdc</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Cia</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Sid</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Pla</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Pia</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Via</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Crtc</artifactId></exclusion>
+                <exclusion><groupId>kickc</groupId><artifactId>KickC-IC-Ted</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-IQ-Core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-IC-Api</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -36,6 +78,15 @@
     <build>
         <plugins>
             <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>install-ics</id>
+                        <phase>package</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <artifactId>maven-shade-plugin</artifactId>
                 <executions>
                     <execution>
@@ -44,7 +95,14 @@
                         <configuration>
                             <outputFile>${project.build.directory}/${project.artifactId}.jar</outputFile>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes><exclude>META-INF/MANIFEST.MF</exclude></excludes>
+                                </filter>
+                            </filters>
                             <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <manifestEntries>
                                         <Implementation-Title>${project.parent.artifactId}</Implementation-Title>

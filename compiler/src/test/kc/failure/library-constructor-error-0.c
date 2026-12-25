@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Demonstrates Library Constructor Functionality
 // Reject constructor_for without a target procedure.
 

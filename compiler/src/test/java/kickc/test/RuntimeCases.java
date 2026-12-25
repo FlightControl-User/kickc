@@ -17,7 +17,7 @@ interface RuntimeCases {
     void compileAndRuntime(String source, RuntimeOptions options) throws Exception;
 
     private void run(String name, RuntimeExpectations expectations) throws Exception {
-        compileAndRuntime("rt/" + name + ".c", new RuntimeOptions().expect(expectations));
+        compileAndRuntime(CompilerTestSources.DIRECTORY + name + ".c", new RuntimeOptions().expect(expectations));
     }
 
     private static RuntimeExpectations guardedScreen() {
@@ -90,7 +90,7 @@ interface RuntimeCases {
     @Test default void testLoopForContinue() throws Exception { run("loops/variants/loop-for-continue", text("hellobravenewworld!")); }
 
     @Test default void testLoopForEmptyBody() throws Exception {
-        compileAndRuntime("rt/loops/variants/loop-for-empty-body.c", new RuntimeOptions().illegalOpcodes().expect(text("6")));
+        run("loops/variants/loop-for-empty-body", text("6"));
     }
 
     private static RuntimeExpectations sideEffect() {

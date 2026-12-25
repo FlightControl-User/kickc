@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Unrolling an infinite loop
 
 void main() {

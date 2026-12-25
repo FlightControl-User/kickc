@@ -17,7 +17,7 @@ public class TestAssignmentWideShiftFragments {
 
     @Test
     void compile32BitRolsInStrictMode(@TempDir Path output) throws IOException {
-        var program = FragmentCompilation.compile(output, Path.of("src/test/kc/32bit-rols.c"), "c64", false);
+        var program = FragmentCompilation.compile(output, Path.of("src/test/kc/compiler/arithmetic/32bit-rols.c"), "c64", false);
         assertFalse(program.isWarnFragmentMissing());
     }
 

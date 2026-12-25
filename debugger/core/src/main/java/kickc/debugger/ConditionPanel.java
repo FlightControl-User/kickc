@@ -50,8 +50,10 @@ public final class ConditionPanel extends JPanel {
       bar.add(tools, BorderLayout.EAST);
       add(bar, BorderLayout.NORTH);
 
-      rules.setFont(MONO.deriveFont(13f));
-      rules.setFixedCellHeight(25);
+      onChange(rules, () -> {
+         rules.setFont(MONO.deriveFont(MONO.getSize2D() - 1));
+         rules.setFixedCellHeight(Math.max(25, rules.getFontMetrics(rules.getFont()).getHeight() + 6));
+      });
       rules.setBackground(BG);
       rules.setForeground(MINT);
       rules.setBorder(new EmptyBorder(4, 8, 4, 8));
@@ -63,7 +65,7 @@ public final class ConditionPanel extends JPanel {
       examples.add(label("Stop when any rule matches. Use && for AND and || for OR.", DIM));
       for(String example : List.of("call(main) && counter == 5", "changed($0400) || %X >= $F0")) {
          JLabel code = label(example, BLUE);
-         code.setFont(MONO.deriveFont(12f));
+         onChange(code, () -> code.setFont(MONO.deriveFont(MONO.getSize2D() - 2)));
          examples.add(code);
       }
       add(examples, BorderLayout.SOUTH);

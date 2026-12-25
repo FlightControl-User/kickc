@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test errors using string escape sequences
 // Unfinished escape at end of string
 

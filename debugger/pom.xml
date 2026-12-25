@@ -15,6 +15,12 @@
 
     <modules>
         <module>core</module>
+        <module>pet</module>
+        <module>pal</module>
+        <module>c128</module>
+        <module>plus4</module>
+        <module>vic20</module>
+        <module>cbm2</module>
         <module>c64</module>
     </modules>
 </project>

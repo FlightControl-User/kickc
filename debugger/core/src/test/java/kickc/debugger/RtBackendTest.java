@@ -1,5 +1,6 @@
 package kickc.debugger;
 
+import kickc.runtime.RuntimeCpu;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -22,6 +23,45 @@ import static org.junit.jupiter.api.Assertions.*;
 class RtBackendTest {
    @TempDir Path dir;
    private static final BreakConditions NONE = new BreakConditions(List.of());
+
+   @Test
+   void commandLineSelectsTheRtCpuIndependentlyOfEntryAndRejectsOtherMachines() {
+      var machines = List.of("rt", "c64");
+      assertEquals(RuntimeCpu.defaultCpu(), KickCIQ.parse(new String[0], machines).cpu());
+      var launch = KickCIQ.parse(new String[]{"--cpu", "45gs02", "--runtime", "rt", "test.prg", "c000"}, machines);
+      assertEquals(new KickCIQ.Launch("rt", RuntimeCpu.parse("mega45gs02"), Path.of("test.prg"), 0xc000), launch);
+      assertThrows(IllegalArgumentException.class, () -> KickCIQ.parse(new String[]{"--cpu", "missing"}, machines));
+      assertThrows(IllegalArgumentException.class, () -> KickCIQ.parse(new String[]{"--cpu"}, machines));
+      assertThrows(IllegalArgumentException.class,
+            () -> KickCIQ.parse(new String[]{"--runtime", "c64", "--cpu", "65ce02"}, machines));
+   }
+
+   @Test
+   void quadInstructionsKeepCpuAndZAcrossCheckpointsDisassemblyAndRestart() throws IOException {
+      Path prg = Files.write(dir.resolve("quad.prg"), new byte[]{
+            0, 0x10,
+            0x42, 0x42, (byte)0xad, 9, 0x10, // LDQ $1009
+            0x42, 0x42, 0x0a,                // ASLQ
+            0, 1, 2, 3, 4
+      });
+      var cpu = RuntimeCpu.parse("mega45gs02");
+      try(var backend = new RtBackend(prg, null, DebugMap.empty(), Variables.empty(), cpu)) {
+         assertEquals(new Disassembler.Instruction(5, "ldq $1009"), Disassembler.decode(backend.initial(), 0x1000));
+         var loaded = backend.execute(INSTRUCTION, Set.of(), NONE, () -> false, frame -> {});
+         assertEquals(4, loaded.z());
+         assertEquals(0x1005, loaded.pc());
+         assertTrue(backend.history().getFirst().changes().contains("Z=$04"));
+         backend.enqueueKey(65); // Start a block whose checkpoint has a nonzero Z.
+         assertEquals(8, run(backend, "%Z == 8").z());
+         var restored = backend.back(true);
+         assertEquals(cpu, restored.cpu());
+         assertEquals(4, restored.z());
+         assertEquals(loaded.cycles(), restored.cycles());
+         assertEquals(8, backend.execute(INSTRUCTION, Set.of(), NONE, () -> false, frame -> {}).z());
+         assertEquals(cpu, backend.restart().cpu());
+         assertEquals(0, backend.initial().z());
+      }
+   }
 
    private DebugBackend open(Integer entry) throws IOException {
       Path prg = Files.write(dir.resolve("draw.prg"), new byte[]{
@@ -86,7 +126,7 @@ class RtBackendTest {
          var history = backend.history();
          long echoed = history.stream().filter(t -> t.pc() == 0x100f).findFirst().orElseThrow().id();
          assertEquals('B', backend.inspectHistory(echoed).a());
-         assertEquals(0, backend.rewind(echoed).memory()[0x401]);
+         assertEquals(0x20, backend.rewind(echoed).memory()[0x401]);
          var replay = backend.execute(CONTINUE, Set.of(), NONE, () -> false, frame -> {});
          assertArrayEquals(end.memory(), replay.memory());
          assertEquals(end.flags(), replay.flags());
@@ -156,7 +196,7 @@ class RtBackendTest {
          assertEquals('A', end.memory()[0x200]);
          assertEquals('B', end.memory()[0x201]);
          assertEquals('K', end.a());
-         assertEquals(0, end.memory()[0x400]);
+         assertEquals(0x20, end.memory()[0x400]);
          backend.rewind(write.id());
          var replay = backend.execute(CONTINUE, Set.of(), NONE, () -> false, frame -> {});
          assertArrayEquals(end.memory(), replay.memory());
@@ -290,7 +330,7 @@ class RtBackendTest {
          var start = backend.initial();
          assertEquals(0x1000, start.pc());
          assertEquals(0, start.cycles());
-         assertEquals(0, start.memory()[0x0400]);
+         assertEquals(0x20, start.memory()[0x0400]);
          assertTrue(start.callStack().isEmpty());
          assertTrue(backend.history().isEmpty());
          assertFalse(start.halted());
@@ -311,9 +351,9 @@ class RtBackendTest {
          assertTrue(first.reason().contains("changed(counter)"));
          assertEquals(0x1010, first.pc());
          assertEquals(0x1010, second.pc());
-         assertEquals(0, start.memory()[0x0400]);
-         assertEquals(1, first.memory()[0x0400]);
-         assertEquals(2, second.memory()[0x0400]);
+         assertEquals(0x20, start.memory()[0x0400]);
+         assertEquals(0x21, first.memory()[0x0400]);
+         assertEquals(0x22, second.memory()[0x0400]);
          assertTrue(second.cycles() > first.cycles());
          assertNotNull(first.display());
          assertNotSame(first.display(), second.display());
@@ -322,7 +362,7 @@ class RtBackendTest {
          assertTrue(end.callStack().isEmpty());
          assertArrayEquals(start.memory(), backend.restart().memory());
          assertTrue(backend.history().isEmpty());
-         assertEquals(1, run(backend, "changed(counter)").memory()[0x0400]);
+         assertEquals(0x21, run(backend, "changed(counter)").memory()[0x0400]);
       }
    }
 
@@ -334,7 +374,7 @@ class RtBackendTest {
          assertTrue(call.reason().contains("call(draw)"));
          assertEquals(0x100d, call.pc());
          assertEquals(List.of(0x1006, 0x1000), call.callStack());
-         assertEquals(1, call.memory()[0x0400]);
+         assertEquals(0x21, call.memory()[0x0400]);
          assertTrue(run(backend, condition).halted());
 
          var write = backend.history().stream().filter(t -> t.pc() == 0x100d).findFirst().orElseThrow();
@@ -348,8 +388,8 @@ class RtBackendTest {
          assertEquals(call.pc(), restored.pc());
          assertEquals(call.cycles(), restored.cycles());
          assertArrayEquals(call.memory(), restored.memory());
-         assertEquals(2, run(backend, "changed(counter)").memory()[0x0400]);
-         assertEquals(1, preview.memory()[0x0400]);
+         assertEquals(0x22, run(backend, "changed(counter)").memory()[0x0400]);
+         assertEquals(0x21, preview.memory()[0x0400]);
       }
    }
 

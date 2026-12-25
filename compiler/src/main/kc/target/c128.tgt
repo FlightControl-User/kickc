@@ -5,7 +5,7 @@
     "start_address": "0x1c0d",
     "cpu": "MOS6502X",
     "interrupt": "rom_min_c64",
-    "zp_reserve": [ "0xfc..0xff" ],
+    "zp_reserve": [ "0x00..0x01" ],
     "emulator": "x128",
     "defines": {
         "__C128__": 1

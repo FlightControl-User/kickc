@@ -1,3 +1,5 @@
+#pragma target(c64)
+
 #include "calc-lib.i"
 
 volatile __address(0x00) unsigned char BRAM = 0;

@@ -31,4 +31,10 @@ public final class Debugger {
       provider(target).orElseThrow(() -> new IOException("No debugger available for target " + target))
             .open(program.toAbsolutePath().normalize(), target);
    }
+
+   /** Open the machine at its firmware reset vector, without a compiler build. */
+   public static void boot(String target) throws IOException {
+      provider(target).orElseThrow(() -> new IOException("No debugger available for target " + target))
+            .open(null, target);
+   }
 }

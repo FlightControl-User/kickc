@@ -1,3 +1,4 @@
+#pragma target(c64)
 // 3D Rotation using a Rotation Matrix
 // Based on: 
 // - C= Hacking Magazine Issue 8. http://www.ffd2.com/fridge/chacking/c=hacking8.txt

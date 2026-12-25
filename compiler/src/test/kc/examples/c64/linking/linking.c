@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Example showing how to perform linking using a linker-file
 // The linker file is created using KickAssembler segments.
 // See the KickAssembler manual for description of the format http://theweb.dk/KickAssembler/

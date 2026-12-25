@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Tests Krill Loader
 // Load a file to memory using the Krill loader
 // The krillload.ld link file creates a D64 disk image containing the executable and the sprite.

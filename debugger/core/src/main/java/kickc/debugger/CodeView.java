@@ -30,7 +30,7 @@ final class CodeView extends JPanel implements Docking.FocusableView {
    private record Row(int line, List<Integer> addresses, String text) {}
 
    private static final Document RAW = new Document(null);
-   private static final int ROW_HEIGHT = 22, PAD = 9;
+   private static final int PAD = 9;
    private static final Color CURRENT = Ui.tone(0x393326, 0xFFEAC1);
    private static final Set<String> KEYWORDS = Set.of("if", "else", "return", "for", "while", "break", "do",
          "switch", "case", "default", "continue", "goto", "asm", "sizeof", "true", "false");
@@ -46,14 +46,14 @@ final class CodeView extends JPanel implements Docking.FocusableView {
    private final JCheckBox comments = new JCheckBox("Comments");
    private final JList<Row> listing;
    private final Gutter gutter = new Gutter();
-   private final int cell = getFontMetrics(MONO).charWidth('0');
+   private int cell, rowHeight, columns;
    private final JLabel empty = label("", DIM);
    private final JScrollPane scroll;
    private DebugMap map = DebugMap.empty();
    private Document document;
    private Set<Integer> stops = Set.of();
    private int pc = -1;
-   private byte[] memory;
+   private DebugState state;
    private IntFunction<String> entryNames = address -> null;
    private boolean navigating, preferRaw;
 
@@ -64,7 +64,6 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       this.activated = activated;
       setBackground(BG);
       setMinimumSize(new Dimension(90, 65));
-      files.setPreferredSize(new Dimension(100, 30));
       files.setBackground(PANEL);
       files.setForeground(assembly ? PURPLE : MINT);
       files.addActionListener(e -> {
@@ -96,10 +95,8 @@ final class CodeView extends JPanel implements Docking.FocusableView {
             return id == null ? null : tooltip.apply(id);
          }
       };
-      listing.setFont(MONO);
       listing.setBackground(BG);
       listing.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-      listing.setFixedCellHeight(ROW_HEIGHT);
       listing.setCellRenderer(new CodeLine());
       ToolTipManager.sharedInstance().registerComponent(listing);
       listing.addListSelectionListener(e -> {
@@ -122,7 +119,7 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       });
       gutter.addMouseListener(new MouseAdapter() {
          @Override public void mousePressed(MouseEvent e) {
-            int row = e.getY() / ROW_HEIGHT;
+            int row = e.getY() / rowHeight;
             if(!SwingUtilities.isLeftMouseButton(e) || row >= listing.getModel().getSize()) return;
             focusCode();
             listing.setSelectedIndex(row);
@@ -135,6 +132,30 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       add(scroll, BorderLayout.CENTER);
       empty.setHorizontalAlignment(SwingConstants.CENTER);
       empty.setBorder(new EmptyBorder(10, 8, 10, 8));
+      onChange(this, this::updateFonts);
+   }
+
+   private void updateFonts() {
+      files.setPreferredSize(new Dimension(100, Math.max(30, files.getFontMetrics(FONT).getHeight() + 10)));
+      listing.setFont(MONO);
+      gutter.setFont(MONO.deriveFont(MONO.getSize2D() - 2));
+      FontMetrics metrics = listing.getFontMetrics(MONO);
+      cell = metrics.charWidth('0');
+      rowHeight = Math.max(22, metrics.getHeight() + 3);
+      listing.setFixedCellHeight(rowHeight);
+      updateDimensions();
+      if(listing.getSelectedIndex() >= 0) listing.ensureIndexIsVisible(listing.getSelectedIndex());
+   }
+
+   private void updateDimensions() {
+      var rows = listing.getModel();
+      int lastLine = rows.getSize() == 0 ? 0 : rows.getElementAt(rows.getSize() - 1).line();
+      int digits = Math.max(4, Integer.toString(lastLine).length()) + (assembly ? 6 : 0);
+      int gutterWidth = 34 + digits * gutter.getFontMetrics(gutter.getFont()).charWidth('0');
+      listing.setFixedCellWidth(columns * cell + 2 * PAD);
+      gutter.setPreferredSize(new Dimension(gutterWidth, rowHeight * rows.getSize()));
+      gutter.revalidate();
+      revalidate();
    }
 
    @Override public void focusCode() {
@@ -146,7 +167,7 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       this.map = map;
       preferRaw = false;
       pc = -1;
-      memory = null;
+      state = null;
       document = null;
       stops = Set.of();
       navigating = true;
@@ -170,14 +191,14 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       repaint();
    }
 
-   void refresh(int pc, byte[] memory, Set<Integer> breakpoints) {
-      this.pc = pc;
-      if(assembly && this.memory == null) {
+   void refresh(DebugState state, Set<Integer> breakpoints) {
+      this.pc = state.pc();
+      if(assembly && this.state == null) {
          navigating = true;
          files.addItem(RAW);
          navigating = false;
       }
-      this.memory = memory;
+      this.state = state;
       if(!assembly && files.getItemCount() == 0) placeholder("Build with -g for C source mapping");
       reveal(pc);
       breakpoints(breakpoints);
@@ -196,7 +217,7 @@ final class CodeView extends JPanel implements Docking.FocusableView {
 
    void reveal(int address) {
       var location = assembly ? map.assembly(address) : map.source(address);
-      if(assembly && memory != null && (preferRaw || location == null)) showDocument(RAW, address);
+      if(assembly && state != null && (preferRaw || location == null)) showDocument(RAW, address);
       else if(location != null) showDocument(new Document(location.file()), address);
       else {
          navigating = true;
@@ -221,19 +242,17 @@ final class CodeView extends JPanel implements Docking.FocusableView {
             List<Row> rows = file.equals(RAW) ? disassemble(address) : read(file.path());
             document = file;
             listing.setListData(rows.toArray(Row[]::new));
-            int width = rows.stream().mapToInt(row -> row.text().length()).max().orElse(0);
-            listing.setFixedCellWidth(width * cell + 2 * PAD);
-            gutter.setPreferredSize(new Dimension((assembly ? 12 : 6) * cell + PAD, ROW_HEIGHT * rows.size()));
+            columns = rows.stream().mapToInt(row -> row.text().length()).max().orElse(0);
+            updateDimensions();
             if(changed) scroll.getViewport().setViewPosition(new Point());
-            revalidate();
          }
          int index = indexOf(address);
          if(index >= 0) {
             listing.setSelectedIndex(index);
             // Scroll vertically only, leaving horizontal context intact.
             Rectangle visible = listing.getVisibleRect();
-            visible.y = Math.max(0, index * ROW_HEIGHT - visible.height / 3);
-            visible.height = Math.max(ROW_HEIGHT, visible.height);
+            visible.y = Math.max(0, index * rowHeight - visible.height / 3);
+            visible.height = Math.max(rowHeight, visible.height);
             listing.scrollRectToVisible(visible);
          }
       } finally {
@@ -266,10 +285,11 @@ final class CodeView extends JPanel implements Docking.FocusableView {
             cursor = (cursor + 1) & 65535;
             continue;
          }
-         int length = Disassembler.length(memory, cursor);
+         var instruction = Disassembler.decode(state, cursor);
+         int length = instruction.length();
          StringBuilder bytes = new StringBuilder();
-         for(int j = 0; j < length; j++) bytes.append("%02X ".formatted(memory[(cursor + j) & 65535]));
-         String text = "%-11s%s".formatted(bytes, Disassembler.decode(memory, cursor));
+         for(int j = 0; j < length; j++) bytes.append("%02X ".formatted(state.peek(cursor + j)));
+         String text = "%-11s%s".formatted(bytes, instruction.text());
          rows.add(new Row(0, List.of(cursor), text));
          cursor = (cursor + length) & 65535;
       }
@@ -296,7 +316,7 @@ final class CodeView extends JPanel implements Docking.FocusableView {
 
    private String identifier(MouseEvent event) {
       if(assembly || event.getX() < PAD) return null;
-      int index = event.getY() / ROW_HEIGHT;
+      int index = event.getY() / rowHeight;
       if(index >= listing.getModel().getSize()) return null;
       int col = (event.getX() - PAD) / cell;
       Matcher tokens = TOKEN.matcher(listing.getModel().getElementAt(index).text());
@@ -308,6 +328,10 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       return null;
    }
 
+   private int baseline(FontMetrics metrics) {
+      return (rowHeight - metrics.getHeight()) / 2 + metrics.getAscent();
+   }
+
    /** Pinned to the viewport while long source lines scroll horizontally. */
    private final class Gutter extends JComponent {
       Gutter() { setToolTipText("Click an executable line to toggle its breakpoint"); }
@@ -315,26 +339,26 @@ final class CodeView extends JPanel implements Docking.FocusableView {
       @Override protected void paintComponent(Graphics g) {
          Ui.textAntialiasing(g);
          Rectangle clip = g.getClipBounds();
-         g.setFont(MONO.deriveFont(12f));
-         int end = Math.min(listing.getModel().getSize(), 1 + (clip.y + clip.height) / ROW_HEIGHT);
-         for(int i = clip.y / ROW_HEIGHT; i < end; i++) {
+         g.setFont(getFont());
+         int end = Math.min(listing.getModel().getSize(), 1 + (clip.y + clip.height) / rowHeight);
+         for(int i = clip.y / rowHeight; i < end; i++) {
             Row row = listing.getModel().getElementAt(i);
-            int y = i * ROW_HEIGHT;
+            int y = i * rowHeight, middle = y + rowHeight / 2;
             boolean here = current(row);
             g.setColor(here ? CURRENT : listing.isSelectedIndex(i) ? SELECT : BG);
-            g.fillRect(0, y, getWidth(), ROW_HEIGHT);
+            g.fillRect(0, y, getWidth(), rowHeight);
             if(row.addresses().stream().anyMatch(stops::contains)) {
                g.setColor(RED);
-               g.fillOval(4, y + 6, 10, 10);
+               g.fillOval(4, middle - 5, 10, 10);
             }
             if(here) {
                g.setColor(GOLD);
-               g.fillPolygon(new int[]{17, 25, 17}, new int[]{y + 5, y + 11, y + 17}, 3);
+               g.fillPolygon(new int[]{17, 25, 17}, new int[]{middle - 6, middle, middle + 6}, 3);
             }
             String number = row.line() == 0 ? "" : Integer.toString(row.line());
             if(assembly && !row.addresses().isEmpty()) number += " " + Disassembler.hex(row.addresses().get(0));
             g.setColor(here ? GOLD : row.addresses().isEmpty() ? MUTED : assembly ? BLUE : DIM);
-            g.drawString(number, getWidth() - 5 - g.getFontMetrics().stringWidth(number), y + 15);
+            g.drawString(number, getWidth() - 5 - g.getFontMetrics().stringWidth(number), y + baseline(g.getFontMetrics()));
          }
          g.setColor(EDGE);
          g.drawLine(getWidth() - 1, clip.y, getWidth() - 1, clip.y + clip.height);
@@ -355,7 +379,8 @@ final class CodeView extends JPanel implements Docking.FocusableView {
          Ui.textAntialiasing(g);
          g.setColor(current(row) ? CURRENT : selected ? SELECT : BG);
          g.fillRect(0, 0, getWidth(), getHeight());
-         g.setFont(MONO);
+         g.setFont(listing.getFont());
+         int baseline = baseline(g.getFontMetrics());
          Matcher tokens = TOKEN.matcher(row.text());
          int first = row.line() == 0 ? 11 : row.text().length() - row.text().stripLeading().length();
          while(tokens.find()) {
@@ -371,7 +396,7 @@ final class CodeView extends JPanel implements Docking.FocusableView {
             else if(KEYWORDS.contains(token)) color = PURPLE;
             else if(row.text().startsWith("(", tokens.end())) color = MINT;
             g.setColor(color);
-            g.drawString(token, PAD + tokens.start() * cell, 16);
+            g.drawString(token, PAD + tokens.start() * cell, baseline);
          }
       }
    }

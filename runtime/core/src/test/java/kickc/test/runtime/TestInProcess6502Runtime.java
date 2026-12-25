@@ -68,9 +68,9 @@ public class TestInProcess6502Runtime {
          }
 
          // screenRows uses the PETSCII lowercase character set for $41..$5A.
-         String expectedRow0 = "hello" + ".".repeat(35);
+         String expectedRow0 = "hello" + " ".repeat(35);
          assertEquals(expectedRow0, rows[0], "Unexpected full row-0 screen content");
-         String expectedEmptyRow = ".".repeat(40);
+         String expectedEmptyRow = " ".repeat(40);
          for(int row = 1; row < rows.length; row++) {
             assertEquals(expectedEmptyRow, rows[row], "Unexpected content in row " + row);
          }

@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Tests treating a function like an array
 // Should produce an error
 // https://gitlab.com/camelot/kickc/issues/276

@@ -60,7 +60,7 @@ public class TestRuntimePrograms {
             RuntimeOptions options = new RuntimeOptions().skipScreenImage().expect(fixture);
             String status = "FAIL\t-\t-\t-\t-\t-";
             try {
-                var compiled = compileRuntimeProgram(RuntimeProgramCases.DIRECTORY + name, options);
+                var compiled = compileRuntimeProgram(CompilerTestSources.DIRECTORY + name, options);
                 status = "OK\tERROR\t-\t-\t-\t-";
                 var artifacts = runRuntimeProgram(compiled, options);
                 var report = artifacts.report();

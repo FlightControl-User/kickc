@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Plots a dot character on the screen on a Commodore 64.
 
 #pragma encoding(screencode_mixed)

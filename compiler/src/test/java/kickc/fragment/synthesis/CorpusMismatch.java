@@ -48,10 +48,11 @@ record CorpusMismatch(int index, String cpu, String directory, String signature,
     record Bodies(String generated, String reference) {}
 
     Bodies current() throws IOException {
-        var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature),
-                TargetCpu.getTargetCpu(cpu, false));
+        var target = TargetCpu.getTargetCpu(cpu, false);
+        var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), target);
         if (template == null) throw new IOException("No generated template for " + signature);
-        return new Bodies(template.getBody(), Files.readString(Path.of("src/main/fragment", directory, signature + ".asm")));
+        String reference = Files.readString(Path.of("src/main/fragment", directory, signature + ".asm"));
+        return new Bodies(template.render(0xff), FragmentAssembly.template(signature, reference, target).render(0xff));
     }
 
     Bodies bodies() throws IOException {

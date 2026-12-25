@@ -29,7 +29,7 @@ and remaining work.
 | Legacy regex synthesis | Retired. Exact overrides and typed generation select templates. |
 | `MicroOpSequence`, `AsmFragmentSequencePatterns`, `AsmFragmentSequencePlan`, `AsmFragmentGraphDirectGoals`, `AsmFragmentGeneratorLocation`, `AsmFragmentGeneratorAluOp` | Folded into `MicroOps` / typed `Addr` / `FragmentGoal`. |
 | All `build*Sequence` helpers (~18 in `AsmFragmentTableGenerator`) | Each pre-baked sequence is now a `ValueSlot` sub-term resolved by A*. |
-| Hardcoded scratch ZP literals (`$ff`, `$fe`, `$fd`) in generation code | Replaced by `MemKey.Scratch(slot)` allocated lazily; addresses materialized post-solve. |
+| Hardcoded scratch ZP literals in generation code | The solver tracks `MemKey.Scratch(slot)`. Each fragment instance binds its slots to relocatable zero-page symbols. |
 | Legacy `Addr` variants `Acc`, `AbsIdxX`, `AbsIdxY`, `ZpIndY`, `ZpIndYLit`, `ImmStr` | Superseded by parameterized `Reg`, `AbsIdx`, `ZpIndIdx`, `Imm`; remaining callsites are deleted in Stage 10. |
 
 ### Stage 1–7 summary
@@ -337,20 +337,19 @@ FragmentSolution                     optimal path: List<FragmentEdge>
                                       ZpScratch(slot) addresses unresolved)
     │
     ▼
-ScratchLayout.fromSolution()         collect ScratchSlots used by winning path;
-                                     assign consecutive ZP addresses from the
-                                     cpu's scratch base
+ScratchLayout.symbolic()             collect the winning path's slots by index
+                                     and give them dense names {s1}, {s2}, …
     │
     ▼
-AsmFragmentSolutionLowerer           SOLE function in the generator that
-                                     produces an AsmFragmentTemplate.
-                                     Standard API accepts solved
-                                     FragmentSolution only; lowers MicroOps →
-                                     ASM via CpuTarget.lower, resolving
-                                     ZpScratch → ZpLit through ScratchLayout.
+AsmFragmentSolutionLowerer           lower MicroOps via CpuTarget.lowerAll()
+                                     and retain symbolic scratch operands
     │
     ▼
-AsmFragmentTemplate                  final result — cacheable
+AsmFragmentTemplate                  cacheable body and slot widths
+    │
+    ▼
+FragmentScratchAllocation.bind()     choose relocatable zero-page storage
+                                     at the statement for this instance
 ```
 
 ---
@@ -407,7 +406,7 @@ For any given signature, the generator should therefore be able to explain:
 3. the producer categories that became relevant
 4. the candidate `FragmentEdge`s and typed `MicroOp`s emitted from them
 5. the winning `FragmentSolution` path
-6. the final ASM after scratch resolution and lowering
+6. the symbolic assembly template and, for a bound instance, its scratch placement
 
 That explainability requirement is architectural, not just diagnostic: if a
 shape can only be described as "we ran some hard-coded sequence helper", then it
@@ -648,7 +647,7 @@ Every deleted helper maps onto either a producer entry or a macro-edge
   `IndexedLoad(ptr=Binding("m"), idx)` producer emits it as a single edge
   whose ops are typed `Load`/`Store` against `ZpScratch(slot)`. No string
   template, no `RawAsm`.
-- **`scratchTransferSequence`** (X→Y via `$ff`) → save-restore macro-edge
+- **`scratchTransferSequence`** (X→Y via a one-byte slot) → save-restore macro-edge
   above; the X↔Y transfer producer emits typed `Store(Reg(X),
   ZpScratch(s))` + `Load(Reg(Y), ZpScratch(s))` as one edge.
 - **`buildSignedCompareSequence`** (~30 lines) → compare+branch
@@ -683,8 +682,8 @@ same request uses `PHX`. On CPUs with a Z register, `STZ` stores Z.
 null. `MicroOps.of(cpu, ...)` throws for an unsupported instruction.
 `FragmentEdge` accepts only sequences with cost metadata. Labels cost
 nothing, inline data contributes one byte, and tags preserve the underlying
-instruction effects. Scratch addresses remain symbolic until the selected
-solution is rendered with a per-call `ScratchLayout`. Immediate expressions
+instruction effects. Scratch operands remain symbolic in the cached template.
+The compiler binds them when it emits each instance. Immediate expressions
 and labels can still contain assembler text.
 
 ### CPU-dependent producers
@@ -740,11 +739,9 @@ single CPU instruction. It is **not** a storage location; it tells
 | `AbsIdxOff(Binding b, int n, RegisterId reg)` | `{m1}+2,x` | absolute + offset indexed |
 | `ZpIndIdx(Binding b, RegisterId reg)` | `({z1}),y` | ZP indirect post-indexed |
 | `ZpInd(Binding b)` | `({z1})` | ZP indirect — 65C02+ only |
-| `ZpScratch(ScratchSlot slot)` | `$fe` (resolved at lowering) | abstract ZP scratch slot |
-| `ZpScratchOff(ScratchSlot slot, int n)` | `$ff` | scratch slot + offset (e.g. hi byte) |
-| `ZpScratchIndIdx(ScratchSlot slot, RegisterId reg)` | `($fe),y` | scratch indirect indexed |
-| `ZpLit(int addr)` | `$fe` | post-resolution form — never appears in MicroOps before lowering |
-| `ZpLitIndIdx(int addr, RegisterId reg)` | `($fe),y` | post-resolution form |
+| `ZpScratch(ScratchSlot slot)` | `{s1}` | start of a zero-page scratch slot |
+| `ZpScratchOff(ScratchSlot slot, int n)` | `{s1}+1` | byte at offset 1 in the same slot |
+| `ZpScratchIndIdx(ScratchSlot slot, RegisterId reg)` | `({s1}),y` | indirect indexed access through a scratch pointer |
 
 **Target replacement for legacy variants:** `Acc`, `AbsIdxX`, `AbsIdxY`,
 `ZpIndY`, `ZpIndYLit`, `ImmStr` are replaced by the parameterized forms above;
@@ -776,47 +773,61 @@ edge-generation time.
    The cost model accounts for these stores/loads via the bytes/cycles
    counts on each edge.
 
-3. Solution found
-   ScratchLayout.fromSolution(solution, cpu.scratchBase()) collects all
-   ScratchSlots in emission order and assigns consecutive ZP addresses
-   from the cpu's scratch base (e.g. $fc upwards).
+3. Lowering
+   ScratchLayout.symbolic(sequence) keeps the referenced slots by index.
+   CpuTarget.lowerAll renders the winning path using {s1}, {s2}, …
+   The template retains each slot's width across cache hits.
 
-4. Lowering
-   AsmFragmentSolutionLowerer + CpuTarget.lower(MicroOps, ScratchLayout)
-   resolve ZpScratch(slot)         → ZpLit(layout.addressOf(slot))
-            ZpScratchOff(slot, n)  → ZpLit(layout.addressOf(slot) + n)
-            ZpScratchIndIdx(s, r)  → ZpLitIndIdx(layout.addressOf(s), r)
-   then emit ASM as normal.
+4. Final code generation
+   FragmentScratchAvailability identifies reusable locals at this statement.
+   FragmentScratchAllocation.bind assigns one symbol and offset per slot.
+   The instance substitutes those operands while emitting assembly.
 ```
 
-### Classes
+### Which bytes are available?
 
-```
-record ScratchSlot(int index, int byteSize) {}
+Register uplift and coalescing score trial allocations with symbolic scratch
+slots. Only final code generation binds them to storage. At each statement
+a private, relocatable temporary in the same procedure can
+supply scratch when all variables sharing its bytes are dead. The compiler
+protects the full width of every live-out value, statement operand and fragment
+binding. This includes last-use inputs, destinations and every pending phi copy.
+Fixed addresses, reserved bytes, volatile variables and exposed storage are
+ineligible. Calls, mismatched scopes and missing liveness information disable
+borrowing. Interrupt handlers and the procedures they reach also avoid borrowing.
 
-class ScratchAllocator {
-    ScratchSlot alloc(int byteSize);
-    ScratchSlot alloc1();
-    ScratchSlot alloc2();   // pointer-sized convenience
-}
+The allocator places wider slots first and uses the smallest region that fits.
+A slot must fit inside one relocatable object. Two adjacent byte variables can
+move apart during linking, so they cannot jointly hold a pointer. Separate slots
+can occupy different regions or disjoint portions of one region.
 
-class ScratchLayout {
-    static ScratchLayout EMPTY;
-    static ScratchLayout fromSolution(FragmentSolution sol, int baseAddr);
-    int addressOf(ScratchSlot slot);
-    int addressOf(ScratchSlot slot, int offset);
-}
-```
+### When a slot needs more storage
 
-### Rules
+The compiler creates relocatable zero-page symbols on demand and records their
+sizes in the object file. Successive fragments can reuse this storage within one
+execution context. Each interrupt entry point has its own pool, separate from
+foreground code. The compiler rejects a helper that needs scratch when it can
+run in multiple such contexts. A value that must survive a call belongs on the
+stack or in storage with the required lifetime.
 
-- `ZpScratch` / `ZpScratchOff` / `ZpScratchIndIdx` are the **only** `Addr`
-  variants that carry a `ScratchSlot`.
-- `ZpLit` / `ZpLitIndIdx` are post-resolution forms. They never appear in
-  any `MicroOp` produced by the graph layer; they appear only inside
-  `CpuTarget.lower()` after `ScratchLayout` has resolved the slot.
-- Two fragments cannot share scratch slots; each `FragmentSolution` gets
-  its own `ScratchLayout`.
+After borrowing dead locals, `FragmentScratchAllocation.tryResolve` tries to
+place all remaining regions in unused zero page. If they do not fit,
+`Pass4RegistersFinalize.makeRoomForScratch` temporarily sets aside ranges
+matching the observed demand. The normal allocator places variables again
+and spills them to main memory as needed.
+
+A spill can change the fragment selected for an operand and its scratch
+requirements. The compiler repeats final code generation and binds the slots
+again against the new allocation. Each retry holds at least one additional
+byte. If the demand cannot fit in allocatable zero page, compilation reports
+an error. The compiler reserves no fixed scratch range.
+
+Handwritten ABI frames and platform overrides can declare the same requirements
+on their first line. For example, `// @scratch 2 1` declares a two-byte `{s1}`
+and a one-byte `{s2}`. `FragmentAssembly` checks slot references, offsets and
+indirect accesses against these widths.
+
+See the [worked example in the design guide](../../design/fragment-generator.html#scratch).
 
 ---
 
@@ -877,7 +888,7 @@ limit if none succeeds. Register allocation cannot cache this as a missing
 fragment. An optional register-preserving search can still fall back to the
 ordinary template.
 
-The facade uses the default search policy and scratch layout. Explicit
+The facade uses the default search policy and a symbolic scratch layout. Explicit
 policy solves bypass the template cache. Verbose A* tracing and edge-origin
 capture force a fresh solve with detailed diagnostics. Ordinary solves keep
 summary counters and skip construction of diagnostic edge keys. A cache
@@ -1060,9 +1071,8 @@ implementation fully matches `[FRAG-SCRATCH]`.
 
 **Status:** Closed.
 
-**Now:** scratch slots are allocator-driven, lowered through
-`ScratchLayout.fromSolution(...)`, and carried through live synthesis as typed
-scratch operands.
+The solver uses typed scratch slots. `ScratchLayout.symbolic(...)` preserves
+them through lowering and the compiler binds each instance at its statement.
 
 **Boundary:** broader generator migration continues in later stages; scratch is
 no longer on the critical path.
@@ -1211,8 +1221,9 @@ lowering API.
   IndexedLoad(WordValue(...), Const(0)))` — the "compare on nested deref" gap.
   **Remaining P3 nesting notes:** ALU on wide indexed load byte extraction
   (`Result(op, ByteOf(IndexedLoad(...), n), ...)`) is rare in practice and
-  covered by legacy fallback. Store of complex ALU to deref works for ≤2
-  scratch slots; higher scratch pressure is an inherent 6502 register limit.
+  covered by legacy fallback. At this stage the tested indirect stores used
+  at most two scratch slots. Current placement depends on the available
+  zero-page storage and the width of each slot.
 - **8d / indexed-deref migration.** Move
   `AsmFragmentIndexedDerefAssignmentGenerator`,
   `AsmFragmentIndexedDerefCopyGenerator`,

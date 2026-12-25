@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject MAKELONG4 with three arguments. It requires four bytes.
 
 void main() {

@@ -98,7 +98,7 @@ class TestProjectedWordShifts {
                         .findFirst().orElseThrow();
                 var reverse = AsmFragmentSolutionLowerer.lower(name, edge.microOps(), MOS6502);
                 var reference = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(name), MOS6502);
-                cases.put(name, new CorpusMismatch.Bodies(reverse.getBody(), reference.getBody()));
+                cases.put(name, new CorpusMismatch.Bodies(reverse.render(0xff), reference.render(0xff)));
             }
         }
         Mos6502CorpusVerifier.replay(cases, OUTPUT.resolve("directions"), input -> {});

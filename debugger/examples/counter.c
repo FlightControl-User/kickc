@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Write A through Z to the first row of the RT screen.
 char * const screen = (char*)0x0400;
 char * const colors = (char*)0xd800;
@@ -7,7 +8,7 @@ __mem __ma char code;
 void main() {
     char i;
     *(char*)0xd021 = 0;
-    // RT starts with zero bytes, the screen code for @.
+    // Clear the previous output if main is called again.
     for (i = 0; i < 250; i++) {
         screen[i] = 32;
         screen[250 + i] = 32;

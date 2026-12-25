@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>kickc</groupId>
+        <artifactId>KickC-Parent</artifactId>
+        <version>release</version>
+    </parent>
+    <artifactId>KickC-IC</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>api</module>
+        <module>engines/6502</module>
+        <module>engines/6502x</module>
+        <module>engines/65c02</module>
+        <module>engines/65ce02</module>
+        <module>mos6502</module>
+        <module>mos6502x</module>
+        <module>mos6509</module>
+        <module>rom6502</module>
+        <module>rom6502x</module>
+        <module>wdc65c02</module>
+        <module>csg65ce02</module>
+        <module>huc6280</module>
+        <module>mega45gs02</module>
+        <module>engines/6510</module>
+        <module>engines/vic-ii</module>
+        <module>mos7501</module>
+        <module>mos8502</module>
+        <module>z80</module>
+        <module>vic-iie</module>
+        <module>mmu</module>
+        <module>vdc</module>
+        <module>mos6510</module>
+        <module>vic-i</module>
+        <module>vic-ii</module>
+        <module>cia</module>
+        <module>pia</module>
+        <module>tpi</module>
+        <module>acia</module>
+        <module>via</module>
+        <module>crtc</module>
+        <module>ted</module>
+        <module>sid</module>
+        <module>pla</module>
+        <module>stock</module>
+    </modules>
+
+    <!-- CPU and VIC plug-ins embed their shared engines.
+         These libraries contain no providers. The machine supplies the API. -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Shade replaces the plug-in JAR. Each provider sets maven.jar.forceCreation
+                     so the next package starts with a fresh, unshaded JAR. -->
+                <plugin>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <phase>package</phase>
+                            <goals><goal>shade</goal></goals>
+                            <configuration>
+                                <createDependencyReducedPom>false</createDependencyReducedPom>
+                                <filters>
+                                    <filter>
+                                        <artifact>kickc:KickC-IC-Engine-*</artifact>
+                                        <excludes><exclude>META-INF/MANIFEST.MF</exclude></excludes>
+                                    </filter>
+                                </filters>
+                                <artifactSet>
+                                    <includes>
+                                        <include>kickc:KickC-IC-Engine-*</include>
+                                    </includes>
+                                </artifactSet>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

@@ -147,11 +147,12 @@ public final class IndexedArithmeticAudit {
             var template = AsmFragmentTableGenerator.generate(parsed, TargetCpu.MOS6502, facts);
             if (template == null) throw new AssertionError(c.name + " " + FragmentAStarSolver.lastStats());
             var rules = FragmentAStarSolver.lastSolution().edges().stream().map(edge -> edge.ruleName()).toList();
-            Files.writeString(dir.resolve(c.index + ".asm"), template.getBody());
+            String generated = template.render(0xff);
+            Files.writeString(dir.resolve(c.index + ".asm"), generated);
             metadata.add(c.index + "\t" + c.name + "\t" + rules + "\t" + template.getClobber() + "\t"
                     + new TreeMap<>(fixture.bases()) + "\t" + new TreeMap<>(facts.bases()) + "\t" + new TreeMap<>(facts.symbols()));
             String reference = Files.readString(REFERENCES.resolve(c.name + ".asm"));
-            bodies.put(c.name, new CorpusMismatch.Bodies(template.getBody(), reference));
+            bodies.put(c.name, new CorpusMismatch.Bodies(generated, reference));
         }
         Files.write(dir.resolve("meta.tsv"), metadata);
         Mos6502CorpusVerifier.replay(bodies, dir, input -> {});

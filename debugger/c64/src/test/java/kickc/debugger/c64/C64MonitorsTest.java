@@ -117,10 +117,11 @@ class C64MonitorsTest {
       machine.write(0xdc04, 0);
       machine.write(0xdc05, 0);
       machine.write(0xdc0e, 0x19);
-      machine.cia1().tick();
       machine.write(0xdd06, 0xcd);
       machine.write(0xdd07, 0xab);
       machine.write(0xdd0f, 0x61);
+      // Allow the timer start and interrupt pipelines to reach the pins.
+      for(int i = 0; i < 3; i++) machine.tick();
       var snapshot = C64Snapshot.capture(machine, new int[0]);
       SwingUtilities.invokeAndWait(() -> {
          var monitors = new C64Monitors(new C64Audio.Controls());

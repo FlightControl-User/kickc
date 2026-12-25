@@ -536,7 +536,7 @@ class TestGeneratedMos6502Semantics {
         AsmFragmentTemplate template = AsmFragmentTableGenerator.generate(
                 AsmFragmentSignature.parse(signature), TargetCpu.MOS6502);
         assertNotNull(template, signature);
-        String body = template.getBody()
+        String body = template.render(0xff)
                 .replace("{m1}", Integer.toString(M1))
                 .replace("{m2}", Integer.toString(M2))
                 .replace("{c1}", Integer.toString(c1))

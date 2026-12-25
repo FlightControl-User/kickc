@@ -22,7 +22,6 @@ public final class RuntimeMemoryMonitor {
    private int depth, peak, pushes, pops;
    private long writes;
    private Violation failure;
-   private boolean fragmentScratch;
    private boolean stackParameters;
 
    /** Stack-call routines store results in slots pushed by their caller. */
@@ -52,12 +51,6 @@ public final class RuntimeMemoryMonitor {
       return this;
    }
 
-   /** KickC fragments use reserved $FC..$FF for spills and indirect addressing. */
-   public RuntimeMemoryMonitor allowFragmentScratch() {
-      fragmentScratch = true;
-      return this;
-   }
-
    public RuntimeMemoryMonitor limitStack(int bytes) {
       if (bytes < 0 || bytes > 256) throw new IllegalArgumentException("Stack budget must be 0..256");
       stackLimit = bytes;
@@ -75,7 +68,7 @@ public final class RuntimeMemoryMonitor {
    }
 
    /** Called before the store, including stores that do not change the byte. */
-   void write(int pc, int opcode, int address, int oldValue, int value, boolean push, boolean returnByte) {
+   void write(int pc, int address, int oldValue, int value, boolean push, boolean returnByte) {
       String reason = null;
       if (code.get(address)) reason = "protected code";
       else if (guards.get(address)) reason = "guard";
@@ -90,7 +83,7 @@ public final class RuntimeMemoryMonitor {
          int slot = 0x1ff - address;
          if (!stackParameters || slot >= depth || returnBytes[slot]) reason = "direct stack write";
       }
-      else if (!writable.get(address) && !isScratchStore(pc, opcode, address))
+      else if (!writable.get(address))
          reason = address < 0x100 ? "unallocated zero page" : "undeclared output";
 
       if (reason != null)
@@ -98,15 +91,6 @@ public final class RuntimeMemoryMonitor {
                .formatted(reason, address, oldValue, value));
       if (counts[address]++ == 0) written.set(address);
       writes++;
-   }
-
-   private boolean isScratchStore(int pc, int opcode, int address) {
-      // Only direct stores in linked code. An indirect pointer into reserved ZP is still a fault.
-      return fragmentScratch && code.get(pc) && (
-            (address == 0xfe || address == 0xff) && (opcode == 0x85 || opcode == 0x86 || opcode == 0x84)
-            || (address == 0xfc || address == 0xfd) && opcode == 0x85
-            // Multi-page fills advance the high byte of an initialized scratch pointer.
-            || address == 0xff && opcode == 0xe6 && written.get(0xfe) && written.get(0xff));
    }
 
    void pop(int pc, int address, boolean returnByte) {

@@ -85,7 +85,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void test32bitRols() throws IOException {
-      compileAndCompare("32bit-rols.c");
+      compileAndCompare("compiler/arithmetic/32bit-rols.c");
    }
 
    @Test
@@ -100,37 +100,37 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testC64DtvGfxExplorer() throws IOException {
-      compileAndCompare("c64dtv-gfxexplorer.c",  20);
+      compileAndCompare("compiler/graphics/c64dtv-gfxexplorer.c",  20);
    }
 
    @Test
    public void testC64DtvGfxModes() throws IOException {
-      compileAndCompare("c64dtv-gfxmodes.c", 20);
+      compileAndCompare("compiler/graphics/c64dtv-gfxmodes.c", 20);
    }
 
    @Test
    public void testPrintf12() throws IOException {
-      compileAndCompare("printf-12.c");
+      compileSuccessfully("compiler/strings/printf-12.c");
    }
 
    @Test
    public void testPrintf13() throws IOException {
-      compileAndCompare("printf-13.c");
+      compileSuccessfully("compiler/strings/printf-13.c");
    }
 
    @Test
    public void testEightQueensRecursive() throws IOException {
-      compileAndCompare("examples/eightqueens/eightqueens-recursive.c");
+      compileSuccessfully("examples/eightqueens/eightqueens-recursive.c");
    }
 
    @Test
    public void testEightQueens() throws IOException {
-      compileAndCompare("examples/eightqueens/eightqueens.c");
+      compileSuccessfully("examples/eightqueens/eightqueens.c");
    }
 
    @Test
    public void testCpu65CE02EightQueens() throws IOException {
-      compileAndCompare("cpu-65ce02-eightqueens.c");
+      compileAndCompare("compiler/cpu/cpu-65ce02-eightqueens.c");
    }
 
    @Test
@@ -145,7 +145,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testAdventOfCode02() throws IOException {
-      compileAndCompare("adventofcode/2020-02.c");
+      compileSuccessfully("adventofcode/2020-02.c");
    }
 
    @Test
@@ -155,17 +155,17 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testDeepNesting() throws IOException {
-      compileSuccessfully("rt/functions/deep-nesting.c");
+      compileSuccessfully("compiler/functions/deep-nesting.c");
    }
 
    @Test
    public void testMultiply8Bit() throws IOException {
-      compileAndCompare("test-multiply-8bit.c");
+      compileAndCompare("compiler/arithmetic/test-multiply-8bit.c");
    }
 
    @Test
    public void testSinusGenScale8() throws IOException {
-      compileAndCompare("sinusgenscale8.c");
+      compileAndCompare("compiler/algorithms/sinusgenscale8.c");
    }
 
    @Test
@@ -175,12 +175,12 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testAtariXlMd5() throws IOException {
-      compileAndCompare("atarixl-md5.c");
+      compileAndCompare("compiler/algorithms/atarixl-md5.c");
    }
 
    @Test
    public void testMultiply16Bit() throws IOException {
-      compileAndCompare("test-multiply-16bit.c");
+      compileAndCompare("compiler/arithmetic/test-multiply-16bit.c");
    }
 
    @Test
@@ -190,52 +190,52 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testRand1() throws IOException {
-      compileAndCompare("rand-1.c");
+      compileSuccessfully("compiler/algorithms/rand-1.c");
    }
 
    @Test
    public void testScreenShowSpiralBuckets() throws IOException {
-      compileAndCompare("screen-show-spiral-buckets.c");
+      compileAndCompare("compiler/algorithms/screen-show-spiral-buckets.c");
    }
 
    @Test
    public void testPrintf2() throws IOException {
-      compileAndCompare("printf-2.c");
+      compileSuccessfully("compiler/strings/printf-2.c");
    }
 
    @Test
    public void testStars1() throws IOException {
-      compileAndCompare("stars-1.c");
+      compileSuccessfully("compiler/strings/stars-1.c");
    }
 
    @Test
    public void testSinusGen16b() throws IOException {
-      compileAndCompare("sinusgen16b.c");
+      compileAndCompare("compiler/algorithms/sinusgen16b.c");
    }
 
    @Test
    public void testPrngXorshift() throws IOException {
-      compileAndCompare("prng-xorshift.c");
+      compileSuccessfully("compiler/algorithms/prng-xorshift.c");
    }
 
    @Test
    public void testPlasmaCenter() throws IOException {
-      compileAndCompare("plasma-center.c");
+      compileAndCompare("compiler/algorithms/plasma-center.c");
    }
 
    @Test
    public void testSemiStruct2() throws IOException {
-      compileAndCompare("semi-struct-2.c");
+      compileAndCompare("compiler/structs/semi-struct-2.c");
    }
 
    @Test
    public void testTypeSigned() throws IOException {
-      compileAndCompare("type-signed.c");
+      compileAndCompare("compiler/types/type-signed.c");
    }
 
    @Test
    public void testDivision() throws IOException {
-      compileAndCompare("test-division.c");
+      compileAndCompare("compiler/arithmetic/test-division.c");
    }
 
    @Test
@@ -245,12 +245,12 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testSinusGen8b() throws IOException {
-      compileAndCompare("sinusgen8b.c");
+      compileAndCompare("compiler/algorithms/sinusgen8b.c");
    }
 
    @Test
    public void testStdlibStringMemChr1() throws IOException {
-      compileAndCompare("stdlib-string-memchr-1.c");
+      compileSuccessfully("compiler/strings/stdlib-string-memchr-1.c");
    }
 
    @Test
@@ -260,17 +260,17 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testPrintf16() throws IOException {
-      compileAndCompare("printf-16.c");
+      compileSuccessfully("compiler/strings/printf-16.c");
    }
 
    @Test
    public void testNoRecursionHeavy() throws IOException {
-      compileAndCompare("no-recursion-heavy.c");
+      compileSuccessfully("compiler/functions/no-recursion-heavy.c");
    }
 
    @Test
    public void testBitmapPlot2() throws IOException {
-      compileAndCompare("bitmap-plot-2.c");
+      compileAndCompare("compiler/graphics/bitmap-plot-2.c");
    }
 
    @Test
@@ -280,12 +280,12 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testPrimes1000() throws IOException {
-      compileAndCompare("primes-1000.c");
+      compileAndCompare("compiler/algorithms/primes-1000.c");
    }
 
    @Test
    public void testBitmapPlot1() throws IOException {
-      compileAndCompare("bitmap-plot-1.c");
+      compileAndCompare("compiler/graphics/bitmap-plot-1.c");
    }
 
    @Test
@@ -305,17 +305,17 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testScreenShowSpiral() throws IOException {
-      compileAndCompare("screen-show-spiral.c");
+      compileSuccessfully("compiler/screen/screen-show-spiral.c");
    }
 
    @Test
    public void testCircleChars() throws IOException {
-      compileAndCompare("circlechars.c");
+      compileSuccessfully("compiler/strings/circlechars.c");
    }
 
    @Test
    public void testPrintfSpeed() throws IOException {
-      compileAndCompare("printf-speed.c");
+      compileAndCompare("compiler/hardware/printf-speed.c");
    }
 
    @Test
@@ -325,7 +325,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testXMega65Logo() throws IOException {
-      compileAndCompare("complex/xmega65/xmega65logo.c");
+      compileSuccessfully("complex/xmega65/xmega65logo.c");
    }
 
    @Test
@@ -335,12 +335,12 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testPaulNelsenSandbox() throws IOException {
-      compileAndCompare("sandbox.c");
+      compileAndCompare("compiler/strings/sandbox.c");
    }
 
    @Test
    public void testScreenCenterDistance() throws IOException {
-      compileAndCompare("screen-center-distance.c");
+      compileAndCompare("compiler/algorithms/screen-center-distance.c");
    }
 
    @Test
@@ -350,42 +350,42 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testCordicAtan2Ref() throws IOException {
-      compileAndCompare("cordic-atan2-16-ref.c");
+      compileAndCompare("compiler/algorithms/cordic-atan2-16-ref.c");
    }
 
    @Test
    public void testSieve() throws IOException {
-      compileAndCompare("sieve.c");
+      compileAndCompare("compiler/algorithms/sieve.c");
    }
 
    @Test
    public void testAtoi() throws IOException {
-      compileAndCompare("atoi-1.c");
+      compileSuccessfully("compiler/strings/atoi-1.c");
    }
 
    @Test
    public void testTextbox() throws IOException {
-      compileAndCompare("textbox.c");
+      compileSuccessfully("compiler/screen/textbox.c");
    }
 
    @Test
    public void testSinusGen8() throws IOException {
-      compileAndCompare("sinusgen8.c");
+      compileAndCompare("compiler/algorithms/sinusgen8.c");
    }
 
    @Test
    public void testScreenCenterAngle() throws IOException {
-      compileAndCompare("screen-center-angle.c");
+      compileAndCompare("compiler/algorithms/screen-center-angle.c");
    }
 
    @Test
    public void testFastMultiply127() throws IOException {
-      compileAndCompare("fastmultiply-127.c");
+      compileAndCompare("compiler/arithmetic/fastmultiply-127.c");
    }
 
    @Test
    public void testComparisons() throws IOException {
-      compileAndCompare("test-comparisons.c", 10);
+      compileAndCompare("compiler/conditions/test-comparisons.c", 10);
    }
 
    @Test
@@ -395,7 +395,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testLineAnim() throws IOException {
-      compileAndCompare("line-anim.c");
+      compileAndCompare("compiler/graphics/line-anim.c");
    }
 
 

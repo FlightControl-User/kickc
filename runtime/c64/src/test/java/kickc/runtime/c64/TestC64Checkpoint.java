@@ -1,10 +1,16 @@
 package kickc.runtime.c64;
 
+import kickc.runtime.diskdrive.c1541.C1541;
+import kickc.runtime.diskdrive.image.G64Image;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.awt.image.DataBufferInt;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HexFormat;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,8 +33,70 @@ class TestC64Checkpoint {
       for(int value : values) machine.write(address++, value);
    }
 
+   @Test
+   void iecAttentionAndFractionalDriveClockSurviveRestore() {
+      byte[] rom = new byte[16384];
+      rom[0x3ffd] = (byte)0xc0;
+      // INC $10 / JMP $C000, so a fork in mid-instruction must also copy drive CPU state.
+      byte[] program = {(byte)0xe6, 0x10, 0x4c, 0, (byte)0xc0};
+      System.arraycopy(program, 0, rom, 0, program.length);
+      machine.attachDrive(new C1541(rom));
+      machine.attachDrive(new C1541(rom, 11));
+      machine.write(0xdd00, 0x08);
+      assertEquals(0, machine.peek(0xdd00) & 0xc0); // Pull-ups drive both inverters while DDRA is zero.
+      machine.write(0xdd12, 0x38); // mirrored DDRA, assert ATN
+      assertEquals(0x40, machine.peek(0xdd00) & 0xc0); // immediate drive acknowledgement
+      machine.idle(65);
+      var checkpoint = machine.fork();
+      assertNotSame(checkpoint.drive8(), machine.drive8());
+      assertNotSame(checkpoint.drive(11), machine.drive(11));
+      assertEquals(2, checkpoint.drives().size());
+      machine.write(0xdd00, 0x10);
+      assertEquals(0x80, machine.peek(0xdd00) & 0xc0);
+      assertEquals(0x40, checkpoint.peek(0xdd00) & 0xc0);
+      machine.idle(1000);
+      long cycles = machine.drive8().getCycles();
+      int count = machine.drive8().peek(0x10);
+      assertEquals(7 + 1065L * 1_000_000 / machine.clockHz(), cycles);
+      machine.restore(checkpoint);
+      assertEquals(0x40, machine.peek(0xdd00) & 0xc0);
+      machine.write(0xdd00, 0x10);
+      machine.idle(1000);
+      assertEquals(cycles, machine.drive8().getCycles());
+      assertEquals(count, machine.drive8().peek(0x10));
+      assertEquals(cycles, machine.drive(11).getCycles());
+      assertEquals(count, machine.drive(11).peek(0x10));
+   }
+
    private static int[] pixels(InProcessC64Runtime runtime) {
       return ((DataBufferInt) runtime.vic().image().getRaster().getDataBuffer()).getData();
+   }
+
+   @Test
+   void conflictOnOneBackingFileDoesNotPreventFlushingTheOthers(@TempDir Path temp) throws IOException {
+      byte[] rom = new byte[16384];
+      rom[0x3ffd] = (byte)0xc0;
+      // Start the motor, write a zero into the first sync mark and wait.
+      byte[] code = HexFormat.of().parseHex("a96f8d021ca9ff8d031ca9448d001ca9ce8d0c1ca9008d011cb850fea9ee8d0c1cd0fe");
+      System.arraycopy(code, 0, rom, 0, code.length);
+      var disk = G64Image.blank("TEST", "KC");
+      for(int unit = 8; unit <= 9; unit++) {
+         Path path = temp.resolve(unit + ".g64");
+         disk.create(path);
+         var drive = new C1541(rom, unit);
+         drive.mountWritable(disk, path);
+         machine.attachDrive(drive);
+      }
+      machine.idle(128);
+      assertTrue(machine.drive8().isDirty());
+      assertTrue(machine.drive(9).isDirty());
+      var other = G64Image.blank("CHANGED", "ZZ");
+      other.save(temp.resolve("8.g64"));
+      assertThrows(IOException.class, machine::flushDrives);
+      assertTrue(other.matches(temp.resolve("8.g64")));
+      assertTrue(machine.drive8().isDirty());
+      assertFalse(machine.drive(9).isDirty());
+      assertTrue(machine.drive(9).mountedImage().matches(temp.resolve("9.g64")));
    }
 
    @Test
@@ -145,9 +213,11 @@ class TestC64Checkpoint {
       code(0xdd04, 3, 0);
       code(0xdd0d, 0x88, 0x41);
       machine.write(0xdd0c, 0x85);
-      machine.idle(28); // Seven half-bits into a serial transfer
+      machine.idle(29); // Seven half-bits after the timer start delay
       machine.cia1().setFlag(false);
       machine.write(0xdc0d, 0x90);
+      assertFalse(machine.irq());
+      machine.idle(1); // Old 6526 asserts the pin a clock after enabling a latched source
       assertTrue(machine.irq());
       checkpoint.restore(machine);
       machine.resetFromVector();
@@ -155,10 +225,11 @@ class TestC64Checkpoint {
       assertTrue(machine.irq());
       assertEquals(0x90, machine.read(0xdc0d));
       assertFalse(machine.irq());
-      machine.idle(35);
+      machine.idle(35); // Clock 65. Last serial bit sent, pin delay still outstanding.
       assertFalse(machine.nmi());
       machine.idle(1);
       assertTrue(machine.nmi());
+      machine.step(); // CLI polls the new NMI edge before the next opcode fetch.
       checkpoint.restore(machine);
       machine.step();
       machine.restore(checkpoint);

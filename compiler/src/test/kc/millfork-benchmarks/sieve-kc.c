@@ -1,3 +1,4 @@
+#pragma target(c64)
 #include <c64-print.h>
 #include "benchcommon.c"
 

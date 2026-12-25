@@ -29,7 +29,7 @@ public class TestMemcpyAssignmentFragments {
             assertEquals(13, FragmentAStarSolver.lastSolution().bytes(), asm);
             assertTrue(asm.contains("lda") && asm.contains("{c1},x") && asm.contains("sta ({z1}),y"), asm);
             assertTrue(asm.contains("cpx #{c2}") && asm.contains("bne !-"), asm);
-            assertFalse(asm.contains("adc") || asm.contains("beq") || asm.contains("$fe"), asm);
+            assertFalse(asm.contains("adc") || asm.contains("beq") || asm.contains("{s"), asm);
         }
     }
 
@@ -43,7 +43,7 @@ public class TestMemcpyAssignmentFragments {
                 "pvoz1_derefidx_vbuaa=_memset_vbuaa")) {
             String asm = generate(signature);
             assertTrue(asm.contains("bne"), asm);
-            assertFalse(asm.contains("adc") || asm.contains("$fe"), asm);
+            assertFalse(asm.contains("adc") || asm.contains("{s"), asm);
         }
     }
 
@@ -97,8 +97,8 @@ public class TestMemcpyAssignmentFragments {
     private static void assertPrivatePointers(String asm) {
         assertFalse(asm.contains("lda ({z2}),y"), asm);
         assertFalse(asm.contains("sta ({z1}),y"), asm);
-        assertTrue(asm.contains("lda ($"), asm);
-        assertTrue(asm.contains("sta ($"), asm);
+        assertTrue(asm.contains("lda ({s"), asm);
+        assertTrue(asm.contains("sta ({s"), asm);
     }
 
     @Test
@@ -106,8 +106,7 @@ public class TestMemcpyAssignmentFragments {
         String asm = generate("_deref_pvoc1=_deref_pvoc2_memcpy_vbuxx");
         assertTrue(asm.contains("lda {c2},y"), asm);
         assertTrue(asm.contains("sta {c1},y"), asm);
-        assertFalse(asm.contains("$fd"), asm);
-        assertFalse(asm.contains("$fe"), asm);
+        assertFalse(asm.contains("{s"), asm);
     }
 
     @Test

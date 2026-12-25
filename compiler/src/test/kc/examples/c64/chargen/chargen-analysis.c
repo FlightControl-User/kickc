@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Allows analysis of the CHARGEN ROM font
 #include <c64.h>
 #include <c64-keyboard.h>

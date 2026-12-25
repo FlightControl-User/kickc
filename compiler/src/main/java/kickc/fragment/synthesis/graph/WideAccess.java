@@ -59,7 +59,7 @@ final class WideAccess {
         this.ctx = ctx;
         // An unmodified Y can index any number of staged base pointers. If
         // another operand needs a different Y, fold it into memory pointers
-        // instead of spending a fifth scratch byte on a saved index.
+        // instead of allocating another byte for a saved index.
         boolean shared = true;
         boolean computedIndex = false;
         int indexed = 0;
@@ -75,8 +75,7 @@ final class WideAccess {
         }
         singleY = indexed == 1 ? only : null;
         this.shareInputY = shared;
-        // Two indirect addresses (or one address, a saved index and a sign byte)
-        // can consume all four scratch bytes. Use A for pointer addition before any load.
+        // Use A for pointer addition before any load to reduce temporary storage.
         if (ctx.goal().goalSpec() instanceof FragmentGoal.MultiByteCompareBranchSpec
                 && sources.length == 2 && canConsumeA(sources[0]) && canConsumeA(sources[1])) {
             boolean both = accumulatorIndex(sources[0]) && accumulatorIndex(sources[1])
@@ -129,12 +128,7 @@ final class WideAccess {
         return src.width() == 1 && src.offset() == 0;
     }
 
-    boolean fitsScratch() {
-        return scratchBytes <= 4;
-    }
-
     boolean legal() {
-        if (!fitsScratch()) return false;
         for (MicroOp op : ops) if (op.info(ctx.cpu()) == null) return false;
         return true;
     }
@@ -208,7 +202,7 @@ final class WideAccess {
         var rhs = prepare(right);
         if (lhs == null || rhs == null) return null;
         if (ctx.goal().goalSpec() instanceof FragmentGoal.MultiByteCompareBranchSpec
-                && scratchBytes == 4 && left.width() != right.width() && !left.value().equals(right.value())) {
+                && scratchBytes >= 4 && left.width() != right.width() && !left.value().equals(right.value())) {
             boolean leftNarrow = left.width() < right.width();
             var narrow = leftNarrow ? left : right;
             var sign = (leftNarrow ? lhs : rhs).apply(narrow.offset() + narrow.width() - 1);
@@ -552,11 +546,11 @@ final class WideAccess {
             work.add(new Addr.ZpScratchOff(releasedPointer, 1));
             releasedPointer = null;
         }
-        while (work.size() < width && scratchBytes < 4) work.add(new Addr.ZpScratch(scratch(1)));
+        while (work.size() < width) work.add(new Addr.ZpScratch(scratch(1)));
         return work;
     }
 
-    /** A live indirect pointer leaves two work bytes. Keep the low byte in A
+    /** To avoid two extra spills with a live indirect pointer, keep the low byte in A
      * and the high byte in Y during the loop. Switching A and Y via the stack
      * preserves carry. Each indexed byte is read and written exactly once. */
     boolean shiftIndirectDword(Counter counter, ShiftOp shift, List<Read> target, List<Addr> work) {

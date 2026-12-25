@@ -3,6 +3,8 @@
 /// loads its matching KickC library source.
 #if defined(__RT__)
 #include <cbm-rt.h>
+#elif defined(__CBM2__)
+#include <cbm-cbm2.h>
 #elif defined(__C64__) || defined(__MEGA65_C64__)
 #include <cbm-c64.h>
 #elif defined(__C128__)

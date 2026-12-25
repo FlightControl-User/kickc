@@ -1,3 +1,4 @@
+#pragma target(c64)
 // A simple usage of the flexible sprite multiplexer routine
 #include <c64.h>
 #include <c64-multiplexer.h>

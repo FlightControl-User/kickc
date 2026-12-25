@@ -9,6 +9,7 @@ import kickc.model.types.SymbolTypeProcedure;
 import kickc.model.values.*;
 import kickc.passes.calcs.PassNCalcCallGraph;
 import kickc.fragment.signature.AsmFragmentBindings;
+import kickc.fragment.synthesis.FragmentScratchAvailability;
 
 import javax.json.*;
 import javax.json.stream.JsonGenerator;
@@ -113,7 +114,8 @@ public class LinkObjectFile extends LinkBase {
      * @return the JSON object builder for the reserved zero-page.
      */
     public JsonArrayBuilder jsonZpReserved() {
-        return Json.createArrayBuilder(program.getReservedZps());
+        // Keep the linker's allocation domain consistent with Pass4RegistersFinalize.
+        return Json.createArrayBuilder(FragmentScratchAvailability.reservations(program));
     }
 
 
@@ -260,6 +262,13 @@ public class LinkObjectFile extends LinkBase {
                 continue; // unrecognised register type — skip
             }
             fieldsBuilder.add(bindingBuilder);
+        }
+        // Scratch that could not borrow a dead local is shared within one execution
+        // context. Global fields keep different interrupt roots disjoint at link time.
+        if (ScopeRef.ROOT.equals(scopeRef) && program.getAsm() != null) {
+            for (var region : program.getAsm().getScratch().regions())
+                fieldsBuilder.add(Json.createObjectBuilder().add("name", region.name()).add("type", "vbu")
+                        .add("register", "ZP").add("zp_addr", region.address()).add("size", region.size()));
         }
         return fieldsBuilder;
     }
@@ -886,8 +895,9 @@ public class LinkObjectFile extends LinkBase {
         try {
             File objectFileFound = SourceLoader.loadFile(objectFile.toFile().toString(), null, null);
             if (objectFileFound != null) {
-                JsonReader jsonReader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)));
-                jsonReadObject = jsonReader.readObject();
+                try (JsonReader jsonReader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)))) {
+                    jsonReadObject = jsonReader.readObject();
+                }
             } else {
                 throw new CompileError("Error object file not found! " + objectFile.toFile().getName() + "\n");
             }

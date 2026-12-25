@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Generate a big sine and plot it on a bitmap
 
 #include <c64.h>

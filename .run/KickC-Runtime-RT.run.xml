@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="KickC-Runtime-RT" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="kickc.runtime.Mos6502Runner" />
+  <configuration default="false" name="KickC-Runtime-RT" type="Application" factoryName="Application" folderName="KickC Runtime">
+    <option name="MAIN_CLASS_NAME" value="kickc.runtime.RunRT" />
     <module name="KickC-Runtime-Core" />
-    <option name="PROGRAM_PARAMETERS" value="--show-screen &quot;$FilePrompt$&quot;" />
+    <option name="PROGRAM_PARAMETERS" value="--show-screen --screen-scale 2 --out runtime/core/target/rt" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <method v="2">
       <option name="Make" enabled="true" />

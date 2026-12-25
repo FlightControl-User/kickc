@@ -10,13 +10,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.ServiceConfigurationError;
 import java.util.concurrent.Callable;
 
 /**
- * Standalone 6502 emulator runner.
+ * Standalone RT emulator runner.
  * <p>
- * Loads a C64-style PRG file, executes it in the in-process 6502 emulator,
+ * Loads a C64-style PRG file, executes it on the selected CPU,
  * and prints the screen content plus a memory-state snapshot (execution stats,
  * zero-page dump, stack dump) to stdout or to an output directory.
  *
@@ -29,7 +31,9 @@ import java.util.concurrent.Callable;
       name        = "java -jar KickC-Runtime-Core.jar",
       mixinStandardHelpOptions = true,
       version     = "KickC-Runtime-Core 1.0",
-      description = "Run a C64 PRG file in the in-process 6502 emulator and report screen / memory state."
+      description = "Run a PRG file on RT and report screen / memory state.",
+      footer = "Place CPU JARs in ic/ beside the executable JAR, or specify " +
+            "-Dkickc.ic.path=path/to/cpu.jar before -jar."
 )
 public class Mos6502Runner implements Callable<Integer> {
 
@@ -38,6 +42,27 @@ public class Mos6502Runner implements Callable<Integer> {
    @Parameters(index = "0", description = "PRG file to execute (C64 load-address + payload format).",
          arity = "0..1")
    private File prgFile;
+
+   @Option(names = "--keyboard", paramLabel = "us|be", converter = KeyboardLayout.Converter.class,
+         description = "Host keyboard layout for the live window (US QWERTY or Belgian AZERTY).")
+   private KeyboardLayout keyboard;
+
+   @Option(names = {"--cpu", "-cpu"}, paramLabel = "CPU", converter = CpuConverter.class,
+         completionCandidates = CpuNames.class,
+         description = "Select the RT CPU. See --defaults for the default processor.%n${COMPLETION-CANDIDATES}")
+   private RuntimeCpu cpu;
+
+   static class CpuNames implements Iterable<String> {
+      @Override public Iterator<String> iterator() {
+         return RuntimeCpu.available().stream().map(RuntimeCpu::id).iterator();
+      }
+   }
+
+   static class CpuConverter implements CommandLine.ITypeConverter<RuntimeCpu> {
+      @Override public RuntimeCpu convert(String value) {
+         return RuntimeCpu.parse(value);
+      }
+   }
 
    @Option(names = {"-n", "--max-instructions"},
          description = "Maximum number of instructions before a TIMEOUT stop (default: ${DEFAULT-VALUE}).",
@@ -111,7 +136,8 @@ public class Mos6502Runner implements Callable<Integer> {
 
    @Option(names = {"--show-screen"},
          description = {
-               "Open a live window showing the C64 screen while the PRG runs.",
+               "Open a live RT window. Without a PRG, the window stays idle.",
+               "Changing the CPU in its menu restarts a loaded PRG.",
                "Type in the window for GETIN and CHRIN. Hold Escape for RUN/STOP.",
                "The window repaints at ~50 Hz (one repaint per PAL frame).",
                "Pixel size is set with --screen-scale. Default: ${DEFAULT-VALUE}."
@@ -136,8 +162,12 @@ public class Mos6502Runner implements Callable<Integer> {
    // ── Entry point ───────────────────────────────────────────────────────────
 
    public static void main(String[] args) {
-      int exitCode = new CommandLine(new Mos6502Runner()).execute(args);
-      System.exit(exitCode);
+      try {
+         System.exit(new CommandLine(new Mos6502Runner()).execute(args));
+      } catch(ServiceConfigurationError ex) {
+         System.err.println("Cannot load RT CPUs: " + ex.getMessage());
+         System.exit(2);
+      }
    }
 
    // ── Execution ─────────────────────────────────────────────────────────────
@@ -148,6 +178,24 @@ public class Mos6502Runner implements Callable<Integer> {
       if(showDefaults) {
          System.out.println(RuntimeOptionsDefaults.describe());
          return 0;
+      }
+
+      RuntimeCpu selected = cpu == null ? RuntimeCpu.preferred() : cpu;
+      if(selected == null) {
+         System.err.println("Error: " + RuntimeCpu.NO_CPUS);
+         return 2;
+      }
+
+      if(showScreen && prgFile == null) {
+         System.out.printf("Screen  idle RT window  scale=%d%n", screenScale);
+         try {
+            C64ScreenViewer.showIdle(new InProcess6502Runtime(selected), screenScale,
+                  keyboard == null ? KeyboardLayout.preferred() : keyboard);
+            return 0;
+         } catch(InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return 1;
+         }
       }
 
       // Validate input
@@ -163,7 +211,7 @@ public class Mos6502Runner implements Callable<Integer> {
 
       // ── Load ──────────────────────────────────────────────────────────────
       byte[] prg = Files.readAllBytes(prgFile.toPath());
-      InProcess6502Runtime runtime = new InProcess6502Runtime();
+      InProcess6502Runtime runtime = new InProcess6502Runtime(selected);
       PrgLoader.LoadedPrg loaded  = PrgLoader.loadToMemory(prg, runtime.getMemory());
       runtime.resetTo(loaded.startAddress());
       runtime.enableCbmKernal();
@@ -209,7 +257,8 @@ public class Mos6502Runner implements Callable<Integer> {
                   /* frameMillis= */ 20,          // ~50 Hz repaint (PAL frame rate)
                   screenScale,
                   /* autoCloseMs= */ 0,           // wait for user to close in interactive CLI
-                  "KickC-Runtime - " + prgFile.getName());
+                  "KickC-Runtime - " + prgFile.getName(),
+                  keyboard == null ? KeyboardLayout.preferred() : keyboard);
          } catch(InterruptedException e) {
             Thread.currentThread().interrupt();
             System.err.println("Execution interrupted.");
@@ -219,8 +268,8 @@ public class Mos6502Runner implements Callable<Integer> {
          result = runtime.runUntilStop(maxInstructions);
       }
 
-      System.out.printf("Stopped  reason=%-20s  pc=$%04X  sp=$%02X  instructions=%d  cycles=%d%n",
-            result.stopReason(), result.programCounter(), result.stackPointer(),
+      System.out.printf("Stopped  cpu=%s  reason=%-20s  pc=$%04X  sp=$%02X  instructions=%d  cycles=%d%n",
+            runtime.getCpu().id(), result.stopReason(), result.programCounter(), result.stackPointer(),
             result.executedInstructions(), result.cycles());
       if(result.detail() != null) {
          System.out.println("         " + result.detail());

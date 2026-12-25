@@ -197,7 +197,6 @@ final class WideRules {
     /** A chain consumes the original operands. Registers written by a loop or a branch
      * have no reliable value at the join unless they represent the requested outcome. */
     static void terminal(Context ctx, WideAccess plan) {
-        if (!plan.fitsScratch()) return;
         for (var schedule : ProducerRegistry.WIDE_SCHEDULES) {
             var ops = schedule.apply(plan);
             if (ops == null) continue;
@@ -416,11 +415,12 @@ final class WideRules {
         if (spec.dst().indexed()) {
             // The 6502 has no indirect read-modify-write shift. Reuse dead
             // index storage after the effective address has been staged.
-            var work = plan.shiftWork(width);
-            if (work.size() < width) {
+            boolean registerLoop = width == 4 && src.get(0).address() instanceof Addr.ZpScratchIndIdx
+                    && (!runtime || counter.register() == X);
+            var work = plan.shiftWork(registerLoop ? 2 : width);
+            if (registerLoop) {
                 if (!runtime) {
-                    // An indirect dword leaves only two scratch bytes. Use the same
-                    // register loop for literals, saturating once all bits have shifted out.
+                    // Use the same register loop for literals, saturating once all bits have shifted out.
                     plan.ops.add(new MicroOp.Load(X, Addr.imm(Math.min(width * Byte.SIZE, count))));
                     counter = new WideAccess.Counter(X, false);
                 }

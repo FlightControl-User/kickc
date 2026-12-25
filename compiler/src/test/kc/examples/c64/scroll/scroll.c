@@ -1,3 +1,4 @@
+#pragma target(c64)
 #include <c64.h>
 
 char* const SCREEN = (char*)$0400;

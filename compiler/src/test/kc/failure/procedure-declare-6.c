@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject a definition of f() whose return type conflicts with its declaration.
 
 char f(char a);

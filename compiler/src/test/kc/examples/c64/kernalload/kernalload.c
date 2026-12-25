@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Load a file to memory using the C64 KERNAL LOAD functions
 // The kernalload.ld link file creates a D64 disk image containing the executable and the sprite.
 // To execute the program succesfully you must mount the D64 disk image and execute the kernalload.PRG program

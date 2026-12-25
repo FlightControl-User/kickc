@@ -29,8 +29,11 @@ final class Assistance extends KeyAdapter {
       choices.setFocusable(false);
       choices.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
       choices.setBackground(BG);
-      choices.setFont(MONO);
-      choices.setFixedCellHeight(23);
+      onChange(choices, () -> {
+         choices.setFont(EDITOR);
+         choices.setFixedCellHeight(choices.getFontMetrics(EDITOR).getHeight() + 4);
+         detail.setFont(FONT);
+      });
       choices.setCellRenderer(new DefaultListCellRenderer() {
          @Override public Component getListCellRendererComponent(JList<?> list, Object value, int i, boolean selected, boolean focus) {
             Symbol item = (Symbol)value;

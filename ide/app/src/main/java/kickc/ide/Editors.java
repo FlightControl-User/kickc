@@ -1,6 +1,8 @@
 package kickc.ide;
 
+import kickc.ide.language.KickCLanguage;
 import kickc.ide.language.KickCLanguage.Document;
+import kickc.ide.language.KickCLanguage.Symbol;
 import kickc.ide.ui.Docking;
 import kickc.ide.ui.Ui;
 
@@ -12,6 +14,7 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import static kickc.ide.ui.Ui.*;
 
@@ -35,7 +38,7 @@ final class Editors extends JPanel implements Docking.FocusableView {
       JLabel name = label(KickCIQ.PRODUCT, TEXT);
       name.setIcon(new ImageIcon(mark().getScaledInstance(42, 42, Image.SCALE_SMOOTH)));
       name.setIconTextGap(12);
-      name.setFont(FONT.deriveFont(Font.BOLD, 30f));
+      Ui.onChange(name, () -> name.setFont(FONT.deriveFont(Font.BOLD, FONT.getSize2D() + 17)));
       name.setBorder(new EmptyBorder(0, 0, 18, 0));
       start.add(name);
       start.add(label("Write, build and debug KickC programs", DIM));
@@ -53,6 +56,14 @@ final class Editors extends JPanel implements Docking.FocusableView {
    }
 
    Editor current() { return editor(tabs.getSelectedIndex()); }
+
+   Document document(Path path) throws IOException {
+      Editor tab = find(path);
+      if(tab != null) return tab.document();
+      Document source = index.get(path);
+      // The entry can change before the background indexer has finished.
+      return source != null ? source : KickCLanguage.analyze(path, SourceFile.read(path).text());
+   }
 
    Editor find(Path path) {
       for(int i = 0; i < tabs.getTabCount(); i++)
@@ -73,7 +84,7 @@ final class Editors extends JPanel implements Docking.FocusableView {
       }
    }
 
-   Editor open(Path path) throws IOException {
+   Editor open(Path path, Function<String, Path> resolveInclude, Consumer<Symbol> definition) throws IOException {
       for(int i = 0; i < tabs.getTabCount(); i++) {
          if(editor(i).path().equals(path)) {
             tabs.setSelectedIndex(i);
@@ -81,7 +92,7 @@ final class Editors extends JPanel implements Docking.FocusableView {
             return current();
          }
       }
-      var editor = new Editor(SourceFile.read(path), index, this::changed);
+      var editor = new Editor(SourceFile.read(path), index, this::changed, resolveInclude, definition);
       editor.addCaretListener(e -> { if(current() == editor) active.accept(editor); });
       JScrollPane pane = editor.pane();
       tabs.addTab(path.getFileName().toString(), null, pane, path.toString());

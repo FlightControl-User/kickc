@@ -1,3 +1,4 @@
+#pragma target(c64)
 // An 8x8 char letter scroller
 #include <c64.h>
 

@@ -94,6 +94,7 @@
             <outputDirectory>jar</outputDirectory>
             <includes>
                 <include>KickC-Runtime-Core.jar</include>
+                <include>ic/*.jar</include>
             </includes>
         </fileSet>
     </fileSets>

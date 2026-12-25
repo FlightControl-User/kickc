@@ -1,3 +1,5 @@
+#pragma target(rt)
+
 #include "alphabet.t"
 
 // Define the memory array starting at 0x8000

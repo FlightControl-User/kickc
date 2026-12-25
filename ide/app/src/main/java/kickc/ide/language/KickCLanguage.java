@@ -2,6 +2,7 @@ package kickc.ide.language;
 
 import java.nio.file.Path;
 import java.util.*;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -23,9 +24,19 @@ public final class KickCLanguage {
 
    public record Local(Symbol symbol, int start, int end) {}
 
-   /** The outline contains file-level symbols. Locals and members require a matching scope. */
-   public record Document(Path path, String text, List<Span> spans, List<Symbol> symbols,
+   /** The outline includes preprocessing directives. Only declared names participate in completion. */
+   public record Document(Path path, String text, List<Span> spans, List<Symbol> symbols, List<Symbol> outline,
                           List<Local> locals, Map<String, List<Symbol>> members, Set<String> includes) {
+
+      /** Use the lexer's directives so commented-out pragmas and strings are ignored. */
+      public Optional<String> target() {
+         for(Symbol symbol : outline.reversed()) {
+            if(symbol.kind() != Kind.DIRECTIVE) continue;
+            Matcher match = TARGET.matcher(symbol.name());
+            if(match.lookingAt()) return Optional.of(match.group(1) != null ? match.group(1) : match.group(2));
+         }
+         return Optional.empty();
+      }
 
       private int before(int offset) {
          int low = 0, high = spans.size();
@@ -48,6 +59,7 @@ public final class KickCLanguage {
 
    private static final Pattern INCLUDE = Pattern.compile("[ \\t]*#(?:include|import)\\s*[<\"]([^>\"\\r\\n]*)");
    private static final Pattern PRAGMA = Pattern.compile("[ \\t]*#pragma[ \\t]+");
+   private static final Pattern TARGET = Pattern.compile("#pragma\\s+target(?:\\s*\\(\\s*(\\w+)\\s*\\)|\\s+(\\w+))");
    private static final Pattern RECORD = Pattern.compile("\\b(?:struct|union)\\s+(\\w+)");
 
    public static Document analyze(Path path, String text) {
@@ -100,8 +112,39 @@ public final class KickCLanguage {
             .thenComparing(Symbol::name, String.CASE_INSENSITIVE_ORDER)).toList();
    }
 
+   /** A complete header literal, including its delimiters, on the directive or filename. */
+   public static Optional<String> includeAt(Document document, int offset) {
+      int i = document.before(offset + 1);
+      if(i < 0) return Optional.empty();
+      var spans = document.spans();
+      if(spans.get(i).kind() == Kind.STRING) i--;
+      if(i < 0 || i + 1 >= spans.size() || spans.get(i).kind() != Kind.DIRECTIVE
+            || spans.get(i + 1).kind() != Kind.STRING || offset > spans.get(i + 1).end()) return Optional.empty();
+      String directive = document.token(i);
+      if(!directive.equals("#include") && !directive.equals("#import")) return Optional.empty();
+      String literal = document.token(i + 1);
+      if(literal.length() > 2 && (literal.startsWith("<") && literal.endsWith(">")
+            || literal.startsWith("\"") && literal.endsWith("\""))) return Optional.of(literal);
+      return Optional.empty();
+   }
+
    /** Resolve the token under the mouse, or immediately before a caret. */
    public static Optional<Symbol> info(Document document, int offset, Collection<Document> project) {
+      return info(document, offset, project, literal -> {
+         String file = literal.substring(1, literal.length() - 1).replace('\\', '/');
+         return project.stream().map(Document::path).filter(path -> matchesPath(path, file)).findFirst().orElse(null);
+      });
+   }
+
+   public static Optional<Symbol> info(Document document, int offset, Collection<Document> project,
+                                       Function<String, Path> resolveInclude) {
+      var header = includeAt(document, offset);
+      if(header.isPresent()) {
+         String literal = header.get();
+         Path path = resolveInclude.apply(literal);
+         return Optional.of(new Symbol(literal.substring(1, literal.length() - 1), literal,
+               path == null ? "Include file not found" : path.toString(), path, 1, Kind.STRING));
+      }
       int index = document.before(offset + 1);
       if(index > 0 && document.spans().get(index).start() == offset && document.spans().get(index).kind() == Kind.OPERATOR)
          index--;
@@ -110,12 +153,7 @@ public final class KickCLanguage {
       if(span.end() < offset || span.kind() == Kind.COMMENT) return Optional.empty();
       String name = document.token(index);
       if(span.kind() == Kind.NUMBER) return integer(name);
-      if(span.kind() == Kind.STRING) {
-         if(name.length() < 2 || !include(document.text(), span.end() - 1).matches()) return Optional.empty();
-         String file = name.substring(1, name.length() - 1).replace('\\', '/');
-         return project.stream().map(Document::path).filter(path -> matchesPath(path, file))
-               .map(path -> new Symbol(file, name, path.toString(), path, 1, Kind.STRING)).findFirst();
-      }
+      if(span.kind() == Kind.STRING) return Optional.empty();
       return visible(document, span.start(), project).filter(s -> s.name().equals(name)).findFirst();
    }
 

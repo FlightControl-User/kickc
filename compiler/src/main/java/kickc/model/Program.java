@@ -71,6 +71,9 @@ public class Program {
      */
     private TargetPlatform targetPlatform;
 
+    /** Keep the selected platform across all translation units when overriding #pragma target. */
+    private boolean ignoreTargetPragmas;
+
     /**
      * Base folder for finding ASM fragment files. (STATIC)
      */
@@ -452,6 +455,14 @@ public class Program {
 
     public void setTargetPlatform(TargetPlatform targetPlatform) {
         this.targetPlatform = targetPlatform;
+    }
+
+    public boolean isIgnoreTargetPragmas() {
+        return ignoreTargetPragmas;
+    }
+
+    public void setIgnoreTargetPragmas(boolean ignoreTargetPragmas) {
+        this.ignoreTargetPragmas = ignoreTargetPragmas;
     }
 
     public TargetCpu getTargetCpu() {

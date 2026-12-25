@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test function declarations
 // Declaration type mismatch
 

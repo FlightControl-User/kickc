@@ -91,9 +91,9 @@ public class TestCompilerFailurePrograms extends TestPrograms {
    @Test
    public void testErrorFormatter() throws IOException {
       // Error on a char
-      assertError("failure/printf-error-6.c", "printf-error-6.c:7:5: error: printf missing parameter with index 1");
+      assertError("failure/printf-error-6.c", "printf-error-6.c:8:5: error: printf missing parameter with index 1");
       // Error on a line
-      assertError("failure/library-constructor-error-2.c", "library-constructor-error-2.c:4: error: Procedure not found print");
+      assertError("failure/library-constructor-error-2.c", "library-constructor-error-2.c:5: error: Procedure not found print");
       // Error without a line
       assertError("failure/cstyle-decl-function-missing.c", "Error! Function body is never defined: sum", false);
    }

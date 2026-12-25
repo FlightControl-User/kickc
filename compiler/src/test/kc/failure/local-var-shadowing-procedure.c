@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Demonstrate that local variable shadowing a global procedure causes an error
 
 void main() {

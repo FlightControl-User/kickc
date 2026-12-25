@@ -101,7 +101,7 @@ class TestMicroOpResolution {
             check(cpu, storeZ, "stz {z1}", ZP);
             check(cpu, zero, "lda #0\nsta {z1}", IMM, ZP);
             check(cpu, new MicroOp.Load(A, new Addr.ZpScratchIndIdx(new ScratchSlot(0, 2), Z)),
-                    "lda ($fe),z", IZZ);
+                    "lda ({s1}),z", IZZ);
         } else {
             reject(cpu, storeZ);
             if (cpu.getCpu65xx().getOpcode("stz", ZP, false) != null) check(cpu, zero, "stz {z1}", ZP);
@@ -145,7 +145,7 @@ class TestMicroOpResolution {
         if (cpu == CSG65CE02 || cpu == MEGA45GS02) {
             check(cpu, inc, "inw {z1}", ZP);
             check(cpu, dec, "dew {z1}", ZP);
-            check(cpu, new MicroOp.Inw(new Addr.ZpScratch(new ScratchSlot(0, 2))), "inw $fe", ZP);
+            check(cpu, new MicroOp.Inw(new Addr.ZpScratch(new ScratchSlot(0, 2))), "inw {s1}", ZP);
             check(cpu, new MicroOp.Dew(new Addr.Fixed(0x20)), "dew $20", ZP);
         } else {
             reject(cpu, inc);
@@ -167,7 +167,7 @@ class TestMicroOpResolution {
         if (cpu == CSG65CE02 || cpu == MEGA45GS02) {
             check(cpu, shift, "asw {m1}", ABS);
             check(cpu, rotate, "row {z1}", ABS);
-            check(cpu, new MicroOp.Asw(new Addr.ZpScratch(new ScratchSlot(0, 2))), "asw $fe", ABS);
+            check(cpu, new MicroOp.Asw(new Addr.ZpScratch(new ScratchSlot(0, 2))), "asw {s1}", ABS);
             assertTrue(shift.info(cpu.getCpu65xx()).clobber().isFlagC());
         } else {
             reject(cpu, shift);
@@ -241,7 +241,7 @@ class TestMicroOpResolution {
         reject(MEGA45GS02, new MicroOp.QOp(STQ, indexed));
         reject(MEGA45GS02, new MicroOp.QOp(ADCQ, indexed));
         reject(MEGA45GS02, new MicroOp.QOp(STQ, new Addr.ZpScratch(new ScratchSlot(0, 2))));
-        check(MEGA45GS02, new MicroOp.QOp(STQ, new Addr.ZpScratch(new ScratchSlot(0, 4))), "stq $fc", ZP);
+        check(MEGA45GS02, new MicroOp.QOp(STQ, new Addr.ZpScratch(new ScratchSlot(0, 4))), "stq {s1}", ZP);
         var arithmetic = new MicroOp.QOp(SBCQ, Addr.zp("z1")).info(cpu).clobber();
         assertTrue(arithmetic.isRegisterA() && arithmetic.isRegisterX() && arithmetic.isRegisterY() && arithmetic.isRegisterZ());
         assertTrue(arithmetic.isFlagC() && arithmetic.isFlagV() && arithmetic.isFlagN() && arithmetic.isFlagZ());
@@ -260,8 +260,8 @@ class TestMicroOpResolution {
         reject(cpu, new MicroOp.Sax(Addr.acc()));
         if (cpu == MOS6502X || cpu == ROM6502X) {
             check(cpu, axs, "axs #0", IMM);
-            check(cpu, lax, "lax $ff", ZP);
-            check(cpu, sax, "sax $ff", ZP);
+            check(cpu, lax, "lax {s1}", ZP);
+            check(cpu, sax, "sax {s1}", ZP);
         } else {
             reject(cpu, axs);
             reject(cpu, lax);
@@ -289,7 +289,7 @@ class TestMicroOpResolution {
     void controlFlowAndInlineData() {
         check(MOS6502, new MicroOp.Jsr(new Addr.Fixed(0xff6e)), "jsr $ff6e", ABS);
         check(MOS6502, new MicroOp.Jump(new Addr.ZpScratch(new ScratchSlot(0, 2)), true),
-                "jmp ($fe)", IND);
+                "jmp ({s1})", IND);
         reject(MOS6502, new MicroOp.Jsr(Addr.imm(1)));
         reject(MOS6502, new MicroOp.Jump(new Addr.ZpIndY("z1"), true));
         MicroOps sequence = MicroOps.of(MOS6502.getCpu65xx(),

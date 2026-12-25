@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Unknown interrupt type
 
 // The vector used when the KERNAL serves IRQ interrupts

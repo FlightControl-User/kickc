@@ -82,7 +82,7 @@ class TestRuntimeProgramFragments {
     private static String generate(String signature) {
         var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), MOS6502);
         assertNotNull(template, signature);
-        return template.getBody();
+        return template.render(0xff);
     }
 
     private static byte[] assemble(String name, String body) throws IOException {

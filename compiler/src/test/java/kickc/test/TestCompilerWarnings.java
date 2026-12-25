@@ -19,7 +19,7 @@ class TestCompilerWarnings {
 
     @Test
     void leavesUnregisteredSourcesAlone() {
-        ExpectedCompilerWarnings.verify("printf-13.c", "Warning! Unknown #pragma unknown");
+        ExpectedCompilerWarnings.verify("unregistered.c", "Warning! Unknown #pragma unknown");
         ExpectedCompilerWarnings.verify("subfolder/pragma-unknown.c", "");
     }
 
@@ -57,7 +57,24 @@ class TestCompilerWarnings {
         String log = CAST + "utoa::started#4\n" + CAST + "ultoa::started#4\n" + CAST + "uctoa::started#4\n"
                 + CAST + "printf_number_buffer::format_zero_padding#12\n"
                 + CAST + "printf_number_buffer::format_justify_left#12\n" + padding.repeat(3);
-        ExpectedCompilerWarnings.verify("printf-12.c", log);
-        assertThrows(AssertionError.class, () -> ExpectedCompilerWarnings.verify("printf-12.c", log + padding));
+        ExpectedCompilerWarnings.verify("compiler/strings/printf-12.c", log);
+        assertThrows(AssertionError.class, () -> ExpectedCompilerWarnings.verify("strings/printf-12.c", log + padding));
+        String missing = log.substring(0, log.length() - padding.length());
+        assertThrows(AssertionError.class, () -> ExpectedCompilerWarnings.verify("strings/printf-12.c", missing));
+    }
+
+    @Test
+    void checksOnlyTheConversionsUsedByEachProgram() {
+        String number = CAST + "utoa::started#4\n" + CAST + "ultoa::started#2\n"
+                + CAST + "printf_number_buffer::format_zero_padding#0\n"
+                + CAST + "printf_number_buffer::format_justify_left#0\n"
+                + (CAST + "printf_number_buffer::padding#7\n").repeat(3);
+        String string = CAST + "printf_string::format_justify_left#0\n"
+                + (CAST + "printf_string::padding#3\n").repeat(2);
+        ExpectedCompilerWarnings.verify("compiler\\algorithms\\rand-1.c", number);
+        ExpectedCompilerWarnings.verify("strings/printf-18.c", string);
+        ExpectedCompilerWarnings.verify("strings/printf-19.c", string + number);
+        assertThrows(AssertionError.class, () -> ExpectedCompilerWarnings.verify("strings/printf-19.c", number));
+        assertThrows(AssertionError.class, () -> ExpectedCompilerWarnings.verify("algorithms/rand-1.c", number + string));
     }
 }

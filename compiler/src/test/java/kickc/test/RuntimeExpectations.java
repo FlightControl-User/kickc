@@ -67,6 +67,20 @@ final class RuntimeExpectations {
         return this;
     }
 
+    RuntimeExpectations expectSymbolFill(String symbol, int offset, int count, int value) {
+        linked.add((run, symbols) -> run.expectFill(lookup(symbols, symbol) + offset, count, value));
+        return this;
+    }
+
+    RuntimeExpectations expectPageAligned(String symbol) {
+        linked.add((run, symbols) -> {
+            int address = lookup(symbols, symbol);
+            if ((address & 255) != 0)
+                throw new AssertionError(symbol + " is not page-aligned at $" + Integer.toHexString(address));
+        });
+        return this;
+    }
+
     /** Sparse counts in a zero-initialized array. Require stores for nonzero bytes. */
     RuntimeExpectations expectSymbolSnapshot(String symbol, byte[] values) {
         byte[] copy = values.clone();

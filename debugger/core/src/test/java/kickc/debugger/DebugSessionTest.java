@@ -57,7 +57,7 @@ class DebugSessionTest {
       session.reset();
       assertFalse(session.halted());
       assertEquals(0, cpu.cycles());
-      assertEquals(0, cpu.memory()[0x0400]);
+      assertEquals(0x20, cpu.memory()[0x0400]);
       assertEquals(0xff, cpu.sp());
       assertEquals(0x0801, cpu.pc());
    }
@@ -70,7 +70,7 @@ class DebugSessionTest {
       assertTrue(stop.contains("$080B"));
       assertEquals(List.of(0x0805, 0x0801), session.callStack());
       assertEquals(0x42, session.target().a());
-      assertEquals(0, session.target().memory()[0x0400]);
+      assertEquals(0x20, session.target().memory()[0x0400]);
       run(session, OUT);
       assertEquals(0x0808, session.target().pc());
       assertEquals(List.of(0x0801), session.callStack());
@@ -238,7 +238,7 @@ class DebugSessionTest {
       DebugState preview = session.inspectHistory(beforeStore);
       assertEquals(0x080b, preview.pc());
       assertEquals(0x42, preview.a());
-      assertEquals(0, preview.memory()[0x0400]);
+      assertEquals(0x20, preview.memory()[0x0400]);
       assertTrue(session.halted());
       assertEquals(0x42, cpu.memory()[0x0400]);
       session.back(true);
@@ -254,7 +254,7 @@ class DebugSessionTest {
       run(session, CONTINUE);
       assertEquals(total, cpu.cycles());
       assertEquals(0x42, cpu.memory()[0x0400]);
-      assertEquals(0, preview.memory()[0x0400]);
+      assertEquals(0x20, preview.memory()[0x0400]);
       assertTrue(session.history().get(0).id() > traces.get(0).id());
       assertNull(session.inspectHistory(beforeStore));
       session.reset();
@@ -269,7 +269,7 @@ class DebugSessionTest {
       var cpu = session.target();
       session.execute(CONTINUE, Set.of(), () -> cpu.cycles() >= 24000);
       var history = session.history();
-      assertTrue(history.size() <= 4096 && history.size() > 3800);
+      assertEquals(4096, history.size());
       assertNull(session.inspectHistory(1));
       long before = history.get(1000).id();
       session.rewind(before);
@@ -282,5 +282,41 @@ class DebugSessionTest {
       session.execute(CONTINUE, Set.of(), () -> cpu.cycles() >= 24000);
       assertEquals(3000 & 255, cpu.memory()[2] & 255);
       assertTrue(session.history().get(0).id() > history.get(0).id());
+   }
+
+   @Test
+   void oldestVisibleInstructionReplaysFromAnExpiredCheckpointPrefixAndAcceptsInput() throws IOException {
+      var session = new DebugSession(new Rt6502Target(program(0xe6, 2, 0x4c, 1, 8), null), DebugMap.empty());
+      var cpu = session.target();
+      session.execute(CONTINUE, Set.of(), () -> cpu.cycles() >= 24000);
+      long oldest = session.history().get(4095).id();
+      assertEquals(6000 - 4096 + 1, oldest);
+      assertNull(session.inspectHistory(oldest - 1));
+      var preview = session.inspectHistory(oldest);
+      assertEquals(952 * 8, preview.cycles());
+      assertEquals(952 & 255, preview.peek(2));
+      session.rewind(oldest);
+      assertFalse(session.canRewind());
+      assertTrue(session.history().isEmpty());
+      cpu.memory()[2] = 17;
+      session.inputChanged();
+      run(session, INSTRUCTION);
+      session.back(true);
+      assertFalse(session.canRewind());
+      assertEquals(preview.cycles(), cpu.cycles());
+      assertEquals(17, cpu.peek(2));
+      session.execute(CONTINUE, Set.of(), () -> cpu.cycles() >= 32000);
+      assertEquals(4096, session.history().size());
+
+      // Rapid external changes must also bound the number of short checkpoints.
+      for(int i = 0; i < 20; i++) {
+         cpu.memory()[2] = (byte)i;
+         session.inputChanged();
+         run(session, INSTRUCTION);
+      }
+      var history = session.history();
+      assertEquals(16, history.size());
+      assertEquals(4, session.inspectHistory(history.getLast().id()).peek(2));
+      assertEquals(19, session.inspectHistory(history.getFirst().id()).peek(2));
    }
 }

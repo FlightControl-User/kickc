@@ -37,7 +37,7 @@ class TestNativeScalarInstructions {
         var cpu = TargetCpu.getTargetCpu(target, false);
         var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), cpu);
         assertNotNull(template, signature);
-        String body = template.getBody();
+        String body = template.render(0xff);
         AsmParser.parseAsm(body, new StatementSource(signature, 1, 1, body, -1, -1));
         assertTrue(body.lines().anyMatch(line -> line.equals(mnemonic) || line.startsWith(mnemonic + " ")), body);
         var output = Files.createDirectories(Path.of("target/fragment-verification/native-instructions"));

@@ -1,6 +1,6 @@
 // https://adventofcode.com/2020/day/2
 
-//#pragma target(atarixl)
+#pragma target(rt)
 
 #include <stdio.h>
 #include <conio.h>

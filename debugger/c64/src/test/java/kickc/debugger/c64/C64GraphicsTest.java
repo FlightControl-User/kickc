@@ -1,6 +1,6 @@
 package kickc.debugger.c64;
 
-import kickc.runtime.C64Palette;
+import kickc.ic.C64Palette;
 import kickc.runtime.c64.C64Roms;
 import kickc.runtime.c64.InProcessC64Runtime;
 import org.junit.jupiter.api.BeforeEach;

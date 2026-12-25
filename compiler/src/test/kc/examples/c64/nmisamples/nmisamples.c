@@ -1,3 +1,4 @@
+#pragma target(c64)
 // NMI Sample Player using the SID volume register
 // Code by Scan of Desire (Richard-William Loerakker)
 // Sample from ART OF NOISE: MOMENTS IN LOVE

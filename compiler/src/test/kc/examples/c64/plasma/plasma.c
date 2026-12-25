@@ -1,3 +1,4 @@
+#pragma target(c64)
 // A KickC version of the plasma routine from the CC65 samples
 // (w)2001 by groepaz/hitmen
 // Cleanup and porting to CC65 by Ullrich von Bassewitz.

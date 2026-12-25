@@ -1,46 +1,38 @@
 package kickc.runtime;
 
-import kickc.cpu.CpuAddressingMode;
 import kickc.cpu.CpuOpcode;
-import kickc.cpu.cpus.Cpu6502Illegal;
+import kickc.ic.ClockedCpu;
+import kickc.ic.CpuBus;
+import kickc.ic.CpuEngine;
+import kickc.ic.ProcessorPort;
+
+import static kickc.ic.CpuEngine.*;
 
 /**
- * In-process official NMOS 6502 emulator for compiler/runtime tests.
- * <p>
- * Goals:
- * <ul>
- *   <li>Support the full official 6502 instruction set</li>
- *   <li>Model correct flags, stack behaviour, addressing modes and vectors</li>
- *   <li>Support externally requested IRQ/NMI plus BRK/RTI/SEI/CLI semantics</li>
- *   <li>Preserve the earlier test-friendly default where BRK stops execution unless explicitly disabled</li>
- * </ul>
- * This emulator is intentionally not cycle-accurate.
+ * Machine host for a pluggable 65xx CPU. RT supplies flat RAM, optional host KERNAL
+ * services and checked execution. Machines can override bus and clock behavior.
  */
 public class InProcess6502Runtime {
-
-   private record ResolvedAddress(int address, boolean pageCrossed) {
-   }
-
-   private record Operand(int value, boolean pageCrossed) {
-   }
-
-   static final int FLAG_CARRY = 0x01;
-   private static final int FLAG_ZERO = 0x02;
-   private static final int FLAG_INTERRUPT_DISABLE = 0x04;
-   private static final int FLAG_DECIMAL = 0x08;
-   private static final int FLAG_BREAK = 0x10;
-   private static final int FLAG_UNUSED = 0x20;
-   private static final int FLAG_OVERFLOW = 0x40;
-   private static final int FLAG_NEGATIVE = 0x80;
-
-   private static final CpuOpcode[] OPCODES = buildOpcodeTable();
+   private RuntimeCpu cpu;
+   private CpuEngine engine;
+   private ClockedCpu sequencer;
+   private String traceOperand;
+   private final CpuBus bus = new MachineBus();
 
    private final byte[] memory;
-   private CbmKernal kernal;
+   private volatile CbmKernal kernal;
 
    /** Bare CPU tests can still execute RAM at any address until RT services are enabled. */
    public void enableCbmKernal() {
       if(kernal == null) kernal = new CbmKernal();
+   }
+
+   boolean hasMemoryMonitor() {
+      return memoryMonitor != null;
+   }
+
+   void clearTrace() {
+      traceLog.clear();
    }
 
    public boolean isKernalEntry() {
@@ -53,7 +45,7 @@ public class InProcess6502Runtime {
    }
 
    private CbmKernal.Entry kernalEntry() {
-      return kernal != null && hostKernalVisible() ? CbmKernal.Entry.at(pc) : null;
+      return kernal != null && hostKernalVisible() ? CbmKernal.Entry.at(getProgramCounter()) : null;
    }
 
    public static String kernalEntryName(int address) {
@@ -99,7 +91,7 @@ public class InProcess6502Runtime {
 
    /** Attach a fresh policy after reset, loading and host-side input initialization. */
    public void setMemoryMonitor(RuntimeMemoryMonitor monitor) {
-      if (monitor != null && sp != 0xff)
+      if (monitor != null && getStackPointer() != 0xff)
          throw new IllegalStateException("Start monitoring with an empty stack");
       memoryMonitor = monitor;
    }
@@ -126,13 +118,6 @@ public class InProcess6502Runtime {
    /** Cycle counter captured at the start of an instruction — used to compute the delta-cycles column. */
    private long tracePreCycles;
 
-   private int pc;
-   private int sp;
-   private int a;
-   private int x;
-   private int y;
-   private int p;
-
    private long cycles;
 
    private boolean pendingIrq;
@@ -144,14 +129,15 @@ public class InProcess6502Runtime {
    public long nmiCount() { return nmiCount; }
 
    /** Restore execution state without sharing instrumentation or host callbacks. */
-   protected final void copyCpuStateFrom(InProcess6502Runtime source) {
+   public final void copyCpuStateFrom(InProcess6502Runtime source) {
       System.arraycopy(source.memory, 0, memory, 0, memory.length);
-      pc = source.pc;
-      sp = source.sp;
-      a = source.a;
-      x = source.x;
-      y = source.y;
-      p = source.p;
+      if(cpu != source.cpu) setCpu(source.cpu);
+      engine.copyStateFrom(source.engine);
+      instructionPc = source.instructionPc;
+      tracePreCycles = source.tracePreCycles;
+      traceOperand = source.traceOperand;
+      currentMemAccesses = traceEnabled && source.currentMemAccesses != null
+            ? new java.util.ArrayList<>(source.currentMemAccesses) : null;
       cycles = source.cycles;
       pendingIrq = source.pendingIrq;
       pendingNmi = source.pendingNmi;
@@ -196,34 +182,46 @@ public class InProcess6502Runtime {
    }
 
    public InProcess6502Runtime() {
-      this(true);
+      this(RuntimeCpu.defaultCpu());
+   }
+
+   public InProcess6502Runtime(RuntimeCpu cpu) {
+      this(cpu, true);
    }
 
    /** A machine with separate video registers and color RAM can start with blank RAM. */
    protected InProcess6502Runtime(boolean initializeFlatScreen) {
+      this(RuntimeCpu.defaultCpu(), initializeFlatScreen);
+   }
+
+   protected InProcess6502Runtime(RuntimeCpu cpu, boolean initializeFlatScreen) {
       this.memory = new byte[C64MemoryMap.MEMORY_SIZE];
-      this.sp = 0xff;
-      this.p = FLAG_UNUSED;
+      setCpu(cpu);
+      engine.reset(0);
       if(!initializeFlatScreen) return;
-      // Initialise C64 KERNAL power-on defaults so the screen renders with correct colors
+      // Fill the visible cells before loading the PRG so it can also supply screen data.
+      java.util.Arrays.fill(memory, C64MemoryMap.SCREEN_RAM_START, C64MemoryMap.SCREEN_RAM_END + 1, (byte)0x20);
       // Border: $D020 = 14 (light blue), Background: $D021 = 6 (blue)
       memory[C64MemoryMap.VIC_BORDER_COLOR & 0xffff]        = 14;
       memory[C64MemoryMap.VIC_BACKGROUND_COLOR_0 & 0xffff]  = 6;
       // Color RAM $D800–$DBE7: 14 (light blue foreground)
-      for(int i = 0; i < C64MemoryMap.COLOR_RAM_SIZE; i++) {
-         memory[(C64MemoryMap.COLOR_RAM_START + i) & 0xffff] = 14;
-      }
+      java.util.Arrays.fill(memory, C64MemoryMap.COLOR_RAM_START, C64MemoryMap.COLOR_RAM_END + 1, (byte)14);
    }
 
-   private static CpuOpcode[] buildOpcodeTable() {
-      CpuOpcode[] table = new CpuOpcode[256];
-      for(CpuOpcode opcode : Cpu6502Illegal.INSTANCE.getAllOpcodes()) {
-         int[] bytes = opcode.getOpcode();
-         if(bytes.length == 1) {
-            table[bytes[0] & 0xff] = opcode;
-         }
-      }
-      return table;
+   public RuntimeCpu getCpu() {
+      return cpu;
+   }
+
+   /** Boards with CPU-specific bus signals can inspect their own processor instance. */
+   protected final CpuEngine cpuEngine() {
+      return engine;
+   }
+
+   /** The interactive RT runner selects a CPU immediately before reset. */
+   void setCpu(RuntimeCpu cpu) {
+      if(sequencer != null) throw new IllegalStateException("Cannot replace a clocked board's CPU");
+      engine = java.util.Objects.requireNonNull(cpu.module().create(bus));
+      this.cpu = cpu;
    }
 
    /** Physical RAM, including RAM hidden by banked devices. Used by the PRG loader. */
@@ -231,17 +229,96 @@ public class InProcess6502Runtime {
       return memory;
    }
 
+   /** Opt in to physical bus cycles for machines with a shared clock. */
+   protected final void enableCycleClock() {
+      if(!(engine instanceof ClockedCpu clocked))
+         throw new IllegalArgumentException("CPU " + cpu + " does not support a cycle clock");
+      sequencer = clocked;
+   }
+
+   /** The board advances its devices, arbitrates the bus and ticks the processor once. */
+   protected ClockedCpu.Event clockMachine(ClockedCpu processor) {
+      return processor.tick(true, true, irqAsserted(), false);
+   }
+
+   public boolean atInstructionBoundary() {
+      return sequencer == null || sequencer.atInstructionBoundary();
+   }
+
+   protected final ClockedCpu.Event clockOneCycle() {
+      injectRequests();
+      cycles++;
+      ClockedCpu.Event event = clockMachine(sequencer);
+      switch(event) {
+         case IRQ -> irqCount++;
+         case NMI -> nmiCount++;
+         case FETCH -> {
+            instructionPc = (getProgramCounter() - 1) & 0xffff;
+            if(traceEnabled) {
+               tracePreCycles = cycles - 1;
+               traceOperand = RuntimeCpu.traceOperand(sequencer.currentOpcode(), instructionPc, this::peek);
+               currentMemAccesses = new java.util.ArrayList<>();
+            }
+         }
+         case INSTRUCTION -> {
+            if(traceEnabled && currentMemAccesses != null)
+               traceLog.add(buildTraceEntry(instructionPc, null, sequencer.currentOpcode(), traceOperand));
+            currentMemAccesses = null;
+         }
+      }
+      return event;
+   }
+
+   private void injectRequests() {
+      if(!sequencer.atInstructionBoundary()) return;
+      if(pendingNmi) {
+         pendingNmi = false;
+         sequencer.requestInterrupt(true);
+      } else if(pendingIrq && !getFlag(FLAG_INTERRUPT_DISABLE)) {
+         pendingIrq = false;
+         sequencer.requestInterrupt(false);
+      }
+   }
+
+   public final boolean hasProcessorPort() {
+      return engine instanceof ProcessorPort;
+   }
+
+   /** Flat RT leaves the processor's input pins pulled high. */
+   protected int portInputs() {
+      return 0xff;
+   }
+
+   /** External memory bus, after the processor has claimed any on-chip registers. */
+   protected int busRead(int address, boolean peek) {
+      return memory[address] & 0xff;
+   }
+
+   protected void busWrite(int address, int value) {
+      memory[address] = (byte)value;
+   }
+
+   private int access(int address, boolean peek) {
+      address &= 0xffff;
+      if(address < 2 && engine instanceof ProcessorPort port)
+         return port.readPort(address, portInputs());
+      return busRead(address, peek);
+   }
+
    /** CPU address space. Debuggers and traces must never acknowledge an interrupt. */
    public int peek(int address) {
-      return memory[address & 0xffff] & 0xff;
+      return access(address, true);
    }
 
    public int read(int address) {
-      return peek(address);
+      return access(address, false);
    }
 
    public void write(int address, int value) {
-      memory[address & 0xffff] = (byte)value;
+      address &= 0xffff;
+      if(address < 2 && engine instanceof ProcessorPort port)
+         port.writePort(address, value & 0xff);
+      else busWrite(address, value & 0xff);
    }
 
    protected boolean hostKernalVisible() {
@@ -262,60 +339,28 @@ public class InProcess6502Runtime {
    }
 
    protected boolean returnedFromProgram(boolean service) {
-      return sp == 0xff && (!service || peek(pc) == 0);
+      return getStackPointer() == 0xff && (!service || peek(getProgramCounter()) == 0);
    }
 
-   public int getProgramCounter() {
-      return pc & 0xffff;
-   }
+   public int getProgramCounter() { return engine.getProgramCounter(); }
+   public void setProgramCounter(int value) { engine.setProgramCounter(value); }
+   public int getStackPointer() { return engine.getStackPointer(); }
+   public void setStackPointer(int value) { engine.setStackPointer(value); }
+   public int getAccumulator() { return engine.getAccumulator(); }
+   public void setAccumulator(int value) { engine.setAccumulator(value); }
+   public int getX() { return engine.getX(); }
+   public void setX(int value) { engine.setX(value); }
+   public int getY() { return engine.getY(); }
+   public void setY(int value) { engine.setY(value); }
+   public int getZ() { return engine.getZ(); }
+   public void setZ(int value) { engine.setZ(value); }
+   public int getStatus() { return engine.getStatus(); }
+   public void setStatus(int value) { engine.setStatus(value); }
+   public long getCycles() { return cycles; }
 
-   public int getStackPointer() {
-      return sp & 0xff;
-   }
-
-   public int getAccumulator() {
-      return a & 0xff;
-   }
-
-   public int getX() {
-      return x & 0xff;
-   }
-
-   public int getY() {
-      return y & 0xff;
-   }
-
-   public int getStatus() {
-      return normalizeStatus(p);
-   }
-
-   public long getCycles() {
-      return cycles;
-   }
-
-    public void setProgramCounter(int programCounter) {
-      this.pc = programCounter & 0xffff;
-   }
-
-   public void setStackPointer(int stackPointer) {
-      this.sp = stackPointer & 0xff;
-   }
-
-   public void setAccumulator(int accumulator) {
-      this.a = accumulator & 0xff;
-   }
-
-   public void setX(int x) {
-      this.x = x & 0xff;
-   }
-
-   public void setY(int y) {
-      this.y = y & 0xff;
-   }
-
-   public void setStatus(int status) {
-      this.p = normalizeStatus(status);
-   }
+   boolean getFlag(int mask) { return engine.getFlag(mask); }
+   void setFlag(int mask, boolean enabled) { engine.setFlag(mask, enabled); }
+   void setZN(int value) { engine.setZN(value); }
 
    public boolean isBreakStopsExecution() {
       return breakStopsExecution;
@@ -340,12 +385,8 @@ public class InProcess6502Runtime {
 
    public void resetTo(int startAddress) {
       memoryMonitor = null;
-      pc = startAddress & 0xffff;
-      sp = 0xff;
-      a = 0;
-      x = 0;
-      y = 0;
-      p = FLAG_UNUSED;
+      currentMemAccesses = null;
+      engine.reset(startAddress);
       cycles = 0L;
       irqCount = nmiCount = 0;
       if(kernal != null) kernal = new CbmKernal();
@@ -353,7 +394,16 @@ public class InProcess6502Runtime {
    }
 
    public void resetFromVector() {
-      resetTo(read16(C64MemoryMap.VECTOR_RESET));
+      // Reset all on-chip registers and peripheral inputs before sampling the vector.
+      resetTo(0);
+      if(sequencer == null) {
+         engine.startFromResetVector();
+      } else {
+         sequencer.beginReset();
+         while(clockOneCycle() != ClockedCpu.Event.RESET) {
+            // The CPU drives reset reads on the same bus as normal instructions.
+         }
+      }
    }
 
    public ExecutionResult runUntilStop(int maxInstructions) {
@@ -362,7 +412,7 @@ public class InProcess6502Runtime {
         final long runStartNanos = (clockSpeedKhz > 0) ? System.nanoTime() : 0L;
 
         while(executed < maxInstructions) {
-            ExecutionResult stop = stepUntilStop(executed);
+            ExecutionResult stop = stepUntilStop(executed, Long.MAX_VALUE);
             if(stop != null) return stop;
             executed++;
 
@@ -371,12 +421,13 @@ public class InProcess6502Runtime {
                 throttle(cyclesAtStart, runStartNanos);
             }
         }
-        return new ExecutionResult(StopReason.TIMEOUT, executed, pc, sp, cycles, "Instruction budget exceeded");
+        return new ExecutionResult(StopReason.TIMEOUT, executed, getProgramCounter(), getStackPointer(), cycles, "Instruction budget exceeded");
    }
 
    /**
     * Like {@link #runUntilStop(int)} but also returns early with {@link StopReason#CYCLE_BUDGET}
     * once the accumulated cycle counter reaches {@code absoluteMaxCycles}.
+    * On cycle-clocked machines a budget may stop mid-instruction. Only finished instructions are counted.
     * No per-instruction clock throttling is applied; the caller is responsible for pacing.
     *
     * <p>Used by the interactive runner for frame-based execution: execute one frame's worth
@@ -390,14 +441,14 @@ public class InProcess6502Runtime {
       int executed = 0;
       while(executed < maxInstructions) {
          if(cycles >= absoluteMaxCycles) {
-            return new ExecutionResult(StopReason.CYCLE_BUDGET, executed, pc, sp, cycles, null);
+            return new ExecutionResult(StopReason.CYCLE_BUDGET, executed, getProgramCounter(), getStackPointer(), cycles, null);
          }
-         ExecutionResult stop = stepUntilStop(executed);
+         ExecutionResult stop = stepUntilStop(executed, absoluteMaxCycles);
          if(stop != null) return stop;
          executed++;
          // No per-instruction throttle — the caller paces via Thread.sleep between frames.
       }
-      return new ExecutionResult(StopReason.TIMEOUT, executed, pc, sp, cycles, "Instruction budget exceeded");
+      return new ExecutionResult(StopReason.TIMEOUT, executed, getProgramCounter(), getStackPointer(), cycles, "Instruction budget exceeded");
    }
 
    /**
@@ -436,13 +487,19 @@ public class InProcess6502Runtime {
    }
 
    /** Execute one instruction, returning a snapshot only if execution stops. */
-   private ExecutionResult stepUntilStop(int executed) {
+   private ExecutionResult stepUntilStop(int executed, long limit) {
       try {
-         return stepChecked(executed);
+         if(sequencer == null) return stepChecked(executed);
+         while(cycles < limit) {
+            if(clockOneCycle() == ClockedCpu.Event.INSTRUCTION) return null;
+         }
+         return new ExecutionResult(StopReason.CYCLE_BUDGET, executed, getProgramCounter(), getStackPointer(), cycles, null);
+      } catch(UnsupportedOperationException ex) {
+         return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, getProgramCounter(), getStackPointer(), cycles, ex.getMessage());
       } catch (RuntimeMemoryMonitor.Fault fault) {
          currentMemAccesses = null;
-         pc = fault.violation().pc();
-         return new ExecutionResult(StopReason.MEMORY_VIOLATION, executed, pc, sp, cycles, fault.getMessage());
+         setProgramCounter(fault.violation().pc());
+         return new ExecutionResult(StopReason.MEMORY_VIOLATION, executed, getProgramCounter(), getStackPointer(), cycles, fault.getMessage());
       }
    }
 
@@ -451,26 +508,29 @@ public class InProcess6502Runtime {
       servicePendingInterrupts();
       var entry = kernalEntry();
       if(entry == CbmKernal.Entry.CHRIN && kernal.waitingForLine())
-         return new ExecutionResult(StopReason.WAITING_FOR_INPUT, executed, pc, sp, cycles, "CHRIN waiting for RETURN");
-      int opcode = entry == null ? peek(pc) : 0x60;
+         return new ExecutionResult(StopReason.WAITING_FOR_INPUT, executed, getProgramCounter(), getStackPointer(), cycles, "CHRIN waiting for RETURN");
+      int opcode = entry == null ? peek(getProgramCounter()) : 0x60;
       if(breakStopsExecution && opcode == 0x00) {
          advance(7);
-         pc = (pc + 1) & 0xffff;
-         return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, null);
+         setProgramCounter(getProgramCounter() + 1);
+         return new ExecutionResult(StopReason.BRK, executed + 1, getProgramCounter(), getStackPointer(), cycles, null);
       }
-      try {
-         executeInstruction(entry);
-      } catch(UnsupportedOperationException e) {
-         return new ExecutionResult(StopReason.UNSUPPORTED_OPCODE, executed, pc, sp, cycles, e.getMessage());
-      }
+      executeInstruction(entry);
       // A direct JSR to a service can also occur in a flat PRG without the JSR/BRK stub.
-      if(opcode == 0x60 && returnedFromProgram(entry != null)) {
-         return new ExecutionResult(StopReason.BRK, executed + 1, pc, sp, cycles, "RTS unwound stack to initial position", true);
+      boolean returning = engine.isReturn(opcode);
+      if(returning && returnedFromProgram(entry != null)) {
+         return new ExecutionResult(StopReason.BRK, executed + 1, getProgramCounter(), getStackPointer(), cycles, "RTS unwound stack to initial position", true);
       }
       return null;
    }
 
    public void step() {
+      if(sequencer != null) {
+         while(clockOneCycle() != ClockedCpu.Event.INSTRUCTION) {
+            // Includes DMA waits and any interrupt entry preceding the instruction.
+         }
+         return;
+      }
       servicePendingInterrupts();
       if(isWaitingForInput()) return;
       executeInstruction(kernalEntry());
@@ -480,7 +540,7 @@ public class InProcess6502Runtime {
 
        // Read opcode byte directly — bypasses the trace hook so the fetch itself is
        // not recorded as a data-memory access (it is shown as the raw instruction byte instead).
-       final int instrPc   = pc & 0xffff;
+       final int instrPc = getProgramCounter();
        // Execute a service atomically with a synthetic RTS. Use the ordinary
        // stack, cycle, monitor and trace paths without patching guest memory.
        final int opcodeByte = entry == null ? read(instrPc) : 0x60;
@@ -492,7 +552,7 @@ public class InProcess6502Runtime {
        // Decode the human-readable operand string BEFORE enabling the memory-access
        // collector — those read8() peek calls are instruction-byte reads, not data reads.
        instructionPc = instrPc;
-       String operandStr = traceEnabled ? decodeOperandString(opcode, instrPc) : null;
+       String operandStr = traceEnabled ? RuntimeCpu.traceOperand(opcode, instrPc, this::peek) : null;
 
        // ── Start per-instruction trace (only cycle counter needed for delta) ─
        if(traceEnabled) {
@@ -502,11 +562,10 @@ public class InProcess6502Runtime {
 
        if(entry != null) callKernal(entry);
 
-       // Advance PC past the opcode byte; operand bytes consumed by fetch8() inside executeOpcode().
-       pc = (pc + 1) & 0xffff;
-       advance(baseCycles(opcode));
-
-       executeOpcode(opcode);
+       // Skip the entire opcode, including 45GS02 prefixes, before fetching operands.
+       setProgramCounter(instrPc + opcode.getOpcode().length);
+       advance((int) opcode.getCycles());
+       engine.execute(opcode);
 
        // ── Emit trace entry (captures post-execution state) ─────────────────
        if(traceEnabled && currentMemAccesses != null) {
@@ -517,40 +576,40 @@ public class InProcess6502Runtime {
 
    private void callKernal(CbmKernal.Entry entry) {
       switch(entry) {
-         case CLRSCR -> kernal.screen.clear(a, this::write8);
+         case CLRSCR -> kernal.screen.clear(getAccumulator(), this::write8);
          case CHROUT -> {
             if(kernal.io.hasOutput()) {
                kernal.io.call(entry, this, this::write8);
                return;
             }
-            kernal.screen.write(memory, a, this::write8);
+            kernal.screen.write(memory, getAccumulator(), this::write8);
             setFlag(FLAG_CARRY, false);
          }
          case PLOT -> {
             if(getFlag(FLAG_CARRY)) {
-               x = kernal.screen.row();
-               y = kernal.screen.column();
+               setX(kernal.screen.row());
+               setY(kernal.screen.column());
             } else {
-               kernal.screen.position(x, y);
+               kernal.screen.position(getX(), getY());
             }
          }
          case SCREEN -> {
-            x = C64MemoryMap.SCREEN_WIDTH;
-            y = C64MemoryMap.SCREEN_HEIGHT;
+            setX(C64MemoryMap.SCREEN_WIDTH);
+            setY(C64MemoryMap.SCREEN_HEIGHT);
          }
          case GETIN, CHRIN -> {
             if(kernal.io.hasInput()) {
                kernal.io.call(entry, this, this::write8);
                return;
             }
-            if(kernal.io.screenInput()) a = kernal.screen.read(memory);
-            else a = entry == CbmKernal.Entry.GETIN ? kernal.getin() : kernal.chrin();
-            setZN(a);
+            if(kernal.io.screenInput()) setAccumulator(kernal.screen.read(memory));
+            else setAccumulator(entry == CbmKernal.Entry.GETIN ? kernal.getin() : kernal.chrin());
+            setZN(getAccumulator());
             setFlag(FLAG_CARRY, false);
          }
          case KBHIT -> {
-            a = kernal.kbhit() ? 1 : 0;
-            setZN(a);
+            setAccumulator(kernal.kbhit() ? 1 : 0);
+            setZN(getAccumulator());
             setFlag(FLAG_CARRY, false);
          }
          case STOP -> {
@@ -558,716 +617,83 @@ public class InProcess6502Runtime {
             if(pressed) kernal.io.call(CbmKernal.Entry.CLRCHN, this, this::write8);
             setFlag(FLAG_ZERO, pressed);
          }
-         case SETTIM -> kernal.setTime(cycles, a | (x << 8) | (y << 16));
+         case SETTIM -> kernal.setTime(cycles, getAccumulator() | (getX() << 8) | (getY() << 16));
          case RDTIM -> {
             int time = kernal.readTime(cycles);
-            a = time & 0xff;
-            x = (time >>> 8) & 0xff;
-            y = time >>> 16;
+            setAccumulator(time & 0xff);
+            setX((time >>> 8) & 0xff);
+            setY(time >>> 16);
          }
          default -> kernal.io.call(entry, this, this::write8);
       }
    }
 
-    /**
-     * Decode operand string for logging, similar to KickAssembler.
-     */
-    private String decodeOperandString(CpuOpcode opcode, int pc) {
-        CpuAddressingMode mode = opcode.getAddressingMode();
-        int operandStart = (pc + 1) & 0xffff;
-        try {
-            if(CpuAddressingMode.IMM.equals(mode)) {
-                int value = peek(operandStart);
-                return String.format("#$%02X", value);
-            } else if(CpuAddressingMode.ABS.equals(mode) || CpuAddressingMode.IND.equals(mode)) {
-                int lo = peek(operandStart);
-                int hi = peek((operandStart + 1) & 0xffff);
-                int addr = lo | (hi << 8);
-                return String.format("$%04X", addr);
-            } else if(CpuAddressingMode.ZP.equals(mode)) {
-                int value = peek(operandStart);
-                return String.format("$%02X", value);
-            } else if(CpuAddressingMode.ABX.equals(mode)) {
-                int lo = peek(operandStart);
-                int hi = peek((operandStart + 1) & 0xffff);
-                int addr = lo | (hi << 8);
-                return String.format("$%04X,X", addr);
-            } else if(CpuAddressingMode.ABY.equals(mode)) {
-                int lo = peek(operandStart);
-                int hi = peek((operandStart + 1) & 0xffff);
-                int addr = lo | (hi << 8);
-                return String.format("$%04X,Y", addr);
-            } else if(CpuAddressingMode.ZPX.equals(mode)) {
-                int value = peek(operandStart);
-                return String.format("$%02X,X", value);
-            } else if(CpuAddressingMode.ZPY.equals(mode)) {
-                int value = peek(operandStart);
-                return String.format("$%02X,Y", value);
-            } else if(CpuAddressingMode.IZX.equals(mode)) {
-                int value = peek(operandStart);
-                return String.format("($%02X,X)", value);
-            } else if(CpuAddressingMode.IZY.equals(mode)) {
-                int value = peek(operandStart);
-                return String.format("($%02X),Y", value);
-            } else if(CpuAddressingMode.NON.equals(mode)) {
-                return "";
-            } else if(CpuAddressingMode.REL.equals(mode)) {
-                int offset = (byte) peek(operandStart);
-                int target = (pc + 2 + offset) & 0xffff;   // pc here is still at the opcode byte
-                return String.format("$%04X", target);
-            }
-        } catch(Exception e) {
-            return "?";
-        }
-        return "";
-    }
-
    /** Debuggers can stop on the first instruction of a hardware handler. */
    public boolean servicePendingInterrupts() {
-      instructionPc = pc & 0xffff;
+      if(sequencer != null) {
+         injectRequests();
+         if(!sequencer.interruptPending()) return false;
+         ClockedCpu.Event event;
+         do {
+            event = clockOneCycle();
+         } while(event != ClockedCpu.Event.IRQ && event != ClockedCpu.Event.NMI);
+         return true;
+      }
+      instructionPc = getProgramCounter();
       if(pendingNmi) {
          pendingNmi = false;
          nmiCount++;
-         serviceInterrupt(C64MemoryMap.VECTOR_NMI, false, true);
+         engine.interrupt(C64MemoryMap.VECTOR_NMI);
       } else if((pendingIrq || irqAsserted()) && !getFlag(FLAG_INTERRUPT_DISABLE)) {
          pendingIrq = false;
          irqCount++;
-         serviceInterrupt(C64MemoryMap.VECTOR_IRQ_BRK, false, true);
+         engine.interrupt(C64MemoryMap.VECTOR_IRQ_BRK);
       } else return false;
       return true;
    }
 
    protected CpuOpcode decodeOpcode(int opcodeByte) {
-      return OPCODES[opcodeByte & 0xff];
-   }
-
-   private void executeOpcode(CpuOpcode opcode) {
-      String mnemonic = opcode.getMnemonic();
-      CpuAddressingMode mode = opcode.getAddressingMode();
-
-      switch(mnemonic) {
-         case "adc":
-            adc(readOperandValue(mode, mnemonic));
-            return;
-         case "and":
-            a = a & readOperandValue(mode, mnemonic);
-            setZN(a);
-            return;
-         case "asl":
-            shiftLeft(mode);
-            return;
-         case "bcc":
-            branch(!getFlag(FLAG_CARRY));
-            return;
-         case "bcs":
-            branch(getFlag(FLAG_CARRY));
-            return;
-         case "beq":
-            branch(getFlag(FLAG_ZERO));
-            return;
-         case "bit": {
-            int value = readOperandValue(mode, mnemonic);
-            setFlag(FLAG_ZERO, ((a & value) & 0xff) == 0);
-            setFlag(FLAG_OVERFLOW, (value & 0x40) != 0);
-            setFlag(FLAG_NEGATIVE, (value & 0x80) != 0);
-            return;
-         }
-         case "bmi":
-            branch(getFlag(FLAG_NEGATIVE));
-            return;
-         case "bne":
-            branch(!getFlag(FLAG_ZERO));
-            return;
-         case "bpl":
-            branch(!getFlag(FLAG_NEGATIVE));
-            return;
-         case "brk":
-            pc = (pc + 1) & 0xffff;
-            serviceInterrupt(C64MemoryMap.VECTOR_IRQ_BRK, true, false);
-            return;
-         case "bvc":
-            branch(!getFlag(FLAG_OVERFLOW));
-            return;
-         case "bvs":
-            branch(getFlag(FLAG_OVERFLOW));
-            return;
-         case "clc":
-            setFlag(FLAG_CARRY, false);
-            return;
-         case "cld":
-            setFlag(FLAG_DECIMAL, false);
-            return;
-         case "cli":
-            setFlag(FLAG_INTERRUPT_DISABLE, false);
-            return;
-         case "clv":
-            setFlag(FLAG_OVERFLOW, false);
-            return;
-         case "cmp":
-            compare(a, readOperandValue(mode, mnemonic));
-            return;
-         case "cpx":
-            compare(x, readOperandValue(mode, mnemonic));
-            return;
-         case "cpy":
-            compare(y, readOperandValue(mode, mnemonic));
-            return;
-         case "dec":
-            decrement(mode);
-            return;
-         case "dex":
-            x = (x - 1) & 0xff;
-            setZN(x);
-            return;
-         case "dey":
-            y = (y - 1) & 0xff;
-            setZN(y);
-            return;
-         case "eor":
-            a = a ^ readOperandValue(mode, mnemonic);
-            setZN(a);
-            return;
-         case "inc":
-            increment(mode);
-            return;
-         case "inx":
-            x = (x + 1) & 0xff;
-            setZN(x);
-            return;
-         case "iny":
-            y = (y + 1) & 0xff;
-            setZN(y);
-            return;
-         case "jmp":
-            if(CpuAddressingMode.IND.equals(mode)) {
-               pc = read16JmpIndirectBug(fetch16());
-            } else {
-               pc = fetch16();
-            }
-            return;
-         case "jsr": {
-            int target = fetch16();
-            push16((pc - 1) & 0xffff);
-            pc = target;
-            return;
-         }
-         case "lda":
-            a = readOperandValue(mode, mnemonic);
-            setZN(a);
-            return;
-         case "ldx":
-            x = readOperandValue(mode, mnemonic);
-            setZN(x);
-            return;
-         case "ldy":
-            y = readOperandValue(mode, mnemonic);
-            setZN(y);
-            return;
-         case "lsr":
-            shiftRight(mode);
-            return;
-         case "nop":
-            if(mode != CpuAddressingMode.NON) readOperandValue(mode, mnemonic);
-            return;
-         case "ora":
-            a = a | readOperandValue(mode, mnemonic);
-            setZN(a);
-            return;
-         case "pha":
-            push8(a);
-            return;
-         case "php":
-            push8(normalizeStatus(p) | FLAG_BREAK);
-            return;
-         case "pla":
-            a = pop8();
-            setZN(a);
-            return;
-         case "plp":
-            p = statusFromStack(pop8());
-            return;
-         case "rol":
-            rotateLeft(mode);
-            return;
-         case "ror":
-            rotateRight(mode);
-            return;
-         case "rti":
-            p = statusFromStack(pop8());
-            pc = pop16();
-            return;
-         case "rts":
-            pc = (pop16() + 1) & 0xffff;
-            return;
-         case "sbc":
-            sbc(readOperandValue(mode, mnemonic));
-            return;
-         case "sec":
-            setFlag(FLAG_CARRY, true);
-            return;
-         case "sed":
-            setFlag(FLAG_DECIMAL, true);
-            return;
-         case "sei":
-            setFlag(FLAG_INTERRUPT_DISABLE, true);
-            return;
-         case "sta":
-            write8(resolveWriteAddress(mode), a);
-            return;
-         case "stx":
-            write8(resolveWriteAddress(mode), x);
-            return;
-         case "sty":
-            write8(resolveWriteAddress(mode), y);
-            return;
-         case "tax":
-            x = a & 0xff;
-            setZN(x);
-            return;
-         case "tay":
-            y = a & 0xff;
-            setZN(y);
-            return;
-         case "tsx":
-            x = sp & 0xff;
-            setZN(x);
-            return;
-         case "txa":
-            a = x & 0xff;
-            setZN(a);
-            return;
-         case "tya":
-            a = y & 0xff;
-            setZN(a);
-            return;
-         case "txs":
-            if (memoryMonitor != null) memoryMonitor.changeStackPointer(instructionPc);
-            sp = x & 0xff;
-            return;
-
-         // ── Undocumented / illegal NMOS 6502 opcodes ─────────────────────
-
-         // axs / SBX: X = (A & X) - imm  (like CMP but result in X)
-         case "axs": {
-            int imm = readOperandValue(mode, mnemonic);
-            int ax  = a & x;
-            int res = ax - imm;
-            setFlag(FLAG_CARRY, ax >= imm);
-            x = res & 0xff;
-            setZN(x);
-            return;
-         }
-         // lax: load A and X from memory
-         case "lax": {
-            int val = readOperandValue(mode, mnemonic);
-            a = val; x = val;
-            setZN(a);
-            return;
-         }
-         // sax: store A AND X
-         case "sax":
-            write8(resolveWriteAddress(mode), a & x);
-            return;
-         // dcp: DEC then CMP
-         case "dcp": {
-            int addr = resolveWriteAddress(mode);
-            int val  = (readForModify(addr) - 1) & 0xff;
-            write8(addr, val);
-            compare(a, val);
-            return;
-         }
-         // isc: INC then SBC
-         case "isc": {
-            int addr = resolveWriteAddress(mode);
-            int val  = (readForModify(addr) + 1) & 0xff;
-            write8(addr, val);
-            sbc(val);
-            return;
-         }
-         // slo: ASL then ORA
-         case "slo": {
-            int addr = resolveWriteAddress(mode);
-            int val  = readForModify(addr);
-            setFlag(FLAG_CARRY, (val & 0x80) != 0);
-            val = (val << 1) & 0xff;
-            write8(addr, val);
-            a = (a | val) & 0xff;
-            setZN(a);
-            return;
-         }
-         // rla: ROL then AND
-         case "rla": {
-            int addr    = resolveWriteAddress(mode);
-            int val     = readForModify(addr);
-            int newCarry = (val >> 7) & 1;
-            val = ((val << 1) | (getFlag(FLAG_CARRY) ? 1 : 0)) & 0xff;
-            setFlag(FLAG_CARRY, newCarry != 0);
-            write8(addr, val);
-            a = (a & val) & 0xff;
-            setZN(a);
-            return;
-         }
-         // sre: LSR then EOR
-         case "sre": {
-            int addr = resolveWriteAddress(mode);
-            int val  = readForModify(addr);
-            setFlag(FLAG_CARRY, (val & 0x01) != 0);
-            val = (val >> 1) & 0xff;
-            write8(addr, val);
-            a = (a ^ val) & 0xff;
-            setZN(a);
-            return;
-         }
-         // rra: ROR then ADC
-         case "rra": {
-            int addr     = resolveWriteAddress(mode);
-            int val      = readForModify(addr);
-            int newCarry = val & 1;
-            val = ((val >> 1) | (getFlag(FLAG_CARRY) ? 0x80 : 0)) & 0xff;
-            setFlag(FLAG_CARRY, newCarry != 0);
-            write8(addr, val);
-            adc(val);
-            return;
-         }
-         // anc / anc2: AND then copy N to C
-         case "anc": case "anc2":
-            a = (a & readOperandValue(mode, mnemonic)) & 0xff;
-            setZN(a);
-            setFlag(FLAG_CARRY, getFlag(FLAG_NEGATIVE));
-            return;
-         // alr: AND then LSR A
-         case "alr":
-            a = (a & readOperandValue(mode, mnemonic)) & 0xff;
-            setFlag(FLAG_CARRY, (a & 0x01) != 0);
-            a = (a >> 1) & 0xff;
-            setZN(a);
-            return;
-         // arr: AND then ROR A (with complex V/C flags)
-         case "arr": {
-            a = (a & readOperandValue(mode, mnemonic)) & 0xff;
-            int oldCarry = getFlag(FLAG_CARRY) ? 1 : 0;
-            a = ((a >> 1) | (oldCarry << 7)) & 0xff;
-            setZN(a);
-            setFlag(FLAG_CARRY,    (a & 0x40) != 0);
-            setFlag(FLAG_OVERFLOW, ((a & 0x40) ^ ((a & 0x20) << 1)) != 0);
-            return;
-         }
-         // xaa: unstable, approximate as TXA then AND
-         case "xaa":
-            a = (x & readOperandValue(mode, mnemonic)) & 0xff;
-            setZN(a);
-            return;
-         // las: SP = A = X = mem AND SP
-         case "las": {
-            if (memoryMonitor != null) memoryMonitor.changeStackPointer(instructionPc);
-            int val = readOperandValue(mode, mnemonic) & sp;
-            sp = val; a = val; x = val;
-            setZN(a);
-            return;
-         }
-         // Unstable NMOS stores. Approximate the high-byte mask on page crossings.
-         case "tas": case "shy": case "shx": case "ahx": {
-            if (memoryMonitor != null) throw new UnsupportedOperationException("Unmodeled store " + mnemonic);
-            ResolvedAddress dest = resolveAddress(mode);
-            int address = dest.address();
-            int mask = (address >>> 8) + (dest.pageCrossed() ? 0 : 1);
-            if(mnemonic.equals("tas")) sp = a & x;
-            int value = mask & switch(mnemonic) {
-               case "shy" -> y;
-               case "shx" -> x;
-               default -> a & x;
-            };
-            if(dest.pageCrossed()) address = (value << 8) | (address & 255);
-            write8(address, value);
-            return;
-         }
-
-         default:
-            throw new UnsupportedOperationException("Unsupported mnemonic " + mnemonic + " in 6502 runtime");
-      }
-   }
-
-   private Operand readOperand(CpuAddressingMode mode, String mnemonic) {
-      if(CpuAddressingMode.IMM.equals(mode)) {
-         return new Operand(fetch8(), false);
-      }
-      ResolvedAddress resolvedAddress = resolveAddress(mode);
-      if(resolvedAddress.pageCrossed() && hasReadPageCrossPenalty(mnemonic, mode)) {
-         advance(1);
-      }
-      return new Operand(read8(resolvedAddress.address()), resolvedAddress.pageCrossed());
-   }
-
-   private int readOperandValue(CpuAddressingMode mode, String mnemonic) {
-      return readOperand(mode, mnemonic).value();
-   }
-
-   private int resolveWriteAddress(CpuAddressingMode mode) {
-      return resolveAddress(mode).address();
-   }
-
-   private ResolvedAddress resolveAddress(CpuAddressingMode mode) {
-      if(CpuAddressingMode.ZP.equals(mode)) {
-         return new ResolvedAddress(fetch8(), false);
-      }
-      if(CpuAddressingMode.ZPX.equals(mode)) {
-         return new ResolvedAddress((fetch8() + x) & 0xff, false);
-      }
-      if(CpuAddressingMode.ZPY.equals(mode)) {
-         return new ResolvedAddress((fetch8() + y) & 0xff, false);
-      }
-      if(CpuAddressingMode.ABS.equals(mode)) {
-         return new ResolvedAddress(fetch16(), false);
-      }
-      if(CpuAddressingMode.ABX.equals(mode)) {
-         int base = fetch16();
-         int address = (base + x) & 0xffff;
-         return new ResolvedAddress(address, pageCrossed(base, address));
-      }
-      if(CpuAddressingMode.ABY.equals(mode)) {
-         int base = fetch16();
-         int address = (base + y) & 0xffff;
-         return new ResolvedAddress(address, pageCrossed(base, address));
-      }
-      if(CpuAddressingMode.IZX.equals(mode)) {
-         int zp = (fetch8() + x) & 0xff;
-         return new ResolvedAddress(read16Zp(zp), false);
-      }
-      if(CpuAddressingMode.IZY.equals(mode)) {
-         int zp = fetch8();
-         int base = read16Zp(zp);
-         int address = (base + y) & 0xffff;
-         return new ResolvedAddress(address, pageCrossed(base, address));
-      }
-      throw new IllegalArgumentException("Addressing mode not supported for operand address resolution: " + mode.getName());
-   }
-
-   private void branch(boolean condition) {
-      int offset = (byte) fetch8();
-      if(condition) {
-         int oldPc = pc;
-         pc = (pc + offset) & 0xffff;
-         advance(1);
-         if(pageCrossed(oldPc, pc)) {
-            advance(1);
-         }
-      }
-   }
-
-   // NMOS read-modify-write instructions put the original byte on the bus first.
-   // In particular ASL $D019 depends on this write to acknowledge a raster IRQ.
-   private int readForModify(int address) {
-      int value = read8(address);
-      if(emulateDummyWrites()) write8(address, value);
-      return value;
+      return cpu.decode(opcodeByte, getProgramCounter(), this::peek);
    }
 
    protected boolean emulateDummyWrites() {
       return false;
    }
 
-   private void shiftLeft(CpuAddressingMode mode) {
-      if(CpuAddressingMode.NON.equals(mode)) {
-         setFlag(FLAG_CARRY, (a & 0x80) != 0);
-         a = (a << 1) & 0xff;
-         setZN(a);
-      } else {
-         int address = resolveWriteAddress(mode);
-         int value = readForModify(address);
-         setFlag(FLAG_CARRY, (value & 0x80) != 0);
-         value = (value << 1) & 0xff;
-         write8(address, value);
-         setZN(value);
+   /** Physical CPU transfer, excluding out-of-band debugger reads and writes. */
+   protected void cpuBusAccess(int address, int data, boolean write) {}
+
+   /** Route CPU accesses through the machine's bus, trace and optional memory policy. */
+   private final class MachineBus implements CpuBus {
+      @Override public int fetch(int address) {
+         int value = InProcess6502Runtime.this.read(address & 0xffff);
+         cpuBusAccess(address & 0xffff, value, false);
+         return value;
       }
-   }
-
-   private void shiftRight(CpuAddressingMode mode) {
-      if(CpuAddressingMode.NON.equals(mode)) {
-         setFlag(FLAG_CARRY, (a & 0x01) != 0);
-         a = (a >> 1) & 0xff;
-         setZN(a);
-      } else {
-         int address = resolveWriteAddress(mode);
-         int value = readForModify(address);
-         setFlag(FLAG_CARRY, (value & 0x01) != 0);
-         value = (value >> 1) & 0xff;
-         write8(address, value);
-         setZN(value);
+      @Override public int read(int address) { return read8(address); }
+      @Override public void write(int address, int value) { write8(address, value); }
+      @Override public void push(int address, int value, boolean returnByte) {
+         write8(address, value, true, returnByte);
       }
-   }
-
-   private void rotateLeft(CpuAddressingMode mode) {
-      int carryIn = getFlag(FLAG_CARRY) ? 1 : 0;
-      if(CpuAddressingMode.NON.equals(mode)) {
-         int value = a;
-         setFlag(FLAG_CARRY, (value & 0x80) != 0);
-         a = ((value << 1) | carryIn) & 0xff;
-         setZN(a);
-      } else {
-         int address = resolveWriteAddress(mode);
-         int value = readForModify(address);
-         setFlag(FLAG_CARRY, (value & 0x80) != 0);
-         value = ((value << 1) | carryIn) & 0xff;
-         write8(address, value);
-         setZN(value);
+      @Override public int pop(int address, boolean returnByte) {
+         if(memoryMonitor != null) memoryMonitor.pop(instructionPc, address, returnByte);
+         return read8(address);
       }
-   }
-
-   private void rotateRight(CpuAddressingMode mode) {
-      int carryIn = getFlag(FLAG_CARRY) ? 0x80 : 0x00;
-      if(CpuAddressingMode.NON.equals(mode)) {
-         int value = a;
-         setFlag(FLAG_CARRY, (value & 0x01) != 0);
-         a = ((value >> 1) | carryIn) & 0xff;
-         setZN(a);
-      } else {
-         int address = resolveWriteAddress(mode);
-         int value = readForModify(address);
-         setFlag(FLAG_CARRY, (value & 0x01) != 0);
-         value = ((value >> 1) | carryIn) & 0xff;
-         write8(address, value);
-         setZN(value);
+      @Override public void changingStackPointer() {
+         if(memoryMonitor != null) memoryMonitor.changeStackPointer(instructionPc);
       }
-   }
-
-   private void increment(CpuAddressingMode mode) {
-      int address = resolveWriteAddress(mode);
-      int value = (readForModify(address) + 1) & 0xff;
-      write8(address, value);
-      setZN(value);
-   }
-
-   private void decrement(CpuAddressingMode mode) {
-      int address = resolveWriteAddress(mode);
-      int value = (readForModify(address) - 1) & 0xff;
-      write8(address, value);
-      setZN(value);
-   }
-
-   private void compare(int registerValue, int value) {
-      int diff = (registerValue - value) & 0x1ff;
-      setFlag(FLAG_CARRY, (registerValue & 0xff) >= (value & 0xff));
-      setFlag(FLAG_ZERO, ((registerValue - value) & 0xff) == 0);
-      setFlag(FLAG_NEGATIVE, (diff & 0x80) != 0);
-   }
-
-   private void adc(int value) {
-      int carryIn = getFlag(FLAG_CARRY) ? 1 : 0;
-      int sum = a + value + carryIn;
-      setFlag(FLAG_OVERFLOW, (~(a ^ value) & (a ^ sum) & 0x80) != 0);
-
-      if(getFlag(FLAG_DECIMAL)) {
-         int low = (a & 0x0f) + (value & 0x0f) + carryIn;
-         int high = (a & 0xf0) + (value & 0xf0);
-         if(low > 0x09) {
-            low += 0x06;
-            high += 0x10;
-         }
-         if((high & 0x1f0) > 0x90) {
-            high += 0x60;
-         }
-         setFlag(FLAG_CARRY, high > 0xff);
-         a = (low & 0x0f) | (high & 0xf0);
-      } else {
-         setFlag(FLAG_CARRY, sum > 0xff);
-         a = sum & 0xff;
-      }
-
-      setZN(a);
-   }
-
-   private void sbc(int value) {
-      int carryIn = getFlag(FLAG_CARRY) ? 1 : 0;
-      int diff = a - value - (1 - carryIn);
-      setFlag(FLAG_OVERFLOW, ((a ^ value) & (a ^ diff) & 0x80) != 0);
-      setFlag(FLAG_CARRY, diff >= 0);
-
-      if(getFlag(FLAG_DECIMAL)) {
-         int low = (a & 0x0f) - (value & 0x0f) - (1 - carryIn);
-         int high = (a & 0xf0) - (value & 0xf0);
-         if(low < 0) {
-            low -= 0x06;
-            high -= 0x10;
-         }
-         if(high < 0) {
-            high -= 0x60;
-         }
-         a = (low & 0x0f) | (high & 0xf0);
-      } else {
-         a = diff & 0xff;
-      }
-
-      setZN(a);
-   }
-
-   private void serviceInterrupt(int vectorAddress, boolean breakFlag, boolean addCycles) {
-      if(addCycles) {
-         advance(7);
-      }
-      push16(pc);
-      push8((normalizeStatus(p) & ~FLAG_BREAK) | (breakFlag ? FLAG_BREAK : 0));
-      setFlag(FLAG_INTERRUPT_DISABLE, true);
-      pc = read16(vectorAddress);
-   }
-
-   private int baseCycles(CpuOpcode opcode) {
-      return (int) Math.floor(opcode.getCycles());
-   }
-
-   private boolean hasReadPageCrossPenalty(String mnemonic, CpuAddressingMode mode) {
-      if(!(CpuAddressingMode.ABX.equals(mode) || CpuAddressingMode.ABY.equals(mode) || CpuAddressingMode.IZY.equals(mode))) {
-         return false;
-      }
-      return switch(mnemonic) {
-         case "adc", "and", "cmp", "eor", "lda", "ldx", "ldy", "ora", "sbc", "las", "lax", "nop" -> true;
-         default -> false;
-      };
-   }
-
-   private boolean pageCrossed(int baseAddress, int effectiveAddress) {
-      return (baseAddress & 0xff00) != (effectiveAddress & 0xff00);
-   }
-
-   private int fetch8() {
-      // Direct memory access — does NOT go through read8() so that instruction-byte
-      // fetches are not recorded as data-memory reads in the trace.
-      // The raw instruction bytes are captured separately in buildTraceEntry().
-      int value = read(pc);
-      pc = (pc + 1) & 0xffff;
-      return value;
-   }
-
-   private int fetch16() {
-      int lo = fetch8();
-      int hi = fetch8();
-      return lo | (hi << 8);
+      @Override public boolean monitored() { return memoryMonitor != null; }
+      @Override public boolean emulateDummyWrites() { return InProcess6502Runtime.this.emulateDummyWrites(); }
+      @Override public void advance(int cycles) { InProcess6502Runtime.this.advance(cycles); }
    }
 
    private int read8(int addr) {
       int value = read(addr & 0xffff);
+      cpuBusAccess(addr & 0xffff, value, false);
       if(currentMemAccesses != null) {
          currentMemAccesses.add(new int[]{0, addr & 0xffff, value, -1});  // READ
       }
       return value;
-   }
-
-   private int read16(int addr) {
-      int lo = read8(addr);
-      int hi = read8((addr + 1) & 0xffff);
-      return lo | (hi << 8);
-   }
-
-   private int read16Zp(int addr) {
-      int zp = addr & 0xff;
-      int lo = read8(zp);
-      int hi = read8((zp + 1) & 0xff);
-      return lo | (hi << 8);
-   }
-
-   private int read16JmpIndirectBug(int addr) {
-      int lo = read8(addr);
-      int hi = read8((addr & 0xff00) | ((addr + 1) & 0x00ff));
-      return lo | (hi << 8);
    }
 
    private void write8(int addr, int value) {
@@ -1277,72 +703,13 @@ public class InProcess6502Runtime {
    private void write8(int addr, int value, boolean push, boolean returnByte) {
       int effAddr = addr & 0xffff;
       if (memoryMonitor != null)
-         memoryMonitor.write(instructionPc, peek(instructionPc), effAddr,
-               peek(effAddr), value & 0xff, push, returnByte);
+         memoryMonitor.write(instructionPc, effAddr, peek(effAddr), value & 0xff, push, returnByte);
       if(currentMemAccesses != null) {
          int before = peek(effAddr);
          currentMemAccesses.add(new int[]{1, effAddr, before, value & 0xff});  // WRITE
       }
       write(effAddr, value & 0xff);
-   }
-
-   private void push8(int value) {
-      push8(value, false);
-   }
-
-   private void push8(int value, boolean returnByte) {
-      // Route through write8() so stack writes appear in the trace.
-      write8(C64MemoryMap.STACK_START + (sp & 0xff), value, true, returnByte);
-      sp = (sp - 1) & 0xff;
-   }
-
-   private void push16(int value) {
-      push8((value >> 8) & 0xff, true);
-      push8(value & 0xff, true);
-   }
-
-   private int pop8() {
-      return pop8(false);
-   }
-
-   private int pop8(boolean returnByte) {
-      // Route through read8() so stack reads appear in the trace.
-      if (memoryMonitor != null)
-         memoryMonitor.pop(instructionPc, C64MemoryMap.STACK_START + ((sp + 1) & 0xff), returnByte);
-      sp = (sp + 1) & 0xff;
-      return read8(C64MemoryMap.STACK_START + (sp & 0xff));
-   }
-
-   private int pop16() {
-      int lo = pop8(true);
-      int hi = pop8(true);
-      return lo | (hi << 8);
-   }
-
-   private boolean getFlag(int mask) {
-      return (p & mask) != 0;
-   }
-
-   void setZN(int value) {
-      setFlag(FLAG_ZERO, (value & 0xff) == 0);
-      setFlag(FLAG_NEGATIVE, (value & 0x80) != 0);
-   }
-
-   void setFlag(int mask, boolean enabled) {
-      if(enabled) {
-         p |= mask;
-      } else {
-         p &= ~mask;
-      }
-      p = normalizeStatus(p);
-   }
-
-   private int normalizeStatus(int status) {
-      return (status | FLAG_UNUSED) & 0xff;
-   }
-
-   private int statusFromStack(int status) {
-      return (status | FLAG_UNUSED) & ~FLAG_BREAK & 0xff;
+      cpuBusAccess(effAddr, value & 0xff, true);
    }
 
    // ── Public trace API ──────────────────────────────────────────────────────
@@ -1430,7 +797,7 @@ public class InProcess6502Runtime {
                + (operandStr.isEmpty() ? "" : " " + operandStr);
 
        // ── Post-execution register state ─────────────────────────────────
-       String flagsAfter  = flagsString(normalizeStatus(p));
+       String flagsAfter  = flagsString(getStatus());
        long   cycleDelta  = cycles - tracePreCycles;
 
        // ── Memory accesses ────────────────────────────────────────────────
@@ -1452,12 +819,13 @@ public class InProcess6502Runtime {
 
        return String.format(
                "$%04X  %-8s  %-16s"
-             + "  |A=%02X X=%02X Y=%02X SP=%02X P=$%02X[%s] PC=$%04X +%dcyc"
+             + "  |A=%02X X=%02X Y=%02X%s SP=%02X P=$%02X[%s] PC=$%04X +%dcyc"
              + "  |%s",
                instrPc,
                rawBytes.toString(),
                instrText,
-               a & 0xff, x & 0xff, y & 0xff, sp & 0xff, normalizeStatus(p), flagsAfter, pc & 0xffff, cycleDelta,
+               getAccumulator(), getX(), getY(), cpu.instructionSet().hasRegisterZ() ? " Z=%02X".formatted(getZ()) : "",
+               getStackPointer(), getStatus(), flagsAfter, getProgramCounter(), cycleDelta,
                memPart.toString());
    }
 

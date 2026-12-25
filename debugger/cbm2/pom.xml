@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>kickc</groupId>
+        <artifactId>KickC-Debug</artifactId>
+        <version>release</version>
+    </parent>
+    <artifactId>KickC-Debug-CBM2</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-Debug-PAL</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-Runtime-CBM2</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
+            <artifactId>KickC-IC-Stock</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

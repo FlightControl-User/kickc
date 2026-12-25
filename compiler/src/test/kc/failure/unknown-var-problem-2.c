@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject the nonconstant SPRITES_PTR initializer containing the undeclared QWE.
 
 char* const SCREEN = (char*)0x0400;

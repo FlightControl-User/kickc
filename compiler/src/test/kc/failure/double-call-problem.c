@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Demonstrates problem with a double call not being detected as a type error
 
 void main() {

@@ -17,6 +17,21 @@ class TestKickCCompiler {
     private final List<Diagnostic> problems = new ArrayList<>();
 
     @Test
+    void includesFollowCompilerSearchOrder() throws Exception {
+        Path entry = Path.of("app/main.c");
+        Path local = Files.createDirectories(temp.resolve("include/gfx"));
+        Path source = local.resolve("draw.h");
+        Path beside = Files.createFile(local.resolve("color.h"));
+        Path shared = Files.createFile(temp.resolve("include/color.h"));
+        assertEquals(beside, compiler.resolveInclude(temp, entry, source, "\"color.h\""));
+        assertEquals(shared, compiler.resolveInclude(temp, entry, source, "<color.h>"));
+        assertEquals(shared, compiler.resolveInclude(temp, entry, source, "\"../color.h\""));
+        Path override = Files.createFile(Files.createDirectory(temp.resolve("app")).resolve("color.h"));
+        assertEquals(override, compiler.resolveInclude(temp, entry, source, "<color.h>"));
+        assertNull(compiler.resolveInclude(temp, entry, source, "<gfx>"));
+    }
+
+    @Test
     void buildsDebugProgramWithProjectAndSdkHeaders() throws Exception {
         assertTrue(compiler.targets(null).keySet().containsAll(List.of("c64", "rt")));
         assertTrue(Files.isRegularFile(compiler.includeDirectory().resolve("stdint.h")));
@@ -60,6 +75,19 @@ class TestKickCCompiler {
         assertEquals("Override", local.get("c64").description());
         assertFalse(local.containsKey("invalid"));
         assertEquals(sdk.get("rt"), local.get("rt"));
+    }
+
+    @Test
+    void explicitProjectTargetOverridesSourceBeforePreprocessing() throws Exception {
+        Path entry = Files.writeString(temp.resolve("main.c"), """
+                #pragma target(c64)
+                #if !defined(__RT__) || defined(__C64__)
+                #error Wrong platform macros
+                #endif
+                void main() { *(char*)0x0400 = 1; }
+                """);
+        var result = compiler.build(temp, entry, "rt", true, output::add, problems::add);
+        assertEquals(0, result.exitCode(), () -> String.join("\n", output));
     }
 
     @Test

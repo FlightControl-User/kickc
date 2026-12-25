@@ -1,3 +1,4 @@
+#pragma target(c64)
 // A raster IRQ that opens the top/bottom border.
 #include <c64.h>
 

@@ -29,9 +29,9 @@ final class LinkerTable extends AbstractTableModel {
       this.edit = edit;
       table = new JTable(this);
       table.setName(segments ? "Segments" : "Output files");
-      style(table);
+      styleInfo(table);
       table.putClientProperty("terminateEditOnFocusLost", true);
-      table.setDefaultEditor(Object.class, new DefaultCellEditor(field("Edit value", 12)));
+      table.setDefaultEditor(Object.class, MachineTables.valueEditor());
       int[] widths = segments ? new int[]{128, 78, 84, 66, 66, 85, 65, 200} : new int[]{190, 110, 390};
       for(int i = 0; i < widths.length; i++) table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
       if(!segments) {

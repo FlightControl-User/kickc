@@ -27,6 +27,13 @@ public final class Docking extends JPanel {
 
    private final String product;
 
+   private static void pad(JComponent panel) {
+      onChange(panel, () -> {
+         int p = padding();
+         panel.setBorder(new EmptyBorder(p, p, p, p));
+      });
+   }
+
    public Docking(String product) {
       this(product, Layout.DEBUG);
    }
@@ -206,6 +213,7 @@ public final class Docking extends JPanel {
          empty.setHorizontalAlignment(SwingConstants.CENTER);
          cards.add(empty, "empty");
          cards.setBackground(BG);
+         pad(cards);
          add(cards);
       }
 
@@ -237,7 +245,7 @@ public final class Docking extends JPanel {
          title = label(name, DIM);
          title.setOpaque(true);
          title.setBorder(new EmptyBorder(4, 10, 4, 10));
-         title.setFont(FONT.deriveFont(Font.BOLD));
+         onChange(title, () -> title.setFont(FONT.deriveFont(Font.BOLD)));
          title.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
          title.setToolTipText("Drag to dock • Double-click to detach • Right-click for options");
          MouseAdapter mouse = new MouseAdapter() {
@@ -306,6 +314,8 @@ public final class Docking extends JPanel {
       }
 
       void dock(Slot destination, boolean activate) {
+         // Hidden views weren't part of a window when its default font changed.
+         if(content.getParent() == null) Ui.refreshFonts(content);
          remove();
          slot = destination;
          Group group = groups.get(slot);
@@ -317,6 +327,7 @@ public final class Docking extends JPanel {
       void detach(Point location) {
          remove();
          floating = new JDialog(SwingUtilities.getWindowAncestor(Docking.this), title.getText() + "  ·  " + product);
+         pad(floating.getRootPane());
          floating.add(content);
          content.setVisible(true);
          floating.add(button(Ui.action("Dock in " + slot.title, null, () -> dock(slot, true))), BorderLayout.SOUTH);

@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that modifying a nomodify-parameter fails as expected
 
 void main() {

@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test labels/goto
 // goto undefined label
 

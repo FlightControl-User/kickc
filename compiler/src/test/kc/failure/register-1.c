@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test declaring a variable as at a hard-coded register
 // Unknown hard-coded register
 

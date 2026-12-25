@@ -30,7 +30,14 @@ public class TestPrgFiles6502Runtime {
         byte[] prg = Files.readAllBytes(prgPath);
         InProcess6502Runtime runtime = new InProcess6502Runtime();
         PrgLoader.LoadedPrg loadedPrg = PrgLoader.loadToMemory(prg, runtime.getMemory());
-        runtime.resetTo(loadedPrg.startAddress());
+        boolean simpleLoop = prgPath.getFileName().toString().equals("simple-loop.prg");
+        if (simpleLoop) {
+            // Its BASIC header says SYS 2061. Flat RT needs a machine-code caller.
+            runtime.write(0x0300, 0x20); // JSR $080D
+            runtime.write(0x0301, 0x0d);
+            runtime.write(0x0302, 0x08);
+        }
+        runtime.resetTo(simpleLoop ? 0x0300 : loadedPrg.startAddress());
         InProcess6502Runtime.ExecutionResult result = runtime.runUntilStop(10000);
         // Save screen output for review
         String testName = "prgfile-" + prgPath.getFileName().toString();
@@ -39,8 +46,14 @@ public class TestPrgFiles6502Runtime {
         saveInstructionLog(testName, runtime.getInstructionLog());
         // Log stop reason
         System.out.println("Test " + prgPath.getFileName() + ": " + result.stopReason());
-        // Basic assertion: program must stop (BRK or TIMEOUT)
-        Assertions.assertTrue(result.stopReason() == InProcess6502Runtime.StopReason.BRK || result.stopReason() == InProcess6502Runtime.StopReason.TIMEOUT);
+        if (simpleLoop) {
+            Assertions.assertTrue(result.returnedTo(0x0303), result::toString);
+            for (int i = 0; i < 128; i++)
+                Assertions.assertEquals(i % 2 == 0 ? 1 : 0x20, runtime.peek(0x0400 + i), "Screen offset " + i);
+        } else {
+            Assertions.assertTrue(result.stopReason() == InProcess6502Runtime.StopReason.BRK ||
+                    result.stopReason() == InProcess6502Runtime.StopReason.TIMEOUT, result::toString);
+        }
     }
 
     private static void saveResultScreen(String testName, byte[] memory) throws IOException {

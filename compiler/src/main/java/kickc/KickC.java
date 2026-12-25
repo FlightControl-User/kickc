@@ -201,6 +201,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-p", "-t", "-target", "-platform"}, description = "The target platform. Default is C64 with BASIC upstart. See #pragma target")
    private String targetPlatform = TargetPlatform.DEFAULT_NAME;
 
+   @CommandLine.Option(names = {"-override-target"}, description = "Keep the platform selected with -p even when the source specifies #pragma target.")
+   private boolean overrideTarget;
+
    @CommandLine.Option(names = {"-cpu"}, description = "The target CPU. Default is 6502 with illegal opcodes. See #pragma cpu")
    private String cpu = null;
 
@@ -288,6 +291,7 @@ public class KickC implements Callable<Integer> {
       try {
          final TargetPlatform platform = CParser.loadPlatformFile(targetPlatform, currentPath, program.getTargetPlatformPaths());
          program.setTargetPlatform(platform);
+         program.setIgnoreTargetPragmas(overrideTarget);
          program.getOutputFileManager().setBinaryExtension(platform.getOutFileExtension());
       } catch(CompileError e) {
          // Print the error and exit with compile error
@@ -547,32 +551,13 @@ public class KickC implements Callable<Integer> {
 
          // Execute the binary file if instructed
          if (emulator != null) {
-            List<String> emulatorCommand = new ArrayList<>();
-            emulatorCommand.addAll(Arrays.asList(emulator.split(" ")));
-
-            // Find commandline options for the emulator
-            if (emulator.equals("C64Debugger")) {
-               Path viceSymbolsPath = program.getOutputFileManager().getOutputFile("vs");
-               emulatorCommand.add("-symbol");
-               emulatorCommand.add(viceSymbolsPath.toString());
-               emulatorCommand.add("-autojmp");
-               emulatorCommand.add("-prg");
-            }
-            // The program names used by VICE emulators
-            List<String> viceEmus = Arrays.asList("x64", "x64sc", "x128", "x64dtv", "xcbm2", "xcbm5x0", "xpet", "xplus4", "xscpu64", "xvic");
-            if (viceEmus.contains(emulatorCommand.get(0))) {
-               Path viceSymbolsPath = program.getOutputFileManager().getOutputFile("vs");
-               emulatorCommand.add("-moncommands");
-               emulatorCommand.add(viceSymbolsPath.toAbsolutePath().toString());
-            }
-            emulatorCommand.add(outputBinaryFilePath.toAbsolutePath().toString());
             System.out.println("Executing " + outputBinaryFilePath + " using " + emulator);
-            if (verbose) {
-               System.out.println("Executing command:  " + String.join(" ", emulatorCommand));
-            }
             try {
-               ProcessBuilder processBuilder = new ProcessBuilder();
-               processBuilder.command(emulatorCommand);
+               List<String> emulatorCommand = Emulator.command(emulator, outputBinaryFilePath,
+                     program.getOutputFileManager().getOutputFile("vs"), program.getTargetCpu());
+               if (verbose)
+                  System.out.println("Executing command:  " + String.join(" ", emulatorCommand));
+               ProcessBuilder processBuilder = new ProcessBuilder(emulatorCommand);
                processBuilder.inheritIO();
                Process process = processBuilder.start();
                process.waitFor();

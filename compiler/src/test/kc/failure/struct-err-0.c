@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Undeclared struct
 
 void main() {

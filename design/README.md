@@ -1,3 +1,32 @@
+# KickC compiler design
+
+Open [the compiler guide](index.html) directly in a browser. The guide works offline.
+Start with [the build](driver.html), follow [Pass 0](pass0.html), [Pass 1](pass1.html),
+[Pass 2](pass2.html), [Pass 3](pass3.html), [Pass 4](pass4.html) and [Pass 5](pass5.html),
+then inspect [the linker](link.html). The [ICL reference](icl.html) and
+[loop walkthrough](trace.html) connect the graph to emitted code.
+The [source map](reference.html) lists every Java file in the passes package.
+
+## Editing the compiler guide
+
+The chapters in [author](author/) contain an overview and ordered chapter tuples.
+Use headings, paragraphs, single-line list items, tables, fenced code, inline code,
+bold text and relative links. Write `[[ClassName]]` to link a compiler or test class.
+Links resolve relative to the generated HTML under `design/`. Edit the layout in
+[generate.py](generate.py), [compiler.css](compiler.css) and [compiler.js](compiler.js).
+From the repository root, use Python 3.10 or later with its standard library.
+
+```sh
+python design/generate.py
+python design/generate.py --check
+```
+
+Commit the generated pages and `topics.js` with the sources. The check verifies
+generated content, local link targets and anchors within the compiler guide. The
+pass tables track direct constructor sites in `Compiler.java`. They cannot infer
+run-time order, option guards or indirect calls. Review the prose when these change.
+The existing fragment guide has its own Java generator and live solver below.
+
 # Fragment generator design guide
 
 Open [fragment-generator.html](fragment-generator.html) in a browser. The guide works offline.

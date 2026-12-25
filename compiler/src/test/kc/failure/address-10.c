@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that a local array with a fixed location results in an error
 
 int * const SCREEN = (char*)0x0400;

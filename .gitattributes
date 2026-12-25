@@ -2,5 +2,5 @@
 *.sh text eol=lf
 
 # Preserve the original line endings of these compiler inputs.
-compiler/src/test/kc/issue-594-case.c -text
-compiler/src/test/kc/scan-desire-problem.c -text
+compiler/src/test/kc/compiler/types/issue-594-case.c -text
+compiler/src/test/kc/compiler/graphics/scan-desire-problem.c -text

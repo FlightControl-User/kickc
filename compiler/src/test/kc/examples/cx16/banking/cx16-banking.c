@@ -9,7 +9,7 @@
  * 
  */
 
-// The linker specification of the different segments.
+// Commander X16 banks RAM at $A000-$BFFF and ROM at $C000-$FFFF.
 #pragma target(cx16)
 #pragma link("cx16-banking.ld")
 #pragma var_model(mem)
@@ -18,11 +18,6 @@
 #include <cbm.h>
 #include <conio.h>
 #include <printf.h>
-
-// The target computer platform is the Commander X16,
-// which implements banking in ram between 0xA0000 and 0xBFFF,
-// and in ram between 0xC000 and 0xFFFF.
-#pragma target(cx16)
 
 // Functional code
 

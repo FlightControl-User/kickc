@@ -91,19 +91,13 @@ public sealed interface Addr
     // -------------------------------------------------------------------------
 
     /**
-     * A scratch ZP slot resolved at lowering time via {@link ScratchLayout}.
-     * <p>
-     * Carries an abstract {@link ScratchSlot} handle vended during edge generation.
-     * The concrete ZP address is NOT known at this point — it is assigned by
-     * {@link ScratchLayout} after the A* solver selects the optimal path.
-     * <p>
-     * {@link CpuTarget#lower} resolves this to the equivalent of a concrete ZP indirect operand
-     * with the actual address: {@code layout.addressOf(slot)}.
+     * A scratch slot. Lowering assigns a placeholder via {@link ScratchLayout}.
+     * The instance binds that placeholder to a zero-page symbol at placement.
      */
     record ZpScratch(ScratchSlot slot) implements Addr {}
 
     /**
-     * A scratch ZP slot with a byte offset, resolved at lowering time.
+     * A scratch ZP slot with a byte offset within the same allocation.
      * <p>
      * Used to address non-zero bytes within a multi-byte scratch region,
      * e.g. the high byte ({@code offset=1}) of a 2-byte pointer slot.
@@ -112,8 +106,7 @@ public sealed interface Addr
     record ZpScratchOff(ScratchSlot slot, int offset) implements Addr {}
 
     /**
-     * Scratch ZP slot indirect post-indexed — emits <code>($addr),reg</code>
-     * where {@code $addr} is resolved from the slot at lowering time.
+     * Scratch ZP slot with indirect post-indexed addressing, e.g. {@code ({s1}),y}.
      * <p>
      * Used together with {@link ZpScratch} for the {@code (zp),y} deref idiom after
      * a pointer has been copied into the scratch slot.

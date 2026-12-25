@@ -30,12 +30,20 @@ final class MemoryMapPanel extends JPanel {
    private final IntConsumer jump;
    private DebugBackend.Stop state;
    private int hover = -1;
+   private Font address, axis;
+   private int gridTop, baseline;
 
    MemoryMapPanel(IntConsumer jump) {
       this.jump = jump;
       setBackground(BG);
       setPreferredSize(new Dimension(520, 280));
       setMinimumSize(new Dimension(220, 145));
+      onChange(this, () -> {
+         address = MONO.deriveFont(Font.BOLD, MONO.getSize2D() - 1);
+         axis = MONO.deriveFont(Math.max(9, MONO.getSize2D() - 3));
+         baseline = 5 + Math.max(getFontMetrics(address).getAscent(), getFontMetrics(FONT).getAscent());
+         gridTop = Math.max(43, baseline + getFontMetrics(address).getDescent() + getFontMetrics(axis).getHeight() + 5);
+      });
       setToolTipText("Select a page to inspect its bytes");
       MouseAdapter mouse = new MouseAdapter() {
          @Override public void mouseMoved(MouseEvent e) { highlight(pageAt(e)); }
@@ -100,9 +108,9 @@ final class MemoryMapPanel extends JPanel {
             + changed[page] + " changed   ·   Click to inspect";
    }
 
-   private Rectangle grid() {
-      int legend = getWidth() < 360 ? 94 : 122;
-      return new Rectangle(24, 43, getWidth() - legend - 24, getHeight() - 51);
+   Rectangle grid() {
+      int legend = (getWidth() < 360 ? 94 : 122) + 5 * Math.max(0, FONT.getSize() - 13);
+      return new Rectangle(24, gridTop, getWidth() - legend - 24, getHeight() - gridTop - 8);
    }
 
    private int pageAt(MouseEvent e) {
@@ -124,26 +132,33 @@ final class MemoryMapPanel extends JPanel {
       g.setColor(DIM);
       g.setFont(FONT);
       if(state == null) {
-         g.drawString("Open a program to inspect memory", 12, 21);
+         g.drawString("Open a program to inspect memory", 12, baseline);
          g.dispose();
          return;
       }
       int pcPage = state.pc() >>> 8;
       int active = hover < 0 ? pcPage : hover;
-      g.setFont(MONO.deriveFont(Font.BOLD, 13f));
+      g.setFont(address);
       g.setColor(TEXT);
-      g.drawString(range(active), 10, 19);
-      g.setFont(FONT.deriveFont(12f));
+      g.drawString(range(active), 10, baseline);
+      int start = 25 + g.getFontMetrics().stringWidth(range(active));
+      g.setFont(FONT);
       g.setColor(DIM);
       String detail = description(active);
-      if(getWidth() >= 380) detail += "    ·    " + nonzero[active] + " nonzero    ·    " + changed[active] + " changed";
-      g.drawString(detail, 119, 19);
+      String counts = detail + "    ·    " + nonzero[active] + " nonzero    ·    " + changed[active] + " changed";
+      if(start + g.getFontMetrics().stringWidth(counts) < getWidth()) detail = counts;
+      if(start + g.getFontMetrics().stringWidth(detail) < getWidth()) g.drawString(detail, start, baseline);
 
-      g.setFont(MONO.deriveFont(11f));
+      g.setFont(axis);
+      int width = g.getFontMetrics().charWidth('0'), height = g.getFontMetrics().getHeight();
+      int offset = (g.getFontMetrics().getAscent() - g.getFontMetrics().getDescent()) / 2;
+      int columns = Math.ceilDiv(16 * (width + 2), r.width), rows = Math.ceilDiv(16 * height, r.height);
       for(int n = 0; n < 16; n++) {
          String digit = "0123456789ABCDEF".substring(n, n + 1);
-         if(r.width >= 160 || n % 2 == 0) g.drawString(digit, r.x + r.width * (2 * n + 1) / 32 - 3, r.y - 5);
-         if(r.height >= 184 || n % 2 == 0) g.drawString(digit, 9, r.y + r.height * (2 * n + 1) / 32 + 3);
+         if(n % columns == 0)
+            g.drawString(digit, r.x + r.width * (2 * n + 1) / 32 - width / 2, r.y - 5);
+         if(n % rows == 0)
+            g.drawString(digit, 12 - width / 2, r.y + r.height * (2 * n + 1) / 32 + offset);
       }
       int gap = Math.min(r.width, r.height) >= 160 ? 3 : 2;
       for(int page = 0; page < 256; page++) {
@@ -179,20 +194,21 @@ final class MemoryMapPanel extends JPanel {
    }
 
    private void legend(Graphics2D g, int x) {
-      int step = Math.min(24, (getHeight() - 30) / 9);
-      int y = 31 + step / 2;
-      g.setFont(FONT.deriveFont(getWidth() < 360 ? 11f : 12f));
+      int step = Math.min(30, (getHeight() - baseline - 10) / 9);
+      int y = baseline + 10 + step / 2;
+      g.setFont(FONT.deriveFont(Math.max(9f, Math.min(FONT.getSize2D() - 1, step * 0.75f))));
+      int offset = (g.getFontMetrics().getAscent() - g.getFontMetrics().getDescent()) / 2;
       for(Region region : Region.values()) {
          g.setColor(region.color);
          g.fillRoundRect(x, y - 5, 10, 10, 3, 3);
          g.setColor(DIM);
-         g.drawString(region.title, x + 17, y + 4);
+         g.drawString(region.title, x + 17, y + offset);
          y += step;
       }
       g.setColor(RED);
       g.fillRect(x, y, 10, 2);
-      g.drawString("Changed", x + 17, y + 4);
+      g.drawString("Changed", x + 17, y + offset);
       dot(g, x + 5, y + step);
-      g.drawString("PC $%04X".formatted(state.pc()), x + 17, y + step + 4);
+      g.drawString("PC $%04X".formatted(state.pc()), x + 17, y + step + offset);
    }
 }

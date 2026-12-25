@@ -6,6 +6,7 @@ import kickc.Make;
 import kickc.SourceLoader;
 import kickc.model.TargetPlatform;
 import kickc.parser.CTargetPlatformParser;
+import kickc.runtime.RuntimeCpu;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -191,6 +192,7 @@ public abstract class TestLinker extends TestRuntimeAll {
                 mainSource,
                 baseFileName,
                 prgFile,
+                RuntimeCpu.parse(buildResult.program().getTargetCpu().getName()),
                 compileMillis,
                 compileZpMaxRegister,
                 compileZpBytes,

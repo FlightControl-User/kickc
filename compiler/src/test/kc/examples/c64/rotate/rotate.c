@@ -1,3 +1,4 @@
+#pragma target(c64)
 // 2D rotattion of 8 sprites 
 
 #include <c64.h>

@@ -1,3 +1,4 @@
+#pragma target(c64)
 #include "deploy_model.h"
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
 #pragma calling(__phicall)

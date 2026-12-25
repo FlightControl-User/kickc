@@ -16,10 +16,14 @@ public final class DebugSession {
 
    private final DebugTarget target;
    private final DebugMap map;
-   private final ArrayDeque<Integer> callers = new ArrayDeque<>();
-   // Reuse the oldest machine checkpoint, including any video and peripheral state.
-   private static final int BLOCKS = 16, BLOCK_SIZE = 256;
+   private record Frame(int pc, int slot) {}
+   private final ArrayDeque<Frame> callers = new ArrayDeque<>();
+   // A full board checkpoint can include several framebuffers. Keep the same instruction
+   // window with fewer copies, allowing extra short blocks at external input boundaries.
+   private static final int HISTORY_LIMIT = 4096, BLOCK_SIZE = 1024, MAX_BLOCKS = 16;
    private final ArrayDeque<Block> history = new ArrayDeque<>();
+   private Block spare;
+   private int retained;
    private boolean checkpointPending;
    private long sequence;
    private String haltReason;
@@ -38,7 +42,7 @@ public final class DebugSession {
 
    /** Call site addresses, innermost first. */
    public List<Integer> callStack() {
-      return List.copyOf(callers);
+      return callers.stream().map(Frame::pc).toList();
    }
 
    public boolean halted() {
@@ -54,6 +58,8 @@ public final class DebugSession {
       if(!history.isEmpty()) {
          Block initial = history.pop();
          history.clear();
+         spare = null;
+         retained = 0;
          initial.start(target, List.of());
          history.push(initial);
       }
@@ -61,16 +67,16 @@ public final class DebugSession {
 
    /** Immutable history, newest first. Identifiers remain unique across forks and restarts. */
    public List<DebugBackend.Trace> history() {
-      List<DebugBackend.Trace> result = new ArrayList<>(history.size() * BLOCK_SIZE);
+      List<DebugBackend.Trace> result = new ArrayList<>(retained);
       for(Block block : history) {
          block.describe();
-         for(int i = block.size - 1; i >= 0; i--) result.add(block.traces[i]);
+         for(int i = block.size - 1; i >= block.first; i--) result.add(block.traces[i]);
       }
       return List.copyOf(result);
    }
 
    public boolean canRewind() {
-      return !history.isEmpty() && history.peek().size != 0;
+      return retained != 0;
    }
 
    /** Return independent pre-instruction state, or null for a discarded entry. */
@@ -93,11 +99,13 @@ public final class DebugSession {
          target.restore(block.checkpoint);
          callers.clear();
          callers.addAll(block.callers);
-         for(int i = 0; i < index; i++) track(block.pcs[i], target.step().flow());
+         for(int i = 0; i < index; i++) step(block.pcs[i]);
          while(history.peek() != block) history.pop();
          block.size = index;
          checkpointPending = index == 0 && history.size() > 1;
          if(checkpointPending) history.pop();
+         retained = 0;
+         for(Block remaining : history) retained += remaining.size - remaining.first;
          haltReason = null;
          // We are already paused before this instruction. Continue should execute it once.
          lastBreakpoint = target.pc();
@@ -118,7 +126,7 @@ public final class DebugSession {
       int depth = halted() ? Integer.MAX_VALUE : callers.size();
       BitSet visited = new BitSet();
       for(Block block : history) {
-         for(int i = block.size - 1; i >= 0; i--) {
+         for(int i = block.size - 1; i >= block.first; i--) {
             int previousDepth = Byte.toUnsignedInt(block.depths[i]);
             if(previousDepth > depth) continue;
             int pc = block.pcs[i];
@@ -143,15 +151,20 @@ public final class DebugSession {
    private void record(int pc) {
       Block block = history.peek();
       if(block == null) return;
-      if(checkpointPending && block.size == 0) {
-         block.start(target, callStack());
+      if(checkpointPending && block.size == block.first) {
+         block.start(target, List.copyOf(callers));
       } else if(checkpointPending || block.size == BLOCK_SIZE) {
-         if(history.size() == BLOCKS) {
-            block = history.removeLast();
-            block.start(target, callStack());
-         } else {
+         if(history.size() == MAX_BLOCKS) {
+            spare = history.removeLast();
+            retained -= spare.size - spare.first;
+         }
+         if(spare == null) {
             block = new Block(target.fork());
-            block.callers = callStack();
+            block.callers = List.copyOf(callers);
+         } else {
+            block = spare;
+            spare = null;
+            block.start(target, List.copyOf(callers));
          }
          history.push(block);
       }
@@ -161,39 +174,45 @@ public final class DebugSession {
       block.ids[i] = ++sequence;
       block.depths[i] = (byte) callers.size();
       block.traces[i] = null;
+      if(++retained > HISTORY_LIMIT) {
+         // The expired prefix is still needed to replay from the block's checkpoint.
+         Block oldest = history.getLast();
+         if(++oldest.first == oldest.size) spare = history.removeLast();
+         retained--;
+      }
    }
 
    /** Capture once per block. Compute register and RAM changes only for displayed history. */
    private static final class Block {
       private static final HexFormat HEX = HexFormat.of().withUpperCase();
       final DebugTarget checkpoint;
-      List<Integer> callers = List.of();
+      List<Frame> callers = List.of();
       final long[] ids = new long[BLOCK_SIZE];
       final int[] pcs = new int[BLOCK_SIZE];
       final byte[] depths = new byte[BLOCK_SIZE];
       final DebugBackend.Trace[] traces = new DebugBackend.Trace[BLOCK_SIZE];
-      int size;
+      int first, size;
 
       Block(DebugTarget checkpoint) {
          this.checkpoint = checkpoint;
       }
 
-      void start(DebugTarget target, List<Integer> callers) {
+      void start(DebugTarget target, List<Frame> callers) {
          checkpoint.restore(target);
          this.callers = callers;
-         size = 0;
+         first = size = 0;
       }
 
       int indexOf(long id) {
-         return Arrays.binarySearch(ids, 0, size, id);
+         return Arrays.binarySearch(ids, first, size, id);
       }
 
       void describe() {
-         if(size == 0 || traces[size - 1] != null) return;
+         if(size == first || traces[size - 1] != null) return;
          DebugTarget replay = checkpoint.fork();
          byte[] ram = null;
          for(int i = 0; i < size; i++) {
-            if(traces[i] != null) {
+            if(i < first || traces[i] != null) {
                replay.step();
                continue;
             }
@@ -209,15 +228,18 @@ public final class DebugSession {
       }
 
       private static String changes(DebugTarget replay, byte[] ram) {
-         int a = replay.a(), x = replay.x(), y = replay.y(), sp = replay.sp(), flags = replay.flags();
+         var before = replay.processor().registers(replay);
          long start = replay.cycles();
          replay.step();
          StringBuilder text = new StringBuilder();
-         if(a != replay.a()) append(text, "A", replay.a());
-         if(x != replay.x()) append(text, "X", replay.x());
-         if(y != replay.y()) append(text, "Y", replay.y());
-         if(sp != replay.sp()) append(text, "SP", replay.sp());
-         if(flags != replay.flags()) append(text, "P", replay.flags());
+         var after = replay.processor().registers(replay);
+         for(int i = 0; i < after.size(); i++) {
+            var reg = after.get(i);
+            // A bus handoff can change both the register layout and the meaning of PC.
+            if(i >= before.size() || !before.get(i).name().equals(reg.name())
+                  || (!reg.name().equals("PC") && before.get(i).value() != reg.value()))
+               append(text, reg.name(), reg.value(), reg.word());
+         }
          byte[] now = replay.historyMemory();
          // Keep one rolling image. This also captures implicit stack writes and
          // self-modifying instructions without duplicating addressing-mode logic.
@@ -226,28 +248,46 @@ public final class DebugSession {
             int diff = Arrays.mismatch(ram, pos, ram.length, now, pos, now.length);
             if(diff < 0) break;
             pos += diff;
-            append(text, "$" + HEX.toHexDigits((short) pos), now[pos]);
+            append(text, replay.historyAddress(pos), now[pos], false);
             ram[pos] = now[pos];
             pos++;
          }
          return text.isEmpty() ? "+" + (replay.cycles() - start) + " cycles" : text.toString();
       }
 
-      private static void append(StringBuilder text, String name, int value) {
+      private static void append(StringBuilder text, String name, int value, boolean word) {
          if(!text.isEmpty()) text.append("  ");
-         text.append(name).append("=$").append(HEX.toHexDigits((byte) value));
+         text.append(name).append("=$").append(HEX.toHexDigits(value, word ? 4 : 2));
       }
    }
 
-   private void track(int pc, DebugTarget.Flow flow) {
-      switch(flow) {
+   private DebugTarget.Step step(int pc) {
+      int previousSlot = target.returnSlot();
+      var step = target.step();
+      switch(step.flow()) {
          case CALL -> {
-            // The 6502's 256-byte stack can hold at most 128 return addresses.
+            int slot = target.returnSlot();
+            if(slot >= 0) unwind(slot); // Reusing a return slot supersedes its earlier frame.
+            // Bound the tracked depth even for unbalanced or recursive machine code.
             if(callers.size() == 128) callers.removeLast();
-            callers.push(pc);
+            callers.push(new Frame(pc, slot));
          }
-         case RETURN -> callers.poll();
+         case RETURN -> {
+            if(previousSlot >= 0) unwind(previousSlot);
+            else if(!callers.isEmpty() && callers.peek().slot < 0) callers.pop();
+         }
          case NORMAL -> { }
+      }
+      return step;
+   }
+
+   /** Firmware may switch stacks, pop inline data or use PUSH/RET as an indirect jump.
+    * A return to a known slot also retires any abandoned inner frames. */
+   private void unwind(int slot) {
+      for(var frame : callers) {
+         if(frame.slot != slot) continue;
+         while(callers.pop() != frame) { }
+         return;
       }
    }
 
@@ -277,12 +317,11 @@ public final class DebugSession {
          record(pc);
          DebugTarget.Step step;
          try {
-            step = target.step();
+            step = step(pc);
          } catch(RuntimeException e) {
             haltReason = "Runtime error at $%04X — %s".formatted(pc, e.getMessage());
             return haltReason;
          }
-         track(pc, step.flow());
          if(step.stopReason() != null) {
             haltReason = step.stopReason();
             return haltReason;

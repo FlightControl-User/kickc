@@ -226,7 +226,7 @@ public class TestPrograms {
         if (fileNames != null && !fileNames.isEmpty()) {
             Path input = fileNames.get(0);
             Path displayPath = input;
-            // Runtime tests pass paths like rt/foo.c; resolve them to src/test/kc/rt/foo.c for clickable output.
+            // Resolve test-relative sources before creating clickable links.
             if (input != null && !input.isAbsolute() && !Files.exists(input)) {
                 Path candidate = Paths.get(testPath).resolve(input).normalize();
                 if (Files.exists(candidate)) {
@@ -415,10 +415,6 @@ public class TestPrograms {
             configureCompileLogFromSystemProperties(compileLog);
         }
         compiler.setLog(compileLog);
-        // A missing fragment in warning mode leaves a non-fatal assembler
-        // assertion in the binary's source. RT programs must be complete.
-        boolean runtimeSource = fileNames.get(0).toString().replace('\\', '/').startsWith(RuntimeProgramCases.DIRECTORY);
-        compiler.setWarnFragmentMissing(!runtimeSource);
         compiler.setAsmFragmentBaseFolder(new File("src/main/fragment/").toPath());
         program.addIncludePath(testPath);
         program.addIncludePath(stdIncludePath);
@@ -433,13 +429,23 @@ public class TestPrograms {
         }
         program.initAsmFragmentMasterSynthesizer();
 
+        Path entry = fileNames.getFirst();
         TargetPlatform targetPlatform;
         if (overridePlatform != null) {
+            // Multi-target tests intentionally compile the same entry for several machines.
             targetPlatform = overridePlatform;
+            program.setIgnoreTargetPragmas(true);
         } else {
-            final File platformFile = SourceLoader.loadFile(TargetPlatform.DEFAULT_NAME + "." + CTargetPlatformParser.FILE_EXTENSION, fileNames.get(0), program.getTargetPlatformPaths());
-            targetPlatform = CTargetPlatformParser.parseTargetPlatformFile(TargetPlatform.DEFAULT_NAME, platformFile, fileNames.get(0), program.getTargetPlatformPaths());
+            String name = TargetPlatform.DEFAULT_NAME;
+            if (entry.startsWith(CompilerTestSources.DIRECTORY)) {
+                name = CompilerTestSources.target(Path.of(testPath).resolve(entry));
+                assertNotNull(name, "Missing #pragma target in " + entry);
+            }
+            final File platformFile = SourceLoader.loadFile(name + "." + CTargetPlatformParser.FILE_EXTENSION, entry, program.getTargetPlatformPaths());
+            targetPlatform = CTargetPlatformParser.parseTargetPlatformFile(name, platformFile, entry, program.getTargetPlatformPaths());
         }
+        // Missing fragments must fail a runtime build even when the assembler could continue.
+        compiler.setWarnFragmentMissing(!CompilerTestSources.isRuntime(targetPlatform.getName()));
         program.setTargetPlatform(targetPlatform);
         program.addReservedZps(program.getTargetPlatform().getReservedZps());
         program.getOutputFileManager().setBinaryExtension(program.getTargetPlatform().getOutFileExtension());
@@ -495,7 +501,10 @@ public class TestPrograms {
         }
 
         if (!skipAsmLogComparison) {
-            compareSnapshots(baseFileName, program);
+            // The original compiler snapshots use flat names, independent of the source category.
+            String reference = entry.startsWith(CompilerTestSources.DIRECTORY)
+                    ? Path.of(baseFileName).getFileName().toString() : baseFileName;
+            compareSnapshots(reference, program);
         }
     }
 

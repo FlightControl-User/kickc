@@ -15,6 +15,13 @@
     <dependencies>
         <dependency>
             <groupId>kickc</groupId>
+            <artifactId>KickC-IC-Stock</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>kickc</groupId>
             <artifactId>KickC-IQ-Core</artifactId>
             <version>${project.version}</version>
         </dependency>
@@ -33,6 +40,15 @@
 
     <build>
         <plugins>
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>install-ics</id>
+                        <phase>package</phase>
+                    </execution>
+                </executions>
+            </plugin>
             <!-- KickC reads its platform definitions, headers and libraries from disk. -->
             <plugin>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -70,6 +86,9 @@
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <manifestEntries>
+                                        <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
+                                    </manifestEntries>
                                     <mainClass>kickc.ide.KickCIQ</mainClass>
                                 </transformer>
                             </transformers>

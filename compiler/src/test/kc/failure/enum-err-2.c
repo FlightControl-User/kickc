@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject an enum value initialized from a variable instead of a constant.
 
 byte val;

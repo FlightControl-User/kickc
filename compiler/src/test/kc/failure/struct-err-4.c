@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Access to non-existing member
 
 struct Point {

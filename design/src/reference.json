@@ -136,9 +136,9 @@
     "ZpInd": ["<code>ZpInd(\"z1\")</code> → <code>lda ({z1})</code>","On WDC 65C02 this reads through the pointer without an index. The earlier MOS 6502 can use the Y form with Y set to zero."]
   },
   "address.scratch": {
-    "ZpScratch": ["<code>ZpScratch(p)</code> → <code>sta $fe</code>","Save the pointer's low byte at the start of the slot."],
-    "ZpScratchOff": ["<code>ZpScratchOff(p, 1)</code> → <code>sta $ff</code>","Save the high byte in the same slot. <code>ScratchLayout.addressOf</code> checks the offset against the allocation size."],
-    "ZpScratchIndIdx": ["<code>ZpScratchIndIdx(p, Y)</code> → <code>lda ($fe),y</code>","Use the stored pointer plus Y as the address of the source byte. A supported Z-indexed operation can use the same slot with Z."]
+    "ZpScratch": ["<code>ZpScratch(p)</code> → <code>sta {s1}</code>","Save the pointer's low byte at the start of the slot, here $24."],
+    "ZpScratchOff": ["<code>ZpScratchOff(p, 1)</code> → <code>sta {s1}+1</code>","Save the high byte at offset 1 in the same slot, here $25."],
+    "ZpScratchIndIdx": ["<code>ZpScratchIndIdx(p, Y)</code> → <code>lda ({s1}),y</code>","Use the stored pointer plus Y as the address of the source byte. A supported Z-indexed operation can use the same slot with Z."]
   },
   "requested": {
     "NON": ["Implied operations such as a transfer or flag change, or <code>Acc</code> for an accumulator operation."],

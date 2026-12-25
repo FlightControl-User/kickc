@@ -1,3 +1,5 @@
+#pragma target(c64)
+
 #include "bacteria-typedefs.h"
 #include <bacteria-survival.i>
 #include <bacteria-environmental.i>

@@ -15,6 +15,20 @@
 
     <modules>
         <module>core</module>
+        <module>diskdrive-common</module>
+        <module>c1541</module>
+        <module>c1571</module>
+        <module>c1581</module>
+        <module>c2031</module>
+        <module>c4040</module>
+        <module>c8050</module>
+        <module>c8250</module>
+        <module>c1001</module>
         <module>c64</module>
+        <module>c128</module>
+        <module>pet</module>
+        <module>plus4</module>
+        <module>vic20</module>
+        <module>cbm2</module>
     </modules>
 </project>

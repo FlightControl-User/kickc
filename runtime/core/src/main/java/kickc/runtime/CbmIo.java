@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static kickc.runtime.InProcess6502Runtime.FLAG_CARRY;
+import static kickc.ic.CpuEngine.FLAG_CARRY;
 
 /** In-memory KERNAL devices. No host files, IEC bus or guest workspace. */
 final class CbmIo {

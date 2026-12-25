@@ -3,6 +3,7 @@ package kickc.asm;
 import kickc.cpu.CpuAddressingMode;
 import kickc.cpu.CpuClobber;
 import kickc.cpu.CpuOpcode;
+import kickc.fragment.synthesis.FragmentScratchAllocation;
 import kickc.model.CompileError;
 import kickc.model.Program;
 import kickc.model.TargetCpu;
@@ -18,6 +19,13 @@ import java.util.concurrent.atomic.AtomicInteger;
  * A 6502 assembler program
  */
 public class AsmProgram {
+
+   /** Allocation trials generate independent programs and must never share scratch state. */
+   private final FragmentScratchAllocation scratch = new FragmentScratchAllocation();
+
+   public FragmentScratchAllocation getScratch() {
+      return scratch;
+   }
 
    /**
     * The target CPU

@@ -1,3 +1,5 @@
+#pragma target(c64)
+
 #include "alphabet.t"
 #include <alphabet-a.i>
 #include <alphabet-b.i>

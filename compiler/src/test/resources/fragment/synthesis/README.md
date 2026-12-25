@@ -41,7 +41,7 @@ java -cp $cp kickc.fragment.synthesis.MissingFragmentAnalysis $summary.FullName 
 
 ## Interpretation
 
-- `SignatureInputs` and `SignatureArithmetic` evaluate typed operands. Compare the destination, control flow, stack balance and relevant memory. The common test excludes scratch bytes $fc through $ff, stack and program memory. The inputs include both carries, page crossings and signed boundaries.
+- `SignatureInputs` and `SignatureArithmetic` evaluate typed operands. Compare the destination, control flow, stack balance and relevant memory. Standalone fixtures explicitly assign test scratch at the top of zero page and exclude that test area, stack and program memory. Compiled programs bind scratch separately at each statement. The inputs include both carries, page crossings and signed boundaries.
 - The wide tests extend each source using its own signedness before arithmetic and apply shifts at destination width. They test aliasing, independent indices, register and memory counts, negative values, nested reads, and stores following counted shifts.
 - `ExtendedFragmentCpu` implements a test-only subset of the additional CPU instructions. Its cycles are static CPU-table estimates. Common cycle totals come from the in-process emulator over successful cases, excluding the terminating BRK. Only compare successful pairs with identical input sets. Check clobbers separately before using a shorter instruction sequence.
 - A comparison win requires an improvement in bytes or cycles with no regression on the other measure. A difference in instruction text alone does not establish a defect. The sample vectors do not establish exhaustive equivalence.
@@ -109,5 +109,5 @@ maximum assembled bytes per case and emulator cycles over the ordinary
 samples. `stress.csv` counts additional executions at shifted, overlapping
 and low addresses, including page crossings. These executions check the
 generated code against the expression evaluator and declared register
-clobbers. They skip possible accesses to reserved scratch bytes and do
+clobbers. They skip possible accesses to the fixture's scratch bytes and do
 not contribute to the cost totals.

@@ -1,3 +1,4 @@
+#pragma target(rt)
 void main() {
     byte b = get();
     byte* screen = (char*)$400;

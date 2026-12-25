@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Reject an interrupt handler with a non-void return type.
 
 byte* SCREEN = (char*)$400;

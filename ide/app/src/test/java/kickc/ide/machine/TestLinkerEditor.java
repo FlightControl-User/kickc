@@ -2,6 +2,7 @@ package kickc.ide.machine;
 
 import kickc.ide.compiler.KickCCompiler;
 import kickc.ide.compiler.MachineFile;
+import kickc.ide.ui.Ui;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -62,6 +63,8 @@ class TestLinkerEditor {
          var files = find(form, JTable.class, "Output files");
          var segments = find(form, JTable.class, "Segments");
          var chooser = find(form, JComboBox.class, "link");
+         assertEquals(Ui.EDITOR, source.getFont());
+         assertEquals(Ui.FONT, segments.getFont());
          chooser.setSelectedItem("nes.ld");
          assertEquals(4, files.getRowCount());
          assertEquals("%O_chr", files.getValueAt(3, 0));

@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Plots a dot character on the screen on a Commodore 64.
 // Uses plot_lib library to draw the characters.
 // Consult the readme.md for details.

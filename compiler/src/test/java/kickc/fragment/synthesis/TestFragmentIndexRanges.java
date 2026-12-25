@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class TestFragmentIndexRanges {
     private static Program compile(Path dir, String file) throws IOException {
-        return FragmentCompilation.compile(dir, Files.readString(Path.of("src/test/kc", file + ".c")));
+        return FragmentCompilation.compile(dir, Files.readString(Path.of("src/test/kc/compiler", file + ".c")));
     }
 
     private static AsmFragmentInstanceSpec indexed(Program program, String operation) {
@@ -46,7 +46,7 @@ class TestFragmentIndexRanges {
 
     @Test
     void topTestNarrowsOnlyTheGuardedOffset(@TempDir Path temp) throws IOException {
-        var program = compile(temp, "inner-index-problem");
+        var program = compile(temp, "arrays/inner-index-problem");
         var spec = indexed(program, "_plus_pwuc2");
         var facts = bound(spec, 8);
         assertEquals(10, facts.symbols().get("c1").extent());
@@ -66,7 +66,7 @@ class TestFragmentIndexRanges {
 
     @Test
     void directCallPhiMustCoverEveryCallerAndReachTheSentinelBeforeWrap(@TempDir Path temp) throws IOException {
-        var program = compile(temp, "signed-indexed-subtract");
+        var program = compile(temp, "arithmetic/signed-indexed-subtract");
         var spec = indexed(program, "_minus_");
         assertEquals(18, bound(spec, 16).symbols().get("c1").extent());
         var phis = program.getGraph().getAllStatements().stream().filter(StatementPhiBlock.class::isInstance)
@@ -89,7 +89,8 @@ class TestFragmentIndexRanges {
 
     @Test
     void clampedArgumentMustBeBoundedOnEveryCallAndOnlyOnTheTestedEdge(@TempDir Path temp) throws IOException {
-        var program = FragmentCompilation.compile(temp, Path.of("src/test/kc/rt/algorithms/eightqueens.c"), "rt", false);
+        // Only the C64 console clamps the BASIC cursor line before calling gotoxy().
+        var program = FragmentCompilation.compile(temp, Path.of("src/test/kc/compiler/algorithms/eightqueens.c"), "c64", false);
         var statements = program.getGraph().getAllStatements();
         var lineTest = statements.stream().filter(StatementConditionalJump.class::isInstance)
                 .map(StatementConditionalJump.class::cast)

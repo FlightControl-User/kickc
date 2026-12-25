@@ -2,11 +2,13 @@ package kickc.test;
 
 import kickc.FileNameUtils;
 import kickc.MetricsFile;
+import kickc.runtime.RuntimeCpu;
 import kickc.runtime.RuntimeTestResult;
 import kickc.runtime.RuntimeMemoryMonitor;
 import kickc.runtime.PrgLoader;
 import kickc.runtime.RuntimeTestResult.Observation;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
@@ -62,6 +64,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
             String cFile,
             String baseFileName,
             java.io.File prgFile,
+            RuntimeCpu cpu,
             long compileMillis,
             Integer compileZpMaxRegister,
             Integer compileZpRootBytes,
@@ -188,7 +191,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
 
     /**
      * Normalize a runtime source-relative path and keep source subfolders in artifacts/ref lookups.
-     * Runtime tests are rooted in rt/, so flat names are mapped to rt/<name>.
+     * Flat names are relative to the compiler test directory.
      */
     private static String normalizeRuntimeRelativePath(String fileName) {
         String normalized = fileName.replace('\\', '/');
@@ -199,7 +202,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
             normalized = normalized.substring(1);
         }
         if (!normalized.isEmpty() && normalized.indexOf('/') < 0) {
-            normalized = "rt/" + normalized;
+            normalized = CompilerTestSources.DIRECTORY + normalized;
         }
         return normalized;
     }
@@ -229,8 +232,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
      * Fluent options object for a {@link #compileAndRuntime(String, RuntimeOptions)} run.
      * All setter methods return {@code this} so calls can be chained:
      * <pre>
-     *   compileAndRuntime("myprog.c", new RuntimeOptions()
-     *       .illegalOpcodes()
+     *   compileAndRuntime("compiler/screen/myprog.c", new RuntimeOptions()
      *       .clockSpeedKhz(985)
      *       .addRegion(0x0400, 0x07FF, "Screen RAM"));
      * </pre>
@@ -260,8 +262,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
         private final ArrayList<MemoryRegion> extraRegions = new ArrayList<>();
 
         /**
-         * Allow undocumented / illegal NMOS 6502 opcodes.
-         * Equivalent to targeting {@code MOS6502X} / {@code rtx.tgt}.
+         * Use RTX for multi-file linker tests. Single-source programs select RTX with #pragma target(rtx).
          */
         public RuntimeOptions illegalOpcodes() {
             this.illegalOpcodes = true;
@@ -269,7 +270,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
         }
 
         /**
-         * Set whether illegal opcodes are allowed.
+         * Set whether illegal opcodes are allowed in multi-file linker tests.
          *
          * @param value {@code true} → MOS6502X (rtx.tgt); {@code false} → MOS6502 (rt.tgt)
          */
@@ -389,17 +390,16 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
 
     // ── Core runtime helpers ──────────────────────────────────────────────────
 
-    /** Compile and run with all default options (official opcodes, unlimited speed, no extra regions). */
+    /** Compile for the declared machine and run at full speed without extra memory regions. */
     protected void compileAndRuntime(String cFile) throws Exception {
         compileAndRuntime(cFile, new RuntimeOptions());
     }
 
     /**
-     * Compile and run the given .c file in the in-process 6502 emulator.
+     * Compile and run the given .c file on its selected RT CPU.
      *
-     * <p>All behaviour is controlled through {@code options}:
+     * <p>The source must select RT or RTX. Execution options include:
      * <ul>
-     *   <li>{@link RuntimeOptions#illegalOpcodes()} — target MOS6502X (rtx.tgt)</li>
      *   <li>{@link RuntimeOptions#clockSpeedKhz(int)} — throttle to a specific KHz</li>
      *   <li>{@link RuntimeOptions#addRegion(int, int, String)} — extra memory regions in the state dump</li>
      * </ul>
@@ -447,20 +447,14 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
     }
 
     protected CompiledRuntimeProgram compileRuntimeProgram(String cFile, RuntimeOptions options) throws Exception {
-        String platformName = options.isIllegalOpcodes() ? "rtx" : "rt";
-        String platformFile = platformName + ".tgt";
-
-        // Compile with the chosen platform
-        ArrayList<java.nio.file.Path> makeFiles = new ArrayList<>();
-        makeFiles.add(java.nio.file.Paths.get(cFile));
-        java.io.File tgtFile = kickc.SourceLoader.loadFile(
-                platformFile, makeFiles.get(0), List.of("src/main/kc/target"));
-        kickc.model.TargetPlatform rtPlatform =
-                kickc.parser.CTargetPlatformParser.parseTargetPlatformFile(
-                        platformName, tgtFile, makeFiles.get(0), List.of("src/main/kc/target"));
+        var makeFiles = new ArrayList<>(List.of(Path.of(cFile)));
         long compileStartNs = System.nanoTime();
-        testFile(null, makeFiles, Map.of("__KICKC__", "1"), null, null, true, rtPlatform);
+        testFile(null, makeFiles, Map.of("__KICKC__", "1"), null, null, true);
         long compileMillis = (System.nanoTime() - compileStartNs) / 1_000_000L;
+        var program = getLastBuildResult().program();
+        String target = program.getTargetPlatform().getName();
+        if (!CompilerTestSources.isRuntime(target))
+            throw new IllegalArgumentException("Runtime fixture " + cFile + " targets " + target + ", expected rt or rtx");
 
         String baseFileName = cFile.substring(0, cFile.lastIndexOf('.'));
         ZpUsageMetrics zp = getLastCompiledSourceZpMetrics(cFile);
@@ -474,6 +468,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
                 cFile,
                 baseFileName,
                 prgFile,
+                RuntimeCpu.parse(program.getTargetCpu().getName()),
                 compileMillis,
                 compileZpMetrics.maxRegister(),
                 compileZpMetrics.rootBytes(),
@@ -512,9 +507,9 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
                 else monitor.protectCode(range.start(), size);
             }
         }
+        // Linked zero page includes all emitted fragment scratch allocations.
         for (int address : zeroPage)
             monitor.allow(address, 1);
-        monitor.allowFragmentScratch();
         fixture.configure(monitor, result);
         return monitor;
     }
@@ -534,7 +529,7 @@ public abstract class TestRuntimeBase extends TestPrograms implements RuntimeTes
         // Load .prg into emulator memory and run
         byte[] prg = java.nio.file.Files.readAllBytes(prgFile.toPath());
         kickc.runtime.InProcess6502Runtime runtime =
-                new kickc.runtime.InProcess6502Runtime();
+                new kickc.runtime.InProcess6502Runtime(compiled.cpu());
         kickc.runtime.PrgLoader.LoadedPrg loadedPrg =
                 kickc.runtime.PrgLoader.loadToMemory(prg, runtime.getMemory());
         runtime.resetTo(loadedPrg.startAddress());

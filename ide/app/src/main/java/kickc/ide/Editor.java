@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import static kickc.ide.ui.Ui.*;
 
@@ -32,17 +33,22 @@ final class Editor extends JTextArea {
    private SourceFile file;
    private final Map<Path, Document> index;
    private final Consumer<Editor> changed;
+   private final Function<String, Path> resolveInclude;
+   private final Consumer<Symbol> definition;
    private final UndoManager undo = new UndoManager();
    private final Timer parse;
    private final Assistance assistance;
    private Document snapshot;
    private boolean dirty;
 
-   Editor(SourceFile file, Map<Path, Document> index, Consumer<Editor> changed) {
+   Editor(SourceFile file, Map<Path, Document> index, Consumer<Editor> changed,
+          Function<String, Path> resolveInclude, Consumer<Symbol> definition) {
       super(file.text());
       this.file = file;
       this.index = index;
       this.changed = changed;
+      this.resolveInclude = resolveInclude;
+      this.definition = definition;
       setUI(new BasicTextAreaUI() {
          @Override public View create(Element element) { return new SyntaxView(element); }
       });
@@ -51,7 +57,7 @@ final class Editor extends JTextArea {
       setCaretColor(MINT);
       setSelectionColor(SELECT);
       setSelectedTextColor(TEXT);
-      setFont(MONO);
+      Ui.onChange(this, () -> setFont(EDITOR));
       setTabSize(4);
       setMargin(new Insets(7, 9, 7, 9));
       setCaretPosition(0);
@@ -76,6 +82,19 @@ final class Editor extends JTextArea {
          }
       });
       addCaretListener(e -> assistance.hide());
+      addMouseListener(new MouseAdapter() {
+         @Override public void mousePressed(MouseEvent e) { popup(e); }
+         @Override public void mouseReleased(MouseEvent e) { popup(e); }
+         private void popup(MouseEvent e) {
+            if(!e.isPopupTrigger()) return;
+            int offset = viewToModel2D(e.getPoint());
+            if(offset < 0) return;
+            includeMenu(offset).ifPresent(menu -> {
+               assistance.hide();
+               menu.show(Editor.this, e.getX(), e.getY());
+            });
+         }
+      });
       addFocusListener(new FocusAdapter() {
          @Override public void focusLost(FocusEvent e) { assistance.hide(); }
       });
@@ -149,14 +168,26 @@ final class Editor extends JTextArea {
    Document snapshot() { return snapshot; }
 
    Optional<Symbol> symbol() {
-      return KickCLanguage.info(document(), getCaretPosition(), index.values());
+      return KickCLanguage.info(document(), getCaretPosition(), index.values(), resolveInclude);
+   }
+
+   Optional<JPopupMenu> includeMenu(int offset) {
+      return KickCLanguage.info(document(), offset, index.values(), resolveInclude)
+            .filter(symbol -> symbol.kind() == KickCLanguage.Kind.STRING)
+            .map(symbol -> {
+               JPopupMenu menu = new JPopupMenu();
+               JMenuItem open = menu.add(Ui.action("Open include file", null, () -> definition.accept(symbol)));
+               open.setEnabled(symbol.path() != null);
+               open.setToolTipText(symbol.documentation());
+               return menu;
+            });
    }
 
    @Override public String getToolTipText(MouseEvent event) {
       if(parse.isRunning()) return null;
       int offset = viewToModel2D(event.getPoint());
       if(offset < 0) return null;
-      return KickCLanguage.info(snapshot, offset, index.values()).map(Assistance::description).orElse(null);
+      return KickCLanguage.info(snapshot, offset, index.values(), resolveInclude).map(Assistance::description).orElse(null);
    }
 
    void jump(int line, int column) {
@@ -170,14 +201,14 @@ final class Editor extends JTextArea {
       JScrollPane pane = scroll(this);
       JComponent gutter = new JComponent() {
          @Override public Dimension getPreferredSize() {
-            return new Dimension(20 + getFontMetrics(MONO).charWidth('0') * Math.max(3, Integer.toString(getLineCount()).length()),
+            return new Dimension(20 + getFontMetrics(Editor.this.getFont()).charWidth('0') * Math.max(3, Integer.toString(getLineCount()).length()),
                   Editor.this.getPreferredSize().height);
          }
          @Override protected void paintComponent(Graphics g) {
             Ui.textAntialiasing(g);
             g.setColor(PANEL);
             g.fillRect(0, 0, getWidth(), getHeight());
-            g.setFont(MONO);
+            g.setFont(Editor.this.getFont());
             FontMetrics metrics = g.getFontMetrics();
             Rectangle clip = g.getClipBounds();
             int h = metrics.getHeight(), top = Editor.this.getInsets().top;
@@ -190,6 +221,7 @@ final class Editor extends JTextArea {
          }
       };
       addCaretListener(e -> { gutter.revalidate(); gutter.repaint(); });
+      addPropertyChangeListener("font", e -> { gutter.revalidate(); gutter.repaint(); });
       pane.setRowHeaderView(gutter);
       pane.getViewport().addChangeListener(e -> assistance.hide());
       return pane;
@@ -198,6 +230,11 @@ final class Editor extends JTextArea {
    /** Paint tokens without modifying the document, caret or undo stack. */
    private final class SyntaxView extends PlainView {
       SyntaxView(Element element) { super(element); }
+
+      @Override public void paint(Graphics g, Shape allocation) {
+         Ui.textAntialiasing(g);
+         super.paint(g, allocation);
+      }
 
       private float draw(Graphics2D g, float x, float y, int start, int end) throws BadLocationException {
          Segment text = getLineBuffer();

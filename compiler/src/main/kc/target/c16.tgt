@@ -1,0 +1,14 @@
+{
+    "description": "Commodore 16 executable PRG file (16 KiB RAM)",
+    "extension": "prg",
+    "link": "c16.ld",
+    "start_address": "0x100d",
+    "cpu": "MOS6502X",
+    "interrupt": "rom_min_plus4",
+    "zp_reserve": [],
+    "emulator": "xplus4 -model c16",
+    "defines": {
+        "__PLUS4__": 1,
+        "__C16__": 1
+    }
+}

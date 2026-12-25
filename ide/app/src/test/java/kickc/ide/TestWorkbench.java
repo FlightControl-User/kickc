@@ -1,14 +1,19 @@
 package kickc.ide;
 
 import kickc.ide.ui.Ui;
+import kickc.ide.ui.ToolRow;
+import kickc.runtime.pet.PetModel;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -23,6 +28,52 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class TestWorkbench {
    @TempDir Path temp;
+
+   @Test
+   void appearanceAppliesToEditorGutterAndInformationPanels() throws Exception {
+      Path source = Project.create(temp.resolve("fonts"), "rt");
+      edt(() -> {
+         Ui.theme();
+         Workbench ui = new Workbench(() -> {});
+         assertTrue(menu(ui, "Appearance…").isEnabled());
+         assertTrue(menu(ui, Ui.isLight() ? "Light" : "Dark").isSelected());
+         var editors = components(ui).filter(Editors.class::isInstance).map(Editors.class::cast).findFirst().orElseThrow();
+         var tab = editors.open(source, name -> null, symbol -> {});
+         assertEquals(Ui.EDITOR, tab.getFont());
+         var pane = (JScrollPane)SwingUtilities.getAncestorOfClass(JScrollPane.class, tab);
+         var gutter = pane.getRowHeader().getView();
+         int initial = gutter.getPreferredSize().width;
+         tab.setFont(tab.getFont().deriveFont(tab.getFont().getSize2D() * 2));
+         assertTrue(gutter.getPreferredSize().width > initial);
+         assertEquals(tab.getPreferredSize().height, gutter.getPreferredSize().height);
+         assertFalse(tab.dirty());
+         for(Class<?> type : new Class[]{JTree.class, JTextPane.class})
+            assertEquals(Ui.FONT, components(ui).filter(type::isInstance).findFirst().orElseThrow().getFont());
+         ui.quit();
+         return null;
+      });
+   }
+
+   @Test
+   void toolbarWrapsWithoutClippingLargeLabels() throws Exception {
+      edt(() -> {
+         JPanel host = new JPanel(new BorderLayout());
+         ToolRow bar = new ToolRow(4, 6);
+         for(String caption : new String[]{"Open project", "Save", "Build", "Debug"}) {
+            var label = new JLabel(caption);
+            label.setFont(Ui.FONT.deriveFont(20f));
+            bar.add(label);
+         }
+         host.add(bar, BorderLayout.NORTH);
+         host.setSize(bar.getPreferredSize().width / 2, 400);
+         host.doLayout();
+         bar.doLayout();
+         assertTrue(bar.getComponent(3).getY() > bar.getComponent(0).getY());
+         for(Component item : bar.getComponents())
+            assertTrue(item.getY() + item.getHeight() <= bar.getHeight());
+         return null;
+      });
+   }
 
    @Test
    void projectFilesAndExternalEdits() throws IOException {
@@ -46,6 +97,55 @@ class TestWorkbench {
       file.save("// B\n");
       assertEquals("// B\r\n", Files.readString(level));
       assertThrows(IOException.class, () -> file.save("// C\n"));
+   }
+
+   @Test
+   void includeMenuAndOutlineNavigateFromTheClickedSource() throws Exception {
+      Path root = temp.resolve("project");
+      Path main = Project.create(root, "rt");
+      Files.writeString(main, """
+            #include "screen.h"
+            #import <stdint.h>
+            #include "missing.h"
+            void main() {}
+            """);
+      Workbench ui = edt(() -> {
+         Ui.theme();
+         Workbench workbench = new Workbench(() -> {});
+         workbench.openProject(root);
+         return workbench;
+      });
+      try {
+         waitFor(() -> target(ui).isEnabled());
+         edt(() -> {
+            Editor source = editor(ui);
+            JList<?> outline = components(ui).filter(c -> "Outline".equals(c.getName()))
+                  .map(JList.class::cast).findFirst().orElseThrow();
+            assertEquals(4, outline.getModel().getSize());
+            for(int row : new int[]{1, 3}) {
+               outline.setSelectedIndex(row);
+               outline.getActionMap().get("open").actionPerformed(null);
+               assertEquals(source.getLineStartOffset(row), source.getCaretPosition());
+            }
+            assertTrue(source.includeMenu(source.getCaretPosition()).isEmpty());
+            var missing = source.includeMenu(source.getText().indexOf("missing")).orElseThrow();
+            assertFalse(missing.getComponent(0).isEnabled());
+            var menu = source.includeMenu(source.getText().indexOf("screen.h")).orElseThrow();
+            var open = (JMenuItem)menu.getComponent(0);
+            assertEquals("Open include file", open.getText());
+            open.doClick(0);
+            assertEquals(root.resolve("include/screen.h"), editor(ui).path());
+            assertTrue(editor(ui).isEditable());
+            menu(ui, "Close tab").doClick(0);
+            source.setCaretPosition(source.getText().indexOf("#import"));
+            menu(ui, "Go to definition").doClick(0);
+            assertEquals("stdint.h", editor(ui).path().getFileName().toString());
+            assertFalse(editor(ui).isEditable());
+            return null;
+         });
+      } finally {
+         edt(() -> { ui.quit(); return null; });
+      }
    }
 
    @Test
@@ -86,6 +186,138 @@ class TestWorkbench {
                .map(c -> ((JTextPane)c).getText()).findFirst().orElseThrow());
          assertTrue(Files.isRegularFile(root.resolve("build/main.prg")), output);
          assertTrue(Files.isRegularFile(root.resolve("build/main.dbg")), output);
+      } finally {
+         edt(() -> { ui.quit(); return null; });
+      }
+   }
+
+   @Test
+   void entryPragmasFollowSelectionUntilTheProgrammerOverridesTheTarget() throws Exception {
+      Path main = Files.writeString(temp.resolve("main.c"), """
+            // #pragma target(nes)
+            /*
+            #pragma target(c64)
+            */
+            void main() {}
+            """);
+      Path c64 = Files.writeString(temp.resolve("screen.c"), "#pragma target(c64)\nvoid main() {}\n");
+      Path vic = Files.writeString(temp.resolve("vic.c"), "#pragma target vic20\nvoid main() {}\n");
+      Workbench ui = edt(() -> {
+         Ui.theme();
+         Workbench workbench = new Workbench(() -> {});
+         workbench.openProject(c64);
+         return workbench;
+      });
+      try {
+         waitFor(() -> target(ui).isEnabled());
+         edt(() -> {
+            assertEquals("c64", target(ui).id());
+            var entry = components(ui).filter(c -> "Entry file".equals(c.getName()))
+                  .map(JComboBox.class::cast).findFirst().orElseThrow();
+            entry.setSelectedItem(main.getFileName());
+            assertEquals("rt", target(ui).id());
+            entry.setSelectedItem(vic.getFileName());
+            assertEquals("vic20", target(ui).id());
+            assertFalse(Files.exists(temp.resolve(Project.SETTINGS)));
+            target(ui).setSelectedItem("rt");
+            entry.setSelectedItem(c64.getFileName());
+            assertEquals("rt", target(ui).id());
+            assertTrue(Project.scan(temp).overrideTarget());
+            menu(ui, "Build", "ctrl B").doClick(0);
+            return null;
+         });
+         waitFor(() -> target(ui).isEnabled());
+         try(var json = javax.json.Json.createReader(Files.newBufferedReader(temp.resolve("build/screen.o")))) {
+            assertEquals("rt", json.readObject().getJsonObject("target_platform").getString("platform"));
+         }
+         edt(() -> {
+            assertEquals("rt", target(ui).id());
+            menu(ui, "Use entry target").doClick(0);
+            assertEquals("c64", target(ui).id());
+            assertFalse(Project.scan(temp).overrideTarget());
+            return null;
+         });
+      } finally {
+         edt(() -> { ui.quit(); return null; });
+      }
+   }
+
+   @Test
+   void newPetProjectsEnableF5ForEveryModelAndBuildForPetVideoRam() throws Exception {
+      Path root = temp.resolve("pet");
+      Project.create(root, "pet8032");
+      Workbench ui = edt(() -> {
+         Ui.theme();
+         Workbench workbench = new Workbench(() -> {});
+         workbench.openProject(root);
+         return workbench;
+      });
+      try {
+         waitFor(() -> target(ui).isEnabled());
+         edt(() -> {
+            assertEquals("pet8032", target(ui).id());
+            for(PetModel model : PetModel.values()) {
+               String id = model.id();
+               target(ui).setSelectedItem(id);
+               assertEquals(id, target(ui).id());
+               assertTrue(menu(ui, "Debug").isEnabled(), id);
+               var runtime = new DebugConfiguration("", target(ui).configuration().extension());
+               assertTrue(runtime.canLaunch(id), id);
+               assertFalse(new DebugConfiguration("", "bin").canLaunch(id), id);
+            }
+            target(ui).setSelectedItem("pet2001");
+            menu(ui, "Build", "ctrl B").doClick(0);
+            return null;
+         });
+         waitFor(() -> target(ui).isEnabled());
+         assertEquals("pet2001", Project.scan(root).target());
+         assertArrayEquals(new byte[]{0, 4, 0}, Arrays.copyOf(Files.readAllBytes(root.resolve("build/main.prg")), 3));
+         assertTrue(Files.readString(root.resolve("build/main.asm")).contains("$8000"));
+      } finally {
+         edt(() -> { ui.quit(); return null; });
+      }
+   }
+
+   @ParameterizedTest
+   @ValueSource(strings = {"plus4", "c16", "vic20", "vic20_3k", "vic20_8k",
+         "cbm510", "cbm610", "cbm620", "cbm710", "cbm720"})
+   void newProjectsEnableF5AndBuildForVideoRam(String id) throws Exception {
+      Path root = temp.resolve(id);
+      Project.create(root, id);
+      Workbench ui = edt(() -> {
+         Ui.theme();
+         Workbench workbench = new Workbench(() -> {});
+         assertTrue(menu(workbench, "Debug Plus/4…").isEnabled());
+         assertTrue(menu(workbench, "Debug C16…").isEnabled());
+         assertTrue(menu(workbench, "Debug VIC-20…").isEnabled());
+         workbench.openProject(root);
+         return workbench;
+      });
+      try {
+         waitFor(() -> target(ui).isEnabled());
+         edt(() -> {
+            assertEquals(id, target(ui).id());
+            assertTrue(menu(ui, "Debug", "F5").isEnabled());
+            assertTrue(new DebugConfiguration("", target(ui).configuration().extension()).canLaunch(id));
+            menu(ui, "Build", "ctrl B").doClick(0);
+            return null;
+         });
+         waitFor(() -> target(ui).isEnabled());
+         int page = switch(id) {
+            case "cbm510", "cbm610", "cbm620", "cbm710", "cbm720" -> 0;
+            case "vic20_3k" -> 0x04;
+            case "vic20_8k" -> 0x12;
+            default -> 0x10;
+         };
+         String screen = switch(id) {
+            case "cbm510", "cbm610", "cbm620", "cbm710", "cbm720" -> "$d000";
+            case "vic20", "vic20_3k" -> "$1e00";
+            case "vic20_8k" -> "$1000";
+            default -> "$c00";
+         };
+         assertArrayEquals(new byte[]{(byte)(page == 0 ? 3 : 1), (byte)page},
+               Arrays.copyOf(Files.readAllBytes(root.resolve("build/main.prg")), 2));
+         assertTrue(Files.readString(root.resolve("build/main.asm")).contains(screen));
       } finally {
          edt(() -> { ui.quit(); return null; });
       }
@@ -196,6 +428,16 @@ class TestWorkbench {
             assertEquals("rtx", target(ui).id());
             assertEquals("rtx", Project.scan(root).target());
             Editor editor = editor(ui);
+            Rectangle header = editor.modelToView2D(editor.getText().indexOf("screen.h")).getBounds();
+            editor.dispatchEvent(new MouseEvent(editor, MouseEvent.MOUSE_RELEASED, System.currentTimeMillis(),
+                  0, header.x, header.y + header.height / 2, 1, true, MouseEvent.BUTTON3));
+            MenuSelectionManager menus = MenuSelectionManager.defaultManager();
+            var popup = (JPopupMenu)menus.getSelectedPath()[0];
+            assertTrue(popup.isShowing());
+            menus.clearSelectedPath();
+            ((JMenuItem)popup.getComponent(0)).doClick(0);
+            assertEquals(root.resolve("include/screen.h"), editor(ui).path());
+            menu(ui, "Close tab").doClick(0);
             int start = editor.getText().indexOf("SCREEN");
             editor.replaceRange("SCRE", start, start + 6);
             editor.setCaretPosition(start + 4);

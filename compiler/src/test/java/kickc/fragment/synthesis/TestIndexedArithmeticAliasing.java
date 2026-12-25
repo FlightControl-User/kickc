@@ -116,7 +116,7 @@ class TestIndexedArithmeticAliasing {
             return layouts;
         }
 
-        // Skip any layout whose relocation could hit scratch at $fc..$ff.
+        // Avoid overlapping the standalone fixture's explicitly assigned scratch bytes.
         boolean safe(SignatureInputs inputs) {
             if (base > 255) return true;
             var indices = INDEX.matcher(inputs.signature);
@@ -211,7 +211,7 @@ class TestIndexedArithmeticAliasing {
         for (int i = 0; i < fixtures.size(); i++) {
             var f = fixtures.get(i);
             text.append("f").append(i).append(": {\n// ").append(f.name).append('\n')
-                    .append(f.inputs(0, 0).bind(f.template.getBody())).append("\nend:\nbrk\n}\n");
+                    .append(f.inputs(0, 0).bind(f.template.render(0xff))).append("\nend:\nbrk\n}\n");
         }
         Path base = Files.createDirectories(output).toAbsolutePath();
         Path source = Files.writeString(base.resolve("indexed-" + id + ".asm"), text);

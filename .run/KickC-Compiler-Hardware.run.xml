@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Compiler-Hardware" type="JUnit" factoryName="JUnit" folderName="KickC Compiler">
+    <module name="KickC-Compiler" />
+    <option name="PACKAGE_NAME" value="kickc.test" />
+    <option name="MAIN_CLASS_NAME" value="kickc.test.CompilerCategorySuite" />
+    <option name="METHOD_NAME" value="hardware" />
+    <option name="TEST_OBJECT" value="method" />
+    <option name="VM_PARAMETERS" value="-Xmx2048m" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/compiler" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

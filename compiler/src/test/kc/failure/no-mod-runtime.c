@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that modulo at runtime gives a proper error
 
 void main() {

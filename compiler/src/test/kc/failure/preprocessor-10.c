@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test the preprocessor
 // #error
 

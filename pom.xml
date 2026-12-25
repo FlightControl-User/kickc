@@ -31,6 +31,7 @@
 
     <modules>
         <module>cpu</module>
+        <module>ic</module>
         <module>runtime</module>
         <module>compiler</module>
         <module>ide</module>
@@ -109,7 +110,22 @@
                 </plugin>
                 <plugin>
                     <artifactId>maven-assembly-plugin</artifactId>
-                    <version>3.5.0</version>
+                    <version>3.8.0</version>
+                    <executions>
+                        <execution>
+                            <id>install-ics</id>
+                            <phase>none</phase>
+                            <goals><goal>single</goal></goals>
+                            <configuration>
+                                <descriptors>
+                                    <descriptor>${maven.multiModuleProjectDirectory}/ic/assembly.xml</descriptor>
+                                </descriptors>
+                                <finalName>ic</finalName>
+                                <appendAssemblyId>false</appendAssemblyId>
+                                <attach>false</attach>
+                            </configuration>
+                        </execution>
+                    </executions>
                 </plugin>
             </plugins>
         </pluginManagement>

@@ -92,7 +92,7 @@ class TestExtendedFragmentSemantics {
             if (body == null) {
                 var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), cpu);
                 if (template == null) throw new IllegalStateException("No generated template for " + signature);
-                body = template.getBody();
+                body = template.render(0xff);
                 expectedClobber = template.getClobber();
             }
             ExtendedFragmentCpu machine = assemble(cpu, signature, name, body, output);
@@ -173,7 +173,7 @@ class TestExtendedFragmentSemantics {
         if (expression.contains("_derefidx_")) {
             cpu.write(TABLE + b, 1, a);
             if (expression.contains("_derefidx_vbuzz")) {
-                cpu.z = b;
+                cpu.setZ(b);
                 int pointer = expression.contains("z3_") ? Z3 : expression.contains("z1_") ? Z1 : Z2;
                 cpu.write(pointer, 2, TABLE);
                 if (expression.startsWith("_sword_")) return (byte) a & 0xffff;
@@ -225,7 +225,7 @@ class TestExtendedFragmentSemantics {
             case "aa" -> cpu.setAccumulator(input);
             case "xx" -> cpu.setX(input);
             case "yy" -> cpu.setY(input);
-            case "zz" -> cpu.z = input;
+            case "zz" -> cpu.setZ(input);
             default -> cpu.write(address(operand), width(operand), input);
         }
         return input;
@@ -253,7 +253,7 @@ class TestExtendedFragmentSemantics {
             case "aa" -> cpu.getAccumulator();
             case "xx" -> cpu.getX();
             case "yy" -> cpu.getY();
-            case "zz" -> cpu.z;
+            case "zz" -> cpu.getZ();
             default -> cpu.read(address(dest), width(dest));
         };
     }

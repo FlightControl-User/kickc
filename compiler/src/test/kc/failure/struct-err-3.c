@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Incompatible struct parameter
 
 struct Point {

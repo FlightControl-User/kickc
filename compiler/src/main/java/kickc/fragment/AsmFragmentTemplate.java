@@ -2,6 +2,7 @@ package kickc.fragment;
 
 import kickc.cpu.CpuClobber;
 import kickc.asm.AsmProgram;
+import kickc.fragment.microop.ScratchLayout;
 import kickc.model.Program;
 import kickc.model.Registers;
 import kickc.model.TargetCpu;
@@ -32,6 +33,7 @@ public class AsmFragmentTemplate {
    private final TargetCpu targetCpu;
    /** The fragment template body */
    private String body;
+   private final ScratchLayout scratch;
 
    /** The parsed ASM lines. Initially null. Non-null after the template is used to generate ASM code. */
    private KickCParser.AsmLinesContext bodyAsm;
@@ -41,6 +43,11 @@ public class AsmFragmentTemplate {
    private Double cycles;
 
    public AsmFragmentTemplate(String signature, String body, TargetCpu targetCpu) {
+      this(signature, body, targetCpu, ScratchLayout.EMPTY);
+   }
+
+   public AsmFragmentTemplate(String signature, String body, TargetCpu targetCpu, ScratchLayout scratch) {
+      this.scratch = scratch;
       this.signature = signature.intern();
       this.body = body;
       this.targetCpu = targetCpu;
@@ -52,6 +59,7 @@ public class AsmFragmentTemplate {
     * @param bodyLines Parsed ASM body
     */
    public AsmFragmentTemplate(KickCParser.AsmLinesContext bodyLines, TargetCpu targetCpu) {
+      this.scratch = ScratchLayout.EMPTY;
       this.signature = "--inline--";
       this.bodyAsm = bodyLines;
       this.targetCpu = targetCpu;
@@ -147,6 +155,7 @@ public class AsmFragmentTemplate {
       AsmFragmentInstance fragmentInstance =
             new AsmFragmentInstance(new Program(), signature, ScopeRef.ROOT, this, bindings);
       AsmProgram asm = new AsmProgram(targetCpu);
+      asm.getScratch().scoreOnly();
       asm.startChunk(ScopeRef.ROOT, null, signature);
       fragmentInstance.generate(asm);
       CpuClobber cpuClobber = asm.getClobber();
@@ -161,6 +170,22 @@ public class AsmFragmentTemplate {
 
    public String getBody() {
       return body;
+   }
+
+   public ScratchLayout getScratchLayout() {
+      return scratch;
+   }
+
+   /** Standalone assembly fixtures supply an explicit contiguous test region. */
+   public String render(int topAddr) {
+      var layout = scratch.endingAt(topAddr);
+      String rendered = body;
+      for (var slot : scratch.slots()) {
+         String name = scratch.placeholder(slot);
+         for (int i = slot.byteSize() - 1; i >= 0; i--)
+            rendered = rendered.replace(name + (i == 0 ? "" : "+" + i), String.format("$%02x", layout.addressOf(slot, i)));
+      }
+      return rendered;
    }
 
    KickCParser.AsmLinesContext getBodyAsm() {
@@ -193,11 +218,12 @@ public class AsmFragmentTemplate {
       if (this == o) return true;
       if (o == null || getClass() != o.getClass()) return false;
       AsmFragmentTemplate that = (AsmFragmentTemplate) o;
-      return Objects.equals(signature, that.signature) && targetCpu == that.targetCpu && Objects.equals(body, that.body);
+      return Objects.equals(signature, that.signature) && targetCpu == that.targetCpu && Objects.equals(body, that.body)
+            && scratch.slots().equals(that.scratch.slots());
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(signature, targetCpu, body);
+      return Objects.hash(signature, targetCpu, body, scratch.slots());
    }
 }

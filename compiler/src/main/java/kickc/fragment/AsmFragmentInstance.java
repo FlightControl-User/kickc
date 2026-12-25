@@ -36,6 +36,13 @@ public class AsmFragmentInstance {
 
    /** The scope containing the fragment. Used when referencing symbols defined in other scopes. */
    private final ScopeRef codeScopeRef;
+   private AsmFragmentInstanceSpec spec;
+   private Map<String, String> scratch = Map.of();
+
+   public AsmFragmentInstance(AsmFragmentInstanceSpec spec, AsmFragmentTemplate template) {
+      this(spec.getProgram(), spec.getSignature(), spec.getCodeScope(), template, spec.getBindings());
+      this.spec = spec;
+   }
 
    public AsmFragmentInstance(
          Program program,
@@ -61,6 +68,8 @@ public class AsmFragmentInstance {
     * @return The bound value to use in the generated ASM code
     */
    public AsmParameter getBoundValue(String name) {
+      if(scratch.containsKey(name))
+         return new AsmParameter(scratch.get(name), true);
       Value boundValue = null;
       if(name.length() == 2) {
          // Short name!
@@ -170,6 +179,9 @@ public class AsmFragmentInstance {
     * @param asm The assembler sequence to generate into.
     */
    public void generate(AsmProgram asm) {
+      if(!fragmentTemplate.getScratchLayout().isEmpty()) {
+         scratch = asm.getScratch().bind(spec, asm.getCurrentChunk(), fragmentTemplate.getScratchLayout());
+      }
       AsmSequenceGenerator asmSequenceGenerator = new AsmSequenceGenerator(name, this, asm);
       asmSequenceGenerator.generate(fragmentTemplate.getBodyAsm());
    }

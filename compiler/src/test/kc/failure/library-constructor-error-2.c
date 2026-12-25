@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Demonstrates Library Constructor Functionality
 // Reject the constructor binding because the target procedure print is missing.
 

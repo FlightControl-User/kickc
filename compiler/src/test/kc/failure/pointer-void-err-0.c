@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test simple void pointer - void pointer addition should fail
 
 void main() {

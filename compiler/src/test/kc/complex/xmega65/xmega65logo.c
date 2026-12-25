@@ -1,3 +1,5 @@
+#pragma target(rt)
+
 // Import an XMega65 8bit-per-color logo
 // Fill the palette values into
 

@@ -2,6 +2,8 @@
 /// Select the console API and matching implementation for this target.
 #if defined(__RT__)
 #include <conio-rt.h>
+#elif defined(__CBM2__)
+#include <conio-cbm2.h>
 #elif defined(__C64__)
 #include <conio-c64.h>
 #elif defined(__C128__)

@@ -15,7 +15,7 @@ class TestParallelPhiCopies {
 
     @Test
     void pointerSwapPreservesBothInputsAcrossCalls() throws IOException {
-        byte[] ram = FragmentCompilation.run(dir, Path.of("src/test/kc/pointer-swap.c"), null);
+        byte[] ram = FragmentCompilation.run(dir, Path.of("src/test/kc/compiler/pointers/pointer-swap.c"), null);
         // The program prints each pointer's low nibble. The two ten-byte arrays
         // have distinct nibbles, but their absolute addresses depend on code size.
         byte first = ram[0x402], second = ram[0x404];

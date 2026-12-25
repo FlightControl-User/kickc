@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject continue in a switch that has no enclosing loop.
 
 void main() {

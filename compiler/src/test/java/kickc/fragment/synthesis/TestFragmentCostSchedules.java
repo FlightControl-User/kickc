@@ -71,7 +71,7 @@ class TestFragmentCostSchedules {
         assertNotNull(template, name);
         var solution = FragmentAStarSolver.lastSolution();
         assertTrue(solution.bytes() <= maximum, template.getBody());
-        assertFalse(template.getBody().contains("sta $"), template.getBody());
+        assertFalse(template.getBody().contains("sta {s"), template.getBody());
     }
 
     @Test

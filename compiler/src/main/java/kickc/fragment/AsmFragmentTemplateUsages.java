@@ -2,6 +2,7 @@ package kickc.fragment;
 
 import kickc.CompileLog;
 import kickc.fragment.synthesis.AsmFragmentSynthesisResult;
+import kickc.fragment.synthesis.FragmentAssembly;
 
 /** Formats a selected template for the -fragment command. */
 public final class AsmFragmentTemplateUsages {
@@ -10,6 +11,7 @@ public final class AsmFragmentTemplateUsages {
    public static void logTemplate(CompileLog log, AsmFragmentSynthesisResult template, String indent) {
       String prefix = template.isFile() ? "loaded " : "synthesized ";
       log.append(indent + prefix + template.getName() + " - clobber:" + template.getClobber() + " cycles:" + template.getCycles());
-      log.append(indent + "  " + template.getBody().replace("\n", "\n" + indent + "  "));
+      String source = FragmentAssembly.source(template.getFragment());
+      log.append(indent + "  " + source.replace("\n", "\n" + indent + "  "));
    }
 }

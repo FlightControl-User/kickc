@@ -1,5 +1,7 @@
 package kickc.ide.ui;
 
+import kickc.ide.ui.Appearance.Ink;
+
 import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
@@ -16,35 +18,123 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
+import java.util.prefs.Preferences;
 
 /** Shared Swing palette, compact controls and vector toolbar icons. */
 public final class Ui {
    private Ui() {}
 
-   private static boolean light;
-   public static final Color BG = tone(0x10151F, 0xFFFFFF), PANEL = tone(0x18202D, 0xEFF3F9), EDGE = tone(0x2C394D, 0xCCD5E3);
-   public static final Color HEADER = tone(0x1D2D2D, 0xDFEAE8), ACTIVE_TAB = tone(0x324548, 0xFFFFFF);
-   static final Color DIVIDER = tone(0x30353B, 0xC6CED6);
-   public static final Color TEXT = tone(0xE2E9F4, 0x152338), DIM = tone(0xABBDD5, 0x3D506C), MUTED = tone(0x95A9C3, 0x526581);
-   public static final Color MINT = tone(0x58E1C0, 0x006959), BLUE = tone(0x80BEFF, 0x125BA9), GOLD = tone(0xFFD17D, 0x874400);
-   public static final Color RED = tone(0xFF758A, 0xBF2845), PURPLE = tone(0xC4A5FF, 0x703CB6), SELECT = tone(0x253D5D, 0xDCEBFA);
+   private static final Preferences preferences = Preferences.userNodeForPackage(Ui.class);
+   private static Appearance appearance = initialAppearance();
+
+   private static Appearance initialAppearance() {
+      // Earlier releases kept the only saved mode in KickC-Debug.
+      if(preferences.get("light", null) == null && Preferences.userRoot().node("kickc/debugger").getBoolean("light", false))
+         preferences.putBoolean("light", true);
+      return Appearance.load(preferences);
+   }
+
+   public static Font FONT = appearance.info(), MONO = appearance.debug(), EDITOR = appearance.editor();
+   public static final Color BG = color(Ink.BACKGROUND), PANEL = color(Ink.PANEL), EDGE = color(Ink.EDGE);
+   public static final Color HEADER = color(Ink.HEADER), ACTIVE_TAB = color(Ink.ACTIVE);
+   static final Color DIVIDER = color(Ink.DIVIDER);
+   public static final Color TEXT = color(Ink.TEXT), DIM = color(Ink.DIM), MUTED = tone(0x95A9C3, 0x526581);
+   public static final Color MINT = color(Ink.ACCENT), BLUE = tone(0x80BEFF, 0x125BA9), GOLD = tone(0xFFD17D, 0x874400);
+   public static final Color RED = tone(0xFF758A, 0xBF2845), PURPLE = tone(0xC4A5FF, 0x703CB6), SELECT = color(Ink.SELECT);
+
+   private static Color color(Ink ink) {
+      return new Color(ink.dark.getRGB()) {
+         @Override public int getRGB() { return appearance.color(ink).getRGB(); }
+      };
+   }
 
    /** Palette references stay valid on detached views and custom painters when the theme changes. */
    public static Color tone(int darkRgb, int lightRgb) {
       return new Color(darkRgb) {
-         @Override public int getRGB() { return 0xff000000 | (light ? lightRgb : darkRgb); }
+         @Override public int getRGB() { return 0xff000000 | (isLight() ? lightRgb : darkRgb); }
       };
    }
 
+   public static boolean isLight() { return appearance.light(); }
+   public static int padding() { return appearance.padding(); }
+
    public static void light(boolean enabled) {
-      light = enabled;
-      for(Window window : Window.getWindows()) window.repaint();
+      preferences.putBoolean("light", enabled);
+      apply(appearance.withLight(enabled));
    }
 
-   // AWT falls back to Dialog on systems without Segoe UI.
-   public static final Font FONT = new Font("Segoe UI", Font.PLAIN, 13);
-   public static final Font MONO = CodeFont.regular(14);
+   private static Action settingsAction(Component owner) {
+      return action("Appearance…", null, () -> AppearancePanel.open(owner, appearance, chosen -> {
+         chosen.save(preferences);
+         apply(chosen);
+      }));
+   }
+
+   public static JMenu settingsMenu(Component owner) {
+      JMenu menu = new JMenu("Settings");
+      addAppearanceItems(menu, owner);
+      return menu;
+   }
+
+   public static void addAppearanceItems(JMenu menu, Component owner) {
+      menu.add(settingsAction(owner));
+      menu.addSeparator();
+      var themes = new ButtonGroup();
+      var dark = new JRadioButtonMenuItem(action("Dark", null, () -> light(false)));
+      var light = new JRadioButtonMenuItem(action("Light", null, () -> light(true)));
+      themes.add(dark);
+      themes.add(light);
+      menu.add(dark);
+      menu.add(light);
+      onChange(menu, () -> (isLight() ? light : dark).setSelected(true));
+   }
+
+   // The component owns its callbacks. A closed document or window can be collected even
+   // when its callback captures the component itself.
+   private static final Set<JComponent> bindings = Collections.newSetFromMap(new WeakHashMap<>());
+   private static final Object CHANGE = new Object();
+
+   /** Apply now and whenever appearance changes, on the Swing event thread. */
+   public static void onChange(JComponent component, Runnable update) {
+      Runnable previous = (Runnable)component.getClientProperty(CHANGE);
+      Runnable combined = previous == null ? update : () -> { previous.run(); update.run(); };
+      component.putClientProperty(CHANGE, combined);
+      bindings.add(component);
+      update.run();
+   }
+
+   static void apply(Appearance chosen) {
+      if(appearance.equals(chosen)) return;
+      boolean infoChanged = !FONT.equals(chosen.info());
+      appearance = chosen;
+      FONT = chosen.info();
+      MONO = chosen.debug();
+      EDITOR = chosen.editor();
+      if(infoChanged) {
+         theme();
+         for(Window window : Window.getWindows())
+            if(window.isDisplayable()) refreshFonts(window);
+      }
+      for(JComponent c : bindings.toArray(JComponent[]::new))
+         ((Runnable)c.getClientProperty(CHANGE)).run();
+      for(Window window : Window.getWindows()) {
+         if(!window.isDisplayable()) continue;
+         window.validate();
+         window.repaint();
+      }
+   }
+
+   // Reinstalling the look and feel would replace custom text and split pane delegates.
+   static void refreshFonts(Component c) {
+      if(c.getFont() instanceof FontUIResource) c.setFont(UIManager.getFont("Label.font"));
+      if(c instanceof JMenu menu) refreshFonts(menu.getPopupMenu());
+      if(c instanceof Container container)
+         for(Component child : container.getComponents()) refreshFonts(child);
+   }
 
    // Swing inherits the desktop's text smoothing when available. Use the same hint
    // for the hand-painted code, gutters and memory map, including off-screen renders.
@@ -135,7 +225,7 @@ public final class Ui {
 
    public static JTextField field(String hint, int columns) {
       JTextField field = new JTextField(columns);
-      field.setFont(MONO);
+      onChange(field, () -> field.setFont(MONO));
       field.setBackground(BG);
       field.setToolTipText(hint);
       field.putClientProperty("JTextField.placeholderText", hint);
@@ -181,8 +271,6 @@ public final class Ui {
 
    /** Keep Swing's tab layout and keyboard navigation without its raised tab and content frames. */
    public static final class FlatTabsUI extends BasicTabbedPaneUI {
-      private static final Color SELECTED = tone(0x303D50, 0xFFFFFF);
-
       public static ComponentUI createUI(JComponent c) { return new FlatTabsUI(); }
 
       @Override protected JButton createScrollButton(int direction) {
@@ -198,7 +286,7 @@ public final class Ui {
       }
 
       @Override protected void paintTabBackground(Graphics g, int placement, int index, int x, int y, int w, int h, boolean selected) {
-         g.setColor(selected ? SELECTED : tabPane.getBackgroundAt(index));
+         g.setColor(selected ? ACTIVE_TAB : tabPane.getBackgroundAt(index));
          g.fillRect(x, y, w, h);
       }
 
@@ -233,18 +321,29 @@ public final class Ui {
    }
 
    public static void style(JTable table) {
-      table.setFont(MONO.deriveFont(13f));
+      style(table, false);
+   }
+
+   public static void styleInfo(JTable table) {
+      style(table, true);
+   }
+
+   private static void style(JTable table, boolean info) {
+      onChange(table, () -> {
+         table.setFont(info ? FONT : MONO);
+         int height = table.getFontMetrics(FONT).getHeight();
+         table.setRowHeight(Math.max(25, Math.max(height, table.getFontMetrics(table.getFont()).getHeight()) + 6));
+         table.getTableHeader().setPreferredSize(new Dimension(0, Math.max(26, height + 6)));
+      });
       table.setBackground(BG);
       table.setShowGrid(false);
       table.setIntercellSpacing(new Dimension(0, 0));
-      table.setRowHeight(25);
       table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
       table.getTableHeader().setReorderingAllowed(false);
-      table.getTableHeader().setPreferredSize(new Dimension(0, 26));
       DefaultTableCellRenderer header = new DefaultTableCellRenderer() {
          @Override public Component getTableCellRendererComponent(JTable t, Object value, boolean selected, boolean focus, int row, int column) {
             super.getTableCellRendererComponent(t, value, false, false, row, column);
-            setFont(FONT.deriveFont(12f));
+            setFont(FONT);
             setBorder(new EmptyBorder(0, 8, 0, 0));
             return this;
          }
@@ -256,7 +355,7 @@ public final class Ui {
          @Override public Component getTableCellRendererComponent(JTable t, Object value, boolean selected, boolean focus, int row, int column) {
             super.getTableCellRendererComponent(t, value, selected, false, row, column);
             setBorder(new EmptyBorder(0, 8, 0, 3));
-            setBackground(selected ? SELECT : row % 2 == 0 ? BG : tone(0x131A26, 0xF5F8FC));
+            setBackground(selected ? SELECT : row % 2 == 0 ? BG : PANEL);
             setForeground(column == 0 ? BLUE : column == 1 ? MINT : TEXT);
             setToolTipText(value == null ? null : value.toString());
             return this;

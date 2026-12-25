@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test declarations of variables
 // Reject the use of extern SCREEN without a definition.
 

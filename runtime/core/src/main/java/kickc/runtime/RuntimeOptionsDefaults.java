@@ -105,9 +105,9 @@ public final class RuntimeOptionsDefaults {
     *
     * <pre>
     * === Runtime defaults ===
+    *   cpu                : mos6502
     *   clock-speed-khz    : 0 (unlimited)
-    *   max-instructions   : 2000000
-    *   illegal-opcodes    : false
+    *   max-instructions   : 100000000
     *   show-screen        : false
     *   screen-scale       : 1
     *   save-png           : false
@@ -118,14 +118,15 @@ public final class RuntimeOptionsDefaults {
     * </pre>
     */
    public static String describe() {
+      RuntimeCpu cpu = RuntimeCpu.preferred();
       String clockDesc = CLOCK_SPEED_KHZ == 0
             ? "0 (unlimited)"
             : CLOCK_SPEED_KHZ + " KHz";
       return String.join(System.lineSeparator(),
             "=== Runtime defaults ===",
+            "  cpu                : " + (cpu == null ? "none installed" : cpu.id()),
             "  clock-speed-khz    : " + clockDesc,
             "  max-instructions   : " + MAX_INSTRUCTIONS,
-            "  illegal-opcodes    : " + ILLEGAL_OPCODES,
             "  show-screen        : " + SHOW_SCREEN,
             "  screen-scale       : " + SCREEN_SCALE + " (" + (SCREEN_SCALE == 1 ? "single" : "double") + " pixel)",
             "  save-png           : " + SAVE_PNG,

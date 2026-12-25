@@ -1,5 +1,6 @@
 package kickc.fragment.synthesis.graph;
 
+import kickc.fragment.microop.CpuTargetRegistry;
 import kickc.fragment.signature.AsmFragmentSignature;
 import kickc.fragment.synthesis.AsmFragmentSolutionLowerer;
 import kickc.fragment.synthesis.AsmFragmentTableGenerator;
@@ -186,8 +187,8 @@ final class FragmentWalkthrough implements FragmentAStarSolver.Trace {
     }
 
     private JsonObjectBuilder describe(FragmentEdge edge) {
-        // Preview each candidate with the same scratch layout convention as the final template.
-        String asm = AsmFragmentSolutionLowerer.lowerBody(edge.microOps(), cpu, AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
+        // A preview has no caller whose live zero-page allocations could bind its slots.
+        String asm = CpuTargetRegistry.of(cpu).lowerAll(edge.microOps()).toAsmBody();
         return Json.createObjectBuilder()
                 .add("rule", edge.ruleName())
                 .add("ops", edge.opsToString())

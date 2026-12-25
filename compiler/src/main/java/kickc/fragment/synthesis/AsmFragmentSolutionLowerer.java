@@ -23,14 +23,11 @@ import java.util.Objects;
  */
 public final class AsmFragmentSolutionLowerer {
 
-    /** Canonical top-of-ZP address used by solver-generated scratch layouts. */
-    public static final int DEFAULT_SCRATCH_TOP = 0xff;
-
     private AsmFragmentSolutionLowerer() {
     }
 
     public static AsmFragmentTemplate lower(String signature, FragmentSolution solution, TargetCpu targetCpu) {
-        return lower(signature, solution, targetCpu, DEFAULT_SCRATCH_TOP);
+        return lower(signature, solution.sequence(), targetCpu);
     }
 
     public static AsmFragmentTemplate lower(String signature, FragmentSolution solution, TargetCpu targetCpu, int scratchTop) {
@@ -44,7 +41,8 @@ public final class AsmFragmentSolutionLowerer {
 
     public static AsmFragmentTemplate solveToTemplate(String signature, FragmentGoal goal, TargetCpu targetCpu) {
         Objects.requireNonNull(goal, "FragmentGoal required for edge search (no fallback)");
-        return solveToTemplate(signature, goal, targetCpu, DEFAULT_SCRATCH_TOP);
+        FragmentSolution solution = solve(goal);
+        return solution == null ? null : lower(signature, solution, targetCpu);
     }
 
     public static AsmFragmentTemplate solveToTemplate(String signature, FragmentGoal goal, TargetCpu targetCpu, int scratchTop) {
@@ -58,7 +56,8 @@ public final class AsmFragmentSolutionLowerer {
      */
     public static String solveToAsmBody(FragmentGoal goal, TargetCpu targetCpu) {
         Objects.requireNonNull(goal, "FragmentGoal required for edge search (no fallback)");
-        return solveToAsmBody(goal, targetCpu, DEFAULT_SCRATCH_TOP);
+        FragmentSolution solution = solve(goal);
+        return solution == null ? null : CpuTargetRegistry.of(targetCpu).lowerAll(solution.sequence()).toAsmBody();
     }
 
     /**
@@ -81,7 +80,7 @@ public final class AsmFragmentSolutionLowerer {
 
 
     public static AsmFragmentTemplate lower(String signature, MicroOps sequence, TargetCpu targetCpu) {
-        return lower(signature, sequence, targetCpu, DEFAULT_SCRATCH_TOP);
+        return lower(signature, "", sequence, targetCpu);
     }
 
     public static AsmFragmentTemplate lower(String signature, MicroOps sequence, TargetCpu targetCpu, int scratchTop) {
@@ -89,7 +88,9 @@ public final class AsmFragmentSolutionLowerer {
     }
 
     public static AsmFragmentTemplate lower(String signature, String prefixBody, MicroOps sequence, TargetCpu targetCpu) {
-        return lower(signature, prefixBody, sequence, targetCpu, DEFAULT_SCRATCH_TOP);
+        ScratchLayout layout = ScratchLayout.symbolic(sequence);
+        String body = CpuTargetRegistry.of(targetCpu).lowerAll(sequence, layout).toAsmBody();
+        return template(signature, joinBodies(prefixBody, body), targetCpu, layout);
     }
 
     public static AsmFragmentTemplate lower(String signature, String prefixBody, MicroOps sequence, TargetCpu targetCpu, int scratchTop) {
@@ -98,6 +99,10 @@ public final class AsmFragmentSolutionLowerer {
 
     public static AsmFragmentTemplate template(String signature, String body, TargetCpu targetCpu) {
         return new AsmFragmentTemplate(signature, body, targetCpu);
+    }
+
+    public static AsmFragmentTemplate template(String signature, String body, TargetCpu targetCpu, ScratchLayout layout) {
+        return new AsmFragmentTemplate(signature, body, targetCpu, layout);
     }
 
     /**

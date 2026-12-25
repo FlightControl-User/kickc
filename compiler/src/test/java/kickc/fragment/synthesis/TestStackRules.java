@@ -8,6 +8,7 @@ import kickc.model.statements.StatementSource;
 import kickc.model.values.ConstantInteger;
 import kickc.parser.AsmParser;
 import kickc.runtime.InProcess6502Runtime;
+import kickc.runtime.RuntimeCpu;
 import kickass.KickAssembler65CE02;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -20,6 +21,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
 
 import static kickc.model.TargetCpu.*;
@@ -36,8 +38,9 @@ class TestStackRules {
     @ValueSource(ints = {10, 11})
     void classicStructStackCalls(int number, @TempDir Path output) throws IOException {
         if (TmpDirManager.MANAGER == null) TmpDirManager.init(Files.createDirectories(OUTPUT));
-        Path source = Path.of("src/test/kc/procedure-callingconvention-stack-" + number + ".c");
+        Path source = Path.of("src/test/kc/compiler/stack-calls/procedure-callingconvention-stack-" + number + ".c");
         var program = FragmentCompilation.compile(output, source, "c64", true);
+        assertEquals("c64", program.getTargetPlatform().getName());
         assertFalse(program.isWarnFragmentMissing());
 
         // Check the returned struct and the by-value argument to print(), including the nested Point.
@@ -73,7 +76,7 @@ class TestStackRules {
             assertNotNull(parsed, signature);
             var template = AsmFragmentTableGenerator.generate(parsed, cpu);
             assertNotNull(template, signature);
-            String body = template.getBody();
+            String body = template.render(0xff);
             AsmParser.parseAsm(body, new StatementSource(signature, 1, 1, body, -1, -1));
             String c1 = signature.contains("struct_vbuc1") ? Integer.toString(bytes)
                     : signature.contains("c1_derefidx") ? "$6000" : !push() ? Integer.toString(offset)
@@ -87,7 +90,7 @@ class TestStackRules {
         void execute(InProcess6502Runtime cpu, int address, int sp) {
             if (cpu instanceof ExtendedFragmentCpu extended) {
                 extended.reset(0x21);
-                extended.z = bytes;
+                extended.setZ(bytes);
             } else cpu.resetTo(address);
             cpu.setStackPointer(sp);
             cpu.setStatus(0x21);
@@ -227,7 +230,7 @@ class TestStackRules {
     void structSizesAndStorage() throws IOException {
         var samples = new ArrayList<Sample>();
         for (String value : List.of("vssz1", "vssm1")) {
-            // Keep the entire zero-page object below scratch at $fc..$ff.
+            // Keep the object below the standalone fixture's explicit scratch region.
             int largeSize = value.equals("vssz1") ? 193 : 255;
             for (int size : new int[]{1, 2, 3, 4, 5, 17, 99, 100, largeSize})
                 transfers(samples, "struct_" + size, value, size);
@@ -273,11 +276,17 @@ class TestStackRules {
         for (int i = 0; i < samples.size(); i++)
             text.append("f").append(i).append(": {\n").append(samples.get(i).assembly()).append("\nbrk\n}\n");
         byte[] binary = assemble(name, text.toString());
-        var cpu = new InProcess6502Runtime();
-        System.arraycopy(binary, 2, cpu.getMemory(), 0x1000, binary.length - 2);
+        // The corpus mixes standard 6502 samples with 6502X instructions such as AXS.
+        var machines = new EnumMap<TargetCpu, InProcess6502Runtime>(TargetCpu.class);
         for (int i = 0; i < samples.size(); i++) {
+            var sample = samples.get(i);
+            var cpu = machines.computeIfAbsent(sample.cpu(), target -> {
+                var machine = new InProcess6502Runtime(RuntimeCpu.parse(target.getName()));
+                System.arraycopy(binary, 2, machine.getMemory(), 0x1000, binary.length - 2);
+                return machine;
+            });
             int entry = (binary[2 + 2 * i] & 255) | ((binary[3 + 2 * i] & 255) << 8);
-            for (int sp : STACK_POINTERS) samples.get(i).execute(cpu, entry, sp);
+            for (int sp : STACK_POINTERS) sample.execute(cpu, entry, sp);
         }
     }
 

@@ -1,3 +1,5 @@
+#pragma target(rt)
+
 #include <stdio.h>
 
 void main() {

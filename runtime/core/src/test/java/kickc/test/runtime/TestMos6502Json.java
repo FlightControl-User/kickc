@@ -42,8 +42,7 @@ class TestMos6502Json {
       assertEquals("2A 00", output.getString("actual"));
       var screen = observations.getJsonObject(1);
       assertEquals("$0400", screen.getString("address"));
-      assertTrue(screen.getString("actual").startsWith("2A 00 "));
-      assertEquals(1000, screen.getString("actual").split(" ").length);
+      assertEquals("2A" + " 20".repeat(999), screen.getString("actual"));
    }
 
    @Test

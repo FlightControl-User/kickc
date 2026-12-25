@@ -1,3 +1,4 @@
+#pragma target(c64)
 /**
  * @file memfast.c
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be)

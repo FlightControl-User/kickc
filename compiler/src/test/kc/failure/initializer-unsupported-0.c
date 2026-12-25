@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Unsupported initializer list
 
 void main() {

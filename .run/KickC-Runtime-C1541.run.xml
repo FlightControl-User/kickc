@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="KickC-Runtime-C1541" type="Application" factoryName="Application" folderName="KickC Runtime">
+    <option name="MAIN_CLASS_NAME" value="kickc.runtime.diskdrive.c1541.C1541Runner" />
+    <module name="KickC-Runtime-C1541" />
+    <option name="VM_PARAMETERS" value="-Dkickc.ic.path=runtime/c1541/target/ic" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="false" />
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="-pl :KickC-Runtime-C1541 -am -DskipTests package" />
+    </method>
+  </configuration>
+</component>

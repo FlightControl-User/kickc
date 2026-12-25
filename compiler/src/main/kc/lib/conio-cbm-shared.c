@@ -11,6 +11,21 @@
 // The number of bytes on the screen
 #define CONIO_BYTES CONIO_HEIGHT*CONIO_WIDTH
 
+// Most targets have directly addressable video RAM. On the 6509 these
+// accesses must switch the indirect bank for the duration of a transfer.
+#ifdef __CBM2__
+#define CONIO_STORE(line, col, value) cbm2_poke(15, (unsigned int)(line) + (col), value)
+void conio_shift_rows(unsigned int address, char fill) {
+    unsigned int offset;
+    for(offset = 0; offset < CONIO_BYTES - CONIO_WIDTH; offset++)
+        cbm2_poke(15, address + offset, cbm2_peek(15, address + offset + CONIO_WIDTH));
+    for(; offset < CONIO_BYTES; offset++)
+        cbm2_poke(15, address + offset, fill);
+}
+#else
+#define CONIO_STORE(line, col, value) line[col] = value
+#endif
+
 // The current cursor x-position
 char conio_cursor_x = 0;
 // The current cursor y-position
@@ -42,9 +57,9 @@ void clrscr(void) {
     #endif
     for( char l=0;l<CONIO_HEIGHT; l++ ) {
         for( char c=0;c<CONIO_WIDTH; c++ ) {
-            line_text[c] = ' ';
+            CONIO_STORE(line_text, c, ' ');
     #ifdef CONIO_SCREEN_COLORS
-            line_cols[c] = conio_textcolor;
+            CONIO_STORE(line_cols, c, conio_textcolor);
     #endif
         }
         line_text += CONIO_WIDTH;
@@ -106,9 +121,9 @@ void cputc(char c) {
     if(c=='\n') {
         cputln();
     } else {
-        conio_line_text[conio_cursor_x] = c;
+        CONIO_STORE(conio_line_text, conio_cursor_x, c);
         #ifdef CONIO_SCREEN_COLORS
-        conio_line_color[conio_cursor_x] = conio_textcolor;
+        CONIO_STORE(conio_line_color, conio_cursor_x, conio_textcolor);
         #endif
         if(++conio_cursor_x==CONIO_WIDTH)
             cputln();
@@ -130,6 +145,12 @@ void cputln() {
 void cscroll() {
     if(conio_cursor_y==CONIO_HEIGHT) {
         if(conio_scroll_enable) {
+            #ifdef __CBM2__
+            conio_shift_rows(CBM2_SCREEN, ' ');
+            #ifdef CONIO_SCREEN_COLORS
+            conio_shift_rows(CBM2_COLOR, conio_textcolor);
+            #endif
+            #else
             memcpy(CONIO_SCREEN_TEXT, CONIO_SCREEN_TEXT+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH);
             #ifdef CONIO_SCREEN_COLORS
             memcpy(CONIO_SCREEN_COLORS, CONIO_SCREEN_COLORS+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH);
@@ -137,6 +158,7 @@ void cscroll() {
             memset(CONIO_SCREEN_TEXT+CONIO_BYTES-CONIO_WIDTH, ' ', CONIO_WIDTH);
             #ifdef CONIO_SCREEN_COLORS
             memset(CONIO_SCREEN_COLORS+CONIO_BYTES-CONIO_WIDTH, conio_textcolor, CONIO_WIDTH);
+            #endif
             #endif
             conio_line_text -= CONIO_WIDTH;
             #ifdef CONIO_SCREEN_COLORS

@@ -1,5 +1,7 @@
 package kickc.debugger;
 
+import kickc.runtime.RuntimeCpu;
+
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -21,7 +23,11 @@ public final class RtBackend implements DebugBackend {
    private BreakConditions.Monitor monitor;
 
    public RtBackend(Path program, Integer entry, DebugMap map, Variables variables) throws IOException {
-      this(new Rt6502Target(program, entry), entry, map, variables);
+      this(program, entry, map, variables, RuntimeCpu.defaultCpu());
+   }
+
+   public RtBackend(Path program, Integer entry, DebugMap map, Variables variables, RuntimeCpu cpu) throws IOException {
+      this(new Rt6502Target(program, entry, cpu), entry, map, variables);
    }
 
    public RtBackend(LocalTarget target, Integer entry, DebugMap map, Variables variables) {
@@ -65,6 +71,7 @@ public final class RtBackend implements DebugBackend {
 
    @Override public IntFunction<String> entryNames() { return target.entryNames(); }
    @Override public Devices devices() { return target.devices(); }
+   @Override public Devices devices(BufferedImage display, boolean inspect) { return target.devices(display, inspect); }
 
    /** Apply machine-specific input and invalidate history that depended on the old input. */
    public void input(Consumer<LocalTarget> change) {
@@ -78,15 +85,24 @@ public final class RtBackend implements DebugBackend {
          monitor = conditions.expressions().isEmpty() ? null : conditions.monitor(variables);
          active = conditions;
       }
+      boolean continuous = mode == DebugSession.Mode.CONTINUE;
       class Poll implements BooleanSupplier {
+         private final LocalTarget.FrameClock clock = continuous ? target.frameClock() : null;
          private int count;
          private long lastFrame = System.nanoTime();
          private String match;
 
          @Override public boolean getAsBoolean() {
-            if((++count & 1023) == 0 && System.nanoTime() - lastFrame >= 40_000_000L) {
-               frames.accept(target.display());
-               lastFrame = System.nanoTime();
+            try {
+               if(clock != null) {
+                  if(clock.nextFrame()) frames.accept(target.display());
+               } else if((++count & 1023) == 0 && System.nanoTime() - lastFrame >= 40_000_000L) {
+                  frames.accept(target.display());
+                  lastFrame = System.nanoTime();
+               }
+            } catch(InterruptedException ex) {
+               Thread.currentThread().interrupt();
+               return true;
             }
             if(pause.getAsBoolean()) return true;
             if(monitor != null) match = monitor.check(target);
@@ -101,11 +117,11 @@ public final class RtBackend implements DebugBackend {
             return match != null;
          }
       }
-      Poll poll = new Poll();
-      boolean continuous = mode == DebugSession.Mode.CONTINUE;
+      Poll poll;
       if(continuous) target.setRunning(true);
       String reason;
       try {
+         poll = new Poll();
          reason = session.execute(mode, breakpoints, poll);
       } finally {
          if(continuous) target.setRunning(false);
@@ -127,7 +143,8 @@ public final class RtBackend implements DebugBackend {
    private Stop snapshot(String reason) {
       byte[] memory = target.memory().clone();
       return new Stop(reason, session.halted(), target.pc(), target.a(), target.x(), target.y(), target.sp(),
-            target.flags(), target.cycles(), memory, session.callStack(), target.display());
+            target.flags(), target.cycles(), memory, session.callStack(), target.display(), target.cpu(), target.z(),
+            target.processor());
    }
 
    @Override public void close() { }

@@ -2,6 +2,7 @@ package kickc.ide.machine;
 
 import kickc.NumberParser;
 import kickc.ide.machine.LinkerScript.Directive;
+import kickc.ide.ui.ToolRow;
 import kickc.ide.ui.Ui;
 
 import javax.swing.*;
@@ -20,8 +21,8 @@ import static kickc.ide.ui.Ui.*;
 
 /** Preview the constraints in the script. Only assembly can determine the size of emitted code. */
 final class LinkerMap extends JPanel {
-   private static final int ROW = 23, DETAILS = 134, AXIS = 356;
    private static final int LAST = 0xffff;
+   private int rowHeight, details, axis, tickWidth;
    private final List<Placement> rows = new ArrayList<>();
    private final Set<String> issues = new LinkedHashSet<>();
    private final BitSet reserved = new BitSet(256);
@@ -34,18 +35,31 @@ final class LinkerMap extends JPanel {
       setPreferredSize(new Dimension(760, 185));
       var pane = scroll(body);
       pane.setColumnHeaderView(new Canvas(true));
-      pane.getVerticalScrollBar().setUnitIncrement(ROW);
+      Ui.onChange(pane, () -> {
+         FontMetrics metrics = getFontMetrics(FONT);
+         rowHeight = Math.max(23, metrics.getHeight() + 6);
+         details = Math.max(134, metrics.stringWidth("Zero page ×256") + 24);
+         tickWidth = metrics.stringWidth("$FFFF") + 12;
+         axis = details + Math.max(222, metrics.stringWidth("Placement / limits") + tickWidth);
+         pane.getVerticalScrollBar().setUnitIncrement(rowHeight);
+         body.revalidate();
+         pane.getColumnHeader().getView().revalidate();
+      });
       add(pane);
-      JPanel key = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 2));
+      JPanel key = new ToolRow(4, 2);
       key.add(new JLabel("Start", icon(MINT, g -> g.fillOval(4, 4, 9, 9)), SwingConstants.LEFT));
       key.add(new JLabel("Placement limits", icon(BLUE, g -> g.fillRect(1, 7, 16, 4)), SwingConstants.LEFT));
       key.add(new JLabel("Reserved zero page ($00–$FF)", icon(GOLD, g -> g.fillRect(3, 5, 12, 8)), SwingConstants.LEFT));
       key.add(label("Actual sizes depend on the build", MUTED));
       // Fractional display scaling can round a label's measured width below its painted width.
-      for(Component item : key.getComponents()) {
-         Dimension size = item.getPreferredSize();
-         item.setPreferredSize(new Dimension(size.width + 12, size.height));
-      }
+      Ui.onChange(key, () -> {
+         for(Component item : key.getComponents()) {
+            item.setFont(FONT);
+            item.setPreferredSize(null);
+            Dimension size = item.getPreferredSize();
+            item.setPreferredSize(new Dimension(size.width + 12, size.height));
+         }
+      });
       add(key, BorderLayout.SOUTH);
    }
 
@@ -204,68 +218,69 @@ final class LinkerMap extends JPanel {
       }
 
       @Override public Dimension getPreferredSize() {
-         return new Dimension(600, ROW * (header ? 1 : Math.max(1, rows.size())));
+         return new Dimension(Math.max(600, axis + 5 * tickWidth), rowHeight * (header ? 1 : Math.max(1, rows.size())));
       }
 
       @Override public String getToolTipText(MouseEvent e) {
-         int i = e.getY() / ROW;
+         int i = e.getY() / rowHeight;
          return i >= rows.size() ? null : rows.get(i).name() + "   " + rows.get(i).detail();
       }
 
       @Override protected void paintComponent(Graphics g) {
          Ui.textAntialiasing(g);
-         int width = getWidth() - AXIS - 24;
+         int width = getWidth() - axis - tickWidth / 2;
+         g.setFont(FONT);
+         int baseline = (rowHeight + g.getFontMetrics().getAscent() - g.getFontMetrics().getDescent()) / 2;
          g.setColor(header ? HEADER : BG);
          g.fillRect(0, 0, getWidth(), getHeight());
          if(header) {
-            g.setFont(FONT);
             g.setColor(DIM);
-            g.drawString("Segment", 10, 16);
-            g.drawString("Placement / limits", DETAILS, 16);
-            g.setFont(MONO.deriveFont(11f));
+            g.drawString("Segment", 10, baseline);
+            g.drawString("Placement / limits", details, baseline);
             for(int i = 0; i <= 4; i++) {
                String text = hex(Math.min(i * 0x4000, LAST));
-               g.drawString(text, AXIS + i * width / 4 - g.getFontMetrics().stringWidth(text) / 2, 15);
+               g.drawString(text, axis + i * width / 4 - g.getFontMetrics().stringWidth(text) / 2, baseline);
             }
             return;
          }
-         g.setFont(MONO.deriveFont(12f));
          if(rows.isEmpty()) {
             g.setColor(MUTED);
-            g.drawString("No segment definitions", 10, 16);
+            g.drawString("No segment definitions", 10, baseline);
          }
          for(int i = 0; i < rows.size(); i++) {
-            int y = i * ROW + ROW / 2;
+            int y = i * rowHeight + rowHeight / 2;
             Placement row = rows.get(i);
             boolean zp = i == 0 && !reserved.isEmpty();
-            column(g, row.name(), 10, y, DETAILS - 6, zp ? GOLD : TEXT);
-            column(g, row.detail(), DETAILS, y, AXIS - 20, DIM);
+            column(g, row.name(), 10, i * rowHeight + baseline, details - 6, zp ? GOLD : TEXT);
+            column(g, row.detail(), details, i * rowHeight + baseline, axis - 20, DIM);
             g.setColor(EDGE);
-            g.fillRect(AXIS, y - 1, width, 2);
-            for(int j = 0; j <= 4; j++) g.drawLine(AXIS + j * width / 4, y - 6, AXIS + j * width / 4, y + 6);
+            g.fillRect(axis, y - 1, width, 2);
+            for(int j = 0; j <= 4; j++) g.drawLine(axis + j * width / 4, y - 6, axis + j * width / 4, y + 6);
             if(zp) {
                g.setColor(GOLD);
                for(int bit = reserved.nextSetBit(0); bit >= 0; bit = reserved.nextSetBit(bit + 1))
-                  g.fillRect(AXIS + bit * width / 256, y - 4, (width + 255) / 256, 8);
+                  g.fillRect(axis + bit * width / 256, y - 4, (width + 255) / 256, 8);
             } else {
                if(row.min() != null || row.max() != null) {
                   int low = row.min() != null ? row.min() : row.start() == null ? 0 : row.start();
                   int high = row.max() == null ? LAST : row.max();
                   g.setColor(BLUE);
-                  if(high >= low) g.fillRect(AXIS + low * width / LAST, y - 2, Math.max(2, (high - low) * width / LAST), 4);
+                  if(high >= low) g.fillRect(axis + low * width / LAST, y - 2, Math.max(2, (high - low) * width / LAST), 4);
                }
                if(row.start() != null) {
                   g.setColor(MINT);
-                  g.fillOval(AXIS + row.start() * width / LAST - 4, y - 4, 9, 9);
+                  g.fillOval(axis + row.start() * width / LAST - 4, y - 4, 9, 9);
                }
             }
          }
       }
 
       private void column(Graphics g, String value, int x, int y, int end, Color color) {
-         int chars = (end - x) / g.getFontMetrics().charWidth('0');
+         String text = SwingUtilities.layoutCompoundLabel(this, g.getFontMetrics(), value, null,
+               SwingConstants.CENTER, SwingConstants.LEFT, SwingConstants.CENTER, SwingConstants.RIGHT,
+               new Rectangle(end - x, rowHeight), new Rectangle(), new Rectangle(), 0);
          g.setColor(color);
-         g.drawString(value.length() > chars ? value.substring(0, chars - 1) + "…" : value, x, y + 4);
+         g.drawString(text, x, y);
       }
    }
 }

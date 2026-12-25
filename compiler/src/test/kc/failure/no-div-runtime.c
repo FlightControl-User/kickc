@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Test that division at runtime gives a proper error
 
 void main() {

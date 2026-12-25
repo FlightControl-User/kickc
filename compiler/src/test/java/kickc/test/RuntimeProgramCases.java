@@ -4,11 +4,10 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Names are relative to src/test/kc/rt. Fixtures are shared across compiler modes. */
+/** Names are relative to src/test/kc/compiler. Fixtures are shared across compiler modes. */
 final class RuntimeProgramCases {
     private RuntimeProgramCases() {}
 
-    static final String DIRECTORY = "rt/";
     static final Map<String, RuntimeExpectations> ALL = cases();
 
     private static Map<String, RuntimeExpectations> cases() {
@@ -23,8 +22,18 @@ final class RuntimeProgramCases {
         RuntimeProgramsB.register(cases);
         RuntimeProgramsC.register(cases);
         RuntimeProgramsD.register(cases);
-        if (cases.size() != 510)
-            throw new IllegalStateException("Expected 510 migrated RT cases, found " + cases.size());
+        RuntimeDisplayCases.register(cases);
+        RuntimeColorCases.register(cases);
+        RuntimeConsoleCases.register(cases);
+        RuntimeScreenCases.register(cases);
+        RuntimeAssemblyCases.register(cases);
+        RuntimeStructureCases.register(cases);
+        RuntimeTextCases.register(cases);
+        RuntimeIndexCases.register(cases);
+        RuntimeOutputCases.register(cases);
+        RuntimeMemoryCases.register(cases);
+        if (cases.size() != 722)
+            throw new IllegalStateException("Expected 722 migrated RT cases, found " + cases.size());
         return Collections.unmodifiableMap(cases);
     }
 

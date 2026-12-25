@@ -58,12 +58,7 @@ public class AsmFragmentTemplateSynthesizer {
         String signature = instanceSpec.getSignature();
         AsmFragmentTemplate template = generateTemplate(signature, instanceSpec.getTypedSignature(), instanceSpec, statementIndex);
         if (template != null) {
-            return new AsmFragmentInstance(
-                    instanceSpec.getProgram(),
-                    signature,
-                    instanceSpec.getCodeScope(),
-                    template,
-                    instanceSpec.getBindings());
+            return new AsmFragmentInstance(instanceSpec, template);
         }
         var stats = FragmentAStarSolver.generationStats();
         if (stats != null && stats.budgetExhausted())

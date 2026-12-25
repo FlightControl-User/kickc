@@ -5,8 +5,8 @@ package kickc.fragment.microop;
  * <p>
  * {@code ScratchSlot} instances are vended by {@link ScratchAllocator} during
  * {@link kickc.fragment.synthesis.graph.FragmentEdgeProvider edge generation}.
- * No concrete ZP address is assigned at vending time — the actual address is determined
- * only after the A* solver selects the optimal path, via {@link ScratchLayout}.
+ * {@link ScratchLayout} names the slots on the selected path. Their addresses
+ * depend on statement liveness and object relocation.
  * <p>
  * Addr variants that carry a slot: {@link Addr.ZpScratch}, {@link Addr.ZpScratchOff},
  * {@link Addr.ZpScratchIndIdx}.

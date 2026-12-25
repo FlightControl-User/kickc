@@ -8,6 +8,7 @@ import kickc.fragment.signature.AsmFragmentSignatureExpr;
 import kickc.fragment.synthesis.AsmFragmentGeneratorLocation;
 import kickc.fragment.synthesis.AsmFragmentSolutionLowerer;
 import kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
+import kickc.fragment.synthesis.FragmentAssembly;
 import kickc.model.TargetCpu;
 
 import java.io.IOException;
@@ -23,14 +24,13 @@ public final class CallingConventionRules {
     private CallingConventionRules() {}
 
     public static AsmFragmentTemplate generate(AsmFragmentSignature signature, TargetCpu target) {
-        String body;
-        if (signature instanceof AsmFragmentSignature.Call call) {
-            body = call(call, target);
-        } else if (signature instanceof AsmFragmentSignature.CallBanked
+        if (signature instanceof AsmFragmentSignature.Call call) return call(call, target);
+        if (signature instanceof AsmFragmentSignature.CallBanked
                 || signature instanceof AsmFragmentSignature.Isr isr && isr.getEntryExit() != null) {
-            body = frame(signature.getName(), target);
-        } else return null;
-        return body == null ? null : AsmFragmentSolutionLowerer.template(signature.getName(), body, target);
+            String body = frame(signature.getName(), target);
+            return body == null ? null : FragmentAssembly.template(signature.getName(), body, target);
+        }
+        return null;
     }
 
     /** Exact ABI resources only. A ROM which saves registers before entering the
@@ -50,7 +50,7 @@ public final class CallingConventionRules {
         return null;
     }
 
-    private static String call(AsmFragmentSignature.Call call, TargetCpu target) {
+    private static AsmFragmentTemplate call(AsmFragmentSignature.Call call, TargetCpu target) {
         AsmFragmentSignatureExpr procedure = unwrapPar(call.getProcedure());
         boolean deref = procedure instanceof AsmFragmentSignatureExpr.DerefSimple;
         if (procedure instanceof AsmFragmentSignatureExpr.DerefSimple simple) procedure = unwrapPar(simple.getPointer());
@@ -59,7 +59,8 @@ public final class CallingConventionRules {
             if (name == null || !deref && !name.startsWith("c")) return null;
             String slot = name.charAt(0) + "1";
             String body = frame((deref ? "call__deref_ppr" : "call_vpr") + slot, target);
-            return body == null ? null : body.replace("{" + slot + "}", "{" + name + "}");
+            return body == null ? null : FragmentAssembly.template(call.getName(),
+                    body.replace("{" + slot + "}", "{" + name + "}"), target);
         }
         if (!deref) return null;
         AsmFragmentSignatureExpr pointer, index;
@@ -108,9 +109,10 @@ public final class CallingConventionRules {
             if (ops.stream().anyMatch(op -> op.info(cpu) == null)) return null;
             // Bind the ordinary zero-page indirect call to the computed pointer.
             MicroOps sequence = MicroOps.builder(cpu).addAll(ops).build();
-            ScratchLayout layout = ScratchLayout.fromSolution(sequence, AsmFragmentSolutionLowerer.DEFAULT_SCRATCH_TOP);
+            ScratchLayout layout = ScratchLayout.symbolic(sequence);
             String prefix = CpuTargetRegistry.of(target).lowerAll(sequence, layout).toAsmBody();
-            return prefix + "\n" + indirect.replace("{z1}", "$" + Integer.toHexString(layout.addressOf(ptr)));
+            String body = prefix + "\n" + indirect.replace("{z1}", layout.placeholder(ptr));
+            return AsmFragmentSolutionLowerer.template(call.getName(), body, target, layout);
         }
         return null;
     }

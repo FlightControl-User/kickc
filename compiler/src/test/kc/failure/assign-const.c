@@ -1,3 +1,4 @@
+#pragma target(rt)
 const byte prime = 7;
 
 void main() {

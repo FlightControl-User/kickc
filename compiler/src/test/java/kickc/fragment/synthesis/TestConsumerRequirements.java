@@ -87,13 +87,25 @@ class TestConsumerRequirements {
 
     @Test
     void privateIndexRemainsAvailableAcrossScreenStores() throws IOException {
-        var path = Path.of("src/test/kc/word-pointer-iteration.c");
-        var program = FragmentCompilation.compile(temp, path, "rt", false);
-        var loads = program.getAsm().getChunks().stream().flatMap(c -> c.getLines().stream())
+        // Force the loop-carried index into compiler-managed zero page. Without the
+        // clobber, it can live entirely in X and there is no private load to test.
+        var program = compile("""
+                void main() {
+                    byte* const SCREEN = (byte*)0x400;
+                    byte* const NEXT_ROW = (byte*)0x428;
+                    for (byte idx : 0..3) {
+                        asm(clobbers "AXY") { nop }
+                        SCREEN[idx] = 0x31;
+                        NEXT_ROW[idx] = 0x32;
+                    }
+                }
+                """);
+        var instructions = program.getAsm().getChunks().stream().flatMap(c -> c.getLines().stream())
                 .filter(AsmInstruction.class::isInstance)
-                .map(AsmInstruction.class::cast)
+                .map(AsmInstruction.class::cast).toList();
+        var loads = instructions.stream()
                 .filter(i -> "ldx".equals(i.getCpuOpcode().getMnemonic()) && "idx".equals(i.getOperand1())).toList();
-        assertEquals(1, loads.size());
+        assertEquals(1, loads.size(), instructions::toString);
         assertTrue(loads.get(0).isPrivateByte());
         loads.get(0).setOperand1("shared");
         assertFalse(loads.get(0).isPrivateByte());

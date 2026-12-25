@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Return a value from a void function
 
 void main() {

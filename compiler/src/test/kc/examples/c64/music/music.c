@@ -1,3 +1,4 @@
+#pragma target(c64)
 // A simple SID music player playing music in the main loop.
 #include <c64.h>
 

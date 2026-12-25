@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Tests what error message an accidental float gives
 
 char* VICII_MEMORY = (char*)0xd018;

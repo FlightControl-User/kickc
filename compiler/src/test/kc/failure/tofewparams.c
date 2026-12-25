@@ -1,3 +1,4 @@
+#pragma target(rt)
 // Reject the second call to plot() because it omits the y argument.
 void main() {
     plot(5,5);

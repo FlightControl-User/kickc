@@ -49,7 +49,7 @@ class TestArchitectureSemantics {
         Program program = assemble(target, "vdum1=vwum2");
         for (int word : new int[]{0, 0xff, 0x8001, 0xffff}) {
             var cpu = program.reset(1);
-            cpu.z = 0x95;
+            cpu.setZ(0x95);
             cpu.write(M2, 2, word);
             cpu.write(M1, 4, 0xa5a5a5a5);
             program.run(false, M1, 4);
@@ -69,7 +69,7 @@ class TestArchitectureSemantics {
         cpu.setAccumulator(registers[0]);
         cpu.setX(registers[1]);
         cpu.setY(registers[2]);
-        cpu.z = registers[3];
+        cpu.setZ(registers[3]);
         entry.run(false, 0x1fd - count, count);
         assertEquals(0xfc - count, cpu.getStackPointer());
         for (int i = 0; i < count; i++) assertEquals(registers[i], cpu.read(0x1fc - i, 1));
@@ -83,7 +83,7 @@ class TestArchitectureSemantics {
         assertEquals(registers[0], cpu.getAccumulator());
         assertEquals(registers[1], cpu.getX());
         assertEquals(registers[2], cpu.getY());
-        if (count == 4) assertEquals(registers[3], cpu.z);
+        if (count == 4) assertEquals(registers[3], cpu.getZ());
         assertEquals(0xff, cpu.getStackPointer());
         assertEquals(0x61, cpu.getStatus());
     }
@@ -96,17 +96,17 @@ class TestArchitectureSemantics {
         Program indexed = assemble(target, "vbuaa_eq_pbuz1_derefidx_vbuzz_then_la1");
         for (int z : BOUNDARIES) {
             var cpu = store.reset(0);
-            cpu.z = z;
+            cpu.setZ(z);
             cpu.write(M1, 1, ~z);
             store.run(false, M1, 1);
             assertEquals(z, cpu.read(M1, 1));
             for (int b : BOUNDARIES) {
                 cpu = compare.reset(1);
-                cpu.z = z;
+                cpu.setZ(z);
                 cpu.write(M1, 1, b);
                 compare.run(z > b);
                 cpu = indexed.reset(1);
-                cpu.z = z;
+                cpu.setZ(z);
                 cpu.setAccumulator(b);
                 cpu.write(Z1, 2, BASE);
                 cpu.write(BASE + cpu.getY(), 1, ~z);
@@ -153,18 +153,18 @@ class TestArchitectureSemantics {
                 for (int carry = 0; carry <= 1; carry++) {
                     var cpu = plus.reset(carry);
                     cpu.setAccumulator(a);
-                    cpu.z = z;
+                    cpu.setZ(z);
                     plus.run(false);
                     assertEquals((a + z) & 255, cpu.getAccumulator());
                     cpu = minus.reset(carry);
                     cpu.setAccumulator(a);
-                    cpu.z = z;
+                    cpu.setZ(z);
                     minus.run(false);
                     assertEquals((a - z) & 255, cpu.getAccumulator());
                     cpu = reverse.reset(carry);
                     int value = z ^ 0x95;
                     cpu.setAccumulator(a);
-                    cpu.z = z;
+                    cpu.setZ(z);
                     cpu.write(Z1, 2, BASE);
                     cpu.write(BASE + cpu.getY(), 1, ~value);
                     cpu.write(BASE + z, 1, value);
@@ -366,7 +366,7 @@ class TestArchitectureSemantics {
         var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(signature), target);
         String name = target.getName() + "-" + signature;
         assertNotNull(template, name);
-        String body = template.getBody().replaceAll(" @clob_[a-z]+", "")
+        String body = template.render(0xff).replaceAll(" @clob_[a-z]+", "")
                 .replace("{m1}", Integer.toString(M1)).replace("{m2}", Integer.toString(M2))
                 .replace("{z1}", Integer.toString(Z1)).replace("{la1}", "taken");
         String source = ".cpu " + target.getAsmName() + "\n*=$1000\n" + body + "\nbrk\ntaken: brk\n";

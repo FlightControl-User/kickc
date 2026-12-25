@@ -135,7 +135,7 @@ public record BreakConditions(List<String> expressions) {
    private static final class Parser {
       private static final Pattern NAME = Pattern.compile("[a-zA-Z_][\\w.]*");
       private static final String INTEGER = "(?:\\$|0[xX])[a-fA-F0-9]+|[0-9]+";
-      private static final Pattern WATCH = Pattern.compile("(?:%[a-zA-Z]+|" + NAME + "|" + INTEGER + ")(?:\\s*\\[\\s*\\d+\\s*])?");
+      private static final Pattern WATCH = Pattern.compile("(?:%[a-zA-Z]+[0-9]*|" + NAME + "|" + INTEGER + ")(?:\\s*\\[\\s*\\d+\\s*])?");
       private static final Pattern NUMBER = Pattern.compile("[+-]?(?:" + INTEGER + ")");
       private static final Pattern OP = Pattern.compile("==|!=|<=|>=|<|>");
       private static final Pattern FUNCTION = Pattern.compile("(?i)(call|changed)\\s*\\(");

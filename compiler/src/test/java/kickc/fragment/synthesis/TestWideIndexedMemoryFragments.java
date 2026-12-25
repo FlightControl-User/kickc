@@ -46,7 +46,7 @@ public class TestWideIndexedMemoryFragments {
         assertTrue(decAsm.contains("sec"), decAsm);
         assertTrue(decAsm.contains("sbc #1"), decAsm);
         assertTrue(decAsm.contains("sbc #0"), decAsm);
-        assertFalse(decAsm.contains("sty $fd"), decAsm);
+        assertFalse(decAsm.contains("sty {s"), decAsm);
     }
 
     @Test

@@ -2,6 +2,7 @@ package kickc.fragment.synthesis;
 
 import kickc.fragment.signature.AsmFragmentSignature;
 import kickc.fragment.signature.AsmFragmentSignatureExpr;
+import kickc.fragment.microop.ScratchSlot;
 import kickc.model.TargetCpu;
 import kickc.runtime.InProcess6502Runtime;
 import kickc.runtime.PrgLoader;
@@ -54,7 +55,7 @@ class TestCallingConventionRules {
                 assertEquals(0x35, machine.getAccumulator());
                 assertEquals(0x9a, machine.getX());
                 assertEquals(0x67, machine.getY());
-                assertEquals(0xe2, machine.z);
+                assertEquals(0xe2, machine.getZ());
             }
         }
         assertEquals("", body(MOS6502, "isr_hardware_none_entry"));
@@ -80,6 +81,20 @@ class TestCallingConventionRules {
                 assertEquals("", body(MOS6502, prefix + "_entry"));
                 assertEquals("jmp " + fields[i], body(TargetCpu.WDC65C02, prefix + "_exit"));
             }
+        }
+    }
+
+    @Test
+    void indirectJumpAndStagingShareOneRelocatablePointer() {
+        for (String name : List.of("call__deref_pprm1", "call__deref_(qprm1_derefidx_vbuaa)")) {
+            var template = AsmFragmentTableGenerator.generate(AsmFragmentSignature.parse(name), MOS6502);
+            assertNotNull(template, name);
+            var widths = template.getScratchLayout().slots().stream().map(ScratchSlot::byteSize).toList();
+            assertEquals(name.contains("qpr") ? List.of(2, 1) : List.of(2), widths);
+            assertTrue(template.getBody().contains("sta {s1}+1"));
+            assertTrue(template.getBody().contains("jmp ({s1})"));
+            assertTrue(template.render(0x67).contains(name.contains("qpr") ? "jmp ($65)" : "jmp ($66)"));
+            assertTrue(template.render(0x37).contains(name.contains("qpr") ? "jmp ($35)" : "jmp ($36)"));
         }
     }
 
@@ -111,6 +126,7 @@ class TestCallingConventionRules {
                 cpu.setAccumulator(a);
                 cpu.setX(x);
                 cpu.setY(y);
+                Arrays.fill(cpu.getMemory(), 0xfc, 0x100, (byte) 0x57);
                 cpu.getMemory()[0x22] = (byte) index;
                 cpu.getMemory()[0x3400] = (byte) index;
                 // Offset $10 splits the callee address across $34ff and $3500.
@@ -125,6 +141,7 @@ class TestCallingConventionRules {
                 assertEquals(a, cpu.getAccumulator(), signature);
                 assertEquals(x, cpu.getX(), signature);
                 assertEquals(y, cpu.getY(), signature);
+                for (int i = 0xfc; i < 0x100; i++) assertEquals(0x57, cpu.getMemory()[i], signature);
             }
         }
     }
@@ -143,10 +160,12 @@ class TestCallingConventionRules {
                 InProcess6502Runtime cpu = new InProcess6502Runtime();
                 cpu.resetTo(PrgLoader.loadToMemory(binary, cpu.getMemory()).startAddress());
                 cpu.getMemory()[bank] = 42;
+                cpu.getMemory()[0xff] = 0x57;
                 cpu.setAccumulator(0x35);
                 assertEquals(InProcess6502Runtime.StopReason.BRK, cpu.runUntilStop(40).stopReason());
                 assertEquals(17, cpu.getMemory()[0x41]);
                 assertEquals(42, cpu.getMemory()[bank]);
+                assertEquals(0x57, cpu.getMemory()[0xff]);
                 assertEquals(0xff, cpu.getStackPointer());
                 if (convention.equals("phi")) {
                     assertEquals(0x35, cpu.getMemory()[0x40]);
@@ -204,7 +223,7 @@ class TestCallingConventionRules {
     private static String body(TargetCpu cpu, AsmFragmentSignature signature) {
         var template = AsmFragmentTableGenerator.generate(signature, cpu);
         assertNotNull(template, signature.getName());
-        return template.getBody();
+        return template.render(0x67);
     }
 
     private static byte[] assemble(TargetCpu cpu, String name, String code) throws IOException {

@@ -1,3 +1,5 @@
+#pragma target(rt)
+
 #include "bacteria-typedefs.h"
 
 // Define the memory array starting at 0x8000

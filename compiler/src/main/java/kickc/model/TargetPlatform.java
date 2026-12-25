@@ -112,6 +112,10 @@ public class TargetPlatform {
       } catch(IOException e) {
          throw new CompileError("Cannot read link script file " + linkScriptFile.getAbsolutePath(), e);
       }
+      // Share a link script across machines with different hardware constants.
+      if(defines != null && linkScriptBody.contains("%{"))
+         for(var define : defines.entrySet())
+            linkScriptBody = linkScriptBody.replace("%{" + define.getKey() + "}", define.getValue());
       return linkScriptBody;
    }
 

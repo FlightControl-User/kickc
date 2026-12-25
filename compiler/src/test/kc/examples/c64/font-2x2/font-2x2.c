@@ -1,3 +1,4 @@
+#pragma target(c64)
 // Creates a 2x2 font from the system CHARGEN font and compress it by identifying identical chars
 
 #include <c64.h>

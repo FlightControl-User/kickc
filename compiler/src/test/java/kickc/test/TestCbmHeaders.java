@@ -32,6 +32,12 @@ class TestCbmHeaders {
          vic20_3k           , vic20  , vic20
          vic20_8k           , vic20  , vic20
          plus4              , plus4  , plus4
+         c16                , plus4  , plus4
+         cbm510             , cbm2   , cbm2
+         cbm610             , cbm2   , cbm2
+         cbm620             , cbm2   , cbm2
+         cbm710             , cbm2   , cbm2
+         cbm720             , cbm2   , cbm2
          mega65             , mega65 , mega65
          mega65_c64         , mega65 , c64
          mega65_remote      , mega65 , mega65
@@ -74,6 +80,7 @@ class TestCbmHeaders {
       CParser parser = new CParser(program);
       parser.setLastModifiedTimeStamp(Instant.MAX);
       var defines = platform.getDefines();
+      assertEquals(target.equals("c16"), defines.containsKey("__C16__"));
       defines.forEach(parser::define);
       parser.addSourceLast(parser.makeLexer(CharStreams.fromString(includes)));
 
@@ -97,7 +104,7 @@ class TestCbmHeaders {
       if(kernal != null)
          assertTrue(files.containsAll(List.of("cbm-" + kernal + ".h", "cbm-" + kernal + ".c")), files::toString);
       Api api = new Api(prototypes, definitions);
-      boolean pet = defines.containsKey("__PET__");
+      boolean channelsOnly = defines.containsKey("__PET__") || defines.containsKey("__CBM2__");
       boolean rt = defines.containsKey("__RT__");
       boolean cx16 = defines.containsKey("__CX16__");
       boolean atari = defines.containsKey("__ATARIXL__");
@@ -106,7 +113,7 @@ class TestCbmHeaders {
       api.expect(true, "clrscr", "gotoxy", "wherex", "wherey", "screensize", "screensizex", "screensizey",
             "cputc", "cputln", "cputcxy", "cputs", "cputsxy", "textcolor", "bgcolor", "bordercolor",
             "kbhit", "cursor", "scroll");
-      api.expect(pet, "getch");
+      api.expect(channelsOnly, "getch");
       api.expect(true, "chline", "cvline", "cvlinexy");
       api.expect(atari, "revers", "clrkb");
       api.expect(cx16, "screenlayer0", "screenlayer1", "cpeekc", "cpeekcxy", "hscroll",
@@ -115,12 +122,12 @@ class TestCbmHeaders {
             "cx16_k_screen_mode_get_y", "cx16_k_macptr", "cx16_k_i2c_read_byte", "cx16_k_i2c_write_byte");
       api.expect(cbm, "cbm_k_chkin", "cbm_k_chkout", "cbm_k_clrchn", "cbm_k_clall", "cbm_k_chrin",
             "cbm_k_chrout", "cbm_k_getin", "cbm_k_screen", "cbm_k_stop");
-      api.expect(cbm && !pet, "cbm_k_setlfs", "cbm_k_setnam", "cbm_k_open", "cbm_k_close", "cbm_k_readst",
+      api.expect(cbm && !channelsOnly, "cbm_k_setlfs", "cbm_k_setnam", "cbm_k_open", "cbm_k_close", "cbm_k_readst",
             "cbm_k_setmsg", "cbm_k_load", "cbm_k_save", "cbm_k_plot_get", "cbm_k_plot_set",
             "cbm_k_rdtim", "cbm_k_settim");
-      api.expect(cbm && !pet && !rt, "cbm_k_acptr", "cbm_k_ciout", "cbm_k_listen", "cbm_k_scnkey",
+      api.expect(cbm && !channelsOnly && !rt, "cbm_k_acptr", "cbm_k_ciout", "cbm_k_listen", "cbm_k_scnkey",
             "cbm_k_second", "cbm_k_talk", "cbm_k_tksa", "cbm_k_unlsn", "cbm_k_untlk");
-      api.expect(cbm && !pet && !rt && !mega, "cbm_k_iobase");
+      api.expect(cbm && !channelsOnly && !rt && !mega, "cbm_k_iobase");
       api.expect(cbm && !rt && !mega, "cbm_k_udtim");
       api.expect(mega, "cbm_k_scan_stop_key");
       api.expect(mega || defines.containsKey("__C128__"), "cbm_k_setbnk");

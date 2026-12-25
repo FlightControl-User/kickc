@@ -11,13 +11,12 @@
 // The actual memory addressed will be $4000*cpuSegmentIdx
 void dtvSetCpuBankSegment1(char cpuBankIdx) {
     // Move CPU BANK 1 SEGMENT ($4000-$7fff)
-    char* cpuBank = (char*)0xff;
-    *cpuBank = cpuBankIdx;
+    volatile __zp char cpuBank = cpuBankIdx;
     asm {
         // SAC $dd - A register points to 13 BANK 1 segment
         .byte $32, $dd
-        // LDA $ff - Set CPU BANK 1 SEGMENT ($4000-$7fff) to ($ff)*$4000
-        lda $ff
+        // Load the bank index from compiler-allocated storage.
+        lda cpuBank
         // SAC $00 - A register points to 0 ACCUMULATOR
         .byte $32, $00
     }

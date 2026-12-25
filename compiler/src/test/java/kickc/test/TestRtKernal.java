@@ -25,8 +25,8 @@ class TestRtKernal extends TestRuntimeBase {
    }
 
    private InProcess6502Runtime load(String source) throws Exception {
-      var compiled = compileRuntimeProgram("rt/" + source, new RuntimeOptions());
-      var cpu = new InProcess6502Runtime();
+      var compiled = compileRuntimeProgram(CompilerTestSources.DIRECTORY + "kernal/" + source, new RuntimeOptions());
+      var cpu = new InProcess6502Runtime(compiled.cpu());
       var prg = PrgLoader.loadToMemory(Files.readAllBytes(compiled.prgFile().toPath()), cpu.getMemory());
       cpu.resetTo(prg.startAddress());
       cpu.enableCbmKernal();

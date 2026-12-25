@@ -2,6 +2,7 @@
 // Each function of the kernal is a no-args function
 // The functions are placed in the SYSCALLS table surrounded by JMP and NOP
 
+#pragma target(asm6502)
 #pragma link("ataritempest.ld")
 #pragma extension("bin")
 #pragma cpu(ROM6502X)
